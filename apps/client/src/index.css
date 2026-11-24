@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-surface: #111318;
+  --color-surface-container-lowest: #0c0e13;
+  --color-surface-container-low: #191b21;
+  --color-surface-container: #1d2027;
+  --color-surface-container-high: #272a33;
+  --color-surface-container-highest: #30343e;
+  --color-on-surface: #e3e5ef;
+  --color-on-surface-variant: #bfc4d2;
+  --color-outline: #a1a8b9;
+  --color-primary: #adc6ff;
+  --color-primary-fixed-dim: #adc6ff;
+  --color-on-primary: #102d60;
+  --color-primary-container: #284477;
+  --color-on-primary-container: #d9e3ff;
+  --color-tertiary: #93d5b4;
+  --color-tertiary-container: #1c4835;
+  --color-on-tertiary-container: #b6f1d1;
+  --color-error: #ffb4ab;
+  --color-error-container: #642a2a;
+  --color-background: var(--color-surface-container);
+  --color-foreground: var(--color-on-surface);
+  --color-border: var(--color-surface-container-high);
+  --color-muted: var(--color-surface-container-high);
+  --color-muted-foreground: var(--color-on-surface-variant);
+  --color-primary-foreground: var(--color-on-primary);
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --font-headline-sm: var(--font-sans);
+  --font-headline-lg: var(--font-sans);
+  --font-headline-xl: var(--font-sans);
+  --font-body-sm: var(--font-sans);
+  --font-body-md: var(--font-sans);
+  --font-label-sm: var(--font-sans);
+  --font-label-md: var(--font-sans);
+  --font-code-sm: var(--font-mono);
+  --font-code-md: var(--font-mono);
+  --text-headline-sm: 1rem;
+  --text-headline-lg: 1.75rem;
+  --text-headline-xl: 2rem;
+  --text-body-sm: 0.8125rem;
+  --text-body-md: 0.875rem;
+  --text-label-sm: 0.6875rem;
+  --text-label-md: 0.75rem;
+  --text-code-sm: 0.75rem;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+}

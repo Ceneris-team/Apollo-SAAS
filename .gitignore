@@ -1,24 +1,69 @@
-# Nestjs specific
-/dist
-/node_modules
-/build
-/tmp
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
 
-# Logs
-logs
+# Caches and test artifacts
+.pnpm-store/
+.turbo/
+.vite/
+.eslintcache
+coverage/
+.nyc_output/
+
+# Logs, temporary files and diagnostics
+logs/
+tmp/
+.tmp/
+.temp/
+pids/
 *.log
 npm-debug.log*
 pnpm-debug.log*
-yarn-debug.log*
 yarn-error.log*
+yarn-debug.log*
 lerna-debug.log*
+*.pid
+*.pid.lock
+*.seed
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
-# dotenv environment variable files
+# Local environment and credentials
 .env
-.env.development
-.env.test
-.env.production
+.env.*
+!.env.example
+!.env.*.example
+*.local
+.aws/
+*.key
+*.pem
+*.p12
+*.pfx
 
-# temp directory
-.temp
-.tmp
+# Editors and OS metadata
+**/.vscode/*
+!**/.vscode/extensions.json
+!/apps/api/.vscode/settings.json
+!/apps/api/.vscode/tasks.json
+!/apps/api/.vscode/launch.json
+.idea/
+.c9/
+.settings/
+.project
+.classpath
+*.launch
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local tooling and Git metadata backups
+/.qodo/
+/.git-local/
