@@ -1,0 +1,51 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
+import { CrearAdministradorDto } from './dto/crear-administrador.dto';
+import { CrearEmpresaDto } from './dto/crear-empresa.dto';
+import { EmpresasService } from './empresas.service';
+import { LOGO_MAX_BYTES } from './logo.validator';
+
+// TODO(auth): restringir a SUPERADMIN cuando exista el módulo de autenticación.
+@Controller('empresas')
+export class EmpresasController {
+  constructor(private readonly empresas: EmpresasService) {}
+
+  @Get()
+  listar() {
+    return this.empresas.listar();
+  }
+
+  @Post()
+  @UseInterceptors(
+    FileInterceptor('logo', {
+      storage: memoryStorage(),
+      // Holgura sobre los 2 MB para que validarLogo responda con el mensaje en español;
+      // por encima de esto multer corta la subida (413) sin leerla entera.
+      limits: { fileSize: LOGO_MAX_BYTES * 2, files: 1 },
+    }),
+  )
+  crear(
+    @Body() dto: CrearEmpresaDto,
+    @UploadedFile() logo: Express.Multer.File | undefined,
+  ) {
+    return this.empresas.crear(dto, logo);
+  }
+
+  @Post(':id/administrador')
+  crearAdministrador(
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+    @Body() dto: CrearAdministradorDto,
+  ) {
+    return this.empresas.crearAdministrador(id, dto);
+  }
+}

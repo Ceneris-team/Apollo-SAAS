@@ -1,0 +1,157 @@
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import * as bcrypt from 'bcryptjs';
+import { randomInt } from 'node:crypto';
+import { mkdir, writeFile, unlink } from 'node:fs/promises';
+import { join } from 'node:path';
+import { Prisma } from '../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { CrearAdministradorDto } from './dto/crear-administrador.dto';
+import { CrearEmpresaDto } from './dto/crear-empresa.dto';
+import { validarLogo } from './logo.validator';
+
+export const MSJ_RUC_DUPLICADO = 'El RUC ya está registrado';
+export const MSJ_SUBDOMINIO_DUPLICADO = 'El subdominio ya está registrado';
+export const MSJ_YA_TIENE_ADMIN = 'La empresa ya tiene un administrador';
+
+export const LOGOS_DIR = join(process.cwd(), 'uploads', 'logos');
+const LOGOS_URL = '/api/uploads/logos';
+
+const ALFABETO_PASSWORD =
+  'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+
+/** Contraseña temporal de 12 caracteres (sin 0/O/1/l/I para evitar confusiones). */
+export function generarPasswordTemporal(longitud = 12): string {
+  let password = '';
+  for (let i = 0; i < longitud; i++) {
+    password += ALFABETO_PASSWORD[randomInt(ALFABETO_PASSWORD.length)];
+  }
+  return password;
+}
+
+@Injectable()
+export class EmpresasService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async listar() {
+    const empresas = await this.prisma.empresa.findMany({
+      orderBy: { creadoEn: 'desc' },
+      include: {
+        usuarios: {
+          where: { rol: 'ADMINISTRADOR_EMPRESA' },
+          select: { nombres: true, apellidos: true, email: true },
+          take: 1,
+        },
+      },
+    });
+    return empresas.map(({ usuarios, ...empresa }) => ({
+      ...empresa,
+      administrador: usuarios[0] ?? null,
+    }));
+  }
+
+  async crear(dto: CrearEmpresaDto, logo: Express.Multer.File | undefined) {
+    const extension = validarLogo(logo);
+
+    const existente = await this.prisma.empresa.findFirst({
+      where: { OR: [{ ruc: dto.ruc }, { subdominio: dto.subdominio }] },
+      select: { ruc: true },
+    });
+    if (existente) {
+      throw new ConflictException(
+        existente.ruc === dto.ruc ? MSJ_RUC_DUPLICADO : MSJ_SUBDOMINIO_DUPLICADO,
+      );
+    }
+
+    let empresa;
+    try {
+      empresa = await this.prisma.empresa.create({ data: dto });
+    } catch (error) {
+      throw this.traducirDuplicado(error);
+    }
+
+    // El nombre del archivo es el id de la empresa: nada del usuario entra en la ruta.
+    const nombreArchivo = `${empresa.id}.${extension}`;
+    const ruta = join(LOGOS_DIR, nombreArchivo);
+    try {
+      await mkdir(LOGOS_DIR, { recursive: true });
+      await writeFile(ruta, logo!.buffer);
+      return await this.prisma.empresa.update({
+        where: { id: empresa.id },
+        data: { logoUrl: `${LOGOS_URL}/${nombreArchivo}` },
+      });
+    } catch (error) {
+      // Sin logo la empresa queda incompleta: se revierte todo.
+      await unlink(ruta).catch(() => undefined);
+      await this.prisma.empresa.delete({ where: { id: empresa.id } });
+      throw error;
+    }
+  }
+
+  async crearAdministrador(empresaId: string, dto: CrearAdministradorDto) {
+    const empresa = await this.prisma.empresa.findUnique({
+      where: { id: empresaId },
+      select: { id: true },
+    });
+    if (!empresa) {
+      throw new NotFoundException('La empresa no existe');
+    }
+
+    const yaTieneAdmin = await this.prisma.usuario.count({
+      where: { empresaId, rol: 'ADMINISTRADOR_EMPRESA' },
+    });
+    if (yaTieneAdmin > 0) {
+      throw new ConflictException(MSJ_YA_TIENE_ADMIN);
+    }
+
+    const passwordTemporal = generarPasswordTemporal();
+    try {
+      const usuario = await this.prisma.usuario.create({
+        data: {
+          ...dto,
+          empresaId,
+          rol: 'ADMINISTRADOR_EMPRESA',
+          passwordHash: await bcrypt.hash(passwordTemporal, 12),
+          debeCambiarPassword: true,
+        },
+        select: {
+          id: true,
+          empresaId: true,
+          nombres: true,
+          apellidos: true,
+          email: true,
+          rol: true,
+          debeCambiarPassword: true,
+        },
+      });
+      // La contraseña temporal solo se devuelve en esta respuesta; en BD queda el hash.
+      return { usuario, passwordTemporal };
+    } catch (error) {
+      if (this.esDuplicado(error)) {
+        throw new ConflictException('El correo ya está registrado en esta empresa');
+      }
+      throw error;
+    }
+  }
+
+  private esDuplicado(error: unknown): boolean {
+    return (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === 'P2002'
+    );
+  }
+
+  /** Dos altas simultáneas pueden pasar el chequeo previo: la BD es la última palabra. */
+  private traducirDuplicado(error: unknown) {
+    if (!this.esDuplicado(error)) return error;
+    const detalle = JSON.stringify(
+      (error as Prisma.PrismaClientKnownRequestError).meta ?? {},
+    );
+    return new ConflictException(
+      detalle.includes('subdominio') ? MSJ_SUBDOMINIO_DUPLICADO : MSJ_RUC_DUPLICADO,
+    );
+  }
+}

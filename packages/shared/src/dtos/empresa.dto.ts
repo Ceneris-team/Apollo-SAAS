@@ -1,0 +1,43 @@
+// HU-01: alta de empresas (tenants) por el Superadministrador
+
+export type EstadoEmpresa = 'ACTIVA' | 'INACTIVA';
+
+/** Letras minúsculas, números y guiones; sin guion al inicio/fin, máx. 63. */
+export const SUBDOMINIO_REGEX = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+export const RUC_REGEX = /^\d{11}$/;
+export const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+export const LOGO_TIPOS = ['image/png', 'image/svg+xml'] as const;
+
+export interface EmpresaDto {
+  id: string;
+  razonSocial: string;
+  ruc: string;
+  subdominio: string;
+  logoUrl: string | null;
+  estado: EstadoEmpresa;
+  creadoEn: string;
+}
+
+export interface EmpresaListadoDto extends EmpresaDto {
+  administrador: { nombres: string; apellidos: string; email: string } | null;
+}
+
+export interface CrearAdministradorRequestDto {
+  nombres: string;
+  apellidos: string;
+  email: string;
+}
+
+export interface CrearAdministradorResponseDto {
+  usuario: {
+    id: string;
+    empresaId: string;
+    nombres: string;
+    apellidos: string;
+    email: string;
+    rol: 'ADMINISTRADOR_EMPRESA';
+    debeCambiarPassword: boolean;
+  };
+  /** Se muestra una sola vez; en BD solo queda el hash. */
+  passwordTemporal: string;
+}

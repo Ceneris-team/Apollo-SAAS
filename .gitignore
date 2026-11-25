@@ -67,3 +67,7 @@ Desktop.ini
 # Local tooling and Git metadata backups
 /.qodo/
 /.git-local/
+
+# Prisma client generado y logos subidos en local
+apps/api/src/generated/
+apps/api/uploads/

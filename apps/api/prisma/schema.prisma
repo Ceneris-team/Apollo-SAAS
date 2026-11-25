@@ -1,0 +1,59 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EstadoEmpresa {
+  ACTIVA
+  INACTIVA
+}
+
+/// Rol global de la plataforma. Valores iguales a UserRole de @apollo/shared.
+enum Rol {
+  SUPERADMIN
+  ADMINISTRADOR_EMPRESA
+  SUPERVISOR
+  TRABAJADOR
+}
+
+/// Empresa (tenant). Todo dato de negocio cuelga de su id.
+model Empresa {
+  id          String        @id @default(uuid()) @db.Uuid
+  razonSocial String        @map("razon_social") @db.VarChar(200)
+  ruc         String        @unique @db.Char(11)
+  subdominio  String        @unique @db.VarChar(63)
+  logoUrl     String?       @map("logo_url") @db.VarChar(500)
+  estado      EstadoEmpresa @default(ACTIVA)
+  creadoEn    DateTime      @default(now()) @map("creado_en")
+  actualizadoEn DateTime    @updatedAt @map("actualizado_en")
+
+  usuarios Usuario[]
+
+  @@map("empresas")
+}
+
+model Usuario {
+  id                   String   @id @default(uuid()) @db.Uuid
+  /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
+  empresaId            String?  @map("empresa_id") @db.Uuid
+  nombres              String   @db.VarChar(120)
+  apellidos            String   @db.VarChar(120)
+  email                String   @db.VarChar(254)
+  passwordHash         String   @map("password_hash")
+  rol                  Rol
+  debeCambiarPassword  Boolean  @default(true) @map("debe_cambiar_password")
+  activo               Boolean  @default(true)
+  creadoEn             DateTime @default(now()) @map("creado_en")
+
+  empresa Empresa? @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+
+  /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
+  @@unique([empresaId, email])
+  @@index([empresaId])
+  @@map("usuarios")
+}
