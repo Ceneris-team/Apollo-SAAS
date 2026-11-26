@@ -60,6 +60,8 @@ model Usuario {
   rol                 Rol
   debeCambiarPassword Boolean        @default(true) @map("debe_cambiar_password")
   activo              Boolean        @default(true)
+  /// Los tokens emitidos antes de esta fecha dejan de valer (p. ej. al restablecer la contraseña, HU-11).
+  sesionesDesde        DateTime? @map("sesiones_desde")
   creadoEn            DateTime       @default(now()) @map("creado_en")
 
   empresa   Empresa?           @relation(fields: [empresaId], references: [id], onDelete: Restrict)

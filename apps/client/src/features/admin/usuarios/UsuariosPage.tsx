@@ -355,7 +355,7 @@ export function UsuariosPage() {
           className='ml-auto rounded px-3 py-1 text-body-sm text-on-surface-variant hover:bg-surface-container-high'>Cerrar sesión</button>
       </header>
       {pendiente && (
-        <DialogoAccion usuario={pendiente.usuario} accion={pendiente.accion} onCerrar={() => setPendiente(null)}
+        <DialogoAccion usuario={pendiente.usuario} accion={pendiente.accion} onCerrar={() => { setPendiente(null); void cargar() }}
           onHecho={(password) => {
             if (password) {
               setCredencial({ titulo: 'Contraseña restablecida', usuario: pendiente.usuario, password })

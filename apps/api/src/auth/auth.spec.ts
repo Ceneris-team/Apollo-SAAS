@@ -75,7 +75,7 @@ describe('SesionGuard', () => {
     jest.spyOn(reflector, 'getAllAndOverride').mockImplementation((clave) =>
       clave === 'roles' ? roles : false,
     );
-    const jwt = { verifyAsync: jest.fn().mockResolvedValue({ sub: 'u1' }) } as any;
+    const jwt = { verifyAsync: jest.fn().mockResolvedValue({ sub: 'u1', iat: 1_000 }) } as any;
     const prisma = { usuario: { findUnique: jest.fn().mockResolvedValue(datos) } } as any;
     return new SesionGuard(reflector, jwt, prisma);
   }
@@ -109,5 +109,28 @@ describe('HU-11 CA1: usuario desactivado', () => {
     await expect(service.login({ email: 'ana@x.pe', password: 'Clave-123' })).rejects.toThrow(
       'Tu usuario está desactivado',
     );
+  });
+});
+
+describe('HU-11: restablecer contraseña cierra las sesiones anteriores', () => {
+  function guardCon(iat: number, sesionesDesde: Date | null) {
+    const reflector = new Reflector();
+    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(undefined);
+    const jwt = { verifyAsync: jest.fn().mockResolvedValue({ sub: 'u1', iat }) } as any;
+    const prisma = { usuario: { findUnique: jest.fn().mockResolvedValue(usuario('ACTIVA', { sesionesDesde })) } } as any;
+    return new SesionGuard(reflector, jwt, prisma);
+  }
+  const ctx = {
+    getHandler: () => undefined,
+    getClass: () => undefined,
+    switchToHttp: () => ({ getRequest: () => ({ headers: { authorization: 'Bearer t' } }) }),
+  } as any;
+
+  it('rechaza un token emitido antes del restablecimiento', async () => {
+    await expect(guardCon(1_000, new Date(2_000_000)).canActivate(ctx)).rejects.toThrow(UnauthorizedException);
+  });
+
+  it('acepta un token emitido después del restablecimiento', async () => {
+    await expect(guardCon(3_000, new Date(2_000_000)).canActivate(ctx)).resolves.toBe(true);
   });
 });

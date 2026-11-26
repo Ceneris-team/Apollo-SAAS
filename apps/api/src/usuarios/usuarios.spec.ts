@@ -187,10 +187,15 @@ describe('HU-11: desactivar y restablecer contraseña', () => {
   it('CA2: genera una nueva contraseña temporal y obliga a cambiarla', async () => {
     const { passwordTemporal } = await service.restablecerPassword('emp1', 'admin', U);
     const { where, data } = prisma.usuario.updateMany.mock.calls[0][0];
-    expect(where).toEqual({ id: U, empresaId: 'emp1' });
+    expect(where).toEqual({ id: U, empresaId: 'emp1', activo: true });
     expect(data.debeCambiarPassword).toBe(true);
     expect(passwordTemporal).toHaveLength(12);
     expect(data.passwordHash).toMatch(/^\$2[aby]\$12\$/);
+  });
+
+  it('no restablece la contraseña de un usuario desactivado', async () => {
+    prisma.usuario.updateMany.mockResolvedValue({ count: 0 });
+    await expect(service.restablecerPassword('emp1', 'admin', U)).rejects.toThrow('reactívalo');
   });
 
   it('no permite actuar sobre un usuario de otra empresa', async () => {

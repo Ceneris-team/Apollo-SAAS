@@ -19,7 +19,9 @@ export const MSJ_USUARIO_DUPLICADO = 'El nombre de usuario ya existe en tu empre
 export const MSJ_EMAIL_DUPLICADO = 'El correo ya está registrado en tu empresa';
 export const MSJ_YA_INACTIVO = 'El usuario ya está desactivado';
 export const MSJ_YA_ACTIVO = 'El usuario ya está activo';
-export const MSJ_NO_A_SI_MISMO = 'No puedes realizar esta acción sobre tu propio usuario';
+export const MSJ_REACTIVAR_PRIMERO =
+  'El usuario está desactivado: reactívalo antes de restablecer su contraseña';
+export const MSJ_NO_A_SI_MISMO ='No puedes realizar esta acción sobre tu propio usuario';
 
 const SELECCION_LISTADO = {
   id: true,
@@ -127,13 +129,18 @@ export class UsuariosService {
   async restablecerPassword(empresaId: string, adminId: string, usuarioId: string) {
     await this.buscarGestionable(empresaId, adminId, usuarioId);
     const passwordTemporal = generarPasswordTemporal();
-    await this.prisma.usuario.updateMany({
-      where: { id: usuarioId, empresaId },
+    // Solo usuarios activos: a uno desactivado no se le entrega una clave nueva
+    // (la pantalla también deshabilita el botón).
+    const { count } = await this.prisma.usuario.updateMany({
+      where: { id: usuarioId, empresaId, activo: true },
       data: {
         passwordHash: await bcrypt.hash(passwordTemporal, 12),
         debeCambiarPassword: true,
+        // Cierra todas las sesiones abiertas con la contraseña anterior.
+        sesionesDesde: new Date(),
       },
     });
+    if (count === 0) throw new ConflictException(MSJ_REACTIVAR_PRIMERO);
     // Se devuelve una sola vez; en BD solo queda el hash.
     return { passwordTemporal };
   }
