@@ -8,6 +8,7 @@ import {
   type EmpresaListadoDto,
 } from '@apollo/shared/src/dtos/empresa.dto'
 import { cerrarSesion, obtenerToken } from '../../../shared/lib/sesion'
+import { LogoMarca } from '../../../shared/components/Logo'
 import { notify } from '../../../shared/lib/toast'
 import { cambiarEstadoEmpresa, crearAdministrador, crearEmpresa, listarEmpresas } from './empresasApi'
 
@@ -265,8 +266,7 @@ export function EmpresasPage() {
   return (
     <div className='min-h-screen w-full bg-surface'>
       <header className='flex h-16 items-center gap-2 bg-surface-container-lowest px-4 sm:px-8 lg:px-12'>
-        <span aria-hidden='true' className='material-symbols-outlined text-[22px] text-primary'>shield</span>
-        <p className='font-headline-sm text-headline-sm font-semibold tracking-tight'>APOLLO</p>
+        <LogoMarca />
         <span className='ml-3 rounded bg-surface-container-highest px-2 py-0.5 font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed-dim'>
           Superadministrador
         </span>

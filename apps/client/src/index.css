@@ -1,37 +1,39 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Paleta Apollo (claro):
-     Azul profundo #123B66 · Azul océano #2878B8 · Celeste suave #8ECFE8
-     Blanco azulado #F7FBFE · Celeste casi pastel #E8F5FA · Gris azulado #60788C */
-  --color-apollo-azul: #123b66;
-  --color-apollo-oceano: #2878b8;
-  --color-apollo-celeste: #8ecfe8;
-  --color-apollo-fondo: #f7fbfe;
-  --color-apollo-superficie: #e8f5fa;
-  --color-apollo-gris: #60788c;
+  /* Paleta Apollo (tomada del logo):
+     Azul intenso #0756A6 · Azul noche #082B50 · Cian vivo #18B8D8
+     Turquesa profundo #00A99D · Blanco frío #F5FAFF · Dorado #D9A441 */
+  --color-apollo-azul: #0756a6;
+  --color-apollo-noche: #082b50;
+  --color-apollo-cian: #18b8d8;
+  --color-apollo-turquesa: #00a99d;
+  --color-apollo-fondo: #f5faff;
+  --color-apollo-dorado: #d9a441;
 
-  /* Superficies: de la más clara (inputs, cabeceras) a la más marcada (chips, botones secundarios) */
+  /* Superficies: tonos del blanco frío hacia el azul, de la más clara (inputs,
+     cabeceras) a la más marcada (chips, botones secundarios). */
   --color-surface: var(--color-apollo-fondo);
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: var(--color-apollo-superficie);
-  --color-surface-container: #ddeff7;
-  --color-surface-container-high: #c6e4f1;
-  --color-surface-container-highest: #b3dcee;
-  --color-on-surface: var(--color-apollo-azul);
-  --color-on-surface-variant: var(--color-apollo-gris);
-  --color-outline: var(--color-apollo-gris);
+  --color-surface-container-low: #eaf3fc;
+  --color-surface-container: #deecf9;
+  --color-surface-container-high: #cbe0f4;
+  --color-surface-container-highest: #b9d5ef;
+  --color-on-surface: var(--color-apollo-noche);
+  /* Texto secundario: azul noche aclarado (la paleta no trae un gris) */
+  --color-on-surface-variant: #4e6680;
+  --color-outline: #4e6680;
   --color-primary: var(--color-apollo-azul);
   --color-primary-fixed-dim: var(--color-apollo-azul);
   --color-on-primary: #ffffff;
-  --color-primary-container: var(--color-apollo-oceano);
+  --color-primary-container: var(--color-apollo-noche);
   --color-on-primary-container: #ffffff;
-  --color-secondary: var(--color-apollo-oceano);
-  --color-accent: var(--color-apollo-celeste);
-  /* Estados (no forman parte de la paleta; ajustados para fondo claro) */
-  --color-tertiary: #1f7a55;
-  --color-tertiary-container: #d4f0e3;
-  --color-on-tertiary-container: #145c3f;
+  --color-secondary: var(--color-apollo-cian);
+  --color-accent: var(--color-apollo-dorado);
+  /* Éxito en turquesa; el texto usa un turquesa más oscuro para que se lea sobre claro */
+  --color-tertiary: #00796f;
+  --color-tertiary-container: #d3f2ef;
+  --color-on-tertiary-container: #005a52;
   --color-error: #b3261e;
   --color-on-error: #ffffff;
   --color-error-container: #fbe3e1;

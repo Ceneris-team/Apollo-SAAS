@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { LogoCompleto } from '../../../shared/components/Logo'
 import { guardarSesion, tomarAvisoLogin } from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
 
@@ -57,6 +58,7 @@ export function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-surface p-4 text-on-surface sm:p-8">
       <div className="w-full max-w-[28rem] rounded-xl border border-surface-container-high bg-surface-container-lowest p-6 shadow-sm sm:p-12">
+        <LogoCompleto className="mx-auto mb-2 h-28" />
         <h1 className="mb-8 text-center font-headline-lg text-headline-lg">Iniciar Sesión</h1>
         {error && (
           <p role="alert" className="mb-6 rounded border border-error-container bg-error-container/20 p-4 text-error">

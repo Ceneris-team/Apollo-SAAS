@@ -1,3 +1,5 @@
+import { LogoMarca } from '../../../shared/components/Logo'
+
 const sections = [
   { title: 'Resumen General', target: '#resumen' },
   { title: 'Gestión de Trabajadores', target: '#trabajadores' },
@@ -11,11 +13,7 @@ export function Sidebar() {
     <aside className="flex flex-col justify-between bg-surface-container-low lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:w-64">
       <div>
         <div className="flex h-16 items-center gap-2 bg-surface-container-lowest px-6 py-4">
-          <span aria-hidden="true" className="material-symbols-outlined text-[22px] text-primary">shield</span>
-          <div>
-            <p className="font-headline-sm text-headline-sm leading-none font-semibold tracking-tight">APOLLO</p>
-            <p className="mt-1 font-label-sm text-label-sm tracking-wider text-on-surface-variant uppercase">Compliance OS</p>
-          </div>
+          <LogoMarca subtitulo="Compliance OS" />
         </div>
         <div className="px-6 pt-4">
           <div className="flex items-center justify-between rounded bg-surface-container px-4 py-2">
