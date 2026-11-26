@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
+import { BuscarUsuariosDto, MSJ_SIN_FILTROS } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { candidatosUsuario, elegirUsuarioLibre, normalizar } from './nombre-usuario';
 import { MSJ_USUARIO_DUPLICADO, UsuariosService } from './usuarios.service';
@@ -211,5 +212,64 @@ describe('HU-11: desactivar y restablecer contraseña', () => {
   it('el administrador no puede desactivarse ni restablecerse a sí mismo', async () => {
     await expect(service.cambiarActivo('emp1', U, U, false)).rejects.toThrow(BadRequestException);
     await expect(service.restablecerPassword('emp1', U, U)).rejects.toThrow(BadRequestException);
+  });
+});
+
+describe('HU-10: buscar y filtrar usuarios', () => {
+  let prisma: any;
+  let service: UsuariosService;
+  const dto = (datos: Record<string, unknown>) => {
+    const d = plainToInstance(BuscarUsuariosDto, datos);
+    return { d, errores: validateSync(d, { whitelist: true, forbidNonWhitelisted: true }) };
+  };
+
+  beforeEach(() => {
+    prisma = {
+      usuario: { count: jest.fn().mockResolvedValue(45), findMany: jest.fn().mockResolvedValue([]) },
+      $transaction: jest.fn((ops: Promise<unknown>[]) => Promise.all(ops)),
+    };
+    service = new UsuariosService(prisma);
+  });
+
+  it('detalle 1: exige al menos un filtro', async () => {
+    await expect(service.buscar('emp1', dto({}).d)).rejects.toThrow(new BadRequestException(MSJ_SIN_FILTROS));
+    await expect(service.buscar('emp1', dto({ pagina: '2' }).d)).rejects.toThrow(MSJ_SIN_FILTROS);
+    expect(prisma.usuario.findMany).not.toHaveBeenCalled();
+  });
+
+  it('CA1: combina todos los filtros con Y y siempre dentro de la empresa', async () => {
+    const { d, errores } = dto({ nombre: ' María  Pérez ', documento: '4000', sedeId: SEDE, puestoId: PUESTO, estado: 'inactivo' });
+    expect(errores).toHaveLength(0);
+    await service.buscar('emp1', d);
+    const { where } = prisma.usuario.findMany.mock.calls[0][0];
+    expect(where).toEqual({
+      empresaId: 'emp1',
+      AND: [{ busqueda: { contains: 'maria' } }, { busqueda: { contains: 'perez' } }],
+      numeroDocumento: { contains: '4000' },
+      sedeId: SEDE,
+      puestoId: PUESTO,
+      activo: false,
+    });
+    expect(prisma.usuario.count.mock.calls[0][0].where).toEqual(where);
+  });
+
+  it('CA1: pagina los resultados y ordena por apellidos', async () => {
+    const r = await service.buscar('emp1', dto({ estado: 'activo', pagina: '3', tamano: '20' }).d);
+    const args = prisma.usuario.findMany.mock.calls[0][0];
+    expect(args).toMatchObject({ skip: 40, take: 20, orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }] });
+    expect(r).toMatchObject({ total: 45, pagina: 3, tamano: 20, paginas: 3 });
+  });
+
+  it('valida los filtros', () => {
+    expect(dto({ nombre: 'a' }).errores).not.toHaveLength(0);
+    expect(dto({ documento: '12-3' }).errores).not.toHaveLength(0);
+    expect(dto({ sedeId: 'x' }).errores).not.toHaveLength(0);
+    expect(dto({ estado: 'todos' }).errores).not.toHaveLength(0);
+    expect(dto({ estado: 'activo', tamano: '101' }).errores).not.toHaveLength(0);
+    expect(dto({ estado: 'activo', pagina: '0' }).errores).not.toHaveLength(0);
+    const { d } = dto({ documento: ' ab12 ', nombre: '   ' });
+    expect(d.documento).toBe('AB12');
+    expect(d.nombre).toBeUndefined();
+    expect(d).toMatchObject({ pagina: 1, tamano: 20 });
   });
 });

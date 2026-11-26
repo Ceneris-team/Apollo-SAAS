@@ -1,4 +1,6 @@
 import type {
+  BuscarUsuariosFiltros,
+  BuscarUsuariosResponseDto,
   CatalogoItemDto,
   CrearUsuarioRequestDto,
   CrearUsuarioResponseDto,
@@ -22,9 +24,16 @@ const json = (cuerpo: unknown): RequestInit => ({
   body: JSON.stringify(cuerpo),
 })
 
-export async function listarUsuarios() {
-  return leer<UsuarioListadoDto[]>(await apiFetch('/api/usuarios'))
+/** HU-10: búsqueda paginada; el API exige al menos un filtro. */
+export async function buscarUsuarios(filtros: BuscarUsuariosFiltros, pagina: number, tamano = TAMANO_PAGINA) {
+  const params = new URLSearchParams({ pagina: String(pagina), tamano: String(tamano) })
+  for (const [clave, valor] of Object.entries(filtros)) {
+    if (typeof valor === 'string' && valor.trim()) params.set(clave, valor.trim())
+  }
+  return leer<BuscarUsuariosResponseDto>(await apiFetch(`/api/usuarios?${params}`))
 }
+
+export const TAMANO_PAGINA = 20
 
 export async function sugerirUsuario(nombres: string, apellidos: string) {
   const params = new URLSearchParams({ nombres, apellidos })

@@ -33,6 +33,23 @@ export interface UsuarioListadoDto {
   puesto: CatalogoItemDto | null;
 }
 
+/** HU-10: filtros de búsqueda (al menos uno es obligatorio); se combinan con Y. */
+export interface BuscarUsuariosFiltros {
+  nombre?: string;
+  documento?: string;
+  sedeId?: string;
+  puestoId?: string;
+  estado?: 'activo' | 'inactivo';
+}
+
+export interface BuscarUsuariosResponseDto {
+  items: UsuarioListadoDto[];
+  total: number;
+  pagina: number;
+  tamano: number;
+  paginas: number;
+}
+
 export interface CrearUsuarioRequestDto {
   nombres: string;
   apellidos: string;

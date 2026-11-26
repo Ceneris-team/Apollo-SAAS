@@ -63,6 +63,9 @@ model Usuario {
   activo              Boolean        @default(true)
   /// Los tokens emitidos antes de esta fecha dejan de valer (p. ej. al restablecer la contraseña, HU-11).
   sesionesDesde        DateTime? @map("sesiones_desde")
+  /// HU-10: nombres + apellidos + usuario normalizados. Lo calcula un trigger de la BD
+  /// (migración hu10_busqueda_usuarios); no escribirlo desde la aplicación.
+  busqueda            String         @default("") @db.VarChar(300)
   creadoEn            DateTime       @default(now()) @map("creado_en")
 
   empresa   Empresa?           @relation(fields: [empresaId], references: [id], onDelete: Restrict)
@@ -77,6 +80,11 @@ model Usuario {
   @@unique([empresaId, usuario])
   @@unique([empresaId, tipoDocumento, numeroDocumento])
   @@index([empresaId])
+  // HU-10: además hay índices de trigramas (GIN) en busqueda y numero_documento,
+  // creados a mano en la migración porque Prisma no los modela.
+  @@index([empresaId, sedeId], map: "usuarios_empresa_sede_idx")
+  @@index([empresaId, puestoId], map: "usuarios_empresa_puesto_idx")
+  @@index([empresaId, apellidos, nombres], map: "usuarios_empresa_orden_idx")
   @@map("usuarios")
 }
 
