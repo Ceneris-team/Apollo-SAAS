@@ -96,7 +96,7 @@ describe('UsuariosService.crear', () => {
     const data = prisma.usuario.create.mock.calls[0][0].data;
     expect(data).toMatchObject({ empresaId: 'emp1', debeCambiarPassword: true, rol: 'TRABAJADOR' });
     expect(passwordTemporal).toHaveLength(12);
-    expect(data.passwordHash).toMatch(/^\$2[aby]\$12\$/);
+    expect(data.passwordHash).toMatch(/^\$argon2id\$/);
   });
 
   it('CA2: no permite un DNI ya registrado en la empresa', async () => {

@@ -1,19 +1,21 @@
 import { UserRole } from '../enums/roles.enum';
 
 export interface LoginRequestDto {
-  email: string;
-  passwordHash: string;
+  username: string;
+  password: string;
+  companySubdomain?: string;
 }
 
 export interface AuthResponseDto {
-  accessToken: string;
-  refreshToken: string;
+  expiresAt: string;
   user: {
     id: string;
-    email: string;
+    username: string;
+    email: string | null;
     role: UserRole;
-    tenantId: string;
-    companySubdomain: string;
+    tenantId: string | null;
+    companySubdomain: string | null;
+    debeCambiarPassword: boolean;
   };
 }
 

@@ -4,9 +4,9 @@
  * La contraseña se toma de SUPERADMIN_PASSWORD o se genera y se imprime una vez.
  */
 import 'dotenv/config';
-import * as bcrypt from 'bcryptjs';
 import { generarPasswordTemporal } from '../empresas/empresas.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { hashPassword } from '../auth/password';
 
 function argumento(nombre: string): string | undefined {
   const i = process.argv.indexOf(`--${nombre}`);
@@ -36,7 +36,7 @@ async function main() {
         apellidos,
         rol: 'SUPERADMIN',
         empresaId: null,
-        passwordHash: await bcrypt.hash(password, 12),
+        passwordHash: await hashPassword(password),
         debeCambiarPassword: !process.env.SUPERADMIN_PASSWORD,
       },
     });

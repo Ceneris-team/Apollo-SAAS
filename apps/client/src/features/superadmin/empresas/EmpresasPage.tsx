@@ -7,7 +7,7 @@ import {
   type CrearAdministradorResponseDto,
   type EmpresaListadoDto,
 } from '@apollo/shared/src/dtos/empresa.dto'
-import { cerrarSesion, obtenerToken } from '../../../shared/lib/sesion'
+import { cerrarSesion } from '../../../shared/lib/sesion'
 import { LogoMarca } from '../../../shared/components/Logo'
 import { notify } from '../../../shared/lib/toast'
 import { cambiarEstadoEmpresa, crearAdministrador, crearEmpresa, listarEmpresas } from './empresasApi'
@@ -259,7 +259,6 @@ export function EmpresasPage() {
   }, [])
 
   useEffect(() => {
-    if (!obtenerToken()) { cerrarSesion(); return }
     void cargar()
   }, [cargar])
 
