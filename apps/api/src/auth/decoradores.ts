@@ -16,7 +16,8 @@ export const Roles = (...roles: Rol[]) => SetMetadata(ROLES, roles);
 
 export interface UsuarioSesion {
   id: string;
-  email: string;
+  email: string | null;
+  usuario: string;
   rol: Rol;
   empresaId: string | null;
 }

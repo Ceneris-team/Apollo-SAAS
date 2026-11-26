@@ -1,0 +1,147 @@
+import { BadRequestException, ConflictException } from '@nestjs/common';
+import { plainToInstance } from 'class-transformer';
+import { validateSync } from 'class-validator';
+import { CrearUsuarioDto } from './dto/crear-usuario.dto';
+import { candidatosUsuario, elegirUsuarioLibre, normalizar } from './nombre-usuario';
+import { MSJ_USUARIO_DUPLICADO, UsuariosService } from './usuarios.service';
+
+const SEDE = '11111111-1111-4111-8111-111111111111';
+const AREA = '22222222-2222-4222-8222-222222222222';
+const PUESTO = '33333333-3333-4333-8333-333333333333';
+
+const valido = {
+  nombres: 'Juan Carlos',
+  apellidos: 'Pérez Rojas',
+  tipoDocumento: 'DNI' as const,
+  numeroDocumento: '12345678',
+  usuario: 'jperez',
+  rol: 'TRABAJADOR' as const,
+  sedeId: SEDE,
+  areaId: AREA,
+  puestoId: PUESTO,
+};
+
+describe('nombre de usuario (APO-40)', () => {
+  it('normaliza tildes y ñ', () => {
+    expect(normalizar('  Ñaupari Pérez ')).toBe('naupari perez');
+  });
+
+  it('propone jperez, jperezr, juan.perez y luego números', () => {
+    const gen = candidatosUsuario('Juan Carlos', 'Pérez Rojas');
+    expect([...Array(5)].map(() => gen.next().value)).toEqual([
+      'jperez',
+      'jperezr',
+      'juan.perez',
+      'jperez2',
+      'jperez3',
+    ]);
+  });
+
+  it('CA3: sugiere uno libre en la empresa', () => {
+    expect(elegirUsuarioLibre('Juan', 'Pérez Rojas', new Set(['jperez', 'jperezr']))).toBe('juan.perez');
+    expect(elegirUsuarioLibre('Juan', 'Pérez', new Set(['jperez', 'juan.perez']))).toBe('jperez2');
+  });
+
+  it('siempre devuelve al menos 3 caracteres', () => {
+    expect(elegirUsuarioLibre('A', 'B', new Set())).toBe('ab0');
+  });
+});
+
+describe('CrearUsuarioDto', () => {
+  const errores = (datos: object) =>
+    validateSync(plainToInstance(CrearUsuarioDto, datos)).map((e) => e.property);
+
+  it('acepta datos válidos', () => {
+    expect(errores(valido)).toEqual([]);
+  });
+
+  it('no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA', () => {
+    expect(errores({ ...valido, rol: 'SUPERADMIN' })).toContain('rol');
+    expect(errores({ ...valido, rol: 'ADMINISTRADOR_EMPRESA' })).toContain('rol');
+  });
+
+  it.each(['Jperez', 'j', 'juan perez', '.juan', 'juan-'])('rechaza el usuario "%s"', (usuario) => {
+    // 'Jperez' se pasa a minúsculas antes de validar, así que es válido
+    const resultado = errores({ ...valido, usuario });
+    if (usuario === 'Jperez') expect(resultado).toEqual([]);
+    else expect(resultado).toContain('usuario');
+  });
+
+  it('exige sede, área y puesto', () => {
+    expect(errores({ ...valido, sedeId: '', areaId: undefined, puestoId: 'x' })).toEqual(
+      expect.arrayContaining(['sedeId', 'areaId', 'puestoId']),
+    );
+  });
+});
+
+describe('UsuariosService.crear', () => {
+  let prisma: any;
+  let service: UsuariosService;
+
+  beforeEach(() => {
+    prisma = {
+      sede: { count: jest.fn().mockResolvedValue(1) },
+      area: { count: jest.fn().mockResolvedValue(1) },
+      puesto: { count: jest.fn().mockResolvedValue(1) },
+      usuario: {
+        findFirst: jest.fn().mockResolvedValue(null),
+        create: jest.fn().mockImplementation(({ data }) => Promise.resolve(data)),
+      },
+    };
+    service = new UsuariosService(prisma);
+  });
+
+  it('CA1: registra con contraseña temporal y ligado a la empresa de la sesión', async () => {
+    const { passwordTemporal } = await service.crear('emp1', { ...valido });
+    const data = prisma.usuario.create.mock.calls[0][0].data;
+    expect(data).toMatchObject({ empresaId: 'emp1', debeCambiarPassword: true, rol: 'TRABAJADOR' });
+    expect(passwordTemporal).toHaveLength(12);
+    expect(data.passwordHash).toMatch(/^\$2[aby]\$12\$/);
+  });
+
+  it('CA2: no permite un DNI ya registrado en la empresa', async () => {
+    prisma.usuario.findFirst.mockImplementation(({ where }) =>
+      Promise.resolve(where.numeroDocumento ? { id: 'x' } : null),
+    );
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      new ConflictException('El DNI ya está registrado en tu empresa'),
+    );
+    expect(prisma.usuario.create).not.toHaveBeenCalled();
+  });
+
+  it('busca el DNI solo dentro de la empresa', async () => {
+    await service.crear('emp1', { ...valido });
+    expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ empresaId: 'emp1', numeroDocumento: '12345678' }) }),
+    );
+  });
+
+  it('no permite un usuario ya existente', async () => {
+    prisma.usuario.findFirst.mockImplementation(({ where }) =>
+      Promise.resolve(where.usuario ? { id: 'x' } : null),
+    );
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_USUARIO_DUPLICADO);
+  });
+
+  it.each([
+    ['DNI', '1234567'],
+    ['DNI', '1234567A'],
+    ['CE', '12345678'],
+  ] as const)('rechaza %s con número %s', async (tipoDocumento, numeroDocumento) => {
+    await expect(service.crear('emp1', { ...valido, tipoDocumento, numeroDocumento })).rejects.toThrow(
+      BadRequestException,
+    );
+  });
+
+  it('acepta carné de extranjería alfanumérico', async () => {
+    await expect(
+      service.crear('emp1', { ...valido, tipoDocumento: 'CE', numeroDocumento: '001234567' }),
+    ).resolves.toBeDefined();
+  });
+
+  it('rechaza una sede de otra empresa', async () => {
+    prisma.sede.count.mockResolvedValue(0);
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow('sede');
+    expect(prisma.sede.count).toHaveBeenCalledWith({ where: { id: SEDE, empresaId: 'emp1' } });
+  });
+});

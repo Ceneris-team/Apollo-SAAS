@@ -52,6 +52,7 @@ export class SesionGuard implements CanActivate {
       select: {
         id: true,
         email: true,
+        usuario: true,
         rol: true,
         empresaId: true,
         activo: true,
@@ -72,6 +73,7 @@ export class SesionGuard implements CanActivate {
     const sesion: UsuarioSesion = {
       id: usuario.id,
       email: usuario.email,
+      usuario: usuario.usuario,
       rol: usuario.rol,
       empresaId: usuario.empresaId,
     };

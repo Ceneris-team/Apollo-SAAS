@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { Prisma } from '../generated/prisma/client';
 import type { AccionEmpresa, EstadoEmpresa } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
+import { elegirUsuarioLibre } from '../usuarios/nombre-usuario';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import { validarLogo } from './logo.validator';
@@ -115,6 +116,8 @@ export class EmpresasService {
       const usuario = await this.prisma.usuario.create({
         data: {
           ...dto,
+          // Es el primer usuario de la empresa: el candidato preferido siempre está libre.
+          usuario: elegirUsuarioLibre(dto.nombres, dto.apellidos, new Set()),
           empresaId,
           rol: 'ADMINISTRADOR_EMPRESA',
           passwordHash: await bcrypt.hash(passwordTemporal, 12),
@@ -125,6 +128,7 @@ export class EmpresasService {
           empresaId: true,
           nombres: true,
           apellidos: true,
+          usuario: true,
           email: true,
           rol: true,
           debeCambiarPassword: true,

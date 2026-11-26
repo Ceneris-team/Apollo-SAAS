@@ -31,6 +31,7 @@ async function main() {
     await prisma.usuario.create({
       data: {
         email,
+        usuario: email.split('@')[0].replace(/[^a-z0-9._-]/g, '').padEnd(3, '0').slice(0, 50),
         nombres,
         apellidos,
         rol: 'SUPERADMIN',

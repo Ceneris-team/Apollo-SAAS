@@ -42,7 +42,11 @@ export function LoginPage() {
 
       guardarSesion(data.accessToken, data.user)
       notify.success('Inicio de sesión exitoso')
-      window.location.assign(data.user.role === 'SUPERADMIN' ? '/superadmin/empresas' : '/')
+      const destinos: Record<string, string> = {
+        SUPERADMIN: '/superadmin/empresas',
+        ADMINISTRADOR_EMPRESA: '/admin/usuarios',
+      }
+      window.location.assign(destinos[data.user.role] ?? '/')
     } catch {
       setError('Error de conexión. Intente nuevamente.')
     } finally {
