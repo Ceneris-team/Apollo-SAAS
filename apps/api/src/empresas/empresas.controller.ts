@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  HttpCode,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -50,6 +51,14 @@ export class EmpresasController {
     @Body() dto: CrearAdministradorDto,
   ) {
     return this.empresas.crearAdministrador(id, dto);
+  }
+
+  @Post(':id/administrador/restablecer-password')
+  @HttpCode(200)
+  restablecerPasswordAdministrador(
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ) {
+    return this.empresas.restablecerPasswordAdministrador(id);
   }
 
   @Patch(':id/suspender')

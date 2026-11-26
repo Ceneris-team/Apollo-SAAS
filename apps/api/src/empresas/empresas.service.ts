@@ -20,6 +20,8 @@ export const MSJ_SUBDOMINIO_DUPLICADO = 'El subdominio ya está registrado';
 export const MSJ_YA_TIENE_ADMIN = 'La empresa ya tiene un administrador';
 export const MSJ_YA_SUSPENDIDA = 'La empresa ya está suspendida';
 export const MSJ_YA_ACTIVA = 'La empresa ya está activa';
+export const MSJ_SIN_ADMIN = 'La empresa aún no tiene administrador';
+export const MSJ_ADMIN_INACTIVO = 'El administrador está desactivado';
 
 export const LOGOS_DIR = join(process.cwd(), 'uploads', 'logos');
 const LOGOS_URL = '/api/uploads/logos';
@@ -46,7 +48,12 @@ export class EmpresasService {
       include: {
         usuarios: {
           where: { rol: 'ADMINISTRADOR_EMPRESA' },
-          select: { nombres: true, apellidos: true, email: true },
+          select: {
+            nombres: true,
+            apellidos: true,
+            email: true,
+            usuario: true,
+          },
           take: 1,
         },
       },
@@ -142,6 +149,40 @@ export class EmpresasService {
       }
       throw error;
     }
+  }
+
+  /**
+   * El superadmin restablece la contraseña del administrador de una empresa
+   * (el administrador no puede hacerlo sobre sí mismo en HU-11). Igual que en
+   * HU-11: nueva temporal, obligación de cambiarla y cierre de sus sesiones.
+   */
+  async restablecerPasswordAdministrador(empresaId: string) {
+    const empresa = await this.prisma.empresa.findUnique({
+      where: { id: empresaId },
+      select: {
+        usuarios: {
+          where: { rol: 'ADMINISTRADOR_EMPRESA' },
+          select: { id: true, nombres: true, apellidos: true, usuario: true },
+          take: 1,
+        },
+      },
+    });
+    if (!empresa) throw new NotFoundException('La empresa no existe');
+    const administrador = empresa.usuarios[0];
+    if (!administrador) throw new NotFoundException(MSJ_SIN_ADMIN);
+
+    const passwordTemporal = generarPasswordTemporal();
+    const { count } = await this.prisma.usuario.updateMany({
+      where: { id: administrador.id, activo: true },
+      data: {
+        passwordHash: await hashPassword(passwordTemporal),
+        debeCambiarPassword: true,
+        sesionesDesde: new Date(),
+      },
+    });
+    if (count === 0) throw new ConflictException(MSJ_ADMIN_INACTIVO);
+    // Solo se devuelve en esta respuesta; en BD queda el hash.
+    return { usuario: administrador, passwordTemporal };
   }
 
   /**
