@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937}h1{font-size:16px;margin:0 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{padding:3px 6px;border-bottom:1px solid #e5e7eb}tr:nth-child(even) td{background:#f8fafc}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace}</style><h1>EV-CP-020_api_no_arranca_sin_multer</h1><pre>$ git rev-parse --short HEAD
+795c7d8
+
+$ grep multer apps/api/package.json
+51:    "@types/multer": "^2.3.0",
+
+$ node dist/main   # = npm run start:prod, sin pnpm
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module 'multer'
+Require stack:
+- C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\empresas\empresas.controller.js
+- C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\empresas\empresas.module.js
+- C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\app.module.js
+
+$ git log -S"from 'multer'" -- src/empresas/empresas.controller.ts
+6a924b0 matias1605 2026-11-25 feat(empresas): HU-01 crear empresa y su primer administrador (APO-2)
+</pre>
