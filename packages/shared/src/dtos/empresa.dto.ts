@@ -1,6 +1,6 @@
 // HU-01: alta de empresas (tenants) por el Superadministrador
 
-export type EstadoEmpresa = 'ACTIVA' | 'INACTIVA';
+export type EstadoEmpresa = 'ACTIVA' | 'SUSPENDIDA';
 
 /** Letras minúsculas, números y guiones; sin guion al inicio/fin, máx. 63. */
 export const SUBDOMINIO_REGEX = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;

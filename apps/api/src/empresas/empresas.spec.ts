@@ -6,6 +6,7 @@ import {
   EmpresasService,
   MSJ_RUC_DUPLICADO,
   MSJ_SUBDOMINIO_DUPLICADO,
+  MSJ_YA_SUSPENDIDA,
   MSJ_YA_TIENE_ADMIN,
   generarPasswordTemporal,
 } from './empresas.service';
@@ -129,6 +130,64 @@ describe('EmpresasService', () => {
     await expect(
       service.crearAdministrador('e1', { nombres: 'A', apellidos: 'B', email: 'a@b.pe' }),
     ).rejects.toThrow(MSJ_YA_TIENE_ADMIN);
+  });
+
+  describe('cambiarEstado (HU-02)', () => {
+    let tx: any;
+    beforeEach(() => {
+      tx = {
+        empresa: {
+          updateMany: jest.fn(),
+          findUnique: jest.fn(),
+          findUniqueOrThrow: jest.fn().mockResolvedValue({ id: 'e1', estado: 'SUSPENDIDA' }),
+        },
+        auditoriaEmpresa: { create: jest.fn() },
+      };
+      prisma.$transaction = jest.fn((fn) => fn(tx));
+    });
+
+    it('CA1: suspende solo cambiando el estado y registra la auditoría', async () => {
+      tx.empresa.updateMany.mockResolvedValue({ count: 1 });
+      await service.cambiarEstado('e1', 'SUSPENDER', 'admin1', 'Falta de pago');
+      expect(tx.empresa.updateMany).toHaveBeenCalledWith({
+        where: { id: 'e1', estado: 'ACTIVA' },
+        data: { estado: 'SUSPENDIDA' },
+      });
+      expect(tx.auditoriaEmpresa.create).toHaveBeenCalledWith({
+        data: {
+          empresaId: 'e1',
+          accion: 'SUSPENDER',
+          estadoAnterior: 'ACTIVA',
+          estadoNuevo: 'SUSPENDIDA',
+          motivo: 'Falta de pago',
+          realizadoPorId: 'admin1',
+        },
+      });
+    });
+
+    it('CA2: reactiva una empresa suspendida', async () => {
+      tx.empresa.updateMany.mockResolvedValue({ count: 1 });
+      await service.cambiarEstado('e1', 'REACTIVAR', 'admin1');
+      expect(tx.empresa.updateMany.mock.calls[0][0]).toEqual({
+        where: { id: 'e1', estado: 'SUSPENDIDA' },
+        data: { estado: 'ACTIVA' },
+      });
+    });
+
+    it('no audita si la empresa ya estaba en ese estado', async () => {
+      tx.empresa.updateMany.mockResolvedValue({ count: 0 });
+      tx.empresa.findUnique.mockResolvedValue({ estado: 'SUSPENDIDA' });
+      await expect(service.cambiarEstado('e1', 'SUSPENDER', 'admin1')).rejects.toThrow(
+        MSJ_YA_SUSPENDIDA,
+      );
+      expect(tx.auditoriaEmpresa.create).not.toHaveBeenCalled();
+    });
+
+    it('404 si la empresa no existe', async () => {
+      tx.empresa.updateMany.mockResolvedValue({ count: 0 });
+      tx.empresa.findUnique.mockResolvedValue(null);
+      await expect(service.cambiarEstado('e1', 'REACTIVAR', 'admin1')).rejects.toThrow('no existe');
+    });
   });
 
   it('genera contraseñas distintas', () => {

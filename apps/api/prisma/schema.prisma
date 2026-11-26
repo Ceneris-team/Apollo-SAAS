@@ -10,7 +10,7 @@ datasource db {
 
 enum EstadoEmpresa {
   ACTIVA
-  INACTIVA
+  SUSPENDIDA
 }
 
 /// Rol global de la plataforma. Valores iguales a UserRole de @apollo/shared.
@@ -32,7 +32,8 @@ model Empresa {
   creadoEn    DateTime      @default(now()) @map("creado_en")
   actualizadoEn DateTime    @updatedAt @map("actualizado_en")
 
-  usuarios Usuario[]
+  usuarios  Usuario[]
+  auditoria AuditoriaEmpresa[]
 
   @@map("empresas")
 }
@@ -50,10 +51,34 @@ model Usuario {
   activo               Boolean  @default(true)
   creadoEn             DateTime @default(now()) @map("creado_en")
 
-  empresa Empresa? @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  empresa   Empresa?           @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  auditoria AuditoriaEmpresa[]
 
   /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
   @@unique([empresaId, email])
   @@index([empresaId])
   @@map("usuarios")
+}
+
+enum AccionEmpresa {
+  SUSPENDER
+  REACTIVAR
+}
+
+/// Bitácora de suspensiones y reactivaciones. Solo se insertan filas (HU-02).
+model AuditoriaEmpresa {
+  id              String        @id @default(uuid()) @db.Uuid
+  empresaId       String        @map("empresa_id") @db.Uuid
+  accion          AccionEmpresa
+  estadoAnterior  EstadoEmpresa @map("estado_anterior")
+  estadoNuevo     EstadoEmpresa @map("estado_nuevo")
+  motivo          String?       @db.VarChar(500)
+  realizadoPorId  String        @map("realizado_por_id") @db.Uuid
+  realizadoEn     DateTime      @default(now()) @map("realizado_en")
+
+  empresa      Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  realizadoPor Usuario @relation(fields: [realizadoPorId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, realizadoEn])
+  @@map("auditoria_empresas")
 }

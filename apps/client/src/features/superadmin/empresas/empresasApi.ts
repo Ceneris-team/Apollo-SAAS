@@ -5,6 +5,8 @@ import type {
   EmpresaListadoDto,
 } from '@apollo/shared/src/dtos/empresa.dto'
 
+import { apiFetch } from '../../../shared/lib/sesion'
+
 const BASE = '/api/empresas'
 
 /** Error con el mensaje que devuelve NestJS (string o lista de validaciones). */
@@ -29,7 +31,7 @@ async function leer<T>(respuesta: Response): Promise<T> {
 }
 
 export async function listarEmpresas() {
-  return leer<EmpresaListadoDto[]>(await fetch(BASE))
+  return leer<EmpresaListadoDto[]>(await apiFetch(BASE))
 }
 
 export async function crearEmpresa(datos: {
@@ -43,15 +45,29 @@ export async function crearEmpresa(datos: {
   formulario.append('ruc', datos.ruc)
   formulario.append('subdominio', datos.subdominio)
   formulario.append('logo', datos.logo)
-  return leer<EmpresaDto>(await fetch(BASE, { method: 'POST', body: formulario }))
+  return leer<EmpresaDto>(await apiFetch(BASE, { method: 'POST', body: formulario }))
 }
 
 export async function crearAdministrador(empresaId: string, datos: CrearAdministradorRequestDto) {
   return leer<CrearAdministradorResponseDto>(
-    await fetch(`${BASE}/${empresaId}/administrador`, {
+    await apiFetch(`${BASE}/${empresaId}/administrador`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(datos),
+    }),
+  )
+}
+
+export async function cambiarEstadoEmpresa(
+  empresaId: string,
+  accion: 'suspender' | 'reactivar',
+  motivo?: string,
+) {
+  return leer<EmpresaDto>(
+    await apiFetch(`${BASE}/${empresaId}/${accion}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ motivo: motivo?.trim() || undefined }),
     }),
   )
 }

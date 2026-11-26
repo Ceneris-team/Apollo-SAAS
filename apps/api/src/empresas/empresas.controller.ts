@@ -4,18 +4,21 @@ import {
   Get,
   Param,
   ParseUUIDPipe,
+  Patch,
   Post,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
+import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { CambiarEstadoDto } from './dto/cambiar-estado.dto';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import { EmpresasService } from './empresas.service';
 import { LOGO_MAX_BYTES } from './logo.validator';
 
-// TODO(auth): restringir a SUPERADMIN cuando exista el módulo de autenticación.
+@Roles('SUPERADMIN')
 @Controller('empresas')
 export class EmpresasController {
   constructor(private readonly empresas: EmpresasService) {}
@@ -47,5 +50,28 @@ export class EmpresasController {
     @Body() dto: CrearAdministradorDto,
   ) {
     return this.empresas.crearAdministrador(id, dto);
+  }
+
+  @Patch(':id/suspender')
+  suspender(
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+    @Body() dto: CambiarEstadoDto,
+    @UsuarioActual() usuario: UsuarioSesion,
+  ) {
+    return this.empresas.cambiarEstado(id, 'SUSPENDER', usuario.id, dto.motivo);
+  }
+
+  @Patch(':id/reactivar')
+  reactivar(
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+    @Body() dto: CambiarEstadoDto,
+    @UsuarioActual() usuario: UsuarioSesion,
+  ) {
+    return this.empresas.cambiarEstado(id, 'REACTIVAR', usuario.id, dto.motivo);
+  }
+
+  @Get(':id/auditoria')
+  auditoria(@Param('id', new ParseUUIDPipe({ version: '4' })) id: string) {
+    return this.empresas.auditoria(id);
   }
 }

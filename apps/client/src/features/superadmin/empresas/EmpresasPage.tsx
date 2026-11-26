@@ -7,8 +7,9 @@ import {
   type CrearAdministradorResponseDto,
   type EmpresaListadoDto,
 } from '@apollo/shared/src/dtos/empresa.dto'
+import { cerrarSesion, obtenerToken } from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
-import { crearAdministrador, crearEmpresa, listarEmpresas } from './empresasApi'
+import { cambiarEstadoEmpresa, crearAdministrador, crearEmpresa, listarEmpresas } from './empresasApi'
 
 const inputClase =
   'w-full rounded border border-surface-container-high bg-surface-container-lowest p-2 text-on-surface focus:ring-1 focus:ring-primary'
@@ -108,8 +109,9 @@ function FormularioEmpresa({ onCreada }: { onCreada: (empresa: { id: string; raz
   )
 }
 
-function FormularioAdministrador({ empresa, onListo }: {
+function FormularioAdministrador({ empresa, onCreado, onListo }: {
   empresa: { id: string; razonSocial: string }
+  onCreado: () => void
   onListo: () => void
 }) {
   const [nombres, setNombres] = useState('')
@@ -125,6 +127,7 @@ function FormularioAdministrador({ empresa, onListo }: {
     setGuardando(true)
     try {
       setResultado(await crearAdministrador(empresa.id, { nombres, apellidos, email }))
+      onCreado()
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo crear el administrador')
     } finally {
@@ -177,11 +180,71 @@ function FormularioAdministrador({ empresa, onListo }: {
   )
 }
 
+/** Confirmación de suspender/reactivar (HU-02). El motivo es opcional y queda en la auditoría. */
+function DialogoEstado({ empresa, onCerrar, onHecho }: {
+  empresa: EmpresaListadoDto
+  onCerrar: () => void
+  onHecho: () => void
+}) {
+  const suspender = empresa.estado === 'ACTIVA'
+  const [motivo, setMotivo] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [guardando, setGuardando] = useState(false)
+
+  useEffect(() => {
+    const alPresionar = (e: KeyboardEvent) => { if (e.key === 'Escape') onCerrar() }
+    window.addEventListener('keydown', alPresionar)
+    return () => window.removeEventListener('keydown', alPresionar)
+  }, [onCerrar])
+
+  async function confirmar() {
+    setGuardando(true)
+    setError(null)
+    try {
+      await cambiarEstadoEmpresa(empresa.id, suspender ? 'suspender' : 'reactivar', motivo)
+      notify.success(suspender ? 'Empresa suspendida' : 'Empresa reactivada', empresa.razonSocial)
+      onHecho()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo completar la operación')
+      setGuardando(false)
+    }
+  }
+
+  return (
+    <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4' onClick={onCerrar}>
+      <div role='dialog' aria-modal='true' aria-labelledby='titulo-estado'
+        className='w-full max-w-[28rem] rounded bg-surface-container-low p-6' onClick={(e) => e.stopPropagation()}>
+        <h2 id='titulo-estado' className='font-headline-sm text-headline-sm font-semibold text-on-surface'>
+          {suspender ? 'Suspender empresa' : 'Reactivar empresa'}
+        </h2>
+        <p className='mt-2 text-body-sm text-on-surface-variant'>
+          {suspender
+            ? <>Los usuarios de <strong className='text-on-surface'>{empresa.razonSocial}</strong> no podrán iniciar sesión y se cerrarán las sesiones abiertas. No se elimina ningún dato.</>
+            : <>Los usuarios de <strong className='text-on-surface'>{empresa.razonSocial}</strong> recuperarán el acceso con toda su información.</>}
+        </p>
+        {error && <p role='alert' className='mt-3 rounded border border-error-container bg-error-container/20 p-3 text-error'>{error}</p>}
+        <label htmlFor='motivo' className={labelClase + ' mt-4'}>Motivo (opcional)</label>
+        <textarea id='motivo' rows={3} maxLength={500} value={motivo} onChange={(e) => setMotivo(e.target.value)}
+          className={inputClase} />
+        <div className='mt-4 flex gap-3'>
+          <button type='button' onClick={onCerrar} className='flex-1 rounded bg-surface-container-highest py-2 text-on-surface'>Cancelar</button>
+          <button type='button' onClick={confirmar} disabled={guardando}
+            className={'flex-1 rounded py-2 font-medium disabled:opacity-60 ' +
+              (suspender ? 'bg-error text-on-error' : 'bg-primary text-on-primary')}>
+            {guardando ? 'Guardando…' : suspender ? 'Suspender' : 'Reactivar'}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function EmpresasPage() {
   const [empresas, setEmpresas] = useState<EmpresaListadoDto[]>([])
   const [cargando, setCargando] = useState(true)
   const [errorListado, setErrorListado] = useState<string | null>(null)
   const [paraAdmin, setParaAdmin] = useState<{ id: string; razonSocial: string } | null>(null)
+  const [confirmar, setConfirmar] = useState<EmpresaListadoDto | null>(null)
 
   const cargar = useCallback(async () => {
     try {
@@ -194,7 +257,10 @@ export function EmpresasPage() {
     }
   }, [])
 
-  useEffect(() => { void cargar() }, [cargar])
+  useEffect(() => {
+    if (!obtenerToken()) { cerrarSesion(); return }
+    void cargar()
+  }, [cargar])
 
   return (
     <div className='min-h-screen w-full bg-surface'>
@@ -204,7 +270,15 @@ export function EmpresasPage() {
         <span className='ml-3 rounded bg-surface-container-highest px-2 py-0.5 font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed-dim'>
           Superadministrador
         </span>
+        <button type='button' onClick={() => cerrarSesion()}
+          className='ml-auto rounded px-3 py-1 text-body-sm text-on-surface-variant hover:bg-surface-container-high'>
+          Cerrar sesión
+        </button>
       </header>
+      {confirmar && (
+        <DialogoEstado empresa={confirmar} onCerrar={() => setConfirmar(null)}
+          onHecho={() => { setConfirmar(null); void cargar() }} />
+      )}
       <main className='grid grid-cols-1 gap-6 px-4 py-6 sm:px-8 lg:px-12 xl:grid-cols-12'>
         <section className='min-w-0 xl:col-span-8'>
           <h1 className='mb-4 font-headline-sm text-headline-sm font-semibold text-on-surface'>Empresas</h1>
@@ -218,14 +292,15 @@ export function EmpresasPage() {
                   <th className='px-4 py-2.5 font-semibold'>Subdominio</th>
                   <th className='px-4 py-2.5 font-semibold'>Administrador</th>
                   <th className='px-4 py-2.5 text-center font-semibold'>Estado</th>
+                  <th className='px-4 py-2.5 text-center font-semibold'>Acción</th>
                 </tr>
               </thead>
               <tbody className='divide-y divide-surface-container-high/40 font-body-sm text-body-sm'>
                 {cargando && (
-                  <tr><td colSpan={5} className='px-4 py-6 text-center text-outline'>Cargando…</td></tr>
+                  <tr><td colSpan={6} className='px-4 py-6 text-center text-outline'>Cargando…</td></tr>
                 )}
                 {!cargando && empresas.length === 0 && (
-                  <tr><td colSpan={5} className='px-4 py-6 text-center text-outline'>Aún no hay empresas registradas.</td></tr>
+                  <tr><td colSpan={6} className='px-4 py-6 text-center text-outline'>Aún no hay empresas registradas.</td></tr>
                 )}
                 {empresas.map((empresa) => (
                   <tr key={empresa.id}>
@@ -253,9 +328,18 @@ export function EmpresasPage() {
                       <span className={'rounded px-2 py-0.5 font-label-sm text-[10px] font-semibold uppercase tracking-wider ' +
                         (empresa.estado === 'ACTIVA'
                           ? 'bg-tertiary-container text-on-tertiary-container'
-                          : 'bg-surface-container-highest text-outline')}>
-                        {empresa.estado === 'ACTIVA' ? 'Activa' : 'Inactiva'}
+                          : 'bg-error-container text-on-error-container')}>
+                        {empresa.estado === 'ACTIVA' ? 'Activa' : 'Suspendida'}
                       </span>
+                    </td>
+                    <td className='px-4 py-2.5 text-center'>
+                      <button type='button' onClick={() => setConfirmar(empresa)}
+                        className={'rounded px-2 py-1 font-label-sm text-[10px] font-semibold uppercase ' +
+                          (empresa.estado === 'ACTIVA'
+                            ? 'border border-error/60 text-error hover:bg-error-container/30'
+                            : 'bg-primary text-on-primary')}>
+                        {empresa.estado === 'ACTIVA' ? 'Suspender' : 'Reactivar'}
+                      </button>
                     </td>
                   </tr>
                 ))}
@@ -266,7 +350,7 @@ export function EmpresasPage() {
         <aside className='xl:col-span-4'>
           {paraAdmin
             ? <FormularioAdministrador key={paraAdmin.id} empresa={paraAdmin}
-                onListo={() => { setParaAdmin(null); void cargar() }} />
+                onCreado={() => void cargar()} onListo={() => setParaAdmin(null)} />
             : <FormularioEmpresa onCreada={(empresa) => { void cargar(); setParaAdmin(empresa) }} />}
         </aside>
       </main>

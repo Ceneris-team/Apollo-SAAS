@@ -8,6 +8,7 @@ import { randomInt } from 'node:crypto';
 import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Prisma } from '../generated/prisma/client';
+import type { AccionEmpresa, EstadoEmpresa } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
@@ -16,6 +17,8 @@ import { validarLogo } from './logo.validator';
 export const MSJ_RUC_DUPLICADO = 'El RUC ya está registrado';
 export const MSJ_SUBDOMINIO_DUPLICADO = 'El subdominio ya está registrado';
 export const MSJ_YA_TIENE_ADMIN = 'La empresa ya tiene un administrador';
+export const MSJ_YA_SUSPENDIDA = 'La empresa ya está suspendida';
+export const MSJ_YA_ACTIVA = 'La empresa ya está activa';
 
 export const LOGOS_DIR = join(process.cwd(), 'uploads', 'logos');
 const LOGOS_URL = '/api/uploads/logos';
@@ -135,6 +138,61 @@ export class EmpresasService {
       }
       throw error;
     }
+  }
+
+  /**
+   * Suspender/reactivar solo cambia el estado (no borra datos) y deja registro
+   * en la auditoría dentro de la misma transacción.
+   */
+  async cambiarEstado(
+    empresaId: string,
+    accion: AccionEmpresa,
+    realizadoPorId: string,
+    motivo?: string,
+  ) {
+    const estadoNuevo: EstadoEmpresa = accion === 'SUSPENDER' ? 'SUSPENDIDA' : 'ACTIVA';
+    const estadoAnterior: EstadoEmpresa = accion === 'SUSPENDER' ? 'ACTIVA' : 'SUSPENDIDA';
+
+    return this.prisma.$transaction(async (tx) => {
+      // updateMany con el estado esperado en el filtro: si dos superadmins actúan
+      // a la vez, solo uno cambia la fila y solo uno registra auditoría.
+      const { count } = await tx.empresa.updateMany({
+        where: { id: empresaId, estado: estadoAnterior },
+        data: { estado: estadoNuevo },
+      });
+      if (count === 0) {
+        const empresa = await tx.empresa.findUnique({
+          where: { id: empresaId },
+          select: { estado: true },
+        });
+        if (!empresa) throw new NotFoundException('La empresa no existe');
+        throw new ConflictException(
+          estadoNuevo === 'SUSPENDIDA'
+            ? MSJ_YA_SUSPENDIDA
+            : MSJ_YA_ACTIVA,
+        );
+      }
+      await tx.auditoriaEmpresa.create({
+        data: { empresaId, accion, estadoAnterior, estadoNuevo, motivo, realizadoPorId },
+      });
+      return tx.empresa.findUniqueOrThrow({ where: { id: empresaId } });
+    });
+  }
+
+  auditoria(empresaId: string) {
+    return this.prisma.auditoriaEmpresa.findMany({
+      where: { empresaId },
+      orderBy: { realizadoEn: 'desc' },
+      select: {
+        id: true,
+        accion: true,
+        estadoAnterior: true,
+        estadoNuevo: true,
+        motivo: true,
+        realizadoEn: true,
+        realizadoPor: { select: { nombres: true, apellidos: true, email: true } },
+      },
+    });
   }
 
   private esDuplicado(error: unknown): boolean {
