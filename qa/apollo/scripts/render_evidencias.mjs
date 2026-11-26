@@ -61,6 +61,14 @@ const CONFIG = {
     ],
     regresion: ['regresion-unitaria.json', 'EV-HU02-02_regresion_unitaria', '795c7d8'],
   },
+  HU08: {
+    suites: [
+      ['jest-qa-hu08-r3.json', 'APO-38 · HU-08 · Suite QA de API (qa-hu08-usuarios.e2e-spec.ts) · corrida 3 de 3', 'EV-HU08-01_suite_qa_api'],
+      ['regresion-qa-hu01.json', 'Regresión · APO-2 HU-01 (qa-hu01-empresas.e2e-spec.ts) sobre el código de HU-08', 'EV-HU08-03_regresion_qa_hu01'],
+      ['regresion-qa-hu02.json', 'Regresión · APO-7 HU-02 (qa-hu02-empresas.e2e-spec.ts) sobre el código de HU-08', 'EV-HU08-04_regresion_qa_hu02'],
+    ],
+    regresion: ['regresion-unitaria.json', 'EV-HU08-02_regresion_unitaria', '795c7d8'],
+  },
 };
 const cfg = CONFIG[basename(dir)];
 if (!cfg) throw new Error(`Sin configuración para ${basename(dir)}`);
