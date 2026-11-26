@@ -1,0 +1,324 @@
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import {
+  CE_REGEX,
+  DNI_REGEX,
+  USUARIO_REGEX,
+  type CatalogoItemDto,
+  type CrearUsuarioResponseDto,
+  type RolAsignable,
+  type TipoCatalogo,
+  type TipoDocumento,
+  type UsuarioListadoDto,
+} from '@apollo/shared/src/dtos/usuario.dto'
+import { cerrarSesion, obtenerToken } from '../../../shared/lib/sesion'
+import { LogoMarca } from '../../../shared/components/Logo'
+import { notify } from '../../../shared/lib/toast'
+import { crearCatalogo, crearUsuario, listarCatalogo, listarUsuarios, sugerirUsuario } from './usuariosApi'
+
+const inputClase =
+  'w-full rounded border border-surface-container-high bg-surface-container-lowest p-2 text-on-surface focus:ring-1 focus:ring-primary'
+const labelClase =
+  'mb-1 block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant'
+
+const ROLES: Record<UsuarioListadoDto['rol'], string> = {
+  ADMINISTRADOR_EMPRESA: 'Administrador',
+  SUPERVISOR: 'Supervisor',
+  TRABAJADOR: 'Trabajador',
+}
+
+const CATALOGOS: { tipo: TipoCatalogo; campo: 'sedeId' | 'areaId' | 'puestoId'; label: string }[] = [
+  { tipo: 'sedes', campo: 'sedeId', label: 'Sede' },
+  { tipo: 'areas', campo: 'areaId', label: 'Área' },
+  { tipo: 'puestos', campo: 'puestoId', label: 'Puesto' },
+]
+
+function Campo({ id, label, error, ayuda, children }: {
+  id: string; label: string; error?: string; ayuda?: ReactNode; children: ReactNode
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className={labelClase}>{label}</label>
+      {children}
+      {error
+        ? <p className='mt-1 text-body-sm text-error'>{error}</p>
+        : ayuda && <p className='mt-1 text-body-sm text-outline'>{ayuda}</p>}
+    </div>
+  )
+}
+
+/** Select de un catálogo con opción de agregar un valor nuevo sin salir del formulario. */
+function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgregado }: {
+  tipo: TipoCatalogo; label: string; valor: string; error?: string
+  opciones: CatalogoItemDto[]; onCambio: (id: string) => void; onAgregado: (item: CatalogoItemDto) => void
+}) {
+  const [agregando, setAgregando] = useState(false)
+  const [nombre, setNombre] = useState('')
+  const [errorNuevo, setErrorNuevo] = useState<string | null>(null)
+
+  async function agregar() {
+    if (!nombre.trim()) return
+    try {
+      const item = await crearCatalogo(tipo, nombre)
+      onAgregado(item)
+      setAgregando(false); setNombre(''); setErrorNuevo(null)
+    } catch (e) {
+      setErrorNuevo(e instanceof Error ? e.message : 'No se pudo agregar')
+    }
+  }
+
+  return (
+    <Campo id={tipo} label={label} error={errorNuevo ?? error}>
+      {agregando ? (
+        <div className='flex gap-2'>
+          <input id={tipo} autoFocus className={inputClase} value={nombre} maxLength={120} placeholder={`Nueva ${label.toLowerCase()}`}
+            onChange={(e) => setNombre(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void agregar() } }} />
+          <button type='button' onClick={agregar} className='rounded bg-primary px-3 text-on-primary'>Agregar</button>
+          <button type='button' onClick={() => { setAgregando(false); setErrorNuevo(null) }}
+            className='rounded bg-surface-container-highest px-3 text-on-surface'>✕</button>
+        </div>
+      ) : (
+        <div className='flex gap-2'>
+          <select id={tipo} className={inputClase} value={valor} onChange={(e) => onCambio(e.target.value)} aria-invalid={!!error}>
+            <option value=''>Selecciona…</option>
+            {opciones.map((o) => <option key={o.id} value={o.id}>{o.nombre}</option>)}
+          </select>
+          <button type='button' onClick={() => setAgregando(true)} title={`Agregar ${label.toLowerCase()}`}
+            className='rounded bg-surface-container-highest px-3 text-on-surface'>+</button>
+        </div>
+      )}
+    </Campo>
+  )
+}
+
+const VACIO = {
+  nombres: '', apellidos: '', tipoDocumento: 'DNI' as TipoDocumento, numeroDocumento: '',
+  usuario: '', rol: 'TRABAJADOR' as RolAsignable, sedeId: '', areaId: '', puestoId: '', email: '',
+}
+
+function validar(f: typeof VACIO) {
+  const e: Record<string, string> = {}
+  if (!f.nombres.trim()) e.nombres = 'Los nombres son obligatorios'
+  if (!f.apellidos.trim()) e.apellidos = 'Los apellidos son obligatorios'
+  if (f.tipoDocumento === 'DNI' && !DNI_REGEX.test(f.numeroDocumento)) e.numeroDocumento = 'El DNI debe tener 8 dígitos'
+  if (f.tipoDocumento === 'CE' && !CE_REGEX.test(f.numeroDocumento))
+    e.numeroDocumento = 'El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos'
+  if (!USUARIO_REGEX.test(f.usuario)) e.usuario = 'De 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo'
+  if (!f.sedeId) e.sedeId = 'Selecciona una sede'
+  if (!f.areaId) e.areaId = 'Selecciona un área'
+  if (!f.puestoId) e.puestoId = 'Selecciona un puesto'
+  return e
+}
+
+function FormularioUsuario({ catalogos, onCatalogo, onCreado }: {
+  catalogos: Record<TipoCatalogo, CatalogoItemDto[]>
+  onCatalogo: (tipo: TipoCatalogo, item: CatalogoItemDto) => void
+  onCreado: (resultado: CrearUsuarioResponseDto) => void
+}) {
+  const [f, setF] = useState(VACIO)
+  const [errores, setErrores] = useState<Record<string, string>>({})
+  const [errorGeneral, setErrorGeneral] = useState<string | null>(null)
+  const [guardando, setGuardando] = useState(false)
+  // Última sugerencia: si el usuario no la editó, se puede reemplazar por una nueva.
+  const sugerida = useRef('')
+  const cambiar = <K extends keyof typeof VACIO>(campo: K, valor: (typeof VACIO)[K]) =>
+    setF((actual) => ({ ...actual, [campo]: valor }))
+
+  // CA3: al pasar al campo usuario se sugiere uno único (editable).
+  async function sugerir() {
+    if (!f.nombres.trim() || !f.apellidos.trim()) return
+    if (f.usuario && f.usuario !== sugerida.current) return // ya lo escribió a mano
+    try {
+      const usuario = await sugerirUsuario(f.nombres, f.apellidos)
+      sugerida.current = usuario
+      setF((actual) => (actual.usuario && actual.usuario !== f.usuario ? actual : { ...actual, usuario }))
+    } catch { /* la sugerencia es opcional */ }
+  }
+
+  async function enviar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault()
+    setErrorGeneral(null)
+    const encontrados = validar(f)
+    setErrores(encontrados)
+    if (Object.keys(encontrados).length) return
+    setGuardando(true)
+    try {
+      const resultado = await crearUsuario({ ...f, email: f.email.trim() || undefined })
+      setF(VACIO); sugerida.current = ''
+      onCreado(resultado)
+    } catch (e) {
+      setErrorGeneral(e instanceof Error ? e.message : 'No se pudo crear el usuario')
+    } finally {
+      setGuardando(false)
+    }
+  }
+
+  return (
+    <form onSubmit={enviar} noValidate className='flex flex-col gap-4 rounded bg-surface-container-low p-6'>
+      <h2 className='font-headline-sm text-headline-sm font-semibold text-on-surface'>Nuevo usuario</h2>
+      {errorGeneral && <p role='alert' className='rounded border border-error-container bg-error-container/20 p-3 text-error'>{errorGeneral}</p>}
+      <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
+        <Campo id='nombres' label='Nombres' error={errores.nombres}>
+          <input id='nombres' className={inputClase} value={f.nombres} maxLength={120} onChange={(e) => cambiar('nombres', e.target.value)} />
+        </Campo>
+        <Campo id='apellidos' label='Apellidos' error={errores.apellidos}>
+          <input id='apellidos' className={inputClase} value={f.apellidos} maxLength={120} onChange={(e) => cambiar('apellidos', e.target.value)} />
+        </Campo>
+      </div>
+      <Campo id='usuario' label='Usuario' error={errores.usuario} ayuda='Se sugiere uno a partir del nombre; puedes cambiarlo'>
+        <input id='usuario' className={inputClase} value={f.usuario} maxLength={50} autoComplete='off'
+          onFocus={() => void sugerir()} onChange={(e) => cambiar('usuario', e.target.value.toLowerCase().replace(/\s/g, ''))} />
+      </Campo>
+      <div className='grid grid-cols-[8rem_1fr] gap-4'>
+        <Campo id='tipoDocumento' label='Documento'>
+          <select id='tipoDocumento' className={inputClase} value={f.tipoDocumento}
+            onChange={(e) => cambiar('tipoDocumento', e.target.value as TipoDocumento)}>
+            <option value='DNI'>DNI</option>
+            <option value='CE'>Carné ext.</option>
+          </select>
+        </Campo>
+        <Campo id='numeroDocumento' label='Número' error={errores.numeroDocumento}
+          ayuda={f.tipoDocumento === 'DNI' ? '8 dígitos' : '9 a 12 caracteres'}>
+          <input id='numeroDocumento' className={inputClase} value={f.numeroDocumento}
+            inputMode={f.tipoDocumento === 'DNI' ? 'numeric' : 'text'} maxLength={f.tipoDocumento === 'DNI' ? 8 : 12}
+            onChange={(e) => cambiar('numeroDocumento', f.tipoDocumento === 'DNI'
+              ? e.target.value.replace(/\D/g, '')
+              : e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} />
+        </Campo>
+      </div>
+      <Campo id='rol' label='Rol'>
+        <select id='rol' className={inputClase} value={f.rol} onChange={(e) => cambiar('rol', e.target.value as RolAsignable)}>
+          <option value='TRABAJADOR'>Trabajador</option>
+          <option value='SUPERVISOR'>Supervisor</option>
+        </select>
+      </Campo>
+      {CATALOGOS.map(({ tipo, campo, label }) => (
+        <SelectCatalogo key={tipo} tipo={tipo} label={label} valor={f[campo]} error={errores[campo]}
+          opciones={catalogos[tipo]} onCambio={(id) => cambiar(campo, id)}
+          onAgregado={(item) => { onCatalogo(tipo, item); cambiar(campo, item.id) }} />
+      ))}
+      <Campo id='email' label='Correo (opcional)'>
+        <input id='email' type='email' className={inputClase} value={f.email} maxLength={254} onChange={(e) => cambiar('email', e.target.value)} />
+      </Campo>
+      <button type='submit' disabled={guardando} className='rounded bg-primary py-2 font-medium text-on-primary disabled:opacity-60'>
+        {guardando ? 'Creando…' : 'Crear usuario'}
+      </button>
+    </form>
+  )
+}
+
+function PasswordTemporal({ resultado, onListo }: { resultado: CrearUsuarioResponseDto; onListo: () => void }) {
+  const { usuario } = resultado
+  return (
+    <div className='flex flex-col gap-3 rounded bg-surface-container-low p-6'>
+      <h2 className='font-headline-sm text-headline-sm font-semibold text-on-surface'>Usuario creado</h2>
+      <p className='text-body-sm text-on-surface-variant'>
+        {usuario.nombres} {usuario.apellidos} · usuario <strong className='text-on-surface'>{usuario.usuario}</strong>
+      </p>
+      <div className='rounded bg-surface-container-highest p-3'>
+        <p className={labelClase}>Contraseña temporal</p>
+        <code className='select-all font-code-sm text-headline-sm text-tertiary'>{resultado.passwordTemporal}</code>
+      </div>
+      <p className='text-body-sm text-outline'>
+        Entrégala al trabajador: no se volverá a mostrar. Deberá cambiarla en su primer ingreso.
+      </p>
+      <button type='button' onClick={onListo} className='rounded bg-primary py-2 font-medium text-on-primary'>Listo</button>
+    </div>
+  )
+}
+
+export function UsuariosPage() {
+  const [usuarios, setUsuarios] = useState<UsuarioListadoDto[]>([])
+  const [catalogos, setCatalogos] = useState<Record<TipoCatalogo, CatalogoItemDto[]>>({ sedes: [], areas: [], puestos: [] })
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [creado, setCreado] = useState<CrearUsuarioResponseDto | null>(null)
+
+  const cargar = useCallback(async () => {
+    try {
+      const [lista, sedes, areas, puestos] = await Promise.all([
+        listarUsuarios(), listarCatalogo('sedes'), listarCatalogo('areas'), listarCatalogo('puestos'),
+      ])
+      setUsuarios(lista)
+      setCatalogos({ sedes, areas, puestos })
+      setError(null)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo cargar el listado')
+    } finally {
+      setCargando(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!obtenerToken()) { cerrarSesion(); return }
+    void cargar()
+  }, [cargar])
+
+  const agregarCatalogo = (tipo: TipoCatalogo, item: CatalogoItemDto) =>
+    setCatalogos((c) => ({ ...c, [tipo]: [...c[tipo], item].sort((a, b) => a.nombre.localeCompare(b.nombre)) }))
+
+  return (
+    <div className='min-h-screen w-full bg-surface'>
+      <header className='flex h-16 items-center gap-2 bg-surface-container-lowest px-4 sm:px-8 lg:px-12'>
+        <LogoMarca />
+        <span className='ml-3 rounded bg-surface-container-highest px-2 py-0.5 font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed-dim'>
+          Administrador de empresa
+        </span>
+        <button type='button' onClick={() => cerrarSesion()}
+          className='ml-auto rounded px-3 py-1 text-body-sm text-on-surface-variant hover:bg-surface-container-high'>Cerrar sesión</button>
+      </header>
+      <main className='grid grid-cols-1 gap-6 px-4 py-6 sm:px-8 lg:px-12 xl:grid-cols-12'>
+        <section className='min-w-0 xl:col-span-8'>
+          <h1 className='mb-4 font-headline-sm text-headline-sm font-semibold text-on-surface'>Usuarios</h1>
+          {error && <p role='alert' className='mb-4 text-error'>{error}</p>}
+          <div className='w-full overflow-x-auto rounded bg-surface-container-low'>
+            <table className='w-full border-collapse text-left'>
+              <thead>
+                <tr className='bg-surface-container-lowest font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant'>
+                  <th className='px-4 py-2.5 font-semibold'>Nombre / Usuario</th>
+                  <th className='px-4 py-2.5 font-semibold'>Documento</th>
+                  <th className='px-4 py-2.5 font-semibold'>Rol</th>
+                  <th className='px-4 py-2.5 font-semibold'>Sede / Área</th>
+                  <th className='px-4 py-2.5 font-semibold'>Puesto</th>
+                </tr>
+              </thead>
+              <tbody className='divide-y divide-surface-container-high/40 font-body-sm text-body-sm'>
+                {cargando && <tr><td colSpan={5} className='px-4 py-6 text-center text-outline'>Cargando…</td></tr>}
+                {!cargando && usuarios.length === 0 && (
+                  <tr><td colSpan={5} className='px-4 py-6 text-center text-outline'>Aún no hay usuarios.</td></tr>
+                )}
+                {usuarios.map((u) => (
+                  <tr key={u.id} className={u.id === creado?.usuario.id ? 'bg-surface-container-highest/60' : ''}>
+                    <td className='px-4 py-2.5'>
+                      <div className='flex flex-col'>
+                        <span className='font-semibold text-on-surface'>{u.nombres} {u.apellidos}</span>
+                        <span className='font-code-sm text-code-sm text-primary'>{u.usuario}</span>
+                      </div>
+                    </td>
+                    <td className='px-4 py-2.5 font-code-sm text-code-sm text-on-surface-variant'>
+                      {u.numeroDocumento ? `${u.tipoDocumento} ${u.numeroDocumento}` : '—'}
+                    </td>
+                    <td className='px-4 py-2.5 text-on-surface'>{ROLES[u.rol]}</td>
+                    <td className='px-4 py-2.5'>
+                      <div className='flex flex-col'>
+                        <span className='text-on-surface'>{u.sede?.nombre ?? '—'}</span>
+                        <span className='text-[10px] text-outline'>{u.area?.nombre ?? ''}</span>
+                      </div>
+                    </td>
+                    <td className='px-4 py-2.5 text-on-surface'>{u.puesto?.nombre ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <aside className='xl:col-span-4'>
+          {creado
+            ? <PasswordTemporal resultado={creado} onListo={() => setCreado(null)} />
+            : <FormularioUsuario catalogos={catalogos} onCatalogo={agregarCatalogo}
+                onCreado={(r) => { setCreado(r); notify.success('Usuario creado', r.usuario.usuario); void cargar() }} />}
+        </aside>
+      </main>
+    </div>
+  )
+}

@@ -1,25 +1,43 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-surface: #111318;
-  --color-surface-container-lowest: #0c0e13;
-  --color-surface-container-low: #191b21;
-  --color-surface-container: #1d2027;
-  --color-surface-container-high: #272a33;
-  --color-surface-container-highest: #30343e;
-  --color-on-surface: #e3e5ef;
-  --color-on-surface-variant: #bfc4d2;
-  --color-outline: #a1a8b9;
-  --color-primary: #adc6ff;
-  --color-primary-fixed-dim: #adc6ff;
-  --color-on-primary: #102d60;
-  --color-primary-container: #284477;
-  --color-on-primary-container: #d9e3ff;
-  --color-tertiary: #93d5b4;
-  --color-tertiary-container: #1c4835;
-  --color-on-tertiary-container: #b6f1d1;
-  --color-error: #ffb4ab;
-  --color-error-container: #642a2a;
+  /* Paleta Apollo (tomada del logo):
+     Azul intenso #0756A6 · Azul noche #082B50 · Cian vivo #18B8D8
+     Turquesa profundo #00A99D · Blanco frío #F5FAFF · Dorado #D9A441 */
+  --color-apollo-azul: #0756a6;
+  --color-apollo-noche: #082b50;
+  --color-apollo-cian: #18b8d8;
+  --color-apollo-turquesa: #00a99d;
+  --color-apollo-fondo: #f5faff;
+  --color-apollo-dorado: #d9a441;
+
+  /* Superficies: tonos del blanco frío hacia el azul, de la más clara (inputs,
+     cabeceras) a la más marcada (chips, botones secundarios). */
+  --color-surface: var(--color-apollo-fondo);
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eaf3fc;
+  --color-surface-container: #deecf9;
+  --color-surface-container-high: #cbe0f4;
+  --color-surface-container-highest: #b9d5ef;
+  --color-on-surface: var(--color-apollo-noche);
+  /* Texto secundario: azul noche aclarado (la paleta no trae un gris) */
+  --color-on-surface-variant: #4e6680;
+  --color-outline: #4e6680;
+  --color-primary: var(--color-apollo-azul);
+  --color-primary-fixed-dim: var(--color-apollo-azul);
+  --color-on-primary: #ffffff;
+  --color-primary-container: var(--color-apollo-noche);
+  --color-on-primary-container: #ffffff;
+  --color-secondary: var(--color-apollo-cian);
+  --color-accent: var(--color-apollo-dorado);
+  /* Éxito en turquesa; el texto usa un turquesa más oscuro para que se lea sobre claro */
+  --color-tertiary: #00796f;
+  --color-tertiary-container: #d3f2ef;
+  --color-on-tertiary-container: #005a52;
+  --color-error: #b3261e;
+  --color-on-error: #ffffff;
+  --color-error-container: #fbe3e1;
+  --color-on-error-container: #8c1d18;
   --color-background: var(--color-surface-container);
   --color-foreground: var(--color-on-surface);
   --color-border: var(--color-surface-container-high);
@@ -48,7 +66,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {

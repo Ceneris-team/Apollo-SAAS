@@ -8,6 +8,8 @@ export * from './dtos/execution.dto';
 export * from './dtos/identity.dto';
 export * from './dtos/certificate.dto';
 export * from './dtos/report.dto';
+export * from './dtos/empresa.dto';
+export * from './dtos/usuario.dto';
 
 export * from './interfaces/ai-generated.interface';
 export * from './interfaces/sqs-payload.interface';

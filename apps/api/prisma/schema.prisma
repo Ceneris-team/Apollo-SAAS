@@ -1,0 +1,146 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EstadoEmpresa {
+  ACTIVA
+  SUSPENDIDA
+}
+
+/// Rol global de la plataforma. Valores iguales a UserRole de @apollo/shared.
+enum Rol {
+  SUPERADMIN
+  ADMINISTRADOR_EMPRESA
+  SUPERVISOR
+  TRABAJADOR
+}
+
+/// Empresa (tenant). Todo dato de negocio cuelga de su id.
+model Empresa {
+  id            String        @id @default(uuid()) @db.Uuid
+  razonSocial   String        @map("razon_social") @db.VarChar(200)
+  ruc           String        @unique @db.Char(11)
+  subdominio    String        @unique @db.VarChar(63)
+  logoUrl       String?       @map("logo_url") @db.VarChar(500)
+  estado        EstadoEmpresa @default(ACTIVA)
+  creadoEn      DateTime      @default(now()) @map("creado_en")
+  actualizadoEn DateTime      @updatedAt @map("actualizado_en")
+
+  usuarios  Usuario[]
+  auditoria AuditoriaEmpresa[]
+  sedes     Sede[]
+  areas     Area[]
+  puestos   Puesto[]
+
+  @@map("empresas")
+}
+
+model Usuario {
+  id                  String         @id @default(uuid()) @db.Uuid
+  /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
+  empresaId           String?        @map("empresa_id") @db.Uuid
+  nombres             String         @db.VarChar(120)
+  apellidos           String         @db.VarChar(120)
+  /// Nombre de usuario para iniciar sesión; único dentro de la empresa (HU-08).
+  usuario             String         @db.VarChar(50)
+  /// Opcional: los trabajadores pueden no tener correo.
+  email               String?        @db.VarChar(254)
+  tipoDocumento       TipoDocumento? @map("tipo_documento")
+  numeroDocumento     String?        @map("numero_documento") @db.VarChar(12)
+  sedeId              String?        @map("sede_id") @db.Uuid
+  areaId              String?        @map("area_id") @db.Uuid
+  puestoId            String?        @map("puesto_id") @db.Uuid
+  passwordHash        String         @map("password_hash")
+  rol                 Rol
+  debeCambiarPassword Boolean        @default(true) @map("debe_cambiar_password")
+  activo              Boolean        @default(true)
+  creadoEn            DateTime       @default(now()) @map("creado_en")
+
+  empresa   Empresa?           @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  sede      Sede?              @relation(fields: [sedeId], references: [id], onDelete: Restrict)
+  area      Area?              @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  puesto    Puesto?            @relation(fields: [puestoId], references: [id], onDelete: Restrict)
+  auditoria AuditoriaEmpresa[]
+
+  /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
+  @@unique([empresaId, email])
+  @@unique([empresaId, usuario])
+  @@unique([empresaId, tipoDocumento, numeroDocumento])
+  @@index([empresaId])
+  @@map("usuarios")
+}
+
+enum AccionEmpresa {
+  SUSPENDER
+  REACTIVAR
+}
+
+/// Bitácora de suspensiones y reactivaciones. Solo se insertan filas (HU-02).
+model AuditoriaEmpresa {
+  id             String        @id @default(uuid()) @db.Uuid
+  empresaId      String        @map("empresa_id") @db.Uuid
+  accion         AccionEmpresa
+  estadoAnterior EstadoEmpresa @map("estado_anterior")
+  estadoNuevo    EstadoEmpresa @map("estado_nuevo")
+  motivo         String?       @db.VarChar(500)
+  realizadoPorId String        @map("realizado_por_id") @db.Uuid
+  realizadoEn    DateTime      @default(now()) @map("realizado_en")
+
+  empresa      Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  realizadoPor Usuario @relation(fields: [realizadoPorId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, realizadoEn])
+  @@map("auditoria_empresas")
+}
+
+enum TipoDocumento {
+  DNI
+  CE
+}
+
+/// Catálogos por empresa (HU-08). El nombre es único por empresa sin
+/// distinguir mayúsculas: índice funcional creado en la migración.
+model Sede {
+  id        String   @id @default(uuid()) @db.Uuid
+  empresaId String   @map("empresa_id") @db.Uuid
+  nombre    String   @db.VarChar(120)
+  creadoEn  DateTime @default(now()) @map("creado_en")
+
+  empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuarios Usuario[]
+
+  @@index([empresaId])
+  @@map("sedes")
+}
+
+model Area {
+  id        String   @id @default(uuid()) @db.Uuid
+  empresaId String   @map("empresa_id") @db.Uuid
+  nombre    String   @db.VarChar(120)
+  creadoEn  DateTime @default(now()) @map("creado_en")
+
+  empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuarios Usuario[]
+
+  @@index([empresaId])
+  @@map("areas")
+}
+
+model Puesto {
+  id        String   @id @default(uuid()) @db.Uuid
+  empresaId String   @map("empresa_id") @db.Uuid
+  nombre    String   @db.VarChar(120)
+  creadoEn  DateTime @default(now()) @map("creado_en")
+
+  empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuarios Usuario[]
+
+  @@index([empresaId])
+  @@map("puestos")
+}
