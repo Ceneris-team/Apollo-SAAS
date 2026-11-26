@@ -48,17 +48,36 @@ function escribir(nombre, html, filas) {
   console.log('PNG', `${nombre}.png`);
 }
 
-// 1) Suite QA de HU-01
-let p = paginaJest('jest-qa-hu01.json', 'APO-2 · HU-01 · Suite QA de API (qa-hu01-empresas.e2e-spec.ts)');
-escribir('EV-HU01-01_suite_qa_api', p.html, p.n);
+// Configuración por HU (nombre de la carpeta de evidencias)
+const CONFIG = {
+  HU01: {
+    suites: [['jest-qa-hu01.json', 'APO-2 · HU-01 · Suite QA de API (qa-hu01-empresas.e2e-spec.ts)', 'EV-HU01-01_suite_qa_api']],
+    regresion: ['regresion-unitaria.json', 'EV-HU01-02_regresion_unitaria', '795c7d8'],
+  },
+  HU02: {
+    suites: [
+      ['jest-qa-hu02-r3.json', 'APO-7 · HU-02 · Suite QA de API (qa-hu02-empresas.e2e-spec.ts) · corrida 3 de 3', 'EV-HU02-01_suite_qa_api'],
+      ['regresion-qa-hu01.json', 'Regresión · APO-2 HU-01 (qa-hu01-empresas.e2e-spec.ts) sobre el código de HU-02', 'EV-HU02-03_regresion_qa_hu01'],
+    ],
+    regresion: ['regresion-unitaria.json', 'EV-HU02-02_regresion_unitaria', '795c7d8'],
+  },
+};
+const cfg = CONFIG[basename(dir)];
+if (!cfg) throw new Error(`Sin configuración para ${basename(dir)}`);
+// 1) Suites QA
+for (const [archivo, titulo, nombre] of cfg.suites) {
+  const p = paginaJest(archivo, titulo);
+  escribir(nombre, p.html, p.n);
+}
 // 2) Regresión unitaria (resumen por archivo)
-const reg = JSON.parse(readFileSync(join(dir, 'regresion-unitaria.json'), 'utf8'));
+const [archReg, nombreReg, commitReg] = cfg.regresion;
+const reg = JSON.parse(readFileSync(join(dir, archReg), 'utf8'));
 const filasReg = reg.testResults.map((s) => {
   const ok = s.assertionResults.filter((a) => a.status === 'passed').length;
   return `<tr><td>${esc(basename(s.name))}</td><td>${s.assertionResults.length}</td><td class="ok">${ok}</td><td class="${ok === s.assertionResults.length ? 'ok' : 'ko'}">${s.assertionResults.length - ok}</td></tr>`;
 });
-escribir('EV-HU01-02_regresion_unitaria', `<!doctype html><meta charset="utf-8"><style>${css}</style><h1>Regresión unitaria de la API (Jest, src/**/*.spec.ts)</h1>
-<div class="sub">${reg.numPassedTests} aprobadas · ${reg.numFailedTests} fallidas · ${reg.numTotalTests} total · commit 795c7d8</div>
+escribir(nombreReg, `<!doctype html><meta charset="utf-8"><style>${css}</style><h1>Regresión unitaria de la API (Jest, src/**/*.spec.ts)</h1>
+<div class="sub">${reg.numPassedTests} aprobadas · ${reg.numFailedTests} fallidas · ${reg.numTotalTests} total · commit ${commitReg}</div>
 <table><tr><th>Archivo</th><th>Pruebas</th><th>Aprobadas</th><th>Fallidas</th></tr>${filasReg.join('')}</table>`, filasReg.length + 2);
 // 3) Logs de evidencia
 for (const log of readdirSync(dir).filter((f) => f.endsWith('.log'))) {
