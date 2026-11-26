@@ -4,7 +4,9 @@ import { validateSync } from 'class-validator';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import {
   EmpresasService,
+  MSJ_ADMIN_INACTIVO,
   MSJ_RUC_DUPLICADO,
+  MSJ_SIN_ADMIN,
   MSJ_SUBDOMINIO_DUPLICADO,
   MSJ_YA_SUSPENDIDA,
   MSJ_YA_TIENE_ADMIN,
@@ -84,7 +86,7 @@ describe('EmpresasService', () => {
   beforeEach(() => {
     prisma = {
       empresa: { findFirst: jest.fn(), findUnique: jest.fn(), create: jest.fn() },
-      usuario: { count: jest.fn(), create: jest.fn() },
+      usuario: { count: jest.fn(), create: jest.fn(), updateMany: jest.fn() },
     };
     service = new EmpresasService(prisma);
   });
@@ -192,5 +194,44 @@ describe('EmpresasService', () => {
 
   it('genera contraseñas distintas', () => {
     expect(generarPasswordTemporal()).not.toBe(generarPasswordTemporal());
+  });
+});
+
+describe('Restablecer la contraseña del administrador (superadmin)', () => {
+  const EMP = '58f67e97-8100-4000-8000-000000000001';
+  const ADMIN = { id: 'adm1', nombres: 'Luis', apellidos: 'Quispe', usuario: 'luis' };
+  let prisma: any;
+  let service: EmpresasService;
+
+  beforeEach(() => {
+    prisma = {
+      empresa: { findUnique: jest.fn().mockResolvedValue({ usuarios: [ADMIN] }) },
+      usuario: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
+    };
+    service = new EmpresasService(prisma);
+  });
+
+  it('genera una temporal, obliga a cambiarla y cierra sus sesiones', async () => {
+    const r = await service.restablecerPasswordAdministrador(EMP);
+    expect(r.usuario).toEqual(ADMIN);
+    expect(r.passwordTemporal).toHaveLength(12);
+    const { where, data } = prisma.usuario.updateMany.mock.calls[0][0];
+    expect(where).toEqual({ id: 'adm1', activo: true });
+    expect(data.passwordHash).toMatch(/^\$argon2id\$/);
+    expect(data.debeCambiarPassword).toBe(true);
+    expect(data.sesionesDesde).toBeInstanceOf(Date);
+  });
+
+  it('404 si la empresa no existe o no tiene administrador', async () => {
+    prisma.empresa.findUnique.mockResolvedValueOnce(null);
+    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow('La empresa no existe');
+    prisma.empresa.findUnique.mockResolvedValueOnce({ usuarios: [] });
+    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(MSJ_SIN_ADMIN);
+    expect(prisma.usuario.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('409 si el administrador está desactivado', async () => {
+    prisma.usuario.updateMany.mockResolvedValue({ count: 0 });
+    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(MSJ_ADMIN_INACTIVO);
   });
 });

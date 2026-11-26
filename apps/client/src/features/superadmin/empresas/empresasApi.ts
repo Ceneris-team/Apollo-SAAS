@@ -3,6 +3,7 @@ import type {
   CrearAdministradorResponseDto,
   EmpresaDto,
   EmpresaListadoDto,
+  RestablecerPasswordAdministradorResponseDto,
 } from '@apollo/shared/src/dtos/empresa.dto'
 
 import { apiFetch } from '../../../shared/lib/sesion'
@@ -55,6 +56,12 @@ export async function crearAdministrador(empresaId: string, datos: CrearAdminist
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(datos),
     }),
+  )
+}
+
+export async function restablecerPasswordAdministrador(empresaId: string) {
+  return leer<RestablecerPasswordAdministradorResponseDto>(
+    await apiFetch(`${BASE}/${empresaId}/administrador/restablecer-password`, { method: 'POST' }),
   )
 }
 

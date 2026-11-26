@@ -19,7 +19,14 @@ export interface EmpresaDto {
 }
 
 export interface EmpresaListadoDto extends EmpresaDto {
-  administrador: { nombres: string; apellidos: string; email: string } | null;
+  administrador: { nombres: string; apellidos: string; email: string | null; usuario: string } | null;
+}
+
+/** El superadmin restablece la contraseña del administrador de una empresa. */
+export interface RestablecerPasswordAdministradorResponseDto {
+  usuario: { id: string; nombres: string; apellidos: string; usuario: string };
+  /** Se muestra una sola vez; en BD solo queda el hash. */
+  passwordTemporal: string;
 }
 
 export interface CrearAdministradorRequestDto {

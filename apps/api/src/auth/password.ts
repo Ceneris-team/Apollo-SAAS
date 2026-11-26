@@ -1,3 +1,4 @@
+import * as bcrypt from 'bcryptjs'
 import { argon2, randomBytes, timingSafeEqual } from 'node:crypto'
 
 const MEMORY_KIB = 19_456
@@ -12,7 +13,16 @@ export function hashPassword(password: string) {
   )
 }
 
+/**
+ * Hashes creados antes de HU-06 (bcrypt). Se siguen aceptando para que nadie
+ * pierda el acceso; al entrar con éxito se vuelven a guardar con argon2id.
+ */
+export function esHashAntiguo(encoded: string) {
+  return /^\$2[aby]\$\d{2}\$/.test(encoded)
+}
+
 export async function verifyPassword(password: string, encoded: string) {
+  if (esHashAntiguo(encoded)) return bcrypt.compare(password, encoded)
   const parsed = /^\$argon2id\$v=19\$m=(\d+),t=(\d+),p=(\d+)\$([A-Za-z0-9+/]+={0,2})\$([A-Za-z0-9+/]+={0,2})$/.exec(encoded)
   if (!parsed) return false
   const [, memory, iterations, parallelism, salt64, hash64] = parsed

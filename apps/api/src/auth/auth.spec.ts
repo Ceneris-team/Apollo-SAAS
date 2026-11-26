@@ -1,5 +1,6 @@
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
+import * as bcrypt from 'bcryptjs'
 import { AuthService } from './auth.service'
 import { MSJ_CREDENCIALES, MSJ_EMPRESA_SUSPENDIDA, MSJ_SESION } from './mensajes'
 import { hashPassword } from './password'
@@ -36,6 +37,7 @@ function crearDb() {
         if (where.empresaId === null) return null
         return where.empresa?.subdominio === cuenta.empresa.subdominio && where.usuario === cuenta.usuario ? cuenta : null
       }),
+      update: jest.fn(async ({ data }: any) => { Object.assign(cuenta, data); return cuenta }),
     },
     sesion: {
       create: jest.fn(async ({ data }: any) => { sesion = { ...data, id: 'session-1', creadaEn: new Date(), revocadaEn: null, usuario: cuenta, empresa: cuenta.empresa }; return sesion }),
@@ -68,6 +70,23 @@ describe('HU-06 login y sesión', () => {
     auth = new AuthService(state.db as any)
   })
   afterEach(() => jest.useRealTimers())
+
+  it('acepta una clave antigua (bcrypt) y la vuelve a guardar con argon2id', async () => {
+    state.cuenta.passwordHash = bcrypt.hashSync('Antigua-123', 4)
+    await expect(auth.login({ usuario: 'ana.demo', password: 'Antigua-123', subdominio: 'demo' })).resolves.toHaveProperty('token')
+    expect(state.cuenta.passwordHash).toMatch(/^\$argon2id\$/)
+    // Con el hash nuevo la misma clave sigue entrando, y no se vuelve a reescribir.
+    state.tx.usuario.update.mockClear()
+    await expect(auth.login({ usuario: 'ana.demo', password: 'Antigua-123', subdominio: 'demo' })).resolves.toHaveProperty('token')
+    expect(state.tx.usuario.update).not.toHaveBeenCalled()
+  })
+
+  it('una clave antigua incorrecta no entra ni se reescribe', async () => {
+    const antiguo = bcrypt.hashSync('Antigua-123', 4)
+    state.cuenta.passwordHash = antiguo
+    await expect(auth.login({ usuario: 'ana.demo', password: 'mala', subdominio: 'demo' })).rejects.toThrow(MSJ_CREDENCIALES)
+    expect(state.cuenta.passwordHash).toBe(antiguo)
+  })
 
   it('acepta usuario y contraseña y crea una sesión para la empresa y rol', async () => {
     const result = await auth.login({ usuario: 'ANA.DEMO', password: 'Correcta-123', subdominio: 'demo' })

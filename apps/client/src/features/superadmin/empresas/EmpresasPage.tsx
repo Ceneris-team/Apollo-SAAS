@@ -10,7 +10,9 @@ import {
 import { cerrarSesion } from '../../../shared/lib/sesion'
 import { LogoMarca } from '../../../shared/components/Logo'
 import { notify } from '../../../shared/lib/toast'
-import { cambiarEstadoEmpresa, crearAdministrador, crearEmpresa, listarEmpresas } from './empresasApi'
+import {
+  cambiarEstadoEmpresa, crearAdministrador, crearEmpresa, listarEmpresas, restablecerPasswordAdministrador,
+} from './empresasApi'
 
 const inputClase =
   'w-full rounded border border-surface-container-high bg-surface-container-lowest p-2 text-on-surface focus:ring-1 focus:ring-primary'
@@ -240,12 +242,85 @@ function DialogoEstado({ empresa, onCerrar, onHecho }: {
   )
 }
 
+/**
+ * Restablece la contraseña del administrador de la empresa: primero confirma y
+ * luego muestra la contraseña temporal una sola vez.
+ */
+function DialogoRestablecerAdmin({ empresa, onCerrar }: {
+  empresa: EmpresaListadoDto
+  onCerrar: () => void
+}) {
+  const [error, setError] = useState<string | null>(null)
+  const [guardando, setGuardando] = useState(false)
+  const [password, setPassword] = useState<string | null>(null)
+  const admin = empresa.administrador!
+
+  useEffect(() => {
+    const alPresionar = (e: KeyboardEvent) => { if (e.key === 'Escape') onCerrar() }
+    window.addEventListener('keydown', alPresionar)
+    return () => window.removeEventListener('keydown', alPresionar)
+  }, [onCerrar])
+
+  async function confirmar() {
+    setGuardando(true)
+    setError(null)
+    try {
+      setPassword((await restablecerPasswordAdministrador(empresa.id)).passwordTemporal)
+      notify.success('Contraseña restablecida', admin.usuario)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo restablecer la contraseña')
+    } finally {
+      setGuardando(false)
+    }
+  }
+
+  return (
+    <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4' onClick={password ? undefined : onCerrar}>
+      <div role='dialog' aria-modal='true' aria-labelledby='titulo-restablecer'
+        className='w-full max-w-[28rem] rounded bg-surface-container-low p-6' onClick={(e) => e.stopPropagation()}>
+        <h2 id='titulo-restablecer' className='font-headline-sm text-headline-sm font-semibold text-on-surface'>
+          {password ? 'Contraseña restablecida' : 'Restablecer contraseña del administrador'}
+        </h2>
+        <p className='mt-2 text-body-sm text-on-surface-variant'>
+          <strong className='text-on-surface'>{admin.nombres} {admin.apellidos}</strong> (usuario{' '}
+          <span className='font-code-sm text-primary'>{admin.usuario}</span>) de {empresa.razonSocial}
+          {password
+            ? (empresa.razonSocial.endsWith('.') ? '' : '.')
+            : ' recibirá una nueva contraseña temporal y deberá cambiarla en su próximo ingreso. La anterior dejará de funcionar y se cerrarán sus sesiones abiertas.'}
+        </p>
+        {error && <p role='alert' className='mt-3 rounded border border-error-container bg-error-container/20 p-3 text-error'>{error}</p>}
+        {password ? (
+          <>
+            <div className='mt-4 rounded bg-surface-container-highest p-3'>
+              <p className={labelClase}>Contraseña temporal</p>
+              <code className='font-code-sm text-headline-sm text-tertiary select-all'>{password}</code>
+            </div>
+            <p className='mt-3 text-body-sm text-outline'>
+              Cópiala y entrégala al administrador: no se volverá a mostrar.
+            </p>
+            <button type='button' onClick={onCerrar} className='mt-4 w-full rounded bg-primary py-2 font-medium text-on-primary'>Listo</button>
+          </>
+        ) : (
+          <div className='mt-4 flex gap-3'>
+            <button type='button' onClick={onCerrar} className='flex-1 rounded bg-surface-container-highest py-2 text-on-surface'>Cancelar</button>
+            <button type='button' onClick={confirmar} disabled={guardando}
+              className='flex-1 rounded bg-primary py-2 font-medium text-on-primary disabled:opacity-60'>
+              {guardando ? 'Restableciendo…' : 'Restablecer'}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export function EmpresasPage() {
   const [empresas, setEmpresas] = useState<EmpresaListadoDto[]>([])
   const [cargando, setCargando] = useState(true)
   const [errorListado, setErrorListado] = useState<string | null>(null)
   const [paraAdmin, setParaAdmin] = useState<{ id: string; razonSocial: string } | null>(null)
   const [confirmar, setConfirmar] = useState<EmpresaListadoDto | null>(null)
+  const [restablecer, setRestablecer] = useState<EmpresaListadoDto | null>(null)
 
   const cargar = useCallback(async () => {
     try {
@@ -278,6 +353,7 @@ export function EmpresasPage() {
         <DialogoEstado empresa={confirmar} onCerrar={() => setConfirmar(null)}
           onHecho={() => { setConfirmar(null); void cargar() }} />
       )}
+      {restablecer && <DialogoRestablecerAdmin empresa={restablecer} onCerrar={() => setRestablecer(null)} />}
       <main className='grid grid-cols-1 gap-6 px-4 py-6 sm:px-8 lg:px-12 xl:grid-cols-12'>
         <section className='min-w-0 xl:col-span-8'>
           <h1 className='mb-4 font-headline-sm text-headline-sm font-semibold text-on-surface'>Empresas</h1>
@@ -315,7 +391,18 @@ export function EmpresasPage() {
                     <td className='px-4 py-2.5 font-code-sm text-code-sm text-on-surface-variant'>{empresa.subdominio}</td>
                     <td className='px-4 py-2.5'>
                       {empresa.administrador
-                        ? <span className='text-on-surface'>{empresa.administrador.email}</span>
+                        ? (
+                          <div className='flex items-center gap-3'>
+                            <div className='flex min-w-0 flex-col'>
+                              <span className='text-on-surface'>{empresa.administrador.nombres} {empresa.administrador.apellidos}</span>
+                              <span className='font-code-sm text-code-sm text-primary'>{empresa.administrador.usuario}</span>
+                            </div>
+                            <button type='button' onClick={() => setRestablecer(empresa)}
+                              className='ml-auto shrink-0 rounded border border-primary/40 px-2 py-1 font-label-sm text-[10px] font-semibold uppercase text-primary hover:bg-surface-container-high'>
+                              Restablecer clave
+                            </button>
+                          </div>
+                        )
                         : (
                           <button type='button' onClick={() => setParaAdmin(empresa)}
                             className='rounded bg-primary px-2 py-1 font-label-sm text-[10px] font-semibold uppercase text-on-primary'>

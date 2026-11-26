@@ -3,7 +3,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import { PrismaService } from '../prisma/prisma.service'
 import { LoginDto } from './login.dto'
 import { MSJ_CREDENCIALES, MSJ_EMPRESA_SUSPENDIDA, MSJ_USUARIO_INACTIVO } from './mensajes'
-import { verifyPassword } from './password'
+import { esHashAntiguo, hashPassword, verifyPassword } from './password'
 
 const MAX_INTENTOS = 5
 const DURACION_BLOQUEO_MS = 15 * 60 * 1000
@@ -54,6 +54,11 @@ export class AuthService {
         })
         if (bloqueadoHasta) return { tipo: 'bloqueado' as const, segundos: Math.ceil(DURACION_BLOQUEO_MS / 1000) }
         return { tipo: 'invalido' as const }
+      }
+
+      // Migración transparente: una clave antigua (bcrypt) correcta pasa a argon2id.
+      if (esHashAntiguo(cuenta.passwordHash)) {
+        await tx.usuario.update({ where: { id: cuenta.id }, data: { passwordHash: await hashPassword(password) } })
       }
 
       if (!cuenta.activo) return { tipo: 'inactivo' as const }
