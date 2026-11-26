@@ -42,3 +42,16 @@ export async function listarCatalogo(tipo: TipoCatalogo) {
 export async function crearCatalogo(tipo: TipoCatalogo, nombre: string) {
   return leer<CatalogoItemDto>(await apiFetch(`/api/catalogos/${tipo}`, json({ nombre })))
 }
+
+// HU-11
+export async function cambiarActivoUsuario(id: string, activo: boolean) {
+  return leer<UsuarioListadoDto>(
+    await apiFetch(`/api/usuarios/${id}/${activo ? 'reactivar' : 'desactivar'}`, { method: 'PATCH' }),
+  )
+}
+
+export async function restablecerPassword(id: string) {
+  return leer<{ passwordTemporal: string }>(
+    await apiFetch(`/api/usuarios/${id}/restablecer-password`, { method: 'POST' }),
+  )
+}

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { UsuariosService } from './usuarios.service';
@@ -32,5 +32,31 @@ export class UsuariosController {
   @Post()
   crear(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: CrearUsuarioDto) {
     return this.usuarios.crear(sesion.empresaId!, dto);
+  }
+
+  // HU-11
+  @Patch(':id/desactivar')
+  desactivar(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ) {
+    return this.usuarios.cambiarActivo(sesion.empresaId!, sesion.id, id, false);
+  }
+
+  @Patch(':id/reactivar')
+  reactivar(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ) {
+    return this.usuarios.cambiarActivo(sesion.empresaId!, sesion.id, id, true);
+  }
+
+  @Post(':id/restablecer-password')
+  @HttpCode(200)
+  restablecerPassword(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ) {
+    return this.usuarios.restablecerPassword(sesion.empresaId!, sesion.id, id);
   }
 }

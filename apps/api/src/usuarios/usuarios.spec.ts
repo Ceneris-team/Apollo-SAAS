@@ -145,3 +145,65 @@ describe('UsuariosService.crear', () => {
     expect(prisma.sede.count).toHaveBeenCalledWith({ where: { id: SEDE, empresaId: 'emp1' } });
   });
 });
+
+describe('HU-11: desactivar y restablecer contraseña', () => {
+  const U = '44444444-4444-4444-8444-444444444444';
+  let prisma: any;
+  let service: UsuariosService;
+
+  beforeEach(() => {
+    prisma = {
+      usuario: {
+        findFirst: jest.fn().mockResolvedValue({ id: U }),
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+        findUniqueOrThrow: jest.fn().mockResolvedValue({ id: U, activo: false }),
+      },
+    };
+    service = new UsuariosService(prisma);
+  });
+
+  it('CA1: desactiva de forma lógica (solo cambia activo, no borra)', async () => {
+    await service.cambiarActivo('emp1', 'admin', U, false);
+    expect(prisma.usuario.updateMany).toHaveBeenCalledWith({
+      where: { id: U, empresaId: 'emp1', activo: true },
+      data: { activo: false },
+    });
+    expect(prisma.usuario.delete).toBeUndefined();
+  });
+
+  it('reactiva a un usuario desactivado', async () => {
+    await service.cambiarActivo('emp1', 'admin', U, true);
+    expect(prisma.usuario.updateMany.mock.calls[0][0]).toEqual({
+      where: { id: U, empresaId: 'emp1', activo: false },
+      data: { activo: true },
+    });
+  });
+
+  it('409 si ya estaba desactivado', async () => {
+    prisma.usuario.updateMany.mockResolvedValue({ count: 0 });
+    await expect(service.cambiarActivo('emp1', 'admin', U, false)).rejects.toThrow('ya está desactivado');
+  });
+
+  it('CA2: genera una nueva contraseña temporal y obliga a cambiarla', async () => {
+    const { passwordTemporal } = await service.restablecerPassword('emp1', 'admin', U);
+    const { where, data } = prisma.usuario.updateMany.mock.calls[0][0];
+    expect(where).toEqual({ id: U, empresaId: 'emp1' });
+    expect(data.debeCambiarPassword).toBe(true);
+    expect(passwordTemporal).toHaveLength(12);
+    expect(data.passwordHash).toMatch(/^\$2[aby]\$12\$/);
+  });
+
+  it('no permite actuar sobre un usuario de otra empresa', async () => {
+    prisma.usuario.findFirst.mockResolvedValue(null);
+    await expect(service.restablecerPassword('emp1', 'admin', U)).rejects.toThrow('no existe en tu empresa');
+    expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: U, empresaId: 'emp1' } }),
+    );
+    expect(prisma.usuario.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('el administrador no puede desactivarse ni restablecerse a sí mismo', async () => {
+    await expect(service.cambiarActivo('emp1', U, U, false)).rejects.toThrow(BadRequestException);
+    await expect(service.restablecerPassword('emp1', U, U)).rejects.toThrow(BadRequestException);
+  });
+});

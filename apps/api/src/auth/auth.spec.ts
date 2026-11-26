@@ -101,3 +101,13 @@ describe('SesionGuard', () => {
     await expect(guard(usuario('ACTIVA'), ['SUPERADMIN']).canActivate(ctx)).rejects.toThrow(MSJ_SIN_PERMISO);
   });
 });
+
+describe('HU-11 CA1: usuario desactivado', () => {
+  it('el login le niega el acceso con mensaje claro', async () => {
+    const prisma: any = { usuario: { findMany: jest.fn().mockResolvedValue([usuario('ACTIVA', { activo: false })]) } };
+    const service = new AuthService(prisma, { signAsync: jest.fn() } as any);
+    await expect(service.login({ email: 'ana@x.pe', password: 'Clave-123' })).rejects.toThrow(
+      'Tu usuario está desactivado',
+    );
+  });
+});
