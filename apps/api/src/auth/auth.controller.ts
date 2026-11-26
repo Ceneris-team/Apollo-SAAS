@@ -1,7 +1,8 @@
 import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
-import { Publico, UsuarioActual, type UsuarioSesion } from './decoradores';
+import { CambiarPasswordDto } from './cambiar-password.dto';
+import { PermiteClaveTemporal, Publico, UsuarioActual, type UsuarioSesion } from './decoradores';
 import { LoginDto } from './login.dto';
 
 @Controller('auth')
@@ -18,9 +19,18 @@ export class AuthController {
   }
 
   /** Permite al cliente validar la sesión (y detectar una suspensión) al cargar. */
+  @PermiteClaveTemporal()
   @Get('me')
   yo(@UsuarioActual() usuario: UsuarioSesion) {
     return usuario;
+  }
+
+  /** HU-07: cambio de la contraseña temporal (también sirve para un cambio voluntario). */
+  @PermiteClaveTemporal()
+  @Post('cambiar-password')
+  @HttpCode(200)
+  async cambiarPassword(@UsuarioActual() usuario: UsuarioSesion, @Body() dto: CambiarPasswordDto, @Req() request: Request) {
+    return { user: await this.auth.cambiarPassword(usuario.id, this.readSessionCookie(request), dto) };
   }
 
   @Publico()

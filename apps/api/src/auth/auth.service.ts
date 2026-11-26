@@ -1,8 +1,16 @@
-import { ForbiddenException, HttpException, Injectable, UnauthorizedException } from '@nestjs/common'
+import { BadRequestException, ForbiddenException, HttpException, Injectable, UnauthorizedException } from '@nestjs/common'
 import { createHash, randomBytes } from 'node:crypto'
 import { PrismaService } from '../prisma/prisma.service'
+import { CambiarPasswordDto } from './cambiar-password.dto'
 import { LoginDto } from './login.dto'
-import { MSJ_CREDENCIALES, MSJ_EMPRESA_SUSPENDIDA, MSJ_USUARIO_INACTIVO } from './mensajes'
+import {
+  MSJ_CREDENCIALES,
+  MSJ_EMPRESA_SUSPENDIDA,
+  MSJ_PASSWORD_ACTUAL,
+  MSJ_PASSWORD_IGUAL,
+  MSJ_SESION,
+  MSJ_USUARIO_INACTIVO,
+} from './mensajes'
 import { esHashAntiguo, hashPassword, verifyPassword } from './password'
 
 const MAX_INTENTOS = 5
@@ -109,6 +117,35 @@ export class AuthService {
     const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS)
     await this.prisma.sesion.update({ where: { id: sesion.id }, data: { ultimaActividad: ahora, expiraEn } })
     return { usuario: this.usuarioPublico(sesion.usuario, sesion.empresa?.subdominio ?? null), expiraEn: expiraEn.toISOString() }
+  }
+
+  /**
+   * HU-07: cambia la contraseña (la temporal en el primer ingreso). Quita la
+   * obligación de cambiarla y cierra las demás sesiones; la actual sigue abierta.
+   */
+  async cambiarPassword(usuarioId: string, token: string | undefined, { passwordActual, passwordNueva }: CambiarPasswordDto) {
+    const cuenta = await this.prisma.usuario.findUnique({
+      where: { id: usuarioId },
+      include: { empresa: { select: { subdominio: true } } },
+    })
+    if (!cuenta) throw new UnauthorizedException(MSJ_SESION)
+    // 400 y no 401: un 401 haría que el cliente cierre la sesión.
+    if (!(await verifyPassword(passwordActual, cuenta.passwordHash))) throw new BadRequestException(MSJ_PASSWORD_ACTUAL)
+    if (passwordNueva === passwordActual) throw new BadRequestException(MSJ_PASSWORD_IGUAL)
+
+    const actualizado = await this.prisma.$transaction(async (tx) => {
+      const usuario = await tx.usuario.update({
+        where: { id: usuarioId },
+        data: { passwordHash: await hashPassword(passwordNueva), debeCambiarPassword: false },
+        include: { empresa: { select: { subdominio: true } } },
+      })
+      await tx.sesion.updateMany({
+        where: { usuarioId, revocadaEn: null, ...(token ? { NOT: { tokenHash: this.hashToken(token) } } : {}) },
+        data: { revocadaEn: new Date() },
+      })
+      return usuario
+    })
+    return this.usuarioPublico(actualizado, actualizado.empresa?.subdominio ?? null)
   }
 
   async cerrarSesion(token: string | undefined) {

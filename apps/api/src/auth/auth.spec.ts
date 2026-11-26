@@ -2,8 +2,11 @@ import { ForbiddenException, UnauthorizedException } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import * as bcrypt from 'bcryptjs'
 import { AuthService } from './auth.service'
-import { MSJ_CREDENCIALES, MSJ_EMPRESA_SUSPENDIDA, MSJ_SESION } from './mensajes'
-import { hashPassword } from './password'
+import { plainToInstance } from 'class-transformer'
+import { validateSync } from 'class-validator'
+import { CambiarPasswordDto } from './cambiar-password.dto'
+import { MSJ_CAMBIAR_PASSWORD, MSJ_CREDENCIALES, MSJ_EMPRESA_SUSPENDIDA, MSJ_PASSWORD_ACTUAL, MSJ_PASSWORD_IGUAL, MSJ_SESION } from './mensajes'
+import { hashPassword, verifyPassword } from './password'
 import { SesionGuard } from './sesion.guard'
 
 const EMPRESA_ID = '51e842e7-778f-48fd-9386-c284fe719212'
@@ -38,6 +41,7 @@ function crearDb() {
         return where.empresa?.subdominio === cuenta.empresa.subdominio && where.usuario === cuenta.usuario ? cuenta : null
       }),
       update: jest.fn(async ({ data }: any) => { Object.assign(cuenta, data); return cuenta }),
+      findUnique: jest.fn(async ({ where }: any) => where.id === cuenta.id ? cuenta : null),
     },
     sesion: {
       create: jest.fn(async ({ data }: any) => { sesion = { ...data, id: 'session-1', creadaEn: new Date(), revocadaEn: null, usuario: cuenta, empresa: cuenta.empresa }; return sesion }),
@@ -150,9 +154,9 @@ describe('HU-06 login y sesión', () => {
 })
 
 describe('SesionGuard', () => {
-  function guard(session: any, roles?: string[]) {
+  function guard(session: any, roles?: string[], permiteClaveTemporal = false) {
     const reflector = new Reflector()
-    jest.spyOn(reflector, 'getAllAndOverride').mockImplementation((key) => key === 'roles' ? roles : false)
+    jest.spyOn(reflector, 'getAllAndOverride').mockImplementation((key) => key === 'roles' ? roles : key === 'permiteClaveTemporal' ? permiteClaveTemporal : false)
     return new SesionGuard(reflector, { resolverSesion: jest.fn().mockResolvedValue(session) } as any)
   }
   function contexto(cookie?: string) {
@@ -176,5 +180,53 @@ describe('SesionGuard', () => {
     await expect(guard(session, ['ADMINISTRADOR_EMPRESA']).canActivate(ctx)).resolves.toBe(true)
     expect(request.usuario.usuario).toBe('ana.demo')
     expect(response.setHeader).toHaveBeenCalledWith('Set-Cookie', expect.stringContaining('Max-Age=1800'))
+  })
+it('HU-07: con contraseña temporal bloquea las rutas que no lo permiten', async () => {
+    const session = { usuario: { id: USUARIO_ID, email: null, username: 'ana.demo', role: 'TRABAJADOR', tenantId: EMPRESA_ID, companySubdomain: 'demo', debeCambiarPassword: true } }
+    await expect(guard(session).canActivate(contexto('apollo_session=t').ctx)).rejects.toThrow(MSJ_CAMBIAR_PASSWORD)
+    await expect(guard(session, undefined, true).canActivate(contexto('apollo_session=t').ctx)).resolves.toBe(true)
+  })
+})
+
+describe('HU-07 cambiar la contraseña temporal', () => {
+  let state: ReturnType<typeof crearDb>
+  let auth: AuthService
+  beforeAll(async () => { passwordHash = await hashPassword('Temporal-123') })
+  beforeEach(() => {
+    state = crearDb()
+    state.cuenta.passwordHash = passwordHash
+    state.cuenta.debeCambiarPassword = true
+    auth = new AuthService(state.db as any)
+  })
+
+  it('CA2: guarda la nueva, quita la obligación y cierra las demás sesiones', async () => {
+    const r = await auth.cambiarPassword(USUARIO_ID, 'token-actual', { passwordActual: 'Temporal-123', passwordNueva: 'MiClave2026' })
+    expect(r.debeCambiarPassword).toBe(false)
+    expect(await verifyPassword('MiClave2026', state.cuenta.passwordHash)).toBe(true)
+    expect(await verifyPassword('Temporal-123', state.cuenta.passwordHash)).toBe(false)
+    const { where } = state.tx.sesion.updateMany.mock.calls[0][0] as any
+    expect(where.usuarioId).toBe(USUARIO_ID)
+    expect(where.NOT.tokenHash).toMatch(/^[0-9a-f]{64}$/)
+  })
+
+  it('rechaza con 400 si la contraseña actual no es correcta', async () => {
+    await expect(auth.cambiarPassword(USUARIO_ID, 't', { passwordActual: 'otra', passwordNueva: 'MiClave2026' }))
+      .rejects.toThrow(MSJ_PASSWORD_ACTUAL)
+    expect(state.cuenta.debeCambiarPassword).toBe(true)
+  })
+
+  it('detalle 1: la nueva no puede ser igual a la temporal', async () => {
+    await expect(auth.cambiarPassword(USUARIO_ID, 't', { passwordActual: 'Temporal-123', passwordNueva: 'Temporal-123' }))
+      .rejects.toThrow(MSJ_PASSWORD_IGUAL)
+  })
+
+  it('APO-36: exige al menos 8 caracteres con letras y números', () => {
+    const errores = (passwordNueva: string) =>
+      validateSync(plainToInstance(CambiarPasswordDto, { passwordActual: 'x', passwordNueva })).length
+    expect(errores('Abc12')).toBeGreaterThan(0)
+    expect(errores('soloLetras')).toBeGreaterThan(0)
+    expect(errores('12345678')).toBeGreaterThan(0)
+    expect(errores('Contraseña1')).toBe(0)
+    expect(errores('MiClave2026')).toBe(0)
   })
 })

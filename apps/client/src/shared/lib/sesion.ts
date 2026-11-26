@@ -42,15 +42,34 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
   if (url === '/api/auth/me' && respuesta.ok) {
     const usuario = await respuesta.clone().json().catch(() => null)
     if (usuario?.id && usuario?.role) guardarUsuarioSesion(usuario as UsuarioSesion)
+    // HU-07: con contraseña temporal no se navega a ningún otro lado.
+    if (usuario?.debeCambiarPassword) irACambiarPassword()
   }
 
   if (respuesta.status === 401 || respuesta.status === 403) {
     const cuerpo = await respuesta.clone().json().catch(() => null)
     const mensaje: string = typeof cuerpo?.message === 'string' ? cuerpo.message : ''
+    if (respuesta.status === 403 && /cambiar tu contraseña temporal/i.test(mensaje)) {
+      irACambiarPassword()
+      return respuesta
+    }
     const bloqueo = /suspendida|desactivado/i.test(mensaje)
     if (respuesta.status === 401 || bloqueo) cerrarSesion(mensaje || undefined)
   }
   return respuesta
+}
+
+export const RUTA_CAMBIAR_PASSWORD = '/cambiar-password'
+
+function irACambiarPassword() {
+  if (window.location.pathname !== RUTA_CAMBIAR_PASSWORD) window.location.assign(RUTA_CAMBIAR_PASSWORD)
+}
+
+/** Pantalla de inicio de cada rol. */
+export function destinoPorRol(rol: string | undefined) {
+  if (rol === 'SUPERADMIN') return '/superadmin/empresas'
+  if (rol === 'ADMINISTRADOR_EMPRESA') return '/admin/usuarios'
+  return '/'
 }
 
 /** Usuario de la sesión actual (o null si no hay o no se puede leer). */
