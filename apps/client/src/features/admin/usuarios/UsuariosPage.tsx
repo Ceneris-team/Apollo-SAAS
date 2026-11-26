@@ -8,13 +8,15 @@ import {
   type RolAsignable,
   type TipoCatalogo,
   type TipoDocumento,
+  type BuscarUsuariosFiltros,
+  type BuscarUsuariosResponseDto,
   type UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
 import { cerrarSesion, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { LogoMarca } from '../../../shared/components/Logo'
 import { notify } from '../../../shared/lib/toast'
 import {
-  cambiarActivoUsuario, crearCatalogo, crearUsuario, listarCatalogo, listarUsuarios, restablecerPassword, sugerirUsuario,
+  buscarUsuarios, cambiarActivoUsuario, crearCatalogo, crearUsuario, listarCatalogo, restablecerPassword, sugerirUsuario,
 } from './usuariosApi'
 
 const inputClase =
@@ -312,33 +314,153 @@ function DialogoAccion({ usuario, accion, onCerrar, onHecho }: {
   )
 }
 
+/** Valores del formulario de filtros: '' significa "sin filtrar". */
+type FormularioFiltros = { [K in keyof BuscarUsuariosFiltros]-?: string }
+
+const FILTROS_VACIOS: FormularioFiltros = { nombre: '', documento: '', sedeId: '', puestoId: '', estado: '' }
+
+/** Valida en el cliente lo mismo que el API (HU-10): al menos un filtro y nombre de 2+ letras. */
+function validarFiltros(f: FormularioFiltros) {
+  const limpios = Object.fromEntries(Object.entries(f).filter(([, v]) => typeof v === 'string' && v.trim())) as BuscarUsuariosFiltros
+  if (Object.keys(limpios).length === 0) return { error: 'Aplica al menos un filtro para buscar.' }
+  if (limpios.nombre && limpios.nombre.trim().length < 2) return { error: 'Escribe al menos 2 letras del nombre.' }
+  if (limpios.documento && !/^[A-Za-z0-9]{1,12}$/.test(limpios.documento.trim())) {
+    return { error: 'El documento solo admite letras y números.' }
+  }
+  return { limpios }
+}
+
+/** HU-10 (APO-52): filtros por nombre, documento, sede, puesto y estado. */
+function BarraFiltros({ catalogos, filtros, onCambio, onBuscar, onLimpiar, buscando }: {
+  catalogos: Record<TipoCatalogo, CatalogoItemDto[]>
+  filtros: FormularioFiltros
+  onCambio: (f: FormularioFiltros) => void
+  onBuscar: () => void
+  onLimpiar: () => void
+  buscando: boolean
+}) {
+  const campo = (clave: keyof BuscarUsuariosFiltros) => ({
+    id: `filtro-${clave}`,
+    value: filtros[clave],
+    onChange: (e: { target: { value: string } }) => onCambio({ ...filtros, [clave]: e.target.value }),
+    className: inputClase,
+  })
+  return (
+    <form role='search' aria-label='Buscar usuarios' className='mb-4 rounded bg-surface-container-low p-4'
+      onSubmit={(e) => { e.preventDefault(); onBuscar() }}>
+      <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5'>
+        <div className='lg:col-span-2'>
+          <label htmlFor='filtro-nombre' className={labelClase}>Nombre o usuario</label>
+          <input {...campo('nombre')} maxLength={100} placeholder='Ej. Pérez' />
+        </div>
+        <div>
+          <label htmlFor='filtro-documento' className={labelClase}>DNI / CE</label>
+          <input {...campo('documento')} maxLength={12} inputMode='text' placeholder='Ej. 4567' />
+        </div>
+        <div>
+          <label htmlFor='filtro-sedeId' className={labelClase}>Sede</label>
+          <select {...campo('sedeId')}>
+            <option value=''>Todas</option>
+            {catalogos.sedes.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor='filtro-puestoId' className={labelClase}>Puesto</label>
+          <select {...campo('puestoId')}>
+            <option value=''>Todos</option>
+            {catalogos.puestos.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor='filtro-estado' className={labelClase}>Estado</label>
+          <select {...campo('estado')}>
+            <option value=''>Todos</option>
+            <option value='activo'>Activos</option>
+            <option value='inactivo'>Inactivos</option>
+          </select>
+        </div>
+        <div className='flex items-end gap-2 sm:col-span-2 lg:col-span-4 lg:justify-end'>
+          <button type='button' onClick={onLimpiar}
+            className='rounded bg-surface-container-highest px-4 py-2 text-on-surface'>Limpiar</button>
+          <button type='submit' disabled={buscando}
+            className='rounded bg-primary px-5 py-2 font-medium text-on-primary disabled:opacity-60'>
+            {buscando ? 'Buscando…' : 'Buscar'}
+          </button>
+        </div>
+      </div>
+    </form>
+  )
+}
+
+function Paginacion({ resultado, onPagina, buscando }: {
+  resultado: BuscarUsuariosResponseDto; onPagina: (p: number) => void; buscando: boolean
+}) {
+  const { pagina, paginas, total, tamano } = resultado
+  const desde = total === 0 ? 0 : (pagina - 1) * tamano + 1
+  const hasta = Math.min(pagina * tamano, total)
+  const boton = 'rounded px-3 py-1 text-body-sm text-on-surface hover:bg-surface-container-high disabled:opacity-40 disabled:hover:bg-transparent'
+  return (
+    <nav aria-label='Paginación' className='flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-body-sm text-on-surface-variant'>
+      <span>{total === 0 ? 'Sin resultados' : `${desde}–${hasta} de ${total.toLocaleString('es-PE')}`}</span>
+      {paginas > 1 && (
+        <div className='flex items-center gap-1'>
+          <button type='button' className={boton} disabled={buscando || pagina <= 1} onClick={() => onPagina(pagina - 1)}>Anterior</button>
+          <span className='px-2'>Página {pagina} de {paginas}</span>
+          <button type='button' className={boton} disabled={buscando || pagina >= paginas} onClick={() => onPagina(pagina + 1)}>Siguiente</button>
+        </div>
+      )}
+    </nav>
+  )
+}
+
 export function UsuariosPage() {
-  const [usuarios, setUsuarios] = useState<UsuarioListadoDto[]>([])
   const [catalogos, setCatalogos] = useState<Record<TipoCatalogo, CatalogoItemDto[]>>({ sedes: [], areas: [], puestos: [] })
-  const [cargando, setCargando] = useState(true)
+  const [filtros, setFiltros] = useState(FILTROS_VACIOS)
+  const [aplicados, setAplicados] = useState<BuscarUsuariosFiltros | null>(null)
+  const [resultado, setResultado] = useState<BuscarUsuariosResponseDto | null>(null)
+  const [cargando, setCargando] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [credencial, setCredencial] = useState<Credencial | null>(null)
   const [pendiente, setPendiente] = useState<{ usuario: UsuarioListadoDto; accion: Accion } | null>(null)
   const yo = obtenerUsuarioSesion()?.id
+  const usuarios = resultado?.items ?? []
 
-  const cargar = useCallback(async () => {
+  useEffect(() => {
+    void Promise.all([listarCatalogo('sedes'), listarCatalogo('areas'), listarCatalogo('puestos')])
+      .then(([sedes, areas, puestos]) => setCatalogos({ sedes, areas, puestos }))
+      .catch((e) => setError(e instanceof Error ? e.message : 'No se pudieron cargar los catálogos'))
+  }, [])
+
+  const ejecutar = useCallback(async (f: BuscarUsuariosFiltros, pagina: number) => {
+    setCargando(true)
     try {
-      const [lista, sedes, areas, puestos] = await Promise.all([
-        listarUsuarios(), listarCatalogo('sedes'), listarCatalogo('areas'), listarCatalogo('puestos'),
-      ])
-      setUsuarios(lista)
-      setCatalogos({ sedes, areas, puestos })
+      setResultado(await buscarUsuarios(f, pagina))
+      setAplicados(f)
       setError(null)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo cargar el listado')
+      setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
     } finally {
       setCargando(false)
     }
   }, [])
 
-  useEffect(() => {
-    void cargar()
-  }, [cargar])
+  function buscar() {
+    const { limpios, error: invalido } = validarFiltros(filtros)
+    if (!limpios) return setError(invalido)
+    void ejecutar(limpios, 1)
+  }
+
+  function limpiar() {
+    setFiltros(FILTROS_VACIOS)
+    setAplicados(null)
+    setResultado(null)
+    setError(null)
+  }
+
+  /** Vuelve a pedir la página actual (tras desactivar, reactivar o restablecer). */
+  const cargar = useCallback(() => {
+    if (aplicados) void ejecutar(aplicados, resultado?.pagina ?? 1)
+  }, [aplicados, resultado?.pagina, ejecutar])
 
   const agregarCatalogo = (tipo: TipoCatalogo, item: CatalogoItemDto) =>
     setCatalogos((c) => ({ ...c, [tipo]: [...c[tipo], item].sort((a, b) => a.nombre.localeCompare(b.nombre)) }))
@@ -366,6 +488,8 @@ export function UsuariosPage() {
       <main className='grid grid-cols-1 gap-6 px-4 py-6 sm:px-8 lg:px-12 xl:grid-cols-12'>
         <section className='min-w-0 xl:col-span-8'>
           <h1 className='mb-4 font-headline-sm text-headline-sm font-semibold text-on-surface'>Usuarios</h1>
+          <BarraFiltros catalogos={catalogos} filtros={filtros} onCambio={setFiltros} onBuscar={buscar}
+            onLimpiar={limpiar} buscando={cargando} />
           {error && <p role='alert' className='mb-4 text-error'>{error}</p>}
           <div className='w-full overflow-x-auto rounded bg-surface-container-low'>
             <table className='w-full border-collapse text-left'>
@@ -381,9 +505,14 @@ export function UsuariosPage() {
                 </tr>
               </thead>
               <tbody className='divide-y divide-surface-container-high/40 font-body-sm text-body-sm'>
-                {cargando && <tr><td colSpan={7} className='px-4 py-6 text-center text-outline'>Cargando…</td></tr>}
-                {!cargando && usuarios.length === 0 && (
-                  <tr><td colSpan={7} className='px-4 py-6 text-center text-outline'>Aún no hay usuarios.</td></tr>
+                {cargando && !resultado && <tr><td colSpan={7} className='px-4 py-6 text-center text-outline'>Buscando…</td></tr>}
+                {!cargando && !resultado && (
+                  <tr><td colSpan={7} className='px-4 py-6 text-center text-outline'>
+                    Aplica al menos un filtro y pulsa <strong>Buscar</strong> para ver usuarios.
+                  </td></tr>
+                )}
+                {resultado && usuarios.length === 0 && (
+                  <tr><td colSpan={7} className='px-4 py-6 text-center text-outline'>Ningún usuario cumple los filtros.</td></tr>
                 )}
                 {usuarios.map((u) => (
                   <tr key={u.id} className={
@@ -433,6 +562,10 @@ export function UsuariosPage() {
                 ))}
               </tbody>
             </table>
+            {resultado && (
+              <Paginacion resultado={resultado} buscando={cargando}
+                onPagina={(p) => aplicados && void ejecutar(aplicados, p)} />
+            )}
           </div>
         </section>
         <aside className='xl:col-span-4'>
@@ -442,7 +575,10 @@ export function UsuariosPage() {
                 onCreado={(r) => {
                   setCredencial({ titulo: 'Usuario creado', usuario: r.usuario, password: r.passwordTemporal })
                   notify.success('Usuario creado', r.usuario.usuario)
-                  void cargar()
+                  // Muestra al recién creado en el listado (HU-08 CA1) buscándolo por su documento.
+                  const porDocumento = { ...FILTROS_VACIOS, documento: r.usuario.numeroDocumento ?? '' }
+                  setFiltros(porDocumento)
+                  void ejecutar({ documento: r.usuario.numeroDocumento ?? r.usuario.usuario }, 1)
                 }} />}
         </aside>
       </main>

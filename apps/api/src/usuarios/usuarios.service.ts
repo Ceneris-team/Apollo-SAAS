@@ -7,6 +7,7 @@ import {
 import { Prisma } from '../generated/prisma/client';
 import { generarPasswordTemporal } from '../empresas/empresas.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { BuscarUsuariosDto, MSJ_SIN_FILTROS, tieneFiltros } from './dto/buscar-usuarios.dto';
 import { CE_REGEX, CrearUsuarioDto, DNI_REGEX } from './dto/crear-usuario.dto';
 import { elegirUsuarioLibre, normalizar } from './nombre-usuario';
 import { hashPassword } from '../auth/password';
@@ -44,13 +45,35 @@ const SELECCION_LISTADO = {
 export class UsuariosService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** Todo se filtra por empresaId de la sesión: nunca se ve otra empresa. */
-  listar(empresaId: string) {
-    return this.prisma.usuario.findMany({
-      where: { empresaId },
-      orderBy: { creadoEn: 'desc' },
-      select: SELECCION_LISTADO,
-    });
+  /**
+   * HU-10: búsqueda paginada. Todos los filtros se combinan con Y y siempre
+   * dentro de la empresa de la sesión: nunca se ve otra empresa.
+   */
+  async buscar(empresaId: string, dto: BuscarUsuariosDto) {
+    if (!tieneFiltros(dto)) throw new BadRequestException(MSJ_SIN_FILTROS);
+
+    // Cada palabra del nombre debe aparecer (en nombres, apellidos o usuario).
+    const palabras = normalizar(dto.nombre ?? '').split(/\s+/).filter(Boolean);
+    const where: Prisma.UsuarioWhereInput = {
+      empresaId,
+      AND: palabras.map((p) => ({ busqueda: { contains: p } })),
+      ...(dto.documento && { numeroDocumento: { contains: dto.documento } }),
+      ...(dto.sedeId && { sedeId: dto.sedeId }),
+      ...(dto.puestoId && { puestoId: dto.puestoId }),
+      ...(dto.estado && { activo: dto.estado === 'activo' }),
+    };
+    const { pagina, tamano } = dto;
+    const [total, items] = await this.prisma.$transaction([
+      this.prisma.usuario.count({ where }),
+      this.prisma.usuario.findMany({
+        where,
+        orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }],
+        skip: (pagina - 1) * tamano,
+        take: tamano,
+        select: SELECCION_LISTADO,
+      }),
+    ]);
+    return { items, total, pagina, tamano, paginas: Math.ceil(total / tamano) };
   }
 
   async sugerirUsuario(empresaId: string, nombres: string, apellidos: string) {

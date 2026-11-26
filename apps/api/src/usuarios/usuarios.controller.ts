@@ -1,5 +1,16 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { BuscarUsuariosDto } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { UsuariosService } from './usuarios.service';
 
@@ -9,9 +20,13 @@ import { UsuariosService } from './usuarios.service';
 export class UsuariosController {
   constructor(private readonly usuarios: UsuariosService) {}
 
+  /** HU-10: búsqueda paginada; exige al menos un filtro por el volumen de registros. */
   @Get()
-  listar(@UsuarioActual() sesion: UsuarioSesion) {
-    return this.usuarios.listar(sesion.empresaId!);
+  buscar(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Query() filtros: BuscarUsuariosDto,
+  ) {
+    return this.usuarios.buscar(sesion.empresaId!, filtros);
   }
 
   @Get('sugerir')
