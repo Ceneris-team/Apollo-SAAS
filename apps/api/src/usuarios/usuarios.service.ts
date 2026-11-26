@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
 import { Prisma } from '../generated/prisma/client';
@@ -16,6 +17,11 @@ export const msjDocumentoDuplicado = (tipo: 'DNI' | 'CE') =>
     : 'El carné de extranjería ya está registrado en tu empresa';
 export const MSJ_USUARIO_DUPLICADO = 'El nombre de usuario ya existe en tu empresa';
 export const MSJ_EMAIL_DUPLICADO = 'El correo ya está registrado en tu empresa';
+export const MSJ_YA_INACTIVO = 'El usuario ya está desactivado';
+export const MSJ_YA_ACTIVO = 'El usuario ya está activo';
+export const MSJ_REACTIVAR_PRIMERO =
+  'El usuario está desactivado: reactívalo antes de restablecer su contraseña';
+export const MSJ_NO_A_SI_MISMO ='No puedes realizar esta acción sobre tu propio usuario';
 
 const SELECCION_LISTADO = {
   id: true,
@@ -100,6 +106,54 @@ export class UsuariosService {
     } catch (error) {
       throw this.traducirDuplicado(error, dto.tipoDocumento);
     }
+  }
+
+  /**
+   * HU-11: desactivación lógica. Solo cambia `activo`; el usuario y todo su
+   * historial se conservan. El login y el guard de sesión ya niegan el acceso a
+   * usuarios inactivos (también a sesiones abiertas).
+   */
+  async cambiarActivo(empresaId: string, adminId: string, usuarioId: string, activo: boolean) {
+    await this.buscarGestionable(empresaId, adminId, usuarioId);
+    const { count } = await this.prisma.usuario.updateMany({
+      where: { id: usuarioId, empresaId, activo: !activo },
+      data: { activo },
+    });
+    if (count === 0) {
+      throw new ConflictException(activo ? MSJ_YA_ACTIVO : MSJ_YA_INACTIVO);
+    }
+    return this.prisma.usuario.findUniqueOrThrow({ where: { id: usuarioId }, select: SELECCION_LISTADO });
+  }
+
+  /** HU-11: nueva contraseña temporal que el usuario deberá cambiar en su próximo ingreso. */
+  async restablecerPassword(empresaId: string, adminId: string, usuarioId: string) {
+    await this.buscarGestionable(empresaId, adminId, usuarioId);
+    const passwordTemporal = generarPasswordTemporal();
+    // Solo usuarios activos: a uno desactivado no se le entrega una clave nueva
+    // (la pantalla también deshabilita el botón).
+    const { count } = await this.prisma.usuario.updateMany({
+      where: { id: usuarioId, empresaId, activo: true },
+      data: {
+        passwordHash: await bcrypt.hash(passwordTemporal, 12),
+        debeCambiarPassword: true,
+        // Cierra todas las sesiones abiertas con la contraseña anterior.
+        sesionesDesde: new Date(),
+      },
+    });
+    if (count === 0) throw new ConflictException(MSJ_REACTIVAR_PRIMERO);
+    // Se devuelve una sola vez; en BD solo queda el hash.
+    return { passwordTemporal };
+  }
+
+  /** El usuario debe ser de la empresa del administrador y no puede ser él mismo. */
+  private async buscarGestionable(empresaId: string, adminId: string, usuarioId: string) {
+    if (usuarioId === adminId) throw new BadRequestException(MSJ_NO_A_SI_MISMO);
+    const usuario = await this.prisma.usuario.findFirst({
+      where: { id: usuarioId, empresaId },
+      select: { id: true },
+    });
+    // 404 también para usuarios de otra empresa: no se revela que existen.
+    if (!usuario) throw new NotFoundException('El usuario no existe en tu empresa');
   }
 
   /** La sede, el área y el puesto deben ser de la misma empresa que el administrador. */

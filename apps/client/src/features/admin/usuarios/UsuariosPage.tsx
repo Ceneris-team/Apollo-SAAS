@@ -10,10 +10,12 @@ import {
   type TipoDocumento,
   type UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
-import { cerrarSesion, obtenerToken } from '../../../shared/lib/sesion'
+import { cerrarSesion, obtenerToken, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { LogoMarca } from '../../../shared/components/Logo'
 import { notify } from '../../../shared/lib/toast'
-import { crearCatalogo, crearUsuario, listarCatalogo, listarUsuarios, sugerirUsuario } from './usuariosApi'
+import {
+  cambiarActivoUsuario, crearCatalogo, crearUsuario, listarCatalogo, listarUsuarios, restablecerPassword, sugerirUsuario,
+} from './usuariosApi'
 
 const inputClase =
   'w-full rounded border border-surface-container-high bg-surface-container-lowest p-2 text-on-surface focus:ring-1 focus:ring-primary'
@@ -207,22 +209,105 @@ function FormularioUsuario({ catalogos, onCatalogo, onCreado }: {
   )
 }
 
-function PasswordTemporal({ resultado, onListo }: { resultado: CrearUsuarioResponseDto; onListo: () => void }) {
-  const { usuario } = resultado
+interface Credencial {
+  titulo: string
+  usuario: Pick<UsuarioListadoDto, 'id' | 'nombres' | 'apellidos' | 'usuario'>
+  password: string
+}
+
+/** Contraseña temporal recién generada (alta o restablecimiento). Se muestra una sola vez. */
+function PasswordTemporal({ credencial, onListo }: { credencial: Credencial; onListo: () => void }) {
+  const { usuario } = credencial
   return (
     <div className='flex flex-col gap-3 rounded bg-surface-container-low p-6'>
-      <h2 className='font-headline-sm text-headline-sm font-semibold text-on-surface'>Usuario creado</h2>
+      <h2 className='font-headline-sm text-headline-sm font-semibold text-on-surface'>{credencial.titulo}</h2>
       <p className='text-body-sm text-on-surface-variant'>
         {usuario.nombres} {usuario.apellidos} · usuario <strong className='text-on-surface'>{usuario.usuario}</strong>
       </p>
       <div className='rounded bg-surface-container-highest p-3'>
         <p className={labelClase}>Contraseña temporal</p>
-        <code className='select-all font-code-sm text-headline-sm text-tertiary'>{resultado.passwordTemporal}</code>
+        <code className='select-all font-code-sm text-headline-sm text-tertiary'>{credencial.password}</code>
       </div>
       <p className='text-body-sm text-outline'>
-        Entrégala al trabajador: no se volverá a mostrar. Deberá cambiarla en su primer ingreso.
+        Entrégala al trabajador: no se volverá a mostrar. Deberá cambiarla en su próximo ingreso.
       </p>
       <button type='button' onClick={onListo} className='rounded bg-primary py-2 font-medium text-on-primary'>Listo</button>
+    </div>
+  )
+}
+
+type Accion = 'desactivar' | 'reactivar' | 'restablecer'
+
+const TEXTO_ACCION: Record<Accion, { titulo: string; boton: string; detalle: string }> = {
+  desactivar: {
+    titulo: 'Desactivar usuario',
+    boton: 'Desactivar',
+    detalle: 'no podrá iniciar sesión y se cerrarán sus sesiones abiertas. Su historial se conserva y puedes reactivarlo cuando quieras.',
+  },
+  reactivar: {
+    titulo: 'Reactivar usuario',
+    boton: 'Reactivar',
+    detalle: 'podrá volver a iniciar sesión con su contraseña actual.',
+  },
+  restablecer: {
+    titulo: 'Restablecer contraseña',
+    boton: 'Restablecer',
+    detalle: 'recibirá una nueva contraseña temporal y deberá cambiarla en su próximo ingreso. La contraseña anterior deja de funcionar.',
+  },
+}
+
+/** Confirmación de las acciones de HU-11. */
+function DialogoAccion({ usuario, accion, onCerrar, onHecho }: {
+  usuario: UsuarioListadoDto
+  accion: Accion
+  onCerrar: () => void
+  onHecho: (password?: string) => void
+}) {
+  const [error, setError] = useState<string | null>(null)
+  const [guardando, setGuardando] = useState(false)
+  const texto = TEXTO_ACCION[accion]
+  const peligro = accion === 'desactivar'
+
+  useEffect(() => {
+    const alPresionar = (e: KeyboardEvent) => { if (e.key === 'Escape') onCerrar() }
+    window.addEventListener('keydown', alPresionar)
+    return () => window.removeEventListener('keydown', alPresionar)
+  }, [onCerrar])
+
+  async function confirmar() {
+    setGuardando(true)
+    setError(null)
+    try {
+      if (accion === 'restablecer') {
+        onHecho((await restablecerPassword(usuario.id)).passwordTemporal)
+      } else {
+        await cambiarActivoUsuario(usuario.id, accion === 'reactivar')
+        notify.success(accion === 'reactivar' ? 'Usuario reactivado' : 'Usuario desactivado', usuario.usuario)
+        onHecho()
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo completar la operación')
+      setGuardando(false)
+    }
+  }
+
+  return (
+    <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4' onClick={onCerrar}>
+      <div role='dialog' aria-modal='true' aria-labelledby='titulo-accion'
+        className='w-full max-w-[28rem] rounded bg-surface-container-lowest p-6 shadow-lg' onClick={(e) => e.stopPropagation()}>
+        <h2 id='titulo-accion' className='font-headline-sm text-headline-sm font-semibold text-on-surface'>{texto.titulo}</h2>
+        <p className='mt-2 text-body-sm text-on-surface-variant'>
+          <strong className='text-on-surface'>{usuario.nombres} {usuario.apellidos}</strong> ({usuario.usuario}) {texto.detalle}
+        </p>
+        {error && <p role='alert' className='mt-3 rounded border border-error-container bg-error-container/40 p-3 text-error'>{error}</p>}
+        <div className='mt-5 flex gap-3'>
+          <button type='button' onClick={onCerrar} className='flex-1 rounded bg-surface-container-high py-2 text-on-surface'>Cancelar</button>
+          <button type='button' onClick={confirmar} disabled={guardando}
+            className={'flex-1 rounded py-2 font-medium disabled:opacity-60 ' + (peligro ? 'bg-error text-on-error' : 'bg-primary text-on-primary')}>
+            {guardando ? 'Guardando…' : texto.boton}
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
@@ -232,7 +317,9 @@ export function UsuariosPage() {
   const [catalogos, setCatalogos] = useState<Record<TipoCatalogo, CatalogoItemDto[]>>({ sedes: [], areas: [], puestos: [] })
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [creado, setCreado] = useState<CrearUsuarioResponseDto | null>(null)
+  const [credencial, setCredencial] = useState<Credencial | null>(null)
+  const [pendiente, setPendiente] = useState<{ usuario: UsuarioListadoDto; accion: Accion } | null>(null)
+  const yo = obtenerUsuarioSesion()?.id
 
   const cargar = useCallback(async () => {
     try {
@@ -267,6 +354,16 @@ export function UsuariosPage() {
         <button type='button' onClick={() => cerrarSesion()}
           className='ml-auto rounded px-3 py-1 text-body-sm text-on-surface-variant hover:bg-surface-container-high'>Cerrar sesión</button>
       </header>
+      {pendiente && (
+        <DialogoAccion usuario={pendiente.usuario} accion={pendiente.accion} onCerrar={() => { setPendiente(null); void cargar() }}
+          onHecho={(password) => {
+            if (password) {
+              setCredencial({ titulo: 'Contraseña restablecida', usuario: pendiente.usuario, password })
+            }
+            setPendiente(null)
+            void cargar()
+          }} />
+      )}
       <main className='grid grid-cols-1 gap-6 px-4 py-6 sm:px-8 lg:px-12 xl:grid-cols-12'>
         <section className='min-w-0 xl:col-span-8'>
           <h1 className='mb-4 font-headline-sm text-headline-sm font-semibold text-on-surface'>Usuarios</h1>
@@ -280,15 +377,18 @@ export function UsuariosPage() {
                   <th className='px-4 py-2.5 font-semibold'>Rol</th>
                   <th className='px-4 py-2.5 font-semibold'>Sede / Área</th>
                   <th className='px-4 py-2.5 font-semibold'>Puesto</th>
+                  <th className='px-4 py-2.5 text-center font-semibold'>Estado</th>
+                  <th className='px-4 py-2.5 text-center font-semibold'>Acciones</th>
                 </tr>
               </thead>
               <tbody className='divide-y divide-surface-container-high/40 font-body-sm text-body-sm'>
-                {cargando && <tr><td colSpan={5} className='px-4 py-6 text-center text-outline'>Cargando…</td></tr>}
+                {cargando && <tr><td colSpan={7} className='px-4 py-6 text-center text-outline'>Cargando…</td></tr>}
                 {!cargando && usuarios.length === 0 && (
-                  <tr><td colSpan={5} className='px-4 py-6 text-center text-outline'>Aún no hay usuarios.</td></tr>
+                  <tr><td colSpan={7} className='px-4 py-6 text-center text-outline'>Aún no hay usuarios.</td></tr>
                 )}
                 {usuarios.map((u) => (
-                  <tr key={u.id} className={u.id === creado?.usuario.id ? 'bg-surface-container-highest/60' : ''}>
+                  <tr key={u.id} className={
+                    (u.id === credencial?.usuario.id ? 'bg-surface-container-highest/60 ' : '') + (u.activo ? '' : 'opacity-60')}>
                     <td className='px-4 py-2.5'>
                       <div className='flex flex-col'>
                         <span className='font-semibold text-on-surface'>{u.nombres} {u.apellidos}</span>
@@ -306,6 +406,30 @@ export function UsuariosPage() {
                       </div>
                     </td>
                     <td className='px-4 py-2.5 text-on-surface'>{u.puesto?.nombre ?? '—'}</td>
+                    <td className='px-4 py-2.5 text-center'>
+                      <span className={'rounded px-2 py-0.5 font-label-sm text-[10px] font-semibold uppercase tracking-wider ' +
+                        (u.activo ? 'bg-tertiary-container text-on-tertiary-container' : 'bg-error-container text-on-error-container')}>
+                        {u.activo ? 'Activo' : 'Inactivo'}
+                      </span>
+                    </td>
+                    <td className='px-4 py-2.5'>
+                      {u.id === yo ? (
+                        <span className='block text-center text-[10px] text-outline'>Tu usuario</span>
+                      ) : (
+                        <div className='flex justify-center gap-1.5'>
+                          <button type='button' onClick={() => setPendiente({ usuario: u, accion: 'restablecer' })}
+                            disabled={!u.activo} title={u.activo ? undefined : 'Reactívalo primero'}
+                            className='rounded border border-primary/40 px-2 py-1 font-label-sm text-[10px] font-semibold uppercase text-primary hover:bg-surface-container-high disabled:opacity-40'>
+                            Restablecer clave
+                          </button>
+                          <button type='button' onClick={() => setPendiente({ usuario: u, accion: u.activo ? 'desactivar' : 'reactivar' })}
+                            className={'rounded px-2 py-1 font-label-sm text-[10px] font-semibold uppercase ' +
+                              (u.activo ? 'border border-error/60 text-error hover:bg-error-container/40' : 'bg-primary text-on-primary')}>
+                            {u.activo ? 'Desactivar' : 'Reactivar'}
+                          </button>
+                        </div>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -313,10 +437,14 @@ export function UsuariosPage() {
           </div>
         </section>
         <aside className='xl:col-span-4'>
-          {creado
-            ? <PasswordTemporal resultado={creado} onListo={() => setCreado(null)} />
+          {credencial
+            ? <PasswordTemporal credencial={credencial} onListo={() => setCredencial(null)} />
             : <FormularioUsuario catalogos={catalogos} onCatalogo={agregarCatalogo}
-                onCreado={(r) => { setCreado(r); notify.success('Usuario creado', r.usuario.usuario); void cargar() }} />}
+                onCreado={(r) => {
+                  setCredencial({ titulo: 'Usuario creado', usuario: r.usuario, password: r.passwordTemporal })
+                  notify.success('Usuario creado', r.usuario.usuario)
+                  void cargar()
+                }} />}
         </aside>
       </main>
     </div>

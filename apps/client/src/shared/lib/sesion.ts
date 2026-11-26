@@ -60,3 +60,8 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
   }
   return respuesta
 }
+
+/** Usuario de la sesión actual (o null si no hay o no se puede leer). */
+export function obtenerUsuarioSesion(): UsuarioSesion | null {
+  try { return JSON.parse(leer(CLAVE_USUARIO) ?? 'null') } catch { return null }
+}

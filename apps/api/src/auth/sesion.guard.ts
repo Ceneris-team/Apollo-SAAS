@@ -41,8 +41,9 @@ export class SesionGuard implements CanActivate {
     if (tipo !== 'Bearer' || !token) throw new UnauthorizedException(MSJ_SESION);
 
     let sub: string;
+    let iat: number;
     try {
-      ({ sub } = await this.jwt.verifyAsync<{ sub: string }>(token));
+      ({ sub, iat } = await this.jwt.verifyAsync<{ sub: string; iat: number }>(token));
     } catch {
       throw new UnauthorizedException(MSJ_SESION);
     }
@@ -56,10 +57,15 @@ export class SesionGuard implements CanActivate {
         rol: true,
         empresaId: true,
         activo: true,
+        sesionesDesde: true,
         empresa: { select: { estado: true } },
       },
     });
     if (!usuario) throw new UnauthorizedException(MSJ_SESION);
+    // Token emitido antes de un restablecimiento de contraseña: ya no vale.
+    if (usuario.sesionesDesde && iat < Math.floor(usuario.sesionesDesde.getTime() / 1000)) {
+      throw new UnauthorizedException(MSJ_SESION);
+    }
     if (!usuario.activo) throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
     if (usuario.empresa?.estado === 'SUSPENDIDA') {
       throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
