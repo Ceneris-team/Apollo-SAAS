@@ -1,25 +1,41 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-surface: #111318;
-  --color-surface-container-lowest: #0c0e13;
-  --color-surface-container-low: #191b21;
-  --color-surface-container: #1d2027;
-  --color-surface-container-high: #272a33;
-  --color-surface-container-highest: #30343e;
-  --color-on-surface: #e3e5ef;
-  --color-on-surface-variant: #bfc4d2;
-  --color-outline: #a1a8b9;
-  --color-primary: #adc6ff;
-  --color-primary-fixed-dim: #adc6ff;
-  --color-on-primary: #102d60;
-  --color-primary-container: #284477;
-  --color-on-primary-container: #d9e3ff;
-  --color-tertiary: #93d5b4;
-  --color-tertiary-container: #1c4835;
-  --color-on-tertiary-container: #b6f1d1;
-  --color-error: #ffb4ab;
-  --color-error-container: #642a2a;
+  /* Paleta Apollo (claro):
+     Azul profundo #123B66 · Azul océano #2878B8 · Celeste suave #8ECFE8
+     Blanco azulado #F7FBFE · Celeste casi pastel #E8F5FA · Gris azulado #60788C */
+  --color-apollo-azul: #123b66;
+  --color-apollo-oceano: #2878b8;
+  --color-apollo-celeste: #8ecfe8;
+  --color-apollo-fondo: #f7fbfe;
+  --color-apollo-superficie: #e8f5fa;
+  --color-apollo-gris: #60788c;
+
+  /* Superficies: de la más clara (inputs, cabeceras) a la más marcada (chips, botones secundarios) */
+  --color-surface: var(--color-apollo-fondo);
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: var(--color-apollo-superficie);
+  --color-surface-container: #ddeff7;
+  --color-surface-container-high: #c6e4f1;
+  --color-surface-container-highest: #b3dcee;
+  --color-on-surface: var(--color-apollo-azul);
+  --color-on-surface-variant: var(--color-apollo-gris);
+  --color-outline: var(--color-apollo-gris);
+  --color-primary: var(--color-apollo-azul);
+  --color-primary-fixed-dim: var(--color-apollo-azul);
+  --color-on-primary: #ffffff;
+  --color-primary-container: var(--color-apollo-oceano);
+  --color-on-primary-container: #ffffff;
+  --color-secondary: var(--color-apollo-oceano);
+  --color-accent: var(--color-apollo-celeste);
+  /* Estados (no forman parte de la paleta; ajustados para fondo claro) */
+  --color-tertiary: #1f7a55;
+  --color-tertiary-container: #d4f0e3;
+  --color-on-tertiary-container: #145c3f;
+  --color-error: #b3261e;
+  --color-on-error: #ffffff;
+  --color-error-container: #fbe3e1;
+  --color-on-error-container: #8c1d18;
   --color-background: var(--color-surface-container);
   --color-foreground: var(--color-on-surface);
   --color-border: var(--color-surface-container-high);
@@ -48,7 +64,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
