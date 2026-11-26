@@ -3,8 +3,8 @@ import { Reflector } from '@nestjs/core'
 import type { Request, Response } from 'express'
 import { Rol } from '../generated/prisma/enums'
 import { AuthService } from './auth.service'
-import { ES_PUBLICO, PERMITE_CLAVE_TEMPORAL, ROLES, UsuarioSesion } from './decoradores'
-import { MSJ_CAMBIAR_PASSWORD, MSJ_SESION, MSJ_SIN_PERMISO } from './mensajes'
+import { ES_PUBLICO, ROLES, UsuarioSesion } from './decoradores'
+import { MSJ_SESION, MSJ_SIN_PERMISO } from './mensajes'
 
 const COOKIE_NAME = 'apollo_session'
 
@@ -31,11 +31,6 @@ export class SesionGuard implements CanActivate {
       companySubdomain: session.usuario.companySubdomain,
       debeCambiarPassword: session.usuario.debeCambiarPassword,
     }
-    // HU-07: con contraseña temporal solo se puede consultar la sesión y cambiarla.
-    if (session.usuario.debeCambiarPassword && !this.reflector.getAllAndOverride<boolean>(PERMITE_CLAVE_TEMPORAL, objetivos)) {
-      throw new ForbiddenException(MSJ_CAMBIAR_PASSWORD)
-    }
-
     const roles = this.reflector.getAllAndOverride<Rol[]>(ROLES, objetivos)
     if (roles?.length && !roles.includes(request.usuario.rol)) throw new ForbiddenException(MSJ_SIN_PERMISO)
 

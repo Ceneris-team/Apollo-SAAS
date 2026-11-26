@@ -11,14 +11,6 @@ export const ROLES = 'roles';
 /** Ruta accesible sin sesión (p. ej. el login). */
 export const Publico = () => SetMetadata(ES_PUBLICO, true);
 
-export const PERMITE_CLAVE_TEMPORAL = 'permiteClaveTemporal';
-
-/**
- * HU-07: ruta usable aunque el usuario aún deba cambiar su contraseña temporal
- * (todas las demás responden 403 hasta que la cambie).
- */
-export const PermiteClaveTemporal = () => SetMetadata(PERMITE_CLAVE_TEMPORAL, true);
-
 /** Restringe la ruta (o el controlador) a estos roles. */
 export const Roles = (...roles: Rol[]) => SetMetadata(ROLES, roles);
 
