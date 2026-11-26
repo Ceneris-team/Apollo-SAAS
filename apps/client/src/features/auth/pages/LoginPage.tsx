@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { LogoCompleto } from '../../../shared/components/Logo'
-import { tomarAvisoLogin } from '../../../shared/lib/sesion'
+import { guardarUsuarioSesion, tomarAvisoLogin } from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
 
 export function LoginPage() {
@@ -39,6 +39,7 @@ export function LoginPage() {
 
       if (recordarUsuario) localStorage.setItem('apollo-usuario', usuario.trim())
       else localStorage.removeItem('apollo-usuario')
+      guardarUsuarioSesion(data.user)
       notify.success('Inicio de sesión exitoso')
       const destinos: Record<string, string> = {
         SUPERADMIN: '/superadmin/empresas',

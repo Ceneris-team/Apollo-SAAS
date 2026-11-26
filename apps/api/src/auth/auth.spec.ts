@@ -20,6 +20,7 @@ function crearDb() {
     empresaId: EMPRESA_ID,
     activo: true,
     debeCambiarPassword: false,
+    sesionesDesde: null,
     passwordHash: '',
     empresa: { id: EMPRESA_ID, estado: 'ACTIVA', subdominio: 'demo' },
   }
@@ -37,7 +38,7 @@ function crearDb() {
       }),
     },
     sesion: {
-      create: jest.fn(async ({ data }: any) => { sesion = { ...data, id: 'session-1', revocadaEn: null, usuario: cuenta, empresa: cuenta.empresa }; return sesion }),
+      create: jest.fn(async ({ data }: any) => { sesion = { ...data, id: 'session-1', creadaEn: new Date(), revocadaEn: null, usuario: cuenta, empresa: cuenta.empresa }; return sesion }),
       findUnique: jest.fn(async () => sesion),
       update: jest.fn(async ({ data }: any) => { Object.assign(sesion, data); return sesion }),
       updateMany: jest.fn(async ({ data }: any) => { if (sesion) Object.assign(sesion, data); return { count: sesion ? 1 : 0 } }),
@@ -114,6 +115,18 @@ describe('HU-06 login y sesión', () => {
     state.cuenta.empresa.estado = 'SUSPENDIDA'
     await expect(auth.login({ usuario: 'ana.demo', password: 'Correcta-123', subdominio: 'demo' }))
       .rejects.toThrow(MSJ_EMPRESA_SUSPENDIDA)
+  })
+
+  it('HU-11: invalida una sesión creada antes del restablecimiento de contraseña', async () => {
+    const result = await auth.login({ usuario: 'ana.demo', password: 'Correcta-123', subdominio: 'demo' })
+    state.cuenta.sesionesDesde = new Date(Date.now() + 1_000)
+    expect(await auth.resolverSesion(result.token)).toBeNull()
+  })
+
+  it('HU-11: bloquea el acceso de un usuario desactivado', async () => {
+    const result = await auth.login({ usuario: 'ana.demo', password: 'Correcta-123', subdominio: 'demo' })
+    state.cuenta.activo = false
+    await expect(auth.resolverSesion(result.token)).rejects.toThrow('Tu usuario está desactivado')
   })
 })
 

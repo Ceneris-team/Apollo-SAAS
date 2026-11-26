@@ -2,12 +2,19 @@ import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { LoginPage } from './features/auth/pages/LoginPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
 import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
+import { useVigilanteSesion } from './shared/hooks/useVigilanteSesion'
+
+/** Páginas que requieren sesión: se revisa periódicamente que siga siendo válida. */
+function ConSesion({ children }: { children: React.ReactNode }) {
+  useVigilanteSesion()
+  return children
+}
 
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
 
   if (pathname === '/login') return <LoginPage />
-  if (pathname === '/superadmin/empresas') return <EmpresasPage />
-  if (pathname === '/admin/usuarios') return <UsuariosPage />
-  return <AdminDashboard />
+  if (pathname === '/superadmin/empresas') return <ConSesion><EmpresasPage /></ConSesion>
+  if (pathname === '/admin/usuarios') return <ConSesion><UsuariosPage /></ConSesion>
+  return <ConSesion><AdminDashboard /></ConSesion>
 }

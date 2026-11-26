@@ -98,6 +98,8 @@ export class AuthService {
     if (!sesion || sesion.revocadaEn || sesion.expiraEn <= ahora) return null
     if (!sesion.usuario.activo) throw new ForbiddenException(MSJ_USUARIO_INACTIVO)
     if (sesion.empresa?.estado === 'SUSPENDIDA') throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA)
+    // HU-11 invalida las sesiones emitidas antes de un restablecimiento de clave.
+    if (sesion.usuario.sesionesDesde && sesion.creadaEn <= sesion.usuario.sesionesDesde) return null
 
     const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS)
     await this.prisma.sesion.update({ where: { id: sesion.id }, data: { ultimaActividad: ahora, expiraEn } })
