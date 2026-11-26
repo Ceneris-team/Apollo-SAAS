@@ -1,136 +1,161 @@
-import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import * as bcrypt from 'bcryptjs';
-import { AuthService } from './auth.service';
-import { MSJ_CREDENCIALES, MSJ_EMPRESA_SUSPENDIDA, MSJ_SIN_PERMISO } from './mensajes';
-import { SesionGuard } from './sesion.guard';
+import { ForbiddenException, UnauthorizedException } from '@nestjs/common'
+import { Reflector } from '@nestjs/core'
+import { AuthService } from './auth.service'
+import { MSJ_CREDENCIALES, MSJ_EMPRESA_SUSPENDIDA, MSJ_SESION } from './mensajes'
+import { hashPassword } from './password'
+import { SesionGuard } from './sesion.guard'
 
-const HASH = bcrypt.hashSync('Clave-123', 4);
+const EMPRESA_ID = '51e842e7-778f-48fd-9386-c284fe719212'
+const USUARIO_ID = '69af8e4b-ed35-4f44-8711-7723767a0e95'
+let passwordHash: string
 
-function usuario(estado: 'ACTIVA' | 'SUSPENDIDA' | null, extra = {}) {
-  return {
-    id: 'u1',
-    email: 'ana@x.pe',
-    rol: estado ? 'ADMINISTRADOR_EMPRESA' : 'SUPERADMIN',
-    empresaId: estado ? 'e1' : null,
+function crearDb() {
+  let intento: any = null
+  let sesion: any = null
+  const cuenta: any = {
+    id: USUARIO_ID,
+    email: null,
+    usuario: 'ana.demo',
+    rol: 'ADMINISTRADOR_EMPRESA',
+    empresaId: EMPRESA_ID,
     activo: true,
     debeCambiarPassword: false,
-    passwordHash: HASH,
-    empresa: estado ? { estado, subdominio: 'x' } : null,
-    ...extra,
-  };
+    sesionesDesde: null,
+    passwordHash: '',
+    empresa: { id: EMPRESA_ID, estado: 'ACTIVA', subdominio: 'demo' },
+  }
+  const tx = {
+    $executeRaw: jest.fn(async () => 1),
+    intentoLogin: {
+      findUnique: jest.fn(async () => intento),
+      upsert: jest.fn(async ({ create, update }: any) => { intento = { ...intento, ...create, ...update }; return intento }),
+      deleteMany: jest.fn(async () => { intento = null; return { count: 1 } }),
+    },
+    usuario: {
+      findFirst: jest.fn(async ({ where }: any) => {
+        if (where.empresaId === null) return null
+        return where.empresa?.subdominio === cuenta.empresa.subdominio && where.usuario === cuenta.usuario ? cuenta : null
+      }),
+    },
+    sesion: {
+      create: jest.fn(async ({ data }: any) => { sesion = { ...data, id: 'session-1', creadaEn: new Date(), revocadaEn: null, usuario: cuenta, empresa: cuenta.empresa }; return sesion }),
+      findUnique: jest.fn(async () => sesion),
+      update: jest.fn(async ({ data }: any) => { Object.assign(sesion, data); return sesion }),
+      updateMany: jest.fn(async ({ data }: any) => { if (sesion) Object.assign(sesion, data); return { count: sesion ? 1 : 0 } }),
+    },
+  }
+  return {
+    cuenta,
+    tx,
+    get intento() { return intento },
+    get sesion() { return sesion },
+    db: {
+      $transaction: jest.fn(async (callback: (transaction: typeof tx) => unknown) => callback(tx)),
+      ...tx,
+    },
+  }
 }
 
-describe('AuthService.login', () => {
-  let prisma: any;
-  let service: AuthService;
+describe('HU-06 login y sesión', () => {
+  let state: ReturnType<typeof crearDb>
+  let auth: AuthService
 
+  beforeAll(async () => { passwordHash = await hashPassword('Correcta-123') })
   beforeEach(() => {
-    prisma = { usuario: { findMany: jest.fn() } };
-    service = new AuthService(prisma, { signAsync: jest.fn().mockResolvedValue('tok') } as any);
-  });
+    jest.useFakeTimers()
+    state = crearDb()
+    state.cuenta.passwordHash = passwordHash
+    auth = new AuthService(state.db as any)
+  })
+  afterEach(() => jest.useRealTimers())
 
-  it('CA1: rechaza con mensaje claro si la empresa está suspendida', async () => {
-    prisma.usuario.findMany.mockResolvedValue([usuario('SUSPENDIDA')]);
-    await expect(
-      service.login({ email: 'ana@x.pe', password: 'Clave-123' }),
-    ).rejects.toThrow(new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA));
-  });
+  it('acepta usuario y contraseña y crea una sesión para la empresa y rol', async () => {
+    const result = await auth.login({ usuario: 'ANA.DEMO', password: 'Correcta-123', subdominio: 'demo' })
+    expect(result.usuario).toMatchObject({ role: 'ADMINISTRADOR_EMPRESA', tenantId: EMPRESA_ID, companySubdomain: 'demo' })
+    expect(state.sesion.tokenHash).not.toContain(result.token)
+    expect((await auth.resolverSesion(result.token))?.usuario.id).toBe(USUARIO_ID)
+  })
 
-  it('no revela la suspensión si la contraseña es incorrecta', async () => {
-    prisma.usuario.findMany.mockResolvedValue([usuario('SUSPENDIDA')]);
-    await expect(service.login({ email: 'ana@x.pe', password: 'mala' })).rejects.toThrow(
-      new UnauthorizedException(MSJ_CREDENCIALES),
-    );
-  });
+  it('responde con el mismo error genérico para una clave o usuario incorrectos', async () => {
+    await expect(auth.login({ usuario: 'ana.demo', password: 'mala', subdominio: 'demo' }))
+      .rejects.toThrow(new UnauthorizedException(MSJ_CREDENCIALES))
+    await expect(auth.login({ usuario: 'no.existe', password: 'Correcta-123', subdominio: 'demo' }))
+      .rejects.toThrow(new UnauthorizedException(MSJ_CREDENCIALES))
+  })
 
-  it('CA2: entra normalmente con la empresa activa', async () => {
-    prisma.usuario.findMany.mockResolvedValue([usuario('ACTIVA')]);
-    const r = await service.login({ email: 'ana@x.pe', password: 'Clave-123' });
-    expect(r.accessToken).toBe('tok');
-    expect(r.user.tenantId).toBe('e1');
-  });
+  it('bloquea al quinto fallo y rechaza durante quince minutos', async () => {
+    for (let i = 0; i < 5; i += 1) {
+      if (i < 4) {
+        await expect(auth.login({ usuario: 'ana.demo', password: 'mala', subdominio: 'demo' }))
+          .rejects.toThrow(new UnauthorizedException(MSJ_CREDENCIALES))
+      } else {
+        await expect(auth.login({ usuario: 'ana.demo', password: 'mala', subdominio: 'demo' }))
+          .rejects.toMatchObject({ status: 423 })
+      }
+    }
+    await expect(auth.login({ usuario: 'ana.demo', password: 'Correcta-123', subdominio: 'demo' }))
+      .rejects.toMatchObject({ status: 423 })
+    jest.advanceTimersByTime(15 * 60 * 1000 + 1)
+    await expect(auth.login({ usuario: 'ana.demo', password: 'mala', subdominio: 'demo' }))
+      .rejects.toThrow(new UnauthorizedException(MSJ_CREDENCIALES))
+    expect(state.intento.intentosFallidos).toBe(1)
+  })
 
-  it('correo inexistente da el mismo mensaje que clave incorrecta', async () => {
-    prisma.usuario.findMany.mockResolvedValue([]);
-    await expect(service.login({ email: 'no@x.pe', password: 'x' })).rejects.toThrow(MSJ_CREDENCIALES);
-  });
-});
+  it('extiende la sesión con actividad y vence tras treinta minutos inactiva', async () => {
+    const result = await auth.login({ usuario: 'ana.demo', password: 'Correcta-123', subdominio: 'demo' })
+    jest.advanceTimersByTime(29 * 60 * 1000)
+    expect(await auth.resolverSesion(result.token)).not.toBeNull()
+    jest.advanceTimersByTime(29 * 60 * 1000)
+    expect(await auth.resolverSesion(result.token)).not.toBeNull()
+    jest.advanceTimersByTime(30 * 60 * 1000 + 1)
+    expect(await auth.resolverSesion(result.token)).toBeNull()
+  })
+
+  it('rechaza sesión de una empresa suspendida aunque la contraseña sea correcta', async () => {
+    state.cuenta.empresa.estado = 'SUSPENDIDA'
+    await expect(auth.login({ usuario: 'ana.demo', password: 'Correcta-123', subdominio: 'demo' }))
+      .rejects.toThrow(MSJ_EMPRESA_SUSPENDIDA)
+  })
+
+  it('HU-11: invalida una sesión creada antes del restablecimiento de contraseña', async () => {
+    const result = await auth.login({ usuario: 'ana.demo', password: 'Correcta-123', subdominio: 'demo' })
+    state.cuenta.sesionesDesde = new Date(Date.now() + 1_000)
+    expect(await auth.resolverSesion(result.token)).toBeNull()
+  })
+
+  it('HU-11: bloquea el acceso de un usuario desactivado', async () => {
+    const result = await auth.login({ usuario: 'ana.demo', password: 'Correcta-123', subdominio: 'demo' })
+    state.cuenta.activo = false
+    await expect(auth.resolverSesion(result.token)).rejects.toThrow('Tu usuario está desactivado')
+  })
+})
 
 describe('SesionGuard', () => {
-  function contexto(headers: Record<string, string>) {
-    const peticion: any = { headers };
+  function guard(session: any, roles?: string[]) {
+    const reflector = new Reflector()
+    jest.spyOn(reflector, 'getAllAndOverride').mockImplementation((key) => key === 'roles' ? roles : false)
+    return new SesionGuard(reflector, { resolverSesion: jest.fn().mockResolvedValue(session) } as any)
+  }
+  function contexto(cookie?: string) {
+    const request: any = { headers: { cookie } }
+    const response: any = { setHeader: jest.fn() }
     return {
-      peticion,
-      ctx: {
-        getHandler: () => undefined,
-        getClass: () => undefined,
-        switchToHttp: () => ({ getRequest: () => peticion }),
-      } as any,
-    };
+      request,
+      response,
+      ctx: { getHandler: () => undefined, getClass: () => undefined, switchToHttp: () => ({ getRequest: () => request, getResponse: () => response }) } as any,
+    }
   }
 
-  function guard(datos: any, roles?: string[]) {
-    const reflector = new Reflector();
-    jest.spyOn(reflector, 'getAllAndOverride').mockImplementation((clave) =>
-      clave === 'roles' ? roles : false,
-    );
-    const jwt = { verifyAsync: jest.fn().mockResolvedValue({ sub: 'u1', iat: 1_000 }) } as any;
-    const prisma = { usuario: { findUnique: jest.fn().mockResolvedValue(datos) } } as any;
-    return new SesionGuard(reflector, jwt, prisma);
-  }
+  it('rechaza requests sin cookie de sesión', async () => {
+    const { ctx } = contexto()
+    await expect(guard(null).canActivate(ctx)).rejects.toThrow(new UnauthorizedException(MSJ_SESION))
+  })
 
-  it('sin token responde 401', async () => {
-    const { ctx } = contexto({});
-    await expect(guard(usuario('ACTIVA')).canActivate(ctx)).rejects.toThrow(UnauthorizedException);
-  });
-
-  it('CA1: corta una sesión ya abierta si la empresa se suspende', async () => {
-    const { ctx } = contexto({ authorization: 'Bearer t' });
-    await expect(guard(usuario('SUSPENDIDA')).canActivate(ctx)).rejects.toThrow(MSJ_EMPRESA_SUSPENDIDA);
-  });
-
-  it('el SUPERADMIN no depende de ninguna empresa', async () => {
-    const { ctx, peticion } = contexto({ authorization: 'Bearer t' });
-    await expect(guard(usuario(null), ['SUPERADMIN']).canActivate(ctx)).resolves.toBe(true);
-    expect(peticion.usuario.rol).toBe('SUPERADMIN');
-  });
-
-  it('bloquea roles no permitidos', async () => {
-    const { ctx } = contexto({ authorization: 'Bearer t' });
-    await expect(guard(usuario('ACTIVA'), ['SUPERADMIN']).canActivate(ctx)).rejects.toThrow(MSJ_SIN_PERMISO);
-  });
-});
-
-describe('HU-11 CA1: usuario desactivado', () => {
-  it('el login le niega el acceso con mensaje claro', async () => {
-    const prisma: any = { usuario: { findMany: jest.fn().mockResolvedValue([usuario('ACTIVA', { activo: false })]) } };
-    const service = new AuthService(prisma, { signAsync: jest.fn() } as any);
-    await expect(service.login({ email: 'ana@x.pe', password: 'Clave-123' })).rejects.toThrow(
-      'Tu usuario está desactivado',
-    );
-  });
-});
-
-describe('HU-11: restablecer contraseña cierra las sesiones anteriores', () => {
-  function guardCon(iat: number, sesionesDesde: Date | null) {
-    const reflector = new Reflector();
-    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue(undefined);
-    const jwt = { verifyAsync: jest.fn().mockResolvedValue({ sub: 'u1', iat }) } as any;
-    const prisma = { usuario: { findUnique: jest.fn().mockResolvedValue(usuario('ACTIVA', { sesionesDesde })) } } as any;
-    return new SesionGuard(reflector, jwt, prisma);
-  }
-  const ctx = {
-    getHandler: () => undefined,
-    getClass: () => undefined,
-    switchToHttp: () => ({ getRequest: () => ({ headers: { authorization: 'Bearer t' } }) }),
-  } as any;
-
-  it('rechaza un token emitido antes del restablecimiento', async () => {
-    await expect(guardCon(1_000, new Date(2_000_000)).canActivate(ctx)).rejects.toThrow(UnauthorizedException);
-  });
-
-  it('acepta un token emitido después del restablecimiento', async () => {
-    await expect(guardCon(3_000, new Date(2_000_000)).canActivate(ctx)).resolves.toBe(true);
-  });
-});
+  it('expone el usuario y aplica el rol de la sesión', async () => {
+    const { ctx, request, response } = contexto('apollo_session=opaque-token')
+    const session = { usuario: { id: USUARIO_ID, email: null, username: 'ana.demo', role: 'ADMINISTRADOR_EMPRESA', tenantId: EMPRESA_ID, companySubdomain: 'demo', debeCambiarPassword: false } }
+    await expect(guard(session, ['ADMINISTRADOR_EMPRESA']).canActivate(ctx)).resolves.toBe(true)
+    expect(request.usuario.usuario).toBe('ana.demo')
+    expect(response.setHeader).toHaveBeenCalledWith('Set-Cookie', expect.stringContaining('Max-Age=1800'))
+  })
+})

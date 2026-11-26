@@ -1,4 +1,5 @@
-import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
+import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { Publico, UsuarioActual, type UsuarioSesion } from './decoradores';
 import { LoginDto } from './login.dto';
@@ -10,13 +11,35 @@ export class AuthController {
   @Publico()
   @Post('login')
   @HttpCode(200)
-  login(@Body() dto: LoginDto) {
-    return this.auth.login(dto);
+  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) response: Response) {
+    const result = await this.auth.login(dto);
+    response.setHeader('Set-Cookie', this.sessionCookie(result.token));
+    return { user: result.usuario, expiresAt: result.expiraEn };
   }
 
   /** Permite al cliente validar la sesión (y detectar una suspensión) al cargar. */
   @Get('me')
   yo(@UsuarioActual() usuario: UsuarioSesion) {
     return usuario;
+  }
+
+  @Publico()
+  @Post('logout')
+  @HttpCode(200)
+  async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    const token = this.readSessionCookie(request);
+    await this.auth.cerrarSesion(token);
+    response.setHeader('Set-Cookie', 'apollo_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0');
+    return { success: true };
+  }
+
+  private readSessionCookie(request: Request) {
+    return request.headers.cookie?.split(';').map((value) => value.trim())
+      .find((value) => value.startsWith('apollo_session='))?.slice('apollo_session='.length);
+  }
+
+  private sessionCookie(token: string) {
+    const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+    return `apollo_session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=1800${secure}`;
   }
 }

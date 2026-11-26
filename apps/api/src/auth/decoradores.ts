@@ -20,6 +20,8 @@ export interface UsuarioSesion {
   usuario: string;
   rol: Rol;
   empresaId: string | null;
+  companySubdomain?: string | null;
+  debeCambiarPassword?: boolean;
 }
 
 /** Usuario autenticado de la petición (lo coloca SesionGuard). */

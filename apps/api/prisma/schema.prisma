@@ -37,6 +37,7 @@ model Empresa {
   sedes     Sede[]
   areas     Area[]
   puestos   Puesto[]
+  sesiones  Sesion[]
 
   @@map("empresas")
 }
@@ -69,6 +70,7 @@ model Usuario {
   area      Area?              @relation(fields: [areaId], references: [id], onDelete: Restrict)
   puesto    Puesto?            @relation(fields: [puestoId], references: [id], onDelete: Restrict)
   auditoria AuditoriaEmpresa[]
+  sesiones  Sesion[]
 
   /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
   @@unique([empresaId, email])
@@ -145,4 +147,37 @@ model Puesto {
 
   @@index([empresaId])
   @@map("puestos")
+}
+
+/// Acumulador de fallos por empresa/subdominio y nombre de usuario.
+model IntentoLogin {
+  id              String    @id @default(uuid()) @db.Uuid
+  claveEmpresa    String    @map("clave_empresa") @db.VarChar(63)
+  usuario         String    @db.VarChar(50)
+  intentosFallidos Int      @default(0) @map("intentos_fallidos")
+  bloqueadoHasta  DateTime? @map("bloqueado_hasta") @db.Timestamptz(6)
+  actualizadoEn   DateTime  @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+
+  @@unique([claveEmpresa, usuario], map: "intentos_login_empresa_usuario_key")
+  @@index([bloqueadoHasta], map: "intentos_login_bloqueado_hasta_idx")
+  @@map("intentos_login")
+}
+
+/// Sesión opaca guardada en PostgreSQL; solo se conserva el hash del token.
+model Sesion {
+  id              String    @id @default(uuid()) @db.Uuid
+  usuarioId       String    @map("usuario_id") @db.Uuid
+  empresaId       String?   @map("empresa_id") @db.Uuid
+  tokenHash       String    @unique(map: "sesiones_token_hash_key") @map("token_hash") @db.VarChar(64)
+  creadaEn        DateTime  @default(now()) @map("creada_en") @db.Timestamptz(6)
+  ultimaActividad DateTime  @default(now()) @map("ultima_actividad") @db.Timestamptz(6)
+  expiraEn        DateTime  @map("expira_en") @db.Timestamptz(6)
+  revocadaEn      DateTime? @map("revocada_en") @db.Timestamptz(6)
+
+  usuario Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  empresa Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  @@index([empresaId, usuarioId, revocadaEn], map: "sesiones_empresa_usuario_revocada_idx")
+  @@index([expiraEn], map: "sesiones_expira_en_idx")
+  @@map("sesiones")
 }

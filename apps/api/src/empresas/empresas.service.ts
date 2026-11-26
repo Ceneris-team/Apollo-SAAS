@@ -3,7 +3,6 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import * as bcrypt from 'bcryptjs';
 import { randomInt } from 'node:crypto';
 import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -14,6 +13,7 @@ import { elegirUsuarioLibre } from '../usuarios/nombre-usuario';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import { validarLogo } from './logo.validator';
+import { hashPassword } from '../auth/password';
 
 export const MSJ_RUC_DUPLICADO = 'El RUC ya está registrado';
 export const MSJ_SUBDOMINIO_DUPLICADO = 'El subdominio ya está registrado';
@@ -120,7 +120,7 @@ export class EmpresasService {
           usuario: elegirUsuarioLibre(dto.nombres, dto.apellidos, new Set()),
           empresaId,
           rol: 'ADMINISTRADOR_EMPRESA',
-          passwordHash: await bcrypt.hash(passwordTemporal, 12),
+          passwordHash: await hashPassword(passwordTemporal),
           debeCambiarPassword: true,
         },
         select: {

@@ -4,12 +4,12 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import * as bcrypt from 'bcryptjs';
 import { Prisma } from '../generated/prisma/client';
 import { generarPasswordTemporal } from '../empresas/empresas.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { CE_REGEX, CrearUsuarioDto, DNI_REGEX } from './dto/crear-usuario.dto';
 import { elegirUsuarioLibre, normalizar } from './nombre-usuario';
+import { hashPassword } from '../auth/password';
 
 export const msjDocumentoDuplicado = (tipo: 'DNI' | 'CE') =>
   tipo === 'DNI'
@@ -96,7 +96,7 @@ export class UsuariosService {
           ...dto,
           email: dto.email ?? null,
           empresaId,
-          passwordHash: await bcrypt.hash(passwordTemporal, 12),
+          passwordHash: await hashPassword(passwordTemporal),
           debeCambiarPassword: true,
         },
         select: SELECCION_LISTADO,
@@ -134,7 +134,7 @@ export class UsuariosService {
     const { count } = await this.prisma.usuario.updateMany({
       where: { id: usuarioId, empresaId, activo: true },
       data: {
-        passwordHash: await bcrypt.hash(passwordTemporal, 12),
+        passwordHash: await hashPassword(passwordTemporal),
         debeCambiarPassword: true,
         // Cierra todas las sesiones abiertas con la contraseña anterior.
         sesionesDesde: new Date(),

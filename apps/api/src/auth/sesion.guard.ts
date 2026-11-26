@@ -1,89 +1,49 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  ForbiddenException,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import { JwtService } from '@nestjs/jwt';
-import { Rol } from '../generated/prisma/enums';
-import { PrismaService } from '../prisma/prisma.service';
-import { ES_PUBLICO, ROLES, UsuarioSesion } from './decoradores';
-import {
-  MSJ_EMPRESA_SUSPENDIDA,
-  MSJ_SESION,
-  MSJ_SIN_PERMISO,
-  MSJ_USUARIO_INACTIVO,
-} from './mensajes';
+import { CanActivate, ExecutionContext, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common'
+import { Reflector } from '@nestjs/core'
+import type { Request, Response } from 'express'
+import { Rol } from '../generated/prisma/enums'
+import { AuthService } from './auth.service'
+import { ES_PUBLICO, ROLES, UsuarioSesion } from './decoradores'
+import { MSJ_SESION, MSJ_SIN_PERMISO } from './mensajes'
 
-/**
- * Guard global: toda ruta exige sesión salvo las marcadas con @Publico().
- * El estado de la empresa se lee de la BD en cada petición, así una suspensión
- * corta también las sesiones ya abiertas (no solo los nuevos inicios de sesión).
- */
+const COOKIE_NAME = 'apollo_session'
+
 @Injectable()
 export class SesionGuard implements CanActivate {
-  constructor(
-    private readonly reflector: Reflector,
-    private readonly jwt: JwtService,
-    private readonly prisma: PrismaService,
-  ) {}
+  constructor(private readonly reflector: Reflector, private readonly auth: AuthService) {}
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
-    const objetivos = [ctx.getHandler(), ctx.getClass()];
-    if (this.reflector.getAllAndOverride<boolean>(ES_PUBLICO, objetivos)) {
-      return true;
-    }
+    const objetivos = [ctx.getHandler(), ctx.getClass()]
+    if (this.reflector.getAllAndOverride<boolean>(ES_PUBLICO, objetivos)) return true
 
-    const peticion = ctx.switchToHttp().getRequest();
-    const [tipo, token] = (peticion.headers.authorization ?? '').split(' ');
-    if (tipo !== 'Bearer' || !token) throw new UnauthorizedException(MSJ_SESION);
+    const request = ctx.switchToHttp().getRequest<Request & { usuario?: UsuarioSesion }>()
+    const response = ctx.switchToHttp().getResponse<Response>()
+    const token = this.readCookie(request.headers.cookie)
+    const session = await this.auth.resolverSesion(token)
+    if (!session) throw new UnauthorizedException(MSJ_SESION)
 
-    let sub: string;
-    let iat: number;
-    try {
-      ({ sub, iat } = await this.jwt.verifyAsync<{ sub: string; iat: number }>(token));
-    } catch {
-      throw new UnauthorizedException(MSJ_SESION);
+    request.usuario = {
+      id: session.usuario.id,
+      email: session.usuario.email,
+      usuario: session.usuario.username,
+      rol: session.usuario.role as Rol,
+      empresaId: session.usuario.tenantId,
+      companySubdomain: session.usuario.companySubdomain,
+      debeCambiarPassword: session.usuario.debeCambiarPassword,
     }
+    const roles = this.reflector.getAllAndOverride<Rol[]>(ROLES, objetivos)
+    if (roles?.length && !roles.includes(request.usuario.rol)) throw new ForbiddenException(MSJ_SIN_PERMISO)
 
-    const usuario = await this.prisma.usuario.findUnique({
-      where: { id: sub },
-      select: {
-        id: true,
-        email: true,
-        usuario: true,
-        rol: true,
-        empresaId: true,
-        activo: true,
-        sesionesDesde: true,
-        empresa: { select: { estado: true } },
-      },
-    });
-    if (!usuario) throw new UnauthorizedException(MSJ_SESION);
-    // Token emitido antes de un restablecimiento de contraseña: ya no vale.
-    if (usuario.sesionesDesde && iat < Math.floor(usuario.sesionesDesde.getTime() / 1000)) {
-      throw new UnauthorizedException(MSJ_SESION);
-    }
-    if (!usuario.activo) throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
-    if (usuario.empresa?.estado === 'SUSPENDIDA') {
-      throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
-    }
+    response.setHeader('Set-Cookie', this.sessionCookie(token!))
+    return true
+  }
 
-    const roles = this.reflector.getAllAndOverride<Rol[]>(ROLES, objetivos);
-    if (roles?.length && !roles.includes(usuario.rol)) {
-      throw new ForbiddenException(MSJ_SIN_PERMISO);
-    }
+  private readCookie(cookieHeader: string | undefined) {
+    return cookieHeader?.split(';').map((item) => item.trim()).find((item) => item.startsWith(`${COOKIE_NAME}=`))?.slice(COOKIE_NAME.length + 1)
+  }
 
-    const sesion: UsuarioSesion = {
-      id: usuario.id,
-      email: usuario.email,
-      usuario: usuario.usuario,
-      rol: usuario.rol,
-      empresaId: usuario.empresaId,
-    };
-    peticion.usuario = sesion;
-    return true;
+  private sessionCookie(token: string) {
+    const secure = process.env.NODE_ENV === 'production' ? '; Secure' : ''
+    return `${COOKIE_NAME}=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=1800${secure}`
   }
 }

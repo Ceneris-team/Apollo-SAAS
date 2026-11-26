@@ -10,7 +10,7 @@ import {
   type TipoDocumento,
   type UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
-import { cerrarSesion, obtenerToken, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
+import { cerrarSesion, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { LogoMarca } from '../../../shared/components/Logo'
 import { notify } from '../../../shared/lib/toast'
 import {
@@ -337,7 +337,6 @@ export function UsuariosPage() {
   }, [])
 
   useEffect(() => {
-    if (!obtenerToken()) { cerrarSesion(); return }
     void cargar()
   }, [cargar])
 

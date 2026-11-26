@@ -1,64 +1,53 @@
 import { useEffect } from 'react'
-import { apiFetch, obtenerToken } from '../lib/sesion'
+import { apiFetch } from '../lib/sesion'
 
-/** Cada cuánto se revisa la sesión mientras la pestaña está visible. */
-const INTERVALO_MS = 60_000
-/** Al volver a la pestaña, no repetir la revisión si hubo una hace menos de esto. */
+/** No renovar la sesión varias veces por un solo gesto o evento de teclado. */
 const ESPERA_MINIMA_MS = 15_000
 
 /**
- * Revisa periódicamente que la sesión siga siendo válida (`GET /api/auth/me`).
- * Si la API responde que el usuario fue desactivado, que su empresa está
- * suspendida o que la sesión ya no vale (p. ej. contraseña restablecida),
- * `apiFetch` cierra la sesión y lleva al login con el motivo.
- *
- * Para no consumir de más:
- * - solo corre si hay sesión;
- * - no consulta con la pestaña oculta (el temporizador se detiene);
- * - al volver a la pestaña revisa enseguida, salvo que lo haya hecho hace < 15 s;
- * - nunca hay dos consultas en curso a la vez.
+ * Valida la cookie de sesión al entrar en una pantalla protegida y al volver
+ * a usarla. Solo consulta ante actividad real: el chequeo no debe impedir que
+ * la sesión expire después de 30 minutos sin actividad.
  */
 export function useVigilanteSesion() {
   useEffect(() => {
-    if (!obtenerToken()) return
-
-    let ultima = 0
+    let ultimaRevision = 0
     let enCurso = false
-    let temporizador: number | undefined
 
     const revisar = async () => {
-      if (enCurso || !obtenerToken()) return
+      if (enCurso) return
       enCurso = true
-      ultima = Date.now()
+      ultimaRevision = Date.now()
       try {
         await apiFetch('/api/auth/me')
       } catch {
-        // Sin red: se reintenta en la próxima vuelta, sin cerrar la sesión.
+        // Sin red: se vuelve a comprobar en la siguiente actividad.
       } finally {
         enCurso = false
       }
     }
 
-    const programar = () => {
-      window.clearInterval(temporizador)
-      temporizador = window.setInterval(revisar, INTERVALO_MS)
+    const alInteractuar = () => {
+      if (document.visibilityState === 'visible' && Date.now() - ultimaRevision >= ESPERA_MINIMA_MS) {
+        void revisar()
+      }
     }
 
     const alCambiarVisibilidad = () => {
-      if (document.visibilityState === 'hidden') {
-        window.clearInterval(temporizador)
-        temporizador = undefined
-        return
-      }
-      if (Date.now() - ultima >= ESPERA_MINIMA_MS) void revisar()
-      programar()
+      if (document.visibilityState === 'visible') void revisar()
     }
 
     void revisar()
-    if (document.visibilityState === 'visible') programar()
+    window.addEventListener('pointerdown', alInteractuar, { passive: true })
+    window.addEventListener('keydown', alInteractuar)
+    window.addEventListener('touchstart', alInteractuar, { passive: true })
+    window.addEventListener('scroll', alInteractuar, { passive: true })
     document.addEventListener('visibilitychange', alCambiarVisibilidad)
     return () => {
-      window.clearInterval(temporizador)
+      window.removeEventListener('pointerdown', alInteractuar)
+      window.removeEventListener('keydown', alInteractuar)
+      window.removeEventListener('touchstart', alInteractuar)
+      window.removeEventListener('scroll', alInteractuar)
       document.removeEventListener('visibilitychange', alCambiarVisibilidad)
     }
   }, [])

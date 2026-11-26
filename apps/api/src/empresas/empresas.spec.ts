@@ -121,7 +121,7 @@ describe('EmpresasService', () => {
     });
     expect(passwordTemporal).toHaveLength(12);
     expect(data.passwordHash).not.toContain(passwordTemporal);
-    expect(data.passwordHash).toMatch(/^\$2[aby]\$12\$/);
+    expect(data.passwordHash).toMatch(/^\$argon2id\$/);
   });
 
   it('no crea un segundo administrador', async () => {
