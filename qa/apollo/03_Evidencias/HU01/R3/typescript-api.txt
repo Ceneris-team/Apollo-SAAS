@@ -1,0 +1,2 @@
+src/auth/auth.spec.ts(271,46): error TS2339: Property 'token' does not exist on type '{ accessToken: string; refreshToken: string; expiraEn: string; usuario: { id: string; email: string | null; username: string; role: string; tenantId: string | null; sedeId: string | null; areaId: string | null; companySubdomain: string | null; debeCambiarPassword: boolean; empresa: { ...; } | null; }; }'.
+src/auth/authorization-matrix.spec.ts(135,59): error TS2304: Cannot find name 'UsuarioSesion'.

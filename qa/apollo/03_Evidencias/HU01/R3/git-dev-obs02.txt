@@ -1,0 +1,13 @@
+Base de ejecución de la ronda 3 (HEAD y ancestry).
+4a463b09cbbf17170e7f584f4567ba713459d766
+Merge pull request #13 from Ceneris-team/feature/ht06-ht07-hu07
+Integrado: 3632c97
+Integrado: 174fcf2
+Integrado: c614b89
+Integrado: c76956b
+Integrado: 7f9d593
+Archivos de la revisión de OBS-02:
+100644 blob b23b32630a1e6f746c2d9e4a5b97542e9b5f53be	apps/api/src/empresas/empresas.spec.ts
+100644 blob 7d80ad45bd4fe1e432da1ad318f43a626979b4df	apps/api/src/empresas/logo.validator.ts
+Resultado estático: el validador normaliza entidades antes de comprobar contenido activo. El caso ofensivo histórico no se ejecutó.
+Prueba benigna de SVG con entidades: incluida en las unitarias ejecutadas de empresas.

@@ -1,0 +1,13 @@
+
+> api@0.0.1 test:e2e
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --config ./test/jest-e2e.json --runInBand --json --outputFile C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU01/R3/jest-e2e.json
+
+(node:22240) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 2 passed, 2 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        7.697 s
+Ran all test suites.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU01\R3\jest-e2e.json

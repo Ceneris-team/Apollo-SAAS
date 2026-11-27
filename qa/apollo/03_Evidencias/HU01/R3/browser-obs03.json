@@ -1,0 +1,17 @@
+[
+  {
+    "caso": "OBS-03 CA-01",
+    "mime": "",
+    "vistaPrevia": "40x40",
+    "estadoHttp": 201,
+    "listado": "Activa"
+  },
+  {
+    "caso": "OBS-03 CA-02",
+    "mime": "",
+    "contenido": "JPEG",
+    "estadoHttp": 400,
+    "mensaje": "El logo debe ser una imagen PNG o SVG",
+    "registros": 0
+  }
+]
