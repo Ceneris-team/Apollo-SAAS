@@ -13,6 +13,26 @@ import {
   generarPasswordTemporal,
 } from './empresas.service';
 import { LOGO_MAX_BYTES, validarLogo } from './logo.validator';
+import type { PrismaService } from '../prisma/prisma.service';
+
+type Delegado = Record<string, jest.Mock>;
+interface PrismaFake {
+  empresa: Delegado;
+  usuario: Delegado;
+  $transaction?: jest.Mock;
+}
+interface ConData {
+  data: Record<string, unknown>;
+}
+
+/** Primer argumento con el que se llamó al mock, con el tipo que esperamos. */
+function argumento<T>(fn: jest.Mock): T {
+  return (fn.mock.calls as unknown[][])[0][0] as T;
+}
+
+function servicio(prisma: PrismaFake) {
+  return new EmpresasService(prisma as unknown as PrismaService);
+}
 
 const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
 
@@ -101,7 +121,7 @@ describe('EmpresasService', () => {
     ruc: '20123456789',
     subdominio: 'minera',
   };
-  let prisma: any;
+  let prisma: PrismaFake;
   let service: EmpresasService;
 
   beforeEach(() => {
@@ -113,7 +133,7 @@ describe('EmpresasService', () => {
       },
       usuario: { count: jest.fn(), create: jest.fn(), updateMany: jest.fn() },
     };
-    service = new EmpresasService(prisma);
+    service = servicio(prisma);
   });
 
   it('CA2: no permite un RUC ya registrado', async () => {
@@ -134,7 +154,7 @@ describe('EmpresasService', () => {
   it('CA3: crea el administrador con contraseña temporal hasheada y ligado a la empresa', async () => {
     prisma.empresa.findUnique.mockResolvedValue({ id: 'e1' });
     prisma.usuario.count.mockResolvedValue(0);
-    prisma.usuario.create.mockImplementation(({ data }) =>
+    prisma.usuario.create.mockImplementation(({ data }: ConData) =>
       Promise.resolve(data),
     );
 
@@ -144,7 +164,9 @@ describe('EmpresasService', () => {
       email: 'ana@x.pe',
     });
 
-    const data = prisma.usuario.create.mock.calls[0][0].data;
+    const { data } = argumento<{ data: { passwordHash: string } }>(
+      prisma.usuario.create,
+    );
     expect(data).toMatchObject({
       empresaId: 'e1',
       rol: 'ADMINISTRADOR_EMPRESA',
@@ -168,7 +190,7 @@ describe('EmpresasService', () => {
   });
 
   describe('cambiarEstado (HU-02)', () => {
-    let tx: any;
+    let tx: { empresa: Delegado; auditoriaEmpresa: Delegado };
     beforeEach(() => {
       tx = {
         empresa: {
@@ -180,7 +202,7 @@ describe('EmpresasService', () => {
         },
         auditoriaEmpresa: { create: jest.fn() },
       };
-      prisma.$transaction = jest.fn((fn) => fn(tx));
+      prisma.$transaction = jest.fn((fn: (t: typeof tx) => unknown) => fn(tx));
     });
 
     it('CA1: suspende solo cambiando el estado y registra la auditoría', async () => {
@@ -205,7 +227,7 @@ describe('EmpresasService', () => {
     it('CA2: reactiva una empresa suspendida', async () => {
       tx.empresa.updateMany.mockResolvedValue({ count: 1 });
       await service.cambiarEstado('e1', 'REACTIVAR', 'admin1');
-      expect(tx.empresa.updateMany.mock.calls[0][0]).toEqual({
+      expect(argumento(tx.empresa.updateMany)).toEqual({
         where: { id: 'e1', estado: 'SUSPENDIDA' },
         data: { estado: 'ACTIVA' },
       });
@@ -242,7 +264,7 @@ describe('Restablecer la contraseña del administrador (superadmin)', () => {
     apellidos: 'Quispe',
     usuario: 'luis',
   };
-  let prisma: any;
+  let prisma: PrismaFake;
   let service: EmpresasService;
 
   beforeEach(() => {
@@ -252,14 +274,17 @@ describe('Restablecer la contraseña del administrador (superadmin)', () => {
       },
       usuario: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
     };
-    service = new EmpresasService(prisma);
+    service = servicio(prisma);
   });
 
   it('genera una temporal, obliga a cambiarla y cierra sus sesiones', async () => {
     const r = await service.restablecerPasswordAdministrador(EMP);
     expect(r.usuario).toEqual(ADMIN);
     expect(r.passwordTemporal).toHaveLength(12);
-    const { where, data } = prisma.usuario.updateMany.mock.calls[0][0];
+    const { where, data } = argumento<{
+      where: unknown;
+      data: Record<string, unknown>;
+    }>(prisma.usuario.updateMany);
     expect(where).toEqual({ id: 'adm1', activo: true });
     expect(data.passwordHash).toMatch(/^\$argon2id\$/);
     expect(data.debeCambiarPassword).toBe(true);
