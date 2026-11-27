@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937}h1{font-size:16px;margin:0 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{padding:3px 6px;border-bottom:1px solid #e5e7eb}tr:nth-child(even) td{background:#f8fafc}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace}</style><h1>EV-CP-020-R2_api_arranca_con_multer</h1><pre>$ git rev-parse --short HEAD   # equivalente a dev 27ed4ad para HU-01
+6ad37c8
+
+$ grep multer apps/api/package.json
+39:    "multer": "^2.5.0",
+
+$ env | grep NODE_PATH   # vacío: sin ayuda de pnpm
+(sin NODE_PATH)
+
+$ PORT=3999 node .qa-dist/main.js   # build compilado, igual que start:prod
+[Nest] 13520  - 27/11/2026, 11:07:47 a. m.     LOG [NestApplication] Nest application successfully started +2ms
+
+$ curl -i http://localhost:3999/api/empresas   # sin sesión
+HTTP 401
+
+
+$ POST /api/empresas (multipart con logo PNG) contra el build en :3999
+{"id":"&lt;uuid&gt;","razonSocial":"QA R2 Multer S.A.C.","ruc":"20999000033","subdominio":"qa-hu01-r2-multer","logoUrl":"/api/uploads/logos/&lt;uuid&gt;.png","estado":"ACTIVA","creadoEn":"2026-11-27T16:08:11.856Z","actualizadoEn":"2026-11-27T16:08:11.869Z"}
+HTTP 201
+</pre>

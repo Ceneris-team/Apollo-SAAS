@@ -69,8 +69,22 @@ const CONFIG = {
     ],
     regresion: ['regresion-unitaria.json', 'EV-HU08-02_regresion_unitaria', '795c7d8'],
   },
+  // Ronda 2 (retest DEF-01): QA_CONFIG=HU01_R2 node qa/apollo/scripts/render_evidencias.mjs qa/apollo/03_Evidencias/HU01
+  HU01_R2: {
+    suites: [['jest-qa-hu01-R2-r3.json', 'APO-2 · HU-01 · Ronda 2 · Suite QA de API sin NODE_PATH (qa-hu01-empresas.e2e-spec.ts) · corrida 3 de 3', 'EV-HU01-R2-01_suite_qa_api']],
+    regresion: ['regresion-unitaria-R2.json', 'EV-HU01-R2-02_regresion_unitaria', '6ad37c8'],
+  },
+  // Ronda 2 (retest): QA_CONFIG=HU08_R2 node qa/apollo/scripts/render_evidencias.mjs qa/apollo/03_Evidencias/HU08
+  HU08_R2: {
+    suites: [
+      ['ronda2-jest-qa-hu08-c3.json', 'APO-38 · HU-08 · Ronda 2 · Suite QA de API (qa-hu08-usuarios.e2e-spec.ts) · corrida 3 de 3', 'EV-HU08-R2-01_suite_qa_api'],
+      ['ronda2-regresion-qa-hu01.json', 'Ronda 2 · Regresión APO-2 HU-01 (qa-hu01-empresas.e2e-spec.ts)', 'EV-HU08-R2-03_regresion_qa_hu01'],
+      ['ronda2-regresion-qa-hu02.json', 'Ronda 2 · Regresión APO-7 HU-02 (qa-hu02-empresas.e2e-spec.ts)', 'EV-HU08-R2-04_regresion_qa_hu02'],
+    ],
+    regresion: ['ronda2-regresion-unitaria.json', 'EV-HU08-R2-02_regresion_unitaria', '453c05a'],
+  },
 };
-const cfg = CONFIG[basename(dir)];
+const cfg = CONFIG[process.env.QA_CONFIG ?? basename(dir)];
 if (!cfg) throw new Error(`Sin configuración para ${basename(dir)}`);
 // 1) Suites QA
 for (const [archivo, titulo, nombre] of cfg.suites) {
