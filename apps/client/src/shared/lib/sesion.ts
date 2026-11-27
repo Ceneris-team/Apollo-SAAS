@@ -48,7 +48,13 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
     const cuerpo = await respuesta.clone().json().catch(() => null)
     const mensaje: string = typeof cuerpo?.message === 'string' ? cuerpo.message : ''
     const bloqueo = /suspendida|desactivado/i.test(mensaje)
-    if (respuesta.status === 401 || bloqueo) cerrarSesion(mensaje || undefined)
+    if (respuesta.status === 401 || bloqueo) {
+      // «Tu sesión expiró» solo tiene sentido si esta pestaña tenía una sesión;
+      // quien entra por primera vez va al login sin aviso. Los bloqueos
+      // (empresa suspendida, usuario desactivado) se avisan siempre.
+      const teniaSesion = obtenerUsuarioSesion() !== null
+      cerrarSesion(bloqueo || teniaSesion ? mensaje || undefined : undefined)
+    }
   }
   return respuesta
 }
