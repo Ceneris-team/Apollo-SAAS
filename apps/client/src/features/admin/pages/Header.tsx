@@ -15,7 +15,7 @@ export const Header = () => {
             <span className='font-body-sm text-body-sm text-on-surface font-medium'>Ing. Roberto Mendoza</span>
             <span className='font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider'>Supervisor Titular SST</span>
           </div>
-          <div className='w-8 h-8 rounded-full bg-primary flex items-center justify-center'>
+          <div className='w-8 h-8 rounded-full bg-apollo-azul flex items-center justify-center'>
             <span className='material-symbols-outlined text-on-primary text-[18px]'>person</span>
           </div>
         </div>

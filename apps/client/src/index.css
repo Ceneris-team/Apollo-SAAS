@@ -1,35 +1,121 @@
 @import 'tailwindcss';
 
-/* ───────────── Design System APOLLO V2 ─────────────
-   Fuente de verdad de los tokens visuales del rediseño (APOLLO_Redisenio_Frontend.md §3).
-   Tailwind genera las utilidades a partir de estos nombres: bg-ds-primary,
-   text-ds-text, border-ds-border, rounded-ds-card, shadow-ds-modal, etc. Los tokens
-   heredados (más abajo) se conservan para las pantallas que aún no se han migrado. */
+/* Animaciones de los componentes de shadcn/ui (animate-in, fade-in-0, zoom-in-95…). */
+@import 'tw-animate-css';
+
+/* ───────────── Design System APOLLO ─────────────
+   Tres capas de tokens:
+   1. Semántica (:root): nombres de shadcn/ui (--primary, --background, --border…) más
+      extensiones propias (--success, --field…). Son variables CSS normales, así que se
+      pueden sobrescribir en tiempo de ejecución (tema por empresa, HT-08 / APO-353).
+   2. @theme inline: expone la capa semántica a Tailwind → bg-primary, text-muted-foreground,
+      border-input, ring-ring… Con `inline` la utilidad apunta a la variable, no a un valor fijo.
+   3. Alias ds-*: los nombres del rediseño V2 (bg-ds-primary, text-ds-text…) apuntan a la capa
+      semántica, de modo que las pantallas existentes también responden al tema.
+   Los componentes nuevos deben usar los nombres semánticos; ds-* queda por compatibilidad. */
+:root {
+  --background: #f8f9fb;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+
+  /* Marca: lo que podrá personalizar cada empresa. */
+  --primary: #142a44;
+  --primary-hover: #20517e;
+  --primary-foreground: #ffffff;
+  /* Acento de marca fuerte (enlaces, foco, iconos destacados). */
+  --accent-strong: #155ba1;
+  /* En shadcn, "accent" es el fondo suave de hover/selección (items de menú, ghost). */
+  --accent: #eaf2fa;
+  --accent-foreground: var(--accent-strong);
+
+  --secondary: #f0f2f6;
+  --secondary-hover: #e6e9ef;
+  --secondary-foreground: var(--foreground);
+  --muted: #f0f2f6;
+  /* #737D8E no alcanza AA (4.5:1) a 12–13 px sobre blanco: se usa la variante oscurecida. */
+  --muted-foreground: #626d7d;
+
+  --border: #e7e9ee;
+  /* Borde de inputs y selects. */
+  --input: #e2e6ed;
+  /* Fondo de inputs y selects. */
+  --field: #f7f8fa;
+  --ring: var(--accent-strong);
+
+  /* Estados: fijos, no personalizables por empresa (significado de cumplimiento). */
+  --destructive: #b42330;
+  --destructive-hover: #961c27;
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: #fcf0f1;
+  --success: #147a5b;
+  --success-subtle: #edf8f2;
+  --inactive: #8a6270;
+  --inactive-subtle: #f9eff1;
+  --overlay: rgb(19 25 34 / 0.42);
+}
+
+/* Fuente fuera de `inline`: la usan body y el preflight de Tailwind vía var(--font-sans). */
 @theme {
   --font-sans: 'Inter', system-ui, 'Segoe UI', sans-serif;
+}
 
-  --color-ds-primary: #142a44;
-  --color-ds-primary-hover: #20517e;
-  --color-ds-accent: #155ba1;
-  --color-ds-accent-subtle: #eaf2fa;
-  --color-ds-text: #172033;
-  /* #737D8E no alcanza AA (4.5:1) a 12–13 px sobre blanco: se usa la variante oscurecida. */
-  --color-ds-text-secondary: #626d7d;
-  --color-ds-bg: #f8f9fb;
-  --color-ds-surface: #ffffff;
-  --color-ds-input: #f7f8fa;
-  --color-ds-border: #e7e9ee;
-  --color-ds-input-border: #e2e6ed;
-  --color-ds-secondary: #f0f2f6;
-  --color-ds-secondary-hover: #e6e9ef;
-  --color-ds-active: #147a5b;
-  --color-ds-active-bg: #edf8f2;
-  --color-ds-inactive: #8a6270;
-  --color-ds-inactive-bg: #f9eff1;
-  --color-ds-danger: #b42330;
-  --color-ds-danger-hover: #961c27;
-  --color-ds-danger-bg: #fcf0f1;
-  --color-ds-overlay: rgb(19 25 34 / 0.42);
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-field: var(--field);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-inactive: var(--inactive);
+  --color-inactive-subtle: var(--inactive-subtle);
+  --color-overlay: var(--overlay);
+
+  /* Alias del rediseño V2 → capa semántica. */
+  --color-ds-primary: var(--primary);
+  --color-ds-primary-hover: var(--primary-hover);
+  --color-ds-accent: var(--accent-strong);
+  --color-ds-accent-subtle: var(--accent);
+  --color-ds-text: var(--foreground);
+  --color-ds-text-secondary: var(--muted-foreground);
+  --color-ds-bg: var(--background);
+  --color-ds-surface: var(--card);
+  --color-ds-input: var(--field);
+  --color-ds-border: var(--border);
+  --color-ds-input-border: var(--input);
+  --color-ds-secondary: var(--secondary);
+  --color-ds-secondary-hover: var(--secondary-hover);
+  --color-ds-active: var(--success);
+  --color-ds-active-bg: var(--success-subtle);
+  --color-ds-inactive: var(--inactive);
+  --color-ds-inactive-bg: var(--inactive-subtle);
+  --color-ds-danger: var(--destructive);
+  --color-ds-danger-hover: var(--destructive-hover);
+  --color-ds-danger-bg: var(--destructive-subtle);
+  --color-ds-overlay: var(--overlay);
 
   --radius-ds-control: 6px;
   --radius-ds-card: 9px;
@@ -38,6 +124,10 @@
   --shadow-ds-menu: 0 8px 24px rgba(20, 32, 51, 0.1);
 }
 
+/* Tokens heredados de la plantilla del dashboard (features/admin/pages). Pendientes de
+   migrar a la capa semántica; no usar en pantallas nuevas. Los nombres que chocaban con
+   shadcn (primary, secondary, accent, background, border, muted…) se retiraron: la
+   plantilla usa apollo-azul en su lugar. */
 @theme {
   /* Paleta Apollo (tomada del logo):
      Azul intenso #0756A6 · Azul noche #082B50 · Cian vivo #18B8D8
@@ -61,13 +151,10 @@
   /* Texto secundario: azul noche aclarado (la paleta no trae un gris) */
   --color-on-surface-variant: #4e6680;
   --color-outline: #4e6680;
-  --color-primary: var(--color-apollo-azul);
   --color-primary-fixed-dim: var(--color-apollo-azul);
   --color-on-primary: #ffffff;
   --color-primary-container: var(--color-apollo-noche);
   --color-on-primary-container: #ffffff;
-  --color-secondary: var(--color-apollo-cian);
-  --color-accent: var(--color-apollo-dorado);
   /* Éxito en turquesa; el texto usa un turquesa más oscuro para que se lea sobre claro */
   --color-tertiary: #00796f;
   --color-tertiary-container: #d3f2ef;
@@ -76,12 +163,6 @@
   --color-on-error: #ffffff;
   --color-error-container: #fbe3e1;
   --color-on-error-container: #8c1d18;
-  --color-background: var(--color-surface-container);
-  --color-foreground: var(--color-on-surface);
-  --color-border: var(--color-surface-container-high);
-  --color-muted: var(--color-surface-container-high);
-  --color-muted-foreground: var(--color-on-surface-variant);
-  --color-primary-foreground: var(--color-on-primary);
   --spacing-sm: 0.75rem;
   --spacing-md: 1rem;
   --font-headline-sm: var(--font-sans);
@@ -115,8 +196,8 @@ body {
 
 /* Lienzo de las pantallas administrativas rediseñadas. */
 .ds-app {
-  background: var(--color-ds-bg);
-  color: var(--color-ds-text);
+  background: var(--background);
+  color: var(--foreground);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -133,7 +214,7 @@ body {
 @layer base {
   .ds-app :focus-visible,
   .ds-modal :focus-visible {
-    outline: 2px solid var(--color-ds-accent);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 }

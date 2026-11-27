@@ -22,4 +22,9 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Primitivas generadas por shadcn/ui: exportan también sus variantes (buttonVariants…).
+    files: ['src/shared/components/ui/base/**/*.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

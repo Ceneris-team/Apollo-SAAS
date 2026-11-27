@@ -24,3 +24,17 @@ shared/             # Reusable Code
   lib/              # Third-party Abstractions (toast.ts)
   types/            # Frontend-specific Types
 `"@
+
+## Sistema de diseño (HT-08)
+
+- **Tokens** (`src/index.css`): capa semántica en `:root` con los nombres de shadcn/ui
+  (`--primary`, `--background`, `--border`…) más extensiones propias (`--success`, `--field`…),
+  expuesta a Tailwind con `@theme inline` (`bg-primary`, `text-muted-foreground`…). Los nombres
+  `ds-*` del rediseño V2 son alias de esa capa. Como son variables CSS, el tema de cada empresa
+  se aplica sobrescribiéndolas en tiempo de ejecución.
+- **`shared/components/ui/base/`**: primitivas de shadcn/ui (Radix + cva), generadas por el CLI.
+  Se añaden con `pnpm ui:add <componente>` (no con `shadcn add` directo: el script corrige el
+  import de `cn` que el CLI escribe mal en este proyecto).
+- **`shared/components/ui/*.tsx`**: componentes del design system con API en español
+  (`Button`, `Modal`, `ActionMenu`…), construidos sobre las primitivas. Las pantallas usan estos.
+- `cn` (`shared/lib/cn.ts`) = `clsx` + `tailwind-merge` configurado con las escalas propias.
