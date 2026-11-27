@@ -13,6 +13,7 @@ import {
 } from 'class-validator';
 
 export const MSJ_SIN_FILTROS = 'Aplica al menos un filtro para buscar.';
+export const MSJ_AREA_NO_VALIDA = 'El área no es válida';
 export const TAMANO_PAGINA_DEFECTO = 20;
 export const TAMANO_PAGINA_MAX = 100;
 
@@ -38,6 +39,11 @@ export class BuscarUsuariosDto {
     message: 'El documento solo admite letras y números',
   })
   documento?: string;
+
+  @IsOptional()
+  @Transform(recortar)
+  @IsUUID('4', { message: MSJ_AREA_NO_VALIDA })
+  areaId?: string;
 
   @IsOptional()
   @Transform(recortar)
@@ -73,6 +79,11 @@ export class BuscarUsuariosDto {
 /** Detalle 1 de HU-10: por el volumen de registros se exige al menos un filtro. */
 export function tieneFiltros(dto: BuscarUsuariosDto) {
   return Boolean(
-    dto.nombre || dto.documento || dto.sedeId || dto.puestoId || dto.estado,
+    dto.nombre ||
+    dto.documento ||
+    dto.sedeId ||
+    dto.areaId ||
+    dto.puestoId ||
+    dto.estado,
   );
 }

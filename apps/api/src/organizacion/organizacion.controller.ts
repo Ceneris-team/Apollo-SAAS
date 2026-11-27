@@ -9,7 +9,12 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import {
+  Alcances,
+  Roles,
+  UsuarioActual,
+  type UsuarioSesion,
+} from '../auth/decoradores';
 import { AreasService } from './areas.service';
 import {
   ActualizarPuestoDto,
@@ -22,6 +27,7 @@ const uuid = () => new ParseUUIDPipe({ version: '4' });
 
 /** HU-15: áreas de la propia empresa. La empresa sale siempre de la sesión. */
 @Roles('ADMINISTRADOR_EMPRESA')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
 @Controller('areas')
 export class AreasController {
   constructor(private readonly areas: AreasService) {}
@@ -73,6 +79,7 @@ export class AreasController {
 
 /** HU-15: puestos de la propia empresa, cada uno dentro de un área. */
 @Roles('ADMINISTRADOR_EMPRESA')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
 @Controller('puestos')
 export class PuestosController {
   constructor(private readonly puestos: PuestosService) {}

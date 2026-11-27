@@ -9,10 +9,15 @@ import { Reflector } from '@nestjs/core';
 import type { Request, Response } from 'express';
 import { Rol } from '../generated/prisma/enums';
 import { AuthService } from './auth.service';
-import { ES_PUBLICO, ROLES, UsuarioSesion } from './decoradores';
-import { MSJ_SESION, MSJ_SIN_PERMISO } from './mensajes';
-
-const COOKIE_NAME = 'apollo_session';
+import {
+  ALCANCES,
+  ES_PUBLICO,
+  PERMITE_CLAVE_TEMPORAL,
+  ROLES,
+  type PoliticaAlcance,
+  UsuarioSesion,
+} from './decoradores';
+import { MSJ_CAMBIAR_PASSWORD, MSJ_SESION, MSJ_SIN_PERMISO } from './mensajes';
 
 @Injectable()
 export class SesionGuard implements CanActivate {
@@ -30,9 +35,12 @@ export class SesionGuard implements CanActivate {
       .switchToHttp()
       .getRequest<Request & { usuario?: UsuarioSesion }>();
     const response = ctx.switchToHttp().getResponse<Response>();
-    const token = this.readCookie(request.headers.cookie);
+    const token = this.readCookie(request.headers.cookie, 'apollo_access');
     const session = await this.auth.resolverSesion(token);
-    if (!session) throw new UnauthorizedException(MSJ_SESION);
+    if (!session) {
+      response.setHeader('X-Auth-Refresh', 'required');
+      throw new UnauthorizedException(MSJ_SESION);
+    }
 
     request.usuario = {
       id: session.usuario.id,
@@ -40,27 +48,48 @@ export class SesionGuard implements CanActivate {
       usuario: session.usuario.username,
       rol: session.usuario.role as Rol,
       empresaId: session.usuario.tenantId,
+      sedeId: session.usuario.sedeId,
+      areaId: session.usuario.areaId,
       companySubdomain: session.usuario.companySubdomain,
       debeCambiarPassword: session.usuario.debeCambiarPassword,
     };
+    if (
+      session.usuario.debeCambiarPassword &&
+      !this.reflector.getAllAndOverride<boolean>(
+        PERMITE_CLAVE_TEMPORAL,
+        objetivos,
+      )
+    ) {
+      throw new ForbiddenException(MSJ_CAMBIAR_PASSWORD);
+    }
     const roles = this.reflector.getAllAndOverride<Rol[]>(ROLES, objetivos);
     if (roles?.length && !roles.includes(request.usuario.rol))
       throw new ForbiddenException(MSJ_SIN_PERMISO);
 
-    response.setHeader('Set-Cookie', this.sessionCookie(token!));
+    const politica = this.reflector.getAllAndOverride<PoliticaAlcance>(
+      ALCANCES,
+      objetivos,
+    );
+    if (politica) {
+      const alcance = politica[request.usuario.rol];
+      const tieneAlcance =
+        (alcance === 'PLATAFORMA' && request.usuario.empresaId === null) ||
+        (alcance === 'EMPRESA' && request.usuario.empresaId !== null) ||
+        (alcance === 'SEDE_AREA' &&
+          request.usuario.empresaId !== null &&
+          Boolean(request.usuario.sedeId) &&
+          Boolean(request.usuario.areaId));
+      if (!tieneAlcance) throw new ForbiddenException(MSJ_SIN_PERMISO);
+    }
+
     return true;
   }
 
-  private readCookie(cookieHeader: string | undefined) {
+  private readCookie(cookieHeader: string | undefined, name: string) {
     return cookieHeader
       ?.split(';')
       .map((item) => item.trim())
-      .find((item) => item.startsWith(`${COOKIE_NAME}=`))
-      ?.slice(COOKIE_NAME.length + 1);
-  }
-
-  private sessionCookie(token: string) {
-    const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-    return `${COOKIE_NAME}=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=1800${secure}`;
+      .find((item) => item.startsWith(`${name}=`))
+      ?.slice(name.length + 1);
   }
 }

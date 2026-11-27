@@ -3,7 +3,11 @@ import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { BuscarUsuariosDto, MSJ_SIN_FILTROS } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
-import { candidatosUsuario, elegirUsuarioLibre, normalizar } from './nombre-usuario';
+import {
+  candidatosUsuario,
+  elegirUsuarioLibre,
+  normalizar,
+} from './nombre-usuario';
 import {
   MSJ_AREA_NO_DISPONIBLE,
   MSJ_PUESTO_DE_OTRA_AREA,
@@ -45,8 +49,12 @@ describe('nombre de usuario (APO-40)', () => {
   });
 
   it('CA3: sugiere uno libre en la empresa', () => {
-    expect(elegirUsuarioLibre('Juan', 'Pérez Rojas', new Set(['jperez', 'jperezr']))).toBe('juan.perez');
-    expect(elegirUsuarioLibre('Juan', 'Pérez', new Set(['jperez', 'juan.perez']))).toBe('jperez2');
+    expect(
+      elegirUsuarioLibre('Juan', 'Pérez Rojas', new Set(['jperez', 'jperezr'])),
+    ).toBe('juan.perez');
+    expect(
+      elegirUsuarioLibre('Juan', 'Pérez', new Set(['jperez', 'juan.perez'])),
+    ).toBe('jperez2');
   });
 
   it('siempre devuelve al menos 3 caracteres', () => {
@@ -56,7 +64,9 @@ describe('nombre de usuario (APO-40)', () => {
 
 describe('CrearUsuarioDto', () => {
   const errores = (datos: object) =>
-    validateSync(plainToInstance(CrearUsuarioDto, datos)).map((e) => e.property);
+    validateSync(plainToInstance(CrearUsuarioDto, datos)).map(
+      (e) => e.property,
+    );
 
   it('acepta datos válidos', () => {
     expect(errores(valido)).toEqual([]);
@@ -64,20 +74,25 @@ describe('CrearUsuarioDto', () => {
 
   it('no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA', () => {
     expect(errores({ ...valido, rol: 'SUPERADMIN' })).toContain('rol');
-    expect(errores({ ...valido, rol: 'ADMINISTRADOR_EMPRESA' })).toContain('rol');
+    expect(errores({ ...valido, rol: 'ADMINISTRADOR_EMPRESA' })).toContain(
+      'rol',
+    );
   });
 
-  it.each(['Jperez', 'j', 'juan perez', '.juan', 'juan-'])('rechaza el usuario "%s"', (usuario) => {
-    // 'Jperez' se pasa a minúsculas antes de validar, así que es válido
-    const resultado = errores({ ...valido, usuario });
-    if (usuario === 'Jperez') expect(resultado).toEqual([]);
-    else expect(resultado).toContain('usuario');
-  });
+  it.each(['Jperez', 'j', 'juan perez', '.juan', 'juan-'])(
+    'rechaza el usuario "%s"',
+    (usuario) => {
+      // 'Jperez' se pasa a minúsculas antes de validar, así que es válido
+      const resultado = errores({ ...valido, usuario });
+      if (usuario === 'Jperez') expect(resultado).toEqual([]);
+      else expect(resultado).toContain('usuario');
+    },
+  );
 
   it('exige sede, área y puesto', () => {
-    expect(errores({ ...valido, sedeId: '', areaId: undefined, puestoId: 'x' })).toEqual(
-      expect.arrayContaining(['sedeId', 'areaId', 'puestoId']),
-    );
+    expect(
+      errores({ ...valido, sedeId: '', areaId: undefined, puestoId: 'x' }),
+    ).toEqual(expect.arrayContaining(['sedeId', 'areaId', 'puestoId']));
   });
 });
 
@@ -88,13 +103,23 @@ describe('UsuariosService.crear', () => {
   beforeEach(() => {
     prisma = {
       sede: {
-        findFirst: jest.fn().mockResolvedValue({ activa: true, vigenciaDesde: null, vigenciaHasta: null }),
+        findFirst: jest
+          .fn()
+          .mockResolvedValue({
+            activa: true,
+            vigenciaDesde: null,
+            vigenciaHasta: null,
+          }),
       },
       area: { findFirst: jest.fn().mockResolvedValue({ activa: true }) },
-      puesto: { findFirst: jest.fn().mockResolvedValue({ activo: true, areaId: AREA }) },
+      puesto: {
+        findFirst: jest.fn().mockResolvedValue({ activo: true, areaId: AREA }),
+      },
       usuario: {
         findFirst: jest.fn().mockResolvedValue(null),
-        create: jest.fn().mockImplementation(({ data }) => Promise.resolve(data)),
+        create: jest
+          .fn()
+          .mockImplementation(({ data }) => Promise.resolve(data)),
       },
     };
     service = new UsuariosService(prisma);
@@ -103,7 +128,11 @@ describe('UsuariosService.crear', () => {
   it('CA1: registra con contraseña temporal y ligado a la empresa de la sesión', async () => {
     const { passwordTemporal } = await service.crear('emp1', { ...valido });
     const data = prisma.usuario.create.mock.calls[0][0].data;
-    expect(data).toMatchObject({ empresaId: 'emp1', debeCambiarPassword: true, rol: 'TRABAJADOR' });
+    expect(data).toMatchObject({
+      empresaId: 'emp1',
+      debeCambiarPassword: true,
+      rol: 'TRABAJADOR',
+    });
     expect(passwordTemporal).toHaveLength(12);
     expect(data.passwordHash).toMatch(/^\$argon2id\$/);
   });
@@ -121,7 +150,12 @@ describe('UsuariosService.crear', () => {
   it('busca el DNI solo dentro de la empresa', async () => {
     await service.crear('emp1', { ...valido });
     expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
-      expect.objectContaining({ where: expect.objectContaining({ empresaId: 'emp1', numeroDocumento: '12345678' }) }),
+      expect.objectContaining({
+        where: expect.objectContaining({
+          empresaId: 'emp1',
+          numeroDocumento: '12345678',
+        }),
+      }),
     );
   });
 
@@ -129,22 +163,31 @@ describe('UsuariosService.crear', () => {
     prisma.usuario.findFirst.mockImplementation(({ where }) =>
       Promise.resolve(where.usuario ? { id: 'x' } : null),
     );
-    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_USUARIO_DUPLICADO);
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      MSJ_USUARIO_DUPLICADO,
+    );
   });
 
   it.each([
     ['DNI', '1234567'],
     ['DNI', '1234567A'],
     ['CE', '12345678'],
-  ] as const)('rechaza %s con número %s', async (tipoDocumento, numeroDocumento) => {
-    await expect(service.crear('emp1', { ...valido, tipoDocumento, numeroDocumento })).rejects.toThrow(
-      BadRequestException,
-    );
-  });
+  ] as const)(
+    'rechaza %s con número %s',
+    async (tipoDocumento, numeroDocumento) => {
+      await expect(
+        service.crear('emp1', { ...valido, tipoDocumento, numeroDocumento }),
+      ).rejects.toThrow(BadRequestException);
+    },
+  );
 
   it('acepta carné de extranjería alfanumérico', async () => {
     await expect(
-      service.crear('emp1', { ...valido, tipoDocumento: 'CE', numeroDocumento: '001234567' }),
+      service.crear('emp1', {
+        ...valido,
+        tipoDocumento: 'CE',
+        numeroDocumento: '001234567',
+      }),
     ).resolves.toBeDefined();
   });
 
@@ -157,8 +200,14 @@ describe('UsuariosService.crear', () => {
   });
 
   it('HU-14 CA3: no asigna usuarios nuevos a una sede inactiva', async () => {
-    prisma.sede.findFirst.mockResolvedValue({ activa: false, vigenciaDesde: null, vigenciaHasta: null });
-    await expect(service.crear('emp1', { ...valido })).rejects.toThrow('inactiva');
+    prisma.sede.findFirst.mockResolvedValue({
+      activa: false,
+      vigenciaDesde: null,
+      vigenciaHasta: null,
+    });
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      'inactiva',
+    );
     expect(prisma.usuario.create).not.toHaveBeenCalled();
   });
 
@@ -168,21 +217,35 @@ describe('UsuariosService.crear', () => {
       vigenciaDesde: null,
       vigenciaHasta: new Date('2020-01-31T00:00:00Z'),
     });
-    await expect(service.crear('emp1', { ...valido })).rejects.toThrow('ya terminó');
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      'ya terminó',
+    );
     expect(prisma.usuario.create).not.toHaveBeenCalled();
   });
 
   it('HU-15: no asigna usuarios nuevos a un área o un puesto inactivos', async () => {
     prisma.area.findFirst.mockResolvedValueOnce({ activa: false });
-    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_AREA_NO_DISPONIBLE);
-    prisma.puesto.findFirst.mockResolvedValueOnce({ activo: false, areaId: AREA });
-    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_PUESTO_NO_DISPONIBLE);
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      MSJ_AREA_NO_DISPONIBLE,
+    );
+    prisma.puesto.findFirst.mockResolvedValueOnce({
+      activo: false,
+      areaId: AREA,
+    });
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      MSJ_PUESTO_NO_DISPONIBLE,
+    );
     expect(prisma.usuario.create).not.toHaveBeenCalled();
   });
 
   it('HU-15: el puesto debe pertenecer al área elegida', async () => {
-    prisma.puesto.findFirst.mockResolvedValue({ activo: true, areaId: 'otra-area' });
-    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_PUESTO_DE_OTRA_AREA);
+    prisma.puesto.findFirst.mockResolvedValue({
+      activo: true,
+      areaId: 'otra-area',
+    });
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      MSJ_PUESTO_DE_OTRA_AREA,
+    );
     expect(prisma.usuario.create).not.toHaveBeenCalled();
   });
 });
@@ -197,7 +260,9 @@ describe('HU-11: desactivar y restablecer contraseña', () => {
       usuario: {
         findFirst: jest.fn().mockResolvedValue({ id: U }),
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
-        findUniqueOrThrow: jest.fn().mockResolvedValue({ id: U, activo: false }),
+        findUniqueOrThrow: jest
+          .fn()
+          .mockResolvedValue({ id: U, activo: false }),
       },
     };
     service = new UsuariosService(prisma);
@@ -222,11 +287,17 @@ describe('HU-11: desactivar y restablecer contraseña', () => {
 
   it('409 si ya estaba desactivado', async () => {
     prisma.usuario.updateMany.mockResolvedValue({ count: 0 });
-    await expect(service.cambiarActivo('emp1', 'admin', U, false)).rejects.toThrow('ya está desactivado');
+    await expect(
+      service.cambiarActivo('emp1', 'admin', U, false),
+    ).rejects.toThrow('ya está desactivado');
   });
 
   it('CA2: genera una nueva contraseña temporal y obliga a cambiarla', async () => {
-    const { passwordTemporal } = await service.restablecerPassword('emp1', 'admin', U);
+    const { passwordTemporal } = await service.restablecerPassword(
+      'emp1',
+      'admin',
+      U,
+    );
     const { where, data } = prisma.usuario.updateMany.mock.calls[0][0];
     expect(where).toEqual({ id: U, empresaId: 'emp1', activo: true });
     expect(data.debeCambiarPassword).toBe(true);
@@ -237,12 +308,16 @@ describe('HU-11: desactivar y restablecer contraseña', () => {
 
   it('no restablece la contraseña de un usuario desactivado', async () => {
     prisma.usuario.updateMany.mockResolvedValue({ count: 0 });
-    await expect(service.restablecerPassword('emp1', 'admin', U)).rejects.toThrow('reactívalo');
+    await expect(
+      service.restablecerPassword('emp1', 'admin', U),
+    ).rejects.toThrow('reactívalo');
   });
 
   it('no permite actuar sobre un usuario de otra empresa', async () => {
     prisma.usuario.findFirst.mockResolvedValue(null);
-    await expect(service.restablecerPassword('emp1', 'admin', U)).rejects.toThrow('no existe en tu empresa');
+    await expect(
+      service.restablecerPassword('emp1', 'admin', U),
+    ).rejects.toThrow('no existe en tu empresa');
     expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({ where: { id: U, empresaId: 'emp1' } }),
     );
@@ -250,41 +325,74 @@ describe('HU-11: desactivar y restablecer contraseña', () => {
   });
 
   it('el administrador no puede desactivarse ni restablecerse a sí mismo', async () => {
-    await expect(service.cambiarActivo('emp1', U, U, false)).rejects.toThrow(BadRequestException);
-    await expect(service.restablecerPassword('emp1', U, U)).rejects.toThrow(BadRequestException);
+    await expect(service.cambiarActivo('emp1', U, U, false)).rejects.toThrow(
+      BadRequestException,
+    );
+    await expect(service.restablecerPassword('emp1', U, U)).rejects.toThrow(
+      BadRequestException,
+    );
   });
 });
 
 describe('HU-10: buscar y filtrar usuarios', () => {
   let prisma: any;
   let service: UsuariosService;
+  const administrador = {
+    rol: 'ADMINISTRADOR_EMPRESA' as const,
+    sedeId: null,
+    areaId: null,
+  };
+  const supervisor = {
+    rol: 'SUPERVISOR' as const,
+    sedeId: SEDE,
+    areaId: AREA,
+  };
   const dto = (datos: Record<string, unknown>) => {
     const d = plainToInstance(BuscarUsuariosDto, datos);
-    return { d, errores: validateSync(d, { whitelist: true, forbidNonWhitelisted: true }) };
+    return {
+      d,
+      errores: validateSync(d, { whitelist: true, forbidNonWhitelisted: true }),
+    };
   };
 
   beforeEach(() => {
     prisma = {
-      usuario: { count: jest.fn().mockResolvedValue(45), findMany: jest.fn().mockResolvedValue([]) },
+      usuario: {
+        count: jest.fn().mockResolvedValue(45),
+        findMany: jest.fn().mockResolvedValue([]),
+      },
       $transaction: jest.fn((ops: Promise<unknown>[]) => Promise.all(ops)),
     };
     service = new UsuariosService(prisma);
   });
 
   it('detalle 1: exige al menos un filtro', async () => {
-    await expect(service.buscar('emp1', dto({}).d)).rejects.toThrow(new BadRequestException(MSJ_SIN_FILTROS));
-    await expect(service.buscar('emp1', dto({ pagina: '2' }).d)).rejects.toThrow(MSJ_SIN_FILTROS);
+    await expect(
+      service.buscar('emp1', dto({}).d, administrador),
+    ).rejects.toThrow(new BadRequestException(MSJ_SIN_FILTROS));
+    await expect(
+      service.buscar('emp1', dto({ pagina: '2' }).d, administrador),
+    ).rejects.toThrow(MSJ_SIN_FILTROS);
     expect(prisma.usuario.findMany).not.toHaveBeenCalled();
   });
 
   it('CA1: combina todos los filtros con Y y siempre dentro de la empresa', async () => {
-    const { d, errores } = dto({ nombre: ' María  Pérez ', documento: '4000', sedeId: SEDE, puestoId: PUESTO, estado: 'inactivo' });
+    const { d, errores } = dto({
+      nombre: ' María  Pérez ',
+      documento: '4000',
+      sedeId: SEDE,
+      puestoId: PUESTO,
+      estado: 'inactivo',
+    });
     expect(errores).toHaveLength(0);
-    await service.buscar('emp1', d);
+    await service.buscar('emp1', d, administrador);
     const { where } = prisma.usuario.findMany.mock.calls[0][0];
     expect(where).toEqual({
       empresaId: 'emp1',
-      AND: [{ busqueda: { contains: 'maria' } }, { busqueda: { contains: 'perez' } }],
+      AND: [
+        { busqueda: { contains: 'maria' } },
+        { busqueda: { contains: 'perez' } },
+      ],
       numeroDocumento: { contains: '4000' },
       sedeId: SEDE,
       puestoId: PUESTO,
@@ -294,18 +402,57 @@ describe('HU-10: buscar y filtrar usuarios', () => {
   });
 
   it('CA1: pagina los resultados y ordena por apellidos', async () => {
-    const r = await service.buscar('emp1', dto({ estado: 'activo', pagina: '3', tamano: '20' }).d);
+    const r = await service.buscar(
+      'emp1',
+      dto({ estado: 'activo', pagina: '3', tamano: '20' }).d,
+      administrador,
+    );
     const args = prisma.usuario.findMany.mock.calls[0][0];
-    expect(args).toMatchObject({ skip: 40, take: 20, orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }] });
+    expect(args).toMatchObject({
+      skip: 40,
+      take: 20,
+      orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }],
+    });
     expect(r).toMatchObject({ total: 45, pagina: 3, tamano: 20, paginas: 3 });
   });
+
+  it('limita la búsqueda del supervisor a su sede y área', async () => {
+    const { d, errores } = dto({ nombre: 'Juan', sedeId: SEDE, areaId: AREA });
+    expect(errores).toHaveLength(0);
+    await service.buscar('emp1', d, supervisor);
+    expect(prisma.usuario.findMany.mock.calls[0][0].where).toMatchObject({
+      empresaId: 'emp1',
+      sedeId: SEDE,
+      areaId: AREA,
+    });
+  });
+
+  it.each([
+    ['sedeId', '99999999-9999-4999-8999-999999999999'],
+    ['areaId', '99999999-9999-4999-8999-999999999999'],
+  ] as const)(
+    'deniega al supervisor filtrar por otra %s',
+    async (campo, id) => {
+      await expect(
+        service.buscar(
+          'emp1',
+          dto({ nombre: 'Juan', [campo]: id }).d,
+          supervisor,
+        ),
+      ).rejects.toMatchObject({ status: 403 });
+      expect(prisma.usuario.findMany).not.toHaveBeenCalled();
+    },
+  );
 
   it('valida los filtros', () => {
     expect(dto({ nombre: 'a' }).errores).not.toHaveLength(0);
     expect(dto({ documento: '12-3' }).errores).not.toHaveLength(0);
     expect(dto({ sedeId: 'x' }).errores).not.toHaveLength(0);
+    expect(dto({ areaId: 'x' }).errores).not.toHaveLength(0);
     expect(dto({ estado: 'todos' }).errores).not.toHaveLength(0);
-    expect(dto({ estado: 'activo', tamano: '101' }).errores).not.toHaveLength(0);
+    expect(dto({ estado: 'activo', tamano: '101' }).errores).not.toHaveLength(
+      0,
+    );
     expect(dto({ estado: 'activo', pagina: '0' }).errores).not.toHaveLength(0);
     const { d } = dto({ documento: ' ab12 ', nombre: '   ' });
     expect(d.documento).toBe('AB12');

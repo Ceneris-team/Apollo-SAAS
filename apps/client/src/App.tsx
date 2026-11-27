@@ -1,5 +1,7 @@
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
+import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
+import { RUTA_CAMBIAR_PASSWORD } from './shared/lib/sesion'
 import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
 import { SedesPage } from './features/admin/sedes/SedesPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
@@ -16,6 +18,7 @@ export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
 
   if (pathname === '/login') return <LoginPage />
+  if (pathname === RUTA_CAMBIAR_PASSWORD) return <ConSesion><CambiarPasswordPage /></ConSesion>
   if (pathname === '/superadmin/empresas') return <ConSesion><EmpresasPage /></ConSesion>
   if (pathname === '/admin/usuarios') return <ConSesion><UsuariosPage /></ConSesion>
   if (pathname === '/admin/sedes') return <ConSesion><SedesPage /></ConSesion>

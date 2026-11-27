@@ -1,32 +1,44 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 import { generarPasswordTemporal } from '../empresas/empresas.service';
 import { PrismaService } from '../prisma/prisma.service';
-import { BuscarUsuariosDto, MSJ_SIN_FILTROS, tieneFiltros } from './dto/buscar-usuarios.dto';
+import {
+  BuscarUsuariosDto,
+  MSJ_SIN_FILTROS,
+  tieneFiltros,
+} from './dto/buscar-usuarios.dto';
 import { CE_REGEX, CrearUsuarioDto, DNI_REGEX } from './dto/crear-usuario.dto';
 import { elegirUsuarioLibre, normalizar } from './nombre-usuario';
 import { hashPassword } from '../auth/password';
+import { MSJ_SIN_PERMISO } from '../auth/mensajes';
+import type { UsuarioSesion } from '../auth/decoradores';
 import { estadoSede, MSJ_SEDE_NO_DISPONIBLE } from '../sedes/sedes.service';
 
 export const msjDocumentoDuplicado = (tipo: 'DNI' | 'CE') =>
   tipo === 'DNI'
     ? 'El DNI ya está registrado en tu empresa'
     : 'El carné de extranjería ya está registrado en tu empresa';
-export const MSJ_AREA_NO_DISPONIBLE = 'El área seleccionada está inactiva y no admite usuarios nuevos';
-export const MSJ_PUESTO_NO_DISPONIBLE = 'El puesto seleccionado está inactivo y no admite usuarios nuevos';
-export const MSJ_PUESTO_DE_OTRA_AREA = 'El puesto seleccionado no pertenece al área elegida';
-export const MSJ_USUARIO_DUPLICADO ='El nombre de usuario ya existe en tu empresa';
+export const MSJ_AREA_NO_DISPONIBLE =
+  'El área seleccionada está inactiva y no admite usuarios nuevos';
+export const MSJ_PUESTO_NO_DISPONIBLE =
+  'El puesto seleccionado está inactivo y no admite usuarios nuevos';
+export const MSJ_PUESTO_DE_OTRA_AREA =
+  'El puesto seleccionado no pertenece al área elegida';
+export const MSJ_USUARIO_DUPLICADO =
+  'El nombre de usuario ya existe en tu empresa';
 export const MSJ_EMAIL_DUPLICADO = 'El correo ya está registrado en tu empresa';
 export const MSJ_YA_INACTIVO = 'El usuario ya está desactivado';
 export const MSJ_YA_ACTIVO = 'El usuario ya está activo';
 export const MSJ_REACTIVAR_PRIMERO =
   'El usuario está desactivado: reactívalo antes de restablecer su contraseña';
-export const MSJ_NO_A_SI_MISMO ='No puedes realizar esta acción sobre tu propio usuario';
+export const MSJ_NO_A_SI_MISMO =
+  'No puedes realizar esta acción sobre tu propio usuario';
 
 const SELECCION_LISTADO = {
   id: true,
@@ -53,18 +65,39 @@ export class UsuariosService {
    * HU-10: búsqueda paginada. Todos los filtros se combinan con Y y siempre
    * dentro de la empresa de la sesión: nunca se ve otra empresa.
    */
-  async buscar(empresaId: string, dto: BuscarUsuariosDto) {
+  async buscar(
+    empresaId: string,
+    dto: BuscarUsuariosDto,
+    actor: Pick<UsuarioSesion, 'rol' | 'sedeId' | 'areaId'>,
+  ) {
     if (!tieneFiltros(dto)) throw new BadRequestException(MSJ_SIN_FILTROS);
 
+    let alcance: Pick<Prisma.UsuarioWhereInput, 'sedeId' | 'areaId'> = {};
+    if (actor.rol === 'SUPERVISOR') {
+      const { sedeId, areaId } = actor;
+      if (!sedeId || !areaId) throw new ForbiddenException(MSJ_SIN_PERMISO);
+      if (
+        (dto.sedeId && dto.sedeId !== sedeId) ||
+        (dto.areaId && dto.areaId !== areaId)
+      ) {
+        throw new ForbiddenException(MSJ_SIN_PERMISO);
+      }
+      alcance = { sedeId, areaId };
+    }
+
     // Cada palabra del nombre debe aparecer (en nombres, apellidos o usuario).
-    const palabras = normalizar(dto.nombre ?? '').split(/\s+/).filter(Boolean);
+    const palabras = normalizar(dto.nombre ?? '')
+      .split(/\s+/)
+      .filter(Boolean);
     const where: Prisma.UsuarioWhereInput = {
       empresaId,
       AND: palabras.map((p) => ({ busqueda: { contains: p } })),
       ...(dto.documento && { numeroDocumento: { contains: dto.documento } }),
       ...(dto.sedeId && { sedeId: dto.sedeId }),
+      ...(dto.areaId && { areaId: dto.areaId }),
       ...(dto.puestoId && { puestoId: dto.puestoId }),
       ...(dto.estado && { activo: dto.estado === 'activo' }),
+      ...alcance,
     };
     const { pagina, tamano } = dto;
     const [total, items] = await this.prisma.$transaction([
@@ -87,7 +120,11 @@ export class UsuariosService {
       where: { empresaId, usuario: { startsWith: prefijo } },
       select: { usuario: true },
     });
-    return elegirUsuarioLibre(nombres, apellidos, new Set(existentes.map((u) => u.usuario)));
+    return elegirUsuarioLibre(
+      nombres,
+      apellidos,
+      new Set(existentes.map((u) => u.usuario)),
+    );
   }
 
   async crear(empresaId: string, dto: CrearUsuarioDto) {
@@ -104,15 +141,26 @@ export class UsuariosService {
 
     const [documento, usuario, email] = await Promise.all([
       this.prisma.usuario.findFirst({
-        where: { empresaId, tipoDocumento: dto.tipoDocumento, numeroDocumento: dto.numeroDocumento },
+        where: {
+          empresaId,
+          tipoDocumento: dto.tipoDocumento,
+          numeroDocumento: dto.numeroDocumento,
+        },
         select: { id: true },
       }),
-      this.prisma.usuario.findFirst({ where: { empresaId, usuario: dto.usuario }, select: { id: true } }),
+      this.prisma.usuario.findFirst({
+        where: { empresaId, usuario: dto.usuario },
+        select: { id: true },
+      }),
       dto.email
-        ? this.prisma.usuario.findFirst({ where: { empresaId, email: dto.email }, select: { id: true } })
+        ? this.prisma.usuario.findFirst({
+            where: { empresaId, email: dto.email },
+            select: { id: true },
+          })
         : null,
     ]);
-    if (documento) throw new ConflictException(msjDocumentoDuplicado(dto.tipoDocumento));
+    if (documento)
+      throw new ConflictException(msjDocumentoDuplicado(dto.tipoDocumento));
     if (usuario) throw new ConflictException(MSJ_USUARIO_DUPLICADO);
     if (email) throw new ConflictException(MSJ_EMAIL_DUPLICADO);
 
@@ -140,7 +188,12 @@ export class UsuariosService {
    * historial se conservan. El login y el guard de sesión ya niegan el acceso a
    * usuarios inactivos (también a sesiones abiertas).
    */
-  async cambiarActivo(empresaId: string, adminId: string, usuarioId: string, activo: boolean) {
+  async cambiarActivo(
+    empresaId: string,
+    adminId: string,
+    usuarioId: string,
+    activo: boolean,
+  ) {
     await this.buscarGestionable(empresaId, adminId, usuarioId);
     const { count } = await this.prisma.usuario.updateMany({
       where: { id: usuarioId, empresaId, activo: !activo },
@@ -149,11 +202,18 @@ export class UsuariosService {
     if (count === 0) {
       throw new ConflictException(activo ? MSJ_YA_ACTIVO : MSJ_YA_INACTIVO);
     }
-    return this.prisma.usuario.findUniqueOrThrow({ where: { id: usuarioId }, select: SELECCION_LISTADO });
+    return this.prisma.usuario.findUniqueOrThrow({
+      where: { id: usuarioId },
+      select: SELECCION_LISTADO,
+    });
   }
 
   /** HU-11: nueva contraseña temporal que el usuario deberá cambiar en su próximo ingreso. */
-  async restablecerPassword(empresaId: string, adminId: string, usuarioId: string) {
+  async restablecerPassword(
+    empresaId: string,
+    adminId: string,
+    usuarioId: string,
+  ) {
     await this.buscarGestionable(empresaId, adminId, usuarioId);
     const passwordTemporal = generarPasswordTemporal();
     // Solo usuarios activos: a uno desactivado no se le entrega una clave nueva
@@ -173,14 +233,19 @@ export class UsuariosService {
   }
 
   /** El usuario debe ser de la empresa del administrador y no puede ser él mismo. */
-  private async buscarGestionable(empresaId: string, adminId: string, usuarioId: string) {
+  private async buscarGestionable(
+    empresaId: string,
+    adminId: string,
+    usuarioId: string,
+  ) {
     if (usuarioId === adminId) throw new BadRequestException(MSJ_NO_A_SI_MISMO);
     const usuario = await this.prisma.usuario.findFirst({
       where: { id: usuarioId, empresaId },
       select: { id: true },
     });
     // 404 también para usuarios de otra empresa: no se revela que existen.
-    if (!usuario) throw new NotFoundException('El usuario no existe en tu empresa');
+    if (!usuario)
+      throw new NotFoundException('El usuario no existe en tu empresa');
   }
 
   /**
@@ -194,32 +259,50 @@ export class UsuariosService {
         where: { id: dto.sedeId, empresaId },
         select: { activa: true, vigenciaDesde: true, vigenciaHasta: true },
       }),
-      this.prisma.area.findFirst({ where: { id: dto.areaId, empresaId }, select: { activa: true } }),
+      this.prisma.area.findFirst({
+        where: { id: dto.areaId, empresaId },
+        select: { activa: true },
+      }),
       this.prisma.puesto.findFirst({
         where: { id: dto.puestoId, empresaId },
         select: { activo: true, areaId: true },
       }),
     ]);
-    if (!sede) throw new BadRequestException('La sede seleccionada no existe en tu empresa');
+    if (!sede)
+      throw new BadRequestException(
+        'La sede seleccionada no existe en tu empresa',
+      );
     const estado = estadoSede(sede);
-    if (estado !== 'ACTIVA') throw new BadRequestException(MSJ_SEDE_NO_DISPONIBLE[estado]);
-    if (!area) throw new BadRequestException('El área seleccionada no existe en tu empresa');
+    if (estado !== 'ACTIVA')
+      throw new BadRequestException(MSJ_SEDE_NO_DISPONIBLE[estado]);
+    if (!area)
+      throw new BadRequestException(
+        'El área seleccionada no existe en tu empresa',
+      );
     if (!area.activa) throw new BadRequestException(MSJ_AREA_NO_DISPONIBLE);
-    if (!puesto) throw new BadRequestException('El puesto seleccionado no existe en tu empresa');
+    if (!puesto)
+      throw new BadRequestException(
+        'El puesto seleccionado no existe en tu empresa',
+      );
     if (!puesto.activo) throw new BadRequestException(MSJ_PUESTO_NO_DISPONIBLE);
-    if (puesto.areaId !== dto.areaId) throw new BadRequestException(MSJ_PUESTO_DE_OTRA_AREA);
+    if (puesto.areaId !== dto.areaId)
+      throw new BadRequestException(MSJ_PUESTO_DE_OTRA_AREA);
   }
 
   /** Dos altas simultáneas pueden pasar el chequeo previo: la BD tiene la última palabra. */
   private traducirDuplicado(error: unknown, tipo: 'DNI' | 'CE') {
-    if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002') {
+    if (
+      !(error instanceof Prisma.PrismaClientKnownRequestError) ||
+      error.code !== 'P2002'
+    ) {
       return error;
     }
     const detalle = JSON.stringify(error.meta ?? {});
     if (/numero_?documento|numeroDocumento/i.test(detalle)) {
       return new ConflictException(msjDocumentoDuplicado(tipo));
     }
-    if (/email/i.test(detalle)) return new ConflictException(MSJ_EMAIL_DUPLICADO);
+    if (/email/i.test(detalle))
+      return new ConflictException(MSJ_EMAIL_DUPLICADO);
     return new ConflictException(MSJ_USUARIO_DUPLICADO);
   }
 }

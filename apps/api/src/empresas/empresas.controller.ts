@@ -13,7 +13,12 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
-import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import {
+  Alcances,
+  Roles,
+  UsuarioActual,
+  type UsuarioSesion,
+} from '../auth/decoradores';
 import { CambiarEstadoDto } from './dto/cambiar-estado.dto';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
@@ -22,6 +27,7 @@ import { LogoTamanoFilter } from './logo-tamano.filter';
 import { LOGO_MAX_BYTES } from './logo.validator';
 
 @Roles('SUPERADMIN')
+@Alcances({ SUPERADMIN: 'PLATAFORMA' })
 @Controller('empresas')
 export class EmpresasController {
   constructor(private readonly empresas: EmpresasService) {}

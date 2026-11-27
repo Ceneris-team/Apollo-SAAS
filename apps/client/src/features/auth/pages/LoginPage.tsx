@@ -1,6 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { LogoCompleto } from '../../../shared/components/Logo'
-import { guardarUsuarioSesion, tomarAvisoLogin } from '../../../shared/lib/sesion'
+import {
+  destinoPorRol,
+  guardarUsuarioSesion,
+  RUTA_CAMBIAR_PASSWORD,
+  tomarAvisoLogin,
+} from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
 
 export function LoginPage() {
@@ -41,11 +46,9 @@ export function LoginPage() {
       else localStorage.removeItem('apollo-usuario')
       guardarUsuarioSesion(data.user)
       notify.success('Inicio de sesión exitoso')
-      const destinos: Record<string, string> = {
-        SUPERADMIN: '/superadmin/empresas',
-        ADMINISTRADOR_EMPRESA: '/admin/usuarios',
-      }
-      window.location.assign(destinos[data.user.role] ?? '/')
+      window.location.assign(
+        data.user.debeCambiarPassword ? RUTA_CAMBIAR_PASSWORD : destinoPorRol(data.user.role),
+      )
     } catch {
       setError('No se pudo conectar. Revisa tu conexión e inténtalo nuevamente.')
     } finally {

@@ -189,20 +189,27 @@ model IntentoLogin {
   @@map("intentos_login")
 }
 
-/// Sesión opaca guardada en PostgreSQL; solo se conserva el hash del token.
+/// Cada fila representa un refresh token dentro de una familia de sesión;
+/// solo se conserva el hash y las filas anteriores registran la rotación.
 model Sesion {
-  id              String    @id @default(uuid()) @db.Uuid
-  usuarioId       String    @map("usuario_id") @db.Uuid
-  empresaId       String?   @map("empresa_id") @db.Uuid
-  tokenHash       String    @unique(map: "sesiones_token_hash_key") @map("token_hash") @db.VarChar(64)
-  creadaEn        DateTime  @default(now()) @map("creada_en") @db.Timestamptz(6)
-  ultimaActividad DateTime  @default(now()) @map("ultima_actividad") @db.Timestamptz(6)
-  expiraEn        DateTime  @map("expira_en") @db.Timestamptz(6)
-  revocadaEn      DateTime? @map("revocada_en") @db.Timestamptz(6)
+  id               String    @id @default(uuid()) @db.Uuid
+  usuarioId        String    @map("usuario_id") @db.Uuid
+  empresaId        String?   @map("empresa_id") @db.Uuid
+  familiaId        String    @default(uuid()) @map("familia_id") @db.Uuid
+  familiaCreadaEn  DateTime  @default(now()) @map("familia_creada_en") @db.Timestamptz(6)
+  tokenHash        String    @unique(map: "sesiones_token_hash_key") @map("token_hash") @db.VarChar(64)
+  reemplazadaPorId String?   @unique(map: "sesiones_reemplazada_por_key") @map("reemplazada_por_id") @db.Uuid
+  creadaEn         DateTime  @default(now()) @map("creada_en") @db.Timestamptz(6)
+  ultimaActividad  DateTime  @default(now()) @map("ultima_actividad") @db.Timestamptz(6)
+  expiraEn         DateTime  @map("expira_en") @db.Timestamptz(6)
+  revocadaEn       DateTime? @map("revocada_en") @db.Timestamptz(6)
 
-  usuario Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
-  empresa Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  usuario       Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  empresa       Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  reemplazadaPor Sesion?  @relation("RotacionSesion", fields: [reemplazadaPorId], references: [id], onDelete: Cascade)
+  sesionAnterior Sesion?  @relation("RotacionSesion")
 
+  @@index([familiaId, revocadaEn, expiraEn], map: "sesiones_familia_estado_idx")
   @@index([empresaId, usuarioId, revocadaEn], map: "sesiones_empresa_usuario_revocada_idx")
   @@index([expiraEn], map: "sesiones_expira_en_idx")
   @@map("sesiones")
