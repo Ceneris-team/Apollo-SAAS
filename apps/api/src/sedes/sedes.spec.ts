@@ -299,7 +299,7 @@ describe('HU-14: catálogo de sedes para el formulario de usuario', () => {
         ]),
       },
     };
-    const catalogos = new CatalogosService(prisma);
+    const catalogos = new CatalogosService(prisma, {} as any, {} as any);
     await expect(catalogos.listar(TipoCatalogo.sedes, 'emp1')).resolves.toEqual(
       [
         { id: 'a', nombre: 'Activa', disponible: true },
@@ -307,7 +307,7 @@ describe('HU-14: catálogo de sedes para el formulario de usuario', () => {
       ],
     );
     await expect(
-      catalogos.crear(TipoCatalogo.sedes, 'emp1', 'Nueva'),
+      catalogos.crear(TipoCatalogo.sedes, 'emp1', { nombre: 'Nueva' }),
     ).rejects.toThrow(MSJ_SEDES_EN_SU_PANTALLA);
   });
 });

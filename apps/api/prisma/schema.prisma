@@ -138,29 +138,40 @@ model Sede {
   @@map("sedes")
 }
 
+/// HU-15: un área inactiva conserva sus puestos y trabajadores, pero ni ella ni
+/// sus puestos admiten usuarios nuevos.
 model Area {
   id        String   @id @default(uuid()) @db.Uuid
   empresaId String   @map("empresa_id") @db.Uuid
   nombre    String   @db.VarChar(120)
+  activa    Boolean  @default(true)
   creadoEn  DateTime @default(now()) @map("creado_en")
 
   empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   usuarios Usuario[]
+  puestos  Puesto[]
 
   @@index([empresaId])
   @@map("areas")
 }
 
+/// HU-15: un puesto pertenece a una sola área. Con trabajadores asignados no se
+/// elimina: solo se desactiva.
 model Puesto {
   id        String   @id @default(uuid()) @db.Uuid
   empresaId String   @map("empresa_id") @db.Uuid
+  /// Nulo solo en puestos creados antes de HU-15 que aún no tienen área: no admiten usuarios nuevos.
+  areaId    String?  @map("area_id") @db.Uuid
   nombre    String   @db.VarChar(120)
+  activo    Boolean  @default(true)
   creadoEn  DateTime @default(now()) @map("creado_en")
 
   empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  area     Area?     @relation(fields: [areaId], references: [id], onDelete: Restrict)
   usuarios Usuario[]
 
   @@index([empresaId])
+  @@index([areaId])
   @@map("puestos")
 }
 

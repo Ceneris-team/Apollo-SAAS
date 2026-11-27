@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Building2, ChevronRight, LogOut, MapPin, Menu, Users, X } from 'lucide-react'
+import { Building2, ChevronRight, Layers, LogOut, MapPin, Menu, Users, X } from 'lucide-react'
 import { cerrarSesion, obtenerUsuarioSesion } from '../../lib/sesion'
 import { cn } from '../../lib/cn'
 import { LogoIcono, LogoMarca } from '../Logo'
@@ -9,10 +9,7 @@ type Rol = 'SUPERADMIN' | 'ADMINISTRADOR_EMPRESA'
 
 interface ItemNav { etiqueta: string; href: string; icono: ReactNode }
 
-/**
- * Navegación por rol: solo módulos con ruta y permisos reales. Áreas y Puestos
- * aún no tienen rutas propias, así que su alta sigue en el formulario de usuario.
- */
+/** Navegación por rol: solo módulos con ruta y permisos reales. */
 const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
   ADMINISTRADOR_EMPRESA: [
     {
@@ -20,6 +17,7 @@ const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
       items: [
         { etiqueta: 'Usuarios', href: '/admin/usuarios', icono: <Users aria-hidden /> },
         { etiqueta: 'Sedes', href: '/admin/sedes', icono: <MapPin aria-hidden /> },
+        { etiqueta: 'Áreas y puestos', href: '/admin/areas-puestos', icono: <Layers aria-hidden /> },
       ],
     },
   ],

@@ -73,10 +73,16 @@ function SelectSede({ valor, error, opciones, onCambio }: {
  * Selector de catálogo con la acción «+» existente: agrega un valor nuevo sin
  * salir del formulario ni abrir otro modal, y devuelve el foco al selector.
  */
-function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgregado }: {
+function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgregado, areaId, sinOpciones, ayuda }: {
   tipo: Exclude<TipoCatalogo, 'sedes'>; label: string; valor: string; error?: string
   opciones: CatalogoItemDto[]; onCambio: (id: string) => void; onAgregado: (item: CatalogoItemDto) => void
+  /** HU-15: solo puestos. Sin área elegida, el selector y el alta rápida quedan deshabilitados. */
+  areaId?: string
+  /** Texto de la opción vacía cuando no hay nada que elegir. */
+  sinOpciones?: string
+  ayuda?: React.ReactNode
 }) {
+  const bloqueado = tipo === 'puestos' && !areaId
   const [agregando, setAgregando] = useState(false)
   const [nombre, setNombre] = useState('')
   const [errorNuevo, setErrorNuevo] = useState<string | null>(null)
@@ -99,7 +105,7 @@ function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgreg
     if (!nombre.trim() || guardando) return
     setGuardando(true)
     try {
-      const item = await crearCatalogo(tipo, nombre)
+      const item = await crearCatalogo(tipo, nombre, tipo === 'puestos' ? areaId : undefined)
       onAgregado(item)
       setAgregando(false); setNombre(''); setErrorNuevo(null)
       devolverFoco()
@@ -137,18 +143,20 @@ function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgreg
         </div>
       ) : (
         <div className='flex gap-2'>
-          <Select ref={select} id={id} value={valor} onChange={(e) => onCambio(e.target.value)}
-            aria-invalid={!!mensaje || undefined} aria-describedby={mensaje ? `${id}-error` : undefined}>
-            <option value=''>Selecciona…</option>
+          <Select ref={select} id={id} value={valor} onChange={(e) => onCambio(e.target.value)} disabled={bloqueado}
+            aria-invalid={!!mensaje || undefined}
+            aria-describedby={[mensaje && `${id}-error`, ayuda && `${id}-ayuda`].filter(Boolean).join(' ') || undefined}>
+            <option value=''>{opciones.length || !sinOpciones ? 'Selecciona…' : sinOpciones}</option>
             {opciones.map((o) => <option key={o.id} value={o.id}>{o.nombre}</option>)}
           </Select>
-          <IconButton etiqueta={`Agregar ${textos.singular}`} onClick={() => setAgregando(true)}
+          <IconButton etiqueta={`Agregar ${textos.singular}`} onClick={() => setAgregando(true)} disabled={bloqueado}
             className='border border-ds-input-border bg-ds-surface'>
             <Plus aria-hidden />
           </IconButton>
         </div>
       )}
       {mensaje && <p id={`${id}-error`} className='mt-1 text-[12px] text-ds-danger'>{mensaje}</p>}
+      {ayuda && !agregando && <p id={`${id}-ayuda`} className='mt-1 text-[12px] text-ds-text-secondary'>{ayuda}</p>}
     </div>
   )
 }
@@ -223,6 +231,17 @@ export function NuevoUsuarioModal({ catalogos, onCatalogo, onCreado, onCerrar }:
   }
 
   const esDni = f.tipoDocumento === 'DNI'
+  const areasDisponibles = catalogos.areas.filter((a) => a.disponible !== false)
+  const puestosDelArea = f.areaId
+    ? catalogos.puestos.filter((p) => p.areaId === f.areaId && p.disponible !== false)
+    : []
+
+  // Al cambiar de área, el puesto elegido deja de valer si no pertenece a la nueva.
+  function elegirArea(areaId: string) {
+    cambiar('areaId', areaId)
+    const puesto = catalogos.puestos.find((p) => p.id === f.puestoId)
+    if (puesto && puesto.areaId !== areaId) cambiar('puestoId', '')
+  }
 
   return (
     <>
@@ -285,11 +304,16 @@ export function NuevoUsuarioModal({ catalogos, onCatalogo, onCreado, onCerrar }:
           <div className='grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3'>
             <SelectSede valor={f.sedeId} error={errores.sedeId} opciones={catalogos.sedes}
               onCambio={(id) => cambiar('sedeId', id)} />
-            <SelectCatalogo tipo='areas' label='Área' valor={f.areaId} error={errores.areaId} opciones={catalogos.areas}
-              onCambio={(id) => cambiar('areaId', id)} onAgregado={(item) => { onCatalogo('areas', item); cambiar('areaId', item.id) }} />
+            <SelectCatalogo tipo='areas' label='Área' valor={f.areaId} error={errores.areaId}
+              opciones={areasDisponibles} sinOpciones='No hay áreas activas'
+              onCambio={elegirArea} onAgregado={(item) => { onCatalogo('areas', item); elegirArea(item.id) }} />
           </div>
+          {/* HU-15: un puesto pertenece a una sola área; solo se ofrecen los del área elegida. */}
           <SelectCatalogo tipo='puestos' label='Puesto de trabajo' valor={f.puestoId} error={errores.puestoId}
-            opciones={catalogos.puestos} onCambio={(id) => cambiar('puestoId', id)}
+            opciones={puestosDelArea} areaId={f.areaId}
+            sinOpciones={f.areaId ? 'El área no tiene puestos activos' : 'Elige primero un área'}
+            ayuda={<>Solo puestos activos del área. <a href='/admin/areas-puestos' className='font-medium text-ds-accent underline'>Gestionar áreas y puestos</a></>}
+            onCambio={(id) => cambiar('puestoId', id)}
             onAgregado={(item) => { onCatalogo('puestos', item); cambiar('puestoId', item.id) }} />
           <Field id='email' label='Correo electrónico (opcional)'>
             <input id='email' type='email' className={claseControl} value={f.email} maxLength={254} autoComplete='off'

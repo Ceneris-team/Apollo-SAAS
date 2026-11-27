@@ -14,8 +14,13 @@ export type TipoCatalogo = 'sedes' | 'areas' | 'puestos';
 export interface CatalogoItemDto {
   id: string;
   nombre: string;
-  /** Solo sedes (HU-14): false si está inactiva o fuera de su vigencia; no admite usuarios nuevos. */
+  /**
+   * false si no admite usuarios nuevos: sede inactiva o fuera de vigencia (HU-14),
+   * área inactiva, o puesto inactivo, sin área o en un área inactiva (HU-15).
+   */
   disponible?: boolean;
+  /** Solo puestos (HU-15): área a la que pertenece. */
+  areaId?: string | null;
 }
 
 export interface UsuarioListadoDto {
