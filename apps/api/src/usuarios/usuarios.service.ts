@@ -11,6 +11,7 @@ import { BuscarUsuariosDto, MSJ_SIN_FILTROS, tieneFiltros } from './dto/buscar-u
 import { CE_REGEX, CrearUsuarioDto, DNI_REGEX } from './dto/crear-usuario.dto';
 import { elegirUsuarioLibre, normalizar } from './nombre-usuario';
 import { hashPassword } from '../auth/password';
+import { estadoSede, MSJ_SEDE_NO_DISPONIBLE } from '../sedes/sedes.service';
 
 export const msjDocumentoDuplicado = (tipo: 'DNI' | 'CE') =>
   tipo === 'DNI'
@@ -179,14 +180,22 @@ export class UsuariosService {
     if (!usuario) throw new NotFoundException('El usuario no existe en tu empresa');
   }
 
-  /** La sede, el área y el puesto deben ser de la misma empresa que el administrador. */
+  /**
+   * La sede, el área y el puesto deben ser de la misma empresa que el administrador.
+   * HU-14 CA3: la sede además debe estar activa y dentro de su vigencia.
+   */
   private async validarCatalogos(empresaId: string, dto: CrearUsuarioDto) {
     const [sede, area, puesto] = await Promise.all([
-      this.prisma.sede.count({ where: { id: dto.sedeId, empresaId } }),
+      this.prisma.sede.findFirst({
+        where: { id: dto.sedeId, empresaId },
+        select: { activa: true, vigenciaDesde: true, vigenciaHasta: true },
+      }),
       this.prisma.area.count({ where: { id: dto.areaId, empresaId } }),
       this.prisma.puesto.count({ where: { id: dto.puestoId, empresaId } }),
     ]);
     if (!sede) throw new BadRequestException('La sede seleccionada no existe en tu empresa');
+    const estado = estadoSede(sede);
+    if (estado !== 'ACTIVA') throw new BadRequestException(MSJ_SEDE_NO_DISPONIBLE[estado]);
     if (!area) throw new BadRequestException('El área seleccionada no existe en tu empresa');
     if (!puesto) throw new BadRequestException('El puesto seleccionado no existe en tu empresa');
   }
