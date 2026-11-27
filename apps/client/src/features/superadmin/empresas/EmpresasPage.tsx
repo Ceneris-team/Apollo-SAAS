@@ -89,7 +89,7 @@ function DialogoEstado({ empresa, onCerrar, onHecho }: {
           </p>
           <div>
             <label htmlFor='motivo' className={claseLabel}>Motivo (opcional)</label>
-            <textarea id='motivo' rows={3} maxLength={500} value={motivo} onChange={(e) => setMotivo(e.target.value)}
+            <textarea id='motivo' data-autofocus rows={3} maxLength={500} value={motivo} onChange={(e) => setMotivo(e.target.value)}
               className={cn(claseControl, 'h-auto resize-y py-2.5')} />
           </div>
         </>
