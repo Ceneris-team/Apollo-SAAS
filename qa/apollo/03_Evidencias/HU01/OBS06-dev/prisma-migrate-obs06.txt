@@ -1,0 +1,43 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apo2_obs06_qa", schema "public" at "127.0.0.1:54369"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261125202006_hu01_empresas`
+Applying migration `20261126120000_hu02_suspension_auditoria`
+Applying migration `20261126160000_hu08_usuarios_catalogos`
+Applying migration `20261126180000_hu06_login`
+Applying migration `20261126190000_hu11_sesiones_desde`
+Applying migration `20261126200000_hu10_busqueda_usuarios`
+Applying migration `20261127120000_hu14_sedes`
+Applying migration `20261127180000_hu15_areas_puestos`
+Applying migration `20261127190000_ht06_jwt_refresh_rotation`
+Applying migration `20261127210000_ht08_tema_empresa`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261125202006_hu01_empresas/
+    └─ migration.sql
+  └─ 20261126120000_hu02_suspension_auditoria/
+    └─ migration.sql
+  └─ 20261126160000_hu08_usuarios_catalogos/
+    └─ migration.sql
+  └─ 20261126180000_hu06_login/
+    └─ migration.sql
+  └─ 20261126190000_hu11_sesiones_desde/
+    └─ migration.sql
+  └─ 20261126200000_hu10_busqueda_usuarios/
+    └─ migration.sql
+  └─ 20261127120000_hu14_sedes/
+    └─ migration.sql
+  └─ 20261127180000_hu15_areas_puestos/
+    └─ migration.sql
+  └─ 20261127190000_ht06_jwt_refresh_rotation/
+    └─ migration.sql
+  └─ 20261127210000_ht08_tema_empresa/
+    └─ migration.sql
+
+All migrations have been successfully applied.

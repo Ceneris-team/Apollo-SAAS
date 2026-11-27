@@ -1,0 +1,12 @@
+Subdominio reservado | www | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | api | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | admin | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | app | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | mail | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | static | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | cdn | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | login | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | soporte | esperado=400 | observado=201 | persistió=true | No pasa
+Subdominio reservado | status | esperado=400 | observado=201 | persistió=true | No pasa
+RUC con verificador alterado | qa-obs06-ruc-alterado | esperado=400 | observado=201 | persistió=true | No pasa
+Control válido | api-ventas | esperado=201 | observado=201 | persistió=true | Pasa
