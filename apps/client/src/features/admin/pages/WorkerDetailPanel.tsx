@@ -20,7 +20,7 @@ export const WorkerDetailPanel = ({ workerId }: { workerId: number }) => {
               <h3 className='font-headline-sm text-headline-sm text-on-surface font-semibold'>Carlos Mendoza Valle</h3>
               <span className='material-symbols-outlined text-tertiary text-[18px]'>verified</span>
             </div>
-            <span className='font-code-sm text-code-sm text-primary font-medium'>DNI: 74829103 · ID: OP-9021</span>
+            <span className='font-code-sm text-code-sm text-apollo-azul font-medium'>DNI: 74829103 · ID: OP-9021</span>
             <span className='font-body-sm text-body-sm text-on-surface-variant mt-0.5'>Operador de Maquinaria Pesada · Operaciones Mina</span>
           </div>
         </div>
@@ -41,7 +41,7 @@ export const WorkerDetailPanel = ({ workerId }: { workerId: number }) => {
         </div>
         <div className='bg-surface-container-high p-4 rounded flex flex-col'>
           <span className='font-label-sm text-[10px] text-outline uppercase'>Prom. Histórico</span>
-          <span className='font-headline-sm text-headline-sm text-primary font-bold mt-1 font-code-md'>18.2</span>
+          <span className='font-headline-sm text-headline-sm text-apollo-azul font-bold mt-1 font-code-md'>18.2</span>
           <span className='font-code-sm text-[10px] text-outline mt-0.5'>Escala / 20</span>
         </div>
         <div className='bg-surface-container-high p-4 rounded flex flex-col'>
@@ -64,7 +64,7 @@ export const WorkerDetailPanel = ({ workerId }: { workerId: number }) => {
               <span className='font-label-sm text-[10px] text-outline uppercase'>4 hrs lectivas</span>
             </div>
           </div>
-          <button className='flex items-center gap-1 px-2 py-2 rounded bg-surface-container text-primary hover:bg-primary-container hover:text-on-primary-container text-body-sm transition-colors flex-shrink-0' title='Certificado aún no disponible' type='button' disabled>
+          <button className='flex items-center gap-1 px-2 py-2 rounded bg-surface-container text-apollo-azul hover:bg-primary-container hover:text-on-primary-container text-body-sm transition-colors flex-shrink-0' title='Certificado aún no disponible' type='button' disabled>
             <span className='material-symbols-outlined text-[16px]'>picture_as_pdf</span>
             <span className='font-code-sm text-[11px] font-semibold'>PDF</span>
           </button>

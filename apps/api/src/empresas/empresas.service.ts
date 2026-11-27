@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -12,7 +13,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import { elegirUsuarioLibre } from '../usuarios/nombre-usuario';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
+import { ActualizarTemaDto } from './dto/actualizar-tema.dto';
 import { validarLogo } from './logo.validator';
+import { contrasteConBlancoSuficiente } from './tema';
 import { hashPassword } from '../auth/password';
 
 export const MSJ_RUC_DUPLICADO = 'El RUC ya está registrado';
@@ -22,6 +25,10 @@ export const MSJ_YA_SUSPENDIDA = 'La empresa ya está suspendida';
 export const MSJ_YA_ACTIVA = 'La empresa ya está activa';
 export const MSJ_SIN_ADMIN = 'La empresa aún no tiene administrador';
 export const MSJ_ADMIN_INACTIVO = 'El administrador está desactivado';
+export const MSJ_CONTRASTE_PRIMARIO =
+  'El color primario es demasiado claro: el texto blanco encima no se leería (contraste mínimo 4.5:1)';
+export const MSJ_CONTRASTE_ACENTO =
+  'El color de acento es demasiado claro para enlaces y textos sobre blanco (contraste mínimo 4.5:1)';
 
 export const LOGOS_DIR = join(process.cwd(), 'uploads', 'logos');
 const LOGOS_URL = '/api/uploads/logos';
@@ -232,6 +239,35 @@ export class EmpresasService {
       });
       return tx.empresa.findUniqueOrThrow({ where: { id: empresaId } });
     });
+  }
+
+  /**
+   * HT-08: colores de marca. Un campo ausente no se modifica; null vuelve al color
+   * por defecto de Apollo. Se rechazan colores que no contrastan con el blanco.
+   */
+  async actualizarTema(empresaId: string, dto: ActualizarTemaDto) {
+    const { colorPrimario, colorAcento } = dto;
+    if (colorPrimario && !contrasteConBlancoSuficiente(colorPrimario))
+      throw new BadRequestException(MSJ_CONTRASTE_PRIMARIO);
+    if (colorAcento && !contrasteConBlancoSuficiente(colorAcento))
+      throw new BadRequestException(MSJ_CONTRASTE_ACENTO);
+    try {
+      return await this.prisma.empresa.update({
+        where: { id: empresaId },
+        data: {
+          ...(colorPrimario !== undefined && { colorPrimario }),
+          ...(colorAcento !== undefined && { colorAcento }),
+        },
+        select: { id: true, colorPrimario: true, colorAcento: true },
+      });
+    } catch (e) {
+      if (
+        e instanceof Prisma.PrismaClientKnownRequestError &&
+        e.code === 'P2025'
+      )
+        throw new NotFoundException('La empresa no existe');
+      throw e;
+    }
   }
 
   auditoria(empresaId: string) {

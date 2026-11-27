@@ -14,6 +14,15 @@ import {
 } from './mensajes';
 import { esHashAntiguo, hashPassword, verifyPassword } from './password';
 
+/** Datos de la empresa que viajan en la sesión (cabecera y tema, HT-08). */
+type EmpresaDeSesion = {
+  subdominio: string;
+  razonSocial: string;
+  logoUrl: string | null;
+  colorPrimario: string | null;
+  colorAcento: string | null;
+};
+
 const MAX_INTENTOS = 5;
 const DURACION_BLOQUEO_MS = 15 * 60 * 1000;
 const DURACION_SESION_MS = 30 * 60 * 1000;
@@ -127,10 +136,7 @@ export class AuthService {
         tipo: 'correcto' as const,
         token,
         expiraEn: expiraEn.toISOString(),
-        usuario: this.usuarioPublico(
-          cuenta,
-          cuenta.empresa?.subdominio ?? null,
-        ),
+        usuario: this.usuarioPublico(cuenta, cuenta.empresa),
       };
     });
 
@@ -176,10 +182,7 @@ export class AuthService {
       data: { ultimaActividad: ahora, expiraEn },
     });
     return {
-      usuario: this.usuarioPublico(
-        sesion.usuario,
-        sesion.empresa?.subdominio ?? null,
-      ),
+      usuario: this.usuarioPublico(sesion.usuario, sesion.empresa),
       expiraEn: expiraEn.toISOString(),
     };
   }
@@ -201,7 +204,7 @@ export class AuthService {
       empresaId: string | null;
       debeCambiarPassword: boolean;
     },
-    companySubdomain: string | null = null,
+    empresa: EmpresaDeSesion | null = null,
   ) {
     return {
       id: usuario.id,
@@ -209,8 +212,17 @@ export class AuthService {
       username: usuario.usuario,
       role: usuario.rol,
       tenantId: usuario.empresaId,
-      companySubdomain,
+      companySubdomain: empresa?.subdominio ?? null,
       debeCambiarPassword: usuario.debeCambiarPassword,
+      // HT-08: lo que el cliente necesita para la cabecera y el tema de la empresa.
+      empresa: empresa
+        ? {
+            razonSocial: empresa.razonSocial,
+            logoUrl: empresa.logoUrl,
+            colorPrimario: empresa.colorPrimario,
+            colorAcento: empresa.colorAcento,
+          }
+        : null,
     };
   }
 

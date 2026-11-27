@@ -15,3 +15,4 @@ export * from './interfaces/ai-generated.interface';
 export * from './interfaces/sqs-payload.interface';
 
 export * from './utils/progress.util';
+export * from './utils/tema.util';

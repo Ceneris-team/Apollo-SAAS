@@ -42,6 +42,7 @@ export class SesionGuard implements CanActivate {
       empresaId: session.usuario.tenantId,
       companySubdomain: session.usuario.companySubdomain,
       debeCambiarPassword: session.usuario.debeCambiarPassword,
+      empresa: session.usuario.empresa,
     };
     const roles = this.reflector.getAllAndOverride<Rol[]>(ROLES, objetivos);
     if (roles?.length && !roles.includes(request.usuario.rol))

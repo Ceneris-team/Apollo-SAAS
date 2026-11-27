@@ -21,10 +21,10 @@ export const WorkerTable = ({ onWorkerSelect, selectedWorkerId }: WorkerTablePro
           <tr className={'cursor-pointer hover:bg-surface-container-high transition-colors' + (selectedWorkerId === 1 ? ' bg-surface-container-highest/60' : '')} onClick={() => onWorkerSelect(1)}>
             <td className='py-2.5 px-md'>
               <div className='flex items-center gap-2'>
-                <div className='w-7 h-7 rounded bg-primary text-on-primary font-code-sm text-code-sm flex items-center justify-center font-bold flex-shrink-0'>CM</div>
+                <div className='w-7 h-7 rounded bg-apollo-azul text-on-primary font-code-sm text-code-sm flex items-center justify-center font-bold flex-shrink-0'>CM</div>
                 <div className='flex flex-col min-w-0'>
                   <span className='font-headline-sm text-body-sm font-semibold text-on-surface truncate'>Carlos Mendoza Valle</span>
-                  <span className='font-code-sm text-code-sm text-primary'>DNI 74829103</span>
+                  <span className='font-code-sm text-code-sm text-apollo-azul'>DNI 74829103</span>
                 </div>
               </div>
             </td>
@@ -50,7 +50,7 @@ export const WorkerTable = ({ onWorkerSelect, selectedWorkerId }: WorkerTablePro
               <span className='font-label-sm text-[10px] px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container uppercase tracking-wider font-semibold'>Al Día</span>
             </td>
             <td className='py-2.5 px-sm text-center'>
-              <button className='font-label-sm text-[10px] px-2 py-1 rounded bg-primary text-on-primary font-semibold uppercase' type='button' aria-pressed={selectedWorkerId === 1}>Ficha</button>
+              <button className='font-label-sm text-[10px] px-2 py-1 rounded bg-apollo-azul text-on-primary font-semibold uppercase' type='button' aria-pressed={selectedWorkerId === 1}>Ficha</button>
             </td>
           </tr>
           <tr className={'cursor-pointer hover:bg-surface-container-high transition-colors' + (selectedWorkerId === 2 ? ' bg-surface-container-highest/60' : '')} onClick={() => onWorkerSelect(2)}>
@@ -75,14 +75,14 @@ export const WorkerTable = ({ onWorkerSelect, selectedWorkerId }: WorkerTablePro
                   <span>4 / 5</span>
                   <span>80%</span>
                 </div>
-                <div className='w-full bg-surface-container-highest h-1 rounded overflow-hidden'><div className='bg-primary h-full w-4/5'></div></div>
+                <div className='w-full bg-surface-container-highest h-1 rounded overflow-hidden'><div className='bg-apollo-azul h-full w-4/5'></div></div>
               </div>
             </td>
             <td className='py-2.5 px-sm text-right'>
               <span className='font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold'>16.0</span>
             </td>
             <td className='py-2.5 px-sm text-center'>
-              <span className='font-label-sm text-[10px] px-2 py-0.5 rounded bg-surface-container-high text-primary uppercase tracking-wider font-semibold'>En Curso</span>
+              <span className='font-label-sm text-[10px] px-2 py-0.5 rounded bg-surface-container-high text-apollo-azul uppercase tracking-wider font-semibold'>En Curso</span>
             </td>
             <td className='py-2.5 px-sm text-center'>
               <button className='font-label-sm text-[10px] px-2 py-1 rounded bg-surface-container-highest text-on-surface hover:bg-primary-container transition-colors uppercase' type='button' aria-pressed={selectedWorkerId === 2}>Ver</button>
@@ -181,5 +181,5 @@ export const WorkerTable = ({ onWorkerSelect, selectedWorkerId }: WorkerTablePro
               <span className='font-label-sm text-[10px] px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container uppercase tracking-wider font-semibold'>Al Día</span>
             </td>
           <td className='py-2.5 px-sm text-center'><button className='rounded bg-surface-container-highest px-2 py-1 text-label-sm uppercase' type='button' aria-pressed={selectedWorkerId === 5}>Ver</button></td>
-          </tr></tbody></table><div className='p-4 bg-surface-container-lowest flex items-center justify-between text-outline font-label-sm text-label-sm'><span>MOSTRANDO 1-5 DE 248 TRABAJADORES</span> <div className='flex items-center gap-2'><button className='px-2 py-1 bg-surface-container rounded text-on-surface-variant hover:text-on-surface' type='button' disabled>ANTERIOR</button> <span className='px-2 py-1 text-primary'>PÁG 1 / 50</span> <button className='px-2 py-1 bg-surface-container rounded text-on-surface-variant hover:text-on-surface' type='button' disabled>SIGUIENTE</button> </div></div></div>);
+          </tr></tbody></table><div className='p-4 bg-surface-container-lowest flex items-center justify-between text-outline font-label-sm text-label-sm'><span>MOSTRANDO 1-5 DE 248 TRABAJADORES</span> <div className='flex items-center gap-2'><button className='px-2 py-1 bg-surface-container rounded text-on-surface-variant hover:text-on-surface' type='button' disabled>ANTERIOR</button> <span className='px-2 py-1 text-apollo-azul'>PÁG 1 / 50</span> <button className='px-2 py-1 bg-surface-container rounded text-on-surface-variant hover:text-on-surface' type='button' disabled>SIGUIENTE</button> </div></div></div>);
 };

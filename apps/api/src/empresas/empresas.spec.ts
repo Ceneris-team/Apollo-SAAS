@@ -1,10 +1,18 @@
-import { BadRequestException, ConflictException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
+import { Prisma } from '../generated/prisma/client';
+import { ActualizarTemaDto } from './dto/actualizar-tema.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import {
   EmpresasService,
   MSJ_ADMIN_INACTIVO,
+  MSJ_CONTRASTE_ACENTO,
+  MSJ_CONTRASTE_PRIMARIO,
   MSJ_RUC_DUPLICADO,
   MSJ_SIN_ADMIN,
   MSJ_SUBDOMINIO_DUPLICADO,
@@ -13,6 +21,7 @@ import {
   generarPasswordTemporal,
 } from './empresas.service';
 import { LOGO_MAX_BYTES, validarLogo } from './logo.validator';
+import { contraste, contrasteConBlancoSuficiente } from './tema';
 import type { PrismaService } from '../prisma/prisma.service';
 
 type Delegado = Record<string, jest.Mock>;
@@ -328,5 +337,105 @@ describe('Restablecer la contraseña del administrador (superadmin)', () => {
     await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(
       MSJ_ADMIN_INACTIVO,
     );
+  });
+});
+
+describe('HT-08: tema por empresa', () => {
+  describe('contraste', () => {
+    it('blanco contra negro es 21:1 y un color contra sí mismo 1:1', () => {
+      expect(contraste('#ffffff', '#000000')).toBeCloseTo(21, 1);
+      expect(contraste('#142a44', '#142a44')).toBeCloseTo(1, 5);
+    });
+
+    it('acepta el azul de Apollo y rechaza un amarillo claro', () => {
+      expect(contrasteConBlancoSuficiente('#142a44')).toBe(true);
+      expect(contrasteConBlancoSuficiente('#155ba1')).toBe(true);
+      expect(contrasteConBlancoSuficiente('#f5d742')).toBe(false);
+    });
+  });
+
+  describe('ActualizarTemaDto', () => {
+    const validar = (datos: Record<string, unknown>) => {
+      const dto = plainToInstance(ActualizarTemaDto, datos);
+      return { dto, errores: validateSync(dto).map((e) => e.property) };
+    };
+
+    it('normaliza a minúsculas y convierte "" en null', () => {
+      const { dto, errores } = validar({
+        colorPrimario: ' #7A1F5C ',
+        colorAcento: '',
+      });
+      expect(errores).toEqual([]);
+      expect(dto.colorPrimario).toBe('#7a1f5c');
+      expect(dto.colorAcento).toBeNull();
+    });
+
+    it('rechaza formatos que no son #rrggbb', () => {
+      expect(validar({ colorPrimario: 'rojo' }).errores).toEqual([
+        'colorPrimario',
+      ]);
+      expect(validar({ colorAcento: '#abc' }).errores).toEqual(['colorAcento']);
+    });
+
+    it('deja ausentes los campos no enviados', () => {
+      const { dto } = validar({ colorPrimario: '#142a44' });
+      expect(dto.colorAcento).toBeUndefined();
+    });
+  });
+
+  describe('EmpresasService.actualizarTema', () => {
+    const ID = '6f1c2a54-2d3b-4f6e-9a1b-0c2d3e4f5a6b';
+    let prisma: PrismaFake;
+
+    beforeEach(() => {
+      prisma = {
+        empresa: {
+          update: jest.fn(({ data }: ConData) =>
+            Promise.resolve({ id: ID, ...data }),
+          ),
+        },
+        usuario: {},
+      };
+    });
+
+    it('guarda colores con contraste suficiente', async () => {
+      await servicio(prisma).actualizarTema(ID, {
+        colorPrimario: '#7a1f5c',
+        colorAcento: '#155ba1',
+      });
+      expect(argumento<ConData>(prisma.empresa.update).data).toEqual({
+        colorPrimario: '#7a1f5c',
+        colorAcento: '#155ba1',
+      });
+    });
+
+    it('null vuelve al color por defecto y un campo ausente no se toca', async () => {
+      await servicio(prisma).actualizarTema(ID, { colorPrimario: null });
+      expect(argumento<ConData>(prisma.empresa.update).data).toEqual({
+        colorPrimario: null,
+      });
+    });
+
+    it('rechaza un primario o acento demasiado claro sin guardar nada', async () => {
+      await expect(
+        servicio(prisma).actualizarTema(ID, { colorPrimario: '#f5d742' }),
+      ).rejects.toThrow(new BadRequestException(MSJ_CONTRASTE_PRIMARIO));
+      await expect(
+        servicio(prisma).actualizarTema(ID, { colorAcento: '#9ad0ff' }),
+      ).rejects.toThrow(new BadRequestException(MSJ_CONTRASTE_ACENTO));
+      expect(prisma.empresa.update).not.toHaveBeenCalled();
+    });
+
+    it('404 si la empresa no existe', async () => {
+      prisma.empresa.update.mockRejectedValue(
+        new Prisma.PrismaClientKnownRequestError('No existe', {
+          code: 'P2025',
+          clientVersion: 'test',
+        }),
+      );
+      await expect(
+        servicio(prisma).actualizarTema(ID, { colorPrimario: '#142a44' }),
+      ).rejects.toThrow(NotFoundException);
+    });
   });
 });

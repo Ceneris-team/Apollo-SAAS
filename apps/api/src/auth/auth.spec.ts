@@ -25,7 +25,15 @@ interface CuentaFake {
   debeCambiarPassword: boolean;
   sesionesDesde: Date | null;
   passwordHash: string;
-  empresa: { id: string; estado: string; subdominio: string };
+  empresa: {
+    id: string;
+    estado: string;
+    subdominio: string;
+    razonSocial: string;
+    logoUrl: string | null;
+    colorPrimario: string | null;
+    colorAcento: string | null;
+  };
 }
 type IntentoFake = { intentosFallidos?: number } & Record<string, unknown>;
 type SesionFake = { tokenHash?: string } & Record<string, unknown>;
@@ -58,7 +66,15 @@ function crearDb() {
     debeCambiarPassword: false,
     sesionesDesde: null,
     passwordHash: '',
-    empresa: { id: EMPRESA_ID, estado: 'ACTIVA', subdominio: 'demo' },
+    empresa: {
+      id: EMPRESA_ID,
+      estado: 'ACTIVA',
+      subdominio: 'demo',
+      razonSocial: 'Demo S.A.C.',
+      logoUrl: null,
+      colorPrimario: '#7a1f5c',
+      colorAcento: null,
+    },
   };
   const tx = {
     $executeRaw: mockAsync(() => 1),
@@ -189,6 +205,24 @@ describe('HU-06 login y sesión', () => {
     expect(state.sesion?.tokenHash).not.toContain(result.token);
     expect((await auth.resolverSesion(result.token))?.usuario.id).toBe(
       USUARIO_ID,
+    );
+  });
+
+  it('HT-08: la sesión incluye la marca de la empresa (cabecera y tema)', async () => {
+    const result = await auth.login({
+      usuario: 'ana.demo',
+      password: 'Correcta-123',
+      subdominio: 'demo',
+    });
+    const marca = {
+      razonSocial: 'Demo S.A.C.',
+      logoUrl: null,
+      colorPrimario: '#7a1f5c',
+      colorAcento: null,
+    };
+    expect(result.usuario.empresa).toEqual(marca);
+    expect((await auth.resolverSesion(result.token))?.usuario.empresa).toEqual(
+      marca,
     );
   });
 
