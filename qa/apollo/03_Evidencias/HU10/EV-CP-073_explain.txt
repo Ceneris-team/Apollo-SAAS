@@ -1,0 +1,93 @@
+                                         version                                          
+------------------------------------------------------------------------------------------
+ PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ total | activos | inactivos 
+-------+---------+-----------
+ 10000 |    8004 |      1996
+(1 row)
+
+ANALYZE
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=530.05..530.06 rows=1 width=8) (actual time=1.707..1.707 rows=1 loops=1)
+   Buffers: shared hit=385
+   ->  Seq Scan on usuarios  (cost=0.00..510.04 rows=8005 width=0) (actual time=0.015..1.387 rows=8004 loops=1)
+         Filter: (activo AND (empresa_id = '49000000-0000-4000-8000-000000000001'::uuid))
+         Rows Removed by Filter: 1999
+         Buffers: shared hit=385
+ Planning:
+   Buffers: shared hit=225
+ Planning Time: 1.384 ms
+ Execution Time: 1.781 ms
+(10 rows)
+
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=23.96..27.46 rows=20 width=43) (actual time=0.135..0.138 rows=20 loops=1)
+   Buffers: shared hit=14
+   ->  Incremental Sort  (cost=23.96..1427.03 rows=8005 width=43) (actual time=0.134..0.135 rows=20 loops=1)
+         Sort Key: apellidos, nombres, id
+         Presorted Key: apellidos, nombres
+         Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+         Buffers: shared hit=14
+         ->  Index Scan using usuarios_empresa_orden_idx on usuarios  (cost=0.29..1112.83 rows=8005 width=43) (actual time=0.045..0.051 rows=22 loops=1)
+               Index Cond: (empresa_id = '49000000-0000-4000-8000-000000000001'::uuid)
+               Filter: activo
+               Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=44
+ Planning Time: 0.337 ms
+ Execution Time: 0.170 ms
+(15 rows)
+
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1048.98..1049.03 rows=20 width=28) (actual time=11.158..11.162 rows=20 loops=1)
+   Buffers: shared hit=385
+   ->  Sort  (cost=1029.03..1049.04 rows=8005 width=28) (actual time=10.539..10.906 rows=8000 loops=1)
+         Sort Key: apellidos, nombres, id
+         Sort Method: quicksort  Memory: 755kB
+         Buffers: shared hit=385
+         ->  Seq Scan on usuarios  (cost=0.00..510.04 rows=8005 width=28) (actual time=0.004..1.108 rows=8004 loops=1)
+               Filter: (activo AND (empresa_id = '49000000-0000-4000-8000-000000000001'::uuid))
+               Rows Removed by Filter: 1999
+               Buffers: shared hit=385
+ Planning Time: 0.058 ms
+ Execution Time: 11.256 ms
+(12 rows)
+
+                                                      QUERY PLAN                                                      
+----------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=535.05..535.06 rows=1 width=8) (actual time=2.493..2.494 rows=1 loops=1)
+   Buffers: shared hit=385
+   ->  Seq Scan on usuarios  (cost=0.00..535.04 rows=3 width=0) (actual time=0.017..2.486 rows=6 loops=1)
+         Filter: (((busqueda)::text ~~ '%nu%'::text) AND (empresa_id = '49000000-0000-4000-8000-000000000001'::uuid))
+         Rows Removed by Filter: 9997
+         Buffers: shared hit=385
+ Planning:
+   Buffers: shared hit=15
+ Planning Time: 0.609 ms
+ Execution Time: 2.528 ms
+(10 rows)
+
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=71.74..71.75 rows=1 width=8) (actual time=0.120..0.121 rows=1 loops=1)
+   Buffers: shared hit=16
+   ->  Bitmap Heap Scan on usuarios  (cost=60.49..71.74 rows=3 width=0) (actual time=0.115..0.117 rows=1 loops=1)
+         Recheck Cond: ((numero_documento)::text ~~ '%77004901%'::text)
+         Filter: (empresa_id = '49000000-0000-4000-8000-000000000001'::uuid)
+         Rows Removed by Filter: 1
+         Heap Blocks: exact=2
+         Buffers: shared hit=16
+         ->  Bitmap Index Scan on usuarios_numero_documento_trgm_idx  (cost=0.00..60.48 rows=3 width=0) (actual time=0.107..0.108 rows=2 loops=1)
+               Index Cond: ((numero_documento)::text ~~ '%77004901%'::text)
+               Buffers: shared hit=14
+ Planning:
+   Buffers: shared hit=15
+ Planning Time: 0.329 ms
+ Execution Time: 0.282 ms
+(15 rows)
+

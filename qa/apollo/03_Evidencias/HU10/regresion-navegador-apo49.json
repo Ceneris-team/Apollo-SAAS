@@ -1,0 +1,21 @@
+{
+  "navegador": "Chrome/158.0.8127.38",
+  "modo": "bundle de producción en Vite preview sobre loopback",
+  "criterioTiempo": "cambio de filtro hasta filas y contador visibles, incluye debounce",
+  "volumenEmpresa": null,
+  "umbralMs": null,
+  "casos": [
+    {
+      "id": "CP-074",
+      "nombre": "Alta, búsqueda y estado en navegador",
+      "estado": "Aprobado",
+      "detalle": {
+        "creadoVisible": true,
+        "filtroInactivo": true,
+        "sedeInactivaVisible": true
+      }
+    }
+  ],
+  "rendimiento": [],
+  "fallasRendimiento": []
+}

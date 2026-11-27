@@ -1,0 +1,566 @@
+{
+  "navegador": "Chrome/158.0.8127.38",
+  "modo": "bundle de producción en Vite preview sobre loopback",
+  "criterioTiempo": "cambio de filtro hasta filas y contador visibles, incluye debounce",
+  "volumenEmpresa": 10000,
+  "umbralMs": 2000,
+  "casos": [
+    {
+      "id": "CP-069",
+      "nombre": "Flujo de búsqueda automática, página y limpieza",
+      "estado": "Aprobado",
+      "detalle": {
+        "pagina2": 1,
+        "filtrosReinicianPagina": true,
+        "sinResultados": true,
+        "limpio": true,
+        "botonBuscar": false
+      }
+    },
+    {
+      "id": "CP-070",
+      "nombre": "Respuesta tardía y recuperación de 503",
+      "estado": "Aprobado",
+      "detalle": {
+        "respuestaObsoletaIgnorada": true,
+        "reintentoRecuperado": true
+      }
+    },
+    {
+      "id": "CP-071",
+      "nombre": "Navegación básica por teclado",
+      "estado": "Aprobado",
+      "detalle": {
+        "escribePorTeclado": true,
+        "focoSiguiente": "filtro-estado"
+      }
+    }
+  ],
+  "rendimiento": [
+    {
+      "escenario": "DNI exacto",
+      "totalEsperado": 1,
+      "muestras": 20,
+      "primeraMs": 411,
+      "p95Ms": 411,
+      "maxMs": 422,
+      "incumplen": 0,
+      "medidas": [
+        {
+          "muestra": 1,
+          "visibleMs": 411,
+          "httpMs": 43,
+          "visibles": 1
+        },
+        {
+          "muestra": 2,
+          "visibleMs": 400,
+          "httpMs": 28,
+          "visibles": 1
+        },
+        {
+          "muestra": 3,
+          "visibleMs": 393,
+          "httpMs": 30,
+          "visibles": 1
+        },
+        {
+          "muestra": 4,
+          "visibleMs": 393,
+          "httpMs": 30,
+          "visibles": 1
+        },
+        {
+          "muestra": 5,
+          "visibleMs": 393,
+          "httpMs": 22,
+          "visibles": 1
+        },
+        {
+          "muestra": 6,
+          "visibleMs": 379,
+          "httpMs": 19,
+          "visibles": 1
+        },
+        {
+          "muestra": 7,
+          "visibleMs": 394,
+          "httpMs": 27,
+          "visibles": 1
+        },
+        {
+          "muestra": 8,
+          "visibleMs": 376,
+          "httpMs": 19,
+          "visibles": 1
+        },
+        {
+          "muestra": 9,
+          "visibleMs": 380,
+          "httpMs": 19,
+          "visibles": 1
+        },
+        {
+          "muestra": 10,
+          "visibleMs": 393,
+          "httpMs": 26,
+          "visibles": 1
+        },
+        {
+          "muestra": 11,
+          "visibleMs": 393,
+          "httpMs": 21,
+          "visibles": 1
+        },
+        {
+          "muestra": 12,
+          "visibleMs": 397,
+          "httpMs": 34,
+          "visibles": 1
+        },
+        {
+          "muestra": 13,
+          "visibleMs": 394,
+          "httpMs": 26,
+          "visibles": 1
+        },
+        {
+          "muestra": 14,
+          "visibleMs": 394,
+          "httpMs": 31,
+          "visibles": 1
+        },
+        {
+          "muestra": 15,
+          "visibleMs": 408,
+          "httpMs": 45,
+          "visibles": 1
+        },
+        {
+          "muestra": 16,
+          "visibleMs": 391,
+          "httpMs": 31,
+          "visibles": 1
+        },
+        {
+          "muestra": 17,
+          "visibleMs": 392,
+          "httpMs": 25,
+          "visibles": 1
+        },
+        {
+          "muestra": 18,
+          "visibleMs": 386,
+          "httpMs": 31,
+          "visibles": 1
+        },
+        {
+          "muestra": 19,
+          "visibleMs": 409,
+          "httpMs": 47,
+          "visibles": 1
+        },
+        {
+          "muestra": 20,
+          "visibleMs": 422,
+          "httpMs": 56,
+          "visibles": 1
+        }
+      ]
+    },
+    {
+      "escenario": "Fragmento corto de nombre",
+      "totalEsperado": 6,
+      "muestras": 20,
+      "primeraMs": 441,
+      "p95Ms": 441,
+      "maxMs": 517,
+      "incumplen": 0,
+      "medidas": [
+        {
+          "muestra": 1,
+          "visibleMs": 441,
+          "httpMs": 61,
+          "visibles": 6
+        },
+        {
+          "muestra": 2,
+          "visibleMs": 428,
+          "httpMs": 55,
+          "visibles": 6
+        },
+        {
+          "muestra": 3,
+          "visibleMs": 517,
+          "httpMs": 147,
+          "visibles": 6
+        },
+        {
+          "muestra": 4,
+          "visibleMs": 400,
+          "httpMs": 38,
+          "visibles": 6
+        },
+        {
+          "muestra": 5,
+          "visibleMs": 409,
+          "httpMs": 36,
+          "visibles": 6
+        },
+        {
+          "muestra": 6,
+          "visibleMs": 410,
+          "httpMs": 43,
+          "visibles": 6
+        },
+        {
+          "muestra": 7,
+          "visibleMs": 390,
+          "httpMs": 31,
+          "visibles": 6
+        },
+        {
+          "muestra": 8,
+          "visibleMs": 394,
+          "httpMs": 27,
+          "visibles": 6
+        },
+        {
+          "muestra": 9,
+          "visibleMs": 406,
+          "httpMs": 33,
+          "visibles": 6
+        },
+        {
+          "muestra": 10,
+          "visibleMs": 392,
+          "httpMs": 30,
+          "visibles": 6
+        },
+        {
+          "muestra": 11,
+          "visibleMs": 412,
+          "httpMs": 48,
+          "visibles": 6
+        },
+        {
+          "muestra": 12,
+          "visibleMs": 405,
+          "httpMs": 37,
+          "visibles": 6
+        },
+        {
+          "muestra": 13,
+          "visibleMs": 425,
+          "httpMs": 54,
+          "visibles": 6
+        },
+        {
+          "muestra": 14,
+          "visibleMs": 432,
+          "httpMs": 52,
+          "visibles": 6
+        },
+        {
+          "muestra": 15,
+          "visibleMs": 422,
+          "httpMs": 58,
+          "visibles": 6
+        },
+        {
+          "muestra": 16,
+          "visibleMs": 425,
+          "httpMs": 52,
+          "visibles": 6
+        },
+        {
+          "muestra": 17,
+          "visibleMs": 436,
+          "httpMs": 55,
+          "visibles": 6
+        },
+        {
+          "muestra": 18,
+          "visibleMs": 437,
+          "httpMs": 53,
+          "visibles": 6
+        },
+        {
+          "muestra": 19,
+          "visibleMs": 403,
+          "httpMs": 34,
+          "visibles": 6
+        },
+        {
+          "muestra": 20,
+          "visibleMs": 421,
+          "httpMs": 45,
+          "visibles": 6
+        }
+      ]
+    },
+    {
+      "escenario": "Estado de alta cardinalidad",
+      "totalEsperado": 8004,
+      "muestras": 20,
+      "primeraMs": 408,
+      "p95Ms": 443,
+      "maxMs": 452,
+      "incumplen": 0,
+      "medidas": [
+        {
+          "muestra": 1,
+          "visibleMs": 408,
+          "httpMs": 31,
+          "visibles": 20
+        },
+        {
+          "muestra": 2,
+          "visibleMs": 420,
+          "httpMs": 44,
+          "visibles": 20
+        },
+        {
+          "muestra": 3,
+          "visibleMs": 392,
+          "httpMs": 29,
+          "visibles": 20
+        },
+        {
+          "muestra": 4,
+          "visibleMs": 430,
+          "httpMs": 50,
+          "visibles": 20
+        },
+        {
+          "muestra": 5,
+          "visibleMs": 419,
+          "httpMs": 38,
+          "visibles": 20
+        },
+        {
+          "muestra": 6,
+          "visibleMs": 417,
+          "httpMs": 43,
+          "visibles": 20
+        },
+        {
+          "muestra": 7,
+          "visibleMs": 430,
+          "httpMs": 50,
+          "visibles": 20
+        },
+        {
+          "muestra": 8,
+          "visibleMs": 441,
+          "httpMs": 56,
+          "visibles": 20
+        },
+        {
+          "muestra": 9,
+          "visibleMs": 421,
+          "httpMs": 42,
+          "visibles": 20
+        },
+        {
+          "muestra": 10,
+          "visibleMs": 408,
+          "httpMs": 34,
+          "visibles": 20
+        },
+        {
+          "muestra": 11,
+          "visibleMs": 400,
+          "httpMs": 38,
+          "visibles": 20
+        },
+        {
+          "muestra": 12,
+          "visibleMs": 423,
+          "httpMs": 46,
+          "visibles": 20
+        },
+        {
+          "muestra": 13,
+          "visibleMs": 443,
+          "httpMs": 59,
+          "visibles": 20
+        },
+        {
+          "muestra": 14,
+          "visibleMs": 437,
+          "httpMs": 56,
+          "visibles": 20
+        },
+        {
+          "muestra": 15,
+          "visibleMs": 405,
+          "httpMs": 32,
+          "visibles": 20
+        },
+        {
+          "muestra": 16,
+          "visibleMs": 422,
+          "httpMs": 52,
+          "visibles": 20
+        },
+        {
+          "muestra": 17,
+          "visibleMs": 452,
+          "httpMs": 62,
+          "visibles": 20
+        },
+        {
+          "muestra": 18,
+          "visibleMs": 425,
+          "httpMs": 42,
+          "visibles": 20
+        },
+        {
+          "muestra": 19,
+          "visibleMs": 421,
+          "httpMs": 41,
+          "visibles": 20
+        },
+        {
+          "muestra": 20,
+          "visibleMs": 417,
+          "httpMs": 39,
+          "visibles": 20
+        }
+      ]
+    },
+    {
+      "escenario": "Cinco filtros combinados",
+      "totalEsperado": 1,
+      "muestras": 20,
+      "primeraMs": 417,
+      "p95Ms": 417,
+      "maxMs": 438,
+      "incumplen": 0,
+      "medidas": [
+        {
+          "muestra": 1,
+          "visibleMs": 417,
+          "httpMs": 42,
+          "visibles": 1
+        },
+        {
+          "muestra": 2,
+          "visibleMs": 438,
+          "httpMs": 65,
+          "visibles": 1
+        },
+        {
+          "muestra": 3,
+          "visibleMs": 404,
+          "httpMs": 31,
+          "visibles": 1
+        },
+        {
+          "muestra": 4,
+          "visibleMs": 392,
+          "httpMs": 31,
+          "visibles": 1
+        },
+        {
+          "muestra": 5,
+          "visibleMs": 394,
+          "httpMs": 22,
+          "visibles": 1
+        },
+        {
+          "muestra": 6,
+          "visibleMs": 409,
+          "httpMs": 35,
+          "visibles": 1
+        },
+        {
+          "muestra": 7,
+          "visibleMs": 392,
+          "httpMs": 32,
+          "visibles": 1
+        },
+        {
+          "muestra": 8,
+          "visibleMs": 393,
+          "httpMs": 27,
+          "visibles": 1
+        },
+        {
+          "muestra": 9,
+          "visibleMs": 393,
+          "httpMs": 27,
+          "visibles": 1
+        },
+        {
+          "muestra": 10,
+          "visibleMs": 388,
+          "httpMs": 24,
+          "visibles": 1
+        },
+        {
+          "muestra": 11,
+          "visibleMs": 396,
+          "httpMs": 30,
+          "visibles": 1
+        },
+        {
+          "muestra": 12,
+          "visibleMs": 395,
+          "httpMs": 29,
+          "visibles": 1
+        },
+        {
+          "muestra": 13,
+          "visibleMs": 392,
+          "httpMs": 28,
+          "visibles": 1
+        },
+        {
+          "muestra": 14,
+          "visibleMs": 391,
+          "httpMs": 26,
+          "visibles": 1
+        },
+        {
+          "muestra": 15,
+          "visibleMs": 395,
+          "httpMs": 24,
+          "visibles": 1
+        },
+        {
+          "muestra": 16,
+          "visibleMs": 393,
+          "httpMs": 22,
+          "visibles": 1
+        },
+        {
+          "muestra": 17,
+          "visibleMs": 395,
+          "httpMs": 31,
+          "visibles": 1
+        },
+        {
+          "muestra": 18,
+          "visibleMs": 391,
+          "httpMs": 26,
+          "visibles": 1
+        },
+        {
+          "muestra": 19,
+          "visibleMs": 395,
+          "httpMs": 24,
+          "visibles": 1
+        },
+        {
+          "muestra": 20,
+          "visibleMs": 394,
+          "httpMs": 29,
+          "visibles": 1
+        }
+      ]
+    }
+  ],
+  "fallasRendimiento": []
+}

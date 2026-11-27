@@ -1,0 +1,62 @@
+(node:13928) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13928) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+FAIL test/qa-hu10-usuarios.e2e-spec.ts (12.976 s)
+  ● QA APO-49 · HU-10 · PostgreSQL › CP-067 · Filtro obligatorio · Normalización › rechaza un nombre que queda vacío al normalizar, en cuatro intentos
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 12
+    + Received  + 12
+
+      Array [
+        Object {
+    -     "filas": 0,
+    -     "status": 400,
+    -     "total": null,
+    +     "filas": 20,
+    +     "status": 200,
+    +     "total": 10000,
+        },
+        Object {
+    -     "filas": 0,
+    -     "status": 400,
+    -     "total": null,
+    +     "filas": 20,
+    +     "status": 200,
+    +     "total": 10000,
+        },
+        Object {
+    -     "filas": 0,
+    -     "status": 400,
+    -     "total": null,
+    +     "filas": 20,
+    +     "status": 200,
+    +     "total": 10000,
+        },
+        Object {
+    -     "filas": 0,
+    -     "status": 400,
+    -     "total": null,
+    +     "filas": 20,
+    +     "status": 200,
+    +     "total": 10000,
+        },
+      ]
+
+      371 |         });
+      372 |       }
+    > 373 |       expect(intentos).toEqual(
+          |                        ^
+      374 |         Array.from({ length: 4 }, () => ({
+      375 |           status: 400,
+      376 |           total: null,
+
+      at Object.<anonymous> (test/qa-hu10-usuarios.e2e-spec.ts:373:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        13.479 s
+Ran all test suites matching test/qa-hu10-usuarios.e2e-spec.ts.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU10\Reproduccion_Consola\jest-supertest.json

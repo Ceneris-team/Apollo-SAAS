@@ -1,0 +1,34 @@
+(node:17232) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17232) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+  console.log
+    [CP-050] sugerencia para "Li" "O" → lo0
+
+      at Object.<anonymous> (test/qa-hu08-usuarios.e2e-spec.ts:366:17)
+
+  console.log
+    [CP-050] sugerencia para "A" "B" → ab0
+
+      at Object.<anonymous> (test/qa-hu08-usuarios.e2e-spec.ts:366:17)
+
+  console.log
+    [CP-050] sugerencia para "María José" "De la Cruz Huamán" → mde
+
+      at Object.<anonymous> (test/qa-hu08-usuarios.e2e-spec.ts:366:17)
+
+  console.log
+    [CP-050] sugerencia para "---" "!!!" → usuario
+
+      at Object.<anonymous> (test/qa-hu08-usuarios.e2e-spec.ts:366:17)
+
+  console.log
+    [CP-050] sugerencia para "NNNNNNNNNNNNNNNNNNNN" "PPPPPPPPPPPPPPPPPPPP" → npppppppppppppppppppppppppppppppppppppppppppp
+
+      at Object.<anonymous> (test/qa-hu08-usuarios.e2e-spec.ts:366:17)
+
+Test Suites: 1 passed, 1 total
+Tests:       48 passed, 48 total
+Snapshots:   0 total
+Time:        11.416 s
+Ran all test suites matching test/qa-hu08-usuarios.e2e-spec.ts.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU10\regresion-hu08.json

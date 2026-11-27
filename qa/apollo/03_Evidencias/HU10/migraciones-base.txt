@@ -1,0 +1,45 @@
+[WARN] "packageManager" and "devEngines.packageManager" specify different versions of pnpm in package.json. "packageManager" will be ignored
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo49", schema "public" at "127.0.0.1:55449"
+
+7 migrations found in prisma/migrations
+
+Applying migration `20261125202006_hu01_empresas`
+Applying migration `20261126120000_hu02_suspension_auditoria`
+Applying migration `20261126160000_hu08_usuarios_catalogos`
+Applying migration `20261126180000_hu06_login`
+Applying migration `20261126190000_hu11_sesiones_desde`
+Applying migration `20261126200000_hu10_busqueda_usuarios`
+Applying migration `20261127120000_hu14_sedes`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.0-rc.36                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261125202006_hu01_empresas/
+    └─ migration.sql
+  └─ 20261126120000_hu02_suspension_auditoria/
+    └─ migration.sql
+  └─ 20261126160000_hu08_usuarios_catalogos/
+    └─ migration.sql
+  └─ 20261126180000_hu06_login/
+    └─ migration.sql
+  └─ 20261126190000_hu11_sesiones_desde/
+    └─ migration.sql
+  └─ 20261126200000_hu10_busqueda_usuarios/
+    └─ migration.sql
+  └─ 20261127120000_hu14_sedes/
+    └─ migration.sql
+
+All migrations have been successfully applied.

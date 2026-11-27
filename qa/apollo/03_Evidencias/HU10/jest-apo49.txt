@@ -1,0 +1,62 @@
+(node:2684) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2684) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+FAIL test/qa-hu10-usuarios.e2e-spec.ts (9.871 s)
+  ● QA APO-49 · HU-10 · PostgreSQL › CP-067 · Filtro obligatorio · Normalización › rechaza un nombre que queda vacío al normalizar, en cuatro intentos
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 12
+    + Received  + 12
+
+      Array [
+        Object {
+    -     "filas": 0,
+    -     "status": 400,
+    -     "total": null,
+    +     "filas": 20,
+    +     "status": 200,
+    +     "total": 10000,
+        },
+        Object {
+    -     "filas": 0,
+    -     "status": 400,
+    -     "total": null,
+    +     "filas": 20,
+    +     "status": 200,
+    +     "total": 10000,
+        },
+        Object {
+    -     "filas": 0,
+    -     "status": 400,
+    -     "total": null,
+    +     "filas": 20,
+    +     "status": 200,
+    +     "total": 10000,
+        },
+        Object {
+    -     "filas": 0,
+    -     "status": 400,
+    -     "total": null,
+    +     "filas": 20,
+    +     "status": 200,
+    +     "total": 10000,
+        },
+      ]
+
+      259 |         intentos.push({ status, total: body.total ?? null, filas: body.items?.length ?? 0 });
+      260 |       }
+    > 261 |       expect(intentos).toEqual(Array.from({ length: 4 }, () => ({ status: 400, total: null, filas: 0 })));
+          |                        ^
+      262 |     });
+      263 |   });
+      264 |
+
+      at Object.<anonymous> (test/qa-hu10-usuarios.e2e-spec.ts:261:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        10.45 s, estimated 14 s
+Ran all test suites matching test/qa-hu10-usuarios.e2e-spec.ts.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU10\jest-apo49.json

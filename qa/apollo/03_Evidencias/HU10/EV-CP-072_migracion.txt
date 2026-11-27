@@ -1,0 +1,108 @@
+Aplicando 20261125202006_hu01_empresas
+CREATE TYPE
+CREATE TYPE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+Aplicando 20261126120000_hu02_suspension_auditoria
+ALTER TYPE
+CREATE TYPE
+CREATE TABLE
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+Aplicando 20261126160000_hu08_usuarios_catalogos
+CREATE TYPE
+ALTER TABLE
+UPDATE 0
+UPDATE 0
+ALTER TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+Aplicando 20261126180000_hu06_login
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+Aplicando 20261126190000_hu11_sesiones_desde
+ALTER TABLE
+INSERT 0 1
+INSERT 0 1
+     etapa      |    usuario    
+----------------+---------------
+ Antes de HU-10 | qa49historico
+(1 row)
+
+Aplicando 20261126200000_hu10_busqueda_usuarios
+CREATE EXTENSION
+ALTER TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+UPDATE 1
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+Aplicando 20261127120000_hu14_sedes
+ALTER TABLE
+  etapa   |             busqueda             
+----------+----------------------------------
+ Backfill | jose naupari perez qa49historico
+(1 row)
+
+INSERT 0 1
+   etapa   |       busqueda        
+-----------+-----------------------
+ Insercion | lucia nunez qa49nuevo
+(1 row)
+
+DO
+UPDATE 1
+     etapa     |        busqueda        
+---------------+------------------------
+ Actualizacion | lucia chacon qa49nuevo
+(1 row)
+
+ extname 
+---------
+ pg_trgm
+(1 row)
+
+             indexname              |                                                   indexdef                                                   
+------------------------------------+--------------------------------------------------------------------------------------------------------------
+ usuarios_busqueda_trgm_idx         | CREATE INDEX usuarios_busqueda_trgm_idx ON public.usuarios USING gin (busqueda gin_trgm_ops)
+ usuarios_empresa_orden_idx         | CREATE INDEX usuarios_empresa_orden_idx ON public.usuarios USING btree (empresa_id, apellidos, nombres)
+ usuarios_empresa_puesto_idx        | CREATE INDEX usuarios_empresa_puesto_idx ON public.usuarios USING btree (empresa_id, puesto_id)
+ usuarios_empresa_sede_idx          | CREATE INDEX usuarios_empresa_sede_idx ON public.usuarios USING btree (empresa_id, sede_id)
+ usuarios_numero_documento_trgm_idx | CREATE INDEX usuarios_numero_documento_trgm_idx ON public.usuarios USING gin (numero_documento gin_trgm_ops)
+(5 rows)
+
+DO
