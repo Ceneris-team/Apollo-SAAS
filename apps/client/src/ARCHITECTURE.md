@@ -38,3 +38,8 @@ shared/             # Reusable Code
 - **`shared/components/ui/*.tsx`**: componentes del design system con API en español
   (`Button`, `Modal`, `ActionMenu`…), construidos sobre las primitivas. Las pantallas usan estos.
 - `cn` (`shared/lib/cn.ts`) = `clsx` + `tailwind-merge` configurado con las escalas propias.
+- **Catálogo (Storybook)**: `pnpm --filter client storybook` → http://localhost:6006. Stories en
+  `shared/components/ui/docs/`; el selector «Tema de empresa» de la barra aplica los temas de
+  ejemplo igual que la app. Cada componente nuevo del sistema de diseño debe tener su story.
+- **Tema por empresa**: colores en `Empresa.colorPrimario` / `colorAcento`, enviados en la sesión
+  (`usuario.empresa`) y aplicados con `aplicarTema()` (`shared/lib/tema.ts`) antes del primer render.
