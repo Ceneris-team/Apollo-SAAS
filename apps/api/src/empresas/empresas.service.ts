@@ -79,12 +79,11 @@ export class EmpresasService {
       );
     }
 
-    let empresa;
-    try {
-      empresa = await this.prisma.empresa.create({ data: dto });
-    } catch (error) {
-      throw this.traducirDuplicado(error);
-    }
+    const empresa = await this.prisma.empresa
+      .create({ data: dto })
+      .catch((error: unknown) => {
+        throw this.traducirDuplicado(error);
+      });
 
     // El nombre del archivo es el id de la empresa: nada del usuario entra en la ruta.
     const nombreArchivo = `${empresa.id}.${extension}`;
