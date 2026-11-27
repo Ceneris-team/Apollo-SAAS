@@ -31,7 +31,7 @@ export function Sidebar() {
             )
 
             return target ? (
-              <a key={title} href={target} className="flex items-center gap-3 rounded px-5 py-3 text-primary hover:bg-surface-container-high">
+              <a key={title} href={target} className="flex items-center gap-3 rounded px-5 py-3 text-apollo-azul hover:bg-surface-container-high">
                 {label}
               </a>
             ) : (
