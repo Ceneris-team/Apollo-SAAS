@@ -1,4 +1,12 @@
-import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Post,
+  Req,
+  Res,
+} from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { Publico, UsuarioActual, type UsuarioSesion } from './decoradores';
@@ -11,7 +19,10 @@ export class AuthController {
   @Publico()
   @Post('login')
   @HttpCode(200)
-  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) response: Response) {
+  async login(
+    @Body() dto: LoginDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
     const result = await this.auth.login(dto);
     response.setHeader('Set-Cookie', this.sessionCookie(result.token));
     return { user: result.usuario, expiresAt: result.expiraEn };
@@ -26,16 +37,25 @@ export class AuthController {
   @Publico()
   @Post('logout')
   @HttpCode(200)
-  async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
+  async logout(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
     const token = this.readSessionCookie(request);
     await this.auth.cerrarSesion(token);
-    response.setHeader('Set-Cookie', 'apollo_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0');
+    response.setHeader(
+      'Set-Cookie',
+      'apollo_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0',
+    );
     return { success: true };
   }
 
   private readSessionCookie(request: Request) {
-    return request.headers.cookie?.split(';').map((value) => value.trim())
-      .find((value) => value.startsWith('apollo_session='))?.slice('apollo_session='.length);
+    return request.headers.cookie
+      ?.split(';')
+      .map((value) => value.trim())
+      .find((value) => value.startsWith('apollo_session='))
+      ?.slice('apollo_session='.length);
   }
 
   private sessionCookie(token: string) {
