@@ -17,7 +17,10 @@ export const msjDocumentoDuplicado = (tipo: 'DNI' | 'CE') =>
   tipo === 'DNI'
     ? 'El DNI ya está registrado en tu empresa'
     : 'El carné de extranjería ya está registrado en tu empresa';
-export const MSJ_USUARIO_DUPLICADO = 'El nombre de usuario ya existe en tu empresa';
+export const MSJ_AREA_NO_DISPONIBLE = 'El área seleccionada está inactiva y no admite usuarios nuevos';
+export const MSJ_PUESTO_NO_DISPONIBLE = 'El puesto seleccionado está inactivo y no admite usuarios nuevos';
+export const MSJ_PUESTO_DE_OTRA_AREA = 'El puesto seleccionado no pertenece al área elegida';
+export const MSJ_USUARIO_DUPLICADO ='El nombre de usuario ya existe en tu empresa';
 export const MSJ_EMAIL_DUPLICADO = 'El correo ya está registrado en tu empresa';
 export const MSJ_YA_INACTIVO = 'El usuario ya está desactivado';
 export const MSJ_YA_ACTIVO = 'El usuario ya está activo';
@@ -183,6 +186,7 @@ export class UsuariosService {
   /**
    * La sede, el área y el puesto deben ser de la misma empresa que el administrador.
    * HU-14 CA3: la sede además debe estar activa y dentro de su vigencia.
+   * HU-15: el área y el puesto deben estar activos y el puesto pertenecer a esa área.
    */
   private async validarCatalogos(empresaId: string, dto: CrearUsuarioDto) {
     const [sede, area, puesto] = await Promise.all([
@@ -190,14 +194,20 @@ export class UsuariosService {
         where: { id: dto.sedeId, empresaId },
         select: { activa: true, vigenciaDesde: true, vigenciaHasta: true },
       }),
-      this.prisma.area.count({ where: { id: dto.areaId, empresaId } }),
-      this.prisma.puesto.count({ where: { id: dto.puestoId, empresaId } }),
+      this.prisma.area.findFirst({ where: { id: dto.areaId, empresaId }, select: { activa: true } }),
+      this.prisma.puesto.findFirst({
+        where: { id: dto.puestoId, empresaId },
+        select: { activo: true, areaId: true },
+      }),
     ]);
     if (!sede) throw new BadRequestException('La sede seleccionada no existe en tu empresa');
     const estado = estadoSede(sede);
     if (estado !== 'ACTIVA') throw new BadRequestException(MSJ_SEDE_NO_DISPONIBLE[estado]);
     if (!area) throw new BadRequestException('El área seleccionada no existe en tu empresa');
+    if (!area.activa) throw new BadRequestException(MSJ_AREA_NO_DISPONIBLE);
     if (!puesto) throw new BadRequestException('El puesto seleccionado no existe en tu empresa');
+    if (!puesto.activo) throw new BadRequestException(MSJ_PUESTO_NO_DISPONIBLE);
+    if (puesto.areaId !== dto.areaId) throw new BadRequestException(MSJ_PUESTO_DE_OTRA_AREA);
   }
 
   /** Dos altas simultáneas pueden pasar el chequeo previo: la BD tiene la última palabra. */

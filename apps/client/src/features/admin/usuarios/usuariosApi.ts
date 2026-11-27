@@ -48,8 +48,9 @@ export async function listarCatalogo(tipo: TipoCatalogo) {
   return leer<CatalogoItemDto[]>(await apiFetch(`/api/catalogos/${tipo}`))
 }
 
-export async function crearCatalogo(tipo: TipoCatalogo, nombre: string) {
-  return leer<CatalogoItemDto>(await apiFetch(`/api/catalogos/${tipo}`, json({ nombre })))
+/** HU-15: un puesto nuevo se registra dentro del área indicada. */
+export async function crearCatalogo(tipo: TipoCatalogo, nombre: string, areaId?: string) {
+  return leer<CatalogoItemDto>(await apiFetch(`/api/catalogos/${tipo}`, json({ nombre, areaId })))
 }
 
 // HU-11
