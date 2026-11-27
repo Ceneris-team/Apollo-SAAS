@@ -200,6 +200,13 @@ function DialogoEstado({ empresa, onCerrar, onHecho }: {
     return () => window.removeEventListener('keydown', alPresionar)
   }, [onCerrar])
 
+  // Accesibilidad: el foco entra al diálogo al abrirlo y vuelve al botón que lo abrió al cerrarlo.
+  useEffect(() => {
+    const anterior = document.activeElement as HTMLElement | null
+    document.getElementById('motivo')?.focus()
+    return () => anterior?.focus()
+  }, [])
+
   async function confirmar() {
     setGuardando(true)
     setError(null)
