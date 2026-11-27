@@ -198,7 +198,7 @@ export function UsuariosPage() {
   const recargar = () => setVersion((v) => v + 1)
 
   const agregarCatalogo = (tipo: TipoCatalogo, item: CatalogoItemDto) =>
-    setCatalogos((c) => ({ ...c, [tipo]: [...c[tipo], item].sort((a, b) => a.nombre.localeCompare(b.nombre)) }))
+    setCatalogos((c) => ({ ...c, [tipo]: [...c[tipo], item].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base', numeric: true })) }))
 
   async function confirmarAccion() {
     if (!pendiente) return

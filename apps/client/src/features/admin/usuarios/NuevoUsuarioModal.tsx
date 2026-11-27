@@ -37,10 +37,36 @@ function validar(f: Formulario) {
   return e
 }
 
-const NOMBRE_CATALOGO: Record<TipoCatalogo, { singular: string; nueva: string }> = {
-  sedes: { singular: 'sede', nueva: 'Nueva sede' },
+const NOMBRE_CATALOGO: Record<Exclude<TipoCatalogo, 'sedes'>, { singular: string; nueva: string }> = {
   areas: { singular: 'área', nueva: 'Nueva área' },
   puestos: { singular: 'puesto', nueva: 'Nuevo puesto' },
+}
+
+/**
+ * HU-14: las sedes se crean en su propia pantalla (llevan ubicación y vigencia) y
+ * solo se ofrecen las que admiten usuarios nuevos: activas y dentro de su vigencia.
+ */
+function SelectSede({ valor, error, opciones, onCambio }: {
+  valor: string; error?: string; opciones: CatalogoItemDto[]; onCambio: (id: string) => void
+}) {
+  const disponibles = opciones.filter((o) => o.disponible !== false)
+  const id = 'nuevo-sedes'
+  const idAyuda = `${id}-ayuda`
+  return (
+    <div className='min-w-0'>
+      <label htmlFor={id} className={claseLabel}>Sede</label>
+      <Select id={id} value={valor} onChange={(e) => onCambio(e.target.value)}
+        aria-invalid={!!error || undefined} aria-describedby={error ? `${id}-error ${idAyuda}` : idAyuda}>
+        <option value=''>{disponibles.length ? 'Selecciona…' : 'No hay sedes activas'}</option>
+        {disponibles.map((o) => <option key={o.id} value={o.id}>{o.nombre}</option>)}
+      </Select>
+      {error && <p id={`${id}-error`} className='mt-1 text-[12px] text-ds-danger'>{error}</p>}
+      {/* El enlace sigue visible con error: sin sedes activas es la única salida. */}
+      <p id={idAyuda} className='mt-1 text-[12px] text-ds-text-secondary'>
+        Solo sedes activas. <a href='/admin/sedes' className='font-medium text-ds-accent underline'>Gestionar sedes</a>
+      </p>
+    </div>
+  )
 }
 
 /**
@@ -48,7 +74,7 @@ const NOMBRE_CATALOGO: Record<TipoCatalogo, { singular: string; nueva: string }>
  * salir del formulario ni abrir otro modal, y devuelve el foco al selector.
  */
 function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgregado }: {
-  tipo: TipoCatalogo; label: string; valor: string; error?: string
+  tipo: Exclude<TipoCatalogo, 'sedes'>; label: string; valor: string; error?: string
   opciones: CatalogoItemDto[]; onCambio: (id: string) => void; onAgregado: (item: CatalogoItemDto) => void
 }) {
   const [agregando, setAgregando] = useState(false)
@@ -257,8 +283,8 @@ export function NuevoUsuarioModal({ catalogos, onCatalogo, onCreado, onCerrar }:
             </Select>
           </Field>
           <div className='grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3'>
-            <SelectCatalogo tipo='sedes' label='Sede' valor={f.sedeId} error={errores.sedeId} opciones={catalogos.sedes}
-              onCambio={(id) => cambiar('sedeId', id)} onAgregado={(item) => { onCatalogo('sedes', item); cambiar('sedeId', item.id) }} />
+            <SelectSede valor={f.sedeId} error={errores.sedeId} opciones={catalogos.sedes}
+              onCambio={(id) => cambiar('sedeId', id)} />
             <SelectCatalogo tipo='areas' label='Área' valor={f.areaId} error={errores.areaId} opciones={catalogos.areas}
               onCambio={(id) => cambiar('areaId', id)} onAgregado={(item) => { onCatalogo('areas', item); cambiar('areaId', item.id) }} />
           </div>

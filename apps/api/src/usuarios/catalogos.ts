@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   ConflictException,
   Controller,
@@ -13,6 +14,9 @@ import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
 import { Prisma } from '../generated/prisma/client';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
+import { escaparLike, estadoSede, hoyEnPeru, ordenarPorNombre } from '../sedes/sedes.service';
+
+export const MSJ_SEDES_EN_SU_PANTALLA = 'Las sedes se crean desde la pantalla de Sedes';
 
 /** Catálogos mínimos por empresa para asignar a los usuarios (HU-08). */
 export enum TipoCatalogo {
@@ -47,17 +51,29 @@ export class CatalogosService {
     return delegados[tipo] as unknown as typeof this.prisma.sede;
   }
 
-  listar(tipo: TipoCatalogo, empresaId: string) {
-    return this.delegado(tipo).findMany({
-      where: { empresaId },
-      orderBy: { nombre: 'asc' },
-      select: { id: true, nombre: true },
-    });
+  async listar(tipo: TipoCatalogo, empresaId: string) {
+    if (tipo === TipoCatalogo.sedes) {
+      // HU-14: todas las sedes (para filtrar), marcando cuáles admiten usuarios nuevos.
+      const sedes = await this.prisma.sede.findMany({
+        where: { empresaId },
+        select: { id: true, nombre: true, activa: true, vigenciaDesde: true, vigenciaHasta: true },
+      });
+      const hoy = hoyEnPeru();
+      return ordenarPorNombre(sedes).map((s) => ({ id: s.id, nombre: s.nombre, disponible: estadoSede(s, hoy) === 'ACTIVA' }));
+    }
+    return ordenarPorNombre(
+      await this.delegado(tipo).findMany({
+        where: { empresaId },
+        select: { id: true, nombre: true },
+      }),
+    );
   }
 
   async crear(tipo: TipoCatalogo, empresaId: string, nombre: string) {
+    // HU-14: las sedes llevan ubicación y vigencia; se crean desde su propia pantalla.
+    if (tipo === TipoCatalogo.sedes) throw new BadRequestException(MSJ_SEDES_EN_SU_PANTALLA);
     const existente = await this.delegado(tipo).findFirst({
-      where: { empresaId, nombre: { equals: nombre, mode: 'insensitive' } },
+      where: { empresaId, nombre: { equals: escaparLike(nombre), mode: 'insensitive' } },
       select: { id: true },
     });
     const msj = `Ya existe ${ETIQUETA[tipo]} con ese nombre`;

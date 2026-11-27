@@ -118,11 +118,18 @@ enum TipoDocumento {
 
 /// Catálogos por empresa (HU-08). El nombre es único por empresa sin
 /// distinguir mayúsculas: índice funcional creado en la migración.
+/// HU-14: una sede inactiva (o fuera de su vigencia) se conserva con su historial,
+/// pero ya no recibe usuarios nuevos. Las sedes no se eliminan.
 model Sede {
-  id        String   @id @default(uuid()) @db.Uuid
-  empresaId String   @map("empresa_id") @db.Uuid
-  nombre    String   @db.VarChar(120)
-  creadoEn  DateTime @default(now()) @map("creado_en")
+  id            String    @id @default(uuid()) @db.Uuid
+  empresaId     String    @map("empresa_id") @db.Uuid
+  nombre        String    @db.VarChar(120)
+  /// Dirección en texto; más adelante se complementará con un mapa.
+  ubicacion     String?   @db.VarChar(250)
+  vigenciaDesde DateTime? @map("vigencia_desde") @db.Date
+  vigenciaHasta DateTime? @map("vigencia_hasta") @db.Date
+  activa        Boolean   @default(true)
+  creadoEn      DateTime  @default(now()) @map("creado_en")
 
   empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   usuarios Usuario[]

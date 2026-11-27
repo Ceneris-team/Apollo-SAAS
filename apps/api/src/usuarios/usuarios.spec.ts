@@ -81,7 +81,9 @@ describe('UsuariosService.crear', () => {
 
   beforeEach(() => {
     prisma = {
-      sede: { count: jest.fn().mockResolvedValue(1) },
+      sede: {
+        findFirst: jest.fn().mockResolvedValue({ activa: true, vigenciaDesde: null, vigenciaHasta: null }),
+      },
       area: { count: jest.fn().mockResolvedValue(1) },
       puesto: { count: jest.fn().mockResolvedValue(1) },
       usuario: {
@@ -141,9 +143,27 @@ describe('UsuariosService.crear', () => {
   });
 
   it('rechaza una sede de otra empresa', async () => {
-    prisma.sede.count.mockResolvedValue(0);
+    prisma.sede.findFirst.mockResolvedValue(null);
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow('sede');
-    expect(prisma.sede.count).toHaveBeenCalledWith({ where: { id: SEDE, empresaId: 'emp1' } });
+    expect(prisma.sede.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: SEDE, empresaId: 'emp1' } }),
+    );
+  });
+
+  it('HU-14 CA3: no asigna usuarios nuevos a una sede inactiva', async () => {
+    prisma.sede.findFirst.mockResolvedValue({ activa: false, vigenciaDesde: null, vigenciaHasta: null });
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow('inactiva');
+    expect(prisma.usuario.create).not.toHaveBeenCalled();
+  });
+
+  it('HU-14 CA3: tampoco a una sede con la vigencia terminada', async () => {
+    prisma.sede.findFirst.mockResolvedValue({
+      activa: true,
+      vigenciaDesde: null,
+      vigenciaHasta: new Date('2020-01-31T00:00:00Z'),
+    });
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow('ya terminó');
+    expect(prisma.usuario.create).not.toHaveBeenCalled();
   });
 });
 
