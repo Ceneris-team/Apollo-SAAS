@@ -73,7 +73,9 @@ export class EmpresasService {
     });
     if (existente) {
       throw new ConflictException(
-        existente.ruc === dto.ruc ? MSJ_RUC_DUPLICADO : MSJ_SUBDOMINIO_DUPLICADO,
+        existente.ruc === dto.ruc
+          ? MSJ_RUC_DUPLICADO
+          : MSJ_SUBDOMINIO_DUPLICADO,
       );
     }
 
@@ -145,7 +147,9 @@ export class EmpresasService {
       return { usuario, passwordTemporal };
     } catch (error) {
       if (this.esDuplicado(error)) {
-        throw new ConflictException('El correo ya está registrado en esta empresa');
+        throw new ConflictException(
+          'El correo ya está registrado en esta empresa',
+        );
       }
       throw error;
     }
@@ -195,8 +199,10 @@ export class EmpresasService {
     realizadoPorId: string,
     motivo?: string,
   ) {
-    const estadoNuevo: EstadoEmpresa = accion === 'SUSPENDER' ? 'SUSPENDIDA' : 'ACTIVA';
-    const estadoAnterior: EstadoEmpresa = accion === 'SUSPENDER' ? 'ACTIVA' : 'SUSPENDIDA';
+    const estadoNuevo: EstadoEmpresa =
+      accion === 'SUSPENDER' ? 'SUSPENDIDA' : 'ACTIVA';
+    const estadoAnterior: EstadoEmpresa =
+      accion === 'SUSPENDER' ? 'ACTIVA' : 'SUSPENDIDA';
 
     return this.prisma.$transaction(async (tx) => {
       // updateMany con el estado esperado en el filtro: si dos superadmins actúan
@@ -212,13 +218,18 @@ export class EmpresasService {
         });
         if (!empresa) throw new NotFoundException('La empresa no existe');
         throw new ConflictException(
-          estadoNuevo === 'SUSPENDIDA'
-            ? MSJ_YA_SUSPENDIDA
-            : MSJ_YA_ACTIVA,
+          estadoNuevo === 'SUSPENDIDA' ? MSJ_YA_SUSPENDIDA : MSJ_YA_ACTIVA,
         );
       }
       await tx.auditoriaEmpresa.create({
-        data: { empresaId, accion, estadoAnterior, estadoNuevo, motivo, realizadoPorId },
+        data: {
+          empresaId,
+          accion,
+          estadoAnterior,
+          estadoNuevo,
+          motivo,
+          realizadoPorId,
+        },
       });
       return tx.empresa.findUniqueOrThrow({ where: { id: empresaId } });
     });
@@ -235,7 +246,9 @@ export class EmpresasService {
         estadoNuevo: true,
         motivo: true,
         realizadoEn: true,
-        realizadoPor: { select: { nombres: true, apellidos: true, email: true } },
+        realizadoPor: {
+          select: { nombres: true, apellidos: true, email: true },
+        },
       },
     });
   }
@@ -254,7 +267,9 @@ export class EmpresasService {
       (error as Prisma.PrismaClientKnownRequestError).meta ?? {},
     );
     return new ConflictException(
-      detalle.includes('subdominio') ? MSJ_SUBDOMINIO_DUPLICADO : MSJ_RUC_DUPLICADO,
+      detalle.includes('subdominio')
+        ? MSJ_SUBDOMINIO_DUPLICADO
+        : MSJ_RUC_DUPLICADO,
     );
   }
 }

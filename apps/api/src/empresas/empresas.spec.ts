@@ -26,22 +26,33 @@ function errores(datos: Record<string, unknown>) {
 }
 
 describe('CrearEmpresaDto', () => {
-  const valido = { razonSocial: 'Minera', ruc: '20123456789', subdominio: 'minera-1' };
+  const valido = {
+    razonSocial: 'Minera',
+    ruc: '20123456789',
+    subdominio: 'minera-1',
+  };
 
   it('acepta datos válidos', () => {
     expect(errores(valido)).toEqual([]);
   });
 
-  it.each(['123', '2012345678a', '201234567890', ''])('rechaza RUC "%s"', (ruc) => {
-    expect(errores({ ...valido, ruc })).toContain('ruc');
-  });
-
-  it.each(['Minera', 'mi_empresa', 'mi empresa', '-minera', 'minera-', 'a'.repeat(64)])(
-    'rechaza subdominio "%s"',
-    (subdominio) => {
-      expect(errores({ ...valido, subdominio })).toContain('subdominio');
+  it.each(['123', '2012345678a', '201234567890', ''])(
+    'rechaza RUC "%s"',
+    (ruc) => {
+      expect(errores({ ...valido, ruc })).toContain('ruc');
     },
   );
+
+  it.each([
+    'Minera',
+    'mi_empresa',
+    'mi empresa',
+    '-minera',
+    'minera-',
+    'a'.repeat(64),
+  ])('rechaza subdominio "%s"', (subdominio) => {
+    expect(errores({ ...valido, subdominio })).toContain('subdominio');
+  });
 
   it.each(['abc', 'a1-b2', '123'])('acepta subdominio "%s"', (subdominio) => {
     expect(errores({ ...valido, subdominio })).toEqual([]);
@@ -54,7 +65,9 @@ describe('validarLogo', () => {
   });
 
   it('acepta SVG limpio', () => {
-    expect(validarLogo(archivo(Buffer.from('<svg xmlns="x"><rect/></svg>')))).toBe('svg');
+    expect(
+      validarLogo(archivo(Buffer.from('<svg xmlns="x"><rect/></svg>'))),
+    ).toBe('svg');
   });
 
   it.each([
@@ -62,11 +75,15 @@ describe('validarLogo', () => {
     '<svg onload="alert(1)"></svg>',
     '<svg><a href="javascript:alert(1)"/></svg>',
   ])('rechaza SVG con contenido activo', (svg) => {
-    expect(() => validarLogo(archivo(Buffer.from(svg)))).toThrow(BadRequestException);
+    expect(() => validarLogo(archivo(Buffer.from(svg)))).toThrow(
+      BadRequestException,
+    );
   });
 
   it('rechaza otros formatos aunque digan ser PNG', () => {
-    expect(() => validarLogo(archivo(Buffer.from('GIF89a')))).toThrow('PNG o SVG');
+    expect(() => validarLogo(archivo(Buffer.from('GIF89a')))).toThrow(
+      'PNG o SVG',
+    );
   });
 
   it('rechaza más de 2 MB', () => {
@@ -79,13 +96,21 @@ describe('validarLogo', () => {
 });
 
 describe('EmpresasService', () => {
-  const dto = { razonSocial: 'Minera', ruc: '20123456789', subdominio: 'minera' };
+  const dto = {
+    razonSocial: 'Minera',
+    ruc: '20123456789',
+    subdominio: 'minera',
+  };
   let prisma: any;
   let service: EmpresasService;
 
   beforeEach(() => {
     prisma = {
-      empresa: { findFirst: jest.fn(), findUnique: jest.fn(), create: jest.fn() },
+      empresa: {
+        findFirst: jest.fn(),
+        findUnique: jest.fn(),
+        create: jest.fn(),
+      },
       usuario: { count: jest.fn(), create: jest.fn(), updateMany: jest.fn() },
     };
     service = new EmpresasService(prisma);
@@ -101,13 +126,17 @@ describe('EmpresasService', () => {
 
   it('no permite un subdominio ya registrado', async () => {
     prisma.empresa.findFirst.mockResolvedValue({ ruc: '20999999999' });
-    await expect(service.crear(dto, archivo(PNG))).rejects.toThrow(MSJ_SUBDOMINIO_DUPLICADO);
+    await expect(service.crear(dto, archivo(PNG))).rejects.toThrow(
+      MSJ_SUBDOMINIO_DUPLICADO,
+    );
   });
 
   it('CA3: crea el administrador con contraseña temporal hasheada y ligado a la empresa', async () => {
     prisma.empresa.findUnique.mockResolvedValue({ id: 'e1' });
     prisma.usuario.count.mockResolvedValue(0);
-    prisma.usuario.create.mockImplementation(({ data }) => Promise.resolve(data));
+    prisma.usuario.create.mockImplementation(({ data }) =>
+      Promise.resolve(data),
+    );
 
     const { passwordTemporal } = await service.crearAdministrador('e1', {
       nombres: 'Ana',
@@ -130,7 +159,11 @@ describe('EmpresasService', () => {
     prisma.empresa.findUnique.mockResolvedValue({ id: 'e1' });
     prisma.usuario.count.mockResolvedValue(1);
     await expect(
-      service.crearAdministrador('e1', { nombres: 'A', apellidos: 'B', email: 'a@b.pe' }),
+      service.crearAdministrador('e1', {
+        nombres: 'A',
+        apellidos: 'B',
+        email: 'a@b.pe',
+      }),
     ).rejects.toThrow(MSJ_YA_TIENE_ADMIN);
   });
 
@@ -141,7 +174,9 @@ describe('EmpresasService', () => {
         empresa: {
           updateMany: jest.fn(),
           findUnique: jest.fn(),
-          findUniqueOrThrow: jest.fn().mockResolvedValue({ id: 'e1', estado: 'SUSPENDIDA' }),
+          findUniqueOrThrow: jest
+            .fn()
+            .mockResolvedValue({ id: 'e1', estado: 'SUSPENDIDA' }),
         },
         auditoriaEmpresa: { create: jest.fn() },
       };
@@ -179,16 +214,18 @@ describe('EmpresasService', () => {
     it('no audita si la empresa ya estaba en ese estado', async () => {
       tx.empresa.updateMany.mockResolvedValue({ count: 0 });
       tx.empresa.findUnique.mockResolvedValue({ estado: 'SUSPENDIDA' });
-      await expect(service.cambiarEstado('e1', 'SUSPENDER', 'admin1')).rejects.toThrow(
-        MSJ_YA_SUSPENDIDA,
-      );
+      await expect(
+        service.cambiarEstado('e1', 'SUSPENDER', 'admin1'),
+      ).rejects.toThrow(MSJ_YA_SUSPENDIDA);
       expect(tx.auditoriaEmpresa.create).not.toHaveBeenCalled();
     });
 
     it('404 si la empresa no existe', async () => {
       tx.empresa.updateMany.mockResolvedValue({ count: 0 });
       tx.empresa.findUnique.mockResolvedValue(null);
-      await expect(service.cambiarEstado('e1', 'REACTIVAR', 'admin1')).rejects.toThrow('no existe');
+      await expect(
+        service.cambiarEstado('e1', 'REACTIVAR', 'admin1'),
+      ).rejects.toThrow('no existe');
     });
   });
 
@@ -199,13 +236,20 @@ describe('EmpresasService', () => {
 
 describe('Restablecer la contraseña del administrador (superadmin)', () => {
   const EMP = '58f67e97-8100-4000-8000-000000000001';
-  const ADMIN = { id: 'adm1', nombres: 'Luis', apellidos: 'Quispe', usuario: 'luis' };
+  const ADMIN = {
+    id: 'adm1',
+    nombres: 'Luis',
+    apellidos: 'Quispe',
+    usuario: 'luis',
+  };
   let prisma: any;
   let service: EmpresasService;
 
   beforeEach(() => {
     prisma = {
-      empresa: { findUnique: jest.fn().mockResolvedValue({ usuarios: [ADMIN] }) },
+      empresa: {
+        findUnique: jest.fn().mockResolvedValue({ usuarios: [ADMIN] }),
+      },
       usuario: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
     };
     service = new EmpresasService(prisma);
@@ -224,14 +268,20 @@ describe('Restablecer la contraseña del administrador (superadmin)', () => {
 
   it('404 si la empresa no existe o no tiene administrador', async () => {
     prisma.empresa.findUnique.mockResolvedValueOnce(null);
-    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow('La empresa no existe');
+    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(
+      'La empresa no existe',
+    );
     prisma.empresa.findUnique.mockResolvedValueOnce({ usuarios: [] });
-    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(MSJ_SIN_ADMIN);
+    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(
+      MSJ_SIN_ADMIN,
+    );
     expect(prisma.usuario.updateMany).not.toHaveBeenCalled();
   });
 
   it('409 si el administrador está desactivado', async () => {
     prisma.usuario.updateMany.mockResolvedValue({ count: 0 });
-    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(MSJ_ADMIN_INACTIVO);
+    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(
+      MSJ_ADMIN_INACTIVO,
+    );
   });
 });
