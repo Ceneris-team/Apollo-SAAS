@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'storybook-static']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -24,7 +24,8 @@ export default defineConfig([
   },
   {
     // Primitivas generadas por shadcn/ui: exportan también sus variantes (buttonVariants…).
-    files: ['src/shared/components/ui/base/**/*.tsx'],
+    // y stories de Storybook (exportan su `meta` además de las historias).
+    files: ['src/shared/components/ui/base/**/*.tsx', 'src/**/*.stories.tsx', 'src/shared/components/ui/docs/**/*.ts'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])
