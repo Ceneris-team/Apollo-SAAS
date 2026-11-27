@@ -14,8 +14,17 @@ export interface EmpresaDto {
   ruc: string;
   subdominio: string;
   logoUrl: string | null;
+  /** HT-08: colores de marca (#rrggbb); null = tema Apollo por defecto. */
+  colorPrimario: string | null;
+  colorAcento: string | null;
   estado: EstadoEmpresa;
   creadoEn: string;
+}
+
+/** HT-08: PATCH /empresas/:id/tema. Campo ausente = sin cambios; null = color por defecto. */
+export interface ActualizarTemaEmpresaRequestDto {
+  colorPrimario?: string | null;
+  colorAcento?: string | null;
 }
 
 export interface EmpresaListadoDto extends EmpresaDto {

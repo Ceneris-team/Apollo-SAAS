@@ -1,4 +1,5 @@
 import type {
+  ActualizarTemaEmpresaRequestDto,
   CrearAdministradorRequestDto,
   CrearAdministradorResponseDto,
   EmpresaDto,
@@ -75,6 +76,17 @@ export async function cambiarEstadoEmpresa(
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ motivo: motivo?.trim() || undefined }),
+    }),
+  )
+}
+
+/** HT-08: colores de marca de la empresa. */
+export async function actualizarTemaEmpresa(empresaId: string, tema: ActualizarTemaEmpresaRequestDto) {
+  return leer<Pick<EmpresaDto, 'id' | 'colorPrimario' | 'colorAcento'>>(
+    await apiFetch(`${BASE}/${empresaId}/tema`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(tema),
     }),
   )
 }
