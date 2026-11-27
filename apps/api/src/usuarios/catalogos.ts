@@ -9,14 +9,33 @@ import {
   Post,
 } from '@nestjs/common';
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
-import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import {
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+} from 'class-validator';
+import {
+  Alcances,
+  Roles,
+  UsuarioActual,
+  type UsuarioSesion,
+} from '../auth/decoradores';
 import { AreasService } from '../organizacion/areas.service';
-import { PuestosService, puestoDisponible } from '../organizacion/puestos.service';
+import {
+  PuestosService,
+  puestoDisponible,
+} from '../organizacion/puestos.service';
 import { PrismaService } from '../prisma/prisma.service';
-import { estadoSede, hoyEnPeru, ordenarPorNombre } from '../sedes/sedes.service';
+import {
+  estadoSede,
+  hoyEnPeru,
+  ordenarPorNombre,
+} from '../sedes/sedes.service';
 
-export const MSJ_SEDES_EN_SU_PANTALLA = 'Las sedes se crean desde la pantalla de Sedes';
+export const MSJ_SEDES_EN_SU_PANTALLA =
+  'Las sedes se crean desde la pantalla de Sedes';
 
 /** Catálogos mínimos por empresa para asignar a los usuarios (HU-08). */
 export enum TipoCatalogo {
@@ -55,10 +74,20 @@ export class CatalogosService {
       // HU-14: todas las sedes (para filtrar), marcando cuáles admiten usuarios nuevos.
       const sedes = await this.prisma.sede.findMany({
         where: { empresaId },
-        select: { id: true, nombre: true, activa: true, vigenciaDesde: true, vigenciaHasta: true },
+        select: {
+          id: true,
+          nombre: true,
+          activa: true,
+          vigenciaDesde: true,
+          vigenciaHasta: true,
+        },
       });
       const hoy = hoyEnPeru();
-      return ordenarPorNombre(sedes).map((s) => ({ id: s.id, nombre: s.nombre, disponible: estadoSede(s, hoy) === 'ACTIVA' }));
+      return ordenarPorNombre(sedes).map((s) => ({
+        id: s.id,
+        nombre: s.nombre,
+        disponible: estadoSede(s, hoy) === 'ACTIVA',
+      }));
     }
     // HU-15: todas (para filtrar), marcando cuáles admiten usuarios nuevos.
     if (tipo === TipoCatalogo.areas) {
@@ -66,11 +95,21 @@ export class CatalogosService {
         where: { empresaId },
         select: { id: true, nombre: true, activa: true },
       });
-      return ordenarPorNombre(areas).map((a) => ({ id: a.id, nombre: a.nombre, disponible: a.activa }));
+      return ordenarPorNombre(areas).map((a) => ({
+        id: a.id,
+        nombre: a.nombre,
+        disponible: a.activa,
+      }));
     }
     const puestos = await this.prisma.puesto.findMany({
       where: { empresaId },
-      select: { id: true, nombre: true, areaId: true, activo: true, area: { select: { activa: true } } },
+      select: {
+        id: true,
+        nombre: true,
+        areaId: true,
+        activo: true,
+        area: { select: { activa: true } },
+      },
     });
     return ordenarPorNombre(puestos).map((p) => ({
       id: p.id,
@@ -83,18 +122,28 @@ export class CatalogosService {
   /** Alta rápida desde el formulario de usuario, con las mismas reglas que su pantalla. */
   async crear(tipo: TipoCatalogo, empresaId: string, dto: CrearCatalogoDto) {
     // HU-14: las sedes llevan ubicación y vigencia; se crean desde su propia pantalla.
-    if (tipo === TipoCatalogo.sedes) throw new BadRequestException(MSJ_SEDES_EN_SU_PANTALLA);
+    if (tipo === TipoCatalogo.sedes)
+      throw new BadRequestException(MSJ_SEDES_EN_SU_PANTALLA);
     if (tipo === TipoCatalogo.areas) {
       const area = await this.areas.crear(empresaId, dto.nombre);
       return { id: area.id, nombre: area.nombre, disponible: true };
     }
     if (!dto.areaId) throw new BadRequestException(MSJ_PUESTO_SIN_AREA);
-    const puesto = await this.puestos.crear(empresaId, { nombre: dto.nombre, areaId: dto.areaId });
-    return { id: puesto.id, nombre: puesto.nombre, areaId: dto.areaId, disponible: true };
+    const puesto = await this.puestos.crear(empresaId, {
+      nombre: dto.nombre,
+      areaId: dto.areaId,
+    });
+    return {
+      id: puesto.id,
+      nombre: puesto.nombre,
+      areaId: dto.areaId,
+      disponible: true,
+    };
   }
 }
 
 @Roles('ADMINISTRADOR_EMPRESA')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
 @Controller('catalogos')
 export class CatalogosController {
   constructor(private readonly catalogos: CatalogosService) {}
