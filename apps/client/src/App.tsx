@@ -1,5 +1,6 @@
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { LoginPage } from './features/auth/pages/LoginPage'
+import { SedesPage } from './features/admin/sedes/SedesPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
 import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
 import { useVigilanteSesion } from './shared/hooks/useVigilanteSesion'
@@ -16,5 +17,6 @@ export default function App() {
   if (pathname === '/login') return <LoginPage />
   if (pathname === '/superadmin/empresas') return <ConSesion><EmpresasPage /></ConSesion>
   if (pathname === '/admin/usuarios') return <ConSesion><UsuariosPage /></ConSesion>
+  if (pathname === '/admin/sedes') return <ConSesion><SedesPage /></ConSesion>
   return <ConSesion><AdminDashboard /></ConSesion>
 }
