@@ -27,5 +27,5 @@ export interface UsuarioSesion {
 /** Usuario autenticado de la petición (lo coloca SesionGuard). */
 export const UsuarioActual = createParamDecorator(
   (_: unknown, ctx: ExecutionContext): UsuarioSesion =>
-    ctx.switchToHttp().getRequest().usuario,
+    ctx.switchToHttp().getRequest<{ usuario: UsuarioSesion }>().usuario,
 );

@@ -147,8 +147,8 @@ export class AuthService {
     if (resultado.tipo === 'suspendido')
       throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
 
-    const { tipo: _tipo, ...sesion } = resultado;
-    return sesion;
+    const { token, expiraEn, usuario } = resultado;
+    return { token, expiraEn, usuario };
   }
 
   async resolverSesion(token: string | undefined) {
