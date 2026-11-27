@@ -4,7 +4,13 @@ import { validateSync } from 'class-validator';
 import { BuscarUsuariosDto, MSJ_SIN_FILTROS } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { candidatosUsuario, elegirUsuarioLibre, normalizar } from './nombre-usuario';
-import { MSJ_USUARIO_DUPLICADO, UsuariosService } from './usuarios.service';
+import {
+  MSJ_AREA_NO_DISPONIBLE,
+  MSJ_PUESTO_DE_OTRA_AREA,
+  MSJ_PUESTO_NO_DISPONIBLE,
+  MSJ_USUARIO_DUPLICADO,
+  UsuariosService,
+} from './usuarios.service';
 
 const SEDE = '11111111-1111-4111-8111-111111111111';
 const AREA = '22222222-2222-4222-8222-222222222222';
@@ -84,8 +90,8 @@ describe('UsuariosService.crear', () => {
       sede: {
         findFirst: jest.fn().mockResolvedValue({ activa: true, vigenciaDesde: null, vigenciaHasta: null }),
       },
-      area: { count: jest.fn().mockResolvedValue(1) },
-      puesto: { count: jest.fn().mockResolvedValue(1) },
+      area: { findFirst: jest.fn().mockResolvedValue({ activa: true }) },
+      puesto: { findFirst: jest.fn().mockResolvedValue({ activo: true, areaId: AREA }) },
       usuario: {
         findFirst: jest.fn().mockResolvedValue(null),
         create: jest.fn().mockImplementation(({ data }) => Promise.resolve(data)),
@@ -163,6 +169,20 @@ describe('UsuariosService.crear', () => {
       vigenciaHasta: new Date('2020-01-31T00:00:00Z'),
     });
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow('ya terminó');
+    expect(prisma.usuario.create).not.toHaveBeenCalled();
+  });
+
+  it('HU-15: no asigna usuarios nuevos a un área o un puesto inactivos', async () => {
+    prisma.area.findFirst.mockResolvedValueOnce({ activa: false });
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_AREA_NO_DISPONIBLE);
+    prisma.puesto.findFirst.mockResolvedValueOnce({ activo: false, areaId: AREA });
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_PUESTO_NO_DISPONIBLE);
+    expect(prisma.usuario.create).not.toHaveBeenCalled();
+  });
+
+  it('HU-15: el puesto debe pertenecer al área elegida', async () => {
+    prisma.puesto.findFirst.mockResolvedValue({ activo: true, areaId: 'otra-area' });
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_PUESTO_DE_OTRA_AREA);
     expect(prisma.usuario.create).not.toHaveBeenCalled();
   });
 });

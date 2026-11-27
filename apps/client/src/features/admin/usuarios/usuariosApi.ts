@@ -7,6 +7,7 @@ import type {
   TipoCatalogo,
   UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
+import type { ResultadoCargaDto } from '@apollo/shared/src/dtos/carga-usuarios.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
 
 async function leer<T>(respuesta: Response): Promise<T> {
@@ -44,12 +45,32 @@ export async function crearUsuario(datos: CrearUsuarioRequestDto) {
   return leer<CrearUsuarioResponseDto>(await apiFetch('/api/usuarios', json(datos)))
 }
 
+/** HU-09: descarga la plantilla Excel de la empresa actual. */
+export async function descargarPlantillaUsuarios() {
+  const respuesta = await apiFetch('/api/usuarios/carga/plantilla')
+  if (!respuesta.ok) {
+    const cuerpo = await respuesta.json().catch(() => null)
+    throw new Error(cuerpo?.message ?? 'No se pudo descargar la plantilla')
+  }
+  return respuesta.blob()
+}
+
+/** HU-09: procesa un Excel y devuelve el resumen de creación. */
+export async function cargarUsuariosExcel(archivo: File) {
+  const formulario = new FormData()
+  formulario.append('archivo', archivo)
+  return leer<ResultadoCargaDto>(
+    await apiFetch('/api/usuarios/carga', { method: 'POST', body: formulario }),
+  )
+}
+
 export async function listarCatalogo(tipo: TipoCatalogo) {
   return leer<CatalogoItemDto[]>(await apiFetch(`/api/catalogos/${tipo}`))
 }
 
-export async function crearCatalogo(tipo: TipoCatalogo, nombre: string) {
-  return leer<CatalogoItemDto>(await apiFetch(`/api/catalogos/${tipo}`, json({ nombre })))
+/** HU-15: un puesto nuevo se registra dentro del área indicada. */
+export async function crearCatalogo(tipo: TipoCatalogo, nombre: string, areaId?: string) {
+  return leer<CatalogoItemDto>(await apiFetch(`/api/catalogos/${tipo}`, json({ nombre, areaId })))
 }
 
 // HU-11

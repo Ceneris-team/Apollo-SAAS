@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Building2, CircleCheck, CircleX, KeyRound, Plus, Search, SearchX, UserPlus } from 'lucide-react'
+import { Building2, CircleCheck, CircleX, KeyRound, Palette, Plus, Search, SearchX, UserPlus } from 'lucide-react'
 import type { EmpresaListadoDto } from '@apollo/shared/src/dtos/empresa.dto'
 import { notify } from '../../../shared/lib/toast'
 import { cn } from '../../../shared/lib/cn'
@@ -13,6 +13,7 @@ import { ConfirmDialog, CredentialDialog, type DatosCredencial } from '../../../
 import { Alerta, Select } from '../../../shared/components/ui/Field'
 import { claseCelda, claseControl, claseFila, claseLabel } from '../../../shared/components/ui/estilos'
 import { AdministradorModal, NuevaEmpresaModal } from './EmpresaModales'
+import { TemaEmpresaModal } from './TemaEmpresaModal'
 import { cambiarEstadoEmpresa, listarEmpresas, restablecerPasswordAdministrador } from './empresasApi'
 
 const COLUMNAS = [
@@ -96,7 +97,7 @@ function DialogoEstado({ empresa, onCerrar, onHecho }: {
           </p>
           <div>
             <label htmlFor='motivo' className={claseLabel}>Motivo (opcional)</label>
-            <textarea id='motivo' rows={3} maxLength={500} value={motivo} onChange={(e) => setMotivo(e.target.value)}
+            <textarea id='motivo' data-autofocus rows={3} maxLength={500} value={motivo} onChange={(e) => setMotivo(e.target.value)}
               className={cn(claseControl, 'h-auto resize-y py-2.5')} />
           </div>
         </>
@@ -174,6 +175,7 @@ export function EmpresasPage() {
   const [paraAdmin, setParaAdmin] = useState<{ id: string; razonSocial: string } | null>(null)
   const [confirmar, setConfirmar] = useState<EmpresaListadoDto | null>(null)
   const [restablecer, setRestablecer] = useState<EmpresaListadoDto | null>(null)
+  const [paraTema, setParaTema] = useState<EmpresaListadoDto | null>(null)
   const [credencial, setCredencial] = useState<DatosCredencial | null>(null)
 
   const cargar = useCallback(async () => {
@@ -290,6 +292,7 @@ export function EmpresasPage() {
                     admin
                       ? { etiqueta: 'Restablecer clave del administrador', icono: <KeyRound />, onSeleccionar: () => setRestablecer(empresa) }
                       : { etiqueta: 'Registrar administrador', icono: <UserPlus />, onSeleccionar: () => setParaAdmin(empresa) },
+                    { etiqueta: 'Colores de la empresa', icono: <Palette />, onSeleccionar: () => setParaTema(empresa) },
                     activa
                       ? { etiqueta: 'Suspender empresa', icono: <CircleX />, destructiva: true, onSeleccionar: () => setConfirmar(empresa) }
                       : { etiqueta: 'Reactivar empresa', icono: <CircleCheck />, onSeleccionar: () => setConfirmar(empresa) },
@@ -340,6 +343,18 @@ export function EmpresasPage() {
         onHecho={() => { setConfirmar(null); void cargar() }} />
       <DialogoRestablecerAdmin empresa={restablecer} onCerrar={() => setRestablecer(null)}
         onHecho={(c) => { setRestablecer(null); setCredencial(c) }} />
+      {paraTema && (
+        <TemaEmpresaModal
+          key={paraTema.id}
+          empresa={paraTema}
+          onCerrar={() => setParaTema(null)}
+          onGuardado={() => {
+            notify.success('Colores guardados', 'Sus usuarios verán el nuevo tema al volver a la aplicación')
+            setParaTema(null)
+            void cargar()
+          }}
+        />
+      )}
       <CredentialDialog datos={credencial} onCerrar={() => setCredencial(null)} />
     </AdminLayout>
   )

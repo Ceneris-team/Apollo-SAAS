@@ -1,5 +1,6 @@
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { LoginPage } from './features/auth/pages/LoginPage'
+import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
 import { SedesPage } from './features/admin/sedes/SedesPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
 import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
@@ -18,5 +19,6 @@ export default function App() {
   if (pathname === '/superadmin/empresas') return <ConSesion><EmpresasPage /></ConSesion>
   if (pathname === '/admin/usuarios') return <ConSesion><UsuariosPage /></ConSesion>
   if (pathname === '/admin/sedes') return <ConSesion><SedesPage /></ConSesion>
+  if (pathname === '/admin/areas-puestos') return <ConSesion><AreasPuestosPage /></ConSesion>
   return <ConSesion><AdminDashboard /></ConSesion>
 }

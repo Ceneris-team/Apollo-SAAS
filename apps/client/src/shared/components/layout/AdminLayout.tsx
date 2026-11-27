@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Building2, ChevronRight, LogOut, MapPin, Menu, Users, X } from 'lucide-react'
+import { Building2, ChevronRight, Layers, LogOut, MapPin, Menu, Users, X } from 'lucide-react'
 import { cerrarSesion, obtenerUsuarioSesion } from '../../lib/sesion'
 import { cn } from '../../lib/cn'
 import { LogoIcono, LogoMarca } from '../Logo'
@@ -9,10 +9,7 @@ type Rol = 'SUPERADMIN' | 'ADMINISTRADOR_EMPRESA'
 
 interface ItemNav { etiqueta: string; href: string; icono: ReactNode }
 
-/**
- * Navegación por rol: solo módulos con ruta y permisos reales. Áreas y Puestos
- * aún no tienen rutas propias, así que su alta sigue en el formulario de usuario.
- */
+/** Navegación por rol: solo módulos con ruta y permisos reales. */
 const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
   ADMINISTRADOR_EMPRESA: [
     {
@@ -20,6 +17,7 @@ const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
       items: [
         { etiqueta: 'Usuarios', href: '/admin/usuarios', icono: <Users aria-hidden /> },
         { etiqueta: 'Sedes', href: '/admin/sedes', icono: <MapPin aria-hidden /> },
+        { etiqueta: 'Áreas y puestos', href: '/admin/areas-puestos', icono: <Layers aria-hidden /> },
       ],
     },
   ],
@@ -160,6 +158,17 @@ export function AdminLayout({ rol, modulo, children }: { rol: Rol; modulo: strin
               <li aria-current='page' className='truncate font-medium text-ds-text'>{modulo}</li>
             </ol>
           </nav>
+          {/* HT-08: empresa del usuario, fija (sin selector). El superadmin no tiene. */}
+          {sesion?.empresa && (
+            <div className='hidden min-w-0 items-center gap-2.5 border-r border-ds-border pr-4 md:flex'>
+              {sesion.empresa.logoUrl && (
+                <img src={sesion.empresa.logoUrl} alt='' className='size-7 shrink-0 rounded-ds-control object-contain' />
+              )}
+              <span className='max-w-[220px] truncate text-[13px] font-medium text-ds-text' title={sesion.empresa.razonSocial}>
+                {sesion.empresa.razonSocial}
+              </span>
+            </div>
+          )}
           <div className='flex min-w-0 items-center gap-3'>
             <span aria-hidden className='flex size-[34px] shrink-0 items-center justify-center rounded-full bg-ds-accent-subtle text-[12px] font-semibold text-ds-accent'>
               {(nombre.slice(0, 2) || '··').toUpperCase()}

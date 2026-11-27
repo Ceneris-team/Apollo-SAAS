@@ -1,7 +1,6 @@
 import {
   BadRequestException,
   Body,
-  ConflictException,
   Controller,
   Get,
   Injectable,
@@ -10,11 +9,12 @@ import {
   Post,
 } from '@nestjs/common';
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
-import { Prisma } from '../generated/prisma/client';
+import { IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { AreasService } from '../organizacion/areas.service';
+import { PuestosService, puestoDisponible } from '../organizacion/puestos.service';
 import { PrismaService } from '../prisma/prisma.service';
-import { escaparLike, estadoSede, hoyEnPeru, ordenarPorNombre } from '../sedes/sedes.service';
+import { estadoSede, hoyEnPeru, ordenarPorNombre } from '../sedes/sedes.service';
 
 export const MSJ_SEDES_EN_SU_PANTALLA = 'Las sedes se crean desde la pantalla de Sedes';
 
@@ -25,11 +25,7 @@ export enum TipoCatalogo {
   puestos = 'puestos',
 }
 
-const ETIQUETA: Record<TipoCatalogo, string> = {
-  sedes: 'una sede',
-  areas: 'un área',
-  puestos: 'un puesto',
-};
+export const MSJ_PUESTO_SIN_AREA = 'Selecciona primero el área del puesto';
 
 export class CrearCatalogoDto {
   @Transform(({ value }: { value: unknown }) =>
@@ -39,17 +35,20 @@ export class CrearCatalogoDto {
   @IsNotEmpty({ message: 'El nombre es obligatorio' })
   @MaxLength(120)
   nombre!: string;
+
+  /** HU-15: obligatorio para puestos (un puesto pertenece a una sola área). */
+  @IsOptional()
+  @IsUUID('4', { message: MSJ_PUESTO_SIN_AREA })
+  areaId?: string;
 }
 
 @Injectable()
 export class CatalogosService {
-  constructor(private readonly prisma: PrismaService) {}
-
-  // Los tres modelos tienen la misma forma (id, empresaId, nombre).
-  private delegado(tipo: TipoCatalogo) {
-    const delegados = { sedes: this.prisma.sede, areas: this.prisma.area, puestos: this.prisma.puesto };
-    return delegados[tipo] as unknown as typeof this.prisma.sede;
-  }
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly areas: AreasService,
+    private readonly puestos: PuestosService,
+  ) {}
 
   async listar(tipo: TipoCatalogo, empresaId: string) {
     if (tipo === TipoCatalogo.sedes) {
@@ -61,34 +60,37 @@ export class CatalogosService {
       const hoy = hoyEnPeru();
       return ordenarPorNombre(sedes).map((s) => ({ id: s.id, nombre: s.nombre, disponible: estadoSede(s, hoy) === 'ACTIVA' }));
     }
-    return ordenarPorNombre(
-      await this.delegado(tipo).findMany({
+    // HU-15: todas (para filtrar), marcando cuáles admiten usuarios nuevos.
+    if (tipo === TipoCatalogo.areas) {
+      const areas = await this.prisma.area.findMany({
         where: { empresaId },
-        select: { id: true, nombre: true },
-      }),
-    );
+        select: { id: true, nombre: true, activa: true },
+      });
+      return ordenarPorNombre(areas).map((a) => ({ id: a.id, nombre: a.nombre, disponible: a.activa }));
+    }
+    const puestos = await this.prisma.puesto.findMany({
+      where: { empresaId },
+      select: { id: true, nombre: true, areaId: true, activo: true, area: { select: { activa: true } } },
+    });
+    return ordenarPorNombre(puestos).map((p) => ({
+      id: p.id,
+      nombre: p.nombre,
+      areaId: p.areaId,
+      disponible: puestoDisponible(p),
+    }));
   }
 
-  async crear(tipo: TipoCatalogo, empresaId: string, nombre: string) {
+  /** Alta rápida desde el formulario de usuario, con las mismas reglas que su pantalla. */
+  async crear(tipo: TipoCatalogo, empresaId: string, dto: CrearCatalogoDto) {
     // HU-14: las sedes llevan ubicación y vigencia; se crean desde su propia pantalla.
     if (tipo === TipoCatalogo.sedes) throw new BadRequestException(MSJ_SEDES_EN_SU_PANTALLA);
-    const existente = await this.delegado(tipo).findFirst({
-      where: { empresaId, nombre: { equals: escaparLike(nombre), mode: 'insensitive' } },
-      select: { id: true },
-    });
-    const msj = `Ya existe ${ETIQUETA[tipo]} con ese nombre`;
-    if (existente) throw new ConflictException(msj);
-    try {
-      return await this.delegado(tipo).create({
-        data: { empresaId, nombre },
-        select: { id: true, nombre: true },
-      });
-    } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-        throw new ConflictException(msj);
-      }
-      throw error;
+    if (tipo === TipoCatalogo.areas) {
+      const area = await this.areas.crear(empresaId, dto.nombre);
+      return { id: area.id, nombre: area.nombre, disponible: true };
     }
+    if (!dto.areaId) throw new BadRequestException(MSJ_PUESTO_SIN_AREA);
+    const puesto = await this.puestos.crear(empresaId, { nombre: dto.nombre, areaId: dto.areaId });
+    return { id: puesto.id, nombre: puesto.nombre, areaId: dto.areaId, disponible: true };
   }
 }
 
@@ -111,6 +113,6 @@ export class CatalogosController {
     @Body() dto: CrearCatalogoDto,
     @UsuarioActual() sesion: UsuarioSesion,
   ) {
-    return this.catalogos.crear(tipo, sesion.empresaId!, dto.nombre);
+    return this.catalogos.crear(tipo, sesion.empresaId!, dto);
   }
 }

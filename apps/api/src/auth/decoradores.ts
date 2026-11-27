@@ -22,10 +22,17 @@ export interface UsuarioSesion {
   empresaId: string | null;
   companySubdomain?: string | null;
   debeCambiarPassword?: boolean;
+  /** HT-08: marca de la empresa (cabecera y tema); null para el SUPERADMIN. */
+  empresa?: {
+    razonSocial: string;
+    logoUrl: string | null;
+    colorPrimario: string | null;
+    colorAcento: string | null;
+  } | null;
 }
 
 /** Usuario autenticado de la petición (lo coloca SesionGuard). */
 export const UsuarioActual = createParamDecorator(
   (_: unknown, ctx: ExecutionContext): UsuarioSesion =>
-    ctx.switchToHttp().getRequest().usuario,
+    ctx.switchToHttp().getRequest<{ usuario: UsuarioSesion }>().usuario,
 );

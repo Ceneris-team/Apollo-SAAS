@@ -16,10 +16,23 @@ import { claseControl, claseLabel } from '../../../shared/components/ui/estilos'
 import { Modal } from '../../../shared/components/ui/Modal'
 import { crearAdministrador, crearEmpresa } from './empresasApi'
 
+/**
+ * Tipo del logo según el navegador o, si el sistema no tiene asociada la
+ * extensión y el tipo llega vacío, según la extensión. La API confirma
+ * siempre por el contenido real del archivo.
+ */
+function tipoLogo(f: File): string | null {
+  if ((LOGO_TIPOS as readonly string[]).includes(f.type)) return f.type
+  if (f.type) return null
+  if (/\.png$/i.test(f.name)) return 'image/png'
+  if (/\.svg$/i.test(f.name)) return 'image/svg+xml'
+  return null
+}
+
 function validarEmpresa(razonSocial: string, ruc: string, subdominio: string, logo: File | null) {
   const errores: Record<string, string> = {}
   if (!logo) errores.logo = 'El logo es obligatorio'
-  else if (!(LOGO_TIPOS as readonly string[]).includes(logo.type)) errores.logo = 'El logo debe ser PNG o SVG'
+  else if (!tipoLogo(logo)) errores.logo = 'El logo debe ser PNG o SVG'
   else if (logo.size > LOGO_MAX_BYTES) errores.logo = 'El logo no puede superar los 2 MB'
   if (!razonSocial.trim()) errores.razonSocial = 'La razón social es obligatoria'
   if (!RUC_REGEX.test(ruc)) errores.ruc = 'El RUC debe tener 11 dígitos'
@@ -80,8 +93,10 @@ export function NuevaEmpresaModal({ onCreada, onCerrar }: {
   // Vista previa local con URL de objeto. Se muestra en <img>, que no ejecuta
   // scripts de un SVG: nunca se inserta el SVG como HTML.
   useEffect(() => {
-    if (!logo || !(LOGO_TIPOS as readonly string[]).includes(logo.type)) { setVista(null); return }
-    const url = URL.createObjectURL(logo)
+    const tipo = logo && tipoLogo(logo)
+    if (!logo || !tipo) { setVista(null); return }
+    // Sin tipo, <img> no sabría pintar un SVG: se le da el tipo deducido.
+    const url = URL.createObjectURL(logo.type ? logo : new Blob([logo], { type: tipo }))
     setVista(url)
     return () => URL.revokeObjectURL(url)
   }, [logo])
@@ -89,7 +104,7 @@ export function NuevaEmpresaModal({ onCreada, onCerrar }: {
   function elegir(f: File | null) {
     setLogo(f)
     setErrores(sinError('logo'))
-    if (f && !(LOGO_TIPOS as readonly string[]).includes(f.type)) setErrores((e) => ({ ...e, logo: 'El logo debe ser PNG o SVG' }))
+    if (f && !tipoLogo(f)) setErrores((e) => ({ ...e, logo: 'El logo debe ser PNG o SVG' }))
     else if (f && f.size > LOGO_MAX_BYTES) setErrores((e) => ({ ...e, logo: 'El logo no puede superar los 2 MB' }))
   }
 

@@ -6,5 +6,5 @@
     "es2022": true
   },
   "globals": {},
-  "ignorePatterns": ["dist", "node_modules"]
+  "ignorePatterns": ["dist", "node_modules", "storybook-static"]
 }

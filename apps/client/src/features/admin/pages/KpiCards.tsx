@@ -53,7 +53,7 @@ export const KpiCards = () => {
         </div>
         <div className='flex items-center justify-between text-outline mt-2 pt-2'>
           <span className='font-body-sm text-body-sm'>En curso / Pendientes</span>
-          <span className='font-code-sm text-code-sm text-primary'>21 / 12</span>
+          <span className='font-code-sm text-code-sm text-apollo-azul'>21 / 12</span>
         </div>
       </div>
     </section>

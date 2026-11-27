@@ -8,15 +8,18 @@ import {
   Patch,
   Post,
   UploadedFile,
+  UseFilters,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { ActualizarTemaDto } from './dto/actualizar-tema.dto';
 import { CambiarEstadoDto } from './dto/cambiar-estado.dto';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import { EmpresasService } from './empresas.service';
+import { LogoTamanoFilter } from './logo-tamano.filter';
 import { LOGO_MAX_BYTES } from './logo.validator';
 
 @Roles('SUPERADMIN')
@@ -30,6 +33,7 @@ export class EmpresasController {
   }
 
   @Post()
+  @UseFilters(LogoTamanoFilter)
   @UseInterceptors(
     FileInterceptor('logo', {
       storage: memoryStorage(),
@@ -77,6 +81,15 @@ export class EmpresasController {
     @UsuarioActual() usuario: UsuarioSesion,
   ) {
     return this.empresas.cambiarEstado(id, 'REACTIVAR', usuario.id, dto.motivo);
+  }
+
+  /** HT-08: colores de marca de la empresa (tema). */
+  @Patch(':id/tema')
+  actualizarTema(
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+    @Body() dto: ActualizarTemaDto,
+  ) {
+    return this.empresas.actualizarTema(id, dto);
   }
 
   @Get(':id/auditoria')

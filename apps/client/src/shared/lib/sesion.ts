@@ -1,3 +1,5 @@
+import { aplicarTema } from './tema'
+
 const CLAVE_AVISO = 'avisoLogin'
 const CLAVE_USUARIO = 'apollo-usuario-sesion'
 
@@ -9,6 +11,15 @@ export interface UsuarioSesion {
   tenantId: string | null
   companySubdomain: string | null
   debeCambiarPassword: boolean
+  /** HT-08: marca de la empresa del usuario (cabecera y tema); null para el superadmin. */
+  empresa?: EmpresaSesion | null
+}
+
+export interface EmpresaSesion {
+  razonSocial: string
+  logoUrl: string | null
+  colorPrimario: string | null
+  colorAcento: string | null
 }
 
 export function cerrarSesion(aviso?: string) {
@@ -16,6 +27,7 @@ export function cerrarSesion(aviso?: string) {
     sessionStorage.removeItem(CLAVE_USUARIO)
     if (aviso) sessionStorage.setItem(CLAVE_AVISO, aviso)
   } catch { /* almacenamiento no disponible */ }
+  aplicarTema(null)
   void fetch('/api/auth/logout', { method: 'POST', credentials: 'include' })
     .catch(() => undefined)
     .finally(() => window.location.assign('/login'))
@@ -24,6 +36,7 @@ export function cerrarSesion(aviso?: string) {
 /** Guarda solo los datos públicos de la sesión; la credencial vive en cookie HttpOnly. */
 export function guardarUsuarioSesion(usuario: UsuarioSesion) {
   try { sessionStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario)) } catch { /* almacenamiento no disponible */ }
+  aplicarTema(usuario.empresa)
 }
 
 export function tomarAvisoLogin() {
@@ -42,17 +55,25 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
   if (url === '/api/auth/me' && respuesta.ok) {
     const usuario = await respuesta.clone().json().catch(() => null)
     if (usuario?.id && usuario?.role) guardarUsuarioSesion(usuario as UsuarioSesion)
+    else if (usuario?.id && usuario.empresa !== undefined) {
+      // /me responde con otra forma (la del guard): solo se refresca la marca de la
+      // empresa, para que un cambio de colores llegue sin volver a iniciar sesión.
+      const actual = obtenerUsuarioSesion()
+      if (actual?.id === usuario.id) guardarUsuarioSesion({ ...actual, empresa: usuario.empresa })
+    }
   }
 
   if (respuesta.status === 401 || respuesta.status === 403) {
     const cuerpo = await respuesta.clone().json().catch(() => null)
     const mensaje: string = typeof cuerpo?.message === 'string' ? cuerpo.message : ''
     const bloqueo = /suspendida|desactivado/i.test(mensaje)
-    // «Tu sesión expiró» solo tiene sentido si en esta pestaña hubo una sesión;
-    // en la primera visita (sin sesión) se va al login sin aviso. La suspensión o
-    // desactivación se avisa siempre.
-    if (bloqueo) cerrarSesion(mensaje)
-    else if (respuesta.status === 401) cerrarSesion(obtenerUsuarioSesion() ? mensaje || undefined : undefined)
+    if (respuesta.status === 401 || bloqueo) {
+      // «Tu sesión expiró» solo tiene sentido si esta pestaña tenía una sesión;
+      // quien entra por primera vez va al login sin aviso. Los bloqueos
+      // (empresa suspendida, usuario desactivado) se avisan siempre.
+      const teniaSesion = obtenerUsuarioSesion() !== null
+      cerrarSesion(bloqueo || teniaSesion ? mensaje || undefined : undefined)
+    }
   }
   return respuesta
 }
