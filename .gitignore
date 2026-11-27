@@ -71,3 +71,6 @@ Desktop.ini
 # Prisma client generado y logos subidos en local
 apps/api/src/generated/
 apps/api/uploads/
+
+# Storybook (catálogo del sistema de diseño)
+storybook-static/

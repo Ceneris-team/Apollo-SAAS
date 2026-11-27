@@ -24,6 +24,15 @@ import {
 import { JWT_ACCESS_TTL_SECONDS } from './jwt.constants';
 import { esHashAntiguo, hashPassword, verifyPassword } from './password';
 
+/** Datos de la empresa que viajan en la sesión (cabecera y tema, HT-08). */
+type EmpresaDeSesion = {
+  subdominio: string;
+  razonSocial: string;
+  logoUrl: string | null;
+  colorPrimario: string | null;
+  colorAcento: string | null;
+};
+
 const MAX_INTENTOS = 5;
 const DURACION_BLOQUEO_MS = 15 * 60 * 1000;
 const DURACION_SESION_MS = 30 * 60 * 1000;
@@ -155,10 +164,7 @@ export class AuthService {
         accessToken: access.token,
         refreshToken,
         expiraEn: access.expiraEn,
-        usuario: this.usuarioPublico(
-          cuenta,
-          cuenta.empresa?.subdominio ?? null,
-        ),
+        usuario: this.usuarioPublico(cuenta, cuenta.empresa),
       };
     });
 
@@ -218,10 +224,7 @@ export class AuthService {
       data: { ultimaActividad: ahora, expiraEn },
     });
     return {
-      usuario: this.usuarioPublico(
-        sesion.usuario,
-        sesion.empresa?.subdominio ?? null,
-      ),
+      usuario: this.usuarioPublico(sesion.usuario, sesion.empresa),
       expiraEn: expiraEn.toISOString(),
     };
   }
@@ -294,10 +297,7 @@ export class AuthService {
         accessToken: access.token,
         refreshToken: refreshTokenNuevo,
         expiraEn: access.expiraEn,
-        usuario: this.usuarioPublico(
-          sesion.usuario,
-          sesion.empresa?.subdominio ?? null,
-        ),
+        usuario: this.usuarioPublico(sesion.usuario, sesion.empresa),
       };
     });
 
@@ -346,7 +346,7 @@ export class AuthService {
 
       const usuario = await tx.usuario.findUniqueOrThrow({
         where: { id: usuarioId },
-        include: { empresa: { select: { subdominio: true } } },
+        include: { empresa: true },
       });
       await tx.sesion.updateMany({
         where: { usuarioId, revocadaEn: null, NOT: { familiaId: claims.sid } },
@@ -354,10 +354,7 @@ export class AuthService {
       });
       return usuario;
     });
-    return this.usuarioPublico(
-      actualizado,
-      actualizado.empresa?.subdominio ?? null,
-    );
+    return this.usuarioPublico(actualizado, actualizado.empresa);
   }
 
   async cerrarSesion(
@@ -456,7 +453,7 @@ export class AuthService {
       areaId: string | null;
       debeCambiarPassword: boolean;
     },
-    companySubdomain: string | null = null,
+    empresa: EmpresaDeSesion | null = null,
   ) {
     return {
       id: usuario.id,
@@ -466,8 +463,17 @@ export class AuthService {
       tenantId: usuario.empresaId,
       sedeId: usuario.sedeId,
       areaId: usuario.areaId,
-      companySubdomain,
+      companySubdomain: empresa?.subdominio ?? null,
       debeCambiarPassword: usuario.debeCambiarPassword,
+      // HT-08: lo que el cliente necesita para la cabecera y el tema de la empresa.
+      empresa: empresa
+        ? {
+            razonSocial: empresa.razonSocial,
+            logoUrl: empresa.logoUrl,
+            colorPrimario: empresa.colorPrimario,
+            colorAcento: empresa.colorAcento,
+          }
+        : null,
     };
   }
 

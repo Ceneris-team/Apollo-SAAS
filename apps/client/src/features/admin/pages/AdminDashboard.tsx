@@ -19,7 +19,7 @@ export const AdminDashboard = () => {
               <div id='trabajadores' className='flex min-w-0 scroll-mt-20 flex-col gap-4 xl:col-span-7'>
                 <WorkerTable onWorkerSelect={setSelectedWorker} selectedWorkerId={selectedWorker} />
                 <div className='bg-surface-container-low p-6 rounded flex items-center justify-between mb-6'>
-                  <span className='material-symbols-outlined text-primary text-[24px]'>verified_user</span>
+                  <span className='material-symbols-outlined text-apollo-azul text-[24px]'>verified_user</span>
                   <div className='flex flex-col'>
                     <span className='font-headline-sm text-body-sm text-on-surface font-semibold'>Auditoría DS 024-2016-EM Minería</span>
                     <span className='font-body-sm text-body-sm text-outline'>Todos los registros y firmas digitales cumplen con la normativa nacional de seguridad laboral.</span>

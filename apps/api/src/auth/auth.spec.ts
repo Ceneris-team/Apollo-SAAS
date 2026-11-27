@@ -44,7 +44,15 @@ function crearDb() {
     debeCambiarPassword: false,
     sesionesDesde: null,
     passwordHash: '',
-    empresa: { id: EMPRESA_ID, estado: 'ACTIVA', subdominio: 'demo' },
+    empresa: {
+      id: EMPRESA_ID,
+      estado: 'ACTIVA',
+      subdominio: 'demo',
+      razonSocial: 'Demo S.A.C.',
+      logoUrl: null,
+      colorPrimario: '#7a1f5c',
+      colorAcento: null,
+    },
   };
   const tx = {
     $executeRaw: jest.fn(async () => 1),
@@ -244,6 +252,24 @@ describe('HU-06 login y sesión', () => {
     expect(claims.exp! - claims.iat!).toBe(300);
     expect((await auth.resolverSesion(result.accessToken))?.usuario.id).toBe(
       USUARIO_ID,
+    );
+  });
+
+  it('HT-08: la sesión incluye la marca de la empresa (cabecera y tema)', async () => {
+    const result = await auth.login({
+      usuario: 'ana.demo',
+      password: 'Correcta-123',
+      subdominio: 'demo',
+    });
+    const marca = {
+      razonSocial: 'Demo S.A.C.',
+      logoUrl: null,
+      colorPrimario: '#7a1f5c',
+      colorAcento: null,
+    };
+    expect(result.usuario.empresa).toEqual(marca);
+    expect((await auth.resolverSesion(result.token))?.usuario.empresa).toEqual(
+      marca,
     );
   });
 

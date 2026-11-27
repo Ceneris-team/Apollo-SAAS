@@ -52,6 +52,7 @@ export class SesionGuard implements CanActivate {
       areaId: session.usuario.areaId,
       companySubdomain: session.usuario.companySubdomain,
       debeCambiarPassword: session.usuario.debeCambiarPassword,
+      empresa: session.usuario.empresa,
     };
     if (
       session.usuario.debeCambiarPassword &&

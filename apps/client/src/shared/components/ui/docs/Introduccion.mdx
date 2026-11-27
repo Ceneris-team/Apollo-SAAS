@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title='Fundamentos/Introducción' />
+
+# Sistema de diseño Apollo
+
+Catálogo de los componentes con los que se construyen las pantallas de Apollo (HT-08).
+Cada componente tiene su página con **ejemplos**, sus **props** y el código de uso.
+
+## Tema por empresa
+
+Usa **«Tema de empresa»** en la barra superior para ver cualquier componente con los colores
+de otra empresa. La app hace lo mismo al iniciar sesión: toma los colores de la empresa del
+usuario y sobrescribe las variables CSS de la capa semántica.
+
+- Solo cambian los **colores de marca**: primario (botones principales) y acento (enlaces,
+  foco, elementos activos).
+- Los colores de **estado** (activo, inactivo, peligro) son fijos: tienen significado de
+  cumplimiento y no dependen de la empresa.
+- El superadmin los configura en **Empresas → ⋯ → Colores de la empresa**. La API rechaza
+  colores que no contrastan al menos 4.5:1 con el blanco.
+
+## Capas
+
+| Capa | Dónde | Para qué |
+| --- | --- | --- |
+| Tokens semánticos | `src/index.css` (`:root`) | `--primary`, `--background`, `--border`… Lo que cambia el tema. |
+| Utilidades Tailwind | `@theme inline` | `bg-primary`, `text-muted-foreground`, `border-input`… |
+| Primitivas shadcn/ui | `shared/components/ui/base/` | Radix + cva, en inglés. Se agregan con `pnpm ui:add <nombre>`. |
+| Componentes Apollo | `shared/components/ui/*.tsx` | API en español (`Button`, `Modal`, `ActionMenu`…). **Las pantallas usan estos.** |
+
+## Reglas
+
+1. En pantallas nuevas usa los **componentes Apollo**; si falta uno, créalo sobre una primitiva.
+2. Usa las **utilidades semánticas** (`bg-primary`, `text-muted-foreground`), no colores fijos
+   (`bg-[#142a44]`): un color fijo no responde al tema de la empresa.
+3. Los nombres `ds-*` siguen funcionando (son alias de la capa semántica), pero no se usan en
+   código nuevo.
+4. Combina clases con `cn()` (`shared/lib/cn.ts`): resuelve conflictos de Tailwind (la última gana).
+
+## Comandos
+
+```bash
+pnpm --filter client storybook        # este catálogo en http://localhost:6006
+pnpm --filter client build-storybook  # versión estática en apps/client/storybook-static
+pnpm --filter client ui:add select    # agregar una primitiva de shadcn/ui
+```
