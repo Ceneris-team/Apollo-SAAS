@@ -158,6 +158,17 @@ export function AdminLayout({ rol, modulo, children }: { rol: Rol; modulo: strin
               <li aria-current='page' className='truncate font-medium text-ds-text'>{modulo}</li>
             </ol>
           </nav>
+          {/* HT-08: empresa del usuario, fija (sin selector). El superadmin no tiene. */}
+          {sesion?.empresa && (
+            <div className='hidden min-w-0 items-center gap-2.5 border-r border-ds-border pr-4 md:flex'>
+              {sesion.empresa.logoUrl && (
+                <img src={sesion.empresa.logoUrl} alt='' className='size-7 shrink-0 rounded-ds-control object-contain' />
+              )}
+              <span className='max-w-[220px] truncate text-[13px] font-medium text-ds-text' title={sesion.empresa.razonSocial}>
+                {sesion.empresa.razonSocial}
+              </span>
+            </div>
+          )}
           <div className='flex min-w-0 items-center gap-3'>
             <span aria-hidden className='flex size-[34px] shrink-0 items-center justify-center rounded-full bg-ds-accent-subtle text-[12px] font-semibold text-ds-accent'>
               {(nombre.slice(0, 2) || '··').toUpperCase()}

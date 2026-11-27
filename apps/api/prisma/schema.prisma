@@ -28,6 +28,9 @@ model Empresa {
   ruc           String        @unique @db.Char(11)
   subdominio    String        @unique @db.VarChar(63)
   logoUrl       String?       @map("logo_url") @db.VarChar(500)
+  /// HT-08: colores de marca (#rrggbb). Null = tema Apollo por defecto.
+  colorPrimario String?       @map("color_primario") @db.Char(7)
+  colorAcento   String?       @map("color_acento") @db.Char(7)
   estado        EstadoEmpresa @default(ACTIVA)
   creadoEn      DateTime      @default(now()) @map("creado_en")
   actualizadoEn DateTime      @updatedAt @map("actualizado_en")
