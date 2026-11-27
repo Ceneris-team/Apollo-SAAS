@@ -1,0 +1,335 @@
+(node:424) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL test/qa-obs06-jest.e2e-spec.ts
+  ● Console
+
+    console.log
+      Subdominio reservado | www | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | api | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | admin | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | app | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | mail | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | static | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | cdn | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | login | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | soporte | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Subdominio reservado | status | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      RUC con verificador alterado | qa-obs06-ruc-alterado | esperado=400 | observado=201 | persistió=true | No pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+    console.log
+      Control válido | api-ventas | esperado=201 | observado=201 | persistió=true | Pasa
+
+      at alta (../qa-obs06-jest-harness.cjs:49:15)
+
+  ● debe rechazar el nombre reservado www sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado api sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado admin sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado app sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado mail sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado static sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado cdn sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado login sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado soporte sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar el nombre reservado status sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      16 |
+      17 | it.each(reservados)('debe rechazar el nombre reservado %s sin guardar la empresa', (subdominio: string) => {
+    > 18 |   expect(observar(subdominio)).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                ^
+      19 | });
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+
+      at qa-obs06-jest.e2e-spec.ts:18:32
+
+  ● debe rechazar un RUC con digito verificador alterado sin guardar la empresa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "guardoEmpresa": false,
+    -   "respuestaHttp": 400,
+    +   "guardoEmpresa": true,
+    +   "respuestaHttp": 201,
+      }
+
+      20 |
+      21 | it('debe rechazar un RUC con digito verificador alterado sin guardar la empresa', () => {
+    > 22 |   expect(observar('qa-obs06-ruc-alterado')).toEqual({ respuestaHttp: 400, guardoEmpresa: false });
+         |                                             ^
+      23 | });
+      24 |
+      25 | it('acepta el control valido api-ventas y limpia la base de QA', () => {
+
+      at Object.<anonymous> (qa-obs06-jest.e2e-spec.ts:22:45)
+
+Test Suites: 1 failed, 1 total
+Tests:       11 failed, 1 passed, 12 total
+Snapshots:   0 total
+Time:        3.134 s
+Ran all test suites within paths "test/qa-obs06-jest.e2e-spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU01\JestHTML-dev\jest-obs06.json

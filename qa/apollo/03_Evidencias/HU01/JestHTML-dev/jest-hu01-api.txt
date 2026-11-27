@@ -1,0 +1,18 @@
+(node:23356) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23356) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+PASS test/qa-apo2-r3.e2e-spec.ts
+  ● Console
+
+    console.log
+      [CP-010] mensaje 413: "El logo no puede superar los 2 MB"
+
+      at Object.<anonymous> (qa-apo2-r3.e2e-spec.ts:270:15)
+
+
+Test Suites: 1 passed, 1 total
+Tests:       1 skipped, 40 passed, 41 total
+Snapshots:   0 total
+Time:        3.734 s, estimated 4 s
+Ran all test suites within paths "test/qa-apo2-r3.e2e-spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU01\JestHTML-dev\jest-hu01-api.json

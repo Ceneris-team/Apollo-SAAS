@@ -1,0 +1,70 @@
+PASS src/empresas/empresas.spec.ts
+  CrearEmpresaDto
+    √ acepta datos válidos (5 ms)
+    √ rechaza RUC "123" (1 ms)
+    √ rechaza RUC "2012345678a" (1 ms)
+    √ rechaza RUC "201234567890"
+    √ rechaza RUC "" (1 ms)
+    √ rechaza subdominio "Minera"
+    √ rechaza subdominio "mi_empresa"
+    √ rechaza subdominio "mi empresa"
+    √ rechaza subdominio "-minera"
+    √ rechaza subdominio "minera-"
+    √ rechaza subdominio "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    √ acepta subdominio "abc"
+    √ acepta subdominio "a1-b2"
+    √ acepta subdominio "123"
+  validarLogo
+    √ acepta PNG por su firma (1 ms)
+    √ acepta SVG limpio (1 ms)
+    √ acepta entidades inofensivas en un SVG
+    √ rechaza otros formatos aunque digan ser PNG (24 ms)
+    √ rechaza más de 2 MB (1 ms)
+    √ exige el logo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+    ○ skipped rechaza SVG con contenido activo
+  EmpresasService
+    √ CA2: no permite un RUC ya registrado (4 ms)
+    √ no permite un subdominio ya registrado
+    √ CA3: crea el administrador con contraseña temporal hasheada y ligado a la empresa (30 ms)
+    √ no crea un segundo administrador (1 ms)
+    √ genera contraseñas distintas (1 ms)
+    cambiarEstado (HU-02)
+      √ CA1: suspende solo cambiando el estado y registra la auditoría (1 ms)
+      √ CA2: reactiva una empresa suspendida
+      √ no audita si la empresa ya estaba en ese estado (1 ms)
+      √ 404 si la empresa no existe
+  Restablecer la contraseña del administrador (superadmin)
+    √ genera una temporal, obliga a cambiarla y cierra sus sesiones (25 ms)
+    √ 404 si la empresa no existe o no tiene administrador (1 ms)
+    √ 409 si el administrador está desactivado (27 ms)
+  HT-08: tema por empresa
+    contraste
+      √ blanco contra negro es 21:1 y un color contra sí mismo 1:1
+      √ acepta el azul de Apollo y rechaza un amarillo claro
+    ActualizarTemaDto
+      √ normaliza a minúsculas y convierte "" en null
+      √ rechaza formatos que no son #rrggbb (1 ms)
+      √ deja ausentes los campos no enviados
+    EmpresasService.actualizarTema
+      √ guarda colores con contraste suficiente (1 ms)
+      √ null vuelve al color por defecto y un campo ausente no se toca
+      √ rechaza un primario o acento demasiado claro sin guardar nada (1 ms)
+      √ 404 si la empresa no existe
+
+Test Suites: 1 passed, 1 total
+Tests:       12 skipped, 41 passed, 53 total
+Snapshots:   0 total
+Time:        1.002 s, estimated 3 s
+Ran all test suites within paths "src/empresas/empresas.spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU01\JestHTML-dev\jest-empresas.json

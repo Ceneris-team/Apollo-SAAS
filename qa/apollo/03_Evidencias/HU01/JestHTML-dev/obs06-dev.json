@@ -1,0 +1,142 @@
+{
+  "rama": "dev",
+  "commit": "4a463b09cbbf17170e7f584f4567ba713459d766",
+  "recurso": "POST /api/empresas",
+  "entorno": "NestJS y PostgreSQL local aislado con datos ficticios",
+  "esperado": "Criterio QA asumido en el informe v1.6",
+  "resultados": [
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "www",
+      "verificadorEsperado": 6,
+      "digitoEnviado": 6,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "api",
+      "verificadorEsperado": 4,
+      "digitoEnviado": 4,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "admin",
+      "verificadorEsperado": 2,
+      "digitoEnviado": 2,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "app",
+      "verificadorEsperado": 1,
+      "digitoEnviado": 1,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "mail",
+      "verificadorEsperado": 9,
+      "digitoEnviado": 9,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "static",
+      "verificadorEsperado": 7,
+      "digitoEnviado": 7,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "cdn",
+      "verificadorEsperado": 5,
+      "digitoEnviado": 5,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "login",
+      "verificadorEsperado": 3,
+      "digitoEnviado": 3,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "soporte",
+      "verificadorEsperado": 1,
+      "digitoEnviado": 1,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Subdominio reservado",
+      "subdominio": "status",
+      "verificadorEsperado": 0,
+      "digitoEnviado": 0,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "RUC con verificador alterado",
+      "subdominio": "qa-obs06-ruc-alterado",
+      "verificadorEsperado": 3,
+      "digitoEnviado": 4,
+      "httpEsperado": 400,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "No pasa"
+    },
+    {
+      "caso": "Control válido",
+      "subdominio": "api-ventas",
+      "verificadorEsperado": 1,
+      "digitoEnviado": 1,
+      "httpEsperado": 201,
+      "httpObservado": 201,
+      "persistio": true,
+      "estado": "ACTIVA",
+      "veredicto": "Pasa"
+    }
+  ],
+  "registrosTrasLimpieza": 0
+}
