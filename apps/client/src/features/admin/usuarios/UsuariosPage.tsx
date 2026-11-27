@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { CircleCheck, CircleX, KeyRound, ListFilter, Plus, RotateCcw, Search, UserX, Users } from 'lucide-react'
+import { CircleCheck, CircleX, FileUp, KeyRound, ListFilter, Plus, RotateCcw, Search, UserX, Users } from 'lucide-react'
 import type {
   BuscarUsuariosFiltros,
   BuscarUsuariosResponseDto,
@@ -20,6 +20,7 @@ import { ConfirmDialog, CredentialDialog, type DatosCredencial } from '../../../
 import { Alerta, Select } from '../../../shared/components/ui/Field'
 import { claseCelda, claseControl, claseFila, claseLabel, iniciales } from '../../../shared/components/ui/estilos'
 import { NuevoUsuarioModal } from './NuevoUsuarioModal'
+import { CargaUsuariosModal } from './CargaUsuariosModal'
 import { buscarUsuarios, cambiarActivoUsuario, listarCatalogo, restablecerPassword } from './usuariosApi'
 
 const ROLES: Record<UsuarioListadoDto['rol'], string> = {
@@ -140,6 +141,7 @@ export function UsuariosPage() {
   const [error, setError] = useState<string | null>(null)
   const [panelFiltros, setPanelFiltros] = useState(false)
   const [nuevo, setNuevo] = useState(false)
+  const [carga, setCarga] = useState(false)
   const [credencial, setCredencial] = useState<DatosCredencial | null>(null)
   const [pendiente, setPendiente] = useState<{ usuario: UsuarioListadoDto; accion: Accion } | null>(null)
   const [guardandoAccion, setGuardandoAccion] = useState(false)
@@ -237,7 +239,12 @@ export function UsuariosPage() {
       <PageHeader
         titulo='Usuarios'
         descripcion='Gestiona los usuarios y sus accesos dentro de tu empresa.'
-        accion={<Button onClick={() => setNuevo(true)}><Plus aria-hidden />Nuevo usuario</Button>}
+        accion={(
+          <div className='flex flex-wrap gap-2'>
+            <Button variante='outline' onClick={() => setCarga(true)}><FileUp aria-hidden />Cargar Excel</Button>
+            <Button onClick={() => setNuevo(true)}><Plus aria-hidden />Nuevo usuario</Button>
+          </div>
+        )}
       />
 
       <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
@@ -411,6 +418,13 @@ export function UsuariosPage() {
             setPagina(1)
             recargar()
           }}
+        />
+      )}
+
+      {carga && (
+        <CargaUsuariosModal
+          onCerrar={() => setCarga(false)}
+          onTerminar={() => { void indicadores.recargar(); recargar() }}
         />
       )}
 
