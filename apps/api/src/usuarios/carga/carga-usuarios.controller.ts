@@ -10,6 +10,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import {
+  Alcances,
   Roles,
   UsuarioActual,
   type UsuarioSesion,
@@ -24,6 +25,7 @@ const TIPO_XLSX =
 
 /** HU-09: carga masiva de usuarios desde Excel. La empresa sale siempre de la sesión. */
 @Roles('ADMINISTRADOR_EMPRESA')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
 @Controller('usuarios/carga')
 export class CargaUsuariosController {
   constructor(private readonly carga: CargaUsuariosService) {}

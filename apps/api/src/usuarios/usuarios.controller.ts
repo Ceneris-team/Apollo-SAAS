@@ -9,24 +9,35 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import {
+  Alcances,
+  Roles,
+  UsuarioActual,
+  type UsuarioSesion,
+} from '../auth/decoradores';
 import { BuscarUsuariosDto } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { UsuariosService } from './usuarios.service';
 
 /** Gestión de usuarios de la propia empresa (HU-08). La empresa sale siempre de la sesión. */
 @Roles('ADMINISTRADOR_EMPRESA')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
 @Controller('usuarios')
 export class UsuariosController {
   constructor(private readonly usuarios: UsuariosService) {}
 
   /** HU-10: búsqueda paginada; exige al menos un filtro por el volumen de registros. */
+  @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
+  @Alcances({
+    ADMINISTRADOR_EMPRESA: 'EMPRESA',
+    SUPERVISOR: 'SEDE_AREA',
+  })
   @Get()
   buscar(
     @UsuarioActual() sesion: UsuarioSesion,
     @Query() filtros: BuscarUsuariosDto,
   ) {
-    return this.usuarios.buscar(sesion.empresaId!, filtros);
+    return this.usuarios.buscar(sesion.empresaId!, filtros, sesion);
   }
 
   @Get('sugerir')

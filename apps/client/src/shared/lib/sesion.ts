@@ -2,6 +2,10 @@ import { aplicarTema } from './tema'
 
 const CLAVE_AVISO = 'avisoLogin'
 const CLAVE_USUARIO = 'apollo-usuario-sesion'
+export const RUTA_CAMBIAR_PASSWORD = '/cambiar-password'
+
+let refreshEnCurso: Promise<boolean> | null = null
+let versionSesion = 0
 
 export interface UsuarioSesion {
   id: string
@@ -50,12 +54,23 @@ export function tomarAvisoLogin() {
 
 /** Todas las peticiones protegidas usan la cookie HttpOnly emitida por el API. */
 export async function apiFetch(url: string, init: RequestInit = {}) {
-  const respuesta = await fetch(url, { ...init, credentials: 'include' })
+  const versionSolicitud = versionSesion
+  let respuesta = await fetch(url, { ...init, credentials: 'include' })
+
+  if (respuesta.status === 401 && respuesta.headers.get('X-Auth-Refresh') === 'required') {
+    const renovada = versionSolicitud < versionSesion || await renovarSesion()
+    if (renovada) respuesta = await fetch(url, { ...init, credentials: 'include' })
+  }
 
   if (url === '/api/auth/me' && respuesta.ok) {
     const usuario = await respuesta.clone().json().catch(() => null)
-    if (usuario?.id && usuario?.role) guardarUsuarioSesion(usuario as UsuarioSesion)
-    else if (usuario?.id && usuario.empresa !== undefined) {
+    if (usuario?.id && usuario?.role) {
+      guardarUsuarioSesion(usuario as UsuarioSesion)
+      if (usuario.debeCambiarPassword) irACambiarPassword()
+      else if (window.location.pathname === RUTA_CAMBIAR_PASSWORD) {
+        window.location.assign(destinoPorRol(usuario.role))
+      }
+    } else if (usuario?.id && usuario.empresa !== undefined) {
       // /me responde con otra forma (la del guard): solo se refresca la marca de la
       // empresa, para que un cambio de colores llegue sin volver a iniciar sesión.
       const actual = obtenerUsuarioSesion()
@@ -66,6 +81,10 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
   if (respuesta.status === 401 || respuesta.status === 403) {
     const cuerpo = await respuesta.clone().json().catch(() => null)
     const mensaje: string = typeof cuerpo?.message === 'string' ? cuerpo.message : ''
+    if (respuesta.status === 403 && /debes cambiar tu contraseña temporal/i.test(mensaje)) {
+      irACambiarPassword()
+      return respuesta
+    }
     const bloqueo = /suspendida|desactivado/i.test(mensaje)
     if (respuesta.status === 401 || bloqueo) {
       // «Tu sesión expiró» solo tiene sentido si esta pestaña tenía una sesión;
@@ -78,7 +97,34 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
   return respuesta
 }
 
+function renovarSesion() {
+  if (!refreshEnCurso) {
+    const renovar = () => fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' })
+      .then((respuesta) => {
+        if (!respuesta.ok) return false
+        versionSesion += 1
+        return true
+      })
+    refreshEnCurso = renovar()
+      .catch(() => false)
+      .finally(() => { refreshEnCurso = null })
+  }
+  return refreshEnCurso
+}
+
 /** Usuario de la sesión actual (o null si no hay o no se puede leer). */
 export function obtenerUsuarioSesion(): UsuarioSesion | null {
   try { return JSON.parse(sessionStorage.getItem(CLAVE_USUARIO) ?? 'null') } catch { return null }
+}
+
+export function destinoPorRol(rol: string | undefined) {
+  if (rol === 'SUPERADMIN') return '/superadmin/empresas'
+  if (rol === 'ADMINISTRADOR_EMPRESA') return '/admin/usuarios'
+  return '/'
+}
+
+function irACambiarPassword() {
+  if (window.location.pathname !== RUTA_CAMBIAR_PASSWORD) {
+    window.location.assign(RUTA_CAMBIAR_PASSWORD)
+  }
 }

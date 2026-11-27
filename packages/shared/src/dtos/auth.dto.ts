@@ -14,6 +14,8 @@ export interface AuthResponseDto {
     email: string | null;
     role: UserRole;
     tenantId: string | null;
+    sedeId: string | null;
+    areaId: string | null;
     companySubdomain: string | null;
     debeCambiarPassword: boolean;
   };
@@ -21,7 +23,10 @@ export interface AuthResponseDto {
 
 export interface JwtPayload {
   sub: string;
-  email: string;
+  sid: string;
   role: UserRole;
-  tenantId: string;
+  tenantId: string | null;
+  siteId: string | null;
+  positionId: string | null;
+  tokenUse: 'access';
 }

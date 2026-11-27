@@ -1,0 +1,244 @@
+import { ExecutionContext, type Type } from '@nestjs/common';
+import { METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
+import { Reflector } from '@nestjs/core';
+import { AppController } from '../app.controller';
+import { EmpresasController } from '../empresas/empresas.controller';
+import {
+  AreasController,
+  PuestosController,
+} from '../organizacion/organizacion.controller';
+import { SedesController } from '../sedes/sedes.controller';
+import { CargaUsuariosController } from '../usuarios/carga/carga-usuarios.controller';
+import { CatalogosController } from '../usuarios/catalogos';
+import { UsuariosController } from '../usuarios/usuarios.controller';
+import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
+import {
+  ALCANCES,
+  ES_PUBLICO,
+  ROLES as ROLES_METADATA,
+  type PoliticaAlcance,
+} from './decoradores';
+import { SesionGuard } from './sesion.guard';
+import { Rol } from '../generated/prisma/enums';
+
+type EntradaMatriz = {
+  publico?: true;
+  roles?: Rol[];
+  alcances?: PoliticaAlcance;
+};
+
+const publico: EntradaMatriz = { publico: true };
+const autenticado: EntradaMatriz = {};
+const superadmin: EntradaMatriz = {
+  roles: ['SUPERADMIN'],
+  alcances: { SUPERADMIN: 'PLATAFORMA' },
+};
+const administrador: EntradaMatriz = {
+  roles: ['ADMINISTRADOR_EMPRESA'],
+  alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA' },
+};
+const administradorOSupervisor: EntradaMatriz = {
+  roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  alcances: {
+    ADMINISTRADOR_EMPRESA: 'EMPRESA',
+    SUPERVISOR: 'SEDE_AREA',
+  },
+};
+
+const matriz: Record<string, EntradaMatriz> = {
+  'AppController.getHello': publico,
+  'AuthController.login': publico,
+  'AuthController.refresh': publico,
+  'AuthController.yo': autenticado,
+  'AuthController.cambiarPassword': autenticado,
+  'AuthController.logout': publico,
+  'EmpresasController.listar': superadmin,
+  'EmpresasController.crear': superadmin,
+  'EmpresasController.crearAdministrador': superadmin,
+  'EmpresasController.restablecerPasswordAdministrador': superadmin,
+  'EmpresasController.suspender': superadmin,
+  'EmpresasController.reactivar': superadmin,
+  'EmpresasController.auditoria': superadmin,
+  'AreasController.listar': administrador,
+  'AreasController.crear': administrador,
+  'AreasController.renombrar': administrador,
+  'AreasController.desactivar': administrador,
+  'AreasController.reactivar': administrador,
+  'AreasController.eliminar': administrador,
+  'PuestosController.listar': administrador,
+  'PuestosController.crear': administrador,
+  'PuestosController.actualizar': administrador,
+  'PuestosController.desactivar': administrador,
+  'PuestosController.reactivar': administrador,
+  'PuestosController.eliminar': administrador,
+  'SedesController.listar': administrador,
+  'SedesController.crear': administrador,
+  'SedesController.actualizar': administrador,
+  'SedesController.desactivar': administrador,
+  'SedesController.reactivar': administrador,
+  'UsuariosController.buscar': administradorOSupervisor,
+  'UsuariosController.sugerir': administrador,
+  'UsuariosController.crear': administrador,
+  'UsuariosController.desactivar': administrador,
+  'UsuariosController.reactivar': administrador,
+  'UsuariosController.restablecerPassword': administrador,
+  'CargaUsuariosController.plantilla': administrador,
+  'CargaUsuariosController.procesar': administrador,
+  'CatalogosController.listar': administrador,
+  'CatalogosController.crear': administrador,
+};
+
+const roles: Rol[] = [
+  'SUPERADMIN',
+  'ADMINISTRADOR_EMPRESA',
+  'SUPERVISOR',
+  'TRABAJADOR',
+];
+
+const controladores = [
+  AppController,
+  AuthController,
+  EmpresasController,
+  AreasController,
+  PuestosController,
+  SedesController,
+  UsuariosController,
+  CargaUsuariosController,
+  CatalogosController,
+] satisfies Type<unknown>[];
+
+const rutas = controladores.flatMap((controlador) =>
+  Object.getOwnPropertyNames(controlador.prototype)
+    .filter((nombre) => nombre !== 'constructor')
+    .flatMap((nombre) => {
+      const descriptor = Object.getOwnPropertyDescriptor(
+        controlador.prototype,
+        nombre,
+      );
+      if (!descriptor || typeof descriptor.value !== 'function') return [];
+      const handler = descriptor.value as (...args: never[]) => unknown;
+      if (
+        Reflect.getMetadata(PATH_METADATA, handler) === undefined ||
+        Reflect.getMetadata(METHOD_METADATA, handler) === undefined
+      ) {
+        return [];
+      }
+      return [{ clave: `${controlador.name}.${nombre}`, controlador, handler }];
+    }),
+);
+
+function contexto(
+  handler: (...args: never[]) => unknown,
+  controlador: Type<unknown>,
+) {
+  const request: { headers: { cookie: string }; usuario?: UsuarioSesion } = {
+    headers: { cookie: 'apollo_access=matrix-test' },
+  };
+  const response = { setHeader: jest.fn() };
+  const executionContext = {
+    getHandler: () => handler,
+    getClass: () => controlador,
+    switchToHttp: () => ({
+      getRequest: () => request,
+      getResponse: () => response,
+    }),
+  } as unknown as ExecutionContext;
+  return { executionContext, request };
+}
+
+function usuarioParaRol(rol: Rol) {
+  return {
+    id: 'user-id',
+    email: null,
+    username: 'usuario.prueba',
+    role: rol,
+    tenantId: rol === 'SUPERADMIN' ? null : 'empresa-id',
+    sedeId: 'sede-id',
+    areaId: 'area-id',
+    companySubdomain: rol === 'SUPERADMIN' ? null : 'empresa',
+    debeCambiarPassword: false,
+  };
+}
+
+describe('Matriz automática de autorización por rol y alcance', () => {
+  it('incluye todos los endpoints declarados en la matriz', () => {
+    expect(rutas.map((ruta) => ruta.clave).sort()).toEqual(
+      Object.keys(matriz).sort(),
+    );
+
+    const reflector = new Reflector();
+    for (const ruta of rutas) {
+      const objetivos = [ruta.handler, ruta.controlador];
+      const esperado = matriz[ruta.clave];
+      expect(reflector.getAllAndOverride<boolean>(ES_PUBLICO, objetivos)).toBe(
+        esperado.publico === true ? true : undefined,
+      );
+      expect(
+        reflector.getAllAndOverride<Rol[]>(ROLES_METADATA, objetivos),
+      ).toEqual(esperado.roles);
+      expect(
+        reflector.getAllAndOverride<PoliticaAlcance>(ALCANCES, objetivos),
+      ).toEqual(esperado.alcances);
+    }
+  });
+
+  for (const ruta of rutas) {
+    for (const rol of roles) {
+      const esperado = matriz[ruta.clave];
+      const autorizado =
+        esperado.publico === true ||
+        !esperado.roles ||
+        esperado.roles.includes(rol);
+
+      it(`${ruta.clave} ${autorizado ? 'permite' : 'deniega'} ${rol}`, async () => {
+        const { executionContext } = contexto(ruta.handler, ruta.controlador);
+        const resolverSesion = jest
+          .fn()
+          .mockResolvedValue({ usuario: usuarioParaRol(rol) });
+        const auth = { resolverSesion } as unknown as AuthService;
+        const guard = new SesionGuard(new Reflector(), auth);
+
+        if (autorizado) {
+          await expect(guard.canActivate(executionContext)).resolves.toBe(true);
+          if (esperado.publico) {
+            expect(resolverSesion).not.toHaveBeenCalled();
+          }
+        } else {
+          await expect(
+            guard.canActivate(executionContext),
+          ).rejects.toMatchObject({
+            status: 403,
+          });
+        }
+      });
+    }
+  }
+
+  it('deniega el alcance de supervisor si falta su sede o área asignada', async () => {
+    const ruta = rutas.find(
+      ({ clave }) => clave === 'UsuariosController.buscar',
+    )!;
+    const reflector = new Reflector();
+
+    for (const asignacion of [
+      { sedeId: null, areaId: 'area-id' },
+      { sedeId: 'sede-id', areaId: null },
+    ]) {
+      const { executionContext } = contexto(ruta.handler, ruta.controlador);
+      const auth = {
+        resolverSesion: jest.fn().mockResolvedValue({
+          usuario: {
+            ...usuarioParaRol('SUPERVISOR'),
+            ...asignacion,
+          },
+        }),
+      } as unknown as AuthService;
+      const guard = new SesionGuard(reflector, auth);
+
+      await expect(guard.canActivate(executionContext)).rejects.toMatchObject({
+        status: 403,
+      });
+    }
+  });
+});

@@ -7,12 +7,18 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import {
+  Alcances,
+  Roles,
+  UsuarioActual,
+  type UsuarioSesion,
+} from '../auth/decoradores';
 import { ActualizarSedeDto, GuardarSedeDto } from './sede.dto';
 import { SedesService } from './sedes.service';
 
 /** HU-14: sedes de la propia empresa. La empresa sale siempre de la sesión. */
 @Roles('ADMINISTRADOR_EMPRESA')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
 @Controller('sedes')
 export class SedesController {
   constructor(private readonly sedes: SedesService) {}
