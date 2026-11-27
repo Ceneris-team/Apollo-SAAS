@@ -94,10 +94,30 @@ describe('validarLogo', () => {
     '<svg><script>alert(1)</script></svg>',
     '<svg onload="alert(1)"></svg>',
     '<svg><a href="javascript:alert(1)"/></svg>',
+    // OBS-02: el mismo esquema disfrazado con entidades o caracteres de control
+    '<svg><a href="javascript&#58;alert(1)"/></svg>',
+    '<svg><a href="javascript&#x3A;alert(1)"/></svg>',
+    '<svg><a href="javascript&colon;alert(1)"/></svg>',
+    '<svg><a href="&#106;&#97;&#118;&#97;&#115;&#99;&#114;&#105;&#112;&#116;&#58;alert(1)"/></svg>',
+    '<svg><a href="java&#x09;script:alert(1)"/></svg>',
+    '<svg><a href="java	script:alert(1)"/></svg>',
+    '<svg><a href="javascript&amp;#58;alert(1)"/></svg>',
+    '<svg><a xlink:href="JaVaScRiPt:alert(1)"/></svg>',
+    '<svg>&lt;script&gt;alert(1)&lt;/script&gt;</svg>',
   ])('rechaza SVG con contenido activo', (svg) => {
     expect(() => validarLogo(archivo(Buffer.from(svg)))).toThrow(
       BadRequestException,
     );
+  });
+
+  it('acepta entidades inofensivas en un SVG', () => {
+    expect(
+      validarLogo(
+        archivo(
+          Buffer.from('<svg><text>Caf&#233; &amp; T&eacute;</text></svg>'),
+        ),
+      ),
+    ).toBe('svg');
   });
 
   it('rechaza otros formatos aunque digan ser PNG', () => {
