@@ -1,6 +1,7 @@
-import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
+import { ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import * as bcrypt from 'bcryptjs';
+import type { PrismaService } from '../prisma/prisma.service';
 import { AuthService } from './auth.service';
 import {
   MSJ_CREDENCIALES,
@@ -14,10 +15,40 @@ const EMPRESA_ID = '51e842e7-778f-48fd-9386-c284fe719212';
 const USUARIO_ID = '69af8e4b-ed35-4f44-8711-7723767a0e95';
 let passwordHash: string;
 
+interface CuentaFake {
+  id: string;
+  email: string | null;
+  usuario: string;
+  rol: string;
+  empresaId: string | null;
+  activo: boolean;
+  debeCambiarPassword: boolean;
+  sesionesDesde: Date | null;
+  passwordHash: string;
+  empresa: { id: string; estado: string; subdominio: string };
+}
+type IntentoFake = { intentosFallidos?: number } & Record<string, unknown>;
+type SesionFake = { tokenHash?: string } & Record<string, unknown>;
+interface FiltroUsuario {
+  where: {
+    empresaId?: string | null;
+    usuario?: string;
+    empresa?: { subdominio?: string };
+  };
+}
+interface ConData {
+  data: Record<string, unknown>;
+}
+
+/** Mock que responde con una promesa, como los métodos de Prisma. */
+function mockAsync<A extends unknown[], R>(impl: (...args: A) => R) {
+  return jest.fn((...args: A) => Promise.resolve(impl(...args)));
+}
+
 function crearDb() {
-  let intento: any = null;
-  let sesion: any = null;
-  const cuenta: any = {
+  let intento: IntentoFake | null = null;
+  let sesion: SesionFake | null = null;
+  const cuenta: CuentaFake = {
     id: USUARIO_ID,
     email: null,
     usuario: 'ana.demo',
@@ -30,33 +61,35 @@ function crearDb() {
     empresa: { id: EMPRESA_ID, estado: 'ACTIVA', subdominio: 'demo' },
   };
   const tx = {
-    $executeRaw: jest.fn(async () => 1),
+    $executeRaw: mockAsync(() => 1),
     intentoLogin: {
-      findUnique: jest.fn(async () => intento),
-      upsert: jest.fn(async ({ create, update }: any) => {
-        intento = { ...intento, ...create, ...update };
-        return intento;
-      }),
-      deleteMany: jest.fn(async () => {
+      findUnique: mockAsync(() => intento),
+      upsert: mockAsync(
+        ({ create, update }: { create: object; update: object }) => {
+          intento = { ...intento, ...create, ...update };
+          return intento;
+        },
+      ),
+      deleteMany: mockAsync(() => {
         intento = null;
         return { count: 1 };
       }),
     },
     usuario: {
-      findFirst: jest.fn(async ({ where }: any) => {
+      findFirst: mockAsync(({ where }: FiltroUsuario) => {
         if (where.empresaId === null) return null;
         return where.empresa?.subdominio === cuenta.empresa.subdominio &&
           where.usuario === cuenta.usuario
           ? cuenta
           : null;
       }),
-      update: jest.fn(async ({ data }: any) => {
+      update: mockAsync(({ data }: ConData) => {
         Object.assign(cuenta, data);
         return cuenta;
       }),
     },
     sesion: {
-      create: jest.fn(async ({ data }: any) => {
+      create: mockAsync(({ data }: ConData) => {
         sesion = {
           ...data,
           id: 'session-1',
@@ -67,12 +100,12 @@ function crearDb() {
         };
         return sesion;
       }),
-      findUnique: jest.fn(async () => sesion),
-      update: jest.fn(async ({ data }: any) => {
-        Object.assign(sesion, data);
+      findUnique: mockAsync(() => sesion),
+      update: mockAsync(({ data }: ConData) => {
+        if (sesion) Object.assign(sesion, data);
         return sesion;
       }),
-      updateMany: jest.fn(async ({ data }: any) => {
+      updateMany: mockAsync(({ data }: ConData) => {
         if (sesion) Object.assign(sesion, data);
         return { count: sesion ? 1 : 0 };
       }),
@@ -88,8 +121,8 @@ function crearDb() {
       return sesion;
     },
     db: {
-      $transaction: jest.fn(
-        async (callback: (transaction: typeof tx) => unknown) => callback(tx),
+      $transaction: mockAsync((callback: (transaction: typeof tx) => unknown) =>
+        callback(tx),
       ),
       ...tx,
     },
@@ -107,7 +140,7 @@ describe('HU-06 login y sesión', () => {
     jest.useFakeTimers();
     state = crearDb();
     state.cuenta.passwordHash = passwordHash;
-    auth = new AuthService(state.db as any);
+    auth = new AuthService(state.db as unknown as PrismaService);
   });
   afterEach(() => jest.useRealTimers());
 
@@ -153,7 +186,7 @@ describe('HU-06 login y sesión', () => {
       tenantId: EMPRESA_ID,
       companySubdomain: 'demo',
     });
-    expect(state.sesion.tokenHash).not.toContain(result.token);
+    expect(state.sesion?.tokenHash).not.toContain(result.token);
     expect((await auth.resolverSesion(result.token))?.usuario.id).toBe(
       USUARIO_ID,
     );
@@ -203,7 +236,7 @@ describe('HU-06 login y sesión', () => {
     await expect(
       auth.login({ usuario: 'ana.demo', password: 'mala', subdominio: 'demo' }),
     ).rejects.toThrow(new UnauthorizedException(MSJ_CREDENCIALES));
-    expect(state.intento.intentosFallidos).toBe(1);
+    expect(state.intento?.intentosFallidos).toBe(1);
   });
 
   it('extiende la sesión con actividad y vence tras treinta minutos inactiva', async () => {
@@ -255,18 +288,21 @@ describe('HU-06 login y sesión', () => {
 });
 
 describe('SesionGuard', () => {
-  function guard(session: any, roles?: string[]) {
+  function guard(session: unknown, roles?: string[]) {
     const reflector = new Reflector();
     jest
       .spyOn(reflector, 'getAllAndOverride')
       .mockImplementation((key) => (key === 'roles' ? roles : false));
     return new SesionGuard(reflector, {
       resolverSesion: jest.fn().mockResolvedValue(session),
-    } as any);
+    } as unknown as AuthService);
   }
   function contexto(cookie?: string) {
-    const request: any = { headers: { cookie } };
-    const response: any = { setHeader: jest.fn() };
+    const request: {
+      headers: { cookie?: string };
+      usuario?: { usuario: string };
+    } = { headers: { cookie } };
+    const response = { setHeader: jest.fn() };
     return {
       request,
       response,
@@ -277,7 +313,7 @@ describe('SesionGuard', () => {
           getRequest: () => request,
           getResponse: () => response,
         }),
-      } as any,
+      } as unknown as ExecutionContext,
     };
   }
 
@@ -304,7 +340,7 @@ describe('SesionGuard', () => {
     await expect(
       guard(session, ['ADMINISTRADOR_EMPRESA']).canActivate(ctx),
     ).resolves.toBe(true);
-    expect(request.usuario.usuario).toBe('ana.demo');
+    expect(request.usuario?.usuario).toBe('ana.demo');
     expect(response.setHeader).toHaveBeenCalledWith(
       'Set-Cookie',
       expect.stringContaining('Max-Age=1800'),
