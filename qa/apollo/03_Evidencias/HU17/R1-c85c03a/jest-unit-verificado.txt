@@ -1,0 +1,10 @@
+PASS src/auth/authorization-matrix.spec.ts (5.857 s)
+PASS src/auth/auth.spec.ts
+PASS src/capacitaciones/capacitaciones.spec.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       226 passed, 226 total
+Snapshots:   0 total
+Time:        9.224 s
+Ran all test suites within paths "src/capacitaciones/capacitaciones.spec.ts", "src/auth/auth.spec.ts", "src/auth/authorization-matrix.spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU17\R1-c85c03a\jest-unit-verificado.json

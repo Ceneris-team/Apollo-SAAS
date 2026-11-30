@@ -1,0 +1,49 @@
+[WebServer] (node:31748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:30996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 qa-run\apo84.spec.cjs:90:1 › CP-121 · nota 11 al omitirla con cada rol autorizado (326ms)
+[WebServer] (node:31748) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+  ok 2 qa-run\apo84.spec.cjs:105:3 › CP-122 · creación visible y persistente como admin (1.7s)
+  ok 3 qa-run\apo84.spec.cjs:105:3 › CP-122 · creación visible y persistente como supervisor (1.1s)
+  ok 4 qa-run\apo84.spec.cjs:130:1 › CP-123 · los seis campos obligatorios se resaltan y conservan el foco (2.2s)
+  ok 5 qa-run\apo84.spec.cjs:160:1 › CP-124 · la API rechaza datos requeridos ausentes o inválidos (294ms)
+  ok 6 qa-run\apo84.spec.cjs:189:1 › CP-125 · límites de nota aplicados y persistidos (194ms)
+  x  7 qa-run\apo84.spec.cjs:208:1 › CP-126 · el contrato de roles se cumple con sesiones reales (172ms)
+(node:22712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 8 qa-run\apo84.spec.cjs:224:1 › CP-127 · las listas se limitan a la empresa y al creador cuando aplica (598ms)
+  ok 9 qa-run\apo84.spec.cjs:247:1 › CP-129 · la clave temporal precede al acceso del supervisor (1.6s)
+
+
+  1) qa-run\apo84.spec.cjs:208:1 › CP-126 · el contrato de roles se cumple con sesiones reales ─────
+
+    Error: Inicio de sesión
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 401
+
+      44 |         data: { usuario: user.usuario, password, ...(tenant ? { subdominio: tenant } : {}) },
+      45 |       });
+    > 46 |       expect(response.status(), 'Inicio de sesión').toBe(200);
+         |                                                     ^
+      47 |     }
+      48 |     return await use(api);
+      49 |   } finally {
+        at session (C:\Proyectos\APOLO\APO-84-qa-c85c03a\qa-run\apo84.spec.cjs:46:53)
+        at C:\Proyectos\APOLO\APO-84-qa-c85c03a\qa-run\apo84.spec.cjs:211:5
+
+    Error Context: ..\Apollo-SAAS\qa\apollo\03_Evidencias\HU17\R1-c85c03a\playwright-r1-verificado-resultados\apo84-CP-126-·-el-contrato-30a97--cumple-con-sesiones-reales\error-context.md
+
+    Error Context: ..\Apollo-SAAS\qa\apollo\03_Evidencias\HU17\R1-c85c03a\playwright-r1-verificado-resultados\apo84-CP-126-·-el-contrato-30a97--cumple-con-sesiones-reales\error-context.md
+
+  1 failed
+    qa-run\apo84.spec.cjs:208:1 › CP-126 · el contrato de roles se cumple con sesiones reales ──────
+  8 passed (16.3s)

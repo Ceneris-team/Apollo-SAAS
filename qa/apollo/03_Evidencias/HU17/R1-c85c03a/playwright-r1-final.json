@@ -1,0 +1,565 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\SIGMA\\backend\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "qa-run/apo84.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\APO-84-qa-c85c03a\\qa-run\\apo84.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/APO-84-qa-c85c03a/qa-run",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU17/R1-c85c03a/playwright-r1-final-resultados",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/APO-84-qa-c85c03a/qa-run",
+        "testIgnore": [],
+        "testMatch": [
+          "apo84.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU17\\R1-c85c03a\\playwright-r1-final-resultados",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\APO-84-qa-c85c03a\\qa-run",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\APO-84-qa-c85c03a\\qa-run",
+        "testIgnore": [],
+        "testMatch": "apo84.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "viewport": {
+            "width": 1320,
+            "height": 860
+          },
+          "launchOptions": {
+            "executablePath": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU17\\R1-c85c03a\\playwright-r1-final.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU17\\R1-c85c03a\\playwright-r1-final",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "apo84.spec.cjs",
+      "file": "apo84.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-121 · nota 11 al omitirla con cada rol autorizado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 578,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:41:56.624Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta-y-persistencia",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJyb2xlIjogImFkbWluIiwKICAgICJodHRwIjogMjAxLAogICAgImVzdGFkbyI6ICJEUkFGVCIsCiAgICAibm90YSI6IDExCiAgfSwKICB7CiAgICAicm9sZSI6ICJzdXBlcnZpc29yIiwKICAgICJodHRwIjogMjAxLAogICAgImVzdGFkbyI6ICJEUkFGVCIsCiAgICAibm90YSI6IDExCiAgfQpd"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-18367a0d1bda5901e4ce",
+          "file": "apo84.spec.cjs",
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "CP-122 · creación visible y persistente como admin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2122,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:41:57.571Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "borrador-admin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU17\\R1-c85c03a\\playwright-r1-final-resultados\\apo84-CP-122-·-creación-visible-y-persistente-como-admin\\attachments\\borrador-admin-f9465193e1b464407e7e247da2886fa4e3300f50.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-7161432a9a4f8606f7ff",
+          "file": "apo84.spec.cjs",
+          "line": 105,
+          "column": 3
+        },
+        {
+          "title": "CP-122 · creación visible y persistente como supervisor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:42:00.355Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "borrador-supervisor",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU17\\R1-c85c03a\\playwright-r1-final-resultados\\apo84-CP-122-·-creación-vi-065fb-persistente-como-supervisor\\attachments\\borrador-supervisor-4fe8eede31763095b54a6f858ebaf4824e53ef13.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-6376c4c8c71e6fc0881d",
+          "file": "apo84.spec.cjs",
+          "line": 105,
+          "column": 3
+        },
+        {
+          "title": "CP-123 · los seis campos obligatorios se resaltan y conservan el foco",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "titulo vacío",
+                      "duration": 397
+                    },
+                    {
+                      "title": "descripcion vacío",
+                      "duration": 393
+                    },
+                    {
+                      "title": "categoria vacío",
+                      "duration": 680
+                    },
+                    {
+                      "title": "duracionMinutos vacío",
+                      "duration": 228
+                    },
+                    {
+                      "title": "notaMinima vacío",
+                      "duration": 405
+                    },
+                    {
+                      "title": "intentos vacío",
+                      "duration": 228
+                    }
+                  ],
+                  "startTime": "2026-11-30T21:42:01.605Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "obligatorio",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU17\\R1-c85c03a\\playwright-r1-final-resultados\\apo84-CP-123-·-los-seis-ca-1806c-esaltan-y-conservan-el-foco\\attachments\\obligatorio-14f53cac2cc5d9e35c6cf96af055329f9a81a621.png"
+                    },
+                    {
+                      "name": "validacion-formulario",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJjYW1wbyI6ICJ0aXR1bG8iLAogICAgInJlc2FsdGFkbyI6IHRydWUsCiAgICAiZm9jbyI6IHRydWUsCiAgICAicG9zdHMiOiAwCiAgfSwKICB7CiAgICAiY2FtcG8iOiAiZGVzY3JpcGNpb24iLAogICAgInJlc2FsdGFkbyI6IHRydWUsCiAgICAiZm9jbyI6IHRydWUsCiAgICAicG9zdHMiOiAwCiAgfSwKICB7CiAgICAiY2FtcG8iOiAiY2F0ZWdvcmlhIiwKICAgICJyZXNhbHRhZG8iOiB0cnVlLAogICAgImZvY28iOiB0cnVlLAogICAgInBvc3RzIjogMAogIH0sCiAgewogICAgImNhbXBvIjogImR1cmFjaW9uTWludXRvcyIsCiAgICAicmVzYWx0YWRvIjogdHJ1ZSwKICAgICJmb2NvIjogdHJ1ZSwKICAgICJwb3N0cyI6IDAKICB9LAogIHsKICAgICJjYW1wbyI6ICJub3RhTWluaW1hIiwKICAgICJyZXNhbHRhZG8iOiB0cnVlLAogICAgImZvY28iOiB0cnVlLAogICAgInBvc3RzIjogMAogIH0sCiAgewogICAgImNhbXBvIjogImludGVudG9zIiwKICAgICJyZXNhbHRhZG8iOiB0cnVlLAogICAgImZvY28iOiB0cnVlLAogICAgInBvc3RzIjogMAogIH0KXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-4e443e32935f6e6540f4",
+          "file": "apo84.spec.cjs",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "CP-124 · la API rechaza datos requeridos ausentes o inválidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 303,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:42:05.319Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "entradas-rechazadas",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJlbnRyYWRhIjogInNpbiBkZXNjcmlwY2lvbiIsCiAgICAiaHR0cCI6IDQwMAogIH0sCiAgewogICAgImVudHJhZGEiOiAic2luIGNhdGVnb3JpYSIsCiAgICAiaHR0cCI6IDQwMAogIH0sCiAgewogICAgImVudHJhZGEiOiAic2luIGR1cmFjaW9uTWludXRvcyIsCiAgICAiaHR0cCI6IDQwMAogIH0sCiAgewogICAgImVudHJhZGEiOiAic2luIGludGVudG9zIiwKICAgICJodHRwIjogNDAwCiAgfSwKICB7CiAgICAiZW50cmFkYSI6ICJzaW4gdGl0dWxvIiwKICAgICJodHRwIjogNDAwCiAgfSwKICB7CiAgICAiZW50cmFkYSI6ICJ0w610dWxvIGVuIGJsYW5jbyIsCiAgICAiaHR0cCI6IDQwMAogIH0sCiAgewogICAgImVudHJhZGEiOiAiZGVzY3JpcGNpw7NuIGVuIGJsYW5jbyIsCiAgICAiaHR0cCI6IDQwMAogIH0sCiAgewogICAgImVudHJhZGEiOiAiY2F0ZWdvcsOtYSBlbiBibGFuY28iLAogICAgImh0dHAiOiA0MDAKICB9LAogIHsKICAgICJlbnRyYWRhIjogImR1cmFjacOzbiBjZXJvIiwKICAgICJodHRwIjogNDAwCiAgfSwKICB7CiAgICAiZW50cmFkYSI6ICJkdXJhY2nDs24gZnJhY2Npb25hcmlhIiwKICAgICJodHRwIjogNDAwCiAgfSwKICB7CiAgICAiZW50cmFkYSI6ICJpbnRlbnRvcyBjZXJvIiwKICAgICJodHRwIjogNDAwCiAgfSwKICB7CiAgICAiZW50cmFkYSI6ICJpbnRlbnRvcyBmcmFjY2lvbmFyaW9zIiwKICAgICJodHRwIjogNDAwCiAgfSwKICB7CiAgICAiZW50cmFkYSI6ICJub3RhIG51bGEiLAogICAgImh0dHAiOiA0MDAKICB9Cl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-06810571a5de04ca8329",
+          "file": "apo84.spec.cjs",
+          "line": 160,
+          "column": 1
+        },
+        {
+          "title": "CP-125 · límites de nota aplicados y persistidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 139,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:42:05.640Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "limites-de-nota",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJub3RhIjogMCwKICAgICJodHRwIjogMjAxLAogICAgInBlcnNpc3RlZCI6IHRydWUKICB9LAogIHsKICAgICJub3RhIjogMjAsCiAgICAiaHR0cCI6IDIwMSwKICAgICJwZXJzaXN0ZWQiOiB0cnVlCiAgfSwKICB7CiAgICAibm90YSI6IC0xLAogICAgImh0dHAiOiA0MDAsCiAgICAicGVyc2lzdGVkIjogZmFsc2UKICB9LAogIHsKICAgICJub3RhIjogMjEsCiAgICAiaHR0cCI6IDQwMCwKICAgICJwZXJzaXN0ZWQiOiBmYWxzZQogIH0KXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-3a0cb2f8cbc61977bc15",
+          "file": "apo84.spec.cjs",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "CP-126 · el contrato de roles se cumple con sesiones reales",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 198,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:42:05.794Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "matriz-de-permisos",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJyb2xlIjogIndvcmtlciIsCiAgICAiZ2V0IjogNDAzLAogICAgInBvc3QiOiA0MDMsCiAgICAicGVyc2lzdGVkIjogZmFsc2UKICB9LAogIHsKICAgICJyb2xlIjogInJvb3QiLAogICAgImdldCI6IDQwMywKICAgICJwb3N0IjogNDAzLAogICAgInBlcnNpc3RlZCI6IGZhbHNlCiAgfSwKICB7CiAgICAicm9sZSI6ICJhbsOzbmltbyIsCiAgICAiZ2V0IjogNDAxLAogICAgInBvc3QiOiA0MDEsCiAgICAicGVyc2lzdGVkIjogZmFsc2UKICB9Cl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-7b52ed99ecb7c63d4412",
+          "file": "apo84.spec.cjs",
+          "line": 208,
+          "column": 1
+        },
+        {
+          "title": "CP-127 · las listas se limitan a la empresa y al creador cuando aplica",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 397,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:42:06.002Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "visibilidad-por-rol",
+                      "contentType": "application/json",
+                      "body": "ewogICJhZG1pbiI6IFsKICAgICJhZG1pbiIsCiAgICAic3VwZXJ2aXNvciIKICBdLAogICJzdXBlcnZpc29yIjogWwogICAgInN1cGVydmlzb3IiCiAgXSwKICAic3VwZXJ2aXNvckIiOiBbCiAgICAic3VwZXJ2aXNvckIiCiAgXQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-a3b17f321931800698fb",
+          "file": "apo84.spec.cjs",
+          "line": 224,
+          "column": 1
+        },
+        {
+          "title": "CP-129 · la clave temporal precede al acceso del supervisor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:42:06.411Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "clave-obligatoria",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU17\\R1-c85c03a\\playwright-r1-final-resultados\\apo84-CP-129-·-la-clave-te-23654-de-al-acceso-del-supervisor\\attachments\\clave-obligatoria-dcb39ccc3375beda3494a26c95cd8264514d336e.png"
+                    },
+                    {
+                      "name": "clave-destino",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU17\\R1-c85c03a\\playwright-r1-final-resultados\\apo84-CP-129-·-la-clave-te-23654-de-al-acceso-del-supervisor\\attachments\\clave-destino-8435f561efc8db75c1d0337c7bf24a2f2f32bf59.png"
+                    },
+                    {
+                      "name": "control-regresion",
+                      "contentType": "application/json",
+                      "body": "ewogICJhbnRlcyI6IDQwMywKICAiZGVzcHVlcyI6IDIwMAp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-7f382d943b4deef70b21",
+          "file": "apo84.spec.cjs",
+          "line": 247,
+          "column": 1
+        },
+        {
+          "title": "APO-2 · alta de una empresa ficticia para la precondición",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 162,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T21:42:08.196Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "precondicion-empresa",
+                      "contentType": "application/json",
+                      "body": "ewogICJodHRwIjogMjAxLAogICJlc3RhZG8iOiAiQUNUSVZBIgp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1bf44bdc6ccb435578d-7198d813d30be064fc79",
+          "file": "apo84.spec.cjs",
+          "line": 271,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T21:41:51.178Z",
+    "duration": 19392.691000000003,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

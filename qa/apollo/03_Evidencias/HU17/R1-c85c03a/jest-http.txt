@@ -1,0 +1,29 @@
+FAIL test/capacitaciones.e2e-spec.ts
+  ● Test suite failed to run
+
+    Cannot find module '../generated/prisma/client' from '../src/prisma/prisma.service.ts'
+
+    Require stack:
+      C:/Proyectos/APOLO/APO-84-qa-c85c03a/apps/api/src/prisma/prisma.service.ts
+      C:/Proyectos/APOLO/APO-84-qa-c85c03a/apps/api/src/auth/auth.service.ts
+      capacitaciones.e2e-spec.ts
+
+      1 | import { Injectable, OnModuleDestroy } from '@nestjs/common';
+      2 | import { PrismaPg } from '@prisma/adapter-pg';
+    > 3 | import { PrismaClient } from '../generated/prisma/client';
+        | ^
+      4 |
+      5 | @Injectable()
+      6 | export class PrismaService extends PrismaClient implements OnModuleDestroy {
+
+      at Resolver._throwModNotFoundError (../../../../Apollo-SAAS/node_modules/.pnpm/jest-resolve@30.5.1/node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.<anonymous> (../src/prisma/prisma.service.ts:3:1)
+      at Object.<anonymous> (../src/auth/auth.service.ts:11:1)
+      at Object.<anonymous> (capacitaciones.e2e-spec.ts:6:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        2.265 s
+Ran all test suites within paths "test/capacitaciones.e2e-spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU17\R1-c85c03a\jest-http.json

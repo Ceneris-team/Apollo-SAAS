@@ -1,0 +1,22 @@
+[WebServer] (node:33144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:34304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 qa-run\apo84.spec.cjs:90:1 › CP-121 · nota 11 al omitirla con cada rol autorizado (578ms)
+[WebServer] (node:33144) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+  ok  2 qa-run\apo84.spec.cjs:105:3 › CP-122 · creación visible y persistente como admin (2.1s)
+  ok  3 qa-run\apo84.spec.cjs:105:3 › CP-122 · creación visible y persistente como supervisor (1.2s)
+  ok  4 qa-run\apo84.spec.cjs:130:1 › CP-123 · los seis campos obligatorios se resaltan y conservan el foco (3.7s)
+  ok  5 qa-run\apo84.spec.cjs:160:1 › CP-124 · la API rechaza datos requeridos ausentes o inválidos (303ms)
+  ok  6 qa-run\apo84.spec.cjs:189:1 › CP-125 · límites de nota aplicados y persistidos (139ms)
+  ok  7 qa-run\apo84.spec.cjs:208:1 › CP-126 · el contrato de roles se cumple con sesiones reales (198ms)
+  ok  8 qa-run\apo84.spec.cjs:224:1 › CP-127 · las listas se limitan a la empresa y al creador cuando aplica (397ms)
+  ok  9 qa-run\apo84.spec.cjs:247:1 › CP-129 · la clave temporal precede al acceso del supervisor (1.8s)
+  ok 10 qa-run\apo84.spec.cjs:271:1 › APO-2 · alta de una empresa ficticia para la precondición (162ms)
+
+  10 passed (19.4s)

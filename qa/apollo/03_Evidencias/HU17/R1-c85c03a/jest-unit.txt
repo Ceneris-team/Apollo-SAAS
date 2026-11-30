@@ -1,0 +1,77 @@
+FAIL src/auth/auth.spec.ts
+  ● Test suite failed to run
+
+    Cannot find module '../generated/prisma/client' from 'prisma/prisma.service.ts'
+
+    Require stack:
+      prisma/prisma.service.ts
+      auth/auth.service.ts
+      auth/auth.spec.ts
+
+      1 | import { Injectable, OnModuleDestroy } from '@nestjs/common';
+      2 | import { PrismaPg } from '@prisma/adapter-pg';
+    > 3 | import { PrismaClient } from '../generated/prisma/client';
+        | ^
+      4 |
+      5 | @Injectable()
+      6 | export class PrismaService extends PrismaClient implements OnModuleDestroy {
+
+      at Resolver._throwModNotFoundError (../../../../Apollo-SAAS/node_modules/.pnpm/jest-resolve@30.5.1/node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.<anonymous> (prisma/prisma.service.ts:3:1)
+      at Object.<anonymous> (auth/auth.service.ts:11:1)
+      at Object.<anonymous> (auth/auth.spec.ts:7:1)
+
+FAIL src/auth/authorization-matrix.spec.ts
+  ● Test suite failed to run
+
+    Cannot find module '../generated/prisma/client' from 'prisma/prisma.service.ts'
+
+    Require stack:
+      prisma/prisma.service.ts
+      capacitaciones/capacitaciones.service.ts
+      capacitaciones/capacitaciones.module.ts
+      auth/authorization-matrix.spec.ts
+
+      1 | import { Injectable, OnModuleDestroy } from '@nestjs/common';
+      2 | import { PrismaPg } from '@prisma/adapter-pg';
+    > 3 | import { PrismaClient } from '../generated/prisma/client';
+        | ^
+      4 |
+      5 | @Injectable()
+      6 | export class PrismaService extends PrismaClient implements OnModuleDestroy {
+
+      at Resolver._throwModNotFoundError (../../../../Apollo-SAAS/node_modules/.pnpm/jest-resolve@30.5.1/node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.<anonymous> (prisma/prisma.service.ts:3:1)
+      at Object.<anonymous> (capacitaciones/capacitaciones.service.ts:2:1)
+      at Object.<anonymous> (capacitaciones/capacitaciones.module.ts:3:1)
+      at Object.<anonymous> (auth/authorization-matrix.spec.ts:5:1)
+
+FAIL src/capacitaciones/capacitaciones.spec.ts
+  ● Test suite failed to run
+
+    Cannot find module '../generated/prisma/client' from 'prisma/prisma.service.ts'
+
+    Require stack:
+      prisma/prisma.service.ts
+      capacitaciones/capacitaciones.service.ts
+      capacitaciones/capacitaciones.spec.ts
+
+      1 | import { Injectable, OnModuleDestroy } from '@nestjs/common';
+      2 | import { PrismaPg } from '@prisma/adapter-pg';
+    > 3 | import { PrismaClient } from '../generated/prisma/client';
+        | ^
+      4 |
+      5 | @Injectable()
+      6 | export class PrismaService extends PrismaClient implements OnModuleDestroy {
+
+      at Resolver._throwModNotFoundError (../../../../Apollo-SAAS/node_modules/.pnpm/jest-resolve@30.5.1/node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.<anonymous> (prisma/prisma.service.ts:3:1)
+      at Object.<anonymous> (capacitaciones/capacitaciones.service.ts:2:1)
+      at Object.<anonymous> (capacitaciones/capacitaciones.spec.ts:3:1)
+
+Test Suites: 3 failed, 3 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.84 s
+Ran all test suites within paths "src/capacitaciones/capacitaciones.spec.ts", "src/auth/auth.spec.ts", "src/auth/authorization-matrix.spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU17\R1-c85c03a\jest-unit.json

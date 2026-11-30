@@ -1,0 +1,30 @@
+PASS test/capacitaciones.e2e-spec.ts
+  HU-17 HTTP y autorización
+    √ POST SUPERVISOR: 201 con Borrador y nota 11 (134 ms)
+    √ POST ADMINISTRADOR_EMPRESA: 201 con Borrador y nota 11 (13 ms)
+    √ POST sin titulo: 400 y ninguna escritura (12 ms)
+    √ POST sin descripcion: 400 y ninguna escritura (9 ms)
+    √ POST sin categoria: 400 y ninguna escritura (8 ms)
+    √ POST sin duracionMinutos: 400 y ninguna escritura (9 ms)
+    √ POST sin intentos: 400 y ninguna escritura (7 ms)
+    √ POST inválido {"titulo":"  "}: 400 (6 ms)
+    √ POST inválido {"notaMinima":null}: 400 (9 ms)
+    √ POST inválido {"notaMinima":-1}: 400 (7 ms)
+    √ POST inválido {"notaMinima":21}: 400 (8 ms)
+    √ POST inválido {"estado":"APPROVED"}: 400 (8 ms)
+    √ POST inválido {"empresaId":"empresa-b"}: 400 (5 ms)
+    √ POST inválido {"creadoPorId":"otro"}: 400 (6 ms)
+    √ POST nota 0 conserva el límite permitido (7 ms)
+    √ POST nota 20 conserva el límite permitido (5 ms)
+    √ TRABAJADOR no puede crear ni listar: 403 (11 ms)
+    √ SUPERADMIN no puede crear ni listar: 403 (12 ms)
+    √ sin sesión: 401 y ninguna escritura (9 ms)
+    √ GET SUPERVISOR filtra en servidor (6 ms)
+    √ GET ADMINISTRADOR_EMPRESA filtra en servidor (5 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        4.001 s
+Ran all test suites within paths "test/capacitaciones.e2e-spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU17\R1-c85c03a\jest-http-verificado.json

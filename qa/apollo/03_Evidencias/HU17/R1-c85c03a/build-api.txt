@@ -1,0 +1,425 @@
+src/auth/auth.service.ts:64:41 - error TS2339: Property '$transaction' does not exist on type 'PrismaService'.
+
+64     const resultado = await this.prisma.$transaction(async (tx) => {
+                                           ~~~~~~~~~~~~
+src/auth/auth.service.ts:196:38 - error TS2339: Property 'sesion' does not exist on type 'PrismaService'.
+
+196     const sesion = await this.prisma.sesion.findFirst({
+                                         ~~~~~~
+src/auth/auth.service.ts:222:23 - error TS2339: Property 'sesion' does not exist on type 'PrismaService'.
+
+222     await this.prisma.sesion.update({
+                          ~~~~~~
+src/auth/auth.service.ts:237:41 - error TS2339: Property '$transaction' does not exist on type 'PrismaService'.
+
+237     const resultado = await this.prisma.$transaction(async (tx) => {
+                                            ~~~~~~~~~~~~
+src/auth/auth.service.ts:324:38 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+324     const cuenta = await this.prisma.usuario.findUnique({
+                                         ~~~~~~~
+src/auth/auth.service.ts:336:43 - error TS2339: Property '$transaction' does not exist on type 'PrismaService'.
+
+336     const actualizado = await this.prisma.$transaction(async (tx) => {
+                                              ~~~~~~~~~~~~
+src/auth/auth.service.ts:366:40 - error TS2339: Property 'sesion' does not exist on type 'PrismaService'.
+
+366       const sesion = await this.prisma.sesion.findUnique({
+                                           ~~~~~~
+src/auth/auth.service.ts:377:21 - error TS2339: Property 'sesion' does not exist on type 'PrismaService'.
+
+377         this.prisma.sesion.updateMany({
+                        ~~~~~~
+src/auth/decoradores.ts:6:21 - error TS2307: Cannot find module '../generated/prisma/enums' or its corresponding type declarations.
+
+6 import { Rol } from '../generated/prisma/enums';
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/auth/sesion.guard.ts:10:21 - error TS2307: Cannot find module '../generated/prisma/enums' or its corresponding type declarations.
+
+10 import { Rol } from '../generated/prisma/enums';
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/capacitaciones/capacitaciones.service.ts:21:24 - error TS2339: Property 'capacitacion' does not exist on type 'PrismaService'.
+
+21     return this.prisma.capacitacion.findMany({
+                          ~~~~~~~~~~~~
+src/capacitaciones/capacitaciones.service.ts:31:24 - error TS2339: Property 'capacitacion' does not exist on type 'PrismaService'.
+
+31     return this.prisma.capacitacion.create({
+                          ~~~~~~~~~~~~
+src/empresas/empresas.service.ts:10:24 - error TS2307: Cannot find module '../generated/prisma/client' or its corresponding type declarations.
+
+10 import { Prisma } from '../generated/prisma/client';
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/empresas/empresas.service.ts:11:51 - error TS2307: Cannot find module '../generated/prisma/enums' or its corresponding type declarations.
+
+11 import type { AccionEmpresa, EstadoEmpresa } from '../generated/prisma/enums';
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/empresas/empresas.service.ts:53:40 - error TS2339: Property 'empresa' does not exist on type 'PrismaService'.
+
+53     const empresas = await this.prisma.empresa.findMany({
+                                          ~~~~~~~
+src/empresas/empresas.service.ts:77:41 - error TS2339: Property 'empresa' does not exist on type 'PrismaService'.
+
+77     const existente = await this.prisma.empresa.findFirst({
+                                           ~~~~~~~
+src/empresas/empresas.service.ts:89:39 - error TS2339: Property 'empresa' does not exist on type 'PrismaService'.
+
+89     const empresa = await this.prisma.empresa
+                                         ~~~~~~~
+src/empresas/empresas.service.ts:101:32 - error TS2339: Property 'empresa' does not exist on type 'PrismaService'.
+
+101       return await this.prisma.empresa.update({
+                                   ~~~~~~~
+src/empresas/empresas.service.ts:108:25 - error TS2339: Property 'empresa' does not exist on type 'PrismaService'.
+
+108       await this.prisma.empresa.delete({ where: { id: empresa.id } });
+                            ~~~~~~~
+src/empresas/empresas.service.ts:114:39 - error TS2339: Property 'empresa' does not exist on type 'PrismaService'.
+
+114     const empresa = await this.prisma.empresa.findUnique({
+                                          ~~~~~~~
+src/empresas/empresas.service.ts:122:44 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+122     const yaTieneAdmin = await this.prisma.usuario.count({
+                                               ~~~~~~~
+src/empresas/empresas.service.ts:131:41 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+131       const usuario = await this.prisma.usuario.create({
+                                            ~~~~~~~
+src/empresas/empresas.service.ts:170:39 - error TS2339: Property 'empresa' does not exist on type 'PrismaService'.
+
+170     const empresa = await this.prisma.empresa.findUnique({
+                                          ~~~~~~~
+src/empresas/empresas.service.ts:185:41 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+185     const { count } = await this.prisma.usuario.updateMany({
+                                            ~~~~~~~
+src/empresas/empresas.service.ts:213:24 - error TS2339: Property '$transaction' does not exist on type 'PrismaService'.
+
+213     return this.prisma.$transaction(async (tx) => {
+                           ~~~~~~~~~~~~
+src/empresas/empresas.service.ts:255:32 - error TS2339: Property 'empresa' does not exist on type 'PrismaService'.
+
+255       return await this.prisma.empresa.update({
+                                   ~~~~~~~
+src/empresas/empresas.service.ts:274:24 - error TS2339: Property 'auditoriaEmpresa' does not exist on type 'PrismaService'.
+
+274     return this.prisma.auditoriaEmpresa.findMany({
+                           ~~~~~~~~~~~~~~~~
+src/empresas/empresas.service.ts:294:7 - error TS18046: 'error' is of type 'unknown'.
+
+294       error.code === 'P2002'
+          ~~~~~
+src/organizacion/areas.service.ts:6:24 - error TS2307: Cannot find module '../generated/prisma/client' or its corresponding type declarations.
+
+6 import { Prisma } from '../generated/prisma/client';
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/organizacion/areas.service.ts:39:5 - error TS18046: 'error' is of type 'unknown'.
+
+39     error.code === 'P2002'
+       ~~~~~
+src/organizacion/areas.service.ts:47:5 - error TS18046: 'error' is of type 'unknown'.
+
+47     error.code === 'P2003'
+       ~~~~~
+src/organizacion/areas.service.ts:57:37 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+57     const areas = await this.prisma.area.findMany({
+                                       ~~~~
+src/organizacion/areas.service.ts:68:27 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+68         await this.prisma.area.create({
+                             ~~~~
+src/organizacion/areas.service.ts:85:27 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+85         await this.prisma.area.update({
+                             ~~~~
+src/organizacion/areas.service.ts:103:41 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+103     const { count } = await this.prisma.area.updateMany({
+                                            ~~~~
+src/organizacion/areas.service.ts:112:25 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+112       await this.prisma.area.findUniqueOrThrow({
+                            ~~~~
+src/organizacion/areas.service.ts:121:36 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+121     const area = await this.prisma.area.findFirst({
+                                       ~~~~
+src/organizacion/areas.service.ts:131:25 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+131       await this.prisma.area.delete({ where: { id: areaId } });
+                            ~~~~
+src/organizacion/areas.service.ts:141:36 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+141     const area = await this.prisma.area.findFirst({
+                                       ~~~~
+src/organizacion/areas.service.ts:155:41 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+155     const existente = await this.prisma.area.findFirst({
+                                            ~~~~
+src/organizacion/puestos.service.ts:7:24 - error TS2307: Cannot find module '../generated/prisma/client' or its corresponding type declarations.
+
+7 import { Prisma } from '../generated/prisma/client';
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/organizacion/puestos.service.ts:66:39 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+66     const puestos = await this.prisma.puesto.findMany({
+                                         ~~~~~~
+src/organizacion/puestos.service.ts:79:27 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+79         await this.prisma.puesto.create({
+                             ~~~~~~
+src/organizacion/puestos.service.ts:113:27 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+113         await this.prisma.puesto.update({
+                              ~~~~~~
+src/organizacion/puestos.service.ts:128:41 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+128     const { count } = await this.prisma.puesto.updateMany({
+                                            ~~~~~~
+src/organizacion/puestos.service.ts:137:25 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+137       await this.prisma.puesto.findUniqueOrThrow({
+                            ~~~~~~
+src/organizacion/puestos.service.ts:156:25 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+156       await this.prisma.puesto.delete({ where: { id: puestoId } });
+                            ~~~~~~
+src/organizacion/puestos.service.ts:159:44 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+159         const usuarios = await this.prisma.usuario.count({
+                                               ~~~~~~~
+src/organizacion/puestos.service.ts:172:38 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+172     const puesto = await this.prisma.puesto.findFirst({
+                                         ~~~~~~
+src/organizacion/puestos.service.ts:186:36 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+186     const area = await this.prisma.area.findFirst({
+                                       ~~~~
+src/organizacion/puestos.service.ts:201:41 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+201     const existente = await this.prisma.puesto.findFirst({
+                                            ~~~~~~
+src/prisma/prisma.service.ts:3:30 - error TS2307: Cannot find module '../generated/prisma/client' or its corresponding type declarations.
+
+3 import { PrismaClient } from '../generated/prisma/client';
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/prisma/prisma.service.ts:14:16 - error TS2339: Property '$disconnect' does not exist on type 'PrismaService'.
+
+14     await this.$disconnect();
+                  ~~~~~~~~~~~
+src/scripts/crear-superadmin.ts:25:33 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+25     const existe = await prisma.usuario.findFirst({ where: { email, empresaId: null } });
+                                   ~~~~~~~
+src/scripts/crear-superadmin.ts:31:18 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+31     await prisma.usuario.create({
+                    ~~~~~~~
+src/scripts/crear-superadmin.ts:46:18 - error TS2339: Property '$disconnect' does not exist on type 'PrismaService'.
+
+46     await prisma.$disconnect();
+                    ~~~~~~~~~~~
+src/sedes/sedes.service.ts:7:24 - error TS2307: Cannot find module '../generated/prisma/client' or its corresponding type declarations.
+
+7 import { Prisma } from '../generated/prisma/client';
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/sedes/sedes.service.ts:106:37 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+106     const sedes = await this.prisma.sede.findMany({
+                                        ~~~~
+src/sedes/sedes.service.ts:121:38 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+121       const sede = await this.prisma.sede.create({
+                                         ~~~~
+src/sedes/sedes.service.ts:159:38 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+159       const sede = await this.prisma.sede.update({
+                                         ~~~~
+src/sedes/sedes.service.ts:173:41 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+173     const { count } = await this.prisma.sede.updateMany({
+                                            ~~~~
+src/sedes/sedes.service.ts:182:25 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+182       await this.prisma.sede.findUniqueOrThrow({
+                            ~~~~
+src/sedes/sedes.service.ts:191:36 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+191     const sede = await this.prisma.sede.findFirst({
+                                       ~~~~
+src/sedes/sedes.service.ts:210:41 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+210     const existente = await this.prisma.sede.findFirst({
+                                            ~~~~
+src/sedes/sedes.service.ts:250:5 - error TS18046: 'error' is of type 'unknown'.
+
+250     error.code === 'P2002'
+        ~~~~~
+src/usuarios/carga/carga-usuarios.service.ts:6:24 - error TS2307: Cannot find module '../../generated/prisma/client' or its corresponding type declarations.
+
+6 import { Prisma } from '../../generated/prisma/client';
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/usuarios/carga/carga-usuarios.service.ts:133:19 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+133       this.prisma.sede.findMany({
+                      ~~~~
+src/usuarios/carga/carga-usuarios.service.ts:142:19 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+142       this.prisma.area.findMany({
+                      ~~~~
+src/usuarios/carga/carga-usuarios.service.ts:146:19 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+146       this.prisma.puesto.findMany({
+                      ~~~~~~
+src/usuarios/carga/carga-usuarios.service.ts:182:25 - error TS2339: Property '$transaction' does not exist on type 'PrismaService'.
+
+182       await this.prisma.$transaction(
+                            ~~~~~~~~~~~~
+src/usuarios/carga/carga-usuarios.service.ts:184:23 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+184           this.prisma.usuario.createMany({
+                          ~~~~~~~
+src/usuarios/carga/carga-usuarios.service.ts:199:29 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+199           await this.prisma.usuario.create({ data: d, select: { id: true } });
+                                ~~~~~~~
+src/usuarios/carga/carga-usuarios.service.ts:261:19 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+261       this.prisma.sede.findMany({
+                      ~~~~
+src/usuarios/carga/carga-usuarios.service.ts:271:19 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+271       this.prisma.area.findMany({
+                      ~~~~
+src/usuarios/carga/carga-usuarios.service.ts:275:19 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+275       this.prisma.puesto.findMany({
+                      ~~~~~~
+src/usuarios/carga/carga-usuarios.service.ts:279:19 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+279       this.prisma.usuario.findMany({
+                      ~~~~~~~
+src/usuarios/catalogos.ts:75:39 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+75       const sedes = await this.prisma.sede.findMany({
+                                         ~~~~
+src/usuarios/catalogos.ts:87:15 - error TS2339: Property 'id' does not exist on type '{ nombre: string; }'.
+
+87         id: s.id,
+                 ~~
+src/usuarios/catalogos.ts:89:32 - error TS2345: Argument of type '{ nombre: string; }' is not assignable to parameter of type '{ activa: boolean; vigenciaDesde: Date | null; vigenciaHasta: Date | null; }'.
+  Type '{ nombre: string; }' is missing the following properties from type '{ activa: boolean; vigenciaDesde: Date | null; vigenciaHasta: Date | null; }': activa, vigenciaDesde, vigenciaHasta
+
+89         disponible: estadoSede(s, hoy) === 'ACTIVA',
+                                  ~
+src/usuarios/catalogos.ts:94:39 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+94       const areas = await this.prisma.area.findMany({
+                                         ~~~~
+src/usuarios/catalogos.ts:99:15 - error TS2339: Property 'id' does not exist on type '{ nombre: string; }'.
+
+99         id: a.id,
+                 ~~
+src/usuarios/catalogos.ts:101:23 - error TS2339: Property 'activa' does not exist on type '{ nombre: string; }'.
+
+101         disponible: a.activa,
+                          ~~~~~~
+src/usuarios/catalogos.ts:104:39 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+104     const puestos = await this.prisma.puesto.findMany({
+                                          ~~~~~~
+src/usuarios/catalogos.ts:115:13 - error TS2339: Property 'id' does not exist on type '{ nombre: string; }'.
+
+115       id: p.id,
+                ~~
+src/usuarios/catalogos.ts:117:17 - error TS2339: Property 'areaId' does not exist on type '{ nombre: string; }'.
+
+117       areaId: p.areaId,
+                    ~~~~~~
+src/usuarios/catalogos.ts:118:36 - error TS2345: Argument of type '{ nombre: string; }' is not assignable to parameter of type '{ activo: boolean; area: { activa: boolean; } | null; }'.
+  Type '{ nombre: string; }' is missing the following properties from type '{ activo: boolean; area: { activa: boolean; } | null; }': activo, area
+
+118       disponible: puestoDisponible(p),
+                                       ~
+src/usuarios/usuarios.service.ts:8:24 - error TS2307: Cannot find module '../generated/prisma/client' or its corresponding type declarations.
+
+8 import { Prisma } from '../generated/prisma/client';
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/usuarios/usuarios.service.ts:75:9 - error TS2739: Type '{}' is missing the following properties from type 'Pick<Prisma.UsuarioWhereInput, "sedeId" | "areaId">': sedeId, areaId
+
+75     let alcance: Pick<Prisma.UsuarioWhereInput, 'sedeId' | 'areaId'> = {};
+           ~~~~~~~
+src/usuarios/usuarios.service.ts:103:46 - error TS2339: Property '$transaction' does not exist on type 'PrismaService'.
+
+103     const [total, items] = await this.prisma.$transaction([
+                                                 ~~~~~~~~~~~~
+src/usuarios/usuarios.service.ts:104:19 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+104       this.prisma.usuario.count({ where }),
+                      ~~~~~~~
+src/usuarios/usuarios.service.ts:105:19 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+105       this.prisma.usuario.findMany({
+                      ~~~~~~~
+src/usuarios/usuarios.service.ts:119:42 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+119     const existentes = await this.prisma.usuario.findMany({
+                                             ~~~~~~~
+src/usuarios/usuarios.service.ts:143:19 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+143       this.prisma.usuario.findFirst({
+                      ~~~~~~~
+src/usuarios/usuarios.service.ts:151:19 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+151       this.prisma.usuario.findFirst({
+                      ~~~~~~~
+src/usuarios/usuarios.service.ts:156:23 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+156         ? this.prisma.usuario.findFirst({
+                          ~~~~~~~
+src/usuarios/usuarios.service.ts:169:40 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+169       const creado = await this.prisma.usuario.create({
+                                           ~~~~~~~
+src/usuarios/usuarios.service.ts:198:41 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+198     const { count } = await this.prisma.usuario.updateMany({
+                                            ~~~~~~~
+src/usuarios/usuarios.service.ts:205:24 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+205     return this.prisma.usuario.findUniqueOrThrow({
+                           ~~~~~~~
+src/usuarios/usuarios.service.ts:221:41 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+221     const { count } = await this.prisma.usuario.updateMany({
+                                            ~~~~~~~
+src/usuarios/usuarios.service.ts:242:39 - error TS2339: Property 'usuario' does not exist on type 'PrismaService'.
+
+242     const usuario = await this.prisma.usuario.findFirst({
+                                          ~~~~~~~
+src/usuarios/usuarios.service.ts:258:19 - error TS2339: Property 'sede' does not exist on type 'PrismaService'.
+
+258       this.prisma.sede.findFirst({
+                      ~~~~
+src/usuarios/usuarios.service.ts:262:19 - error TS2339: Property 'area' does not exist on type 'PrismaService'.
+
+262       this.prisma.area.findFirst({
+                      ~~~~
+src/usuarios/usuarios.service.ts:266:19 - error TS2339: Property 'puesto' does not exist on type 'PrismaService'.
+
+266       this.prisma.puesto.findFirst({
+                      ~~~~~~
+src/usuarios/usuarios.service.ts:296:7 - error TS18046: 'error' is of type 'unknown'.
+
+296       error.code !== 'P2002'
+          ~~~~~
+src/usuarios/usuarios.service.ts:300:36 - error TS18046: 'error' is of type 'unknown'.
+
+300     const detalle = JSON.stringify(error.meta ?? {});
+                                       ~~~~~
+
+Found 105 error(s).
+

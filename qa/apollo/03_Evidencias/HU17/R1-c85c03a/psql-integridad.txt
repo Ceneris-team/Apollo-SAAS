@@ -1,0 +1,35 @@
+=== Migración HU-17 ===
+           migration_name           | aplicada | vigente 
+------------------------------------+----------+---------
+ 20261130120000_hu17_capacitaciones | t        | t
+(1 row)
+
+=== Restricciones de capacitaciones ===
+ tipo | total 
+------+-------
+ c    |     6
+ f    |     2
+ n    |    11
+ p    |     1
+(4 rows)
+
+=== Borradores de las dos empresas de la ejecución final ===
+ empresa |        creador        |            titulo            | estado | nota 
+---------+-----------------------+------------------------------+--------+------
+ A       | ADMINISTRADOR_EMPRESA | QA84 API default admin       | DRAFT  |   11
+ A       | SUPERVISOR            | QA84 API default supervisor  | DRAFT  |   11
+ A       | ADMINISTRADOR_EMPRESA | QA84 UI admin                | DRAFT  |   11
+ A       | SUPERVISOR            | QA84 UI supervisor           | DRAFT  |   11
+ A       | ADMINISTRADOR_EMPRESA | QA84 aislamiento admin       | DRAFT  |   11
+ A       | SUPERVISOR            | QA84 aislamiento supervisor  | DRAFT  |   11
+ A       | SUPERVISOR            | QA84 límite 0                | DRAFT  |    0
+ A       | SUPERVISOR            | QA84 límite 20               | DRAFT  |   20
+ B       | SUPERVISOR            | QA84 aislamiento supervisorB | DRAFT  |   11
+(9 rows)
+
+=== Precondición APO-2 ===
+             razon_social             | estado 
+--------------------------------------+--------
+ Empresa ficticia precondición APO-84 | ACTIVA
+(1 row)
+
