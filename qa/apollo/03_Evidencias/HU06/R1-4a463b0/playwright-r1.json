@@ -1,0 +1,755 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\SIGMA\\backend\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-playwright.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-playwright.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/APO-28-qa-4a463b0/qa-run",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU06/R1-4a463b0/playwright-output-r1",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/APO-28-qa-4a463b0/qa-run",
+        "testIgnore": [],
+        "testMatch": [
+          "apo28-browser.spec.cjs"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run",
+        "testIgnore": [],
+        "testMatch": "apo28-browser.spec.cjs",
+        "timeout": 30000,
+        "use": {
+          "viewport": {
+            "width": 1280,
+            "height": 820
+          },
+          "launchOptions": {
+            "executablePath": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-r1.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-r1",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "apo28-browser.spec.cjs",
+      "file": "apo28-browser.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-089 · superadministrador accede al inicio Empresas",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4909,
+                  "error": {
+                    "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+                    "stack": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:50:3",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 33,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 33,
+                        "line": 32
+                      },
+                      "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n\n  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:50:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:20:41.073Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-089-·-sup-e7150-r-accede-al-inicio-Empresas\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 33,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-bb68ac55c91c64b16a8b",
+          "file": "apo28-browser.spec.cjs",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "CP-089 · administradora accede a Usuarios con su empresa",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1487,
+                  "error": {
+                    "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+                    "stack": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:57:3",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 33,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 33,
+                        "line": 32
+                      },
+                      "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n\n  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:57:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:20:47.693Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-089-·-adm-72729-e-a-Usuarios-con-su-empresa\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 33,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-386a8a6cb841c3af385c",
+          "file": "apo28-browser.spec.cjs",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "CP-089 · supervisor muestra su contexto de empresa al ingresar",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1647,
+                  "error": {
+                    "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+                    "stack": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:65:3",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 33,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 33,
+                        "line": 32
+                      },
+                      "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n\n  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:65:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:20:51.646Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-089-·-sup-2cf1a-exto-de-empresa-al-ingresar\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 33,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-59efd26e0337d606904a",
+          "file": "apo28-browser.spec.cjs",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "CP-089 · trabajador empresa A no debe recibir el inicio administrativo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 932,
+                  "error": {
+                    "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+                    "stack": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:72:5",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 33,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 33,
+                        "line": 32
+                      },
+                      "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n\n  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:72:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:21:00.282Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-089-·-tra-73bc3-ir-el-inicio-administrativo\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 33,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-012f90d9a0a2375292ff",
+          "file": "apo28-browser.spec.cjs",
+          "line": 71,
+          "column": 3
+        },
+        {
+          "title": "CP-089 · trabajador empresa B no debe recibir el inicio administrativo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1614,
+                  "error": {
+                    "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+                    "stack": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:72:5",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 33,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 33,
+                        "line": 32
+                      },
+                      "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n\n  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:72:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:21:09.429Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-089-·-tra-322b6-ir-el-inicio-administrativo\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 33,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-17a378a692caf035fddd",
+          "file": "apo28-browser.spec.cjs",
+          "line": 71,
+          "column": 3
+        },
+        {
+          "title": "CP-090 · ingreso de trabajador sin correo y sin solicitarlo en el formulario",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1818,
+                  "error": {
+                    "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+                    "stack": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:82:3",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 33,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 33,
+                        "line": 32
+                      },
+                      "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n\n  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   const { user } = await result.json();\n     |                                 ^\n  33 |   expect(user.role).toBe(fixture.people[label].rol);\n  34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);\n  35 |   expect(user.email).toBeNull();\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:82:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:21:16.682Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-090-·-ing-c2c05-olicitarlo-en-el-formulario\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 33,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-f86f40f5c886f44e1711",
+          "file": "apo28-browser.spec.cjs",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "CP-091 · la pantalla muestra el mismo mensaje genérico para ambos errores",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2102,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:21:22.012Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "invalid-password",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-091-·-la--f503b-genérico-para-ambos-errores\\attachments\\invalid-password-55511030aac627d0dd26402760b353bd4fc4e7b8.png"
+                    },
+                    {
+                      "name": "invalid-user",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-091-·-la--f503b-genérico-para-ambos-errores\\attachments\\invalid-user-f51ac61b9bcb246eff25eddf24dee104772093e0.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-183387a40a7d2b93288f",
+          "file": "apo28-browser.spec.cjs",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "CP-092 · mensaje de bloqueo después de cinco fallos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2538,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:21:24.805Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "locked",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-092-·-men-5de55-ueo-después-de-cinco-fallos\\attachments\\locked-ff73f89fb49a4600b47b4c9ed3dd22f087e3dc03.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-4ff707a7c10bb72676a1",
+          "file": "apo28-browser.spec.cjs",
+          "line": 97,
+          "column": 1
+        },
+        {
+          "title": "CP-094 · al volver a una sesión QA vencida, el navegador pide ingresar otra vez",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1524,
+                  "error": {
+                    "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+                    "stack": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:110:3",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 33,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   await expect(page).not.toHaveURL(/\\/login$/);\n     |                                 ^\n  33 |   const selected = await page.evaluate(() => {\n  34 |     const user = JSON.parse(sessionStorage.getItem('apollo-usuario-sesion') ?? '{}');\n  35 |     return { role: user.role, tenantId: user.tenantId, email: user.email };"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 33,
+                        "line": 32
+                      },
+                      "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n\n  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   await expect(page).not.toHaveURL(/\\/login$/);\n     |                                 ^\n  33 |   const selected = await page.evaluate(() => {\n  34 |     const user = JSON.parse(sessionStorage.getItem('apollo-usuario-sesion') ?? '{}');\n  35 |     return { role: user.role, tenantId: user.tenantId, email: user.email };\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:110:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:21:27.370Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-094-·-al--76f86-ador-pide-ingresar-otra-vez\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 33,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-834d114564a2b95881f6",
+          "file": "apo28-browser.spec.cjs",
+          "line": 109,
+          "column": 1
+        },
+        {
+          "title": "CP-095 · APO-33 exige cambiar la contraseña temporal en el primer acceso",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1405,
+                  "error": {
+                    "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.",
+                    "stack": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:128:3",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 33,
+                      "line": 32
+                    },
+                    "snippet": "  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   await expect(page).not.toHaveURL(/\\/login$/);\n     |                                 ^\n  33 |   const selected = await page.evaluate(() => {\n  34 |     const user = JSON.parse(sessionStorage.getItem('apollo-usuario-sesion') ?? '{}');\n  35 |     return { role: user.role, tenantId: user.tenantId, email: user.email };"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 33,
+                        "line": 32
+                      },
+                      "message": "Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found\nResponse body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.\n\n  30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);\n  31 |   expect(result.status()).toBe(200);\n> 32 |   await expect(page).not.toHaveURL(/\\/login$/);\n     |                                 ^\n  33 |   const selected = await page.evaluate(() => {\n  34 |     const user = JSON.parse(sessionStorage.getItem('apollo-usuario-sesion') ?? '{}');\n  35 |     return { role: user.role, tenantId: user.tenantId, email: user.email };\n    at signIn (C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:32:33)\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:128:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:21:31.436Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-r1\\apo28-browser-CP-095-·-APO-a25cb-emporal-en-el-primer-acceso\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 33,
+                    "line": 32
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-2b4d6d95ffa333f7f800",
+          "file": "apo28-browser.spec.cjs",
+          "line": 127,
+          "column": 1
+        },
+        {
+          "title": "CP-097 · el formulario exige usuario y contraseña",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 941,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:21:39.882Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-8b07d18389cfe69c993c",
+          "file": "apo28-browser.spec.cjs",
+          "line": 134,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T17:20:40.463Z",
+    "duration": 62135.640999999996,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

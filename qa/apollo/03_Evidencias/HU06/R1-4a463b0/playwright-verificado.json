@@ -1,0 +1,615 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\SIGMA\\backend\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-playwright.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-playwright.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/APO-28-qa-4a463b0/qa-run",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU06/R1-4a463b0/playwright-output-verificado",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/APO-28-qa-4a463b0/qa-run",
+        "testIgnore": [],
+        "testMatch": [
+          "apo28-browser.spec.cjs"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run",
+        "testIgnore": [],
+        "testMatch": "apo28-browser.spec.cjs",
+        "timeout": 30000,
+        "use": {
+          "viewport": {
+            "width": 1280,
+            "height": 820
+          },
+          "launchOptions": {
+            "executablePath": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-verificado.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-verificado",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "apo28-browser.spec.cjs",
+      "file": "apo28-browser.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-089 · superadministrador accede al inicio Empresas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1856,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:21.646Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "superadmin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-089-·-sup-e7150-r-accede-al-inicio-Empresas\\attachments\\superadmin-d7643e7046b5f930e504e031ad5e505f8f707a42.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-bb68ac55c91c64b16a8b",
+          "file": "apo28-browser.spec.cjs",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "CP-089 · administradora accede a Usuarios con su empresa",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2097,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:23.979Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "admin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-089-·-adm-72729-e-a-Usuarios-con-su-empresa\\attachments\\admin-f8dcc369010f55e7b984dc08f9ac35ebbf85382e.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-386a8a6cb841c3af385c",
+          "file": "apo28-browser.spec.cjs",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "CP-089 · supervisor muestra su contexto de empresa al ingresar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:26.106Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "supervisor",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-089-·-sup-2cf1a-exto-de-empresa-al-ingresar\\attachments\\supervisor-8520cf2a674d069575a4cbd536cc271e943c8d06.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-59efd26e0337d606904a",
+          "file": "apo28-browser.spec.cjs",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "CP-089 · trabajador empresa A no debe recibir el inicio administrativo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3202,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation', { name: 'Administración' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('navigation', { name: 'Administración' }) with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Administración' })\u001b[22m\n\u001b[2m    15 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation', { name: 'Administración' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('navigation', { name: 'Administración' }) with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Administración' })\u001b[22m\n\u001b[2m    15 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:79:76",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 76,
+                      "line": 79
+                    },
+                    "snippet": "  77 |     await expect(page.getByText(`Empresa QA APO-28 ${company}`, { exact: true })).toBeVisible();\n  78 |     await screenshot(page, info, `worker-${company.toLowerCase()}`);\n> 79 |     await expect(page.getByRole('navigation', { name: 'Administración' })).toHaveCount(0, { timeout: 1500 });\n     |                                                                            ^\n  80 |   });\n  81 | }\n  82 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 76,
+                        "line": 79
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation', { name: 'Administración' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('navigation', { name: 'Administración' }) with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Administración' })\u001b[22m\n\u001b[2m    15 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  77 |     await expect(page.getByText(`Empresa QA APO-28 ${company}`, { exact: true })).toBeVisible();\n  78 |     await screenshot(page, info, `worker-${company.toLowerCase()}`);\n> 79 |     await expect(page.getByRole('navigation', { name: 'Administración' })).toHaveCount(0, { timeout: 1500 });\n     |                                                                            ^\n  80 |   });\n  81 | }\n  82 |\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:79:76"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:28.145Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-a",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-089-·-tra-73bc3-ir-el-inicio-administrativo\\attachments\\worker-a-d1b974772e1b7dd54a4bec63695d78df9f910c46.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-089-·-tra-73bc3-ir-el-inicio-administrativo\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 76,
+                    "line": 79
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-012f90d9a0a2375292ff",
+          "file": "apo28-browser.spec.cjs",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "CP-089 · trabajador empresa B no debe recibir el inicio administrativo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3039,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation', { name: 'Administración' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('navigation', { name: 'Administración' }) with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Administración' })\u001b[22m\n\u001b[2m    15 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation', { name: 'Administración' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('navigation', { name: 'Administración' }) with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Administración' })\u001b[22m\n\u001b[2m    15 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:79:76",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                      "column": 76,
+                      "line": 79
+                    },
+                    "snippet": "  77 |     await expect(page.getByText(`Empresa QA APO-28 ${company}`, { exact: true })).toBeVisible();\n  78 |     await screenshot(page, info, `worker-${company.toLowerCase()}`);\n> 79 |     await expect(page.getByRole('navigation', { name: 'Administración' })).toHaveCount(0, { timeout: 1500 });\n     |                                                                            ^\n  80 |   });\n  81 | }\n  82 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                        "column": 76,
+                        "line": 79
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation', { name: 'Administración' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('navigation', { name: 'Administración' }) with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation', { name: 'Administración' })\u001b[22m\n\u001b[2m    15 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  77 |     await expect(page.getByText(`Empresa QA APO-28 ${company}`, { exact: true })).toBeVisible();\n  78 |     await screenshot(page, info, `worker-${company.toLowerCase()}`);\n> 79 |     await expect(page.getByRole('navigation', { name: 'Administración' })).toHaveCount(0, { timeout: 1500 });\n     |                                                                            ^\n  80 |   });\n  81 | }\n  82 |\n    at C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs:79:76"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:33.374Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-b",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-089-·-tra-322b6-ir-el-inicio-administrativo\\attachments\\worker-b-14bef898ac0a7ab31498598c5d5697474c386bc5.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-089-·-tra-322b6-ir-el-inicio-administrativo\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\APO-28-qa-4a463b0\\qa-run\\apo28-browser.spec.cjs",
+                    "column": 76,
+                    "line": 79
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-17a378a692caf035fddd",
+          "file": "apo28-browser.spec.cjs",
+          "line": 75,
+          "column": 3
+        },
+        {
+          "title": "CP-090 · ingreso de trabajador sin correo y sin solicitarlo en el formulario",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1567,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:38.220Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-f86f40f5c886f44e1711",
+          "file": "apo28-browser.spec.cjs",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "CP-091 · la pantalla muestra el mismo mensaje genérico para ambos errores",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1072,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:40.109Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "invalid-password",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-091-·-la--f503b-genérico-para-ambos-errores\\attachments\\invalid-password-a42824c60556fa638b79204dca42115f669f79e2.png"
+                    },
+                    {
+                      "name": "invalid-user",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-091-·-la--f503b-genérico-para-ambos-errores\\attachments\\invalid-user-ad86c641414e1c1b361919679afdd45047781975.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-183387a40a7d2b93288f",
+          "file": "apo28-browser.spec.cjs",
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "CP-092 · mensaje de bloqueo después de cinco fallos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1492,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:41.196Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "locked",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-092-·-men-5de55-ueo-después-de-cinco-fallos\\attachments\\locked-a0b9b082b1306bf821cb19afcfa01b41b66770e9.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-4ff707a7c10bb72676a1",
+          "file": "apo28-browser.spec.cjs",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "CP-094 · al volver a una sesión QA vencida, el navegador pide ingresar otra vez",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2003,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:42.704Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "expired",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-094-·-al--76f86-ador-pide-ingresar-otra-vez\\attachments\\expired-283397865c45b71663048bc9e4c722ce809f1433.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-834d114564a2b95881f6",
+          "file": "apo28-browser.spec.cjs",
+          "line": 113,
+          "column": 1
+        },
+        {
+          "title": "CP-095 · APO-33 exige cambiar la contraseña temporal en el primer acceso",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1363,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:44.726Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "temporary",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU06\\R1-4a463b0\\playwright-output-verificado\\apo28-browser-CP-095-·-APO-a25cb-emporal-en-el-primer-acceso\\attachments\\temporary-b6ae1ae7d5bc9c86d9c012ec1c9572a8d6dc7d40.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-2b4d6d95ffa333f7f800",
+          "file": "apo28-browser.spec.cjs",
+          "line": 131,
+          "column": 1
+        },
+        {
+          "title": "CP-097 · el formulario exige usuario y contraseña",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T17:22:46.106Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8b65e1f6469551de1302-8b07d18389cfe69c993c",
+          "file": "apo28-browser.spec.cjs",
+          "line": 138,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T17:22:20.914Z",
+    "duration": 26320.599000000002,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

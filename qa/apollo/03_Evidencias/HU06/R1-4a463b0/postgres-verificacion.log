@@ -1,0 +1,24 @@
+     base_qa     | postgres 
+-----------------+----------
+ apollo_apo28_qa | 18.7
+(1 row)
+
+ migraciones_aplicadas 
+-----------------------
+                    10
+(1 row)
+
+          rol          | cuentas_sin_correo | empresas 
+-----------------------+--------------------+----------
+ SUPERADMIN            |                  1 |        0
+ ADMINISTRADOR_EMPRESA |                  1 |        1
+ SUPERVISOR            |                  1 |        1
+ TRABAJADOR            |                  8 |        2
+(4 rows)
+
+ escenario | argon2id | cambio_pendiente 
+-----------+----------+------------------
+ legado    |        1 |                0
+ temporal  |        1 |                0
+(2 rows)
+

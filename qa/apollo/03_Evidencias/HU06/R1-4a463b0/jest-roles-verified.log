@@ -1,0 +1,35 @@
+(node:15320) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL test/apo28-qa-api.cjs
+  × CP-089 / CP-090 · cuatro perfiles y cuenta sin correo en dos empresas (291 ms)
+  ○ skipped CP-091 · usuario inexistente y clave incorrecta devuelven el mismo HTTP 401
+  ○ skipped CP-092 · 401 × 4; 423 en quinto fallo y a 14:59.999; acceso a 15:00.000
+  ○ skipped CP-093 · actividad a los 4 minutos renueva el vencimiento persistido a 34 minutos
+  ○ skipped CP-094 · renovación a 29:59.999 y rechazo a 30:00.000 de inactividad
+  ○ skipped CP-095 · nueva contraseña persiste Argon2id a través del flujo APO-33
+  ○ skipped CP-096 · bcrypt se conserva con clave incorrecta y migra a Argon2id al entrar
+  ○ skipped CP-097 · campos obligatorios y nueva secuencia tras un acceso exitoso
+
+  ● CP-089 / CP-090 · cuatro perfiles y cuenta sin correo en dos empresas
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      76 |     if (label === 'admin' || label === 'worker') {
+      77 |       const users = await http().get('/api/usuarios').query({ pagina: 1, tamano: 20 }).set('Cookie', access);
+    > 78 |       expect(users.status).toBe(label === 'admin' ? 200 : 403);
+         |                            ^
+      79 |     }
+      80 |   }
+      81 | }, 20_000);
+
+      at Object.<anonymous> (test/apo28-qa-api.cjs:78:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 7 skipped, 8 total
+Snapshots:   0 total
+Time:        3.251 s, estimated 5 s
+Ran all test suites with tests matching "CP-089".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\jest-roles-verified.json

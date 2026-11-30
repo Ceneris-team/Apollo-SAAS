@@ -1,0 +1,40 @@
+FAIL src/auth/auth.spec.ts
+  ● HU-06 login y sesión › HT-08: la sesión incluye la marca de la empresa (cabecera y tema)
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"colorAcento": null, "colorPrimario": "#7a1f5c", "logoUrl": null, "razonSocial": "Demo S.A.C."}
+    Received: undefined
+
+      269 |     };
+      270 |     expect(result.usuario.empresa).toEqual(marca);
+    > 271 |     expect((await auth.resolverSesion(result.token))?.usuario.empresa).toEqual(
+          |                                                                        ^
+      272 |       marca,
+      273 |     );
+      274 |   });
+
+      at Object.<anonymous> (auth/auth.spec.ts:271:72)
+
+FAIL src/auth/authorization-matrix.spec.ts
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'publico')
+
+      188 |       const esperado = matriz[ruta.clave];
+      189 |       const autorizado =
+    > 190 |         esperado.publico === true ||
+          |                  ^
+      191 |         !esperado.roles ||
+      192 |         esperado.roles.includes(rol);
+      193 |
+
+      at auth/authorization-matrix.spec.ts:190:18
+      at Object.<anonymous> (auth/authorization-matrix.spec.ts:164:1)
+
+Test Suites: 2 failed, 2 total
+Tests:       1 failed, 19 passed, 20 total
+Snapshots:   0 total
+Time:        6.095 s
+Ran all test suites within paths "src/auth/auth.spec.ts", "src/auth/authorization-matrix.spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\jest-auth-confirmation.json

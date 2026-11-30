@@ -1,0 +1,180 @@
+
+Running 11 tests using 1 worker
+
+(node:21036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 ..\..\qa-run\apo28-browser.spec.cjs:49:1 › CP-089 · superadministrador accede al inicio Empresas (4.9s)
+(node:8000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 ..\..\qa-run\apo28-browser.spec.cjs:56:1 › CP-089 · administradora accede a Usuarios con su empresa (1.5s)
+(node:31652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 ..\..\qa-run\apo28-browser.spec.cjs:64:1 › CP-089 · supervisor muestra su contexto de empresa al ingresar (1.6s)
+(node:30836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 ..\..\qa-run\apo28-browser.spec.cjs:71:3 › CP-089 · trabajador empresa A no debe recibir el inicio administrativo (932ms)
+(node:20348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 ..\..\qa-run\apo28-browser.spec.cjs:71:3 › CP-089 · trabajador empresa B no debe recibir el inicio administrativo (1.6s)
+(node:23852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 ..\..\qa-run\apo28-browser.spec.cjs:79:1 › CP-090 · ingreso de trabajador sin correo y sin solicitarlo en el formulario (1.8s)
+(node:1752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 ..\..\qa-run\apo28-browser.spec.cjs:86:1 › CP-091 · la pantalla muestra el mismo mensaje genérico para ambos errores (2.1s)
+  ok  8 ..\..\qa-run\apo28-browser.spec.cjs:97:1 › CP-092 · mensaje de bloqueo después de cinco fallos (2.5s)
+  x   9 ..\..\qa-run\apo28-browser.spec.cjs:109:1 › CP-094 · al volver a una sesión QA vencida, el navegador pide ingresar otra vez (1.5s)
+(node:25316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 ..\..\qa-run\apo28-browser.spec.cjs:127:1 › CP-095 · APO-33 exige cambiar la contraseña temporal en el primer acceso (1.4s)
+(node:15136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 ..\..\qa-run\apo28-browser.spec.cjs:134:1 › CP-097 · el formulario exige usuario y contraseña (941ms)
+
+
+  1) ..\..\qa-run\apo28-browser.spec.cjs:49:1 › CP-089 · superadministrador accede al inicio Empresas 
+
+    Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+      30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);
+      31 |   expect(result.status()).toBe(200);
+    > 32 |   const { user } = await result.json();
+         |                                 ^
+      33 |   expect(user.role).toBe(fixture.people[label].rol);
+      34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);
+      35 |   expect(user.email).toBeNull();
+        at signIn (C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:32:33)
+        at C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:50:3
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\playwright-output-r1\apo28-browser-CP-089-·-sup-e7150-r-accede-al-inicio-Empresas\error-context.md
+
+  2) ..\..\qa-run\apo28-browser.spec.cjs:56:1 › CP-089 · administradora accede a Usuarios con su empresa 
+
+    Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+      30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);
+      31 |   expect(result.status()).toBe(200);
+    > 32 |   const { user } = await result.json();
+         |                                 ^
+      33 |   expect(user.role).toBe(fixture.people[label].rol);
+      34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);
+      35 |   expect(user.email).toBeNull();
+        at signIn (C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:32:33)
+        at C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:57:3
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\playwright-output-r1\apo28-browser-CP-089-·-adm-72729-e-a-Usuarios-con-su-empresa\error-context.md
+
+  3) ..\..\qa-run\apo28-browser.spec.cjs:64:1 › CP-089 · supervisor muestra su contexto de empresa al ingresar 
+
+    Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+      30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);
+      31 |   expect(result.status()).toBe(200);
+    > 32 |   const { user } = await result.json();
+         |                                 ^
+      33 |   expect(user.role).toBe(fixture.people[label].rol);
+      34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);
+      35 |   expect(user.email).toBeNull();
+        at signIn (C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:32:33)
+        at C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:65:3
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\playwright-output-r1\apo28-browser-CP-089-·-sup-2cf1a-exto-de-empresa-al-ingresar\error-context.md
+
+  4) ..\..\qa-run\apo28-browser.spec.cjs:71:3 › CP-089 · trabajador empresa A no debe recibir el inicio administrativo 
+
+    Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+      30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);
+      31 |   expect(result.status()).toBe(200);
+    > 32 |   const { user } = await result.json();
+         |                                 ^
+      33 |   expect(user.role).toBe(fixture.people[label].rol);
+      34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);
+      35 |   expect(user.email).toBeNull();
+        at signIn (C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:32:33)
+        at C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:72:5
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\playwright-output-r1\apo28-browser-CP-089-·-tra-73bc3-ir-el-inicio-administrativo\error-context.md
+
+  5) ..\..\qa-run\apo28-browser.spec.cjs:71:3 › CP-089 · trabajador empresa B no debe recibir el inicio administrativo 
+
+    Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+      30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);
+      31 |   expect(result.status()).toBe(200);
+    > 32 |   const { user } = await result.json();
+         |                                 ^
+      33 |   expect(user.role).toBe(fixture.people[label].rol);
+      34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);
+      35 |   expect(user.email).toBeNull();
+        at signIn (C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:32:33)
+        at C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:72:5
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\playwright-output-r1\apo28-browser-CP-089-·-tra-322b6-ir-el-inicio-administrativo\error-context.md
+
+  6) ..\..\qa-run\apo28-browser.spec.cjs:79:1 › CP-090 · ingreso de trabajador sin correo y sin solicitarlo en el formulario 
+
+    Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+      30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);
+      31 |   expect(result.status()).toBe(200);
+    > 32 |   const { user } = await result.json();
+         |                                 ^
+      33 |   expect(user.role).toBe(fixture.people[label].rol);
+      34 |   expect(user.tenantId).toBe(fixture.people[label].empresaId);
+      35 |   expect(user.email).toBeNull();
+        at signIn (C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:32:33)
+        at C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:82:3
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\playwright-output-r1\apo28-browser-CP-090-·-ing-c2c05-olicitarlo-en-el-formulario\error-context.md
+
+  7) ..\..\qa-run\apo28-browser.spec.cjs:109:1 › CP-094 · al volver a una sesión QA vencida, el navegador pide ingresar otra vez 
+
+    Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+      30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);
+      31 |   expect(result.status()).toBe(200);
+    > 32 |   await expect(page).not.toHaveURL(/\/login$/);
+         |                                 ^
+      33 |   const selected = await page.evaluate(() => {
+      34 |     const user = JSON.parse(sessionStorage.getItem('apollo-usuario-sesion') ?? '{}');
+      35 |     return { role: user.role, tenantId: user.tenantId, email: user.email };
+        at signIn (C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:32:33)
+        at C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:110:3
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\playwright-output-r1\apo28-browser-CP-094-·-al--76f86-ador-pide-ingresar-otra-vez\error-context.md
+
+  8) ..\..\qa-run\apo28-browser.spec.cjs:127:1 › CP-095 · APO-33 exige cambiar la contraseña temporal en el primer acceso 
+
+    Error: response.json: Protocol error (Network.getResponseBody): No resource with given identifier found
+    Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.
+
+      30 |   const result = await submit(page, fixture.people[label].usuario, fixture.passwords.correct);
+      31 |   expect(result.status()).toBe(200);
+    > 32 |   await expect(page).not.toHaveURL(/\/login$/);
+         |                                 ^
+      33 |   const selected = await page.evaluate(() => {
+      34 |     const user = JSON.parse(sessionStorage.getItem('apollo-usuario-sesion') ?? '{}');
+      35 |     return { role: user.role, tenantId: user.tenantId, email: user.email };
+        at signIn (C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:32:33)
+        at C:\Proyectos\APOLO\APO-28-qa-4a463b0\qa-run\apo28-browser.spec.cjs:128:3
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\playwright-output-r1\apo28-browser-CP-095-·-APO-a25cb-emporal-en-el-primer-acceso\error-context.md
+
+  8 failed
+    ..\..\qa-run\apo28-browser.spec.cjs:49:1 › CP-089 · superadministrador accede al inicio Empresas 
+    ..\..\qa-run\apo28-browser.spec.cjs:56:1 › CP-089 · administradora accede a Usuarios con su empresa 
+    ..\..\qa-run\apo28-browser.spec.cjs:64:1 › CP-089 · supervisor muestra su contexto de empresa al ingresar 
+    ..\..\qa-run\apo28-browser.spec.cjs:71:3 › CP-089 · trabajador empresa A no debe recibir el inicio administrativo 
+    ..\..\qa-run\apo28-browser.spec.cjs:71:3 › CP-089 · trabajador empresa B no debe recibir el inicio administrativo 
+    ..\..\qa-run\apo28-browser.spec.cjs:79:1 › CP-090 · ingreso de trabajador sin correo y sin solicitarlo en el formulario 
+    ..\..\qa-run\apo28-browser.spec.cjs:109:1 › CP-094 · al volver a una sesión QA vencida, el navegador pide ingresar otra vez 
+    ..\..\qa-run\apo28-browser.spec.cjs:127:1 › CP-095 · APO-33 exige cambiar la contraseña temporal en el primer acceso 
+  3 passed (1.0m)

@@ -1,0 +1,19 @@
+(node:26564) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26564) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+PASS test/apo28-qa-api.cjs (6.242 s)
+  √ CP-089 / CP-090 · cuatro perfiles y cuenta sin correo en dos empresas (625 ms)
+  ○ skipped CP-091 · usuario inexistente y clave incorrecta devuelven el mismo HTTP 401
+  ○ skipped CP-092 · 401 × 4; 423 en quinto fallo y a 14:59.999; acceso a 15:00.000
+  ○ skipped CP-093 · actividad a los 4 minutos renueva el vencimiento persistido a 34 minutos
+  ○ skipped CP-094 · renovación a 29:59.999 y rechazo a 30:00.000 de inactividad
+  ○ skipped CP-095 · nueva contraseña persiste Argon2id a través del flujo APO-33
+  ○ skipped CP-096 · bcrypt se conserva con clave incorrecta y migra a Argon2id al entrar
+  ○ skipped CP-097 · campos obligatorios y nueva secuencia tras un acceso exitoso
+
+Test Suites: 1 passed, 1 total
+Tests:       7 skipped, 1 passed, 8 total
+Snapshots:   0 total
+Time:        6.875 s
+Ran all test suites with tests matching "CP-089".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\jest-roles-final.json

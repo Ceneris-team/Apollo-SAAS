@@ -1,0 +1,248 @@
+FAIL test/apo28-qa-api.cjs
+  × CP-089 / CP-090 · cuatro perfiles y cuenta sin correo en dos empresas (2 ms)
+  × CP-091 · usuario inexistente y clave incorrecta devuelven el mismo HTTP 401
+  × CP-092 · 401 × 4; 423 en quinto fallo y a 14:59.999; acceso a 15:00.000
+  × CP-093 · actividad a los 4 minutos renueva el vencimiento persistido a 34 minutos
+  × CP-094 · renovación a 29:59.999 y rechazo a 30:00.000 de inactividad
+  × CP-095 · nueva contraseña persiste Argon2id a través del flujo APO-33
+  × CP-096 · bcrypt se conserva con clave incorrecta y migra a Argon2id al entrar
+  × CP-097 · campos obligatorios y nueva secuencia tras un acceso exitoso
+
+  ● CP-089 / CP-090 · cuatro perfiles y cuenta sin correo en dos empresas
+
+    PrismaClientKnownRequestError: 
+    Invalid `prisma.empresa.create()` invocation in
+    C:\Proyectos\APOLO\APO-28-qa-4a463b0\apps\api\test\apo28-qa-fixture.cjs:30:33
+
+      27 const key = namespace + randomBytes(3).toString('hex');
+      28 const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29   const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    → 30   return await prisma.empresa.create(
+    A dynamic import callback was invoked without --experimental-vm-modules
+
+      28 |   const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29 |     const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    > 30 |     return await prisma.empresa.create({
+         |            ^
+      31 |       data: {
+      32 |         razonSocial: `Empresa QA APO-28 ${letter.toUpperCase()}`,
+      33 |         ruc: ('00000000000' + BigInt('0x' + digest)).slice(-11),
+
+      at vn.handleRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12)
+      at vn.request (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12)
+      at a (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24)
+      at test/apo28-qa-fixture.cjs:30:12
+          at async Promise.all (index 0)
+      at fixtures (test/apo28-qa-fixture.cjs:28:21)
+      at Object.<anonymous> (test/apo28-qa-api.cjs:48:10)
+
+  ● CP-091 · usuario inexistente y clave incorrecta devuelven el mismo HTTP 401
+
+    PrismaClientKnownRequestError: 
+    Invalid `prisma.empresa.create()` invocation in
+    C:\Proyectos\APOLO\APO-28-qa-4a463b0\apps\api\test\apo28-qa-fixture.cjs:30:33
+
+      27 const key = namespace + randomBytes(3).toString('hex');
+      28 const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29   const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    → 30   return await prisma.empresa.create(
+    A dynamic import callback was invoked without --experimental-vm-modules
+
+      28 |   const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29 |     const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    > 30 |     return await prisma.empresa.create({
+         |            ^
+      31 |       data: {
+      32 |         razonSocial: `Empresa QA APO-28 ${letter.toUpperCase()}`,
+      33 |         ruc: ('00000000000' + BigInt('0x' + digest)).slice(-11),
+
+      at vn.handleRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12)
+      at vn.request (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12)
+      at a (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24)
+      at test/apo28-qa-fixture.cjs:30:12
+          at async Promise.all (index 0)
+      at fixtures (test/apo28-qa-fixture.cjs:28:21)
+      at Object.<anonymous> (test/apo28-qa-api.cjs:48:10)
+
+  ● CP-092 · 401 × 4; 423 en quinto fallo y a 14:59.999; acceso a 15:00.000
+
+    PrismaClientKnownRequestError: 
+    Invalid `prisma.empresa.create()` invocation in
+    C:\Proyectos\APOLO\APO-28-qa-4a463b0\apps\api\test\apo28-qa-fixture.cjs:30:33
+
+      27 const key = namespace + randomBytes(3).toString('hex');
+      28 const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29   const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    → 30   return await prisma.empresa.create(
+    A dynamic import callback was invoked without --experimental-vm-modules
+
+      28 |   const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29 |     const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    > 30 |     return await prisma.empresa.create({
+         |            ^
+      31 |       data: {
+      32 |         razonSocial: `Empresa QA APO-28 ${letter.toUpperCase()}`,
+      33 |         ruc: ('00000000000' + BigInt('0x' + digest)).slice(-11),
+
+      at vn.handleRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12)
+      at vn.request (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12)
+      at a (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24)
+      at test/apo28-qa-fixture.cjs:30:12
+          at async Promise.all (index 0)
+      at fixtures (test/apo28-qa-fixture.cjs:28:21)
+      at Object.<anonymous> (test/apo28-qa-api.cjs:48:10)
+
+  ● CP-093 · actividad a los 4 minutos renueva el vencimiento persistido a 34 minutos
+
+    PrismaClientKnownRequestError: 
+    Invalid `prisma.empresa.create()` invocation in
+    C:\Proyectos\APOLO\APO-28-qa-4a463b0\apps\api\test\apo28-qa-fixture.cjs:30:33
+
+      27 const key = namespace + randomBytes(3).toString('hex');
+      28 const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29   const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    → 30   return await prisma.empresa.create(
+    A dynamic import callback was invoked without --experimental-vm-modules
+
+      28 |   const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29 |     const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    > 30 |     return await prisma.empresa.create({
+         |            ^
+      31 |       data: {
+      32 |         razonSocial: `Empresa QA APO-28 ${letter.toUpperCase()}`,
+      33 |         ruc: ('00000000000' + BigInt('0x' + digest)).slice(-11),
+
+      at vn.handleRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12)
+      at vn.request (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12)
+      at a (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24)
+      at test/apo28-qa-fixture.cjs:30:12
+          at async Promise.all (index 0)
+      at fixtures (test/apo28-qa-fixture.cjs:28:21)
+      at Object.<anonymous> (test/apo28-qa-api.cjs:48:10)
+
+  ● CP-094 · renovación a 29:59.999 y rechazo a 30:00.000 de inactividad
+
+    PrismaClientKnownRequestError: 
+    Invalid `prisma.empresa.create()` invocation in
+    C:\Proyectos\APOLO\APO-28-qa-4a463b0\apps\api\test\apo28-qa-fixture.cjs:30:33
+
+      27 const key = namespace + randomBytes(3).toString('hex');
+      28 const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29   const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    → 30   return await prisma.empresa.create(
+    A dynamic import callback was invoked without --experimental-vm-modules
+
+      28 |   const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29 |     const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    > 30 |     return await prisma.empresa.create({
+         |            ^
+      31 |       data: {
+      32 |         razonSocial: `Empresa QA APO-28 ${letter.toUpperCase()}`,
+      33 |         ruc: ('00000000000' + BigInt('0x' + digest)).slice(-11),
+
+      at vn.handleRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12)
+      at vn.request (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12)
+      at a (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24)
+      at test/apo28-qa-fixture.cjs:30:12
+          at async Promise.all (index 0)
+      at fixtures (test/apo28-qa-fixture.cjs:28:21)
+      at Object.<anonymous> (test/apo28-qa-api.cjs:48:10)
+
+  ● CP-095 · nueva contraseña persiste Argon2id a través del flujo APO-33
+
+    PrismaClientKnownRequestError: 
+    Invalid `prisma.empresa.create()` invocation in
+    C:\Proyectos\APOLO\APO-28-qa-4a463b0\apps\api\test\apo28-qa-fixture.cjs:30:33
+
+      27 const key = namespace + randomBytes(3).toString('hex');
+      28 const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29   const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    → 30   return await prisma.empresa.create(
+    A dynamic import callback was invoked without --experimental-vm-modules
+
+      28 |   const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29 |     const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    > 30 |     return await prisma.empresa.create({
+         |            ^
+      31 |       data: {
+      32 |         razonSocial: `Empresa QA APO-28 ${letter.toUpperCase()}`,
+      33 |         ruc: ('00000000000' + BigInt('0x' + digest)).slice(-11),
+
+      at vn.handleRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12)
+      at vn.request (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12)
+      at a (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24)
+      at test/apo28-qa-fixture.cjs:30:12
+          at async Promise.all (index 0)
+      at fixtures (test/apo28-qa-fixture.cjs:28:21)
+      at Object.<anonymous> (test/apo28-qa-api.cjs:48:10)
+
+  ● CP-096 · bcrypt se conserva con clave incorrecta y migra a Argon2id al entrar
+
+    PrismaClientKnownRequestError: 
+    Invalid `prisma.empresa.create()` invocation in
+    C:\Proyectos\APOLO\APO-28-qa-4a463b0\apps\api\test\apo28-qa-fixture.cjs:30:33
+
+      27 const key = namespace + randomBytes(3).toString('hex');
+      28 const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29   const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    → 30   return await prisma.empresa.create(
+    A dynamic import callback was invoked without --experimental-vm-modules
+
+      28 |   const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29 |     const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    > 30 |     return await prisma.empresa.create({
+         |            ^
+      31 |       data: {
+      32 |         razonSocial: `Empresa QA APO-28 ${letter.toUpperCase()}`,
+      33 |         ruc: ('00000000000' + BigInt('0x' + digest)).slice(-11),
+
+      at vn.handleRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12)
+      at vn.request (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12)
+      at a (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24)
+      at test/apo28-qa-fixture.cjs:30:12
+          at async Promise.all (index 0)
+      at fixtures (test/apo28-qa-fixture.cjs:28:21)
+      at Object.<anonymous> (test/apo28-qa-api.cjs:48:10)
+
+  ● CP-097 · campos obligatorios y nueva secuencia tras un acceso exitoso
+
+    PrismaClientKnownRequestError: 
+    Invalid `prisma.empresa.create()` invocation in
+    C:\Proyectos\APOLO\APO-28-qa-4a463b0\apps\api\test\apo28-qa-fixture.cjs:30:33
+
+      27 const key = namespace + randomBytes(3).toString('hex');
+      28 const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29   const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    → 30   return await prisma.empresa.create(
+    A dynamic import callback was invoked without --experimental-vm-modules
+
+      28 |   const companies = await Promise.all(['a', 'b'].map(async (letter) => {
+      29 |     const digest = createHash('sha256').update(key + letter).digest('hex').slice(0, 9);
+    > 30 |     return await prisma.empresa.create({
+         |            ^
+      31 |       data: {
+      32 |         razonSocial: `Empresa QA APO-28 ${letter.toUpperCase()}`,
+      33 |         ruc: ('00000000000' + BigInt('0x' + digest)).slice(-11),
+
+      at vn.handleRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13)
+      at vn.handleAndLogRequestError (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12)
+      at vn.request (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12)
+      at a (../../../Apollo-SAAS/node_modules/.pnpm/@prisma+client@7.10.1_prism_9e72caf218d3f522373b8e6c9536cf3f/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24)
+      at test/apo28-qa-fixture.cjs:30:12
+          at async Promise.all (index 0)
+      at fixtures (test/apo28-qa-fixture.cjs:28:21)
+      at Object.<anonymous> (test/apo28-qa-api.cjs:48:10)
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 8 total
+Snapshots:   0 total
+Time:        4.463 s
+Ran all test suites.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\jest-http.json

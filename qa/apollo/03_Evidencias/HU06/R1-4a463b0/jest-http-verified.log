@@ -1,0 +1,18 @@
+(node:23864) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/apo28-qa-api.cjs (8.057 s)
+  √ CP-089 / CP-090 · cuatro perfiles y cuenta sin correo en dos empresas (406 ms)
+  √ CP-091 · usuario inexistente y clave incorrecta devuelven el mismo HTTP 401 (124 ms)
+  √ CP-092 · 401 × 4; 423 en quinto fallo y a 14:59.999; acceso a 15:00.000 (347 ms)
+  √ CP-093 · actividad a los 4 minutos renueva el vencimiento persistido a 34 minutos (70 ms)
+  √ CP-094 · renovación a 29:59.999 y rechazo a 30:00.000 de inactividad (139 ms)
+  √ CP-095 · nueva contraseña persiste Argon2id a través del flujo APO-33 (285 ms)
+  √ CP-096 · bcrypt se conserva con clave incorrecta y migra a Argon2id al entrar (86 ms)
+  √ CP-097 · campos obligatorios y nueva secuencia tras un acceso exitoso (469 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        8.423 s
+Ran all test suites.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU06\R1-4a463b0\jest-http-verified.json
