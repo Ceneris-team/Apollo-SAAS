@@ -1,0 +1,92 @@
+[
+  {
+    "file": "jest-merge.html",
+    "image": "jest-merge-captura.png",
+    "textConfirmed": "155",
+    "sha256": "1084c99f1320dfc0cb81d50129127e886a190f8268738c0e999e197a2927f77d"
+  },
+  {
+    "file": "jest-unit.html",
+    "image": "jest-unit-captura.png",
+    "textConfirmed": "175",
+    "sha256": "0cbb64f6b11e533b78020048d26afef60b37224916677c73f894f877099a9ea8"
+  },
+  {
+    "file": "jest-e2e.html",
+    "image": "jest-e2e-captura.png",
+    "textConfirmed": "Test Report",
+    "sha256": "6621638d79863bf0d9423e67cd8722f07ef013cd32f9ae1491c6ab7092f07b47"
+  },
+  {
+    "file": "jest-hu02-14.html",
+    "image": "jest-hu02-14-captura.png",
+    "textConfirmed": "CP-034",
+    "sha256": "324cfe366763fad12dda5fe119a02d675a12dff855bb7f11473d0946132b7ae2"
+  },
+  {
+    "file": "jest-hu02.html",
+    "image": "jest-hu02-captura.png",
+    "textConfirmed": "CP-021",
+    "sha256": "20d659af6f0bfc8d56942c9566bc1f95c429fa9f3204ba8251795caf1160cfb3"
+  },
+  {
+    "file": "jest-hu02-verificado.html",
+    "image": "jest-hu02-verificado-captura.png",
+    "textConfirmed": "CP-021",
+    "sha256": "d758b356ec16cd8bc567bec38e23b4ad72c36a039044a9b2ffe95d50a74ea806"
+  },
+  {
+    "file": "jest-hu02-fixture.html",
+    "image": "jest-hu02-fixture-captura.png",
+    "textConfirmed": "CP-021",
+    "sha256": "8a19e8ee067c87cddd4986192b6aa351ed79029e499f8415e099657536a9d3d0"
+  },
+  {
+    "file": "jest-hu02-final.html",
+    "image": "jest-hu02-final-captura.png",
+    "textConfirmed": "CP-034",
+    "sha256": "3018f8c5fb1091107b5bcfa241ad22478dc478a52ede372a6388e46f162faae1"
+  },
+  {
+    "file": "playwright/index.html",
+    "image": "playwright-intento-captura.png",
+    "textConfirmed": "Passed2",
+    "sha256": "0fa5e73e3d7063636d786a01c801b280a4d62df3c8a8bf0bd45a0c97b016ee16"
+  },
+  {
+    "file": "playwright-retest/index.html",
+    "image": "playwright-retest-captura.png",
+    "textConfirmed": "Passed3",
+    "sha256": "3999d241dade077b1b89ea17bbb00ff9e64b4119ee83ca7ad6c47f71642039fc"
+  },
+  {
+    "file": "playwright-final/index.html",
+    "image": "playwright-final-captura.png",
+    "textConfirmed": "Passed3",
+    "sha256": "a0c6a902552295b7c79cc0ae99e7a69e58c991d817ac2ab28476414e1a274b7e"
+  },
+  {
+    "file": "playwright-verificado/index.html",
+    "image": "playwright-verificado-captura.png",
+    "textConfirmed": "Passed3",
+    "sha256": "0f01aa56bcc9beb227ac77a7a74b340f2b21846c6fc8babad38276cb86a10b4f"
+  },
+  {
+    "file": "prisma.log",
+    "image": "prisma-captura.png",
+    "textConfirmed": "successfully applied",
+    "sha256": "9adb227c7e5dcc5e30bcbec51ed5e522eb2f5ad30de5e600ddf6ae192c733d53"
+  },
+  {
+    "file": "postgres-verificacion.log",
+    "image": "postgres-captura.png",
+    "textConfirmed": "16.16",
+    "sha256": "180ae2e777bce2b59feb6f36ae1115b07b0a9f42ad83eb01050d95c93c5e09c9"
+  },
+  {
+    "file": "tsc-api-verificado.log",
+    "image": "tsc-api-captura.png",
+    "textConfirmed": "TS2339",
+    "sha256": "3e35e3789e22c53522a184e7ee875b87aaaee6fb4a86ec061081e7d2be1e3917"
+  }
+]

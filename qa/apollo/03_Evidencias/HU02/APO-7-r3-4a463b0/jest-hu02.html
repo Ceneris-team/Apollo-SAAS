@@ -1,0 +1,459 @@
+<html><head><meta charset="utf-8"/><title>Test Report</title><style type="text/css">:root {
+  --text-primary: #111;
+  --text-secondary: #4f4f4f;
+  --success: #006633;
+  --success-bright: #80ffbf;
+  --danger: #cc071e;
+  --danger-bright: #fbdfe0;
+  --warning: #995c00;
+  --warning-bright: #ffeea8;
+  --panel: #eee;
+  --border: #949494;
+  --disabled: #6b6b6b;
+}
+
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+body {
+  padding: 2rem 1rem;
+}
+.jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+#metadata-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.additional-information-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/** SUMMARY */
+#summary {
+  color: var(--text-primary);
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 0.5rem;
+  background: var(--panel);
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 1rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: var(--success);
+  border-left: 0.4rem solid var(--success);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: var(--danger);
+  border-left: 0.4rem solid var(--danger);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-pending {
+  color: var(--warning);
+  border-left: 0.4rem solid var(--warning);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-empty {
+  color: var(--disabled);
+  border-left: 0.4rem solid var(--disabled);
+  margin-bottom: 0.15rem;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: var(--success-bright);
+  color: var(--success);
+}
+.test-result.failed {
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.test-result.pending {
+  background-color: var(--warning-bright);
+  color: var(--warning);
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed var(--danger);
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+
+.suite-container {
+  margin-bottom: 1rem;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: var(--panel);
+  color: var(--text-secondary);
+  border: 0.15rem solid;
+  border-color: var(--panel);
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info:hover {
+  border-color: var(--border);
+  cursor: pointer;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 1rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.85rem;
+}
+.suite-info .suite-time.warn {
+  background-color: var(--danger);
+  color: #fff;
+}
+.suite-info:before {
+  content: "\2303";
+  display: inline-block;
+  margin-right: 1rem;
+  transform: rotate(180deg) translateY(0.15rem);
+}
+.suite-container[open] .suite-info:before {
+  transform: rotate(0deg) translateY(0.15rem);
+}
+
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--panel);
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><main class="jesthtml-content"><header><h1 id="title">Test Report</h1></header><section id="metadata-container"><div id="timestamp">Started: 2026-11-30 11:46:36</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (1)</div><div class="summary-passed  summary-empty">0 passed</div><div class="summary-failed ">1 failed</div><div class="summary-pending  summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (14)</div><div class="summary-passed ">1 passed</div><div class="summary-failed ">13 failed</div><div class="summary-pending  summary-empty">0 pending</div></div></div></section><details id="suite-1" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts</div><div class="suite-time warn">9.554s</div></summary><div class="suite-tests"><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-021 CA1 · suspender una empresa activa</div><div class="test-title">200, estado SUSPENDIDA en respuesta, BD y listado</div><div class="test-status">failed</div><div class="test-duration">0.331s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:269:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-022 CA1 · los usuarios de la empresa suspendida no pueden iniciar sesión</div><div class="test-title">admin y trabajador reciben 403 con el mensaje claro; sin cookie de sesión</div><div class="test-status">failed</div><div class="test-duration">0.23s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:290:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-023 CA1 · una sesión abierta pierde el acceso al suspender</div><div class="test-title">la siguiente petición del admin responde 403 con el mensaje de suspensión</div><div class="test-status">failed</div><div class="test-duration">0.201s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:315:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-024 CA1 · suspender una empresa ya suspendida</div><div class="test-title">409 «La empresa ya está suspendida» y no agrega auditoría</div><div class="test-status">failed</div><div class="test-duration">0.188s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:333:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-025 CA2 · reactivar devuelve el acceso</div><div class="test-title">200, estado ACTIVA y admin y trabajador vuelven a iniciar sesión</div><div class="test-status">failed</div><div class="test-duration">0.182s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:343:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-026 CA2 · la información queda intacta tras suspender y reactivar</div><div class="test-title">empresa, usuarios (clave, rol, catálogos), sedes, áreas, puestos y logo idénticos</div><div class="test-status">failed</div><div class="test-duration">0.17s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:362:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-027 CA2 · reactivar una empresa activa</div><div class="test-title">409 «La empresa ya está activa» y sin auditoría</div><div class="test-status">failed</div><div class="test-duration">0.169s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:392:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-028 D1 · suspender no elimina datos</div><div class="test-title">mismos conteos y filas mientras la empresa está suspendida</div><div class="test-status">failed</div><div class="test-duration">0.345s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:401:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-029 D2 · auditoría con fecha y usuario</div><div class="test-title">una fila por acción con fecha, superadmin, estados y motivo; GET /auditoria ordenado desc</div><div class="test-status">failed</div><div class="test-duration">0.417s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:412:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-030 D2 · límites del motivo</div><div class="test-title">500 caracteres OK, 501 → 400, solo espacios → null, campo extra → 400</div><div class="test-status">failed</div><div class="test-duration">0.406s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:462:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-031 · id inexistente o inválido</div><div class="test-title">UUID inexistente → 404; id no UUID → 400</div><div class="test-status">passed</div><div class="test-duration">0.079s</div></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-032 · solo el superadmin puede suspender o reactivar</div><div class="test-title">sin sesión 401; admin de la empresa 403 (también sobre la propia); el estado no cambia</div><div class="test-status">failed</div><div class="test-duration">0.397s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:496:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-033 D2 · suspensiones simultáneas</div><div class="test-title">5 PATCH en paralelo → un 200, el resto 409 y una sola fila de auditoría</div><div class="test-status">failed</div><div class="test-duration">0.301s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:526:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div><div class="test-result failed"><div class="test-info"><div class="test-suitename">QA APO-7 HU-02 · Suspender o reactivar empresa (API) &gt; CP-034 · aislamiento: suspender A no afecta a B</div><div class="test-title">B sigue con acceso y su sesión abierta funciona</div><div class="test-status">failed</div><div class="test-duration">0.29s</div></div><div class="failureMessages"> <pre class="failureMsg">Error: expected 201 "Created", got 200 "OK"
+    at crearEmpresaCompleta (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:113:87)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Object.&lt;anonymous&gt; (C:\Proyectos\APOLO\APO-7-qa-4a463b0\apps\api\test\qa-hu02-empresas.e2e-spec.ts:538:17)
+----
+    at Test._assertStatus (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:535:14)
+    at C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:591:13
+    at Test._assertFunction (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:568:13)
+    at Test.assert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:432:23)
+    at localAssert (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:382:38)
+    at Server.&lt;anonymous&gt; (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\supertest@7.3.2_supports-color@8.1.1\node_modules\supertest\lib\test.js:126:7)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitCloseNT (node:net:2941:8)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)</pre></div></div></div></details></main></body></html>

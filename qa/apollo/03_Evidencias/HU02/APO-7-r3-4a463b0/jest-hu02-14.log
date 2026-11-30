@@ -1,0 +1,40 @@
+(node:29872) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29872) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+PASS test/qa-hu02-empresas.e2e-spec.ts (6.422 s)
+  QA APO-7 HU-02 · Suspender o reactivar empresa (API)
+    CP-021 CA1 · suspender una empresa activa
+      √ 200, estado SUSPENDIDA en respuesta, BD y listado (369 ms)
+    CP-022 CA1 · los usuarios de la empresa suspendida no pueden iniciar sesión
+      √ admin y trabajador reciben 403 con el mensaje claro; sin cookie de sesión (371 ms)
+    CP-023 CA1 · una sesión abierta pierde el acceso al suspender
+      √ la siguiente petición del admin responde 403 con el mensaje de suspensión (251 ms)
+    CP-024 CA1 · suspender una empresa ya suspendida
+      √ 409 «La empresa ya está suspendida» y no agrega auditoría (244 ms)
+    CP-025 CA2 · reactivar devuelve el acceso
+      √ 200, estado ACTIVA y admin y trabajador vuelven a iniciar sesión (325 ms)
+    CP-026 CA2 · la información queda intacta tras suspender y reactivar
+      √ empresa, usuarios (clave, rol, catálogos), sedes, áreas, puestos y logo idénticos (352 ms)
+    CP-027 CA2 · reactivar una empresa activa
+      √ 409 «La empresa ya está activa» y sin auditoría (206 ms)
+    CP-028 D1 · suspender no elimina datos
+      √ mismos conteos y filas mientras la empresa está suspendida (212 ms)
+    CP-029 D2 · auditoría con fecha y usuario
+      √ una fila por acción con fecha, superadmin, estados y motivo; GET /auditoria ordenado desc (264 ms)
+    CP-030 D2 · límites del motivo
+      √ 500 caracteres OK, 501 → 400, solo espacios → null, campo extra → 400 (287 ms)
+    CP-031 · id inexistente o inválido
+      √ UUID inexistente → 404; id no UUID → 400 (47 ms)
+    CP-032 · solo el superadmin puede suspender o reactivar
+      √ sin sesión 401; admin de la empresa 403 (también sobre la propia); el estado no cambia (611 ms)
+    CP-033 D2 · suspensiones simultáneas
+      √ 5 PATCH en paralelo → un 200, el resto 409 y una sola fila de auditoría (342 ms)
+    CP-034 · aislamiento: suspender A no afecta a B
+      √ B sigue con acceso y su sesión abierta funciona (846 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        6.639 s, estimated 9 s
+Ran all test suites matching test/qa-hu02-empresas.e2e-spec.ts.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU02\APO-7-r3-4a463b0\jest-hu02-14.json

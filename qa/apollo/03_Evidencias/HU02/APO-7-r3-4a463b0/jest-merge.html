@@ -1,0 +1,277 @@
+<html><head><meta charset="utf-8"/><title>Test Report</title><style type="text/css">:root {
+  --text-primary: #111;
+  --text-secondary: #4f4f4f;
+  --success: #006633;
+  --success-bright: #80ffbf;
+  --danger: #cc071e;
+  --danger-bright: #fbdfe0;
+  --warning: #995c00;
+  --warning-bright: #ffeea8;
+  --panel: #eee;
+  --border: #949494;
+  --disabled: #6b6b6b;
+}
+
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+body {
+  padding: 2rem 1rem;
+}
+.jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+#metadata-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.additional-information-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/** SUMMARY */
+#summary {
+  color: var(--text-primary);
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 0.5rem;
+  background: var(--panel);
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 1rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: var(--success);
+  border-left: 0.4rem solid var(--success);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: var(--danger);
+  border-left: 0.4rem solid var(--danger);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-pending {
+  color: var(--warning);
+  border-left: 0.4rem solid var(--warning);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-empty {
+  color: var(--disabled);
+  border-left: 0.4rem solid var(--disabled);
+  margin-bottom: 0.15rem;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: var(--success-bright);
+  color: var(--success);
+}
+.test-result.failed {
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.test-result.pending {
+  background-color: var(--warning-bright);
+  color: var(--warning);
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed var(--danger);
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+
+.suite-container {
+  margin-bottom: 1rem;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: var(--panel);
+  color: var(--text-secondary);
+  border: 0.15rem solid;
+  border-color: var(--panel);
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info:hover {
+  border-color: var(--border);
+  cursor: pointer;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 1rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.85rem;
+}
+.suite-info .suite-time.warn {
+  background-color: var(--danger);
+  color: #fff;
+}
+.suite-info:before {
+  content: "\2303";
+  display: inline-block;
+  margin-right: 1rem;
+  transform: rotate(180deg) translateY(0.15rem);
+}
+.suite-container[open] .suite-info:before {
+  transform: rotate(0deg) translateY(0.15rem);
+}
+
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--panel);
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><main class="jesthtml-content"><header><h1 id="title">Test Report</h1></header><section id="metadata-container"><div id="timestamp">Started: 2026-11-30 11:51:02</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (7)</div><div class="summary-passed ">7 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (155)</div><div class="summary-passed ">155 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div></div></section><details id="suite-1" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Proyectos\APOLO\APO-7-merge-7f9d593\apps\api\src\usuarios\carga\carga-usuarios.spec.ts</div><div class="suite-time warn">5.228s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: validarFilas</div><div class="test-title">CA2: separa las filas válidas de las inválidas e indica el error de cada una</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: validarFilas</div><div class="test-title">omite los documentos ya registrados o repetidos en el archivo</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: validarFilas</div><div class="test-title">aplica las reglas de HU-14 y HU-15: sede, área y puesto disponibles y puesto del área</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: validarFilas</div><div class="test-title">compara sede, área y puesto sin tildes ni mayúsculas</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: validarFilas</div><div class="test-title">genera usuarios únicos y respeta los escritos en el archivo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: validarFilas</div><div class="test-title">valida el correo y que no se repita</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: validarFilas</div><div class="test-title">quita espacios y pasa a mayúsculas el documento</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: leerFilas</div><div class="test-title">lee las filas por el título de sus columnas e ignora vacías y la de ejemplo</div><div class="test-status">passed</div><div class="test-duration">0.037s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: leerFilas</div><div class="test-title">recupera los ceros de un DNI que Excel guardó como número, pero no de uno escrito como texto</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: leerFilas</div><div class="test-title">CA3: rechaza más de 5,000 filas indicando el límite</div><div class="test-status">passed</div><div class="test-duration">0.458s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: leerFilas</div><div class="test-title">acepta exactamente 5,000 filas</div><div class="test-status">passed</div><div class="test-duration">0.454s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: leerFilas</div><div class="test-title">exige las columnas obligatorias y un .xlsx</div><div class="test-status">passed</div><div class="test-duration">0.018s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: CargaUsuariosService</div><div class="test-title">CA1: la plantilla trae las columnas requeridas y una fila de ejemplo</div><div class="test-status">passed</div><div class="test-duration">0.026s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: CargaUsuariosService</div><div class="test-title">CA2 y CA4: crea solo las válidas y resume creados, omitidos y con error</div><div class="test-status">passed</div><div class="test-duration">0.715s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: CargaUsuariosService</div><div class="test-title">entrega las contraseñas en un Excel cifrado que solo abre con la clave</div><div class="test-status">passed</div><div class="test-duration">1.386s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: CargaUsuariosService</div><div class="test-title">si otra persona registra un dato igual mientras tanto, solo esa fila queda con error</div><div class="test-status">passed</div><div class="test-duration">0.948s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-09: CargaUsuariosService</div><div class="test-title">sin archivo responde 400</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div></div></details><details id="suite-2" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Proyectos\APOLO\APO-7-merge-7f9d593\apps\api\src\sedes\sedes.spec.ts</div><div class="suite-time">0.413s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">estadoSede</div><div class="test-title">sin vigencia y activa: admite usuarios</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">estadoSede</div><div class="test-title">desactivada a mano: INACTIVA aunque esté dentro de su vigencia</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">estadoSede</div><div class="test-title">los días de inicio y fin cuentan como vigentes</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">estadoSede</div><div class="test-title">PROGRAMADA antes del inicio y VENCIDA después del fin</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">estadoSede</div><div class="test-title">usa la fecha de Perú (UTC-5)</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">GuardarSedeDto</div><div class="test-title">solo el nombre es obligatorio</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">GuardarSedeDto</div><div class="test-title">acepta ubicación y fechas vacías como «sin dato»</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">GuardarSedeDto</div><div class="test-title">exige fechas AAAA-MM-DD</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">CA1: registra la sede en la empresa de la sesión y la devuelve para el listado</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">CA1: la ubicación y la vigencia son opcionales</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">CA2: no permite un nombre ya existente (sin distinguir mayúsculas, también inactivas)</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">CA2: si dos altas simultáneas pasan el chequeo, el índice único responde 409</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">CA2: al editar, el nombre no puede chocar con otra sede (sí puede conservar el suyo)</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">la fecha de fin no puede ser anterior a la de inicio</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">rechaza fechas que no existen</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">desactiva de forma lógica: solo cambia activa, nunca borra</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">409 si ya estaba inactiva</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">una sede inactiva no recibe cambios hasta reactivarla</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">no permite actuar sobre una sede de otra empresa</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: SedesService</div><div class="test-title">lista con el estado calculado y la cantidad de usuarios</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: catálogo de sedes para el formulario de usuario</div><div class="test-title">marca qué sedes admiten usuarios nuevos y ya no permite crearlas desde ahí</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: correcciones de QA</div><div class="test-title">escapa los comodines de ILIKE para comparar nombres exactos</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: correcciones de QA</div><div class="test-title">ordena en español: Ñ después de N, tildes y mayúsculas juntas</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: correcciones de QA</div><div class="test-title">rechaza años fuera de 1900–9999 (Postgres no acepta el año 0)</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: correcciones de QA</div><div class="test-title">la edición admite enviar solo algunos campos, pero no un nombre vacío o null</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: correcciones de QA &gt; edición parcial</div><div class="test-title">solo actualiza los campos enviados</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: correcciones de QA &gt; edición parcial</div><div class="test-title">valida una fecha de fin contra el inicio ya guardado</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-14: correcciones de QA &gt; edición parcial</div><div class="test-title">null deja vacíos la ubicación y la vigencia</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div></div></details><details id="suite-3" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Proyectos\APOLO\APO-7-merge-7f9d593\apps\api\src\usuarios\usuarios.spec.ts</div><div class="suite-time">0.795s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">nombre de usuario (APO-40)</div><div class="test-title">normaliza tildes y ñ</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">nombre de usuario (APO-40)</div><div class="test-title">propone jperez, jperezr, juan.perez y luego números</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">nombre de usuario (APO-40)</div><div class="test-title">CA3: sugiere uno libre en la empresa</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">nombre de usuario (APO-40)</div><div class="test-title">siempre devuelve al menos 3 caracteres</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearUsuarioDto</div><div class="test-title">acepta datos válidos</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearUsuarioDto</div><div class="test-title">no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearUsuarioDto</div><div class="test-title">rechaza el usuario "Jperez"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearUsuarioDto</div><div class="test-title">rechaza el usuario "j"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearUsuarioDto</div><div class="test-title">rechaza el usuario "juan perez"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearUsuarioDto</div><div class="test-title">rechaza el usuario ".juan"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearUsuarioDto</div><div class="test-title">rechaza el usuario "juan-"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearUsuarioDto</div><div class="test-title">exige sede, área y puesto</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">CA1: registra con contraseña temporal y ligado a la empresa de la sesión</div><div class="test-status">passed</div><div class="test-duration">0.047s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">CA2: no permite un DNI ya registrado en la empresa</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">busca el DNI solo dentro de la empresa</div><div class="test-status">passed</div><div class="test-duration">0.042s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">no permite un usuario ya existente</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">rechaza DNI con número 1234567</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">rechaza DNI con número 1234567A</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">rechaza CE con número 12345678</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">acepta carné de extranjería alfanumérico</div><div class="test-status">passed</div><div class="test-duration">0.043s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">rechaza una sede de otra empresa</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">HU-14 CA3: no asigna usuarios nuevos a una sede inactiva</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">HU-14 CA3: tampoco a una sede con la vigencia terminada</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">HU-15: no asigna usuarios nuevos a un área o un puesto inactivos</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UsuariosService.crear</div><div class="test-title">HU-15: el puesto debe pertenecer al área elegida</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-11: desactivar y restablecer contraseña</div><div class="test-title">CA1: desactiva de forma lógica (solo cambia activo, no borra)</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-11: desactivar y restablecer contraseña</div><div class="test-title">reactiva a un usuario desactivado</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-11: desactivar y restablecer contraseña</div><div class="test-title">409 si ya estaba desactivado</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-11: desactivar y restablecer contraseña</div><div class="test-title">CA2: genera una nueva contraseña temporal y obliga a cambiarla</div><div class="test-status">passed</div><div class="test-duration">0.036s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-11: desactivar y restablecer contraseña</div><div class="test-title">no restablece la contraseña de un usuario desactivado</div><div class="test-status">passed</div><div class="test-duration">0.044s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-11: desactivar y restablecer contraseña</div><div class="test-title">no permite actuar sobre un usuario de otra empresa</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-11: desactivar y restablecer contraseña</div><div class="test-title">el administrador no puede desactivarse ni restablecerse a sí mismo</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-10: buscar y filtrar usuarios</div><div class="test-title">detalle 1: exige al menos un filtro</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-10: buscar y filtrar usuarios</div><div class="test-title">CA1: combina todos los filtros con Y y siempre dentro de la empresa</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-10: buscar y filtrar usuarios</div><div class="test-title">CA1: pagina los resultados y ordena por apellidos</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-10: buscar y filtrar usuarios</div><div class="test-title">valida los filtros</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div></div></details><details id="suite-4" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Proyectos\APOLO\APO-7-merge-7f9d593\apps\api\src\organizacion\organizacion.spec.ts</div><div class="suite-time">0.318s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">GuardarPuestoDto</div><div class="test-title">HU-15 CA1: exige nombre y área</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">CA1: registra el puesto dentro del área elegida</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">CA1: el área debe existir en la empresa y estar activa</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">no repite el nombre en la empresa (también por carrera en la BD)</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">CA2: con trabajadores asignados no se elimina</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">CA2: si alguien lo asigna mientras tanto, la llave foránea lo impide igual</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">CA2: sin trabajadores sí se elimina</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">CA2: un puesto con trabajadores se puede desactivar y deja de admitir usuarios nuevos</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">no cambia de área un puesto con trabajadores</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">a un puesto anterior a HU-15 (sin área) sí se le asigna una aunque tenga trabajadores</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">un puesto de otra empresa responde 404</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: PuestosService</div><div class="test-title">un puesto sin área o en un área inactiva no está disponible</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: AreasService</div><div class="test-title">crea el área y no repite nombres</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: AreasService</div><div class="test-title">un área inactiva no se edita hasta reactivarla</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: AreasService</div><div class="test-title">con puestos o trabajadores no se elimina: solo se desactiva</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: AreasService</div><div class="test-title">un área vacía sí se elimina</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: catálogos para el alta de usuarios</div><div class="test-title">lista puestos con su área y si admiten usuarios nuevos</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-15: catálogos para el alta de usuarios</div><div class="test-title">el alta rápida de un puesto exige el área</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div></div></details><details id="suite-5" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Proyectos\APOLO\APO-7-merge-7f9d593\apps\api\src\auth\auth.spec.ts</div><div class="suite-time">0.692s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">acepta una clave antigua (bcrypt) y la vuelve a guardar con argon2id</div><div class="test-status">passed</div><div class="test-duration">0.064s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">una clave antigua incorrecta no entra ni se reescribe</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">acepta usuario y contraseña y crea una sesión para la empresa y rol</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">responde con el mismo error genérico para una clave o usuario incorrectos</div><div class="test-status">passed</div><div class="test-duration">0.054s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">bloquea al quinto fallo y rechaza durante quince minutos</div><div class="test-status">passed</div><div class="test-duration">0.15s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">extiende la sesión con actividad y vence tras treinta minutos inactiva</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">rechaza sesión de una empresa suspendida aunque la contraseña sea correcta</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">HU-11: invalida una sesión creada antes del restablecimiento de contraseña</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">HU-06 login y sesión</div><div class="test-title">HU-11: bloquea el acceso de un usuario desactivado</div><div class="test-status">passed</div><div class="test-duration">0.026s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">SesionGuard</div><div class="test-title">rechaza requests sin cookie de sesión</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">SesionGuard</div><div class="test-title">expone el usuario y aplica el rol de la sesión</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div></div></details><details id="suite-6" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Proyectos\APOLO\APO-7-merge-7f9d593\apps\api\src\empresas\empresas.spec.ts</div><div class="suite-time">0.298s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">acepta datos válidos</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza RUC "123"</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza RUC "2012345678a"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza RUC "201234567890"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza RUC ""</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza subdominio "Minera"</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza subdominio "mi_empresa"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza subdominio "mi empresa"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza subdominio "-minera"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza subdominio "minera-"</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">rechaza subdominio "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">acepta subdominio "abc"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">acepta subdominio "a1-b2"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">CrearEmpresaDto</div><div class="test-title">acepta subdominio "123"</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">acepta PNG por su firma</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">acepta SVG limpio</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza SVG con contenido activo</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">acepta entidades inofensivas en un SVG</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza otros formatos aunque digan ser PNG</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">rechaza más de 2 MB</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">validarLogo</div><div class="test-title">exige el logo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService</div><div class="test-title">CA2: no permite un RUC ya registrado</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService</div><div class="test-title">no permite un subdominio ya registrado</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService</div><div class="test-title">CA3: crea el administrador con contraseña temporal hasheada y ligado a la empresa</div><div class="test-status">passed</div><div class="test-duration">0.027s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService</div><div class="test-title">no crea un segundo administrador</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService &gt; cambiarEstado (HU-02)</div><div class="test-title">CA1: suspende solo cambiando el estado y registra la auditoría</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService &gt; cambiarEstado (HU-02)</div><div class="test-title">CA2: reactiva una empresa suspendida</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService &gt; cambiarEstado (HU-02)</div><div class="test-title">no audita si la empresa ya estaba en ese estado</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService &gt; cambiarEstado (HU-02)</div><div class="test-title">404 si la empresa no existe</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">EmpresasService</div><div class="test-title">genera contraseñas distintas</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Restablecer la contraseña del administrador (superadmin)</div><div class="test-title">genera una temporal, obliga a cambiarla y cierra sus sesiones</div><div class="test-status">passed</div><div class="test-duration">0.026s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Restablecer la contraseña del administrador (superadmin)</div><div class="test-title">404 si la empresa no existe o no tiene administrador</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Restablecer la contraseña del administrador (superadmin)</div><div class="test-title">409 si el administrador está desactivado</div><div class="test-status">passed</div><div class="test-duration">0.027s</div></div></div></div></details><details id="suite-7" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Proyectos\APOLO\APO-7-merge-7f9d593\apps\api\src\app.controller.spec.ts</div><div class="suite-time">0.158s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppController &gt; root</div><div class="test-title">should return "Hello World!"</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div></div></details></main></body></html>

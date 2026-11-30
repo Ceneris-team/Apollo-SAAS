@@ -1,0 +1,9 @@
+# Keep only the indexed console captures among the native log files.
+!/tsc-api-verificado.log
+!/prisma.log
+!/postgres-verificacion.log
+!/jest-hu02-14.log
+!/playwright-verificado.log
+
+# Playwright attachments are distributed with their native reports in ZIP files.
+**/data/

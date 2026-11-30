@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:30280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 qa-run\hu02.spec.cjs:54:1 › OBS-08 CA-01 · primera visita sin sesión: 401 y login sin aviso (5.3s)
+  ok 2 qa-run\hu02.spec.cjs:65:1 › OBS-08 CA-02 · sesión anterior con credencial inválida: login con aviso (3.5s)
+  ok 3 qa-run\hu02.spec.cjs:81:1 › CP-035, CP-036, CP-037 · foco, suspensión, bloqueo y recuperación con datos intactos (13.0s)
+
+  3 passed (25.1s)
