@@ -2,6 +2,7 @@ import { ExecutionContext, type Type } from '@nestjs/common';
 import { METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { Reflector } from '@nestjs/core';
 import { AppController } from '../app.controller';
+import { CapacitacionesController } from '../capacitaciones/capacitaciones.module';
 import { EmpresasController } from '../empresas/empresas.controller';
 import {
   AreasController,
@@ -18,6 +19,7 @@ import {
   ES_PUBLICO,
   ROLES as ROLES_METADATA,
   type PoliticaAlcance,
+  type UsuarioSesion,
 } from './decoradores';
 import { SesionGuard } from './sesion.guard';
 import { Rol } from '../generated/prisma/enums';
@@ -60,6 +62,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'EmpresasController.suspender': superadmin,
   'EmpresasController.reactivar': superadmin,
   'EmpresasController.auditoria': superadmin,
+  'EmpresasController.actualizarTema': superadmin,
+  'CapacitacionesController.listar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapacitacionesController.crear': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,
@@ -97,6 +102,7 @@ const roles: Rol[] = [
 ];
 
 const controladores = [
+  CapacitacionesController,
   AppController,
   AuthController,
   EmpresasController,

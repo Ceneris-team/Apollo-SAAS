@@ -35,6 +35,7 @@ model Empresa {
   creadoEn      DateTime      @default(now()) @map("creado_en")
   actualizadoEn DateTime      @updatedAt @map("actualizado_en")
 
+  capacitaciones Capacitacion[]
   usuarios  Usuario[]
   auditoria AuditoriaEmpresa[]
   sedes     Sede[]
@@ -75,6 +76,7 @@ model Usuario {
   sede      Sede?              @relation(fields: [sedeId], references: [id], onDelete: Restrict)
   area      Area?              @relation(fields: [areaId], references: [id], onDelete: Restrict)
   puesto    Puesto?            @relation(fields: [puestoId], references: [id], onDelete: Restrict)
+  capacitaciones Capacitacion[]
   auditoria AuditoriaEmpresa[]
   sesiones  Sesion[]
 
@@ -216,4 +218,30 @@ model Sesion {
   @@index([empresaId, usuarioId, revocadaEn], map: "sesiones_empresa_usuario_revocada_idx")
   @@index([expiraEn], map: "sesiones_expira_en_idx")
   @@map("sesiones")
+}
+
+/// HU-17: estados alineados con TrainingStatus del contrato compartido.
+enum EstadoCapacitacion {
+  DRAFT
+  IN_REVIEW
+  OBSERVED
+  APPROVED
+  PUBLISHED
+}
+model Capacitacion {
+  id String @id @default(uuid()) @db.Uuid
+  empresaId String @map("empresa_id") @db.Uuid
+  creadoPorId String @map("creado_por_id") @db.Uuid
+  titulo String @db.VarChar(200)
+  descripcion String @db.VarChar(5000)
+  categoria String @db.VarChar(120)
+  duracionMinutos Int @map("duracion_minutos")
+  notaMinima Float @default(11) @map("nota_minima")
+  intentos Int
+  estado EstadoCapacitacion @default(DRAFT)
+  creadoEn DateTime @default(now()) @map("creado_en")
+  empresa Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  creadoPor Usuario @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  @@index([empresaId, creadoPorId, creadoEn])
+  @@map("capacitaciones")
 }

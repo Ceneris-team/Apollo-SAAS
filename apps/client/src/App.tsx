@@ -1,3 +1,4 @@
+import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
@@ -17,6 +18,7 @@ function ConSesion({ children }: { children: React.ReactNode }) {
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
 
+  if (pathname === '/admin/capacitaciones' || pathname === '/supervisor/capacitaciones') return <ConSesion><CapacitacionesPage /></ConSesion>
   if (pathname === '/login') return <LoginPage />
   if (pathname === RUTA_CAMBIAR_PASSWORD) return <ConSesion><CambiarPasswordPage /></ConSesion>
   if (pathname === '/superadmin/empresas') return <ConSesion><EmpresasPage /></ConSesion>

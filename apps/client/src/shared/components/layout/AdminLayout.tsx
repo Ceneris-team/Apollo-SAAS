@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Building2, ChevronRight, Layers, LogOut, MapPin, Menu, Users, X } from 'lucide-react'
+import { BookOpen, Building2, ChevronRight, Layers, LogOut, MapPin, Menu, Users, X } from 'lucide-react'
 import { cerrarSesion, obtenerUsuarioSesion } from '../../lib/sesion'
 import { cn } from '../../lib/cn'
 import { LogoIcono, LogoMarca } from '../Logo'
 import { IconButton } from '../ui/Button'
 
-type Rol = 'SUPERADMIN' | 'ADMINISTRADOR_EMPRESA'
+type Rol = 'SUPERADMIN' | 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR'
 
 interface ItemNav { etiqueta: string; href: string; icono: ReactNode }
 
 /** Navegación por rol: solo módulos con ruta y permisos reales. */
 const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
+  SUPERVISOR: [{ seccion: 'Formación', items: [{ etiqueta: 'Capacitaciones', href: '/supervisor/capacitaciones', icono: <BookOpen aria-hidden /> }] }],
   ADMINISTRADOR_EMPRESA: [
+    { seccion: 'Formación', items: [{ etiqueta: 'Capacitaciones', href: '/admin/capacitaciones', icono: <BookOpen aria-hidden /> }] },
     {
       seccion: 'Organización',
       items: [
