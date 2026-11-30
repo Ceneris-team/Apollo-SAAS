@@ -1,0 +1,178 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\SIGMA\\backend\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa-run/apo43-playwright.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run\\apo43-playwright.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/APO-43-qa-c85c03a/qa-run",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_trabajo/APO-43_r1/03_Evidencias/HU09/playwright-r3-resultados",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/APO-43-qa-c85c03a/qa-run",
+        "testIgnore": [],
+        "testMatch": [
+          "apo43-browser.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r3-resultados",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run",
+        "testIgnore": [],
+        "testMatch": "apo43-browser.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "viewport": {
+            "width": 1360,
+            "height": 900
+          },
+          "launchOptions": {
+            "executablePath": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r3.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r3",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "apo43-browser.spec.cjs",
+      "file": "apo43-browser.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-115 y CP-116 · flujo visible, descargas y cambio obligatorio",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11030,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"esperado\":\"3 filas / 1 creado / 1 omitido / 1 error\",\"totalFilas\":3,\"creados\":1,\"omitidos\":1,\"conError\":1,\"claveOcultaEnCaptura\":true,\"reportaFilas\":[4,5],\"reporteYArchivoProtegidoDescargados\":true,\"cambioObligatorioValidado\":true}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T20:57:25.262Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r3-resultados\\apo43-browser-CP-115-y-CP--9d257-cargas-y-cambio-obligatorio\\attachments\\resumen-703462960b0dad900159cd9a2828f67788ce40ca.png"
+                    },
+                    {
+                      "name": "listado",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r3-resultados\\apo43-browser-CP-115-y-CP--9d257-cargas-y-cambio-obligatorio\\attachments\\listado-10f6099da96090cf4e17df0d6edb8731ff552ee4.png"
+                    },
+                    {
+                      "name": "primer-acceso",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r3-resultados\\apo43-browser-CP-115-y-CP--9d257-cargas-y-cambio-obligatorio\\attachments\\primer-acceso-912890b27d807f2eea4270a0931e5295a622e3db.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e275eff74c21255f51b3-32398ea62df631d23196",
+          "file": "apo43-browser.spec.cjs",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T20:57:14.862Z",
+    "duration": 24120.357,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\SIGMA\\backend\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa-run/apo43-playwright.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run\\apo43-playwright.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/APO-43-qa-c85c03a/qa-run",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_trabajo/APO-43_r1/03_Evidencias/HU09/playwright-r1-resultados",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/APO-43-qa-c85c03a/qa-run",
+        "testIgnore": [],
+        "testMatch": [
+          "apo43-browser.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r1-resultados",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run",
+        "testIgnore": [],
+        "testMatch": "apo43-browser.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "viewport": {
+            "width": 1360,
+            "height": 900
+          },
+          "launchOptions": {
+            "executablePath": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r1.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r1",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Error: Process from config.webServer was not able to start. Exit code: 1",
+      "stack": "Error: Process from config.webServer was not able to start. Exit code: 1"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-30T20:55:03.836Z",
+    "duration": 1735.525,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

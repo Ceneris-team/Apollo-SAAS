@@ -1,0 +1,38 @@
+      base_qa       | migraciones_aplicadas 
+--------------------+-----------------------
+ apo43_confirmacion |                    11
+(1 row)
+
+   empresa    |    usuario     | numero_documento |  puesto  | temporal 
+--------------+----------------+------------------+----------+----------
+ apo43-http-a | capacitacionqa | 43000117         | Puesto A | t
+ apo43-http-a | importadoqados | 43000015         | Puesto A | t
+ apo43-http-a | importadoqauno | 43000011         | Puesto A | t
+ apo43-http-a | isolatedqa     | 43000093         | Puesto A | t
+ apo43-http-a | limiteqa4999   | 43004999         | Puesto A | t
+ apo43-http-a | limiteqa5000   | 43005000         | Puesto A | t
+ apo43-http-a | regresionqa    | 43000901         | Puesto A | t
+ apo43-http-b | isolatedqa     | 43000093         | Puesto B | t
+(8 rows)
+
+ altas_del_archivo_de_5001_filas 
+---------------------------------
+                               0
+(1 row)
+
+   table_name   
+----------------
+ capacitaciones
+(1 row)
+
+  column_name  | referencia 
+---------------+------------
+ creado_por_id | usuarios
+ empresa_id    | empresas
+(2 rows)
+
+ estado | registros 
+--------+-----------
+ DRAFT  |         1
+(1 row)
+

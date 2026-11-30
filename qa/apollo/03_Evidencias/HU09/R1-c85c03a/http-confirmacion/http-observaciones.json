@@ -1,0 +1,190 @@
+{
+  "CP-109": {
+    "status": 200,
+    "hojas": [
+      "Usuarios",
+      "Listas",
+      "Instrucciones"
+    ],
+    "columnas": [
+      "Nombres",
+      "Apellidos",
+      "Tipo de documento",
+      "Número de documento",
+      "Rol",
+      "Sede",
+      "Área",
+      "Puesto",
+      "Usuario (opcional)",
+      "Correo (opcional)"
+    ],
+    "filaEjemplo": true,
+    "catalogos": [
+      "Tipo de documento",
+      "Rol",
+      "Sedes",
+      "Áreas",
+      "Puestos",
+      "DNI",
+      "Trabajador",
+      "Sede A",
+      "Área A",
+      "Puesto A",
+      "CE",
+      "Supervisor",
+      "Área alterna",
+      "Puesto alterno"
+    ]
+  },
+  "CP-110": {
+    "totalFilas": 7,
+    "creados": 2,
+    "omitidos": 2,
+    "conError": 3,
+    "altasEnPostgres": 2,
+    "documentosCreados": [
+      "43000011",
+      "43000015"
+    ],
+    "errores": [
+      {
+        "fila": 3,
+        "estado": "OMITIDA",
+        "motivo": "El DNI ya está registrado en tu empresa"
+      },
+      {
+        "fila": 4,
+        "estado": "OMITIDA",
+        "motivo": "El DNI se repite en la fila 2; solo se registra la primera"
+      },
+      {
+        "fila": 5,
+        "estado": "ERROR",
+        "motivo": "El DNI debe tener 8 dígitos"
+      },
+      {
+        "fila": 6,
+        "estado": "ERROR",
+        "motivo": "La sede «Sede inactiva» está inactiva o fuera de su vigencia"
+      },
+      {
+        "fila": 8,
+        "estado": "ERROR",
+        "motivo": "El puesto «Puesto alterno» no pertenece al área «Área A»"
+      }
+    ]
+  },
+  "CP-111": {
+    "totalFilas": 3,
+    "creados": 0,
+    "omitidos": 1,
+    "conError": 2,
+    "filasExcel": [
+      [
+        2,
+        "Omitida",
+        "El DNI ya está registrado en tu empresa"
+      ],
+      [
+        3,
+        "Error",
+        "El DNI debe tener 8 dígitos"
+      ],
+      [
+        4,
+        "Error",
+        "El rol es obligatorio"
+      ]
+    ]
+  },
+  "CP-112": {
+    "primera": {
+      "totalFilas": 2,
+      "creados": 1,
+      "omitidos": 0,
+      "conError": 1
+    },
+    "reenvio": {
+      "totalFilas": 2,
+      "creados": 0,
+      "omitidos": 1,
+      "conError": 1
+    },
+    "altasEnPostgres": 1
+  },
+  "CP-113 4999": {
+    "status": 200,
+    "totalFilas": 4999,
+    "creados": 1,
+    "omitidos": 0,
+    "conError": 4998,
+    "altasEnPostgres": 1
+  },
+  "CP-113 5000": {
+    "status": 200,
+    "totalFilas": 5000,
+    "creados": 1,
+    "omitidos": 0,
+    "conError": 4999,
+    "altasEnPostgres": 1
+  },
+  "CP-114": {
+    "altasEnPostgres": 0,
+    "rechazoLimite": "El archivo tiene 5,001 filas con datos y el límite es de 5,000 por carga. Divídelo en varios archivos",
+    "rechazoFormato": "El archivo debe ser un Excel .xlsx. Si está protegido con contraseña o es .xls, guárdalo como .xlsx sin contraseña",
+    "rechazoCabeceras": "Faltan columnas obligatorias: Nombres. Descarga la plantilla y usa sus columnas",
+    "rechazoVacio": "El archivo no tiene usuarios para cargar",
+    "rechazoSinAdjunto": "Selecciona el archivo Excel con los usuarios"
+  },
+  "CP-116": {
+    "abreConClave": true,
+    "rechazaClaveIncorrecta": true,
+    "sinDescifrarIlegible": true,
+    "hashArgon2": true,
+    "marcaTemporalAlIngresar": true,
+    "cambio": 200,
+    "nuevoAcceso": 200
+  },
+  "CP-118": {
+    "roles": {
+      "SinSesion": [
+        401,
+        401
+      ],
+      "SUPERVISOR": [
+        403,
+        403
+      ],
+      "TRABAJADOR": [
+        403,
+        403
+      ]
+    },
+    "administradores": [
+      200,
+      200
+    ],
+    "catalogoAjeno": {
+      "totalFilas": 1,
+      "creados": 0,
+      "omitidos": 0,
+      "conError": 1
+    },
+    "registrosPorEmpresa": 2
+  },
+  "CP-117 control": {
+    "altaCapacitacionConPuesto": 400,
+    "mensajes": [
+      "property puestoId should not exist"
+    ],
+    "altaBorrador": 201,
+    "estadoBorrador": "DRAFT",
+    "altaUsuarioConPuesto": 1
+  },
+  "RG-011 y RG-012": {
+    "altaIndividual": 201,
+    "altaPersistidaConMarcaTemporal": 1,
+    "busqueda": 200,
+    "importadoVisible": true
+  }
+}

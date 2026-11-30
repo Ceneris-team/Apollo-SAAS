@@ -1,0 +1,18 @@
+PASS src/auth/auth.spec.ts
+PASS src/usuarios/usuarios.spec.ts
+PASS src/empresas/empresas.spec.ts
+(node:31208) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/usuarios/carga/carga-usuarios.spec.ts (5.373 s)
+PASS src/sedes/sedes.spec.ts
+PASS src/organizacion/organizacion.spec.ts
+PASS src/auth/authorization-matrix.spec.ts
+PASS src/capacitaciones/capacitaciones.spec.ts
+PASS src/app.controller.spec.ts
+
+Test Suites: 9 passed, 9 total
+Tests:       382 passed, 382 total
+Snapshots:   0 total
+Time:        11.811 s
+Ran all test suites.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\_trabajo\APO-43_r1\03_Evidencias\HU09\jest-unitario.json

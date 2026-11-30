@@ -1,0 +1,50 @@
+[WebServer] (node:28784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:30216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28784) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+  x  1 qa-run\apo43-browser.spec.cjs:49:1 › CP-115 y CP-116 · flujo visible, descargas y cambio obligatorio (45.1s)
+
+
+  1) qa-run\apo43-browser.spec.cjs:49:1 › CP-115 y CP-116 · flujo visible, descargas y cambio obligatorio 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 45000ms exceeded.
+
+      103 |   await page.getByRole('button', { name: 'Entendido' }).click();
+      104 |   await expect(page.getByRole('heading', { name: 'Carga terminada' })).toHaveCount(0);
+    > 105 |   const filtered = page.waitForResponse((response) => response.url().includes('nombre=importadouiq'));
+          |                         ^
+      106 |   await page.getByRole('textbox', { name: 'Buscar por nombre, usuario o DNI' }).fill('importadouiq');
+      107 |   expect((await filtered).status()).toBe(200);
+      108 |   await expect(page.getByText('importadouiq', { exact: true })).toBeVisible();
+        at C:\Proyectos\APOLO\APO-43-qa-c85c03a\qa-run\apo43-browser.spec.cjs:105:25
+
+    Error: locator.fill: Test timeout of 45000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: 'Buscar por nombre, usuario o DNI' })
+
+
+      104 |   await expect(page.getByRole('heading', { name: 'Carga terminada' })).toHaveCount(0);
+      105 |   const filtered = page.waitForResponse((response) => response.url().includes('nombre=importadouiq'));
+    > 106 |   await page.getByRole('textbox', { name: 'Buscar por nombre, usuario o DNI' }).fill('importadouiq');
+          |                                                                                 ^
+      107 |   expect((await filtered).status()).toBe(200);
+      108 |   await expect(page.getByText('importadouiq', { exact: true })).toBeVisible();
+      109 |   await capture(page, info, 'listado');
+        at C:\Proyectos\APOLO\APO-43-qa-c85c03a\qa-run\apo43-browser.spec.cjs:106:81
+
+    attachment #1: resumen (image/png) ─────────────────────────────────────────────────────────────
+    ..\Apollo-SAAS\qa\apollo\_trabajo\APO-43_r1\03_Evidencias\HU09\playwright-r2-resultados\apo43-browser-CP-115-y-CP--9d257-cargas-y-cambio-obligatorio\attachments\resumen-8d507c0d4d8763beddea99ca713ac13587d2f867.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\Apollo-SAAS\qa\apollo\_trabajo\APO-43_r1\03_Evidencias\HU09\playwright-r2-resultados\apo43-browser-CP-115-y-CP--9d257-cargas-y-cambio-obligatorio\error-context.md
+
+  1 failed
+    qa-run\apo43-browser.spec.cjs:49:1 › CP-115 y CP-116 · flujo visible, descargas y cambio obligatorio 

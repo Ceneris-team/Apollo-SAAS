@@ -1,0 +1,193 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\SIGMA\\backend\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa-run/apo43-playwright.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run\\apo43-playwright.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/APO-43-qa-c85c03a/qa-run",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_trabajo/APO-43_r1/03_Evidencias/HU09/playwright-r2-resultados",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/APO-43-qa-c85c03a/qa-run",
+        "testIgnore": [],
+        "testMatch": [
+          "apo43-browser.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r2-resultados",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run",
+        "testIgnore": [],
+        "testMatch": "apo43-browser.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "viewport": {
+            "width": 1360,
+            "height": 900
+          },
+          "launchOptions": {
+            "executablePath": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r2.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r2",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "apo43-browser.spec.cjs",
+      "file": "apo43-browser.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-115 y CP-116 · flujo visible, descargas y cambio obligatorio",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 45055,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run\\apo43-browser.spec.cjs",
+                        "column": 25,
+                        "line": 105
+                      },
+                      "message": "Error: page.waitForResponse: Test timeout of 45000ms exceeded.\n\n  103 |   await page.getByRole('button', { name: 'Entendido' }).click();\n  104 |   await expect(page.getByRole('heading', { name: 'Carga terminada' })).toHaveCount(0);\n> 105 |   const filtered = page.waitForResponse((response) => response.url().includes('nombre=importadouiq'));\n      |                         ^\n  106 |   await page.getByRole('textbox', { name: 'Buscar por nombre, usuario o DNI' }).fill('importadouiq');\n  107 |   expect((await filtered).status()).toBe(200);\n  108 |   await expect(page.getByText('importadouiq', { exact: true })).toBeVisible();\n    at C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run\\apo43-browser.spec.cjs:105:25"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run\\apo43-browser.spec.cjs",
+                        "column": 81,
+                        "line": 106
+                      },
+                      "message": "Error: locator.fill: Test timeout of 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'Buscar por nombre, usuario o DNI' })\u001b[22m\n\n\n  104 |   await expect(page.getByRole('heading', { name: 'Carga terminada' })).toHaveCount(0);\n  105 |   const filtered = page.waitForResponse((response) => response.url().includes('nombre=importadouiq'));\n> 106 |   await page.getByRole('textbox', { name: 'Buscar por nombre, usuario o DNI' }).fill('importadouiq');\n      |                                                                                 ^\n  107 |   expect((await filtered).status()).toBe(200);\n  108 |   await expect(page.getByText('importadouiq', { exact: true })).toBeVisible();\n  109 |   await capture(page, info, 'listado');\n    at C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run\\apo43-browser.spec.cjs:106:81"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T20:56:01.393Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r2-resultados\\apo43-browser-CP-115-y-CP--9d257-cargas-y-cambio-obligatorio\\attachments\\resumen-8d507c0d4d8763beddea99ca713ac13587d2f867.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_trabajo\\APO-43_r1\\03_Evidencias\\HU09\\playwright-r2-resultados\\apo43-browser-CP-115-y-CP--9d257-cargas-y-cambio-obligatorio\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e275eff74c21255f51b3-32398ea62df631d23196",
+          "file": "apo43-browser.spec.cjs",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T20:55:48.846Z",
+    "duration": 61076.917,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,135 @@
+(node:32424) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.info
+    CP-109 {"status":200,"hojas":["Usuarios","Listas","Instrucciones"],"columnas":["Nombres","Apellidos","Tipo de documento","Número de documento","Rol","Sede","Área","Puesto","Usuario (opcional)","Correo (opcional)"],"filaEjemplo":true,"catalogos":["Tipo de documento","Rol","Sedes","Áreas","Puestos","DNI","Trabajador","Sede A","Área A","Puesto A","CE","Supervisor","Área alterna","Puesto alterno"]}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-110 {"totalFilas":7,"creados":2,"omitidos":2,"conError":3,"altasEnPostgres":2,"documentosCreados":["43000011","43000015"],"errores":[{"fila":3,"estado":"OMITIDA","motivo":"El DNI ya está registrado en tu empresa"},{"fila":4,"estado":"OMITIDA","motivo":"El DNI se repite en la fila 2; solo se registra la primera"},{"fila":5,"estado":"ERROR","motivo":"El DNI debe tener 8 dígitos"},{"fila":6,"estado":"ERROR","motivo":"La sede «Sede inactiva» está inactiva o fuera de su vigencia"},{"fila":8,"estado":"ERROR","motivo":"El puesto «Puesto alterno» no pertenece al área «Área A»"}]}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-111 {"totalFilas":3,"creados":0,"omitidos":1,"conError":2,"filasExcel":[[2,"Omitida","El DNI ya está registrado en tu empresa"],[3,"Error","El DNI debe tener 8 dígitos"],[4,"Error","El rol es obligatorio"]]}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-112 {"primera":{"totalFilas":2,"creados":1,"omitidos":0,"conError":1},"reenvio":{"totalFilas":2,"creados":0,"omitidos":1,"conError":1},"altasEnPostgres":1}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-113 4999 {"status":200,"totalFilas":4999,"creados":1,"omitidos":0,"conError":4998,"altasEnPostgres":1}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-113 5000 {"status":200,"totalFilas":5000,"creados":1,"omitidos":0,"conError":4999,"altasEnPostgres":1}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-114 {"altasEnPostgres":0,"rechazoLimite":"El archivo tiene 5,001 filas con datos y el límite es de 5,000 por carga. Divídelo en varios archivos","rechazoFormato":"El archivo debe ser un Excel .xlsx. Si está protegido con contraseña o es .xls, guárdalo como .xlsx sin contraseña","rechazoCabeceras":"Faltan columnas obligatorias: Nombres. Descarga la plantilla y usa sus columnas","rechazoVacio":"El archivo no tiene usuarios para cargar","rechazoSinAdjunto":"Selecciona el archivo Excel con los usuarios"}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-118 {"roles":{"SinSesion":[401,401],"SUPERVISOR":[403,403],"TRABAJADOR":[403,403]},"administradores":[200,200],"catalogoAjeno":{"totalFilas":1,"creados":0,"omitidos":0,"conError":1},"registrosPorEmpresa":2}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+(node:32424) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+FAIL test/qa-hu09-carga.e2e-spec.ts (33.498 s)
+  APO-43 HU-09 · HTTP con PostgreSQL
+    √ CP-109 · descarga las columnas, la fila ejemplo y los catálogos activos de A (415 ms)
+    √ CP-110 · persiste solo las filas válidas con catálogo y empresa correctos (2115 ms)
+    √ CP-111 · el archivo de errores reconcilia número, estado y motivo de cada fila (78 ms)
+    √ CP-112 · el reenvío no crea duplicados y conserva el conteo (2287 ms)
+    √ CP-113 · acepta 4.999 y 5.000 filas y procesa la última fila válida (6559 ms)
+    √ CP-114 · rechaza 5.001 filas y archivos inválidos sin altas (1582 ms)
+    × CP-116 · exige clave del Excel y cambio en el primer acceso (5326 ms)
+    × CP-118 · solo el administrador de empresa carga y cada empresa conserva su ámbito (6329 ms)
+    × RG-011 y RG-012 · alta individual y búsqueda del usuario importado (122 ms)
+
+  ● APO-43 HU-09 · HTTP con PostgreSQL › CP-116 · exige clave del Excel y cambio en el primer acceso
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../../../Apollo-SAAS/node_modules/.pnpm/jest-circus@30.5.2_supports-color@8.1.1/node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          235 |   }, 45000);
+          236 |
+        > 237 |   it('CP-116 · exige clave del Excel y cambio en el primer acceso', async () => {
+              |   ^
+          238 |     const usuario = 'credencialqa';
+          239 |     const res = await upload(await xlsx([row('43000088', 'A', usuario, 'Julia Prueba')]), a.cookie).expect(200);
+          240 |     const encrypted = Buffer.from(res.body.contrasenas.archivo, 'base64');
+
+          at qa-hu09-carga.e2e-spec.ts:237:3
+          at Object.<anonymous> (qa-hu09-carga.e2e-spec.ts:67:1)
+
+  ● APO-43 HU-09 · HTTP con PostgreSQL › CP-116 · exige clave del Excel y cambio en el primer acceso
+
+    The password is incorrect
+
+      at Object.decrypt (../../../../Apollo-SAAS/node_modules/.pnpm/officecrypto-tool@0.0.19/node_modules/officecrypto-tool/src/crypto/ecma376_agile.js:56:23)
+      at Object.decrypt (../../../../Apollo-SAAS/node_modules/.pnpm/officecrypto-tool@0.0.19/node_modules/officecrypto-tool/index.js:58:16)
+
+  ● APO-43 HU-09 · HTTP con PostgreSQL › CP-118 · solo el administrador de empresa carga y cada empresa conserva su ámbito
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../../../Apollo-SAAS/node_modules/.pnpm/jest-circus@30.5.2_supports-color@8.1.1/node_modules/jest-circus/build/jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+          263 |   });
+          264 |
+        > 265 |   it('CP-118 · solo el administrador de empresa carga y cada empresa conserva su ámbito', async () => {
+              |   ^
+          266 |     const supervisor = await person(a, 'supervisorqa', '43000091', 'SUPERVISOR');
+          267 |     const worker = await person(a, 'trabajadorqa', '43000092');
+          268 |     const anonFile = await xlsx([row('43000093')]);
+
+          at qa-hu09-carga.e2e-spec.ts:265:3
+          at Object.<anonymous> (qa-hu09-carga.e2e-spec.ts:67:1)
+
+  ● APO-43 HU-09 · HTTP con PostgreSQL › RG-011 y RG-012 · alta individual y búsqueda del usuario importado
+
+    expected 200 "OK", got 400 "Bad Request"
+
+      298 |       tipoDocumento: 'DNI', numeroDocumento: '43000901', usuario: 'regresionqa', rol: 'TRABAJADOR',
+      299 |       sedeId: a.sedeId, areaId: a.areaId, puestoId: a.puestoId }).expect(201);
+    > 300 |     const listed = await http().get('/api/usuarios').set('Cookie', a.cookie).query({ q: 'importadoqauno' }).expect(200);
+          |                                                                                                             ^
+      301 |     const visible = listed.body.items.some((item: { usuario: string }) => item.usuario === 'importadoqauno');
+      302 |     expect(visible).toBe(true);
+      303 |     const single = await db.usuario.count({ where: { empresaId: a.id, usuario: 'regresionqa', debeCambiarPassword: true } });
+
+      at Object.<anonymous> (qa-hu09-carga.e2e-spec.ts:300:109)
+      ----
+      at Test._assertStatus (../../../../Apollo-SAAS/node_modules/.pnpm/supertest@7.3.2_supports-color@8.1.1/node_modules/supertest/lib/test.js:535:14)
+      at ../../../../Apollo-SAAS/node_modules/.pnpm/supertest@7.3.2_supports-color@8.1.1/node_modules/supertest/lib/test.js:591:13
+      at Test._assertFunction (../../../../Apollo-SAAS/node_modules/.pnpm/supertest@7.3.2_supports-color@8.1.1/node_modules/supertest/lib/test.js:568:13)
+      at Test.assert (../../../../Apollo-SAAS/node_modules/.pnpm/supertest@7.3.2_supports-color@8.1.1/node_modules/supertest/lib/test.js:432:23)
+      at localAssert (../../../../Apollo-SAAS/node_modules/.pnpm/supertest@7.3.2_supports-color@8.1.1/node_modules/supertest/lib/test.js:382:38)
+      at Server.<anonymous> (../../../../Apollo-SAAS/node_modules/.pnpm/supertest@7.3.2_supports-color@8.1.1/node_modules/supertest/lib/test.js:126:7)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 6 passed, 9 total
+Snapshots:   0 total
+Time:        34.032 s
+Ran all test suites within paths "test/qa-hu09-carga.e2e-spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\_trabajo\APO-43_r1\03_Evidencias\HU09\jest-http.json

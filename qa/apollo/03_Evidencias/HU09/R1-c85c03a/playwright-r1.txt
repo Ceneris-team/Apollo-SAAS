@@ -1,0 +1,26 @@
+[WebServer] node:internal/modules/cjs/loader:1568
+[WebServer]   throw err;
+[WebServer]   ^
+[WebServer] 
+[WebServer] Error: Cannot find module '../apps/api/dist/src/app.module.js'
+[WebServer] Require stack:
+[WebServer] - C:\Proyectos\APOLO\APO-43-qa-c85c03a\qa-run\servidor-api.cjs
+[WebServer]     at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+[WebServer]     at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+[WebServer]     at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+[WebServer]     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+[WebServer]     at Module._load (node:internal/modules/cjs/loader:1341:5)
+[WebServer]     at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+[WebServer]     at Module.require (node:internal/modules/cjs/loader:1674:12)
+[WebServer]     at require (node:internal/modules/helpers:157:16)
+[WebServer]     at Object.<anonymous> (C:\Proyectos\APOLO\APO-43-qa-c85c03a\qa-run\servidor-api.cjs:3:23)
+[WebServer]     at Module._compile (node:internal/modules/cjs/loader:1929:14) {
+[WebServer]   code: 'MODULE_NOT_FOUND',
+[WebServer]   requireStack: [
+[WebServer]     'C:\\Proyectos\\APOLO\\APO-43-qa-c85c03a\\qa-run\\servidor-api.cjs'
+[WebServer]   ]
+[WebServer] }
+[WebServer] 
+[WebServer] Node.js v24.22.3
+Error: Process from config.webServer was not able to start. Exit code: 1
+

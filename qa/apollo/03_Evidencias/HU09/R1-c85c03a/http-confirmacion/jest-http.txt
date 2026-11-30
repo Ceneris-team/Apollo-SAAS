@@ -1,0 +1,77 @@
+(node:32104) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.info
+    CP-109 {"status":200,"hojas":["Usuarios","Listas","Instrucciones"],"columnas":["Nombres","Apellidos","Tipo de documento","Número de documento","Rol","Sede","Área","Puesto","Usuario (opcional)","Correo (opcional)"],"filaEjemplo":true,"catalogos":["Tipo de documento","Rol","Sedes","Áreas","Puestos","DNI","Trabajador","Sede A","Área A","Puesto A","CE","Supervisor","Área alterna","Puesto alterno"]}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-110 {"totalFilas":7,"creados":2,"omitidos":2,"conError":3,"altasEnPostgres":2,"documentosCreados":["43000011","43000015"],"errores":[{"fila":3,"estado":"OMITIDA","motivo":"El DNI ya está registrado en tu empresa"},{"fila":4,"estado":"OMITIDA","motivo":"El DNI se repite en la fila 2; solo se registra la primera"},{"fila":5,"estado":"ERROR","motivo":"El DNI debe tener 8 dígitos"},{"fila":6,"estado":"ERROR","motivo":"La sede «Sede inactiva» está inactiva o fuera de su vigencia"},{"fila":8,"estado":"ERROR","motivo":"El puesto «Puesto alterno» no pertenece al área «Área A»"}]}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-111 {"totalFilas":3,"creados":0,"omitidos":1,"conError":2,"filasExcel":[[2,"Omitida","El DNI ya está registrado en tu empresa"],[3,"Error","El DNI debe tener 8 dígitos"],[4,"Error","El rol es obligatorio"]]}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-112 {"primera":{"totalFilas":2,"creados":1,"omitidos":0,"conError":1},"reenvio":{"totalFilas":2,"creados":0,"omitidos":1,"conError":1},"altasEnPostgres":1}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-113 4999 {"status":200,"totalFilas":4999,"creados":1,"omitidos":0,"conError":4998,"altasEnPostgres":1}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-113 5000 {"status":200,"totalFilas":5000,"creados":1,"omitidos":0,"conError":4999,"altasEnPostgres":1}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-114 {"altasEnPostgres":0,"rechazoLimite":"El archivo tiene 5,001 filas con datos y el límite es de 5,000 por carga. Divídelo en varios archivos","rechazoFormato":"El archivo debe ser un Excel .xlsx. Si está protegido con contraseña o es .xls, guárdalo como .xlsx sin contraseña","rechazoCabeceras":"Faltan columnas obligatorias: Nombres. Descarga la plantilla y usa sus columnas","rechazoVacio":"El archivo no tiene usuarios para cargar","rechazoSinAdjunto":"Selecciona el archivo Excel con los usuarios"}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-116 {"abreConClave":true,"rechazaClaveIncorrecta":true,"sinDescifrarIlegible":true,"hashArgon2":true,"marcaTemporalAlIngresar":true,"cambio":200,"nuevoAcceso":200}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-118 {"roles":{"SinSesion":[401,401],"SUPERVISOR":[403,403],"TRABAJADOR":[403,403]},"administradores":[200,200],"catalogoAjeno":{"totalFilas":1,"creados":0,"omitidos":0,"conError":1},"registrosPorEmpresa":2}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+  console.info
+    CP-117 control {"altaCapacitacionConPuesto":400,"mensajes":["property puestoId should not exist"],"altaBorrador":201,"estadoBorrador":"DRAFT","altaUsuarioConPuesto":1}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+(node:32104) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+  console.info
+    RG-011 y RG-012 {"altaIndividual":201,"altaPersistidaConMarcaTemporal":1,"busqueda":200,"importadoVisible":true}
+
+      at log (qa-hu09-carga.e2e-spec.ts:49:11)
+
+PASS test/qa-hu09-carga.e2e-spec.ts (31.131 s)
+  APO-43 HU-09 · HTTP con PostgreSQL
+    √ CP-109 · descarga las columnas, la fila ejemplo y los catálogos activos de A (422 ms)
+    √ CP-110 · persiste solo las filas válidas con catálogo y empresa correctos (2924 ms)
+    √ CP-111 · el archivo de errores reconcilia número, estado y motivo de cada fila (80 ms)
+    √ CP-112 · el reenvío no crea duplicados y conserva el conteo (2716 ms)
+    √ CP-113 · acepta 4.999 y 5.000 filas y procesa la última fila válida (10354 ms)
+    √ CP-114 · rechaza 5.001 filas y archivos inválidos sin altas (741 ms)
+    √ CP-116 · exige clave del Excel y cambio en el primer acceso (3379 ms)
+    √ CP-118 · solo el administrador de empresa carga y cada empresa conserva su ámbito (3152 ms)
+    √ CP-117 · control de la precondición de capacitación por puesto (779 ms)
+    √ RG-011 y RG-012 · alta individual y búsqueda del usuario importado (65 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        31.676 s, estimated 34 s
+Ran all test suites within paths "test/qa-hu09-carga.e2e-spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\_trabajo\APO-43_r1\03_Evidencias\HU09\http-confirmacion\jest-http.json
