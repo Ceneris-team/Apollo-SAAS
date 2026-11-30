@@ -1,0 +1,254 @@
+PASS src/auth/authorization-matrix.spec.ts (5.323 s)
+  Matriz automática de autorización por rol y alcance
+    √ incluye todos los endpoints declarados en la matriz (20 ms)
+    √ CapacitacionesController.listar deniega SUPERADMIN (3 ms)
+    √ CapacitacionesController.listar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ CapacitacionesController.listar permite SUPERVISOR
+    √ CapacitacionesController.listar deniega TRABAJADOR
+    √ CapacitacionesController.crear deniega SUPERADMIN
+    √ CapacitacionesController.crear permite ADMINISTRADOR_EMPRESA
+    √ CapacitacionesController.crear permite SUPERVISOR (2 ms)
+    √ CapacitacionesController.crear deniega TRABAJADOR (1 ms)
+    √ AppController.getHello permite SUPERADMIN (1 ms)
+    √ AppController.getHello permite ADMINISTRADOR_EMPRESA
+    √ AppController.getHello permite SUPERVISOR
+    √ AppController.getHello permite TRABAJADOR
+    √ AuthController.login permite SUPERADMIN
+    √ AuthController.login permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ AuthController.login permite SUPERVISOR
+    √ AuthController.login permite TRABAJADOR (1 ms)
+    √ AuthController.refresh permite SUPERADMIN
+    √ AuthController.refresh permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ AuthController.refresh permite SUPERVISOR
+    √ AuthController.refresh permite TRABAJADOR
+    √ AuthController.yo permite SUPERADMIN
+    √ AuthController.yo permite ADMINISTRADOR_EMPRESA
+    √ AuthController.yo permite SUPERVISOR
+    √ AuthController.yo permite TRABAJADOR
+    √ AuthController.cambiarPassword permite SUPERADMIN (1 ms)
+    √ AuthController.cambiarPassword permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ AuthController.cambiarPassword permite SUPERVISOR
+    √ AuthController.cambiarPassword permite TRABAJADOR
+    √ AuthController.logout permite SUPERADMIN (1 ms)
+    √ AuthController.logout permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ AuthController.logout permite SUPERVISOR (1 ms)
+    √ AuthController.logout permite TRABAJADOR (1 ms)
+    √ EmpresasController.listar permite SUPERADMIN
+    √ EmpresasController.listar deniega ADMINISTRADOR_EMPRESA (1 ms)
+    √ EmpresasController.listar deniega SUPERVISOR (1 ms)
+    √ EmpresasController.listar deniega TRABAJADOR
+    √ EmpresasController.crear permite SUPERADMIN
+    √ EmpresasController.crear deniega ADMINISTRADOR_EMPRESA (1 ms)
+    √ EmpresasController.crear deniega SUPERVISOR (1 ms)
+    √ EmpresasController.crear deniega TRABAJADOR
+    √ EmpresasController.crearAdministrador permite SUPERADMIN
+    √ EmpresasController.crearAdministrador deniega ADMINISTRADOR_EMPRESA (1 ms)
+    √ EmpresasController.crearAdministrador deniega SUPERVISOR (1 ms)
+    √ EmpresasController.crearAdministrador deniega TRABAJADOR (1 ms)
+    √ EmpresasController.restablecerPasswordAdministrador permite SUPERADMIN
+    √ EmpresasController.restablecerPasswordAdministrador deniega ADMINISTRADOR_EMPRESA
+    √ EmpresasController.restablecerPasswordAdministrador deniega SUPERVISOR (1 ms)
+    √ EmpresasController.restablecerPasswordAdministrador deniega TRABAJADOR (1 ms)
+    √ EmpresasController.suspender permite SUPERADMIN (1 ms)
+    √ EmpresasController.suspender deniega ADMINISTRADOR_EMPRESA
+    √ EmpresasController.suspender deniega SUPERVISOR
+    √ EmpresasController.suspender deniega TRABAJADOR (1 ms)
+    √ EmpresasController.reactivar permite SUPERADMIN (1 ms)
+    √ EmpresasController.reactivar deniega ADMINISTRADOR_EMPRESA (1 ms)
+    √ EmpresasController.reactivar deniega SUPERVISOR (1 ms)
+    √ EmpresasController.reactivar deniega TRABAJADOR
+    √ EmpresasController.actualizarTema permite SUPERADMIN (1 ms)
+    √ EmpresasController.actualizarTema deniega ADMINISTRADOR_EMPRESA
+    √ EmpresasController.actualizarTema deniega SUPERVISOR
+    √ EmpresasController.actualizarTema deniega TRABAJADOR
+    √ EmpresasController.auditoria permite SUPERADMIN (1 ms)
+    √ EmpresasController.auditoria deniega ADMINISTRADOR_EMPRESA
+    √ EmpresasController.auditoria deniega SUPERVISOR
+    √ EmpresasController.auditoria deniega TRABAJADOR (1 ms)
+    √ AreasController.listar deniega SUPERADMIN
+    √ AreasController.listar permite ADMINISTRADOR_EMPRESA
+    √ AreasController.listar deniega SUPERVISOR (1 ms)
+    √ AreasController.listar deniega TRABAJADOR
+    √ AreasController.crear deniega SUPERADMIN (1 ms)
+    √ AreasController.crear permite ADMINISTRADOR_EMPRESA
+    √ AreasController.crear deniega SUPERVISOR
+    √ AreasController.crear deniega TRABAJADOR
+    √ AreasController.renombrar deniega SUPERADMIN
+    √ AreasController.renombrar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ AreasController.renombrar deniega SUPERVISOR
+    √ AreasController.renombrar deniega TRABAJADOR
+    √ AreasController.desactivar deniega SUPERADMIN
+    √ AreasController.desactivar permite ADMINISTRADOR_EMPRESA
+    √ AreasController.desactivar deniega SUPERVISOR
+    √ AreasController.desactivar deniega TRABAJADOR (1 ms)
+    √ AreasController.reactivar deniega SUPERADMIN
+    √ AreasController.reactivar permite ADMINISTRADOR_EMPRESA
+    √ AreasController.reactivar deniega SUPERVISOR
+    √ AreasController.reactivar deniega TRABAJADOR
+    √ AreasController.eliminar deniega SUPERADMIN
+    √ AreasController.eliminar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ AreasController.eliminar deniega SUPERVISOR
+    √ AreasController.eliminar deniega TRABAJADOR
+    √ PuestosController.listar deniega SUPERADMIN
+    √ PuestosController.listar permite ADMINISTRADOR_EMPRESA
+    √ PuestosController.listar deniega SUPERVISOR
+    √ PuestosController.listar deniega TRABAJADOR
+    √ PuestosController.crear deniega SUPERADMIN (1 ms)
+    √ PuestosController.crear permite ADMINISTRADOR_EMPRESA
+    √ PuestosController.crear deniega SUPERVISOR
+    √ PuestosController.crear deniega TRABAJADOR (1 ms)
+    √ PuestosController.actualizar deniega SUPERADMIN
+    √ PuestosController.actualizar permite ADMINISTRADOR_EMPRESA
+    √ PuestosController.actualizar deniega SUPERVISOR (3 ms)
+    √ PuestosController.actualizar deniega TRABAJADOR
+    √ PuestosController.desactivar deniega SUPERADMIN (1 ms)
+    √ PuestosController.desactivar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ PuestosController.desactivar deniega SUPERVISOR
+    √ PuestosController.desactivar deniega TRABAJADOR (1 ms)
+    √ PuestosController.reactivar deniega SUPERADMIN (1 ms)
+    √ PuestosController.reactivar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ PuestosController.reactivar deniega SUPERVISOR
+    √ PuestosController.reactivar deniega TRABAJADOR
+    √ PuestosController.eliminar deniega SUPERADMIN (1 ms)
+    √ PuestosController.eliminar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ PuestosController.eliminar deniega SUPERVISOR
+    √ PuestosController.eliminar deniega TRABAJADOR (1 ms)
+    √ SedesController.listar deniega SUPERADMIN
+    √ SedesController.listar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ SedesController.listar deniega SUPERVISOR
+    √ SedesController.listar deniega TRABAJADOR
+    √ SedesController.crear deniega SUPERADMIN (1 ms)
+    √ SedesController.crear permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ SedesController.crear deniega SUPERVISOR
+    √ SedesController.crear deniega TRABAJADOR
+    √ SedesController.actualizar deniega SUPERADMIN
+    √ SedesController.actualizar permite ADMINISTRADOR_EMPRESA
+    √ SedesController.actualizar deniega SUPERVISOR (1 ms)
+    √ SedesController.actualizar deniega TRABAJADOR (1 ms)
+    √ SedesController.desactivar deniega SUPERADMIN (1 ms)
+    √ SedesController.desactivar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ SedesController.desactivar deniega SUPERVISOR (1 ms)
+    √ SedesController.desactivar deniega TRABAJADOR (1 ms)
+    √ SedesController.reactivar deniega SUPERADMIN
+    √ SedesController.reactivar permite ADMINISTRADOR_EMPRESA
+    √ SedesController.reactivar deniega SUPERVISOR (1 ms)
+    √ SedesController.reactivar deniega TRABAJADOR
+    √ UsuariosController.buscar deniega SUPERADMIN (1 ms)
+    √ UsuariosController.buscar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ UsuariosController.buscar permite SUPERVISOR
+    √ UsuariosController.buscar deniega TRABAJADOR (1 ms)
+    √ UsuariosController.sugerir deniega SUPERADMIN (1 ms)
+    √ UsuariosController.sugerir permite ADMINISTRADOR_EMPRESA
+    √ UsuariosController.sugerir deniega SUPERVISOR (1 ms)
+    √ UsuariosController.sugerir deniega TRABAJADOR
+    √ UsuariosController.crear deniega SUPERADMIN
+    √ UsuariosController.crear permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ UsuariosController.crear deniega SUPERVISOR
+    √ UsuariosController.crear deniega TRABAJADOR (1 ms)
+    √ UsuariosController.desactivar deniega SUPERADMIN (1 ms)
+    √ UsuariosController.desactivar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ UsuariosController.desactivar deniega SUPERVISOR
+    √ UsuariosController.desactivar deniega TRABAJADOR (1 ms)
+    √ UsuariosController.reactivar deniega SUPERADMIN
+    √ UsuariosController.reactivar permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ UsuariosController.reactivar deniega SUPERVISOR
+    √ UsuariosController.reactivar deniega TRABAJADOR (1 ms)
+    √ UsuariosController.restablecerPassword deniega SUPERADMIN
+    √ UsuariosController.restablecerPassword permite ADMINISTRADOR_EMPRESA
+    √ UsuariosController.restablecerPassword deniega SUPERVISOR
+    √ UsuariosController.restablecerPassword deniega TRABAJADOR
+    √ CargaUsuariosController.plantilla deniega SUPERADMIN (1 ms)
+    √ CargaUsuariosController.plantilla permite ADMINISTRADOR_EMPRESA (1 ms)
+    √ CargaUsuariosController.plantilla deniega SUPERVISOR
+    √ CargaUsuariosController.plantilla deniega TRABAJADOR (1 ms)
+    √ CargaUsuariosController.procesar deniega SUPERADMIN
+    √ CargaUsuariosController.procesar permite ADMINISTRADOR_EMPRESA
+    √ CargaUsuariosController.procesar deniega SUPERVISOR
+    √ CargaUsuariosController.procesar deniega TRABAJADOR (1 ms)
+    √ CatalogosController.listar deniega SUPERADMIN
+    √ CatalogosController.listar permite ADMINISTRADOR_EMPRESA
+    √ CatalogosController.listar deniega SUPERVISOR (1 ms)
+    √ CatalogosController.listar deniega TRABAJADOR
+    √ CatalogosController.crear deniega SUPERADMIN
+    √ CatalogosController.crear permite ADMINISTRADOR_EMPRESA
+    √ CatalogosController.crear deniega SUPERVISOR
+    √ CatalogosController.crear deniega TRABAJADOR (1 ms)
+    √ deniega el alcance de supervisor si falta su sede o área asignada (1 ms)
+
+PASS src/auth/auth.spec.ts
+  HU-06 login y sesión
+    √ acepta una clave antigua (bcrypt) y la vuelve a guardar con argon2id (111 ms)
+    √ una clave antigua incorrecta no entra ni se reescribe (11 ms)
+    √ acepta usuario y contraseña y crea una sesión para la empresa y rol (55 ms)
+    √ HT-08: la sesión incluye la marca de la empresa (cabecera y tema) (69 ms)
+    √ responde con el mismo error genérico para una clave o usuario incorrectos (81 ms)
+    √ bloquea al quinto fallo y rechaza durante quince minutos (199 ms)
+    √ extiende la sesión con actividad y vence tras treinta minutos inactiva (37 ms)
+    √ rechaza sesión de una empresa suspendida aunque la contraseña sea correcta (42 ms)
+    √ HU-11: invalida una sesión creada antes del restablecimiento de contraseña (31 ms)
+    √ HU-11: bloquea el acceso de un usuario desactivado (30 ms)
+    √ rota el refresh token y revoca toda la familia si se reutiliza el anterior (31 ms)
+    √ incluye la obligación de cambiar la contraseña en el usuario autenticado (30 ms)
+  HU-07 cambiar la contraseña temporal
+    √ actualiza el hash, quita la obligación y conserva la sesión actual (178 ms)
+    √ rechaza una contraseña temporal incorrecta (99 ms)
+    √ rechaza reutilizar la contraseña temporal (85 ms)
+    √ rechaza cambios cuando no hay una contraseña temporal pendiente (33 ms)
+    √ valida ocho caracteres, letras y números en el API (6 ms)
+  SesionGuard
+    √ rechaza requests sin cookie de access y permite pedir renovación (2 ms)
+    √ expone el usuario y aplica el rol de la sesión
+    √ bloquea rutas protegidas y permite consultar la sesión o cambiar la clave temporal (1 ms)
+
+PASS src/usuarios/usuarios.spec.ts
+  nombre de usuario (APO-40)
+    √ normaliza tildes y ñ (1 ms)
+    √ propone jperez, jperezr, juan.perez y luego números
+    √ CA3: sugiere uno libre en la empresa (1 ms)
+    √ siempre devuelve al menos 3 caracteres
+  CrearUsuarioDto
+    √ acepta datos válidos (1 ms)
+    √ no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA (1 ms)
+    √ rechaza el usuario "Jperez" (1 ms)
+    √ rechaza el usuario "j"
+    √ rechaza el usuario "juan perez" (1 ms)
+    √ rechaza el usuario ".juan"
+    √ rechaza el usuario "juan-" (1 ms)
+    √ exige sede, área y puesto
+  UsuariosService.crear
+    √ CA1: registra con contraseña temporal y ligado a la empresa de la sesión (34 ms)
+    √ CA2: no permite un DNI ya registrado en la empresa (4 ms)
+    √ busca el DNI solo dentro de la empresa (32 ms)
+    √ no permite un usuario ya existente (1 ms)
+    √ rechaza DNI con número 1234567 (4 ms)
+    √ rechaza DNI con número 1234567A (1 ms)
+    √ rechaza CE con número 12345678
+    √ acepta carné de extranjería alfanumérico (34 ms)
+    √ rechaza una sede de otra empresa
+    √ HU-14 CA3: no asigna usuarios nuevos a una sede inactiva
+    √ HU-14 CA3: tampoco a una sede con la vigencia terminada (2 ms)
+    √ HU-15: no asigna usuarios nuevos a un área o un puesto inactivos (1 ms)
+    √ HU-15: el puesto debe pertenecer al área elegida
+  HU-11: desactivar y restablecer contraseña
+    √ CA1: desactiva de forma lógica (solo cambia activo, no borra)
+    √ reactiva a un usuario desactivado (1 ms)
+    √ 409 si ya estaba desactivado
+    √ CA2: genera una nueva contraseña temporal y obliga a cambiarla (31 ms)
+    √ no restablece la contraseña de un usuario desactivado (31 ms)
+    √ no permite actuar sobre un usuario de otra empresa
+    √ el administrador no puede desactivarse ni restablecerse a sí mismo
+  HU-10: buscar y filtrar usuarios
+    √ detalle 1: exige al menos un filtro (2 ms)
+    √ CA1: combina todos los filtros con Y y siempre dentro de la empresa (1 ms)
+    √ CA1: pagina los resultados y ordena por apellidos (1 ms)
+    √ limita la búsqueda del supervisor a su sede y área (1 ms)
+    √ deniega al supervisor filtrar por otra sedeId
+    √ deniega al supervisor filtrar por otra areaId (1 ms)
+    √ valida los filtros (2 ms)
+
+Test Suites: 3 passed, 3 total
+Tests:       233 passed, 233 total
+Snapshots:   0 total
+Time:        8.075 s
+Ran all test suites within paths "src/auth/authorization-matrix.spec.ts", "src/auth/auth.spec.ts", "src/usuarios/usuarios.spec.ts".
+Test results written to: ..\..\qa\apollo\03_Evidencias\HT07\R1-c85c03a\jest-autorizacion-unit.json

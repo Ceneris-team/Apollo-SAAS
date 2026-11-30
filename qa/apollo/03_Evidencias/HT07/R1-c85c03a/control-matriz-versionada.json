@@ -1,0 +1,43 @@
+{
+  "criterio": "CA-12 de APO-347",
+  "referencia": {
+    "archivo": "apps/api/src/auth/authorization-matrix.spec.ts",
+    "commit_evaluado": "c85c03a3fd8cc8fa0ff6ad47868e726e51168ca1",
+    "blob": "9d65b73afa3d4716cec9e64f590310d93d164f74",
+    "historial": [
+      "7335b80 feat(capacitaciones): HU-17 crear capacitaciones en borrador",
+      "0a99954 feat(auth): implementa JWT rotativos y permisos por alcance"
+    ]
+  },
+  "evidencia": [
+    {
+      "archivo": "jest-autorizacion-unit.json",
+      "sha256": "48b698489792a0f55b42ae248f01fc5668b1cb65fde1c737a0d36ff9ecd31d51"
+    },
+    {
+      "archivo": "jest-autorizacion-http-confirmacion.txt",
+      "sha256": "976011abfe729440cdc1ef0edd19d9e7f06a3db040ff6670907d7eaf171db8ff"
+    },
+    {
+      "archivo": "control-inventario.json",
+      "sha256": "ce8011d4fd3defd4b432a56708e1851956a3b374f7e18d90700da47170ff7d61"
+    }
+  ],
+  "control": "Se leyó la matriz fija del commit, se obtuvo el inventario registrado en NestJS y se comparó el resultado aprobado de Jest con la decisión esperada de cada par.",
+  "rutas_registradas": 43,
+  "roles": [
+    "SUPERADMIN",
+    "ADMINISTRADOR_EMPRESA",
+    "SUPERVISOR",
+    "TRABAJADOR"
+  ],
+  "pares_comparados": 172,
+  "diferencias": 0,
+  "faltantes": 0,
+  "sobrantes": 0,
+  "aserciones_adicionales_aprobadas": [
+    "incluye todos los endpoints declarados en la matriz",
+    "deniega el alcance de supervisor si falta su sede o área asignada"
+  ],
+  "resultado": "Aprobado"
+}

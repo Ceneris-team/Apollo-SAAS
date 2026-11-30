@@ -1,0 +1,58 @@
+  console.info
+    CP-142 Inventario NestJS ["AppController.getHello","AreasController.crear","AreasController.desactivar","AreasController.eliminar","AreasController.listar","AreasController.reactivar","AreasController.renombrar","AuthController.cambiarPassword","AuthController.login","AuthController.logout","AuthController.refresh","AuthController.yo","CapacitacionesController.crear","CapacitacionesController.listar","CargaUsuariosController.plantilla","CargaUsuariosController.procesar","CatalogosController.crear","CatalogosController.listar","EmpresasController.actualizarTema","EmpresasController.auditoria","EmpresasController.crear","EmpresasController.crearAdministrador","EmpresasController.listar","EmpresasController.reactivar","EmpresasController.restablecerPasswordAdministrador","EmpresasController.suspender","PuestosController.actualizar","PuestosController.crear","PuestosController.desactivar","PuestosController.eliminar","PuestosController.listar","PuestosController.reactivar","SedesController.actualizar","SedesController.crear","SedesController.desactivar","SedesController.listar","SedesController.reactivar","UsuariosController.buscar","UsuariosController.crear","UsuariosController.desactivar","UsuariosController.reactivar","UsuariosController.restablecerPassword","UsuariosController.sugerir"]
+
+      at Object.<anonymous> (test/qa-ht07-autorizacion.e2e-spec.ts:136:13)
+
+FAIL test/qa-ht07-autorizacion.e2e-spec.ts
+  APO-347 · Autorización HTTP en NestJS
+    √ CP-138 · responde 403 a una sesión de trabajador (65 ms)
+    √ CP-139 · responde 403 a un supervisor sin sedeId asignada (10 ms)
+    √ CP-139 · responde 403 a un supervisor sin areaId asignada (9 ms)
+    × CP-140 · aplica empresa, sede y área en listado y conteo (17 ms)
+    × CP-141 · permite consultar al administrador de empresa (13 ms)
+    √ CP-142 · registra el inventario de endpoints del grafo real de NestJS (26 ms)
+
+  ● APO-347 · Autorización HTTP en NestJS › CP-140 · aplica empresa, sede y área en listado y conteo
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: ObjectContaining {"where": {"activo": true, "areaId": "area-qa", "empresaId": "empresa-qa", "sedeId": "sede-qa"}}
+    Received: {"orderBy": [{"apellidos": "asc"}, {"nombres": "asc"}, {"id": "asc"}], "select": {"activo": true, "apellidos": true, "area": {"select": {"id": true, "nombre": true}}, "creadoEn": true, "debeCambiarPassword": true, "email": true, "id": true, "nombres": true, "numeroDocumento": true, "puesto": {"select": {"id": true, "nombre": true}}, "rol": true, "sede": {"select": {"id": true, "nombre": true}}, "tipoDocumento": true, "usuario": true}, "skip": 0, "take": 20, "where": {"AND": [], "activo": true, "areaId": "area-qa", "empresaId": "empresa-qa", "sedeId": "sede-qa"}}
+
+    Number of calls: 1
+
+       98 |       activo: true,
+       99 |     };
+    > 100 |     expect(usuario.findMany).toHaveBeenCalledWith(
+          |                              ^
+      101 |       expect.objectContaining({ where }),
+      102 |     );
+      103 |     expect(usuario.count).toHaveBeenCalledWith({ where });
+
+      at Object.<anonymous> (test/qa-ht07-autorizacion.e2e-spec.ts:100:30)
+
+  ● APO-347 · Autorización HTTP en NestJS › CP-141 · permite consultar al administrador de empresa
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: ObjectContaining {"where": {"activo": true, "empresaId": "empresa-qa"}}
+    Received: {"orderBy": [{"apellidos": "asc"}, {"nombres": "asc"}, {"id": "asc"}], "select": {"activo": true, "apellidos": true, "area": {"select": {"id": true, "nombre": true}}, "creadoEn": true, "debeCambiarPassword": true, "email": true, "id": true, "nombres": true, "numeroDocumento": true, "puesto": {"select": {"id": true, "nombre": true}}, "rol": true, "sede": {"select": {"id": true, "nombre": true}}, "tipoDocumento": true, "usuario": true}, "skip": 0, "take": 20, "where": {"AND": [], "activo": true, "empresaId": "empresa-qa"}}
+
+    Number of calls: 1
+
+      108 |       .expect(200)
+      109 |       .expect({ items: [], total: 0, pagina: 1, tamano: 20, paginas: 0 });
+    > 110 |     expect(usuario.findMany).toHaveBeenCalledWith(
+          |                              ^
+      111 |       expect.objectContaining({
+      112 |         where: { empresaId: sesion.tenantId, activo: true },
+      113 |       }),
+
+      at Object.<anonymous> (test/qa-ht07-autorizacion.e2e-spec.ts:110:30)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 4 passed, 6 total
+Snapshots:   0 total
+Time:        3.307 s
+Ran all test suites within paths "test/qa-ht07-autorizacion.e2e-spec.ts".
+Test results written to: ..\..\qa\apollo\03_Evidencias\HT07\R1-c85c03a\jest-autorizacion-http.json

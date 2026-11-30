@@ -1,0 +1,21 @@
+  console.info
+    CP-142 Inventario NestJS ["AppController.getHello","AreasController.crear","AreasController.desactivar","AreasController.eliminar","AreasController.listar","AreasController.reactivar","AreasController.renombrar","AuthController.cambiarPassword","AuthController.login","AuthController.logout","AuthController.refresh","AuthController.yo","CapacitacionesController.crear","CapacitacionesController.listar","CargaUsuariosController.plantilla","CargaUsuariosController.procesar","CatalogosController.crear","CatalogosController.listar","EmpresasController.actualizarTema","EmpresasController.auditoria","EmpresasController.crear","EmpresasController.crearAdministrador","EmpresasController.listar","EmpresasController.reactivar","EmpresasController.restablecerPasswordAdministrador","EmpresasController.suspender","PuestosController.actualizar","PuestosController.crear","PuestosController.desactivar","PuestosController.eliminar","PuestosController.listar","PuestosController.reactivar","SedesController.actualizar","SedesController.crear","SedesController.desactivar","SedesController.listar","SedesController.reactivar","UsuariosController.buscar","UsuariosController.crear","UsuariosController.desactivar","UsuariosController.reactivar","UsuariosController.restablecerPassword","UsuariosController.sugerir"]
+
+      at Object.<anonymous> (test/qa-ht07-autorizacion.e2e-spec.ts:143:13)
+
+PASS test/qa-ht07-autorizacion.e2e-spec.ts
+  APO-347 · Autorización HTTP en NestJS
+    √ CP-138 · responde 403 a una sesión de trabajador (55 ms)
+    √ CP-139 · responde 403 a un supervisor sin asignación de tenantId (12 ms)
+    √ CP-139 · responde 403 a un supervisor sin asignación de sedeId (19 ms)
+    √ CP-139 · responde 403 a un supervisor sin asignación de areaId (7 ms)
+    √ CP-140 · aplica empresa, sede y área en listado y conteo (17 ms)
+    √ CP-141 · permite consultar al administrador de empresa (11 ms)
+    √ CP-142 · registra el inventario de endpoints del grafo real de NestJS (22 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        3.278 s, estimated 4 s
+Ran all test suites within paths "test/qa-ht07-autorizacion.e2e-spec.ts".
+Test results written to: ..\..\qa\apollo\03_Evidencias\HT07\R1-c85c03a\jest-autorizacion-http-confirmacion.json

@@ -1,0 +1,40 @@
+{
+  "commit_funcional": "c85c03a3fd8cc8fa0ff6ad47868e726e51168ca1",
+  "rama_qa": "qa-elliot",
+  "sha_base_qa": "fce46494e4218f6069c61a1c02117d21d21675f8",
+  "fuentes": [
+    "jest-autorizacion-http-confirmacion.txt",
+    "jest-autorizacion-unit.json",
+    "apps/api/prisma/schema.prisma"
+  ],
+  "controladores": 10,
+  "rutas_registradas": 43,
+  "roles": [
+    "SUPERADMIN",
+    "ADMINISTRADOR_EMPRESA",
+    "SUPERVISOR",
+    "TRABAJADOR"
+  ],
+  "pares_esperados": 172,
+  "pares_aprobados": 172,
+  "faltantes": 0,
+  "sobrantes": 0,
+  "decisiones_por_rol": {
+    "SUPERADMIN": {
+      "permite": 14,
+      "deniega": 29
+    },
+    "ADMINISTRADOR_EMPRESA": {
+      "permite": 35,
+      "deniega": 8
+    },
+    "SUPERVISOR": {
+      "permite": 9,
+      "deniega": 34
+    },
+    "TRABAJADOR": {
+      "permite": 6,
+      "deniega": 37
+    }
+  }
+}
