@@ -268,7 +268,7 @@ describe('HU-06 login y sesión', () => {
       colorAcento: null,
     };
     expect(result.usuario.empresa).toEqual(marca);
-    expect((await auth.resolverSesion(result.token))?.usuario.empresa).toEqual(
+    expect((await auth.resolverSesion(result.accessToken))?.usuario.empresa).toEqual(
       marca,
     );
   });
