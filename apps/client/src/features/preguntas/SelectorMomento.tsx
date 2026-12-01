@@ -111,7 +111,8 @@ export function SelectorMomento({ cursoId, capsulas, capsulaId, segundo, otras, 
       <p className='text-[12px] text-ds-text-secondary'>
         {segundo !== null ? <>El video se pausará en <strong className='text-ds-text tabular-nums'>{tiempoCorto(segundo)}</strong> para mostrar la pregunta.</> : 'Reproduce el video y pausa donde quieras la pregunta.'}
         {video && <> Atajo: tecla <kbd className='rounded border border-ds-border px-1'>M</kbd>.</>}
-        {otras.length > 0 && <> Los puntos grises son las otras {otras.length} {otras.length === 1 ? 'pregunta' : 'preguntas'} de esta cápsula.</>}
+        {otras.length === 1 && <> El punto gris es la otra pregunta de esta cápsula.</>}
+        {otras.length > 1 && <> Los puntos grises son las otras {otras.length} preguntas de esta cápsula.</>}
       </p>
       {cercana && !error && <p className='text-[12px] text-ds-danger'>Muy cerca de «{cercana.enunciado}» ({tiempoCorto(cercana.segundo)}).</p>}
     </>}
