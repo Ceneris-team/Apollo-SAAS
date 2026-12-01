@@ -1,0 +1,3 @@
+# Preserve the original bytes of the execution evidence.
+*.json -text -whitespace
+tsc-exit.txt -text -whitespace
