@@ -174,7 +174,7 @@ export function NuevaEmpresaModal({ onCreada, onCerrar }: {
                 className={cn(
                   'flex h-[83px] w-[115px] shrink-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-ds-control',
                   'border border-dashed text-[12px] text-ds-text-secondary transition-colors duration-150 hover:bg-ds-input',
-                  errores.logo ? 'border-ds-danger' : arrastrando ? 'border-ds-accent bg-ds-accent-subtle' : 'border-[#c9d0da] bg-ds-surface',
+                  errores.logo ? 'border-ds-danger' : arrastrando ? 'border-ds-accent bg-ds-accent-subtle' : 'border-input bg-ds-surface',
                 )}
               >
                 {vista ? (

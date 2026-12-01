@@ -3,6 +3,8 @@
 /* Animaciones de los componentes de shadcn/ui (animate-in, fade-in-0, zoom-in-95…). */
 @import 'tw-animate-css';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ───────────── Design System APOLLO ─────────────
    Tres capas de tokens:
    1. Semántica (:root): nombres de shadcn/ui (--primary, --background, --border…) más
@@ -14,6 +16,7 @@
       semántica, de modo que las pantallas existentes también responden al tema.
    Los componentes nuevos deben usar los nombres semánticos; ds-* queda por compatibilidad. */
 :root {
+  color-scheme: light;
   --background: #f8f9fb;
   --foreground: #172033;
   --card: #ffffff;
@@ -21,15 +24,7 @@
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
 
-  /* Marca: lo que podrá personalizar cada empresa. */
-  --primary: #142a44;
-  --primary-hover: #20517e;
   --primary-foreground: #ffffff;
-  /* Acento de marca fuerte (enlaces, foco, iconos destacados). */
-  --accent-strong: #155ba1;
-  /* En shadcn, "accent" es el fondo suave de hover/selección (items de menú, ghost). */
-  --accent: #eaf2fa;
-  --accent-foreground: var(--accent-strong);
 
   --secondary: #f0f2f6;
   --secondary-hover: #e6e9ef;
@@ -43,7 +38,6 @@
   --input: #e2e6ed;
   /* Fondo de inputs y selects. */
   --field: #f7f8fa;
-  --ring: var(--accent-strong);
 
   /* Estados: fijos, no personalizables por empresa (significado de cumplimiento). */
   --destructive: #b42330;
@@ -55,6 +49,72 @@
   --inactive: #8a6270;
   --inactive-subtle: #f9eff1;
   --overlay: rgb(19 25 34 / 0.42);
+}
+
+:root,
+[data-marca] {
+  --primary: var(--marca-primary, #142a44);
+  --primary-hover: var(--marca-primary-hover, #20517e);
+  --accent-strong: var(--marca-accent-strong, #155ba1);
+  --accent: var(--marca-accent, #eaf2fa);
+  --accent-foreground: var(--accent-strong);
+  --ring: var(--accent-strong);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #0f1726;
+  --foreground: #e7edf6;
+  --card: #172233;
+  --popover: #1b293b;
+  --primary-foreground: #101827;
+  --secondary: #243348;
+  --secondary-hover: #30435d;
+  --muted: #243348;
+  --muted-foreground: #aab9cd;
+  --border: #34465e;
+  --input: #465a74;
+  --field: #111c2c;
+  --destructive: #ff9ba8;
+  --destructive-hover: #ffacb7;
+  --destructive-foreground: #3c0d17;
+  --destructive-subtle: #462431;
+  --success: #7fe3ba;
+  --success-subtle: #183a33;
+  --inactive: #e3b1c4;
+  --inactive-subtle: #3e2b3a;
+  --overlay: rgb(3 8 18 / 0.65);
+
+  /* Colores del dashboard anterior. */
+  --color-apollo-azul: var(--primary);
+  --color-apollo-fondo: var(--background);
+  --color-surface: var(--background);
+  --color-surface-container-lowest: var(--card);
+  --color-surface-container-low: var(--field);
+  --color-surface-container: var(--secondary);
+  --color-surface-container-high: var(--secondary-hover);
+  --color-surface-container-highest: #364a64;
+  --color-on-surface: var(--foreground);
+  --color-on-surface-variant: var(--muted-foreground);
+  --color-outline: var(--muted-foreground);
+  --color-on-primary: var(--primary-foreground);
+  --color-primary-container: var(--accent);
+  --color-on-primary-container: var(--accent-foreground);
+  --color-tertiary: var(--success);
+  --color-tertiary-container: var(--success-subtle);
+  --color-on-tertiary-container: var(--success);
+  --color-error: var(--destructive);
+  --color-on-error: var(--destructive-foreground);
+  --color-error-container: var(--destructive-subtle);
+  --color-on-error-container: var(--destructive);
+}
+
+:root.dark,
+.dark [data-marca] {
+  --primary: color-mix(in srgb, var(--marca-primary, #2869a8) 40%, white);
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, white);
+  --accent-strong: color-mix(in srgb, var(--marca-accent-strong, #176abc) 35%, white);
+  --accent: color-mix(in srgb, var(--accent-strong) 14%, var(--card));
 }
 
 /* Fuente fuera de `inline`: la usan body y el preflight de Tailwind vía var(--font-sans). */
@@ -184,10 +244,6 @@
   --text-code-sm: 0.75rem;
 }
 
-html {
-  color-scheme: light;
-}
-
 body {
   background: var(--color-surface);
   color: var(--color-on-surface);
@@ -209,9 +265,13 @@ body {
   stroke-width: 1.65;
 }
 
-/* Foco visible y consistente en todos los controles del design system. En la capa
-   base para que los campos puedan sustituirlo por su propio anillo (utilidades). */
 @layer base {
+  button:not(:disabled):not([aria-disabled='true']),
+  [role='button']:not(:disabled):not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  /* Los campos pueden sustituir el anillo de foco con utilidades. */
   .ds-app :focus-visible,
   .ds-modal :focus-visible {
     outline: 2px solid var(--ring);

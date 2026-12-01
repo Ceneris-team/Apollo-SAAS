@@ -1,11 +1,13 @@
 import { Toaster as Sonner } from 'sonner';
+import { useModoTema } from '../../lib/modoTema';
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 export function Toaster({ ...props }: ToasterProps) {
+  const { resuelto } = useModoTema();
   return (
     <Sonner
-      theme="light"
+      theme={resuelto}
       className="toaster group"
       toastOptions={{
         classNames: {

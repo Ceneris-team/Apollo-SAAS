@@ -156,7 +156,7 @@ export function Pagination({ pagina, paginas, onPagina, deshabilitada }: {
         : (
           <button key={n} type='button' disabled={deshabilitada} aria-current={n === pagina ? 'page' : undefined}
             aria-label={`Página ${n}`} onClick={() => n !== pagina && onPagina(n)}
-            className={cn(base, n === pagina ? 'bg-ds-primary font-medium text-white' : 'text-ds-text hover:bg-ds-secondary')}>
+            className={cn(base, n === pagina ? 'bg-ds-primary font-medium text-primary-foreground' : 'text-ds-text hover:bg-ds-secondary')}>
             {n}
           </button>
         ))}

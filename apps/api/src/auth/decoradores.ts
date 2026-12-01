@@ -51,3 +51,9 @@ export const UsuarioActual = createParamDecorator(
   (_: unknown, ctx: ExecutionContext): UsuarioSesion =>
     ctx.switchToHttp().getRequest<{ usuario: UsuarioSesion }>().usuario,
 );
+
+export const FamiliaSesionActual = createParamDecorator(
+  (_: unknown, ctx: ExecutionContext): string =>
+    ctx.switchToHttp().getRequest<{ familiaSesionId: string }>()
+      .familiaSesionId,
+);

@@ -71,6 +71,10 @@ model Usuario {
   /// (migración hu10_busqueda_usuarios); no escribirlo desde la aplicación.
   busqueda            String         @default("") @db.VarChar(300)
   creadoEn            DateTime       @default(now()) @map("creado_en")
+  telefono            String?        @db.VarChar(16)
+  regionPerfil        RegionPerfil   @default(ES_PE) @map("region_perfil")
+  perfilActualizadoEn DateTime?      @map("perfil_actualizado_en") @db.Timestamptz(6)
+  passwordCambiadoEn  DateTime?      @map("password_cambiado_en") @db.Timestamptz(6)
 
   empresa   Empresa?           @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   sede      Sede?              @relation(fields: [sedeId], references: [id], onDelete: Restrict)
@@ -79,18 +83,57 @@ model Usuario {
   capacitaciones Capacitacion[]
   auditoria AuditoriaEmpresa[]
   sesiones  Sesion[]
+  fotoPerfil FotoPerfil?
+  preferenciasPerfil PreferenciasPerfil?
 
   /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
   @@unique([empresaId, email])
   @@unique([empresaId, usuario])
   @@unique([empresaId, tipoDocumento, numeroDocumento])
   @@index([empresaId])
-  // HU-10: además hay índices de trigramas (GIN) en busqueda y numero_documento,
-  // creados a mano en la migración porque Prisma no los modela.
+  // La migración de búsqueda habilita la extensión pg_trgm para estos índices.
+  @@index([busqueda(ops: raw("gin_trgm_ops"))], type: Gin, map: "usuarios_busqueda_trgm_idx")
+  @@index([numeroDocumento(ops: raw("gin_trgm_ops"))], type: Gin, map: "usuarios_numero_documento_trgm_idx")
   @@index([empresaId, sedeId], map: "usuarios_empresa_sede_idx")
   @@index([empresaId, puestoId], map: "usuarios_empresa_puesto_idx")
   @@index([empresaId, apellidos, nombres], map: "usuarios_empresa_orden_idx")
   @@map("usuarios")
+}
+
+enum RegionPerfil {
+  ES_PE
+  ES_ES
+  EN_US
+}
+
+enum FrecuenciaResumen {
+  DIARIA
+  SEMANAL
+  MENSUAL
+  DESACTIVADA
+}
+
+model FotoPerfil {
+  usuarioId String @id @map("usuario_id") @db.Uuid
+  tipo      String @db.VarChar(24)
+  contenido Bytes
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@map("fotos_perfil")
+}
+
+model PreferenciasPerfil {
+  usuarioId        String @id @map("usuario_id") @db.Uuid
+  frecuencia       FrecuenciaResumen @default(SEMANAL)
+  nuevosAccesos    Boolean @default(true) @map("nuevos_accesos")
+  intentosFallidos Boolean @default(true) @map("intentos_fallidos")
+  cambiosSeguridad Boolean @default(true) @map("cambios_seguridad")
+  nuevasEmpresas   Boolean @default(true) @map("nuevas_empresas")
+  estadoEmpresas   Boolean @default(true) @map("estado_empresas")
+  facturacion      Boolean @default(false)
+  usuario          Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@map("preferencias_perfil")
 }
 
 enum AccionEmpresa {
@@ -208,6 +251,7 @@ model Sesion {
   ultimaActividad  DateTime  @default(now()) @map("ultima_actividad") @db.Timestamptz(6)
   expiraEn         DateTime  @map("expira_en") @db.Timestamptz(6)
   revocadaEn       DateTime? @map("revocada_en") @db.Timestamptz(6)
+  agente          String?   @db.VarChar(512)
 
   usuario       Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
   empresa       Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)

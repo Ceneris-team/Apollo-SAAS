@@ -1,11 +1,18 @@
-import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  UnauthorizedException,
+  ValidationPipe,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { AuthService } from './auth.service';
-import { CambiarPasswordDto } from './cambiar-password.dto';
+import {
+  CambiarClavePerfilDto,
+  CambiarPasswordDto,
+} from './cambiar-password.dto';
 import {
   JWT_ACCESS_AUDIENCE,
   JWT_ACCESS_ISSUER,
@@ -22,6 +29,7 @@ import {
   MSJ_SESION,
 } from './mensajes';
 import { hashPassword, verifyPassword } from './password';
+import { ActualizarPerfilDto } from './perfil.dto';
 import { SesionGuard } from './sesion.guard';
 
 const EMPRESA_ID = '51e842e7-778f-48fd-9386-c284fe719212';
@@ -86,7 +94,8 @@ function crearDb() {
         if (
           where.id !== cuenta.id ||
           where.passwordHash !== cuenta.passwordHash ||
-          !cuenta.debeCambiarPassword
+          where.debeCambiarPassword !== cuenta.debeCambiarPassword ||
+          where.activo !== cuenta.activo
         )
           return { count: 0 };
         Object.assign(cuenta, data);
@@ -268,9 +277,9 @@ describe('HU-06 login y sesión', () => {
       colorAcento: null,
     };
     expect(result.usuario.empresa).toEqual(marca);
-    expect((await auth.resolverSesion(result.accessToken))?.usuario.empresa).toEqual(
-      marca,
-    );
+    expect(
+      (await auth.resolverSesion(result.accessToken))?.usuario.empresa,
+    ).toEqual(marca);
   });
 
   it('responde con el mismo error genérico para una clave o usuario incorrectos', async () => {
@@ -425,13 +434,13 @@ describe('HU-07 cambiar la contraseña temporal', () => {
     });
     const result = await auth.cambiarPassword(USUARIO_ID, sesion.accessToken, {
       passwordActual: 'Temporal-123',
-      passwordNueva: 'MiClave2026',
+      passwordNueva: 'MiClave2026!',
     });
 
     expect(result.debeCambiarPassword).toBe(false);
-    expect(await verifyPassword('MiClave2026', state.cuenta.passwordHash)).toBe(
-      true,
-    );
+    expect(
+      await verifyPassword('MiClave2026!', state.cuenta.passwordHash),
+    ).toBe(true);
     expect(
       await verifyPassword('Temporal-123', state.cuenta.passwordHash),
     ).toBe(false);
@@ -455,7 +464,7 @@ describe('HU-07 cambiar la contraseña temporal', () => {
     await expect(
       auth.cambiarPassword(USUARIO_ID, sesion.accessToken, {
         passwordActual: 'Incorrecta-123',
-        passwordNueva: 'MiClave2026',
+        passwordNueva: 'MiClave2026!',
       }),
     ).rejects.toThrow(MSJ_PASSWORD_ACTUAL);
     expect(state.cuenta.debeCambiarPassword).toBe(true);
@@ -486,23 +495,112 @@ describe('HU-07 cambiar la contraseña temporal', () => {
     await expect(
       auth.cambiarPassword(USUARIO_ID, sesion.accessToken, {
         passwordActual: 'Temporal-123',
-        passwordNueva: 'MiClave2026',
+        passwordNueva: 'MiClave2026!',
       }),
     ).rejects.toThrow(MSJ_PASSWORD_NO_PENDIENTE);
   });
 
-  it('valida ocho caracteres, letras y números en el API', () => {
-    const errores = (passwordNueva: string) =>
-      validateSync(
-        plainToInstance(CambiarPasswordDto, {
-          passwordActual: 'Temporal-123',
-          passwordNueva,
-        }),
-      ).length;
-    expect(errores('Abc12')).toBeGreaterThan(0);
-    expect(errores('soloLetras')).toBeGreaterThan(0);
-    expect(errores('12345678')).toBeGreaterThan(0);
-    expect(errores('Contraseña1')).toBe(0);
+  it('aplica la política de longitud y complejidad en ambos flujos', () => {
+    for (const dto of [CambiarPasswordDto, CambiarClavePerfilDto]) {
+      const errores = (passwordNueva: string) =>
+        validateSync(
+          plainToInstance(dto, {
+            passwordActual: 'anterior',
+            passwordNueva,
+            passwordConfirmacion: passwordNueva,
+          }),
+        ).map(({ property }) => property);
+
+      for (const invalida of [
+        'Abcdefg1!',
+        'sinmayuscula1!',
+        'SINMINUSCULA1!',
+        'SinNumero!',
+        'SinSimbolo1',
+        'SinSimbolo1 ',
+        `Aa1!${'a'.repeat(125)}`,
+      ]) {
+        expect(errores(invalida)).toContain('passwordNueva');
+      }
+
+      expect(errores('Äbcdefgh1!')).toEqual([]);
+      expect(errores(`Aa1!${'😀'.repeat(124)}`)).toEqual([]);
+    }
+  });
+});
+
+describe('Perfil de la cuenta', () => {
+  const pipe = new ValidationPipe({
+    transform: true,
+    whitelist: true,
+    forbidNonWhitelisted: true,
+  });
+
+  it('acepta un PATCH parcial con valores nulos solo donde el esquema los admite', async () => {
+    const metadata = { type: 'body' as const, metatype: ActualizarPerfilDto };
+    await expect(
+      pipe.transform({ nombres: ' Ana ', telefono: null }, metadata),
+    ).resolves.toMatchObject({ nombres: 'Ana', telefono: null });
+    await expect(
+      pipe.transform({ apellidos: '  ' }, metadata),
+    ).rejects.toMatchObject({ status: 400 });
+    await expect(
+      pipe.transform({ nombres: null }, metadata),
+    ).rejects.toMatchObject({ status: 400 });
+    await expect(
+      pipe.transform({ rol: 'SUPERADMIN', passwordHash: 'valor' }, metadata),
+    ).rejects.toMatchObject({ status: 400 });
+  });
+
+  it('exige que la confirmación coincida antes del cambio de contraseña del perfil', async () => {
+    const metadata = { type: 'body' as const, metatype: CambiarClavePerfilDto };
+    const datos = { passwordActual: 'anterior', passwordNueva: 'MiClave2026!' };
+    await expect(pipe.transform(datos, metadata)).rejects.toMatchObject({
+      status: 400,
+    });
+    await expect(
+      pipe.transform(
+        { ...datos, passwordConfirmacion: 'OtraClave2026!' },
+        metadata,
+      ),
+    ).rejects.toMatchObject({ status: 400 });
+    await expect(
+      pipe.transform(
+        { ...datos, passwordConfirmacion: datos.passwordNueva },
+        metadata,
+      ),
+    ).resolves.toMatchObject(datos);
+  });
+
+  it('rechaza un cambio desde una sesión revocada y conserva la sesión legítima al guardar', async () => {
+    const state = crearDb();
+    state.cuenta.passwordHash = await hashPassword('anterior');
+    const auth = new AuthService(state.db as any, state.jwt);
+    const login = {
+      usuario: 'ana.demo',
+      password: 'anterior',
+      subdominio: 'demo',
+    };
+    const actual = await auth.login(login);
+    const otra = await auth.login(login);
+    const revocada = await auth.login(login);
+    const sesionActual = (await auth.resolverSesion(actual.accessToken))!;
+    const sesionRevocada = (await auth.resolverSesion(revocada.accessToken))!;
+    await auth.cerrarSesion(revocada.refreshToken, revocada.accessToken);
+
+    const dto = { passwordActual: 'anterior', passwordNueva: 'MiClave2026!' };
+    await expect(
+      auth.actualizarPassword(USUARIO_ID, sesionRevocada.familiaId, dto),
+    ).rejects.toThrow(UnauthorizedException);
+    await expect(
+      auth.actualizarPassword(USUARIO_ID, sesionActual.familiaId, dto),
+    ).resolves.toMatchObject({ debeCambiarPassword: false });
+    expect(
+      await verifyPassword(dto.passwordNueva, state.cuenta.passwordHash),
+    ).toBe(true);
+    expect(state.cuenta.passwordCambiadoEn).toBeInstanceOf(Date);
+    expect(await auth.resolverSesion(actual.accessToken)).not.toBeNull();
+    expect(await auth.resolverSesion(otra.accessToken)).toBeNull();
   });
 });
 

@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BookOpen, Building2, ChevronRight, Layers, LogOut, MapPin, Menu, Users, X } from 'lucide-react'
-import { cerrarSesion, obtenerUsuarioSesion } from '../../lib/sesion'
+import { BookOpen, Building2, ChevronRight, House, Layers, LogOut, MapPin, Menu, Users, X } from 'lucide-react'
+import { cerrarSesion, NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
 import { cn } from '../../lib/cn'
 import { LogoIcono, LogoMarca } from '../Logo'
+import { MenuPerfil } from '../MenuPerfil'
+import { SelectorTema } from '../SelectorTema'
 import { IconButton } from '../ui/Button'
 
-type Rol = 'SUPERADMIN' | 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR'
+type Rol = 'SUPERADMIN' | 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR' | 'TRABAJADOR'
 
 interface ItemNav { etiqueta: string; href: string; icono: ReactNode }
 
 /** Navegación por rol: solo módulos con ruta y permisos reales. */
 const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
+  TRABAJADOR: [{ seccion: 'Apollo', items: [{ etiqueta: 'Inicio', href: '/', icono: <House aria-hidden /> }] }],
   SUPERVISOR: [{ seccion: 'Formación', items: [{ etiqueta: 'Capacitaciones', href: '/supervisor/capacitaciones', icono: <BookOpen aria-hidden /> }] }],
   ADMINISTRADOR_EMPRESA: [
     { seccion: 'Formación', items: [{ etiqueta: 'Capacitaciones', href: '/admin/capacitaciones', icono: <BookOpen aria-hidden /> }] },
@@ -26,13 +29,6 @@ const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
   SUPERADMIN: [
     { seccion: 'Plataforma', items: [{ etiqueta: 'Empresas', href: '/superadmin/empresas', icono: <Building2 aria-hidden /> }] },
   ],
-}
-
-const NOMBRE_ROL: Record<string, string> = {
-  SUPERADMIN: 'Superadministrador',
-  ADMINISTRADOR_EMPRESA: 'Administrador de empresa',
-  SUPERVISOR: 'Supervisor',
-  TRABAJADOR: 'Trabajador',
 }
 
 function Navegacion({ rol, actual, compacta = false, onNavegar }: {
@@ -87,9 +83,11 @@ function BotonSalir({ compacto = false }: { compacto?: boolean }) {
  * desktop, compacto de 64 px en tablet y drawer en móvil; header de 64 px con
  * breadcrumb y el usuario y rol reales de la sesión.
  */
-export function AdminLayout({ rol, modulo, children }: { rol: Rol; modulo: string; children: ReactNode }) {
+export function AdminLayout({ rol, modulo, children, usuario }: {
+  rol: Rol; modulo: string; children: ReactNode; usuario?: string
+}) {
   const sesion = obtenerUsuarioSesion()
-  const actual = window.location.pathname.replace(/\/+$/, '')
+  const actual = window.location.pathname.replace(/\/+$/, '') || '/'
   const [drawer, setDrawer] = useState(false)
   const botonMenu = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -102,8 +100,8 @@ export function AdminLayout({ rol, modulo, children }: { rol: Rol; modulo: strin
     return () => document.removeEventListener('keydown', tecla)
   }, [drawer])
 
-  const nombre = sesion?.username ?? ''
-  const rolSesion = sesion?.role ? NOMBRE_ROL[sesion.role] ?? sesion.role : NOMBRE_ROL[rol]
+  const nombre = usuario ?? sesion?.username ?? ''
+  const rolSesion = !usuario && sesion?.role ? NOMBRE_ROL[sesion.role] ?? sesion.role : NOMBRE_ROL[rol]
 
   return (
     <div className='ds-app min-h-screen w-full font-sans'>
@@ -171,15 +169,8 @@ export function AdminLayout({ rol, modulo, children }: { rol: Rol; modulo: strin
               </span>
             </div>
           )}
-          <div className='flex min-w-0 items-center gap-3'>
-            <span aria-hidden className='flex size-[34px] shrink-0 items-center justify-center rounded-full bg-ds-accent-subtle text-[12px] font-semibold text-ds-accent'>
-              {(nombre.slice(0, 2) || '··').toUpperCase()}
-            </span>
-            <div className='hidden min-w-0 flex-col leading-tight sm:flex'>
-              <span className='truncate text-[13px] font-medium text-ds-text' title={nombre}>{nombre || 'Sesión activa'}</span>
-              <span className='truncate text-[12px] text-ds-text-secondary'>{rolSesion}</span>
-            </div>
-          </div>
+          <SelectorTema />
+          <MenuPerfil usuario={nombre} rol={rolSesion} />
         </header>
         <main id='contenido' tabIndex={-1} className='px-4 py-6 focus:outline-none sm:px-6 lg:px-8 lg:py-7'>
           <div className='mx-auto flex w-full max-w-[1400px] flex-col gap-6'>{children}</div>

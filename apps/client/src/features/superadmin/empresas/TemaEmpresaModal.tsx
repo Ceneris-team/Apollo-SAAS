@@ -5,7 +5,6 @@ import {
   CONTRASTE_MINIMO,
   TEMA_APOLLO,
   contraste,
-  variablesTema,
 } from '@apollo/shared/src/utils/tema.util'
 import type { EmpresaDto } from '@apollo/shared/src/dtos/empresa.dto'
 import { Button } from '../../../shared/components/ui/Button'
@@ -13,6 +12,7 @@ import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { Modal } from '../../../shared/components/ui/Modal'
 import { cn } from '../../../shared/lib/cn'
+import { variablesMarca } from '../../../shared/lib/tema'
 import { actualizarTemaEmpresa } from './empresasApi'
 
 type Campo = 'colorPrimario' | 'colorAcento'
@@ -55,7 +55,7 @@ export function TemaEmpresaModal({ empresa, onGuardado, onCerrar }: {
   // La vista previa solo usa colores válidos; si no, muestra el de Apollo (explícito, para
   // no heredar el tema que tenga aplicado la página).
   const valido = (campo: Campo) => (valores[campo] && !errores[campo] ? valores[campo] : null)
-  const estiloPrevia = variablesTema({
+  const estiloPrevia = variablesMarca({
     colorPrimario: valido('colorPrimario') ?? TEMA_APOLLO.colorPrimario,
     colorAcento: valido('colorAcento') ?? TEMA_APOLLO.colorAcento,
   }) as CSSProperties
@@ -127,7 +127,7 @@ export function TemaEmpresaModal({ empresa, onGuardado, onCerrar }: {
           )
         })}
 
-        <section aria-label='Vista previa' style={estiloPrevia}
+        <section aria-label='Vista previa' data-marca style={estiloPrevia}
           className='rounded-ds-card border border-border bg-background p-4'>
           <p className='text-[12px] font-medium uppercase tracking-wide text-muted-foreground'>Vista previa</p>
           <div className='mt-3 flex flex-wrap items-center gap-3'>

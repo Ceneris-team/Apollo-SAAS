@@ -134,7 +134,7 @@ function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgreg
               if (e.key === 'Escape') { e.preventDefault(); cancelar() }
             }} />
           <IconButton etiqueta={`Guardar ${textos.singular}`} onClick={agregar} disabled={guardando || !nombre.trim()}
-            className='bg-ds-primary text-white hover:bg-ds-primary-hover hover:text-white'>
+            className='bg-ds-primary text-primary-foreground hover:bg-ds-primary-hover hover:text-primary-foreground'>
             <Check aria-hidden />
           </IconButton>
           <IconButton etiqueta='Cancelar' onClick={cancelar} className='bg-ds-secondary'>

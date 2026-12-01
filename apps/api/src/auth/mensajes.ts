@@ -11,8 +11,6 @@ export const MSJ_CAMBIAR_PASSWORD =
 export const MSJ_PASSWORD_ACTUAL = 'La contraseña temporal no es correcta.';
 export const MSJ_PASSWORD_IGUAL =
   'La nueva contraseña no puede ser igual a la temporal.';
-export const MSJ_PASSWORD_REGLAS =
-  'La nueva contraseña debe tener al menos 8 caracteres, con letras y números.';
 export const MSJ_PASSWORD_NO_PENDIENTE =
   'No hay un cambio de contraseña temporal pendiente.';
 export const MSJ_REFRESH_REUTILIZADO =
