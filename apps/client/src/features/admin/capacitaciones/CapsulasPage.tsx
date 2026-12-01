@@ -153,7 +153,8 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                 <ol className='flex flex-col gap-2 p-3'>
                   {lista.map((c, i) => <FilaCapsula key={c.id} capsula={c} numero={i + 1} total={lista.length} editable={editable} movida={c.id !== guardado[i]}
                     onSubir={() => mover(c.id, -1)} onBajar={() => mover(c.id, 1)}
-                    onEditar={() => setModal({ capsula: c })} onEliminar={() => setBorrar(c)} bloqueo={bloqueoCambios} />)}
+                    onEditar={() => setModal({ capsula: c })} onEliminar={() => setBorrar(c)} bloqueo={bloqueoCambios}
+                    onVer={() => window.location.assign(`${base}/capsulas/${c.id}/diapositivas`)} />)}
                 </ol>
               </SortableContext>
               <DragOverlay dropAnimation={{ duration: 180, easing: 'cubic-bezier(0.2, 0, 0, 1)' }}>
@@ -209,9 +210,9 @@ function TarjetaCapsula({ capsula, numero, flotando, asa, acciones, movida }: {
   </div>;
 }
 
-function FilaCapsula({ capsula, numero, total, editable, movida, bloqueo, onSubir, onBajar, onEditar, onEliminar }: {
+function FilaCapsula({ capsula, numero, total, editable, movida, bloqueo, onSubir, onBajar, onEditar, onEliminar, onVer }: {
   capsula: CapsulaDto; numero: number; total: number; editable: boolean; movida: boolean; bloqueo: string | false;
-  onSubir: () => void; onBajar: () => void; onEditar: () => void; onEliminar: () => void;
+  onSubir: () => void; onBajar: () => void; onEditar: () => void; onEliminar: () => void; onVer: () => void;
 }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: capsula.id, disabled: !editable });
   return <li ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }}
@@ -225,6 +226,7 @@ function FilaCapsula({ capsula, numero, total, editable, movida, bloqueo, onSubi
       acciones={editable && <ActionMenu etiqueta={`Acciones de «${capsula.titulo}»`} acciones={[
         { etiqueta: 'Subir', icono: <ArrowUp />, onSeleccionar: onSubir, deshabilitada: numero === 1 && 'Ya es la primera' },
         { etiqueta: 'Bajar', icono: <ArrowDown />, onSeleccionar: onBajar, deshabilitada: numero === total && 'Ya es la última' },
+        ...(capsula.tipo === 'DIAPOSITIVAS' ? [{ etiqueta: 'Ver diapositivas', icono: <Eye />, onSeleccionar: onVer }] : []),
         { etiqueta: 'Editar', icono: <Pencil />, onSeleccionar: onEditar, deshabilitada: bloqueo },
         { etiqueta: 'Eliminar', icono: <Trash2 />, onSeleccionar: onEliminar, destructiva: true, deshabilitada: bloqueo },
       ]} />} />
