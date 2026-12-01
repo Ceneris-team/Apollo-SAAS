@@ -1,0 +1,13 @@
+052a443:apps/api/Dockerfile:5:RUN apk add --no-cache openssl && corepack enable
+052a443:apps/api/src/app.module.ts:15:import { JobsModule } from './jobs/jobs.module';
+052a443:apps/api/src/app.module.ts:30:    JobsModule,
+052a443:apps/api/src/materiales/materiales.module.ts:6:import { RenderWorker } from './render.worker';
+052a443:apps/api/src/materiales/materiales.module.ts:13:    RenderWorker,
+052a443:apps/api/src/materiales/render.worker.ts:32:export class RenderWorker implements OnModuleInit, OnModuleDestroy {
+052a443:apps/api/src/materiales/render.worker.ts:35:  private readonly logger = new Logger(RenderWorker.name);
+052a443:apps/api/src/materiales/render.worker.ts:43:      !process.env.S3_MATERIALES_BUCKET ||
+052a443:apps/api/src/worker.ts:4:import { JobsModule } from './jobs/jobs.module';
+052a443:apps/api/src/worker.ts:6:@Module({ imports: [JobsModule] })
+052a443:infra/cdk/src/stacks.ts:232:      file: 'apps/api/Dockerfile',
+052a443:infra/cdk/src/stacks.ts:240:      S3_BUCKET: props.data.uploadsBucket.bucketName,
+052a443:infra/cdk/src/stacks.ts:297:      command: ['sh', '-c', 'pnpm exec prisma migrate deploy && node dist/worker.js'],

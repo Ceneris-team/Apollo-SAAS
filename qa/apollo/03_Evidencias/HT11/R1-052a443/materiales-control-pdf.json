@@ -1,0 +1,26 @@
+[
+  {
+    "archivo": "control-50-paginas.pdf",
+    "repeticion": 1,
+    "esperado": "LISTO",
+    "segundos": 58.248,
+    "api": {
+      "http": 200,
+      "id": "07c796f3-7972-4195-ac33-34771220fc7c",
+      "nombre": "control-50-paginas.pdf",
+      "estado": "LISTO",
+      "motivo": null,
+      "renderEstado": "LISTO",
+      "renderMotivo": null
+    },
+    "postgresql": {
+      "estado": "LISTO",
+      "motivo": null,
+      "renderEstado": "LISTO",
+      "renderMotivo": null
+    },
+    "archivosGenerados": 151,
+    "paginasVerificadas": 50,
+    "comprobacion": "PASA"
+  }
+]
