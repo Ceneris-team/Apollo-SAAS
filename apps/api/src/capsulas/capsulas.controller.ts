@@ -14,9 +14,9 @@ import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import {
   ActualizarCapsulaDto,
   CrearCapsulaDto,
+  EliminarCapsulaDto,
   ReordenarCapsulasDto,
   TramoDiapositivasDto,
-  VersionDto,
 } from './capsulas.dto';
 import { DiapositivasService } from './diapositivas.service';
 import { CapsulasService } from './capsulas.service';
@@ -65,9 +65,9 @@ export class CapsulasController {
     @UsuarioActual() s: UsuarioSesion,
     @Param('cursoId', ParseUUIDPipe) c: string,
     @Param('id', ParseUUIDPipe) id: string,
-    @Query() q: VersionDto,
+    @Query() q: EliminarCapsulaDto,
   ) {
-    return this.servicio.eliminar(s, c, id, q.version);
+    return this.servicio.eliminar(s, c, id, q.version, q.desanclarPreguntas);
   }
   /** HU-20: imágenes de una cápsula de diapositivas, con URLs firmadas para el tramo pedido. */
   @Get('capsulas/:id/diapositivas')

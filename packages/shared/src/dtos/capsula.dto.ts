@@ -47,7 +47,11 @@ export interface CrearCapsulaDto {
   version?: number;
 }
 
-export type ActualizarCapsulaDto = Partial<Omit<CrearCapsulaDto, 'tipo'>> & { descripcion?: string | null };
+export type ActualizarCapsulaDto = Partial<Omit<CrearCapsulaDto, 'tipo'>> & {
+  descripcion?: string | null;
+  /** HU-26: desancla las preguntas que el nuevo fragmento dejaría fuera (si no, 409 PREGUNTAS_ANCLADAS). */
+  desanclarPreguntas?: boolean;
+};
 
 export interface ReordenarCapsulasDto {
   version: number;
