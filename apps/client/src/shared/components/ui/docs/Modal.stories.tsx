@@ -20,19 +20,23 @@ function ModalDeEjemplo(props: Ejemplo) {
         {...props}
         abierto={abierto}
         onCerrar={cerrar}
-        footer={(
+        footer={
           <>
-            <Button variante='secondary' bloque onClick={cerrar}>Cancelar</Button>
-            <Button bloque onClick={cerrar}>Guardar</Button>
+            <Button variante="secondary" bloque onClick={cerrar}>
+              Cancelar
+            </Button>
+            <Button bloque onClick={cerrar}>
+              Guardar
+            </Button>
           </>
-        )}
+        }
       >
-        <div className='flex flex-col gap-3.5'>
-          <Field id='ej-nombre' label='Nombre de la sede'>
-            <input id='ej-nombre' className={claseControl} placeholder='Planta Concentradora' />
+        <div className="flex flex-col gap-3.5">
+          <Field id="ej-nombre" label="Nombre de la sede">
+            <input id="ej-nombre" className={claseControl} placeholder="Planta Concentradora" />
           </Field>
-          <Field id='ej-ubicacion' label='Ubicación' ayuda='Opcional'>
-            <input id='ej-ubicacion' className={claseControl} />
+          <Field id="ej-ubicacion" label="Ubicación" ayuda="Opcional">
+            <input id="ej-ubicacion" className={claseControl} />
           </Field>
         </div>
       </Modal>
@@ -43,7 +47,13 @@ function ModalDeEjemplo(props: Ejemplo) {
 const meta = {
   title: 'Componentes/Modal',
   component: ModalDeEjemplo,
-  args: { titulo: 'Nueva sede', subtitulo: 'Se agregará a la empresa actual.', ancho: 480, cierreLigero: true, mostrarCerrar: true },
+  args: {
+    titulo: 'Nueva sede',
+    subtitulo: 'Se agregará a la empresa actual.',
+    ancho: 480,
+    cierreLigero: true,
+    mostrarCerrar: true,
+  },
   argTypes: {
     ancho: { control: 'inline-radio', options: [440, 480, 520] },
     rol: { control: 'inline-radio', options: ['dialog', 'alertdialog'] },
@@ -80,8 +90,8 @@ export const ConIcono: Story = {
     subtitulo: 'Encabezado centrado, usado en credenciales.',
     ancho: 440,
     icono: (
-      <span className='flex size-11 items-center justify-center rounded-full bg-accent text-accent-strong'>
-        <KeyRound aria-hidden className='size-5' />
+      <span className="flex size-11 items-center justify-center rounded-full bg-accent text-accent-strong">
+        <KeyRound aria-hidden className="size-5" />
       </span>
     ),
   },
@@ -93,16 +103,29 @@ export const Confirmacion: StoryObj = {
     const [abierto, setAbierto] = useState(false)
     return (
       <>
-        <Button variante='danger' onClick={() => setAbierto(true)}>Suspender empresa</Button>
-        <ConfirmDialog abierto={abierto} titulo='¿Suspender la empresa?' textoConfirmar='Suspender' destructiva
-          onCerrar={() => setAbierto(false)} onConfirmar={() => setAbierto(false)}>
+        <Button variante="danger" onClick={() => setAbierto(true)}>
+          Suspender empresa
+        </Button>
+        <ConfirmDialog
+          abierto={abierto}
+          titulo="¿Suspender la empresa?"
+          textoConfirmar="Suspender"
+          destructiva
+          onCerrar={() => setAbierto(false)}
+          onConfirmar={() => setAbierto(false)}
+        >
           <p>Sus usuarios no podrán iniciar sesión hasta que la reactives.</p>
         </ConfirmDialog>
       </>
     )
   },
   parameters: {
-    docs: { description: { story: '`ConfirmDialog`: confirmación explícita (rol `alertdialog`, 440 px). Rojo solo si `destructiva`.' } },
+    docs: {
+      description: {
+        story:
+          '`ConfirmDialog`: confirmación explícita (rol `alertdialog`, 440 px). Rojo solo si `destructiva`.',
+      },
+    },
   },
 }
 
@@ -129,6 +152,11 @@ export const Credenciales: StoryObj = {
     )
   },
   parameters: {
-    docs: { description: { story: '`CredentialDialog`: muestra una contraseña temporal una sola vez, con botón para copiarla. Datos de ejemplo.' } },
+    docs: {
+      description: {
+        story:
+          '`CredentialDialog`: muestra una contraseña temporal una sola vez, con botón para copiarla. Datos de ejemplo.',
+      },
+    },
   },
 }

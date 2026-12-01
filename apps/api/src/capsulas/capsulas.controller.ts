@@ -31,10 +31,7 @@ export class CapsulasController {
     private readonly videoServicio: VideoCapsulaService,
   ) {}
   @Get('capsulas')
-  listar(
-    @UsuarioActual() s: UsuarioSesion,
-    @Param('cursoId', ParseUUIDPipe) c: string,
-  ) {
+  listar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string) {
     return this.servicio.listar(s, c);
   }
   @Post('capsulas')
@@ -91,10 +88,7 @@ export class CapsulasController {
     return this.videoServicio.obtener(s, c, id);
   }
   @Get('recorrido')
-  recorrido(
-    @UsuarioActual() s: UsuarioSesion,
-    @Param('cursoId', ParseUUIDPipe) c: string,
-  ) {
+  recorrido(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string) {
     return this.servicio.recorrido(s, c);
   }
 }

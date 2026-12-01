@@ -1,16 +1,8 @@
-import {
-  BadRequestException,
-  ConflictException,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { Prisma } from '../generated/prisma/client';
-import {
-  CatalogosService,
-  MSJ_PUESTO_SIN_AREA,
-  TipoCatalogo,
-} from '../usuarios/catalogos';
+import { CatalogosService, MSJ_PUESTO_SIN_AREA, TipoCatalogo } from '../usuarios/catalogos';
 import {
   AreasService,
   MSJ_AREA_CON_PUESTOS,
@@ -60,16 +52,11 @@ const puestoBD = (extra: object = {}) => ({
 
 describe('GuardarPuestoDto', () => {
   const errores = (datos: object) =>
-    validateSync(plainToInstance(GuardarPuestoDto, datos)).map(
-      (e) => e.property,
-    );
+    validateSync(plainToInstance(GuardarPuestoDto, datos)).map((e) => e.property);
 
   it('HU-15 CA1: exige nombre y área', () => {
     expect(errores({ nombre: 'Operario', areaId: AREA })).toEqual([]);
-    expect(errores({ nombre: '  ', areaId: 'x' }).sort()).toEqual([
-      'areaId',
-      'nombre',
-    ]);
+    expect(errores({ nombre: '  ', areaId: 'x' }).sort()).toEqual(['areaId', 'nombre']);
   });
 });
 
@@ -83,15 +70,9 @@ describe('HU-15: PuestosService', () => {
       puesto: {
         findMany: jest.fn().mockResolvedValue([]),
         findFirst: jest.fn().mockResolvedValue(null),
-        findUniqueOrThrow: jest
-          .fn()
-          .mockResolvedValue(puestoBD({ activo: false })),
-        create: jest
-          .fn()
-          .mockImplementation(({ data }) => Promise.resolve(puestoBD(data))),
-        update: jest
-          .fn()
-          .mockImplementation(({ data }) => Promise.resolve(puestoBD(data))),
+        findUniqueOrThrow: jest.fn().mockResolvedValue(puestoBD({ activo: false })),
+        create: jest.fn().mockImplementation(({ data }) => Promise.resolve(puestoBD(data))),
+        update: jest.fn().mockImplementation(({ data }) => Promise.resolve(puestoBD(data))),
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
         delete: jest.fn().mockResolvedValue({}),
       },
@@ -138,25 +119,25 @@ describe('HU-15: PuestosService', () => {
 
   it('CA1: el área debe existir en la empresa y estar activa', async () => {
     prisma.area.findFirst.mockResolvedValueOnce(null);
-    await expect(
-      service.crear('emp1', { nombre: 'X', areaId: AREA }),
-    ).rejects.toThrow(new BadRequestException(MSJ_AREA_DEL_PUESTO_NO_EXISTE));
+    await expect(service.crear('emp1', { nombre: 'X', areaId: AREA })).rejects.toThrow(
+      new BadRequestException(MSJ_AREA_DEL_PUESTO_NO_EXISTE),
+    );
     prisma.area.findFirst.mockResolvedValueOnce({ activa: false });
-    await expect(
-      service.crear('emp1', { nombre: 'X', areaId: AREA }),
-    ).rejects.toThrow(MSJ_AREA_DEL_PUESTO_INACTIVA);
+    await expect(service.crear('emp1', { nombre: 'X', areaId: AREA })).rejects.toThrow(
+      MSJ_AREA_DEL_PUESTO_INACTIVA,
+    );
     expect(prisma.puesto.create).not.toHaveBeenCalled();
   });
 
   it('no repite el nombre en la empresa (también por carrera en la BD)', async () => {
     prisma.puesto.findFirst.mockResolvedValueOnce({ id: 'otro' });
-    await expect(
-      service.crear('emp1', { nombre: 'operario', areaId: AREA }),
-    ).rejects.toThrow(MSJ_PUESTO_DUPLICADO);
+    await expect(service.crear('emp1', { nombre: 'operario', areaId: AREA })).rejects.toThrow(
+      MSJ_PUESTO_DUPLICADO,
+    );
     prisma.puesto.create.mockRejectedValueOnce(errorPrisma('P2002'));
-    await expect(
-      service.crear('emp1', { nombre: 'Operario', areaId: AREA }),
-    ).rejects.toThrow(new ConflictException(MSJ_PUESTO_DUPLICADO));
+    await expect(service.crear('emp1', { nombre: 'Operario', areaId: AREA })).rejects.toThrow(
+      new ConflictException(MSJ_PUESTO_DUPLICADO),
+    );
   });
 
   it('CA2: con trabajadores asignados no se elimina', async () => {
@@ -174,9 +155,7 @@ describe('HU-15: PuestosService', () => {
     existente();
     prisma.puesto.delete.mockRejectedValueOnce(errorPrisma('P2003'));
     prisma.usuario.count.mockResolvedValueOnce(1);
-    await expect(service.eliminar('emp1', PUESTO)).rejects.toThrow(
-      msjPuestoConTrabajadores(1),
-    );
+    await expect(service.eliminar('emp1', PUESTO)).rejects.toThrow(msjPuestoConTrabajadores(1));
   });
 
   it('CA2: sin trabajadores sí se elimina', async () => {
@@ -203,9 +182,9 @@ describe('HU-15: PuestosService', () => {
 
   it('no cambia de área un puesto con trabajadores', async () => {
     existente({ _count: { usuarios: 2 } });
-    await expect(
-      service.actualizar('emp1', PUESTO, { areaId: OTRA_AREA }),
-    ).rejects.toThrow(MSJ_CAMBIAR_AREA_CON_TRABAJADORES);
+    await expect(service.actualizar('emp1', PUESTO, { areaId: OTRA_AREA })).rejects.toThrow(
+      MSJ_CAMBIAR_AREA_CON_TRABAJADORES,
+    );
     expect(prisma.puesto.update).not.toHaveBeenCalled();
   });
 
@@ -218,9 +197,7 @@ describe('HU-15: PuestosService', () => {
   });
 
   it('un puesto de otra empresa responde 404', async () => {
-    await expect(service.eliminar('emp1', PUESTO)).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(service.eliminar('emp1', PUESTO)).rejects.toThrow(NotFoundException);
   });
 
   it('un puesto sin área o en un área inactiva no está disponible', async () => {
@@ -249,12 +226,8 @@ describe('HU-15: AreasService', () => {
       area: {
         findMany: jest.fn().mockResolvedValue([]),
         findFirst: jest.fn().mockResolvedValue(null),
-        create: jest
-          .fn()
-          .mockImplementation(({ data }) => Promise.resolve(areaBD(data))),
-        update: jest
-          .fn()
-          .mockImplementation(({ data }) => Promise.resolve(areaBD(data))),
+        create: jest.fn().mockImplementation(({ data }) => Promise.resolve(areaBD(data))),
+        update: jest.fn().mockImplementation(({ data }) => Promise.resolve(areaBD(data))),
         delete: jest.fn().mockResolvedValue({}),
       },
     };
@@ -268,9 +241,7 @@ describe('HU-15: AreasService', () => {
       usuarios: 0,
     });
     prisma.area.findFirst.mockResolvedValueOnce({ id: 'otra' });
-    await expect(service.crear('emp1', 'producción')).rejects.toThrow(
-      MSJ_AREA_DUPLICADA,
-    );
+    await expect(service.crear('emp1', 'producción')).rejects.toThrow(MSJ_AREA_DUPLICADA);
   });
 
   it('un área inactiva no se edita hasta reactivarla', async () => {
@@ -285,18 +256,10 @@ describe('HU-15: AreasService', () => {
   });
 
   it('con puestos o trabajadores no se elimina: solo se desactiva', async () => {
-    prisma.area.findFirst.mockResolvedValueOnce(
-      areaBD({ _count: { puestos: 2, usuarios: 0 } }),
-    );
-    await expect(service.eliminar('emp1', AREA)).rejects.toThrow(
-      MSJ_AREA_CON_PUESTOS,
-    );
-    prisma.area.findFirst.mockResolvedValueOnce(
-      areaBD({ _count: { puestos: 0, usuarios: 1 } }),
-    );
-    await expect(service.eliminar('emp1', AREA)).rejects.toThrow(
-      MSJ_AREA_CON_USUARIOS,
-    );
+    prisma.area.findFirst.mockResolvedValueOnce(areaBD({ _count: { puestos: 2, usuarios: 0 } }));
+    await expect(service.eliminar('emp1', AREA)).rejects.toThrow(MSJ_AREA_CON_PUESTOS);
+    prisma.area.findFirst.mockResolvedValueOnce(areaBD({ _count: { puestos: 0, usuarios: 1 } }));
+    await expect(service.eliminar('emp1', AREA)).rejects.toThrow(MSJ_AREA_CON_USUARIOS);
     expect(prisma.area.delete).not.toHaveBeenCalled();
   });
 
@@ -324,9 +287,7 @@ describe('HU-15: catálogos para el alta de usuarios', () => {
       },
     };
     const catalogos = new CatalogosService(prisma, {} as any, {} as any);
-    await expect(
-      catalogos.listar(TipoCatalogo.puestos, 'emp1'),
-    ).resolves.toEqual([
+    await expect(catalogos.listar(TipoCatalogo.puestos, 'emp1')).resolves.toEqual([
       { id: 'a', nombre: 'Operario', areaId: AREA, disponible: true },
       { id: 'b', nombre: 'Viejo', areaId: null, disponible: false },
     ]);

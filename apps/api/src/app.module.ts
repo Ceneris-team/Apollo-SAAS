@@ -11,10 +11,26 @@ import { EmpresasModule } from './empresas/empresas.module';
 import { OrganizacionModule } from './organizacion/organizacion.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SedesModule } from './sedes/sedes.module';
+import { UploadsModule } from './uploads/uploads.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
+import { JobsModule } from './jobs/jobs.module';
 
 @Module({
-  imports: [MaterialesModule, CapsulasModule, PreguntasModule, MisCapacitacionesModule, CapacitacionesModule, PrismaModule, AuthModule, EmpresasModule, UsuariosModule, SedesModule, OrganizacionModule],
+  imports: [
+    CapacitacionesModule,
+    MaterialesModule,
+    CapsulasModule,
+    PreguntasModule,
+    MisCapacitacionesModule,
+    PrismaModule,
+    AuthModule,
+    EmpresasModule,
+    UsuariosModule,
+    SedesModule,
+    OrganizacionModule,
+    UploadsModule,
+    JobsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -21,30 +21,23 @@ export interface PreguntaEntrada {
   esVerdadera?: boolean;
 }
 
-const normalizar = (t: string) =>
-  t.trim().replace(/\s+/g, ' ').toLocaleLowerCase('es');
+const normalizar = (t: string) => t.trim().replace(/\s+/g, ' ').toLocaleLowerCase('es');
 const ID_OPCIONES = 'abcdef';
 
 /** Valida las opciones según el tipo y devuelve las que se guardan, con ids por posición. */
 export function opcionesPregunta(p: PreguntaEntrada): Opcion[] {
   if (p.tipo === 'VERDADERO_FALSO') {
     if (p.opciones?.length)
-      throw new BadRequestException(
-        'Una pregunta de verdadero o falso no lleva opciones propias.',
-      );
+      throw new BadRequestException('Una pregunta de verdadero o falso no lleva opciones propias.');
     if (typeof p.esVerdadera !== 'boolean')
-      throw new BadRequestException(
-        'Indica si el enunciado es verdadero o falso.',
-      );
+      throw new BadRequestException('Indica si el enunciado es verdadero o falso.');
     return [
       { id: 'v', texto: 'Verdadero', correcta: p.esVerdadera },
       { id: 'f', texto: 'Falso', correcta: !p.esVerdadera },
     ];
   }
   if (p.esVerdadera !== undefined)
-    throw new BadRequestException(
-      'Solo una pregunta de verdadero o falso usa "esVerdadera".',
-    );
+    throw new BadRequestException('Solo una pregunta de verdadero o falso usa "esVerdadera".');
   const opciones = (p.opciones ?? []).map((o) => ({
     texto: o.texto.trim().replace(/\s+/g, ' '),
     correcta: o.correcta,
@@ -52,19 +45,13 @@ export function opcionesPregunta(p: PreguntaEntrada): Opcion[] {
   const multiple = p.tipo === 'OPCION_MULTIPLE';
   const minimo = multiple ? MIN_OPCIONES + 1 : MIN_OPCIONES;
   if (opciones.length < minimo || opciones.length > MAX_OPCIONES) {
-    throw new BadRequestException(
-      `Escribe entre ${minimo} y ${MAX_OPCIONES} opciones.`,
-    );
+    throw new BadRequestException(`Escribe entre ${minimo} y ${MAX_OPCIONES} opciones.`);
   }
   if (opciones.some((o) => !o.texto))
     throw new BadRequestException('Ninguna opción puede quedar vacía.');
   if (opciones.some((o) => o.texto.length > MAX_TEXTO_OPCION))
-    throw new BadRequestException(
-      `Cada opción admite hasta ${MAX_TEXTO_OPCION} caracteres.`,
-    );
-  if (
-    new Set(opciones.map((o) => normalizar(o.texto))).size !== opciones.length
-  )
+    throw new BadRequestException(`Cada opción admite hasta ${MAX_TEXTO_OPCION} caracteres.`);
+  if (new Set(opciones.map((o) => normalizar(o.texto))).size !== opciones.length)
     throw new BadRequestException('Hay opciones repetidas.');
   const correctas = opciones.filter((o) => o.correcta).length;
   if (!multiple && correctas !== 1)
@@ -94,11 +81,7 @@ export function dentroDelFragmento(segundo: number, f: Fragmento) {
  * Valida el momento en que aparece la pregunta dentro de la cápsula de video.
  * `otros` son los segundos de las demás preguntas ancladas a la misma cápsula.
  */
-export function segundoPregunta(
-  segundo: number,
-  f: Fragmento,
-  otros: number[],
-) {
+export function segundoPregunta(segundo: number, f: Fragmento, otros: number[]) {
   const s = redondear(segundo);
   if (!Number.isFinite(s) || !dentroDelFragmento(s, f)) {
     throw new BadRequestException(

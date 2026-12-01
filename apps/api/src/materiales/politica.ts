@@ -9,16 +9,30 @@ export function validarArchivo(nombre: string, bytes: number, hashes: string[], 
   if (!extension || !(FORMATOS as readonly string[]).includes(extension)) {
     throw new BadRequestException('Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.');
   }
-  if (!Number.isSafeInteger(bytes) || bytes <= 0) throw new BadRequestException('El archivo está vacío o su tamaño es inválido.');
-  if (bytes > limite) throw new PayloadTooLargeException(`El tamaño máximo por archivo de tu empresa es ${limite.toLocaleString('es-PE')} bytes (${limite / 1_000_000} MB).`);
-  if (hashes.length !== Math.ceil(bytes / PARTE_BYTES) || hashes.some(h => !/^[A-Za-z0-9+/]{43}=$/.test(h))) {
-    throw new BadRequestException('La verificación del archivo está incompleta. Selecciónalo nuevamente.');
+  if (!Number.isSafeInteger(bytes) || bytes <= 0)
+    throw new BadRequestException('El archivo está vacío o su tamaño es inválido.');
+  if (bytes > limite)
+    throw new PayloadTooLargeException(
+      `El tamaño máximo por archivo de tu empresa es ${limite.toLocaleString('es-PE')} bytes (${limite / 1_000_000} MB).`,
+    );
+  if (
+    hashes.length !== Math.ceil(bytes / PARTE_BYTES) ||
+    hashes.some((h) => !/^[A-Za-z0-9+/]{43}=$/.test(h))
+  ) {
+    throw new BadRequestException(
+      'La verificación del archivo está incompleta. Selecciónalo nuevamente.',
+    );
   }
   return extension;
 }
 
-export function validarPartes(partes: { numero: number; bytes: number; etag: string; checksum?: string }[], bytes: number, hashes: string[]) {
-  if (partes.length !== hashes.length) throw new BadRequestException('Todavía faltan partes por subir.');
+export function validarPartes(
+  partes: { numero: number; bytes: number; etag: string; checksum?: string }[],
+  bytes: number,
+  hashes: string[],
+) {
+  if (partes.length !== hashes.length)
+    throw new BadRequestException('Todavía faltan partes por subir.');
   for (let i = 0; i < partes.length; i++) {
     const p = partes[i];
     const esperado = Math.min(PARTE_BYTES, bytes - i * PARTE_BYTES);

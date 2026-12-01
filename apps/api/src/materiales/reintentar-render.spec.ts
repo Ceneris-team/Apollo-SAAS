@@ -43,10 +43,7 @@ describe('HU20: reintento de diapositivas desde materiales', () => {
       renderMotivo: null,
     });
     db.materialCapacitacion.updateMany.mockResolvedValue({ count: 1 });
-    servicio = new MaterialesService(
-      db as unknown as PrismaService,
-      {} as AlmacenMaterial,
-    );
+    servicio = new MaterialesService(db as unknown as PrismaService, {} as AlmacenMaterial);
   });
 
   it('vuelve a poner en cola un render en error y reinicia los intentos', async () => {
@@ -65,9 +62,7 @@ describe('HU20: reintento de diapositivas desde materiales', () => {
   });
 
   it('se permite aunque la capacitación ya no sea editable (no cambia el contenido)', async () => {
-    await expect(
-      servicio.reintentarRender(sesion, 'curso', 'm1'),
-    ).resolves.toBeDefined();
+    await expect(servicio.reintentarRender(sesion, 'curso', 'm1')).resolves.toBeDefined();
   });
 
   it('rechaza el reintento si las diapositivas no están en error', async () => {
@@ -75,20 +70,16 @@ describe('HU20: reintento de diapositivas desde materiales', () => {
       ...material,
       renderEstado: 'LISTO',
     });
-    await expect(
-      servicio.reintentarRender(sesion, 'curso', 'm1'),
-    ).rejects.toBeInstanceOf(ConflictException);
+    await expect(servicio.reintentarRender(sesion, 'curso', 'm1')).rejects.toBeInstanceOf(
+      ConflictException,
+    );
     expect(db.materialCapacitacion.updateMany).not.toHaveBeenCalled();
   });
 
   it('no permite reintentar materiales de capacitaciones ajenas', async () => {
     db.capacitacion.findFirst.mockResolvedValue(null);
     await expect(
-      servicio.reintentarRender(
-        { ...sesion, rol: 'SUPERVISOR' },
-        'curso',
-        'm1',
-      ),
+      servicio.reintentarRender({ ...sesion, rol: 'SUPERVISOR' }, 'curso', 'm1'),
     ).rejects.toBeInstanceOf(NotFoundException);
     expect(db.materialCapacitacion.updateMany).not.toHaveBeenCalled();
   });

@@ -17,7 +17,9 @@ export function Sidebar() {
         </div>
         <div className="px-6 pt-4">
           <div className="flex items-center justify-between rounded bg-surface-container px-4 py-2">
-            <span className="font-label-sm text-label-sm tracking-wider text-on-surface-variant">MODO EJECUTIVO</span>
+            <span className="font-label-sm text-label-sm tracking-wider text-on-surface-variant">
+              MODO EJECUTIVO
+            </span>
             <span className="h-1.5 w-1.5 rounded-full bg-tertiary" />
           </div>
         </div>
@@ -31,11 +33,18 @@ export function Sidebar() {
             )
 
             return target ? (
-              <a key={title} href={target} className="flex items-center gap-3 rounded px-5 py-3 text-apollo-azul hover:bg-surface-container-high">
+              <a
+                key={title}
+                href={target}
+                className="flex items-center gap-3 rounded px-5 py-3 text-apollo-azul hover:bg-surface-container-high"
+              >
                 {label}
               </a>
             ) : (
-              <span key={title} className="flex items-center gap-3 px-5 py-3 text-on-surface-variant">
+              <span
+                key={title}
+                className="flex items-center gap-3 px-5 py-3 text-on-surface-variant"
+              >
                 {label}
               </span>
             )
@@ -44,7 +53,9 @@ export function Sidebar() {
       </div>
       <div className="bg-surface-container-lowest p-4">
         <div className="flex items-center gap-3 px-4 py-3 text-on-surface-variant">
-          <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-outline">settings</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-outline">
+            settings
+          </span>
           <span className="font-body-md text-body-md">Configuración de Empresa</span>
         </div>
         <div className="mt-4 flex items-center justify-between px-4 pt-4 font-label-sm text-label-sm">

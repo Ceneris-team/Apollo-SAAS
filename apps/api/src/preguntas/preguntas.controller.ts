@@ -19,10 +19,7 @@ import { PreguntasService } from './preguntas.service';
 export class PreguntasController {
   constructor(private readonly servicio: PreguntasService) {}
   @Get()
-  listar(
-    @UsuarioActual() s: UsuarioSesion,
-    @Param('cursoId', ParseUUIDPipe) c: string,
-  ) {
+  listar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string) {
     return this.servicio.listar(s, c);
   }
   @Post()

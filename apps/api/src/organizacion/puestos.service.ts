@@ -14,10 +14,8 @@ export const MSJ_PUESTO_DUPLICADO = 'Ya existe un puesto con ese nombre';
 export const MSJ_PUESTO_NO_EXISTE = 'El puesto no existe en tu empresa';
 export const MSJ_PUESTO_YA_INACTIVO = 'El puesto ya está inactivo';
 export const MSJ_PUESTO_YA_ACTIVO = 'El puesto ya está activo';
-export const MSJ_EDITAR_PUESTO_INACTIVO =
-  'El puesto está inactivo: reactívalo antes de editarlo';
-export const MSJ_AREA_DEL_PUESTO_NO_EXISTE =
-  'El área seleccionada no existe en tu empresa';
+export const MSJ_EDITAR_PUESTO_INACTIVO = 'El puesto está inactivo: reactívalo antes de editarlo';
+export const MSJ_AREA_DEL_PUESTO_NO_EXISTE = 'El área seleccionada no existe en tu empresa';
 export const MSJ_AREA_DEL_PUESTO_INACTIVA =
   'El área seleccionada está inactiva: reactívala o elige otra';
 export const MSJ_CAMBIAR_AREA_CON_TRABAJADORES =
@@ -44,10 +42,8 @@ const SELECCION = {
 type PuestoBD = Prisma.PuestoGetPayload<{ select: typeof SELECCION }>;
 
 /** Admite usuarios nuevos: puesto activo dentro de un área activa. */
-export const puestoDisponible = (p: {
-  activo: boolean;
-  area: { activa: boolean } | null;
-}) => p.activo && !!p.area?.activa;
+export const puestoDisponible = (p: { activo: boolean; area: { activa: boolean } | null }) =>
+  p.activo && !!p.area?.activa;
 
 function aRespuesta({ _count, ...puesto }: PuestoBD) {
   return {
@@ -87,11 +83,7 @@ export class PuestosService {
     }
   }
 
-  async actualizar(
-    empresaId: string,
-    puestoId: string,
-    dto: ActualizarPuestoDto,
-  ) {
+  async actualizar(empresaId: string, puestoId: string, dto: ActualizarPuestoDto) {
     const actual = await this.buscar(empresaId, puestoId);
     if (!actual.activo) throw new ConflictException(MSJ_EDITAR_PUESTO_INACTIVO);
     const datos: Prisma.PuestoUncheckedUpdateInput = {};
@@ -130,9 +122,7 @@ export class PuestosService {
       data: { activo },
     });
     if (count === 0)
-      throw new ConflictException(
-        activo ? MSJ_PUESTO_YA_ACTIVO : MSJ_PUESTO_YA_INACTIVO,
-      );
+      throw new ConflictException(activo ? MSJ_PUESTO_YA_ACTIVO : MSJ_PUESTO_YA_INACTIVO);
     return aRespuesta(
       await this.prisma.puesto.findUniqueOrThrow({
         where: { id: puestoId },
@@ -149,9 +139,7 @@ export class PuestosService {
   async eliminar(empresaId: string, puestoId: string) {
     const puesto = await this.buscar(empresaId, puestoId);
     if (puesto._count.usuarios > 0)
-      throw new ConflictException(
-        msjPuestoConTrabajadores(puesto._count.usuarios),
-      );
+      throw new ConflictException(msjPuestoConTrabajadores(puesto._count.usuarios));
     try {
       await this.prisma.puesto.delete({ where: { id: puestoId } });
     } catch (error) {
@@ -159,9 +147,7 @@ export class PuestosService {
         const usuarios = await this.prisma.usuario.count({
           where: { puestoId },
         });
-        throw new ConflictException(
-          msjPuestoConTrabajadores(Math.max(usuarios, 1)),
-        );
+        throw new ConflictException(msjPuestoConTrabajadores(Math.max(usuarios, 1)));
       }
       throw error;
     }
@@ -188,16 +174,11 @@ export class PuestosService {
       select: { activa: true },
     });
     if (!area) throw new BadRequestException(MSJ_AREA_DEL_PUESTO_NO_EXISTE);
-    if (!area.activa)
-      throw new BadRequestException(MSJ_AREA_DEL_PUESTO_INACTIVA);
+    if (!area.activa) throw new BadRequestException(MSJ_AREA_DEL_PUESTO_INACTIVA);
   }
 
   /** Único por empresa sin distinguir mayúsculas, contando también los inactivos. */
-  private async exigirNombreLibre(
-    empresaId: string,
-    nombre: string,
-    excepto?: string,
-  ) {
+  private async exigirNombreLibre(empresaId: string, nombre: string, excepto?: string) {
     const existente = await this.prisma.puesto.findFirst({
       where: {
         empresaId,

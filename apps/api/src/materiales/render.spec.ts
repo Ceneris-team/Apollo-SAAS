@@ -1,20 +1,11 @@
-import {
-  claveImagen,
-  prefijoRender,
-  validarManifiesto,
-  ventanaFirma,
-} from './render';
+import { claveImagen, prefijoRender, validarManifiesto, ventanaFirma } from './render';
 import { enParalelo } from './render.worker';
 
 const hoja = { ancho: 2560, alto: 1440, lqip: 'data:image/webp;base64,AAAA' };
 
 describe('HU20: reglas del render', () => {
   it('guarda el render junto al material, en una carpeta por versión', () => {
-    const prefijo = prefijoRender(
-      'empresas/e1/capacitaciones/c1/m1.pptx',
-      'm1',
-      'abcd1234',
-    );
+    const prefijo = prefijoRender('empresas/e1/capacitaciones/c1/m1.pptx', 'm1', 'abcd1234');
     expect(prefijo).toBe('empresas/e1/capacitaciones/c1/render/m1/abcd1234/');
     expect(claveImagen(prefijo, 3, 1280)).toBe(
       'empresas/e1/capacitaciones/c1/render/m1/abcd1234/3-1280.webp',
@@ -56,9 +47,7 @@ describe('HU20: reglas del render', () => {
     const a = ventanaFirma(Date.UTC(2026, 11, 2, 10, 5));
     const b = ventanaFirma(Date.UTC(2026, 11, 2, 10, 55));
     expect(a.firmadoEn).toEqual(b.firmadoEn);
-    expect(
-      b.expiraEn.getTime() - Date.UTC(2026, 11, 2, 10, 55),
-    ).toBeGreaterThanOrEqual(3600_000);
+    expect(b.expiraEn.getTime() - Date.UTC(2026, 11, 2, 10, 55)).toBeGreaterThanOrEqual(3600_000);
   });
   it('limita las subidas simultáneas', async () => {
     let activas = 0,

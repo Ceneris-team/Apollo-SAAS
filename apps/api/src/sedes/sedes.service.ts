@@ -8,16 +8,13 @@ import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { ActualizarSedeDto, GuardarSedeDto } from './sede.dto';
 
-export const MSJ_SEDE_DUPLICADA =
-  'Ya existe una sede con ese nombre en tu empresa';
+export const MSJ_SEDE_DUPLICADA = 'Ya existe una sede con ese nombre en tu empresa';
 export const MSJ_SEDE_NO_EXISTE = 'La sede no existe en tu empresa';
-export const MSJ_VIGENCIA_INVALIDA =
-  'La fecha de fin no puede ser anterior a la fecha de inicio';
+export const MSJ_VIGENCIA_INVALIDA = 'La fecha de fin no puede ser anterior a la fecha de inicio';
 export const MSJ_FECHA_INVALIDA = 'La fecha no existe en el calendario';
 export const MSJ_SEDE_YA_INACTIVA = 'La sede ya está inactiva';
 export const MSJ_SEDE_YA_ACTIVA = 'La sede ya está activa';
-export const MSJ_EDITAR_INACTIVA =
-  'La sede está inactiva: reactívala antes de editarla';
+export const MSJ_EDITAR_INACTIVA = 'La sede está inactiva: reactívala antes de editarla';
 
 /**
  * ACTIVA: admite usuarios nuevos. INACTIVA: desactivada a mano. PROGRAMADA: su
@@ -28,13 +25,10 @@ export type EstadoSede = 'ACTIVA' | 'INACTIVA' | 'PROGRAMADA' | 'VENCIDA';
 
 /** Fecha de hoy (AAAA-MM-DD) en Perú, para comparar con la vigencia sin hora. */
 export function hoyEnPeru(ahora = new Date()) {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(
-    ahora,
-  );
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(ahora);
 }
 
-const aTexto = (fecha: Date | null) =>
-  fecha ? fecha.toISOString().slice(0, 10) : null;
+const aTexto = (fecha: Date | null) => (fecha ? fecha.toISOString().slice(0, 10) : null);
 
 export function estadoSede(
   sede: {
@@ -53,15 +47,10 @@ export function estadoSede(
 }
 
 /** Motivo visible cuando una sede no admite usuarios nuevos. */
-export const MSJ_SEDE_NO_DISPONIBLE: Record<
-  Exclude<EstadoSede, 'ACTIVA'>,
-  string
-> = {
+export const MSJ_SEDE_NO_DISPONIBLE: Record<Exclude<EstadoSede, 'ACTIVA'>, string> = {
   INACTIVA: 'La sede seleccionada está inactiva y no admite usuarios nuevos',
-  PROGRAMADA:
-    'La vigencia de la sede seleccionada aún no empieza: no admite usuarios nuevos',
-  VENCIDA:
-    'La vigencia de la sede seleccionada ya terminó: no admite usuarios nuevos',
+  PROGRAMADA: 'La vigencia de la sede seleccionada aún no empieza: no admite usuarios nuevos',
+  VENCIDA: 'La vigencia de la sede seleccionada ya terminó: no admite usuarios nuevos',
 };
 
 const SELECCION = {
@@ -175,9 +164,7 @@ export class SedesService {
       data: { activa },
     });
     if (count === 0)
-      throw new ConflictException(
-        activa ? MSJ_SEDE_YA_ACTIVA : MSJ_SEDE_YA_INACTIVA,
-      );
+      throw new ConflictException(activa ? MSJ_SEDE_YA_ACTIVA : MSJ_SEDE_YA_INACTIVA);
     return aRespuesta(
       await this.prisma.sede.findUniqueOrThrow({
         where: { id: sedeId },
@@ -202,11 +189,7 @@ export class SedesService {
   }
 
   /** HU-14 CA2: sin distinguir mayúsculas y contando también las sedes inactivas. */
-  private async exigirNombreLibre(
-    empresaId: string,
-    nombre: string,
-    excepto?: string,
-  ) {
+  private async exigirNombreLibre(empresaId: string, nombre: string, excepto?: string) {
     const existente = await this.prisma.sede.findFirst({
       where: {
         empresaId,
@@ -245,10 +228,7 @@ export function ordenarPorNombre<T extends { nombre: string }>(items: T[]) {
 
 /** Dos guardados simultáneos pueden pasar el chequeo previo: el índice único tiene la última palabra. */
 function traducirDuplicado(error: unknown) {
-  if (
-    error instanceof Prisma.PrismaClientKnownRequestError &&
-    error.code === 'P2002'
-  ) {
+  if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
     return new ConflictException(MSJ_SEDE_DUPLICADA);
   }
   return error;

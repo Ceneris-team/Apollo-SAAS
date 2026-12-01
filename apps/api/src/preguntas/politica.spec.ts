@@ -1,25 +1,16 @@
-import {
-  dentroDelFragmento,
-  formatoTiempo,
-  opcionesPregunta,
-  segundoPregunta,
-} from './politica';
+import { dentroDelFragmento, formatoTiempo, opcionesPregunta, segundoPregunta } from './politica';
 
 const op = (texto: string, correcta = false) => ({ texto, correcta });
 
 describe('HU26: opciones de la pregunta', () => {
   it('verdadero o falso arma sus dos opciones fijas', () => {
-    expect(
-      opcionesPregunta({ tipo: 'VERDADERO_FALSO', esVerdadera: false }),
-    ).toEqual([
+    expect(opcionesPregunta({ tipo: 'VERDADERO_FALSO', esVerdadera: false })).toEqual([
       { id: 'v', texto: 'Verdadero', correcta: false },
       { id: 'f', texto: 'Falso', correcta: true },
     ]);
   });
   it('verdadero o falso exige la respuesta y no admite opciones propias', () => {
-    expect(() => opcionesPregunta({ tipo: 'VERDADERO_FALSO' })).toThrow(
-      'verdadero o falso',
-    );
+    expect(() => opcionesPregunta({ tipo: 'VERDADERO_FALSO' })).toThrow('verdadero o falso');
     expect(() =>
       opcionesPregunta({
         tipo: 'VERDADERO_FALSO',
@@ -48,9 +39,7 @@ describe('HU26: opciones de la pregunta', () => {
     ['opción vacía', [op('A', true), op('   ')]],
     ['opción muy larga', [op('A', true), op('x'.repeat(201))]],
   ])('opción única rechaza %s', (_, opciones) => {
-    expect(() =>
-      opcionesPregunta({ tipo: 'OPCION_UNICA', opciones }),
-    ).toThrow();
+    expect(() => opcionesPregunta({ tipo: 'OPCION_UNICA', opciones })).toThrow();
   });
   it('varias correctas acepta dos correctas y una incorrecta', () => {
     expect(
@@ -65,9 +54,7 @@ describe('HU26: opciones de la pregunta', () => {
     ['una sola correcta', [op('A', true), op('B'), op('C')]],
     ['todas correctas', [op('A', true), op('B', true), op('C', true)]],
   ])('varias correctas rechaza %s', (_, opciones) => {
-    expect(() =>
-      opcionesPregunta({ tipo: 'OPCION_MULTIPLE', opciones }),
-    ).toThrow();
+    expect(() => opcionesPregunta({ tipo: 'OPCION_MULTIPLE', opciones })).toThrow();
   });
   it('rechaza esVerdadera fuera de verdadero o falso', () => {
     expect(() =>
@@ -91,15 +78,13 @@ describe('HU26: momento de la pregunta en el video', () => {
     expect(() => segundoPregunta(s, f, [])).toThrow('entre 0:10 y 1:09');
   });
   it('exige 5 segundos de separación con otra pregunta de la cápsula', () => {
-    expect(() => segundoPregunta(33, f, [30])).toThrow(
-      'Ya hay una pregunta en 0:30',
-    );
+    expect(() => segundoPregunta(33, f, [30])).toThrow('Ya hay una pregunta en 0:30');
     expect(segundoPregunta(35, f, [30])).toBe(35);
   });
   it('limita las preguntas por cápsula', () => {
-    expect(() =>
-      segundoPregunta(65, f, [10, 15, 20, 25, 30, 35, 40, 45, 50, 55]),
-    ).toThrow('hasta 10');
+    expect(() => segundoPregunta(65, f, [10, 15, 20, 25, 30, 35, 40, 45, 50, 55])).toThrow(
+      'hasta 10',
+    );
   });
   it('dentroDelFragmento deja el último segundo libre', () => {
     expect(dentroDelFragmento(69, f)).toBe(true);

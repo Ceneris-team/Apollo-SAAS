@@ -6,7 +6,8 @@ export const ESTADOS_EDITABLES = ['DRAFT', 'OBSERVED'] as const;
 
 /** Administrador: capacitaciones de su empresa. Supervisor: solo las que creó. */
 export function filtroCapacitacion(s: UsuarioSesion, id: string) {
-  if (!s.empresaId || !['SUPERVISOR', 'ADMINISTRADOR_EMPRESA'].includes(s.rol)) throw new ForbiddenException();
+  if (!s.empresaId || !['SUPERVISOR', 'ADMINISTRADOR_EMPRESA'].includes(s.rol))
+    throw new ForbiddenException();
   return { id, empresaId: s.empresaId, ...(s.rol === 'SUPERVISOR' ? { creadoPorId: s.id } : {}) };
 }
 

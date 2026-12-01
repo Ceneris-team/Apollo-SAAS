@@ -1,0 +1,23 @@
+{
+  "name": "@apollo/infra",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint src test --config ../../eslint.config.mjs",
+    "test": "pnpm run build && node --test dist/test/infra.test.js",
+    "synth": "pnpm run build && cdk synth",
+    "diff": "pnpm run build && cdk diff --all",
+    "deploy": "pnpm run build && cdk deploy --all"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "aws-cdk": "^2.1149.0",
+    "typescript": "^5.9.3"
+  }
+}

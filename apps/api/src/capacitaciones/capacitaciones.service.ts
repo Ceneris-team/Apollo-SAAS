@@ -6,13 +6,8 @@ import { CrearCapacitacionDto } from './crear-capacitacion.dto';
 export class CapacitacionesService {
   constructor(private readonly prisma: PrismaService) {}
   private empresa(sesion: UsuarioSesion) {
-    if (
-      !sesion.empresaId ||
-      !['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'].includes(sesion.rol)
-    ) {
-      throw new ForbiddenException(
-        'No tienes permiso para gestionar capacitaciones',
-      );
+    if (!sesion.empresaId || !['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'].includes(sesion.rol)) {
+      throw new ForbiddenException('No tienes permiso para gestionar capacitaciones');
     }
     return sesion.empresaId;
   }

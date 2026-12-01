@@ -55,10 +55,7 @@ export class PreguntasService {
     const curso = await this.db.capacitacion.findFirst({
       where: filtroCapacitacion(s, id),
     });
-    if (!curso)
-      throw new NotFoundException(
-        'La capacitación no existe o no tienes acceso.',
-      );
+    if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
     if (editar) exigirEditable(curso.estado, NO_EDITABLE);
     return curso;
   }
@@ -90,12 +87,7 @@ export class PreguntasService {
   }
 
   /** Lee la cápsula dentro de la transacción para validar el anclaje contra su fragmento vigente. */
-  private async anclaje(
-    tx: Tx,
-    cursoId: string,
-    dto: GuardarPreguntaDto,
-    excluir?: string,
-  ) {
+  private async anclaje(tx: Tx, cursoId: string, dto: GuardarPreguntaDto, excluir?: string) {
     const conCapsula = dto.capsulaId !== undefined && dto.capsulaId !== null;
     const conSegundo = dto.segundo !== undefined && dto.segundo !== null;
     if (conCapsula !== conSegundo)
@@ -106,14 +98,9 @@ export class PreguntasService {
     const capsula = await tx.capsula.findFirst({
       where: { id: dto.capsulaId!, capacitacionId: cursoId },
     });
-    if (!capsula)
-      throw new NotFoundException(
-        'La cápsula no pertenece a esta capacitación.',
-      );
+    if (!capsula) throw new NotFoundException('La cápsula no pertenece a esta capacitación.');
     if (capsula.tipo !== 'VIDEO')
-      throw new BadRequestException(
-        'Solo se pueden anclar preguntas a una cápsula de video.',
-      );
+      throw new BadRequestException('Solo se pueden anclar preguntas a una cápsula de video.');
     const otras = await tx.pregunta.findMany({
       where: {
         capsulaId: capsula.id,
@@ -181,9 +168,7 @@ export class PreguntasService {
         where: { capacitacionId: cursoId },
       });
       if (total >= MAX_PREGUNTAS)
-        throw new BadRequestException(
-          `Una capacitación admite hasta ${MAX_PREGUNTAS} preguntas.`,
-        );
+        throw new BadRequestException(`Una capacitación admite hasta ${MAX_PREGUNTAS} preguntas.`);
       const ancla = await this.anclaje(tx, cursoId, dto);
       await tx.pregunta.create({
         data: {
@@ -201,12 +186,7 @@ export class PreguntasService {
   }
 
   /** Reemplaza la pregunta completa; conserva su origen y su posición. */
-  async actualizar(
-    s: UsuarioSesion,
-    cursoId: string,
-    id: string,
-    dto: GuardarPreguntaDto,
-  ) {
+  async actualizar(s: UsuarioSesion, cursoId: string, id: string, dto: GuardarPreguntaDto) {
     await this.curso(s, cursoId, true);
     const opciones = opcionesPregunta(dto);
     return this.mutar(s, cursoId, dto.version, async (tx) => {
@@ -225,12 +205,7 @@ export class PreguntasService {
     });
   }
 
-  async eliminar(
-    s: UsuarioSesion,
-    cursoId: string,
-    id: string,
-    version?: number,
-  ) {
+  async eliminar(s: UsuarioSesion, cursoId: string, id: string, version?: number) {
     await this.curso(s, cursoId, true);
     return this.mutar(s, cursoId, version, async (tx) => {
       const p = await tx.pregunta.findFirst({
@@ -246,12 +221,7 @@ export class PreguntasService {
   }
 
   /** Copia al final del banco. La copia queda suelta: anclada chocaría con la original en el mismo segundo. */
-  async duplicar(
-    s: UsuarioSesion,
-    cursoId: string,
-    id: string,
-    version?: number,
-  ) {
+  async duplicar(s: UsuarioSesion, cursoId: string, id: string, version?: number) {
     await this.curso(s, cursoId, true);
     return this.mutar(s, cursoId, version, async (tx) => {
       const p = await tx.pregunta.findFirst({
@@ -262,9 +232,7 @@ export class PreguntasService {
         where: { capacitacionId: cursoId },
       });
       if (total >= MAX_PREGUNTAS)
-        throw new BadRequestException(
-          `Una capacitación admite hasta ${MAX_PREGUNTAS} preguntas.`,
-        );
+        throw new BadRequestException(`Una capacitación admite hasta ${MAX_PREGUNTAS} preguntas.`);
       await tx.pregunta.create({
         data: {
           capacitacionId: cursoId,

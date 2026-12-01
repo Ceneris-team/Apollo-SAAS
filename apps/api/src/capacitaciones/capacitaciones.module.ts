@@ -11,10 +11,7 @@ export class CapacitacionesController {
     return this.capacitaciones.listar(sesion);
   }
   @Post()
-  crear(
-    @UsuarioActual() sesion: UsuarioSesion,
-    @Body() dto: CrearCapacitacionDto,
-  ) {
+  crear(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: CrearCapacitacionDto) {
     return this.capacitaciones.crear(sesion, dto);
   }
 }

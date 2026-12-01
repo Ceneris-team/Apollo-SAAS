@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { filtroCapacitacion } from '../capacitaciones/acceso';
@@ -59,10 +55,7 @@ export class DiapositivasService {
       where: filtroCapacitacion(s, cursoId),
       select: { id: true },
     });
-    if (!curso)
-      throw new NotFoundException(
-        'La capacitación no existe o no tienes acceso.',
-      );
+    if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
     const capsula = await this.db.capsula.findFirst({
       where: { id: capsulaId, capacitacionId: cursoId },
       include: {
@@ -103,10 +96,7 @@ export class DiapositivasService {
     const rango = paginasCapsula(capsula.contenido, render.paginas);
     const total = rango.hasta - rango.desde + 1;
     const inicio = Math.max(1, Math.min(desde, total));
-    const fin = Math.min(
-      total,
-      inicio + Math.max(1, Math.min(cantidad, MAX_CANTIDAD)) - 1,
-    );
+    const fin = Math.min(total, inicio + Math.max(1, Math.min(cantidad, MAX_CANTIDAD)) - 1);
     const { firmadoEn, segundos, expiraEn } = ventanaFirma();
 
     const diapositivas: DiapositivaListada[] = await Promise.all(

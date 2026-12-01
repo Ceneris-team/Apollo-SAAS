@@ -9,12 +9,7 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import {
-  Alcances,
-  Roles,
-  UsuarioActual,
-  type UsuarioSesion,
-} from '../auth/decoradores';
+import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
 import { MaterialesService } from './materiales.service';
 import { IniciarMaterialDto, LimiteMaterialDto } from './materiales.dto';
@@ -24,10 +19,7 @@ import { IniciarMaterialDto, LimiteMaterialDto } from './materiales.dto';
 export class MaterialesController {
   constructor(private readonly servicio: MaterialesService) {}
   @Get()
-  listar(
-    @UsuarioActual() s: UsuarioSesion,
-    @Param('cursoId', ParseUUIDPipe) c: string,
-  ) {
+  listar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string) {
     return this.servicio.listar(s, c);
   }
   @Post()
@@ -104,10 +96,7 @@ export class LimiteMaterialController {
     return empresa;
   }
   @Patch()
-  async guardar(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body() dto: LimiteMaterialDto,
-  ) {
+  async guardar(@Param('id', ParseUUIDPipe) id: string, @Body() dto: LimiteMaterialDto) {
     await this.leer(id);
     return this.db.empresa.update({
       where: { id },
