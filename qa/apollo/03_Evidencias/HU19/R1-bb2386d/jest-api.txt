@@ -1,0 +1,8 @@
+[WARN] "packageManager" and "devEngines.packageManager" specify different versions of pnpm in package.json. "packageManager" will be ignored
+
+Test Suites: 14 passed, 14 total
+Tests:       505 passed, 505 total
+Snapshots:   0 total
+Time:        15.675 s
+Ran all test suites.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU19\R1-bb2386d\jest-api.json

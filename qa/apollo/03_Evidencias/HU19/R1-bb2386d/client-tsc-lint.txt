@@ -1,0 +1,7 @@
+[WARN] "packageManager" and "devEngines.packageManager" specify different versions of pnpm in package.json. "packageManager" will be ignored
+tsc -b: exit 0
+[WARN] "packageManager" and "devEngines.packageManager" specify different versions of pnpm in package.json. "packageManager" will be ignored
+$ oxlint . && eslint .
+Found 0 warnings and 0 errors.
+Finished in 15ms on 73 files with 72 rules using 16 threads.
+lint exit 0

@@ -1,0 +1,803 @@
+{
+  "resumen": {
+    "fecha": "2026-12-01T16:52:26.449Z",
+    "base": "http://127.0.0.1:3000",
+    "total": 43,
+    "aprobados": 40,
+    "fallidos": 3
+  },
+  "resultados": [
+    {
+      "cp": "CP-153",
+      "id": "a",
+      "descripcion": "Límite por defecto de una empresa nueva",
+      "esperado": "maxArchivoBytes = 5 000 000 000 (5 GB, HU-18 detalle 1)",
+      "status": 200,
+      "respuesta": {
+        "maxArchivoBytes": 1000000000
+      },
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-153",
+      "id": "b",
+      "descripcion": "Superadmin configura 5 GB para una empresa",
+      "esperado": "200 y límite = 5 GB",
+      "status": 400,
+      "respuesta": {
+        "message": [
+          "maxArchivoBytes must not be greater than 1000000000"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-153",
+      "id": "c",
+      "descripcion": "Archivo de 2 GB con el límite por defecto de la HU (5 GB)",
+      "esperado": "Pasa validación (503 almacén sin configurar)",
+      "status": 413,
+      "respuesta": {
+        "message": "El tamaño máximo por archivo de tu empresa es 1,000,000,000 bytes (1000 MB).",
+        "error": "Payload Too Large",
+        "statusCode": 413
+      },
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-152",
+      "id": "a",
+      "descripcion": "Superadmin fija 50 MB a la empresa A",
+      "esperado": "200 · maxArchivoBytes 50 000 000",
+      "status": 200,
+      "respuesta": {
+        "maxArchivoBytes": 50000000
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "b",
+      "descripcion": "Administrador de empresa intenta cambiar su límite",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "c",
+      "descripcion": "Supervisor consulta el endpoint de límite",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "d",
+      "descripcion": "Superadmin envía límite 0",
+      "esperado": "400",
+      "status": 400,
+      "respuesta": {
+        "message": [
+          "maxArchivoBytes must not be less than 1"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "e",
+      "descripcion": "Superadmin configura una empresa inexistente",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "Empresa no encontrada.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "f",
+      "descripcion": "Admin A ve el límite de su empresa en la vista de materiales",
+      "esperado": "maxArchivoBytes 50 000 000",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000205",
+          "titulo": "HU18 Observada A",
+          "estado": "OBSERVED"
+        },
+        "maxArchivoBytes": 50000000,
+        "parteBytes": 16777216,
+        "materiales": []
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-152",
+      "id": "g",
+      "descripcion": "Empresa B no se ve afectada por el límite de A",
+      "esperado": "maxArchivoBytes distinto de 50 000 000",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000204",
+          "titulo": "HU18 Borrador B",
+          "estado": "DRAFT"
+        },
+        "maxArchivoBytes": 1000000000,
+        "parteBytes": 16777216,
+        "materiales": []
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "a",
+      "descripcion": "PDF de exactamente 50 000 000 bytes (= límite)",
+      "esperado": "Pasa validación (503 almacén sin configurar)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "b",
+      "descripcion": "PDF de 50 000 001 bytes (límite + 1)",
+      "esperado": "413 e indica el tamaño máximo",
+      "status": 413,
+      "respuesta": {
+        "message": "El tamaño máximo por archivo de tu empresa es 50,000,000 bytes (50 MB).",
+        "error": "Payload Too Large",
+        "statusCode": 413
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "c",
+      "descripcion": "Archivo vacío (0 bytes)",
+      "esperado": "400",
+      "status": 400,
+      "respuesta": {
+        "message": [
+          "bytes must not be less than 1",
+          "hashes must contain at least 1 elements"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "d",
+      "descripcion": "Cantidad de hashes no coincide con las partes",
+      "esperado": "400",
+      "status": 400,
+      "respuesta": {
+        "message": "La verificación del archivo está incompleta. Selecciónalo nuevamente.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-151",
+      "id": "e",
+      "descripcion": "Empresa B sube 60 MB (supera el límite de A, no el de B)",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.ppt",
+      "descripcion": "Formato permitido clase.ppt",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.pptx",
+      "descripcion": "Formato permitido clase.pptx",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.pdf",
+      "descripcion": "Formato permitido clase.pdf",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.mp4",
+      "descripcion": "Formato permitido clase.mp4",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.mov",
+      "descripcion": "Formato permitido clase.mov",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "CLASE.MP4",
+      "descripcion": "Formato permitido CLASE.MP4",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.docx",
+      "descripcion": "Formato no permitido clase.docx",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "malware.exe",
+      "descripcion": "Formato no permitido malware.exe",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.pdf.exe",
+      "descripcion": "Formato no permitido clase.pdf.exe",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "sin-extension",
+      "descripcion": "Formato no permitido sin-extension",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-147",
+      "id": "clase.mkv",
+      "descripcion": "Formato no permitido clase.mkv",
+      "esperado": "400 Formato no permitido",
+      "status": 400,
+      "respuesta": {
+        "message": "Formato no permitido. Usa PPT, PPTX, PDF, MP4 o MOV.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "a",
+      "descripcion": "Trabajador lista materiales",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "b",
+      "descripcion": "Trabajador inicia una subida",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "c",
+      "descripcion": "Supervisor A2 lista material del curso de A1",
+      "esperado": "404 (no tiene acceso)",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "d",
+      "descripcion": "Supervisor A2 sube a un curso de A1",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "e",
+      "descripcion": "Admin A lista material del curso de su supervisor",
+      "esperado": "200",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000201",
+          "titulo": "HU18 Borrador Sup A1",
+          "estado": "DRAFT"
+        },
+        "maxArchivoBytes": 50000000,
+        "parteBytes": 16777216,
+        "materiales": [
+          {
+            "id": "4da92486-3cef-4e3d-881b-b6e921a3b513",
+            "clienteId": "ccae520d-6e6c-433b-9b29-2c2062a751a1",
+            "nombre": "CLASE.MP4",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.748Z"
+          },
+          {
+            "id": "4a5c3346-e35f-4e7a-80b4-d427df7aa602",
+            "clienteId": "3181929f-fa93-4eb3-80f5-e53136ae06fc",
+            "nombre": "clase.mov",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.707Z"
+          },
+          {
+            "id": "39f78cfd-f490-419c-8be7-816123fae451",
+            "clienteId": "ff7ca548-9759-4155-8910-b8f39d5e89d8",
+            "nombre": "clase.mp4",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.660Z"
+          },
+          {
+            "id": "d8f726af-f0fb-442c-a40e-be79a52a3ce8",
+            "clienteId": "a22cbe07-a0af-49cb-b398-887b9acf3670",
+            "nombre": "clase.pdf",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.633Z"
+          },
+          {
+            "id": "58cd383e-1566-434e-9e47-cbbfe673c208",
+            "clienteId": "93bc7625-0cc2-4188-819e-7d1e3c5c14e8",
+            "nombre": "clase.pptx",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.610Z"
+          },
+          {
+            "id": "fd1dfb06-f158-48e3-8db9-0afa2c17530b",
+            "clienteId": "8a365fa6-e0a8-46ef-becd-f863a4d541da",
+            "nombre": "clase.ppt",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.583Z"
+          },
+          {
+            "id": "1383a169-84ca-4df2-b0b0-380d42c04c2d",
+            "clienteId": "57754917-2420-4b49-805b-c7be449b8a1c",
+            "nombre": "limite-exacto.pdf",
+            "bytes": 50000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.489Z"
+          },
+          {
+            "id": "18180000-0000-4000-8000-000000000301",
+            "clienteId": "18180000-0000-4000-8000-000000000401",
+            "nombre": "sembrado.pdf",
+            "bytes": 1000,
+            "estado": "SUBIENDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:24.461Z"
+          }
+        ]
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "f",
+      "descripcion": "Admin B (otra empresa) lista material de la empresa A",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "g",
+      "descripcion": "Admin B consulta un material de la empresa A",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "h",
+      "descripcion": "Admin B usa su curso con el id de material de A",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "Material no encontrado.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "i",
+      "descripcion": "Admin B cancela un material de la empresa A",
+      "esperado": "404",
+      "status": 404,
+      "respuesta": {
+        "message": "La capacitación no existe o no tienes acceso.",
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "j",
+      "descripcion": "Superadmin lista materiales de un curso de empresa",
+      "esperado": "403",
+      "status": 403,
+      "respuesta": {
+        "message": "No tienes permiso para realizar esta acción",
+        "error": "Forbidden",
+        "statusCode": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "k",
+      "descripcion": "Subir material a un curso En revisión",
+      "esperado": "409",
+      "status": 409,
+      "respuesta": {
+        "message": "Solo puedes modificar el material de un borrador o una capacitación observada.",
+        "error": "Conflict",
+        "statusCode": 409
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "l",
+      "descripcion": "Consultar material de un curso En revisión",
+      "esperado": "200 (solo lectura)",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000203",
+          "titulo": "HU18 En revisión A",
+          "estado": "IN_REVIEW"
+        },
+        "maxArchivoBytes": 50000000,
+        "parteBytes": 16777216,
+        "materiales": []
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "m",
+      "descripcion": "Subir material a un curso Observado",
+      "esperado": "Pasa validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-158",
+      "id": "n",
+      "descripcion": "Sin sesión",
+      "esperado": "401",
+      "status": 401,
+      "respuesta": {
+        "message": "Tu sesión no es válida o expiró. Inicia sesión nuevamente.",
+        "error": "Unauthorized",
+        "statusCode": 401
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-159",
+      "id": "a",
+      "descripcion": "La respuesta pública no expone claveS3, uploadId ni lease",
+      "esperado": "Sin claveS3/uploadId/lease*",
+      "status": 200,
+      "respuesta": {
+        "capacitacion": {
+          "id": "18180000-0000-4000-8000-000000000201",
+          "titulo": "HU18 Borrador Sup A1",
+          "estado": "DRAFT"
+        },
+        "maxArchivoBytes": 50000000,
+        "parteBytes": 16777216,
+        "materiales": [
+          {
+            "id": "4da92486-3cef-4e3d-881b-b6e921a3b513",
+            "clienteId": "ccae520d-6e6c-433b-9b29-2c2062a751a1",
+            "nombre": "CLASE.MP4",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.748Z"
+          },
+          {
+            "id": "4a5c3346-e35f-4e7a-80b4-d427df7aa602",
+            "clienteId": "3181929f-fa93-4eb3-80f5-e53136ae06fc",
+            "nombre": "clase.mov",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.707Z"
+          },
+          {
+            "id": "39f78cfd-f490-419c-8be7-816123fae451",
+            "clienteId": "ff7ca548-9759-4155-8910-b8f39d5e89d8",
+            "nombre": "clase.mp4",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.660Z"
+          },
+          {
+            "id": "d8f726af-f0fb-442c-a40e-be79a52a3ce8",
+            "clienteId": "a22cbe07-a0af-49cb-b398-887b9acf3670",
+            "nombre": "clase.pdf",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.633Z"
+          },
+          {
+            "id": "58cd383e-1566-434e-9e47-cbbfe673c208",
+            "clienteId": "93bc7625-0cc2-4188-819e-7d1e3c5c14e8",
+            "nombre": "clase.pptx",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.610Z"
+          },
+          {
+            "id": "fd1dfb06-f158-48e3-8db9-0afa2c17530b",
+            "clienteId": "8a365fa6-e0a8-46ef-becd-f863a4d541da",
+            "nombre": "clase.ppt",
+            "bytes": 1000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.583Z"
+          },
+          {
+            "id": "1383a169-84ca-4df2-b0b0-380d42c04c2d",
+            "clienteId": "57754917-2420-4b49-805b-c7be449b8a1c",
+            "nombre": "limite-exacto.pdf",
+            "bytes": 50000000,
+            "estado": "INICIANDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:25.489Z"
+          },
+          {
+            "id": "18180000-0000-4000-8000-000000000301",
+            "clienteId": "18180000-0000-4000-8000-000000000401",
+            "nombre": "sembrado.pdf",
+            "bytes": 1000,
+            "estado": "SUBIENDO",
+            "motivo": null,
+            "metadatos": null,
+            "hashes": [
+              "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            ],
+            "creadoEn": "2026-12-01T16:52:24.461Z"
+          }
+        ]
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-159",
+      "id": "b",
+      "descripcion": "Firmar la parte 0",
+      "esperado": "400 número de parte inválido",
+      "status": 400,
+      "respuesta": {
+        "message": "Número de parte inválido.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-159",
+      "id": "c",
+      "descripcion": "Firmar una parte mayor al total",
+      "esperado": "400",
+      "status": 400,
+      "respuesta": {
+        "message": "Número de parte inválido.",
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    }
+  ]
+}

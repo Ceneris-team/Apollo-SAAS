@@ -1,0 +1,27 @@
+                                   Table "public.capsulas"
+     Column      |              Type              | Collation | Nullable |      Default      
+-----------------+--------------------------------+-----------+----------+-------------------
+ id              | uuid                           |           | not null | 
+ capacitacion_id | uuid                           |           | not null | 
+ material_id     | uuid                           |           |          | 
+ creado_por_id   | uuid                           |           | not null | 
+ tipo            | "TipoCapsula"                  |           | not null | 
+ titulo          | character varying(120)         |           | not null | 
+ descripcion     | character varying(1000)        |           |          | 
+ orden           | integer                        |           | not null | 
+ contenido       | jsonb                          |           | not null | 
+ creado_en       | timestamp(3) without time zone |           | not null | CURRENT_TIMESTAMP
+ actualizado_en  | timestamp(3) without time zone |           | not null | 
+Indexes:
+    "capsulas_pkey" PRIMARY KEY, btree (id)
+    "capsulas_capacitacion_id_orden_idx" btree (capacitacion_id, orden)
+    "capsulas_material_id_idx" btree (material_id)
+Check constraints:
+    "capsulas_check" CHECK ((tipo = 'JUEGO'::"TipoCapsula") = (material_id IS NULL))
+    "capsulas_orden_check" CHECK (orden > 0)
+    "capsulas_titulo_check" CHECK (length(TRIM(BOTH FROM titulo)) > 0)
+Foreign-key constraints:
+    "capsulas_capacitacion_id_fkey" FOREIGN KEY (capacitacion_id) REFERENCES capacitaciones(id) ON UPDATE CASCADE ON DELETE RESTRICT
+    "capsulas_creado_por_id_fkey" FOREIGN KEY (creado_por_id) REFERENCES usuarios(id) ON UPDATE CASCADE ON DELETE RESTRICT
+    "capsulas_material_id_fkey" FOREIGN KEY (material_id) REFERENCES materiales_capacitacion(id) ON UPDATE CASCADE ON DELETE RESTRICT
+

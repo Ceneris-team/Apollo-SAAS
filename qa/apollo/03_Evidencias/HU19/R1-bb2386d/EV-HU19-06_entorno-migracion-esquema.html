@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;background:#fff}h1{font-size:16px;margin:0 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%;table-layout:fixed}col.c{width:7%}col.e{width:30%}col.x{width:25%}col.o{width:29%}col.r{width:9%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{overflow-wrap:anywhere;padding:3px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top}tr:nth-child(even) td{background:#f8fafc}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+tr.fallo td{background:#fef2f2}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace;margin:6px 0}</style><h1>Entorno · migración hu19_capsulas aplicada y esquema de la tabla capsulas</h1><div class="sub">PostgreSQL apollo-qa-db · commit bb2386d</div><pre>Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo", schema "public" at "127.0.0.1:5434"
+
+13 migrations found in prisma/migrations
+
+Database schema is up to date!
+</pre><pre>                                   Table "public.capsulas"
+     Column      |              Type              | Collation | Nullable |      Default      
+-----------------+--------------------------------+-----------+----------+-------------------
+ id              | uuid                           |           | not null | 
+ capacitacion_id | uuid                           |           | not null | 
+ material_id     | uuid                           |           |          | 
+ creado_por_id   | uuid                           |           | not null | 
+ tipo            | "TipoCapsula"                  |           | not null | 
+ titulo          | character varying(120)         |           | not null | 
+ descripcion     | character varying(1000)        |           |          | 
+ orden           | integer                        |           | not null | 
+ contenido       | jsonb                          |           | not null | 
+ creado_en       | timestamp(3) without time zone |           | not null | CURRENT_TIMESTAMP
+ actualizado_en  | timestamp(3) without time zone |           | not null | 
+Indexes:
+    "capsulas_pkey" PRIMARY KEY, btree (id)
+    "capsulas_capacitacion_id_orden_idx" btree (capacitacion_id, orden)
+    "capsulas_material_id_idx" btree (material_id)
+Check constraints:
+    "capsulas_check" CHECK ((tipo = 'JUEGO'::"TipoCapsula") = (material_id IS NULL))
+    "capsulas_orden_check" CHECK (orden &gt; 0)
+    "capsulas_titulo_check" CHECK (length(TRIM(BOTH FROM titulo)) &gt; 0)
+Foreign-key constraints:
+    "capsulas_capacitacion_id_fkey" FOREIGN KEY (capacitacion_id) REFERENCES capacitaciones(id) ON UPDATE CASCADE ON DELETE RESTRICT
+    "capsulas_creado_por_id_fkey" FOREIGN KEY (creado_por_id) REFERENCES usuarios(id) ON UPDATE CASCADE ON DELETE RESTRICT
+    "capsulas_material_id_fkey" FOREIGN KEY (material_id) REFERENCES materiales_capacitacion(id) ON UPDATE CASCADE ON DELETE RESTRICT
+
+</pre>
