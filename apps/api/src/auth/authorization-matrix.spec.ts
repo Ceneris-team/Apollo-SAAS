@@ -23,6 +23,7 @@ import {
 } from './decoradores';
 import { SesionGuard } from './sesion.guard';
 import { Rol } from '../generated/prisma/enums';
+import { MaterialesController, LimiteMaterialController } from '../materiales/materiales.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -49,6 +50,15 @@ const administradorOSupervisor: EntradaMatriz = {
 };
 
 const matriz: Record<string, EntradaMatriz> = {
+  'MaterialesController.listar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'MaterialesController.iniciar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'MaterialesController.estado': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'MaterialesController.firmar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'MaterialesController.completar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'MaterialesController.cancelar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'MaterialesController.reintentar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'LimiteMaterialController.leer': superadmin,
+  'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,
   'AuthController.login': publico,
   'AuthController.refresh': publico,
@@ -102,6 +112,8 @@ const roles: Rol[] = [
 ];
 
 const controladores = [
+  MaterialesController,
+  LimiteMaterialController,
   CapacitacionesController,
   AppController,
   AuthController,
