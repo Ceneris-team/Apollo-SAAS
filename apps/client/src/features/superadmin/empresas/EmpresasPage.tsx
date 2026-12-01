@@ -1,3 +1,4 @@
+import { LimiteMaterialModal } from './LimiteMaterialModal'
 import { useCallback, useEffect, useState } from 'react'
 import { Building2, CircleCheck, CircleX, KeyRound, Palette, Plus, Search, SearchX, UserPlus } from 'lucide-react'
 import type { EmpresaListadoDto } from '@apollo/shared/src/dtos/empresa.dto'
@@ -175,6 +176,7 @@ export function EmpresasPage() {
   const [paraAdmin, setParaAdmin] = useState<{ id: string; razonSocial: string } | null>(null)
   const [confirmar, setConfirmar] = useState<EmpresaListadoDto | null>(null)
   const [restablecer, setRestablecer] = useState<EmpresaListadoDto | null>(null)
+  const [paraLimite, setParaLimite] = useState<EmpresaListadoDto | null>(null)
   const [paraTema, setParaTema] = useState<EmpresaListadoDto | null>(null)
   const [credencial, setCredencial] = useState<DatosCredencial | null>(null)
 
@@ -292,6 +294,7 @@ export function EmpresasPage() {
                     admin
                       ? { etiqueta: 'Restablecer clave del administrador', icono: <KeyRound />, onSeleccionar: () => setRestablecer(empresa) }
                       : { etiqueta: 'Registrar administrador', icono: <UserPlus />, onSeleccionar: () => setParaAdmin(empresa) },
+                    { etiqueta: 'Límite de archivos', icono: <Building2 />, onSeleccionar: () => setParaLimite(empresa) },
                     { etiqueta: 'Colores de la empresa', icono: <Palette />, onSeleccionar: () => setParaTema(empresa) },
                     activa
                       ? { etiqueta: 'Suspender empresa', icono: <CircleX />, destructiva: true, onSeleccionar: () => setConfirmar(empresa) }
@@ -343,6 +346,7 @@ export function EmpresasPage() {
         onHecho={() => { setConfirmar(null); void cargar() }} />
       <DialogoRestablecerAdmin empresa={restablecer} onCerrar={() => setRestablecer(null)}
         onHecho={(c) => { setRestablecer(null); setCredencial(c) }} />
+      {paraLimite && <LimiteMaterialModal key={paraLimite.id} empresaId={paraLimite.id} nombre={paraLimite.razonSocial} onCerrar={() => setParaLimite(null)} />}
       {paraTema && (
         <TemaEmpresaModal
           key={paraTema.id}

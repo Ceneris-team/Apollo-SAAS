@@ -23,6 +23,7 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
+  maxArchivoBytes Int @default(1000000000) @map("max_archivo_bytes")
   id            String        @id @default(uuid()) @db.Uuid
   razonSocial   String        @map("razon_social") @db.VarChar(200)
   ruc           String        @unique @db.Char(11)
@@ -47,6 +48,7 @@ model Empresa {
 }
 
 model Usuario {
+  materialesCreados MaterialCapacitacion[]
   id                  String         @id @default(uuid()) @db.Uuid
   /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
   empresaId           String?        @map("empresa_id") @db.Uuid
@@ -229,6 +231,7 @@ enum EstadoCapacitacion {
   PUBLISHED
 }
 model Capacitacion {
+  materiales MaterialCapacitacion[]
   id String @id @default(uuid()) @db.Uuid
   empresaId String @map("empresa_id") @db.Uuid
   creadoPorId String @map("creado_por_id") @db.Uuid
@@ -244,4 +247,39 @@ model Capacitacion {
   creadoPor Usuario @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   @@index([empresaId, creadoPorId, creadoEn])
   @@map("capacitaciones")
+}
+
+// El estado del archivo es independiente de la aprobación del curso.
+enum EstadoMaterial {
+  INICIANDO
+  SUBIENDO
+  COMPLETANDO
+  PROCESANDO
+  LISTO
+  ERROR
+  CANCELADO
+}
+model MaterialCapacitacion {
+  id String @id @default(uuid()) @db.Uuid
+  capacitacionId String @map("capacitacion_id") @db.Uuid
+  creadoPorId String @map("creado_por_id") @db.Uuid
+  clienteId String @map("cliente_id") @db.Uuid
+  nombre String @db.VarChar(240)
+  extension String @db.VarChar(5)
+  bytes Int
+  hashes Json
+  claveS3 String @unique @map("clave_s3")
+  uploadId String? @map("upload_id")
+  estado EstadoMaterial @default(INICIANDO)
+  motivo String? @db.VarChar(500)
+  metadatos Json?
+  leaseHasta DateTime? @map("lease_hasta")
+  leaseToken String? @map("lease_token") @db.Uuid
+  creadoEn DateTime @default(now()) @map("creado_en")
+  actualizadoEn DateTime @updatedAt @map("actualizado_en")
+  creadoPor Usuario @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  capacitacion Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  @@unique([capacitacionId, clienteId])
+  @@index([estado, leaseHasta])
+  @@map("materiales_capacitacion")
 }
