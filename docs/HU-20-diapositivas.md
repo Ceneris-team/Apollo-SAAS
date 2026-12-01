@@ -55,7 +55,22 @@ PPT/PPTX ──LibreOffice (sin interfaz)──▶ PDF ──pdf.js + canvas─�
 ### Pruebas
 
 - `node --test scripts/renderizar-diapositivas.test.mjs`: renderizado real de un PDF (anchos, peso menor de 150 KB a 1280 px, LQIP, texto), PDF dañado y ausencia de LibreOffice.
-- Jest: `materiales/render.spec.ts`, `materiales/render.worker.spec.ts`, `capsulas/diapositivas.service.spec.ts` y la matriz de autorización.
+- Jest: `materiales/render.spec.ts`, `materiales/render.worker.spec.ts`, `materiales/reintentar-render.spec.ts`, `capsulas/diapositivas.service.spec.ts` y la matriz de autorización.
+- Integración: `materiales/render.integracion.spec.ts` ejecuta el worker con el proceso de render real sobre un PDF generado; solo S3 y la base están simulados.
+
+### Resumen de verificación (02/12/2026)
+
+| Qué | Comando (desde la raíz) | Resultado |
+|---|---|---|
+| API, Jest | `pnpm --filter api test` | 19 suites, 542 pruebas ✔ |
+| API, scripts | `pnpm --filter api exec node --test scripts/renderizar-diapositivas.test.mjs scripts/inspeccionar-material.test.cjs` | 8 ✔ |
+| API, tipos y build | `pnpm --filter api exec tsc --noEmit` · `pnpm --filter api build` | ✔ |
+| API, lint de los archivos que toca HU-20 | `eslint` sobre los archivos cambiados respecto de `dev` | 0 errores |
+| Cliente, pruebas | `pnpm --filter client exec node --test scripts/zoom-diapositivas.test.cjs scripts/subida-material.test.cjs` | 10 ✔ |
+| Cliente, build y lint | `pnpm --filter client build` · `pnpm --filter client lint` | ✔, 0 errores |
+| CA1 con 4G lento | `node apps/client/scripts/medir-primera-diapositiva.mjs <url>` | Mediana 1711 ms desde la app ✔ |
+
+Los scripts JS planos de `apps/api/scripts/` quedan fuera del lint con tipos (se prueban con `node --test`). El resto de la API conserva avisos de lint de antes de esta HU, también en archivos de HU-18 y HU-19 que esta historia no toca (sobre todo formato de prettier).
 
 ## APO-98: visor de diapositivas con zoom (frontend)
 

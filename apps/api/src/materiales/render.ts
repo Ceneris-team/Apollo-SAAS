@@ -8,7 +8,11 @@ export const MAX_INTENTOS_RENDER = 3;
 /** Las imágenes no cambian nunca: cada render escribe en un prefijo nuevo. */
 export const CACHE_IMAGEN = 'private, max-age=31536000, immutable';
 
-export interface HojaRender { ancho: number; alto: number; lqip: string }
+export interface HojaRender {
+  ancho: number;
+  alto: number;
+  lqip: string;
+}
 export interface ManifiestoRender {
   version: 1;
   /** Carpeta en S3 de este render, p. ej. empresas/…/render/<material>/<id>/ */
@@ -21,22 +25,44 @@ export interface ManifiestoRender {
 /** empresas/e/capacitaciones/c/<material>.pptx → empresas/e/capacitaciones/c/render/<material>/<id>/ */
 export function prefijoRender(claveS3: string, materialId: string, id: string) {
   const carpeta = claveS3.slice(0, claveS3.lastIndexOf('/') + 1);
-  if (!carpeta.startsWith('empresas/')) throw new Error('Clave de material inesperada.');
+  if (!carpeta.startsWith('empresas/'))
+    throw new Error('Clave de material inesperada.');
   return `${carpeta}render/${materialId}/${id}/`;
 }
 
-export const claveImagen = (prefijo: string, numero: number, ancho: number) => `${prefijo}${numero}-${ancho}.webp`;
+export const claveImagen = (prefijo: string, numero: number, ancho: number) =>
+  `${prefijo}${numero}-${ancho}.webp`;
 
 /** Comprueba la salida del proceso de render antes de guardarla. */
-export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'> {
+export function validarManifiesto(
+  m: unknown,
+): Omit<ManifiestoRender, 'prefijo'> {
   const x = m as Partial<ManifiestoRender> | null;
-  const ok = !!x && x.version === 1 && Number.isInteger(x.paginas) && (x.paginas ?? 0) > 0
-    && Array.isArray(x.hojas) && x.hojas.length === x.paginas
-    && JSON.stringify(x.anchos) === JSON.stringify(ANCHOS_RENDER)
-    && x.hojas.every(h => Number.isInteger(h?.ancho) && h.ancho > 0 && Number.isInteger(h?.alto) && h.alto > 0
-      && typeof h.lqip === 'string' && h.lqip.startsWith('data:image/webp;base64,') && h.lqip.length < 4000);
+  const ok =
+    !!x &&
+    x.version === 1 &&
+    Number.isInteger(x.paginas) &&
+    (x.paginas ?? 0) > 0 &&
+    Array.isArray(x.hojas) &&
+    x.hojas.length === x.paginas &&
+    JSON.stringify(x.anchos) === JSON.stringify(ANCHOS_RENDER) &&
+    x.hojas.every(
+      (h) =>
+        Number.isInteger(h?.ancho) &&
+        h.ancho > 0 &&
+        Number.isInteger(h?.alto) &&
+        h.alto > 0 &&
+        typeof h.lqip === 'string' &&
+        h.lqip.startsWith('data:image/webp;base64,') &&
+        h.lqip.length < 4000,
+    );
   if (!ok) throw new Error('El resultado de la conversión no es válido.');
-  return { version: 1, paginas: x.paginas!, anchos: [...ANCHOS_RENDER], hojas: x.hojas! };
+  return {
+    version: 1,
+    paginas: x.paginas!,
+    anchos: [...ANCHOS_RENDER],
+    hojas: x.hojas!,
+  };
 }
 
 /**
@@ -45,5 +71,9 @@ export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'>
  */
 export function ventanaFirma(ahora = Date.now(), ventanaSeg = 3600) {
   const inicio = Math.floor(ahora / (ventanaSeg * 1000)) * ventanaSeg * 1000;
-  return { firmadoEn: new Date(inicio), segundos: ventanaSeg * 2, expiraEn: new Date(inicio + ventanaSeg * 2000) };
+  return {
+    firmadoEn: new Date(inicio),
+    segundos: ventanaSeg * 2,
+    expiraEn: new Date(inicio + ventanaSeg * 2000),
+  };
 }
