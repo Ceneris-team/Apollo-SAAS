@@ -1,6 +1,10 @@
 import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
 import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
+import { lazy, Suspense } from 'react'
+
+// HU-20: el visor se descarga aparte, solo al abrir una cápsula de diapositivas.
+const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
@@ -20,6 +24,9 @@ function ConSesion({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
+
+  const visor = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i)
+  if (visor) return <ConSesion><Suspense fallback={<div className='fixed inset-0 bg-[#0b1220]' />}><VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} /></Suspense></ConSesion>
 
   const curso = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido)$/i)
   if (curso) {

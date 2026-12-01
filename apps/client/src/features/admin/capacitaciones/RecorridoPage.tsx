@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Clock, Flag, Layers } from 'lucide-react';
+import { ArrowLeft, Clock, Flag, Layers, Presentation } from 'lucide-react';
 import type { RecorridoDto } from '@apollo/shared/src/dtos/capsula.dto';
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout';
 import { Button } from '../../../shared/components/ui/Button';
@@ -8,6 +8,8 @@ import { Alerta } from '../../../shared/components/ui/Field';
 import { cn } from '../../../shared/lib/cn';
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion';
 import { capsulasApi, duracionTexto, resumen, rutaBase, TIPOS } from './capsulas';
+
+const precargarVisor = () => { void import('../../diapositivas/VisorDiapositivasPage'); };
 
 /**
  * Vista previa del recorrido con el orden guardado, tal como lo seguirá el trabajador.
@@ -59,6 +61,10 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
                     {i === 0 && <span className='shrink-0 rounded-ds-control bg-ds-accent-subtle px-2 py-0.5 text-xs text-ds-accent'>Empieza aquí</span>}
                   </div>
                   {p.descripcion && <p className='mt-3 whitespace-pre-line break-words text-sm text-ds-text-secondary'>{p.descripcion}</p>}
+                  {p.tipo === 'DIAPOSITIVAS' && <Button variante='outline' className='mt-3 h-9' asChild>
+                    {/* Al pasar el cursor se descarga el visor por adelantado. */}
+                    <a href={`${base}/capsulas/${p.id}/diapositivas`} onPointerEnter={precargarVisor} onFocus={precargarVisor}><Presentation />Ver diapositivas</a>
+                  </Button>}
                 </article>
               </li>;
             })}

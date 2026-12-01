@@ -56,3 +56,48 @@ PPT/PPTX ──LibreOffice (sin interfaz)──▶ PDF ──pdf.js + canvas─�
 
 - `node --test scripts/renderizar-diapositivas.test.mjs`: renderizado real de un PDF (anchos, peso menor de 150 KB a 1280 px, LQIP, texto), PDF dañado y ausencia de LibreOffice.
 - Jest: `materiales/render.spec.ts`, `materiales/render.worker.spec.ts`, `capsulas/diapositivas.service.spec.ts` y la matriz de autorización.
+
+## APO-98: visor de diapositivas con zoom (frontend)
+
+Estado: implementado y probado en el navegador al 02/12/2026 con el PPTX real de 40 diapositivas.
+
+- Ruta: `/admin|supervisor/capacitaciones/:id/capsulas/:capsulaId/diapositivas`. Se abre con «Ver diapositivas» desde la vista del trabajador (`/recorrido`) o desde el menú ⋮ del editor de cápsulas. Por ahora la usan el creador y el administrador; el trabajador entrará cuando exista la asignación de capacitaciones.
+- **Carga rápida (CA1)**:
+  - El visor se descarga aparte del resto de la app (6,9 KB comprimido) y se pide por adelantado al pasar el cursor sobre «Ver diapositivas».
+  - La vista previa borrosa aparece con la primera respuesta.
+  - Se elige el ancho justo para la pantalla (480, 1280 o 2560 px según ancho × densidad × zoom; 480 px con ahorro de datos o red 2G).
+  - Las 2 diapositivas siguientes se precargan en segundo plano, y las URLs se piden por tramos y se renuevan antes de caducar.
+  - El visor anota `data-primera-diapositiva-ms` y la marca `performance` `apollo:primera-diapositiva`.
+- **Zoom sin pérdida (CA2)**:
+  - Al ampliar se carga la versión de 2560 px y nunca se baja de calidad.
+  - La caja cambia de tamaño real, no usa `transform: scale`, así que el navegador dibuja la imagen a su resolución verdadera.
+  - El zoom va del 100 % al 500 %; al desplazar no quedan franjas vacías.
+- **Celular**: deslizar para avanzar, pellizcar para ampliar, arrastrar para desplazar, doble toque para ampliar o ver completa, y un aviso para girar el teléfono con diapositivas horizontales.
+- **PC**:
+  - Teclado: flechas, Inicio y Fin, `+`, `−`, `0` y `F` (pantalla completa).
+  - Ratón: Ctrl + rueda (o pellizco del trackpad) para ampliar, rueda para desplazar cuando está ampliado y doble clic.
+  - Flechas laterales y barra de zoom.
+- **Miniaturas**: tira con las 40 en 480 px (carga diferida y vista previa mientras llegan).
+- Estados de «preparando diapositivas» (se actualiza solo) y de error con reintento.
+- **Materiales**: cada PDF, PPT o PPTX muestra si sus diapositivas están listas, en preparación o con error, con el botón «Reintentar diapositivas».
+
+### Pruebas
+
+- `node --test scripts/zoom-diapositivas.test.cjs` (en `apps/client`): geometría del zoom, límites al desplazar, doble toque, elección de resolución y gesto de deslizar.
+- Prueba manual en el navegador integrado:
+  - Navegación con teclado, deslizar y miniaturas.
+  - Ctrl + rueda y pellizco hasta el 400–500 % con cambio a 2560 px; desplazamiento acotado a los bordes.
+  - Vista móvil (375 px ×2) sin scroll horizontal y con el aviso de girar.
+- Primera diapositiva sin limitar la red: 546 ms en la vista móvil (servidor de desarrollo).
+- **CA1 medido con 4G lento** (build de producción, celular 375×812 ×2, CPU 4× más lenta, 1,6 Mbps y 150 ms, 3 repeticiones, 02/12/2026):
+  - Desde la app ya abierta (criterio): **mediana 1800 ms** (1870 / 1647 / 1800). ✔ Menos de 3 s.
+  - Enlace directo sin nada en caché: mediana 2905 ms (2843 / 2905 / 3042). Queda al límite porque incluye descargar toda la app (196 KB comprimido). Mejoras posibles: cargar el resto de páginas bajo demanda y comprimir las respuestas de la API.
+
+### Medición del CA1 con 4G simulado
+
+`apps/client/scripts/medir-primera-diapositiva.mjs` abre Chrome sin interfaz y emula un celular (375×812 ×2, CPU 4× más lenta) con 4G lento (1,6 Mbps, 150 ms). Mide dos casos y da la mediana de 3 repeticiones: desde la app ya abierta (el criterio) y con enlace directo sin caché (el peor caso). Las credenciales se leen de variables de entorno y no se imprimen; en localhost la empresa se toma de `VITE_APOLLO_DEFAULT_TENANT` (o de `APOLLO_SUBDOMINIO`). Conviene medir contra el build de producción (`vite preview`, puerto 4173), no contra el servidor de desarrollo.
+
+```powershell
+$env:APOLLO_USUARIO = "<usuario>"; $env:APOLLO_CLAVE = "<contraseña>"
+node apps/client/scripts/medir-primera-diapositiva.mjs "http://localhost:4173/admin/capacitaciones/<id>/capsulas/<capsula>/diapositivas"
+```

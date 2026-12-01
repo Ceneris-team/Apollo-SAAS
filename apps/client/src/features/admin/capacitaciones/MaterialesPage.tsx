@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, CheckCircle2, FileText, Layers, Pause, RefreshCw, UploadCloud } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, FileText, Layers, LoaderCircle, MonitorSmartphone, Pause, RefreshCw, UploadCloud } from 'lucide-react';
 import type { MaterialDto, MaterialesDto } from '@apollo/shared/src/dtos/material.dto';
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout';
 import { Button } from '../../../shared/components/ui/Button';
@@ -69,7 +69,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
       }
     } finally { control.current = null; if (montado.current) { setOcupado(false); await refrescar(); } }
   }
-  async function accion(m: MaterialDto, accion: 'cancelar' | 'reintentar') {
+  async function accion(m: MaterialDto, accion: 'cancelar' | 'reintentar' | 'reintentar-render') {
     setError('');
     try { await materialApi(`${base}/${m.id}/${accion}`, 'POST'); await refrescar(); }
     catch(e) { setError(e instanceof Error ? e.message : 'No se pudo completar la acción.'); }
@@ -103,11 +103,19 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
       <section className='rounded-ds-card border border-ds-border bg-ds-surface p-6'><div className='flex items-center justify-between gap-4'><h2 className='text-lg font-semibold text-ds-text'>Archivos cargados <span className='text-sm font-normal text-ds-text-secondary'>({data.materiales.length})</span></h2><Button variante='ghost' onClick={() => void refrescar()} aria-label='Actualizar materiales'><RefreshCw /></Button></div>
         {!data.materiales.length ? <p className='py-8 text-center text-sm text-ds-text-secondary'>Todavía no has cargado material para esta capacitación.</p> : <ul className='mt-4 divide-y divide-ds-border'>{data.materiales.map(m => <li key={m.id} className='flex flex-wrap items-start gap-3 py-4'>
           {m.estado === 'LISTO' ? <CheckCircle2 aria-hidden className='mt-1 size-5 text-ds-accent' /> : <FileText aria-hidden className='mt-1 size-5 text-ds-text-secondary' />}
-          <div className='min-w-0 flex-1'><p className='break-all text-sm font-medium text-ds-text'>{m.nombre}</p><p className='mt-1 text-xs text-ds-text-secondary'>{tamaño(m.bytes)}{m.metadatos?.paginas ? ` · ${m.metadatos.paginas} páginas` : ''}{m.metadatos?.diapositivas ? ` · ${m.metadatos.diapositivas} diapositivas` : ''}{m.metadatos?.duracionSegundos ? ` · ${Math.ceil(Number(m.metadatos.duracionSegundos)/60)} min` : ''}</p>{m.motivo && <p className='mt-2 text-sm text-ds-danger'>{m.motivo}</p>}</div>
+          <div className='min-w-0 flex-1'><p className='break-all text-sm font-medium text-ds-text'>{m.nombre}</p><p className='mt-1 text-xs text-ds-text-secondary'>{tamaño(m.bytes)}{m.metadatos?.paginas ? ` · ${m.metadatos.paginas} páginas` : ''}{m.metadatos?.diapositivas ? ` · ${m.metadatos.diapositivas} diapositivas` : ''}{m.metadatos?.duracionSegundos ? ` · ${Math.ceil(Number(m.metadatos.duracionSegundos)/60)} min` : ''}</p>{m.motivo && <p className='mt-2 text-sm text-ds-danger'>{m.motivo}</p>}<EstadoRender m={m} />{m.renderEstado === 'ERROR' && !ocupado && <Button variante='outline' className='mt-2 h-8 px-3 text-[13px]' onClick={() => void accion(m,'reintentar-render')}><RefreshCw />Reintentar diapositivas</Button>}</div>
           <span className={`rounded-ds-control px-2 py-1 text-xs ${m.estado === 'ERROR' ? 'bg-ds-danger-bg text-ds-danger' : 'bg-ds-accent-subtle text-ds-accent'}`}>{nombres[m.estado]}</span>
           {editable && !ocupado && <div className='flex gap-2'>{['INICIANDO','SUBIENDO'].includes(m.estado) && <Button variante='outline' onClick={() => { setReanudar(m); setSeleccionado(null); entrada.current?.click(); }}>Reanudar</Button>}{m.estado === 'SUBIENDO' && <Button variante='ghost' onClick={() => void accion(m,'cancelar')}>Cancelar</Button>}{m.estado === 'ERROR' && <Button variante='outline' onClick={() => void accion(m,'reintentar')}>Reintentar verificación</Button>}</div>}
         </li>)}</ul>}
       </section>
     </>}
   </AdminLayout>;
+}
+
+/** HU-20: estado de la conversión a imágenes por diapositiva (PDF, PPT y PPTX). */
+function EstadoRender({ m }: { m: MaterialDto }) {
+  if (m.estado !== 'LISTO' || m.renderEstado === 'NO_APLICA') return null;
+  if (m.renderEstado === 'LISTO') return <p className='mt-1.5 flex items-center gap-1.5 text-xs text-ds-active'><MonitorSmartphone className='size-3.5' aria-hidden />Diapositivas listas para celular y PC</p>;
+  if (m.renderEstado === 'ERROR') return <p className='mt-1.5 text-xs text-ds-danger'>No se pudieron preparar las diapositivas: {m.renderMotivo}</p>;
+  return <p className='mt-1.5 flex items-center gap-1.5 text-xs text-ds-text-secondary'><LoaderCircle className='size-3.5 animate-spin' aria-hidden />Preparando las diapositivas para celular y PC…</p>;
 }
