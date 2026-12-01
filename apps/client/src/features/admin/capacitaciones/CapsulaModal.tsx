@@ -36,6 +36,8 @@ export function CapsulaModal({ cursoId, datos, capsula, onCerrar, onGuardado, on
   const [enviado, setEnviado] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState('');
+  /** HU-26: preguntas del video que el nuevo fragmento dejaría fuera. */
+  const [ancladas, setAncladas] = useState<{ id: string; enunciado: string; segundo: number }[] | null>(null);
 
   const disponibles = useMemo(() => tipo ? datos.materiales.filter(m => TIPOS[tipo].extensiones.includes(m.extension)) : [], [tipo, datos.materiales]);
   const material = disponibles.find(m => m.id === materialId);
@@ -50,6 +52,7 @@ export function CapsulaModal({ cursoId, datos, capsula, onCerrar, onGuardado, on
     setRango(rangoCompleto(t, primero));
   }
   function elegirMaterial(id: string) {
+    setAncladas(null);
     setMaterialId(id);
     if (tipo) setRango(rangoCompleto(tipo, disponibles.find(m => m.id === id)));
   }
@@ -80,7 +83,7 @@ export function CapsulaModal({ cursoId, datos, capsula, onCerrar, onGuardado, on
       return;
     }
     const rangoBody = tipo === 'VIDEO' ? { inicioSeg, finSeg } : tipo === 'DIAPOSITIVAS' ? { desde, hasta } : {};
-    const comun = { titulo: titulo.trim(), descripcion: descripcion.trim() || null, ...(tipo === 'JUEGO' ? {} : { materialId }), ...rangoBody, version: datos.version };
+    const comun = { titulo: titulo.trim(), descripcion: descripcion.trim() || null, ...(tipo === 'JUEGO' ? {} : { materialId }), ...rangoBody, version: datos.version, ...(ancladas ? { desanclarPreguntas: true } : {}) };
     setGuardando(true);
     try {
       const r = capsula
@@ -88,7 +91,8 @@ export function CapsulaModal({ cursoId, datos, capsula, onCerrar, onGuardado, on
         : await capsulasApi<CapsulasDto>(cursoId, 'capsulas', 'POST', { tipo, ...comun });
       onGuardado(r, !capsula);
     } catch (e) {
-      if (e instanceof ErrorApi && e.status === 409) onConflicto(e);
+      if (e instanceof ErrorApi && e.code === 'PREGUNTAS_ANCLADAS') setAncladas((e.datos as { preguntas: { id: string; enunciado: string; segundo: number }[] }).preguntas);
+      else if (e instanceof ErrorApi && e.status === 409) onConflicto(e);
       else setError(e instanceof Error ? e.message : 'No se pudo guardar la cápsula.');
     } finally { setGuardando(false); }
   }
@@ -101,7 +105,7 @@ export function CapsulaModal({ cursoId, datos, capsula, onCerrar, onGuardado, on
     footer={elegirPaso ? <Button variante='secondary' bloque onClick={onCerrar}>Cancelar</Button> : <>
       {!capsula ? <Button variante='secondary' bloque onClick={() => { setTipo(null); setEnviado(false); setError(''); }} disabled={guardando}><ArrowLeft />Cambiar tipo</Button>
         : <Button variante='secondary' bloque onClick={onCerrar} disabled={guardando}>Cancelar</Button>}
-      <Button bloque onClick={() => void guardar()} cargando={guardando}>{capsula ? 'Guardar cambios' : 'Agregar al recorrido'}</Button>
+      <Button bloque onClick={() => void guardar()} cargando={guardando}>{ancladas ? 'Desanclar y guardar' : capsula ? 'Guardar cambios' : 'Agregar al recorrido'}</Button>
     </>}>
     {elegirPaso ? (
       <div className='flex flex-col gap-2 pb-1'>
@@ -143,8 +147,8 @@ export function CapsulaModal({ cursoId, datos, capsula, onCerrar, onGuardado, on
           <legend className='px-1 text-[13px] font-medium text-ds-text'>Fragmento del video</legend>
           {duracion && <LineaTiempo total={duracion} inicio={inicioSeg} fin={finSeg} />}
           <div className='mt-3 grid grid-cols-2 gap-3'>
-            <Field id='capsula-inicio' label='Inicio' error={mostrar('inicio')}><input id='capsula-inicio' inputMode='numeric' className={cn(claseControl, 'tabular-nums')} value={rango.inicio} onChange={e => setRango(r => ({ ...r, inicio: e.target.value }))} placeholder='0:00' /></Field>
-            <Field id='capsula-fin' label='Fin' error={mostrar('fin')}><input id='capsula-fin' inputMode='numeric' className={cn(claseControl, 'tabular-nums')} value={rango.fin} onChange={e => setRango(r => ({ ...r, fin: e.target.value }))} placeholder={duracion ? tiempo(duracion) : ''} /></Field>
+            <Field id='capsula-inicio' label='Inicio' error={mostrar('inicio')}><input id='capsula-inicio' inputMode='numeric' className={cn(claseControl, 'tabular-nums')} value={rango.inicio} onChange={e => { setAncladas(null); setRango(r => ({ ...r, inicio: e.target.value })); }} placeholder='0:00' /></Field>
+            <Field id='capsula-fin' label='Fin' error={mostrar('fin')}><input id='capsula-fin' inputMode='numeric' className={cn(claseControl, 'tabular-nums')} value={rango.fin} onChange={e => { setAncladas(null); setRango(r => ({ ...r, fin: e.target.value })); }} placeholder={duracion ? tiempo(duracion) : ''} /></Field>
           </div>
           <div className='mt-2 flex items-center justify-between gap-3 text-[12px] text-ds-text-secondary'>
             <span>{inicioSeg !== null && finSeg !== null && finSeg > inicioSeg ? `Duración: ${duracionTexto(finSeg - inicioSeg)}` : 'Formato m:ss'}{duracion ? ` · Video de ${tiempo(duracion)}` : ''}</span>
@@ -165,6 +169,11 @@ export function CapsulaModal({ cursoId, datos, capsula, onCerrar, onGuardado, on
           </div>
         </fieldset>}
       </>}
+      {ancladas && <div role='alert' className='rounded-ds-control border border-ds-accent/40 bg-ds-accent-subtle/40 px-3 py-2.5 text-[13px] text-ds-text'>
+        <p className='font-medium'>{ancladas.length === 1 ? 'Una pregunta del video quedaría fuera del fragmento:' : `${ancladas.length} preguntas del video quedarían fuera del fragmento:`}</p>
+        <ul className='mt-1.5 list-disc pl-5 text-ds-text-secondary'>{ancladas.map(p => <li key={p.id} className='break-words'><span className='tabular-nums'>{tiempo(p.segundo)}</span> · {p.enunciado}</li>)}</ul>
+        <p className='mt-1.5 text-ds-text-secondary'>Si continúas, {ancladas.length === 1 ? 'quedará' : 'quedarán'} solo en el banco de preguntas. También puedes ajustar el fragmento.</p>
+      </div>}
       {error && <Alerta>{error}</Alerta>}
       <button type='submit' hidden />
     </form>}

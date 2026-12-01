@@ -3,6 +3,7 @@ import {
   ArrayMaxSize,
   ArrayUnique,
   IsArray,
+  IsBoolean,
   IsEnum,
   IsInt,
   IsNotEmpty,
@@ -63,6 +64,8 @@ export class ActualizarCapsulaDto extends RangoCapsulaDto {
   @MaxLength(1000)
   descripcion?: string | null;
   @IsOptional() @IsUUID() materialId?: string;
+  /** HU-26: si el nuevo fragmento deja preguntas fuera, las desancla en vez de responder 409. */
+  @IsOptional() @IsBoolean() desanclarPreguntas?: boolean;
 }
 
 export class ReordenarCapsulasDto {
@@ -80,6 +83,16 @@ export class VersionDto {
   @IsInt()
   @Min(0)
   version?: number;
+}
+
+/** DELETE de cápsula: `?desanclarPreguntas=true` deja sus preguntas sueltas en el banco. */
+export class EliminarCapsulaDto extends VersionDto {
+  @IsOptional()
+  @Transform(({ value }) =>
+    value === undefined ? undefined : value === true || value === 'true',
+  )
+  @IsBoolean()
+  desanclarPreguntas?: boolean;
 }
 
 const entero = ({ value }: { value: unknown }) =>

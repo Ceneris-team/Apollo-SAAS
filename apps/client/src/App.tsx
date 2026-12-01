@@ -1,6 +1,7 @@
 import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
 import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
+import { PreguntasPage } from './features/preguntas/PreguntasPage'
 import { lazy, Suspense } from 'react'
 
 // HU-20: el visor se descarga aparte, solo al abrir una cápsula de diapositivas.
@@ -28,11 +29,12 @@ export default function App() {
   const visor = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i)
   if (visor) return <ConSesion><Suspense fallback={<div className='fixed inset-0 bg-[#0b1220]' />}><VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} /></Suspense></ConSesion>
 
-  const curso = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido)$/i)
+  const curso = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas)$/i)
   if (curso) {
     const [, id, seccion] = curso
     if (seccion === 'materiales') return <ConSesion><MaterialesPage key={id} cursoId={id} /></ConSesion>
     if (seccion === 'capsulas') return <ConSesion><CapsulasPage key={id} cursoId={id} /></ConSesion>
+    if (seccion === 'preguntas') return <ConSesion><PreguntasPage key={id} cursoId={id} /></ConSesion>
     return <ConSesion><RecorridoPage key={id} cursoId={id} /></ConSesion>
   }
 

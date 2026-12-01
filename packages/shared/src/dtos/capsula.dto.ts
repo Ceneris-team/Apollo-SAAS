@@ -47,7 +47,11 @@ export interface CrearCapsulaDto {
   version?: number;
 }
 
-export type ActualizarCapsulaDto = Partial<Omit<CrearCapsulaDto, 'tipo'>> & { descripcion?: string | null };
+export type ActualizarCapsulaDto = Partial<Omit<CrearCapsulaDto, 'tipo'>> & {
+  descripcion?: string | null;
+  /** HU-26: desancla las preguntas que el nuevo fragmento dejaría fuera (si no, 409 PREGUNTAS_ANCLADAS). */
+  desanclarPreguntas?: boolean;
+};
 
 export interface ReordenarCapsulasDto {
   version: number;
@@ -87,4 +91,14 @@ export interface DiapositivasDto {
     /** Solo en el tramo pedido con `desde` y `cantidad`. */
     urls?: Record<AnchoDiapositiva, string>;
   }>;
+}
+
+/** HU-26: video de una cápsula con URL firmada; el reproductor se limita al fragmento. */
+export interface VideoCapsulaDto {
+  capsula: { id: string; titulo: string };
+  url: string;
+  tipo: 'video/mp4' | 'video/quicktime';
+  inicioSeg: number;
+  finSeg: number;
+  expiraEn: string;
 }

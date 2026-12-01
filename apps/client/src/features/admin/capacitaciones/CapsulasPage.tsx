@@ -6,7 +6,7 @@ import {
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { restrictToParentElement, restrictToVerticalAxis } from '@dnd-kit/modifiers';
-import { ArrowDown, ArrowLeft, ArrowUp, Eye, FileUp, GripVertical, Layers, Lock, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, CircleHelp, Eye, FileUp, GripVertical, Layers, Lock, Pencil, Plus, Trash2 } from 'lucide-react';
 import type { CapsulaDto, CapsulasDto } from '@apollo/shared/src/dtos/capsula.dto';
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout';
 import { ActionMenu } from '../../../shared/components/ui/ActionMenu';
@@ -33,6 +33,8 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   const [modal, setModal] = useState<{ capsula: CapsulaDto | null } | null>(null);
   const [borrar, setBorrar] = useState<CapsulaDto | null>(null);
   const [borrando, setBorrando] = useState(false);
+  /** HU-26: la cápsula a borrar tiene preguntas en el video; se pide confirmar que queden solo en el banco. */
+  const [ancladas, setAncladas] = useState<number | null>(null);
 
   const aplicar = useCallback((r: CapsulasDto) => { setData(r); setOrden(r.capsulas.map(c => c.id)); }, []);
   const cargar = useCallback(async () => {
@@ -99,10 +101,13 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
     if (!data || !borrar) return;
     setBorrando(true);
     try {
-      aplicar(await capsulasApi<CapsulasDto>(cursoId, `capsulas/${borrar.id}?version=${data.version}`, 'DELETE'));
-      notify.success('Cápsula eliminada');
-      setBorrar(null);
-    } catch (e) { setBorrar(null); await conflicto(e, 'No se pudo eliminar la cápsula.'); }
+      aplicar(await capsulasApi<CapsulasDto>(cursoId, `capsulas/${borrar.id}?version=${data.version}${ancladas ? '&desanclarPreguntas=true' : ''}`, 'DELETE'));
+      notify.success('Cápsula eliminada', ancladas ? 'Sus preguntas quedaron en el banco, fuera del video.' : undefined);
+      setBorrar(null); setAncladas(null);
+    } catch (e) {
+      if (e instanceof ErrorApi && e.code === 'PREGUNTAS_ANCLADAS') { setAncladas((e.datos as { preguntas: unknown[] }).preguntas.length); return; }
+      setBorrar(null); setAncladas(null); await conflicto(e, 'No se pudo eliminar la cápsula.');
+    }
     finally { setBorrando(false); }
   }
 
@@ -123,6 +128,7 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
       </div>
       <div className='flex flex-wrap gap-3'>
         <Button variante='outline' asChild><a href={`${base}/materiales`}><FileUp />Material</a></Button>
+        <Button variante='outline' asChild><a href={`${base}/preguntas`}><CircleHelp />Preguntas</a></Button>
         <Button variante='outline' asChild><a href={`${base}/recorrido`}><Eye />Vista del trabajador</a></Button>
       </div>
     </header>
@@ -180,9 +186,10 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
       onCerrar={() => setModal(null)}
       onGuardado={(r, creada) => { aplicar(r); setModal(null); notify.success(creada ? 'Cápsula agregada al recorrido' : 'Cápsula actualizada'); }}
       onConflicto={async e => { setModal(null); await conflicto(e, 'No se pudo guardar la cápsula.'); }} />}
-    <ConfirmDialog abierto={!!borrar} titulo='¿Eliminar la cápsula?' textoConfirmar='Eliminar' destructiva cargando={borrando}
-      onConfirmar={() => void eliminar()} onCerrar={() => setBorrar(null)}>
+    <ConfirmDialog abierto={!!borrar} titulo='¿Eliminar la cápsula?' textoConfirmar={ancladas ? 'Eliminar y conservar preguntas' : 'Eliminar'} destructiva cargando={borrando}
+      onConfirmar={() => void eliminar()} onCerrar={() => { setBorrar(null); setAncladas(null); }}>
       <p>Se quitará «{borrar?.titulo}» del recorrido y las siguientes cápsulas subirán una posición. El material no se elimina.</p>
+      {ancladas && <p className='mt-2 font-medium text-ds-text'>Esta cápsula tiene {ancladas === 1 ? 'una pregunta' : `${ancladas} preguntas`} dentro del video. Al eliminarla, {ancladas === 1 ? 'quedará' : 'quedarán'} solo en el banco de preguntas.</p>}
     </ConfirmDialog>
   </AdminLayout>;
 }
