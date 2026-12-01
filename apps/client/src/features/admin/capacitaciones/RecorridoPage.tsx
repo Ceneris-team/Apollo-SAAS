@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Clock, Flag, Layers, Presentation } from 'lucide-react'
+import { ArrowLeft, CircleHelp, Clock, Flag, Layers, Play, Presentation } from 'lucide-react'
 import type { RecorridoDto } from '@apollo/shared/src/dtos/capsula.dto'
+import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { EmptyState } from '../../../shared/components/ui/DataDisplay'
@@ -8,6 +9,8 @@ import { Alerta } from '../../../shared/components/ui/Field'
 import { cn } from '../../../shared/lib/cn'
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { capsulasApi, duracionTexto, resumen, rutaBase, TIPOS } from './capsulas'
+import { preguntasApi } from '../../preguntas/preguntas'
+import { ReproductorPreguntas } from '../../preguntas/ReproductorPreguntas'
 
 const precargarVisor = () => {
   void import('../../diapositivas/VisorDiapositivasPage')
@@ -22,10 +25,16 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
   const permitido = sesion?.role === 'SUPERVISOR' || sesion?.role === 'ADMINISTRADOR_EMPRESA'
   const [data, setData] = useState<RecorridoDto | null>(null)
   const [error, setError] = useState('')
+  const [preguntas, setPreguntas] = useState<PreguntaDto[]>([])
+  const [probando, setProbando] = useState<string | null>(null)
   useEffect(() => {
     if (!permitido) return
     capsulasApi<RecorridoDto>(cursoId, 'recorrido').then(setData, (e) =>
       setError(e instanceof Error ? e.message : 'No se pudo cargar el recorrido.'),
+    )
+    preguntasApi<PreguntasDto>(cursoId).then(
+      (r) => setPreguntas(r.preguntas),
+      () => undefined,
     )
   }, [cursoId, permitido])
 
@@ -95,6 +104,8 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
               {data.pasos.map((p, i) => {
                 const tipo = TIPOS[p.tipo]
                 const Icono = tipo.icono
+                const enVideo =
+                  p.tipo === 'VIDEO' ? preguntas.filter((q) => q.capsulaId === p.id).length : 0
                 return (
                   <li key={p.id} className="relative flex gap-4 pb-6">
                     {/* Conector vertical entre pasos */}
@@ -128,6 +139,12 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
                           <p className="mt-0.5 text-xs text-ds-text-secondary">
                             {tipo.nombre} · {resumen(p)}
                           </p>
+                          {enVideo > 0 && (
+                            <p className="mt-1 flex items-center gap-1 text-xs text-ds-accent">
+                              <CircleHelp className="size-3.5" aria-hidden />
+                              {enVideo} {enVideo === 1 ? 'pregunta' : 'preguntas'} dentro del video
+                            </p>
+                          )}
                         </div>
                         {i === 0 && (
                           <span className="shrink-0 rounded-ds-control bg-ds-accent-subtle px-2 py-0.5 text-xs text-ds-accent">
@@ -153,6 +170,25 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
                           </a>
                         </Button>
                       )}
+                      {p.tipo === 'VIDEO' &&
+                        (probando === p.id ? (
+                          <div className="mt-3">
+                            <ReproductorPreguntas
+                              cursoId={cursoId}
+                              capsulaId={p.id}
+                              preguntas={preguntas}
+                            />
+                          </div>
+                        ) : (
+                          <Button
+                            variante="outline"
+                            className="mt-3 h-9"
+                            onClick={() => setProbando(p.id)}
+                          >
+                            <Play />
+                            Probar como trabajador
+                          </Button>
+                        ))}
                     </article>
                   </li>
                 )

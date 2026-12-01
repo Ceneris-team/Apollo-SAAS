@@ -75,6 +75,9 @@ export function CapsulaModal({
   const [enviado, setEnviado] = useState(false)
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState('')
+  const [ancladas, setAncladas] = useState<
+    { id: string; enunciado: string; segundo: number }[] | null
+  >(null)
 
   const disponibles = useMemo(
     () =>
@@ -86,6 +89,7 @@ export function CapsulaModal({
   const total = totalDiapositivas(material)
 
   function elegirTipo(t: TipoCapsula) {
+    setAncladas(null)
     const candidatos = datos.materiales.filter((m) => TIPOS[t].extensiones.includes(m.extension))
     setTipo(t)
     const primero = candidatos.length === 1 ? candidatos[0] : undefined
@@ -93,6 +97,7 @@ export function CapsulaModal({
     setRango(rangoCompleto(t, primero))
   }
   function elegirMaterial(id: string) {
+    setAncladas(null)
     setMaterialId(id)
     if (tipo)
       setRango(
@@ -162,6 +167,7 @@ export function CapsulaModal({
       ...(tipo === 'JUEGO' ? {} : { materialId }),
       ...rangoBody,
       version: datos.version,
+      ...(ancladas ? { desanclarPreguntas: true } : {}),
     }
     setGuardando(true)
     try {
@@ -170,7 +176,17 @@ export function CapsulaModal({
         : await capsulasApi<CapsulasDto>(cursoId, 'capsulas', 'POST', { tipo, ...comun })
       onGuardado(r, !capsula)
     } catch (e) {
-      if (e instanceof ErrorApi && e.status === 409) onConflicto(e)
+      if (e instanceof ErrorApi && e.code === 'PREGUNTAS_ANCLADAS') {
+        const datos = e.datos
+        if (
+          datos &&
+          typeof datos === 'object' &&
+          'preguntas' in datos &&
+          Array.isArray(datos.preguntas)
+        )
+          setAncladas(datos.preguntas as { id: string; enunciado: string; segundo: number }[])
+        else setError('No se pudieron leer las preguntas asociadas al video.')
+      } else if (e instanceof ErrorApi && e.status === 409) onConflicto(e)
       else setError(e instanceof Error ? e.message : 'No se pudo guardar la cápsula.')
     } finally {
       setGuardando(false)
@@ -228,7 +244,11 @@ export function CapsulaModal({
               </Button>
             )}
             <Button bloque onClick={() => void guardar()} cargando={guardando}>
-              {capsula ? 'Guardar cambios' : 'Agregar al recorrido'}
+              {ancladas
+                ? 'Desanclar y guardar'
+                : capsula
+                  ? 'Guardar cambios'
+                  : 'Agregar al recorrido'}
             </Button>
           </>
         )
@@ -368,7 +388,10 @@ export function CapsulaModal({
                         inputMode="numeric"
                         className={cn(claseControl, 'tabular-nums')}
                         value={rango.inicio}
-                        onChange={(e) => setRango((r) => ({ ...r, inicio: e.target.value }))}
+                        onChange={(e) => {
+                          setAncladas(null)
+                          setRango((r) => ({ ...r, inicio: e.target.value }))
+                        }}
                         placeholder="0:00"
                       />
                     </Field>
@@ -378,7 +401,10 @@ export function CapsulaModal({
                         inputMode="numeric"
                         className={cn(claseControl, 'tabular-nums')}
                         value={rango.fin}
-                        onChange={(e) => setRango((r) => ({ ...r, fin: e.target.value }))}
+                        onChange={(e) => {
+                          setAncladas(null)
+                          setRango((r) => ({ ...r, fin: e.target.value }))
+                        }}
                         placeholder={duracion ? tiempo(duracion) : ''}
                       />
                     </Field>
@@ -464,6 +490,30 @@ export function CapsulaModal({
                 </fieldset>
               )}
             </>
+          )}
+          {ancladas && (
+            <div
+              role="alert"
+              className="rounded-ds-control border border-ds-accent/40 bg-ds-accent-subtle/40 px-3 py-2.5 text-[13px] text-ds-text"
+            >
+              <p className="font-medium">
+                {ancladas.length === 1
+                  ? 'Una pregunta del video quedaría fuera del fragmento:'
+                  : `${ancladas.length} preguntas del video quedarían fuera del fragmento:`}
+              </p>
+              <ul className="mt-1.5 list-disc pl-5 text-ds-text-secondary">
+                {ancladas.map((pregunta) => (
+                  <li key={pregunta.id} className="break-words">
+                    <span className="tabular-nums">{tiempo(pregunta.segundo)}</span> ·{' '}
+                    {pregunta.enunciado}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1.5 text-ds-text-secondary">
+                Si continúas, {ancladas.length === 1 ? 'quedará' : 'quedarán'} solo en el banco de
+                preguntas. También puedes ajustar el fragmento.
+              </p>
+            </div>
           )}
           {error && <Alerta>{error}</Alerta>}
           <button type="submit" hidden />

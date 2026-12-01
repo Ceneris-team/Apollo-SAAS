@@ -15,6 +15,7 @@ import {
 import type { Prisma } from '../generated/prisma/client';
 import { ActualizarCapsulaDto, CrearCapsulaDto, ReordenarCapsulasDto } from './capsulas.dto';
 import { contenidoCapsula, MAX_CAPSULAS, validarOrden, type RangoEntrada } from './politica';
+import { dentroDelFragmento, type Fragmento } from '../preguntas/politica';
 
 const NO_EDITABLE =
   'Solo puedes modificar las cápsulas de un borrador o una capacitación observada.';
@@ -42,6 +43,46 @@ function rango(dto: RangoEntrada): RangoEntrada {
   return Object.fromEntries(
     Object.entries({ inicioSeg, finSeg, desde, hasta }).filter(([, v]) => v !== undefined),
   );
+}
+
+/**
+ * HU-26: antes de recortar, cambiar de material o borrar una cápsula de video,
+ * revisa las preguntas ancladas que quedarían fuera. Sin permiso explícito
+ * responde 409 con la lista; con `desanclar` las deja sueltas en el banco.
+ */
+async function resguardarPreguntas(
+  tx: Tx,
+  capsulaId: string,
+  cursoId: string,
+  fueraDe: (segundo: number) => boolean,
+  desanclar = false,
+) {
+  const ancladas = await tx.pregunta.findMany({
+    where: { capsulaId },
+    orderBy: { segundo: 'asc' },
+    select: { id: true, enunciado: true, segundo: true },
+  });
+  const afectadas = ancladas.filter((p) => fueraDe(p.segundo!));
+  if (!afectadas.length) return;
+  if (!desanclar) {
+    throw new ConflictException({
+      statusCode: 409,
+      codigo: 'PREGUNTAS_ANCLADAS',
+      message:
+        afectadas.length === 1
+          ? 'Una pregunta del video quedaría fuera de la cápsula. Desánclala para continuar.'
+          : `${afectadas.length} preguntas del video quedarían fuera de la cápsula. Desánclalas para continuar.`,
+      preguntas: afectadas.map((p) => ({ id: p.id, enunciado: p.enunciado, segundo: p.segundo! })),
+    });
+  }
+  await tx.pregunta.updateMany({
+    where: { id: { in: afectadas.map((p) => p.id) } },
+    data: { capsulaId: null, segundo: null },
+  });
+  await tx.capacitacion.update({
+    where: { id: cursoId },
+    data: { versionPreguntas: { increment: 1 } },
+  });
 }
 
 @Injectable()
@@ -166,14 +207,32 @@ export class CapsulasService {
         },
       });
       if (!r.count) throw new NotFoundException('Cápsula no encontrada.');
+      if (actual.tipo === 'VIDEO') {
+        const mismoMaterial = materialId === actual.materialId;
+        const nuevo = contenido as Fragmento;
+        await resguardarPreguntas(
+          tx,
+          id,
+          cursoId,
+          (seg) => !mismoMaterial || !dentroDelFragmento(seg, nuevo),
+          dto.desanclarPreguntas,
+        );
+      }
     });
   }
 
-  async eliminar(s: UsuarioSesion, cursoId: string, id: string, version?: number) {
+  async eliminar(
+    s: UsuarioSesion,
+    cursoId: string,
+    id: string,
+    version?: number,
+    desanclarPreguntas?: boolean,
+  ) {
     await this.curso(s, cursoId, true);
     return this.mutar(s, cursoId, version, async (tx) => {
       const capsula = await tx.capsula.findFirst({ where: { id, capacitacionId: cursoId } });
       if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
+      await resguardarPreguntas(tx, id, cursoId, () => true, desanclarPreguntas);
       await tx.capsula.delete({ where: { id } });
       // Compacta el recorrido para que el orden siga siendo 1..n.
       await tx.capsula.updateMany({

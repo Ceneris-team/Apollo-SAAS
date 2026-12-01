@@ -25,6 +25,7 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUp,
+  CircleHelp,
   Eye,
   FileUp,
   GripVertical,
@@ -68,6 +69,7 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   const [modal, setModal] = useState<{ capsula: CapsulaDto | null } | null>(null)
   const [borrar, setBorrar] = useState<CapsulaDto | null>(null)
   const [borrando, setBorrando] = useState(false)
+  const [ancladas, setAncladas] = useState<number | null>(null)
 
   const aplicar = useCallback((r: CapsulasDto) => {
     setData(r)
@@ -170,14 +172,31 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
       aplicar(
         await capsulasApi<CapsulasDto>(
           cursoId,
-          `capsulas/${borrar.id}?version=${data.version}`,
+          `capsulas/${borrar.id}?version=${data.version}${ancladas ? '&desanclarPreguntas=true' : ''}`,
           'DELETE',
         ),
       )
-      notify.success('Cápsula eliminada')
+      notify.success(
+        'Cápsula eliminada',
+        ancladas ? 'Sus preguntas quedaron en el banco, fuera del video.' : undefined,
+      )
       setBorrar(null)
+      setAncladas(null)
     } catch (e) {
+      const datos = e instanceof ErrorApi ? e.datos : undefined
+      if (
+        e instanceof ErrorApi &&
+        e.code === 'PREGUNTAS_ANCLADAS' &&
+        datos &&
+        typeof datos === 'object' &&
+        'preguntas' in datos &&
+        Array.isArray(datos.preguntas)
+      ) {
+        setAncladas(datos.preguntas.length)
+        return
+      }
       setBorrar(null)
+      setAncladas(null)
       await conflicto(e, 'No se pudo eliminar la cápsula.')
     } finally {
       setBorrando(false)
@@ -227,6 +246,12 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
             <a href={`${base}/materiales`}>
               <FileUp />
               Material
+            </a>
+          </Button>
+          <Button variante="outline" asChild>
+            <a href={`${base}/preguntas`}>
+              <CircleHelp />
+              Preguntas
             </a>
           </Button>
           <Button variante="outline" asChild>
@@ -417,16 +442,26 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
       <ConfirmDialog
         abierto={!!borrar}
         titulo="¿Eliminar la cápsula?"
-        textoConfirmar="Eliminar"
+        textoConfirmar={ancladas ? 'Eliminar y conservar preguntas' : 'Eliminar'}
         destructiva
         cargando={borrando}
         onConfirmar={() => void eliminar()}
-        onCerrar={() => setBorrar(null)}
+        onCerrar={() => {
+          setBorrar(null)
+          setAncladas(null)
+        }}
       >
         <p>
           Se quitará «{borrar?.titulo}» del recorrido y las siguientes cápsulas subirán una
           posición. El material no se elimina.
         </p>
+        {ancladas && (
+          <p className="mt-2 font-medium text-ds-text">
+            Esta cápsula tiene {ancladas === 1 ? 'una pregunta' : `${ancladas} preguntas`} dentro
+            del video. Al eliminarla, {ancladas === 1 ? 'quedará' : 'quedarán'} solo en el banco de
+            preguntas.
+          </p>
+        )}
       </ConfirmDialog>
     </AdminLayout>
   )

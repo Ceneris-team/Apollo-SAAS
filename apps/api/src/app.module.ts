@@ -1,6 +1,7 @@
 import { CapacitacionesModule } from './capacitaciones/capacitaciones.module';
 import { MaterialesModule } from './materiales/materiales.module';
 import { CapsulasModule } from './capsulas/capsulas.module';
+import { PreguntasModule } from './preguntas/preguntas.module';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -18,6 +19,7 @@ import { JobsModule } from './jobs/jobs.module';
     CapacitacionesModule,
     MaterialesModule,
     CapsulasModule,
+    PreguntasModule,
     PrismaModule,
     AuthModule,
     EmpresasModule,

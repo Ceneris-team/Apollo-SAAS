@@ -25,6 +25,7 @@ import {
   LimiteMaterialController,
 } from '../materiales/materiales.controller';
 import { CapsulasController } from '../capsulas/capsulas.controller';
+import { PreguntasController } from '../preguntas/preguntas.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -93,7 +94,25 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapsulasController.eliminar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'CapsulasController.video': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'CapsulasController.recorrido': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.actualizar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.eliminar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.duplicar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'LimiteMaterialController.leer': superadmin,
@@ -153,6 +172,7 @@ const controladores = [
   MaterialesController,
   LimiteMaterialController,
   CapsulasController,
+  PreguntasController,
   CapacitacionesController,
   AppController,
   AuthController,

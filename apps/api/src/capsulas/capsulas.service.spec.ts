@@ -20,7 +20,8 @@ describe('HU19: servicio de cápsulas', () => {
   };
   const curso = { id: 'curso', titulo: 'EPP', estado: 'DRAFT', versionCapsulas: 3 };
   const tx = {
-    capacitacion: { updateMany: jest.fn() },
+    capacitacion: { updateMany: jest.fn(), update: jest.fn() },
+    pregunta: { findMany: jest.fn(), updateMany: jest.fn() },
     capsula: {
       count: jest.fn(),
       create: jest.fn(),
@@ -46,6 +47,7 @@ describe('HU19: servicio de cápsulas', () => {
     db.capsula.findMany.mockResolvedValue([]);
     tx.capacitacion.updateMany.mockResolvedValue({ count: 1 });
     tx.capsula.count.mockResolvedValue(2);
+    tx.pregunta.findMany.mockResolvedValue([]);
     tx.capsula.findMany.mockResolvedValue([
       { id: 'a', orden: 1 },
       { id: 'b', orden: 2 },
@@ -191,5 +193,75 @@ describe('HU19: servicio de cápsulas', () => {
     expect(db.capsula.findMany.mock.calls[0][0].orderBy).toEqual({ orden: 'asc' });
     expect(r.duracionVideoSeg).toBe(30);
     expect(r.pasos.map((p) => p.id)).toEqual(['a', 'b']);
+  });
+
+  describe('HU26: preguntas ancladas al video', () => {
+    const ancladas = [
+      { id: 'p1', enunciado: 'Casco', segundo: 15 },
+      { id: 'p2', enunciado: 'Arnés', segundo: 45 },
+    ];
+    const respuesta = (e: unknown) =>
+      (e as ConflictException).getResponse() as { codigo: string; preguntas: unknown[] };
+    beforeEach(() => {
+      db.capsula.findFirst.mockResolvedValue({
+        id: 'a',
+        tipo: 'VIDEO',
+        materialId: 'video',
+        contenido: { inicioSeg: 10, finSeg: 50 },
+      });
+      tx.capsula.updateMany.mockResolvedValue({ count: 1 });
+      tx.pregunta.findMany.mockResolvedValue(ancladas);
+    });
+
+    it('responde 409 con las preguntas que el recorte dejaría fuera', async () => {
+      const error: unknown = await servicio
+        .actualizar(sesion, 'curso', 'a', { finSeg: 30 })
+        .catch((e: unknown) => e);
+      expect(error).toBeInstanceOf(ConflictException);
+      expect(respuesta(error)).toEqual(
+        expect.objectContaining({
+          codigo: 'PREGUNTAS_ANCLADAS',
+          preguntas: [{ id: 'p2', enunciado: 'Arnés', segundo: 45 }],
+        }),
+      );
+      expect(tx.pregunta.updateMany).not.toHaveBeenCalled();
+    });
+
+    it('con desanclarPreguntas deja sueltas solo las afectadas y sube la versión del banco', async () => {
+      await servicio.actualizar(sesion, 'curso', 'a', { finSeg: 30, desanclarPreguntas: true });
+      expect(tx.pregunta.updateMany).toHaveBeenCalledWith({
+        where: { id: { in: ['p2'] } },
+        data: { capsulaId: null, segundo: null },
+      });
+      expect(tx.capacitacion.update).toHaveBeenCalledWith({
+        where: { id: 'curso' },
+        data: { versionPreguntas: { increment: 1 } },
+      });
+    });
+
+    it('un cambio que las conserva no toca las preguntas', async () => {
+      await servicio.actualizar(sesion, 'curso', 'a', { titulo: 'Nuevo' });
+      expect(tx.pregunta.updateMany).not.toHaveBeenCalled();
+    });
+
+    it('cambiar de material afecta a todas las ancladas', async () => {
+      db.materialCapacitacion.findFirst.mockResolvedValue({ ...video, id: 'otro' });
+      const error: unknown = await servicio
+        .actualizar(sesion, 'curso', 'a', { materialId: 'otro' })
+        .catch((e: unknown) => e);
+      expect(respuesta(error).preguntas).toHaveLength(2);
+    });
+
+    it('no borra una cápsula con preguntas ancladas sin permiso explícito', async () => {
+      tx.capsula.findFirst.mockResolvedValue({ id: 'a', orden: 1 });
+      await expect(servicio.eliminar(sesion, 'curso', 'a')).rejects.toThrow(ConflictException);
+      expect(tx.capsula.delete).not.toHaveBeenCalled();
+      await servicio.eliminar(sesion, 'curso', 'a', undefined, true);
+      expect(tx.pregunta.updateMany).toHaveBeenCalledWith({
+        where: { id: { in: ['p1', 'p2'] } },
+        data: { capsulaId: null, segundo: null },
+      });
+      expect(tx.capsula.delete).toHaveBeenCalledWith({ where: { id: 'a' } });
+    });
   });
 });

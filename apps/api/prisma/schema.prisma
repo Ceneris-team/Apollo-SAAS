@@ -51,6 +51,7 @@ model Empresa {
 model Usuario {
   materialesCreados   MaterialCapacitacion[]
   capsulasCreadas     Capsula[]
+  preguntasCreadas    Pregunta[]
   id                  String                 @id @default(uuid()) @db.Uuid
   /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
   empresaId           String?                @map("empresa_id") @db.Uuid
@@ -235,23 +236,26 @@ enum EstadoCapacitacion {
 }
 
 model Capacitacion {
-  materiales      MaterialCapacitacion[]
-  capsulas        Capsula[]
+  materiales       MaterialCapacitacion[]
+  capsulas         Capsula[]
+  preguntas        Pregunta[]
   /// HU-19: control optimista del recorrido; sube en cada cambio de cápsulas.
-  versionCapsulas Int                    @default(0) @map("version_capsulas")
-  id              String                 @id @default(uuid()) @db.Uuid
-  empresaId       String                 @map("empresa_id") @db.Uuid
-  creadoPorId     String                 @map("creado_por_id") @db.Uuid
-  titulo          String                 @db.VarChar(200)
-  descripcion     String                 @db.VarChar(5000)
-  categoria       String                 @db.VarChar(120)
-  duracionMinutos Int                    @map("duracion_minutos")
-  notaMinima      Float                  @default(11) @map("nota_minima")
-  intentos        Int
-  estado          EstadoCapacitacion     @default(DRAFT)
-  creadoEn        DateTime               @default(now()) @map("creado_en")
-  empresa         Empresa                @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  creadoPor       Usuario                @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  versionCapsulas  Int                    @default(0) @map("version_capsulas")
+  /// HU-26: control optimista del banco de preguntas.
+  versionPreguntas Int                    @default(0) @map("version_preguntas")
+  id               String                 @id @default(uuid()) @db.Uuid
+  empresaId        String                 @map("empresa_id") @db.Uuid
+  creadoPorId      String                 @map("creado_por_id") @db.Uuid
+  titulo           String                 @db.VarChar(200)
+  descripcion      String                 @db.VarChar(5000)
+  categoria        String                 @db.VarChar(120)
+  duracionMinutos  Int                    @map("duracion_minutos")
+  notaMinima       Float                  @default(11) @map("nota_minima")
+  intentos         Int
+  estado           EstadoCapacitacion     @default(DRAFT)
+  creadoEn         DateTime               @default(now()) @map("creado_en")
+  empresa          Empresa                @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  creadoPor        Usuario                @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
 
   @@index([empresaId, creadoPorId, creadoEn])
   @@map("capacitaciones")
@@ -400,8 +404,49 @@ model Capsula {
   capacitacion   Capacitacion          @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   material       MaterialCapacitacion? @relation(fields: [materialId], references: [id], onDelete: Restrict)
   creadoPor      Usuario               @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  preguntas      Pregunta[]
 
   @@index([capacitacionId, orden])
   @@index([materialId])
   @@map("capsulas")
+}
+
+/// HU-26: tipos de pregunta del banco de la capacitación.
+enum TipoPregunta {
+  OPCION_UNICA
+  OPCION_MULTIPLE
+  VERDADERO_FALSO
+}
+
+/// HU-26: quién redactó la pregunta. La generación con IA llega en otra HU.
+enum OrigenPregunta {
+  MANUAL
+  IA
+}
+
+/// HU-26: pregunta del banco. Si está anclada a una cápsula de VIDEO,
+/// el video se pausa en `segundo` (segundo absoluto del material) para mostrarla.
+model Pregunta {
+  id             String         @id @default(uuid()) @db.Uuid
+  capacitacionId String         @map("capacitacion_id") @db.Uuid
+  capsulaId      String?        @map("capsula_id") @db.Uuid
+  creadoPorId    String         @map("creado_por_id") @db.Uuid
+  tipo           TipoPregunta
+  origen         OrigenPregunta @default(MANUAL)
+  enunciado      String         @db.VarChar(500)
+  /// [{id, texto, correcta}] en el orden en que el creador las escribió.
+  opciones       Json
+  explicacion    String         @db.VarChar(1000)
+  segundo        Float?
+  /// Posición 1..n dentro del banco.
+  orden          Int
+  creadoEn       DateTime       @default(now()) @map("creado_en")
+  actualizadoEn  DateTime       @updatedAt @map("actualizado_en")
+  capacitacion   Capacitacion   @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  capsula        Capsula?       @relation(fields: [capsulaId], references: [id], onDelete: Restrict)
+  creadoPor      Usuario        @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+
+  @@index([capacitacionId, orden])
+  @@index([capsulaId, segundo])
+  @@map("preguntas")
 }

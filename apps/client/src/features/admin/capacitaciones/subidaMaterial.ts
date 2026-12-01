@@ -4,10 +4,12 @@ import type { MaterialDto } from '@apollo/shared/src/dtos/material.dto'
 export class ErrorApi extends Error {
   readonly status: number
   readonly code?: string
-  constructor(message: string, status: number, code?: string) {
+  readonly datos?: unknown
+  constructor(message: string, status: number, code?: string, datos?: unknown) {
     super(message)
     this.status = status
     this.code = code
+    this.datos = datos
   }
 }
 export async function materialApi<T>(
@@ -30,7 +32,8 @@ export async function materialApi<T>(
         ? data.message.join('. ')
         : data?.message || 'No se pudo completar la operación.',
       response.status,
-      data?.code,
+      data?.code ?? data?.codigo,
+      data,
     )
   return data as T
 }

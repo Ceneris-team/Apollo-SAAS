@@ -1,6 +1,7 @@
 import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
 import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
+import { PreguntasPage } from './features/preguntas/PreguntasPage'
 import { lazy, Suspense } from 'react'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
@@ -39,7 +40,7 @@ export default function App() {
     )
 
   const curso = pathname.match(
-    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido)$/i,
+    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas)$/i,
   )
   if (curso) {
     const [, id, seccion] = curso
@@ -53,6 +54,12 @@ export default function App() {
       return (
         <ConSesion>
           <CapsulasPage key={id} cursoId={id} />
+        </ConSesion>
+      )
+    if (seccion === 'preguntas')
+      return (
+        <ConSesion>
+          <PreguntasPage key={id} cursoId={id} />
         </ConSesion>
       )
     return (
