@@ -14,6 +14,22 @@ Ejecuta `pnpm --filter api start:dev` en otra terminal para iniciar NestJS. Vite
 
 Ejecuta `pnpm build` para compilar el cliente y el servidor.
 
+## Docker Compose
+
+Desde la raíz del monorepo, crea un archivo local `.env` con `JWT_ACCESS_SECRET` de al menos 32 bytes. Puedes generar el valor con `node -p "require('node:crypto').randomBytes(32).toString('hex')"`.
+
+```sh
+docker compose up -d --build --wait
+docker compose ps -a
+```
+
+- Abre `http://localhost:8080`. Nginx sirve el frontend y reenvía `/api` a NestJS con el mismo origen. Puedes cambiar el puerto local con `APOLLO_HTTP_PORT`. Para acceder desde un navegador remoto, sirve el sitio mediante HTTPS para que funcionen las cookies de producción.
+- Si vas a iniciar sesión en un tenant desde `localhost`, configura `VITE_APOLLO_DEFAULT_TENANT` antes de construir el frontend.
+- PostgreSQL usa `localhost:5434` para conexiones desde el host y `db:5432` dentro de Compose. Para arrancar únicamente la base de datos, ejecuta `docker compose up -d db`.
+- `migrate` aplica las migraciones de Prisma antes de que arranque la API. Su estado esperado al terminar es `Exited (0)`. Los datos de PostgreSQL y los archivos que sube la API tienen volúmenes separados.
+- `POSTGRES_PASSWORD` tiene un valor predeterminado para desarrollo. Si tu contraseña contiene caracteres especiales, define también `APOLLO_DATABASE_URL` con la contraseña codificada para una URL y el host `db:5432`.
+- Para usar RDS u otro PostgreSQL externo, configura `DATABASE_URL` y `JWT_ACCESS_SECRET` en `apps/api/.env` y ejecuta `docker compose -f docker-compose.yml up -d --build --wait`. Pasar solo el archivo principal omite el PostgreSQL local.
+
 ## Revisión de commits
 
 Activa el chequeo local una vez por clon con Git que admita hooks configurados mediante `git config`.

@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/coverage
+**/storybook-static
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+.git
+.gitignore
+.vscode
+.idea
+**/Dockerfile
+docker-compose*.yml
+compose*.yaml

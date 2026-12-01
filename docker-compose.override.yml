@@ -1,0 +1,32 @@
+x-database-url: &database-url "${APOLLO_DATABASE_URL:-postgresql://apollo:${POSTGRES_PASSWORD:-apollo}@db:5432/apollo}"
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: apollo
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-apollo}"
+      POSTGRES_DB: apollo
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - apollo_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "apollo", "-d", "apollo"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  migrate:
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    environment:
+      DATABASE_URL: *database-url
+
+volumes:
+  apollo_db_data:
