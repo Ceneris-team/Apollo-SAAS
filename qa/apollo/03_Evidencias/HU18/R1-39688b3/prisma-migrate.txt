@@ -1,0 +1,36 @@
+﻿corepack : [WARN] "packageManager" and "devEngines.packageManager" specify different versions of pnpm in package.json. 
+"packageManager" will be ignored
+En línea: 1 Carácter: 630
++ ... ct -Last 3; corepack pnpm --filter api exec prisma migrate deploy 2>& ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WARN] "package...will be ignored:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo", schema "public" at "127.0.0.1:5434"
+
+12 migrations found in prisma/migrations
+
+Applying migration `20261127180000_hu15_areas_puestos`
+Applying migration `20261127190000_ht06_jwt_refresh_rotation`
+Applying migration `20261127210000_ht08_tema_empresa`
+Applying migration `20261130120000_hu17_capacitaciones`
+Applying migration `20261130150000_hu18_materiales`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261127180000_hu15_areas_puestos/
+    └─ migration.sql
+  └─ 20261127190000_ht06_jwt_refresh_rotation/
+    └─ migration.sql
+  └─ 20261127210000_ht08_tema_empresa/
+    └─ migration.sql
+  └─ 20261130120000_hu17_capacitaciones/
+    └─ migration.sql
+  └─ 20261130150000_hu18_materiales/
+    └─ migration.sql
+
+All migrations have been successfully applied.

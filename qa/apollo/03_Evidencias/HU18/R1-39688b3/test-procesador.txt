@@ -1,0 +1,13 @@
+﻿✔ extrae páginas de un PDF real (32.0221ms)
+✔ rechaza texto renombrado a PDF (4.1221ms)
+✔ rechaza un PDF truncado aunque conserve su cabecera (4.0591ms)
+✔ rechaza texto renombrado a PPT (3.0578ms)
+✔ rechaza un ZIP que no es una presentación PPTX (8.3662ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 570.8358

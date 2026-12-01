@@ -1,4 +1,6 @@
 import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
+import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
+import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
@@ -19,8 +21,13 @@ function ConSesion({ children }: { children: React.ReactNode }) {
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
 
-  const material = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/materiales$/i)
-  if (material) return <ConSesion><MaterialesPage key={material[1]} cursoId={material[1]} /></ConSesion>
+  const curso = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido)$/i)
+  if (curso) {
+    const [, id, seccion] = curso
+    if (seccion === 'materiales') return <ConSesion><MaterialesPage key={id} cursoId={id} /></ConSesion>
+    if (seccion === 'capsulas') return <ConSesion><CapsulasPage key={id} cursoId={id} /></ConSesion>
+    return <ConSesion><RecorridoPage key={id} cursoId={id} /></ConSesion>
+  }
 
   if (pathname === '/admin/capacitaciones' || pathname === '/supervisor/capacitaciones') return <ConSesion><CapacitacionesPage /></ConSesion>
   if (pathname === '/login') return <LoginPage />

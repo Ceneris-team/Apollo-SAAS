@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;background:#fff}h1{font-size:16px;margin:0 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{padding:3px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top}tr:nth-child(even) td{background:#f8fafc}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+tr.fallo td{background:#fef2f2}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace;margin:6px 0}</style><h1>Entorno QA · migraciones Prisma y fixture HU-18</h1><div class="sub">PostgreSQL apollo-qa-db (127.0.0.1:5434) · ffprobe 9.1 · commit 39688b3</div><pre>$ prisma migrate deploy
+  └─ 20261127180000_hu15_areas_puestos/
+    └─ migration.sql
+  └─ 20261127190000_ht06_jwt_refresh_rotation/
+    └─ migration.sql
+  └─ 20261127210000_ht08_tema_empresa/
+    └─ migration.sql
+  └─ 20261130120000_hu17_capacitaciones/
+    └─ migration.sql
+  └─ 20261130150000_hu18_materiales/
+    └─ migration.sql
+
+All migrations have been successfully applied.</pre><pre>$ psql &lt; preparar_hu18_fixture.sql
+BEGIN
+DELETE 10
+DELETE 5
+DELETE 5
+DELETE 2
+INSERT 0 2
+INSERT 0 5
+INSERT 0 5
+INSERT 0 1
+COMMIT
+   usuario    |          rol          | subdominio 
+--------------+-----------------------+------------
+ hu18.admin.a | ADMINISTRADOR_EMPRESA | qa-hu18-a
+ hu18.admin.b | ADMINISTRADOR_EMPRESA | qa-hu18-b
+ hu18.sup1.a  | SUPERVISOR            | qa-hu18-a
+ hu18.sup2.a  | SUPERVISOR            | qa-hu18-a
+ hu18.trab.a  | TRABAJADOR            | qa-hu18-a
+(5 rows)</pre>

@@ -1,4 +1,5 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { exigirEditable, filtroCapacitacion } from '../capacitaciones/acceso';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
@@ -15,12 +16,9 @@ export class MaterialesService {
   constructor(private readonly db: PrismaService, private readonly almacen: AlmacenMaterial) {}
 
   async curso(s: UsuarioSesion, id: string, editar = false) {
-    if (!s.empresaId || !['SUPERVISOR', 'ADMINISTRADOR_EMPRESA'].includes(s.rol)) throw new ForbiddenException();
-    const curso = await this.db.capacitacion.findFirst({ where: {
-      id, empresaId: s.empresaId, ...(s.rol === 'SUPERVISOR' ? { creadoPorId: s.id } : {}),
-    }, include: { empresa: { select: { maxArchivoBytes: true } } } });
+    const curso = await this.db.capacitacion.findFirst({ where: filtroCapacitacion(s, id), include: { empresa: { select: { maxArchivoBytes: true } } } });
     if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
-    if (editar && !['DRAFT', 'OBSERVED'].includes(curso.estado)) throw new ConflictException('Solo puedes modificar el material de un borrador o una capacitación observada.');
+    if (editar) exigirEditable(curso.estado, 'Solo puedes modificar el material de un borrador o una capacitación observada.');
     return curso;
   }
   async listar(s: UsuarioSesion, id: string) {

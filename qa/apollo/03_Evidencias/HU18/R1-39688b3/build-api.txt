@@ -1,0 +1,9 @@
+﻿corepack : [WARN] "packageManager" and "devEngines.packageManager" specify different versions of pnpm in package.json. 
+"packageManager" will be ignored
+En línea: 1 Carácter: 369
++ ... HU18\R1-39688b3').Path; corepack pnpm --filter api build 2>&1 | Tee-O ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WARN] "package...will be ignored:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ nest build

@@ -1,0 +1,19 @@
+﻿BEGIN
+DELETE 10
+DELETE 5
+DELETE 5
+DELETE 2
+INSERT 0 2
+INSERT 0 5
+INSERT 0 5
+INSERT 0 1
+COMMIT
+   usuario    |          rol          | subdominio 
+--------------+-----------------------+------------
+ hu18.admin.a | ADMINISTRADOR_EMPRESA | qa-hu18-a
+ hu18.admin.b | ADMINISTRADOR_EMPRESA | qa-hu18-b
+ hu18.sup1.a  | SUPERVISOR            | qa-hu18-a
+ hu18.sup2.a  | SUPERVISOR            | qa-hu18-a
+ hu18.trab.a  | TRABAJADOR            | qa-hu18-a
+(5 rows)
+

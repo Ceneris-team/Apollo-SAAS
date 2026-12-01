@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;background:#fff}h1{font-size:16px;margin:0 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{padding:3px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top}tr:nth-child(even) td{background:#f8fafc}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+tr.fallo td{background:#fef2f2}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace;margin:6px 0}</style><h1>Regresión · Jest API, pruebas HU-18 y builds</h1><div class="sub">Jest: 451 aprobadas · 0 fallidas · 12 suites · commit 39688b3</div><table><tr><th>Suite Jest (apps/api)</th><th>Aprobadas</th><th>Fallidas</th><th>Resultado</th></tr><tr><td>politica.spec.ts</td><td>20</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>s3.almacen.spec.ts</td><td>2</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>materiales.service.spec.ts</td><td>11</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>app.controller.spec.ts</td><td>1</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>capacitaciones.spec.ts</td><td>32</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>organizacion.spec.ts</td><td>18</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>sedes.spec.ts</td><td>28</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>empresas.spec.ts</td><td>53</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>usuarios.spec.ts</td><td>39</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>auth.spec.ts</td><td>20</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>authorization-matrix.spec.ts</td><td>210</td><td>0</td><td class="ok">Aprobada</td></tr><tr><td>carga-usuarios.spec.ts</td><td>17</td><td>0</td><td class="ok">Aprobada</td></tr></table>
+<pre>$ node --test apps/api/scripts/inspeccionar-material.test.cjs
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 570.8358</pre>
+<pre>$ node --test apps/client/scripts/subida-material.test.cjs
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 482.4983</pre>
+<pre>$ pnpm --filter api build  →  $ nest build (exit 0)
+$ pnpm --filter client build  →  ✓ built in 6.09s (exit 0)</pre>

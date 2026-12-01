@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, CheckCircle2, FileText, Pause, RefreshCw, UploadCloud } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, FileText, Layers, Pause, RefreshCw, UploadCloud } from 'lucide-react';
 import type { MaterialDto, MaterialesDto } from '@apollo/shared/src/dtos/material.dto';
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout';
 import { Button } from '../../../shared/components/ui/Button';
@@ -77,7 +77,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
   if (!permitido) return <main className='ds-app p-8'><Alerta>No tienes permiso para gestionar materiales.</Alerta><a href='/login'>Iniciar sesión</a></main>;
   return <AdminLayout rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'} modulo='Material de capacitación'>
     <a href={sesion.role === 'SUPERVISOR' ? '/supervisor/capacitaciones' : '/admin/capacitaciones'} className='flex items-center gap-2 text-sm text-ds-text-secondary'><ArrowLeft className='size-4' />Volver a capacitaciones</a>
-    <header><p className='text-xs font-medium uppercase tracking-wider text-ds-accent'>Preparación del contenido</p><h1 className='mt-2 text-2xl font-semibold text-ds-text'>{data?.capacitacion.titulo ?? 'Material de capacitación'}</h1><p className='mt-2 text-sm text-ds-text-secondary'>Carga el material que servirá de base para tu capacitación. Un archivo listo no implica que el curso esté aprobado.</p></header>
+    <header className='flex flex-wrap items-end justify-between gap-4'><div className='min-w-0'><p className='text-xs font-medium uppercase tracking-wider text-ds-accent'>Preparación del contenido</p><h1 className='mt-2 text-2xl font-semibold text-ds-text'>{data?.capacitacion.titulo ?? 'Material de capacitación'}</h1><p className='mt-2 text-sm text-ds-text-secondary'>Carga el material que servirá de base para tu capacitación. Un archivo listo no implica que el curso esté aprobado.</p></div><Button variante='outline' asChild><a href={`${sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin'}/capacitaciones/${cursoId}/capsulas`}><Layers />Organizar cápsulas</a></Button></header>
     {error && <Alerta>{error}</Alerta>}
     {aviso && <p role='status' className='rounded-ds-control bg-ds-accent-subtle p-4 text-sm text-ds-accent'>{aviso}</p>}
     {!data ? <Button variante='secondary' onClick={() => { setError(''); void refrescar(); }}>Cargar materiales</Button> : <>
