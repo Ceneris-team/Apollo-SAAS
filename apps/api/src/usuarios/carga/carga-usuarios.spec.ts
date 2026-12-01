@@ -11,12 +11,7 @@ import {
   msjLimite,
 } from './carga-usuarios.service';
 import { COLUMNAS, FILA_EJEMPLO, LIMITE_FILAS_CARGA } from './columnas';
-import {
-  normalizarDocumento,
-  validarFilas,
-  type Contexto,
-  type DatosFila,
-} from './validar-filas';
+import { normalizarDocumento, validarFilas, type Contexto, type DatosFila } from './validar-filas';
 
 const SEDE = '11111111-1111-4111-8111-111111111111';
 const AREA = '22222222-2222-4222-8222-222222222222';
@@ -38,19 +33,12 @@ const fila = (extra: Partial<DatosFila> = {}): DatosFila => ({
 });
 
 const contexto = (extra: Partial<Contexto> = {}): Contexto => ({
-  sedes: new Map([
-    ['planta lurin', { id: SEDE, nombre: 'Planta Lurín', disponible: true }],
-  ]),
+  sedes: new Map([['planta lurin', { id: SEDE, nombre: 'Planta Lurín', disponible: true }]]),
   areas: new Map([
     ['produccion', { id: AREA, nombre: 'Producción', activa: true }],
     ['almacen', { id: OTRA_AREA, nombre: 'Almacén', activa: true }],
   ]),
-  puestos: new Map([
-    [
-      'operario',
-      { id: PUESTO, nombre: 'Operario', activo: true, areaId: AREA },
-    ],
-  ]),
+  puestos: new Map([['operario', { id: PUESTO, nombre: 'Operario', activo: true, areaId: AREA }]]),
   documentos: new Set(),
   usuarios: new Set(),
   emails: new Set(),
@@ -108,19 +96,14 @@ describe('HU-09: validarFilas', () => {
       }),
       expect.objectContaining({
         fila: 5,
-        motivo:
-          'El tipo de documento debe ser DNI o CE. El rol debe ser Trabajador o Supervisor',
+        motivo: 'El tipo de documento debe ser DNI o CE. El rol debe ser Trabajador o Supervisor',
       }),
     ]);
   });
 
   it('omite los documentos ya registrados o repetidos en el archivo', () => {
     const { validas, noCreadas } = validar(
-      [
-        {},
-        { numeroDocumento: '87654321' },
-        { numeroDocumento: '87654321', nombres: 'Otro' },
-      ],
+      [{}, { numeroDocumento: '87654321' }, { numeroDocumento: '87654321', nombres: 'Otro' }],
       contexto({ documentos: new Set(['DNI:12345678']) }),
     );
     expect(validas.map((v) => v.fila)).toEqual([3]);
@@ -140,12 +123,7 @@ describe('HU-09: validarFilas', () => {
 
   it('aplica las reglas de HU-14 y HU-15: sede, área y puesto disponibles y puesto del área', () => {
     const ctx = contexto({
-      sedes: new Map([
-        [
-          'planta lurin',
-          { id: SEDE, nombre: 'Planta Lurín', disponible: false },
-        ],
-      ]),
+      sedes: new Map([['planta lurin', { id: SEDE, nombre: 'Planta Lurín', disponible: false }]]),
     });
     expect(validar([{ area: 'almacén' }], ctx).noCreadas[0].motivo).toBe(
       'La sede «Planta Lurín» está inactiva o fuera de su vigencia. El puesto «Operario» no pertenece al área «Almacén»',
@@ -154,9 +132,7 @@ describe('HU-09: validarFilas', () => {
 
   it('compara sede, área y puesto sin tildes ni mayúsculas', () => {
     expect(
-      validar([
-        { sede: 'PLANTA  LURIN', area: 'produccion', puesto: ' operario ' },
-      ]).validas,
+      validar([{ sede: 'PLANTA  LURIN', area: 'produccion', puesto: ' operario ' }]).validas,
     ).toHaveLength(1);
   });
 
@@ -170,14 +146,8 @@ describe('HU-09: validarFilas', () => {
       ],
       contexto({ usuarios: new Set(['existe']) }),
     );
-    expect(validas.map((v) => v.usuario.usuario)).toEqual([
-      'aperez',
-      'aperezr',
-      'ana.perez',
-    ]);
-    expect(noCreadas[0].motivo).toBe(
-      'El usuario «existe» ya existe en tu empresa',
-    );
+    expect(validas.map((v) => v.usuario.usuario)).toEqual(['aperez', 'aperezr', 'ana.perez']);
+    expect(noCreadas[0].motivo).toBe('El usuario «existe» ya existe en tu empresa');
   });
 
   it('valida el correo y que no se repita', () => {
@@ -198,21 +168,14 @@ describe('HU-09: validarFilas', () => {
   });
 
   it('quita espacios y pasa a mayúsculas el documento', () => {
-    expect(normalizarDocumento(' 00123 4567x ')).toBe(
-      '0012345 67X'.replace(' ', ''),
-    );
+    expect(normalizarDocumento(' 00123 4567x ')).toBe('0012345 67X'.replace(' ', ''));
   });
 });
 
 describe('HU-09: leerFilas', () => {
   it('lee las filas por el título de sus columnas e ignora vacías y la de ejemplo', async () => {
     const filas = await leerFilas(
-      await xlsx([
-        FILA_EJEMPLO,
-        {},
-        fila(),
-        fila({ numeroDocumento: '87654321' }),
-      ]),
+      await xlsx([FILA_EJEMPLO, {}, fila(), fila({ numeroDocumento: '87654321' })]),
     );
     expect(filas.map((f) => f.fila)).toEqual([4, 5]);
     expect(filas[0].datos).toEqual(fila());
@@ -222,21 +185,10 @@ describe('HU-09: leerFilas', () => {
     const libro = new ExcelJS.Workbook();
     const hoja = libro.addWorksheet('Usuarios');
     hoja.addRow(COLUMNAS.map((c) => c.titulo));
-    hoja.addRow(
-      COLUMNAS.map((c) =>
-        c.clave === 'numeroDocumento' ? 1234567 : fila()[c.clave],
-      ),
-    );
-    hoja.addRow(
-      COLUMNAS.map((c) =>
-        c.clave === 'numeroDocumento' ? '123' : fila()[c.clave],
-      ),
-    );
+    hoja.addRow(COLUMNAS.map((c) => (c.clave === 'numeroDocumento' ? 1234567 : fila()[c.clave])));
+    hoja.addRow(COLUMNAS.map((c) => (c.clave === 'numeroDocumento' ? '123' : fila()[c.clave])));
     const filas = await leerFilas(Buffer.from(await libro.xlsx.writeBuffer()));
-    expect(filas.map((f) => f.datos.numeroDocumento)).toEqual([
-      '01234567',
-      '123',
-    ]);
+    expect(filas.map((f) => f.datos.numeroDocumento)).toEqual(['01234567', '123']);
   });
 
   it('CA3: rechaza más de 5,000 filas indicando el límite', async () => {
@@ -253,9 +205,7 @@ describe('HU-09: leerFilas', () => {
     const justas = Array.from({ length: LIMITE_FILAS_CARGA }, (_, i) => ({
       nombres: `N${i}`,
     }));
-    await expect(leerFilas(await xlsx(justas))).resolves.toHaveLength(
-      LIMITE_FILAS_CARGA,
-    );
+    await expect(leerFilas(await xlsx(justas))).resolves.toHaveLength(LIMITE_FILAS_CARGA);
   });
 
   it('exige las columnas obligatorias y un .xlsx', async () => {
@@ -267,9 +217,7 @@ describe('HU-09: leerFilas', () => {
         ),
       ),
     ).rejects.toThrow('Faltan columnas obligatorias: Puesto');
-    await expect(leerFilas(Buffer.from('nombre,apellido'))).rejects.toThrow(
-      MSJ_NO_XLSX,
-    );
+    await expect(leerFilas(Buffer.from('nombre,apellido'))).rejects.toThrow(MSJ_NO_XLSX);
     await expect(leerFilas(await xlsx([]))).rejects.toThrow(MSJ_SIN_FILAS);
   });
 });
@@ -281,53 +229,39 @@ describe('HU-09: CargaUsuariosService', () => {
   beforeEach(() => {
     prisma = {
       sede: {
-        findMany: jest
-          .fn()
-          .mockResolvedValue([
-            {
-              id: SEDE,
-              nombre: 'Planta Lurín',
-              activa: true,
-              vigenciaDesde: null,
-              vigenciaHasta: null,
-            },
-          ]),
+        findMany: jest.fn().mockResolvedValue([
+          {
+            id: SEDE,
+            nombre: 'Planta Lurín',
+            activa: true,
+            vigenciaDesde: null,
+            vigenciaHasta: null,
+          },
+        ]),
       },
       area: {
-        findMany: jest
-          .fn()
-          .mockResolvedValue([
-            { id: AREA, nombre: 'Producción', activa: true },
-          ]),
+        findMany: jest.fn().mockResolvedValue([{ id: AREA, nombre: 'Producción', activa: true }]),
       },
       puesto: {
         findMany: jest
           .fn()
-          .mockResolvedValue([
-            { id: PUESTO, nombre: 'Operario', activo: true, areaId: AREA },
-          ]),
+          .mockResolvedValue([{ id: PUESTO, nombre: 'Operario', activo: true, areaId: AREA }]),
       },
       usuario: {
-        findMany: jest
-          .fn()
-          .mockResolvedValue([
-            {
-              usuario: 'admin',
-              email: null,
-              tipoDocumento: 'DNI',
-              numeroDocumento: '99999999',
-            },
-          ]),
+        findMany: jest.fn().mockResolvedValue([
+          {
+            usuario: 'admin',
+            email: null,
+            tipoDocumento: 'DNI',
+            numeroDocumento: '99999999',
+          },
+        ]),
         createMany: jest
           .fn()
-          .mockImplementation(({ data }) =>
-            Promise.resolve({ count: data.length }),
-          ),
+          .mockImplementation(({ data }) => Promise.resolve({ count: data.length })),
         create: jest.fn().mockResolvedValue({ id: 'x' }),
       },
-      $transaction: jest
-        .fn()
-        .mockImplementation((ops: Promise<unknown>[]) => Promise.all(ops)),
+      $transaction: jest.fn().mockImplementation((ops: Promise<unknown>[]) => Promise.all(ops)),
     };
     service = new CargaUsuariosService(prisma);
   });
@@ -339,13 +273,9 @@ describe('HU-09: CargaUsuariosService', () => {
 
   it('CA1: la plantilla trae las columnas requeridas y una fila de ejemplo', async () => {
     const libro = new ExcelJS.Workbook();
-    await libro.xlsx.load(
-      (await service.plantilla('emp1')) as unknown as ArrayBuffer,
-    );
+    await libro.xlsx.load((await service.plantilla('emp1')) as unknown as ArrayBuffer);
     const hoja = libro.getWorksheet('Usuarios')!;
-    expect((hoja.getRow(1).values as string[]).slice(1)).toEqual(
-      COLUMNAS.map((c) => c.titulo),
-    );
+    expect((hoja.getRow(1).values as string[]).slice(1)).toEqual(COLUMNAS.map((c) => c.titulo));
     expect(hoja.getRow(2).getCell(1).value).toBe(FILA_EJEMPLO.nombres);
     expect(libro.getWorksheet('Listas')!.getCell('E2').value).toBe('Operario');
   });
@@ -382,14 +312,10 @@ describe('HU-09: CargaUsuariosService', () => {
 
     // Reporte de errores por fila (APO-46).
     const reporte = new ExcelJS.Workbook();
-    await reporte.xlsx.load(
-      Buffer.from(r.reporte!, 'base64') as unknown as ArrayBuffer,
-    );
+    await reporte.xlsx.load(Buffer.from(r.reporte!, 'base64') as unknown as ArrayBuffer);
     const hoja = reporte.worksheets[0];
     expect(hoja.getRow(3).getCell(1).value).toBe(4);
-    expect(hoja.getRow(3).getCell(3).value).toBe(
-      'El puesto «Chofer» no existe en tu empresa',
-    );
+    expect(hoja.getRow(3).getCell(3).value).toBe('El puesto «Chofer» no existe en tu empresa');
   });
 
   it('entrega las contraseñas en un Excel cifrado que solo abre con la clave', async () => {
@@ -403,12 +329,7 @@ describe('HU-09: CargaUsuariosService', () => {
       })) as unknown as ArrayBuffer,
     );
     const valores = libro.worksheets[0].getRow(2).values as string[];
-    expect(valores.slice(1, 5)).toEqual([
-      'Ana María',
-      'Pérez Rojas',
-      '12345678',
-      'aperez',
-    ]);
+    expect(valores.slice(1, 5)).toEqual(['Ana María', 'Pérez Rojas', '12345678', 'aperez']);
     expect(valores[5]).toHaveLength(12);
     expect(r.reporte).toBeNull();
   });
@@ -420,14 +341,12 @@ describe('HU-09: CargaUsuariosService', () => {
         clientVersion: 'test',
       }),
     );
-    prisma.usuario.create
-      .mockResolvedValueOnce({ id: 'a' })
-      .mockRejectedValueOnce(
-        new Prisma.PrismaClientKnownRequestError('x', {
-          code: 'P2002',
-          clientVersion: 'test',
-        }),
-      );
+    prisma.usuario.create.mockResolvedValueOnce({ id: 'a' }).mockRejectedValueOnce(
+      new Prisma.PrismaClientKnownRequestError('x', {
+        code: 'P2002',
+        clientVersion: 'test',
+      }),
+    );
     const r = await subir([fila(), fila({ numeroDocumento: '22223333' })]);
     expect(r).toMatchObject({ creados: 1, conError: 1 });
     expect(r.noCreadas[0]).toMatchObject({
@@ -437,8 +356,6 @@ describe('HU-09: CargaUsuariosService', () => {
   });
 
   it('sin archivo responde 400', async () => {
-    await expect(service.procesar('emp1', undefined)).rejects.toThrow(
-      BadRequestException,
-    );
+    await expect(service.procesar('emp1', undefined)).rejects.toThrow(BadRequestException);
   });
 });

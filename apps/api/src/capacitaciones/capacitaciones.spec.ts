@@ -34,11 +34,7 @@ const sesion: UsuarioSesion = {
 describe('HU-17: creación de capacitación', () => {
   const prisma = {
     capacitacion: {
-      create: jest
-        .fn()
-        .mockImplementation(({ data }) =>
-          Promise.resolve({ id: 'nueva', ...data }),
-        ),
+      create: jest.fn().mockImplementation(({ data }) => Promise.resolve({ id: 'nueva', ...data })),
       findMany: jest.fn().mockResolvedValue([]),
     },
   };
@@ -54,41 +50,26 @@ describe('HU-17: creación de capacitación', () => {
       creadoPorId: 'creador',
     });
   });
-  it.each([0, 11, 14.5, 20])(
-    'permite cambiar la nota a %s',
-    async (notaMinima) => {
-      expect(
-        (await service.crear(sesion, await validar({ ...valido, notaMinima })))
-          .notaMinima,
-      ).toBe(notaMinima);
-    },
-  );
-  it.each([
-    'titulo',
-    'descripcion',
-    'categoria',
-    'duracionMinutos',
-    'intentos',
-  ])('rechaza omitir %s sin persistir', async (campo) => {
-    const body = { ...valido };
-    delete body[campo];
-    await expect(
-      validar(body).then((dto) => service.crear(sesion, dto)),
-    ).rejects.toThrow();
-    expect(prisma.capacitacion.create).not.toHaveBeenCalled();
+  it.each([0, 11, 14.5, 20])('permite cambiar la nota a %s', async (notaMinima) => {
+    expect((await service.crear(sesion, await validar({ ...valido, notaMinima }))).notaMinima).toBe(
+      notaMinima,
+    );
   });
-  it.each(['titulo', 'descripcion', 'categoria'])(
-    'rechaza espacios en %s',
+  it.each(['titulo', 'descripcion', 'categoria', 'duracionMinutos', 'intentos'])(
+    'rechaza omitir %s sin persistir',
     async (campo) => {
-      await expect(validar({ ...valido, [campo]: '   ' })).rejects.toThrow();
+      const body = { ...valido };
+      delete body[campo];
+      await expect(validar(body).then((dto) => service.crear(sesion, dto))).rejects.toThrow();
+      expect(prisma.capacitacion.create).not.toHaveBeenCalled();
     },
   );
-  it.each([-1, 21, null, '', '11', 11.111])(
-    'rechaza nota inválida %s',
-    async (notaMinima) => {
-      await expect(validar({ ...valido, notaMinima })).rejects.toThrow();
-    },
-  );
+  it.each(['titulo', 'descripcion', 'categoria'])('rechaza espacios en %s', async (campo) => {
+    await expect(validar({ ...valido, [campo]: '   ' })).rejects.toThrow();
+  });
+  it.each([-1, 21, null, '', '11', 11.111])('rechaza nota inválida %s', async (notaMinima) => {
+    await expect(validar({ ...valido, notaMinima })).rejects.toThrow();
+  });
   it.each([
     { intentos: 0 },
     { intentos: 1.5 },
@@ -106,19 +87,16 @@ describe('HU-17: creación de capacitación', () => {
       'SUPERVISOR',
     ]);
   });
-  it.each(['TRABAJADOR', 'SUPERADMIN'] as const)(
-    'impide crear al rol %s',
-    (rol) => {
-      expect(() =>
-        service.crear({ ...sesion, rol }, new CrearCapacitacionDto()),
-      ).toThrow(ForbiddenException);
-      expect(prisma.capacitacion.create).not.toHaveBeenCalled();
-    },
-  );
+  it.each(['TRABAJADOR', 'SUPERADMIN'] as const)('impide crear al rol %s', (rol) => {
+    expect(() => service.crear({ ...sesion, rol }, new CrearCapacitacionDto())).toThrow(
+      ForbiddenException,
+    );
+    expect(prisma.capacitacion.create).not.toHaveBeenCalled();
+  });
   it('rechaza creadores sin empresa', () => {
-    expect(() =>
-      service.crear({ ...sesion, empresaId: null }, new CrearCapacitacionDto()),
-    ).toThrow(ForbiddenException);
+    expect(() => service.crear({ ...sesion, empresaId: null }, new CrearCapacitacionDto())).toThrow(
+      ForbiddenException,
+    );
   });
   it('el supervisor consulta solo sus registros de su empresa', async () => {
     await service.listar(sesion);

@@ -4,10 +4,7 @@ import { S3Almacen } from './s3.almacen';
 import { MaterialesService } from './materiales.service';
 import { MaterialesWorker } from './materiales.worker';
 import { RenderWorker } from './render.worker';
-import {
-  MaterialesController,
-  LimiteMaterialController,
-} from './materiales.controller';
+import { MaterialesController, LimiteMaterialController } from './materiales.controller';
 @Module({
   controllers: [MaterialesController, LimiteMaterialController],
   providers: [

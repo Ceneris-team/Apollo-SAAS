@@ -1,8 +1,4 @@
-import {
-  createParamDecorator,
-  ExecutionContext,
-  SetMetadata,
-} from '@nestjs/common';
+import { createParamDecorator, ExecutionContext, SetMetadata } from '@nestjs/common';
 import { Rol } from '../generated/prisma/enums';
 
 export const ES_PUBLICO = 'esPublico';
@@ -17,15 +13,13 @@ export type PoliticaAlcance = Partial<Record<Rol, AlcanceAutorizacion>>;
 export const Publico = () => SetMetadata(ES_PUBLICO, true);
 
 /** Permite validar la sesión o cambiar la clave antes del primer acceso. */
-export const PermiteClaveTemporal = () =>
-  SetMetadata(PERMITE_CLAVE_TEMPORAL, true);
+export const PermiteClaveTemporal = () => SetMetadata(PERMITE_CLAVE_TEMPORAL, true);
 
 /** Restringe la ruta (o el controlador) a estos roles. */
 export const Roles = (...roles: Rol[]) => SetMetadata(ROLES, roles);
 
 /** Declara el contexto organizacional requerido por una ruta. */
-export const Alcances = (politica: PoliticaAlcance) =>
-  SetMetadata(ALCANCES, politica);
+export const Alcances = (politica: PoliticaAlcance) => SetMetadata(ALCANCES, politica);
 
 export interface UsuarioSesion {
   id: string;

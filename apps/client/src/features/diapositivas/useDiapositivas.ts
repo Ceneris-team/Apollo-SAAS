@@ -1,22 +1,22 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { AnchoDiapositiva, DiapositivasDto } from '@apollo/shared/src/dtos/capsula.dto';
-import { capsulasApi } from '../admin/capacitaciones/capsulas';
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { AnchoDiapositiva, DiapositivasDto } from '@apollo/shared/src/dtos/capsula.dto'
+import { capsulasApi } from '../admin/capacitaciones/capsulas'
 
-export type Urls = Record<AnchoDiapositiva, string>;
-export type Diapositiva = Omit<DiapositivasDto['diapositivas'][number], 'urls'>;
+export type Urls = Record<AnchoDiapositiva, string>
+export type Diapositiva = Omit<DiapositivasDto['diapositivas'][number], 'urls'>
 export interface EstadoDiapositivas {
-  estado: 'CARGANDO' | DiapositivasDto['estado'];
-  motivo: string | null;
-  titulo: string;
-  total: number;
-  diapositivas: Diapositiva[];
+  estado: 'CARGANDO' | DiapositivasDto['estado']
+  motivo: string | null
+  titulo: string
+  total: number
+  diapositivas: Diapositiva[]
 }
 
 /** Diapositivas que se firman por petición: la actual, la anterior y las siguientes. */
-const TRAMO = 8;
+const TRAMO = 8
 /** Renovar las URLs antes de que caduquen (un visor puede quedar abierto mucho rato). */
-const MARGEN_EXPIRACION_MS = 5 * 60_000;
-const ESPERA_PROCESANDO_MS = 4000;
+const MARGEN_EXPIRACION_MS = 5 * 60_000
+const ESPERA_PROCESANDO_MS = 4000
 
 /**
  * HU-20: carga las diapositivas de una cápsula por tramos. La primera petición
@@ -24,66 +24,115 @@ const ESPERA_PROCESANDO_MS = 4000;
  * avanzar se piden las siguientes antes de necesitarlas.
  */
 export function useDiapositivas(cursoId: string, capsulaId: string) {
-  const [datos, setDatos] = useState<EstadoDiapositivas>({ estado: 'CARGANDO', motivo: null, titulo: '', total: 0, diapositivas: [] });
-  const [urls, setUrls] = useState<Map<number, Urls>>(new Map());
-  const pedidos = useRef(new Set<number>());
-  const expira = useRef(0);
-  const montado = useRef(true);
-  const ruta = `capsulas/${capsulaId}/diapositivas`;
+  const [datos, setDatos] = useState<EstadoDiapositivas>({
+    estado: 'CARGANDO',
+    motivo: null,
+    titulo: '',
+    total: 0,
+    diapositivas: [],
+  })
+  const [urls, setUrls] = useState<Map<number, Urls>>(new Map())
+  const pedidos = useRef(new Set<number>())
+  const expira = useRef(0)
+  const montado = useRef(true)
+  const ruta = `capsulas/${capsulaId}/diapositivas`
 
-  const pedir = useCallback(async (desde: number, cantidad = TRAMO) => {
-    if (pedidos.current.has(desde)) return;
-    pedidos.current.add(desde);
-    try {
-      const r = await capsulasApi<DiapositivasDto>(cursoId, `${ruta}?desde=${desde}&cantidad=${cantidad}`);
-      if (!montado.current) return;
-      setDatos({ estado: r.estado, motivo: r.motivo, titulo: r.capsula.titulo, total: r.total, diapositivas: r.diapositivas.map(({ numero, pagina, ancho, alto, lqip }) => ({ numero, pagina, ancho, alto, lqip })) });
-      if (r.expiraEn) expira.current = new Date(r.expiraEn).getTime();
-      const nuevas = r.diapositivas.filter(d => d.urls);
-      if (nuevas.length) setUrls(prev => { const m = new Map(prev); for (const d of nuevas) m.set(d.numero, d.urls!); return m; });
-    } catch (e) {
-      if (montado.current) setDatos(d => d.total ? d : { ...d, estado: 'ERROR', motivo: e instanceof Error ? e.message : 'No se pudieron cargar las diapositivas.' });
-    } finally {
-      pedidos.current.delete(desde);
-    }
-  }, [cursoId, ruta]);
+  const pedir = useCallback(
+    async (desde: number, cantidad = TRAMO) => {
+      if (pedidos.current.has(desde)) return
+      pedidos.current.add(desde)
+      try {
+        const r = await capsulasApi<DiapositivasDto>(
+          cursoId,
+          `${ruta}?desde=${desde}&cantidad=${cantidad}`,
+        )
+        if (!montado.current) return
+        setDatos({
+          estado: r.estado,
+          motivo: r.motivo,
+          titulo: r.capsula.titulo,
+          total: r.total,
+          diapositivas: r.diapositivas.map(({ numero, pagina, ancho, alto, lqip }) => ({
+            numero,
+            pagina,
+            ancho,
+            alto,
+            lqip,
+          })),
+        })
+        if (r.expiraEn) expira.current = new Date(r.expiraEn).getTime()
+        const nuevas = r.diapositivas.filter((d) => d.urls)
+        if (nuevas.length)
+          setUrls((prev) => {
+            const m = new Map(prev)
+            for (const d of nuevas) m.set(d.numero, d.urls!)
+            return m
+          })
+      } catch (e) {
+        if (montado.current)
+          setDatos((d) =>
+            d.total
+              ? d
+              : {
+                  ...d,
+                  estado: 'ERROR',
+                  motivo:
+                    e instanceof Error ? e.message : 'No se pudieron cargar las diapositivas.',
+                },
+          )
+      } finally {
+        pedidos.current.delete(desde)
+      }
+    },
+    [cursoId, ruta],
+  )
 
   useEffect(() => {
-    montado.current = true;
-    void pedir(1, 6);
-    return () => { montado.current = false; };
-  }, [pedir]);
+    montado.current = true
+    void pedir(1, 6)
+    return () => {
+      montado.current = false
+    }
+  }, [pedir])
 
   // Mientras el servidor genera las imágenes, volver a consultar.
   useEffect(() => {
-    if (datos.estado !== 'PROCESANDO') return;
-    const t = setTimeout(() => void pedir(1, 6), ESPERA_PROCESANDO_MS);
-    return () => clearTimeout(t);
-  }, [datos.estado, pedir]);
+    if (datos.estado !== 'PROCESANDO') return
+    const t = setTimeout(() => void pedir(1, 6), ESPERA_PROCESANDO_MS)
+    return () => clearTimeout(t)
+  }, [datos.estado, pedir])
 
   /** Asegura las URLs alrededor de `numero` (y renueva todas si están por caducar). */
-  const asegurar = useCallback((numero: number, adelante = 3) => {
-    if (datos.estado !== 'LISTO') return;
-    if (expira.current && expira.current - Date.now() < MARGEN_EXPIRACION_MS) {
-      expira.current = 0;
-      setUrls(new Map());
-      void pedir(Math.max(1, numero - 1));
-      return;
-    }
-    const falta = [];
-    for (let n = Math.max(1, numero - 1); n <= Math.min(datos.total, numero + adelante); n++) if (!urls.has(n)) falta.push(n);
-    if (falta.length) void pedir(falta[0]);
-  }, [datos.estado, datos.total, urls, pedir]);
+  const asegurar = useCallback(
+    (numero: number, adelante = 3) => {
+      if (datos.estado !== 'LISTO') return
+      if (expira.current && expira.current - Date.now() < MARGEN_EXPIRACION_MS) {
+        expira.current = 0
+        setUrls(new Map())
+        void pedir(Math.max(1, numero - 1))
+        return
+      }
+      const falta = []
+      for (let n = Math.max(1, numero - 1); n <= Math.min(datos.total, numero + adelante); n++)
+        if (!urls.has(n)) falta.push(n)
+      if (falta.length) void pedir(falta[0])
+    },
+    [datos.estado, datos.total, urls, pedir],
+  )
 
   /** Para el panel de miniaturas: URLs de todo el recorrido, en tramos de 40. */
   const asegurarTodas = useCallback(() => {
-    if (datos.estado !== 'LISTO') return;
+    if (datos.estado !== 'LISTO') return
     for (let desde = 1; desde <= datos.total; desde += 40) {
-      let completo = true;
-      for (let n = desde; n < Math.min(desde + 40, datos.total + 1); n++) if (!urls.has(n)) { completo = false; break; }
-      if (!completo) void pedir(desde, 40);
+      let completo = true
+      for (let n = desde; n < Math.min(desde + 40, datos.total + 1); n++)
+        if (!urls.has(n)) {
+          completo = false
+          break
+        }
+      if (!completo) void pedir(desde, 40)
     }
-  }, [datos.estado, datos.total, urls, pedir]);
+  }, [datos.estado, datos.total, urls, pedir])
 
-  return { ...datos, urls, asegurar, asegurarTodas, reintentar: () => void pedir(1, 6) };
+  return { ...datos, urls, asegurar, asegurarTodas, reintentar: () => void pedir(1, 6) }
 }

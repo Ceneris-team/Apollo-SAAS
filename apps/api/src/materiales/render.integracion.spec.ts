@@ -15,19 +15,12 @@ describe('HU20: worker + proceso de render real', () => {
   jest.setTimeout(120_000);
   let carpeta: string;
   let pdf: string;
-  const subidos = new Map<
-    string,
-    { bytes: number; tipo: string; cache: string }
-  >();
+  const subidos = new Map<string, { bytes: number; tipo: string; cache: string }>();
   const almacen = {
-    descargar: jest.fn((_clave: string, destino: string) =>
-      copyFile(pdf, destino),
-    ),
-    subir: jest.fn(
-      async (clave: string, ruta: string, tipo: string, cache: string) => {
-        subidos.set(clave, { bytes: (await stat(ruta)).size, tipo, cache });
-      },
-    ),
+    descargar: jest.fn((_clave: string, destino: string) => copyFile(pdf, destino)),
+    subir: jest.fn(async (clave: string, ruta: string, tipo: string, cache: string) => {
+      subidos.set(clave, { bytes: (await stat(ruta)).size, tipo, cache });
+    }),
   };
   const db = {
     materialCapacitacion: { findFirst: jest.fn(), updateMany: jest.fn() },
@@ -96,15 +89,11 @@ describe('HU20: worker + proceso de render real', () => {
 
     // 3 páginas x 3 anchos + texto.json, todo dentro del prefijo del render.
     expect(subidos.size).toBe(10);
-    expect(
-      [...subidos.keys()].every((k) => k.startsWith(manifiesto.prefijo)),
-    ).toBe(true);
+    expect([...subidos.keys()].every((k) => k.startsWith(manifiesto.prefijo))).toBe(true);
     const normal = subidos.get(`${manifiesto.prefijo}1-1280.webp`)!;
     expect(normal.tipo).toBe('image/webp');
     expect(normal.cache).toContain('immutable');
     expect(normal.bytes).toBeLessThan(150_000);
-    expect(subidos.get(`${manifiesto.prefijo}texto.json`)?.tipo).toBe(
-      'application/json',
-    );
+    expect(subidos.get(`${manifiesto.prefijo}texto.json`)?.tipo).toBe('application/json');
   });
 });

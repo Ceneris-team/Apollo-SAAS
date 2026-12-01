@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { filtroCapacitacion } from '../capacitaciones/acceso';
@@ -26,10 +22,7 @@ export class VideoCapsulaService {
       where: filtroCapacitacion(s, cursoId),
       select: { id: true },
     });
-    if (!curso)
-      throw new NotFoundException(
-        'La capacitación no existe o no tienes acceso.',
-      );
+    if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
     const capsula = await this.db.capsula.findFirst({
       where: { id: capsulaId, capacitacionId: cursoId },
       include: {
@@ -48,13 +41,8 @@ export class VideoCapsulaService {
     const { firmadoEn, segundos, expiraEn } = ventanaFirma();
     return {
       capsula: { id: capsula.id, titulo: capsula.titulo },
-      url: await this.almacen.firmarLectura(
-        capsula.material.claveS3,
-        firmadoEn,
-        segundos,
-      ),
-      tipo:
-        capsula.material.extension === 'mov' ? 'video/quicktime' : 'video/mp4',
+      url: await this.almacen.firmarLectura(capsula.material.claveS3, firmadoEn, segundos),
+      tipo: capsula.material.extension === 'mov' ? 'video/quicktime' : 'video/mp4',
       inicioSeg,
       finSeg,
       expiraEn: expiraEn.toISOString(),

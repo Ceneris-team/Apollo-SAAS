@@ -2,14 +2,12 @@ import { BadRequestException } from '@nestjs/common';
 
 export const LOGO_MAX_BYTES = 2 * 1024 * 1024;
 export const MSJ_LOGO_MUY_GRANDE = 'El logo no puede superar los 2 MB';
-export const MSJ_SVG_ACTIVO =
-  'El SVG contiene scripts o contenido activo no permitido';
+export const MSJ_SVG_ACTIVO = 'El SVG contiene scripts o contenido activo no permitido';
 
 const PNG_FIRMA = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 /** Contenido activo que no aceptamos en un SVG (se sirve desde nuestro dominio). */
-const SVG_PELIGROSO =
-  /<script|<foreignobject|\son[a-z]+\s*=|<iframe|<embed|<object/i;
+const SVG_PELIGROSO = /<script|<foreignobject|\son[a-z]+\s*=|<iframe|<embed|<object/i;
 
 /** Esquemas de URL que ejecutan código (se buscan sin espacios ni controles). */
 const ESQUEMA_PELIGROSO = /javascript:|vbscript:|data:text\/html/i;
@@ -33,9 +31,7 @@ const ENTIDADES: Record<string, string> = {
 export type ExtensionLogo = 'png' | 'svg';
 
 function desdeCodigo(n: number, original: string): string {
-  return Number.isInteger(n) && n >= 0 && n <= 0x10ffff
-    ? String.fromCodePoint(n)
-    : original;
+  return Number.isInteger(n) && n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : original;
 }
 
 /**
@@ -50,10 +46,8 @@ export function decodificarEntidades(texto: string): string {
       /&(#x[0-9a-f]+|#[0-9]+|[a-z]+);?/gi,
       (entidad: string, cuerpo: string) => {
         const c = cuerpo.toLowerCase();
-        if (c.startsWith('#x'))
-          return desdeCodigo(parseInt(c.slice(2), 16), entidad);
-        if (c.startsWith('#'))
-          return desdeCodigo(parseInt(c.slice(1), 10), entidad);
+        if (c.startsWith('#x')) return desdeCodigo(parseInt(c.slice(2), 16), entidad);
+        if (c.startsWith('#')) return desdeCodigo(parseInt(c.slice(1), 10), entidad);
         return ENTIDADES[c] ?? entidad;
       },
     );
@@ -77,9 +71,7 @@ export function tieneContenidoActivo(svg: string): boolean {
  * Valida el logo por su contenido real (no por la extensión ni el mimetype
  * que manda el navegador). Devuelve la extensión con la que se guardará.
  */
-export function validarLogo(
-  archivo: Express.Multer.File | undefined,
-): ExtensionLogo {
+export function validarLogo(archivo: Express.Multer.File | undefined): ExtensionLogo {
   if (!archivo) {
     throw new BadRequestException('El logo es obligatorio');
   }

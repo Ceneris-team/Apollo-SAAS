@@ -11,7 +11,12 @@ const meta = {
     acciones: [
       { etiqueta: 'Editar', icono: <Pencil />, onSeleccionar: fn() },
       { etiqueta: 'Colores de la empresa', icono: <Palette />, onSeleccionar: fn() },
-      { etiqueta: 'Restablecer clave', icono: <KeyRound />, onSeleccionar: fn(), deshabilitada: 'El administrador está desactivado' },
+      {
+        etiqueta: 'Restablecer clave',
+        icono: <KeyRound />,
+        onSeleccionar: fn(),
+        deshabilitada: 'El administrador está desactivado',
+      },
       { etiqueta: 'Suspender empresa', icono: <CircleX />, destructiva: true, onSeleccionar: fn() },
     ],
   },
@@ -26,7 +31,13 @@ const meta = {
       },
     },
   },
-  decorators: [(Story) => <div className='flex min-h-[260px] justify-end pr-8'><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="flex min-h-[260px] justify-end pr-8">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ActionMenu>
 
 export default meta

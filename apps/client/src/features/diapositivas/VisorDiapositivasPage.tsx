@@ -1,7 +1,7 @@
-import { Alerta } from '../../shared/components/ui/Field';
-import { obtenerUsuarioSesion } from '../../shared/lib/sesion';
-import { rutaBase } from '../admin/capacitaciones/capsulas';
-import { VisorDiapositivas } from './VisorDiapositivas';
+import { Alerta } from '../../shared/components/ui/Field'
+import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
+import { rutaBase } from '../admin/capacitaciones/capsulas'
+import { VisorDiapositivas } from './VisorDiapositivas'
 
 /**
  * HU-20: página del visor. Se carga aparte del resto de la app (code-split) para
@@ -9,12 +9,29 @@ import { VisorDiapositivas } from './VisorDiapositivas';
  * Por ahora la usan el creador y el administrador desde la vista previa; el acceso
  * del trabajador llegará cuando exista la asignación de capacitaciones.
  */
-export function VisorDiapositivasPage({ cursoId, capsulaId }: { cursoId: string; capsulaId: string }) {
-  const sesion = obtenerUsuarioSesion();
+export function VisorDiapositivasPage({
+  cursoId,
+  capsulaId,
+}: {
+  cursoId: string
+  capsulaId: string
+}) {
+  const sesion = obtenerUsuarioSesion()
   if (sesion?.role !== 'SUPERVISOR' && sesion?.role !== 'ADMINISTRADOR_EMPRESA') {
-    return <main className='ds-app p-8'><Alerta>No tienes permiso para ver estas diapositivas.</Alerta><a href='/login'>Iniciar sesión</a></main>;
+    return (
+      <main className="ds-app p-8">
+        <Alerta>No tienes permiso para ver estas diapositivas.</Alerta>
+        <a href="/login">Iniciar sesión</a>
+      </main>
+    )
   }
-  return <VisorDiapositivas cursoId={cursoId} capsulaId={capsulaId} volverA={`${rutaBase(sesion.role, cursoId)}/recorrido`} />;
+  return (
+    <VisorDiapositivas
+      cursoId={cursoId}
+      capsulaId={capsulaId}
+      volverA={`${rutaBase(sesion.role, cursoId)}/recorrido`}
+    />
+  )
 }
 
-export default VisorDiapositivasPage;
+export default VisorDiapositivasPage

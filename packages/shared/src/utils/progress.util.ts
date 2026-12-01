@@ -2,9 +2,9 @@
  * Calcula la nota sobre 20 basada en respuestas correctas (inmutable)
  */
 export function calculateEvaluationScore(correctAnswers: number, totalQuestions: number): number {
-  if (totalQuestions === 0) return 0;
-  const score = (correctAnswers / totalQuestions) * 20;
-  return Math.round(score * 100) / 100; // Redondeo a 2 decimales
+  if (totalQuestions === 0) return 0
+  const score = (correctAnswers / totalQuestions) * 20
+  return Math.round(score * 100) / 100 // Redondeo a 2 decimales
 }
 
 /**
@@ -12,7 +12,7 @@ export function calculateEvaluationScore(correctAnswers: number, totalQuestions:
  */
 export function validateSequentialAccess(
   completedCapsulesCount: number,
-  targetCapsuleIndex: number
+  targetCapsuleIndex: number,
 ): boolean {
-  return targetCapsuleIndex <= completedCapsulesCount;
+  return targetCapsuleIndex <= completedCapsulesCount
 }

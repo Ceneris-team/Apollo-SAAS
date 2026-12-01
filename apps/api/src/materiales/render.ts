@@ -25,8 +25,7 @@ export interface ManifiestoRender {
 /** empresas/e/capacitaciones/c/<material>.pptx → empresas/e/capacitaciones/c/render/<material>/<id>/ */
 export function prefijoRender(claveS3: string, materialId: string, id: string) {
   const carpeta = claveS3.slice(0, claveS3.lastIndexOf('/') + 1);
-  if (!carpeta.startsWith('empresas/'))
-    throw new Error('Clave de material inesperada.');
+  if (!carpeta.startsWith('empresas/')) throw new Error('Clave de material inesperada.');
   return `${carpeta}render/${materialId}/${id}/`;
 }
 
@@ -34,9 +33,7 @@ export const claveImagen = (prefijo: string, numero: number, ancho: number) =>
   `${prefijo}${numero}-${ancho}.webp`;
 
 /** Comprueba la salida del proceso de render antes de guardarla. */
-export function validarManifiesto(
-  m: unknown,
-): Omit<ManifiestoRender, 'prefijo'> {
+export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'> {
   const x = m as Partial<ManifiestoRender> | null;
   const ok =
     !!x &&

@@ -11,12 +11,7 @@ import {
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { CambiarPasswordDto } from './cambiar-password.dto';
-import {
-  PermiteClaveTemporal,
-  Publico,
-  UsuarioActual,
-  type UsuarioSesion,
-} from './decoradores';
+import { PermiteClaveTemporal, Publico, UsuarioActual, type UsuarioSesion } from './decoradores';
 import { JWT_ACCESS_TTL_SECONDS } from './jwt.constants';
 import { LoginDto } from './login.dto';
 
@@ -30,10 +25,7 @@ export class AuthController {
   @Publico()
   @Post('login')
   @HttpCode(200)
-  async login(
-    @Body() dto: LoginDto,
-    @Res({ passthrough: true }) response: Response,
-  ) {
+  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) response: Response) {
     const result = await this.auth.login(dto);
     response.setHeader('Set-Cookie', [
       ...this.tokenCookies(result.accessToken, result.refreshToken),
@@ -45,15 +37,10 @@ export class AuthController {
   @Publico()
   @Post('refresh')
   @HttpCode(200)
-  async refresh(
-    @Req() request: Request,
-    @Res({ passthrough: true }) response: Response,
-  ) {
+  async refresh(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
     let result: Awaited<ReturnType<AuthService['refrescar']>>;
     try {
-      result = await this.auth.refrescar(
-        this.readCookie(request, REFRESH_COOKIE),
-      );
+      result = await this.auth.refrescar(this.readCookie(request, REFRESH_COOKIE));
     } catch (error) {
       if (error instanceof UnauthorizedException) {
         response.setHeader('Set-Cookie', this.cookiesToClear());
@@ -61,10 +48,7 @@ export class AuthController {
       throw error;
     }
 
-    response.setHeader(
-      'Set-Cookie',
-      this.tokenCookies(result.accessToken, result.refreshToken),
-    );
+    response.setHeader('Set-Cookie', this.tokenCookies(result.accessToken, result.refreshToken));
     return { user: result.usuario, expiresAt: result.expiraEn };
   }
 
@@ -95,10 +79,7 @@ export class AuthController {
   @Publico()
   @Post('logout')
   @HttpCode(200)
-  async logout(
-    @Req() request: Request,
-    @Res({ passthrough: true }) response: Response,
-  ) {
+  async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
     await this.auth.cerrarSesion(
       this.readCookie(request, REFRESH_COOKIE),
       this.readCookie(request, ACCESS_COOKIE),

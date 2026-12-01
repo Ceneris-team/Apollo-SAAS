@@ -9,12 +9,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import {
-  Alcances,
-  Roles,
-  UsuarioActual,
-  type UsuarioSesion,
-} from '../auth/decoradores';
+import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { BuscarUsuariosDto } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { UsuariosService } from './usuarios.service';
@@ -33,10 +28,7 @@ export class UsuariosController {
     SUPERVISOR: 'SEDE_AREA',
   })
   @Get()
-  buscar(
-    @UsuarioActual() sesion: UsuarioSesion,
-    @Query() filtros: BuscarUsuariosDto,
-  ) {
+  buscar(@UsuarioActual() sesion: UsuarioSesion, @Query() filtros: BuscarUsuariosDto) {
     return this.usuarios.buscar(sesion.empresaId!, filtros, sesion);
   }
 

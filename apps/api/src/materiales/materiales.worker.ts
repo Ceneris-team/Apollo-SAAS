@@ -1,9 +1,4 @@
-import {
-  Injectable,
-  Logger,
-  OnModuleDestroy,
-  OnModuleInit,
-} from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { execFile } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -26,11 +21,7 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
     private readonly almacen: AlmacenMaterial,
   ) {}
   onModuleInit() {
-    if (
-      !process.env.S3_MATERIALES_BUCKET ||
-      process.env.MATERIALES_WORKER === 'false'
-    )
-      return;
+    if (!process.env.S3_MATERIALES_BUCKET || process.env.MATERIALES_WORKER === 'false') return;
     this.timer = setInterval(() => {
       void this.tick().catch(() =>
         this.logger.error(
@@ -81,9 +72,7 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
             bytes = await this.almacen.existe(m.claveS3);
           }
           if (bytes !== m.bytes)
-            throw new Error(
-              'El tamaño final no coincide con el archivo seleccionado.',
-            );
+            throw new Error('El tamaño final no coincide con el archivo seleccionado.');
           await this.db.materialCapacitacion.updateMany({
             where: { id: m.id, leaseToken: token },
             data: { estado: 'PROCESANDO' },
@@ -108,9 +97,7 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
           metadatos?: Prisma.InputJsonObject;
         };
         if (!resultado.ok || !resultado.metadatos)
-          throw new Error(
-            resultado.motivo || 'El archivo no se pudo verificar.',
-          );
+          throw new Error(resultado.motivo || 'El archivo no se pudo verificar.');
         await this.db.materialCapacitacion.updateMany({
           where: { id: m.id, leaseToken: token },
           data: {
@@ -120,9 +107,7 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
             leaseHasta: null,
             leaseToken: null,
             // HU-20: los documentos quedan en cola para generar sus diapositivas.
-            renderEstado: ['pdf', 'ppt', 'pptx'].includes(m.extension)
-              ? 'PENDIENTE'
-              : 'NO_APLICA',
+            renderEstado: ['pdf', 'ppt', 'pptx'].includes(m.extension) ? 'PENDIENTE' : 'NO_APLICA',
             renderIntentos: 0,
           },
         });

@@ -66,9 +66,7 @@ describe('HU20: diapositivas de una cápsula', () => {
 
   it('firma solo el tramo pedido para que la primera respuesta sea ligera', async () => {
     const r = await servicio.listar(sesion, 'c', 'k', 2, 2);
-    expect(r.diapositivas.filter((d) => d.urls).map((d) => d.numero)).toEqual([
-      2, 3,
-    ]);
+    expect(r.diapositivas.filter((d) => d.urls).map((d) => d.numero)).toEqual([2, 3]);
     expect(r.diapositivas[1].urls?.[1280]).toBe(
       'https://s3/empresas/e/capacitaciones/c/render/m/v1/4-1280.webp?firma',
     );
@@ -79,9 +77,7 @@ describe('HU20: diapositivas de una cápsula', () => {
 
   it('usa la misma fecha de firma para todas las URLs (caché del navegador)', async () => {
     await servicio.listar(sesion, 'c', 'k');
-    const fechas = new Set(
-      almacen.firmarLectura.mock.calls.map((c) => c[1].getTime()),
-    );
+    const fechas = new Set(almacen.firmarLectura.mock.calls.map((c) => c[1].getTime()));
     expect(fechas.size).toBe(1);
   });
 
@@ -118,9 +114,9 @@ describe('HU20: diapositivas de una cápsula', () => {
 
   it('respeta el acceso por empresa y creador antes de buscar la cápsula', async () => {
     db.capacitacion.findFirst.mockResolvedValue(null);
-    await expect(
-      servicio.listar({ ...sesion, rol: 'SUPERVISOR' }, 'c', 'k'),
-    ).rejects.toThrow('no tienes acceso');
+    await expect(servicio.listar({ ...sesion, rol: 'SUPERVISOR' }, 'c', 'k')).rejects.toThrow(
+      'no tienes acceso',
+    );
     expect(db.capacitacion.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
@@ -135,9 +131,7 @@ describe('HU20: diapositivas de una cápsula', () => {
 
   it('rechaza cápsulas que no son de diapositivas', async () => {
     db.capsula.findFirst.mockResolvedValue(capsula({ tipo: 'VIDEO' }));
-    await expect(servicio.listar(sesion, 'c', 'k')).rejects.toThrow(
-      'no es de diapositivas',
-    );
+    await expect(servicio.listar(sesion, 'c', 'k')).rejects.toThrow('no es de diapositivas');
   });
 
   it('acota el rango al número real de páginas (PPT «hasta el final»)', () => {

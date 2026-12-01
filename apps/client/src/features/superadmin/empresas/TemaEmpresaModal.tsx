@@ -18,8 +18,16 @@ import { actualizarTemaEmpresa } from './empresasApi'
 type Campo = 'colorPrimario' | 'colorAcento'
 
 const CAMPOS: { campo: Campo; label: string; uso: string }[] = [
-  { campo: 'colorPrimario', label: 'Color primario', uso: 'Botones principales y elementos de marca (con texto blanco encima).' },
-  { campo: 'colorAcento', label: 'Color de acento', uso: 'Enlaces, iconos destacados y foco del teclado.' },
+  {
+    campo: 'colorPrimario',
+    label: 'Color primario',
+    uso: 'Botones principales y elementos de marca (con texto blanco encima).',
+  },
+  {
+    campo: 'colorAcento',
+    label: 'Color de acento',
+    uso: 'Enlaces, iconos destacados y foco del teclado.',
+  },
 ]
 
 /** Error de un color escrito: formato o contraste insuficiente con el blanco. */
@@ -37,20 +45,31 @@ function errorColor(valor: string): string | null {
  * color por defecto de Apollo. La vista previa aplica el tema solo dentro del recuadro
  * (las variables CSS se heredan), igual que se aplicará a los usuarios de la empresa.
  */
-export function TemaEmpresaModal({ empresa, onGuardado, onCerrar }: {
+export function TemaEmpresaModal({
+  empresa,
+  onGuardado,
+  onCerrar,
+}: {
   empresa: Pick<EmpresaDto, 'id' | 'razonSocial' | 'colorPrimario' | 'colorAcento'>
   onGuardado: () => void
   onCerrar: () => void
 }) {
-  const inicial = { colorPrimario: empresa.colorPrimario ?? '', colorAcento: empresa.colorAcento ?? '' }
+  const inicial = {
+    colorPrimario: empresa.colorPrimario ?? '',
+    colorAcento: empresa.colorAcento ?? '',
+  }
   const [valores, setValores] = useState(inicial)
   const [error, setError] = useState<string | null>(null)
   const [guardando, setGuardando] = useState(false)
   const enviando = useRef(false)
 
-  const errores = { colorPrimario: errorColor(valores.colorPrimario), colorAcento: errorColor(valores.colorAcento) }
+  const errores = {
+    colorPrimario: errorColor(valores.colorPrimario),
+    colorAcento: errorColor(valores.colorAcento),
+  }
   const hayErrores = Boolean(errores.colorPrimario || errores.colorAcento)
-  const sinCambios = valores.colorPrimario === inicial.colorPrimario && valores.colorAcento === inicial.colorAcento
+  const sinCambios =
+    valores.colorPrimario === inicial.colorPrimario && valores.colorAcento === inicial.colorAcento
 
   // La vista previa solo usa colores válidos; si no, muestra el de Apollo (explícito, para
   // no heredar el tema que tenga aplicado la página).
@@ -87,39 +106,77 @@ export function TemaEmpresaModal({ empresa, onGuardado, onCerrar }: {
     <Modal
       abierto
       onCerrar={onCerrar}
-      titulo='Colores de la empresa'
-      subtitulo={<>Tema de <strong className='font-medium text-ds-text'>{empresa.razonSocial}</strong> para todos sus usuarios.</>}
+      titulo="Colores de la empresa"
+      subtitulo={
+        <>
+          Tema de <strong className="font-medium text-ds-text">{empresa.razonSocial}</strong> para
+          todos sus usuarios.
+        </>
+      }
       ancho={520}
       cierreLigero={!guardando}
-      footer={(
+      footer={
         <>
-          <Button variante='secondary' bloque onClick={onCerrar} disabled={guardando}>Cancelar</Button>
-          <Button type='submit' form='form-tema' bloque cargando={guardando} disabled={hayErrores || sinCambios}>
+          <Button variante="secondary" bloque onClick={onCerrar} disabled={guardando}>
+            Cancelar
+          </Button>
+          <Button
+            type="submit"
+            form="form-tema"
+            bloque
+            cargando={guardando}
+            disabled={hayErrores || sinCambios}
+          >
             {guardando ? 'Guardando…' : 'Guardar colores'}
           </Button>
         </>
-      )}
+      }
     >
-      <form id='form-tema' onSubmit={enviar} noValidate className='flex flex-col gap-4'>
+      <form id="form-tema" onSubmit={enviar} noValidate className="flex flex-col gap-4">
         {error && <Alerta>{error}</Alerta>}
         {CAMPOS.map(({ campo, label, uso }) => {
           const porDefecto = TEMA_APOLLO[campo]
           const id = `tema-${campo}`
           return (
-            <Field key={campo} id={id} label={label} error={errores[campo]}
-              ayuda={valores[campo] ? uso : `${uso} Vacío: color de Apollo (${porDefecto.toUpperCase()}).`}>
-              <div className='flex items-center gap-2'>
-                <input type='color' aria-label={`${label}: selector`} value={valido(campo) ?? porDefecto}
+            <Field
+              key={campo}
+              id={id}
+              label={label}
+              error={errores[campo]}
+              ayuda={
+                valores[campo]
+                  ? uso
+                  : `${uso} Vacío: color de Apollo (${porDefecto.toUpperCase()}).`
+              }
+            >
+              <div className="flex items-center gap-2">
+                <input
+                  type="color"
+                  aria-label={`${label}: selector`}
+                  value={valido(campo) ?? porDefecto}
                   onChange={(e) => cambiar(campo, e.target.value)}
-                  className='h-[42px] w-12 shrink-0 cursor-pointer rounded-ds-control border border-ds-input-border bg-ds-input p-1' />
-                <input id={id} className={cn(claseControl, 'font-mono uppercase')} value={valores[campo]} maxLength={7}
-                  placeholder={porDefecto.toUpperCase()} autoComplete='off' spellCheck={false}
+                  className="h-[42px] w-12 shrink-0 cursor-pointer rounded-ds-control border border-ds-input-border bg-ds-input p-1"
+                />
+                <input
+                  id={id}
+                  className={cn(claseControl, 'font-mono uppercase')}
+                  value={valores[campo]}
+                  maxLength={7}
+                  placeholder={porDefecto.toUpperCase()}
+                  autoComplete="off"
+                  spellCheck={false}
                   aria-invalid={errores[campo] ? true : undefined}
                   aria-describedby={errores[campo] ? `${id}-error` : `${id}-ayuda`}
-                  onChange={(e) => cambiar(campo, e.target.value)} />
-                <Button variante='ghost' className='px-3' disabled={!valores[campo]}
-                  aria-label={`${label}: volver al color de Apollo`} title='Volver al color de Apollo'
-                  onClick={() => cambiar(campo, '')}>
+                  onChange={(e) => cambiar(campo, e.target.value)}
+                />
+                <Button
+                  variante="ghost"
+                  className="px-3"
+                  disabled={!valores[campo]}
+                  aria-label={`${label}: volver al color de Apollo`}
+                  title="Volver al color de Apollo"
+                  onClick={() => cambiar(campo, '')}
+                >
                   <RotateCcw aria-hidden />
                 </Button>
               </div>
@@ -127,15 +184,22 @@ export function TemaEmpresaModal({ empresa, onGuardado, onCerrar }: {
           )
         })}
 
-        <section aria-label='Vista previa' style={estiloPrevia}
-          className='rounded-ds-card border border-border bg-background p-4'>
-          <p className='text-[12px] font-medium uppercase tracking-wide text-muted-foreground'>Vista previa</p>
-          <div className='mt-3 flex flex-wrap items-center gap-3'>
+        <section
+          aria-label="Vista previa"
+          style={estiloPrevia}
+          className="rounded-ds-card border border-border bg-background p-4"
+        >
+          <p className="text-[12px] font-medium uppercase tracking-wide text-muted-foreground">
+            Vista previa
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
             <Button tabIndex={-1}>Botón principal</Button>
-            <span className='inline-flex h-8 items-center rounded-ds-control bg-accent px-2.5 text-[13px] font-medium text-accent-foreground'>
+            <span className="inline-flex h-8 items-center rounded-ds-control bg-accent px-2.5 text-[13px] font-medium text-accent-foreground">
               Elemento activo
             </span>
-            <span className='text-[13px] font-medium text-accent-strong underline underline-offset-2'>Enlace</span>
+            <span className="text-[13px] font-medium text-accent-strong underline underline-offset-2">
+              Enlace
+            </span>
           </div>
         </section>
       </form>

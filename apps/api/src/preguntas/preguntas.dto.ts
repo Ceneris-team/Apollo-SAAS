@@ -18,8 +18,7 @@ import {
 import { TipoPregunta } from '../generated/prisma/enums';
 import { MAX_OPCIONES, MAX_TEXTO_OPCION } from './politica';
 
-const trim = ({ value }: { value: unknown }) =>
-  typeof value === 'string' ? value.trim() : value;
+const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 
 class OpcionDto {
   @IsString() @MaxLength(MAX_TEXTO_OPCION + 50) texto!: string;
@@ -42,8 +41,7 @@ export class GuardarPreguntaDto {
   @IsNotEmpty()
   @MaxLength(1000)
   explicacion!: string;
-  @IsOptional() @ValidateIf((_, v) => v !== null) @IsUUID() capsulaId?:
-    string | null;
+  @IsOptional() @ValidateIf((_, v) => v !== null) @IsUUID() capsulaId?: string | null;
   @IsOptional()
   @ValidateIf((_, v) => v !== null)
   @IsNumber({ allowNaN: false, allowInfinity: false, maxDecimalPlaces: 3 })

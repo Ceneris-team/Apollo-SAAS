@@ -28,12 +28,9 @@ export class SesionGuard implements CanActivate {
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
     const objetivos = [ctx.getHandler(), ctx.getClass()];
-    if (this.reflector.getAllAndOverride<boolean>(ES_PUBLICO, objetivos))
-      return true;
+    if (this.reflector.getAllAndOverride<boolean>(ES_PUBLICO, objetivos)) return true;
 
-    const request = ctx
-      .switchToHttp()
-      .getRequest<Request & { usuario?: UsuarioSesion }>();
+    const request = ctx.switchToHttp().getRequest<Request & { usuario?: UsuarioSesion }>();
     const response = ctx.switchToHttp().getResponse<Response>();
     const token = this.readCookie(request.headers.cookie, 'apollo_access');
     const session = await this.auth.resolverSesion(token);
@@ -56,10 +53,7 @@ export class SesionGuard implements CanActivate {
     };
     if (
       session.usuario.debeCambiarPassword &&
-      !this.reflector.getAllAndOverride<boolean>(
-        PERMITE_CLAVE_TEMPORAL,
-        objetivos,
-      )
+      !this.reflector.getAllAndOverride<boolean>(PERMITE_CLAVE_TEMPORAL, objetivos)
     ) {
       throw new ForbiddenException(MSJ_CAMBIAR_PASSWORD);
     }
@@ -67,10 +61,7 @@ export class SesionGuard implements CanActivate {
     if (roles?.length && !roles.includes(request.usuario.rol))
       throw new ForbiddenException(MSJ_SIN_PERMISO);
 
-    const politica = this.reflector.getAllAndOverride<PoliticaAlcance>(
-      ALCANCES,
-      objetivos,
-    );
+    const politica = this.reflector.getAllAndOverride<PoliticaAlcance>(ALCANCES, objetivos);
     if (politica) {
       const alcance = politica[request.usuario.rol];
       const tieneAlcance =
