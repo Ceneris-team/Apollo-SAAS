@@ -92,3 +92,13 @@ export interface DiapositivasDto {
     urls?: Record<AnchoDiapositiva, string>;
   }>;
 }
+
+/** HU-26: video de una cápsula con URL firmada; el reproductor se limita al fragmento. */
+export interface VideoCapsulaDto {
+  capsula: { id: string; titulo: string };
+  url: string;
+  tipo: 'video/mp4' | 'video/quicktime';
+  inicioSeg: number;
+  finSeg: number;
+  expiraEn: string;
+}

@@ -2,7 +2,7 @@
 
 ## APO-125: endpoint para preguntas manuales (backend)
 
-Estado: implementado y con pruebas automatizadas aprobadas al 01/12/2026. Faltan APO-126 (formulario con tipo y minuto del video) y APO-127 (QA).
+Estado: implementado y con pruebas automatizadas aprobadas al 01/12/2026. APO-126 (frontend) está documentado más abajo. Falta APO-127 (QA).
 
 ### Idea
 
@@ -90,6 +90,48 @@ Si al editar una cápsula de VIDEO cambia su fragmento o su material, o si se bo
 | 2 | Anclar fuera del fragmento o a una cápsula de diapositivas | 400 |
 | 2 | Recortar la cápsula dejando fuera una pregunta | 409 `PREGUNTAS_ANCLADAS`; con `desanclarPreguntas` la pregunta queda suelta |
 | 2 | Pausa del video en el minuto elegido | Se valida con APO-126 (vista "Probar como trabajador") |
+
+## APO-126: formulario de preguntas con tipo y minuto del video (frontend)
+
+Estado: implementado y verificado en el navegador al 01/12/2026, con video real en S3 y en anchos de teléfono y escritorio.
+
+### Pantallas
+
+- **Banco de preguntas** (`/admin|supervisor/capacitaciones/:id/preguntas`, enlazado desde «Preguntas» en el editor de cápsulas):
+  - Lista numerada con etiquetas de tipo, de «cápsula · minuto» o «Solo banco», y de origen Manual o IA.
+  - Filtros Todas / En el video / Solo banco.
+  - Acciones editar, duplicar y eliminar. Modo lectura si la capacitación no es editable.
+- **Editor** (dentro de la página, para tener espacio para la vista previa):
+  - Tipo elegido con tres tarjetas. Al cambiar de tipo se conservan el enunciado, la explicación y los textos de las opciones.
+  - Opciones de 2 a 6, marcadas con radio (una correcta) o con casillas (varias correctas). Para V/F se elige «Verdadera» o «Falsa».
+  - Validación local con los mismos límites que la API y mensajes claros, por ejemplo: «Marcaste todas como correctas: deja al menos una incorrecta».
+  - Vista previa en vivo de cómo lo verá el trabajador.
+- **Elegir el momento** (`SelectorMomento`):
+  - El video de la cápsula se reproduce limitado a su fragmento.
+  - «Marcar este momento» (o la tecla **M**) toma el segundo actual; también se puede escribir m:ss o hacer clic en la línea de tiempo.
+  - La línea muestra con puntos las demás preguntas de esa cápsula y avisa si quedan a menos de 5 s.
+- **Probar como trabajador** (en cada paso de video de la vista del recorrido):
+  - `useVideoConPreguntas` pausa el video en cada pregunta anclada; la revisa en cada cuadro, no solo en `timeupdate`.
+  - Si el usuario adelanta el video más allá de una pregunta sin responder, el video vuelve a esa pregunta.
+  - Se elige, se comprueba, se ve la explicación y el video continúa.
+  - Desde `sm`, la pregunta aparece sobre el video. En teléfonos aparece debajo, con el video oscurecido.
+- **Cápsulas:** si al guardar un recorte la API responde 409 `PREGUNTAS_ANCLADAS`, el formulario lista las preguntas afectadas y ofrece «Desanclar y guardar». Al eliminar una cápsula que tiene preguntas en el video, el diálogo avisa que quedarán solo en el banco.
+
+### Backend de apoyo
+
+- `GET /capacitaciones/:id/capsulas/:capsulaId/video` (ADMINISTRADOR_EMPRESA y SUPERVISOR): devuelve la URL firmada del video, con la misma ventana de firma de HU-20, y el fragmento `{inicioSeg, finSeg}`. El cliente la renueva antes de que venza. Contrato: `VideoCapsulaDto`.
+
+### Evidencia
+
+- API: 615 pruebas en 22 suites (se suma `capsulas/video.service.spec.ts` y la ruta en la matriz de autorización). `nest build` aprobado.
+- Cliente: `tsc -b`, `oxlint` y `eslint` sin errores.
+- Navegador, con la capacitación de prueba y un video de 10 s:
+  - CA1: el formulario vacío muestra los errores de cada campo; una pregunta de una correcta se guarda en el banco con su ancla.
+  - El marcador tomó 0:04.3.
+  - CA2: el video se pausó en 4.29 s, se mostró la pregunta y, al responder, el video continuó hasta el final.
+  - Un salto a 8 s volvió a 4.3 s.
+  - Recortar la cápsula a 0:05 mostró el aviso, y «Desanclar y guardar» dejó la pregunta solo en el banco.
+- Detalle encontrado al verificar: en este tema `max-w-md` equivale a 1 rem (`--spacing-md`). Hay que usar anchos explícitos como `max-w-[28rem]`. `VisorDiapositivas.tsx` usa `max-w-md` y `max-w-sm` en sus mensajes de error y de procesamiento, así que probablemente tenga el mismo problema.
 
 ### Preparación
 
