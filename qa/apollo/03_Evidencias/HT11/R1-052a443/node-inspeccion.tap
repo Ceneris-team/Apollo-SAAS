@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: extrae páginas de un PDF real
+ok 1 - extrae páginas de un PDF real
+  ---
+  duration_ms: 233.5942
+  type: 'test'
+  ...
+# Subtest: rechaza texto renombrado a PDF
+ok 2 - rechaza texto renombrado a PDF
+  ---
+  duration_ms: 9.2456
+  type: 'test'
+  ...
+# Subtest: rechaza un PDF truncado aunque conserve su cabecera
+ok 3 - rechaza un PDF truncado aunque conserve su cabecera
+  ---
+  duration_ms: 8.6397
+  type: 'test'
+  ...
+# Subtest: rechaza texto renombrado a PPT
+ok 4 - rechaza texto renombrado a PPT
+  ---
+  duration_ms: 7.5042
+  type: 'test'
+  ...
+# Subtest: rechaza un ZIP que no es una presentación PPTX
+ok 5 - rechaza un ZIP que no es una presentación PPTX
+  ---
+  duration_ms: 406.0498
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2075.4929

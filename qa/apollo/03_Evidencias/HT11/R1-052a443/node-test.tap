@@ -1,0 +1,44 @@
+✔ extrae páginas de un PDF real (20.311ms)
+✔ rechaza texto renombrado a PDF (2.5134ms)
+✔ rechaza un PDF truncado aunque conserve su cabecera (2.4236ms)
+✔ rechaza texto renombrado a PPT (1.895ms)
+✔ rechaza un ZIP que no es una presentación PPTX (5.9567ms)
+node:internal/modules/cjs/loader:1564
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'sharp'
+Require stack:
+- C:\Proyectos\APOLO\APO-365-qa-052a443\apps\api\scripts\renderizar-diapositivas.test.mjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at file:///C:/Proyectos/APOLO/APO-365-qa-052a443/apps/api/scripts/renderizar-diapositivas.test.mjs:12:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Proyectos\\APOLO\\APO-365-qa-052a443\\apps\\api\\scripts\\renderizar-diapositivas.test.mjs'
+  ]
+}
+
+Node.js v24.22.3
+✖ apps\api\scripts\renderizar-diapositivas.test.mjs (271.7924ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 409.1795
+
+✖ failing tests:
+
+test at apps\api\scripts\renderizar-diapositivas.test.mjs:1:1
+✖ apps\api\scripts\renderizar-diapositivas.test.mjs (271.7924ms)
+  'test failed'
