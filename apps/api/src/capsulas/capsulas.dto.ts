@@ -1,16 +1,37 @@
 import { Transform } from 'class-transformer';
 import {
-  ArrayMaxSize, ArrayUnique, IsArray, IsEnum, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, MaxLength, Min, ValidateIf,
+  ArrayMaxSize,
+  ArrayUnique,
+  IsArray,
+  IsEnum,
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Max,
+  MaxLength,
+  Min,
+  ValidateIf,
 } from 'class-validator';
 import { TipoCapsula } from '../generated/prisma/enums';
 import { MAX_CAPSULAS } from './politica';
 
-const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
-const vacioANulo = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() || null : value);
+const trim = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
+const vacioANulo = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() || null : value;
 
 class RangoCapsulaDto {
-  @IsOptional() @IsNumber({ allowNaN: false, allowInfinity: false, maxDecimalPlaces: 3 }) @Min(0) inicioSeg?: number;
-  @IsOptional() @IsNumber({ allowNaN: false, allowInfinity: false, maxDecimalPlaces: 3 }) @Min(0) finSeg?: number;
+  @IsOptional()
+  @IsNumber({ allowNaN: false, allowInfinity: false, maxDecimalPlaces: 3 })
+  @Min(0)
+  inicioSeg?: number;
+  @IsOptional()
+  @IsNumber({ allowNaN: false, allowInfinity: false, maxDecimalPlaces: 3 })
+  @Min(0)
+  finSeg?: number;
   @IsOptional() @IsInt() @Min(1) desde?: number;
   @IsOptional() @IsInt() @Min(1) hasta?: number;
   /** Versión del recorrido que vio el cliente; si no coincide, 409. */
@@ -20,21 +41,51 @@ class RangoCapsulaDto {
 export class CrearCapsulaDto extends RangoCapsulaDto {
   @IsEnum(TipoCapsula) tipo!: TipoCapsula;
   @Transform(trim) @IsString() @IsNotEmpty() @MaxLength(120) titulo!: string;
-  @IsOptional() @Transform(vacioANulo) @IsString() @MaxLength(1000) descripcion?: string | null;
+  @IsOptional()
+  @Transform(vacioANulo)
+  @IsString()
+  @MaxLength(1000)
+  descripcion?: string | null;
   @IsOptional() @IsUUID() materialId?: string;
 }
 
 export class ActualizarCapsulaDto extends RangoCapsulaDto {
-  @IsOptional() @Transform(trim) @IsString() @IsNotEmpty() @MaxLength(120) titulo?: string;
-  @IsOptional() @Transform(vacioANulo) @ValidateIf((_, v) => v !== null) @IsString() @MaxLength(1000) descripcion?: string | null;
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(120)
+  titulo?: string;
+  @IsOptional()
+  @Transform(vacioANulo)
+  @ValidateIf((_, v) => v !== null)
+  @IsString()
+  @MaxLength(1000)
+  descripcion?: string | null;
   @IsOptional() @IsUUID() materialId?: string;
 }
 
 export class ReordenarCapsulasDto {
   @IsInt() @Min(0) version!: number;
-  @IsArray() @ArrayMaxSize(MAX_CAPSULAS) @ArrayUnique() @IsUUID('all', { each: true }) ids!: string[];
+  @IsArray()
+  @ArrayMaxSize(MAX_CAPSULAS)
+  @ArrayUnique()
+  @IsUUID('all', { each: true })
+  ids!: string[];
 }
 
 export class VersionDto {
-  @IsOptional() @Transform(({ value }) => (value === undefined ? undefined : Number(value))) @IsInt() @Min(0) version?: number;
+  @IsOptional()
+  @Transform(({ value }) => (value === undefined ? undefined : Number(value)))
+  @IsInt()
+  @Min(0)
+  version?: number;
+}
+
+const entero = ({ value }: { value: unknown }) =>
+  value === undefined || value === '' ? undefined : Number(value);
+/** HU-20: tramo de diapositivas que recibirá URLs firmadas. */
+export class TramoDiapositivasDto {
+  @IsOptional() @Transform(entero) @IsInt() @Min(1) desde?: number;
+  @IsOptional() @Transform(entero) @IsInt() @Min(1) @Max(40) cantidad?: number;
 }

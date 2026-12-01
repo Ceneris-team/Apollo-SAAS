@@ -1,3 +1,5 @@
+/** HU-20: generación de imágenes por diapositiva. */
+export type EstadoRender = 'NO_APLICA' | 'PENDIENTE' | 'PROCESANDO' | 'LISTO' | 'ERROR';
 export type EstadoMaterial = 'INICIANDO' | 'SUBIENDO' | 'COMPLETANDO' | 'PROCESANDO' | 'LISTO' | 'ERROR' | 'CANCELADO';
 export interface MaterialDto {
   id: string;
@@ -9,6 +11,8 @@ export interface MaterialDto {
   hashes: string[];
   metadatos: Record<string, string | number | boolean> | null;
   creadoEn: string;
+  renderEstado: EstadoRender;
+  renderMotivo: string | null;
 }
 export interface MaterialesDto {
   capacitacion: { id: string; titulo: string; estado: string };

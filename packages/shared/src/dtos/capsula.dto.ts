@@ -60,3 +60,31 @@ export interface RecorridoDto {
   duracionVideoSeg: number;
   pasos: Array<Omit<CapsulaDto, 'actualizadoEn'>>;
 }
+
+/** HU-20: tamaños disponibles de cada diapositiva (px de ancho). */
+export type AnchoDiapositiva = 480 | 1280 | 2560;
+
+/** HU-20: diapositivas de una cápsula listas para mostrar. */
+export interface DiapositivasDto {
+  capsula: { id: string; titulo: string };
+  /** PROCESANDO: las imágenes aún se generan; volver a consultar en unos segundos. */
+  estado: 'LISTO' | 'PROCESANDO' | 'ERROR';
+  motivo: string | null;
+  /** Número de diapositivas de la cápsula (no del archivo completo). */
+  total: number;
+  anchos: AnchoDiapositiva[];
+  /** Las URLs firmadas dejan de funcionar en este momento. */
+  expiraEn: string | null;
+  diapositivas: Array<{
+    /** Posición dentro de la cápsula, desde 1. */
+    numero: number;
+    /** Página del archivo original. */
+    pagina: number;
+    ancho: number;
+    alto: number;
+    /** Vista previa diminuta (data URL) para mostrar al instante. */
+    lqip: string;
+    /** Solo en el tramo pedido con `desde` y `cantidad`. */
+    urls?: Record<AnchoDiapositiva, string>;
+  }>;
+}
