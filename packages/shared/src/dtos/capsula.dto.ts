@@ -1,104 +1,104 @@
 /** HU-19: cápsulas que forman el recorrido de una capacitación. */
-export type TipoCapsula = 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO';
+export type TipoCapsula = 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
 
 /** VIDEO: fragmento en segundos · DIAPOSITIVAS: páginas (hasta=null: hasta el final, PPT sin conteo) · JUEGO: vacío. */
 export type ContenidoCapsula =
   | { inicioSeg: number; finSeg: number }
   | { desde: number; hasta: number | null }
-  | Record<string, never>;
+  | Record<string, never>
 
 export interface CapsulaDto {
-  id: string;
-  tipo: TipoCapsula;
-  titulo: string;
-  descripcion: string | null;
-  orden: number;
-  contenido: ContenidoCapsula;
-  material: { id: string; nombre: string; extension: string } | null;
-  actualizadoEn: string;
+  id: string
+  tipo: TipoCapsula
+  titulo: string
+  descripcion: string | null
+  orden: number
+  contenido: ContenidoCapsula
+  material: { id: string; nombre: string; extension: string } | null
+  actualizadoEn: string
 }
 
 export interface MaterialParaCapsulaDto {
-  id: string;
-  nombre: string;
-  extension: string;
-  metadatos: Record<string, string | number | boolean> | null;
+  id: string
+  nombre: string
+  extension: string
+  metadatos: Record<string, string | number | boolean> | null
 }
 
 export interface CapsulasDto {
-  capacitacion: { id: string; titulo: string; estado: string; editable: boolean };
+  capacitacion: { id: string; titulo: string; estado: string; editable: boolean }
   /** Enviar en cada cambio; si otra pestaña modificó el recorrido, la API responde 409. */
-  version: number;
-  maxCapsulas: number;
-  capsulas: CapsulaDto[];
+  version: number
+  maxCapsulas: number
+  capsulas: CapsulaDto[]
   /** Solo materiales LISTO de esta capacitación. */
-  materiales: MaterialParaCapsulaDto[];
+  materiales: MaterialParaCapsulaDto[]
 }
 
 export interface CrearCapsulaDto {
-  tipo: TipoCapsula;
-  titulo: string;
-  descripcion?: string;
-  materialId?: string;
-  inicioSeg?: number;
-  finSeg?: number;
-  desde?: number;
-  hasta?: number;
-  version?: number;
+  tipo: TipoCapsula
+  titulo: string
+  descripcion?: string
+  materialId?: string
+  inicioSeg?: number
+  finSeg?: number
+  desde?: number
+  hasta?: number
+  version?: number
 }
 
 export type ActualizarCapsulaDto = Partial<Omit<CrearCapsulaDto, 'tipo'>> & {
-  descripcion?: string | null;
-  /** HU-26: desancla las preguntas que el nuevo fragmento dejaría fuera (si no, 409 PREGUNTAS_ANCLADAS). */
-  desanclarPreguntas?: boolean;
-};
+  descripcion?: string | null
+  /** HU-26: conserva en el banco las preguntas que el nuevo fragmento dejaría fuera. */
+  desanclarPreguntas?: boolean
+}
 
 export interface ReordenarCapsulasDto {
-  version: number;
-  ids: string[];
+  version: number
+  ids: string[]
 }
 
 /** Vista del recorrido tal como lo seguirá el trabajador. */
 export interface RecorridoDto {
-  capacitacion: { id: string; titulo: string };
-  duracionVideoSeg: number;
-  pasos: Array<Omit<CapsulaDto, 'actualizadoEn'>>;
+  capacitacion: { id: string; titulo: string }
+  duracionVideoSeg: number
+  pasos: Array<Omit<CapsulaDto, 'actualizadoEn'>>
 }
 
 /** HU-20: tamaños disponibles de cada diapositiva (px de ancho). */
-export type AnchoDiapositiva = 480 | 1280 | 2560;
+export type AnchoDiapositiva = 480 | 1280 | 2560
 
 /** HU-20: diapositivas de una cápsula listas para mostrar. */
 export interface DiapositivasDto {
-  capsula: { id: string; titulo: string };
+  capsula: { id: string; titulo: string }
   /** PROCESANDO: las imágenes aún se generan; volver a consultar en unos segundos. */
-  estado: 'LISTO' | 'PROCESANDO' | 'ERROR';
-  motivo: string | null;
+  estado: 'LISTO' | 'PROCESANDO' | 'ERROR'
+  motivo: string | null
   /** Número de diapositivas de la cápsula (no del archivo completo). */
-  total: number;
-  anchos: AnchoDiapositiva[];
+  total: number
+  anchos: AnchoDiapositiva[]
   /** Las URLs firmadas dejan de funcionar en este momento. */
-  expiraEn: string | null;
+  expiraEn: string | null
   diapositivas: Array<{
     /** Posición dentro de la cápsula, desde 1. */
-    numero: number;
+    numero: number
     /** Página del archivo original. */
-    pagina: number;
-    ancho: number;
-    alto: number;
+    pagina: number
+    ancho: number
+    alto: number
     /** Vista previa diminuta (data URL) para mostrar al instante. */
-    lqip: string;
+    lqip: string
     /** Solo en el tramo pedido con `desde` y `cantidad`. */
-    urls?: Record<AnchoDiapositiva, string>;
-  }>;
+    urls?: Record<AnchoDiapositiva, string>
+  }>
 }
 
 /** HU-26: video de una cápsula con URL firmada; el reproductor se limita al fragmento. */
 export interface VideoCapsulaDto {
-  capsula: { id: string; titulo: string };
-  url: string;
-  tipo: 'video/mp4' | 'video/quicktime';
-  inicioSeg: number;
-  finSeg: number;
-  expiraEn: string;
+  capsula: { id: string; titulo: string }
+  url: string
+  tipo: 'video/mp4' | 'video/quicktime'
+  inicioSeg: number
+  finSeg: number
+  expiraEn: string
 }

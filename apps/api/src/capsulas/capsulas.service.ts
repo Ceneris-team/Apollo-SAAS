@@ -1,14 +1,26 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
-import { ESTADOS_EDITABLES, esEditable, exigirEditable, filtroCapacitacion } from '../capacitaciones/acceso';
+import {
+  ESTADOS_EDITABLES,
+  esEditable,
+  exigirEditable,
+  filtroCapacitacion,
+} from '../capacitaciones/acceso';
 import type { Prisma } from '../generated/prisma/client';
 import { ActualizarCapsulaDto, CrearCapsulaDto, ReordenarCapsulasDto } from './capsulas.dto';
 import { contenidoCapsula, MAX_CAPSULAS, validarOrden, type RangoEntrada } from './politica';
 import { dentroDelFragmento, type Fragmento } from '../preguntas/politica';
 
-const NO_EDITABLE = 'Solo puedes modificar las cápsulas de un borrador o una capacitación observada.';
-const CAMBIO_CONCURRENTE = 'El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.';
+const NO_EDITABLE =
+  'Solo puedes modificar las cápsulas de un borrador o una capacitación observada.';
+const CAMBIO_CONCURRENTE =
+  'El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.';
 
 const conMaterial = { material: { select: { id: true, nombre: true, extension: true } } } as const;
 type CapsulaConMaterial = Prisma.CapsulaGetPayload<{ include: typeof conMaterial }>;
@@ -16,13 +28,21 @@ type Tx = Prisma.TransactionClient;
 
 function publica(c: CapsulaConMaterial) {
   return {
-    id: c.id, tipo: c.tipo, titulo: c.titulo, descripcion: c.descripcion, orden: c.orden,
-    contenido: c.contenido, material: c.material, actualizadoEn: c.actualizadoEn,
+    id: c.id,
+    tipo: c.tipo,
+    titulo: c.titulo,
+    descripcion: c.descripcion,
+    orden: c.orden,
+    contenido: c.contenido,
+    material: c.material,
+    actualizadoEn: c.actualizadoEn,
   };
 }
 function rango(dto: RangoEntrada): RangoEntrada {
   const { inicioSeg, finSeg, desde, hasta } = dto;
-  return Object.fromEntries(Object.entries({ inicioSeg, finSeg, desde, hasta }).filter(([, v]) => v !== undefined));
+  return Object.fromEntries(
+    Object.entries({ inicioSeg, finSeg, desde, hasta }).filter(([, v]) => v !== undefined),
+  );
 }
 
 /**
@@ -30,22 +50,39 @@ function rango(dto: RangoEntrada): RangoEntrada {
  * revisa las preguntas ancladas que quedarían fuera. Sin permiso explícito
  * responde 409 con la lista; con `desanclar` las deja sueltas en el banco.
  */
-async function resguardarPreguntas(tx: Tx, capsulaId: string, cursoId: string, fueraDe: (segundo: number) => boolean, desanclar = false) {
-  const ancladas = await tx.pregunta.findMany({ where: { capsulaId }, orderBy: { segundo: 'asc' }, select: { id: true, enunciado: true, segundo: true } });
-  const afectadas = ancladas.filter(p => fueraDe(p.segundo!));
+async function resguardarPreguntas(
+  tx: Tx,
+  capsulaId: string,
+  cursoId: string,
+  fueraDe: (segundo: number) => boolean,
+  desanclar = false,
+) {
+  const ancladas = await tx.pregunta.findMany({
+    where: { capsulaId },
+    orderBy: { segundo: 'asc' },
+    select: { id: true, enunciado: true, segundo: true },
+  });
+  const afectadas = ancladas.filter((p) => fueraDe(p.segundo!));
   if (!afectadas.length) return;
   if (!desanclar) {
     throw new ConflictException({
       statusCode: 409,
       codigo: 'PREGUNTAS_ANCLADAS',
-      message: afectadas.length === 1
-        ? 'Una pregunta del video quedaría fuera de la cápsula. Desánclala para continuar.'
-        : `${afectadas.length} preguntas del video quedarían fuera de la cápsula. Desánclalas para continuar.`,
-      preguntas: afectadas.map(p => ({ id: p.id, enunciado: p.enunciado, segundo: p.segundo! })),
+      message:
+        afectadas.length === 1
+          ? 'Una pregunta del video quedaría fuera de la cápsula. Desánclala para continuar.'
+          : `${afectadas.length} preguntas del video quedarían fuera de la cápsula. Desánclalas para continuar.`,
+      preguntas: afectadas.map((p) => ({ id: p.id, enunciado: p.enunciado, segundo: p.segundo! })),
     });
   }
-  await tx.pregunta.updateMany({ where: { id: { in: afectadas.map(p => p.id) } }, data: { capsulaId: null, segundo: null } });
-  await tx.capacitacion.update({ where: { id: cursoId }, data: { versionPreguntas: { increment: 1 } } });
+  await tx.pregunta.updateMany({
+    where: { id: { in: afectadas.map((p) => p.id) } },
+    data: { capsulaId: null, segundo: null },
+  });
+  await tx.capacitacion.update({
+    where: { id: cursoId },
+    data: { versionPreguntas: { increment: 1 } },
+  });
 }
 
 @Injectable()
@@ -61,7 +98,9 @@ export class CapsulasService {
 
   private async material(cursoId: string, materialId: string | null | undefined) {
     if (!materialId) return null;
-    const m = await this.db.materialCapacitacion.findFirst({ where: { id: materialId, capacitacionId: cursoId } });
+    const m = await this.db.materialCapacitacion.findFirst({
+      where: { id: materialId, capacitacionId: cursoId },
+    });
     if (!m) throw new NotFoundException('El material no pertenece a esta capacitación.');
     return m;
   }
@@ -71,10 +110,19 @@ export class CapsulasService {
    * sobre estado (y versión, si el cliente la envía). Ese UPDATE bloquea la fila
    * y serializa los cambios concurrentes del mismo recorrido.
    */
-  private async mutar(s: UsuarioSesion, cursoId: string, version: number | undefined, cambio: (tx: Tx) => Promise<void>) {
-    await this.db.$transaction(async tx => {
+  private async mutar(
+    s: UsuarioSesion,
+    cursoId: string,
+    version: number | undefined,
+    cambio: (tx: Tx) => Promise<void>,
+  ) {
+    await this.db.$transaction(async (tx) => {
       const r = await tx.capacitacion.updateMany({
-        where: { id: cursoId, estado: { in: [...ESTADOS_EDITABLES] }, ...(version === undefined ? {} : { versionCapsulas: version }) },
+        where: {
+          id: cursoId,
+          estado: { in: [...ESTADOS_EDITABLES] },
+          ...(version === undefined ? {} : { versionCapsulas: version }),
+        },
         data: { versionCapsulas: { increment: 1 } },
       });
       if (!r.count) throw new ConflictException(CAMBIO_CONCURRENTE);
@@ -86,11 +134,24 @@ export class CapsulasService {
   async listar(s: UsuarioSesion, cursoId: string) {
     const curso = await this.curso(s, cursoId);
     const [capsulas, materiales] = await Promise.all([
-      this.db.capsula.findMany({ where: { capacitacionId: cursoId }, orderBy: { orden: 'asc' }, include: conMaterial }),
-      this.db.materialCapacitacion.findMany({ where: { capacitacionId: cursoId, estado: 'LISTO' }, orderBy: { creadoEn: 'desc' }, select: { id: true, nombre: true, extension: true, metadatos: true } }),
+      this.db.capsula.findMany({
+        where: { capacitacionId: cursoId },
+        orderBy: { orden: 'asc' },
+        include: conMaterial,
+      }),
+      this.db.materialCapacitacion.findMany({
+        where: { capacitacionId: cursoId, estado: 'LISTO' },
+        orderBy: { creadoEn: 'desc' },
+        select: { id: true, nombre: true, extension: true, metadatos: true },
+      }),
     ]);
     return {
-      capacitacion: { id: curso.id, titulo: curso.titulo, estado: curso.estado, editable: esEditable(curso.estado) },
+      capacitacion: {
+        id: curso.id,
+        titulo: curso.titulo,
+        estado: curso.estado,
+        editable: esEditable(curso.estado),
+      },
       version: curso.versionCapsulas,
       maxCapsulas: MAX_CAPSULAS,
       capsulas: capsulas.map(publica),
@@ -100,14 +161,27 @@ export class CapsulasService {
 
   async crear(s: UsuarioSesion, cursoId: string, dto: CrearCapsulaDto) {
     await this.curso(s, cursoId, true);
-    const contenido = contenidoCapsula(dto.tipo, await this.material(cursoId, dto.materialId), rango(dto));
-    return this.mutar(s, cursoId, dto.version, async tx => {
+    const contenido = contenidoCapsula(
+      dto.tipo,
+      await this.material(cursoId, dto.materialId),
+      rango(dto),
+    );
+    return this.mutar(s, cursoId, dto.version, async (tx) => {
       const total = await tx.capsula.count({ where: { capacitacionId: cursoId } });
-      if (total >= MAX_CAPSULAS) throw new BadRequestException(`Una capacitación admite hasta ${MAX_CAPSULAS} cápsulas.`);
-      await tx.capsula.create({ data: {
-        capacitacionId: cursoId, creadoPorId: s.id, tipo: dto.tipo, titulo: dto.titulo,
-        descripcion: dto.descripcion ?? null, materialId: dto.materialId ?? null, orden: total + 1, contenido,
-      } });
+      if (total >= MAX_CAPSULAS)
+        throw new BadRequestException(`Una capacitación admite hasta ${MAX_CAPSULAS} cápsulas.`);
+      await tx.capsula.create({
+        data: {
+          capacitacionId: cursoId,
+          creadoPorId: s.id,
+          tipo: dto.tipo,
+          titulo: dto.titulo,
+          descripcion: dto.descripcion ?? null,
+          materialId: dto.materialId ?? null,
+          orden: total + 1,
+          contenido,
+        },
+      });
     });
   }
 
@@ -118,42 +192,71 @@ export class CapsulasService {
     const materialId = dto.materialId ?? actual.materialId;
     // Al cambiar de material el rango anterior deja de tener sentido: se parte del archivo completo.
     const base = materialId === actual.materialId ? (actual.contenido as RangoEntrada) : {};
-    const contenido = contenidoCapsula(actual.tipo, await this.material(cursoId, materialId), { ...base, ...rango(dto) });
-    return this.mutar(s, cursoId, dto.version, async tx => {
-      const r = await tx.capsula.updateMany({ where: { id, capacitacionId: cursoId }, data: {
-        ...(dto.titulo === undefined ? {} : { titulo: dto.titulo }),
-        ...(dto.descripcion === undefined ? {} : { descripcion: dto.descripcion }),
-        materialId, contenido,
-      } });
+    const contenido = contenidoCapsula(actual.tipo, await this.material(cursoId, materialId), {
+      ...base,
+      ...rango(dto),
+    });
+    return this.mutar(s, cursoId, dto.version, async (tx) => {
+      const r = await tx.capsula.updateMany({
+        where: { id, capacitacionId: cursoId },
+        data: {
+          ...(dto.titulo === undefined ? {} : { titulo: dto.titulo }),
+          ...(dto.descripcion === undefined ? {} : { descripcion: dto.descripcion }),
+          materialId,
+          contenido,
+        },
+      });
       if (!r.count) throw new NotFoundException('Cápsula no encontrada.');
       if (actual.tipo === 'VIDEO') {
         const mismoMaterial = materialId === actual.materialId;
         const nuevo = contenido as Fragmento;
-        await resguardarPreguntas(tx, id, cursoId, seg => !mismoMaterial || !dentroDelFragmento(seg, nuevo), dto.desanclarPreguntas);
+        await resguardarPreguntas(
+          tx,
+          id,
+          cursoId,
+          (seg) => !mismoMaterial || !dentroDelFragmento(seg, nuevo),
+          dto.desanclarPreguntas,
+        );
       }
     });
   }
 
-  async eliminar(s: UsuarioSesion, cursoId: string, id: string, version?: number, desanclarPreguntas?: boolean) {
+  async eliminar(
+    s: UsuarioSesion,
+    cursoId: string,
+    id: string,
+    version?: number,
+    desanclarPreguntas?: boolean,
+  ) {
     await this.curso(s, cursoId, true);
-    return this.mutar(s, cursoId, version, async tx => {
+    return this.mutar(s, cursoId, version, async (tx) => {
       const capsula = await tx.capsula.findFirst({ where: { id, capacitacionId: cursoId } });
       if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
       await resguardarPreguntas(tx, id, cursoId, () => true, desanclarPreguntas);
       await tx.capsula.delete({ where: { id } });
       // Compacta el recorrido para que el orden siga siendo 1..n.
-      await tx.capsula.updateMany({ where: { capacitacionId: cursoId, orden: { gt: capsula.orden } }, data: { orden: { decrement: 1 } } });
+      await tx.capsula.updateMany({
+        where: { capacitacionId: cursoId, orden: { gt: capsula.orden } },
+        data: { orden: { decrement: 1 } },
+      });
     });
   }
 
   async reordenar(s: UsuarioSesion, cursoId: string, dto: ReordenarCapsulasDto) {
     await this.curso(s, cursoId, true);
-    return this.mutar(s, cursoId, dto.version, async tx => {
-      const actuales = await tx.capsula.findMany({ where: { capacitacionId: cursoId }, select: { id: true, orden: true } });
-      validarOrden(actuales.map(c => c.id), dto.ids);
-      const ordenActual = new Map(actuales.map(c => [c.id, c.orden]));
+    return this.mutar(s, cursoId, dto.version, async (tx) => {
+      const actuales = await tx.capsula.findMany({
+        where: { capacitacionId: cursoId },
+        select: { id: true, orden: true },
+      });
+      validarOrden(
+        actuales.map((c) => c.id),
+        dto.ids,
+      );
+      const ordenActual = new Map(actuales.map((c) => [c.id, c.orden]));
       for (const [i, id] of dto.ids.entries()) {
-        if (ordenActual.get(id) !== i + 1) await tx.capsula.update({ where: { id }, data: { orden: i + 1 } });
+        if (ordenActual.get(id) !== i + 1)
+          await tx.capsula.update({ where: { id }, data: { orden: i + 1 } });
       }
     });
   }
@@ -161,15 +264,24 @@ export class CapsulasService {
   /** Recorrido en el orden guardado, como lo verá el trabajador. */
   async recorrido(s: UsuarioSesion, cursoId: string) {
     const curso = await this.curso(s, cursoId);
-    const capsulas = await this.db.capsula.findMany({ where: { capacitacionId: cursoId }, orderBy: { orden: 'asc' }, include: conMaterial });
+    const capsulas = await this.db.capsula.findMany({
+      where: { capacitacionId: cursoId },
+      orderBy: { orden: 'asc' },
+      include: conMaterial,
+    });
     const duracionVideoSeg = capsulas.reduce((total, c) => {
       const v = c.contenido as { inicioSeg?: number; finSeg?: number };
-      return c.tipo === 'VIDEO' && v.finSeg !== undefined && v.inicioSeg !== undefined ? total + v.finSeg - v.inicioSeg : total;
+      return c.tipo === 'VIDEO' && v.finSeg !== undefined && v.inicioSeg !== undefined
+        ? total + v.finSeg - v.inicioSeg
+        : total;
     }, 0);
     return {
       capacitacion: { id: curso.id, titulo: curso.titulo },
       duracionVideoSeg: Math.round(duracionVideoSeg * 1000) / 1000,
-      pasos: capsulas.map(c => { const { actualizadoEn: _, ...paso } = publica(c); return paso; }),
+      pasos: capsulas.map((c) => {
+        const { actualizadoEn: _, ...paso } = publica(c);
+        return paso;
+      }),
     };
   }
 }

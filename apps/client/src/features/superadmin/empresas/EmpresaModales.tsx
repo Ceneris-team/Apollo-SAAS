@@ -37,12 +37,15 @@ function validarEmpresa(razonSocial: string, ruc: string, subdominio: string, lo
   if (!razonSocial.trim()) errores.razonSocial = 'La razón social es obligatoria'
   if (!RUC_REGEX.test(ruc)) errores.ruc = 'El RUC debe tener 11 dígitos'
   if (!SUBDOMINIO_REGEX.test(subdominio))
-    errores.subdominio = 'Solo letras minúsculas, números y guiones (sin guion al inicio ni al final)'
+    errores.subdominio =
+      'Solo letras minúsculas, números y guiones (sin guion al inicio ni al final)'
   return errores
 }
 
 const tamanoLegible = (bytes: number) =>
-  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
+  bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${(bytes / 1024 / 1024).toFixed(1)} MB`
 
 /** Confirmación para no perder datos escritos al cerrar un formulario. */
 /** Quita el error de un campo cuando el usuario lo corrige. */
@@ -63,8 +66,17 @@ function useDescartar(conCambios: boolean, bloqueado: boolean, onCerrar: () => v
     else onCerrar()
   }
   const dialogo = (
-    <ConfirmDialog abierto={preguntar} titulo='¿Descartar cambios?' textoConfirmar='Descartar' destructiva
-      onCerrar={() => setPreguntar(false)} onConfirmar={() => { setPreguntar(false); onCerrar() }}>
+    <ConfirmDialog
+      abierto={preguntar}
+      titulo="¿Descartar cambios?"
+      textoConfirmar="Descartar"
+      destructiva
+      onCerrar={() => setPreguntar(false)}
+      onConfirmar={() => {
+        setPreguntar(false)
+        onCerrar()
+      }}
+    >
       <p>Los datos ingresados en el formulario se perderán.</p>
     </ConfirmDialog>
   )
@@ -72,7 +84,10 @@ function useDescartar(conCambios: boolean, bloqueado: boolean, onCerrar: () => v
 }
 
 /** Modal centrado «Registrar nueva empresa» (§7 y §13.C), 480 px. */
-export function NuevaEmpresaModal({ onCreada, onCerrar }: {
+export function NuevaEmpresaModal({
+  onCreada,
+  onCerrar,
+}: {
   onCreada: (empresa: EmpresaDto) => void
   onCerrar: () => void
 }) {
@@ -94,7 +109,10 @@ export function NuevaEmpresaModal({ onCreada, onCerrar }: {
   // scripts de un SVG: nunca se inserta el SVG como HTML.
   useEffect(() => {
     const tipo = logo && tipoLogo(logo)
-    if (!logo || !tipo) { setVista(null); return }
+    if (!logo || !tipo) {
+      setVista(null)
+      return
+    }
     // Sin tipo, <img> no sabría pintar un SVG: se le da el tipo deducido.
     const url = URL.createObjectURL(logo.type ? logo : new Blob([logo], { type: tipo }))
     setVista(url)
@@ -105,7 +123,8 @@ export function NuevaEmpresaModal({ onCreada, onCerrar }: {
     setLogo(f)
     setErrores(sinError('logo'))
     if (f && !tipoLogo(f)) setErrores((e) => ({ ...e, logo: 'El logo debe ser PNG o SVG' }))
-    else if (f && f.size > LOGO_MAX_BYTES) setErrores((e) => ({ ...e, logo: 'El logo no puede superar los 2 MB' }))
+    else if (f && f.size > LOGO_MAX_BYTES)
+      setErrores((e) => ({ ...e, logo: 'El logo no puede superar los 2 MB' }))
   }
 
   function soltar(e: DragEvent) {
@@ -129,7 +148,12 @@ export function NuevaEmpresaModal({ onCreada, onCerrar }: {
     enviando.current = true
     setGuardando(true)
     try {
-      const empresa = await crearEmpresa({ razonSocial: razonSocial.trim(), ruc, subdominio, logo: logo! })
+      const empresa = await crearEmpresa({
+        razonSocial: razonSocial.trim(),
+        ruc,
+        subdominio,
+        logo: logo!,
+      })
       onCreada(empresa)
     } catch (error) {
       setErrorGeneral(error instanceof Error ? error.message : 'No se pudo crear la empresa')
@@ -143,81 +167,159 @@ export function NuevaEmpresaModal({ onCreada, onCerrar }: {
       <Modal
         abierto
         onCerrar={pedirCierre}
-        titulo='Registrar nueva empresa'
-        subtitulo='Completa la información del registro.'
+        titulo="Registrar nueva empresa"
+        subtitulo="Completa la información del registro."
         ancho={480}
         cierreLigero={!guardando}
-        footer={(
+        footer={
           <>
-            <Button variante='secondary' bloque onClick={pedirCierre} disabled={guardando}>Cancelar</Button>
-            <Button type='submit' form='form-nueva-empresa' bloque cargando={guardando}>
+            <Button variante="secondary" bloque onClick={pedirCierre} disabled={guardando}>
+              Cancelar
+            </Button>
+            <Button type="submit" form="form-nueva-empresa" bloque cargando={guardando}>
               {guardando ? 'Creando…' : 'Crear empresa'}
             </Button>
           </>
-        )}
+        }
       >
-        <form id='form-nueva-empresa' onSubmit={enviar} noValidate className='flex flex-col gap-3.5'>
+        <form
+          id="form-nueva-empresa"
+          onSubmit={enviar}
+          noValidate
+          className="flex flex-col gap-3.5"
+        >
           {errorGeneral && <Alerta>{errorGeneral}</Alerta>}
           <div>
-            <span id='logo-etiqueta' className={claseLabel}>Logo de la empresa</span>
-            <div className='flex items-center gap-4'>
+            <span id="logo-etiqueta" className={claseLabel}>
+              Logo de la empresa
+            </span>
+            <div className="flex items-center gap-4">
               <button
-                id='logo-boton'
-                type='button'
-                aria-labelledby='logo-etiqueta logo-accion'
+                id="logo-boton"
+                type="button"
+                aria-labelledby="logo-etiqueta logo-accion"
                 aria-describedby={errores.logo ? 'logo-error' : 'logo-ayuda'}
                 aria-invalid={errores.logo ? true : undefined}
                 onClick={() => archivo.current?.click()}
-                onDragOver={(e) => { e.preventDefault(); setArrastrando(true) }}
+                onDragOver={(e) => {
+                  e.preventDefault()
+                  setArrastrando(true)
+                }}
                 onDragLeave={() => setArrastrando(false)}
                 onDrop={soltar}
                 className={cn(
                   'flex h-[83px] w-[115px] shrink-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-ds-control',
                   'border border-dashed text-[12px] text-ds-text-secondary transition-colors duration-150 hover:bg-ds-input',
-                  errores.logo ? 'border-ds-danger' : arrastrando ? 'border-ds-accent bg-ds-accent-subtle' : 'border-[#c9d0da] bg-ds-surface',
+                  errores.logo
+                    ? 'border-ds-danger'
+                    : arrastrando
+                      ? 'border-ds-accent bg-ds-accent-subtle'
+                      : 'border-[#c9d0da] bg-ds-surface',
                 )}
               >
                 {vista ? (
-                  <img src={vista} alt='' className='size-full object-contain p-2' />
+                  <img src={vista} alt="" className="size-full object-contain p-2" />
                 ) : (
                   <>
-                    <ImagePlus aria-hidden className='size-[22px]' />
-                    <span id='logo-accion'>Agregar logo</span>
+                    <ImagePlus aria-hidden className="size-[22px]" />
+                    <span id="logo-accion">Agregar logo</span>
                   </>
                 )}
-                {vista && <span id='logo-accion' className='sr-only'>Cambiar logo</span>}
+                {vista && (
+                  <span id="logo-accion" className="sr-only">
+                    Cambiar logo
+                  </span>
+                )}
               </button>
               {logo && (
-                <div className='flex min-w-0 flex-1 items-center gap-2'>
-                  <div className='min-w-0 flex-1'>
-                    <p className='truncate text-[13px] font-medium text-ds-text' title={logo.name}>{logo.name}</p>
-                    <p className='text-[12px] text-ds-text-secondary'>{tamanoLegible(logo.size)}</p>
+                <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[13px] font-medium text-ds-text" title={logo.name}>
+                      {logo.name}
+                    </p>
+                    <p className="text-[12px] text-ds-text-secondary">{tamanoLegible(logo.size)}</p>
                   </div>
-                  <IconButton etiqueta='Quitar logo' tamano='sm'
-                    onClick={() => { elegir(null); if (archivo.current) archivo.current.value = '' }}>
+                  <IconButton
+                    etiqueta="Quitar logo"
+                    tamano="sm"
+                    onClick={() => {
+                      elegir(null)
+                      if (archivo.current) archivo.current.value = ''
+                    }}
+                  >
                     <Trash2 aria-hidden />
                   </IconButton>
                 </div>
               )}
             </div>
-            <input ref={archivo} id='logo' type='file' tabIndex={-1} aria-hidden className='sr-only'
-              accept='.png,.svg,image/png,image/svg+xml' onChange={(e) => elegir(e.target.files?.[0] ?? null)} />
-            {errores.logo
-              ? <p id='logo-error' className='mt-1 text-[12px] text-ds-danger'>{errores.logo}</p>
-              : <p id='logo-ayuda' className='mt-1 text-[12px] text-ds-text-secondary'>PNG o SVG, hasta 2 MB</p>}
+            <input
+              ref={archivo}
+              id="logo"
+              type="file"
+              tabIndex={-1}
+              aria-hidden
+              className="sr-only"
+              accept=".png,.svg,image/png,image/svg+xml"
+              onChange={(e) => elegir(e.target.files?.[0] ?? null)}
+            />
+            {errores.logo ? (
+              <p id="logo-error" className="mt-1 text-[12px] text-ds-danger">
+                {errores.logo}
+              </p>
+            ) : (
+              <p id="logo-ayuda" className="mt-1 text-[12px] text-ds-text-secondary">
+                PNG o SVG, hasta 2 MB
+              </p>
+            )}
           </div>
-          <Field id='razonSocial' label='Razón social' error={errores.razonSocial}>
-            <input id='razonSocial' className={claseControl} value={razonSocial} maxLength={200} autoComplete='off'
-              onChange={(e) => { setRazonSocial(e.target.value); setErrores(sinError('razonSocial')) }} />
+          <Field id="razonSocial" label="Razón social" error={errores.razonSocial}>
+            <input
+              id="razonSocial"
+              className={claseControl}
+              value={razonSocial}
+              maxLength={200}
+              autoComplete="off"
+              onChange={(e) => {
+                setRazonSocial(e.target.value)
+                setErrores(sinError('razonSocial'))
+              }}
+            />
           </Field>
-          <Field id='ruc' label='RUC' error={errores.ruc} ayuda='11 dígitos'>
-            <input id='ruc' className={claseControl} value={ruc} inputMode='numeric' maxLength={11} autoComplete='off'
-              onChange={(e) => { setRuc(e.target.value.replace(/\D/g, '')); setErrores(sinError('ruc')) }} />
+          <Field id="ruc" label="RUC" error={errores.ruc} ayuda="11 dígitos">
+            <input
+              id="ruc"
+              className={claseControl}
+              value={ruc}
+              inputMode="numeric"
+              maxLength={11}
+              autoComplete="off"
+              onChange={(e) => {
+                setRuc(e.target.value.replace(/\D/g, ''))
+                setErrores(sinError('ruc'))
+              }}
+            />
           </Field>
-          <Field id='subdominio' label='Subdominio' error={errores.subdominio}
-            ayuda={subdominio ? `Minúsculas, números y guiones · ${subdominio}.apollo…` : 'Minúsculas, números y guiones.'}>
-            <input id='subdominio' className={claseControl} value={subdominio} maxLength={63} autoComplete='off'
-              onChange={(e) => { setSubdominio(e.target.value.toLowerCase()); setErrores(sinError('subdominio')) }} />
+          <Field
+            id="subdominio"
+            label="Subdominio"
+            error={errores.subdominio}
+            ayuda={
+              subdominio
+                ? `Minúsculas, números y guiones · ${subdominio}.apollo…`
+                : 'Minúsculas, números y guiones.'
+            }
+          >
+            <input
+              id="subdominio"
+              className={claseControl}
+              value={subdominio}
+              maxLength={63}
+              autoComplete="off"
+              onChange={(e) => {
+                setSubdominio(e.target.value.toLowerCase())
+                setErrores(sinError('subdominio'))
+              }}
+            />
           </Field>
         </form>
       </Modal>
@@ -227,7 +329,11 @@ export function NuevaEmpresaModal({ onCreada, onCerrar }: {
 }
 
 /** Primer administrador de la empresa (HU-01): mismo patrón de modal centrado. */
-export function AdministradorModal({ empresa, onCreado, onCerrar }: {
+export function AdministradorModal({
+  empresa,
+  onCreado,
+  onCerrar,
+}: {
   empresa: { id: string; razonSocial: string }
   onCreado: (resultado: CrearAdministradorResponseDto) => void
   onCerrar: () => void
@@ -239,7 +345,11 @@ export function AdministradorModal({ empresa, onCreado, onCerrar }: {
   const [error, setError] = useState<string | null>(null)
   const [guardando, setGuardando] = useState(false)
   const enviando = useRef(false)
-  const { pedirCierre, dialogo } = useDescartar(!!(nombres || apellidos || email), guardando, onCerrar)
+  const { pedirCierre, dialogo } = useDescartar(
+    !!(nombres || apellidos || email),
+    guardando,
+    onCerrar,
+  )
 
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
@@ -251,7 +361,10 @@ export function AdministradorModal({ empresa, onCreado, onCerrar }: {
     if (!email.trim()) e.email = 'El correo es obligatorio'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) e.email = 'Ingresa un correo válido'
     setErrores(e)
-    if (Object.keys(e).length) { document.getElementById(`admin-${Object.keys(e)[0]}`)?.focus(); return }
+    if (Object.keys(e).length) {
+      document.getElementById(`admin-${Object.keys(e)[0]}`)?.focus()
+      return
+    }
     enviando.current = true
     setGuardando(true)
     try {
@@ -268,41 +381,77 @@ export function AdministradorModal({ empresa, onCreado, onCerrar }: {
       <Modal
         abierto
         onCerrar={pedirCierre}
-        titulo='Registrar administrador'
-        subtitulo={(
+        titulo="Registrar administrador"
+        subtitulo={
           <>
-            Primer administrador de <strong className='font-medium text-ds-text'>{empresa.razonSocial}</strong>
+            Primer administrador de{' '}
+            <strong className="font-medium text-ds-text">{empresa.razonSocial}</strong>
             {empresa.razonSocial.endsWith('.') ? '' : '.'}
           </>
-        )}
+        }
         ancho={480}
         cierreLigero={!guardando}
-        footer={(
+        footer={
           <>
-            <Button variante='secondary' bloque onClick={pedirCierre} disabled={guardando}>Más tarde</Button>
-            <Button type='submit' form='form-administrador' bloque cargando={guardando}>
+            <Button variante="secondary" bloque onClick={pedirCierre} disabled={guardando}>
+              Más tarde
+            </Button>
+            <Button type="submit" form="form-administrador" bloque cargando={guardando}>
               {guardando ? 'Creando…' : 'Crear administrador'}
             </Button>
           </>
-        )}
+        }
       >
-        <form id='form-administrador' onSubmit={enviar} noValidate className='flex flex-col gap-3.5'>
+        <form
+          id="form-administrador"
+          onSubmit={enviar}
+          noValidate
+          className="flex flex-col gap-3.5"
+        >
           {error && <Alerta>{error}</Alerta>}
-          <div className='grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3'>
-            <Field id='admin-nombres' label='Nombres' error={errores.nombres}>
-              <input id='admin-nombres' className={claseControl} value={nombres} maxLength={120} autoComplete='off'
-                onChange={(e) => { setNombres(e.target.value); setErrores(sinError('nombres')) }} />
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3">
+            <Field id="admin-nombres" label="Nombres" error={errores.nombres}>
+              <input
+                id="admin-nombres"
+                className={claseControl}
+                value={nombres}
+                maxLength={120}
+                autoComplete="off"
+                onChange={(e) => {
+                  setNombres(e.target.value)
+                  setErrores(sinError('nombres'))
+                }}
+              />
             </Field>
-            <Field id='admin-apellidos' label='Apellidos' error={errores.apellidos}>
-              <input id='admin-apellidos' className={claseControl} value={apellidos} maxLength={120} autoComplete='off'
-                onChange={(e) => { setApellidos(e.target.value); setErrores(sinError('apellidos')) }} />
+            <Field id="admin-apellidos" label="Apellidos" error={errores.apellidos}>
+              <input
+                id="admin-apellidos"
+                className={claseControl}
+                value={apellidos}
+                maxLength={120}
+                autoComplete="off"
+                onChange={(e) => {
+                  setApellidos(e.target.value)
+                  setErrores(sinError('apellidos'))
+                }}
+              />
             </Field>
           </div>
-          <Field id='admin-email' label='Correo electrónico' error={errores.email}>
-            <input id='admin-email' type='email' className={claseControl} value={email} maxLength={254} autoComplete='off'
-              onChange={(e) => { setEmail(e.target.value); setErrores(sinError('email')) }} />
+          <Field id="admin-email" label="Correo electrónico" error={errores.email}>
+            <input
+              id="admin-email"
+              type="email"
+              className={claseControl}
+              value={email}
+              maxLength={254}
+              autoComplete="off"
+              onChange={(e) => {
+                setEmail(e.target.value)
+                setErrores(sinError('email'))
+              }}
+            />
           </Field>
-          <p className='text-[12px] text-ds-text-secondary'>Se generará una contraseña temporal.</p>
+          <p className="text-[12px] text-ds-text-secondary">Se generará una contraseña temporal.</p>
         </form>
       </Modal>
       {dialogo}

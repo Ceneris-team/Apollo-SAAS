@@ -26,8 +26,7 @@ export class S3Almacen extends AlmacenMaterial {
     if (!Bucket || !region)
       throw new ServiceUnavailableException({
         code: 'ALMACEN_NO_CONFIGURADO',
-        message:
-          'La carga de materiales aún no está configurada. Contacta al administrador.',
+        message: 'La carga de materiales aún no está configurada. Contacta al administrador.',
       });
     this.client ??= new S3Client({
       region,
@@ -47,16 +46,10 @@ export class S3Almacen extends AlmacenMaterial {
         ServerSideEncryption: 'AES256',
       }),
     );
-    if (!r.UploadId)
-      throw new Error('S3 no devolvió el identificador de carga');
+    if (!r.UploadId) throw new Error('S3 no devolvió el identificador de carga');
     return r.UploadId;
   }
-  async firmar(
-    Key: string,
-    UploadId: string,
-    PartNumber: number,
-    ChecksumSHA256: string,
-  ) {
+  async firmar(Key: string, UploadId: string, PartNumber: number, ChecksumSHA256: string) {
     const { Bucket, client } = this.config();
     return getSignedUrl(
       client,
@@ -77,9 +70,7 @@ export class S3Almacen extends AlmacenMaterial {
   async partes(Key: string, UploadId: string): Promise<Parte[]> {
     const { Bucket, client } = this.config();
     // 1 GB / 16 MiB = como máximo 60 partes, por debajo de la página de 1000.
-    const r = await client.send(
-      new ListPartsCommand({ Bucket, Key, UploadId }),
-    );
+    const r = await client.send(new ListPartsCommand({ Bucket, Key, UploadId }));
     return (r.Parts ?? [])
       .map((p) => ({
         numero: p.PartNumber!,
@@ -109,15 +100,9 @@ export class S3Almacen extends AlmacenMaterial {
   async existe(Key: string) {
     const { Bucket, client } = this.config();
     try {
-      return (
-        (await client.send(new HeadObjectCommand({ Bucket, Key })))
-          .ContentLength ?? null
-      );
+      return (await client.send(new HeadObjectCommand({ Bucket, Key }))).ContentLength ?? null;
     } catch (e) {
-      if (
-        (e as { $metadata?: { httpStatusCode?: number } }).$metadata
-          ?.httpStatusCode === 404
-      )
+      if ((e as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode === 404)
         return null;
       throw e;
     }
@@ -125,9 +110,7 @@ export class S3Almacen extends AlmacenMaterial {
   async cancelar(Key: string, UploadId: string) {
     const { Bucket, client } = this.config();
     try {
-      await client.send(
-        new AbortMultipartUploadCommand({ Bucket, Key, UploadId }),
-      );
+      await client.send(new AbortMultipartUploadCommand({ Bucket, Key, UploadId }));
     } catch (e) {
       if ((e as { name?: string }).name !== 'NoSuchUpload') throw e;
     }
@@ -144,9 +127,7 @@ export class S3Almacen extends AlmacenMaterial {
       transform(chunk: Buffer, _encoding, callback) {
         recibidos += chunk.length;
         callback(
-          recibidos > limite
-            ? new Error('El archivo excede el tamaño esperado')
-            : null,
+          recibidos > limite ? new Error('El archivo excede el tamaño esperado') : null,
           chunk,
         );
       },
@@ -156,12 +137,7 @@ export class S3Almacen extends AlmacenMaterial {
     });
     if (recibidos !== limite) throw new Error('Descarga incompleta');
   }
-  async subir(
-    Key: string,
-    ruta: string,
-    ContentType: string,
-    CacheControl: string,
-  ) {
+  async subir(Key: string, ruta: string, ContentType: string, CacheControl: string) {
     const { Bucket, client } = this.config();
     const { size } = await stat(ruta);
     await client.send(

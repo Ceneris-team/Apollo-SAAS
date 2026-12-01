@@ -26,7 +26,9 @@ async function leer<T>(respuesta: Response): Promise<T> {
     const mensaje = cuerpo?.message
     throw new ApiError(
       respuesta.status,
-      Array.isArray(mensaje) ? mensaje.join('. ') : mensaje ?? 'No se pudo completar la operación',
+      Array.isArray(mensaje)
+        ? mensaje.join('. ')
+        : (mensaje ?? 'No se pudo completar la operación'),
     )
   }
   return cuerpo as T
@@ -81,7 +83,10 @@ export async function cambiarEstadoEmpresa(
 }
 
 /** HT-08: colores de marca de la empresa. */
-export async function actualizarTemaEmpresa(empresaId: string, tema: ActualizarTemaEmpresaRequestDto) {
+export async function actualizarTemaEmpresa(
+  empresaId: string,
+  tema: ActualizarTemaEmpresaRequestDto,
+) {
   return leer<Pick<EmpresaDto, 'id' | 'colorPrimario' | 'colorAcento'>>(
     await apiFetch(`${BASE}/${empresaId}/tema`, {
       method: 'PATCH',

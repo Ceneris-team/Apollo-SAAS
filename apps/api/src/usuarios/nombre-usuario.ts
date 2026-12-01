@@ -22,7 +22,11 @@ export function* candidatosUsuario(nombres: string, apellidos: string): Generato
   const relleno = (u: string) => (u.length >= 3 ? u : u.padEnd(3, '0'));
 
   const vistos = new Set<string>();
-  const fijos = [base, `${base}${apellido2.charAt(0)}`, nombre && apellido1 ? `${nombre}.${apellido1}`.slice(0, 50) : base];
+  const fijos = [
+    base,
+    `${base}${apellido2.charAt(0)}`,
+    nombre && apellido1 ? `${nombre}.${apellido1}`.slice(0, 50) : base,
+  ];
   for (const c of fijos.map(relleno)) {
     if (!vistos.has(c)) {
       vistos.add(c);

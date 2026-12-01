@@ -47,46 +47,81 @@ const redondear = (n: number) => Math.round(n * 1000) / 1000;
  * Valida tipo, material y rango, y devuelve el contenido normalizado a guardar.
  * Sin rango explícito se toma el material completo.
  */
-export function contenidoCapsula(tipo: TipoCapsula, material: MaterialParaCapsula | null, r: RangoEntrada): Contenido {
-  const conRango = [r.inicioSeg, r.finSeg, r.desde, r.hasta].some(v => v !== undefined && v !== null);
+export function contenidoCapsula(
+  tipo: TipoCapsula,
+  material: MaterialParaCapsula | null,
+  r: RangoEntrada,
+): Contenido {
+  const conRango = [r.inicioSeg, r.finSeg, r.desde, r.hasta].some(
+    (v) => v !== undefined && v !== null,
+  );
   if (tipo === 'JUEGO') {
     if (material) throw new BadRequestException('Una cápsula de juego no usa material.');
     if (conRango) throw new BadRequestException('Una cápsula de juego no admite rango.');
     return {};
   }
   if (!material) throw new BadRequestException('Selecciona el material de la cápsula.');
-  if (material.estado !== 'LISTO') throw new BadRequestException('El material todavía no está listo. Espera a que termine su procesamiento.');
+  if (material.estado !== 'LISTO')
+    throw new BadRequestException(
+      'El material todavía no está listo. Espera a que termine su procesamiento.',
+    );
   if (!EXTENSIONES[tipo].includes(material.extension)) {
-    throw new BadRequestException(tipo === 'VIDEO' ? 'Para una cápsula de video selecciona un MP4 o MOV.' : 'Para una cápsula de diapositivas selecciona un PDF, PPT o PPTX.');
+    throw new BadRequestException(
+      tipo === 'VIDEO'
+        ? 'Para una cápsula de video selecciona un MP4 o MOV.'
+        : 'Para una cápsula de diapositivas selecciona un PDF, PPT o PPTX.',
+    );
   }
   if (tipo === 'VIDEO') {
-    if (r.desde !== undefined || (r.hasta !== undefined && r.hasta !== null)) throw new BadRequestException('Un video se recorta por segundos, no por páginas.');
+    if (r.desde !== undefined || (r.hasta !== undefined && r.hasta !== null))
+      throw new BadRequestException('Un video se recorta por segundos, no por páginas.');
     const duracion = duracionVideo(material.metadatos);
-    if (!duracion) throw new BadRequestException('No se conoce la duración del video. Reintenta su procesamiento.');
+    if (!duracion)
+      throw new BadRequestException(
+        'No se conoce la duración del video. Reintenta su procesamiento.',
+      );
     const inicioSeg = redondear(r.inicioSeg ?? 0);
     const finSeg = redondear(r.finSeg ?? duracion);
-    if (inicioSeg < 0 || finSeg > redondear(duracion)) throw new BadRequestException(`El fragmento debe estar entre 0 y ${redondear(duracion)} segundos.`);
+    if (inicioSeg < 0 || finSeg > redondear(duracion))
+      throw new BadRequestException(
+        `El fragmento debe estar entre 0 y ${redondear(duracion)} segundos.`,
+      );
     if (finSeg - inicioSeg < Math.min(MIN_FRAGMENTO_SEG, redondear(duracion))) {
-      throw new BadRequestException(`El fragmento debe durar al menos ${MIN_FRAGMENTO_SEG} segundos.`);
+      throw new BadRequestException(
+        `El fragmento debe durar al menos ${MIN_FRAGMENTO_SEG} segundos.`,
+      );
     }
     return { inicioSeg, finSeg };
   }
-  if (r.inicioSeg !== undefined || r.finSeg !== undefined) throw new BadRequestException('Las diapositivas se seleccionan por número, no por segundos.');
+  if (r.inicioSeg !== undefined || r.finSeg !== undefined)
+    throw new BadRequestException('Las diapositivas se seleccionan por número, no por segundos.');
   const total = totalDiapositivas(material.metadatos);
   const desde = r.desde ?? 1;
   const hasta = r.hasta ?? total;
-  if (!Number.isInteger(desde) || desde < 1 || (hasta !== null && (!Number.isInteger(hasta) || hasta < desde))) {
+  if (
+    !Number.isInteger(desde) ||
+    desde < 1 ||
+    (hasta !== null && (!Number.isInteger(hasta) || hasta < desde))
+  ) {
     throw new BadRequestException('El rango de diapositivas no es válido.');
   }
-  if (total !== null && hasta !== null && hasta > total) throw new BadRequestException(`El material solo tiene ${total} diapositivas.`);
-  if (hasta !== null && hasta > MAX_DIAPOSITIVA) throw new BadRequestException('El rango de diapositivas no es válido.');
+  if (total !== null && hasta !== null && hasta > total)
+    throw new BadRequestException(`El material solo tiene ${total} diapositivas.`);
+  if (hasta !== null && hasta > MAX_DIAPOSITIVA)
+    throw new BadRequestException('El rango de diapositivas no es válido.');
   return { desde, hasta };
 }
 
 /** El nuevo orden debe incluir exactamente las cápsulas actuales, una sola vez cada una. */
 export function validarOrden(actuales: string[], ids: string[]) {
   const pedido = new Set(ids);
-  if (pedido.size !== ids.length || ids.length !== actuales.length || actuales.some(id => !pedido.has(id))) {
-    throw new BadRequestException('El orden enviado no coincide con las cápsulas actuales. Recarga el recorrido.');
+  if (
+    pedido.size !== ids.length ||
+    ids.length !== actuales.length ||
+    actuales.some((id) => !pedido.has(id))
+  ) {
+    throw new BadRequestException(
+      'El orden enviado no coincide con las cápsulas actuales. Recarga el recorrido.',
+    );
   }
 }

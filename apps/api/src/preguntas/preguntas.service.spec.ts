@@ -58,9 +58,7 @@ describe('HU26: servicio de preguntas', () => {
   };
   /** Primer argumento de la primera llamada a un mock de Prisma. */
   const arg = (m: jest.Mock) =>
-    (
-      m.mock.calls[0] as [{ where?: unknown; data: Record<string, unknown> }]
-    )[0];
+    (m.mock.calls[0] as [{ where?: unknown; data: Record<string, unknown> }])[0];
   let servicio: PreguntasService;
   beforeEach(() => {
     jest.clearAllMocks();
@@ -83,9 +81,9 @@ describe('HU26: servicio de preguntas', () => {
       creadoPorId: 'supervisor',
     });
     db.capacitacion.findFirst.mockClear();
-    await expect(
-      servicio.listar({ ...sesion, rol: 'TRABAJADOR' }, 'curso'),
-    ).rejects.toThrow(ForbiddenException);
+    await expect(servicio.listar({ ...sesion, rol: 'TRABAJADOR' }, 'curso')).rejects.toThrow(
+      ForbiddenException,
+    );
     expect(db.capacitacion.findFirst).not.toHaveBeenCalled();
   });
 
@@ -176,25 +174,21 @@ describe('HU26: servicio de preguntas', () => {
       ...curso,
       estado: 'IN_REVIEW',
     });
-    await expect(servicio.crear(sesion, 'curso', unica)).rejects.toThrow(
-      ConflictException,
-    );
+    await expect(servicio.crear(sesion, 'curso', unica)).rejects.toThrow(ConflictException);
     expect(db.$transaction).not.toHaveBeenCalled();
   });
 
   it('responde 409 si el banco cambió en otra pestaña', async () => {
     tx.capacitacion.updateMany.mockResolvedValue({ count: 0 });
-    await expect(
-      servicio.crear(sesion, 'curso', { ...unica, version: 1 }),
-    ).rejects.toThrow(ConflictException);
+    await expect(servicio.crear(sesion, 'curso', { ...unica, version: 1 })).rejects.toThrow(
+      ConflictException,
+    );
     expect(tx.pregunta.create).not.toHaveBeenCalled();
   });
 
   it('respeta el máximo de preguntas', async () => {
     tx.pregunta.count.mockResolvedValue(100);
-    await expect(servicio.crear(sesion, 'curso', unica)).rejects.toThrow(
-      'hasta 100',
-    );
+    await expect(servicio.crear(sesion, 'curso', unica)).rejects.toThrow('hasta 100');
   });
 
   it('CA2: ancla la pregunta al segundo elegido de la cápsula de video', async () => {
@@ -213,21 +207,11 @@ describe('HU26: servicio de preguntas', () => {
   });
 
   it.each([
-    [
-      'cápsula sin segundo',
-      { capsulaId: 'cap' },
-      'elige la cápsula y el momento',
-    ],
+    ['cápsula sin segundo', { capsulaId: 'cap' }, 'elige la cápsula y el momento'],
     ['segundo sin cápsula', { segundo: 10 }, 'elige la cápsula y el momento'],
-    [
-      'segundo fuera del fragmento',
-      { capsulaId: 'cap', segundo: 119.5 },
-      'Elige un momento',
-    ],
+    ['segundo fuera del fragmento', { capsulaId: 'cap', segundo: 119.5 }, 'Elige un momento'],
   ])('CA2: rechaza %s', async (_, ancla, mensaje) => {
-    await expect(
-      servicio.crear(sesion, 'curso', { ...unica, ...ancla }),
-    ).rejects.toThrow(mensaje);
+    await expect(servicio.crear(sesion, 'curso', { ...unica, ...ancla })).rejects.toThrow(mensaje);
     expect(tx.pregunta.create).not.toHaveBeenCalled();
   });
 
@@ -285,9 +269,9 @@ describe('HU26: servicio de preguntas', () => {
 
   it('editar una pregunta ajena responde 404', async () => {
     tx.pregunta.updateMany.mockResolvedValue({ count: 0 });
-    await expect(
-      servicio.actualizar(sesion, 'curso', 'otra', unica),
-    ).rejects.toThrow(NotFoundException);
+    await expect(servicio.actualizar(sesion, 'curso', 'otra', unica)).rejects.toThrow(
+      NotFoundException,
+    );
   });
 
   it('al eliminar compacta el orden del banco', async () => {

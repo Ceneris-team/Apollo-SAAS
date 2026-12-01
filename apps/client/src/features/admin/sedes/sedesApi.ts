@@ -5,7 +5,11 @@ async function leer<T>(respuesta: Response): Promise<T> {
   const cuerpo = await respuesta.json().catch(() => null)
   if (!respuesta.ok) {
     const mensaje = cuerpo?.message
-    throw new Error(Array.isArray(mensaje) ? mensaje.join('. ') : mensaje ?? 'No se pudo completar la operación')
+    throw new Error(
+      Array.isArray(mensaje)
+        ? mensaje.join('. ')
+        : (mensaje ?? 'No se pudo completar la operación'),
+    )
   }
   return cuerpo as T
 }
@@ -29,5 +33,7 @@ export async function actualizarSede(id: string, datos: GuardarSedeRequestDto) {
 }
 
 export async function cambiarActivaSede(id: string, activa: boolean) {
-  return leer<SedeDto>(await apiFetch(`/api/sedes/${id}/${activa ? 'reactivar' : 'desactivar'}`, { method: 'PATCH' }))
+  return leer<SedeDto>(
+    await apiFetch(`/api/sedes/${id}/${activa ? 'reactivar' : 'desactivar'}`, { method: 'PATCH' }),
+  )
 }

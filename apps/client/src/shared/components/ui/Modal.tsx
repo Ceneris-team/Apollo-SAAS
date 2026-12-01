@@ -43,8 +43,18 @@ export interface ModalProps {
  * del foco al control que abrió el modal, aunque otro modal lo sustituya.
  */
 export function Modal({
-  abierto, onCerrar, titulo, subtitulo, ancho = 520, children, footer, cierreLigero = true,
-  mostrarCerrar = true, focoInicial, rol = 'dialog', icono,
+  abierto,
+  onCerrar,
+  titulo,
+  subtitulo,
+  ancho = 520,
+  children,
+  footer,
+  cierreLigero = true,
+  mostrarCerrar = true,
+  focoInicial,
+  rol = 'dialog',
+  icono,
 }: ModalProps) {
   const dialogo = useRef<HTMLDivElement>(null)
 
@@ -56,8 +66,13 @@ export function Modal({
     const activo = document.activeElement as HTMLElement | null
     // Radix retira el modal sustituido un render después: si el foco sigue dentro de ese
     // modal que se está cerrando, no sirve como origen y se usa el heredado.
-    const enModalCerrando = activo?.closest('[role=dialog][data-state=closed], [role=alertdialog][data-state=closed]')
-    const anterior = activo && activo !== document.body && !enModalCerrando && document.contains(activo) ? activo : origenHeredado
+    const enModalCerrando = activo?.closest(
+      '[role=dialog][data-state=closed], [role=alertdialog][data-state=closed]',
+    )
+    const anterior =
+      activo && activo !== document.body && !enModalCerrando && document.contains(activo)
+        ? activo
+        : origenHeredado
     return () => {
       origenHeredado = anterior
       if (anterior && document.contains(anterior)) {
@@ -73,36 +88,52 @@ export function Modal({
   function enfocarInicial(e: Event) {
     e.preventDefault()
     const nodo = dialogo.current
-    const destino = focoInicial?.current
-      ?? nodo?.querySelector<HTMLElement>('[data-autofocus]')
-      ?? nodo?.querySelector<HTMLElement>(`[data-modal-cuerpo] :is(${FOCUSABLES})`)
+    const destino =
+      focoInicial?.current ??
+      nodo?.querySelector<HTMLElement>('[data-autofocus]') ??
+      nodo?.querySelector<HTMLElement>(`[data-modal-cuerpo] :is(${FOCUSABLES})`) ??
       // Sin controles en el cuerpo (confirmaciones): la primera acción del pie, p. ej. Cancelar.
-      ?? nodo?.querySelector<HTMLElement>(`[data-modal-pie] :is(${FOCUSABLES})`)
-      ?? nodo?.querySelector<HTMLElement>(FOCUSABLES)
-      ?? nodo
+      nodo?.querySelector<HTMLElement>(`[data-modal-pie] :is(${FOCUSABLES})`) ??
+      nodo?.querySelector<HTMLElement>(FOCUSABLES) ??
+      nodo
     destino?.focus()
   }
 
   function alEscape(e: KeyboardEvent) {
     // Controles con su propio Escape (p. ej. el alta rápida de catálogo) lo gestionan ellos.
-    if ((e.target as HTMLElement | null)?.closest?.('[data-escape-local]')) { e.preventDefault(); return }
+    if ((e.target as HTMLElement | null)?.closest?.('[data-escape-local]')) {
+      e.preventDefault()
+      return
+    }
     if (!cierreLigero) e.preventDefault()
   }
 
   const encabezado = icono ? (
-    <div className='flex flex-col items-center px-6 pb-4 pt-7 text-center'>
+    <div className="flex flex-col items-center px-6 pb-4 pt-7 text-center">
       {icono}
-      <DialogPrimitive.Title className='mt-4 text-[19px] font-semibold leading-snug tracking-[-0.2px] text-foreground'>{titulo}</DialogPrimitive.Title>
-      {subtitulo && <DialogPrimitive.Description className='mt-1 text-[13px] text-muted-foreground'>{subtitulo}</DialogPrimitive.Description>}
+      <DialogPrimitive.Title className="mt-4 text-[19px] font-semibold leading-snug tracking-[-0.2px] text-foreground">
+        {titulo}
+      </DialogPrimitive.Title>
+      {subtitulo && (
+        <DialogPrimitive.Description className="mt-1 text-[13px] text-muted-foreground">
+          {subtitulo}
+        </DialogPrimitive.Description>
+      )}
     </div>
   ) : (
-    <div className='flex items-start gap-3 px-6 pb-4 pt-6'>
-      <div className='min-w-0 flex-1'>
-        <DialogPrimitive.Title className='text-[19px] font-semibold leading-snug tracking-[-0.2px] text-foreground'>{titulo}</DialogPrimitive.Title>
-        {subtitulo && <DialogPrimitive.Description className='mt-1 text-[13px] text-muted-foreground'>{subtitulo}</DialogPrimitive.Description>}
+    <div className="flex items-start gap-3 px-6 pb-4 pt-6">
+      <div className="min-w-0 flex-1">
+        <DialogPrimitive.Title className="text-[19px] font-semibold leading-snug tracking-[-0.2px] text-foreground">
+          {titulo}
+        </DialogPrimitive.Title>
+        {subtitulo && (
+          <DialogPrimitive.Description className="mt-1 text-[13px] text-muted-foreground">
+            {subtitulo}
+          </DialogPrimitive.Description>
+        )}
       </div>
       {mostrarCerrar && (
-        <IconButton etiqueta='Cerrar' tamano='sm' onClick={onCerrar} className='-mr-1.5 -mt-1'>
+        <IconButton etiqueta="Cerrar" tamano="sm" onClick={onCerrar} className="-mr-1.5 -mt-1">
           <X aria-hidden />
         </IconButton>
       )}
@@ -110,11 +141,16 @@ export function Modal({
   )
 
   return (
-    <DialogPrimitive.Root open={abierto} onOpenChange={(abrir) => { if (!abrir) onCerrar() }}>
+    <DialogPrimitive.Root
+      open={abierto}
+      onOpenChange={(abrir) => {
+        if (!abrir) onCerrar()
+      }}
+    >
       <DialogPrimitive.Portal>
         {/* Sin animación de salida: Radix mantendría el foco atrapado durante la animación
             y no se podría devolver el foco en el mismo gesto. */}
-        <DialogPrimitive.Overlay className='ds-modal ds-overlay-anim fixed inset-0 z-[60] flex items-center justify-center bg-overlay p-4 font-sans text-foreground'>
+        <DialogPrimitive.Overlay className="ds-modal ds-overlay-anim fixed inset-0 z-[60] flex items-center justify-center bg-overlay p-4 font-sans text-foreground">
           <DialogPrimitive.Content
             ref={dialogo}
             role={rol}
@@ -123,7 +159,9 @@ export function Modal({
             onOpenAutoFocus={enfocarInicial}
             onCloseAutoFocus={(e) => e.preventDefault()}
             onEscapeKeyDown={alEscape}
-            onInteractOutside={(e) => { if (!cierreLigero) e.preventDefault() }}
+            onInteractOutside={(e) => {
+              if (!cierreLigero) e.preventDefault()
+            }}
             style={{ width: ancho }}
             className={cn(
               'ds-dialog-anim flex max-h-[calc(100dvh-32px)] max-w-[calc(100vw-32px)] flex-col overflow-hidden',
@@ -131,8 +169,14 @@ export function Modal({
             )}
           >
             {encabezado}
-            <div data-modal-cuerpo className='min-h-0 flex-1 overflow-y-auto px-6 pb-1'>{children}</div>
-            {footer && <div data-modal-pie className='flex gap-3 px-6 pb-6 pt-5'>{footer}</div>}
+            <div data-modal-cuerpo className="min-h-0 flex-1 overflow-y-auto px-6 pb-1">
+              {children}
+            </div>
+            {footer && (
+              <div data-modal-pie className="flex gap-3 px-6 pb-6 pt-5">
+                {footer}
+              </div>
+            )}
           </DialogPrimitive.Content>
         </DialogPrimitive.Overlay>
       </DialogPrimitive.Portal>

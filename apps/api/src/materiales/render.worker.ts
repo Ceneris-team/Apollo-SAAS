@@ -1,9 +1,4 @@
-import {
-  Injectable,
-  Logger,
-  OnModuleDestroy,
-  OnModuleInit,
-} from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -67,10 +62,7 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
     let temporal: string | undefined;
     try {
       const libre = {
-        OR: [
-          { renderLeaseHasta: null },
-          { renderLeaseHasta: { lt: new Date() } },
-        ],
+        OR: [{ renderLeaseHasta: null }, { renderLeaseHasta: { lt: new Date() } }],
       };
       const m = await this.db.materialCapacitacion.findFirst({
         where: {
@@ -132,10 +124,7 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
           motivo?: string;
           manifiesto?: unknown;
         };
-        if (!r.ok)
-          throw new Error(
-            r.motivo || 'No se pudieron generar las diapositivas.',
-          );
+        if (!r.ok) throw new Error(r.motivo || 'No se pudieron generar las diapositivas.');
         const base = validarManifiesto(r.manifiesto);
 
         // Cada render escribe en una carpeta nueva: las URLs anteriores nunca sirven contenido mezclado.
@@ -213,15 +202,10 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
 }
 
 /** Ejecuta las tareas con un máximo de `limite` simultáneas; falla en el primer error. */
-export async function enParalelo(
-  tareas: (() => Promise<void>)[],
-  limite: number,
-) {
+export async function enParalelo(tareas: (() => Promise<void>)[], limite: number) {
   let siguiente = 0;
   const hilo = async () => {
     while (siguiente < tareas.length) await tareas[siguiente++]();
   };
-  await Promise.all(
-    Array.from({ length: Math.min(limite, tareas.length) }, hilo),
-  );
+  await Promise.all(Array.from({ length: Math.min(limite, tareas.length) }, hilo));
 }

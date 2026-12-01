@@ -61,24 +61,16 @@ describe('HU26: video de una cápsula', () => {
   });
 
   it('rechaza cápsulas que no son de video o de otra capacitación', async () => {
-    db.capsula.findFirst.mockResolvedValueOnce(
-      capsula({ tipo: 'DIAPOSITIVAS' }),
-    );
-    await expect(servicio.obtener(sesion, 'curso', 'k')).rejects.toThrow(
-      BadRequestException,
-    );
+    db.capsula.findFirst.mockResolvedValueOnce(capsula({ tipo: 'DIAPOSITIVAS' }));
+    await expect(servicio.obtener(sesion, 'curso', 'k')).rejects.toThrow(BadRequestException);
     db.capsula.findFirst.mockResolvedValueOnce(null);
-    await expect(servicio.obtener(sesion, 'curso', 'k')).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(servicio.obtener(sesion, 'curso', 'k')).rejects.toThrow(NotFoundException);
     expect(almacen.firmarLectura).not.toHaveBeenCalled();
   });
 
   it('no firma si la capacitación no es accesible', async () => {
     db.capacitacion.findFirst.mockResolvedValue(null);
-    await expect(servicio.obtener(sesion, 'curso', 'k')).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(servicio.obtener(sesion, 'curso', 'k')).rejects.toThrow(NotFoundException);
     expect(db.capsula.findFirst).not.toHaveBeenCalled();
   });
 });

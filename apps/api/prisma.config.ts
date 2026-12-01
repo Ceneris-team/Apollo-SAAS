@@ -1,8 +1,11 @@
 import 'dotenv/config';
-import { defineConfig, env } from 'prisma/config';
+import { defineConfig } from 'prisma/config';
+import { createDatabaseConnectionString } from './src/prisma/database-url';
+
+const databaseUrl = createDatabaseConnectionString();
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: { path: 'prisma/migrations' },
-  datasource: { url: env('DATABASE_URL') },
+  datasource: databaseUrl ? { url: databaseUrl } : undefined,
 });

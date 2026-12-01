@@ -9,12 +9,8 @@ const { execFile } = require('node:child_process') as { execFile: jest.Mock };
 const hoja = { ancho: 2560, alto: 1440, lqip: 'data:image/webp;base64,AAAA' };
 const salidaProceso = (r: unknown) =>
   execFile.mockImplementation(
-    (
-      _cmd,
-      _args,
-      _opts,
-      cb: (e: unknown, r: { stdout: string; stderr: string }) => void,
-    ) => cb(null, { stdout: JSON.stringify(r), stderr: '' }),
+    (_cmd, _args, _opts, cb: (e: unknown, r: { stdout: string; stderr: string }) => void) =>
+      cb(null, { stdout: JSON.stringify(r), stderr: '' }),
   );
 
 describe('HU20: worker de diapositivas', () => {
@@ -52,9 +48,7 @@ describe('HU20: worker de diapositivas', () => {
     };
   };
   const ultimaActualizacion = () =>
-    (
-      db.materialCapacitacion.updateMany.mock.calls.at(-1) as [Actualizacion]
-    )[0];
+    (db.materialCapacitacion.updateMany.mock.calls.at(-1) as [Actualizacion])[0];
 
   it('publica las imágenes y el manifiesto; en PPT completa el número de diapositivas', async () => {
     salidaProceso({

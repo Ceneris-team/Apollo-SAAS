@@ -19,8 +19,7 @@ import {
 import { TipoCapsula } from '../generated/prisma/enums';
 import { MAX_CAPSULAS } from './politica';
 
-const trim = ({ value }: { value: unknown }) =>
-  typeof value === 'string' ? value.trim() : value;
+const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 const vacioANulo = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() || null : value;
 
@@ -88,9 +87,7 @@ export class VersionDto {
 /** DELETE de cápsula: `?desanclarPreguntas=true` deja sus preguntas sueltas en el banco. */
 export class EliminarCapsulaDto extends VersionDto {
   @IsOptional()
-  @Transform(({ value }) =>
-    value === undefined ? undefined : value === true || value === 'true',
-  )
+  @Transform(({ value }) => (value === undefined ? undefined : value === true || value === 'true'))
   @IsBoolean()
   desanclarPreguntas?: boolean;
 }

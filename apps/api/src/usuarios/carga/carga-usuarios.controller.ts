@@ -9,19 +9,10 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
-import {
-  Alcances,
-  Roles,
-  UsuarioActual,
-  type UsuarioSesion,
-} from '../../auth/decoradores';
-import {
-  CargaUsuariosService,
-  MAX_BYTES_ARCHIVO,
-} from './carga-usuarios.service';
+import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../../auth/decoradores';
+import { CargaUsuariosService, MAX_BYTES_ARCHIVO } from './carga-usuarios.service';
 
-const TIPO_XLSX =
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const TIPO_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 /** HU-09: carga masiva de usuarios desde Excel. La empresa sale siempre de la sesión. */
 @Roles('ADMINISTRADOR_EMPRESA')

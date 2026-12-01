@@ -117,12 +117,7 @@ export const normalizarTitulo = (texto: string) =>
 
 /** Clave de búsqueda de un nombre de catálogo (sede, área, puesto): sin tildes, mayúsculas ni espacios de más. */
 export const claveNombre = (texto: string) =>
-  texto
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim();
+  texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
 export function esFilaEjemplo(fila: Record<ClaveColumna, string>) {
   return (

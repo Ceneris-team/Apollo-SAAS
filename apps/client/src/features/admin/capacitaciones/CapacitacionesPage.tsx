@@ -1,19 +1,47 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { BookOpen, Plus } from 'lucide-react'
-import type { CapacitacionDto, CrearCapacitacionRequestDto } from '@apollo/shared/src/dtos/capacitacion.dto'
+import type {
+  CapacitacionDto,
+  CrearCapacitacionRequestDto,
+} from '@apollo/shared/src/dtos/capacitacion.dto'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { apiFetch, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 
-const inicial = { titulo: '', descripcion: '', categoria: '', duracionMinutos: '', notaMinima: '11', intentos: '1' }
+const inicial = {
+  titulo: '',
+  descripcion: '',
+  categoria: '',
+  duracionMinutos: '',
+  notaMinima: '11',
+  intentos: '1',
+}
 type Campo = keyof typeof inicial
-const etiquetas: Record<Campo, string> = { titulo: 'Título', descripcion: 'Descripción', categoria: 'Categoría', duracionMinutos: 'Duración (minutos)', notaMinima: 'Nota mínima', intentos: 'Intentos permitidos' }
-const estados = { DRAFT: 'Borrador', IN_REVIEW: 'En revisión', OBSERVED: 'Observada', APPROVED: 'Aprobada', PUBLISHED: 'Publicada' }
+const etiquetas: Record<Campo, string> = {
+  titulo: 'Título',
+  descripcion: 'Descripción',
+  categoria: 'Categoría',
+  duracionMinutos: 'Duración (minutos)',
+  notaMinima: 'Nota mínima',
+  intentos: 'Intentos permitidos',
+}
+const estados = {
+  DRAFT: 'Borrador',
+  IN_REVIEW: 'En revisión',
+  OBSERVED: 'Observada',
+  APPROVED: 'Aprobada',
+  PUBLISHED: 'Publicada',
+}
 async function leer<T>(response: Response): Promise<T> {
   const data = await response.json().catch(() => null)
-  if (!response.ok) throw new Error(Array.isArray(data?.message) ? data.message.join('. ') : data?.message || 'No se pudo completar la operación')
+  if (!response.ok)
+    throw new Error(
+      Array.isArray(data?.message)
+        ? data.message.join('. ')
+        : data?.message || 'No se pudo completar la operación',
+    )
   return data as T
 }
 export function CapacitacionesPage() {
@@ -32,12 +60,25 @@ export function CapacitacionesPage() {
   useEffect(() => {
     if (!permitido) return
     let vigente = true
-    apiFetch('/api/capacitaciones').then(leer<CapacitacionDto[]>).then(data => { if (vigente) setItems(data) })
-      .catch(() => { if (vigente) setError('No se pudieron cargar las capacitaciones. Recarga la página para reintentar.') })
-      .finally(() => { if (vigente) setCargando(false) })
-    return () => { vigente = false }
+    apiFetch('/api/capacitaciones')
+      .then(leer<CapacitacionDto[]>)
+      .then((data) => {
+        if (vigente) setItems(data)
+      })
+      .catch(() => {
+        if (vigente)
+          setError('No se pudieron cargar las capacitaciones. Recarga la página para reintentar.')
+      })
+      .finally(() => {
+        if (vigente) setCargando(false)
+      })
+    return () => {
+      vigente = false
+    }
   }, [permitido])
-  useEffect(() => { if (abierto) formulario.current?.querySelector('input')?.focus() }, [abierto])
+  useEffect(() => {
+    if (abierto) formulario.current?.querySelector('input')?.focus()
+  }, [abierto])
 
   async function guardar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -48,46 +89,249 @@ export function CapacitacionesPage() {
     }
     for (const campo of ['duracionMinutos', 'intentos'] as const) {
       const valor = Number(datos[campo])
-      if (!fallos[campo] && (!Number.isInteger(valor) || valor < 1 || valor > 2147483647)) fallos[campo] = 'Ingresa un número entero mayor que cero'
+      if (!fallos[campo] && (!Number.isInteger(valor) || valor < 1 || valor > 2147483647))
+        fallos[campo] = 'Ingresa un número entero mayor que cero'
     }
     const nota = Number(datos.notaMinima)
-    if (!fallos.notaMinima && (!Number.isFinite(nota) || nota < 0 || nota > 20 || Math.abs(nota * 100 - Math.round(nota * 100)) > 0.000001)) fallos.notaMinima = 'Ingresa una nota de 0 a 20, con hasta dos decimales'
+    if (
+      !fallos.notaMinima &&
+      (!Number.isFinite(nota) ||
+        nota < 0 ||
+        nota > 20 ||
+        Math.abs(nota * 100 - Math.round(nota * 100)) > 0.000001)
+    )
+      fallos.notaMinima = 'Ingresa una nota de 0 a 20, con hasta dos decimales'
     setErrores(fallos)
     if (Object.keys(fallos).length) {
-      requestAnimationFrame(() => formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
+      requestAnimationFrame(() =>
+        formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),
+      )
       return
     }
     enviando.current = true
-    setGuardando(true); setError(''); setExito('')
-    const cuerpo: CrearCapacitacionRequestDto = { titulo: datos.titulo.trim(), descripcion: datos.descripcion.trim(), categoria: datos.categoria.trim(), duracionMinutos: Number(datos.duracionMinutos), notaMinima: nota, intentos: Number(datos.intentos) }
+    setGuardando(true)
+    setError('')
+    setExito('')
+    const cuerpo: CrearCapacitacionRequestDto = {
+      titulo: datos.titulo.trim(),
+      descripcion: datos.descripcion.trim(),
+      categoria: datos.categoria.trim(),
+      duracionMinutos: Number(datos.duracionMinutos),
+      notaMinima: nota,
+      intentos: Number(datos.intentos),
+    }
     try {
-      const creada = await leer<CapacitacionDto>(await apiFetch('/api/capacitaciones', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) }))
-      setItems(actual => [creada, ...actual]); setAbierto(false); setDatos(inicial)
+      const creada = await leer<CapacitacionDto>(
+        await apiFetch('/api/capacitaciones', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cuerpo),
+        }),
+      )
+      setItems((actual) => [creada, ...actual])
+      setAbierto(false)
+      setDatos(inicial)
       setExito('Capacitación creada en Borrador: ' + creada.titulo)
-    } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo guardar. Inténtalo nuevamente.') }
-    finally { setGuardando(false); enviando.current = false }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo guardar. Inténtalo nuevamente.')
+    } finally {
+      setGuardando(false)
+      enviando.current = false
+    }
   }
-  if (!permitido) return <main className='ds-app min-h-screen p-8'><Alerta>No tienes permiso para crear capacitaciones.</Alerta><a href='/login'>Ir al inicio de sesión</a></main>
-  return <AdminLayout rol={sesion.role as 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR'} modulo='Capacitaciones'>
-    <div className='flex flex-wrap items-center justify-between gap-4'>
-      <div><h1 className='text-2xl font-semibold text-ds-text'>Capacitaciones</h1><p className='mt-1 text-sm text-ds-text-secondary'>{sesion.role === 'SUPERVISOR' ? 'Crea y consulta tus capacitaciones.' : 'Gestiona las capacitaciones de tu empresa.'}</p></div>
-      {!abierto && <Button disabled={cargando} onClick={() => { setAbierto(true); setExito(''); setErrores({}) }}><Plus aria-hidden />Nueva capacitación</Button>}
-    </div>
-    {error && <Alerta>{error}</Alerta>}
-    {exito && <p role='status' className='rounded-ds-control bg-ds-accent-subtle p-4 text-ds-accent'>{exito}</p>}
-    {abierto && <form ref={formulario} noValidate onSubmit={guardar} className='rounded-ds-card border border-ds-border bg-ds-surface p-6'>
-      <div className='mb-6 flex items-start gap-3'><BookOpen className='text-ds-accent' aria-hidden /><div><h2 className='text-lg font-semibold text-ds-text'>Nueva capacitación</h2><p className='mt-1 text-sm text-ds-text-secondary'>Todos los campos son obligatorios. Se guardará como Borrador.</p></div></div>
-      <fieldset disabled={guardando} className='grid gap-5 md:grid-cols-2'>
-        {(Object.keys(inicial) as Campo[]).map(campo => <Field key={campo} id={campo} label={etiquetas[campo]} error={errores[campo]} className={campo === 'descripcion' || campo === 'titulo' ? 'md:col-span-2' : ''} ayuda={campo === 'notaMinima' ? 'Escala de 0 a 20. Valor inicial: 11.' : undefined}>
-          {campo === 'descripcion' ? <textarea id={campo} required maxLength={5000} className={claseControl + ' h-28 py-3'} value={datos[campo]} onChange={e => setDatos({ ...datos, [campo]: e.target.value })} />
-            : <input id={campo} required className={claseControl} type={campo === 'titulo' || campo === 'categoria' ? 'text' : 'number'} maxLength={campo === 'titulo' ? 200 : campo === 'categoria' ? 120 : undefined}
-              min={campo === 'notaMinima' ? 0 : 1} max={campo === 'notaMinima' ? 20 : 2147483647} step={campo === 'notaMinima' ? '0.01' : '1'} value={datos[campo]} onChange={e => setDatos({ ...datos, [campo]: e.target.value })} />}
-        </Field>)}
-      </fieldset>
-      <div className='mt-6 flex justify-end gap-3 border-t border-ds-border pt-5'><Button variante='secondary' disabled={guardando} onClick={() => { setAbierto(false); setDatos(inicial); setErrores({}) }}>Cancelar</Button><Button type='submit' cargando={guardando}>Crear</Button></div>
-    </form>}
-    <section aria-label='Listado de capacitaciones' className='overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface'>
-      {cargando ? <p role='status' className='p-8 text-ds-text-secondary'>Cargando capacitaciones…</p> : !items.length ? <div className='p-10 text-center'><BookOpen className='mx-auto mb-3 text-ds-accent' aria-hidden /><h2 className='font-medium text-ds-text'>Todavía no hay capacitaciones</h2><p className='mt-1 text-sm text-ds-text-secondary'>Crea la primera para empezar a preparar su contenido.</p></div> : <div className='overflow-x-auto'><table className='w-full text-left text-sm'><thead className='bg-ds-bg text-ds-text-secondary'><tr>{['Capacitación', 'Categoría', 'Duración', 'Nota mínima', 'Intentos', 'Estado', 'Contenido'].map(t => <th key={t} className='px-4 py-3 font-medium'>{t}</th>)}</tr></thead><tbody>{items.map(item => <tr key={item.id} className='border-t border-ds-border text-ds-text'><td className='max-w-sm break-words px-4 py-4 font-medium'>{item.titulo}</td><td className='px-4 py-4'>{item.categoria}</td><td className='whitespace-nowrap px-4 py-4'>{item.duracionMinutos} min</td><td className='px-4 py-4'>{item.notaMinima} / 20</td><td className='px-4 py-4'>{item.intentos}</td><td className='px-4 py-4'><span className='rounded bg-ds-accent-subtle px-2 py-1 text-xs text-ds-accent'>{estados[item.estado]}</span></td><td className='px-4 py-4'><div className='flex flex-col gap-1 whitespace-nowrap'><a className='font-medium text-ds-accent hover:underline' href={(sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') + '/capacitaciones/' + item.id + '/materiales'}>Abrir material</a><a className='font-medium text-ds-accent hover:underline' href={(sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') + '/capacitaciones/' + item.id + '/capsulas'}>Organizar cápsulas</a></div></td></tr>)}</tbody></table></div>}
-    </section>
-  </AdminLayout>
+  if (!permitido)
+    return (
+      <main className="ds-app min-h-screen p-8">
+        <Alerta>No tienes permiso para crear capacitaciones.</Alerta>
+        <a href="/login">Ir al inicio de sesión</a>
+      </main>
+    )
+  return (
+    <AdminLayout
+      rol={sesion.role as 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR'}
+      modulo="Capacitaciones"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold text-ds-text">Capacitaciones</h1>
+          <p className="mt-1 text-sm text-ds-text-secondary">
+            {sesion.role === 'SUPERVISOR'
+              ? 'Crea y consulta tus capacitaciones.'
+              : 'Gestiona las capacitaciones de tu empresa.'}
+          </p>
+        </div>
+        {!abierto && (
+          <Button
+            disabled={cargando}
+            onClick={() => {
+              setAbierto(true)
+              setExito('')
+              setErrores({})
+            }}
+          >
+            <Plus aria-hidden />
+            Nueva capacitación
+          </Button>
+        )}
+      </div>
+      {error && <Alerta>{error}</Alerta>}
+      {exito && (
+        <p role="status" className="rounded-ds-control bg-ds-accent-subtle p-4 text-ds-accent">
+          {exito}
+        </p>
+      )}
+      {abierto && (
+        <form
+          ref={formulario}
+          noValidate
+          onSubmit={guardar}
+          className="rounded-ds-card border border-ds-border bg-ds-surface p-6"
+        >
+          <div className="mb-6 flex items-start gap-3">
+            <BookOpen className="text-ds-accent" aria-hidden />
+            <div>
+              <h2 className="text-lg font-semibold text-ds-text">Nueva capacitación</h2>
+              <p className="mt-1 text-sm text-ds-text-secondary">
+                Todos los campos son obligatorios. Se guardará como Borrador.
+              </p>
+            </div>
+          </div>
+          <fieldset disabled={guardando} className="grid gap-5 md:grid-cols-2">
+            {(Object.keys(inicial) as Campo[]).map((campo) => (
+              <Field
+                key={campo}
+                id={campo}
+                label={etiquetas[campo]}
+                error={errores[campo]}
+                className={campo === 'descripcion' || campo === 'titulo' ? 'md:col-span-2' : ''}
+                ayuda={campo === 'notaMinima' ? 'Escala de 0 a 20. Valor inicial: 11.' : undefined}
+              >
+                {campo === 'descripcion' ? (
+                  <textarea
+                    id={campo}
+                    required
+                    maxLength={5000}
+                    className={claseControl + ' h-28 py-3'}
+                    value={datos[campo]}
+                    onChange={(e) => setDatos({ ...datos, [campo]: e.target.value })}
+                  />
+                ) : (
+                  <input
+                    id={campo}
+                    required
+                    className={claseControl}
+                    type={campo === 'titulo' || campo === 'categoria' ? 'text' : 'number'}
+                    maxLength={campo === 'titulo' ? 200 : campo === 'categoria' ? 120 : undefined}
+                    min={campo === 'notaMinima' ? 0 : 1}
+                    max={campo === 'notaMinima' ? 20 : 2147483647}
+                    step={campo === 'notaMinima' ? '0.01' : '1'}
+                    value={datos[campo]}
+                    onChange={(e) => setDatos({ ...datos, [campo]: e.target.value })}
+                  />
+                )}
+              </Field>
+            ))}
+          </fieldset>
+          <div className="mt-6 flex justify-end gap-3 border-t border-ds-border pt-5">
+            <Button
+              variante="secondary"
+              disabled={guardando}
+              onClick={() => {
+                setAbierto(false)
+                setDatos(inicial)
+                setErrores({})
+              }}
+            >
+              Cancelar
+            </Button>
+            <Button type="submit" cargando={guardando}>
+              Crear
+            </Button>
+          </div>
+        </form>
+      )}
+      <section
+        aria-label="Listado de capacitaciones"
+        className="overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface"
+      >
+        {cargando ? (
+          <p role="status" className="p-8 text-ds-text-secondary">
+            Cargando capacitaciones…
+          </p>
+        ) : !items.length ? (
+          <div className="p-10 text-center">
+            <BookOpen className="mx-auto mb-3 text-ds-accent" aria-hidden />
+            <h2 className="font-medium text-ds-text">Todavía no hay capacitaciones</h2>
+            <p className="mt-1 text-sm text-ds-text-secondary">
+              Crea la primera para empezar a preparar su contenido.
+            </p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-ds-bg text-ds-text-secondary">
+                <tr>
+                  {[
+                    'Capacitación',
+                    'Categoría',
+                    'Duración',
+                    'Nota mínima',
+                    'Intentos',
+                    'Estado',
+                    'Contenido',
+                  ].map((t) => (
+                    <th key={t} className="px-4 py-3 font-medium">
+                      {t}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((item) => (
+                  <tr key={item.id} className="border-t border-ds-border text-ds-text">
+                    <td className="max-w-sm break-words px-4 py-4 font-medium">{item.titulo}</td>
+                    <td className="px-4 py-4">{item.categoria}</td>
+                    <td className="whitespace-nowrap px-4 py-4">{item.duracionMinutos} min</td>
+                    <td className="px-4 py-4">{item.notaMinima} / 20</td>
+                    <td className="px-4 py-4">{item.intentos}</td>
+                    <td className="px-4 py-4">
+                      <span className="rounded bg-ds-accent-subtle px-2 py-1 text-xs text-ds-accent">
+                        {estados[item.estado]}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="flex flex-col gap-1 whitespace-nowrap">
+                        <a
+                          className="font-medium text-ds-accent hover:underline"
+                          href={
+                            (sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') +
+                            '/capacitaciones/' +
+                            item.id +
+                            '/materiales'
+                          }
+                        >
+                          Abrir material
+                        </a>
+                        <a
+                          className="font-medium text-ds-accent hover:underline"
+                          href={
+                            (sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') +
+                            '/capacitaciones/' +
+                            item.id +
+                            '/capsulas'
+                          }
+                        >
+                          Organizar cápsulas
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </AdminLayout>
+  )
 }

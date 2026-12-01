@@ -1,13 +1,13 @@
 export interface CertificatePublicVerifyDto {
-  certificateCode: string;
+  certificateCode: string
 }
 
 export interface CertificatePublicResponseDto {
-  isValid: boolean;
-  workerFullName: string;
-  trainingTitle: string;
-  issueDate: string;
-  score: number;
-  companyName: string;
-  qrCodeUrl: string;
+  isValid: boolean
+  workerFullName: string
+  trainingTitle: string
+  issueDate: string
+  score: number
+  companyName: string
+  qrCodeUrl: string
 }
