@@ -20,6 +20,11 @@ import {
 } from './decoradores';
 import { SesionGuard } from './sesion.guard';
 import { Rol } from '../generated/prisma/enums';
+import {
+  MaterialesController,
+  LimiteMaterialController,
+} from '../materiales/materiales.controller';
+import { CapsulasController } from '../capsulas/capsulas.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -46,6 +51,53 @@ const administradorOSupervisor: EntradaMatriz = {
 };
 
 const matriz: Record<string, EntradaMatriz> = {
+  'MaterialesController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.iniciar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.estado': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.firmar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.completar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.cancelar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.reintentar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.reintentarRender': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.diapositivas': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.reordenar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.actualizar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.eliminar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.recorrido': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'LimiteMaterialController.leer': superadmin,
+  'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,
   'AuthController.login': publico,
   'AuthController.refresh': publico,
@@ -60,8 +112,12 @@ const matriz: Record<string, EntradaMatriz> = {
   'EmpresasController.reactivar': superadmin,
   'EmpresasController.auditoria': superadmin,
   'EmpresasController.actualizarTema': superadmin,
-  'CapacitacionesController.listar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
-  'CapacitacionesController.crear': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapacitacionesController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapacitacionesController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,
@@ -94,6 +150,9 @@ const matriz: Record<string, EntradaMatriz> = {
 const roles: Rol[] = ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'];
 
 const controladores = [
+  MaterialesController,
+  LimiteMaterialController,
+  CapsulasController,
   CapacitacionesController,
   AppController,
   AuthController,

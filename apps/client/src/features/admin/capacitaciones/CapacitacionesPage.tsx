@@ -278,6 +278,7 @@ export function CapacitacionesPage() {
                     'Nota mínima',
                     'Intentos',
                     'Estado',
+                    'Contenido',
                   ].map((t) => (
                     <th key={t} className="px-4 py-3 font-medium">
                       {t}
@@ -297,6 +298,32 @@ export function CapacitacionesPage() {
                       <span className="rounded bg-ds-accent-subtle px-2 py-1 text-xs text-ds-accent">
                         {estados[item.estado]}
                       </span>
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="flex flex-col gap-1 whitespace-nowrap">
+                        <a
+                          className="font-medium text-ds-accent hover:underline"
+                          href={
+                            (sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') +
+                            '/capacitaciones/' +
+                            item.id +
+                            '/materiales'
+                          }
+                        >
+                          Abrir material
+                        </a>
+                        <a
+                          className="font-medium text-ds-accent hover:underline"
+                          href={
+                            (sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') +
+                            '/capacitaciones/' +
+                            item.id +
+                            '/capsulas'
+                          }
+                        >
+                          Organizar cápsulas
+                        </a>
+                      </div>
                     </td>
                   </tr>
                 ))}

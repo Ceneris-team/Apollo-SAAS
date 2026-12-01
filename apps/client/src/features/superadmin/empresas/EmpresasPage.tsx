@@ -1,3 +1,4 @@
+import { LimiteMaterialModal } from './LimiteMaterialModal'
 import { useCallback, useEffect, useState } from 'react'
 import {
   Building2,
@@ -244,6 +245,7 @@ export function EmpresasPage() {
   const [paraAdmin, setParaAdmin] = useState<{ id: string; razonSocial: string } | null>(null)
   const [confirmar, setConfirmar] = useState<EmpresaListadoDto | null>(null)
   const [restablecer, setRestablecer] = useState<EmpresaListadoDto | null>(null)
+  const [paraLimite, setParaLimite] = useState<EmpresaListadoDto | null>(null)
   const [paraTema, setParaTema] = useState<EmpresaListadoDto | null>(null)
   const [credencial, setCredencial] = useState<DatosCredencial | null>(null)
 
@@ -468,6 +470,11 @@ export function EmpresasPage() {
                           icono: <Palette />,
                           onSeleccionar: () => setParaTema(empresa),
                         },
+                        {
+                          etiqueta: 'Límite de archivos',
+                          icono: <Building2 />,
+                          onSeleccionar: () => setParaLimite(empresa),
+                        },
                         activa
                           ? {
                               etiqueta: 'Suspender empresa',
@@ -543,6 +550,14 @@ export function EmpresasPage() {
           setCredencial(c)
         }}
       />
+      {paraLimite && (
+        <LimiteMaterialModal
+          key={paraLimite.id}
+          empresaId={paraLimite.id}
+          nombre={paraLimite.razonSocial}
+          onCerrar={() => setParaLimite(null)}
+        />
+      )}
       {paraTema && (
         <TemaEmpresaModal
           key={paraTema.id}
