@@ -52,6 +52,9 @@
   --destructive-subtle: #fcf0f1;
   --success: #147a5b;
   --success-subtle: #edf8f2;
+  /* HU-44: vencimiento próximo (ámbar, contraste AA sobre su fondo). */
+  --warning: #8a5a00;
+  --warning-subtle: #fdf5e6;
   --inactive: #8a6270;
   --inactive-subtle: #f9eff1;
   --overlay: rgb(19 25 34 / 0.42);
@@ -115,6 +118,8 @@
   --color-ds-danger: var(--destructive);
   --color-ds-danger-hover: var(--destructive-hover);
   --color-ds-danger-bg: var(--destructive-subtle);
+  --color-ds-warning: var(--warning);
+  --color-ds-warning-bg: var(--warning-subtle);
   --color-ds-overlay: var(--overlay);
 
   --radius-ds-control: 6px;

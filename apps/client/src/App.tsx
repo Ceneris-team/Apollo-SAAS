@@ -2,6 +2,7 @@ import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
 import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
 import { PreguntasPage } from './features/preguntas/PreguntasPage'
+import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
 import { lazy, Suspense } from 'react'
 
 // HU-20: el visor se descarga aparte, solo al abrir una cápsula de diapositivas.
@@ -10,7 +11,7 @@ import { CapacitacionesPage } from './features/admin/capacitaciones/Capacitacion
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
-import { RUTA_CAMBIAR_PASSWORD } from './shared/lib/sesion'
+import { obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD } from './shared/lib/sesion'
 import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
 import { SedesPage } from './features/admin/sedes/SedesPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
@@ -39,11 +40,14 @@ export default function App() {
   }
 
   if (pathname === '/admin/capacitaciones' || pathname === '/supervisor/capacitaciones') return <ConSesion><CapacitacionesPage /></ConSesion>
+  if (pathname === '/mis-capacitaciones') return <ConSesion><MisCapacitacionesPage /></ConSesion>
   if (pathname === '/login') return <LoginPage />
   if (pathname === RUTA_CAMBIAR_PASSWORD) return <ConSesion><CambiarPasswordPage /></ConSesion>
   if (pathname === '/superadmin/empresas') return <ConSesion><EmpresasPage /></ConSesion>
   if (pathname === '/admin/usuarios') return <ConSesion><UsuariosPage /></ConSesion>
   if (pathname === '/admin/sedes') return <ConSesion><SedesPage /></ConSesion>
   if (pathname === '/admin/areas-puestos') return <ConSesion><AreasPuestosPage /></ConSesion>
+  // HU-44: el trabajador no tiene panel de administración; su inicio es «Mis capacitaciones».
+  if (obtenerUsuarioSesion()?.role === 'TRABAJADOR') return <ConSesion><MisCapacitacionesPage /></ConSesion>
   return <ConSesion><AdminDashboard /></ConSesion>
 }
