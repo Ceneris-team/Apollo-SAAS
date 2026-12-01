@@ -14,12 +14,13 @@ import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import {
   ActualizarCapsulaDto,
   CrearCapsulaDto,
+  EliminarCapsulaDto,
   ReordenarCapsulasDto,
   TramoDiapositivasDto,
-  VersionDto,
 } from './capsulas.dto';
 import { DiapositivasService } from './diapositivas.service';
 import { CapsulasService } from './capsulas.service';
+import { VideoCapsulaService } from './video.service';
 
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
 @Controller('capacitaciones/:cursoId')
@@ -27,6 +28,7 @@ export class CapsulasController {
   constructor(
     private readonly servicio: CapsulasService,
     private readonly diapositivasServicio: DiapositivasService,
+    private readonly videoServicio: VideoCapsulaService,
   ) {}
   @Get('capsulas')
   listar(
@@ -65,9 +67,9 @@ export class CapsulasController {
     @UsuarioActual() s: UsuarioSesion,
     @Param('cursoId', ParseUUIDPipe) c: string,
     @Param('id', ParseUUIDPipe) id: string,
-    @Query() q: VersionDto,
+    @Query() q: EliminarCapsulaDto,
   ) {
-    return this.servicio.eliminar(s, c, id, q.version);
+    return this.servicio.eliminar(s, c, id, q.version, q.desanclarPreguntas);
   }
   /** HU-20: imágenes de una cápsula de diapositivas, con URLs firmadas para el tramo pedido. */
   @Get('capsulas/:id/diapositivas')
@@ -78,6 +80,15 @@ export class CapsulasController {
     @Query() q: TramoDiapositivasDto,
   ) {
     return this.diapositivasServicio.listar(s, c, id, q.desde, q.cantidad);
+  }
+  /** HU-26: URL firmada del video para elegir el momento de una pregunta y para la vista previa. */
+  @Get('capsulas/:id/video')
+  video(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.videoServicio.obtener(s, c, id);
   }
   @Get('recorrido')
   recorrido(

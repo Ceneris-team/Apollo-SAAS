@@ -4,12 +4,14 @@ import type { MaterialDto } from '@apollo/shared/src/dtos/material.dto';
 export class ErrorApi extends Error {
   readonly status: number;
   readonly code?: string;
-  constructor(message: string, status: number, code?: string) { super(message); this.status = status; this.code = code; }
+  /** Cuerpo completo de la respuesta (p. ej. la lista de preguntas de un 409 PREGUNTAS_ANCLADAS). */
+  readonly datos?: unknown;
+  constructor(message: string, status: number, code?: string, datos?: unknown) { super(message); this.status = status; this.code = code; this.datos = datos; }
 }
 export async function materialApi<T>(url: string, method = 'GET', body?: unknown, signal?: AbortSignal): Promise<T> {
   const response = await apiFetch(url, { method, signal, ...(body !== undefined ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) });
   const data = await response.json().catch(() => null);
-  if (!response.ok) throw new ErrorApi(Array.isArray(data?.message) ? data.message.join('. ') : data?.message || 'No se pudo completar la operación.', response.status, data?.code);
+  if (!response.ok) throw new ErrorApi(Array.isArray(data?.message) ? data.message.join('. ') : data?.message || 'No se pudo completar la operación.', response.status, data?.code ?? data?.codigo, data);
   return data as T;
 }
 function pausa(ms: number, signal: AbortSignal) {
