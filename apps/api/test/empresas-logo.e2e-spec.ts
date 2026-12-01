@@ -4,10 +4,7 @@ import request from 'supertest';
 import { App } from 'supertest/types';
 import { EmpresasController } from './../src/empresas/empresas.controller';
 import { EmpresasService } from './../src/empresas/empresas.service';
-import {
-  LOGO_MAX_BYTES,
-  MSJ_LOGO_MUY_GRANDE,
-} from './../src/empresas/logo.validator';
+import { LOGO_MAX_BYTES, MSJ_LOGO_MUY_GRANDE } from './../src/empresas/logo.validator';
 
 // OBS-04 (HU-01): un logo por encima del corte de multer responde en español.
 describe('POST /empresas con un logo demasiado grande (e2e)', () => {

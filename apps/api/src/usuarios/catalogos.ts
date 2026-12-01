@@ -9,33 +9,14 @@ import {
   Post,
 } from '@nestjs/common';
 import { Transform } from 'class-transformer';
-import {
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  IsUUID,
-  MaxLength,
-} from 'class-validator';
-import {
-  Alcances,
-  Roles,
-  UsuarioActual,
-  type UsuarioSesion,
-} from '../auth/decoradores';
+import { IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { AreasService } from '../organizacion/areas.service';
-import {
-  PuestosService,
-  puestoDisponible,
-} from '../organizacion/puestos.service';
+import { PuestosService, puestoDisponible } from '../organizacion/puestos.service';
 import { PrismaService } from '../prisma/prisma.service';
-import {
-  estadoSede,
-  hoyEnPeru,
-  ordenarPorNombre,
-} from '../sedes/sedes.service';
+import { estadoSede, hoyEnPeru, ordenarPorNombre } from '../sedes/sedes.service';
 
-export const MSJ_SEDES_EN_SU_PANTALLA =
-  'Las sedes se crean desde la pantalla de Sedes';
+export const MSJ_SEDES_EN_SU_PANTALLA = 'Las sedes se crean desde la pantalla de Sedes';
 
 /** Catálogos mínimos por empresa para asignar a los usuarios (HU-08). */
 export enum TipoCatalogo {
@@ -122,8 +103,7 @@ export class CatalogosService {
   /** Alta rápida desde el formulario de usuario, con las mismas reglas que su pantalla. */
   async crear(tipo: TipoCatalogo, empresaId: string, dto: CrearCatalogoDto) {
     // HU-14: las sedes llevan ubicación y vigencia; se crean desde su propia pantalla.
-    if (tipo === TipoCatalogo.sedes)
-      throw new BadRequestException(MSJ_SEDES_EN_SU_PANTALLA);
+    if (tipo === TipoCatalogo.sedes) throw new BadRequestException(MSJ_SEDES_EN_SU_PANTALLA);
     if (tipo === TipoCatalogo.areas) {
       const area = await this.areas.crear(empresaId, dto.nombre);
       return { id: area.id, nombre: area.nombre, disponible: true };

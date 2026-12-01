@@ -31,7 +31,11 @@ async function main() {
     await prisma.usuario.create({
       data: {
         email,
-        usuario: email.split('@')[0].replace(/[^a-z0-9._-]/g, '').padEnd(3, '0').slice(0, 50),
+        usuario: email
+          .split('@')[0]
+          .replace(/[^a-z0-9._-]/g, '')
+          .padEnd(3, '0')
+          .slice(0, 50),
         nombres,
         apellidos,
         rol: 'SUPERADMIN',
@@ -41,7 +45,8 @@ async function main() {
       },
     });
     console.log(`Superadministrador creado: ${email}`);
-    if (!process.env.SUPERADMIN_PASSWORD) console.log(`Contraseña (guárdala, no se vuelve a mostrar): ${password}`);
+    if (!process.env.SUPERADMIN_PASSWORD)
+      console.log(`Contraseña (guárdala, no se vuelve a mostrar): ${password}`);
   } finally {
     await prisma.$disconnect();
   }

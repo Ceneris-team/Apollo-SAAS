@@ -79,11 +79,6 @@ export class BuscarUsuariosDto {
 /** Detalle 1 de HU-10: por el volumen de registros se exige al menos un filtro. */
 export function tieneFiltros(dto: BuscarUsuariosDto) {
   return Boolean(
-    dto.nombre ||
-    dto.documento ||
-    dto.sedeId ||
-    dto.areaId ||
-    dto.puestoId ||
-    dto.estado,
+    dto.nombre || dto.documento || dto.sedeId || dto.areaId || dto.puestoId || dto.estado,
   );
 }

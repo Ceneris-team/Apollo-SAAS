@@ -1,9 +1,4 @@
-import {
-  ArgumentsHost,
-  Catch,
-  ExceptionFilter,
-  PayloadTooLargeException,
-} from '@nestjs/common';
+import { ArgumentsHost, Catch, ExceptionFilter, PayloadTooLargeException } from '@nestjs/common';
 import type { Response } from 'express';
 import { MSJ_LOGO_MUY_GRANDE } from './logo.validator';
 

@@ -3,10 +3,12 @@
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "turbo run dev",
     "build": "turbo run build",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint && pnpm format:check",
+    "test": "turbo run test",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}\" \"packages/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}\" \"*.{json,md,yaml,yml,mjs,cjs}\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}\" \"packages/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}\" \"*.{json,md,yaml,yml,mjs,cjs}\""
   },
   "keywords": [],
   "author": "",
@@ -14,12 +16,21 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^11.9.0",
+      "version": "11.25.0",
       "onFail": "download"
     }
   },
   "type": "module",
   "devDependencies": {
-    "turbo": "^2.11.13"
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "turbo": "^2.11.13",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

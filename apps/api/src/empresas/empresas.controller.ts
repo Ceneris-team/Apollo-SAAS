@@ -13,12 +13,7 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
-import {
-  Alcances,
-  Roles,
-  UsuarioActual,
-  type UsuarioSesion,
-} from '../auth/decoradores';
+import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { ActualizarTemaDto } from './dto/actualizar-tema.dto';
 import { CambiarEstadoDto } from './dto/cambiar-estado.dto';
 import { CrearAdministradorDto } from './dto/crear-administrador.dto';
@@ -48,10 +43,7 @@ export class EmpresasController {
       limits: { fileSize: LOGO_MAX_BYTES * 2, files: 1 },
     }),
   )
-  crear(
-    @Body() dto: CrearEmpresaDto,
-    @UploadedFile() logo: Express.Multer.File | undefined,
-  ) {
+  crear(@Body() dto: CrearEmpresaDto, @UploadedFile() logo: Express.Multer.File | undefined) {
     return this.empresas.crear(dto, logo);
   }
 
@@ -65,9 +57,7 @@ export class EmpresasController {
 
   @Post(':id/administrador/restablecer-password')
   @HttpCode(200)
-  restablecerPasswordAdministrador(
-    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
-  ) {
+  restablecerPasswordAdministrador(@Param('id', new ParseUUIDPipe({ version: '4' })) id: string) {
     return this.empresas.restablecerPasswordAdministrador(id);
   }
 

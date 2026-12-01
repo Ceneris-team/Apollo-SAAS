@@ -4,10 +4,7 @@ import { Reflector } from '@nestjs/core';
 import { AppController } from '../app.controller';
 import { CapacitacionesController } from '../capacitaciones/capacitaciones.module';
 import { EmpresasController } from '../empresas/empresas.controller';
-import {
-  AreasController,
-  PuestosController,
-} from '../organizacion/organizacion.controller';
+import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
 import { SedesController } from '../sedes/sedes.controller';
 import { CargaUsuariosController } from '../usuarios/carga/carga-usuarios.controller';
 import { CatalogosController } from '../usuarios/catalogos';
@@ -94,12 +91,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'CatalogosController.crear': administrador,
 };
 
-const roles: Rol[] = [
-  'SUPERADMIN',
-  'ADMINISTRADOR_EMPRESA',
-  'SUPERVISOR',
-  'TRABAJADOR',
-];
+const roles: Rol[] = ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'];
 
 const controladores = [
   CapacitacionesController,
@@ -118,10 +110,7 @@ const rutas = controladores.flatMap((controlador) =>
   Object.getOwnPropertyNames(controlador.prototype)
     .filter((nombre) => nombre !== 'constructor')
     .flatMap((nombre) => {
-      const descriptor = Object.getOwnPropertyDescriptor(
-        controlador.prototype,
-        nombre,
-      );
+      const descriptor = Object.getOwnPropertyDescriptor(controlador.prototype, nombre);
       if (!descriptor || typeof descriptor.value !== 'function') return [];
       const handler = descriptor.value as (...args: never[]) => unknown;
       if (
@@ -134,10 +123,7 @@ const rutas = controladores.flatMap((controlador) =>
     }),
 );
 
-function contexto(
-  handler: (...args: never[]) => unknown,
-  controlador: Type<unknown>,
-) {
+function contexto(handler: (...args: never[]) => unknown, controlador: Type<unknown>) {
   const request: { headers: { cookie: string }; usuario?: UsuarioSesion } = {
     headers: { cookie: 'apollo_access=matrix-test' },
   };
@@ -169,9 +155,7 @@ function usuarioParaRol(rol: Rol) {
 
 describe('Matriz automática de autorización por rol y alcance', () => {
   it('incluye todos los endpoints declarados en la matriz', () => {
-    expect(rutas.map((ruta) => ruta.clave).sort()).toEqual(
-      Object.keys(matriz).sort(),
-    );
+    expect(rutas.map((ruta) => ruta.clave).sort()).toEqual(Object.keys(matriz).sort());
 
     const reflector = new Reflector();
     for (const ruta of rutas) {
@@ -180,12 +164,10 @@ describe('Matriz automática de autorización por rol y alcance', () => {
       expect(reflector.getAllAndOverride<boolean>(ES_PUBLICO, objetivos)).toBe(
         esperado.publico === true ? true : undefined,
       );
-      expect(
-        reflector.getAllAndOverride<Rol[]>(ROLES_METADATA, objetivos),
-      ).toEqual(esperado.roles);
-      expect(
-        reflector.getAllAndOverride<PoliticaAlcance>(ALCANCES, objetivos),
-      ).toEqual(esperado.alcances);
+      expect(reflector.getAllAndOverride<Rol[]>(ROLES_METADATA, objetivos)).toEqual(esperado.roles);
+      expect(reflector.getAllAndOverride<PoliticaAlcance>(ALCANCES, objetivos)).toEqual(
+        esperado.alcances,
+      );
     }
   });
 
@@ -193,15 +175,11 @@ describe('Matriz automática de autorización por rol y alcance', () => {
     for (const rol of roles) {
       const esperado = matriz[ruta.clave];
       const autorizado =
-        esperado.publico === true ||
-        !esperado.roles ||
-        esperado.roles.includes(rol);
+        esperado.publico === true || !esperado.roles || esperado.roles.includes(rol);
 
       it(`${ruta.clave} ${autorizado ? 'permite' : 'deniega'} ${rol}`, async () => {
         const { executionContext } = contexto(ruta.handler, ruta.controlador);
-        const resolverSesion = jest
-          .fn()
-          .mockResolvedValue({ usuario: usuarioParaRol(rol) });
+        const resolverSesion = jest.fn().mockResolvedValue({ usuario: usuarioParaRol(rol) });
         const auth = { resolverSesion } as unknown as AuthService;
         const guard = new SesionGuard(new Reflector(), auth);
 
@@ -211,9 +189,7 @@ describe('Matriz automática de autorización por rol y alcance', () => {
             expect(resolverSesion).not.toHaveBeenCalled();
           }
         } else {
-          await expect(
-            guard.canActivate(executionContext),
-          ).rejects.toMatchObject({
+          await expect(guard.canActivate(executionContext)).rejects.toMatchObject({
             status: 403,
           });
         }
@@ -222,9 +198,7 @@ describe('Matriz automática de autorización por rol y alcance', () => {
   }
 
   it('deniega el alcance de supervisor si falta su sede o área asignada', async () => {
-    const ruta = rutas.find(
-      ({ clave }) => clave === 'UsuariosController.buscar',
-    )!;
+    const ruta = rutas.find(({ clave }) => clave === 'UsuariosController.buscar')!;
     const reflector = new Reflector();
 
     for (const asignacion of [

@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  ConflictException,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { Prisma } from '../generated/prisma/client';
@@ -65,23 +61,16 @@ describe('CrearEmpresaDto', () => {
     expect(errores(valido)).toEqual([]);
   });
 
-  it.each(['123', '2012345678a', '201234567890', ''])(
-    'rechaza RUC "%s"',
-    (ruc) => {
-      expect(errores({ ...valido, ruc })).toContain('ruc');
+  it.each(['123', '2012345678a', '201234567890', ''])('rechaza RUC "%s"', (ruc) => {
+    expect(errores({ ...valido, ruc })).toContain('ruc');
+  });
+
+  it.each(['Minera', 'mi_empresa', 'mi empresa', '-minera', 'minera-', 'a'.repeat(64)])(
+    'rechaza subdominio "%s"',
+    (subdominio) => {
+      expect(errores({ ...valido, subdominio })).toContain('subdominio');
     },
   );
-
-  it.each([
-    'Minera',
-    'mi_empresa',
-    'mi empresa',
-    '-minera',
-    'minera-',
-    'a'.repeat(64),
-  ])('rechaza subdominio "%s"', (subdominio) => {
-    expect(errores({ ...valido, subdominio })).toContain('subdominio');
-  });
 
   it.each(['abc', 'a1-b2', '123'])('acepta subdominio "%s"', (subdominio) => {
     expect(errores({ ...valido, subdominio })).toEqual([]);
@@ -94,9 +83,7 @@ describe('validarLogo', () => {
   });
 
   it('acepta SVG limpio', () => {
-    expect(
-      validarLogo(archivo(Buffer.from('<svg xmlns="x"><rect/></svg>'))),
-    ).toBe('svg');
+    expect(validarLogo(archivo(Buffer.from('<svg xmlns="x"><rect/></svg>')))).toBe('svg');
   });
 
   it.each([
@@ -114,25 +101,17 @@ describe('validarLogo', () => {
     '<svg><a xlink:href="JaVaScRiPt:alert(1)"/></svg>',
     '<svg>&lt;script&gt;alert(1)&lt;/script&gt;</svg>',
   ])('rechaza SVG con contenido activo', (svg) => {
-    expect(() => validarLogo(archivo(Buffer.from(svg)))).toThrow(
-      BadRequestException,
-    );
+    expect(() => validarLogo(archivo(Buffer.from(svg)))).toThrow(BadRequestException);
   });
 
   it('acepta entidades inofensivas en un SVG', () => {
     expect(
-      validarLogo(
-        archivo(
-          Buffer.from('<svg><text>Caf&#233; &amp; T&eacute;</text></svg>'),
-        ),
-      ),
+      validarLogo(archivo(Buffer.from('<svg><text>Caf&#233; &amp; T&eacute;</text></svg>'))),
     ).toBe('svg');
   });
 
   it('rechaza otros formatos aunque digan ser PNG', () => {
-    expect(() => validarLogo(archivo(Buffer.from('GIF89a')))).toThrow(
-      'PNG o SVG',
-    );
+    expect(() => validarLogo(archivo(Buffer.from('GIF89a')))).toThrow('PNG o SVG');
   });
 
   it('rechaza más de 2 MB', () => {
@@ -175,17 +154,13 @@ describe('EmpresasService', () => {
 
   it('no permite un subdominio ya registrado', async () => {
     prisma.empresa.findFirst.mockResolvedValue({ ruc: '20999999999' });
-    await expect(service.crear(dto, archivo(PNG))).rejects.toThrow(
-      MSJ_SUBDOMINIO_DUPLICADO,
-    );
+    await expect(service.crear(dto, archivo(PNG))).rejects.toThrow(MSJ_SUBDOMINIO_DUPLICADO);
   });
 
   it('CA3: crea el administrador con contraseña temporal hasheada y ligado a la empresa', async () => {
     prisma.empresa.findUnique.mockResolvedValue({ id: 'e1' });
     prisma.usuario.count.mockResolvedValue(0);
-    prisma.usuario.create.mockImplementation(({ data }: ConData) =>
-      Promise.resolve(data),
-    );
+    prisma.usuario.create.mockImplementation(({ data }: ConData) => Promise.resolve(data));
 
     const { passwordTemporal } = await service.crearAdministrador('e1', {
       nombres: 'Ana',
@@ -193,9 +168,7 @@ describe('EmpresasService', () => {
       email: 'ana@x.pe',
     });
 
-    const { data } = argumento<{ data: { passwordHash: string } }>(
-      prisma.usuario.create,
-    );
+    const { data } = argumento<{ data: { passwordHash: string } }>(prisma.usuario.create);
     expect(data).toMatchObject({
       empresaId: 'e1',
       rol: 'ADMINISTRADOR_EMPRESA',
@@ -225,9 +198,7 @@ describe('EmpresasService', () => {
         empresa: {
           updateMany: jest.fn(),
           findUnique: jest.fn(),
-          findUniqueOrThrow: jest
-            .fn()
-            .mockResolvedValue({ id: 'e1', estado: 'SUSPENDIDA' }),
+          findUniqueOrThrow: jest.fn().mockResolvedValue({ id: 'e1', estado: 'SUSPENDIDA' }),
         },
         auditoriaEmpresa: { create: jest.fn() },
       };
@@ -265,18 +236,16 @@ describe('EmpresasService', () => {
     it('no audita si la empresa ya estaba en ese estado', async () => {
       tx.empresa.updateMany.mockResolvedValue({ count: 0 });
       tx.empresa.findUnique.mockResolvedValue({ estado: 'SUSPENDIDA' });
-      await expect(
-        service.cambiarEstado('e1', 'SUSPENDER', 'admin1'),
-      ).rejects.toThrow(MSJ_YA_SUSPENDIDA);
+      await expect(service.cambiarEstado('e1', 'SUSPENDER', 'admin1')).rejects.toThrow(
+        MSJ_YA_SUSPENDIDA,
+      );
       expect(tx.auditoriaEmpresa.create).not.toHaveBeenCalled();
     });
 
     it('404 si la empresa no existe', async () => {
       tx.empresa.updateMany.mockResolvedValue({ count: 0 });
       tx.empresa.findUnique.mockResolvedValue(null);
-      await expect(
-        service.cambiarEstado('e1', 'REACTIVAR', 'admin1'),
-      ).rejects.toThrow('no existe');
+      await expect(service.cambiarEstado('e1', 'REACTIVAR', 'admin1')).rejects.toThrow('no existe');
     });
   });
 
@@ -326,17 +295,13 @@ describe('Restablecer la contraseña del administrador (superadmin)', () => {
       'La empresa no existe',
     );
     prisma.empresa.findUnique.mockResolvedValueOnce({ usuarios: [] });
-    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(
-      MSJ_SIN_ADMIN,
-    );
+    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(MSJ_SIN_ADMIN);
     expect(prisma.usuario.updateMany).not.toHaveBeenCalled();
   });
 
   it('409 si el administrador está desactivado', async () => {
     prisma.usuario.updateMany.mockResolvedValue({ count: 0 });
-    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(
-      MSJ_ADMIN_INACTIVO,
-    );
+    await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(MSJ_ADMIN_INACTIVO);
   });
 });
 
@@ -371,9 +336,7 @@ describe('HT-08: tema por empresa', () => {
     });
 
     it('rechaza formatos que no son #rrggbb', () => {
-      expect(validar({ colorPrimario: 'rojo' }).errores).toEqual([
-        'colorPrimario',
-      ]);
+      expect(validar({ colorPrimario: 'rojo' }).errores).toEqual(['colorPrimario']);
       expect(validar({ colorAcento: '#abc' }).errores).toEqual(['colorAcento']);
     });
 
@@ -390,9 +353,7 @@ describe('HT-08: tema por empresa', () => {
     beforeEach(() => {
       prisma = {
         empresa: {
-          update: jest.fn(({ data }: ConData) =>
-            Promise.resolve({ id: ID, ...data }),
-          ),
+          update: jest.fn(({ data }: ConData) => Promise.resolve({ id: ID, ...data })),
         },
         usuario: {},
       };
@@ -420,9 +381,9 @@ describe('HT-08: tema por empresa', () => {
       await expect(
         servicio(prisma).actualizarTema(ID, { colorPrimario: '#f5d742' }),
       ).rejects.toThrow(new BadRequestException(MSJ_CONTRASTE_PRIMARIO));
-      await expect(
-        servicio(prisma).actualizarTema(ID, { colorAcento: '#9ad0ff' }),
-      ).rejects.toThrow(new BadRequestException(MSJ_CONTRASTE_ACENTO));
+      await expect(servicio(prisma).actualizarTema(ID, { colorAcento: '#9ad0ff' })).rejects.toThrow(
+        new BadRequestException(MSJ_CONTRASTE_ACENTO),
+      );
       expect(prisma.empresa.update).not.toHaveBeenCalled();
     });
 

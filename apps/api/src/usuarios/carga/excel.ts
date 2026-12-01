@@ -1,10 +1,5 @@
 import * as ExcelJS from 'exceljs';
-import {
-  COLUMNAS,
-  FILA_EJEMPLO,
-  LIMITE_FILAS_CARGA,
-  type Columna,
-} from './columnas';
+import { COLUMNAS, FILA_EJEMPLO, LIMITE_FILAS_CARGA, type Columna } from './columnas';
 
 const COLOR_CABECERA = 'FF0F2741';
 const NOMBRE_HOJA = 'Usuarios';
@@ -74,8 +69,7 @@ export async function generarPlantilla(catalogos: Catalogos) {
   }));
   estiloCabecera(hoja.getRow(1));
   COLUMNAS.forEach((c, i) => {
-    hoja.getCell(1, i + 1).note =
-      `${c.obligatoria ? 'Obligatorio' : 'Opcional'}. ${c.ayuda}`;
+    hoja.getCell(1, i + 1).note = `${c.obligatoria ? 'Obligatorio' : 'Opcional'}. ${c.ayuda}`;
   });
   // Texto: Excel no debe quitar los ceros iniciales del DNI.
   hoja.getColumn('numeroDocumento').numFmt = '@';
@@ -95,17 +89,10 @@ export async function generarPlantilla(catalogos: Catalogos) {
     const letra = String.fromCharCode(65 + i);
     listas.getCell(`${letra}1`).value = titulo;
     valores.forEach((v, j) => (listas.getCell(`${letra}${j + 2}`).value = v));
-    return valores.length
-      ? `Listas!$${letra}$2:$${letra}$${valores.length + 1}`
-      : null;
+    return valores.length ? `Listas!$${letra}$2:$${letra}$${valores.length + 1}` : null;
   });
   listaDesplegable(hoja, letraDe('tipoDocumento'), rangos[0], 'Usa DNI o CE.');
-  listaDesplegable(
-    hoja,
-    letraDe('rol'),
-    rangos[1],
-    'Usa Trabajador o Supervisor.',
-  );
+  listaDesplegable(hoja, letraDe('rol'), rangos[1], 'Usa Trabajador o Supervisor.');
   listaDesplegable(
     hoja,
     letraDe('sede'),
@@ -143,11 +130,8 @@ export async function generarPlantilla(catalogos: Catalogos) {
     instrucciones.addRow([texto]);
   }
   instrucciones.addRow([]);
-  estiloCabecera(
-    instrucciones.addRow(['Columna', 'Obligatoria', 'Descripción']),
-  );
-  for (const c of COLUMNAS)
-    instrucciones.addRow([c.titulo, c.obligatoria ? 'Sí' : 'No', c.ayuda]);
+  estiloCabecera(instrucciones.addRow(['Columna', 'Obligatoria', 'Descripción']));
+  for (const c of COLUMNAS) instrucciones.addRow([c.titulo, c.obligatoria ? 'Sí' : 'No', c.ayuda]);
 
   return Buffer.from(await libro.xlsx.writeBuffer());
 }
@@ -218,8 +202,7 @@ export async function generarArchivoContrasenas(
 export function textoCelda(celda: ExcelJS.Cell): string {
   const valor = celda.value;
   if (valor === null || valor === undefined) return '';
-  if (typeof valor === 'number')
-    return Number.isInteger(valor) ? String(valor) : String(valor);
+  if (typeof valor === 'number') return Number.isInteger(valor) ? String(valor) : String(valor);
   if (typeof valor === 'string') return valor;
   if (valor instanceof Date) return valor.toISOString().slice(0, 10);
   if (typeof valor === 'object') {
@@ -227,11 +210,7 @@ export function textoCelda(celda: ExcelJS.Cell): string {
     if ('text' in valor && typeof valor.text === 'string') return valor.text;
     if ('result' in valor) {
       const { result } = valor;
-      if (
-        typeof result === 'string' ||
-        typeof result === 'number' ||
-        typeof result === 'boolean'
-      )
+      if (typeof result === 'string' || typeof result === 'number' || typeof result === 'boolean')
         return String(result);
       if (result instanceof Date) return result.toISOString().slice(0, 10);
     }

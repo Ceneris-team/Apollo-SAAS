@@ -1,12 +1,5 @@
 import { Transform } from 'class-transformer';
-import {
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  Matches,
-  MaxLength,
-  ValidateIf,
-} from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, Matches, MaxLength, ValidateIf } from 'class-validator';
 
 const limpiar = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value;
@@ -16,17 +9,14 @@ const fechaOpcional = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() || null : value;
 
 /** Fecha de calendario AAAA-MM-DD (sin hora), años 1900 a 9999. */
-export const FECHA_REGEX =
-  /^(19\d{2}|[2-9]\d{3})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+export const FECHA_REGEX = /^(19\d{2}|[2-9]\d{3})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const MSJ_FECHA = 'La fecha debe tener el formato AAAA-MM-DD';
 
 /** Ubicación y vigencia: opcionales al crear y al editar. */
 class DatosOpcionalesSedeDto {
   @IsOptional()
   @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string'
-      ? value.trim().replace(/\s+/g, ' ') || null
-      : value,
+    typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') || null : value,
   )
   @IsString()
   @MaxLength(250, { message: 'La ubicación admite hasta 250 caracteres' })

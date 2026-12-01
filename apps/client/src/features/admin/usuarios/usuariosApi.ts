@@ -14,7 +14,11 @@ async function leer<T>(respuesta: Response): Promise<T> {
   const cuerpo = await respuesta.json().catch(() => null)
   if (!respuesta.ok) {
     const mensaje = cuerpo?.message
-    throw new Error(Array.isArray(mensaje) ? mensaje.join('. ') : mensaje ?? 'No se pudo completar la operación')
+    throw new Error(
+      Array.isArray(mensaje)
+        ? mensaje.join('. ')
+        : (mensaje ?? 'No se pudo completar la operación'),
+    )
   }
   return cuerpo as T
 }
@@ -26,7 +30,11 @@ const json = (cuerpo: unknown): RequestInit => ({
 })
 
 /** HU-10: búsqueda paginada; el API exige al menos un filtro. */
-export async function buscarUsuarios(filtros: BuscarUsuariosFiltros, pagina: number, tamano = TAMANO_PAGINA) {
+export async function buscarUsuarios(
+  filtros: BuscarUsuariosFiltros,
+  pagina: number,
+  tamano = TAMANO_PAGINA,
+) {
   const params = new URLSearchParams({ pagina: String(pagina), tamano: String(tamano) })
   for (const [clave, valor] of Object.entries(filtros)) {
     if (typeof valor === 'string' && valor.trim()) params.set(clave, valor.trim())
@@ -38,7 +46,8 @@ export const TAMANO_PAGINA = 20
 
 export async function sugerirUsuario(nombres: string, apellidos: string) {
   const params = new URLSearchParams({ nombres, apellidos })
-  return (await leer<{ usuario: string }>(await apiFetch(`/api/usuarios/sugerir?${params}`))).usuario
+  return (await leer<{ usuario: string }>(await apiFetch(`/api/usuarios/sugerir?${params}`)))
+    .usuario
 }
 
 export async function crearUsuario(datos: CrearUsuarioRequestDto) {
@@ -76,7 +85,9 @@ export async function crearCatalogo(tipo: TipoCatalogo, nombre: string, areaId?:
 // HU-11
 export async function cambiarActivoUsuario(id: string, activo: boolean) {
   return leer<UsuarioListadoDto>(
-    await apiFetch(`/api/usuarios/${id}/${activo ? 'reactivar' : 'desactivar'}`, { method: 'PATCH' }),
+    await apiFetch(`/api/usuarios/${id}/${activo ? 'reactivar' : 'desactivar'}`, {
+      method: 'PATCH',
+    }),
   )
 }
 

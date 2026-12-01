@@ -10,7 +10,11 @@ async function leer<T>(respuesta: Response): Promise<T> {
   const cuerpo = await respuesta.json().catch(() => null)
   if (!respuesta.ok) {
     const mensaje = cuerpo?.message
-    throw new Error(Array.isArray(mensaje) ? mensaje.join('. ') : mensaje ?? 'No se pudo completar la operación')
+    throw new Error(
+      Array.isArray(mensaje)
+        ? mensaje.join('. ')
+        : (mensaje ?? 'No se pudo completar la operación'),
+    )
   }
   return cuerpo as T
 }
@@ -34,7 +38,9 @@ export async function renombrarArea(id: string, datos: GuardarAreaRequestDto) {
 }
 
 export async function cambiarActivaArea(id: string, activa: boolean) {
-  return leer<AreaDto>(await apiFetch(`/api/areas/${id}/${activa ? 'reactivar' : 'desactivar'}`, { method: 'PATCH' }))
+  return leer<AreaDto>(
+    await apiFetch(`/api/areas/${id}/${activa ? 'reactivar' : 'desactivar'}`, { method: 'PATCH' }),
+  )
 }
 
 export async function eliminarArea(id: string) {
@@ -54,7 +60,11 @@ export async function actualizarPuesto(id: string, datos: Partial<GuardarPuestoR
 }
 
 export async function cambiarActivoPuesto(id: string, activo: boolean) {
-  return leer<PuestoDto>(await apiFetch(`/api/puestos/${id}/${activo ? 'reactivar' : 'desactivar'}`, { method: 'PATCH' }))
+  return leer<PuestoDto>(
+    await apiFetch(`/api/puestos/${id}/${activo ? 'reactivar' : 'desactivar'}`, {
+      method: 'PATCH',
+    }),
+  )
 }
 
 export async function eliminarPuesto(id: string) {
