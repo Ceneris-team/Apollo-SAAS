@@ -1,3 +1,4 @@
+import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
@@ -17,6 +18,9 @@ function ConSesion({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
+
+  const material = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/materiales$/i)
+  if (material) return <ConSesion><MaterialesPage key={material[1]} cursoId={material[1]} /></ConSesion>
 
   if (pathname === '/admin/capacitaciones' || pathname === '/supervisor/capacitaciones') return <ConSesion><CapacitacionesPage /></ConSesion>
   if (pathname === '/login') return <LoginPage />
