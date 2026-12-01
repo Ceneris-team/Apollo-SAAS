@@ -49,6 +49,7 @@ model Empresa {
 
 model Usuario {
   materialesCreados MaterialCapacitacion[]
+  capsulasCreadas Capsula[]
   id                  String         @id @default(uuid()) @db.Uuid
   /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
   empresaId           String?        @map("empresa_id") @db.Uuid
@@ -232,6 +233,9 @@ enum EstadoCapacitacion {
 }
 model Capacitacion {
   materiales MaterialCapacitacion[]
+  capsulas Capsula[]
+  /// HU-19: control optimista del recorrido; sube en cada cambio de cápsulas.
+  versionCapsulas Int @default(0) @map("version_capsulas")
   id String @id @default(uuid()) @db.Uuid
   empresaId String @map("empresa_id") @db.Uuid
   creadoPorId String @map("creado_por_id") @db.Uuid
@@ -279,7 +283,36 @@ model MaterialCapacitacion {
   actualizadoEn DateTime @updatedAt @map("actualizado_en")
   creadoPor Usuario @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   capacitacion Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  capsulas Capsula[]
   @@unique([capacitacionId, clienteId])
   @@index([estado, leaseHasta])
   @@map("materiales_capacitacion")
+}
+
+/// HU-19: cada cápsula es un paso del recorrido del trabajador.
+enum TipoCapsula {
+  VIDEO
+  DIAPOSITIVAS
+  JUEGO
+}
+model Capsula {
+  id String @id @default(uuid()) @db.Uuid
+  capacitacionId String @map("capacitacion_id") @db.Uuid
+  materialId String? @map("material_id") @db.Uuid
+  creadoPorId String @map("creado_por_id") @db.Uuid
+  tipo TipoCapsula
+  titulo String @db.VarChar(120)
+  descripcion String? @db.VarChar(1000)
+  /// Posición 1..n, sin huecos dentro de la capacitación.
+  orden Int
+  /// VIDEO: {inicioSeg, finSeg} · DIAPOSITIVAS: {desde, hasta} · JUEGO: {}
+  contenido Json
+  creadoEn DateTime @default(now()) @map("creado_en")
+  actualizadoEn DateTime @updatedAt @map("actualizado_en")
+  capacitacion Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  material MaterialCapacitacion? @relation(fields: [materialId], references: [id], onDelete: Restrict)
+  creadoPor Usuario @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  @@index([capacitacionId, orden])
+  @@index([materialId])
+  @@map("capsulas")
 }
