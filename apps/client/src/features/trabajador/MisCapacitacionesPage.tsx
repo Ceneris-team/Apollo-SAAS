@@ -70,9 +70,12 @@ function Contenido({ data, verAprobadas, onVerAprobadas }: { data: MisCapacitaci
       !data.sinPuesto && <Vacio icono={<BookOpenCheck />} titulo='No tienes capacitaciones asignadas' texto='Cuando tu empresa te asigne una, aparecerá aquí.' />
     ) : <>
       {/* Sin puesto solo quedan las aprobadas de antes (historial): no hace falta el resumen. */}
-      {!data.sinPuesto && <Resumen data={data} />}
+      {/* En PC, el resumen y «Continúa donde lo dejaste» van lado a lado. */}
+      {!data.sinPuesto && <div className={cn('grid gap-4', continuar && 'lg:grid-cols-2')}>
+        <Resumen data={data} />
+        {continuar && <Continuar c={continuar} />}
+      </div>}
       {!porAprobar && !data.sinPuesto && <Vacio icono={<PartyPopper />} titulo='¡Estás al día!' texto='Aprobaste todas las capacitaciones de tu puesto.' />}
-      {continuar && <Continuar c={continuar} />}
       {GRUPOS.map(g => {
         const items = data.capacitaciones.filter(c => c.estado === g.estado);
         if (!items.length) return null;
@@ -82,13 +85,14 @@ function Contenido({ data, verAprobadas, onVerAprobadas }: { data: MisCapacitaci
           <h2 id={`grupo-${g.estado}`} className='mb-2.5'>
             {plegable ? (
               <button type='button' onClick={onVerAprobadas} aria-expanded={abierto}
-                className='flex w-full items-center justify-between rounded-ds-control py-1 text-left text-[13px] font-semibold uppercase tracking-wider text-ds-text-secondary hover:text-ds-text'>
+                className='flex min-h-11 w-full items-center justify-between rounded-ds-control py-1 text-left text-[13px] font-semibold uppercase tracking-wider text-ds-text-secondary hover:text-ds-text'>
                 <span>{g.titulo} ({items.length})</span>
                 <span className='flex items-center gap-1 text-[12px] font-medium normal-case tracking-normal'>{abierto ? 'Ocultar' : 'Ver'}<ChevronDown className={cn('size-4 transition-transform', abierto && 'rotate-180')} aria-hidden /></span>
               </button>
             ) : <span className='text-[13px] font-semibold uppercase tracking-wider text-ds-text-secondary'>{g.titulo} ({items.length})</span>}
           </h2>
-          {abierto && <ul className='flex flex-col gap-2.5'>{items.map(c => <li key={c.id}><Tarjeta c={c} /></li>)}</ul>}
+          {/* Una columna en el celular; dos en PC. */}
+          {abierto && <ul className='grid gap-2.5 lg:grid-cols-2 lg:gap-3'>{items.map(c => <li key={c.id} className='flex'><Tarjeta c={c} /></li>)}</ul>}
         </section>;
       })}
     </>}
@@ -101,7 +105,7 @@ function Resumen({ data }: { data: MisCapacitacionesDto }) {
   const prox = resumen.proximoVencimiento;
   const proxCap = prox ? data.capacitaciones.find(c => c.id === prox.id) : undefined;
   const r = 26, largo = 2 * Math.PI * r;
-  return <section aria-label='Resumen' className='rounded-ds-card border border-ds-border bg-ds-surface p-4'>
+  return <section aria-label='Resumen' className='flex flex-col justify-center rounded-ds-card border border-ds-border bg-ds-surface p-4'>
     <div className='flex items-center gap-4'>
       <svg viewBox='0 0 64 64' className='size-16 shrink-0 -rotate-90' aria-hidden>
         <circle cx='32' cy='32' r={r} fill='none' strokeWidth='7' className='stroke-ds-secondary' />
@@ -149,7 +153,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
   const aprobada = c.estado === 'APROBADA';
   const sinIntentos = c.estado === 'SIN_INTENTOS';
   const accion = c.estado === 'PENDIENTE' ? 'Empezar' : c.estado === 'EN_CURSO' ? (c.nota.mejor !== null ? 'Reintentar' : 'Continuar') : null;
-  return <article className={cn('rounded-ds-card border border-ds-border bg-ds-surface p-4', u && `border-l-4 ${u.borde}`)}>
+  return <article className={cn('flex w-full flex-col rounded-ds-card border border-ds-border bg-ds-surface p-4', u && `border-l-4 ${u.borde}`)}>
     <div className='flex items-start gap-3'>
       <div className='min-w-0 flex-1'>
         <h3 className='break-words font-medium text-ds-text'>{c.titulo}</h3>
@@ -172,7 +176,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
       <span className='w-10 text-right text-[13px] font-semibold tabular-nums text-ds-text'>{c.avance.porcentaje}%</span>
     </div>
 
-    <div className='mt-3 flex flex-wrap items-center justify-between gap-2'>
+    <div className='mt-auto flex flex-wrap items-center justify-between gap-2 pt-3'>
       <p className='text-[13px] text-ds-text-secondary'>
         {c.nota.mejor === null ? 'Sin nota aún'
           : <>Nota <strong className={cn('tabular-nums', c.nota.mejor >= c.nota.minima ? 'text-ds-active' : 'text-ds-danger')}>{nota(c.nota.mejor)}/20</strong> · mínima {nota(c.nota.minima)}</>}
@@ -181,7 +185,8 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
         {aprobada && c.aprobadoEn && <> · aprobada el {fechaCorta(c.aprobadoEn)}</>}
         {!aprobada && c.fechaLimite && !u && <> · hasta el {fechaCorta(c.fechaLimite)}</>}
       </p>
-      {accion && <Button variante={c.estado === 'PENDIENTE' && u ? 'primary' : 'outline'} className='h-9' onClick={() => abrir(c)}>{accion}</Button>}
+      {/* En el celular, objetivos táctiles de 44 px. */}
+      {accion && <Button variante={c.estado === 'PENDIENTE' && u ? 'primary' : 'outline'} className='h-11 sm:h-9' onClick={() => abrir(c)}>{accion}</Button>}
     </div>
     {sinIntentos && <p className='mt-2 rounded-ds-control bg-ds-secondary px-3 py-2 text-[12px] text-ds-text-secondary'>Consulta con tu supervisor para habilitar un nuevo intento.</p>}
   </article>;

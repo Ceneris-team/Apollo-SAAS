@@ -27,6 +27,12 @@ function ConSesion({ children }: { children: React.ReactNode }) {
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
 
+  // HU-44: el trabajador no usa las pantallas de administración; su inicio es «Mis capacitaciones».
+  if (obtenerUsuarioSesion()?.role === 'TRABAJADOR' && /^\/(admin|supervisor|superadmin)(\/|$)/.test(pathname)) {
+    window.location.replace('/mis-capacitaciones')
+    return null
+  }
+
   const visor = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i)
   if (visor) return <ConSesion><Suspense fallback={<div className='fixed inset-0 bg-[#0b1220]' />}><VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} /></Suspense></ConSesion>
 
