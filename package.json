@@ -7,6 +7,9 @@
     "build": "turbo run build",
     "lint": "turbo run lint && pnpm format:check",
     "test": "turbo run test",
+    "infra:synth": "pnpm --filter client build && pnpm --filter @apollo/infra synth",
+    "infra:diff": "pnpm --filter client build && pnpm --filter @apollo/infra diff",
+    "infra:deploy": "pnpm --filter client build && pnpm --filter @apollo/infra deploy",
     "format": "prettier --write \"apps/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}\" \"packages/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}\" \"*.{json,md,yaml,yml,mjs,cjs}\"",
     "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}\" \"packages/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}\" \"*.{json,md,yaml,yml,mjs,cjs}\""
   },
