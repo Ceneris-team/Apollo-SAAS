@@ -24,6 +24,7 @@ import {
 import { SesionGuard } from './sesion.guard';
 import { Rol } from '../generated/prisma/enums';
 import { MaterialesController, LimiteMaterialController } from '../materiales/materiales.controller';
+import { CapsulasController } from '../capsulas/capsulas.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -57,6 +58,12 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.completar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'MaterialesController.cancelar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'MaterialesController.reintentar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapsulasController.listar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapsulasController.crear': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapsulasController.reordenar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapsulasController.actualizar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapsulasController.eliminar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapsulasController.recorrido': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'LimiteMaterialController.leer': superadmin,
   'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,
@@ -114,6 +121,7 @@ const roles: Rol[] = [
 const controladores = [
   MaterialesController,
   LimiteMaterialController,
+  CapsulasController,
   CapacitacionesController,
   AppController,
   AuthController,
