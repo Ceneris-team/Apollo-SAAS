@@ -1,0 +1,16 @@
+## pnpm test (comando documentado, sin cambios)
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+[ERROR] Command failed with exit code 1: "C:\Users\<usuario>\AppData\Local\SIGMA-local\node-v24.22.3-win-x64\node.exe" "C:\Users\<usuario>\AppData\Local\node\corepack\v1\pnpm\11.25.0\bin\pnpm.mjs" install
+
+pnpm: Command failed with exit code 1: "C:\Users\<usuario>\AppData\Local\SIGMA-local\node-v24.22.3-win-x64\node.exe" "C:\Users\<usuario>\AppData\Local\node\corepack\v1\pnpm\11.25.0\bin\pnpm.mjs" install
+exit=1
+## pnpm lint (comando documentado, sin cambios)
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+[ERROR] Command failed with exit code 1: "C:\Users\<usuario>\AppData\Local\SIGMA-local\node-v24.22.3-win-x64\node.exe" "C:\Users\<usuario>\AppData\Local\node\corepack\v1\pnpm\11.25.0\bin\pnpm.mjs" install
+
+pnpm: Command failed with exit code 1: "C:\Users\<usuario>\AppData\Local\SIGMA-local\node-v24.22.3-win-x64\node.exe" "C:\Users\<usuario>\AppData\Local\node\corepack\v1\pnpm\11.25.0\bin\pnpm.mjs" install
+exit=1

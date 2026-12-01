@@ -1,0 +1,78 @@
+# CP-182 · pnpm install --frozen-lockfile en clon limpio de origin/dev @ 052a443ccfb7060978d3c7818f7a3318640e7798
+# Intentos 1 y 2: timeout de red del entorno (no producto). Intento 3: fetch-timeout 30 min.
+
+11.25.0
+1800000
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7m ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +1193
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\<usuario>\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+
+devDependencies:
++ @eslint/js 9.39.5
++ eslint 9.39.5
++ eslint-plugin-prettier 5.5.7
++ eslint-plugin-react-hooks 5.2.0
++ eslint-plugin-react-refresh 0.4.26
++ globals 17.14.0
++ prettier 3.10.1
++ turbo 2.11.13
++ typescript 5.9.3
++ typescript-eslint 8.74.0
+
+apps/api postinstall$ prisma generate
+apps/api postinstall: Loaded Prisma config from prisma.config.ts.
+apps/api postinstall: Prisma schema loaded from prisma\schema.prisma.
+apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 290ms
+apps/api postinstall: Done
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+
+real	8m50.016s
+user	0m0.184s
+sys	0m0.138s
+exit=1
+
+## Repetición 2
+apps/api postinstall: │    npm i --save-dev prisma@latest                       │
+apps/api postinstall: │    npm i @prisma/client@latest                          │
+apps/api postinstall: └─────────────────────────────────────────────────────────┘
+apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 217ms
+apps/api postinstall: Done
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+
+## Repetición 3
+apps/api postinstall$ prisma generate
+apps/api postinstall: Loaded Prisma config from prisma.config.ts.
+apps/api postinstall: Prisma schema loaded from prisma\schema.prisma.
+apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 295ms
+apps/api postinstall: Done
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+
+## git status y diff tras la instalación
+ M pnpm-workspace.yaml
+warning: in the working copy of 'pnpm-workspace.yaml', LF will be replaced by CRLF the next time Git touches it
+diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
+index 9beecdb..9206ea1 100644
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -7,3 +7,4 @@ allowBuilds:
+   '@prisma/engines': true
+   esbuild: true
+   prisma: true
++  sharp: set this to true or false
+
+## pnpm why sharp -r
+sharp@0.33.5
+└── api@0.0.1 (dependencies)
+
+Found 1 version of sharp

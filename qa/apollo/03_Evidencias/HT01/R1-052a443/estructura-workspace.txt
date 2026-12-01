@@ -1,0 +1,63 @@
+# CP-188 / CP-189 · Estructura del workspace · clon limpio de origin/dev @ 052a443ccfb7060978d3c7818f7a3318640e7798
+
+## pnpm-workspace.yaml
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'infra/*'
+allowBuilds:
+  '@parcel/watcher': true
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+
+## turbo.json
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
+    "dev": { "dependsOn": ["^build"], "cache": false, "persistent": true },
+    "lint": { "dependsOn": ["^lint"] },
+    "test": { "dependsOn": ["^build"], "outputs": [] }
+  }
+}
+
+## Proyectos del workspace
+carpeta | name | build | lint | test | depende de @apollo/*
+apps/api | api | sí | sí | sí | @apollo/shared
+apps/client | client | sí | sí | NO | @apollo/ui, @apollo/shared
+apps/worker | @apollo/worker | sí | sí | sí | @apollo/schemas
+packages/game-templates | @apollo/game-templates | sí | sí | sí | @apollo/schemas
+packages/schemas | @apollo/schemas | sí | sí | sí | -
+packages/shared | @apollo/shared | sí | sí | NO | -
+packages/ui | @apollo/ui | sí | sí | NO | -
+infra/cdk | @apollo/infra | sí | sí | sí | -
+
+## Importaciones reales de paquetes compartidos (código .ts/.tsx, sin node_modules, dist ni generated)
+@apollo/schemas: apps/worker (2 archivos), packages/game-templates (1 archivos)
+@apollo/ui: apps/client (2 archivos)
+@apollo/game-templates: SIN CONSUMIDORES
+@apollo/shared: apps/client (34 archivos)
+
+## Workers: dos puntos de entrada
+apps/worker/src: ['index.ts', 'worker-runtime.test.ts']
+apps/api/package.json start:worker = node dist/worker.js
+apps/api/src/worker.ts:
+import 'dotenv/config';
+import { Module } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { JobsModule } from './jobs/jobs.module';
+
+@Module({ imports: [JobsModule] })
+class WorkerProcessModule {}
+
+async function bootstrap() {
+  const app = await NestFactory.createApplicationContext(WorkerProcessModule);
+  app.enableShutdownHooks();
+}
+
+void bootstrap().catch((error: unknown) => {
+  console.error('SQS worker failed to start.', error);
+  process.exitCode = 1;
+});
+

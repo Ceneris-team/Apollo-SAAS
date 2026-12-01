@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT01-04 · CP-183 (diagnóstico) · El código compila: 8 de 8 proyectos sin caché</h1><div class="s">Clon limpio de origin/dev @ 052a443 · pnpm 11.25.0 · Node 24.22.3 · Windows 11 · 01/12/2026 · verify-deps-before-run=false solo para aislar DEF-11</div><pre><span class="h"># DIAGNÓSTICO · pnpm build --force · verify-deps-before-run=false (aísla DEF-11) · pnpm 11.25.0 en PATH</span>
+<span class="">$ turbo run build "--force"</span>
+<span class="">   • Packages in scope: @apollo/game-templates, @apollo/infra, @apollo/schemas, @apollo/shared, @apollo/ui, @apollo/worker, api, client</span>
+<span class="">   • Running build in 8 packages</span>
+<span class="">@apollo/schemas:build: $ tsc -p tsconfig.json</span>
+<span class="">@apollo/infra:build: $ tsc -p tsconfig.json</span>
+<span class="">@apollo/shared:build: $ tsc -p tsconfig.json</span>
+<span class="">@apollo/ui:build: $ tsc -p tsconfig.json</span>
+<span class="">api:build: $ nest build</span>
+<span class="">@apollo/game-templates:build: $ tsc -p tsconfig.json</span>
+<span class="">@apollo/worker:build: $ tsc -p tsconfig.json</span>
+<span class="">client:build: $ tsc -b &amp;&amp; vite build</span>
+<span class="ok"> Tasks:    8 successful, 8 total</span>
+<span class="">Cached:    0 cached, 8 total</span>
+<span class="">  Time:    51.065s </span>
+<span class="ok">exit=0</span></pre></div>

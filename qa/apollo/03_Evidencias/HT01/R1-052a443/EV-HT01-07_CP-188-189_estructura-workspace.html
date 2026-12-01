@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT01-07 · CP-188/189 · Estructura del workspace y uso real de los paquetes</h1><div class="s">Clon limpio de origin/dev @ 052a443 · pnpm 11.25.0 · Node 24.22.3 · Windows 11 · 01/12/2026</div><pre><span class="h">## Proyectos del workspace</span>
+<span class="">carpeta | name | build | lint | test | depende de @apollo/*</span>
+<span class="">apps/api | api | sí | sí | sí | @apollo/shared</span>
+<span class="">apps/client | client | sí | sí | NO | @apollo/ui, @apollo/shared</span>
+<span class="">apps/worker | @apollo/worker | sí | sí | sí | @apollo/schemas</span>
+<span class="">packages/game-templates | @apollo/game-templates | sí | sí | sí | @apollo/schemas</span>
+<span class="">packages/schemas | @apollo/schemas | sí | sí | sí | -</span>
+<span class="">packages/shared | @apollo/shared | sí | sí | NO | -</span>
+<span class="">packages/ui | @apollo/ui | sí | sí | NO | -</span>
+<span class="">infra/cdk | @apollo/infra | sí | sí | sí | -</span>
+<span class="h">## Importaciones reales de paquetes compartidos (código .ts/.tsx, sin node_modules, dist ni generated)</span>
+<span class="">@apollo/schemas: apps/worker (2 archivos), packages/game-templates (1 archivos)</span>
+<span class="">@apollo/ui: apps/client (2 archivos)</span>
+<span class="ko">@apollo/game-templates: SIN CONSUMIDORES</span>
+<span class="">@apollo/shared: apps/client (34 archivos)</span>
+<span class="h">## Workers: dos puntos de entrada</span>
+<span class="">apps/worker/src: ['index.ts', 'worker-runtime.test.ts']</span>
+<span class="">apps/api/package.json start:worker = node dist/worker.js</span>
+<span class="">apps/api/src/worker.ts:</span></pre></div>

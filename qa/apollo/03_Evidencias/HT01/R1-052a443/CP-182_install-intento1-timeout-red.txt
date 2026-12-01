@@ -1,0 +1,111 @@
+11.25.0
+Scope: all 9 workspace projects
+? Verifying lockfile against supply-chain policies (1333 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1193
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1193, reused 18, downloaded 0, added 0
+Progress: resolved 1193, reused 55, downloaded 0, added 0
+Progress: resolved 1193, reused 174, downloaded 0, added 0
+Progress: resolved 1193, reused 241, downloaded 0, added 0
+Progress: resolved 1193, reused 457, downloaded 0, added 0
+Progress: resolved 1193, reused 577, downloaded 0, added 0
+Progress: resolved 1193, reused 631, downloaded 0, added 0
+Progress: resolved 1193, reused 710, downloaded 0, added 0
+[WARN] Tarball download average speed 24 KiB/s (size 110 KiB) is below 50 KiB/s: https://registry.npmjs.org/sharp/-/sharp-0.33.5.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 85 KiB) is below 50 KiB/s: https://registry.npmjs.org/@aws-sdk/client-sqs/-/client-sqs-3.1181.0.tgz (GET)
+Progress: resolved 1193, reused 770, downloaded 0, added 0
+Progress: resolved 1193, reused 890, downloaded 0, added 0
+Progress: resolved 1193, reused 970, downloaded 0, added 0
+Progress: resolved 1193, reused 1024, downloaded 0, added 0
+Progress: resolved 1193, reused 1064, downloaded 0, added 0
+Progress: resolved 1193, reused 1086, downloaded 0, added 0
+Progress: resolved 1193, reused 1131, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\<usuario>\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 1193, reused 1168, downloaded 5, added 4
+Progress: resolved 1193, reused 1169, downloaded 8, added 6
+[WARN] Request took 18656ms: https://registry.npmjs.org/@aws-sdk%2Fclient-sqs
+[WARN] Request took 19230ms: https://registry.npmjs.org/@aws-cdk%2Fcloud-assembly-schema
+Progress: resolved 1193, reused 1170, downloaded 8, added 9
+Progress: resolved 1193, reused 1170, downloaded 9, added 12
+Progress: resolved 1193, reused 1170, downloaded 9, added 15
+Progress: resolved 1193, reused 1170, downloaded 9, added 19
+[WARN] Tarball download average speed 20 KiB/s (size 210 KiB) is below 50 KiB/s: https://registry.npmjs.org/@aws-cdk/cloud-assembly-schema/-/cloud-assembly-schema-55.7.0.tgz (GET)
+Progress: resolved 1193, reused 1171, downloaded 9, added 20
+[WARN] Tarball download average speed 19 KiB/s (size 411 KiB) is below 50 KiB/s: https://registry.npmjs.org/@aws-sdk/client-s3/-/client-s3-3.1181.0.tgz (GET)
+Progress: resolved 1193, reused 1172, downloaded 10, added 25
+Progress: resolved 1193, reused 1172, downloaded 10, added 27
+Progress: resolved 1193, reused 1172, downloaded 10, added 28
+Progress: resolved 1193, reused 1172, downloaded 10, added 29
+Progress: resolved 1193, reused 1172, downloaded 10, added 30
+Progress: resolved 1193, reused 1172, downloaded 10, added 34
+Progress: resolved 1193, reused 1172, downloaded 11, added 39
+Progress: resolved 1193, reused 1172, downloaded 11, added 41
+Progress: resolved 1193, reused 1172, downloaded 11, added 45
+Progress: resolved 1193, reused 1172, downloaded 11, added 53
+Progress: resolved 1193, reused 1172, downloaded 11, added 58
+Progress: resolved 1193, reused 1172, downloaded 11, added 71
+[WARN] Tarball download average speed 22 KiB/s (size 750 KiB) is below 50 KiB/s: https://registry.npmjs.org/constructs/-/constructs-10.8.1.tgz (GET)
+Progress: resolved 1193, reused 1172, downloaded 12, added 109
+Progress: resolved 1193, reused 1172, downloaded 12, added 113
+Progress: resolved 1193, reused 1172, downloaded 12, added 116
+[WARN] Tarball download average speed 15 KiB/s (size 569 KiB) is below 50 KiB/s: https://registry.npmjs.org/zod/-/zod-3.25.76.tgz (GET)
+Progress: resolved 1193, reused 1172, downloaded 12, added 121
+[WARN] Request took 17441ms: https://registry.npmjs.org/@aws-sdk%2Fclient-sqs
+Progress: resolved 1193, reused 1172, downloaded 12, added 141
+Progress: resolved 1193, reused 1172, downloaded 12, added 145
+Progress: resolved 1193, reused 1172, downloaded 12, added 153
+Progress: resolved 1193, reused 1172, downloaded 13, added 178
+Progress: resolved 1193, reused 1172, downloaded 13, added 265
+Progress: resolved 1193, reused 1172, downloaded 13, added 332
+Progress: resolved 1193, reused 1172, downloaded 13, added 399
+Progress: resolved 1193, reused 1172, downloaded 13, added 566
+Progress: resolved 1193, reused 1172, downloaded 13, added 696
+Progress: resolved 1193, reused 1172, downloaded 13, added 813
+Progress: resolved 1193, reused 1172, downloaded 13, added 971
+Progress: resolved 1193, reused 1172, downloaded 13, added 1065
+Progress: resolved 1193, reused 1172, downloaded 13, added 1157
+Progress: resolved 1193, reused 1172, downloaded 13, added 1177
+Progress: resolved 1193, reused 1172, downloaded 13, added 1178
+Progress: resolved 1193, reused 1172, downloaded 13, added 1183
+Progress: resolved 1193, reused 1172, downloaded 13, added 1185
+Progress: resolved 1193, reused 1172, downloaded 13, added 1186
+[WARN] GET https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-4.10.38.tgz error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/aws-cdk-lib/-/aws-cdk-lib-2.278.0.tgz error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/aws-cdk/-/aws-cdk-2.1149.0.tgz error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.65.tgz error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.33.5.tgz error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@aws-cdk/asset-awscli-v1/-/asset-awscli-v1-2.2.297.tgz error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@aws-cdk/asset-node-proxy-agent-v6/-/asset-node-proxy-agent-v6-2.1.3.tgz error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] Request took 25549ms: https://registry.npmjs.org/aws-cdk-lib
+[WARN] Request took 35903ms: https://registry.npmjs.org/aws-cdk
+[WARN] Request took 23467ms: https://registry.npmjs.org/constructs
+[WARN] Request took 10202ms: https://registry.npmjs.org/pdfjs-dist
+[WARN] Request took 12632ms: https://registry.npmjs.org/turbo
+[WARN] Request took 21291ms: https://registry.npmjs.org/zod
+✓ Lockfile passes supply-chain policies (1333 entries in 2m 10.8s)
+[WARN] GET https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-4.10.38.tgz error (23). Will retry in 1 minute. 1 retries left.
+[WARN] GET https://registry.npmjs.org/aws-cdk-lib/-/aws-cdk-lib-2.278.0.tgz error (23). Will retry in 1 minute. 1 retries left.
+[WARN] GET https://registry.npmjs.org/aws-cdk/-/aws-cdk-2.1149.0.tgz error (23). Will retry in 1 minute. 1 retries left.
+[WARN] GET https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.65.tgz error (23). Will retry in 1 minute. 1 retries left.
+[WARN] GET https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.33.5.tgz error (23). Will retry in 1 minute. 1 retries left.
+[WARN] GET https://registry.npmjs.org/@aws-cdk/asset-awscli-v1/-/asset-awscli-v1-2.2.297.tgz error (23). Will retry in 1 minute. 1 retries left.
+[WARN] GET https://registry.npmjs.org/@aws-cdk/asset-node-proxy-agent-v6/-/asset-node-proxy-agent-v6-2.1.3.tgz error (23). Will retry in 1 minute. 1 retries left.
+[WARN] Tarball download average speed 42 KiB/s (size 1514 KiB) is below 50 KiB/s: https://registry.npmjs.org/@aws-cdk/asset-node-proxy-agent-v6/-/asset-node-proxy-agent-v6-2.1.3.tgz (GET)
+Progress: resolved 1193, reused 1172, downloaded 14, added 1186
+Progress: resolved 1193, reused 1172, downloaded 14, added 1187
+[23] The operation was aborted due to timeout
+
+TimeoutError: The operation was aborted due to timeout
+    at new DOMException (node:internal/per_context/domexception:76:18)
+    at Timeout._onTimeout (node:internal/abort_controller:210:9)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)
+
+real	4m12.830s
+user	0m0.045s
+sys	0m0.151s
+exit=1

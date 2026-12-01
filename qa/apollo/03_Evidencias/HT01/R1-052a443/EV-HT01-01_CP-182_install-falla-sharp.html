@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT01-01 · CP-182 · pnpm install --frozen-lockfile termina con exit 1 (3 de 3)</h1><div class="s">Clon limpio de origin/dev @ 052a443 · pnpm 11.25.0 · Node 24.22.3 · Windows 11 · 01/12/2026</div><div class="s" style="margin-top:8px"><b>Instalación (intento con red estable)</b></div><pre><span class="h"># CP-182 · pnpm install --frozen-lockfile en clon limpio de origin/dev @ 052a443ccfb7060978d3c7818f7a3318640e7798</span>
+<span class="">Lockfile is up to date, resolution step is skipped</span>
+<span class="">Packages: +1193</span>
+<span class="">apps/api postinstall$ prisma generate</span>
+<span class="">apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 290ms</span>
+<span class="ko">[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5</span>
+<span class="">Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.</span>
+<span class="">real	8m50.016s</span>
+<span class="ko">exit=1</span></pre><div class="s" style="margin-top:8px"><b>Repeticiones y estado del clon tras instalar</b></div><pre><span class="h">## Repetición 2</span>
+<span class="ko">[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5</span>
+<span class="h">## Repetición 3</span>
+<span class="ko">[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5</span>
+<span class="h">## git status y diff tras la instalación</span>
+<span class=""> M pnpm-workspace.yaml</span>
+<span class="">+  sharp: set this to true or false</span>
+<span class="h">## pnpm why sharp -r</span>
+<span class="">sharp@0.33.5</span>
+<span class="">└── api@0.0.1 (dependencies)</span></pre></div>

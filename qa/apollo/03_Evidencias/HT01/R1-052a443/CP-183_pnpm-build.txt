@@ -1,0 +1,31 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 17m ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+apps/api postinstall$ prisma generate
+apps/api postinstall: Loaded Prisma config from prisma.config.ts.
+apps/api postinstall: Prisma schema loaded from prisma\schema.prisma.
+apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 271ms
+apps/api postinstall: Done
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+[ERROR] Command failed with exit code 1: "C:\Users\<usuario>\AppData\Local\SIGMA-local\node-v24.22.3-win-x64\node.exe" "C:\Users\<usuario>\AppData\Local\node\corepack\v1\pnpm\11.25.0\bin\pnpm.mjs" install
+
+pnpm: Command failed with exit code 1: "C:\Users\<usuario>\AppData\Local\SIGMA-local\node-v24.22.3-win-x64\node.exe" "C:\Users\<usuario>\AppData\Local\node\corepack\v1\pnpm\11.25.0\bin\pnpm.mjs" install
+    at getFinalError (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:89986:14)
+    at makeError (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:92293:21)
+    at getSyncResult (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:94137:10)
+    at spawnSubprocessSync (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:94097:14)
+    at execaCoreSync (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:94027:23)
+    at callBoundExeca (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:96555:23)
+    at boundExeca (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:96532:49)
+    at sync2 (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:96691:10)
+    at runPnpmCli (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:276904:5)
+    at runDepsStatusCheck (file:///<corepack>/v1/pnpm/11.25.0/dist/pnpm.mjs:278122:7)
+
+real	0m4.657s
+user	0m0.030s
+sys	0m0.090s
+exit=1

@@ -1,0 +1,39 @@
+# CP-187 · Lint negativo · archivos temporales (borrados al final)
+## packages/schemas/src/qa-tmp-violaciones.ts
+export const saludo = "hola";
+const sinUso = 1
+export function suma(a:number,b:number){return a+b}
+## apps/api/src/qa-tmp-sin-semi.ts
+export const apiSinPuntoYComa = 'x'
+
+## 1) pnpm lint con violaciones → se espera exit≠0
+client:lint: Found 0 warnings and 0 errors.
+@apollo/schemas:lint: C:\Users\<usuario>\AppData\Local\Temp\claude\3a81d47d45af68ca\aef4209d-ed3c-4c65-b7d7-5a85c3ac7467\scratchpad\ht01\repo\packages\schemas\src\qa-tmp-violaciones.ts
+@apollo/schemas:lint:   1:23  error  Replace `"hola";` with `'hola'`                                                     prettier/prettier
+@apollo/schemas:lint:   2:7   error  'sinUso' is assigned a value but never used                                         @typescript-eslint/no-unused-vars
+@apollo/schemas:lint:   3:24  error  Replace `number,b:number){return·a+b` with `·number,·b:·number)·{⏎··return·a·+·b⏎`  prettier/prettier
+@apollo/schemas:lint: ✖ 3 problems (3 errors, 0 warnings)
+@apollo/schemas:lint:   2 errors and 0 warnings potentially fixable with the `--fix` option.
+ Tasks:    4 successful, 6 total
+Failed:    @apollo/schemas#lint
+exit=1
+
+## 2) pnpm format → corrige el formato
+apps/api/src/qa-tmp-sin-semi.ts 3ms
+packages/schemas/src/qa-tmp-violaciones.ts 2ms
+--- después de format:
+export const saludo = 'hola'
+const sinUso = 1
+export function suma(a: number, b: number) {
+  return a + b
+}
+export const apiSinPuntoYComa = 'x';
+
+## 3) eslint tras format → queda solo la regla de estilo (no-unused-vars)
+
+C:\Users\<usuario>\AppData\Local\Temp\claude\3a81d47d45af68ca\aef4209d-ed3c-4c65-b7d7-5a85c3ac7467\scratchpad\ht01\repo\packages\schemas\src\qa-tmp-violaciones.ts
+  2:7  error  'sinUso' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit=1

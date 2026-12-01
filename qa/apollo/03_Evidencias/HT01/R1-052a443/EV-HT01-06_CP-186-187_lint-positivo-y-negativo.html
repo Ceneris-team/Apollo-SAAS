@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT01-06 · CP-186/187 · Lint limpio y reglas aplicadas sobre un cambio con violaciones</h1><div class="s">Clon limpio de origin/dev @ 052a443 · pnpm 11.25.0 · Node 24.22.3 · Windows 11 · 01/12/2026</div><div class="s" style="margin-top:8px"><b>CP-186 · pnpm lint sobre el código de dev</b></div><pre><span class="h"># DIAGNÓSTICO · pnpm lint · verify-deps-before-run=false</span>
+<span class="ok">client:lint: Found 0 warnings and 0 errors.</span>
+<span class="ok"> Tasks:    8 successful, 8 total</span>
+<span class="ok">All matched files use Prettier code style!</span>
+<span class="ok">exit=0</span></pre><div class="s" style="margin-top:8px"><b>CP-187 · archivo temporal con violaciones → lint falla, format corrige</b></div><pre><span class="h">## packages/schemas/src/qa-tmp-violaciones.ts</span>
+<span class="h">## apps/api/src/qa-tmp-sin-semi.ts</span>
+<span class="h">## 1) pnpm lint con violaciones → se espera exit≠0</span>
+<span class="ok">client:lint: Found 0 warnings and 0 errors.</span>
+<span class="ko">@apollo/schemas:lint:   1:23  error  Replace `"hola";` with `'hola'`                                                     prettier/prettier</span>
+<span class="ko">@apollo/schemas:lint:   2:7   error  'sinUso' is assigned a value but never used                                         @typescript-eslint/no-unused-vars</span>
+<span class="ko">@apollo/schemas:lint:   3:24  error  Replace `number,b:number){return·a+b` with `·number,·b:·number)·{⏎··return·a·+·b⏎`  prettier/prettier</span>
+<span class="ko">@apollo/schemas:lint: ✖ 3 problems (3 errors, 0 warnings)</span>
+<span class="ko">@apollo/schemas:lint:   2 errors and 0 warnings potentially fixable with the `--fix` option.</span>
+<span class="ko">Failed:    @apollo/schemas#lint</span>
+<span class="ko">exit=1</span>
+<span class="h">## 2) pnpm format → corrige el formato</span>
+<span class="">apps/api/src/qa-tmp-sin-semi.ts 3ms</span>
+<span class="">packages/schemas/src/qa-tmp-violaciones.ts 2ms</span>
+<span class="">export const apiSinPuntoYComa = 'x';</span>
+<span class="h">## 3) eslint tras format → queda solo la regla de estilo (no-unused-vars)</span>
+<span class="ko">  2:7  error  'sinUso' is assigned a value but never used  @typescript-eslint/no-unused-vars</span>
+<span class="ko">✖ 1 problem (1 error, 0 warnings)</span>
+<span class="ko">exit=1</span></pre></div>

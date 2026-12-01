@@ -1,0 +1,114 @@
+# DIAGNÓSTICO · pnpm test · verify-deps-before-run=false
+$ turbo run test
+
+   • Packages in scope: @apollo/game-templates, @apollo/infra, @apollo/schemas, @apollo/shared, @apollo/ui, @apollo/worker, api, client
+   • Running test in 8 packages
+   • Remote caching disabled
+
+@apollo/schemas:test: cache miss, executing 88ca3dde062269d0
+@apollo/infra:test: cache miss, executing 232ba773d4ebc1f9
+@apollo/ui:build: cache hit, replaying logs 276773f0b13842cd
+@apollo/schemas:build: cache hit, replaying logs 8357dd1a293e6bdc
+@apollo/ui:build: $ tsc -p tsconfig.json
+@apollo/schemas:build: $ tsc -p tsconfig.json
+@apollo/shared:build: cache hit, replaying logs 935757c03dd43695
+@apollo/shared:build: $ tsc -p tsconfig.json
+@apollo/worker:test: cache miss, executing b17429d2b7c19c71
+api:test: cache miss, executing c284f8e87a27321d
+@apollo/game-templates:test: cache miss, executing e1fa472dc6a1a293
+@apollo/schemas:test: $ pnpm run build && node --test dist/schemas.test.js
+@apollo/infra:test: $ pnpm run build && node --test dist/test/infra.test.js
+@apollo/worker:test: $ pnpm run build && node --test dist/worker-runtime.test.js
+api:test: $ jest
+@apollo/game-templates:test: $ pnpm run build && node --test dist/game-templates.test.js
+@apollo/schemas:test: $ tsc -p tsconfig.json
+@apollo/infra:test: $ tsc -p tsconfig.json
+@apollo/worker:test: $ tsc -p tsconfig.json
+@apollo/game-templates:test: $ tsc -p tsconfig.json
+@apollo/game-templates:test: ✔ exports uniquely identified game templates with valid versions (2.1462ms)
+@apollo/game-templates:test: ℹ tests 1
+@apollo/game-templates:test: ℹ suites 0
+@apollo/game-templates:test: ℹ pass 1
+@apollo/game-templates:test: ℹ fail 0
+@apollo/game-templates:test: ℹ cancelled 0
+@apollo/game-templates:test: ℹ skipped 0
+@apollo/game-templates:test: ℹ todo 0
+@apollo/game-templates:test: ℹ duration_ms 473.5903
+@apollo/worker:test: ✔ dispatches a message to its registered worker handler (2.6118ms)
+@apollo/worker:test: ✔ acknowledges a message only after its handler succeeds (6.2149ms)
+@apollo/worker:test: ✔ does not acknowledge a message if its handler fails (1.9464ms)
+@apollo/worker:test: ℹ tests 3
+@apollo/worker:test: ℹ suites 0
+@apollo/worker:test: ℹ pass 3
+@apollo/worker:test: ℹ fail 0
+@apollo/worker:test: ℹ cancelled 0
+@apollo/worker:test: ℹ skipped 0
+@apollo/worker:test: ℹ todo 0
+@apollo/worker:test: ℹ duration_ms 2669.0262
+@apollo/schemas:test: ✔ job schema validates versioned messages and rejects unknown envelope fields (9.7409ms)
+@apollo/schemas:test: ✔ training input trims required text and defaults the minimum grade (2.6623ms)
+@apollo/schemas:test: ℹ tests 2
+@apollo/schemas:test: ℹ suites 0
+@apollo/schemas:test: ℹ pass 2
+@apollo/schemas:test: ℹ fail 0
+@apollo/schemas:test: ℹ cancelled 0
+@apollo/schemas:test: ℹ skipped 0
+@apollo/schemas:test: ℹ todo 0
+@apollo/schemas:test: ℹ duration_ms 2341.6073
+api:test: PASS src/preguntas/politica.spec.ts (9.117 s)
+api:test: PASS src/preguntas/preguntas.service.spec.ts (10.068 s)
+api:test: PASS src/capsulas/diapositivas.service.spec.ts (10.978 s)
+api:test: PASS src/materiales/render.worker.spec.ts (10.948 s)
+api:test: PASS src/uploads/uploads.service.spec.ts (11.122 s)
+api:test: PASS src/materiales/materiales.service.spec.ts (11.235 s)
+api:test: PASS src/capsulas/capsulas.service.spec.ts (11.12 s)
+api:test: PASS src/capsulas/politica.spec.ts
+api:test: PASS src/materiales/reintentar-render.spec.ts
+api:test: PASS src/capsulas/video.service.spec.ts
+api:test: PASS src/materiales/politica.spec.ts
+api:test: [31m[Nest] 31072  - [39m01/12/2026, 4:30:25 p. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mJob 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on attempt 4/4: Processor failed[39m
+api:test: [31m[Nest] 31072  - [39m01/12/2026, 4:30:25 p. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mJob 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on attempt 1/4: Temporary processor failure[39m
+api:test: PASS src/jobs/jobs.worker.spec.ts
+api:test: PASS src/prisma/database-url.spec.ts
+api:test: PASS src/capacitaciones/capacitaciones.spec.ts (13.409 s)
+api:test: PASS src/materiales/render.spec.ts
+api:test: PASS src/sedes/sedes.spec.ts (13.791 s)
+api:test: PASS src/organizacion/organizacion.spec.ts (14.037 s)
+api:test: [31m[Nest] 27024  - [39m01/12/2026, 4:30:26 p. m. [31m  ERROR[39m [38;5;3m[JobsService] [39m[31mCould not enqueue job 184e0905-c0c0-40bb-9698-51cd9872494b: Access denied[39m
+api:test: PASS src/jobs/jobs.service.spec.ts
+api:test: PASS src/empresas/empresas.spec.ts (14.086 s)
+api:test: PASS src/materiales/s3.almacen.spec.ts
+api:test: PASS src/usuarios/usuarios.spec.ts (14.615 s)
+api:test: PASS src/app.controller.spec.ts
+api:test: PASS src/auth/auth.spec.ts (18.306 s)
+api:test: PASS src/auth/authorization-matrix.spec.ts (20.41 s)
+api:test: PASS src/materiales/render.integracion.spec.ts (15.432 s)
+api:test: PASS src/usuarios/carga/carga-usuarios.spec.ts (33.964 s)
+api:test: 
+api:test: Test Suites: 26 passed, 26 total
+api:test: Tests:       629 passed, 629 total
+api:test: Snapshots:   0 total
+api:test: Time:        44.212 s
+api:test: Ran all test suites.
+@apollo/infra:test: ✔ creates public, private application, and isolated database subnet tiers (8071.1374ms)
+@apollo/infra:test: ✔ keeps RDS private and configures S3 and the SQS dead-letter policy (1913.3338ms)
+@apollo/infra:test: ✔ runs API and worker tasks privately behind CloudFront and a public load balancer (1895.569ms)
+@apollo/infra:test: ✔ isolates dev, qa, and prod resources and enables production backups (1439.9004ms)
+@apollo/infra:test: ℹ tests 4
+@apollo/infra:test: ℹ suites 0
+@apollo/infra:test: ℹ pass 4
+@apollo/infra:test: ℹ fail 0
+@apollo/infra:test: ℹ cancelled 0
+@apollo/infra:test: ℹ skipped 0
+@apollo/infra:test: ℹ todo 0
+@apollo/infra:test: ℹ duration_ms 17696.6804
+
+ Tasks:    8 successful, 8 total
+Cached:    3 cached, 8 total
+  Time:    58.444s 
+
+
+real	1m0.088s
+user	0m0.075s
+sys	0m0.137s
+exit=0

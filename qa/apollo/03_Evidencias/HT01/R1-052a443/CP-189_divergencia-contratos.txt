@@ -1,0 +1,14 @@
+# CP-189 · Mismo dato validado por @apollo/schemas (zod) y por la API (Ajv / class-validator) · origin/dev 052a443
+┌─────────┬─────────────────────┬───────────────────────────────────┬─────────────┬───────┬──────────┐
+│ (index) │ contrato            │ caso                              │ schemas_zod │ api   │ coincide │
+├─────────┼─────────────────────┼───────────────────────────────────┼─────────────┼───────┼──────────┤
+│ 0       │ 'JobMessage'        │ 'Mensaje válido'                  │ true        │ true  │ true     │
+│ 1       │ 'JobMessage'        │ 'jobId con versión 0 (no RFC)'    │ true        │ false │ false    │
+│ 2       │ 'JobMessage'        │ 'createdAt sin hora ISO'          │ false       │ true  │ false    │
+│ 3       │ 'JobMessage'        │ 'createdAt fecha corta'           │ false       │ false │ true     │
+│ 4       │ 'CrearCapacitacion' │ 'Capacitación válida'             │ true        │ true  │ true     │
+│ 5       │ 'CrearCapacitacion' │ 'notaMinima con 3 decimales'      │ true        │ false │ false    │
+│ 6       │ 'CrearCapacitacion' │ 'duracionMinutos como texto "30"' │ false       │ false │ true     │
+└─────────┴─────────────────────┴───────────────────────────────────┴─────────────┴───────┴──────────┘
+3 de 7 entradas reciben un resultado distinto según el contrato que se use.
+exit=0
