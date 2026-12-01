@@ -58,6 +58,8 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.completar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'MaterialesController.cancelar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'MaterialesController.reintentar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'MaterialesController.reintentarRender': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapsulasController.diapositivas': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'CapsulasController.listar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'CapsulasController.crear': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
   'CapsulasController.reordenar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },

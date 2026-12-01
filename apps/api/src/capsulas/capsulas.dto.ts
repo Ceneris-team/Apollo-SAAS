@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer';
 import {
-  ArrayMaxSize, ArrayUnique, IsArray, IsEnum, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, MaxLength, Min, ValidateIf,
+  ArrayMaxSize, ArrayUnique, IsArray, IsEnum, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, Max, MaxLength, Min, ValidateIf,
 } from 'class-validator';
 import { TipoCapsula } from '../generated/prisma/enums';
 import { MAX_CAPSULAS } from './politica';
@@ -37,4 +37,11 @@ export class ReordenarCapsulasDto {
 
 export class VersionDto {
   @IsOptional() @Transform(({ value }) => (value === undefined ? undefined : Number(value))) @IsInt() @Min(0) version?: number;
+}
+
+const entero = ({ value }: { value: unknown }) => (value === undefined || value === '' ? undefined : Number(value));
+/** HU-20: tramo de diapositivas que recibirá URLs firmadas. */
+export class TramoDiapositivasDto {
+  @IsOptional() @Transform(entero) @IsInt() @Min(1) desde?: number;
+  @IsOptional() @Transform(entero) @IsInt() @Min(1) @Max(40) cantidad?: number;
 }

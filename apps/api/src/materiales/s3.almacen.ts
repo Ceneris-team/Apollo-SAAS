@@ -1,7 +1,8 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
-import { S3Client, CreateMultipartUploadCommand, UploadPartCommand, ListPartsCommand, CompleteMultipartUploadCommand, AbortMultipartUploadCommand, HeadObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, CreateMultipartUploadCommand, UploadPartCommand, ListPartsCommand, CompleteMultipartUploadCommand, AbortMultipartUploadCommand, HeadObjectCommand, GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { AlmacenMaterial, Parte } from './almacen';
@@ -64,5 +65,14 @@ export class S3Almacen extends AlmacenMaterial {
     } });
     await pipeline(r.Body as Readable, acotar, createWriteStream(destino), { signal: AbortSignal.timeout(180_000) });
     if (recibidos !== limite) throw new Error('Descarga incompleta');
+  }
+  async subir(Key: string, ruta: string, ContentType: string, CacheControl: string) {
+    const { Bucket, client } = this.config();
+    const { size } = await stat(ruta);
+    await client.send(new PutObjectCommand({ Bucket, Key, Body: createReadStream(ruta), ContentLength: size, ContentType, CacheControl, ServerSideEncryption: 'AES256' }));
+  }
+  async firmarLectura(Key: string, firmadoEn: Date, segundos: number) {
+    const { Bucket, client } = this.config();
+    return getSignedUrl(client, new GetObjectCommand({ Bucket, Key }), { expiresIn: segundos, signingDate: firmadoEn });
   }
 }

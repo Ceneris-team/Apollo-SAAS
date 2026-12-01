@@ -1,0 +1,63 @@
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import type { UsuarioSesion } from '../auth/decoradores';
+import { filtroCapacitacion } from '../capacitaciones/acceso';
+import { AlmacenMaterial } from '../materiales/almacen';
+import { ANCHOS_RENDER, claveImagen, ventanaFirma, type AnchoRender, type ManifiestoRender } from '../materiales/render';
+
+/** Diapositivas con URL firmada por petición: las primeras se piden de inmediato y el resto al avanzar. */
+export const CANTIDAD_POR_DEFECTO = 6;
+export const MAX_CANTIDAD = 40;
+
+/** Páginas del archivo que muestra la cápsula, acotadas al render real. */
+export function paginasCapsula(contenido: unknown, paginas: number) {
+  const c = contenido as { desde?: number; hasta?: number | null };
+  const desde = Math.max(1, Math.min(c.desde ?? 1, paginas));
+  const hasta = Math.max(desde, Math.min(c.hasta ?? paginas, paginas));
+  return { desde, hasta };
+}
+
+@Injectable()
+export class DiapositivasService {
+  constructor(private readonly db: PrismaService, private readonly almacen: AlmacenMaterial) {}
+
+  /**
+   * HU-20: diapositivas de una cápsula. Todas llevan dimensiones y vista previa
+   * (para reservar el espacio y mostrar algo al instante); solo el tramo pedido
+   * lleva URLs, así la primera respuesta es pequeña también en 4G.
+   */
+  async listar(s: UsuarioSesion, cursoId: string, capsulaId: string, desde = 1, cantidad = CANTIDAD_POR_DEFECTO) {
+    const curso = await this.db.capacitacion.findFirst({ where: filtroCapacitacion(s, cursoId), select: { id: true } });
+    if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
+    const capsula = await this.db.capsula.findFirst({
+      where: { id: capsulaId, capacitacionId: cursoId },
+      include: { material: { select: { renderEstado: true, renderMotivo: true, render: true } } },
+    });
+    if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
+    if (capsula.tipo !== 'DIAPOSITIVAS' || !capsula.material) throw new BadRequestException('Esta cápsula no es de diapositivas.');
+
+    const base = { capsula: { id: capsula.id, titulo: capsula.titulo }, anchos: [...ANCHOS_RENDER] };
+    const { renderEstado, renderMotivo } = capsula.material;
+    const render = capsula.material.render as ManifiestoRender | null;
+    if (renderEstado === 'ERROR') return { ...base, estado: 'ERROR' as const, motivo: renderMotivo, total: 0, expiraEn: null, diapositivas: [] };
+    if (renderEstado !== 'LISTO' || !render) return { ...base, estado: 'PROCESANDO' as const, motivo: null, total: 0, expiraEn: null, diapositivas: [] };
+
+    const rango = paginasCapsula(capsula.contenido, render.paginas);
+    const total = rango.hasta - rango.desde + 1;
+    const inicio = Math.max(1, Math.min(desde, total));
+    const fin = Math.min(total, inicio + Math.max(1, Math.min(cantidad, MAX_CANTIDAD)) - 1);
+    const { firmadoEn, segundos, expiraEn } = ventanaFirma();
+
+    const diapositivas = await Promise.all(Array.from({ length: total }, async (_, i) => {
+      const numero = i + 1;
+      const pagina = rango.desde + i;
+      const hoja = render.hojas[pagina - 1];
+      const conUrl = numero >= inicio && numero <= fin;
+      const urls = conUrl
+        ? Object.fromEntries(await Promise.all(ANCHOS_RENDER.map(async a => [a, await this.almacen.firmarLectura(claveImagen(render.prefijo, pagina, a), firmadoEn, segundos)] as const))) as Record<AnchoRender, string>
+        : undefined;
+      return { numero, pagina, ancho: hoja.ancho, alto: hoja.alto, lqip: hoja.lqip, ...(urls ? { urls } : {}) };
+    }));
+    return { ...base, estado: 'LISTO' as const, motivo: null, total, expiraEn: expiraEn.toISOString(), diapositivas };
+  }
+}

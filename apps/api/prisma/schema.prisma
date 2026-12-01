@@ -263,6 +263,14 @@ enum EstadoMaterial {
   ERROR
   CANCELADO
 }
+/// HU-20: generación de imágenes por diapositiva (PDF, PPT, PPTX).
+enum EstadoRender {
+  NO_APLICA
+  PENDIENTE
+  PROCESANDO
+  LISTO
+  ERROR
+}
 model MaterialCapacitacion {
   id String @id @default(uuid()) @db.Uuid
   capacitacionId String @map("capacitacion_id") @db.Uuid
@@ -284,7 +292,17 @@ model MaterialCapacitacion {
   creadoPor Usuario @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   capacitacion Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   capsulas Capsula[]
+  /// HU-20: imágenes por diapositiva. Independiente de `estado`: el material
+  /// puede estar LISTO mientras sus diapositivas aún se generan.
+  renderEstado EstadoRender @default(NO_APLICA) @map("render_estado")
+  renderMotivo String? @map("render_motivo") @db.VarChar(500)
+  /// Manifiesto: {version, prefijo, paginas, anchos, hojas: [{ancho, alto, lqip}]}
+  render Json?
+  renderIntentos Int @default(0) @map("render_intentos")
+  renderLeaseHasta DateTime? @map("render_lease_hasta")
+  renderLeaseToken String? @map("render_lease_token") @db.Uuid
   @@unique([capacitacionId, clienteId])
+  @@index([renderEstado, renderLeaseHasta])
   @@index([estado, leaseHasta])
   @@map("materiales_capacitacion")
 }

@@ -9,7 +9,8 @@ import { PARTE_BYTES, validarArchivo, validarPartes } from './politica';
 import type { MaterialCapacitacion } from '../generated/prisma/client';
 
 export function publico(m: MaterialCapacitacion) {
-  return { id: m.id, clienteId: m.clienteId, nombre: m.nombre, bytes: m.bytes, estado: m.estado, motivo: m.motivo, metadatos: m.metadatos, hashes: m.hashes, creadoEn: m.creadoEn };
+  return { id: m.id, clienteId: m.clienteId, nombre: m.nombre, bytes: m.bytes, estado: m.estado, motivo: m.motivo, metadatos: m.metadatos, hashes: m.hashes, creadoEn: m.creadoEn,
+    renderEstado: m.renderEstado, renderMotivo: m.renderMotivo };
 }
 @Injectable()
 export class MaterialesService {
@@ -99,6 +100,13 @@ export class MaterialesService {
     const r = await this.db.materialCapacitacion.updateMany({ where: { id, estado: 'SUBIENDO' }, data: { estado: 'CANCELADO' } });
     if (!r.count) throw new ConflictException('El archivo ya se está procesando.');
     if (m.uploadId) await this.almacen.cancelar(m.claveS3, m.uploadId);
+    return publico(await this.db.materialCapacitacion.findUniqueOrThrow({ where: { id } }));
+  }
+  /** HU-20: vuelve a poner en cola la generación de diapositivas que terminó en error. */
+  async reintentarRender(s: UsuarioSesion, cursoId: string, id: string) {
+    const m = await this.material(s, cursoId, id);
+    if (m.renderEstado !== 'ERROR') throw new ConflictException('Las diapositivas de este material no están en error.');
+    await this.db.materialCapacitacion.updateMany({ where: { id, renderEstado: 'ERROR' }, data: { renderEstado: 'PENDIENTE', renderMotivo: null, renderIntentos: 0, renderLeaseHasta: null, renderLeaseToken: null } });
     return publico(await this.db.materialCapacitacion.findUniqueOrThrow({ where: { id } }));
   }
   async reintentar(s: UsuarioSesion, cursoId: string, id: string) {

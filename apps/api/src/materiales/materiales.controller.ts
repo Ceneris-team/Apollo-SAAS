@@ -22,6 +22,8 @@ export class MaterialesController {
   cancelar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string, @Param('id', ParseUUIDPipe) id: string) { return this.servicio.cancelar(s,c,id); }
   @Post(':id/reintentar')
   reintentar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string, @Param('id', ParseUUIDPipe) id: string) { return this.servicio.reintentar(s,c,id); }
+  @Post(':id/reintentar-render')
+  reintentarRender(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string, @Param('id', ParseUUIDPipe) id: string) { return this.servicio.reintentarRender(s,c,id); }
 }
 
 @Roles('SUPERADMIN')

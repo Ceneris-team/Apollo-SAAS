@@ -8,6 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenMaterial } from './almacen';
 import { validarPartes } from './politica';
+import { motivoSeguro } from './errores';
 import type { Prisma } from '../generated/prisma/client';
 
 @Injectable()
@@ -52,16 +53,12 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
         const { stdout } = await promisify(execFile)(process.execPath, ['--max-old-space-size=3072', resolve(__dirname, '../../scripts/inspeccionar-material.cjs'), archivo, m.extension], { timeout: 180_000, maxBuffer: 1024*1024, windowsHide: true });
         const resultado = JSON.parse(stdout) as { ok: boolean; motivo?: string; metadatos?: Prisma.InputJsonObject };
         if (!resultado.ok || !resultado.metadatos) throw new Error(resultado.motivo || 'El archivo no se pudo verificar.');
-        await this.db.materialCapacitacion.updateMany({ where: { id: m.id, leaseToken: token }, data: { estado: 'LISTO', motivo: null, metadatos: resultado.metadatos, leaseHasta: null, leaseToken: null } });
+        await this.db.materialCapacitacion.updateMany({ where: { id: m.id, leaseToken: token }, data: { estado: 'LISTO', motivo: null, metadatos: resultado.metadatos, leaseHasta: null, leaseToken: null,
+          // HU-20: los documentos quedan en cola para generar sus diapositivas.
+          renderEstado: ['pdf', 'ppt', 'pptx'].includes(m.extension) ? 'PENDIENTE' : 'NO_APLICA', renderIntentos: 0 } });
       } catch (e) {
-        // Nunca publicar respuestas de AWS que podrían revelar bucket, claves o URLs.
-        const nombre = (e as { name?: string }).name;
-        const motivo = nombre && ['AccessDenied', 'CredentialsProviderError', 'NoSuchBucket'].includes(nombre)
-          ? 'No se pudo acceder al almacenamiento. Contacta al administrador y reintenta.'
-          : nombre === 'NoSuchUpload' ? 'La subida caducó. Selecciona el archivo y crea una carga nueva.'
-          : (e as { killed?: boolean }).killed ? 'La verificación excedió el tiempo o los recursos disponibles. Reintenta o divide el material.'
-          : e instanceof Error && e.name === 'Error' && !('code' in e) ? e.message.slice(0,500)
-          : 'No se pudo completar la verificación del archivo. Reintenta; si persiste, contacta al administrador.';
+        const motivo = motivoSeguro(e, 'No se pudo completar la verificación del archivo. Reintenta; si persiste, contacta al administrador.',
+          'La verificación excedió el tiempo o los recursos disponibles. Reintenta o divide el material.');
         await this.db.materialCapacitacion.updateMany({ where: { id: m.id, leaseToken: token }, data: { estado: 'ERROR', motivo, leaseHasta: null, leaseToken: null } });
       }
     } finally {
