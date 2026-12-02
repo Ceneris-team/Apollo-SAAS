@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT03-05 · CP-203 y CP-213 · Suite @apollo/infra 4/4, API 629/629 y lint de infra</h1><div class="s">origin/dev @ 052a443 (infra/ y apps/api/src idénticos en qa-elliot 0f026e1) · Node 24.22.3 · aws-cdk-lib 2.278.0 · cdk synth sin cuenta AWS · Windows 11 · 02/12/2026</div><div class="s" style="margin-top:8px"><b>Suite del dev (APO-331): tsc + node --test dist/test/infra.test.js</b></div><pre><span class="h"># CP-203 · suite @apollo/infra en 0f026e1 (infra/ idéntico a dev 052a443)</span>
+<span class="h"># pnpm --filter @apollo/infra test se detiene en la verificación de dependencias (DEF-11, sharp); se ejecutan los mismos comandos del script «test»</span>
+<span class="ok">tsc exit=0</span>
+<span class="ok">✔ creates public, private application, and isolated database subnet tiers (8559.5001ms)</span>
+<span class="ok">✔ keeps RDS private and configures S3 and the SQS dead-letter policy (6960.2133ms)</span>
+<span class="ok">✔ runs API and worker tasks privately behind CloudFront and a public load balancer (9015.5938ms)</span>
+<span class="ok">✔ isolates dev, qa, and prod resources and enables production backups (10639.5286ms)</span>
+<span class="">ℹ tests 4</span>
+<span class="ok">ℹ pass 4</span>
+<span class="">ℹ fail 0</span>
+<span class="ok">exit=0</span></pre><div class="s" style="margin-top:8px"><b>Regresión de la API (jest)</b></div><pre><span class="h"># CP-213 · regresión de la API (jest unitario) en 0f026e1; apps/api/src idéntico a dev 052a443</span>
+<span class="ok">Test Suites: 26 passed, 26 total</span>
+<span class="ok">Tests:       629 passed, 629 total</span>
+<span class="ok">exit=0</span></pre><div class="s" style="margin-top:8px"><b>Lint de infra</b></div><pre><span class="">$ eslint src test bin --config ../../eslint.config.mjs</span>
+<span class="ok">exit=0</span></pre></div>

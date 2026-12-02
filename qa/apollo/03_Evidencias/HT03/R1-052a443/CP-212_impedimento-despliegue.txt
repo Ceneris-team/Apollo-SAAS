@@ -1,0 +1,14 @@
+# CP-212 · Despliegue real de qa y prod · BLOQUEADO (IMP-01, heredado de HT-02)
+## Decisión del usuario en la estrategia (02/12/2026): «Solo synth»: no hay cuenta AWS, perfil ni región (ADR D1)
+CDK_DEFAULT_ACCOUNT: (no definido)
+AWS_PROFILE: (no definido)
+Región ADR D1: pendiente de confirmar por el PO / líder técnico
+## Lo que no se puede verificar sin desplegar
+- CA-1: revisar en la consola AWS que cada stage tiene su RDS, sus buckets y sus secretos reales
+- CA-2: escribir datos de prueba en qa y comprobar que la RDS y los buckets de prod no cambian
+- Detalle: respaldos automáticos de prod activos en la instancia real (BackupRetentionPeriod=7)
+## Cubierto en plantillas (CP-204 a CP-209): stacks, recursos, secretos, IAM y RDS por stage
+## Actualización 02/12/2026 (PO): destino definido = servidor-ceneris, una sola cuenta para dev, qa y prod
+Acceso: solo Renzo Ccasani y Matías · QA sin acceso
+Para destrabar CP-212: que Renzo o Matías desplieguen qa y prod y compartan las salidas, o acceso de solo lectura para QA
+exit=bloqueado

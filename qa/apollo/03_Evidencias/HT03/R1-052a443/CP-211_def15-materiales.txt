@@ -1,0 +1,30 @@
+# CP-211 · DEF-15 · S3_MATERIALES_BUCKET: lo exige la API, ningún stage lo crea ni lo inyecta (origin/dev 052a443)
+## apps/api/src/materiales/s3.almacen.ts (servicio de almacenamiento de materiales, HU-18/19/20)
+24:    const Bucket = process.env.S3_MATERIALES_BUCKET;
+27:      throw new ServiceUnavailableException({
+28:        code: 'ALMACEN_NO_CONFIGURADO',
+29:        message: 'La carga de materiales aún no está configurada. Contacta al administrador.',
+## apps/api/src/materiales/materiales.worker.ts y render.worker.ts
+materiales.worker.ts:24:    if (!process.env.S3_MATERIALES_BUCKET || process.env.MATERIALES_WORKER === 'false') return;
+render.worker.ts:43:      !process.env.S3_MATERIALES_BUCKET ||
+## apps/api/.env.example
+9:S3_BUCKET=""
+21:# HU18: bucket privado para materiales. Credenciales mediante rol IAM o perfil AWS.
+22:S3_MATERIALES_BUCKET=""
+## infra/cdk/src/stacks.ts · variables que ECS inyecta (baseEnvironment) y buckets creados
+141:    this.uploadsBucket = new s3.Bucket(this, 'UploadsBucket', {
+206:    const clientBucket = new s3.Bucket(this, 'ClientAssetsBucket', {
+240:      S3_BUCKET: props.data.uploadsBucket.bucketName,
+277:    props.data.uploadsBucket.grantReadWrite(apiTask.taskRole)
+313:    props.data.uploadsBucket.grantReadWrite(workerTask.taskRole)
+grep S3_MATERIALES en infra/: 0 archivos
+## Plantillas sintetizadas (dev, qa, prod)
+dev: buckets=2 · S3_MATERIALES_BUCKET en task definitions=0
+qa: buckets=2 · S3_MATERIALES_BUCKET en task definitions=0
+prod: buckets=2 · S3_MATERIALES_BUCKET en task definitions=0
+## Resultado del verificador QA
+FALLA · CP-211 · dev: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)
+FALLA · CP-211 · qa: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)
+FALLA · CP-211 · prod: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)
+## Efecto: en la nube, POST de carga de material -> 503 ALMACEN_NO_CONFIGURADO; los workers de materiales y render no arrancan (return temprano)
+## Origen: HU-18 (f5360a9, matias1605, 01/12/2026) y HT-03 (738c2d9, Ccasani, 01/12/2026) se integraron en paralelo; el hueco aparece en dev al unirse

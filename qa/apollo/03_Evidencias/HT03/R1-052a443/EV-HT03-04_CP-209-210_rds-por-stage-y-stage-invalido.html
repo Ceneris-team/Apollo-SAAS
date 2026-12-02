@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT03-04 · CP-209 y CP-210 · Respaldos automáticos de prod y rechazo de stages inválidos</h1><div class="s">origin/dev @ 052a443 (infra/ y apps/api/src idénticos en qa-elliot 0f026e1) · Node 24.22.3 · aws-cdk-lib 2.278.0 · cdk synth sin cuenta AWS · Windows 11 · 02/12/2026</div><div class="s" style="margin-top:8px"><b>RDS por stage (detalle del ticket: producción con respaldos automáticos)</b></div><pre><span class="ok">OK    · CP-209 · dev: RDS según su stage · BackupRetentionPeriod=1 MultiAZ=false DeletionProtection=false DeletionPolicy=Snapshot StorageEncrypted=true</span>
+<span class="ok">OK    · CP-209 · qa: RDS según su stage · BackupRetentionPeriod=1 MultiAZ=false DeletionProtection=false DeletionPolicy=Snapshot StorageEncrypted=true</span>
+<span class="ok">OK    · CP-209 · prod: RDS según su stage · BackupRetentionPeriod=7 MultiAZ=true DeletionProtection=true DeletionPolicy=Retain StorageEncrypted=true</span></pre><div class="s" style="margin-top:8px"><b>cdk synth con stage inválido y sin stage</b></div><pre><span class="h"># CP-210 · cdk synth con stage inválido y sin stage (infra/cdk, 0f026e1 = dev 052a443)</span>
+<span class="">$ cdk synth --context stage='staging'</span>
+<span class="ok">Error: CDK context "stage" must be one of: dev, qa, prod.</span>
+<span class="">exit=-1</span>
+<span class="">stacks: </span>
+<span class="">$ cdk synth --context stage='PROD'</span>
+<span class="ok">Error: CDK context "stage" must be one of: dev, qa, prod.</span>
+<span class="">exit=-1</span>
+<span class="">stacks: </span>
+<span class="">$ cdk synth --context stage='Prod '</span>
+<span class="ok">Error: CDK context "stage" must be one of: dev, qa, prod.</span>
+<span class="">exit=-1</span>
+<span class="">stacks: </span>
+<span class="">$ cdk synth --context stage=' qa'</span>
+<span class="ok">Error: CDK context "stage" must be one of: dev, qa, prod.</span>
+<span class="">exit=-1</span>
+<span class="">stacks: </span>
+<span class="">$ cdk synth --context stage=''</span>
+<span class="ok">Error: CDK context "stage" must be one of: dev, qa, prod.</span>
+<span class="">exit=-1</span>
+<span class="">stacks: </span>
+<span class="">$ cdk synth   (sin --context stage)</span>
+<span class="ok">exit=0</span>
+<span class="">stacks: Apollo-dev-Compute.template.json, Apollo-dev-Data.template.json, Apollo-dev-Network.template.json</span></pre></div>

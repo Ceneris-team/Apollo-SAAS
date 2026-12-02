@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT03-02 · CP-204 a CP-206 · Cada stage tiene sus propios stacks, base, buckets, colas y secretos, sin referencias cruzadas</h1><div class="s">origin/dev @ 052a443 (infra/ y apps/api/src idénticos en qa-elliot 0f026e1) · Node 24.22.3 · aws-cdk-lib 2.278.0 · cdk synth sin cuenta AWS · Windows 11 · 02/12/2026</div><div class="s" style="margin-top:8px"><b>node qa/apollo/scripts/verificar_ht03_entornos.mjs (cdk synth --context stage=dev | qa | prod)</b></div><pre><span class="ok">OK    · CP-204 · stage dev: 3 stacks propios · Apollo-dev-Compute, Apollo-dev-Data, Apollo-dev-Network</span>
+<span class="ok">OK    · CP-204 · stage qa: 3 stacks propios · Apollo-qa-Compute, Apollo-qa-Data, Apollo-qa-Network</span>
+<span class="ok">OK    · CP-204 · stage prod: 3 stacks propios · Apollo-prod-Compute, Apollo-prod-Data, Apollo-prod-Network</span>
+<span class="ok">OK    · CP-204 · 9 stacks con nombres distintos entre los 3 stages · 9 nombres únicos</span>
+<span class="ok">OK    · CP-205 · dev: base de datos propia · 1 instancia RDS en Apollo-dev-Data</span>
+<span class="ok">OK    · CP-205 · dev: buckets propios · Apollo-dev-Compute/ClientAssetsBucket, Apollo-dev-Data/UploadsBucket</span>
+<span class="ok">OK    · CP-205 · dev: colas propias · 2 colas (trabajos + DLQ)</span>
+<span class="ok">OK    · CP-205 · dev: VPC y cluster con el nombre del stage · VPC=apollo-dev cluster=apollo-dev</span>
+<span class="ok">OK    · CP-205 · dev: etiqueta Environment=dev · 9/9 recursos</span>
+<span class="ok">OK    · CP-205 · dev: buckets con nombre generado por CloudFormation · sin BucketName fijo</span>
+<span class="ok">OK    · CP-205 · qa: base de datos propia · 1 instancia RDS en Apollo-qa-Data</span>
+<span class="ok">OK    · CP-205 · qa: buckets propios · Apollo-qa-Compute/ClientAssetsBucket, Apollo-qa-Data/UploadsBucket</span>
+<span class="ok">OK    · CP-205 · qa: colas propias · 2 colas (trabajos + DLQ)</span>
+<span class="ok">OK    · CP-205 · qa: VPC y cluster con el nombre del stage · VPC=apollo-qa cluster=apollo-qa</span>
+<span class="ok">OK    · CP-205 · qa: etiqueta Environment=qa · 9/9 recursos</span>
+<span class="ok">OK    · CP-205 · qa: buckets con nombre generado por CloudFormation · sin BucketName fijo</span>
+<span class="ok">OK    · CP-205 · prod: base de datos propia · 1 instancia RDS en Apollo-prod-Data</span>
+<span class="ok">OK    · CP-205 · prod: buckets propios · Apollo-prod-Compute/ClientAssetsBucket, Apollo-prod-Data/UploadsBucket</span>
+<span class="ok">OK    · CP-205 · prod: colas propias · 2 colas (trabajos + DLQ)</span>
+<span class="ok">OK    · CP-205 · prod: VPC y cluster con el nombre del stage · VPC=apollo-prod cluster=apollo-prod</span>
+<span class="ok">OK    · CP-205 · prod: etiqueta Environment=prod · 9/9 recursos</span>
+<span class="ok">OK    · CP-205 · prod: buckets con nombre generado por CloudFormation · sin BucketName fijo</span>
+<span class="">┌─────────┬────────┬─────┬─────────┬───────┬─────────────────────────────────────────────────┬───────────────┬───────────────┬────────────┐</span>
+<span class="">│ (index) │ stage  │ RDS │ buckets │ colas │ secretos                                        │ VPC           │ cluster       │ CloudFront │</span>
+<span class="">├─────────┼────────┼─────┼─────────┼───────┼─────────────────────────────────────────────────┼───────────────┼───────────────┼────────────┤</span>
+<span class="">│ 0       │ 'dev'  │ 1   │ 2       │ 2     │ 'apollo/dev/database + apollo/dev/jwt-access'   │ 'apollo-dev'  │ 'apollo-dev'  │ 1          │</span>
+<span class="">│ 1       │ 'qa'   │ 1   │ 2       │ 2     │ 'apollo/qa/database + apollo/qa/jwt-access'     │ 'apollo-qa'   │ 'apollo-qa'   │ 1          │</span>
+<span class="">│ 2       │ 'prod' │ 1   │ 2       │ 2     │ 'apollo/prod/database + apollo/prod/jwt-access' │ 'apollo-prod' │ 'apollo-prod' │ 1          │</span>
+<span class="">└─────────┴────────┴─────┴─────────┴───────┴─────────────────────────────────────────────────┴───────────────┴───────────────┴────────────┘</span>
+<span class="ok">OK    · CP-206 · dev: solo importa exports de su propio stage · 33 Fn::ImportValue, 0 ajenos</span>
+<span class="ok">OK    · CP-206 · dev: ninguna mención a nombres de otro stage · 0 menciones a qa/prod</span>
+<span class="ok">OK    · CP-206 · qa: solo importa exports de su propio stage · 33 Fn::ImportValue, 0 ajenos</span>
+<span class="ok">OK    · CP-206 · qa: ninguna mención a nombres de otro stage · 0 menciones a dev/prod</span>
+<span class="ok">OK    · CP-206 · prod: solo importa exports de su propio stage · 33 Fn::ImportValue, 0 ajenos</span>
+<span class="ok">OK    · CP-206 · prod: ninguna mención a nombres de otro stage · 0 menciones a dev/qa</span>
+<span class="ok">OK    · CP-206 · Nombres físicos (secretos, clusters, VPC) únicos entre stages · 12 nombres, 12 distintos</span></pre></div>

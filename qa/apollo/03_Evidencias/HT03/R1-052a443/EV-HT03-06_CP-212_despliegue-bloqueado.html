@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT03-06 · CP-212 · Despliegue real de qa y prod bloqueado (IMP-01)</h1><div class="s">origin/dev @ 052a443 (infra/ y apps/api/src idénticos en qa-elliot 0f026e1) · Node 24.22.3 · aws-cdk-lib 2.278.0 · cdk synth sin cuenta AWS · Windows 11 · 02/12/2026</div><div class="s" style="margin-top:8px"><b>Estado del entorno para cdk deploy</b></div><pre><span class="ko"># CP-212 · Despliegue real de qa y prod · BLOQUEADO (IMP-01, heredado de HT-02)</span>
+<span class="h">## Decisión del usuario en la estrategia (02/12/2026): «Solo synth»: no hay cuenta AWS, perfil ni región (ADR D1)</span>
+<span class="ko">CDK_DEFAULT_ACCOUNT: (no definido)</span>
+<span class="ko">AWS_PROFILE: (no definido)</span>
+<span class="ko">Región ADR D1: pendiente de confirmar por el PO / líder técnico</span>
+<span class="h">## Lo que no se puede verificar sin desplegar</span>
+<span class="">- CA-1: revisar en la consola AWS que cada stage tiene su RDS, sus buckets y sus secretos reales</span>
+<span class="">- CA-2: escribir datos de prueba en qa y comprobar que la RDS y los buckets de prod no cambian</span>
+<span class="">- Detalle: respaldos automáticos de prod activos en la instancia real (BackupRetentionPeriod=7)</span>
+<span class="h">## Cubierto en plantillas (CP-204 a CP-209): stacks, recursos, secretos, IAM y RDS por stage</span>
+<span class="ko">## Actualización 02/12/2026 (PO): destino definido = servidor-ceneris, una sola cuenta para dev, qa y prod</span>
+<span class="">Acceso: solo Renzo Ccasani y Matías · QA sin acceso</span>
+<span class="">Para destrabar CP-212: que Renzo o Matías desplieguen qa y prod y compartan las salidas, o acceso de solo lectura para QA</span>
+<span class="ko">exit=bloqueado</span></pre></div>

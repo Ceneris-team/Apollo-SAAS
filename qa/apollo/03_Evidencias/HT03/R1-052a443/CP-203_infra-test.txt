@@ -1,0 +1,18 @@
+﻿# CP-203 · suite @apollo/infra en 0f026e1 (infra/ idéntico a dev 052a443)
+# pnpm --filter @apollo/infra test se detiene en la verificación de dependencias (DEF-11, sharp); se ejecutan los mismos comandos del script «test»
+$ tsc -p tsconfig.json
+tsc exit=0
+$ node --test dist/test/infra.test.js
+✔ creates public, private application, and isolated database subnet tiers (8559.5001ms)
+✔ keeps RDS private and configures S3 and the SQS dead-letter policy (6960.2133ms)
+✔ runs API and worker tasks privately behind CloudFront and a public load balancer (9015.5938ms)
+✔ isolates dev, qa, and prod resources and enables production backups (10639.5286ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47783.5266
+exit=0

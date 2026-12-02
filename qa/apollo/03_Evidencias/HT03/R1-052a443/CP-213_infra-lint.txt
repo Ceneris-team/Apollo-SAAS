@@ -1,0 +1,2 @@
+﻿$ eslint src test bin --config ../../eslint.config.mjs
+exit=0

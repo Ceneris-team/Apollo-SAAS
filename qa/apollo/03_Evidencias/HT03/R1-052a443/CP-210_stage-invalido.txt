@@ -1,0 +1,35 @@
+﻿# CP-210 · cdk synth con stage inválido y sin stage (infra/cdk, 0f026e1 = dev 052a443)
+
+$ cdk synth --context stage='staging'
+    throw new Error('CDK context "stage" must be one of: dev, qa, prod.');
+Error: CDK context "stage" must be one of: dev, qa, prod.
+exit=-1
+stacks: 
+
+$ cdk synth --context stage='PROD'
+    throw new Error('CDK context "stage" must be one of: dev, qa, prod.');
+Error: CDK context "stage" must be one of: dev, qa, prod.
+exit=-1
+stacks: 
+
+$ cdk synth --context stage='Prod '
+    throw new Error('CDK context "stage" must be one of: dev, qa, prod.');
+Error: CDK context "stage" must be one of: dev, qa, prod.
+exit=-1
+stacks: 
+
+$ cdk synth --context stage=' qa'
+    throw new Error('CDK context "stage" must be one of: dev, qa, prod.');
+Error: CDK context "stage" must be one of: dev, qa, prod.
+exit=-1
+stacks: 
+
+$ cdk synth --context stage=''
+    throw new Error('CDK context "stage" must be one of: dev, qa, prod.');
+Error: CDK context "stage" must be one of: dev, qa, prod.
+exit=-1
+stacks: 
+
+$ cdk synth   (sin --context stage)
+exit=0
+stacks: Apollo-dev-Compute.template.json, Apollo-dev-Data.template.json, Apollo-dev-Network.template.json

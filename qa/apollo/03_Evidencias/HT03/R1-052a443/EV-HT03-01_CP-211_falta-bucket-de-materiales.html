@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT03-01 · CP-211 · DEF-15 · Ningún entorno crea ni inyecta S3_MATERIALES_BUCKET: la carga de materiales queda en 503</h1><div class="s">origin/dev @ 052a443 (infra/ y apps/api/src idénticos en qa-elliot 0f026e1) · Node 24.22.3 · aws-cdk-lib 2.278.0 · cdk synth sin cuenta AWS · Windows 11 · 02/12/2026</div><div class="s" style="margin-top:8px"><b>Código de la API, .env.example, stacks.ts y plantillas sintetizadas</b></div><pre><span class="h"># CP-211 · DEF-15 · S3_MATERIALES_BUCKET: lo exige la API, ningún stage lo crea ni lo inyecta (origin/dev 052a443)</span>
+<span class="h">## apps/api/src/materiales/s3.almacen.ts (servicio de almacenamiento de materiales, HU-18/19/20)</span>
+<span class="">24:    const Bucket = process.env.S3_MATERIALES_BUCKET;</span>
+<span class="ko">27:      throw new ServiceUnavailableException({</span>
+<span class="ko">28:        code: 'ALMACEN_NO_CONFIGURADO',</span>
+<span class="">29:        message: 'La carga de materiales aún no está configurada. Contacta al administrador.',</span>
+<span class="h">## apps/api/src/materiales/materiales.worker.ts y render.worker.ts</span>
+<span class="">materiales.worker.ts:24:    if (!process.env.S3_MATERIALES_BUCKET || process.env.MATERIALES_WORKER === 'false') return;</span>
+<span class="">render.worker.ts:43:      !process.env.S3_MATERIALES_BUCKET ||</span>
+<span class="h">## apps/api/.env.example</span>
+<span class="">9:S3_BUCKET=""</span>
+<span class="">21:# HU18: bucket privado para materiales. Credenciales mediante rol IAM o perfil AWS.</span>
+<span class="">22:S3_MATERIALES_BUCKET=""</span>
+<span class="h">## infra/cdk/src/stacks.ts · variables que ECS inyecta (baseEnvironment) y buckets creados</span>
+<span class="">141:    this.uploadsBucket = new s3.Bucket(this, 'UploadsBucket', {</span>
+<span class="">206:    const clientBucket = new s3.Bucket(this, 'ClientAssetsBucket', {</span>
+<span class="ok">240:      S3_BUCKET: props.data.uploadsBucket.bucketName,</span>
+<span class="">277:    props.data.uploadsBucket.grantReadWrite(apiTask.taskRole)</span>
+<span class="">313:    props.data.uploadsBucket.grantReadWrite(workerTask.taskRole)</span>
+<span class="ko">grep S3_MATERIALES en infra/: 0 archivos</span>
+<span class="h">## Plantillas sintetizadas (dev, qa, prod)</span>
+<span class="ko">dev: buckets=2 · S3_MATERIALES_BUCKET en task definitions=0</span>
+<span class="ko">qa: buckets=2 · S3_MATERIALES_BUCKET en task definitions=0</span>
+<span class="ko">prod: buckets=2 · S3_MATERIALES_BUCKET en task definitions=0</span>
+<span class="ko">## Efecto: en la nube, POST de carga de material -&gt; 503 ALMACEN_NO_CONFIGURADO; los workers de materiales y render no arrancan (return temprano)</span>
+<span class="h">## Origen: HU-18 (f5360a9, matias1605, 01/12/2026) y HT-03 (738c2d9, Ccasani, 01/12/2026) se integraron en paralelo; el hueco aparece en dev al unirse</span></pre><div class="s" style="margin-top:8px"><b>Verificador QA: variables que lee la API frente a las que inyecta ECS</b></div><pre><span class="ko">FALLA · CP-211 · dev: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)</span>
+<span class="ko">FALLA · CP-211 · qa: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)</span>
+<span class="ko">FALLA · CP-211 · prod: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)</span>
+<span class="">│ (index) │ variable               │ archivo                                        │ ECS  │ nota                                 │</span>
+<span class="">│ 7       │ 'S3_MATERIALES_BUCKET' │ 'apps/api/src/materiales/materiales.worker.ts' │ 'no' │ ''                                   │</span>
+<span class="">│ 19      │ 'S3_BUCKET'            │ 'apps/api/src/uploads/uploads.service.ts'      │ 'sí' │ ''                                   │</span></pre></div>

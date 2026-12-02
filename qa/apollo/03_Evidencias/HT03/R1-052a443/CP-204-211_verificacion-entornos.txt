@@ -1,0 +1,98 @@
+﻿$ node qa/apollo/scripts/verificar_ht03_entornos.mjs <cdk.out.dev|qa|prod> .   (0f026e1 = dev 052a443 en infra/ y apps/api/src)
+OK    · CP-204 · stage dev: 3 stacks propios · Apollo-dev-Compute, Apollo-dev-Data, Apollo-dev-Network
+OK    · CP-204 · stage qa: 3 stacks propios · Apollo-qa-Compute, Apollo-qa-Data, Apollo-qa-Network
+OK    · CP-204 · stage prod: 3 stacks propios · Apollo-prod-Compute, Apollo-prod-Data, Apollo-prod-Network
+OK    · CP-204 · 9 stacks con nombres distintos entre los 3 stages · 9 nombres únicos
+OK    · CP-205 · dev: base de datos propia · 1 instancia RDS en Apollo-dev-Data
+OK    · CP-205 · dev: buckets propios · Apollo-dev-Compute/ClientAssetsBucket, Apollo-dev-Data/UploadsBucket
+OK    · CP-205 · dev: colas propias · 2 colas (trabajos + DLQ)
+OK    · CP-205 · dev: VPC y cluster con el nombre del stage · VPC=apollo-dev cluster=apollo-dev
+OK    · CP-205 · dev: etiqueta Environment=dev · 9/9 recursos
+OK    · CP-205 · dev: buckets con nombre generado por CloudFormation · sin BucketName fijo
+OK    · CP-205 · qa: base de datos propia · 1 instancia RDS en Apollo-qa-Data
+OK    · CP-205 · qa: buckets propios · Apollo-qa-Compute/ClientAssetsBucket, Apollo-qa-Data/UploadsBucket
+OK    · CP-205 · qa: colas propias · 2 colas (trabajos + DLQ)
+OK    · CP-205 · qa: VPC y cluster con el nombre del stage · VPC=apollo-qa cluster=apollo-qa
+OK    · CP-205 · qa: etiqueta Environment=qa · 9/9 recursos
+OK    · CP-205 · qa: buckets con nombre generado por CloudFormation · sin BucketName fijo
+OK    · CP-205 · prod: base de datos propia · 1 instancia RDS en Apollo-prod-Data
+OK    · CP-205 · prod: buckets propios · Apollo-prod-Compute/ClientAssetsBucket, Apollo-prod-Data/UploadsBucket
+OK    · CP-205 · prod: colas propias · 2 colas (trabajos + DLQ)
+OK    · CP-205 · prod: VPC y cluster con el nombre del stage · VPC=apollo-prod cluster=apollo-prod
+OK    · CP-205 · prod: etiqueta Environment=prod · 9/9 recursos
+OK    · CP-205 · prod: buckets con nombre generado por CloudFormation · sin BucketName fijo
+
+Inventario por stage:
+┌─────────┬────────┬─────┬─────────┬───────┬─────────────────────────────────────────────────┬───────────────┬───────────────┬────────────┐
+│ (index) │ stage  │ RDS │ buckets │ colas │ secretos                                        │ VPC           │ cluster       │ CloudFront │
+├─────────┼────────┼─────┼─────────┼───────┼─────────────────────────────────────────────────┼───────────────┼───────────────┼────────────┤
+│ 0       │ 'dev'  │ 1   │ 2       │ 2     │ 'apollo/dev/database + apollo/dev/jwt-access'   │ 'apollo-dev'  │ 'apollo-dev'  │ 1          │
+│ 1       │ 'qa'   │ 1   │ 2       │ 2     │ 'apollo/qa/database + apollo/qa/jwt-access'     │ 'apollo-qa'   │ 'apollo-qa'   │ 1          │
+│ 2       │ 'prod' │ 1   │ 2       │ 2     │ 'apollo/prod/database + apollo/prod/jwt-access' │ 'apollo-prod' │ 'apollo-prod' │ 1          │
+└─────────┴────────┴─────┴─────────┴───────┴─────────────────────────────────────────────────┴───────────────┴───────────────┴────────────┘
+OK    · CP-206 · dev: solo importa exports de su propio stage · 33 Fn::ImportValue, 0 ajenos
+OK    · CP-206 · dev: ninguna mención a nombres de otro stage · 0 menciones a qa/prod
+OK    · CP-206 · qa: solo importa exports de su propio stage · 33 Fn::ImportValue, 0 ajenos
+OK    · CP-206 · qa: ninguna mención a nombres de otro stage · 0 menciones a dev/prod
+OK    · CP-206 · prod: solo importa exports de su propio stage · 33 Fn::ImportValue, 0 ajenos
+OK    · CP-206 · prod: ninguna mención a nombres de otro stage · 0 menciones a dev/qa
+OK    · CP-206 · Nombres físicos (secretos, clusters, VPC) únicos entre stages · 12 nombres, 12 distintos
+OK    · CP-207 · dev: secretos de BD y JWT propios · apollo/dev/database, apollo/dev/jwt-access
+OK    · CP-207 · dev: valores generados por Secrets Manager (no en la plantilla) · apollo/dev/jwt-access: GenerateSecretString, apollo/dev/database: GenerateSecretString
+OK    · CP-207 · dev/ApiTask: secretos desde Secrets Manager del stage · DB_USER←Apollo-dev-Data, DB_PASSWORD←Apollo-dev-Data, JWT_ACCESS_SECRET←JwtAccessSecret (Apollo-dev-Compute)
+OK    · CP-207 · dev/WorkerTask: secretos desde Secrets Manager del stage · DB_USER←Apollo-dev-Data, DB_PASSWORD←Apollo-dev-Data, JWT_ACCESS_SECRET←JwtAccessSecret (Apollo-dev-Compute)
+OK    · CP-207 · qa: secretos de BD y JWT propios · apollo/qa/database, apollo/qa/jwt-access
+OK    · CP-207 · qa: valores generados por Secrets Manager (no en la plantilla) · apollo/qa/jwt-access: GenerateSecretString, apollo/qa/database: GenerateSecretString
+OK    · CP-207 · qa/ApiTask: secretos desde Secrets Manager del stage · DB_USER←Apollo-qa-Data, DB_PASSWORD←Apollo-qa-Data, JWT_ACCESS_SECRET←JwtAccessSecret (Apollo-qa-Compute)
+OK    · CP-207 · qa/WorkerTask: secretos desde Secrets Manager del stage · DB_USER←Apollo-qa-Data, DB_PASSWORD←Apollo-qa-Data, JWT_ACCESS_SECRET←JwtAccessSecret (Apollo-qa-Compute)
+OK    · CP-207 · prod: secretos de BD y JWT propios · apollo/prod/database, apollo/prod/jwt-access
+OK    · CP-207 · prod: valores generados por Secrets Manager (no en la plantilla) · apollo/prod/jwt-access: GenerateSecretString, apollo/prod/database: GenerateSecretString
+OK    · CP-207 · prod/ApiTask: secretos desde Secrets Manager del stage · DB_USER←Apollo-prod-Data, DB_PASSWORD←Apollo-prod-Data, JWT_ACCESS_SECRET←JwtAccessSecret (Apollo-prod-Compute)
+OK    · CP-207 · prod/WorkerTask: secretos desde Secrets Manager del stage · DB_USER←Apollo-prod-Data, DB_PASSWORD←Apollo-prod-Data, JWT_ACCESS_SECRET←JwtAccessSecret (Apollo-prod-Compute)
+OK    · CP-208 · dev/ApiTaskTaskRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · dev/ApiTaskExecutionRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · dev/WorkerTaskTaskRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · dev/WorkerTaskExecutionRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · qa/ApiTaskTaskRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · qa/ApiTaskExecutionRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · qa/WorkerTaskTaskRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · qa/WorkerTaskExecutionRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · prod/ApiTaskTaskRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · prod/ApiTaskExecutionRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · prod/WorkerTaskTaskRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-208 · prod/WorkerTaskExecutionRole: permisos S3/SQS/Secrets solo del stage · 2 sentencias
+OK    · CP-209 · dev: RDS según su stage · BackupRetentionPeriod=1 MultiAZ=false DeletionProtection=false DeletionPolicy=Snapshot StorageEncrypted=true
+OK    · CP-209 · qa: RDS según su stage · BackupRetentionPeriod=1 MultiAZ=false DeletionProtection=false DeletionPolicy=Snapshot StorageEncrypted=true
+OK    · CP-209 · prod: RDS según su stage · BackupRetentionPeriod=7 MultiAZ=true DeletionProtection=true DeletionPolicy=Retain StorageEncrypted=true
+FALLA · CP-211 · dev: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)
+FALLA · CP-211 · qa: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)
+FALLA · CP-211 · prod: la API recibe todas las variables que exige · faltan: S3_MATERIALES_BUCKET (apps/api/src/materiales/materiales.worker.ts)
+
+Variables que lee apps/api/src (sin specs ni scripts):
+┌─────────┬────────────────────────┬────────────────────────────────────────────────┬──────┬──────────────────────────────────────┐
+│ (index) │ variable               │ archivo                                        │ ECS  │ nota                                 │
+├─────────┼────────────────────────┼────────────────────────────────────────────────┼──────┼──────────────────────────────────────┤
+│ 0       │ 'NODE_ENV'             │ 'apps/api/src/auth/auth.controller.ts'         │ 'no' │ 'la imagen fija NODE_ENV=production' │
+│ 1       │ 'JWT_ACCESS_SECRET'    │ 'apps/api/src/auth/auth.module.ts'             │ 'sí' │ ''                                   │
+│ 2       │ 'AWS_REGION'           │ 'apps/api/src/jobs/jobs.module.ts'             │ 'sí' │ ''                                   │
+│ 3       │ 'SQS_REGION'           │ 'apps/api/src/jobs/jobs.module.ts'             │ 'no' │ 'alternativa a AWS_REGION'           │
+│ 4       │ 'SQS_QUEUE_URL'        │ 'apps/api/src/jobs/jobs.module.ts'             │ 'sí' │ ''                                   │
+│ 5       │ 'SQS_WORKER_ENABLED'   │ 'apps/api/src/jobs/jobs.worker.ts'             │ 'sí' │ ''                                   │
+│ 6       │ 'PORT'                 │ 'apps/api/src/main.ts'                         │ 'sí' │ ''                                   │
+│ 7       │ 'S3_MATERIALES_BUCKET' │ 'apps/api/src/materiales/materiales.worker.ts' │ 'no' │ ''                                   │
+│ 8       │ 'MATERIALES_WORKER'    │ 'apps/api/src/materiales/materiales.worker.ts' │ 'no' │ 'por defecto activo'                 │
+│ 9       │ 'RENDER_WORKER'        │ 'apps/api/src/materiales/render.worker.ts'     │ 'no' │ 'por defecto activo'                 │
+│ 10      │ 'DB_HOST'              │ 'apps/api/src/prisma/database-url.ts'          │ 'sí' │ ''                                   │
+│ 11      │ 'DB_PORT'              │ 'apps/api/src/prisma/database-url.ts'          │ 'sí' │ ''                                   │
+│ 12      │ 'DB_NAME'              │ 'apps/api/src/prisma/database-url.ts'          │ 'sí' │ ''                                   │
+│ 13      │ 'DB_USER'              │ 'apps/api/src/prisma/database-url.ts'          │ 'sí' │ ''                                   │
+│ 14      │ 'DB_PASSWORD'          │ 'apps/api/src/prisma/database-url.ts'          │ 'sí' │ ''                                   │
+│ 15      │ 'DB_SSLMODE'           │ 'apps/api/src/prisma/database-url.ts'          │ 'sí' │ ''                                   │
+│ 16      │ 'S3_REGION'            │ 'apps/api/src/uploads/uploads.module.ts'       │ 'sí' │ ''                                   │
+│ 17      │ 'S3_ENDPOINT'          │ 'apps/api/src/uploads/uploads.module.ts'       │ 'no' │ 'solo para MinIO local'              │
+│ 18      │ 'S3_FORCE_PATH_STYLE'  │ 'apps/api/src/uploads/uploads.module.ts'       │ 'no' │ 'solo para MinIO local'              │
+│ 19      │ 'S3_BUCKET'            │ 'apps/api/src/uploads/uploads.service.ts'      │ 'sí' │ ''                                   │
+└─────────┴────────────────────────┴────────────────────────────────────────────────┴──────┴──────────────────────────────────────┘
+
+Resultado: 3 FALLA(S)
+exit=1
