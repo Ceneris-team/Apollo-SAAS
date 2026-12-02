@@ -15,6 +15,7 @@ import {
 import { cerrarSesion, NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
 import { cn } from '../../lib/cn'
 import { LogoIcono, LogoMarca } from '../Logo'
+import { CampanaNotificaciones } from '../CampanaNotificaciones'
 import { MenuPerfil } from '../MenuPerfil'
 import { SelectorTema } from '../SelectorTema'
 import { IconButton } from '../ui/Button'
@@ -308,6 +309,10 @@ export function AdminLayout({
                 {sesion.empresa.razonSocial}
               </span>
             </div>
+          )}
+          {/* HU-03: avisos de límites del plan para administradores y supervisores. */}
+          {(sesion?.role === 'ADMINISTRADOR_EMPRESA' || sesion?.role === 'SUPERVISOR') && (
+            <CampanaNotificaciones />
           )}
           <SelectorTema />
           <MenuPerfil usuario={nombre} rol={rolSesion} />

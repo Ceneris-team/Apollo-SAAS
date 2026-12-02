@@ -20,7 +20,7 @@ export class ApiError extends Error {
   }
 }
 
-async function leer<T>(respuesta: Response): Promise<T> {
+export async function leer<T>(respuesta: Response): Promise<T> {
   const cuerpo = await respuesta.json().catch(() => null)
   if (!respuesta.ok) {
     const mensaje = cuerpo?.message

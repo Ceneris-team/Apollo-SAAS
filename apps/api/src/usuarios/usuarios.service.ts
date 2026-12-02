@@ -15,6 +15,7 @@ import { hashPassword } from '../auth/password';
 import { MSJ_SIN_PERMISO } from '../auth/mensajes';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { estadoSede, MSJ_SEDE_NO_DISPONIBLE } from '../sedes/sedes.service';
+import { LimitesService } from '../limites/limites.service';
 
 export const msjDocumentoDuplicado = (tipo: 'DNI' | 'CE') =>
   tipo === 'DNI'
@@ -52,7 +53,10 @@ const SELECCION_LISTADO = {
 
 @Injectable()
 export class UsuariosService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly limites: LimitesService,
+  ) {}
 
   /**
    * HU-10: búsqueda paginada. Todos los filtros se combinan con Y y siempre
@@ -151,16 +155,20 @@ export class UsuariosService {
 
     const passwordTemporal = generarPasswordTemporal();
     try {
-      const creado = await this.prisma.usuario.create({
-        data: {
-          ...dto,
-          email: dto.email ?? null,
-          empresaId,
-          passwordHash: await hashPassword(passwordTemporal),
-          debeCambiarPassword: true,
-        },
-        select: SELECCION_LISTADO,
-      });
+      const passwordHash = await hashPassword(passwordTemporal);
+      // HU-03: el nuevo usuario activo debe caber en el límite del plan.
+      const creado = await this.limites.conLimite(empresaId, 'USUARIOS', 1, (tx) =>
+        tx.usuario.create({
+          data: {
+            ...dto,
+            email: dto.email ?? null,
+            empresaId,
+            passwordHash,
+            debeCambiarPassword: true,
+          },
+          select: SELECCION_LISTADO,
+        }),
+      );
       // Se devuelve una sola vez para entregarla al trabajador; en BD queda el hash.
       return { usuario: creado, passwordTemporal };
     } catch (error) {
@@ -174,11 +182,22 @@ export class UsuariosService {
    * usuarios inactivos (también a sesiones abiertas).
    */
   async cambiarActivo(empresaId: string, adminId: string, usuarioId: string, activo: boolean) {
-    await this.buscarGestionable(empresaId, adminId, usuarioId);
-    const { count } = await this.prisma.usuario.updateMany({
-      where: { id: usuarioId, empresaId, activo: !activo },
-      data: { activo },
-    });
+    const actual = await this.buscarGestionable(empresaId, adminId, usuarioId);
+    if (activo && actual.activo) throw new ConflictException(MSJ_YA_ACTIVO);
+    const cambiar = (db: Prisma.TransactionClient | PrismaService) =>
+      db.usuario.updateMany({
+        where: { id: usuarioId, empresaId, activo: !activo },
+        data: { activo },
+      });
+    // HU-03: reactivar suma un usuario activo, así que debe caber en el límite.
+    // Si ya estaba activo no se consume cupo: se responde MSJ_YA_ACTIVO.
+    const { count } = activo
+      ? await this.limites.conLimite(empresaId, 'USUARIOS', 1, async (tx) => {
+          const r = await cambiar(tx);
+          if (r.count === 0) throw new ConflictException(MSJ_YA_ACTIVO);
+          return r;
+        })
+      : await cambiar(this.prisma);
     if (count === 0) {
       throw new ConflictException(activo ? MSJ_YA_ACTIVO : MSJ_YA_INACTIVO);
     }
@@ -213,10 +232,11 @@ export class UsuariosService {
     if (usuarioId === adminId) throw new BadRequestException(MSJ_NO_A_SI_MISMO);
     const usuario = await this.prisma.usuario.findFirst({
       where: { id: usuarioId, empresaId },
-      select: { id: true },
+      select: { id: true, activo: true },
     });
     // 404 también para usuarios de otra empresa: no se revela que existen.
     if (!usuario) throw new NotFoundException('El usuario no existe en tu empresa');
+    return usuario;
   }
 
   /**
