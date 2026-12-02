@@ -1,0 +1,638 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "fecha": "2026-12-02T16:16:20.255Z",
+  "resumen": {
+    "total": 88,
+    "aprobados": 85
+  },
+  "mensajesIngles": [
+    "explicacion should not be empty",
+    "enunciado should not be empty",
+    "enunciado must be shorter than or equal to 500 characters",
+    "explicacion must be shorter than or equal to 1000 characters",
+    "opciones must contain no more than 6 elements",
+    "tipo must be one of the following values: OPCION_UNICA, OPCION_MULTIPLE, VERDADERO_FALSO",
+    "property origen should not exist",
+    "property orden should not exist",
+    "segundo must not be less than 0",
+    "segundo must be a number conforming to the specified constraints"
+  ],
+  "resultados": [
+    {
+      "cp": "CP-228",
+      "nombre": "GET banco inicial",
+      "esperado": "200 · vacío · editable · límites 100/10/5 s · 3 cápsulas de video (sin la de diapositivas)",
+      "obtenido": "200 · 0 preguntas · editable=true · {\"maxPreguntas\":100,\"maxPorCapsula\":10,\"separacionMinSeg\":5,\"minOpciones\":2,\"maxOpciones\":6} · video Video 0:30–2:00 30-120, Video completo 0-120, MOV 0:00–0:30 0-30",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-228",
+      "nombre": "Crear OPCION_UNICA (3 opciones, 1 correcta, explicación)",
+      "esperado": "201 · orden 1 · origen MANUAL · ids a,b,c · versión +1 · suelta",
+      "obtenido": "201 · orden 1 · MANUAL · a✓,b,c · versión 0→1 · cápsula null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-228",
+      "nombre": "Crear OPCION_MULTIPLE (2 de 4 correctas)",
+      "esperado": "201 · orden 2 · 2 correctas",
+      "obtenido": "201 · orden 2 · correctas a,b",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-228",
+      "nombre": "Crear VERDADERO_FALSO con esVerdadera=false",
+      "esperado": "201 · orden 3 · opciones v/f fijas · correcta «Falso»",
+      "obtenido": "201 · orden 3 · [{\"id\":\"v\",\"texto\":\"Verdadero\",\"correcta\":false},{\"id\":\"f\",\"texto\":\"Falso\",\"correcta\":true}]",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-228",
+      "nombre": "Persistencia en la BD",
+      "esperado": "3 filas, orden 1..3, origen MANUAL, creado por Sup A1",
+      "obtenido": "1:OPCION_UNICA:MANUAL 2:OPCION_MULTIPLE:MANUAL 3:VERDADERO_FALSO:MANUAL · autor 1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Sin explicación",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «explicacion should not be empty»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Explicación solo espacios",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «explicacion should not be empty»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Sin enunciado",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «enunciado should not be empty»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Enunciado de 501 caracteres",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «enunciado must be shorter than or equal to 500 characters»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Explicación de 1001 caracteres",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «explicacion must be shorter than or equal to 1000 characters»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Opción de 201 caracteres",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Cada opción admite hasta 200 caracteres.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "ÚNICA con 1 opción",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Escribe entre 2 y 6 opciones.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "ÚNICA con 7 opciones",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «opciones must contain no more than 6 elements»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "ÚNICA con 2 correctas",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Marca exactamente una opción correcta.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "ÚNICA sin correcta",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Marca exactamente una opción correcta.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Opción vacía",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Ninguna opción puede quedar vacía.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Opciones repetidas (mayúsculas y espacios)",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Hay opciones repetidas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "MÚLTIPLE con 2 opciones",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Escribe entre 3 y 6 opciones.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "MÚLTIPLE con 1 correcta",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «En una pregunta de varias correctas marca al menos dos opciones correctas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "MÚLTIPLE con todas correctas",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Deja al menos una opción incorrecta.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "V/F sin esVerdadera",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Indica si el enunciado es verdadero o falso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "V/F con opciones propias",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Una pregunta de verdadero o falso no lleva opciones propias.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "ÚNICA con esVerdadera",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «Solo una pregunta de verdadero o falso usa \"esVerdadera\".»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Tipo inexistente",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «tipo must be one of the following values: OPCION_UNICA, OPCION_MULTIPLE, VERDADERO_FALSO»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Forzar origen IA",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «property origen should not exist»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Forzar orden",
+      "esperado": "400 con mensaje y sin guardar",
+      "obtenido": "400 · «property orden should not exist»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Ningún rechazo se guardó",
+      "esperado": "Siguen 3 preguntas",
+      "obtenido": "3",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "ÚNICA con 6 opciones (máximo)",
+      "esperado": "201 · 6 opciones",
+      "obtenido": "201 · 6 opciones · ids abcdef",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "MÚLTIPLE con 6 opciones y 5 correctas",
+      "esperado": "201 · 6 opciones",
+      "obtenido": "201 · 6 opciones · ids abcdef",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Límites exactos 500 / 1000 / 200",
+      "esperado": "201 · 2 opciones",
+      "obtenido": "201 · 2 opciones · ids ab",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-229",
+      "nombre": "Espacios sobrantes",
+      "esperado": "Se recortan en enunciado y opciones",
+      "obtenido": "201 · «Espacios   al  inicio» · «Uno dos»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Anclar en 0:42 a la cápsula 0:30–2:00",
+      "esperado": "201 · capsulaId de la cápsula · segundo 42 (absoluto del material)",
+      "obtenido": "201 · cápsula …501 · segundo 42",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Segundo 29.9 (antes del inicio 0:30)",
+      "esperado": "400",
+      "obtenido": "400 · «Elige un momento entre 0:30 y 1:59.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Segundo 119.1 (después de finSeg-1)",
+      "esperado": "400",
+      "obtenido": "400 · «Elige un momento entre 0:30 y 1:59.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Segundo 45 (a 3 s de la de 42)",
+      "esperado": "400",
+      "obtenido": "400 · «Ya hay una pregunta en 0:42. Deja al menos 5 segundos entre preguntas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Segundo 46.96 (se redondea a 47.0 → justo 5 s)",
+      "esperado": "201",
+      "obtenido": "201 · segundo 47",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Segundo 119 (último permitido)",
+      "esperado": "201",
+      "obtenido": "201 · segundo 119",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Segundo 30 (inicio exacto)",
+      "esperado": "201",
+      "obtenido": "201 · segundo 30",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Cápsula de DIAPOSITIVAS",
+      "esperado": "400",
+      "obtenido": "400 · «Solo se pueden anclar preguntas a una cápsula de video.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Cápsula de otra capacitación (Sup A2)",
+      "esperado": "404",
+      "obtenido": "404 · «La cápsula no pertenece a esta capacitación.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Cápsula de otra empresa",
+      "esperado": "404",
+      "obtenido": "404 · «La cápsula no pertenece a esta capacitación.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "capsulaId sin segundo",
+      "esperado": "400",
+      "obtenido": "400 · «Para que la pregunta aparezca en el video elige la cápsula y el momento.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "segundo sin capsulaId",
+      "esperado": "400",
+      "obtenido": "400 · «Para que la pregunta aparezca en el video elige la cápsula y el momento.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Segundo negativo",
+      "esperado": "400",
+      "obtenido": "400 · «segundo must not be less than 0»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Segundo con 4 decimales",
+      "esperado": "400",
+      "obtenido": "400 · «segundo must be a number conforming to the specified constraints»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "MOV 0:00–0:30 en 0:15",
+      "esperado": "201",
+      "obtenido": "201 · segundo 15",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "Pregunta 11 en una cápsula con 10",
+      "esperado": "400 «hasta 10 preguntas»",
+      "obtenido": "400 · «Una cápsula de video admite hasta 10 preguntas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-231",
+      "nombre": "En la misma capacitación, suelta en el banco",
+      "esperado": "201 (el límite es por cápsula)",
+      "obtenido": "201",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-230",
+      "nombre": "PUT cambia el tipo de ÚNICA a MÚLTIPLE",
+      "esperado": "200 · conserva orden y origen · nuevo tipo",
+      "obtenido": "200 · orden 1 · OPCION_MULTIPLE · MANUAL",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-230",
+      "nombre": "PUT mueve el ancla de 42 a 50 s (a 3 s de la de 47)",
+      "esperado": "400 (separación); la propia no cuenta",
+      "obtenido": "400 · «Ya hay una pregunta en 0:47. Deja al menos 5 segundos entre preguntas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-230",
+      "nombre": "PUT mueve el ancla de 42 a 37 s",
+      "esperado": "200 (no choca consigo misma)",
+      "obtenido": "200 · segundo 37",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-230",
+      "nombre": "Duplicar una anclada",
+      "esperado": "201 · copia al final, MANUAL y suelta",
+      "obtenido": "201 · orden 13/13 · MANUAL · cápsula null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-230",
+      "nombre": "Eliminar la pregunta 2",
+      "esperado": "200 · orden compacto 1..n",
+      "obtenido": "200 · 1,2,3,4,5,6,7,8,9,10,11,12",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-230",
+      "nombre": "Eliminar una pregunta de la empresa B por la ruta propia",
+      "esperado": "404",
+      "obtenido": "404 · «Pregunta no encontrada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-230",
+      "nombre": "Pregunta 101",
+      "esperado": "400 «hasta 100»",
+      "obtenido": "400 · «Una capacitación admite hasta 100 preguntas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-230",
+      "nombre": "Duplicar con 100",
+      "esperado": "400 «hasta 100»",
+      "obtenido": "400 · «Una capacitación admite hasta 100 preguntas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-232",
+      "nombre": "Recortar la cápsula a 0:30–0:45 (deja fuera 47 y 119)",
+      "esperado": "409 PREGUNTAS_ANCLADAS con la lista; sin cambios",
+      "obtenido": "409 · PREGUNTAS_ANCLADAS · 47, 119 · «2 preguntas del video quedarían fuera de la cápsula. Desánclalas para continuar.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-232",
+      "nombre": "Repetir con desanclarPreguntas=true",
+      "esperado": "200 · quedan ancladas solo las de 30 y 37; las otras 2 sueltas en el banco",
+      "obtenido": "200 · ancladas 30,37 (antes 4) · total banco 12",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-232",
+      "nombre": "Borrar la cápsula MOV con una pregunta",
+      "esperado": "409 PREGUNTAS_ANCLADAS",
+      "obtenido": "409 · PREGUNTAS_ANCLADAS · «Una pregunta del video quedaría fuera de la cápsula. Desánclala para continuar.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-232",
+      "nombre": "Borrar con desanclarPreguntas=true",
+      "esperado": "200 · la cápsula se borra y la pregunta queda en el banco",
+      "obtenido": "200 · preguntas 12→12 · cápsula 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-232",
+      "nombre": "Editar el título de una cápsula sin preguntas afectadas",
+      "esperado": "200 sin aviso",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-233",
+      "nombre": "PUT con versión vieja",
+      "esperado": "409 y sin cambios",
+      "obtenido": "409 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-233",
+      "nombre": "POST sin «version»",
+      "esperado": "400/409: la versión es obligatoria para no perder cambios",
+      "obtenido": "201 · versión 18→19",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-233",
+      "nombre": "A guarda con versión; B guarda sin versión sobre la misma pregunta",
+      "esperado": "B recibe 409 y queda el cambio de A",
+      "obtenido": "A 200 · B 200 · queda «Cambio de la pestaña B (sin versión)»",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-233",
+      "nombre": "DELETE sin «version»",
+      "esperado": "400/409",
+      "obtenido": "200",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-233",
+      "nombre": "Dos altas simultáneas con la misma versión",
+      "esperado": "1 éxito + 1 409",
+      "obtenido": "409 + 201",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-233",
+      "nombre": "Orden del banco tras todo lo anterior",
+      "esperado": "1..n sin huecos ni repetidos",
+      "obtenido": "1,2,3,4,5,6,7,8,9,10,11,12,13",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "GET en IN_REVIEW",
+      "esperado": "200 · editable=false · 1 pregunta",
+      "obtenido": "editable=false · 1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "POST en IN_REVIEW",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "PUT en IN_REVIEW",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "DELETE en IN_REVIEW",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "Duplicar en IN_REVIEW",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "POST en PUBLISHED",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "POST anclada en OBSERVED",
+      "esperado": "201",
+      "obtenido": "201",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Admin B → curso de A",
+      "esperado": "404 en las 5 rutas",
+      "obtenido": "404 · 404 · 404 · 404 · 404",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Admin A → curso de B",
+      "esperado": "404 en las 5 rutas",
+      "obtenido": "404 · 404 · 404 · 404 · 404",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Sup A2 → curso de Sup A1",
+      "esperado": "404 en las 5 rutas",
+      "obtenido": "404 · 404 · 404 · 404 · 404",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Trabajador A",
+      "esperado": "403 en las 5 rutas",
+      "obtenido": "403 · 403 · 403 · 403 · 403",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Superadmin",
+      "esperado": "403/404 en las 5 rutas",
+      "obtenido": "403 · 403 · 403 · 403 · 403",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Sin sesión",
+      "esperado": "401 en las 5 rutas",
+      "obtenido": "401 · 401 · 401 · 401 · 401",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Datos de B intactos",
+      "esperado": "La pregunta de B sigue igual",
+      "obtenido": "Pregunta de la empresa B · 20",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Admin A → curso de Sup A1 de su empresa",
+      "esperado": "200",
+      "obtenido": "200 · 13 preguntas",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Id de pregunta no UUID",
+      "esperado": "400",
+      "obtenido": "400 · «Validation failed (uuid is expected)»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "GET video de la cápsula (dueño)",
+      "esperado": "200 · URL firmada · fragmento",
+      "obtenido": "200 · fragmento 30-45 · url true",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "GET video · Admin B",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "GET video · Sup A2",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "GET video · Trabajador",
+      "esperado": "403",
+      "obtenido": "403 · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "GET video · Cápsula de diapositivas",
+      "esperado": "400",
+      "obtenido": "400 · «Esta cápsula no es de video.»",
+      "resultado": "Aprobado"
+    }
+  ]
+}

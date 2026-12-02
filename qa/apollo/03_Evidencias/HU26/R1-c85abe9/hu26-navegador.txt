@@ -1,0 +1,9 @@
+OK   CP-236 · Banco vacío → visible
+OK   CP-236 · Guardar vacío → 3 avisos: Escribe la pregunta o la afirmación. | Completa el texto de todas las opciones o quita las vacías. | Explica por qué esa es la respuesta: el trabajador la verá al responder. · BD 0
+OK   CP-236 · Guardar «Una correcta» en el banco → 1 · OPCION_UNICA:banco:MANUAL
+OK   CP-236 · «Varias correctas» con todas marcadas → Marcaste todas como correctas: deja al menos una incorrecta. · BD 1
+OK   CP-238 · Anclar escribiendo 0:42 en la cápsula 0:30–2:00 → 42
+OK   CP-238 · «Marcar este momento» en 0:44 (a 2 s de 0:42) → campo «0:44» · aviso «Muy cerca de «¿Cuáles son señales de peligro en un izaje?» (0:42).» · BD 2
+OK   CP-238 · Tecla M con el video en 0:55.3 → campo «0:55.3» · BD 55.3
+FAIL CP-238 · MOV: clic en la línea de tiempo → video en 0.00 s · campo tras el clic «»
+OK   CP-238 · MOV: «Marcar este momento» tras el clic → campo «0:00» · BD 0
