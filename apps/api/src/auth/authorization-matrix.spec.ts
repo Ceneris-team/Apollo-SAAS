@@ -27,6 +27,7 @@ import {
 } from '../materiales/materiales.controller';
 import { CapsulasController } from '../capsulas/capsulas.controller';
 import { PreguntasController } from '../preguntas/preguntas.controller';
+import { LimitesController, NotificacionesController } from '../limites/limites.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -50,6 +51,12 @@ const administradorOSupervisor: EntradaMatriz = {
     ADMINISTRADOR_EMPRESA: 'EMPRESA',
     SUPERVISOR: 'SEDE_AREA',
   },
+};
+
+/** HU-03: las notificaciones son por usuario; el supervisor no necesita sede ni área. */
+const adminOSupervisorEmpresa: EntradaMatriz = {
+  roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' },
 };
 
 const matriz: Record<string, EntradaMatriz> = {
@@ -135,6 +142,13 @@ const matriz: Record<string, EntradaMatriz> = {
   'PerfilController.sesiones': autenticado,
   'PerfilController.revocarOtras': autenticado,
   'PerfilController.revocar': autenticado,
+  'LimitesController.planes': superadmin,
+  'LimitesController.uso': superadmin,
+  'LimitesController.detalle': superadmin,
+  'LimitesController.actualizar': superadmin,
+  'NotificacionesController.listar': adminOSupervisorEmpresa,
+  'NotificacionesController.marcarTodas': adminOSupervisorEmpresa,
+  'NotificacionesController.marcarLeida': adminOSupervisorEmpresa,
   'EmpresasController.listar': superadmin,
   'EmpresasController.crear': superadmin,
   'EmpresasController.crearAdministrador': superadmin,
@@ -183,6 +197,8 @@ const roles: Rol[] = ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRAB
 const controladores = [
   MaterialesController,
   LimiteMaterialController,
+  LimitesController,
+  NotificacionesController,
   CapsulasController,
   PreguntasController,
   CapacitacionesController,
