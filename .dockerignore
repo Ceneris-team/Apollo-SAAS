@@ -1,14 +1,33 @@
-.git
-.gitignore
-.dockerignore
-.env
-.env.*
-!.env.example
+# Dependencias y artefactos de build
 **/node_modules
 **/dist
 **/coverage
 **/.turbo
+**/storybook-static
+storybook-static
 cdk.out
 **/cdk.out
-storybook-static
+
+# Entorno y secretos
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Logs
 *.log
+**/*.log
+
+# Git e IDE
+.git
+.gitignore
+.dockerignore
+.vscode
+.idea
+
+# Docker
+**/Dockerfile
+docker-compose*.yml
+compose*.yaml

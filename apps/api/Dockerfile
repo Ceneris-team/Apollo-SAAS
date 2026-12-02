@@ -1,16 +1,52 @@
-FROM node:22-alpine
+# syntax=docker/dockerfile:1
+# Build context: repository root.
+FROM node:24-alpine AS base
+RUN apk add --no-cache openssl
+WORKDIR /repo
 
-WORKDIR /app
+FROM base AS manifests
+ENV PNPM_HOME=/pnpm
+ENV PATH=$PNPM_HOME:$PATH
+RUN corepack enable
 
-RUN apk add --no-cache openssl && corepack enable
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+COPY apps/api/package.json apps/api/package.json
+COPY packages/shared/package.json packages/shared/package.json
+# Si apps/api depende de otros paquetes del workspace, agrega aquí su package.json:
+# COPY packages/schemas/package.json packages/schemas/package.json
 
-COPY . .
+FROM manifests AS build
+COPY apps/api/prisma.config.ts apps/api/prisma.config.ts
+COPY apps/api/prisma/ apps/api/prisma/
+# The install script generates Prisma using a placeholder URL, without connecting.
+RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
+    DATABASE_URL=postgresql://build:build@localhost:5432/build \
+    pnpm --filter api... install --frozen-lockfile --store-dir /pnpm/store
 
-RUN pnpm install --frozen-lockfile
-RUN pnpm --filter @apollo/shared build && pnpm --filter api build
+COPY apps/api/ apps/api/
+COPY packages/shared/ packages/shared/
+# COPY packages/schemas/ packages/schemas/
+RUN pnpm --filter api... run build
 
+FROM build AS migrate
+WORKDIR /repo/apps/api
+CMD ["pnpm", "db:deploy"]
+
+FROM manifests AS production-dependencies
+RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
+    pnpm --filter api... install --prod --frozen-lockfile --ignore-scripts --store-dir /pnpm/store
+
+FROM base AS runtime
 ENV NODE_ENV=production
-WORKDIR /app/apps/api
-EXPOSE 3000
+COPY --from=production-dependencies /repo/node_modules /repo/node_modules
+COPY --from=production-dependencies /repo/apps/api/node_modules /repo/apps/api/node_modules
+COPY --from=build /repo/packages/shared /repo/packages/shared
+# COPY --from=build /repo/packages/schemas /repo/packages/schemas
+WORKDIR /repo/apps/api
+COPY --from=build /repo/apps/api/package.json ./
+COPY --from=build /repo/apps/api/dist ./dist
+RUN mkdir uploads && chown node:node uploads
 
-CMD ["sh", "-c", "pnpm exec prisma migrate deploy && node dist/main.js"]
+USER node
+EXPOSE 3000
+CMD ["node", "dist/main.js"]
