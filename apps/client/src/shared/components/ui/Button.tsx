@@ -9,7 +9,7 @@ type Variante = 'primary' | 'secondary' | 'danger' | 'ghost' | 'outline'
 /** Variantes del botón (cva, mismo patrón que shadcn/ui) sobre la capa semántica de tokens. */
 const boton = cva(
   [
-    'inline-flex h-[42px] items-center justify-center gap-2 rounded-ds-control px-4 text-[14px] font-medium',
+    'inline-flex h-[42px] items-center justify-center gap-2 rounded-ds-control px-4 text-[14px] font-semibold shadow-sm',
     'transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px]',
   ],
   {
@@ -42,12 +42,26 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 /** Botón del design system: 42 px de alto, radio 6 px, texto 14 px/500. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variante = 'primary', cargando = false, bloque = false, asChild = false, className, children, disabled, type = 'button', ...resto },
+  {
+    variante = 'primary',
+    cargando = false,
+    bloque = false,
+    asChild = false,
+    className,
+    children,
+    disabled,
+    type = 'button',
+    ...resto
+  },
   ref,
 ) {
   const clases = cn(boton({ variante, bloque }), className)
   if (asChild) {
-    return <Slot.Root ref={ref} className={clases} {...resto}>{children}</Slot.Root>
+    return (
+      <Slot.Root ref={ref} className={clases} {...resto}>
+        {children}
+      </Slot.Root>
+    )
   }
   return (
     <button
@@ -58,7 +72,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={clases}
       {...resto}
     >
-      {cargando && <LoaderCircle aria-hidden className='animate-spin' />}
+      {cargando && <LoaderCircle aria-hidden className="animate-spin" />}
       {children}
     </button>
   )
@@ -81,10 +95,16 @@ const botonIcono = cva(
 )
 
 /** Botón cuadrado de solo icono; exige un nombre accesible. */
-export const IconButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & {
-  etiqueta: string
-  tamano?: 'sm' | 'md'
-}>(function IconButton({ etiqueta, tamano = 'md', className, type = 'button', children, ...resto }, ref) {
+export const IconButton = forwardRef<
+  HTMLButtonElement,
+  ButtonHTMLAttributes<HTMLButtonElement> & {
+    etiqueta: string
+    tamano?: 'sm' | 'md'
+  }
+>(function IconButton(
+  { etiqueta, tamano = 'md', className, type = 'button', children, ...resto },
+  ref,
+) {
   return (
     <button
       ref={ref}

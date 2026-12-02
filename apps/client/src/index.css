@@ -14,35 +14,35 @@
       semántica, de modo que las pantallas existentes también responden al tema.
    Los componentes nuevos deben usar los nombres semánticos; ds-* queda por compatibilidad. */
 :root {
-  --background: #f8f9fb;
-  --foreground: #172033;
+  --background: #ebf0fe;
+  --foreground: #0b0a0a;
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
 
   /* Marca: lo que podrá personalizar cada empresa. */
-  --primary: #142a44;
-  --primary-hover: #20517e;
+  --primary: #0f2c5d;
+  --primary-hover: #1b4079;
   --primary-foreground: #ffffff;
   /* Acento de marca fuerte (enlaces, foco, iconos destacados). */
-  --accent-strong: #155ba1;
+  --accent-strong: #24549d;
   /* En shadcn, "accent" es el fondo suave de hover/selección (items de menú, ghost). */
-  --accent: #eaf2fa;
+  --accent: #e5edfc;
   --accent-foreground: var(--accent-strong);
 
-  --secondary: #f0f2f6;
-  --secondary-hover: #e6e9ef;
+  --secondary: #ebf0fe;
+  --secondary-hover: #dce7fb;
   --secondary-foreground: var(--foreground);
-  --muted: #f0f2f6;
+  --muted: #ebf0fe;
   /* #737D8E no alcanza AA (4.5:1) a 12–13 px sobre blanco: se usa la variante oscurecida. */
   --muted-foreground: #626d7d;
 
-  --border: #e7e9ee;
+  --border: #dce4f2;
   /* Borde de inputs y selects. */
-  --input: #e2e6ed;
+  --input: #d3deed;
   /* Fondo de inputs y selects. */
-  --field: #f7f8fa;
+  --field: #f9fbff;
   --ring: var(--accent-strong);
 
   /* Estados: fijos, no personalizables por empresa (significado de cumplimiento). */
@@ -117,11 +117,11 @@
   --color-ds-danger-bg: var(--destructive-subtle);
   --color-ds-overlay: var(--overlay);
 
-  --radius-ds-control: 6px;
-  --radius-ds-card: 9px;
-  --radius-ds-modal: 12px;
-  --shadow-ds-modal: 0 15px 50px rgba(0, 0, 0, 0.09);
-  --shadow-ds-menu: 0 8px 24px rgba(20, 32, 51, 0.1);
+  --radius-ds-control: 10px;
+  --radius-ds-card: 16px;
+  --radius-ds-modal: 18px;
+  --shadow-ds-modal: 0 24px 70px rgba(15, 44, 93, 0.18);
+  --shadow-ds-menu: 0 10px 28px rgba(15, 44, 93, 0.12);
 }
 
 /* Tokens heredados de la plantilla del dashboard (features/admin/pages). Pendientes de
@@ -132,21 +132,21 @@
   /* Paleta Apollo (tomada del logo):
      Azul intenso #0756A6 · Azul noche #082B50 · Cian vivo #18B8D8
      Turquesa profundo #00A99D · Blanco frío #F5FAFF · Dorado #D9A441 */
-  --color-apollo-azul: #0756a6;
-  --color-apollo-noche: #082b50;
+  --color-apollo-azul: #24549d;
+  --color-apollo-noche: #0f2c5d;
   --color-apollo-cian: #18b8d8;
   --color-apollo-turquesa: #00a99d;
-  --color-apollo-fondo: #f5faff;
+  --color-apollo-fondo: #ebf0fe;
   --color-apollo-dorado: #d9a441;
 
   /* Superficies: tonos del blanco frío hacia el azul, de la más clara (inputs,
      cabeceras) a la más marcada (chips, botones secundarios). */
-  --color-surface: var(--color-apollo-fondo);
+  --color-surface: #ebf0fe;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #eaf3fc;
-  --color-surface-container: #deecf9;
-  --color-surface-container-high: #cbe0f4;
-  --color-surface-container-highest: #b9d5ef;
+  --color-surface-container-low: #f4f7fe;
+  --color-surface-container: #e8effd;
+  --color-surface-container-high: #dce7fb;
+  --color-surface-container-highest: #cfdef8;
   --color-on-surface: var(--color-apollo-noche);
   /* Texto secundario: azul noche aclarado (la paleta no trae un gris) */
   --color-on-surface-variant: #4e6680;
@@ -196,11 +196,88 @@ body {
 
 /* Lienzo de las pantallas administrativas rediseñadas. */
 .ds-app {
-  background: var(--background);
+  background: linear-gradient(145deg, #f6f9ff 0%, var(--background) 53%, #e5edfc 100%);
   color: var(--foreground);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Apollo conserva su marca; los colores personalizados de una empresa siguen
+   aplicándose a las acciones, mientras la navegación identifica a la plataforma. */
+.apollo-sidebar {
+  background: #0f2c5d;
+  color: #fff;
+}
+.apollo-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.apollo-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  max-width: min(45vw, 320px);
+  padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 9px rgb(15 44 93 / 0.06);
+}
+.apollo-company__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #426ec3;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.apollo-company__label {
+  display: block;
+  color: #626d7d;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.apollo-company__name {
+  display: block;
+  overflow: hidden;
+  color: #0f2c5d;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .apollo-company {
+    max-width: 52vw;
+  }
+  .apollo-company__label {
+    font-size: 9px;
+  }
+}
+
+.ds-app :is(section, article).rounded-ds-card,
+.ds-app .rounded-ds-card.border {
+  box-shadow: 0 5px 22px rgb(15 44 93 / 0.055);
+}
+.ds-app h1 {
+  letter-spacing: -0.035em;
+}
+.ds-app table tbody tr {
+  transition: background-color 0.15s ease;
+}
+.ds-app table tbody tr:hover {
+  background: #f6f9ff;
 }
 
 /* Iconos Lucide: trazo 1.65 px con extremos y uniones redondeados. */
@@ -220,15 +297,29 @@ body {
 }
 
 @keyframes ds-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes ds-pop-in {
-  from { opacity: 0; transform: translateY(6px) scale(0.985); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.ds-overlay-anim { animation: ds-fade-in 160ms ease-out; }
-.ds-dialog-anim { animation: ds-pop-in 180ms ease-out; }
+.ds-overlay-anim {
+  animation: ds-fade-in 160ms ease-out;
+}
+.ds-dialog-anim {
+  animation: ds-pop-in 180ms ease-out;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ds-app *,
