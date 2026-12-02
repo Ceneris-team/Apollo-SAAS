@@ -6,11 +6,7 @@ import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { AuthService } from './auth.service';
 import { CambiarPasswordDto } from './cambiar-password.dto';
-import {
-  JWT_ACCESS_AUDIENCE,
-  JWT_ACCESS_ISSUER,
-  JWT_TEST_SECRET,
-} from './jwt.constants';
+import { JWT_ACCESS_AUDIENCE, JWT_ACCESS_ISSUER, JWT_TEST_SECRET } from './jwt.constants';
 import {
   MSJ_CAMBIAR_PASSWORD,
   MSJ_CREDENCIALES,
@@ -79,9 +75,7 @@ function crearDb() {
         Object.assign(cuenta, data);
         return cuenta;
       }),
-      findUnique: jest.fn(async ({ where }: any) =>
-        where.id === cuenta.id ? cuenta : null,
-      ),
+      findUnique: jest.fn(async ({ where }: any) => (where.id === cuenta.id ? cuenta : null)),
       updateMany: jest.fn(async ({ where, data }: any) => {
         if (
           where.id !== cuenta.id ||
@@ -129,14 +123,10 @@ function crearDb() {
       }),
       updateMany: jest.fn(async ({ where, data }: any) => {
         const coincidentes = sesiones.filter((item) => {
-          if (where.familiaId && item.familiaId !== where.familiaId)
-            return false;
-          if (where.usuarioId && item.usuarioId !== where.usuarioId)
-            return false;
-          if (where.revocadaEn === null && item.revocadaEn !== null)
-            return false;
-          if (where.NOT?.familiaId && item.familiaId === where.NOT.familiaId)
-            return false;
+          if (where.familiaId && item.familiaId !== where.familiaId) return false;
+          if (where.usuarioId && item.usuarioId !== where.usuarioId) return false;
+          if (where.revocadaEn === null && item.revocadaEn !== null) return false;
+          if (where.NOT?.familiaId && item.familiaId === where.NOT.familiaId) return false;
           return true;
         });
         coincidentes.forEach((item) => Object.assign(item, data));
@@ -170,9 +160,7 @@ function crearDb() {
     sesiones,
     jwt,
     db: {
-      $transaction: jest.fn(
-        async (callback: (transaction: typeof tx) => unknown) => callback(tx),
-      ),
+      $transaction: jest.fn(async (callback: (transaction: typeof tx) => unknown) => callback(tx)),
       ...tx,
     },
   };
@@ -250,9 +238,7 @@ describe('HU-06 login y sesión', () => {
       tokenUse: 'access',
     });
     expect(claims.exp! - claims.iat!).toBe(300);
-    expect((await auth.resolverSesion(result.accessToken))?.usuario.id).toBe(
-      USUARIO_ID,
-    );
+    expect((await auth.resolverSesion(result.accessToken))?.usuario.id).toBe(USUARIO_ID);
   });
 
   it('HT-08: la sesión incluye la marca de la empresa (cabecera y tema)', async () => {
@@ -268,9 +254,7 @@ describe('HU-06 login y sesión', () => {
       colorAcento: null,
     };
     expect(result.usuario.empresa).toEqual(marca);
-    expect((await auth.resolverSesion(result.accessToken))?.usuario.empresa).toEqual(
-      marca,
-    );
+    expect((await auth.resolverSesion(result.accessToken))?.usuario.empresa).toEqual(marca);
   });
 
   it('responde con el mismo error genérico para una clave o usuario incorrectos', async () => {
@@ -334,9 +318,7 @@ describe('HU-06 login y sesión', () => {
     const renovadaSiguiente = await auth.refrescar(renovada.refreshToken);
     expect(renovadaSiguiente.usuario.id).toBe(USUARIO_ID);
     jest.advanceTimersByTime(30 * 60 * 1000 + 1);
-    await expect(
-      auth.refrescar(renovadaSiguiente.refreshToken),
-    ).rejects.toThrow(MSJ_SESION);
+    await expect(auth.refrescar(renovadaSiguiente.refreshToken)).rejects.toThrow(MSJ_SESION);
   });
 
   it('rechaza sesión de una empresa suspendida aunque la contraseña sea correcta', async () => {
@@ -383,12 +365,8 @@ describe('HU-06 login y sesión', () => {
     expect(rotada.refreshToken).not.toBe(inicial.refreshToken);
     expect(state.sesiones).toHaveLength(2);
     expect(state.sesiones[0].reemplazadaPorId).toBe(state.sesiones[1].id);
-    await expect(auth.refrescar(inicial.refreshToken)).rejects.toThrow(
-      MSJ_REFRESH_REUTILIZADO,
-    );
-    expect(
-      state.sesiones.every((sesion) => sesion.revocadaEn instanceof Date),
-    ).toBe(true);
+    await expect(auth.refrescar(inicial.refreshToken)).rejects.toThrow(MSJ_REFRESH_REUTILIZADO);
+    expect(state.sesiones.every((sesion) => sesion.revocadaEn instanceof Date)).toBe(true);
     expect(await auth.resolverSesion(rotada.accessToken)).toBeNull();
   });
 
@@ -429,12 +407,8 @@ describe('HU-07 cambiar la contraseña temporal', () => {
     });
 
     expect(result.debeCambiarPassword).toBe(false);
-    expect(await verifyPassword('MiClave2026', state.cuenta.passwordHash)).toBe(
-      true,
-    );
-    expect(
-      await verifyPassword('Temporal-123', state.cuenta.passwordHash),
-    ).toBe(false);
+    expect(await verifyPassword('MiClave2026', state.cuenta.passwordHash)).toBe(true);
+    expect(await verifyPassword('Temporal-123', state.cuenta.passwordHash)).toBe(false);
     expect(state.tx.sesion.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({
@@ -512,11 +486,7 @@ describe('SesionGuard', () => {
     jest
       .spyOn(reflector, 'getAllAndOverride')
       .mockImplementation((key) =>
-        key === 'roles'
-          ? roles
-          : key === 'permiteClaveTemporal'
-            ? permiteClaveTemporal
-            : false,
+        key === 'roles' ? roles : key === 'permiteClaveTemporal' ? permiteClaveTemporal : false,
       );
     return new SesionGuard(reflector, {
       resolverSesion: jest.fn().mockResolvedValue(session),
@@ -544,10 +514,7 @@ describe('SesionGuard', () => {
     await expect(guard(null).canActivate(ctx)).rejects.toThrow(
       new UnauthorizedException(MSJ_SESION),
     );
-    expect(response.setHeader).toHaveBeenCalledWith(
-      'X-Auth-Refresh',
-      'required',
-    );
+    expect(response.setHeader).toHaveBeenCalledWith('X-Auth-Refresh', 'required');
   });
 
   it('expone el usuario y aplica el rol de la sesión', async () => {
@@ -563,9 +530,7 @@ describe('SesionGuard', () => {
         debeCambiarPassword: false,
       },
     };
-    await expect(
-      guard(session, ['ADMINISTRADOR_EMPRESA']).canActivate(ctx),
-    ).resolves.toBe(true);
+    await expect(guard(session, ['ADMINISTRADOR_EMPRESA']).canActivate(ctx)).resolves.toBe(true);
     expect(request.usuario.usuario).toBe('ana.demo');
     expect(response.setHeader).not.toHaveBeenCalled();
   });
@@ -582,13 +547,11 @@ describe('SesionGuard', () => {
         debeCambiarPassword: true,
       },
     };
+    await expect(guard(session).canActivate(contexto('apollo_access=t').ctx)).rejects.toThrow(
+      new ForbiddenException(MSJ_CAMBIAR_PASSWORD),
+    );
     await expect(
-      guard(session).canActivate(contexto('apollo_access=t').ctx),
-    ).rejects.toThrow(new ForbiddenException(MSJ_CAMBIAR_PASSWORD));
-    await expect(
-      guard(session, undefined, true).canActivate(
-        contexto('apollo_access=t').ctx,
-      ),
+      guard(session, undefined, true).canActivate(contexto('apollo_access=t').ctx),
     ).resolves.toBe(true);
   });
 });

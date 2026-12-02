@@ -33,8 +33,7 @@ export const MSJ_CONTRASTE_ACENTO =
 export const LOGOS_DIR = join(process.cwd(), 'uploads', 'logos');
 const LOGOS_URL = '/api/uploads/logos';
 
-const ALFABETO_PASSWORD =
-  'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+const ALFABETO_PASSWORD = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
 
 /** Contraseña temporal de 12 caracteres (sin 0/O/1/l/I para evitar confusiones). */
 export function generarPasswordTemporal(longitud = 12): string {
@@ -80,17 +79,13 @@ export class EmpresasService {
     });
     if (existente) {
       throw new ConflictException(
-        existente.ruc === dto.ruc
-          ? MSJ_RUC_DUPLICADO
-          : MSJ_SUBDOMINIO_DUPLICADO,
+        existente.ruc === dto.ruc ? MSJ_RUC_DUPLICADO : MSJ_SUBDOMINIO_DUPLICADO,
       );
     }
 
-    const empresa = await this.prisma.empresa
-      .create({ data: dto })
-      .catch((error: unknown) => {
-        throw this.traducirDuplicado(error);
-      });
+    const empresa = await this.prisma.empresa.create({ data: dto }).catch((error: unknown) => {
+      throw this.traducirDuplicado(error);
+    });
 
     // El nombre del archivo es el id de la empresa: nada del usuario entra en la ruta.
     const nombreArchivo = `${empresa.id}.${extension}`;
@@ -153,9 +148,7 @@ export class EmpresasService {
       return { usuario, passwordTemporal };
     } catch (error) {
       if (this.esDuplicado(error)) {
-        throw new ConflictException(
-          'El correo ya está registrado en esta empresa',
-        );
+        throw new ConflictException('El correo ya está registrado en esta empresa');
       }
       throw error;
     }
@@ -205,10 +198,8 @@ export class EmpresasService {
     realizadoPorId: string,
     motivo?: string,
   ) {
-    const estadoNuevo: EstadoEmpresa =
-      accion === 'SUSPENDER' ? 'SUSPENDIDA' : 'ACTIVA';
-    const estadoAnterior: EstadoEmpresa =
-      accion === 'SUSPENDER' ? 'ACTIVA' : 'SUSPENDIDA';
+    const estadoNuevo: EstadoEmpresa = accion === 'SUSPENDER' ? 'SUSPENDIDA' : 'ACTIVA';
+    const estadoAnterior: EstadoEmpresa = accion === 'SUSPENDER' ? 'ACTIVA' : 'SUSPENDIDA';
 
     return this.prisma.$transaction(async (tx) => {
       // updateMany con el estado esperado en el filtro: si dos superadmins actúan
@@ -261,10 +252,7 @@ export class EmpresasService {
         select: { id: true, colorPrimario: true, colorAcento: true },
       });
     } catch (e) {
-      if (
-        e instanceof Prisma.PrismaClientKnownRequestError &&
-        e.code === 'P2025'
-      )
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2025')
         throw new NotFoundException('La empresa no existe');
       throw e;
     }
@@ -289,22 +277,15 @@ export class EmpresasService {
   }
 
   private esDuplicado(error: unknown): boolean {
-    return (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === 'P2002'
-    );
+    return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
   }
 
   /** Dos altas simultáneas pueden pasar el chequeo previo: la BD es la última palabra. */
   private traducirDuplicado(error: unknown) {
     if (!this.esDuplicado(error)) return error;
-    const detalle = JSON.stringify(
-      (error as Prisma.PrismaClientKnownRequestError).meta ?? {},
-    );
+    const detalle = JSON.stringify((error as Prisma.PrismaClientKnownRequestError).meta ?? {});
     return new ConflictException(
-      detalle.includes('subdominio')
-        ? MSJ_SUBDOMINIO_DUPLICADO
-        : MSJ_RUC_DUPLICADO,
+      detalle.includes('subdominio') ? MSJ_SUBDOMINIO_DUPLICADO : MSJ_RUC_DUPLICADO,
     );
   }
 }

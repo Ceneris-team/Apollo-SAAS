@@ -74,3 +74,7 @@ apps/api/uploads/
 
 # Storybook (catálogo del sistema de diseño)
 storybook-static/
+
+# AWS CDK output and context
+cdk.out/
+cdk.context.json

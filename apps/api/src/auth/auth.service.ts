@@ -73,9 +73,7 @@ export class AuthService {
       if (intento?.bloqueadoHasta && intento.bloqueadoHasta > ahora) {
         return {
           tipo: 'bloqueado' as const,
-          segundos: Math.ceil(
-            (intento.bloqueadoHasta.getTime() - ahora.getTime()) / 1000,
-          ),
+          segundos: Math.ceil((intento.bloqueadoHasta.getTime() - ahora.getTime()) / 1000),
         };
       }
 
@@ -95,10 +93,7 @@ export class AuthService {
           where: { usuario: usuarioNormalizado, empresaId: null },
           include: { empresa: true },
         }));
-      const passwordValido = await verifyPassword(
-        password,
-        cuenta?.passwordHash ?? HASH_RELLENO,
-      );
+      const passwordValido = await verifyPassword(password, cuenta?.passwordHash ?? HASH_RELLENO);
 
       if (!cuenta || !passwordValido) {
         const intentosFallidos =
@@ -106,9 +101,7 @@ export class AuthService {
             ? 1
             : (intento?.intentosFallidos ?? 0) + 1;
         const bloqueadoHasta =
-          intentosFallidos >= MAX_INTENTOS
-            ? new Date(ahora.getTime() + DURACION_BLOQUEO_MS)
-            : null;
+          intentosFallidos >= MAX_INTENTOS ? new Date(ahora.getTime() + DURACION_BLOQUEO_MS) : null;
         await tx.intentoLogin.upsert({
           where: {
             claveEmpresa_usuario: { claveEmpresa, usuario: usuarioNormalizado },
@@ -138,8 +131,7 @@ export class AuthService {
       }
 
       if (!cuenta.activo) return { tipo: 'inactivo' as const };
-      if (cuenta.empresa?.estado === 'SUSPENDIDA')
-        return { tipo: 'suspendido' as const };
+      if (cuenta.empresa?.estado === 'SUSPENDIDA') return { tipo: 'suspendido' as const };
       await tx.intentoLogin.deleteMany({
         where: { claveEmpresa, usuario: usuarioNormalizado },
       });
@@ -174,12 +166,9 @@ export class AuthService {
         423,
       );
     }
-    if (resultado.tipo === 'invalido')
-      throw new UnauthorizedException(MSJ_CREDENCIALES);
-    if (resultado.tipo === 'inactivo')
-      throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
-    if (resultado.tipo === 'suspendido')
-      throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
+    if (resultado.tipo === 'invalido') throw new UnauthorizedException(MSJ_CREDENCIALES);
+    if (resultado.tipo === 'inactivo') throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
+    if (resultado.tipo === 'suspendido') throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
 
     return {
       accessToken: resultado.accessToken,
@@ -208,14 +197,10 @@ export class AuthService {
       (sesion.usuario.empresaId ?? null) !== claims.tenantId
     )
       return null;
-    if (!sesion.usuario.activo)
-      throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
+    if (!sesion.usuario.activo) throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
     if (sesion.empresa?.estado === 'SUSPENDIDA')
       throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
-    if (
-      sesion.usuario.sesionesDesde &&
-      sesion.familiaCreadaEn <= sesion.usuario.sesionesDesde
-    )
+    if (sesion.usuario.sesionesDesde && sesion.familiaCreadaEn <= sesion.usuario.sesionesDesde)
       return null;
 
     const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
@@ -250,15 +235,10 @@ export class AuthService {
         return { tipo: 'reutilizado' as const };
       }
 
-      if (sesion.revocadaEn || sesion.expiraEn <= ahora)
-        return { tipo: 'invalido' as const };
+      if (sesion.revocadaEn || sesion.expiraEn <= ahora) return { tipo: 'invalido' as const };
       if (!sesion.usuario.activo) return { tipo: 'inactivo' as const };
-      if (sesion.empresa?.estado === 'SUSPENDIDA')
-        return { tipo: 'suspendido' as const };
-      if (
-        sesion.usuario.sesionesDesde &&
-        sesion.familiaCreadaEn <= sesion.usuario.sesionesDesde
-      ) {
+      if (sesion.empresa?.estado === 'SUSPENDIDA') return { tipo: 'suspendido' as const };
+      if (sesion.usuario.sesionesDesde && sesion.familiaCreadaEn <= sesion.usuario.sesionesDesde) {
         await tx.sesion.updateMany({
           where: { familiaId: sesion.familiaId, revocadaEn: null },
           data: { revocadaEn: ahora },
@@ -269,11 +249,7 @@ export class AuthService {
       const refreshTokenNuevo = randomBytes(32).toString('base64url');
       const sesionNuevaId = randomUUID();
       const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
-      const access = await this.crearAccessToken(
-        sesion.usuario,
-        sesion.familiaId,
-        ahora,
-      );
+      const access = await this.crearAccessToken(sesion.usuario, sesion.familiaId, ahora);
 
       await tx.sesion.create({
         data: {
@@ -301,14 +277,10 @@ export class AuthService {
       };
     });
 
-    if (resultado.tipo === 'reutilizado')
-      throw new UnauthorizedException(MSJ_REFRESH_REUTILIZADO);
-    if (resultado.tipo === 'invalido')
-      throw new UnauthorizedException(MSJ_SESION);
-    if (resultado.tipo === 'inactivo')
-      throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
-    if (resultado.tipo === 'suspendido')
-      throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
+    if (resultado.tipo === 'reutilizado') throw new UnauthorizedException(MSJ_REFRESH_REUTILIZADO);
+    if (resultado.tipo === 'invalido') throw new UnauthorizedException(MSJ_SESION);
+    if (resultado.tipo === 'inactivo') throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
+    if (resultado.tipo === 'suspendido') throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
     return resultado;
   }
 
@@ -318,19 +290,16 @@ export class AuthService {
     { passwordActual, passwordNueva }: CambiarPasswordDto,
   ) {
     const claims = await this.verificarAccessToken(token);
-    if (!claims || claims.sub !== usuarioId)
-      throw new UnauthorizedException(MSJ_SESION);
+    if (!claims || claims.sub !== usuarioId) throw new UnauthorizedException(MSJ_SESION);
 
     const cuenta = await this.prisma.usuario.findUnique({
       where: { id: usuarioId },
     });
     if (!cuenta) throw new UnauthorizedException(MSJ_SESION);
-    if (!cuenta.debeCambiarPassword)
-      throw new ConflictException(MSJ_PASSWORD_NO_PENDIENTE);
+    if (!cuenta.debeCambiarPassword) throw new ConflictException(MSJ_PASSWORD_NO_PENDIENTE);
     if (!(await verifyPassword(passwordActual, cuenta.passwordHash)))
       throw new BadRequestException(MSJ_PASSWORD_ACTUAL);
-    if (passwordNueva === passwordActual)
-      throw new BadRequestException(MSJ_PASSWORD_IGUAL);
+    if (passwordNueva === passwordActual) throw new BadRequestException(MSJ_PASSWORD_IGUAL);
 
     const passwordHash = await hashPassword(passwordNueva);
     const actualizado = await this.prisma.$transaction(async (tx) => {
@@ -357,10 +326,7 @@ export class AuthService {
     return this.usuarioPublico(actualizado, actualizado.empresa);
   }
 
-  async cerrarSesion(
-    refreshToken: string | undefined,
-    accessToken: string | undefined,
-  ) {
+  async cerrarSesion(refreshToken: string | undefined, accessToken: string | undefined) {
     const familias = new Set<string>();
     if (refreshToken) {
       const sesion = await this.prisma.sesion.findUnique({
@@ -402,19 +368,13 @@ export class AuthService {
       positionId: usuario.puestoId,
       tokenUse: 'access',
     };
-    return this.jwt
-      .signAsync(payload, { expiresIn: JWT_ACCESS_TTL_SECONDS })
-      .then((token) => ({
-        token,
-        expiraEn: new Date(
-          ahora.getTime() + JWT_ACCESS_TTL_SECONDS * 1000,
-        ).toISOString(),
-      }));
+    return this.jwt.signAsync(payload, { expiresIn: JWT_ACCESS_TTL_SECONDS }).then((token) => ({
+      token,
+      expiraEn: new Date(ahora.getTime() + JWT_ACCESS_TTL_SECONDS * 1000).toISOString(),
+    }));
   }
 
-  private async verificarAccessToken(
-    token: string | undefined,
-  ): Promise<AccessClaims | null> {
+  private async verificarAccessToken(token: string | undefined): Promise<AccessClaims | null> {
     if (!token) return null;
     try {
       const claims = await this.jwt.verifyAsync<AccessClaims>(token);
@@ -433,9 +393,7 @@ export class AuthService {
     } catch (error) {
       if (
         error instanceof Error &&
-        ['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(
-          error.name,
-        )
+        ['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(error.name)
       )
         return null;
       throw error;

@@ -9,18 +9,9 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import {
-  Alcances,
-  Roles,
-  UsuarioActual,
-  type UsuarioSesion,
-} from '../auth/decoradores';
+import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { AreasService } from './areas.service';
-import {
-  ActualizarPuestoDto,
-  GuardarAreaDto,
-  GuardarPuestoDto,
-} from './organizacion.dto';
+import { ActualizarPuestoDto, GuardarAreaDto, GuardarPuestoDto } from './organizacion.dto';
 import { PuestosService } from './puestos.service';
 
 const uuid = () => new ParseUUIDPipe({ version: '4' });
@@ -52,27 +43,18 @@ export class AreasController {
   }
 
   @Patch(':id/desactivar')
-  desactivar(
-    @UsuarioActual() sesion: UsuarioSesion,
-    @Param('id', uuid()) id: string,
-  ) {
+  desactivar(@UsuarioActual() sesion: UsuarioSesion, @Param('id', uuid()) id: string) {
     return this.areas.cambiarActiva(sesion.empresaId!, id, false);
   }
 
   @Patch(':id/reactivar')
-  reactivar(
-    @UsuarioActual() sesion: UsuarioSesion,
-    @Param('id', uuid()) id: string,
-  ) {
+  reactivar(@UsuarioActual() sesion: UsuarioSesion, @Param('id', uuid()) id: string) {
     return this.areas.cambiarActiva(sesion.empresaId!, id, true);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  eliminar(
-    @UsuarioActual() sesion: UsuarioSesion,
-    @Param('id', uuid()) id: string,
-  ) {
+  eliminar(@UsuarioActual() sesion: UsuarioSesion, @Param('id', uuid()) id: string) {
     return this.areas.eliminar(sesion.empresaId!, id);
   }
 }
@@ -104,27 +86,18 @@ export class PuestosController {
   }
 
   @Patch(':id/desactivar')
-  desactivar(
-    @UsuarioActual() sesion: UsuarioSesion,
-    @Param('id', uuid()) id: string,
-  ) {
+  desactivar(@UsuarioActual() sesion: UsuarioSesion, @Param('id', uuid()) id: string) {
     return this.puestos.cambiarActivo(sesion.empresaId!, id, false);
   }
 
   @Patch(':id/reactivar')
-  reactivar(
-    @UsuarioActual() sesion: UsuarioSesion,
-    @Param('id', uuid()) id: string,
-  ) {
+  reactivar(@UsuarioActual() sesion: UsuarioSesion, @Param('id', uuid()) id: string) {
     return this.puestos.cambiarActivo(sesion.empresaId!, id, true);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  eliminar(
-    @UsuarioActual() sesion: UsuarioSesion,
-    @Param('id', uuid()) id: string,
-  ) {
+  eliminar(@UsuarioActual() sesion: UsuarioSesion, @Param('id', uuid()) id: string) {
     return this.puestos.eliminar(sesion.empresaId!, id);
   }
 }

@@ -1,13 +1,22 @@
+import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
+import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
+import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
+import { PreguntasPage } from './features/preguntas/PreguntasPage'
+import { lazy, Suspense } from 'react'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
+import { UploadsPage } from './features/uploads/UploadsPage'
 import { RUTA_CAMBIAR_PASSWORD } from './shared/lib/sesion'
 import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
 import { SedesPage } from './features/admin/sedes/SedesPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
 import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
 import { useVigilanteSesion } from './shared/hooks/useVigilanteSesion'
+
+// HU-20: el visor se descarga aparte, solo al abrir una cápsula de diapositivas.
+const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
 
 /** Páginas que requieren sesión: se revisa periódicamente que siga siendo válida. */
 function ConSesion({ children }: { children: React.ReactNode }) {
@@ -18,12 +27,94 @@ function ConSesion({ children }: { children: React.ReactNode }) {
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
 
-  if (pathname === '/admin/capacitaciones' || pathname === '/supervisor/capacitaciones') return <ConSesion><CapacitacionesPage /></ConSesion>
+  const visor = pathname.match(
+    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+  )
+  if (visor)
+    return (
+      <ConSesion>
+        <Suspense fallback={<div className="fixed inset-0 bg-[#0b1220]" />}>
+          <VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} />
+        </Suspense>
+      </ConSesion>
+    )
+
+  const curso = pathname.match(
+    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas)$/i,
+  )
+  if (curso) {
+    const [, id, seccion] = curso
+    if (seccion === 'materiales')
+      return (
+        <ConSesion>
+          <MaterialesPage key={id} cursoId={id} />
+        </ConSesion>
+      )
+    if (seccion === 'capsulas')
+      return (
+        <ConSesion>
+          <CapsulasPage key={id} cursoId={id} />
+        </ConSesion>
+      )
+    if (seccion === 'preguntas')
+      return (
+        <ConSesion>
+          <PreguntasPage key={id} cursoId={id} />
+        </ConSesion>
+      )
+    return (
+      <ConSesion>
+        <RecorridoPage key={id} cursoId={id} />
+      </ConSesion>
+    )
+  }
+
+  if (pathname === '/admin/capacitaciones' || pathname === '/supervisor/capacitaciones')
+    return (
+      <ConSesion>
+        <CapacitacionesPage />
+      </ConSesion>
+    )
   if (pathname === '/login') return <LoginPage />
-  if (pathname === RUTA_CAMBIAR_PASSWORD) return <ConSesion><CambiarPasswordPage /></ConSesion>
-  if (pathname === '/superadmin/empresas') return <ConSesion><EmpresasPage /></ConSesion>
-  if (pathname === '/admin/usuarios') return <ConSesion><UsuariosPage /></ConSesion>
-  if (pathname === '/admin/sedes') return <ConSesion><SedesPage /></ConSesion>
-  if (pathname === '/admin/areas-puestos') return <ConSesion><AreasPuestosPage /></ConSesion>
-  return <ConSesion><AdminDashboard /></ConSesion>
+  if (pathname === RUTA_CAMBIAR_PASSWORD)
+    return (
+      <ConSesion>
+        <CambiarPasswordPage />
+      </ConSesion>
+    )
+  if (pathname === '/superadmin/empresas')
+    return (
+      <ConSesion>
+        <EmpresasPage />
+      </ConSesion>
+    )
+  if (pathname === '/admin/usuarios')
+    return (
+      <ConSesion>
+        <UsuariosPage />
+      </ConSesion>
+    )
+  if (pathname === '/admin/sedes')
+    return (
+      <ConSesion>
+        <SedesPage />
+      </ConSesion>
+    )
+  if (pathname === '/admin/areas-puestos')
+    return (
+      <ConSesion>
+        <AreasPuestosPage />
+      </ConSesion>
+    )
+  if (pathname === '/admin/archivos')
+    return (
+      <ConSesion>
+        <UploadsPage />
+      </ConSesion>
+    )
+  return (
+    <ConSesion>
+      <AdminDashboard />
+    </ConSesion>
+  )
 }

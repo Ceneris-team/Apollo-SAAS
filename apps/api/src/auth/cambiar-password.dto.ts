@@ -1,10 +1,4 @@
-import {
-  IsNotEmpty,
-  IsString,
-  Matches,
-  MaxLength,
-  MinLength,
-} from 'class-validator';
+import { IsNotEmpty, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { MSJ_PASSWORD_REGLAS } from './mensajes';
 
 export const PASSWORD_MIN = 8;

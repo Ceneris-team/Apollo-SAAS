@@ -1,0 +1,21 @@
+{
+  "singleQuote": true,
+  "semi": false,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "endOfLine": "auto",
+  "overrides": [
+    {
+      "files": "apps/api/**/*.{ts,js}",
+      "options": {
+        "semi": true
+      }
+    },
+    {
+      "files": "packages/shared/**/*.{ts,js}",
+      "options": {
+        "semi": false
+      }
+    }
+  ]
+}

@@ -28,7 +28,10 @@ export function useVigilanteSesion() {
     }
 
     const alInteractuar = () => {
-      if (document.visibilityState === 'visible' && Date.now() - ultimaRevision >= ESPERA_MINIMA_MS) {
+      if (
+        document.visibilityState === 'visible' &&
+        Date.now() - ultimaRevision >= ESPERA_MINIMA_MS
+      ) {
         void revisar()
       }
     }
