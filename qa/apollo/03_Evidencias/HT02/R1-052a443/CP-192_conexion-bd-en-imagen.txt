@@ -1,0 +1,10 @@
+# CP-192 · Conexión que resuelve la API dentro de la imagen con las variables que inyecta ECS
+## Variables simuladas (como ComputeStack · ApiContainer): DB_HOST=apollo-dev-rds.qa-simulado.internal, DB_PORT, DB_NAME=apollo, DB_USER, DB_PASSWORD, DB_SSLMODE=require
+## Caso: imagen tal cual (con apps/api/.env)
+DATABASE_URL presente: true (origen: .env de la imagen)
+host resuelto: 127.0.0.1 | puerto: 5434 | bd: /apollo | sslmode: sin sslmode
+exit=0
+## Caso: control: mismo contenedor sin .env
+DATABASE_URL presente: false (origen: ninguno, usa DB_* de ECS)
+host resuelto: apollo-dev-rds.qa-simulado.internal | puerto: 5432 | bd: /apollo | sslmode: require
+exit=0

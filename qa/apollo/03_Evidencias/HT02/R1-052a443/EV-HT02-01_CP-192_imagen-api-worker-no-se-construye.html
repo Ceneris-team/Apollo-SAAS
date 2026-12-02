@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.am{color:#fbbf24;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT02-01 · CP-192 · La imagen API/worker que construye cdk deploy falla en pnpm install (DEF-11 de HT-01)</h1><div class="s">origin/dev @ 052a443 · Node 24.22.3 · pnpm 11.25.0 (corepack) · aws-cdk-lib 2.278.0 · Docker 29.9.3 · Windows 11 · 01/12/2026</div><div class="s" style="margin-top:8px"><b>docker build -f apps/api/Dockerfile &lt;asset de CDK&gt; (comando del despliegue)</b></div><pre><span class="ko">#9 59.94 [ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5</span>
+<span class="h">#9 59.94 Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.</span>
+<span class="ko">59.94 [ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5</span>
+<span class="">59.94 Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.</span>
+<span class="">   9 | &gt;&gt;&gt; RUN pnpm install --frozen-lockfile</span>
+<span class="ko">ERROR: failed to build: failed to solve: process "/bin/sh -c pnpm install --frozen-lockfile" did not complete successfully: exit code: 1</span>
+<span class="ko">exit=1</span></pre><div class="s" style="margin-top:8px"><b>Diagnóstico QA: mismo Dockerfile con strict-dep-builds=false (solo para aislar DEF-11)</b></div><pre><span class="h">#6 [3/7] RUN apk add --no-cache openssl &amp;&amp; corepack enable</span>
+<span class="h">#9 [5/7] RUN pnpm install --frozen-lockfile --config.strict-dep-builds=false</span>
+<span class="h">#10 [6/7] RUN pnpm --filter @apollo/shared build &amp;&amp; pnpm --filter api build</span>
+<span class="ok">#10 DONE 16.5s</span>
+<span class="ok">#11 DONE 0.0s</span>
+<span class="ok">#12 naming to docker.io/library/apollo-ht02-qa:diag done</span>
+<span class="ok">#12 DONE 127.8s</span>
+<span class="">real	3m19.845s</span>
+<span class="ok">exit=0</span></pre></div>

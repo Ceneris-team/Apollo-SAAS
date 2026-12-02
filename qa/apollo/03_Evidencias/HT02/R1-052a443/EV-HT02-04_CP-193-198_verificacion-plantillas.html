@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.am{color:#fbbf24;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT02-04 · CP-193 a CP-198 · Verificación QA de las plantillas (stage dev)</h1><div class="s">origin/dev @ 052a443 · Node 24.22.3 · pnpm 11.25.0 (corepack) · aws-cdk-lib 2.278.0 · Docker 29.9.3 · Windows 11 · 01/12/2026</div><div class="s" style="margin-top:8px"><b>node qa/apollo/scripts/verificar_ht02_cdk.mjs infra/cdk/cdk.out dev &lt;asset&gt;</b></div><pre><span class="ok">OK     · CP-193 · VPC con 6 subredes · 6 subredes</span>
+<span class="ok">OK     · CP-193 · Dos zonas de disponibilidad · 2 AZ</span>
+<span class="ok">OK     · CP-193 · 2 públicas, 2 privadas con salida, 2 aisladas · Public=2 Private=2 Isolated=2</span>
+<span class="ok">OK     · CP-195 · Subredes aisladas sin ruta por defecto (ni IGW ni NAT) · VpcDatabaseSubnet1SubnetAABB97F7: 0 rutas, VpcDatabaseSubnet2Subnet7DBBCA2D: 0 rutas</span>
+<span class="ok">OK     · CP-196 · Subredes privadas salen solo por NAT · VpcApplicationSubnet1SubnetDBACD680: NAT, VpcApplicationSubnet2Subnet171884C2: NAT</span>
+<span class="am">RIESGO · CP-193 · NAT Gateway · 1 NAT para 2 AZ (punto único de falla en la salida)</span>
+<span class="ok">OK     · CP-197 · BD acepta solo 5432 desde API y worker · ApiSecurityGroup4E5BB726:5432, WorkerSecurityGroup5529CF0B:5432</span>
+<span class="ok">OK     · CP-197 · Worker sin reglas de entrada · 0 reglas</span>
+<span class="ok">OK     · CP-197 · API acepta solo 3000 desde el ALB · LoadBalancerSecurityGroup3036A0FC:3000</span>
+<span class="am">RIESGO · CP-197 · ALB: origen de la entrada pública · 0.0.0.0/0:80 (no restringido a CloudFront)</span>
+<span class="ok">OK     · CP-195 · RDS en las subredes aisladas «Database» · DatabaseSubnet1, DatabaseSubnet2</span>
+<span class="ok">OK     · CP-198 · RDS no público y cifrado · PubliclyAccessible=false StorageEncrypted=true</span>
+<span class="ok">OK     · CP-193 · Motor PostgreSQL · postgres 16.4</span>
+<span class="ok">OK     · CP-193 · SQS cifrada con DLQ (maxReceiveCount 4) · 2 colas, maxReceiveCount=4</span>
+<span class="ok">OK     · CP-198 · Buckets privados y cifrados · UploadsBucket5E5E9B64, ClientAssetsBucketE8E8F776</span>
+<span class="ok">OK     · CP-198 · SSL forzado en los buckets · 2/2 políticas con aws:SecureTransport</span>
+<span class="am">RIESGO · CP-198 · CORS del bucket de subidas · UploadsBucket5E5E9B64: origins=* methods=GET,HEAD,POST,PUT</span>
+<span class="ok">OK     · CP-196 · ECS Fargate API y worker sin IP pública · ApiServiceC9037CF0:FARGATE/DISABLED, WorkerService99815FA9:FARGATE/DISABLED</span>
+<span class="ok">OK     · CP-196 · Tareas ECS en subredes privadas «Application» · ApiServiceC9037CF0: ApplicationSubnet1+ApplicationSubnet2, WorkerService99815FA9: ApplicationSubnet1+ApplicationSubnet2</span>
+<span class="am">RIESGO · CP-197 · Secretos del worker (mínimo privilegio) · DB_USER, DB_PASSWORD, JWT_ACCESS_SECRET</span>
+<span class="am">RIESGO · CP-194 · ALB público con listener · internet-facing · HTTP:80</span>
+<span class="ok">OK     · CP-194 · CloudFront enruta api/* al ALB y el resto a S3 · api/* → ApiLoadBalancer779470C6; default → S3 con OAC</span>
+<span class="am">RIESGO · CP-194 · Protocolo CloudFront → ALB · http-only</span>
+<span class="ko">FALLA  · CP-199 · Errores 403/404 del API llegan con su código · CustomErrorResponses de toda la distribución (incluye api/*): 403→200 /index.html, 404→200 /index.html</span>
+<span class="ko">FALLA  · CP-192 · El contexto Docker no incluye archivos .env locales · incluidos: apps/api/.env (.dockerignore excluye solo el .env de la raíz)</span>
+<span class="">Resumen dev: 2 FALLA</span></pre></div>

@@ -20,7 +20,7 @@ const limpiar = (s) =>
     .replace(/C:[\\/]Users[\\/][^\s"']*?scratchpad/gi, '<scratch>')
     .replace(/C:[\\/]Proyectos[\\/]APOLO[\\/]Apollo-SAAS/gi, '<repo>')
 const color = (l) =>
-  /^FALLA|ERR_|exit=[1-9]|✖|fail [1-9]|must be one of|\.env\b.*(incluid|presente)|→ ?200|-> ResponseCode 200/.test(l)
+  /^FALLA|host resuelto: 127|DATABASE_URL presente: true|variables definidas|nombres:|ERROR: failed|ERR_|exit=[1-9]|✖|fail [1-9]|must be one of|\.env\b.*(incluid|presente)|→ ?200|-> ResponseCode 200/.test(l)
     ? 'ko'
     : /^RIESGO/.test(l)
       ? 'am'
@@ -58,30 +58,36 @@ const sub = 'origin/dev @ 052a443 · Node 24.22.3 · pnpm 11.25.0 (corepack) · 
 const solo = process.argv[3]
 const ev = {
   '01': () =>
-    png('EV-HT02-01_CP-199_cloudfront-reescribe-403-404-del-api.png', 'EV-HT02-01 · CP-199 · CloudFront convierte los 403/404 del API en index.html con 200', sub, [
-      ['Código, plantilla sintetizada y cliente que depende del 403', extracto('CP-199_cloudfront-errores.txt', { max: 30 })],
+    png('EV-HT02-01_CP-192_imagen-api-worker-no-se-construye.png', 'EV-HT02-01 · CP-192 · La imagen API/worker que construye cdk deploy falla en pnpm install (DEF-11 de HT-01)', sub, [
+      ['docker build -f apps/api/Dockerfile <asset de CDK> (comando del despliegue)', extracto('CP-192_docker-build.txt', { incluir: /ERR_PNPM_IGNORED|approve-builds|>>> RUN|ERROR: failed|^exit=|^real/, max: 8 })],
+      ['Diagnóstico QA: mismo Dockerfile con strict-dep-builds=false (solo para aislar DEF-11)', extracto('CP-192_docker-build-diagnostico.txt', { incluir: /^#\d+ \[\d\/\d\] RUN|naming to|^#1[0-2] DONE|^exit=|^real/, max: 12 })],
     ]),
   '02': () =>
-    png('EV-HT02-02_CP-192_env-local-dentro-de-la-imagen.png', 'EV-HT02-02 · CP-192 · apps/api/.env entra en el contexto Docker y en la imagen de API/worker', sub, [
-      ['.dockerignore y asset Docker que CDK sube a ECR', extracto('CP-192_env-en-imagen.txt', { max: 40 })],
+    png('EV-HT02-02_CP-192_env-local-dentro-de-la-imagen.png', 'EV-HT02-02 · CP-192 · apps/api/.env viaja en la imagen y la API apunta a 127.0.0.1 en lugar de RDS', sub, [
+      ['.dockerignore, asset de CDK e imagen construida (solo nombres de variables, sin valores)', extracto('CP-192_env-en-imagen.txt', { max: 24 })],
+      ['Conexión que resuelve la API con las variables que inyecta ECS', extracto('CP-192_conexion-bd-en-imagen.txt', { max: 12 })],
     ]),
   '03': () =>
-    png('EV-HT02-03_CP-193-198_verificacion-plantillas.png', 'EV-HT02-03 · CP-193 a CP-198 · Verificación QA de las plantillas (stage dev)', sub, [
-      ['node qa/apollo/scripts/verificar_ht02_cdk.mjs infra/cdk/cdk.out dev <asset>', extracto('CP-193-199_verificacion-plantillas.txt', { incluir: /^(OK|FALLA|RIESGO)|Resumen dev/, max: 27 })],
+    png('EV-HT02-03_CP-199_cloudfront-reescribe-403-404-del-api.png', 'EV-HT02-03 · CP-199 · CloudFront convierte los 403/404 del API en index.html con 200', sub, [
+      ['Código, plantilla sintetizada y cliente que depende del 403', extracto('CP-199_cloudfront-errores.txt', { max: 30 })],
     ]),
   '04': () =>
-    png('EV-HT02-04_CP-191_stages-qa-prod-y-backups.png', 'EV-HT02-04 · CP-191/193 · Síntesis por stage, stage inválido y diferencias de prod', sub, [
-      ['cdk synth -c stage=qa | prod | staging', extracto('CP-191_infra-synth-stages.txt', { incluir: /^##|^exit=|template\.json|must be one of|Successfully|unknown-account/, max: 22 })],
-      ['Verificador QA en qa y prod (resumen) y RDS por stage', extracto('CP-193-199_verificacion-plantillas.txt', { incluir: /^## stage=(qa|prod)|Resumen (qa|prod)|MultiAZ/, max: 10 })],
+    png('EV-HT02-04_CP-193-198_verificacion-plantillas.png', 'EV-HT02-04 · CP-193 a CP-198 · Verificación QA de las plantillas (stage dev)', sub, [
+      ['node qa/apollo/scripts/verificar_ht02_cdk.mjs infra/cdk/cdk.out dev <asset>', extracto('CP-193-199_verificacion-plantillas.txt', { incluir: /^(OK|FALLA|RIESGO)|Resumen dev/, max: 26 })],
     ]),
   '05': () =>
-    png('EV-HT02-05_CP-190-202_regresion-infra-y-api.png', 'EV-HT02-05 · CP-190/202 · Suite @apollo/infra 4/4 y regresión de la API 629/629', sub, [
+    png('EV-HT02-05_CP-191_stages-qa-prod-y-backups.png', 'EV-HT02-05 · CP-191 · Síntesis por stage, stage inválido y diferencias de prod', sub, [
+      ['pnpm infra:synth (dev) y cdk synth -c stage=qa | prod | staging', [...extracto('CP-191_infra-synth-dev.txt', { incluir: /Successfully|^exit=/ }), ...extracto('CP-191_infra-synth-stages.txt', { incluir: /^##|^exit=|template\.json|must be one of|unknown-account/, max: 22 })]],
+      ['Verificador QA en qa y prod (resumen) y RDS por stage', extracto('CP-193-199_verificacion-plantillas.txt', { incluir: /^## stage=(qa|prod)|Resumen (qa|prod)|MultiAZ/, max: 10 })],
+    ]),
+  '06': () =>
+    png('EV-HT02-06_CP-190-202_regresion-infra-y-api.png', 'EV-HT02-06 · CP-190/202 · Suite @apollo/infra 4/4 y regresión de la API 629/629', sub, [
       ['pnpm --filter @apollo/infra test (comando documentado)', extracto('CP-190_infra-test.txt', { incluir: /ERR_PNPM_IGNORED|^exit=/, max: 3 })],
       ['Mismo comando en diagnóstico (verify-deps-before-run=false)', extracto('CP-190_infra-test-diagnostico.txt', { incluir: /✔|✖|ℹ (tests|pass|fail)|^exit=/, max: 10 })],
       ['pnpm --filter api test y database-url.spec.ts', [...extracto('CP-202_api-jest.txt', { incluir: /Test Suites:|Tests:|^exit=/ }), ...extracto('CP-202_database-url-spec.txt', { incluir: /Tests:|^exit=/ })]],
     ]),
-  '06': () =>
-    png('EV-HT02-06_CP-200-201_despliegue-bloqueado.png', 'EV-HT02-06 · CP-200/201 · Despliegue en cuenta AWS bloqueado (IMP-01)', sub, [
+  '07': () =>
+    png('EV-HT02-07_CP-200-201_despliegue-bloqueado.png', 'EV-HT02-07 · CP-200/201 · Despliegue en cuenta AWS bloqueado (IMP-01)', sub, [
       ['Estado del entorno QA para cdk deploy', extracto('CP-200_impedimento-despliegue.txt', { max: 20 })],
     ]),
 }

@@ -1,0 +1,21 @@
+# CP-192 · apps/api/.env entra en el contexto Docker y en la imagen
+## .dockerignore (052a443) · reglas de .env
+4:.env
+5:.env.*
+6:!.env.example
+## Archivos .env* locales en el repo (no versionados)
+.env.qa.credentials
+.env.qa.ui
+apps/api/.env
+## Asset Docker que CDK sube a ECR (cdk.out/asset.70196…)
+FALLA  · CP-192 · El contexto Docker no incluye archivos .env locales · incluidos: apps/api/.env (.dockerignore excluye solo el .env de la raíz)
+## Dentro de la imagen construida (diagnóstico)
+519 Dec  1 16:04 /app/apps/api/.env
+variables definidas: 5
+nombres: DATABASE_URL APOLLO_QA_POSTGRES_PASSWORD PORT JWT_SECRET FFPROBE_PATH 
+## Puntos de entrada
+dist/main.js
+dist/worker.js
+## Tamaño de la imagen
+3.28GB
+309.1M	/app/qa

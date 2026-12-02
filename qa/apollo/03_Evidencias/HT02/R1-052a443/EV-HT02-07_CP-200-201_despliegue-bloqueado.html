@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.am{color:#fbbf24;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT02-07 · CP-200/201 · Despliegue en cuenta AWS bloqueado (IMP-01)</h1><div class="s">origin/dev @ 052a443 · Node 24.22.3 · pnpm 11.25.0 (corepack) · aws-cdk-lib 2.278.0 · Docker 29.9.3 · Windows 11 · 01/12/2026</div><div class="s" style="margin-top:8px"><b>Estado del entorno QA para cdk deploy</b></div><pre><span class="h"># CP-200/201 · Precondiciones de pnpm infra:deploy en el entorno QA</span>
+<span class="h">## Cuenta AWS para QA (respuesta del equipo, 01/12/2026)</span>
+<span class="">No hay cuenta AWS disponible para QA. El dev indica que no desplegó recursos (comentario en APO-323).</span>
+<span class="h">## Herramientas</span>
+<span class="">aws CLI: no instalado</span>
+<span class="">Docker: 29.9.3</span>
+<span class="h">## Entorno destino que resuelve CDK sin cuenta</span>
+<span class="">"environment": "aws://unknown-account/unknown-region"</span>
+<span class="h">## Región</span>
+<span class="">Pendiente del ADR D1 (APO-323, Detalles de la conversación).</span>
+<span class="h">## Resultado</span>
+<span class="">CP-200 y CP-201: BLOQUEADO por IMP-01 (sin cuenta AWS ni región). No es defecto del producto.</span></pre></div>

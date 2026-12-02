@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.am{color:#fbbf24;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT02-03 · CP-199 · CloudFront convierte los 403/404 del API en index.html con 200</h1><div class="s">origin/dev @ 052a443 · Node 24.22.3 · pnpm 11.25.0 (corepack) · aws-cdk-lib 2.278.0 · Docker 29.9.3 · Windows 11 · 01/12/2026</div><div class="s" style="margin-top:8px"><b>Código, plantilla sintetizada y cliente que depende del 403</b></div><pre><span class="h"># CP-199 · CloudFront reescribe 403/404 a index.html 200 en toda la distribución (incluye api/*)</span>
+<span class="h">## infra/cdk/src/stacks.ts (052a443)</span>
+<span class="">354:      additionalBehaviors: {</span>
+<span class="">355:        'api/*': {</span>
+<span class="">366:      errorResponses: [</span>
+<span class="">368:          httpStatus: 403,</span>
+<span class="">369:          responseHttpStatus: 200,</span>
+<span class="">370:          responsePagePath: '/index.html',</span>
+<span class="">374:          httpStatus: 404,</span>
+<span class="">375:          responseHttpStatus: 200,</span>
+<span class="">376:          responsePagePath: '/index.html',</span>
+<span class="h">## Plantilla sintetizada Apollo-dev-Compute · DistributionConfig</span>
+<span class="">CacheBehaviors[0].PathPattern = api/* -&gt; origen ALB</span>
+<span class="">CustomErrorResponses (nivel distribución, sin PathPattern):</span>
+<span class="ko">  ErrorCode 403 -&gt; ResponseCode 200 /index.html</span>
+<span class="ko">  ErrorCode 404 -&gt; ResponseCode 200 /index.html</span>
+<span class="h">## Qué espera el cliente de un 403 del API · apps/client/src/shared/lib/sesion.ts</span>
+<span class="">    if (respuesta.status === 401 || respuesta.status === 403) {</span>
+<span class="">      const cuerpo = await respuesta</span>
+<span class="">        .clone()</span>
+<span class="">        .json()</span>
+<span class="">        .catch(() =&gt; null)</span>
+<span class="">      const mensaje: string = typeof cuerpo?.message === 'string' ? cuerpo.message : ''</span>
+<span class="">      if (respuesta.status === 403 &amp;&amp; /debes cambiar tu contraseña temporal/i.test(mensaje)) {</span>
+<span class="">        irACambiarPassword()</span>
+<span class="">        return respuesta</span>
+<span class="h">## Endpoints del API que responden 403/404 (muestra)</span>
+<span class="">apps/api/src/auth/auth.service.ts</span>
+<span class="">apps/api/src/auth/sesion.guard.ts</span>
+<span class="">apps/api/src/capacitaciones/acceso.ts</span></pre></div>

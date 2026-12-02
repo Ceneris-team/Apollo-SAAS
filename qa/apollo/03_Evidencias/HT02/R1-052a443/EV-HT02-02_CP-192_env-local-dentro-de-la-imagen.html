@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px Segoe UI,Arial,sans-serif;color:#1f2937}
+.c{padding:14px 18px}h1{font-size:15px;margin:0 0 2px;color:#0b2545}.s{color:#6b7280;font-size:12px;margin-bottom:8px}
+pre{margin:0;background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:6px;white-space:pre-wrap;word-break:break-all;font:12px/1.45 Consolas,monospace}
+.ok{color:#4ade80;font-weight:600}.ko{color:#f87171;font-weight:600}.am{color:#fbbf24;font-weight:600}.h{color:#93c5fd}</style><div class="c"><h1>EV-HT02-02 · CP-192 · apps/api/.env viaja en la imagen y la API apunta a 127.0.0.1 en lugar de RDS</h1><div class="s">origin/dev @ 052a443 · Node 24.22.3 · pnpm 11.25.0 (corepack) · aws-cdk-lib 2.278.0 · Docker 29.9.3 · Windows 11 · 01/12/2026</div><div class="s" style="margin-top:8px"><b>.dockerignore, asset de CDK e imagen construida (solo nombres de variables, sin valores)</b></div><pre><span class="h"># CP-192 · apps/api/.env entra en el contexto Docker y en la imagen</span>
+<span class="h">## .dockerignore (052a443) · reglas de .env</span>
+<span class="">4:.env</span>
+<span class="">5:.env.*</span>
+<span class="">6:!.env.example</span>
+<span class="h">## Archivos .env* locales en el repo (no versionados)</span>
+<span class="">.env.qa.credentials</span>
+<span class="">.env.qa.ui</span>
+<span class="">apps/api/.env</span>
+<span class="h">## Asset Docker que CDK sube a ECR (cdk.out/asset.70196…)</span>
+<span class="ko">FALLA  · CP-192 · El contexto Docker no incluye archivos .env locales · incluidos: apps/api/.env (.dockerignore excluye solo el .env de la raíz)</span>
+<span class="h">## Dentro de la imagen construida (diagnóstico)</span>
+<span class="">519 Dec  1 16:04 /app/apps/api/.env</span>
+<span class="ko">variables definidas: 5</span>
+<span class="ko">nombres: DATABASE_URL APOLLO_QA_POSTGRES_PASSWORD PORT JWT_SECRET FFPROBE_PATH </span>
+<span class="h">## Puntos de entrada</span>
+<span class="">dist/main.js</span>
+<span class="">dist/worker.js</span>
+<span class="h">## Tamaño de la imagen</span>
+<span class="">3.28GB</span>
+<span class="">309.1M	/app/qa</span></pre><div class="s" style="margin-top:8px"><b>Conexión que resuelve la API con las variables que inyecta ECS</b></div><pre><span class="h"># CP-192 · Conexión que resuelve la API dentro de la imagen con las variables que inyecta ECS</span>
+<span class="h">## Variables simuladas (como ComputeStack · ApiContainer): DB_HOST=apollo-dev-rds.qa-simulado.internal, DB_PORT, DB_NAME=apollo, DB_USER, DB_PASSWORD, DB_SSLMODE=require</span>
+<span class="h">## Caso: imagen tal cual (con apps/api/.env)</span>
+<span class="ko">DATABASE_URL presente: true (origen: .env de la imagen)</span>
+<span class="ko">host resuelto: 127.0.0.1 | puerto: 5434 | bd: /apollo | sslmode: sin sslmode</span>
+<span class="ok">exit=0</span>
+<span class="h">## Caso: control: mismo contenedor sin .env</span>
+<span class="">DATABASE_URL presente: false (origen: ninguno, usa DB_* de ECS)</span>
+<span class="">host resuelto: apollo-dev-rds.qa-simulado.internal | puerto: 5432 | bd: /apollo | sslmode: require</span>
+<span class="ok">exit=0</span></pre></div>
