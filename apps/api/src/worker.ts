@@ -1,10 +1,6 @@
 import 'dotenv/config';
-import { Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { JobsModule } from './jobs/jobs.module';
-
-@Module({ imports: [JobsModule] })
-class WorkerProcessModule {}
+import { WorkerProcessModule } from './worker.module';
 
 async function bootstrap() {
   const app = await NestFactory.createApplicationContext(WorkerProcessModule);

@@ -56,6 +56,10 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
     if (this.timer) clearInterval(this.timer);
   }
 
+  private plataforma<T>(action: () => Promise<T>) {
+    return this.db.withTenantContext(null, true, action);
+  }
+
   async tick() {
     if (this.ocupado) return;
     this.ocupado = true;
@@ -64,39 +68,45 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
       const libre = {
         OR: [{ renderLeaseHasta: null }, { renderLeaseHasta: { lt: new Date() } }],
       };
-      const m = await this.db.materialCapacitacion.findFirst({
-        where: {
-          estado: 'LISTO',
-          renderEstado: { in: ['PENDIENTE', 'PROCESANDO'] },
-          ...libre,
-        },
-        orderBy: { actualizadoEn: 'asc' },
-      });
+      const m = await this.plataforma(() =>
+        this.db.materialCapacitacion.findFirst({
+          where: {
+            estado: 'LISTO',
+            renderEstado: { in: ['PENDIENTE', 'PROCESANDO'] },
+            ...libre,
+          },
+          orderBy: { actualizadoEn: 'asc' },
+        }),
+      );
       if (!m) return;
       const token = randomUUID();
       // PROCESANDO con la concesión vencida = el proceso anterior murió: cuenta como intento.
-      const claim = await this.db.materialCapacitacion.updateMany({
-        where: { id: m.id, renderEstado: m.renderEstado, ...libre },
-        data: {
-          renderEstado: 'PROCESANDO',
-          renderLeaseToken: token,
-          renderLeaseHasta: new Date(Date.now() + LEASE_MS),
-          renderIntentos: { increment: 1 },
-        },
-      });
+      const claim = await this.plataforma(() =>
+        this.db.materialCapacitacion.updateMany({
+          where: { id: m.id, renderEstado: m.renderEstado, ...libre },
+          data: {
+            renderEstado: 'PROCESANDO',
+            renderLeaseToken: token,
+            renderLeaseHasta: new Date(Date.now() + LEASE_MS),
+            renderIntentos: { increment: 1 },
+          },
+        }),
+      );
       if (!claim.count) return;
       const mio = { id: m.id, renderLeaseToken: token };
       if (m.renderIntentos + 1 > MAX_INTENTOS_RENDER) {
-        await this.db.materialCapacitacion.updateMany({
-          where: mio,
-          data: {
-            renderEstado: 'ERROR',
-            renderMotivo:
-              'No se pudieron generar las diapositivas tras varios intentos. Revisa el archivo y reintenta.',
-            renderLeaseHasta: null,
-            renderLeaseToken: null,
-          },
-        });
+        await this.plataforma(() =>
+          this.db.materialCapacitacion.updateMany({
+            where: mio,
+            data: {
+              renderEstado: 'ERROR',
+              renderMotivo:
+                'No se pudieron generar las diapositivas tras varios intentos. Revisa el archivo y reintenta.',
+              renderLeaseHasta: null,
+              renderLeaseToken: null,
+            },
+          }),
+        );
         return;
       }
       try {
@@ -158,32 +168,36 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
           ...((m.metadatos as Prisma.JsonObject | null) ?? {}),
           ...(m.extension === 'pdf' ? {} : { diapositivas: base.paginas }),
         };
-        await this.db.materialCapacitacion.updateMany({
-          where: mio,
-          data: {
-            renderEstado: 'LISTO',
-            renderMotivo: null,
-            render: manifiesto as unknown as Prisma.InputJsonObject,
-            metadatos,
-            renderLeaseHasta: null,
-            renderLeaseToken: null,
-          },
-        });
+        await this.plataforma(() =>
+          this.db.materialCapacitacion.updateMany({
+            where: mio,
+            data: {
+              renderEstado: 'LISTO',
+              renderMotivo: null,
+              render: manifiesto as unknown as Prisma.InputJsonObject,
+              metadatos,
+              renderLeaseHasta: null,
+              renderLeaseToken: null,
+            },
+          }),
+        );
       } catch (e) {
         const motivo = motivoSeguro(
           e,
           'No se pudieron generar las diapositivas. Reintenta; si persiste, contacta al administrador.',
           'La generación de diapositivas excedió el tiempo o los recursos disponibles. Divide el material o reintenta.',
         );
-        await this.db.materialCapacitacion.updateMany({
-          where: mio,
-          data: {
-            renderEstado: 'ERROR',
-            renderMotivo: motivo,
-            renderLeaseHasta: null,
-            renderLeaseToken: null,
-          },
-        });
+        await this.plataforma(() =>
+          this.db.materialCapacitacion.updateMany({
+            where: mio,
+            data: {
+              renderEstado: 'ERROR',
+              renderMotivo: motivo,
+              renderLeaseHasta: null,
+              renderLeaseToken: null,
+            },
+          }),
+        );
       }
     } finally {
       try {

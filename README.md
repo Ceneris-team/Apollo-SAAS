@@ -59,10 +59,11 @@ Abre `http://localhost:8080`. Nginx sirve el frontend y reenvía `/api` a NestJS
 - `migrate` aplica las migraciones de Prisma antes de que arranque la API. Su estado esperado al terminar es `Exited (0)`.
 - Los datos de PostgreSQL y los archivos que sube la API tienen volúmenes separados.
 - `POSTGRES_PASSWORD` tiene un valor predeterminado para desarrollo. Si tu contraseña contiene caracteres especiales, define también `APOLLO_DATABASE_URL` con la contraseña codificada para una URL y el host `db:5432`.
+- `migrate` crea y mantiene el rol `apollo_runtime`, que no es propietario ni tiene `BYPASSRLS`; la API se conecta con ese rol. Para personalizarlo, define `APOLLO_RUNTIME_DB_USER` y `APOLLO_RUNTIME_DB_PASSWORD`; si la contraseña contiene caracteres especiales, define además `APOLLO_RUNTIME_DATABASE_URL`.
 
 ### PostgreSQL externo (RDS)
 
-Para usar RDS u otro PostgreSQL externo, configura `DATABASE_URL` y `JWT_ACCESS_SECRET` en `apps/api/.env` y ejecuta:
+Para usar RDS u otro PostgreSQL externo, configura `MIGRATION_DATABASE_URL` en el `.env` de la raíz con las credenciales de migración. En `apps/api/.env`, configura `DATABASE_URL` con la conexión del rol de runtime, `APP_DB_USER`, `APP_DB_PASSWORD` y `JWT_ACCESS_SECRET`. El contenedor `migrate` utiliza la conexión de migración para preparar el rol restringido y aplicar las migraciones; la API usa `DATABASE_URL`:
 
 ```sh
 docker compose -f docker-compose.yml up -d --build --wait
