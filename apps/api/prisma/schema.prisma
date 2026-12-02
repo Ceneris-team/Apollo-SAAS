@@ -43,19 +43,20 @@ model Empresa {
   limiteAlmacenamientoBytes BigInt?       @map("limite_almacenamiento_bytes")
   limiteCreditosIa          Int?          @map("limite_creditos_ia")
 
-  plan           Plan                   @relation(fields: [planId], references: [id], onDelete: Restrict)
-  capacitaciones Capacitacion[]
-  usuarios       Usuario[]
-  auditoria      AuditoriaEmpresa[]
-  sedes          Sede[]
-  areas          Area[]
-  puestos        Puesto[]
-  sesiones       Sesion[]
-  subidasS3      SubidaS3[]
-  movimientosIa  MovimientoCreditosIa[]
-  avisosLimite   AvisoLimite[]
-  notificaciones Notificacion[]
-  cambiosLimites CambioLimitesEmpresa[]
+  plan             Plan                   @relation(fields: [planId], references: [id], onDelete: Restrict)
+  capacitaciones   Capacitacion[]
+  usuarios         Usuario[]
+  auditoria        AuditoriaEmpresa[]
+  sedes            Sede[]
+  areas            Area[]
+  puestos          Puesto[]
+  sesiones         Sesion[]
+  subidasS3        SubidaS3[]
+  movimientosIa    MovimientoCreditosIa[]
+  avisosLimite     AvisoLimite[]
+  notificaciones   Notificacion[]
+  cambiosLimites   CambioLimitesEmpresa[]
+  historialPuestos HistorialPuesto[]
 
   @@index([planId])
   @@map("empresas")
@@ -172,6 +173,8 @@ model AvisoLimite {
 enum TipoNotificacion {
   LIMITE_CERCANO
   LIMITE_ALCANZADO
+  /// HU-16: se avisa al trabajador de su nuevo puesto y capacitaciones.
+  CAMBIO_PUESTO
 }
 
 /// HU-03: notificación dentro del sistema. Se crea una por destinatario
@@ -221,34 +224,34 @@ model Usuario {
   preguntasCreadas    Pregunta[]
   asignacionesCreadas AsignacionCapacitacion[] @relation("AsignadoPor")
   avances             AvanceCapacitacion[]
-  id                  String                 @id @default(uuid()) @db.Uuid
+  id                  String                   @id @default(uuid()) @db.Uuid
   /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
-  empresaId           String?                @map("empresa_id") @db.Uuid
-  nombres             String                 @db.VarChar(120)
-  apellidos           String                 @db.VarChar(120)
+  empresaId           String?                  @map("empresa_id") @db.Uuid
+  nombres             String                   @db.VarChar(120)
+  apellidos           String                   @db.VarChar(120)
   /// Nombre de usuario para iniciar sesión; único dentro de la empresa (HU-08).
-  usuario             String                 @db.VarChar(50)
+  usuario             String                   @db.VarChar(50)
   /// Opcional: los trabajadores pueden no tener correo.
-  email               String?                @db.VarChar(254)
-  tipoDocumento       TipoDocumento?         @map("tipo_documento")
-  numeroDocumento     String?                @map("numero_documento") @db.VarChar(12)
-  sedeId              String?                @map("sede_id") @db.Uuid
-  areaId              String?                @map("area_id") @db.Uuid
-  puestoId            String?                @map("puesto_id") @db.Uuid
-  passwordHash        String                 @map("password_hash")
+  email               String?                  @db.VarChar(254)
+  tipoDocumento       TipoDocumento?           @map("tipo_documento")
+  numeroDocumento     String?                  @map("numero_documento") @db.VarChar(12)
+  sedeId              String?                  @map("sede_id") @db.Uuid
+  areaId              String?                  @map("area_id") @db.Uuid
+  puestoId            String?                  @map("puesto_id") @db.Uuid
+  passwordHash        String                   @map("password_hash")
   rol                 Rol
-  debeCambiarPassword Boolean                @default(true) @map("debe_cambiar_password")
-  activo              Boolean                @default(true)
+  debeCambiarPassword Boolean                  @default(true) @map("debe_cambiar_password")
+  activo              Boolean                  @default(true)
   /// Los tokens emitidos antes de esta fecha dejan de valer (p. ej. al restablecer la contraseña, HU-11).
-  sesionesDesde       DateTime?              @map("sesiones_desde")
+  sesionesDesde       DateTime?                @map("sesiones_desde")
   /// HU-10: nombres + apellidos + usuario normalizados. Lo calcula un trigger de la BD
   /// (migración hu10_busqueda_usuarios); no escribirlo desde la aplicación.
-  busqueda            String                 @default("") @db.VarChar(300)
-  creadoEn            DateTime               @default(now()) @map("creado_en")
-  telefono            String?                @db.VarChar(16)
-  regionPerfil        RegionPerfil           @default(ES_PE) @map("region_perfil")
-  perfilActualizadoEn DateTime?              @map("perfil_actualizado_en") @db.Timestamptz(6)
-  passwordCambiadoEn  DateTime?              @map("password_cambiado_en") @db.Timestamptz(6)
+  busqueda            String                   @default("") @db.VarChar(300)
+  creadoEn            DateTime                 @default(now()) @map("creado_en")
+  telefono            String?                  @db.VarChar(16)
+  regionPerfil        RegionPerfil             @default(ES_PE) @map("region_perfil")
+  perfilActualizadoEn DateTime?                @map("perfil_actualizado_en") @db.Timestamptz(6)
+  passwordCambiadoEn  DateTime?                @map("password_cambiado_en") @db.Timestamptz(6)
 
   empresa            Empresa?               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   sede               Sede?                  @relation(fields: [sedeId], references: [id], onDelete: Restrict)
@@ -263,6 +266,8 @@ model Usuario {
   notificaciones     Notificacion[]
   movimientosIa      MovimientoCreditosIa[]
   cambiosLimites     CambioLimitesEmpresa[]
+  historialPuestos   HistorialPuesto[]      @relation("HistorialDelUsuario")
+  cambiosDePuesto    HistorialPuesto[]      @relation("CambioPuestoPor")
 
   /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
   @@unique([empresaId, email])
@@ -357,8 +362,10 @@ model Sede {
   activa        Boolean   @default(true)
   creadoEn      DateTime  @default(now()) @map("creado_en")
 
-  empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  usuarios Usuario[]
+  empresa           Empresa           @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuarios          Usuario[]
+  historialAnterior HistorialPuesto[] @relation("SedeAnterior")
+  historialNueva    HistorialPuesto[] @relation("SedeNueva")
 
   @@index([empresaId])
   @@map("sedes")
@@ -373,9 +380,11 @@ model Area {
   activa    Boolean  @default(true)
   creadoEn  DateTime @default(now()) @map("creado_en")
 
-  empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  usuarios Usuario[]
-  puestos  Puesto[]
+  empresa           Empresa           @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuarios          Usuario[]
+  puestos           Puesto[]
+  historialAnterior HistorialPuesto[] @relation("AreaAnterior")
+  historialNueva    HistorialPuesto[] @relation("AreaNueva")
 
   @@index([empresaId])
   @@map("areas")
@@ -392,10 +401,12 @@ model Puesto {
   activo    Boolean  @default(true)
   creadoEn  DateTime @default(now()) @map("creado_en")
 
-  empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  area     Area?     @relation(fields: [areaId], references: [id], onDelete: Restrict)
-  usuarios Usuario[]
-  asignaciones AsignacionCapacitacion[]
+  empresa           Empresa                  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  area              Area?                    @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  usuarios          Usuario[]
+  asignaciones      AsignacionCapacitacion[]
+  historialAnterior HistorialPuesto[]        @relation("PuestoAnterior")
+  historialNuevo    HistorialPuesto[]        @relation("PuestoNuevo")
 
   @@index([empresaId])
   @@index([areaId])
@@ -457,24 +468,24 @@ model Capacitacion {
   capsulas         Capsula[]
   preguntas        Pregunta[]
   /// HU-19: control optimista del recorrido; sube en cada cambio de cápsulas.
-  versionCapsulas  Int                    @default(0) @map("version_capsulas")
+  versionCapsulas  Int                      @default(0) @map("version_capsulas")
   asignaciones     AsignacionCapacitacion[]
   avances          AvanceCapacitacion[]
   /// HU-26: control optimista del banco de preguntas.
-  versionPreguntas Int                    @default(0) @map("version_preguntas")
-  id               String                 @id @default(uuid()) @db.Uuid
-  empresaId        String                 @map("empresa_id") @db.Uuid
-  creadoPorId      String                 @map("creado_por_id") @db.Uuid
-  titulo           String                 @db.VarChar(200)
-  descripcion      String                 @db.VarChar(5000)
-  categoria        String                 @db.VarChar(120)
-  duracionMinutos  Int                    @map("duracion_minutos")
-  notaMinima       Float                  @default(11) @map("nota_minima")
+  versionPreguntas Int                      @default(0) @map("version_preguntas")
+  id               String                   @id @default(uuid()) @db.Uuid
+  empresaId        String                   @map("empresa_id") @db.Uuid
+  creadoPorId      String                   @map("creado_por_id") @db.Uuid
+  titulo           String                   @db.VarChar(200)
+  descripcion      String                   @db.VarChar(5000)
+  categoria        String                   @db.VarChar(120)
+  duracionMinutos  Int                      @map("duracion_minutos")
+  notaMinima       Float                    @default(11) @map("nota_minima")
   intentos         Int
-  estado           EstadoCapacitacion     @default(DRAFT)
-  creadoEn         DateTime               @default(now()) @map("creado_en")
-  empresa          Empresa                @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  creadoPor        Usuario                @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  estado           EstadoCapacitacion       @default(DRAFT)
+  creadoEn         DateTime                 @default(now()) @map("creado_en")
+  empresa          Empresa                  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  creadoPor        Usuario                  @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
 
   @@index([empresaId, creadoPorId, creadoEn])
   @@map("capacitaciones")
@@ -673,16 +684,17 @@ model Pregunta {
 /// HU-44: capacitación que deben completar los trabajadores de un puesto.
 /// La pantalla para crearlas llegará en otra HU; mientras tanto se cargan con el script seed-hu44.
 model AsignacionCapacitacion {
-  id             String    @id @default(uuid()) @db.Uuid
-  capacitacionId String    @map("capacitacion_id") @db.Uuid
-  puestoId       String    @map("puesto_id") @db.Uuid
+  id             String       @id @default(uuid()) @db.Uuid
+  capacitacionId String       @map("capacitacion_id") @db.Uuid
+  puestoId       String       @map("puesto_id") @db.Uuid
   /// Día límite (calendario de Perú). Null: sin fecha límite.
-  fechaLimite    DateTime? @map("fecha_limite") @db.Date
-  asignadoPorId  String    @map("asignado_por_id") @db.Uuid
-  creadoEn       DateTime  @default(now()) @map("creado_en")
-  capacitacion Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
-  puesto       Puesto       @relation(fields: [puestoId], references: [id], onDelete: Restrict)
-  asignadoPor  Usuario      @relation("AsignadoPor", fields: [asignadoPorId], references: [id], onDelete: Restrict)
+  fechaLimite    DateTime?    @map("fecha_limite") @db.Date
+  asignadoPorId  String       @map("asignado_por_id") @db.Uuid
+  creadoEn       DateTime     @default(now()) @map("creado_en")
+  capacitacion   Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  puesto         Puesto       @relation(fields: [puestoId], references: [id], onDelete: Restrict)
+  asignadoPor    Usuario      @relation("AsignadoPor", fields: [asignadoPorId], references: [id], onDelete: Restrict)
+
   @@unique([capacitacionId, puestoId])
   @@index([puestoId])
   @@map("asignaciones_capacitacion")
@@ -691,19 +703,54 @@ model AsignacionCapacitacion {
 /// HU-44: avance de un trabajador en una capacitación. Lo escribirá la ejecución
 /// del curso; aquí solo se lee para la lista «Mis capacitaciones».
 model AvanceCapacitacion {
-  id                   String    @id @default(uuid()) @db.Uuid
-  usuarioId            String    @map("usuario_id") @db.Uuid
-  capacitacionId       String    @map("capacitacion_id") @db.Uuid
-  capsulasCompletadas  Int       @default(0) @map("capsulas_completadas")
+  id                  String       @id @default(uuid()) @db.Uuid
+  usuarioId           String       @map("usuario_id") @db.Uuid
+  capacitacionId      String       @map("capacitacion_id") @db.Uuid
+  capsulasCompletadas Int          @default(0) @map("capsulas_completadas")
   /// Mejor nota sobre 20; null mientras no rinda la evaluación.
-  mejorNota            Float?    @map("mejor_nota")
-  intentosUsados       Int       @default(0) @map("intentos_usados")
-  iniciadoEn           DateTime? @map("iniciado_en")
-  aprobadoEn           DateTime? @map("aprobado_en")
-  actualizadoEn        DateTime  @updatedAt @map("actualizado_en")
-  usuario      Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
-  capacitacion Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  mejorNota           Float?       @map("mejor_nota")
+  intentosUsados      Int          @default(0) @map("intentos_usados")
+  iniciadoEn          DateTime?    @map("iniciado_en")
+  aprobadoEn          DateTime?    @map("aprobado_en")
+  actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
+  usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+
   @@unique([usuarioId, capacitacionId])
   @@index([capacitacionId])
   @@map("avances_capacitacion")
+}
+
+/// HU-16: cambios de sede, área y puesto de un usuario. Solo se insertan filas.
+/// Las capacitaciones se asignan al puesto (HU-44), así que cambiar `Usuario.puestoId`
+/// ya le asigna las del nuevo puesto; esta tabla guarda quién lo movió y cuándo.
+model HistorialPuesto {
+  id               String   @id @default(uuid()) @db.Uuid
+  empresaId        String   @map("empresa_id") @db.Uuid
+  usuarioId        String   @map("usuario_id") @db.Uuid
+  /// Nulos si el usuario no tenía sede, área o puesto antes del cambio.
+  sedeAnteriorId   String?  @map("sede_anterior_id") @db.Uuid
+  areaAnteriorId   String?  @map("area_anterior_id") @db.Uuid
+  puestoAnteriorId String?  @map("puesto_anterior_id") @db.Uuid
+  sedeNuevaId      String   @map("sede_nueva_id") @db.Uuid
+  areaNuevaId      String   @map("area_nueva_id") @db.Uuid
+  puestoNuevoId    String   @map("puesto_nuevo_id") @db.Uuid
+  /// Mismo valor para todos los usuarios de un cambio masivo; null si fue individual.
+  loteId           String?  @map("lote_id") @db.Uuid
+  realizadoPorId   String   @map("realizado_por_id") @db.Uuid
+  realizadoEn      DateTime @default(now()) @map("realizado_en") @db.Timestamptz(6)
+
+  empresa        Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario        Usuario @relation("HistorialDelUsuario", fields: [usuarioId], references: [id], onDelete: Restrict)
+  realizadoPor   Usuario @relation("CambioPuestoPor", fields: [realizadoPorId], references: [id], onDelete: Restrict)
+  sedeAnterior   Sede?   @relation("SedeAnterior", fields: [sedeAnteriorId], references: [id], onDelete: Restrict)
+  areaAnterior   Area?   @relation("AreaAnterior", fields: [areaAnteriorId], references: [id], onDelete: Restrict)
+  puestoAnterior Puesto? @relation("PuestoAnterior", fields: [puestoAnteriorId], references: [id], onDelete: Restrict)
+  sedeNueva      Sede    @relation("SedeNueva", fields: [sedeNuevaId], references: [id], onDelete: Restrict)
+  areaNueva      Area    @relation("AreaNueva", fields: [areaNuevaId], references: [id], onDelete: Restrict)
+  puestoNuevo    Puesto  @relation("PuestoNuevo", fields: [puestoNuevoId], references: [id], onDelete: Restrict)
+
+  @@index([usuarioId, realizadoEn])
+  @@index([empresaId, realizadoEn])
+  @@map("historial_puestos")
 }

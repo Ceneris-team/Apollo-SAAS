@@ -244,7 +244,11 @@ export class UsuariosService {
    * HU-14 CA3: la sede además debe estar activa y dentro de su vigencia.
    * HU-15: el área y el puesto deben estar activos y el puesto pertenecer a esa área.
    */
-  private async validarCatalogos(empresaId: string, dto: CrearUsuarioDto) {
+  /** También lo usa el cambio de puesto (HU-16): las mismas reglas que al crear. */
+  async validarCatalogos(
+    empresaId: string,
+    dto: Pick<CrearUsuarioDto, 'sedeId' | 'areaId' | 'puestoId'>,
+  ) {
     const [sede, area, puesto] = await Promise.all([
       this.prisma.sede.findFirst({
         where: { id: dto.sedeId, empresaId },
