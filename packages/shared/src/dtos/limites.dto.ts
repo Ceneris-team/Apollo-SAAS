@@ -74,7 +74,8 @@ export interface LimitesEmpresaDto {
 /** PATCH /empresas/:id/limites */
 export type ActualizarLimitesRequestDto = { planId: string } & ExcepcionesLimitesDto
 
-export type TipoNotificacion = 'LIMITE_CERCANO' | 'LIMITE_ALCANZADO'
+/** HU-16: CAMBIO_PUESTO avisa al usuario de su nueva ubicación y capacitaciones. */
+export type TipoNotificacion = 'LIMITE_CERCANO' | 'LIMITE_ALCANZADO' | 'CAMBIO_PUESTO'
 
 export interface NotificacionDto {
   id: string

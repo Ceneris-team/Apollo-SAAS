@@ -2,7 +2,15 @@ import { ForbiddenException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { hoyEnPeru } from '../sedes/sedes.service';
-import { comparar, diasEntre, estadoDe, porcentaje, urgenciaDe, type Estado } from './politica';
+import {
+  comparar,
+  diasEntre,
+  estadoDe,
+  porcentaje,
+  puedeContinuar,
+  urgenciaDe,
+  type Estado,
+} from './politica';
 
 type AsignacionVisible = {
   fechaLimite: Date | null;
@@ -17,6 +25,9 @@ type AsignacionVisible = {
     _count: { capsulas: number };
   };
 };
+
+export const MSJ_SOLO_CONSULTA =
+  'Esta capacitación es de tu puesto anterior: queda solo para consulta.';
 
 const aTexto = (fecha: Date | null) => (fecha ? fecha.toISOString().slice(0, 10) : null);
 
@@ -117,18 +128,29 @@ export class MisCapacitacionesService {
         urgencia: urgenciaDe(estado, diasRestantes),
         aprobadoEn: avance?.aprobadoEn?.toISOString() ?? null,
         historial,
+        // HU-16: solo cuentan como obligatorias las del puesto actual.
+        obligatoria: !historial,
+        soloConsulta: false,
         actualizadoEn: avance?.actualizadoEn ?? null,
       };
     };
 
     const items = asignaciones.map((a) => armar(a.capacitacion, a.fechaLimite, false));
     const asignadas = new Set(items.map((i) => i.id));
+    // HU-16: lo que tiene avance pero ya no es del puesto actual (cambió de puesto).
+    const consulta: typeof items = [];
     for (const a of avances) {
       if (asignadas.has(a.capacitacionId)) continue;
       const item = armar(a.capacitacion, null, true);
+      // CA2: lo aprobado se conserva como historial, con su nota y fecha.
       if (item.estado === 'APROBADA') items.push(item);
+      // Lo que estaba en curso sigue visible, pero solo para consulta: ya no se puede terminar.
+      else if (item.estado === 'EN_CURSO' || item.estado === 'SIN_INTENTOS')
+        consulta.push({ ...item, soloConsulta: true });
+      // Lo que nunca empezó del puesto anterior simplemente desaparece.
     }
     items.sort(comparar);
+    consulta.sort(comparar);
 
     const cuenta = (e: Estado) => items.filter((i) => i.estado === e).length;
     const porVencer = items
@@ -151,6 +173,7 @@ export class MisCapacitacionesService {
         enCurso: cuenta('EN_CURSO'),
         sinIntentos: cuenta('SIN_INTENTOS'),
         aprobadas: cuenta('APROBADA'),
+        soloConsulta: consulta.length,
         proximoVencimiento: porVencer
           ? {
               id: porVencer.id,
@@ -160,11 +183,24 @@ export class MisCapacitacionesService {
           : null,
       },
       continuarId: continuar?.id ?? null,
-      capacitaciones: items.map((i) => {
+      // Las de solo consulta van al final y no cuentan en el resumen.
+      capacitaciones: [...items, ...consulta].map((i) => {
         const { actualizadoEn, ...publico } = i;
         void actualizadoEn;
         return publico;
       }),
     };
+  }
+
+  /**
+   * HU-16: la ejecución del curso (otra HU) debe llamar a esto antes de registrar
+   * avance. Solo se avanza en capacitaciones publicadas del puesto actual; las de
+   * un puesto anterior quedan solo para consulta.
+   */
+  async exigirPuedeContinuar(s: UsuarioSesion, capacitacionId: string, ahora = new Date()) {
+    const lista = await this.listar(s, ahora);
+    const c = lista.capacitaciones.find((x) => x.id === capacitacionId);
+    if (c?.soloConsulta) throw new ForbiddenException(MSJ_SOLO_CONSULTA);
+    if (!c || !puedeContinuar(c.obligatoria, c.estado)) throw new ForbiddenException();
   }
 }

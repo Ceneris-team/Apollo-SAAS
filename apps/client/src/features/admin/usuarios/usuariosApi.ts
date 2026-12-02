@@ -8,6 +8,12 @@ import type {
   UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
 import type { ResultadoCargaDto } from '@apollo/shared/src/dtos/carga-usuarios.dto'
+import type {
+  CambiarPuestoRequestDto,
+  HistorialPuestoDto,
+  ResultadoCambioPuestoDto,
+  VistaPreviaCambioPuestoDto,
+} from '@apollo/shared/src/dtos/cambio-puesto.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
 
 async function leer<T>(respuesta: Response): Promise<T> {
@@ -95,4 +101,25 @@ export async function restablecerPassword(id: string) {
   return leer<{ passwordTemporal: string }>(
     await apiFetch(`/api/usuarios/${id}/restablecer-password`, { method: 'POST' }),
   )
+}
+
+// HU-16: cambio de sede, área y puesto
+const jsonPatch = (cuerpo: unknown): RequestInit => ({ ...json(cuerpo), method: 'PATCH' })
+
+export async function vistaPreviaCambioPuesto(usuarioIds: string[], puestoId: string) {
+  return leer<VistaPreviaCambioPuestoDto>(
+    await apiFetch('/api/usuarios/puesto/impacto', json({ usuarioIds, puestoId })),
+  )
+}
+
+export async function cambiarPuesto(usuarioIds: string[], destino: CambiarPuestoRequestDto) {
+  return leer<ResultadoCambioPuestoDto>(
+    usuarioIds.length === 1
+      ? await apiFetch(`/api/usuarios/${usuarioIds[0]}/puesto`, jsonPatch(destino))
+      : await apiFetch('/api/usuarios/puesto', jsonPatch({ ...destino, usuarioIds })),
+  )
+}
+
+export async function historialPuesto(usuarioId: string) {
+  return leer<HistorialPuestoDto[]>(await apiFetch(`/api/usuarios/${usuarioId}/historial-puesto`))
 }

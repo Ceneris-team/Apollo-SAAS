@@ -33,6 +33,14 @@ export function estadoDe(
   return empezo ? 'EN_CURSO' : 'PENDIENTE';
 }
 
+/**
+ * HU-16: solo se avanza en capacitaciones del puesto actual que aún no se
+ * aprobaron y tienen intentos. Las de un puesto anterior quedan solo para consulta.
+ */
+export function puedeContinuar(delPuestoActual: boolean, estado: Estado) {
+  return delPuestoActual && (estado === 'PENDIENTE' || estado === 'EN_CURSO');
+}
+
 export function porcentaje(completadas: number, total: number) {
   if (total <= 0) return 0;
   return Math.min(100, Math.round((completadas / total) * 100));

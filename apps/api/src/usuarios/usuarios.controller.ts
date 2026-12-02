@@ -13,13 +13,22 @@ import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/deco
 import { BuscarUsuariosDto } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { UsuariosService } from './usuarios.service';
+import {
+  CambiarPuestoDto,
+  CambiarPuestoMasivoDto,
+  ImpactoPuestoDto,
+} from './cambio-puesto/cambio-puesto.dto';
+import { CambioPuestoService } from './cambio-puesto/cambio-puesto.service';
 
 /** Gestión de usuarios de la propia empresa (HU-08). La empresa sale siempre de la sesión. */
 @Roles('ADMINISTRADOR_EMPRESA')
 @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
 @Controller('usuarios')
 export class UsuariosController {
-  constructor(private readonly usuarios: UsuariosService) {}
+  constructor(
+    private readonly usuarios: UsuariosService,
+    private readonly cambioPuesto: CambioPuestoService,
+  ) {}
 
   /** HU-10: búsqueda paginada; exige al menos un filtro por el volumen de registros. */
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
@@ -76,5 +85,37 @@ export class UsuariosController {
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
   ) {
     return this.usuarios.restablecerPassword(sesion.empresaId!, sesion.id, id);
+  }
+
+  // HU-16: cambio de sede, área y puesto (solo el administrador de empresa).
+  @Post('puesto/impacto')
+  @HttpCode(200)
+  impactoPuesto(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: ImpactoPuestoDto) {
+    return this.cambioPuesto.vistaPrevia(sesion.empresaId!, dto.usuarioIds, dto.puestoId);
+  }
+
+  @Patch('puesto')
+  cambiarPuestoVarios(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Body() { usuarioIds, ...destino }: CambiarPuestoMasivoDto,
+  ) {
+    return this.cambioPuesto.cambiarVarios(sesion.empresaId!, sesion.id, usuarioIds, destino);
+  }
+
+  @Patch(':id/puesto')
+  cambiarPuesto(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+    @Body() dto: CambiarPuestoDto,
+  ) {
+    return this.cambioPuesto.cambiar(sesion.empresaId!, sesion.id, id, dto);
+  }
+
+  @Get(':id/historial-puesto')
+  historialPuesto(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ) {
+    return this.cambioPuesto.historial(sesion.empresaId!, id);
   }
 }

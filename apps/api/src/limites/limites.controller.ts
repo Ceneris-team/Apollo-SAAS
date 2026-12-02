@@ -36,9 +36,9 @@ export class LimitesController {
   }
 }
 
-/** HU-03: avisos de límites para administradores y supervisores. */
-@Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
-@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
+/** HU-03: avisos de límites (administradores y supervisores); HU-16: cambio de puesto (también trabajadores). */
+@Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA', TRABAJADOR: 'EMPRESA' })
 @Controller('notificaciones')
 export class NotificacionesController {
   constructor(private readonly servicio: NotificacionesService) {}

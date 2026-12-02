@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Bell, CircleAlert, TriangleAlert } from 'lucide-react'
-import type { NotificacionesDto } from '@apollo/shared/src/dtos/limites.dto'
+import { ArrowRightLeft, Bell, CircleAlert, TriangleAlert } from 'lucide-react'
+import type { NotificacionesDto, TipoNotificacion } from '@apollo/shared/src/dtos/limites.dto'
 import { apiFetch } from '../lib/sesion'
 import { cn } from '../lib/cn'
 import {
@@ -11,6 +11,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/base/dropdown-menu'
+
+/** Icono y color por tipo de aviso (HU-03 límites, HU-16 cambio de puesto). */
+const ICONO: Record<TipoNotificacion, { Icono: typeof Bell; color: string }> = {
+  LIMITE_CERCANO: { Icono: TriangleAlert, color: 'text-amber-600 dark:text-amber-400' },
+  LIMITE_ALCANZADO: { Icono: CircleAlert, color: 'text-ds-danger' },
+  CAMBIO_PUESTO: { Icono: ArrowRightLeft, color: 'text-ds-accent' },
+}
 
 /** Cada cuánto se revisan avisos nuevos mientras la pestaña está visible. */
 const INTERVALO_MS = 60_000
@@ -32,8 +39,9 @@ const hace = (iso: string) => {
 
 /**
  * HU-03: avisos dentro del sistema (80 % y 100 % de los límites del plan) para
- * administradores y supervisores. Al abrir el panel se revisan; cada aviso se
- * marca como leído al seleccionarlo, o todos a la vez.
+ * administradores y supervisores; HU-16: avisos de cambio de puesto, también
+ * para trabajadores. Al abrir el panel se revisan; cada aviso se marca como
+ * leído al seleccionarlo, o todos a la vez.
  */
 export function CampanaNotificaciones() {
   const [datos, setDatos] = useState<NotificacionesDto | null>(null)
@@ -110,7 +118,7 @@ export function CampanaNotificaciones() {
             </p>
           ) : (
             datos.items.map((n) => {
-              const Icono = n.tipo === 'LIMITE_ALCANZADO' ? CircleAlert : TriangleAlert
+              const { Icono, color } = ICONO[n.tipo]
               return (
                 <DropdownMenuItem
                   key={n.id}
@@ -124,15 +132,7 @@ export function CampanaNotificaciones() {
                     if (!n.leida) void marcar(`/api/notificaciones/${n.id}/leida`)
                   }}
                 >
-                  <Icono
-                    aria-hidden
-                    className={cn(
-                      'mt-0.5 size-4 shrink-0',
-                      n.tipo === 'LIMITE_ALCANZADO'
-                        ? 'text-ds-danger'
-                        : 'text-amber-600 dark:text-amber-400',
-                    )}
-                  />
+                  <Icono aria-hidden className={cn('mt-0.5 size-4 shrink-0', color)} />
                   <span className="min-w-0 flex-1">
                     <span
                       className={cn(
