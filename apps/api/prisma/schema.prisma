@@ -219,6 +219,8 @@ model Usuario {
   materialesCreados   MaterialCapacitacion[]
   capsulasCreadas     Capsula[]
   preguntasCreadas    Pregunta[]
+  asignacionesCreadas AsignacionCapacitacion[] @relation("AsignadoPor")
+  avances             AvanceCapacitacion[]
   id                  String                 @id @default(uuid()) @db.Uuid
   /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
   empresaId           String?                @map("empresa_id") @db.Uuid
@@ -393,6 +395,7 @@ model Puesto {
   empresa  Empresa   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   area     Area?     @relation(fields: [areaId], references: [id], onDelete: Restrict)
   usuarios Usuario[]
+  asignaciones AsignacionCapacitacion[]
 
   @@index([empresaId])
   @@index([areaId])
@@ -455,6 +458,8 @@ model Capacitacion {
   preguntas        Pregunta[]
   /// HU-19: control optimista del recorrido; sube en cada cambio de cápsulas.
   versionCapsulas  Int                    @default(0) @map("version_capsulas")
+  asignaciones     AsignacionCapacitacion[]
+  avances          AvanceCapacitacion[]
   /// HU-26: control optimista del banco de preguntas.
   versionPreguntas Int                    @default(0) @map("version_preguntas")
   id               String                 @id @default(uuid()) @db.Uuid
@@ -663,4 +668,42 @@ model Pregunta {
   @@index([capacitacionId, orden])
   @@index([capsulaId, segundo])
   @@map("preguntas")
+}
+
+/// HU-44: capacitación que deben completar los trabajadores de un puesto.
+/// La pantalla para crearlas llegará en otra HU; mientras tanto se cargan con el script seed-hu44.
+model AsignacionCapacitacion {
+  id             String    @id @default(uuid()) @db.Uuid
+  capacitacionId String    @map("capacitacion_id") @db.Uuid
+  puestoId       String    @map("puesto_id") @db.Uuid
+  /// Día límite (calendario de Perú). Null: sin fecha límite.
+  fechaLimite    DateTime? @map("fecha_limite") @db.Date
+  asignadoPorId  String    @map("asignado_por_id") @db.Uuid
+  creadoEn       DateTime  @default(now()) @map("creado_en")
+  capacitacion Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  puesto       Puesto       @relation(fields: [puestoId], references: [id], onDelete: Restrict)
+  asignadoPor  Usuario      @relation("AsignadoPor", fields: [asignadoPorId], references: [id], onDelete: Restrict)
+  @@unique([capacitacionId, puestoId])
+  @@index([puestoId])
+  @@map("asignaciones_capacitacion")
+}
+
+/// HU-44: avance de un trabajador en una capacitación. Lo escribirá la ejecución
+/// del curso; aquí solo se lee para la lista «Mis capacitaciones».
+model AvanceCapacitacion {
+  id                   String    @id @default(uuid()) @db.Uuid
+  usuarioId            String    @map("usuario_id") @db.Uuid
+  capacitacionId       String    @map("capacitacion_id") @db.Uuid
+  capsulasCompletadas  Int       @default(0) @map("capsulas_completadas")
+  /// Mejor nota sobre 20; null mientras no rinda la evaluación.
+  mejorNota            Float?    @map("mejor_nota")
+  intentosUsados       Int       @default(0) @map("intentos_usados")
+  iniciadoEn           DateTime? @map("iniciado_en")
+  aprobadoEn           DateTime? @map("aprobado_en")
+  actualizadoEn        DateTime  @updatedAt @map("actualizado_en")
+  usuario      Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  capacitacion Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  @@unique([usuarioId, capacitacionId])
+  @@index([capacitacionId])
+  @@map("avances_capacitacion")
 }

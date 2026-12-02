@@ -28,6 +28,7 @@ import {
 import { CapsulasController } from '../capsulas/capsulas.controller';
 import { PreguntasController } from '../preguntas/preguntas.controller';
 import { LimitesController, NotificacionesController } from '../limites/limites.controller';
+import { MisCapacitacionesController } from '../mis-capacitaciones/mis-capacitaciones.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -123,6 +124,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'PreguntasController.duplicar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
   'LimiteMaterialController.leer': superadmin,
   'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,
@@ -201,6 +203,7 @@ const controladores = [
   NotificacionesController,
   CapsulasController,
   PreguntasController,
+  MisCapacitacionesController,
   CapacitacionesController,
   AppController,
   AuthController,
