@@ -1,0 +1,117 @@
+{
+  "fecha": "2026-12-02T21:22:29.412Z",
+  "resultados": [
+    {
+      "cp": "CP-281",
+      "nombre": "La columna «Plan y uso» muestra plan, «personalizado» y uso de cada recurso",
+      "esperado": "Fila A con Estándar y 11/12 usuarios",
+      "obtenido": "QA HU03 Usuarios SAC 20303000001 qa-hu03-a Admin A QA HU03 @hu03.admin.a Estándar· personalizado Usuarios 91 % Usuarios activos: 11 de 12 Almac. 0 % Almacenamie",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-01_CP-281_lista-plan-y-uso.png"
+    },
+    {
+      "cp": "CP-281",
+      "nombre": "El filtro «Cerca del límite» deja solo las empresas con algún recurso ≥ 80 %",
+      "esperado": "Usuarios (91 %), Almacenamiento (100 %), Carga y concurrencia (100 %)",
+      "obtenido": "QA HU03 Usuarios SAC · QA HU03 Almacenamiento SAC · QA HU03 Carga y concurrencia SAC",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-02_CP-281_filtro-cerca-del-limite.png"
+    },
+    {
+      "cp": "CP-280",
+      "nombre": "Vista previa: bajar a 10 con 11 activos advierte el bloqueo antes de guardar",
+      "esperado": "Campo con 12 · mensaje «queda al 110 % …»",
+      "obtenido": "campo=12 · «Con este límite la empresa queda al 110 % y no podrá crear ni reactivar usuarios hasta liberar espacio o ampliar el plan.»",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-03_CP-280_modal-vista-previa.png"
+    },
+    {
+      "cp": "CP-280",
+      "nombre": "Un límite de 0 usuarios se rechaza en el formulario y no se guarda",
+      "esperado": "Mensaje de error · BD sigue en 12",
+      "obtenido": "«Ingresa un número entero mayor que cero.» · BD=12",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-04_CP-280_modal-validacion.png"
+    },
+    {
+      "cp": "CP-280",
+      "nombre": "Guardar 13 se aplica y el historial lista los cambios con autor",
+      "esperado": "BD=13 · 2 entradas «Plan Estándar: límites editados · … · QA Superadmin»",
+      "obtenido": "BD=13 · 2 entradas · Plan Estándar: límites editados 2/12/26, 4:20 p. m. · QA Superadmin | Plan Estándar: límites editados 2/12/26, 4:19 p. m. · QA Superadmin",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-05_CP-280_modal-historial.png"
+    },
+    {
+      "cp": "CP-280",
+      "nombre": "El historial en pantalla muestra qué valores cambiaron",
+      "esperado": "Antes y después de cada límite",
+      "obtenido": "Solo «límites editados», fecha y autor; los valores anterior/nuevo están en la API pero no se muestran",
+      "resultado": "Observación",
+      "evidencia": "EV-HU03-05_CP-280_modal-historial.png"
+    },
+    {
+      "cp": "CP-282",
+      "nombre": "La campana muestra 2 avisos sin leer (80 % y 100 % de almacenamiento) con su texto",
+      "esperado": "«Notificaciones: 2 sin leer» · «usa el 80 %» y «alcanzó su límite de almacenamiento»",
+      "obtenido": "Notificaciones: 2 sin leer · Notificaciones Marcar todas como leídas Tu empresa alcanzó su límite de almacenamiento Van 81 MB de 100 MB del plan Estándar. Las nuevas acciones que lo superen se bloquean hasta liberar espacio o ampliar el plan. Hace 1 min · sin leer Tu empresa usa el 80 % d",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-06_CP-282_campana-avisos.png"
+    },
+    {
+      "cp": "CP-282",
+      "nombre": "El aviso «alcanzó su límite» solo se emite cuando el uso llega al 100 %",
+      "esperado": "Uso del aviso = 100 MB de 100 MB",
+      "obtenido": "«alcanzó su límite de almacenamiento» con 81 MB de 100 MB (se emitió al rechazar un archivo de 30 MB)",
+      "resultado": "Fallido",
+      "evidencia": "EV-HU03-06_CP-282_campana-avisos.png"
+    },
+    {
+      "cp": "CP-282",
+      "nombre": "«Marcar todas como leídas» deja el contador en cero",
+      "esperado": "«Notificaciones»",
+      "obtenido": "Notificaciones",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-07_CP-282_campana-leidas.png"
+    },
+    {
+      "cp": "CP-283",
+      "nombre": "Al subir un PDF de 1 MB sin espacio, el mensaje del límite aparece de inmediato",
+      "esperado": "«El archivo no cabe en el almacenamiento…» en ≤ 5 s",
+      "obtenido": "a los 5 s: «Esperando conexión para iniciar» · 2 intento(s) de iniciar (409 LIMITE_ALCANZADO)",
+      "resultado": "Fallido",
+      "evidencia": "EV-HU03-08_CP-283_bloqueo-material-5s.png"
+    },
+    {
+      "cp": "CP-283",
+      "nombre": "Tiempo y texto final del bloqueo de material",
+      "esperado": "Mensaje del límite sin reintentos ni «pulsa Reanudar»",
+      "obtenido": "a los 90 s, tras 9 intentos: «El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar. Las partes confirmadas se conservan; pulsa Reanudar.»",
+      "resultado": "Fallido",
+      "evidencia": "EV-HU03-08_CP-283_bloqueo-material-final.png"
+    },
+    {
+      "cp": "CP-283",
+      "nombre": "Crear usuario con 7 de 7 muestra el mensaje del límite en el formulario",
+      "esperado": "«Tu empresa alcanzó el límite de 7 usuarios activos del plan Estándar…»",
+      "obtenido": "Tu empresa alcanzó el límite de 7 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-09_CP-283_bloqueo-nuevo-usuario.png"
+    },
+    {
+      "cp": "CP-283",
+      "nombre": "Cargar un Excel con el límite lleno muestra el mensaje del límite",
+      "esperado": "Mensaje del límite de usuarios",
+      "obtenido": "Tu empresa alcanzó el límite de 7 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.",
+      "resultado": "Aprobado",
+      "evidencia": "EV-HU03-10_CP-283_bloqueo-carga-excel.png"
+    },
+    {
+      "cp": "CP-283",
+      "nombre": "Ningún intento desde la pantalla crea usuarios por encima del límite",
+      "esperado": "Empresa E sigue con 7 activos",
+      "obtenido": "activos=7",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    }
+  ]
+}
