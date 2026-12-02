@@ -268,8 +268,8 @@ export function CapacitacionesPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-ds-bg text-ds-text-secondary">
+            <table className="apollo-table w-full min-w-[850px] border-collapse text-left text-sm">
+              <thead>
                 <tr>
                   {[
                     'Capacitación',
@@ -280,7 +280,7 @@ export function CapacitacionesPage() {
                     'Estado',
                     'Contenido',
                   ].map((t) => (
-                    <th key={t} className="px-4 py-3 font-medium">
+                    <th key={t} scope="col" className="px-5 py-3.5 text-[11px] font-semibold">
                       {t}
                     </th>
                   ))}
@@ -288,18 +288,18 @@ export function CapacitacionesPage() {
               </thead>
               <tbody>
                 {items.map((item) => (
-                  <tr key={item.id} className="border-t border-ds-border text-ds-text">
-                    <td className="max-w-sm break-words px-4 py-4 font-medium">{item.titulo}</td>
-                    <td className="px-4 py-4">{item.categoria}</td>
-                    <td className="whitespace-nowrap px-4 py-4">{item.duracionMinutos} min</td>
-                    <td className="px-4 py-4">{item.notaMinima} / 20</td>
-                    <td className="px-4 py-4">{item.intentos}</td>
-                    <td className="px-4 py-4">
-                      <span className="rounded bg-ds-accent-subtle px-2 py-1 text-xs text-ds-accent">
+                  <tr key={item.id} className="text-ds-text">
+                    <td className="max-w-sm break-words px-5 py-4 font-medium">{item.titulo}</td>
+                    <td className="px-5 py-4">{item.categoria}</td>
+                    <td className="whitespace-nowrap px-5 py-4">{item.duracionMinutos} min</td>
+                    <td className="px-5 py-4">{item.notaMinima} / 20</td>
+                    <td className="px-5 py-4">{item.intentos}</td>
+                    <td className="px-5 py-4">
+                      <span className="inline-flex items-center rounded-full border border-ds-accent/15 bg-ds-accent-subtle px-2.5 py-1 text-[11px] font-medium text-ds-accent">
                         {estados[item.estado]}
                       </span>
                     </td>
-                    <td className="px-4 py-4">
+                    <td className="px-5 py-4">
                       <div className="flex flex-col gap-1 whitespace-nowrap">
                         <a
                           className="font-medium text-ds-accent hover:underline"

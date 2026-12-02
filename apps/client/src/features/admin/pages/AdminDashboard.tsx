@@ -199,22 +199,22 @@ export const AdminDashboard = () => {
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="bg-[#e0f2fa] text-ds-text-secondary">
+            <table className="apollo-table w-full min-w-[600px] border-collapse text-left text-sm">
+              <thead>
                 <tr>
-                  <th className="px-5 py-3">Capacitación</th>
-                  <th className="px-5 py-3">Categoría</th>
-                  <th className="px-5 py-3">Estado</th>
-                  <th className="px-5 py-3">Duración</th>
+                  <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold">Capacitación</th>
+                  <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold">Categoría</th>
+                  <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold">Estado</th>
+                  <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold">Duración</th>
                 </tr>
               </thead>
               <tbody>
                 {recientes.map((item) => (
-                  <tr key={item.id} className="border-t border-ds-border">
+                  <tr key={item.id}>
                     <td className="px-5 py-4 font-semibold">{item.titulo}</td>
                     <td className="px-5 py-4">{item.categoria}</td>
                     <td className="px-5 py-4">
-                      <span className="rounded-lg bg-ds-accent-subtle px-2.5 py-1 text-xs font-medium text-ds-accent">
+                      <span className="inline-flex items-center rounded-full border border-ds-accent/15 bg-ds-accent-subtle px-2.5 py-1 text-[11px] font-medium text-ds-accent">
                         {ESTADOS[item.estado]}
                       </span>
                     </td>

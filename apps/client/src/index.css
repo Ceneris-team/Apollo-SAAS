@@ -326,6 +326,37 @@ body {
   background: #eaf7fc;
 }
 
+/* Tablas de gestión: precisión de lectura y una sola superficie continua. */
+.apollo-table {
+  font-variant-numeric: tabular-nums;
+}
+.apollo-table thead {
+  background: rgb(225 242 249 / 0.7);
+}
+.apollo-table thead th {
+  border-bottom: 1px solid #cfe4ee;
+  color: #4b6675;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.apollo-table tbody tr {
+  border-bottom: 1px solid rgb(205 226 236 / 0.7);
+  transition: background-color 150ms ease;
+}
+.apollo-table tbody tr:last-child {
+  border-bottom: 0;
+}
+.apollo-table tbody tr:hover,
+.apollo-table tbody tr:focus-within {
+  background: rgb(226 245 252 / 0.55);
+}
+.apollo-table tbody td {
+  line-height: 1.45;
+}
+.apollo-table tbody td:first-child {
+  color: #173e5c;
+}
+
 /* Iconos Lucide: trazo 1.65 px con extremos y uniones redondeados. */
 .ds-app svg.lucide,
 .ds-modal svg.lucide {

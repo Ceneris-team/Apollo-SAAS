@@ -7,8 +7,10 @@ export function StatusBadge({ activo, children }: { activo: boolean; children: R
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[5px] px-[9px] py-1 text-[12px] font-medium leading-none',
-        activo ? 'bg-ds-active-bg text-ds-active' : 'bg-ds-inactive-bg text-ds-inactive',
+        'inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none',
+        activo
+          ? 'border-ds-active/15 bg-ds-active-bg text-ds-active'
+          : 'border-ds-inactive/15 bg-ds-inactive-bg text-ds-inactive',
       )}
     >
       <span aria-hidden className="size-1.5 rounded-full bg-current" />
@@ -96,18 +98,18 @@ export function DataPanel({
       aria-label={titulo}
       className="min-w-0 overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface shadow-[0_5px_22px_rgba(15,44,93,.055)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
-        <h2 className="text-[16px] font-semibold text-ds-text">{titulo}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
+        <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ds-text">{titulo}</h2>
         {contador && (
           <p className="text-[12px] text-ds-text-secondary" aria-live="polite">
             {contador}
           </p>
         )}
       </div>
-      {toolbar && <div className="p-4">{toolbar}</div>}
+      {toolbar && <div className="px-5 pb-5 pt-4">{toolbar}</div>}
       {children}
       {pie && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ds-border px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ds-border px-5 py-3">
           {pie}
         </div>
       )}
@@ -136,16 +138,16 @@ export function DataTable({
         <table
           aria-label={etiqueta}
           aria-busy={ocupada || undefined}
-          className="w-full min-w-[860px] border-collapse text-left text-[13px]"
+          className="apollo-table w-full min-w-[860px] border-collapse text-left text-[13px]"
         >
           <thead>
-            <tr className="bg-ds-accent-subtle/70">
+            <tr>
               {columnas.map((c) => (
                 <th
                   key={c.titulo}
                   scope="col"
                   className={cn(
-                    'h-11 whitespace-nowrap px-4 text-[12px] font-medium text-ds-text-secondary',
+                    'h-12 whitespace-nowrap px-5 text-[11px] font-semibold text-ds-text-secondary',
                     c.className,
                   )}
                 >
@@ -154,9 +156,7 @@ export function DataTable({
               ))}
             </tr>
           </thead>
-          <tbody
-            className={cn('divide-y divide-ds-border transition-opacity', ocupada && 'opacity-60')}
-          >
+          <tbody className={cn('transition-opacity', ocupada && 'opacity-60')}>
             {children}
           </tbody>
         </table>

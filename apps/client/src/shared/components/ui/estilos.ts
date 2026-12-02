@@ -12,9 +12,9 @@ export const claseControl = cn(
 
 export const claseLabel = 'mb-1.5 block text-[13px] font-medium text-ds-text'
 
-/** Filas de tabla de 62 px con hover sutil y celdas con padding horizontal de 16 px. */
-export const claseFila = 'h-[62px] transition-colors duration-150 hover:bg-ds-bg'
-export const claseCelda = 'px-4 py-2.5 align-middle text-ds-text'
+/** Filas con espacio suficiente para la información y alineación consistente. */
+export const claseFila = 'min-h-[62px] transition-colors duration-150'
+export const claseCelda = 'px-5 py-3.5 align-middle text-ds-text'
 
 /** Iniciales para avatares (máximo 2 letras). */
 export function iniciales(...partes: (string | null | undefined)[]) {
