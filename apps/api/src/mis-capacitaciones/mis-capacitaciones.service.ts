@@ -2,14 +2,7 @@ import { ForbiddenException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { hoyEnPeru } from '../sedes/sedes.service';
-import {
-  comparar,
-  diasEntre,
-  estadoDe,
-  porcentaje,
-  urgenciaDe,
-  type Estado,
-} from './politica';
+import { comparar, diasEntre, estadoDe, porcentaje, urgenciaDe, type Estado } from './politica';
 
 type AsignacionVisible = {
   fechaLimite: Date | null;
@@ -25,8 +18,7 @@ type AsignacionVisible = {
   };
 };
 
-const aTexto = (fecha: Date | null) =>
-  fecha ? fecha.toISOString().slice(0, 10) : null;
+const aTexto = (fecha: Date | null) => (fecha ? fecha.toISOString().slice(0, 10) : null);
 
 const capacitacionVisible = {
   id: true,
@@ -109,8 +101,7 @@ export class MisCapacitacionesService {
         estado,
         avance: {
           // Aprobada cuenta como completa aunque el registro de cápsulas quede atrás.
-          porcentaje:
-            estado === 'APROBADA' ? 100 : porcentaje(completadas, total),
+          porcentaje: estado === 'APROBADA' ? 100 : porcentaje(completadas, total),
           completadas: estado === 'APROBADA' ? total : completadas,
           total,
         },
@@ -130,9 +121,7 @@ export class MisCapacitacionesService {
       };
     };
 
-    const items = asignaciones.map((a) =>
-      armar(a.capacitacion, a.fechaLimite, false),
-    );
+    const items = asignaciones.map((a) => armar(a.capacitacion, a.fechaLimite, false));
     const asignadas = new Set(items.map((i) => i.id));
     for (const a of avances) {
       if (asignadas.has(a.capacitacionId)) continue;
@@ -147,9 +136,7 @@ export class MisCapacitacionesService {
       .sort((a, b) => a.diasRestantes! - b.diasRestantes!)[0];
     const continuar = items
       .filter((i) => i.estado === 'EN_CURSO' && i.actualizadoEn)
-      .sort(
-        (a, b) => b.actualizadoEn!.getTime() - a.actualizadoEn!.getTime(),
-      )[0];
+      .sort((a, b) => b.actualizadoEn!.getTime() - a.actualizadoEn!.getTime())[0];
 
     return {
       trabajador: {

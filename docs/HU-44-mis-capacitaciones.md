@@ -13,10 +13,10 @@ Antes de esta HU no existían ni las asignaciones de capacitaciones a puestos ni
 
 ### Modelo (migración `20261204120000_hu44_asignaciones_avances`)
 
-| Tabla | Campos | Reglas |
-|---|---|---|
-| `asignaciones_capacitacion` | capacitación, puesto, `fecha_limite` (DATE, opcional), quién asignó | Una capacitación se asigna una sola vez a cada puesto. |
-| `avances_capacitacion` | trabajador, capacitación, `capsulas_completadas`, `mejor_nota` (0–20), `intentos_usados`, `iniciado_en`, `aprobado_en` | Un solo avance por trabajador y capacitación. |
+| Tabla                       | Campos                                                                                                                 | Reglas                                                 |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `asignaciones_capacitacion` | capacitación, puesto, `fecha_limite` (DATE, opcional), quién asignó                                                    | Una capacitación se asigna una sola vez a cada puesto. |
+| `avances_capacitacion`      | trabajador, capacitación, `capsulas_completadas`, `mejor_nota` (0–20), `intentos_usados`, `iniciado_en`, `aprobado_en` | Un solo avance por trabajador y capacitación.          |
 
 ### `GET /mis-capacitaciones` (solo TRABAJADOR)
 
@@ -41,7 +41,11 @@ Antes de esta HU no existían ni las asignaciones de capacitaciones a puestos ni
 ## APO-205: pantalla «Mis capacitaciones»
 
 - Ruta `/mis-capacitaciones`. El trabajador llega ahí al iniciar sesión (`destinoPorRol`) y también desde `/`.
-- Diseño propio del trabajador (`TrabajadorLayout`), pensado primero para el celular: cabecera con la marca de la empresa y una sola columna, sin menú lateral.
+- Diseño propio del trabajador (`TrabajadorLayout`), pensado primero para el celular:
+  - En el celular hay una sola columna y todos los botones miden al menos 44 px.
+  - En PC (desde 1024 px) el contenido se ensancha: el resumen y «Continúa donde lo dejaste» van lado a lado y las tarjetas en dos columnas.
+  - La cabecera usa los mismos componentes de HU-13 que el resto de la app: `SelectorTema` (claro, oscuro o sistema) y `MenuPerfil` (perfil y «Cerrar sesión»).
+- Si el trabajador abre una ruta de administración (`/admin`, `/supervisor` o `/superadmin`), se lo redirige a «Mis capacitaciones».
 - **Contenido de la pantalla:**
   - Saludo con el puesto.
   - Resumen con un anillo «N de M aprobadas» y el aviso del vencimiento más cercano.
@@ -54,7 +58,8 @@ Antes de esta HU no existían ni las asignaciones de capacitaciones a puestos ni
   - intentos que quedan;
   - fecha límite o fecha de aprobación.
 - **CA2:** las capacitaciones urgentes llevan un borde izquierdo de color y una etiqueta con ícono y texto: «Venció ayer», «Vence hoy», «Vence en 3 días». Rojo para vencida u hoy, ámbar para pronto. Nunca se usa solo el color.
-- Se agregaron los tokens `--warning` y `--warning-subtle` (`ds-warning`, `ds-warning-bg`) al sistema de diseño.
+- Se agregaron los tokens `--warning` y `--warning-subtle` (`ds-warning`, `ds-warning-bg`) al sistema de diseño, con valores para el modo claro y para el oscuro.
+- «Continúa donde lo dejaste» usa los colores del tema (`primary` / `primary-foreground`), así que se lee bien en los dos modos.
 - **Estados vacíos:** sin puesto, sin asignaciones y «¡Estás al día!».
 - Mientras carga se muestra un esqueleto; si hay un error, aparece el botón «Reintentar».
 - Los botones «Empezar», «Continuar» y «Reintentar» por ahora solo avisan, hasta que exista la ejecución del curso.

@@ -30,7 +30,10 @@ export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
 
   // HU-44: el trabajador no usa las pantallas de administración; su inicio es «Mis capacitaciones».
-  if (obtenerUsuarioSesion()?.role === 'TRABAJADOR' && /^\/(admin|supervisor|superadmin)(\/|$)/.test(pathname)) {
+  if (
+    obtenerUsuarioSesion()?.role === 'TRABAJADOR' &&
+    /^\/(admin|supervisor|superadmin)(\/|$)/.test(pathname)
+  ) {
     window.location.replace('/mis-capacitaciones')
     return null
   }

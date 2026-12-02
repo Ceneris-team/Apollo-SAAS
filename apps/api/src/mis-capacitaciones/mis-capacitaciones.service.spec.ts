@@ -92,18 +92,16 @@ describe('HU44: servicio Mis capacitaciones', () => {
   });
 
   it('solo atiende a trabajadores', async () => {
-    await expect(
-      servicio.listar({ ...sesion, rol: 'SUPERVISOR' }, ahora),
-    ).rejects.toThrow(ForbiddenException);
+    await expect(servicio.listar({ ...sesion, rol: 'SUPERVISOR' }, ahora)).rejects.toThrow(
+      ForbiddenException,
+    );
     expect(db.usuario.findFirst).not.toHaveBeenCalled();
   });
 
   it('solo pide capacitaciones publicadas del puesto y la empresa del trabajador', async () => {
     await servicio.listar(sesion, ahora);
     expect(
-      (
-        db.asignacionCapacitacion.findMany.mock.calls[0] as [{ where: unknown }]
-      )[0].where,
+      (db.asignacionCapacitacion.findMany.mock.calls[0] as [{ where: unknown }])[0].where,
     ).toEqual({
       puestoId: 'operario',
       capacitacion: { empresaId: 'empresa', estado: 'PUBLISHED' },
@@ -121,9 +119,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
     ]);
     const altura = r.capacitaciones.find((c) => c.id === 'altura')!;
     expect(altura.avance).toEqual({ porcentaje: 75, completadas: 3, total: 4 });
-    expect(
-      r.capacitaciones.find((c) => c.id === 'aprobada')!.avance.porcentaje,
-    ).toBe(100);
+    expect(r.capacitaciones.find((c) => c.id === 'aprobada')!.avance.porcentaje).toBe(100);
     expect(r.capacitaciones.find((c) => c.id === 'aprobada')!.nota).toEqual({
       mejor: 15,
       minima: 11,
@@ -155,9 +151,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
 
   it('conserva como historial lo aprobado en otro puesto y oculta lo no aprobado de otro puesto', async () => {
     const r = await servicio.listar(sesion, ahora);
-    expect(r.capacitaciones.find((c) => c.id === 'anterior')?.historial).toBe(
-      true,
-    );
+    expect(r.capacitaciones.find((c) => c.id === 'anterior')?.historial).toBe(true);
     expect(r.capacitaciones.some((c) => c.id === 'abandonada')).toBe(false);
   });
 

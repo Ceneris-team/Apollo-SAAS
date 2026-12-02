@@ -26,13 +26,10 @@ export function estadoDe(
   intentosMaximos: number,
 ): Estado {
   if (!avance) return 'PENDIENTE';
-  if (avance.mejorNota !== null && avance.mejorNota >= notaMinima)
-    return 'APROBADA';
+  if (avance.mejorNota !== null && avance.mejorNota >= notaMinima) return 'APROBADA';
   if (avance.intentosUsados >= intentosMaximos) return 'SIN_INTENTOS';
   const empezo =
-    avance.iniciadoEn !== null ||
-    avance.capsulasCompletadas > 0 ||
-    avance.intentosUsados > 0;
+    avance.iniciadoEn !== null || avance.capsulasCompletadas > 0 || avance.intentosUsados > 0;
   return empezo ? 'EN_CURSO' : 'PENDIENTE';
 }
 
@@ -43,16 +40,12 @@ export function porcentaje(completadas: number, total: number) {
 
 /** Días entre dos fechas AAAA-MM-DD (negativo si `hasta` ya pasó). */
 export function diasEntre(desde: string, hasta: string) {
-  const ms =
-    Date.parse(`${hasta}T00:00:00Z`) - Date.parse(`${desde}T00:00:00Z`);
+  const ms = Date.parse(`${hasta}T00:00:00Z`) - Date.parse(`${desde}T00:00:00Z`);
   return Math.round(ms / 86_400_000);
 }
 
 /** CA2: urgencia de una capacitación no aprobada según su fecha límite. */
-export function urgenciaDe(
-  estado: Estado,
-  diasRestantes: number | null,
-): Urgencia | null {
+export function urgenciaDe(estado: Estado, diasRestantes: number | null): Urgencia | null {
   if (estado === 'APROBADA' || diasRestantes === null) return null;
   if (diasRestantes < 0) return 'VENCIDA';
   if (diasRestantes === 0) return 'HOY';

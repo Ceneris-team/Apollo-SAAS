@@ -85,6 +85,9 @@
   --destructive-subtle: #462431;
   --success: #7fe3ba;
   --success-subtle: #183a33;
+  /* HU-44: vencimiento próximo en modo oscuro. */
+  --warning: #f2c46d;
+  --warning-subtle: #3d3119;
   --inactive: #e3b1c4;
   --inactive-subtle: #3e2b3a;
   --overlay: rgb(3 8 18 / 0.65);

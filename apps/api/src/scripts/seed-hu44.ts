@@ -179,8 +179,7 @@ async function main() {
         data: { puestoId: puesto.id, areaId: puesto.areaId },
       });
     } else {
-      password =
-        process.env.SEED_TRABAJADOR_PASSWORD || generarPasswordTemporal(14);
+      password = process.env.SEED_TRABAJADOR_PASSWORD || generarPasswordTemporal(14);
       trabajador = await prisma.usuario.create({
         data: {
           empresaId: empresa.id,
@@ -249,9 +248,7 @@ async function main() {
     );
     console.log(`Trabajador de prueba: ${nombreUsuario}`);
     if (password && !process.env.SEED_TRABAJADOR_PASSWORD)
-      console.log(
-        `Contraseña temporal (se pedirá cambiarla al ingresar): ${password}`,
-      );
+      console.log(`Contraseña temporal (se pedirá cambiarla al ingresar): ${password}`);
   } finally {
     await prisma.$disconnect();
   }

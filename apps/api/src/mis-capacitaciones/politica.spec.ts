@@ -1,14 +1,6 @@
-import {
-  comparar,
-  diasEntre,
-  estadoDe,
-  porcentaje,
-  urgenciaDe,
-} from './politica';
+import { comparar, diasEntre, estadoDe, porcentaje, urgenciaDe } from './politica';
 
-const avance = (
-  extra: Partial<Parameters<typeof estadoDe>[0] & object> = {},
-) => ({
+const avance = (extra: Partial<Parameters<typeof estadoDe>[0] & object> = {}) => ({
   capsulasCompletadas: 0,
   mejorNota: null,
   intentosUsados: 0,
@@ -22,30 +14,18 @@ describe('HU44: estado de la capacitación del trabajador', () => {
     expect(estadoDe(avance(), 11, 3)).toBe('PENDIENTE');
   });
   it('al empezar o avanzar cápsulas pasa a en curso', () => {
-    expect(estadoDe(avance({ iniciadoEn: new Date() }), 11, 3)).toBe(
-      'EN_CURSO',
-    );
-    expect(estadoDe(avance({ capsulasCompletadas: 2 }), 11, 3)).toBe(
-      'EN_CURSO',
-    );
+    expect(estadoDe(avance({ iniciadoEn: new Date() }), 11, 3)).toBe('EN_CURSO');
+    expect(estadoDe(avance({ capsulasCompletadas: 2 }), 11, 3)).toBe('EN_CURSO');
   });
   it('desaprobada con intentos disponibles sigue en curso', () => {
-    expect(estadoDe(avance({ mejorNota: 9, intentosUsados: 1 }), 11, 3)).toBe(
-      'EN_CURSO',
-    );
+    expect(estadoDe(avance({ mejorNota: 9, intentosUsados: 1 }), 11, 3)).toBe('EN_CURSO');
   });
   it('desaprobada sin intentos queda sin intentos', () => {
-    expect(estadoDe(avance({ mejorNota: 9, intentosUsados: 3 }), 11, 3)).toBe(
-      'SIN_INTENTOS',
-    );
+    expect(estadoDe(avance({ mejorNota: 9, intentosUsados: 3 }), 11, 3)).toBe('SIN_INTENTOS');
   });
   it('aprueba con nota igual o mayor a la mínima, aunque haya usado todos los intentos', () => {
-    expect(estadoDe(avance({ mejorNota: 11, intentosUsados: 3 }), 11, 3)).toBe(
-      'APROBADA',
-    );
-    expect(
-      estadoDe(avance({ mejorNota: 10.99, intentosUsados: 1 }), 11, 3),
-    ).toBe('EN_CURSO');
+    expect(estadoDe(avance({ mejorNota: 11, intentosUsados: 3 }), 11, 3)).toBe('APROBADA');
+    expect(estadoDe(avance({ mejorNota: 10.99, intentosUsados: 1 }), 11, 3)).toBe('EN_CURSO');
   });
 });
 
@@ -103,12 +83,7 @@ describe('HU44: orden de la lista', () => {
       item('Vencida', 'PENDIENTE', -2),
       item('Hoy', 'PENDIENTE', 0),
     ].sort(comparar);
-    expect(lista.map((i) => i.titulo)).toEqual([
-      'Vencida',
-      'Hoy',
-      'En 10',
-      'Sin fecha',
-    ]);
+    expect(lista.map((i) => i.titulo)).toEqual(['Vencida', 'Hoy', 'En 10', 'Sin fecha']);
   });
   it('las aprobadas, de la más reciente a la más antigua', () => {
     const lista = [
