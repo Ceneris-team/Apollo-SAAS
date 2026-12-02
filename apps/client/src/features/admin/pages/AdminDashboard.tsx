@@ -68,7 +68,7 @@ export const AdminDashboard = () => {
     <AdminLayout rol={rol} modulo="Inicio">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[30px] font-bold tracking-[-1px] text-[#0f2c5d]">
+          <h1 className="text-[30px] font-bold tracking-[-1px] text-[#171719]">
             Panel de formación
           </h1>
           <p className="mt-1 text-sm text-ds-text-secondary">
@@ -91,7 +91,7 @@ export const AdminDashboard = () => {
           <div key={etiqueta} className="apollo-metric flex items-center gap-4 rounded-ds-card p-5">
             <span
               aria-hidden
-              className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e5edfc] text-[#24549d]"
+              className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#eeedeb] text-[#353537]"
             >
               <Icono className="size-6" />
             </span>
@@ -114,14 +114,14 @@ export const AdminDashboard = () => {
               <h2 className="text-xl font-bold">Pendientes de revisión</h2>
               <p className="mt-1 text-sm text-white/65">Contenido que espera una decisión</p>
             </div>
-            <span className="rounded-lg bg-[#24549d] px-3 py-1 text-xs font-semibold">
+            <span className="rounded-lg bg-[#353537] px-3 py-1 text-xs font-semibold">
               {cargando ? '…' : `${enRevision.length} capacitaciones`}
             </span>
           </div>
           <div className="mt-5 divide-y divide-white/15">
             {enRevision.slice(0, 3).map((item) => (
               <div key={item.id} className="flex items-center gap-3 py-3">
-                <FileText aria-hidden className="size-5 shrink-0 text-[#a9c4fb]" />
+                <FileText aria-hidden className="size-5 shrink-0 text-[#d5d4d2]" />
                 <span className="min-w-0 flex-1 truncate font-medium">{item.titulo}</span>
                 <a
                   className="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold hover:bg-white/20"
@@ -142,7 +142,7 @@ export const AdminDashboard = () => {
           </div>
         </section>
         <section
-          className="rounded-ds-card border border-ds-border bg-white p-6 shadow-[0_5px_22px_rgba(15,44,93,.055)]"
+          className="rounded-ds-card border border-ds-border bg-white p-6 shadow-[0_5px_22px_rgba(20,20,21,.065)]"
           aria-label="Distribución por estado"
         >
           <h2 className="text-xl font-bold text-ds-text">Estado de la formación</h2>
@@ -160,9 +160,9 @@ export const AdminDashboard = () => {
                   <span>{etiqueta}</span>
                   <strong>{cargando ? '—' : cantidad}</strong>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#e5edfc]">
+                <div className="h-2 overflow-hidden rounded-full bg-[#eeedeb]">
                   <div
-                    className="h-full rounded-full bg-[#7293d7]"
+                    className="h-full rounded-full bg-[#777775]"
                     style={{
                       width:
                         !cargando && items.length
@@ -177,7 +177,7 @@ export const AdminDashboard = () => {
         </section>
       </div>
       <section
-        className="overflow-hidden rounded-ds-card border border-ds-border bg-white shadow-[0_5px_22px_rgba(15,44,93,.055)]"
+        className="overflow-hidden rounded-ds-card border border-ds-border bg-white shadow-[0_5px_22px_rgba(20,20,21,.065)]"
         aria-label="Capacitaciones recientes"
       >
         <div className="flex items-center justify-between gap-3 p-5">
@@ -200,7 +200,7 @@ export const AdminDashboard = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="bg-[#e5edfc] text-ds-text-secondary">
+              <thead className="bg-[#eeedeb] text-ds-text-secondary">
                 <tr>
                   <th className="px-5 py-3">Capacitación</th>
                   <th className="px-5 py-3">Categoría</th>

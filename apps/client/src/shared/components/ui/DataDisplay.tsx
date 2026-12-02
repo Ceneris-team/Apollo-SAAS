@@ -30,7 +30,7 @@ export function StatCard({
   nota?: string
 }) {
   return (
-    <div className="min-w-0 rounded-ds-card border border-ds-border bg-ds-surface p-5 shadow-[0_5px_22px_rgba(15,44,93,.055)]">
+    <div className="min-w-0 rounded-ds-card border border-ds-border bg-ds-surface p-5 shadow-[0_5px_22px_rgba(20,20,21,.065)]">
       <div className="flex items-start justify-between gap-2">
         <p className="text-[13px] font-medium text-ds-text-secondary">{etiqueta}</p>
         <span
@@ -94,7 +94,7 @@ export function DataPanel({
   return (
     <section
       aria-label={titulo}
-      className="min-w-0 overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface shadow-[0_5px_22px_rgba(15,44,93,.055)]"
+      className="min-w-0 overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface shadow-[0_5px_22px_rgba(20,20,21,.065)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
         <h2 className="text-[16px] font-semibold text-ds-text">{titulo}</h2>
@@ -278,7 +278,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-[30px] font-bold leading-tight tracking-[-1px] text-[#0f2c5d]">
+        <h1 className="text-[30px] font-bold leading-tight tracking-[-1px] text-[#171719]">
           {titulo}
         </h1>
         <p className="mt-1 text-[14px] text-ds-text-secondary">{descripcion}</p>

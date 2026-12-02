@@ -259,7 +259,7 @@ export function VisorDiapositivas({ cursoId, capsulaId, volverA }: { cursoId: st
   const porcentaje = Math.round(vista.escala * 100);
   const boton = 'inline-flex size-10 shrink-0 items-center justify-center rounded-ds-control text-white/85 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-white [&_svg]:size-5';
 
-  return <div ref={raiz} className='fixed inset-0 z-40 flex h-dvh flex-col bg-[#0b1220] font-sans text-white'>
+  return <div ref={raiz} className='fixed inset-0 z-40 flex h-dvh flex-col bg-[#111113] font-sans text-white'>
     {/* Barra superior */}
     <header className='flex h-14 shrink-0 items-center gap-2 border-b border-white/10 px-2 sm:px-4'>
       <a href={volverA} className={boton} aria-label='Volver'><ArrowLeft /></a>
@@ -272,7 +272,7 @@ export function VisorDiapositivas({ cursoId, capsulaId, volverA }: { cursoId: st
         <button type='button' className={boton} onClick={() => void alternarCompleta()} aria-label={completa ? 'Salir de pantalla completa' : 'Pantalla completa'} title='Pantalla completa (F)'>{completa ? <Minimize /> : <Maximize />}</button>
       </>}
     </header>
-    {d.total > 0 && <div className='h-0.5 shrink-0 bg-white/10' aria-hidden><div className='h-full bg-[#18b8d8] transition-[width] duration-300' style={{ width: `${(actual / d.total) * 100}%` }} /></div>}
+    {d.total > 0 && <div className='h-0.5 shrink-0 bg-white/10' aria-hidden><div className='h-full bg-[#d5d4d2] transition-[width] duration-300' style={{ width: `${(actual / d.total) * 100}%` }} /></div>}
 
     {/* Escenario */}
     {d.estado !== 'LISTO' ? <Estado estado={d.estado} motivo={d.motivo} reintentar={d.reintentar} volverA={volverA} /> : (
@@ -298,7 +298,7 @@ export function VisorDiapositivas({ cursoId, capsulaId, volverA }: { cursoId: st
         <button type='button' className={cn(boton, 'absolute right-3 top-1/2 hidden size-12 -translate-y-1/2 rounded-full bg-black/35 backdrop-blur sm:inline-flex')} onClick={() => ir(actual + 1)} disabled={actual >= d.total} aria-label='Diapositiva siguiente'><ChevronRight /></button>
 
         {avisoGiro && <div role='status' className='absolute inset-x-3 top-3 flex items-center gap-3 rounded-ds-card bg-black/70 px-3 py-2.5 text-sm backdrop-blur'>
-          <RotateCw className='size-5 shrink-0 text-[#18b8d8]' aria-hidden />
+          <RotateCw className='size-5 shrink-0 text-[#d5d4d2]' aria-hidden />
           <p className='flex-1'>Gira el celular para ver la diapositiva más grande.</p>
           <button type='button' className={cn(boton, 'size-8')} onClick={cerrarAvisoGiro} aria-label='Cerrar aviso'><X /></button>
         </div>}
@@ -315,7 +315,7 @@ export function VisorDiapositivas({ cursoId, capsulaId, volverA }: { cursoId: st
     {d.estado === 'LISTO' && d.total > 0 && <footer className='flex h-16 shrink-0 items-center gap-1 border-t border-white/10 px-2 sm:gap-2 sm:px-4'>
       <button type='button' className={boton} onClick={() => ir(actual - 1)} disabled={actual <= 1} aria-label='Diapositiva anterior'><ChevronLeft /></button>
       <input type='range' min={1} max={d.total} value={actual} onChange={e => ir(Number(e.target.value))} aria-label='Ir a la diapositiva'
-        aria-valuetext={`Diapositiva ${actual} de ${d.total}`} className='h-1 min-w-0 flex-1 cursor-pointer accent-[#18b8d8]' />
+        aria-valuetext={`Diapositiva ${actual} de ${d.total}`} className='h-1 min-w-0 flex-1 cursor-pointer accent-[#d5d4d2]' />
       <span className='w-14 shrink-0 text-center text-sm tabular-nums text-white/80'>{actual}/{d.total}</span>
       <button type='button' className={boton} onClick={() => ir(actual + 1)} disabled={actual >= d.total} aria-label='Diapositiva siguiente'><ChevronRight /></button>
       <span className='mx-1 hidden h-6 w-px bg-white/15 sm:block' aria-hidden />
@@ -333,11 +333,11 @@ function Estado({ estado, motivo, reintentar, volverA }: { estado: string; motiv
       <p className='font-medium'>No se pueden mostrar estas diapositivas</p>
       <p className='max-w-md text-sm text-white/65'>{motivo || 'Ocurrió un problema al cargarlas.'}</p>
       <div className='mt-2 flex gap-2'>
-        <button type='button' onClick={reintentar} className='inline-flex h-10 items-center gap-2 rounded-ds-control bg-white px-4 text-sm font-medium text-[#0b1220] hover:bg-white/90'><RefreshCw className='size-4' aria-hidden />Reintentar</button>
+        <button type='button' onClick={reintentar} className='inline-flex h-10 items-center gap-2 rounded-ds-control bg-white px-4 text-sm font-medium text-[#111113] hover:bg-white/90'><RefreshCw className='size-4' aria-hidden />Reintentar</button>
         <a href={volverA} className='inline-flex h-10 items-center rounded-ds-control px-4 text-sm text-white/80 hover:bg-white/10'>Volver</a>
       </div>
     </> : <>
-      <LoaderCircle className='size-8 animate-spin text-[#18b8d8]' aria-hidden />
+      <LoaderCircle className='size-8 animate-spin text-[#d5d4d2]' aria-hidden />
       <p className='font-medium'>{estado === 'PROCESANDO' ? 'Estamos preparando las diapositivas' : 'Cargando diapositivas'}</p>
       {estado === 'PROCESANDO' && <p className='max-w-sm text-sm text-white/65'>La presentación se está convirtiendo para verse igual en todos los dispositivos. Esta pantalla se actualizará sola.</p>}
     </>}
@@ -355,7 +355,7 @@ function Miniaturas({ total, actual, urls, lqips, onElegir }: { total: number; a
         <button type='button' onClick={() => onElegir(n)} aria-current={n === actual} aria-label={`Ir a la diapositiva ${n}`}
           // Mientras llega la miniatura se ve su vista previa borrosa, no una caja vacía.
           style={{ backgroundImage: `url(${lqips[n - 1]})` }}
-          className={cn('relative block h-16 w-28 overflow-hidden rounded-md bg-white/10 bg-cover bg-center ring-2 transition sm:h-20 sm:w-36', n === actual ? 'ring-[#18b8d8]' : 'ring-transparent hover:ring-white/40')}>
+          className={cn('relative block h-16 w-28 overflow-hidden rounded-md bg-white/10 bg-cover bg-center ring-2 transition sm:h-20 sm:w-36', n === actual ? 'ring-[#d5d4d2]' : 'ring-transparent hover:ring-white/40')}>
           <img src={urls.get(n)?.[480] ?? lqips[n - 1]} alt='' loading='lazy' draggable={false} className={cn('size-full object-cover', !urls.get(n) && 'blur-sm')} />
           <span className='absolute bottom-1 left-1 rounded bg-black/65 px-1.5 text-[11px] tabular-nums'>{n}</span>
         </button>

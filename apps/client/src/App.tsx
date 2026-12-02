@@ -27,7 +27,7 @@ export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
 
   const visor = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i)
-  if (visor) return <ConSesion><Suspense fallback={<div className='fixed inset-0 bg-[#0b1220]' />}><VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} /></Suspense></ConSesion>
+  if (visor) return <ConSesion><Suspense fallback={<div className='fixed inset-0 bg-[#111113]' />}><VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} /></Suspense></ConSesion>
 
   const curso = pathname.match(/^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas)$/i)
   if (curso) {
