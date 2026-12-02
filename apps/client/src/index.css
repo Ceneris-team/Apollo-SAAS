@@ -14,9 +14,9 @@
       semántica, de modo que las pantallas existentes también responden al tema.
    Los componentes nuevos deben usar los nombres semánticos; ds-* queda por compatibilidad. */
 :root {
-  --background: #eef8fc;
+  --background: #e4f0f6;
   --foreground: #0b0a0a;
-  --card: rgb(255 255 255 / 0.82);
+  --card: rgb(246 249 250 / 0.84);
   --card-foreground: var(--foreground);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
@@ -31,7 +31,7 @@
   --accent: #e0f2fa;
   --accent-foreground: var(--accent-strong);
 
-  --secondary: #e4f3f9;
+  --secondary: #edf5f8;
   --secondary-hover: #d2e9f4;
   --secondary-foreground: var(--foreground);
   --muted: #e4f3f9;
@@ -117,9 +117,9 @@
   --color-ds-danger-bg: var(--destructive-subtle);
   --color-ds-overlay: var(--overlay);
 
-  --radius-ds-control: 10px;
-  --radius-ds-card: 16px;
-  --radius-ds-modal: 18px;
+  --radius-ds-control: 12px;
+  --radius-ds-card: 22px;
+  --radius-ds-modal: 24px;
   --shadow-ds-modal: 0 24px 70px rgba(23, 62, 92, 0.18);
   --shadow-ds-menu: 0 10px 28px rgba(23, 62, 92, 0.12);
 }
@@ -197,9 +197,8 @@ body {
 /* Lienzo de las pantallas administrativas rediseñadas. */
 .ds-app {
   background:
-    radial-gradient(circle at 83% 3%, rgb(151 209 234 / 0.42), transparent 29rem),
-    radial-gradient(circle at 12% 88%, rgb(203 232 244 / 0.48), transparent 30rem),
-    linear-gradient(180deg, #deeff8 0, #edf7fb 16rem, #f7fafc 42rem);
+    radial-gradient(circle at 83% 3%, rgb(219 236 249 / 0.85), transparent 32rem),
+    linear-gradient(145deg, #dce8f4, #e8f2f8 55%, #dae9f1);
   color: var(--foreground);
   font-size: 14px;
   line-height: 1.5;
@@ -211,13 +210,14 @@ body {
 .apollo-sidebar {
   background: #fff;
   color: #0b0a0a;
-  border-right: 1px solid #dcecf4;
-  box-shadow: 8px 0 30px rgb(23 62 92 / 0.04);
+  border-right: 1px solid #f0f3f5;
+}
+.apollo-shell {
+  box-shadow: 0 18px 48px rgb(47 81 104 / 0.11);
 }
 .apollo-topbar {
-  background: linear-gradient(115deg, rgb(195 225 240 / 0.94), rgb(221 240 248 / 0.86) 57%, rgb(234 247 251 / 0.9));
-  border-bottom: 1px solid rgb(255 255 255 / 0.7);
-  box-shadow: 0 5px 22px rgb(23 62 92 / 0.055);
+  background: rgb(255 255 255 / 0.88);
+  border-bottom: 1px solid #f1f4f6;
   backdrop-filter: blur(18px);
 }
 .apollo-company {
@@ -227,10 +227,9 @@ body {
   min-width: 0;
   max-width: min(45vw, 320px);
   padding: 0.35rem 0.75rem 0.35rem 0.4rem;
-  border: 1px solid rgb(255 255 255 / 0.85);
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.78);
-  box-shadow: 0 6px 22px rgb(23 62 92 / 0.09);
+  border: 1px solid #e5eef3;
+  border-radius: 15px;
+  background: #f5f9fb;
   backdrop-filter: blur(12px);
 }
 .apollo-company__logo {
@@ -275,18 +274,18 @@ body {
 }
 
 .ds-app .rounded-ds-card.bg-white {
-  background: rgb(255 255 255 / 0.79);
-  border-color: rgb(255 255 255 / 0.85);
+  background: rgb(244 248 250 / 0.83);
+  border-color: transparent;
 }
 .ds-app :is(section, article).rounded-ds-card,
 .ds-app .rounded-ds-card.border {
-  box-shadow: 0 10px 28px rgb(23 62 92 / 0.07);
+  box-shadow: none;
   backdrop-filter: blur(16px);
 }
 .apollo-metric {
-  background: rgb(255 255 255 / 0.72);
-  border: 1px solid rgb(255 255 255 / 0.82);
-  box-shadow: 0 10px 30px rgb(23 62 92 / 0.075);
+  background: rgb(242 246 248 / 0.88);
+  border: 1px solid transparent;
+  box-shadow: none;
   backdrop-filter: blur(16px);
   transition:
     transform 180ms ease,
@@ -294,11 +293,11 @@ body {
 }
 .apollo-metric:hover {
   transform: translateY(-2px);
-  box-shadow: 0 15px 36px rgb(23 62 92 / 0.11);
+  box-shadow: 0 10px 22px rgb(52 91 113 / 0.07);
 }
 .apollo-feature {
   position: relative;
-  background: radial-gradient(circle at 94% 78%, rgb(128 198 224 / 0.22), transparent 35%), #111416;
+  background: radial-gradient(circle at 94% 78%, rgb(183 216 238 / 0.8), transparent 40%), #dfeef5;
   isolation: isolate;
 }
 .apollo-feature::before {
@@ -309,11 +308,11 @@ body {
   bottom: -11rem;
   width: 24rem;
   aspect-ratio: 1;
-  border: 2px solid rgb(208 238 248 / 0.22);
+  border: 2px solid rgb(124 174 204 / 0.2);
   border-radius: 50%;
   box-shadow:
-    0 0 0 3rem rgb(128 198 224 / 0.055),
-    0 0 0 6rem rgb(128 198 224 / 0.04);
+    0 0 0 3rem rgb(255 255 255 / 0.12),
+    0 0 0 6rem rgb(255 255 255 / 0.08);
   pointer-events: none;
 }
 .ds-app h1 {
@@ -330,17 +329,20 @@ body {
 .apollo-table {
   font-variant-numeric: tabular-nums;
 }
+.apollo-table-viewport {
+  scrollbar-color: #bad5e2 transparent;
+  scrollbar-width: thin;
+}
 .apollo-table thead {
-  background: rgb(225 242 249 / 0.7);
+  background: rgb(235 245 249 / 0.54);
 }
 .apollo-table thead th {
-  border-bottom: 1px solid #cfe4ee;
-  color: #4b6675;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
+  border-bottom: 1px solid rgb(205 226 236 / 0.55);
+  color: #576c77;
+  letter-spacing: 0.005em;
 }
 .apollo-table tbody tr {
-  border-bottom: 1px solid rgb(205 226 236 / 0.7);
+  border-bottom: 1px solid rgb(210 225 233 / 0.56);
   transition: background-color 150ms ease;
 }
 .apollo-table tbody tr:last-child {

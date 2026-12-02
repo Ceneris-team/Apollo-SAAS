@@ -32,17 +32,17 @@ export function StatCard({
   nota?: string
 }) {
   return (
-    <div className="min-w-0 rounded-ds-card border border-ds-border bg-ds-surface p-5 shadow-[0_5px_22px_rgba(15,44,93,.055)]">
+    <div className="min-w-0 rounded-ds-card border border-transparent bg-ds-surface p-5">
       <div className="flex items-start justify-between gap-2">
         <p className="text-[13px] font-medium text-ds-text-secondary">{etiqueta}</p>
         <span
           aria-hidden
-          className="flex size-10 items-center justify-center rounded-xl bg-ds-accent-subtle text-ds-accent [&_svg]:size-5"
+          className="flex size-10 items-center justify-center rounded-full bg-[#202b31] text-white [&_svg]:size-[19px]"
         >
           {icono}
         </span>
       </div>
-      <p className="mt-2 text-[30px] font-bold leading-tight tracking-[-0.8px] text-ds-text">
+      <p className="mt-2 text-[29px] font-semibold leading-tight tracking-[-1px] text-ds-text">
         {valor === null ? (
           <span
             className="inline-block h-[30px] w-12 animate-pulse rounded bg-ds-secondary align-middle"
@@ -96,7 +96,7 @@ export function DataPanel({
   return (
     <section
       aria-label={titulo}
-      className="min-w-0 overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface shadow-[0_5px_22px_rgba(15,44,93,.055)]"
+      className="min-w-0 overflow-hidden rounded-ds-card border border-transparent bg-ds-surface"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
         <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ds-text">{titulo}</h2>
@@ -134,7 +134,7 @@ export function DataTable({
 }) {
   return (
     <>
-      <div className="w-full overflow-x-auto border-t border-ds-border">
+      <div className="apollo-table-viewport mx-3 mb-3 w-[calc(100%-1.5rem)] overflow-x-auto rounded-[17px] bg-white/75">
         <table
           aria-label={etiqueta}
           aria-busy={ocupada || undefined}
@@ -156,12 +156,10 @@ export function DataTable({
               ))}
             </tr>
           </thead>
-          <tbody className={cn('transition-opacity', ocupada && 'opacity-60')}>
-            {children}
-          </tbody>
+          <tbody className={cn('transition-opacity', ocupada && 'opacity-60')}>{children}</tbody>
         </table>
       </div>
-      {estado && <div className="border-t border-ds-border">{estado}</div>}
+      {estado && <div>{estado}</div>}
     </>
   )
 }
@@ -278,7 +276,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-[30px] font-bold leading-tight tracking-[-1px] text-[#173e5c]">
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-1px] text-[#152a36]">
           {titulo}
         </h1>
         <p className="mt-1 text-[14px] text-ds-text-secondary">{descripcion}</p>
