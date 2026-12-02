@@ -43,7 +43,11 @@ describe('HU20: reintento de diapositivas desde materiales', () => {
       renderMotivo: null,
     });
     db.materialCapacitacion.updateMany.mockResolvedValue({ count: 1 });
-    servicio = new MaterialesService(db as unknown as PrismaService, {} as AlmacenMaterial);
+    servicio = new MaterialesService(
+      db as unknown as PrismaService,
+      {} as AlmacenMaterial,
+      {} as never,
+    );
   });
 
   it('vuelve a poner en cola un render en error y reinicia los intentos', async () => {

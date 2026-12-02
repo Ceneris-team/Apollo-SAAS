@@ -5,6 +5,8 @@ import { hashPassword } from '../../auth/password';
 import { generarPasswordTemporal } from '../../empresas/empresas.service';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { LimitesService } from '../../limites/limites.service';
+import { LimiteAlcanzadoException } from '../../limites/politica';
 import { estadoSede, hoyEnPeru, ordenarPorNombre } from '../../sedes/sedes.service';
 import {
   claveNombre,
@@ -106,7 +108,10 @@ async function hashearEnTandas(passwords: string[], tanda = 64) {
 /** HU-09: carga masiva de usuarios desde Excel. */
 @Injectable()
 export class CargaUsuariosService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly limites: LimitesService,
+  ) {}
 
   /** CA1: plantilla con los catálogos activos de la empresa en listas desplegables. */
   async plantilla(empresaId: string) {
@@ -143,6 +148,9 @@ export class CargaUsuariosService {
     if (!archivo?.buffer?.length) throw new BadRequestException(MSJ_SIN_ARCHIVO);
     const filas = await leerFilas(archivo.buffer);
     const { validas, noCreadas } = validarFilas(filas, await this.contexto(empresaId));
+    // HU-03: si el lote completo no cabe en el plan se rechaza entero, antes de
+    // hashear contraseñas. Una carga a medias confundiría más que ayudaría.
+    if (validas.length) await this.limites.verificar(empresaId, 'USUARIOS', validas.length);
 
     const passwords = validas.map(() => generarPasswordTemporal());
     const hashes = await hashearEnTandas(passwords);
@@ -156,13 +164,13 @@ export class CargaUsuariosService {
     const creadas = new Set<number>();
     try {
       // Todo o nada por tandas en una sola transacción: lo normal es que no haya choques.
-      await this.prisma.$transaction(
-        Array.from({ length: Math.ceil(datos.length / 1000) }, (_, i) =>
-          this.prisma.usuario.createMany({
-            data: datos.slice(i * 1000, (i + 1) * 1000),
-          }),
-        ),
-      );
+      // El límite se vuelve a comprobar con bloqueo: otra alta pudo ocupar cupo entretanto.
+      if (datos.length)
+        await this.limites.conLimite(empresaId, 'USUARIOS', datos.length, async (tx) => {
+          for (let i = 0; i < datos.length; i += 1000) {
+            await tx.usuario.createMany({ data: datos.slice(i, i + 1000) });
+          }
+        });
       validas.forEach((_, i) => creadas.add(i));
     } catch (error) {
       if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002')
@@ -170,15 +178,22 @@ export class CargaUsuariosService {
       // Alguien registró un dato igual mientras tanto: se crean una por una para saber cuáles chocan.
       for (const [i, d] of datos.entries()) {
         try {
-          await this.prisma.usuario.create({ data: d, select: { id: true } });
+          await this.limites.conLimite(empresaId, 'USUARIOS', 1, (tx) =>
+            tx.usuario.create({ data: d, select: { id: true } }),
+          );
           creadas.add(i);
         } catch (e) {
-          if (!(e instanceof Prisma.PrismaClientKnownRequestError) || e.code !== 'P2002') throw e;
+          const limite = e instanceof LimiteAlcanzadoException;
+          if (
+            !limite &&
+            (!(e instanceof Prisma.PrismaClientKnownRequestError) || e.code !== 'P2002')
+          )
+            throw e;
           noCreadas.push({
             fila: validas[i].fila,
             datos: validas[i].datos,
             estado: 'ERROR',
-            motivo: MSJ_CHOQUE_CONCURRENTE,
+            motivo: limite ? e.message : MSJ_CHOQUE_CONCURRENTE,
           });
         }
       }
