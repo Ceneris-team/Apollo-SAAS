@@ -1,0 +1,15 @@
+$ pnpm run build && node --test dist/test/infra.test.js
+$ tsc -p tsconfig.json
+✔ creates public, private application, and isolated database subnet tiers (9712.2771ms)
+✔ keeps RDS private and configures S3 and the SQS dead-letter policy (5062.0563ms)
+✔ runs API and worker tasks privately behind CloudFront and a public load balancer (4180.4798ms)
+✔ isolates dev, qa, and prod resources and enables production backups (3196.7995ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25200.7795
+exit=0

@@ -1,0 +1,12 @@
+# CP-200/201 · Precondiciones de pnpm infra:deploy en el entorno QA
+## Cuenta AWS para QA (respuesta del equipo, 01/12/2026)
+No hay cuenta AWS disponible para QA. El dev indica que no desplegó recursos (comentario en APO-323).
+## Herramientas
+aws CLI: no instalado
+Docker: 29.9.3
+## Entorno destino que resuelve CDK sin cuenta
+"environment": "aws://unknown-account/unknown-region"
+## Región
+Pendiente del ADR D1 (APO-323, Detalles de la conversación).
+## Resultado
+CP-200 y CP-201: BLOQUEADO por IMP-01 (sin cuenta AWS ni región). No es defecto del producto.

@@ -1,0 +1,79 @@
+## cdk synth -c stage=qa
+AI agent detected
+WARNING No cross-stack-reference strength configured, defaulting to "strong". We recommend you set feature flag "@aws-cdk/core:defaultCrossStackReferences" to "both", then deploy everywhere, then set it to "weak". Alternatively, set it to "strong" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) (Construct Annotations)
+   Apollo-qa-Data
+   Acknowledge with 'Annotation::@aws-cdk/core:crossStackReferencesDefaultStrong'
+
+file:\C:\Proyectos\APOLO\Apollo-SAAS\infra\cdk\dist\src\stacks.js:227:28
+WARNING minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 (Construct Annotations)
+   Apollo-qa-Compute/ApiService
+   Acknowledge with 'Annotation::@aws-cdk/aws-ecs:minHealthyPercent'
+
+file:\C:\Proyectos\APOLO\Apollo-SAAS\infra\cdk\dist\src\stacks.js:258:9
+WARNING minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 (Construct Annotations)
+   Apollo-qa-Compute/WorkerService
+   Acknowledge with 'Annotation::@aws-cdk/aws-ecs:minHealthyPercent'
+Successfully synthesized to C:\Users\Elliot\AppData\Local\Temp\claude\3a81d47d45af68ca\3f9146c0-d2a8-4604-a51d-c6432968cbfe\scratchpad\cdk.out.qa
+Supply a stack id (Apollo-qa-Network, Apollo-qa-Data, Apollo-qa-Compute) to display its template.
+86 feature flags are not configured. Run 'cdk flags --unstable=flags' to learn more.
+exit=0
+Apollo-qa-Compute.template.json
+Apollo-qa-Data.template.json
+Apollo-qa-Network.template.json
+## cdk synth -c stage=prod
+AI agent detected
+WARNING No cross-stack-reference strength configured, defaulting to "strong". We recommend you set feature flag "@aws-cdk/core:defaultCrossStackReferences" to "both", then deploy everywhere, then set it to "weak". Alternatively, set it to "strong" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) (Construct Annotations)
+   Apollo-prod-Data
+   Acknowledge with 'Annotation::@aws-cdk/core:crossStackReferencesDefaultStrong'
+
+file:\C:\Proyectos\APOLO\Apollo-SAAS\infra\cdk\dist\src\stacks.js:227:28
+WARNING minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 (Construct Annotations)
+   Apollo-prod-Compute/ApiService
+   Acknowledge with 'Annotation::@aws-cdk/aws-ecs:minHealthyPercent'
+
+file:\C:\Proyectos\APOLO\Apollo-SAAS\infra\cdk\dist\src\stacks.js:258:9
+WARNING minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 (Construct Annotations)
+   Apollo-prod-Compute/WorkerService
+   Acknowledge with 'Annotation::@aws-cdk/aws-ecs:minHealthyPercent'
+Successfully synthesized to C:\Users\Elliot\AppData\Local\Temp\claude\3a81d47d45af68ca\3f9146c0-d2a8-4604-a51d-c6432968cbfe\scratchpad\cdk.out.prod
+Supply a stack id (Apollo-prod-Network, Apollo-prod-Data, Apollo-prod-Compute) to display its template.
+86 feature flags are not configured. Run 'cdk flags --unstable=flags' to learn more.
+exit=0
+Apollo-prod-Compute.template.json
+Apollo-prod-Data.template.json
+Apollo-prod-Network.template.json
+## cdk synth -c stage=staging
+AI agent detected
+file:///C:/Proyectos/APOLO/Apollo-SAAS/infra/cdk/dist/bin/app.js:8
+    throw new Error('CDK context "stage" must be one of: dev, qa, prod.');
+          ^
+
+Error: CDK context "stage" must be one of: dev, qa, prod.
+    at file:///C:/Proyectos/APOLO/Apollo-SAAS/infra/cdk/dist/bin/app.js:8:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+node dist/bin/app.js: Subprocess exited with error 1
+exit=1
+## Región (CDK_DEFAULT_REGION=us-east-1)
+AI agent detected
+WARNING No cross-stack-reference strength configured, defaulting to "strong". We recommend you set feature flag "@aws-cdk/core:defaultCrossStackReferences" to "both", then deploy everywhere, then set it to "weak". Alternatively, set it to "strong" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) (Construct Annotations)
+   Apollo-dev-Data
+   Acknowledge with 'Annotation::@aws-cdk/core:crossStackReferencesDefaultStrong'
+
+file:\C:\Proyectos\APOLO\Apollo-SAAS\infra\cdk\dist\src\stacks.js:227:28
+WARNING minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 (Construct Annotations)
+   Apollo-dev-Compute/ApiService
+   Acknowledge with 'Annotation::@aws-cdk/aws-ecs:minHealthyPercent'
+
+file:\C:\Proyectos\APOLO\Apollo-SAAS\infra\cdk\dist\src\stacks.js:258:9
+WARNING minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 (Construct Annotations)
+   Apollo-dev-Compute/WorkerService
+   Acknowledge with 'Annotation::@aws-cdk/aws-ecs:minHealthyPercent'
+Successfully synthesized to C:\Users\Elliot\AppData\Local\Temp\claude\3a81d47d45af68ca\3f9146c0-d2a8-4604-a51d-c6432968cbfe\scratchpad\cdk.out.reg
+Supply a stack id (Apollo-dev-Network, Apollo-dev-Data, Apollo-dev-Compute) to display its template.
+86 feature flags are not configured. Run 'cdk flags --unstable=flags' to learn more.
+exit=0
+"environment": "aws://unknown-account/unknown-region"

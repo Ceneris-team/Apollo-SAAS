@@ -1,0 +1,172 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 385B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 1.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 200B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#4 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 213.29kB 0.3s done
+#5 DONE 0.3s
+
+#6 [2/7] WORKDIR /app
+#6 CACHED
+
+#7 [3/7] RUN apk add --no-cache openssl && corepack enable
+#7 CACHED
+
+#8 [4/7] COPY . .
+#8 CACHED
+
+#9 [5/7] RUN pnpm install --frozen-lockfile
+#9 0.590 ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-11.25.0.tgz
+#9 3.016 Scope: all 9 workspace projects
+#9 3.195 ? Verifying lockfile against supply-chain policies (1333 entries)...
+#9 3.222 Lockfile is up to date, resolution step is skipped
+#9 3.554 Progress: resolved 1, reused 0, downloaded 0, added 0
+#9 4.137 Packages: +1193
+#9 4.137 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#9 4.569 Progress: resolved 1193, reused 0, downloaded 0, added 0
+#9 7.038 Progress: resolved 1193, reused 0, downloaded 1, added 0
+#9 7.727 Packages are hard linked from the content-addressable store to the virtual store.
+#9 7.727   Content-addressable store is at: /root/.local/share/pnpm/store/v11
+#9 7.727   Virtual store is at:             node_modules/.pnpm
+#9 8.045 Progress: resolved 1193, reused 0, downloaded 59, added 10
+#9 9.122 Progress: resolved 1193, reused 0, downloaded 85, added 70
+#9 10.14 Progress: resolved 1193, reused 0, downloaded 104, added 103
+#9 11.15 Progress: resolved 1193, reused 0, downloaded 109, added 109
+#9 11.76 
+#9 11.76    ╭──────────────────────────────────────────────────────────────────────╮
+#9 11.76    │                                                                      │
+#9 11.76    │                 Update available! 11.25.0 → 12.25.1.                 │
+#9 11.76    │                 Changelog: https://pnpm.io/v/12.25.1                 │
+#9 11.76    │   To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -   │
+#9 11.76    │                                                                      │
+#9 11.76    ╰──────────────────────────────────────────────────────────────────────╯
+#9 11.76 
+#9 12.15 [WARN] Tarball download average speed 28 KiB/s (size 40 KiB) is below 50 KiB/s: https://registry.npmjs.org/@aws-sdk/middleware-sdk-s3/-/middleware-sdk-s3-3.972.92.tgz (GET)
+#9 12.15 Progress: resolved 1193, reused 0, downloaded 114, added 113
+#9 12.51 [WARN] Tarball download average speed 44 KiB/s (size 162 KiB) is below 50 KiB/s: https://registry.npmjs.org/esquery/-/esquery-1.7.0.tgz (GET)
+#9 12.79 [WARN] Tarball download average speed 18 KiB/s (size 71 KiB) is below 50 KiB/s: https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.12.3.tgz (GET)
+#9 13.20 Progress: resolved 1193, reused 0, downloaded 148, added 142
+#9 14.31 Progress: resolved 1193, reused 0, downloaded 195, added 191
+#9 15.32 Progress: resolved 1193, reused 0, downloaded 225, added 225
+#9 16.32 Progress: resolved 1193, reused 0, downloaded 246, added 246
+#9 16.39 [WARN] Tarball download average speed 12 KiB/s (size 13 KiB) is below 50 KiB/s: https://registry.npmjs.org/@jest/transform/-/transform-30.5.2.tgz (GET)
+#9 16.80 [WARN] Tarball download average speed 15 KiB/s (size 23 KiB) is below 50 KiB/s: https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz (GET)
+#9 16.83 [WARN] Tarball download average speed 16 KiB/s (size 27 KiB) is below 50 KiB/s: https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz (GET)
+#9 17.32 Progress: resolved 1193, reused 0, downloaded 266, added 265
+#9 18.33 Progress: resolved 1193, reused 0, downloaded 294, added 294
+#9 19.14 [WARN] Tarball download average speed 10 KiB/s (size 14 KiB) is below 50 KiB/s: https://registry.npmjs.org/@radix-ui/react-popper/-/react-popper-1.4.0.tgz (GET)
+#9 19.33 Progress: resolved 1193, reused 0, downloaded 321, added 321
+#9 19.46 [WARN] Tarball download average speed 2 KiB/s (size 3 KiB) is below 50 KiB/s: https://registry.npmjs.org/@radix-ui/react-separator/-/react-separator-1.2.0.tgz (GET)
+#9 20.33 Progress: resolved 1193, reused 0, downloaded 344, added 344
+#9 20.63 [WARN] Tarball download average speed 18 KiB/s (size 43 KiB) is below 50 KiB/s: https://registry.npmjs.org/@radix-ui/react-toast/-/react-toast-1.3.1.tgz (GET)
+#9 21.33 Progress: resolved 1193, reused 0, downloaded 361, added 361
+#9 22.33 Progress: resolved 1193, reused 0, downloaded 382, added 382
+#9 23.33 Progress: resolved 1193, reused 0, downloaded 400, added 400
+#9 23.35 [WARN] Tarball download average speed 38 KiB/s (size 124 KiB) is below 50 KiB/s: https://registry.npmjs.org/@storybook/builder-vite/-/builder-vite-9.1.21.tgz (GET)
+#9 23.96 [WARN] Request took 10197ms: https://registry.npmjs.org/@prisma%2Fclient
+#9 24.34 Progress: resolved 1193, reused 0, downloaded 410, added 409
+#9 24.88 [WARN] Request took 10894ms: https://registry.npmjs.org/@prisma%2Ffetch-engine
+#9 25.34 Progress: resolved 1193, reused 0, downloaded 455, added 454
+#9 25.85 [WARN] Request took 11461ms: https://registry.npmjs.org/@radix-ui%2Freact-aspect-ratio
+#9 26.34 Progress: resolved 1193, reused 0, downloaded 515, added 512
+#9 27.35 Progress: resolved 1193, reused 0, downloaded 562, added 561
+#9 28.36 Progress: resolved 1193, reused 0, downloaded 592, added 590
+#9 29.28 [WARN] Request took 15468ms: https://registry.npmjs.org/@prisma%2Fdebug
+#9 29.42 Progress: resolved 1193, reused 0, downloaded 607, added 607
+#9 30.12 [WARN] Request took 11142ms: https://registry.npmjs.org/@storybook%2Faddon-docs
+#9 30.53 [WARN] Request took 11457ms: https://registry.npmjs.org/@storybook%2Freact
+#9 30.58 Progress: resolved 1193, reused 0, downloaded 629, added 629
+#9 31.58 Progress: resolved 1193, reused 0, downloaded 659, added 655
+#9 32.67 Progress: resolved 1193, reused 0, downloaded 717, added 716
+#9 32.92 [WARN] Request took 18929ms: https://registry.npmjs.org/@prisma%2Fget-platform
+#9 33.68 Progress: resolved 1193, reused 0, downloaded 750, added 747
+#9 34.69 Progress: resolved 1193, reused 0, downloaded 814, added 812
+#9 35.71 Progress: resolved 1193, reused 0, downloaded 843, added 843
+#9 36.10 [WARN] Request took 10676ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+#9 36.25 [WARN] Tarball download average speed 25 KiB/s (size 33 KiB) is below 50 KiB/s: https://registry.npmjs.org/jest-circus/-/jest-circus-30.5.2.tgz (GET)
+#9 36.39 [WARN] Tarball download average speed 38 KiB/s (size 232 KiB) is below 50 KiB/s: https://registry.npmjs.org/uglify-js/-/uglify-js-3.19.3.tgz (GET)
+#9 36.60 [WARN] Request took 11263ms: https://registry.npmjs.org/@typescript-eslint%2Ftype-utils
+#9 36.71 Progress: resolved 1193, reused 0, downloaded 889, added 889
+#9 36.86 [WARN] Request took 11558ms: https://registry.npmjs.org/@typescript-eslint%2Fscope-manager
+#9 37.07 [WARN] Request took 11854ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+#9 37.71 Progress: resolved 1193, reused 0, downloaded 927, added 927
+#9 38.78 Progress: resolved 1193, reused 0, downloaded 993, added 993
+#9 39.80 Progress: resolved 1193, reused 0, downloaded 1041, added 1039
+#9 40.81 Progress: resolved 1193, reused 0, downloaded 1113, added 1111
+#9 41.82 Progress: resolved 1193, reused 0, downloaded 1184, added 1185
+#9 42.84 Progress: resolved 1193, reused 0, downloaded 1185, added 1186
+#9 43.12 [WARN] Request took 17676ms: https://registry.npmjs.org/@storybook%2Freact-dom-shim
+#9 43.86 Progress: resolved 1193, reused 0, downloaded 1187, added 1188
+#9 44.59 [WARN] Request took 10441ms: https://registry.npmjs.org/eslint-plugin-react-hooks
+#9 44.90 Progress: resolved 1193, reused 0, downloaded 1189, added 1190
+#9 45.90 Progress: resolved 1193, reused 0, downloaded 1190, added 1191
+#9 46.99 Progress: resolved 1193, reused 0, downloaded 1191, added 1191
+#9 48.53 Progress: resolved 1193, reused 0, downloaded 1192, added 1192
+#9 48.56 Progress: resolved 1193, reused 0, downloaded 1192, added 1193, done
+#9 54.15 ✓ Lockfile passes supply-chain policies (1333 entries in 50.9s)
+#9 54.17 .../node_modules/@prisma/engines postinstall$ node scripts/postinstall.js
+#9 54.17 .../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+#9 54.23 .../esbuild@0.25.12/node_modules/esbuild postinstall$ node install.js
+#9 54.40 .../node_modules/@parcel/watcher install: Done
+#9 54.44 .../esbuild@0.25.12/node_modules/esbuild postinstall: Done
+#9 56.70 .../node_modules/@prisma/engines postinstall: Done
+#9 56.81 .../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+#9 56.89 .../node_modules/prisma preinstall: Done
+#9 57.27 
+#9 57.27 devDependencies:
+#9 57.27 + @eslint/js 9.39.5
+#9 57.27 + eslint 9.39.5
+#9 57.27 + eslint-plugin-prettier 5.5.7
+#9 57.27 + eslint-plugin-react-hooks 5.2.0
+#9 57.27 + eslint-plugin-react-refresh 0.4.26
+#9 57.27 + globals 17.14.0
+#9 57.27 + prettier 3.10.1
+#9 57.27 + turbo 2.11.13
+#9 57.27 + typescript 5.9.3
+#9 57.27 + typescript-eslint 8.74.0
+#9 57.27 
+#9 57.34 apps/api postinstall$ prisma generate
+#9 58.82 apps/api postinstall: Loaded Prisma config from prisma.config.ts.
+#9 59.03 apps/api postinstall: Prisma schema loaded from prisma/schema.prisma.
+#9 59.70 apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 517ms
+#9 59.74 apps/api postinstall: Done
+#9 59.94 [ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5
+#9 59.94 
+#9 59.94 Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+#9 ERROR: process "/bin/sh -c pnpm install --frozen-lockfile" did not complete successfully: exit code: 1
+------
+ > [5/7] RUN pnpm install --frozen-lockfile:
+57.27 + typescript-eslint 8.74.0
+57.27 
+57.34 apps/api postinstall$ prisma generate
+58.82 apps/api postinstall: Loaded Prisma config from prisma.config.ts.
+59.03 apps/api postinstall: Prisma schema loaded from prisma/schema.prisma.
+59.70 apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 517ms
+59.74 apps/api postinstall: Done
+59.94 [ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: sharp@0.33.5
+59.94 
+59.94 Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+------
+Dockerfile:9
+--------------------
+   7 |     COPY . .
+   8 |     
+   9 | >>> RUN pnpm install --frozen-lockfile
+  10 |     RUN pnpm --filter @apollo/shared build && pnpm --filter api build
+  11 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c pnpm install --frozen-lockfile" did not complete successfully: exit code: 1
+exit=1
