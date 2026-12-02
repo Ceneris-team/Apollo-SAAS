@@ -4,9 +4,9 @@ Rama `prototipo-diseno`, basada en `dev` (`902860e`).
 
 ## Dirección visual
 
-- Barra lateral azul noche `#0f2c5d` con el archivo original `apollo-logo.webp`.
-- Fondo azul claro `#ebf0fe`, tarjetas blancas, acción principal azul noche y acentos azules.
-- Cabecera sin migas de navegación. La empresa actual aparece en una tarjeta independiente con nombre y logo real de la sesión; no se ofrece un selector de empresas.
+- Barra lateral blanca con el archivo original `apollo-logo.webp` integrado sin recuadro y selección negra.
+- Fondo gris azul pastel, tarjetas translúcidas, acción principal azul noche y un panel negro con motivo orbital discreto.
+- Cabecera azul pastel más profundo, sin migas de navegación. La empresa actual aparece a la izquierda en una tarjeta independiente con nombre y logo real de la sesión; no se ofrece un selector de empresas.
 - El mismo sistema de tokens, tarjetas, botones, tablas y modales se aplica a todas las rutas existentes en `dev`.
 - Diseño adaptable: menú lateral completo en escritorio, compacto en tableta y cajón en móvil.
 

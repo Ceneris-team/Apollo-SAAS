@@ -14,7 +14,7 @@
       semántica, de modo que las pantallas existentes también responden al tema.
    Los componentes nuevos deben usar los nombres semánticos; ds-* queda por compatibilidad. */
 :root {
-  --background: #ebf0fe;
+  --background: #eceff4;
   --foreground: #0b0a0a;
   --card: #ffffff;
   --card-foreground: var(--foreground);
@@ -31,18 +31,18 @@
   --accent: #e5edfc;
   --accent-foreground: var(--accent-strong);
 
-  --secondary: #ebf0fe;
-  --secondary-hover: #dce7fb;
+  --secondary: #e8edf5;
+  --secondary-hover: #dce4ef;
   --secondary-foreground: var(--foreground);
-  --muted: #ebf0fe;
+  --muted: #e8edf5;
   /* #737D8E no alcanza AA (4.5:1) a 12–13 px sobre blanco: se usa la variante oscurecida. */
   --muted-foreground: #626d7d;
 
-  --border: #dce4f2;
+  --border: #dce2eb;
   /* Borde de inputs y selects. */
   --input: #d3deed;
   /* Fondo de inputs y selects. */
-  --field: #f9fbff;
+  --field: #f8f9fb;
   --ring: var(--accent-strong);
 
   /* Estados: fijos, no personalizables por empresa (significado de cumplimiento). */
@@ -141,7 +141,7 @@
 
   /* Superficies: tonos del blanco frío hacia el azul, de la más clara (inputs,
      cabeceras) a la más marcada (chips, botones secundarios). */
-  --color-surface: #ebf0fe;
+  --color-surface: #eceff4;
   --color-surface-container-lowest: #ffffff;
   --color-surface-container-low: #f4f7fe;
   --color-surface-container: #e8effd;
@@ -196,7 +196,9 @@ body {
 
 /* Lienzo de las pantallas administrativas rediseñadas. */
 .ds-app {
-  background: linear-gradient(145deg, #f6f9ff 0%, var(--background) 53%, #e5edfc 100%);
+  background:
+    radial-gradient(circle at 83% 3%, rgb(172 191 224 / 0.34), transparent 28rem),
+    linear-gradient(180deg, #d9e2f0 0, #e9edf3 16rem, #f1f2f4 42rem);
   color: var(--foreground);
   font-size: 14px;
   line-height: 1.5;
@@ -206,12 +208,15 @@ body {
 /* Apollo conserva su marca; los colores personalizados de una empresa siguen
    aplicándose a las acciones, mientras la navegación identifica a la plataforma. */
 .apollo-sidebar {
-  background: #0f2c5d;
-  color: #fff;
+  background: #fff;
+  color: #0b0a0a;
+  border-right: 1px solid #e3e6eb;
+  box-shadow: 8px 0 30px rgb(14 28 52 / 0.035);
 }
 .apollo-topbar {
-  background: #fff;
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(115deg, #c9d7ee 0%, #d9e2f1 57%, #e1e7f2 100%);
+  border-bottom: 1px solid #c4d0e2;
+  box-shadow: 0 5px 22px rgb(30 48 79 / 0.045);
 }
 .apollo-company {
   display: inline-flex;
@@ -220,10 +225,11 @@ body {
   min-width: 0;
   max-width: min(45vw, 320px);
   padding: 0.35rem 0.75rem 0.35rem 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 9px rgb(15 44 93 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.85);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: 0 6px 22px rgb(23 39 66 / 0.09);
+  backdrop-filter: blur(12px);
 }
 .apollo-company__logo {
   display: flex;
@@ -268,7 +274,40 @@ body {
 
 .ds-app :is(section, article).rounded-ds-card,
 .ds-app .rounded-ds-card.border {
-  box-shadow: 0 5px 22px rgb(15 44 93 / 0.055);
+  box-shadow: 0 10px 28px rgb(24 35 53 / 0.065);
+}
+.apollo-metric {
+  background: rgb(255 255 255 / 0.86);
+  border: 1px solid rgb(255 255 255 / 0.82);
+  box-shadow: 0 10px 30px rgb(24 35 53 / 0.075);
+  backdrop-filter: blur(16px);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.apollo-metric:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 36px rgb(24 35 53 / 0.11);
+}
+.apollo-feature {
+  position: relative;
+  background: radial-gradient(circle at 94% 78%, rgb(114 147 215 / 0.25), transparent 35%), #0b0a0a;
+  isolation: isolate;
+}
+.apollo-feature::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -7rem;
+  bottom: -11rem;
+  width: 24rem;
+  aspect-ratio: 1;
+  border: 2px solid rgb(210 223 247 / 0.19);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3rem rgb(114 147 215 / 0.045),
+    0 0 0 6rem rgb(114 147 215 / 0.035);
+  pointer-events: none;
 }
 .ds-app h1 {
   letter-spacing: -0.035em;

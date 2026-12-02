@@ -88,10 +88,7 @@ export const AdminDashboard = () => {
         className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
         {resumen.map(({ etiqueta, valor, icono: Icono }) => (
-          <div
-            key={etiqueta}
-            className="flex items-center gap-4 rounded-ds-card border border-ds-border bg-white p-5 shadow-[0_5px_22px_rgba(15,44,93,.055)]"
-          >
+          <div key={etiqueta} className="apollo-metric flex items-center gap-4 rounded-ds-card p-5">
             <span
               aria-hidden
               className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e5edfc] text-[#24549d]"
@@ -109,7 +106,7 @@ export const AdminDashboard = () => {
       </section>
       <div className="grid gap-5 xl:grid-cols-2">
         <section
-          className="overflow-hidden rounded-ds-card bg-[#0b0a0a] p-6 text-white shadow-lg"
+          className="apollo-feature overflow-hidden rounded-ds-card p-6 text-white shadow-lg"
           aria-label="Pendientes de revisión"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">

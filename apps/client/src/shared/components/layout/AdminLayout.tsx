@@ -86,7 +86,7 @@ function Navegacion({
         <div key={seccion} className="mb-6">
           <p
             className={cn(
-              'mb-2 px-3 text-[11px] font-semibold uppercase tracking-[.12em] text-blue-200/80',
+              'mb-2 px-3 text-[11px] font-semibold uppercase tracking-[.12em] text-[#6a7485]',
               compacta && 'sr-only',
             )}
           >
@@ -107,8 +107,8 @@ function Navegacion({
                       'flex h-11 items-center gap-3 rounded-xl text-[14px] transition-colors [&_svg]:size-[19px]',
                       compacta ? 'justify-center' : 'px-3',
                       activo
-                        ? 'bg-[#7293d7] font-semibold text-white'
-                        : 'text-blue-50 hover:bg-white/10',
+                        ? 'bg-[#0b0a0a] font-semibold text-white shadow-[0_6px_18px_rgba(0,0,0,.16)]'
+                        : 'text-[#3d4655] hover:bg-[#e9edf4]',
                     )}
                   >
                     {item.icono}
@@ -131,7 +131,7 @@ function BotonSalir({ compacto = false }: { compacto?: boolean }) {
       onClick={() => cerrarSesion()}
       title={compacto ? 'Cerrar sesión' : undefined}
       className={cn(
-        'flex h-10 w-full items-center gap-3 rounded-xl text-[14px] text-blue-100 hover:bg-white/10 hover:text-white [&_svg]:size-[19px]',
+        'flex h-10 w-full items-center gap-3 rounded-xl text-[14px] text-[#526071] hover:bg-[#e9edf4] hover:text-[#0b0a0a] [&_svg]:size-[19px]',
         compacto ? 'justify-center' : 'px-3',
       )}
     >
@@ -182,10 +182,10 @@ export function AdminLayout({
       </a>
       <aside className="apollo-sidebar fixed inset-y-0 left-0 z-30 hidden w-16 flex-col md:flex lg:w-60">
         <div className="flex h-24 items-center justify-center px-2 lg:px-4">
-          <span className="rounded-xl bg-white p-2 lg:hidden">
+          <span className="lg:hidden">
             <LogoIcono ancho={34} />
           </span>
-          <span className="hidden w-full items-center justify-center rounded-xl bg-white lg:flex">
+          <span className="hidden w-full items-center justify-center lg:flex">
             <LogoCompleto className="h-[76px]" />
           </span>
         </div>
@@ -197,7 +197,7 @@ export function AdminLayout({
             <Navegacion rol={rol} actual={actual} />
           </div>
         </div>
-        <div className="border-t border-white/15 p-2 lg:p-4">
+        <div className="border-t border-[#e4e7ed] p-2 lg:p-4">
           <div className="lg:hidden">
             <BotonSalir compacto />
           </div>
@@ -221,13 +221,13 @@ export function AdminLayout({
             className="apollo-sidebar absolute inset-y-0 left-0 flex w-64 max-w-[85vw] flex-col shadow-ds-modal"
           >
             <div className="flex h-20 items-center justify-between pl-4 pr-3">
-              <span className="rounded-xl bg-white px-2">
+              <span>
                 <LogoCompleto className="h-14" />
               </span>
               <IconButton
                 etiqueta="Cerrar menú"
                 tamano="sm"
-                className="text-white hover:bg-white/10 hover:text-white"
+                className="text-[#0f2c5d] hover:bg-[#e9edf4]"
                 onClick={() => {
                   setDrawer(false)
                   botonMenu.current?.focus()
@@ -239,7 +239,7 @@ export function AdminLayout({
             <div className="flex-1 overflow-y-auto pt-5">
               <Navegacion rol={rol} actual={actual} onNavegar={() => setDrawer(false)} />
             </div>
-            <div className="border-t border-white/15 p-4">
+            <div className="border-t border-[#e4e7ed] p-4">
               <BotonSalir />
             </div>
           </div>
@@ -256,11 +256,11 @@ export function AdminLayout({
           >
             <Menu aria-hidden />
           </IconButton>
-          <div className="min-w-0 flex-1 text-sm font-semibold text-ds-text">
-            <span className="md:sr-only">{modulo}</span>
-          </div>
           <EmpresaActual empresa={sesion?.empresa} />
-          <div className="flex min-w-0 items-center gap-3 border-l border-ds-border pl-3 sm:pl-4">
+          <div className="min-w-0 flex-1 text-sm font-semibold text-ds-text">
+            <span className="sr-only">{modulo}</span>
+          </div>
+          <div className="flex min-w-0 items-center gap-3 border-l border-[#b7c4dc] pl-3 sm:pl-4">
             <span
               aria-hidden
               className="flex size-[36px] shrink-0 items-center justify-center rounded-full bg-ds-accent-subtle text-[12px] font-semibold text-ds-accent"
