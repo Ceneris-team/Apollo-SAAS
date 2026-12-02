@@ -38,11 +38,11 @@ async function main() {
       existing.rowCount
         ? `SELECT format(
             'ALTER ROLE %I WITH LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS',
-            $1, $2
+            $1::text, $2::text
           ) AS sql`
         : `SELECT format(
             'CREATE ROLE %I WITH LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS',
-            $1, $2
+            $1::text, $2::text
           ) AS sql`,
       [role, password],
     )
@@ -57,17 +57,17 @@ async function main() {
       [role],
     )
     for (const membership of memberships.rows) {
-      const revoke = await client.query(`SELECT format('REVOKE %I FROM %I', $1, $2) AS sql`, [
-        membership.rolname,
-        role,
-      ])
+      const revoke = await client.query(
+        `SELECT format('REVOKE %I FROM %I', $1::text, $2::text) AS sql`,
+        [membership.rolname, role],
+      )
       await client.query(revoke.rows[0].sql)
     }
 
     const grants = await client.query(
       `SELECT format(
          'GRANT CONNECT ON DATABASE %I TO %I',
-         current_database(), $1
+         current_database(), $1::text
        ) AS sql`,
       [role],
     )
@@ -80,7 +80,7 @@ async function main() {
       `GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO ${quoteIdentifier(role)}`,
     )
     const userDefinedTypes = await client.query(
-      `SELECT format('GRANT USAGE ON TYPE %I.%I TO %I', n.nspname, t.typname, $1) AS sql
+      `SELECT format('GRANT USAGE ON TYPE %I.%I TO %I', n.nspname, t.typname, $1::text) AS sql
        FROM pg_type AS t
        JOIN pg_namespace AS n ON n.oid = t.typnamespace
        WHERE n.nspname = 'public'
@@ -92,15 +92,15 @@ async function main() {
     const defaultGrants = await client.query(
       `SELECT format(
          'ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO %I',
-         current_user, $1
+         current_user, $1::text
        ) AS tables,
        format(
          'ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO %I',
-         current_user, $1
+         current_user, $1::text
        ) AS sequences,
        format(
          'ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public GRANT USAGE ON TYPES TO %I',
-         current_user, $1
+         current_user, $1::text
        ) AS types`,
       [role],
     )
