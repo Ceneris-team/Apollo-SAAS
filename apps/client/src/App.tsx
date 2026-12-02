@@ -2,12 +2,13 @@ import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
 import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
 import { PreguntasPage } from './features/preguntas/PreguntasPage'
+import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
 import { lazy, Suspense } from 'react'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
-import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
+import { obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 import { PerfilPage } from './features/perfil/PerfilPage'
 import { UploadsPage } from './features/uploads/UploadsPage'
 import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
@@ -27,6 +28,15 @@ function ConSesion({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '')
+
+  // HU-44: el trabajador no usa las pantallas de administración; su inicio es «Mis capacitaciones».
+  if (
+    obtenerUsuarioSesion()?.role === 'TRABAJADOR' &&
+    /^\/(admin|supervisor|superadmin)(\/|$)/.test(pathname)
+  ) {
+    window.location.replace('/mis-capacitaciones')
+    return null
+  }
 
   const visor = pathname.match(
     /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
@@ -76,6 +86,12 @@ export default function App() {
         <CapacitacionesPage />
       </ConSesion>
     )
+  if (pathname === '/mis-capacitaciones')
+    return (
+      <ConSesion>
+        <MisCapacitacionesPage />
+      </ConSesion>
+    )
   if (pathname === '/login') return <LoginPage />
   if (pathname === RUTA_CAMBIAR_PASSWORD)
     return (
@@ -117,6 +133,12 @@ export default function App() {
     return (
       <ConSesion>
         <UploadsPage />
+      </ConSesion>
+    )
+  if (obtenerUsuarioSesion()?.role === 'TRABAJADOR')
+    return (
+      <ConSesion>
+        <MisCapacitacionesPage />
       </ConSesion>
     )
   return (

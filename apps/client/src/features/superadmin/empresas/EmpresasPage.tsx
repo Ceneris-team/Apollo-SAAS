@@ -1,7 +1,10 @@
 import { LimiteMaterialModal } from './LimiteMaterialModal'
+import { PlanLimitesModal } from './PlanLimitesModal'
+import { usoEmpresas } from './limitesApi'
 import { useCallback, useEffect, useState } from 'react'
 import {
   Building2,
+  Gauge,
   CircleCheck,
   CircleX,
   KeyRound,
@@ -12,6 +15,9 @@ import {
   UserPlus,
 } from 'lucide-react'
 import type { EmpresaListadoDto } from '@apollo/shared/src/dtos/empresa.dto'
+import type { UsoEmpresaDto } from '@apollo/shared/src/dtos/limites.dto'
+import { BarraUsoCompacta } from '../../../shared/components/ui/UsoLimite'
+import { porcentajeUso } from '../../../shared/lib/usoLimite'
 import { notify } from '../../../shared/lib/toast'
 import { cn } from '../../../shared/lib/cn'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
@@ -50,6 +56,7 @@ const COLUMNAS = [
   { titulo: 'RUC' },
   { titulo: 'Subdominio' },
   { titulo: 'Administrador' },
+  { titulo: 'Plan y uso' },
   { titulo: 'Estado' },
   { titulo: 'Acción', className: 'w-[1%] text-right' },
 ]
@@ -240,6 +247,10 @@ function DialogoRestablecerAdmin({
   )
 }
 
+/** HU-03: alguna barra de la empresa en 80 % o más. */
+const cercaDelLimite = (uso: UsoEmpresaDto | undefined) =>
+  !!uso?.recursos.some((r) => porcentajeUso(r.uso, r.limite) >= 80)
+
 const normalizar = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export function EmpresasPage() {
@@ -255,8 +266,21 @@ export function EmpresasPage() {
   const [paraLimite, setParaLimite] = useState<EmpresaListadoDto | null>(null)
   const [paraTema, setParaTema] = useState<EmpresaListadoDto | null>(null)
   const [credencial, setCredencial] = useState<DatosCredencial | null>(null)
+  const [paraPlan, setParaPlan] = useState<EmpresaListadoDto | null>(null)
+  const [usos, setUsos] = useState<Map<string, UsoEmpresaDto> | null>(null)
+  const [soloCerca, setSoloCerca] = useState(false)
+
+  // El uso es secundario: si falla, el listado se muestra igual sin la columna llena.
+  const cargarUso = useCallback(async () => {
+    try {
+      setUsos(new Map((await usoEmpresas()).map((u) => [u.empresaId, u])))
+    } catch {
+      setUsos(new Map())
+    }
+  }, [])
 
   const cargar = useCallback(async () => {
+    void cargarUso()
     try {
       setEmpresas(await listarEmpresas())
       setErrorListado(null)
@@ -265,7 +289,7 @@ export function EmpresasPage() {
     } finally {
       setCargando(false)
     }
-  }, [])
+  }, [cargarUso])
 
   useEffect(() => {
     void cargar()
@@ -277,10 +301,11 @@ export function EmpresasPage() {
   const visibles = empresas.filter(
     (e) =>
       (!estado || e.estado === estado) &&
+      (!soloCerca || cercaDelLimite(usos?.get(e.id))) &&
       (!termino || normalizar(e.razonSocial).includes(termino) || e.ruc.includes(termino)),
   )
   const valor = (n: number) => (cargando || errorListado ? null : n)
-  const filtrando = !!(termino || estado)
+  const filtrando = !!(termino || estado || soloCerca)
 
   return (
     <AdminLayout rol="SUPERADMIN" modulo="Empresas">
@@ -355,6 +380,19 @@ export function EmpresasPage() {
                 <option value="SUSPENDIDA">Suspendidas</option>
               </Select>
             </div>
+            <div className="md:w-56">
+              <label htmlFor="filtro-uso-empresa" className="sr-only">
+                Uso del plan
+              </label>
+              <Select
+                id="filtro-uso-empresa"
+                value={soloCerca ? 'cerca' : ''}
+                onChange={(e) => setSoloCerca(e.target.value === 'cerca')}
+              >
+                <option value="">Todo uso del plan</option>
+                <option value="cerca">Cerca del límite (≥ 80 %)</option>
+              </Select>
+            </div>
           </div>
         }
         pie={
@@ -412,6 +450,7 @@ export function EmpresasPage() {
                     onClick={() => {
                       setBusqueda('')
                       setEstado('')
+                      setSoloCerca(false)
                     }}
                   >
                     Limpiar filtros
@@ -425,6 +464,7 @@ export function EmpresasPage() {
             visibles.map((empresa) => {
               const activa = empresa.estado === 'ACTIVA'
               const admin = empresa.administrador
+              const uso = usos?.get(empresa.id)
               return (
                 <tr key={empresa.id} className={claseFila}>
                   <td className={claseCelda}>
@@ -455,6 +495,30 @@ export function EmpresasPage() {
                     )}
                   </td>
                   <td className={claseCelda}>
+                    {uso ? (
+                      <button
+                        type="button"
+                        className="-m-1 flex flex-col gap-1 rounded-ds-control p-1 text-left hover:bg-ds-input"
+                        onClick={() => setParaPlan(empresa)}
+                        aria-label={`Plan ${uso.plan}${uso.personalizado ? ' personalizado' : ''} de ${empresa.razonSocial}: ver o editar límites`}
+                      >
+                        <span className="text-[12px] font-medium">
+                          {uso.plan}
+                          {uso.personalizado && (
+                            <span className="ml-1.5 font-normal text-ds-text-secondary">
+                              · personalizado
+                            </span>
+                          )}
+                        </span>
+                        {uso.recursos.map((r) => (
+                          <BarraUsoCompacta key={r.recurso} {...r} />
+                        ))}
+                      </button>
+                    ) : (
+                      <span className="text-ds-text-secondary">{usos ? '—' : 'Cargando…'}</span>
+                    )}
+                  </td>
+                  <td className={claseCelda}>
                     <StatusBadge activo={activa}>{activa ? 'Activa' : 'Suspendida'}</StatusBadge>
                   </td>
                   <td className={cn(claseCelda, 'text-right')}>
@@ -478,7 +542,12 @@ export function EmpresasPage() {
                           onSeleccionar: () => setParaTema(empresa),
                         },
                         {
-                          etiqueta: 'Límite de archivos',
+                          etiqueta: 'Plan y límites',
+                          icono: <Gauge />,
+                          onSeleccionar: () => setParaPlan(empresa),
+                        },
+                        {
+                          etiqueta: 'Límite por archivo',
                           icono: <Building2 />,
                           onSeleccionar: () => setParaLimite(empresa),
                         },
@@ -563,6 +632,19 @@ export function EmpresasPage() {
           empresaId={paraLimite.id}
           nombre={paraLimite.razonSocial}
           onCerrar={() => setParaLimite(null)}
+        />
+      )}
+      {paraPlan && (
+        <PlanLimitesModal
+          key={paraPlan.id}
+          empresaId={paraPlan.id}
+          nombre={paraPlan.razonSocial}
+          onCerrar={() => setParaPlan(null)}
+          onGuardado={() => {
+            notify.success('Límites guardados', 'Se aplican de inmediato')
+            setParaPlan(null)
+            void cargarUso()
+          }}
         />
       )}
       {paraTema && (

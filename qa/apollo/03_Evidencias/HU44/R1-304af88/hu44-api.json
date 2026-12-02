@@ -1,0 +1,371 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "hoy": "2026-12-02",
+  "fecha": "2026-12-02T17:16:36.472Z",
+  "resultados": [
+    {
+      "cp": "CP-243",
+      "nombre": "GET /mis-capacitaciones del trabajador Operario",
+      "esperado": "200 · hoy = fecha de Lima",
+      "obtenido": "200 · hoy 2026-12-02 (Lima 2026-12-02)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-243",
+      "nombre": "Orden de grupos",
+      "esperado": "PENDIENTE → EN_CURSO → SIN_INTENTOS → APROBADA, sin mezclar",
+      "obtenido": "PENDIENTE → EN_CURSO → SIN_INTENTOS → APROBADA",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-243",
+      "nombre": "Orden dentro de cada grupo (vence antes primero; sin fecha al final; aprobadas más reciente primero)",
+      "esperado": "Pendiente vencida hace 2 días | Pendiente vence hoy | Operario en curso (ex puesto) | Pendiente vence en 7 días | Pendiente vence en 8 días | Operario aprobada (ex puesto) | Común Operario y Electricista | Sin cápsulas | Pendiente sin fecha límite | Desaprobada 10 con intentos | En curso 50 % vence en 3 días | En curso cápsulas excedidas | Sin intentos vence en 5 días | Aprobada con 18.5 | Aprobada con 14 exacto",
+      "obtenido": "Pendiente vencida hace 2 días | Pendiente vence hoy | Operario en curso (ex puesto) | Pendiente vence en 7 días | Pendiente vence en 8 días | Operario aprobada (ex puesto) | Común Operario y Electricista | Sin cápsulas | Pendiente sin fecha límite | Desaprobada 10 con intentos | En curso 50 % vence en 3 días | En curso cápsulas excedidas | Sin intentos vence en 5 días | Borrador asignado | Solo Electricista | Aprobada con 18.5 | Aprobada con 14 exacto",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-243",
+      "nombre": "Resumen (sin contar el historial)",
+      "esperado": "9 pendientes · 3 en curso · 1 sin intentos · aprobadas del puesto 2 · próximo vencimiento = vencida hace 2 días",
+      "obtenido": "{\"total\":17,\"pendientes\":9,\"enCurso\":3,\"sinIntentos\":1,\"aprobadas\":4,\"proximoVencimiento\":{\"id\":\"44440000-0000-4000-8000-000000000201\",\"titulo\":\"HU44 Pendiente vencida hace 2 días\",\"diasRestantes\":-2}}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "Todas traen avance.porcentaje y nota",
+      "esperado": "cada ítem con avance {porcentaje, completadas, total} y nota {mejor, minima, intentos}",
+      "obtenido": "17/17",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "Pendiente sin avance",
+      "esperado": "0 % · 0/4 · nota null · 3 intentos restantes",
+      "obtenido": "0 % · 0/4 · nota null · restan 3",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "En curso 2 de 4 cápsulas",
+      "esperado": "50 % · nota null",
+      "obtenido": "50 % · 2/4 · nota null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "Desaprobada con intentos (10 < 14, 1 de 3)",
+      "esperado": "EN_CURSO · 100 % · nota 10 · 2 intentos restantes",
+      "obtenido": "EN_CURSO · 100 % · nota 10/14 · restan 2",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "Sin intentos (9, 3 de 3)",
+      "esperado": "SIN_INTENTOS · nota 9 · 0 restantes",
+      "obtenido": "SIN_INTENTOS · nota 9 · restan 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "Aprobada con la nota mínima exacta (14 = 14)",
+      "esperado": "APROBADA · 100 %",
+      "obtenido": "APROBADA · 100 %",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "Aprobada 18.5 con 3/4 cápsulas registradas",
+      "esperado": "APROBADA · 100 % · nota 18.5",
+      "obtenido": "APROBADA · 100 % · 4/4 · nota 18.5",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "Cápsulas registradas (9) > total (4)",
+      "esperado": "tope en 100 % · 4/4",
+      "obtenido": "100 % · 4/4",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-244",
+      "nombre": "Capacitación sin cápsulas",
+      "esperado": "0 % · 0/0 · sin error",
+      "obtenido": "0 % · 0/0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «Pendiente vencida hace 2 días»",
+      "esperado": "-2:VENCIDA",
+      "obtenido": "-2:VENCIDA",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «Pendiente vence hoy»",
+      "esperado": "0:HOY",
+      "obtenido": "0:HOY",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «Desaprobada 10 con intentos»",
+      "esperado": "1:PRONTO",
+      "obtenido": "1:PRONTO",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «En curso 50 % vence en 3 días»",
+      "esperado": "3:PRONTO",
+      "obtenido": "3:PRONTO",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «Pendiente vence en 7 días»",
+      "esperado": "7:PRONTO",
+      "obtenido": "7:PRONTO",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «Pendiente vence en 8 días»",
+      "esperado": "8:null",
+      "obtenido": "8:null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «Pendiente sin fecha límite»",
+      "esperado": "null:null",
+      "obtenido": "null:null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «Aprobada con 18.5»",
+      "esperado": "20:null",
+      "obtenido": "20:null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de «Aprobada con 14 exacto»",
+      "esperado": "-10:null",
+      "obtenido": "-10:null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "fechaLimite = hoy de Lima + días",
+      "esperado": "2026-12-02 + 0 en la que vence hoy",
+      "obtenido": "2026-12-02",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-246",
+      "nombre": "No muestra la en revisión (sin avance)",
+      "esperado": "ausente",
+      "obtenido": "ausente",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-246",
+      "nombre": "No muestra la aprobada por revisor (no publicada) (sin avance)",
+      "esperado": "ausente",
+      "obtenido": "ausente",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-246",
+      "nombre": "No muestra la de la empresa B asignada a su puesto (sin avance)",
+      "esperado": "ausente",
+      "obtenido": "ausente",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-246",
+      "nombre": "Asignadas visibles del Operario (sin historial)",
+      "esperado": "15 = asignaciones publicadas de su puesto",
+      "obtenido": "15",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-246",
+      "nombre": "Borrador asignado a su puesto actual con avance aprobado",
+      "esperado": "ausente (no está publicada)",
+      "obtenido": "presente como APROBADA, historial=true",
+      "resultado": "Observación"
+    },
+    {
+      "cp": "CP-246",
+      "nombre": "Aprobada de una capacitación que no está asignada a su puesto",
+      "esperado": "ausente según el detalle 1 del ticket, o historial si el PO lo acepta",
+      "obtenido": "presente como APROBADA, historial=true",
+      "resultado": "Observación"
+    },
+    {
+      "cp": "CP-246",
+      "nombre": "Otro trabajador del mismo puesto, sin avances",
+      "esperado": "las 15 asignaciones publicadas de su puesto, todas PENDIENTE 0 %",
+      "obtenido": "200 · 15 · estados PENDIENTE · aprobadas 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-247",
+      "nombre": "Trabajador que pasó de Operario a Electricista",
+      "esperado": "ve 217 y 222 (puesto actual) y 219 como historial; no ve la 218 en curso del puesto anterior",
+      "obtenido": "200 · Solo Electricista | Común Operario y Electricista | Operario aprobada (ex puesto) (historial)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-247",
+      "nombre": "Asignada a los dos puestos y aprobada",
+      "esperado": "aparece una sola vez, no como historial",
+      "obtenido": "1 vez · historial false",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-247",
+      "nombre": "Historial sin urgencia ni fecha",
+      "esperado": "fechaLimite null · urgencia null",
+      "obtenido": "null · null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-248",
+      "nombre": "Trabajador sin puesto con una aprobada anterior",
+      "esperado": "sinPuesto true · puesto null · solo la aprobada como historial",
+      "obtenido": "200 · sinPuesto true · puesto null · Operario aprobada (ex puesto) (historial)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-248",
+      "nombre": "Trabajador al día",
+      "esperado": "1 aprobada · 0 pendientes · sin próximo vencimiento",
+      "obtenido": "200 · {\"total\":1,\"pendientes\":0,\"enCurso\":0,\"sinIntentos\":0,\"aprobadas\":1,\"proximoVencimiento\":null}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-248",
+      "nombre": "Puesto sin asignaciones",
+      "esperado": "lista vacía · sinPuesto false · continuarId null",
+      "obtenido": "200 · 0 · sinPuesto false · continuar null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-249",
+      "nombre": "continuarId = en curso con actividad más reciente",
+      "esperado": "44440000-0000-4000-8000-000000000206 (tocada hace 1 h)",
+      "obtenido": "44440000-0000-4000-8000-000000000206",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-249",
+      "nombre": "La respuesta no expone actualizadoEn ni datos de otros usuarios",
+      "esperado": "sin actualizadoEn, usuarioId ni passwordHash",
+      "obtenido": "[\"id\",\"titulo\",\"descripcion\",\"categoria\",\"duracionMinutos\",\"estado\",\"avance\",\"nota\",\"fechaLimite\",\"diasRestantes\",\"urgencia\",\"aprobadoEn\",\"historial\"]",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "Sin sesión",
+      "esperado": "401",
+      "obtenido": "401",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "Rol ADMINISTRADOR_EMPRESA",
+      "esperado": "403",
+      "obtenido": "403",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "Rol SUPERVISOR",
+      "esperado": "403",
+      "obtenido": "403",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "Rol SUPERADMIN",
+      "esperado": "403",
+      "obtenido": "403",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "Trabajador de la empresa B",
+      "esperado": "solo «Curso de la empresa B»; no ve la 201 de A aunque tenga avance en ella",
+      "obtenido": "200 · Curso de la empresa B",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "Empresa A no ve la capacitación de B asignada (por error de datos) a su puesto",
+      "esperado": "ausente",
+      "obtenido": "ausente",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "Trabajador A con cabeceras de tenant B",
+      "esperado": "la misma lista de A (el tenant sale del token)",
+      "obtenido": "200 · 17",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "Métodos de escritura",
+      "esperado": "404 o 405 (solo lectura)",
+      "obtenido": "404,404,404,404",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-250",
+      "nombre": "GET no escribe avances",
+      "esperado": "avances iguales antes y después",
+      "obtenido": "15/54 → 15/54",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-251",
+      "nombre": "Fecha de hoy a las 23:30 del 02/12 en Lima (UTC 04:30)",
+      "esperado": "2026-12-02",
+      "obtenido": "2026-12-02",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-251",
+      "nombre": "Fecha de hoy a las 00:00 del 03/12 en Lima (UTC 05:00)",
+      "esperado": "2026-12-03",
+      "obtenido": "2026-12-03",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-251",
+      "nombre": "Fecha de hoy a las 00:00 del 02/12 en Lima (UTC 05:00)",
+      "esperado": "2026-12-02",
+      "obtenido": "2026-12-02",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-251",
+      "nombre": "Límite 02/12 consultado a las 23:30 del 02/12 en Lima",
+      "esperado": "HOY (no VENCIDA)",
+      "obtenido": "HOY",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-245",
+      "nombre": "Urgencia de una SIN_INTENTOS que vence en 5 días",
+      "esperado": "5:PRONTO (el CA2 destaca toda capacitación no aprobada con fecha cercana)",
+      "obtenido": "5:PRONTO",
+      "resultado": "Aprobado"
+    }
+  ]
+}

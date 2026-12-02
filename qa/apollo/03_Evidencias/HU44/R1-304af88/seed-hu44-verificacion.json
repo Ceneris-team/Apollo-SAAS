@@ -1,0 +1,28 @@
+{
+  "loginStatus": 200,
+  "debeCambiar": false,
+  "total": 8,
+  "borradorVisible": false,
+  "lista": [
+    "PENDIENTE · VENCIDA · 0% · — · [Demo HU-44] Uso de extintores",
+    "PENDIENTE · PRONTO · 0% · — · HU44 Curso de la empresa B",
+    "PENDIENTE · PRONTO · 0% · — · [Demo HU-44] Uso correcto de EPP",
+    "PENDIENTE · — · 0% · — · [Demo HU-44] Orden y limpieza (5S)",
+    "EN_CURSO · HOY · 75% · — · [Demo HU-44] Trabajo en altura",
+    "EN_CURSO · — · 100% · 9 · [Demo HU-44] Primeros auxilios",
+    "SIN_INTENTOS · — · 100% · 8 · [Demo HU-44] Manejo manual de cargas",
+    "APROBADA · — · 100% · 16 · [Demo HU-44] Riesgos eléctricos"
+  ],
+  "resumen": {
+    "total": 8,
+    "pendientes": 4,
+    "enCurso": 2,
+    "sinIntentos": 1,
+    "aprobadas": 1,
+    "proximoVencimiento": {
+      "id": "60645c06-1dd2-456c-8b97-9ea8908233b3",
+      "titulo": "[Demo HU-44] Uso de extintores",
+      "diasRestantes": -1
+    }
+  }
+}

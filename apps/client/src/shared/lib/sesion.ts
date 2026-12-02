@@ -149,6 +149,7 @@ export function destinoPorRol(rol: string | undefined) {
   if (rol === 'SUPERVISOR') return '/supervisor/capacitaciones'
   if (rol === 'SUPERADMIN') return '/superadmin/empresas'
   if (rol === 'ADMINISTRADOR_EMPRESA') return '/admin/usuarios'
+  if (rol === 'TRABAJADOR') return '/mis-capacitaciones'
   return '/'
 }
 
