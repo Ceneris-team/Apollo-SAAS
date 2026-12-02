@@ -4,6 +4,7 @@ import { CapsulasModule } from './capsulas/capsulas.module';
 import { PreguntasModule } from './preguntas/preguntas.module';
 import { MisCapacitacionesModule } from './mis-capacitaciones/mis-capacitaciones.module';
 import { Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
@@ -14,6 +15,7 @@ import { SedesModule } from './sedes/sedes.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { JobsModule } from './jobs/jobs.module';
+import { TenantRlsInterceptor } from './prisma/tenant-rls.interceptor';
 
 @Module({
   imports: [
@@ -32,6 +34,6 @@ import { JobsModule } from './jobs/jobs.module';
     JobsModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, { provide: APP_INTERCEPTOR, useClass: TenantRlsInterceptor }],
 })
 export class AppModule {}

@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
 # Build context: repository root.
-FROM node:24-alpine AS base
-RUN apk add --no-cache openssl
+FROM node:24-bookworm-slim AS base
+RUN apt-get -o Acquire::Retries=3 update \
+    && apt-get -o Acquire::Retries=3 install -y --no-install-recommends openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /repo
 
 FROM base AS manifests
@@ -12,8 +14,7 @@ RUN corepack enable
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/api/package.json apps/api/package.json
 COPY packages/shared/package.json packages/shared/package.json
-# Si apps/api depende de otros paquetes del workspace, agrega aquí su package.json:
-# COPY packages/schemas/package.json packages/schemas/package.json
+COPY packages/schemas/package.json packages/schemas/package.json
 
 FROM manifests AS build
 COPY apps/api/prisma.config.ts apps/api/prisma.config.ts
@@ -25,7 +26,7 @@ RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
 
 COPY apps/api/ apps/api/
 COPY packages/shared/ packages/shared/
-# COPY packages/schemas/ packages/schemas/
+COPY packages/schemas/ packages/schemas/
 RUN pnpm --filter api... run build
 
 FROM build AS migrate
@@ -38,13 +39,23 @@ RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
 
 FROM base AS runtime
 ENV NODE_ENV=production
+ENV SOFFICE_PATH=/usr/bin/soffice
+RUN apt-get -o Acquire::Retries=3 update \
+    && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+      libreoffice-impress \
+      fonts-liberation \
+      fonts-crosextra-carlito \
+      fonts-crosextra-caladea \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=production-dependencies /repo/node_modules /repo/node_modules
 COPY --from=production-dependencies /repo/apps/api/node_modules /repo/apps/api/node_modules
 COPY --from=build /repo/packages/shared /repo/packages/shared
-# COPY --from=build /repo/packages/schemas /repo/packages/schemas
+COPY --from=build /repo/packages/schemas /repo/packages/schemas
 WORKDIR /repo/apps/api
 COPY --from=build /repo/apps/api/package.json ./
 COPY --from=build /repo/apps/api/dist ./dist
+COPY --from=build /repo/apps/api/scripts/inspeccionar-material.cjs ./scripts/
+COPY --from=build /repo/apps/api/scripts/renderizar-diapositivas.mjs ./scripts/
 RUN mkdir uploads && chown node:node uploads
 
 USER node

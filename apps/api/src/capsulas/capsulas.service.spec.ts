@@ -80,6 +80,7 @@ describe('HU19: servicio de cápsulas', () => {
     });
     expect(tx.capsula.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
+        empresaId: 'empresa',
         orden: 3,
         contenido: { inicioSeg: 0, finSeg: 30 },
         creadoPorId: 'supervisor',

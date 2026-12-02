@@ -3,12 +3,17 @@ import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
 import { PreguntasPage } from './features/preguntas/PreguntasPage'
 import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
-import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
-import { obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
+import { WorkerDashboard } from './features/worker/pages/WorkerDashboard'
+import {
+  destinoPorRol,
+  obtenerUsuarioSesion,
+  RUTA_CAMBIAR_PASSWORD,
+  RUTA_PERFIL,
+} from './shared/lib/sesion'
 import { PerfilPage } from './features/perfil/PerfilPage'
 import { UploadsPage } from './features/uploads/UploadsPage'
 import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
@@ -22,8 +27,43 @@ const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDi
 
 /** Páginas que requieren sesión: se revisa periódicamente que siga siendo válida. */
 function ConSesion({ children }: { children: React.ReactNode }) {
-  useVigilanteSesion()
+  const estado = useVigilanteSesion()
+  if (estado === 'verificando')
+    return (
+      <main className="ds-app grid min-h-screen place-items-center p-6" role="status">
+        Verificando tu sesión…
+      </main>
+    )
+  if (estado === 'error')
+    return (
+      <main className="ds-app grid min-h-screen place-items-center p-6">
+        <div role="alert" className="max-w-md text-center">
+          <p>No se pudo verificar tu sesión. Comprueba tu conexión e inténtalo nuevamente.</p>
+          <button
+            type="button"
+            className="mt-4 font-medium text-ds-accent underline"
+            onClick={() => window.location.reload()}
+          >
+            Reintentar
+          </button>
+        </div>
+      </main>
+    )
   return children
+}
+
+function InicioSegunRol() {
+  const rol = obtenerUsuarioSesion()?.role
+
+  useEffect(() => {
+    window.location.replace(destinoPorRol(rol))
+  }, [rol])
+
+  return (
+    <main className="ds-app grid min-h-screen place-items-center p-6" role="status">
+      Abriendo tu espacio…
+    </main>
+  )
 }
 
 export default function App() {
@@ -37,6 +77,18 @@ export default function App() {
     window.location.replace('/mis-capacitaciones')
     return null
   }
+  if (pathname === '/trabajador')
+    return (
+      <ConSesion>
+        <WorkerDashboard />
+      </ConSesion>
+    )
+  if (pathname === '/trabajador/capacitaciones')
+    return (
+      <ConSesion>
+        <MisCapacitacionesPage />
+      </ConSesion>
+    )
 
   const visor = pathname.match(
     /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
@@ -143,7 +195,7 @@ export default function App() {
     )
   return (
     <ConSesion>
-      <AdminDashboard />
+      <InicioSegunRol />
     </ConSesion>
   )
 }

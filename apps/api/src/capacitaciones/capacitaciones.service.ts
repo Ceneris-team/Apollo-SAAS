@@ -1,7 +1,7 @@
 import { ForbiddenException, Injectable } from '@nestjs/common';
+import type { CrearCapacitacion } from '@apollo/schemas';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsuarioSesion } from '../auth/decoradores';
-import { CrearCapacitacionDto } from './crear-capacitacion.dto';
 @Injectable()
 export class CapacitacionesService {
   constructor(private readonly prisma: PrismaService) {}
@@ -12,6 +12,16 @@ export class CapacitacionesService {
     return sesion.empresaId;
   }
   listar(sesion: UsuarioSesion) {
+    if (sesion.rol === 'TRABAJADOR') {
+      if (!sesion.empresaId) {
+        throw new ForbiddenException('No tienes permiso para consultar capacitaciones');
+      }
+      return this.prisma.capacitacion.findMany({
+        where: { empresaId: sesion.empresaId, estado: 'PUBLISHED' },
+        orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
+      });
+    }
+
     const empresaId = this.empresa(sesion);
     return this.prisma.capacitacion.findMany({
       where: {
@@ -21,7 +31,7 @@ export class CapacitacionesService {
       orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
     });
   }
-  crear(sesion: UsuarioSesion, dto: CrearCapacitacionDto) {
+  crear(sesion: UsuarioSesion, dto: CrearCapacitacion) {
     const empresaId = this.empresa(sesion);
     return this.prisma.capacitacion.create({
       data: {

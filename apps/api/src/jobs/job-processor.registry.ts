@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { JobMessage } from './job-message.schema';
+import type { JobMessage } from '@apollo/schemas';
 
 export interface JobProcessorContext {
   jobId: string;

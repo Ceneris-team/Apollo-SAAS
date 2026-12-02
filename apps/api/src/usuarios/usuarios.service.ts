@@ -94,16 +94,18 @@ export class UsuariosService {
       ...alcance,
     };
     const { pagina, tamano } = dto;
-    const [total, items] = await this.prisma.$transaction([
-      this.prisma.usuario.count({ where }),
-      this.prisma.usuario.findMany({
-        where,
-        orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }],
-        skip: (pagina - 1) * tamano,
-        take: tamano,
-        select: SELECCION_LISTADO,
-      }),
-    ]);
+    const [total, items] = await this.prisma.$transaction((tx) =>
+      Promise.all([
+        tx.usuario.count({ where }),
+        tx.usuario.findMany({
+          where,
+          orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }],
+          skip: (pagina - 1) * tamano,
+          take: tamano,
+          select: SELECCION_LISTADO,
+        }),
+      ]),
+    );
     return { items, total, pagina, tamano, paginas: Math.ceil(total / tamano) };
   }
 

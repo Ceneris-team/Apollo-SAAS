@@ -7,6 +7,7 @@ import {
   SQSClient,
 } from '@aws-sdk/client-sqs';
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit, Inject } from '@nestjs/common';
+import { jobMessageSchema } from '@apollo/schemas';
 import { EstadoTrabajoAsync } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
 import {
@@ -15,7 +16,6 @@ import {
   SQS_QUEUE_URL,
   SQS_VISIBILITY_TIMEOUT_SECONDS,
 } from './jobs.constants';
-import { validarMensajeTrabajo } from './job-message.schema';
 import { JobProcessorRegistry } from './job-processor.registry';
 
 @Injectable()
@@ -71,20 +71,22 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
       this.logger.error(`Received malformed job JSON: ${this.errorMessage(error)}`);
       return;
     }
-    if (!validarMensajeTrabajo(decoded)) {
-      this.logger.error('Received a message that does not match the job JSON Schema.');
+    const parsedMessage = jobMessageSchema.safeParse(decoded);
+    if (!parsedMessage.success) {
+      this.logger.error('Received a message that does not match the shared job schema.');
       return;
     }
+    const jobMessage = parsedMessage.data;
 
     const job = await this.prisma.trabajoAsync.findUnique({
-      where: { id: decoded.jobId },
+      where: { id: jobMessage.jobId },
     });
     if (!job) {
-      this.logger.error(`Received unknown job ${decoded.jobId}.`);
+      this.logger.error(`Received unknown job ${jobMessage.jobId}.`);
       return;
     }
-    if (job.tipo !== decoded.type) {
-      this.logger.error(`Job type mismatch for ${decoded.jobId}.`);
+    if (job.tipo !== jobMessage.type) {
+      this.logger.error(`Job type mismatch for ${jobMessage.jobId}.`);
       return;
     }
     if (job.estado === EstadoTrabajoAsync.COMPLETADO) {
@@ -102,14 +104,14 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
       message.Attributes?.[MessageSystemAttributeName.ApproximateReceiveCount] ?? '1',
     );
     if (!Number.isInteger(rawAttempt) || rawAttempt < 1) {
-      this.logger.error(`Invalid SQS receive count for job ${decoded.jobId}.`);
+      this.logger.error(`Invalid SQS receive count for job ${jobMessage.jobId}.`);
       return;
     }
     const attempt = Math.min(rawAttempt, MAX_JOB_ATTEMPTS);
     const claim = await this.prisma.trabajoAsync.updateMany({
       where: {
-        id: decoded.jobId,
-        tipo: decoded.type,
+        id: jobMessage.jobId,
+        tipo: jobMessage.type,
         OR: [
           { estado: EstadoTrabajoAsync.PENDIENTE },
           { estado: EstadoTrabajoAsync.REINTENTANDO },
@@ -130,13 +132,13 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
 
     const heartbeat = this.startVisibilityHeartbeat(receiptHandle);
     try {
-      await this.processors.process(decoded, attempt);
+      await this.processors.process(jobMessage, attempt);
     } catch (error) {
       const finalAttempt = attempt >= MAX_JOB_ATTEMPTS;
       const errorMessage = this.errorMessage(error);
       await this.prisma.trabajoAsync.updateMany({
         where: {
-          id: decoded.jobId,
+          id: jobMessage.jobId,
           estado: EstadoTrabajoAsync.PROCESANDO,
         },
         data: {
@@ -147,7 +149,7 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
         },
       });
       this.logger.error(
-        `Job ${decoded.jobId} failed on attempt ${attempt}/${MAX_JOB_ATTEMPTS}: ${errorMessage}`,
+        `Job ${jobMessage.jobId} failed on attempt ${attempt}/${MAX_JOB_ATTEMPTS}: ${errorMessage}`,
       );
       return;
     } finally {
@@ -155,7 +157,7 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
     }
 
     await this.prisma.trabajoAsync.update({
-      where: { id: decoded.jobId },
+      where: { id: jobMessage.jobId },
       data: {
         estado: EstadoTrabajoAsync.COMPLETADO,
         intentos: attempt,

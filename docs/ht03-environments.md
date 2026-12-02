@@ -6,7 +6,7 @@ CDK permite desplegar un stage a la vez mediante el contexto `stage`. Los valore
 - `Apollo-<stage>-Data`
 - `Apollo-<stage>-Compute`
 
-Los nombres de secretos incluyen el stage: `apollo/<stage>/database` y `apollo/<stage>/jwt-access`. Cada stage crea su propia base de datos, bucket de archivos, bucket de assets web, colas SQS, VPC y servicios. Los buckets usan nombres físicos generados por CloudFormation y son recursos de sus respectivos stacks; no se comparten entre stages. Los recursos llevan la etiqueta `Environment=<stage>` para facilitar su identificación y operación.
+Los nombres de secretos incluyen el stage: `apollo/<stage>/database` y `apollo/<stage>/jwt-access`. Cada stage crea su propia base de datos, buckets de subidas y materiales, bucket de assets web, colas SQS, VPC y servicios. Los buckets de subidas (`S3_BUCKET`) y materiales (`S3_MATERIALES_BUCKET`) son distintos; API y worker reciben ambos nombres y permisos de lectura/escritura para cada bucket. Los buckets usan nombres físicos generados por CloudFormation y son recursos de sus respectivos stacks; no se comparten entre stages. Los recursos llevan la etiqueta `Environment=<stage>` para facilitar su identificación y operación.
 
 La configuración de RDS es deliberadamente distinta para proteger producción:
 
@@ -45,5 +45,5 @@ pnpm infra:deploy -- --context stage=prod --profile <AWS_PROFILE_PROD>
 `pnpm --filter @apollo/infra test` sintetiza los stacks de `dev`, `qa` y `prod` y comprueba que:
 
 - Los nueve stacks tienen nombres distintos, con secretos de base de datos y JWT separados por stage.
-- Cada stage tiene buckets propios etiquetados con su entorno.
+- Cada stage tiene buckets propios de subidas, materiales y assets web, etiquetados con su entorno; API y worker usan buckets de materiales separados de los de subidas.
 - Producción activa backups de siete días, Multi-AZ y protección contra borrado; desarrollo y QA no heredan esa configuración productiva.

@@ -31,7 +31,17 @@ interface ItemNav {
 /** Navegación por rol: solo módulos con ruta y permisos reales. */
 const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
   TRABAJADOR: [
-    { seccion: 'Apollo', items: [{ etiqueta: 'Inicio', href: '/', icono: <House aria-hidden /> }] },
+    {
+      seccion: 'Apollo',
+      items: [
+        { etiqueta: 'Inicio', href: '/trabajador', icono: <House aria-hidden /> },
+        {
+          etiqueta: 'Mis capacitaciones',
+          href: '/trabajador/capacitaciones',
+          icono: <BookOpen aria-hidden />,
+        },
+      ],
+    },
   ],
   SUPERVISOR: [
     {
@@ -283,7 +293,9 @@ export function AdminLayout({
           </IconButton>
           <nav aria-label="Ruta de navegación" className="min-w-0 flex-1">
             <ol className="flex items-center gap-1.5 text-[13px]">
-              <li className="hidden text-ds-text-secondary sm:block">Administración</li>
+              <li className="hidden text-ds-text-secondary sm:block">
+                {rol === 'TRABAJADOR' ? 'Mi espacio' : 'Administración'}
+              </li>
               <li aria-hidden className="hidden text-ds-text-secondary sm:block">
                 <ChevronRight className="size-3.5" />
               </li>
