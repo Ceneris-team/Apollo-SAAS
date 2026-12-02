@@ -11,6 +11,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "crear-superadmin": "tsc -p tsconfig.build.json && node dist/scripts/crear-superadmin.js",
+    "seed:hu44": "tsc -p tsconfig.build.json && node dist/scripts/seed-hu44.js",
     "start:worker": "node dist/worker.js",
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
