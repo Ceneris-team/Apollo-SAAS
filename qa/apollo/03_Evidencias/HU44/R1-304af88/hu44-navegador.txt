@@ -1,0 +1,53 @@
+OK   CP-252 · Destino tras el login del trabajador → /mis-capacitaciones
+OK   CP-252 · Saludo y puesto → Hola, Rosa · Capacitaciones para tu puesto: Operario de planta
+OK   CP-253 · Grupos en pantalla → Pendientes (9) → En curso (3) → Sin intentos disponibles (1) → Aprobadas (4)Ver
+OK   CP-253 · Primera tarjeta → Pendiente vencida hace 2 días
+OK   CP-253 · Cada pendiente muestra % de avance y nota → 9/9
+OK   CP-253 · En curso desaprobada: nota en rojo y quedan intentos → HU44 Desaprobada 10 con intentosSeguridad·30 minVence mañana100%Nota 10/20 · mínima 14 · te quedan 2 intentosReintentar
+OK   CP-253 · Sin intentos → HU44 Sin intentos vence en 5 díasSeguridad·30 minVence en 5 días100%Nota 9/20 · mínima 14 · usaste los 3 intentosConsulta con tu supervisor para habilitar un nuevo intento.
+OK   CP-253 · Barra de avance accesible → 50
+OK   CP-253 · «Continúa donde lo dejaste» → Continúa donde lo dejasteHU44 En curso 50 % vence en 3 días50%Continuar
+OK   CP-253 · Resumen → 4 de 17 aprobadas9 pendientes · 3 en curso · 1 sin intentosVenció hace 2 días: HU44 Pendiente vencida hace 2 días
+OK   CP-254 · Destacado de «Pendiente vencida hace 2 días» → 4px rojo · Venció hace 2 días
+OK   CP-254 · Destacado de «Pendiente vence hoy» → 4px rojo · Vence hoy
+OK   CP-254 · Destacado de «Desaprobada 10 con intentos» → 4px ámbar · Vence mañana
+OK   CP-254 · Destacado de «En curso 50 % vence en 3 días» → 4px ámbar · Vence en 3 días
+OK   CP-254 · Destacado de «Pendiente vence en 7 días» → 4px ámbar · Vence en 7 días
+OK   CP-254 · Destacado de «Sin intentos vence en 5 días» → 4px ámbar · Vence en 5 días
+OK   CP-254 · Sin destacar «Pendiente vence en 8 días» → 1px · sin etiqueta
+OK   CP-254 · Sin destacar «Pendiente sin fecha límite» → 1px · sin etiqueta
+OK   CP-254 · Sin destacar «Sin cápsulas» → 1px · sin etiqueta
+OK   CP-254 · Fecha límite lejana como texto → hasta el 10 dic.Empezar
+OK   CP-255 · Aprobadas plegadas al cargar → false · 0 visibles
+OK   CP-255 · Ver aprobadas → 4 · 100%
+FAIL CP-255 · Fecha de aprobación a las 21:30 de Lima → 1 dic. (UTC sería día 1)
+OBS  CP-255 · Historial rotulado «De un puesto anterior» → Borrador asignado | Solo Electricista
+OK   CP-256 · «Empezar» informativo → aviso visible · /mis-capacitaciones
+OK   CP-257 · Trabajador abre /admin/usuarios → /mis-capacitaciones · «Hola, Rosa»
+OK   CP-257 · Trabajador abre /supervisor/capacitaciones → /mis-capacitaciones · «Hola, Rosa»
+OK   CP-257 · Trabajador abre /superadmin/empresas → /mis-capacitaciones · «Hola, Rosa»
+OK   CP-257 · Trabajador abre /admin/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas → /mis-capacitaciones · «Hola, Rosa»
+OK   CP-257 · Trabajador abre / → / · «Hola, Rosa»
+OK   CP-257 · Errores de consola en la navegación → 0
+OK   CP-258 · celular_375: sin desplazamiento horizontal → 0 px
+OBS  CP-258 · celular_375: botones táctiles ≥ 44 px (PR: «controles táctiles de 44 px») → 1 de 16: Cambiar tema (actual: Sis 32×32
+OK   CP-258 · celular_375: una columna de tarjetas → 1
+OK   CP-258 · tablet_768: sin desplazamiento horizontal → 0 px
+OBS  CP-258 · tablet_768: botones táctiles ≥ 44 px (PR: «controles táctiles de 44 px») → 13 de 16: Cambiar tema (actual: Sis 32×32, Empezar 91×36, Empezar 93×36, Reintentar 103×36
+OK   CP-258 · tablet_768: una columna de tarjetas → 1
+OK   CP-258 · PC 1440: dos columnas de tarjetas → 2
+OK   CP-259 · Fondo oscuro con el tema del sistema → rgb(15, 23, 38)
+OK   CP-259 · Contraste de la etiqueta «Venció…» en oscuro → 6.75:1 (rgb(255, 155, 168) sobre rgb(70, 36, 49))
+OK   CP-260 · hu44.t3.sinpuesto → Hola, AnaMis capacitacionesAún no tienes un puesto asignadoTus capacitaciones dependen de tu puesto. Consulta con tu supervisor.Aprobadas (1)Ver
+OK   CP-260 · hu44.t4.aldia → Hola, PedroCapacitaciones para tu puesto: Almacenero1 de 1 aprobadasTodo completado¡Estás al día!Aprobaste todas las capacitaciones de tu puesto.Aprobadas (1)Ver
+OK   CP-260 · hu44.t5.vacio → Hola, CarlaCapacitaciones para tu puesto: VigilanteNo tienes capacitaciones asignadasCuando tu empresa te asigne una, aparecerá aquí.
+OK   CP-260 · Cambio de puesto (Operario → Electricista) → De un puesto anterior
+OK   CP-261 · API responde 500 → Error internoReintentar
+OK   CP-261 · «Reintentar» tras recuperar la API → 13 tarjetas
+OK   CP-261 · Primer Tab → Saltar al contenido
+OK   CP-261 · Llegar con Tab a «Empezar» y ver el foco → solid 2px · none
+OK   CP-262 · Login hu44.admin.a → /admin/usuarios · mensaje para trabajadores
+OK   CP-262 · Login hu44.sup.a → /supervisor/capacitaciones · mensaje para trabajadores
+OK   CP-262 · Trabajador con contraseña temporal → /cambiar-password → /mis-capacitaciones
+
+47/51 aprobadas · 1 fallidas · 3 observaciones
