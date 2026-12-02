@@ -21,7 +21,7 @@
     "start:prod": "node dist/main",
     "lint": "eslint src test --config ../../eslint.config.mjs",
     "test": "jest",
-    "test:rls": "jest --runInBand --testRegex=rls.integration.test.ts",
+    "test:rls": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testRegex=rls.integration.test.ts",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
