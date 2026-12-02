@@ -1,16 +1,8 @@
-import {
-  BadRequestException,
-  ConflictException,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { Prisma } from '../generated/prisma/client';
-import {
-  CatalogosService,
-  MSJ_SEDES_EN_SU_PANTALLA,
-  TipoCatalogo,
-} from '../usuarios/catalogos';
+import { CatalogosService, MSJ_SEDES_EN_SU_PANTALLA, TipoCatalogo } from '../usuarios/catalogos';
 import { ActualizarSedeDto, GuardarSedeDto } from './sede.dto';
 import {
   escaparLike,
@@ -53,21 +45,14 @@ describe('estadoSede', () => {
   });
 
   it('los días de inicio y fin cuentan como vigentes', () => {
-    expect(
-      estadoSede(
-        { ...base, vigenciaDesde: fecha(hoy), vigenciaHasta: fecha(hoy) },
-        hoy,
-      ),
-    ).toBe('ACTIVA');
+    expect(estadoSede({ ...base, vigenciaDesde: fecha(hoy), vigenciaHasta: fecha(hoy) }, hoy)).toBe(
+      'ACTIVA',
+    );
   });
 
   it('PROGRAMADA antes del inicio y VENCIDA después del fin', () => {
-    expect(
-      estadoSede({ ...base, vigenciaDesde: fecha('2026-11-28') }, hoy),
-    ).toBe('PROGRAMADA');
-    expect(
-      estadoSede({ ...base, vigenciaHasta: fecha('2026-11-26') }, hoy),
-    ).toBe('VENCIDA');
+    expect(estadoSede({ ...base, vigenciaDesde: fecha('2026-11-28') }, hoy)).toBe('PROGRAMADA');
+    expect(estadoSede({ ...base, vigenciaHasta: fecha('2026-11-26') }, hoy)).toBe('VENCIDA');
   });
 
   it('usa la fecha de Perú (UTC-5)', () => {
@@ -102,12 +87,8 @@ describe('GuardarSedeDto', () => {
   });
 
   it('exige fechas AAAA-MM-DD', () => {
-    expect(errores({ nombre: 'X', vigenciaDesde: '27/11/2026' })).toContain(
-      'vigenciaDesde',
-    );
-    expect(errores({ nombre: 'X', vigenciaHasta: '2026-13-01' })).toContain(
-      'vigenciaHasta',
-    );
+    expect(errores({ nombre: 'X', vigenciaDesde: '27/11/2026' })).toContain('vigenciaDesde');
+    expect(errores({ nombre: 'X', vigenciaHasta: '2026-13-01' })).toContain('vigenciaHasta');
   });
 });
 
@@ -121,12 +102,8 @@ describe('HU-14: SedesService', () => {
         findMany: jest.fn().mockResolvedValue([]),
         findFirst: jest.fn().mockResolvedValue(null),
         findUniqueOrThrow: jest.fn().mockResolvedValue(enBD({ activa: false })),
-        create: jest
-          .fn()
-          .mockImplementation(({ data }) => Promise.resolve(enBD(data))),
-        update: jest
-          .fn()
-          .mockImplementation(({ data }) => Promise.resolve(enBD(data))),
+        create: jest.fn().mockImplementation(({ data }) => Promise.resolve(enBD(data))),
+        update: jest.fn().mockImplementation(({ data }) => Promise.resolve(enBD(data))),
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       },
     };
@@ -165,9 +142,9 @@ describe('HU-14: SedesService', () => {
 
   it('CA2: no permite un nombre ya existente (sin distinguir mayúsculas, también inactivas)', async () => {
     prisma.sede.findFirst.mockResolvedValue({ id: 'otra' });
-    await expect(
-      service.crear('emp1', { nombre: 'planta lurín' }),
-    ).rejects.toThrow(new ConflictException(MSJ_SEDE_DUPLICADA));
+    await expect(service.crear('emp1', { nombre: 'planta lurín' })).rejects.toThrow(
+      new ConflictException(MSJ_SEDE_DUPLICADA),
+    );
     expect(prisma.sede.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
@@ -186,9 +163,9 @@ describe('HU-14: SedesService', () => {
         clientVersion: 'x',
       }),
     );
-    await expect(
-      service.crear('emp1', { nombre: 'Planta Lurín' }),
-    ).rejects.toThrow(MSJ_SEDE_DUPLICADA);
+    await expect(service.crear('emp1', { nombre: 'Planta Lurín' })).rejects.toThrow(
+      MSJ_SEDE_DUPLICADA,
+    );
   });
 
   it('CA2: al editar, el nombre no puede chocar con otra sede (sí puede conservar el suyo)', async () => {
@@ -205,9 +182,9 @@ describe('HU-14: SedesService', () => {
     prisma.sede.findFirst
       .mockResolvedValueOnce({ id: SEDE_ID, activa: true })
       .mockResolvedValueOnce({ id: 'otra' });
-    await expect(
-      service.actualizar('emp1', SEDE_ID, { nombre: 'Otra' }),
-    ).rejects.toThrow(MSJ_SEDE_DUPLICADA);
+    await expect(service.actualizar('emp1', SEDE_ID, { nombre: 'Otra' })).rejects.toThrow(
+      MSJ_SEDE_DUPLICADA,
+    );
   });
 
   it('la fecha de fin no puede ser anterior a la de inicio', async () => {
@@ -246,16 +223,14 @@ describe('HU-14: SedesService', () => {
 
   it('una sede inactiva no recibe cambios hasta reactivarla', async () => {
     prisma.sede.findFirst.mockResolvedValue({ id: SEDE_ID, activa: false });
-    await expect(
-      service.actualizar('emp1', SEDE_ID, { nombre: 'Nuevo' }),
-    ).rejects.toThrow(MSJ_EDITAR_INACTIVA);
+    await expect(service.actualizar('emp1', SEDE_ID, { nombre: 'Nuevo' })).rejects.toThrow(
+      MSJ_EDITAR_INACTIVA,
+    );
     expect(prisma.sede.update).not.toHaveBeenCalled();
   });
 
   it('no permite actuar sobre una sede de otra empresa', async () => {
-    await expect(service.cambiarActiva('emp1', SEDE_ID, false)).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(service.cambiarActiva('emp1', SEDE_ID, false)).rejects.toThrow(NotFoundException);
     expect(prisma.sede.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({ where: { id: SEDE_ID, empresaId: 'emp1' } }),
     );
@@ -300,15 +275,13 @@ describe('HU-14: catálogo de sedes para el formulario de usuario', () => {
       },
     };
     const catalogos = new CatalogosService(prisma, {} as any, {} as any);
-    await expect(catalogos.listar(TipoCatalogo.sedes, 'emp1')).resolves.toEqual(
-      [
-        { id: 'a', nombre: 'Activa', disponible: true },
-        { id: 'b', nombre: 'Inactiva', disponible: false },
-      ],
+    await expect(catalogos.listar(TipoCatalogo.sedes, 'emp1')).resolves.toEqual([
+      { id: 'a', nombre: 'Activa', disponible: true },
+      { id: 'b', nombre: 'Inactiva', disponible: false },
+    ]);
+    await expect(catalogos.crear(TipoCatalogo.sedes, 'emp1', { nombre: 'Nueva' })).rejects.toThrow(
+      MSJ_SEDES_EN_SU_PANTALLA,
     );
-    await expect(
-      catalogos.crear(TipoCatalogo.sedes, 'emp1', { nombre: 'Nueva' }),
-    ).rejects.toThrow(MSJ_SEDES_EN_SU_PANTALLA);
   });
 });
 
@@ -321,40 +294,24 @@ describe('HU-14: correcciones de QA', () => {
 
   it('ordena en español: Ñ después de N, tildes y mayúsculas juntas', () => {
     const nombres = ordenarPorNombre(
-      ['Ñaña', 'zeta', 'Nazca', 'Ácido', 'abeja', 'Sede 10', 'Sede 2'].map(
-        (nombre) => ({ nombre }),
-      ),
+      ['Ñaña', 'zeta', 'Nazca', 'Ácido', 'abeja', 'Sede 10', 'Sede 2'].map((nombre) => ({
+        nombre,
+      })),
     ).map((s) => s.nombre);
-    expect(nombres).toEqual([
-      'abeja',
-      'Ácido',
-      'Nazca',
-      'Ñaña',
-      'Sede 2',
-      'Sede 10',
-      'zeta',
-    ]);
+    expect(nombres).toEqual(['abeja', 'Ácido', 'Nazca', 'Ñaña', 'Sede 2', 'Sede 10', 'zeta']);
   });
 
   it('rechaza años fuera de 1900–9999 (Postgres no acepta el año 0)', () => {
     const errores = (datos: object) =>
-      validateSync(plainToInstance(GuardarSedeDto, datos)).map(
-        (e) => e.property,
-      );
-    expect(errores({ nombre: 'X', vigenciaDesde: '0000-01-01' })).toContain(
-      'vigenciaDesde',
-    );
-    expect(errores({ nombre: 'X', vigenciaHasta: '1899-12-31' })).toContain(
-      'vigenciaHasta',
-    );
+      validateSync(plainToInstance(GuardarSedeDto, datos)).map((e) => e.property);
+    expect(errores({ nombre: 'X', vigenciaDesde: '0000-01-01' })).toContain('vigenciaDesde');
+    expect(errores({ nombre: 'X', vigenciaHasta: '1899-12-31' })).toContain('vigenciaHasta');
     expect(errores({ nombre: 'X', vigenciaHasta: '9999-12-31' })).toEqual([]);
   });
 
   it('la edición admite enviar solo algunos campos, pero no un nombre vacío o null', () => {
     const errores = (datos: object) =>
-      validateSync(plainToInstance(ActualizarSedeDto, datos)).map(
-        (e) => e.property,
-      );
+      validateSync(plainToInstance(ActualizarSedeDto, datos)).map((e) => e.property);
     expect(errores({ ubicacion: 'Nueva' })).toEqual([]);
     expect(errores({})).toEqual([]);
     expect(errores({ nombre: '  ' })).toContain('nombre');
@@ -367,23 +324,19 @@ describe('HU-14: correcciones de QA', () => {
     beforeEach(() => {
       prisma = {
         sede: {
-          findFirst: jest
-            .fn()
-            .mockImplementation(({ where }) =>
-              Promise.resolve(
-                where.id === SEDE_ID
-                  ? {
-                      id: SEDE_ID,
-                      activa: true,
-                      vigenciaDesde: fecha('2026-01-01'),
-                      vigenciaHasta: null,
-                    }
-                  : null,
-              ),
+          findFirst: jest.fn().mockImplementation(({ where }) =>
+            Promise.resolve(
+              where.id === SEDE_ID
+                ? {
+                    id: SEDE_ID,
+                    activa: true,
+                    vigenciaDesde: fecha('2026-01-01'),
+                    vigenciaHasta: null,
+                  }
+                : null,
             ),
-          update: jest
-            .fn()
-            .mockImplementation(({ data }) => Promise.resolve(enBD(data))),
+          ),
+          update: jest.fn().mockImplementation(({ data }) => Promise.resolve(enBD(data))),
         },
       };
       service = new SedesService(prisma);

@@ -1,4 +1,7 @@
 import { CapacitacionesModule } from './capacitaciones/capacitaciones.module';
+import { MaterialesModule } from './materiales/materiales.module';
+import { CapsulasModule } from './capsulas/capsulas.module';
+import { PreguntasModule } from './preguntas/preguntas.module';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -7,10 +10,25 @@ import { EmpresasModule } from './empresas/empresas.module';
 import { OrganizacionModule } from './organizacion/organizacion.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SedesModule } from './sedes/sedes.module';
+import { UploadsModule } from './uploads/uploads.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
+import { JobsModule } from './jobs/jobs.module';
 
 @Module({
-  imports: [CapacitacionesModule, PrismaModule, AuthModule, EmpresasModule, UsuariosModule, SedesModule, OrganizacionModule],
+  imports: [
+    CapacitacionesModule,
+    MaterialesModule,
+    CapsulasModule,
+    PreguntasModule,
+    PrismaModule,
+    AuthModule,
+    EmpresasModule,
+    UsuariosModule,
+    SedesModule,
+    OrganizacionModule,
+    UploadsModule,
+    JobsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -14,7 +14,7 @@ const conTema: Decorator = (Story, context) => {
   aplicarTema(tema.colores)
   return (
     <TooltipProvider delayDuration={300}>
-      <div className='ds-app p-1 font-sans'>
+      <div className="ds-app p-1 font-sans">
         <Story />
       </div>
     </TooltipProvider>
@@ -47,7 +47,9 @@ const preview: Preview = {
     layout: 'padded',
     controls: { expanded: true },
     options: {
-      storySort: { order: ['Fundamentos', ['Introducción', 'Tokens'], 'Componentes', 'Primitivas shadcn'] },
+      storySort: {
+        order: ['Fundamentos', ['Introducción', 'Tokens'], 'Componentes', 'Primitivas shadcn'],
+      },
     },
   },
 }

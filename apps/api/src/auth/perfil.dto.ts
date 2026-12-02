@@ -12,8 +12,7 @@ import {
 } from 'class-validator';
 import { FrecuenciaResumen, RegionPerfil } from '../generated/prisma/enums';
 
-const texto = ({ value }: { value: unknown }) =>
-  typeof value === 'string' ? value.trim() : value;
+const texto = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 
 export class ActualizarPerfilDto {
   @ValidateIf((_, valor: unknown) => valor !== undefined)
@@ -39,8 +38,7 @@ export class ActualizarPerfilDto {
   @IsOptional()
   @Transform(texto)
   @Matches(/^\+[1-9]\d{5,14}$/, {
-    message:
-      'Ingresa el teléfono con código internacional, por ejemplo +51987654321.',
+    message: 'Ingresa el teléfono con código internacional, por ejemplo +51987654321.',
   })
   telefono?: string | null;
 

@@ -57,14 +57,9 @@ const preferenciasIniciales: PreferenciasPerfilDto = {
 export const MAX_FOTO_PERFIL = 2 * 1024 * 1024;
 
 function tipoFoto(buffer: Buffer) {
-  if (buffer.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')))
-    return 'image/png';
-  if (buffer.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex')))
-    return 'image/jpeg';
-  if (
-    buffer.toString('ascii', 0, 4) === 'RIFF' &&
-    buffer.toString('ascii', 8, 12) === 'WEBP'
-  )
+  if (buffer.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) return 'image/png';
+  if (buffer.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex'))) return 'image/jpeg';
+  if (buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP')
     return 'image/webp';
   throw new BadRequestException('Selecciona una imagen PNG, JPEG o WebP.');
 }
@@ -73,16 +68,12 @@ function tipoFoto(buffer: Buffer) {
 export class PerfilService {
   constructor(private readonly prisma: PrismaService) {}
 
-  private presentar(
-    datos: Prisma.UsuarioGetPayload<{ select: typeof datosPerfil }>,
-  ) {
+  private presentar(datos: Prisma.UsuarioGetPayload<{ select: typeof datosPerfil }>) {
     const { fotoPerfil, sesionesDesde, ...perfil } = datos;
     return {
       ...perfil,
       passwordCambiadoEn:
-        sesionesDesde &&
-        (!perfil.passwordCambiadoEn ||
-          sesionesDesde > perfil.passwordCambiadoEn)
+        sesionesDesde && (!perfil.passwordCambiadoEn || sesionesDesde > perfil.passwordCambiadoEn)
           ? sesionesDesde
           : perfil.passwordCambiadoEn,
       fotoUrl: fotoPerfil ? '/api/perfil/foto' : null,
@@ -106,8 +97,7 @@ export class PerfilService {
       regionPerfil,
       email: dto.email,
     };
-    if (Object.values(datos).every((valor) => valor === undefined))
-      return this.obtener(usuarioId);
+    if (Object.values(datos).every((valor) => valor === undefined)) return this.obtener(usuarioId);
 
     const cuenta = await this.prisma.usuario.findUniqueOrThrow({
       where: { id: usuarioId },
@@ -115,18 +105,13 @@ export class PerfilService {
     });
     // Conserva el correo existente si el formulario solo cambió otros campos.
     const email =
-      datos.email === cuenta.email
-        ? cuenta.email
-        : (datos.email?.toLowerCase() ?? datos.email);
+      datos.email === cuenta.email ? cuenta.email : (datos.email?.toLowerCase() ?? datos.email);
     const cambioEmail = email !== undefined && email !== cuenta.email;
     if (
       cambioEmail &&
-      (!passwordActual ||
-        !(await verifyPassword(passwordActual, cuenta.passwordHash)))
+      (!passwordActual || !(await verifyPassword(passwordActual, cuenta.passwordHash)))
     ) {
-      throw new BadRequestException(
-        'Confirma tu contraseña actual para cambiar el correo.',
-      );
+      throw new BadRequestException('Confirma tu contraseña actual para cambiar el correo.');
     }
 
     try {
@@ -142,8 +127,7 @@ export class PerfilService {
             },
             select: { id: true },
           });
-          if (existente)
-            throw new ConflictException('El correo ya está registrado.');
+          if (existente) throw new ConflictException('El correo ya está registrado.');
         }
 
         return tx.usuario.update({
@@ -165,12 +149,9 @@ export class PerfilService {
       return this.presentar(perfil);
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2002')
-          throw new ConflictException('El correo ya está registrado.');
+        if (error.code === 'P2002') throw new ConflictException('El correo ya está registrado.');
         if (error.code === 'P2025')
-          throw new ConflictException(
-            'Tu cuenta cambió. Vuelve a cargar el perfil.',
-          );
+          throw new ConflictException('Tu cuenta cambió. Vuelve a cargar el perfil.');
       }
       throw error;
     }
@@ -184,12 +165,8 @@ export class PerfilService {
     return foto;
   }
 
-  async guardarFoto(
-    usuarioId: string,
-    archivo: Express.Multer.File | undefined,
-  ) {
-    if (!archivo?.buffer?.length)
-      throw new BadRequestException('Selecciona una imagen.');
+  async guardarFoto(usuarioId: string, archivo: Express.Multer.File | undefined) {
+    if (!archivo?.buffer?.length) throw new BadRequestException('Selecciona una imagen.');
     const tipo = tipoFoto(archivo.buffer);
     const contenido = new Uint8Array(archivo.buffer);
     await this.prisma.$transaction([
@@ -240,10 +217,7 @@ export class PerfilService {
     });
   }
 
-  private aplicarPolitica(
-    usuario: UsuarioSesion,
-    preferencias: PreferenciasPerfilDto,
-  ) {
+  private aplicarPolitica(usuario: UsuarioSesion, preferencias: PreferenciasPerfilDto) {
     return usuario.rol === 'SUPERADMIN'
       ? { ...preferencias, cambiosSeguridad: true }
       : {
@@ -265,9 +239,7 @@ export class PerfilService {
         reemplazadaPorId: null,
         revocadaEn: null,
         expiraEn: { gt: new Date() },
-        ...(cuenta.sesionesDesde
-          ? { familiaCreadaEn: { gt: cuenta.sesionesDesde } }
-          : {}),
+        ...(cuenta.sesionesDesde ? { familiaCreadaEn: { gt: cuenta.sesionesDesde } } : {}),
       },
       select: { familiaId: true, agente: true, ultimaActividad: true },
       orderBy: { ultimaActividad: 'desc' },
@@ -281,9 +253,7 @@ export class PerfilService {
 
   async revocarSesiones(usuarioId: string, actual: string, objetivo?: string) {
     if (actual === objetivo)
-      throw new BadRequestException(
-        'Usa Cerrar sesión para salir de este dispositivo.',
-      );
+      throw new BadRequestException('Usa Cerrar sesión para salir de este dispositivo.');
     await this.prisma.$transaction(async (tx) => {
       await bloquearSesionesUsuario(tx, usuarioId);
       await tx.sesion.updateMany({

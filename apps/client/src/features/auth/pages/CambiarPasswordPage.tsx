@@ -4,7 +4,12 @@ import { SelectorTema } from '../../../shared/components/SelectorTema'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
-import { apiFetch, cerrarSesion, destinoPorRol, guardarUsuarioSesion } from '../../../shared/lib/sesion'
+import {
+  apiFetch,
+  cerrarSesion,
+  destinoPorRol,
+  guardarUsuarioSesion,
+} from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
 import { PASSWORD_MAX, REGLAS_PASSWORD } from '../../../shared/lib/reglasPassword'
 
@@ -59,63 +64,126 @@ export function CambiarPasswordPage() {
   }
 
   return (
-    <main className='ds-app min-h-screen'>
-      <section className='flex min-h-screen flex-col justify-between px-6 py-7 sm:px-10 lg:py-9' aria-label='Cambio obligatorio de contraseña'>
-        <div className='flex items-center justify-between'>
-          <LogoCompleto className='h-14' />
-          <div className='flex items-center gap-2'>
+    <main className="ds-app min-h-screen">
+      <section
+        className="flex min-h-screen flex-col justify-between px-6 py-7 sm:px-10 lg:py-9"
+        aria-label="Cambio obligatorio de contraseña"
+      >
+        <div className="flex items-center justify-between">
+          <LogoCompleto className="h-14" />
+          <div className="flex items-center gap-2">
             <SelectorTema />
-            <Button variante='ghost' onClick={() => cerrarSesion()}>Cerrar sesión</Button>
+            <Button variante="ghost" onClick={() => cerrarSesion()}>
+              Cerrar sesión
+            </Button>
           </div>
         </div>
-        <div className='mx-auto my-14 w-full max-w-[414px]'>
-          <div className='text-xs font-bold uppercase tracking-[.12em] text-accent-strong'>Primer ingreso</div>
-          <h1 className='mb-2 mt-3 text-[30px] font-bold leading-[1.12] tracking-[-1px] sm:text-[34px]'>Crea tu nueva contraseña</h1>
-          <p className='mb-[30px] mt-0 text-[15px] leading-relaxed text-muted-foreground'>
-            Estás usando una contraseña temporal. Cámbiala por una que solo tú conozcas para continuar.
+        <div className="mx-auto my-14 w-full max-w-[414px]">
+          <div className="text-xs font-bold uppercase tracking-[.12em] text-accent-strong">
+            Primer ingreso
+          </div>
+          <h1 className="mb-2 mt-3 text-[30px] font-bold leading-[1.12] tracking-[-1px] sm:text-[34px]">
+            Crea tu nueva contraseña
+          </h1>
+          <p className="mb-[30px] mt-0 text-[15px] leading-relaxed text-muted-foreground">
+            Estás usando una contraseña temporal. Cámbiala por una que solo tú conozcas para
+            continuar.
           </p>
 
-          {error && <div className='mb-5'><Alerta>{error}</Alerta></div>}
+          {error && (
+            <div className="mb-5">
+              <Alerta>{error}</Alerta>
+            </div>
+          )}
 
           <form onSubmit={guardar} noValidate>
-            <label htmlFor='password-actual' className='mb-[9px] block text-[13px] font-semibold'>Contraseña temporal</label>
-            <input id='password-actual' type={mostrar ? 'text' : 'password'} autoComplete='current-password' value={actual}
-              onChange={(event) => setActual(event.target.value)} required maxLength={1024}
-              className={claseControl} />
+            <label htmlFor="password-actual" className="mb-[9px] block text-[13px] font-semibold">
+              Contraseña temporal
+            </label>
+            <input
+              id="password-actual"
+              type={mostrar ? 'text' : 'password'}
+              autoComplete="current-password"
+              value={actual}
+              onChange={(event) => setActual(event.target.value)}
+              required
+              maxLength={1024}
+              className={claseControl}
+            />
 
-            <label htmlFor='password-nueva' className='mb-[9px] mt-[22px] block text-[13px] font-semibold'>Nueva contraseña</label>
-            <input id='password-nueva' type={mostrar ? 'text' : 'password'} autoComplete='new-password' value={nueva}
-              onChange={(event) => setNueva(event.target.value)} required maxLength={PASSWORD_MAX * 2}
-              className={claseControl} />
+            <label
+              htmlFor="password-nueva"
+              className="mb-[9px] mt-[22px] block text-[13px] font-semibold"
+            >
+              Nueva contraseña
+            </label>
+            <input
+              id="password-nueva"
+              type={mostrar ? 'text' : 'password'}
+              autoComplete="new-password"
+              value={nueva}
+              onChange={(event) => setNueva(event.target.value)}
+              required
+              maxLength={PASSWORD_MAX * 2}
+              className={claseControl}
+            />
 
-            <ul className='mt-3 flex flex-col gap-1 text-xs' aria-label='Requisitos de la contraseña'>
+            <ul
+              className="mt-3 flex flex-col gap-1 text-xs"
+              aria-label="Requisitos de la contraseña"
+            >
               {REGLAS_PASSWORD.map((regla) => {
                 const cumple = regla.valida(nueva)
-                return <li key={regla.texto} className={cumple ? 'text-success' : 'text-muted-foreground'}>
-                  <span aria-hidden='true'>{cumple ? '✓' : '○'}</span> {regla.texto}
-                </li>
+                return (
+                  <li
+                    key={regla.texto}
+                    className={cumple ? 'text-success' : 'text-muted-foreground'}
+                  >
+                    <span aria-hidden="true">{cumple ? '✓' : '○'}</span> {regla.texto}
+                  </li>
+                )
               })}
               <li className={nueva && nueva !== actual ? 'text-success' : 'text-muted-foreground'}>
-                <span aria-hidden='true'>{nueva && nueva !== actual ? '✓' : '○'}</span> Distinta de la contraseña temporal
+                <span aria-hidden="true">{nueva && nueva !== actual ? '✓' : '○'}</span> Distinta de
+                la contraseña temporal
               </li>
             </ul>
 
-            <label htmlFor='password-confirmacion' className='mb-[9px] mt-[22px] block text-[13px] font-semibold'>Repite la nueva contraseña</label>
-            <input id='password-confirmacion' type={mostrar ? 'text' : 'password'} autoComplete='new-password' value={confirmacion}
-              onChange={(event) => setConfirmacion(event.target.value)} required maxLength={PASSWORD_MAX * 2}
-              className={claseControl} />
+            <label
+              htmlFor="password-confirmacion"
+              className="mb-[9px] mt-[22px] block text-[13px] font-semibold"
+            >
+              Repite la nueva contraseña
+            </label>
+            <input
+              id="password-confirmacion"
+              type={mostrar ? 'text' : 'password'}
+              autoComplete="new-password"
+              value={confirmacion}
+              onChange={(event) => setConfirmacion(event.target.value)}
+              required
+              maxLength={PASSWORD_MAX * 2}
+              className={claseControl}
+            />
 
-            <label className='my-[18px] flex items-center gap-2 text-xs text-muted-foreground'>
-              <input type='checkbox' checked={mostrar} onChange={(event) => setMostrar(event.target.checked)} className='size-[15px] accent-primary' />
+            <label className="my-[18px] flex items-center gap-2 text-xs text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={mostrar}
+                onChange={(event) => setMostrar(event.target.checked)}
+                className="size-[15px] accent-primary"
+              />
               Mostrar contraseñas
             </label>
 
-            <Button type='submit' bloque cargando={guardando} className='h-[50px]'>
+            <Button type="submit" bloque cargando={guardando} className="h-[50px]">
               {guardando ? 'Guardando…' : 'Guardar'}
             </Button>
           </form>
         </div>
-        <div className='text-[11px] text-muted-foreground'>© 2026 Apollo · Formación que impulsa tu futuro</div>
+        <div className="text-[11px] text-muted-foreground">
+          © 2026 Apollo · Formación que impulsa tu futuro
+        </div>
       </section>
     </main>
   )

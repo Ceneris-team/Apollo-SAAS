@@ -5,11 +5,7 @@ import { hashPassword } from '../../auth/password';
 import { generarPasswordTemporal } from '../../empresas/empresas.service';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import {
-  estadoSede,
-  hoyEnPeru,
-  ordenarPorNombre,
-} from '../../sedes/sedes.service';
+import { estadoSede, hoyEnPeru, ordenarPorNombre } from '../../sedes/sedes.service';
 import {
   claveNombre,
   COLUMNAS,
@@ -25,12 +21,7 @@ import {
   NOMBRE_HOJA,
   textoCelda,
 } from './excel';
-import {
-  type Contexto,
-  type FilaLeida,
-  type FilaNoCreada,
-  validarFilas,
-} from './validar-filas';
+import { type Contexto, type FilaLeida, type FilaNoCreada, validarFilas } from './validar-filas';
 
 /** Tamaño máximo del archivo: 5,000 filas ocupan bastante menos. */
 export const MAX_BYTES_ARCHIVO = 10 * 1024 * 1024;
@@ -38,8 +29,7 @@ export const MAX_BYTES_ARCHIVO = 10 * 1024 * 1024;
 export const MSJ_SIN_ARCHIVO = 'Selecciona el archivo Excel con los usuarios';
 export const MSJ_NO_XLSX =
   'El archivo debe ser un Excel .xlsx. Si está protegido con contraseña o es .xls, guárdalo como .xlsx sin contraseña';
-export const MSJ_ILEGIBLE =
-  'No se pudo leer el archivo. Verifica que sea un Excel .xlsx válido';
+export const MSJ_ILEGIBLE = 'No se pudo leer el archivo. Verifica que sea un Excel .xlsx válido';
 export const MSJ_SIN_FILAS = 'El archivo no tiene usuarios para cargar';
 export const msjLimite = (filas: number) =>
   `El archivo tiene ${filas.toLocaleString('es-PE')} filas con datos y el límite es de ${LIMITE_FILAS_CARGA.toLocaleString('es-PE')} por carga. Divídelo en varios archivos`;
@@ -64,22 +54,17 @@ export async function leerFilas(buffer: Buffer): Promise<FilaLeida[]> {
     throw new BadRequestException(MSJ_ILEGIBLE);
   }
   const hoja =
-    libro.getWorksheet(NOMBRE_HOJA) ??
-    libro.worksheets.find((h) => h.state !== 'hidden');
+    libro.getWorksheet(NOMBRE_HOJA) ?? libro.worksheets.find((h) => h.state !== 'hidden');
   if (!hoja) throw new BadRequestException(MSJ_SIN_FILAS);
 
   // Columnas por su título (en cualquier orden); las opcionales pueden faltar.
   const indice = new Map<ClaveColumna, number>();
-  const porTitulo = new Map(
-    COLUMNAS.map((c) => [normalizarTitulo(c.titulo), c.clave]),
-  );
+  const porTitulo = new Map(COLUMNAS.map((c) => [normalizarTitulo(c.titulo), c.clave]));
   hoja.getRow(1).eachCell((celda, n) => {
     const clave = porTitulo.get(normalizarTitulo(textoCelda(celda)));
     if (clave && !indice.has(clave)) indice.set(clave, n);
   });
-  const faltan = COLUMNAS.filter(
-    (c) => c.obligatoria && !indice.has(c.clave),
-  ).map((c) => c.titulo);
+  const faltan = COLUMNAS.filter((c) => c.obligatoria && !indice.has(c.clave)).map((c) => c.titulo);
   if (faltan.length) throw new BadRequestException(msjFaltanColumnas(faltan));
 
   const filas: FilaLeida[] = [];
@@ -104,8 +89,7 @@ export async function leerFilas(buffer: Buffer): Promise<FilaLeida[]> {
     if (Object.values(datos).every((v) => !v) || esFilaEjemplo(datos)) return;
     filas.push({ fila: numero, datos });
   });
-  if (filas.length > LIMITE_FILAS_CARGA)
-    throw new BadRequestException(msjLimite(filas.length));
+  if (filas.length > LIMITE_FILAS_CARGA) throw new BadRequestException(msjLimite(filas.length));
   if (!filas.length) throw new BadRequestException(MSJ_SIN_FILAS);
   return filas;
 }
@@ -114,9 +98,7 @@ export async function leerFilas(buffer: Buffer): Promise<FilaLeida[]> {
 async function hashearEnTandas(passwords: string[], tanda = 64) {
   const hashes: string[] = [];
   for (let i = 0; i < passwords.length; i += tanda) {
-    hashes.push(
-      ...(await Promise.all(passwords.slice(i, i + tanda).map(hashPassword))),
-    );
+    hashes.push(...(await Promise.all(passwords.slice(i, i + tanda).map(hashPassword))));
   }
   return hashes;
 }
@@ -148,8 +130,7 @@ export class CargaUsuariosService {
         select: { nombre: true },
       }),
     ]);
-    const nombres = (lista: { nombre: string }[]) =>
-      ordenarPorNombre(lista).map((x) => x.nombre);
+    const nombres = (lista: { nombre: string }[]) => ordenarPorNombre(lista).map((x) => x.nombre);
     return generarPlantilla({
       sedes: nombres(sedes.filter((s) => estadoSede(s, hoy) === 'ACTIVA')),
       areas: nombres(areas),
@@ -159,13 +140,9 @@ export class CargaUsuariosService {
 
   /** CA2 y CA4: crea solo las filas válidas y devuelve el resumen, el reporte y las contraseñas. */
   async procesar(empresaId: string, archivo: Express.Multer.File | undefined) {
-    if (!archivo?.buffer?.length)
-      throw new BadRequestException(MSJ_SIN_ARCHIVO);
+    if (!archivo?.buffer?.length) throw new BadRequestException(MSJ_SIN_ARCHIVO);
     const filas = await leerFilas(archivo.buffer);
-    const { validas, noCreadas } = validarFilas(
-      filas,
-      await this.contexto(empresaId),
-    );
+    const { validas, noCreadas } = validarFilas(filas, await this.contexto(empresaId));
 
     const passwords = validas.map(() => generarPasswordTemporal());
     const hashes = await hashearEnTandas(passwords);
@@ -188,10 +165,7 @@ export class CargaUsuariosService {
       );
       validas.forEach((_, i) => creadas.add(i));
     } catch (error) {
-      if (
-        !(error instanceof Prisma.PrismaClientKnownRequestError) ||
-        error.code !== 'P2002'
-      )
+      if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002')
         throw error;
       // Alguien registró un dato igual mientras tanto: se crean una por una para saber cuáles chocan.
       for (const [i, d] of datos.entries()) {
@@ -199,11 +173,7 @@ export class CargaUsuariosService {
           await this.prisma.usuario.create({ data: d, select: { id: true } });
           creadas.add(i);
         } catch (e) {
-          if (
-            !(e instanceof Prisma.PrismaClientKnownRequestError) ||
-            e.code !== 'P2002'
-          )
-            throw e;
+          if (!(e instanceof Prisma.PrismaClientKnownRequestError) || e.code !== 'P2002') throw e;
           noCreadas.push({
             fila: validas[i].fila,
             datos: validas[i].datos,
@@ -231,12 +201,8 @@ export class CargaUsuariosService {
         apellidos: d.apellidos,
         numeroDocumento: d.numeroDocumento,
       })),
-      reporte: noCreadas.length
-        ? (await generarReporte(noCreadas)).toString('base64')
-        : null,
-      contrasenas: creados.length
-        ? await this.cifrarContrasenas(creados)
-        : null,
+      reporte: noCreadas.length ? (await generarReporte(noCreadas)).toString('base64') : null,
+      contrasenas: creados.length ? await this.cifrarContrasenas(creados) : null,
     };
   }
 
@@ -244,14 +210,11 @@ export class CargaUsuariosService {
    * Detalle de conversación 1: Excel cifrado con una clave aleatoria. Ni el
    * archivo ni la clave se guardan: se entregan una sola vez.
    */
-  private async cifrarContrasenas(
-    usuarios: Parameters<typeof generarArchivoContrasenas>[0],
-  ) {
+  private async cifrarContrasenas(usuarios: Parameters<typeof generarArchivoContrasenas>[0]) {
     const clave = generarPasswordTemporal(12);
-    const archivo = officeCrypto.encrypt(
-      await generarArchivoContrasenas(usuarios),
-      { password: clave },
-    );
+    const archivo = officeCrypto.encrypt(await generarArchivoContrasenas(usuarios), {
+      password: clave,
+    });
     return { archivo: archivo.toString('base64'), clave };
   }
 
@@ -305,9 +268,7 @@ export class CargaUsuariosService {
           .map((u) => `${u.tipoDocumento}:${u.numeroDocumento}`),
       ),
       usuarios: new Set(usuarios.map((u) => u.usuario)),
-      emails: new Set(
-        usuarios.flatMap((u) => (u.email ? [u.email.toLowerCase()] : [])),
-      ),
+      emails: new Set(usuarios.flatMap((u) => (u.email ? [u.email.toLowerCase()] : []))),
     };
   }
 }

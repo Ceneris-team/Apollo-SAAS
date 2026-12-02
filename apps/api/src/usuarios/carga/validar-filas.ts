@@ -1,10 +1,6 @@
 import { isEmail } from 'class-validator';
 import { CE_REGEX, DNI_REGEX } from '../dto/crear-usuario.dto';
-import {
-  elegirUsuarioLibre,
-  normalizar,
-  USUARIO_REGEX,
-} from '../nombre-usuario';
+import { elegirUsuarioLibre, normalizar, USUARIO_REGEX } from '../nombre-usuario';
 import { claveNombre, type ClaveColumna } from './columnas';
 
 export type DatosFila = Record<ClaveColumna, string>;
@@ -44,10 +40,7 @@ export interface Contexto {
   /** Por claveNombre(nombre). `disponible`: admite usuarios nuevos. */
   sedes: Map<string, { id: string; nombre: string; disponible: boolean }>;
   areas: Map<string, { id: string; nombre: string; activa: boolean }>;
-  puestos: Map<
-    string,
-    { id: string; nombre: string; activo: boolean; areaId: string | null }
-  >;
+  puestos: Map<string, { id: string; nombre: string; activo: boolean; areaId: string | null }>;
   /** «DNI:12345678» */
   documentos: Set<string>;
   usuarios: Set<string>;
@@ -66,8 +59,7 @@ const ROLES: Record<string, 'TRABAJADOR' | 'SUPERVISOR'> = {
 };
 
 const limpiar = (texto: string) => texto.trim().replace(/\s+/g, ' ');
-const nombreDoc = (tipo: 'DNI' | 'CE') =>
-  tipo === 'DNI' ? 'DNI' : 'carné de extranjería';
+const nombreDoc = (tipo: 'DNI' | 'CE') => (tipo === 'DNI' ? 'DNI' : 'carné de extranjería');
 
 /** Sin espacios y en mayúsculas. Los ceros que Excel quita a un DNI numérico se recuperan en leerFilas. */
 export function normalizarDocumento(numero: string) {
@@ -96,26 +88,20 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
     const nombres = limpiar(datos.nombres);
     const apellidos = limpiar(datos.apellidos);
     if (!nombres) errores.push('Los nombres son obligatorios');
-    else if (nombres.length > 120)
-      errores.push('Los nombres admiten hasta 120 caracteres');
+    else if (nombres.length > 120) errores.push('Los nombres admiten hasta 120 caracteres');
     if (!apellidos) errores.push('Los apellidos son obligatorios');
-    else if (apellidos.length > 120)
-      errores.push('Los apellidos admiten hasta 120 caracteres');
+    else if (apellidos.length > 120) errores.push('Los apellidos admiten hasta 120 caracteres');
 
     const tipo = TIPOS[normalizar(datos.tipoDocumento)];
-    if (!datos.tipoDocumento.trim())
-      errores.push('El tipo de documento es obligatorio');
+    if (!datos.tipoDocumento.trim()) errores.push('El tipo de documento es obligatorio');
     else if (!tipo) errores.push('El tipo de documento debe ser DNI o CE');
 
     const numero = normalizarDocumento(datos.numeroDocumento);
     let documentoValido = false;
     if (!numero) errores.push('El número de documento es obligatorio');
-    else if (tipo === 'DNI' && !DNI_REGEX.test(numero))
-      errores.push('El DNI debe tener 8 dígitos');
+    else if (tipo === 'DNI' && !DNI_REGEX.test(numero)) errores.push('El DNI debe tener 8 dígitos');
     else if (tipo === 'CE' && !CE_REGEX.test(numero))
-      errores.push(
-        'El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos',
-      );
+      errores.push('El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos');
     else documentoValido = !!tipo;
 
     // Documento ya registrado o repetido: la fila se omite (no es un error de datos).
@@ -149,32 +135,21 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
 
     const sede = ctx.sedes.get(claveNombre(datos.sede));
     if (!datos.sede.trim()) errores.push('La sede es obligatoria');
-    else if (!sede)
-      errores.push(`La sede «${limpiar(datos.sede)}» no existe en tu empresa`);
+    else if (!sede) errores.push(`La sede «${limpiar(datos.sede)}» no existe en tu empresa`);
     else if (!sede.disponible)
-      errores.push(
-        `La sede «${sede.nombre}» está inactiva o fuera de su vigencia`,
-      );
+      errores.push(`La sede «${sede.nombre}» está inactiva o fuera de su vigencia`);
 
     const area = ctx.areas.get(claveNombre(datos.area));
     if (!datos.area.trim()) errores.push('El área es obligatoria');
-    else if (!area)
-      errores.push(`El área «${limpiar(datos.area)}» no existe en tu empresa`);
-    else if (!area.activa)
-      errores.push(`El área «${area.nombre}» está inactiva`);
+    else if (!area) errores.push(`El área «${limpiar(datos.area)}» no existe en tu empresa`);
+    else if (!area.activa) errores.push(`El área «${area.nombre}» está inactiva`);
 
     const puesto = ctx.puestos.get(claveNombre(datos.puesto));
     if (!datos.puesto.trim()) errores.push('El puesto es obligatorio');
-    else if (!puesto)
-      errores.push(
-        `El puesto «${limpiar(datos.puesto)}» no existe en tu empresa`,
-      );
-    else if (!puesto.activo)
-      errores.push(`El puesto «${puesto.nombre}» está inactivo`);
+    else if (!puesto) errores.push(`El puesto «${limpiar(datos.puesto)}» no existe en tu empresa`);
+    else if (!puesto.activo) errores.push(`El puesto «${puesto.nombre}» está inactivo`);
     else if (area && puesto.areaId !== area.id)
-      errores.push(
-        `El puesto «${puesto.nombre}» no pertenece al área «${area.nombre}»`,
-      );
+      errores.push(`El puesto «${puesto.nombre}» no pertenece al área «${area.nombre}»`);
 
     const usuario = datos.usuario.trim().toLowerCase() || null;
     if (usuario) {
@@ -193,14 +168,10 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
 
     const email = datos.email.trim().toLowerCase() || null;
     if (email) {
-      if (email.length > 254 || !isEmail(email))
-        errores.push('El correo no es válido');
-      else if (ctx.emails.has(email))
-        errores.push('El correo ya está registrado en tu empresa');
+      if (email.length > 254 || !isEmail(email)) errores.push('El correo no es válido');
+      else if (ctx.emails.has(email)) errores.push('El correo ya está registrado en tu empresa');
       else if (emailsArchivo.has(email))
-        errores.push(
-          `El correo se repite en la fila ${emailsArchivo.get(email)}`,
-        );
+        errores.push(`El correo se repite en la fila ${emailsArchivo.get(email)}`);
       else emailsArchivo.set(email, fila);
     }
 
@@ -235,8 +206,7 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
   const ocupados = new Set([...ctx.usuarios, ...usuariosArchivo.keys()]);
   const completas: FilaValida[] = validas.map((v) => {
     const usuario =
-      v.usuario.usuario ??
-      elegirUsuarioLibre(v.usuario.nombres, v.usuario.apellidos, ocupados);
+      v.usuario.usuario ?? elegirUsuarioLibre(v.usuario.nombres, v.usuario.apellidos, ocupados);
     ocupados.add(usuario);
     return { ...v, usuario: { ...v.usuario, usuario } };
   });

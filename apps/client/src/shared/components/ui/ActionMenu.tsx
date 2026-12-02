@@ -42,16 +42,21 @@ export function ActionMenu({ etiqueta, acciones }: { etiqueta: string; acciones:
           'data-[state=open]:bg-field data-[state=open]:text-foreground',
         )}
       >
-        <Ellipsis aria-hidden className='size-4' />
+        <Ellipsis aria-hidden className="size-4" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           aria-label={etiqueta}
-          align='end'
+          align="end"
           sideOffset={6}
           collisionPadding={8}
           // Tras elegir una acción el foco ya está gestionado (o lo tiene un modal abierto).
-          onCloseAutoFocus={(e) => { if (eligioAccion.current) { e.preventDefault(); eligioAccion.current = false } }}
+          onCloseAutoFocus={(e) => {
+            if (eligioAccion.current) {
+              e.preventDefault()
+              eligioAccion.current = false
+            }
+          }}
           className={cn(
             'ds-modal z-[55] w-[232px] rounded-ds-card border border-border bg-popover p-1.5 font-sans shadow-ds-menu',
             'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
@@ -70,10 +75,14 @@ export function ActionMenu({ etiqueta, acciones }: { etiqueta: string; acciones:
                   : 'text-foreground data-[highlighted]:bg-field',
               )}
             >
-              {a.icono && <span aria-hidden className='mt-px shrink-0 [&_svg]:size-4'>{a.icono}</span>}
-              <span className='flex flex-col'>
-                <span className='font-medium'>{a.etiqueta}</span>
-                {a.deshabilitada && <span className='text-[12px]'>{a.deshabilitada}</span>}
+              {a.icono && (
+                <span aria-hidden className="mt-px shrink-0 [&_svg]:size-4">
+                  {a.icono}
+                </span>
+              )}
+              <span className="flex flex-col">
+                <span className="font-medium">{a.etiqueta}</span>
+                {a.deshabilitada && <span className="text-[12px]">{a.deshabilitada}</span>}
               </span>
             </DropdownMenu.Item>
           ))}

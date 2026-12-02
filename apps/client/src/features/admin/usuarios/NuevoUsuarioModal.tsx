@@ -18,8 +18,16 @@ import { Modal } from '../../../shared/components/ui/Modal'
 import { crearCatalogo, crearUsuario, sugerirUsuario } from './usuariosApi'
 
 const VACIO = {
-  nombres: '', apellidos: '', tipoDocumento: 'DNI' as TipoDocumento, numeroDocumento: '',
-  usuario: '', rol: 'TRABAJADOR' as RolAsignable, sedeId: '', areaId: '', puestoId: '', email: '',
+  nombres: '',
+  apellidos: '',
+  tipoDocumento: 'DNI' as TipoDocumento,
+  numeroDocumento: '',
+  usuario: '',
+  rol: 'TRABAJADOR' as RolAsignable,
+  sedeId: '',
+  areaId: '',
+  puestoId: '',
+  email: '',
 }
 type Formulario = typeof VACIO
 
@@ -27,17 +35,22 @@ function validar(f: Formulario) {
   const e: Record<string, string> = {}
   if (!f.nombres.trim()) e.nombres = 'Los nombres son obligatorios'
   if (!f.apellidos.trim()) e.apellidos = 'Los apellidos son obligatorios'
-  if (f.tipoDocumento === 'DNI' && !DNI_REGEX.test(f.numeroDocumento)) e.numeroDocumento = 'El DNI debe tener 8 dígitos'
+  if (f.tipoDocumento === 'DNI' && !DNI_REGEX.test(f.numeroDocumento))
+    e.numeroDocumento = 'El DNI debe tener 8 dígitos'
   if (f.tipoDocumento === 'CE' && !CE_REGEX.test(f.numeroDocumento))
     e.numeroDocumento = 'El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos'
-  if (!USUARIO_REGEX.test(f.usuario)) e.usuario = 'De 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo'
+  if (!USUARIO_REGEX.test(f.usuario))
+    e.usuario = 'De 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo'
   if (!f.sedeId) e.sedeId = 'Selecciona una sede'
   if (!f.areaId) e.areaId = 'Selecciona un área'
   if (!f.puestoId) e.puestoId = 'Selecciona un puesto'
   return e
 }
 
-const NOMBRE_CATALOGO: Record<Exclude<TipoCatalogo, 'sedes'>, { singular: string; nueva: string }> = {
+const NOMBRE_CATALOGO: Record<
+  Exclude<TipoCatalogo, 'sedes'>,
+  { singular: string; nueva: string }
+> = {
   areas: { singular: 'área', nueva: 'Nueva área' },
   puestos: { singular: 'puesto', nueva: 'Nuevo puesto' },
 }
@@ -46,24 +59,50 @@ const NOMBRE_CATALOGO: Record<Exclude<TipoCatalogo, 'sedes'>, { singular: string
  * HU-14: las sedes se crean en su propia pantalla (llevan ubicación y vigencia) y
  * solo se ofrecen las que admiten usuarios nuevos: activas y dentro de su vigencia.
  */
-function SelectSede({ valor, error, opciones, onCambio }: {
-  valor: string; error?: string; opciones: CatalogoItemDto[]; onCambio: (id: string) => void
+function SelectSede({
+  valor,
+  error,
+  opciones,
+  onCambio,
+}: {
+  valor: string
+  error?: string
+  opciones: CatalogoItemDto[]
+  onCambio: (id: string) => void
 }) {
   const disponibles = opciones.filter((o) => o.disponible !== false)
   const id = 'nuevo-sedes'
   const idAyuda = `${id}-ayuda`
   return (
-    <div className='min-w-0'>
-      <label htmlFor={id} className={claseLabel}>Sede</label>
-      <Select id={id} value={valor} onChange={(e) => onCambio(e.target.value)}
-        aria-invalid={!!error || undefined} aria-describedby={error ? `${id}-error ${idAyuda}` : idAyuda}>
-        <option value=''>{disponibles.length ? 'Selecciona…' : 'No hay sedes activas'}</option>
-        {disponibles.map((o) => <option key={o.id} value={o.id}>{o.nombre}</option>)}
+    <div className="min-w-0">
+      <label htmlFor={id} className={claseLabel}>
+        Sede
+      </label>
+      <Select
+        id={id}
+        value={valor}
+        onChange={(e) => onCambio(e.target.value)}
+        aria-invalid={!!error || undefined}
+        aria-describedby={error ? `${id}-error ${idAyuda}` : idAyuda}
+      >
+        <option value="">{disponibles.length ? 'Selecciona…' : 'No hay sedes activas'}</option>
+        {disponibles.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.nombre}
+          </option>
+        ))}
       </Select>
-      {error && <p id={`${id}-error`} className='mt-1 text-[12px] text-ds-danger'>{error}</p>}
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-[12px] text-ds-danger">
+          {error}
+        </p>
+      )}
       {/* El enlace sigue visible con error: sin sedes activas es la única salida. */}
-      <p id={idAyuda} className='mt-1 text-[12px] text-ds-text-secondary'>
-        Solo sedes activas. <a href='/admin/sedes' className='font-medium text-ds-accent underline'>Gestionar sedes</a>
+      <p id={idAyuda} className="mt-1 text-[12px] text-ds-text-secondary">
+        Solo sedes activas.{' '}
+        <a href="/admin/sedes" className="font-medium text-ds-accent underline">
+          Gestionar sedes
+        </a>
       </p>
     </div>
   )
@@ -73,9 +112,25 @@ function SelectSede({ valor, error, opciones, onCambio }: {
  * Selector de catálogo con la acción «+» existente: agrega un valor nuevo sin
  * salir del formulario ni abrir otro modal, y devuelve el foco al selector.
  */
-function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgregado, areaId, sinOpciones, ayuda }: {
-  tipo: Exclude<TipoCatalogo, 'sedes'>; label: string; valor: string; error?: string
-  opciones: CatalogoItemDto[]; onCambio: (id: string) => void; onAgregado: (item: CatalogoItemDto) => void
+function SelectCatalogo({
+  tipo,
+  label,
+  valor,
+  error,
+  opciones,
+  onCambio,
+  onAgregado,
+  areaId,
+  sinOpciones,
+  ayuda,
+}: {
+  tipo: Exclude<TipoCatalogo, 'sedes'>
+  label: string
+  valor: string
+  error?: string
+  opciones: CatalogoItemDto[]
+  onCambio: (id: string) => void
+  onAgregado: (item: CatalogoItemDto) => void
   /** HU-15: solo puestos. Sin área elegida, el selector y el alta rápida quedan deshabilitados. */
   areaId?: string
   /** Texto de la opción vacía cuando no hay nada que elegir. */
@@ -93,7 +148,9 @@ function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgreg
   const mensaje = errorNuevo ?? error
   // Al salir del alta rápida (guardar o cancelar), el foco vuelve al selector.
   const volverAlSelect = useRef(false)
-  const devolverFoco = () => { volverAlSelect.current = true }
+  const devolverFoco = () => {
+    volverAlSelect.current = true
+  }
   useEffect(() => {
     if (!agregando && volverAlSelect.current) {
       volverAlSelect.current = false
@@ -107,7 +164,9 @@ function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgreg
     try {
       const item = await crearCatalogo(tipo, nombre, tipo === 'puestos' ? areaId : undefined)
       onAgregado(item)
-      setAgregando(false); setNombre(''); setErrorNuevo(null)
+      setAgregando(false)
+      setNombre('')
+      setErrorNuevo(null)
       devolverFoco()
     } catch (e) {
       setErrorNuevo(e instanceof Error ? e.message : 'No se pudo agregar')
@@ -117,52 +176,106 @@ function SelectCatalogo({ tipo, label, valor, error, opciones, onCambio, onAgreg
   }
 
   function cancelar() {
-    setAgregando(false); setNombre(''); setErrorNuevo(null)
+    setAgregando(false)
+    setNombre('')
+    setErrorNuevo(null)
     devolverFoco()
   }
 
   return (
-    <div className='min-w-0'>
-      <label htmlFor={id} className={claseLabel}>{agregando ? textos.nueva : label}</label>
+    <div className="min-w-0">
+      <label htmlFor={id} className={claseLabel}>
+        {agregando ? textos.nueva : label}
+      </label>
       {agregando ? (
-        <div className='flex gap-2' data-escape-local>
-          <input id={id} autoFocus className={claseControl} value={nombre} maxLength={120} placeholder={textos.nueva}
-            aria-invalid={!!mensaje || undefined} aria-describedby={mensaje ? `${id}-error` : undefined}
+        <div className="flex gap-2" data-escape-local>
+          <input
+            id={id}
+            autoFocus
+            className={claseControl}
+            value={nombre}
+            maxLength={120}
+            placeholder={textos.nueva}
+            aria-invalid={!!mensaje || undefined}
+            aria-describedby={mensaje ? `${id}-error` : undefined}
             onChange={(e) => setNombre(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') { e.preventDefault(); void agregar() }
-              if (e.key === 'Escape') { e.preventDefault(); cancelar() }
-            }} />
-          <IconButton etiqueta={`Guardar ${textos.singular}`} onClick={agregar} disabled={guardando || !nombre.trim()}
-            className='bg-ds-primary text-primary-foreground hover:bg-ds-primary-hover hover:text-primary-foreground'>
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                void agregar()
+              }
+              if (e.key === 'Escape') {
+                e.preventDefault()
+                cancelar()
+              }
+            }}
+          />
+          <IconButton
+            etiqueta={`Guardar ${textos.singular}`}
+            onClick={agregar}
+            disabled={guardando || !nombre.trim()}
+            className="bg-ds-primary text-primary-foreground hover:bg-ds-primary-hover hover:text-primary-foreground"
+          >
             <Check aria-hidden />
           </IconButton>
-          <IconButton etiqueta='Cancelar' onClick={cancelar} className='bg-ds-secondary'>
+          <IconButton etiqueta="Cancelar" onClick={cancelar} className="bg-ds-secondary">
             <X aria-hidden />
           </IconButton>
         </div>
       ) : (
-        <div className='flex gap-2'>
-          <Select ref={select} id={id} value={valor} onChange={(e) => onCambio(e.target.value)} disabled={bloqueado}
+        <div className="flex gap-2">
+          <Select
+            ref={select}
+            id={id}
+            value={valor}
+            onChange={(e) => onCambio(e.target.value)}
+            disabled={bloqueado}
             aria-invalid={!!mensaje || undefined}
-            aria-describedby={[mensaje && `${id}-error`, ayuda && `${id}-ayuda`].filter(Boolean).join(' ') || undefined}>
-            <option value=''>{opciones.length || !sinOpciones ? 'Selecciona…' : sinOpciones}</option>
-            {opciones.map((o) => <option key={o.id} value={o.id}>{o.nombre}</option>)}
+            aria-describedby={
+              [mensaje && `${id}-error`, ayuda && `${id}-ayuda`].filter(Boolean).join(' ') ||
+              undefined
+            }
+          >
+            <option value="">
+              {opciones.length || !sinOpciones ? 'Selecciona…' : sinOpciones}
+            </option>
+            {opciones.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.nombre}
+              </option>
+            ))}
           </Select>
-          <IconButton etiqueta={`Agregar ${textos.singular}`} onClick={() => setAgregando(true)} disabled={bloqueado}
-            className='border border-ds-input-border bg-ds-surface'>
+          <IconButton
+            etiqueta={`Agregar ${textos.singular}`}
+            onClick={() => setAgregando(true)}
+            disabled={bloqueado}
+            className="border border-ds-input-border bg-ds-surface"
+          >
             <Plus aria-hidden />
           </IconButton>
         </div>
       )}
-      {mensaje && <p id={`${id}-error`} className='mt-1 text-[12px] text-ds-danger'>{mensaje}</p>}
-      {ayuda && !agregando && <p id={`${id}-ayuda`} className='mt-1 text-[12px] text-ds-text-secondary'>{ayuda}</p>}
+      {mensaje && (
+        <p id={`${id}-error`} className="mt-1 text-[12px] text-ds-danger">
+          {mensaje}
+        </p>
+      )}
+      {ayuda && !agregando && (
+        <p id={`${id}-ayuda`} className="mt-1 text-[12px] text-ds-text-secondary">
+          {ayuda}
+        </p>
+      )}
     </div>
   )
 }
 
 /** Modal centrado «Agregar nuevo usuario» (§6 y §13.B), conectado al flujo real de HU-08. */
-export function NuevoUsuarioModal({ catalogos, onCatalogo, onCreado, onCerrar }: {
+export function NuevoUsuarioModal({
+  catalogos,
+  onCatalogo,
+  onCreado,
+  onCerrar,
+}: {
   catalogos: Record<TipoCatalogo, CatalogoItemDto[]>
   onCatalogo: (tipo: TipoCatalogo, item: CatalogoItemDto) => void
   onCreado: (resultado: CrearUsuarioResponseDto) => void
@@ -202,8 +315,12 @@ export function NuevoUsuarioModal({ catalogos, onCatalogo, onCreado, onCerrar }:
     try {
       const usuario = await sugerirUsuario(f.nombres, f.apellidos)
       sugerida.current = usuario
-      setF((actual) => (actual.usuario && actual.usuario !== f.usuario ? actual : { ...actual, usuario }))
-    } catch { /* la sugerencia es opcional */ }
+      setF((actual) =>
+        actual.usuario && actual.usuario !== f.usuario ? actual : { ...actual, usuario },
+      )
+    } catch {
+      /* la sugerencia es opcional */
+    }
   }
 
   async function enviar(evento: FormEvent<HTMLFormElement>) {
@@ -214,7 +331,11 @@ export function NuevoUsuarioModal({ catalogos, onCatalogo, onCreado, onCerrar }:
     setErrores(encontrados)
     if (Object.keys(encontrados).length) {
       const primero = Object.keys(encontrados)[0]
-      const mapa: Record<string, string> = { sedeId: 'nuevo-sedes', areaId: 'nuevo-areas', puestoId: 'nuevo-puestos' }
+      const mapa: Record<string, string> = {
+        sedeId: 'nuevo-sedes',
+        areaId: 'nuevo-areas',
+        puestoId: 'nuevo-puestos',
+      }
       document.getElementById(mapa[primero] ?? primero)?.focus()
       return
     }
@@ -248,82 +369,180 @@ export function NuevoUsuarioModal({ catalogos, onCatalogo, onCreado, onCerrar }:
       <Modal
         abierto
         onCerrar={pedirCierre}
-        titulo='Agregar nuevo usuario'
-        subtitulo='Completa la información del registro.'
+        titulo="Agregar nuevo usuario"
+        subtitulo="Completa la información del registro."
         ancho={520}
         cierreLigero={!guardando}
-        footer={(
+        footer={
           <>
-            <Button variante='secondary' bloque onClick={pedirCierre} disabled={guardando}>Cancelar</Button>
-            <Button type='submit' form='form-nuevo-usuario' bloque cargando={guardando}>
+            <Button variante="secondary" bloque onClick={pedirCierre} disabled={guardando}>
+              Cancelar
+            </Button>
+            <Button type="submit" form="form-nuevo-usuario" bloque cargando={guardando}>
               {guardando ? 'Creando…' : 'Crear usuario'}
             </Button>
           </>
-        )}
+        }
       >
-        <form id='form-nuevo-usuario' onSubmit={enviar} noValidate className='flex flex-col gap-3.5'>
+        <form
+          id="form-nuevo-usuario"
+          onSubmit={enviar}
+          noValidate
+          className="flex flex-col gap-3.5"
+        >
           {errorGeneral && <Alerta>{errorGeneral}</Alerta>}
-          <div className='grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3'>
-            <Field id='nombres' label='Nombres' error={errores.nombres}>
-              <input id='nombres' className={claseControl} value={f.nombres} maxLength={120} autoComplete='off'
-                onChange={(e) => cambiar('nombres', e.target.value)} />
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3">
+            <Field id="nombres" label="Nombres" error={errores.nombres}>
+              <input
+                id="nombres"
+                className={claseControl}
+                value={f.nombres}
+                maxLength={120}
+                autoComplete="off"
+                onChange={(e) => cambiar('nombres', e.target.value)}
+              />
             </Field>
-            <Field id='apellidos' label='Apellidos' error={errores.apellidos}>
-              <input id='apellidos' className={claseControl} value={f.apellidos} maxLength={120} autoComplete='off'
-                onChange={(e) => cambiar('apellidos', e.target.value)} />
+            <Field id="apellidos" label="Apellidos" error={errores.apellidos}>
+              <input
+                id="apellidos"
+                className={claseControl}
+                value={f.apellidos}
+                maxLength={120}
+                autoComplete="off"
+                onChange={(e) => cambiar('apellidos', e.target.value)}
+              />
             </Field>
           </div>
-          <Field id='usuario' label='Nombre de usuario' error={errores.usuario}
-            ayuda='Se sugiere a partir del nombre; puedes cambiarlo.'>
-            <input id='usuario' className={claseControl} value={f.usuario} maxLength={50} autoComplete='off'
-              onFocus={() => void sugerir()} onChange={(e) => cambiar('usuario', e.target.value.toLowerCase().replace(/\s/g, ''))} />
+          <Field
+            id="usuario"
+            label="Nombre de usuario"
+            error={errores.usuario}
+            ayuda="Se sugiere a partir del nombre; puedes cambiarlo."
+          >
+            <input
+              id="usuario"
+              className={claseControl}
+              value={f.usuario}
+              maxLength={50}
+              autoComplete="off"
+              onFocus={() => void sugerir()}
+              onChange={(e) => cambiar('usuario', e.target.value.toLowerCase().replace(/\s/g, ''))}
+            />
           </Field>
-          <div className='grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3'>
-            <Field id='tipoDocumento' label='Tipo de documento'>
-              <Select id='tipoDocumento' value={f.tipoDocumento}
-                onChange={(e) => cambiar('tipoDocumento', e.target.value as TipoDocumento)}>
-                <option value='DNI'>DNI</option>
-                <option value='CE'>Carné de extranjería</option>
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3">
+            <Field id="tipoDocumento" label="Tipo de documento">
+              <Select
+                id="tipoDocumento"
+                value={f.tipoDocumento}
+                onChange={(e) => cambiar('tipoDocumento', e.target.value as TipoDocumento)}
+              >
+                <option value="DNI">DNI</option>
+                <option value="CE">Carné de extranjería</option>
               </Select>
             </Field>
-            <Field id='numeroDocumento' label='Número' error={errores.numeroDocumento}
-              ayuda={esDni ? '8 dígitos' : '9 a 12 caracteres alfanuméricos'}>
-              <input id='numeroDocumento' className={claseControl} value={f.numeroDocumento} autoComplete='off'
-                inputMode={esDni ? 'numeric' : 'text'} maxLength={esDni ? 8 : 12}
-                onChange={(e) => cambiar('numeroDocumento', esDni
-                  ? e.target.value.replace(/\D/g, '')
-                  : e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} />
+            <Field
+              id="numeroDocumento"
+              label="Número"
+              error={errores.numeroDocumento}
+              ayuda={esDni ? '8 dígitos' : '9 a 12 caracteres alfanuméricos'}
+            >
+              <input
+                id="numeroDocumento"
+                className={claseControl}
+                value={f.numeroDocumento}
+                autoComplete="off"
+                inputMode={esDni ? 'numeric' : 'text'}
+                maxLength={esDni ? 8 : 12}
+                onChange={(e) =>
+                  cambiar(
+                    'numeroDocumento',
+                    esDni
+                      ? e.target.value.replace(/\D/g, '')
+                      : e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''),
+                  )
+                }
+              />
             </Field>
           </div>
-          <Field id='rol' label='Rol del usuario'>
-            <Select id='rol' value={f.rol} onChange={(e) => cambiar('rol', e.target.value as RolAsignable)}>
-              <option value='TRABAJADOR'>Trabajador</option>
-              <option value='SUPERVISOR'>Supervisor</option>
+          <Field id="rol" label="Rol del usuario">
+            <Select
+              id="rol"
+              value={f.rol}
+              onChange={(e) => cambiar('rol', e.target.value as RolAsignable)}
+            >
+              <option value="TRABAJADOR">Trabajador</option>
+              <option value="SUPERVISOR">Supervisor</option>
             </Select>
           </Field>
-          <div className='grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3'>
-            <SelectSede valor={f.sedeId} error={errores.sedeId} opciones={catalogos.sedes}
-              onCambio={(id) => cambiar('sedeId', id)} />
-            <SelectCatalogo tipo='areas' label='Área' valor={f.areaId} error={errores.areaId}
-              opciones={areasDisponibles} sinOpciones='No hay áreas activas'
-              onCambio={elegirArea} onAgregado={(item) => { onCatalogo('areas', item); elegirArea(item.id) }} />
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3">
+            <SelectSede
+              valor={f.sedeId}
+              error={errores.sedeId}
+              opciones={catalogos.sedes}
+              onCambio={(id) => cambiar('sedeId', id)}
+            />
+            <SelectCatalogo
+              tipo="areas"
+              label="Área"
+              valor={f.areaId}
+              error={errores.areaId}
+              opciones={areasDisponibles}
+              sinOpciones="No hay áreas activas"
+              onCambio={elegirArea}
+              onAgregado={(item) => {
+                onCatalogo('areas', item)
+                elegirArea(item.id)
+              }}
+            />
           </div>
           {/* HU-15: un puesto pertenece a una sola área; solo se ofrecen los del área elegida. */}
-          <SelectCatalogo tipo='puestos' label='Puesto de trabajo' valor={f.puestoId} error={errores.puestoId}
-            opciones={puestosDelArea} areaId={f.areaId}
+          <SelectCatalogo
+            tipo="puestos"
+            label="Puesto de trabajo"
+            valor={f.puestoId}
+            error={errores.puestoId}
+            opciones={puestosDelArea}
+            areaId={f.areaId}
             sinOpciones={f.areaId ? 'El área no tiene puestos activos' : 'Elige primero un área'}
-            ayuda={<>Solo puestos activos del área. <a href='/admin/areas-puestos' className='font-medium text-ds-accent underline'>Gestionar áreas y puestos</a></>}
+            ayuda={
+              <>
+                Solo puestos activos del área.{' '}
+                <a href="/admin/areas-puestos" className="font-medium text-ds-accent underline">
+                  Gestionar áreas y puestos
+                </a>
+              </>
+            }
             onCambio={(id) => cambiar('puestoId', id)}
-            onAgregado={(item) => { onCatalogo('puestos', item); cambiar('puestoId', item.id) }} />
-          <Field id='email' label='Correo electrónico (opcional)'>
-            <input id='email' type='email' className={claseControl} value={f.email} maxLength={254} autoComplete='off'
-              onChange={(e) => cambiar('email', e.target.value)} />
+            onAgregado={(item) => {
+              onCatalogo('puestos', item)
+              cambiar('puestoId', item.id)
+            }}
+          />
+          <Field id="email" label="Correo electrónico (opcional)">
+            <input
+              id="email"
+              type="email"
+              className={claseControl}
+              value={f.email}
+              maxLength={254}
+              autoComplete="off"
+              onChange={(e) => cambiar('email', e.target.value)}
+            />
           </Field>
-          <p className='text-[12px] text-ds-text-secondary'>Se generará una contraseña temporal.</p>
+          <p className="text-[12px] text-ds-text-secondary">Se generará una contraseña temporal.</p>
         </form>
       </Modal>
-      <ConfirmDialog abierto={descartar} titulo='¿Descartar cambios?' textoConfirmar='Descartar' destructiva
-        onCerrar={() => setDescartar(false)} onConfirmar={() => { setDescartar(false); onCerrar() }}>
+      <ConfirmDialog
+        abierto={descartar}
+        titulo="¿Descartar cambios?"
+        textoConfirmar="Descartar"
+        destructiva
+        onCerrar={() => setDescartar(false)}
+        onConfirmar={() => {
+          setDescartar(false)
+          onCerrar()
+        }}
+      >
         <p>Los datos ingresados en el formulario se perderán.</p>
       </ConfirmDialog>
     </>

@@ -37,12 +37,9 @@ describe('HU-17 HTTP y autorización', () => {
           useValue: {
             resolverSesion: (token?: string) => {
               if (
-                ![
-                  'SUPERVISOR',
-                  'ADMINISTRADOR_EMPRESA',
-                  'TRABAJADOR',
-                  'SUPERADMIN',
-                ].includes(token ?? '')
+                !['SUPERVISOR', 'ADMINISTRADOR_EMPRESA', 'TRABAJADOR', 'SUPERADMIN'].includes(
+                  token ?? '',
+                )
               )
                 return Promise.resolve(null);
               return Promise.resolve({
@@ -73,9 +70,7 @@ describe('HU-17 HTTP y autorización', () => {
   });
   beforeEach(() => {
     jest.clearAllMocks();
-    create.mockImplementation(({ data }) =>
-      Promise.resolve({ id: 'capacitacion-qa', ...data }),
-    );
+    create.mockImplementation(({ data }) => Promise.resolve({ id: 'capacitacion-qa', ...data }));
     findMany.mockResolvedValue([]);
   });
   afterAll(async () => {
@@ -99,22 +94,19 @@ describe('HU-17 HTTP y autorización', () => {
       expect(create).toHaveBeenCalledTimes(1);
     },
   );
-  it.each([
-    'titulo',
-    'descripcion',
-    'categoria',
-    'duracionMinutos',
-    'intentos',
-  ])('POST sin %s: 400 y ninguna escritura', async (campo) => {
-    const body = { ...datos };
-    delete body[campo];
-    await request(app.getHttpServer())
-      .post('/api/capacitaciones')
-      .set('Cookie', 'apollo_access=SUPERVISOR')
-      .send(body)
-      .expect(400);
-    expect(create).not.toHaveBeenCalled();
-  });
+  it.each(['titulo', 'descripcion', 'categoria', 'duracionMinutos', 'intentos'])(
+    'POST sin %s: 400 y ninguna escritura',
+    async (campo) => {
+      const body = { ...datos };
+      delete body[campo];
+      await request(app.getHttpServer())
+        .post('/api/capacitaciones')
+        .set('Cookie', 'apollo_access=SUPERVISOR')
+        .send(body)
+        .expect(400);
+      expect(create).not.toHaveBeenCalled();
+    },
+  );
   it.each([
     { titulo: '  ' },
     { notaMinima: null },
@@ -131,58 +123,44 @@ describe('HU-17 HTTP y autorización', () => {
       .expect(400);
     expect(create).not.toHaveBeenCalled();
   });
-  it.each([0, 20])(
-    'POST nota %s conserva el límite permitido',
-    async (notaMinima) => {
-      const response = await request(app.getHttpServer())
-        .post('/api/capacitaciones')
-        .set('Cookie', 'apollo_access=SUPERVISOR')
-        .send({ ...datos, notaMinima })
-        .expect(201);
-      expect((response.body as { notaMinima: number }).notaMinima).toBe(
-        notaMinima,
-      );
-    },
-  );
-  it.each(['TRABAJADOR', 'SUPERADMIN'])(
-    '%s no puede crear ni listar: 403',
-    async (rol) => {
-      await request(app.getHttpServer())
-        .post('/api/capacitaciones')
-        .set('Cookie', `apollo_access=${rol}`)
-        .send(datos)
-        .expect(403);
-      await request(app.getHttpServer())
-        .get('/api/capacitaciones')
-        .set('Cookie', `apollo_access=${rol}`)
-        .expect(403);
-      expect(create).not.toHaveBeenCalled();
-      expect(findMany).not.toHaveBeenCalled();
-    },
-  );
-  it('sin sesión: 401 y ninguna escritura', async () => {
+  it.each([0, 20])('POST nota %s conserva el límite permitido', async (notaMinima) => {
+    const response = await request(app.getHttpServer())
+      .post('/api/capacitaciones')
+      .set('Cookie', 'apollo_access=SUPERVISOR')
+      .send({ ...datos, notaMinima })
+      .expect(201);
+    expect((response.body as { notaMinima: number }).notaMinima).toBe(notaMinima);
+  });
+  it.each(['TRABAJADOR', 'SUPERADMIN'])('%s no puede crear ni listar: 403', async (rol) => {
     await request(app.getHttpServer())
       .post('/api/capacitaciones')
+      .set('Cookie', `apollo_access=${rol}`)
       .send(datos)
-      .expect(401);
+      .expect(403);
+    await request(app.getHttpServer())
+      .get('/api/capacitaciones')
+      .set('Cookie', `apollo_access=${rol}`)
+      .expect(403);
+    expect(create).not.toHaveBeenCalled();
+    expect(findMany).not.toHaveBeenCalled();
+  });
+  it('sin sesión: 401 y ninguna escritura', async () => {
+    await request(app.getHttpServer()).post('/api/capacitaciones').send(datos).expect(401);
     await request(app.getHttpServer()).get('/api/capacitaciones').expect(401);
     expect(create).not.toHaveBeenCalled();
   });
-  it.each(['SUPERVISOR', 'ADMINISTRADOR_EMPRESA'])(
-    'GET %s filtra en servidor',
-    async (rol) => {
-      await request(app.getHttpServer())
-        .get('/api/capacitaciones')
-        .set('Cookie', `apollo_access=${rol}`)
-        .expect(200);
-      expect(findMany).toHaveBeenCalledWith(
-        expect.objectContaining({
-          where: {
-            empresaId: 'empresa-a',
-            ...(rol === 'SUPERVISOR' ? { creadoPorId: 'creador' } : {}),
-          },
-        }),
-      );
-    },
-  );
+  it.each(['SUPERVISOR', 'ADMINISTRADOR_EMPRESA'])('GET %s filtra en servidor', async (rol) => {
+    await request(app.getHttpServer())
+      .get('/api/capacitaciones')
+      .set('Cookie', `apollo_access=${rol}`)
+      .expect(200);
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          empresaId: 'empresa-a',
+          ...(rol === 'SUPERVISOR' ? { creadoPorId: 'creador' } : {}),
+        },
+      }),
+    );
+  });
 });

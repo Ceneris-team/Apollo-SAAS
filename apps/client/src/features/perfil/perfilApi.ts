@@ -30,7 +30,10 @@ export interface Perfil {
   fotoUrl: string | null
 }
 
-export type DatosPerfil = Pick<Perfil, 'nombres' | 'apellidos' | 'email' | 'telefono' | 'regionPerfil'>
+export type DatosPerfil = Pick<
+  Perfil,
+  'nombres' | 'apellidos' | 'email' | 'telefono' | 'regionPerfil'
+>
 export type FrecuenciaResumen = 'DIARIA' | 'SEMANAL' | 'MENSUAL' | 'DESACTIVADA'
 
 export interface PreferenciasPerfil {
@@ -57,7 +60,7 @@ async function consultar<T>(ruta: string, init?: RequestInit): Promise<T> {
     const mensaje = Array.isArray(datos?.message) ? datos.message.join(' ') : datos?.message
     throw new Error(typeof mensaje === 'string' ? mensaje : 'No se pudo completar la solicitud.')
   }
-  return respuesta.status === 204 ? undefined as T : respuesta.json()
+  return respuesta.status === 204 ? (undefined as T) : respuesta.json()
 }
 
 function json(method: 'PATCH' | 'PUT', body: object): RequestInit {
@@ -66,28 +69,41 @@ function json(method: 'PATCH' | 'PUT', body: object): RequestInit {
 
 export const perfilApi = {
   obtener: (signal?: AbortSignal) => consultar<Perfil>('', { signal }),
-  actualizar: (datos: Partial<DatosPerfil> & { passwordActual?: string }) => consultar<Perfil>('', json('PATCH', datos)),
+  actualizar: (datos: Partial<DatosPerfil> & { passwordActual?: string }) =>
+    consultar<Perfil>('', json('PATCH', datos)),
   guardarFoto: (foto: File) => {
     const body = new FormData()
     body.append('foto', foto)
     return consultar<Perfil>('/foto', { method: 'PUT', body })
   },
   quitarFoto: () => consultar<Perfil>('/foto', { method: 'DELETE' }),
-  preferencias: (signal?: AbortSignal) => consultar<PreferenciasPerfil>('/preferencias', { signal }),
+  preferencias: (signal?: AbortSignal) =>
+    consultar<PreferenciasPerfil>('/preferencias', { signal }),
   guardarPreferencias: (datos: PreferenciasPerfil) =>
     consultar<PreferenciasPerfil>('/preferencias', json('PUT', datos)),
   cambiarPassword: (passwordActual: string, passwordNueva: string, passwordConfirmacion: string) =>
-    consultar<Perfil>('/seguridad/password', json('PATCH', { passwordActual, passwordNueva, passwordConfirmacion })),
+    consultar<Perfil>(
+      '/seguridad/password',
+      json('PATCH', { passwordActual, passwordNueva, passwordConfirmacion }),
+    ),
   sesiones: (signal?: AbortSignal) => consultar<SesionPerfil[]>('/seguridad/sesiones', { signal }),
   revocarSesiones: (id?: string) =>
-    consultar<void>(`/seguridad/sesiones${id ? `/${encodeURIComponent(id)}` : ''}`, { method: 'DELETE' }),
+    consultar<void>(`/seguridad/sesiones${id ? `/${encodeURIComponent(id)}` : ''}`, {
+      method: 'DELETE',
+    }),
 }
 
 export function fechaPerfil(fecha: string, region: RegionPerfil) {
   const { idioma, zona } = REGIONES[region]
-  return new Intl.DateTimeFormat(idioma, { dateStyle: 'medium', timeStyle: 'short', timeZone: zona }).format(new Date(fecha))
+  return new Intl.DateTimeFormat(idioma, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: zona,
+  }).format(new Date(fecha))
 }
 
 export function mensajePerfil(error: unknown) {
-  return error instanceof Error && !(error instanceof TypeError) ? error.message : 'No se pudo conectar con Apollo.'
+  return error instanceof Error && !(error instanceof TypeError)
+    ? error.message
+    : 'No se pudo conectar con Apollo.'
 }

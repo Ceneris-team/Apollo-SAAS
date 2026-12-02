@@ -8,14 +8,7 @@ const HASH_LENGTH = 32;
 
 export function hashPassword(password: string) {
   const salt = randomBytes(16);
-  return derive(
-    password,
-    salt,
-    MEMORY_KIB,
-    ITERATIONS,
-    PARALLELISM,
-    HASH_LENGTH,
-  ).then(
+  return derive(password, salt, MEMORY_KIB, ITERATIONS, PARALLELISM, HASH_LENGTH).then(
     (hash) =>
       `$argon2id$v=19$m=${MEMORY_KIB},t=${ITERATIONS},p=${PARALLELISM}$${salt.toString('base64').replace(/=+$/, '')}$${hash.toString('base64').replace(/=+$/, '')}`,
   );

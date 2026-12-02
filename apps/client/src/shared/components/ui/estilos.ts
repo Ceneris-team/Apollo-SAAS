@@ -18,6 +18,11 @@ export const claseCelda = 'px-4 py-2.5 align-middle text-ds-text'
 
 /** Iniciales para avatares (máximo 2 letras). */
 export function iniciales(...partes: (string | null | undefined)[]) {
-  return partes.map((p) => p?.trim().charAt(0) ?? '').join('').toUpperCase().slice(0, 2) || '?'
+  return (
+    partes
+      .map((p) => p?.trim().charAt(0) ?? '')
+      .join('')
+      .toUpperCase()
+      .slice(0, 2) || '?'
+  )
 }
-

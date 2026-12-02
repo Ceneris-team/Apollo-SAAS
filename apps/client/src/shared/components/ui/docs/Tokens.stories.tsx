@@ -7,11 +7,36 @@ const GRUPOS: { titulo: string; tokens: Token[] }[] = [
   {
     titulo: 'Marca (cambian con el tema de la empresa)',
     tokens: [
-      { variable: '--primary', clase: 'bg-primary', uso: 'Botón principal, elementos de marca', marca: true },
-      { variable: '--primary-hover', clase: 'bg-primary-hover', uso: 'Hover del botón principal', marca: true },
-      { variable: '--accent-strong', clase: 'text-accent-strong', uso: 'Enlaces, iconos destacados, foco', marca: true },
-      { variable: '--accent', clase: 'bg-accent', uso: 'Fondo suave de elementos activos y hover de menús', marca: true },
-      { variable: '--ring', clase: 'ring-ring', uso: 'Anillo de foco (sigue al acento)', marca: true },
+      {
+        variable: '--primary',
+        clase: 'bg-primary',
+        uso: 'Botón principal, elementos de marca',
+        marca: true,
+      },
+      {
+        variable: '--primary-hover',
+        clase: 'bg-primary-hover',
+        uso: 'Hover del botón principal',
+        marca: true,
+      },
+      {
+        variable: '--accent-strong',
+        clase: 'text-accent-strong',
+        uso: 'Enlaces, iconos destacados, foco',
+        marca: true,
+      },
+      {
+        variable: '--accent',
+        clase: 'bg-accent',
+        uso: 'Fondo suave de elementos activos y hover de menús',
+        marca: true,
+      },
+      {
+        variable: '--ring',
+        clase: 'ring-ring',
+        uso: 'Anillo de foco (sigue al acento)',
+        marca: true,
+      },
     ],
   },
   {
@@ -33,7 +58,11 @@ const GRUPOS: { titulo: string; tokens: Token[] }[] = [
       { variable: '--success', clase: 'text-success', uso: 'Activo, al día' },
       { variable: '--success-subtle', clase: 'bg-success-subtle', uso: 'Fondo de estado activo' },
       { variable: '--inactive', clase: 'text-inactive', uso: 'Inactivo, suspendido' },
-      { variable: '--inactive-subtle', clase: 'bg-inactive-subtle', uso: 'Fondo de estado inactivo' },
+      {
+        variable: '--inactive-subtle',
+        clase: 'bg-inactive-subtle',
+        uso: 'Fondo de estado inactivo',
+      },
       { variable: '--destructive', clase: 'bg-destructive', uso: 'Acciones destructivas, errores' },
       { variable: '--destructive-subtle', clase: 'bg-destructive-subtle', uso: 'Fondo de errores' },
     ],
@@ -62,31 +91,36 @@ const TODAS = GRUPOS.flatMap((g) => g.tokens.map((t) => t.variable))
 function TablaTokens() {
   const valores = useValores(TODAS)
   return (
-    <div className='flex flex-col gap-8'>
+    <div className="flex flex-col gap-8">
       {GRUPOS.map((grupo) => (
         <section key={grupo.titulo}>
-          <h3 className='mb-3 text-[15px] font-semibold text-foreground'>{grupo.titulo}</h3>
-          <div className='overflow-hidden rounded-ds-card border border-border bg-card'>
-            <table className='w-full text-left text-[13px]'>
-              <thead className='bg-field text-[12px] text-muted-foreground'>
+          <h3 className="mb-3 text-[15px] font-semibold text-foreground">{grupo.titulo}</h3>
+          <div className="overflow-hidden rounded-ds-card border border-border bg-card">
+            <table className="w-full text-left text-[13px]">
+              <thead className="bg-field text-[12px] text-muted-foreground">
                 <tr>
-                  <th className='px-4 py-2.5 font-medium'>Muestra</th>
-                  <th className='px-4 py-2.5 font-medium'>Variable</th>
-                  <th className='px-4 py-2.5 font-medium'>Utilidad</th>
-                  <th className='px-4 py-2.5 font-medium'>Valor actual</th>
-                  <th className='px-4 py-2.5 font-medium'>Uso</th>
+                  <th className="px-4 py-2.5 font-medium">Muestra</th>
+                  <th className="px-4 py-2.5 font-medium">Variable</th>
+                  <th className="px-4 py-2.5 font-medium">Utilidad</th>
+                  <th className="px-4 py-2.5 font-medium">Valor actual</th>
+                  <th className="px-4 py-2.5 font-medium">Uso</th>
                 </tr>
               </thead>
-              <tbody className='divide-y divide-border'>
+              <tbody className="divide-y divide-border">
                 {grupo.tokens.map((t) => (
                   <tr key={t.variable}>
-                    <td className='px-4 py-2.5'>
-                      <span className='block size-8 rounded-ds-control border border-border' style={{ background: `var(${t.variable})` }} />
+                    <td className="px-4 py-2.5">
+                      <span
+                        className="block size-8 rounded-ds-control border border-border"
+                        style={{ background: `var(${t.variable})` }}
+                      />
                     </td>
-                    <td className='px-4 py-2.5 font-mono text-[12px]'>{t.variable}</td>
-                    <td className='px-4 py-2.5 font-mono text-[12px]'>{t.clase}</td>
-                    <td className='px-4 py-2.5 font-mono text-[12px] text-muted-foreground'>{valores[t.variable]}</td>
-                    <td className='px-4 py-2.5 text-muted-foreground'>{t.uso}</td>
+                    <td className="px-4 py-2.5 font-mono text-[12px]">{t.variable}</td>
+                    <td className="px-4 py-2.5 font-mono text-[12px]">{t.clase}</td>
+                    <td className="px-4 py-2.5 font-mono text-[12px] text-muted-foreground">
+                      {valores[t.variable]}
+                    </td>
+                    <td className="px-4 py-2.5 text-muted-foreground">{t.uso}</td>
                   </tr>
                 ))}
               </tbody>

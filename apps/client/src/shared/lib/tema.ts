@@ -5,7 +5,10 @@ let aplicadas: string[] = []
 
 export function variablesMarca(tema: TemaEmpresa | null | undefined): Record<string, string> {
   return Object.fromEntries(
-    Object.entries(variablesTema(tema)).map(([token, valor]) => [`--marca-${token.slice(2)}`, valor]),
+    Object.entries(variablesTema(tema)).map(([token, valor]) => [
+      `--marca-${token.slice(2)}`,
+      valor,
+    ]),
   )
 }
 

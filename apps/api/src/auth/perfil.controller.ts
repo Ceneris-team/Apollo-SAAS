@@ -16,11 +16,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service';
 import { CambiarClavePerfilDto } from './cambiar-password.dto';
-import {
-  FamiliaSesionActual,
-  UsuarioActual,
-  type UsuarioSesion,
-} from './decoradores';
+import { FamiliaSesionActual, UsuarioActual, type UsuarioSesion } from './decoradores';
 import { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
 import { MAX_FOTO_PERFIL, PerfilService } from './perfil.service';
 
@@ -39,10 +35,7 @@ export class PerfilController {
 
   @Patch()
   @Header('Cache-Control', 'no-store')
-  actualizar(
-    @UsuarioActual() usuario: UsuarioSesion,
-    @Body() dto: ActualizarPerfilDto,
-  ) {
+  actualizar(@UsuarioActual() usuario: UsuarioSesion, @Body() dto: ActualizarPerfilDto) {
     return this.perfil.actualizar(usuario.id, dto);
   }
 
@@ -56,9 +49,7 @@ export class PerfilController {
   }
 
   @Put('foto')
-  @UseInterceptors(
-    FileInterceptor('foto', { limits: { fileSize: MAX_FOTO_PERFIL } }),
-  )
+  @UseInterceptors(FileInterceptor('foto', { limits: { fileSize: MAX_FOTO_PERFIL } }))
   guardarFoto(
     @UsuarioActual() usuario: UsuarioSesion,
     @UploadedFile() archivo?: Express.Multer.File,
@@ -78,10 +69,7 @@ export class PerfilController {
   }
 
   @Put('preferencias')
-  guardarPreferencias(
-    @UsuarioActual() usuario: UsuarioSesion,
-    @Body() dto: PreferenciasPerfilDto,
-  ) {
+  guardarPreferencias(@UsuarioActual() usuario: UsuarioSesion, @Body() dto: PreferenciasPerfilDto) {
     return this.perfil.guardarPreferencias(usuario, dto);
   }
 
@@ -98,19 +86,13 @@ export class PerfilController {
 
   @Get('seguridad/sesiones')
   @Header('Cache-Control', 'no-store')
-  sesiones(
-    @UsuarioActual() usuario: UsuarioSesion,
-    @FamiliaSesionActual() familiaId: string,
-  ) {
+  sesiones(@UsuarioActual() usuario: UsuarioSesion, @FamiliaSesionActual() familiaId: string) {
     return this.perfil.sesiones(usuario.id, familiaId);
   }
 
   @Delete('seguridad/sesiones')
   @HttpCode(204)
-  revocarOtras(
-    @UsuarioActual() usuario: UsuarioSesion,
-    @FamiliaSesionActual() familiaId: string,
-  ) {
+  revocarOtras(@UsuarioActual() usuario: UsuarioSesion, @FamiliaSesionActual() familiaId: string) {
     return this.perfil.revocarSesiones(usuario.id, familiaId);
   }
 

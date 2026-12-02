@@ -1,0 +1,72 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "HT-10 durable background work queue and dead-letter queue",
+  "Parameters": {
+    "MainQueueName": {
+      "Type": "String",
+      "Default": "apollo-background-jobs",
+      "MaxLength": 80,
+      "AllowedPattern": "^[A-Za-z0-9_-]+$"
+    },
+    "DeadLetterQueueName": {
+      "Type": "String",
+      "Default": "apollo-background-jobs-dlq",
+      "MaxLength": 80,
+      "AllowedPattern": "^[A-Za-z0-9_-]+$"
+    }
+  },
+  "Resources": {
+    "DeadLetterQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": {
+          "Ref": "DeadLetterQueueName"
+        },
+        "MessageRetentionPeriod": 1209600,
+        "SqsManagedSseEnabled": true
+      }
+    },
+    "MainQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": {
+          "Ref": "MainQueueName"
+        },
+        "MessageRetentionPeriod": 345600,
+        "ReceiveMessageWaitTimeSeconds": 20,
+        "VisibilityTimeout": 60,
+        "SqsManagedSseEnabled": true,
+        "RedrivePolicy": {
+          "deadLetterTargetArn": {
+            "Fn::GetAtt": ["DeadLetterQueue", "Arn"]
+          },
+          "maxReceiveCount": 4
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "MainQueueUrl": {
+      "Description": "Set as SQS_QUEUE_URL for producers and workers",
+      "Value": {
+        "Ref": "MainQueue"
+      }
+    },
+    "MainQueueArn": {
+      "Value": {
+        "Fn::GetAtt": ["MainQueue", "Arn"]
+      }
+    },
+    "DeadLetterQueueUrl": {
+      "Description": "For controlled support inspection and redrive",
+      "Value": {
+        "Ref": "DeadLetterQueue"
+      }
+    },
+    "DeadLetterQueueArn": {
+      "Value": {
+        "Fn::GetAtt": ["DeadLetterQueue", "Arn"]
+      }
+    }
+  }
+}

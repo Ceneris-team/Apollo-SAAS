@@ -1,5 +1,16 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { CircleCheck, CircleX, FileUp, KeyRound, ListFilter, Plus, RotateCcw, Search, UserX, Users } from 'lucide-react'
+import {
+  CircleCheck,
+  CircleX,
+  FileUp,
+  KeyRound,
+  ListFilter,
+  Plus,
+  RotateCcw,
+  Search,
+  UserX,
+  Users,
+} from 'lucide-react'
 import type {
   BuscarUsuariosFiltros,
   BuscarUsuariosResponseDto,
@@ -14,14 +25,36 @@ import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { ActionMenu } from '../../../shared/components/ui/ActionMenu'
 import { Button } from '../../../shared/components/ui/Button'
 import {
-  Avatar, DataPanel, DataTable, EmptyState, PageHeader, Pagination, StatCard, StatusBadge,
+  Avatar,
+  DataPanel,
+  DataTable,
+  EmptyState,
+  PageHeader,
+  Pagination,
+  StatCard,
+  StatusBadge,
 } from '../../../shared/components/ui/DataDisplay'
-import { ConfirmDialog, CredentialDialog, type DatosCredencial } from '../../../shared/components/ui/Dialogs'
+import {
+  ConfirmDialog,
+  CredentialDialog,
+  type DatosCredencial,
+} from '../../../shared/components/ui/Dialogs'
 import { Alerta, Select } from '../../../shared/components/ui/Field'
-import { claseCelda, claseControl, claseFila, claseLabel, iniciales } from '../../../shared/components/ui/estilos'
+import {
+  claseCelda,
+  claseControl,
+  claseFila,
+  claseLabel,
+  iniciales,
+} from '../../../shared/components/ui/estilos'
 import { NuevoUsuarioModal } from './NuevoUsuarioModal'
 import { CargaUsuariosModal } from './CargaUsuariosModal'
-import { buscarUsuarios, cambiarActivoUsuario, listarCatalogo, restablecerPassword } from './usuariosApi'
+import {
+  buscarUsuarios,
+  cambiarActivoUsuario,
+  listarCatalogo,
+  restablecerPassword,
+} from './usuariosApi'
 
 const ROLES: Record<UsuarioListadoDto['rol'], string> = {
   ADMINISTRADOR_EMPRESA: 'Administrador',
@@ -81,7 +114,8 @@ const TEXTO_ACCION: Record<Accion, { titulo: string; boton: string; detalle: str
   desactivar: {
     titulo: 'Desactivar usuario',
     boton: 'Desactivar',
-    detalle: 'no podrá iniciar sesión y se cerrarán sus sesiones abiertas. Su historial se conserva y puedes reactivarlo cuando quieras.',
+    detalle:
+      'no podrá iniciar sesión y se cerrarán sus sesiones abiertas. Su historial se conserva y puedes reactivarlo cuando quieras.',
   },
   reactivar: {
     titulo: 'Reactivar usuario',
@@ -91,13 +125,22 @@ const TEXTO_ACCION: Record<Accion, { titulo: string; boton: string; detalle: str
   restablecer: {
     titulo: 'Restablecer contraseña',
     boton: 'Restablecer',
-    detalle: 'recibirá una nueva contraseña temporal y deberá cambiarla en su próximo ingreso. La contraseña anterior deja de funcionar.',
+    detalle:
+      'recibirá una nueva contraseña temporal y deberá cambiarla en su próximo ingreso. La contraseña anterior deja de funcionar.',
   },
 }
 
-const NOTAS_CREDENCIAL = ['La contraseña solo se muestra una vez.', 'Deberá cambiarla al iniciar sesión.']
+const NOTAS_CREDENCIAL = [
+  'La contraseña solo se muestra una vez.',
+  'Deberá cambiarla al iniciar sesión.',
+]
 
-function credencialDe(titulo: string, descripcion: string, u: Pick<UsuarioListadoDto, 'nombres' | 'apellidos' | 'usuario'>, password: string): DatosCredencial {
+function credencialDe(
+  titulo: string,
+  descripcion: string,
+  u: Pick<UsuarioListadoDto, 'nombres' | 'apellidos' | 'usuario'>,
+  password: string,
+): DatosCredencial {
   return {
     titulo,
     descripcion,
@@ -126,12 +169,18 @@ function useIndicadores() {
       setError(true)
     }
   }, [])
-  useEffect(() => { void cargar() }, [cargar])
+  useEffect(() => {
+    void cargar()
+  }, [cargar])
   return { valores, error, recargar: cargar }
 }
 
 export function UsuariosPage() {
-  const [catalogos, setCatalogos] = useState<Record<TipoCatalogo, CatalogoItemDto[]>>({ sedes: [], areas: [], puestos: [] })
+  const [catalogos, setCatalogos] = useState<Record<TipoCatalogo, CatalogoItemDto[]>>({
+    sedes: [],
+    areas: [],
+    puestos: [],
+  })
   const [errorCatalogos, setErrorCatalogos] = useState<string | null>(null)
   const [filtros, setFiltros] = useState(FILTROS_VACIOS)
   const [pagina, setPagina] = useState(1)
@@ -143,7 +192,9 @@ export function UsuariosPage() {
   const [nuevo, setNuevo] = useState(false)
   const [carga, setCarga] = useState(false)
   const [credencial, setCredencial] = useState<DatosCredencial | null>(null)
-  const [pendiente, setPendiente] = useState<{ usuario: UsuarioListadoDto; accion: Accion } | null>(null)
+  const [pendiente, setPendiente] = useState<{ usuario: UsuarioListadoDto; accion: Accion } | null>(
+    null,
+  )
   const [guardandoAccion, setGuardandoAccion] = useState(false)
   const [errorAccion, setErrorAccion] = useState<string | null>(null)
   const indicadores = useIndicadores()
@@ -159,9 +210,13 @@ export function UsuariosPage() {
     setErrorCatalogos(null)
     void Promise.all([listarCatalogo('sedes'), listarCatalogo('areas'), listarCatalogo('puestos')])
       .then(([sedes, areas, puestos]) => setCatalogos({ sedes, areas, puestos }))
-      .catch((e) => setErrorCatalogos(e instanceof Error ? e.message : 'No se pudieron cargar los catálogos'))
+      .catch((e) =>
+        setErrorCatalogos(e instanceof Error ? e.message : 'No se pudieron cargar los catálogos'),
+      )
   }, [])
-  useEffect(() => { cargarCatalogos() }, [cargarCatalogos])
+  useEffect(() => {
+    cargarCatalogos()
+  }, [cargarCatalogos])
 
   // Búsqueda en vivo contra el API con debounce; ignora respuestas obsoletas.
   useEffect(() => {
@@ -175,20 +230,23 @@ export function UsuariosPage() {
       return
     }
     const id = ++peticion.current
-    const temporizador = window.setTimeout(async () => {
-      setCargando(true)
-      try {
-        const r = await buscarUsuarios(JSON.parse(clave) as BuscarUsuariosFiltros, pagina)
-        if (id !== peticion.current) return
-        setResultado(r)
-        setError(null)
-      } catch (e) {
-        if (id !== peticion.current) return
-        setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
-      } finally {
-        if (id === peticion.current) setCargando(false)
-      }
-    }, cambioFiltros ? 350 : 0)
+    const temporizador = window.setTimeout(
+      async () => {
+        setCargando(true)
+        try {
+          const r = await buscarUsuarios(JSON.parse(clave) as BuscarUsuariosFiltros, pagina)
+          if (id !== peticion.current) return
+          setResultado(r)
+          setError(null)
+        } catch (e) {
+          if (id !== peticion.current) return
+          setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
+        } finally {
+          if (id === peticion.current) setCargando(false)
+        }
+      },
+      cambioFiltros ? 350 : 0,
+    )
     return () => window.clearTimeout(temporizador)
   }, [clave, pagina, version])
 
@@ -196,11 +254,19 @@ export function UsuariosPage() {
     setFiltros((f) => ({ ...f, ...cambios }))
     setPagina(1)
   }
-  const limpiar = () => { setFiltros(FILTROS_VACIOS); setPagina(1) }
+  const limpiar = () => {
+    setFiltros(FILTROS_VACIOS)
+    setPagina(1)
+  }
   const recargar = () => setVersion((v) => v + 1)
 
   const agregarCatalogo = (tipo: TipoCatalogo, item: CatalogoItemDto) =>
-    setCatalogos((c) => ({ ...c, [tipo]: [...c[tipo], item].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base', numeric: true })) }))
+    setCatalogos((c) => ({
+      ...c,
+      [tipo]: [...c[tipo], item].sort((a, b) =>
+        a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base', numeric: true }),
+      ),
+    }))
 
   async function confirmarAccion() {
     if (!pendiente) return
@@ -211,10 +277,20 @@ export function UsuariosPage() {
       if (accion === 'restablecer') {
         const { passwordTemporal } = await restablecerPassword(usuario.id)
         setPendiente(null)
-        setCredencial(credencialDe('Contraseña restablecida', 'Se generó una nueva contraseña temporal.', usuario, passwordTemporal))
+        setCredencial(
+          credencialDe(
+            'Contraseña restablecida',
+            'Se generó una nueva contraseña temporal.',
+            usuario,
+            passwordTemporal,
+          ),
+        )
       } else {
         await cambiarActivoUsuario(usuario.id, accion === 'reactivar')
-        notify.success(accion === 'reactivar' ? 'Usuario reactivado' : 'Usuario desactivado', usuario.usuario)
+        notify.success(
+          accion === 'reactivar' ? 'Usuario reactivado' : 'Usuario desactivado',
+          usuario.usuario,
+        )
         setPendiente(null)
         void indicadores.recargar()
       }
@@ -229,173 +305,341 @@ export function UsuariosPage() {
   const secundarios = [filtros.sedeId, filtros.puestoId, filtros.documento].filter(Boolean).length
   const hayFiltros = Object.values(filtros).some(Boolean)
   const usuarios = resultado?.items ?? []
-  const total = indicadores.valores ? indicadores.valores.activos + indicadores.valores.inactivos : null
+  const total = indicadores.valores
+    ? indicadores.valores.activos + indicadores.valores.inactivos
+    : null
   const notaIndicador = indicadores.error ? 'No disponible' : undefined
   const desde = resultado && resultado.total > 0 ? (resultado.pagina - 1) * resultado.tamano + 1 : 0
   const hasta = resultado ? Math.min(resultado.pagina * resultado.tamano, resultado.total) : 0
 
   return (
-    <AdminLayout rol='ADMINISTRADOR_EMPRESA' modulo='Usuarios'>
+    <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Usuarios">
       <PageHeader
-        titulo='Usuarios'
-        descripcion='Gestiona los usuarios y sus accesos dentro de tu empresa.'
-        accion={(
-          <div className='flex flex-wrap gap-2'>
-            <Button variante='outline' onClick={() => setCarga(true)}><FileUp aria-hidden />Cargar Excel</Button>
-            <Button onClick={() => setNuevo(true)}><Plus aria-hidden />Nuevo usuario</Button>
+        titulo="Usuarios"
+        descripcion="Gestiona los usuarios y sus accesos dentro de tu empresa."
+        accion={
+          <div className="flex flex-wrap gap-2">
+            <Button variante="outline" onClick={() => setCarga(true)}>
+              <FileUp aria-hidden />
+              Cargar Excel
+            </Button>
+            <Button onClick={() => setNuevo(true)}>
+              <Plus aria-hidden />
+              Nuevo usuario
+            </Button>
           </div>
-        )}
+        }
       />
 
-      <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
-        <StatCard etiqueta='Total usuarios' valor={indicadores.error ? null : total} icono={<Users />} nota={notaIndicador} />
-        <StatCard etiqueta='Activos' valor={indicadores.error ? null : indicadores.valores?.activos ?? null}
-          icono={<CircleCheck className='text-ds-active' />} nota={notaIndicador} />
-        <StatCard etiqueta='Inactivos' valor={indicadores.error ? null : indicadores.valores?.inactivos ?? null}
-          icono={<CircleX />} nota={notaIndicador} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard
+          etiqueta="Total usuarios"
+          valor={indicadores.error ? null : total}
+          icono={<Users />}
+          nota={notaIndicador}
+        />
+        <StatCard
+          etiqueta="Activos"
+          valor={indicadores.error ? null : (indicadores.valores?.activos ?? null)}
+          icono={<CircleCheck className="text-ds-active" />}
+          nota={notaIndicador}
+        />
+        <StatCard
+          etiqueta="Inactivos"
+          valor={indicadores.error ? null : (indicadores.valores?.inactivos ?? null)}
+          icono={<CircleX />}
+          nota={notaIndicador}
+        />
       </div>
 
       <DataPanel
-        titulo='Listado de usuarios'
-        contador={resultado ? `${resultado.total.toLocaleString('es-PE')} ${resultado.total === 1 ? 'registro' : 'registros'}` : undefined}
-        toolbar={(
-          <form role='search' aria-label='Buscar usuarios' onSubmit={(e) => { e.preventDefault(); recargar() }}>
-            <div className='flex flex-col gap-3 lg:flex-row'>
-              <div className='relative min-w-0 flex-1'>
-                <label htmlFor='buscar-usuarios' className='sr-only'>Buscar por nombre, usuario o DNI</label>
-                <Search aria-hidden className='pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ds-text-secondary' />
-                <input id='buscar-usuarios' type='search' value={filtros.texto} maxLength={100} autoComplete='off'
-                  placeholder='Buscar nombre, usuario o DNI' className={cn(claseControl, 'pl-10')}
+        titulo="Listado de usuarios"
+        contador={
+          resultado
+            ? `${resultado.total.toLocaleString('es-PE')} ${resultado.total === 1 ? 'registro' : 'registros'}`
+            : undefined
+        }
+        toolbar={
+          <form
+            role="search"
+            aria-label="Buscar usuarios"
+            onSubmit={(e) => {
+              e.preventDefault()
+              recargar()
+            }}
+          >
+            <div className="flex flex-col gap-3 lg:flex-row">
+              <div className="relative min-w-0 flex-1">
+                <label htmlFor="buscar-usuarios" className="sr-only">
+                  Buscar por nombre, usuario o DNI
+                </label>
+                <Search
+                  aria-hidden
+                  className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ds-text-secondary"
+                />
+                <input
+                  id="buscar-usuarios"
+                  type="search"
+                  value={filtros.texto}
+                  maxLength={100}
+                  autoComplete="off"
+                  placeholder="Buscar nombre, usuario o DNI"
+                  className={cn(claseControl, 'pl-10')}
                   aria-describedby={aviso ? 'aviso-busqueda' : undefined}
-                  onChange={(e) => actualizar({ texto: e.target.value })} />
+                  onChange={(e) => actualizar({ texto: e.target.value })}
+                />
               </div>
-              <div className='flex gap-3'>
-                <div className='min-w-0 flex-1 lg:w-48 lg:flex-none'>
-                  <label htmlFor='filtro-estado' className='sr-only'>Estado</label>
-                  <Select id='filtro-estado' value={filtros.estado}
-                    onChange={(e) => actualizar({ estado: e.target.value as Filtros['estado'] })}>
-                    <option value=''>Todos los estados</option>
-                    <option value='activo'>Activos</option>
-                    <option value='inactivo'>Inactivos</option>
+              <div className="flex gap-3">
+                <div className="min-w-0 flex-1 lg:w-48 lg:flex-none">
+                  <label htmlFor="filtro-estado" className="sr-only">
+                    Estado
+                  </label>
+                  <Select
+                    id="filtro-estado"
+                    value={filtros.estado}
+                    onChange={(e) => actualizar({ estado: e.target.value as Filtros['estado'] })}
+                  >
+                    <option value="">Todos los estados</option>
+                    <option value="activo">Activos</option>
+                    <option value="inactivo">Inactivos</option>
                   </Select>
                 </div>
-                <Button variante='outline' aria-expanded={panelFiltros} aria-controls={idPanel}
-                  onClick={() => setPanelFiltros((v) => !v)}>
-                  <ListFilter aria-hidden />Filtros
+                <Button
+                  variante="outline"
+                  aria-expanded={panelFiltros}
+                  aria-controls={idPanel}
+                  onClick={() => setPanelFiltros((v) => !v)}
+                >
+                  <ListFilter aria-hidden />
+                  Filtros
                   {secundarios > 0 && (
-                    <span className='ml-0.5 inline-flex size-5 items-center justify-center rounded-full bg-ds-primary text-[11px] text-primary-foreground'>
-                      {secundarios}<span className='sr-only'> activos</span>
+                    <span className="ml-0.5 inline-flex size-5 items-center justify-center rounded-full bg-ds-primary text-[11px] text-primary-foreground">
+                      {secundarios}
+                      <span className="sr-only"> activos</span>
                     </span>
                   )}
                 </Button>
                 {hayFiltros && (
-                  <Button variante='ghost' onClick={limpiar} className='px-3'><RotateCcw aria-hidden />Limpiar</Button>
+                  <Button variante="ghost" onClick={limpiar} className="px-3">
+                    <RotateCcw aria-hidden />
+                    Limpiar
+                  </Button>
                 )}
               </div>
             </div>
-            {aviso && <p id='aviso-busqueda' className='mt-2 text-[12px] text-ds-text-secondary'>{aviso}</p>}
-            <div id={idPanel} hidden={!panelFiltros}
-              className='mt-3 grid grid-cols-1 gap-3 rounded-ds-card border border-ds-border bg-ds-bg p-3 sm:grid-cols-3'>
+            {aviso && (
+              <p id="aviso-busqueda" className="mt-2 text-[12px] text-ds-text-secondary">
+                {aviso}
+              </p>
+            )}
+            <div
+              id={idPanel}
+              hidden={!panelFiltros}
+              className="mt-3 grid grid-cols-1 gap-3 rounded-ds-card border border-ds-border bg-ds-bg p-3 sm:grid-cols-3"
+            >
               <div>
-                <label htmlFor='filtro-sede' className={claseLabel}>Sede</label>
-                <Select id='filtro-sede' value={filtros.sedeId} onChange={(e) => actualizar({ sedeId: e.target.value })}>
-                  <option value=''>Todas las sedes</option>
-                  {catalogos.sedes.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
+                <label htmlFor="filtro-sede" className={claseLabel}>
+                  Sede
+                </label>
+                <Select
+                  id="filtro-sede"
+                  value={filtros.sedeId}
+                  onChange={(e) => actualizar({ sedeId: e.target.value })}
+                >
+                  <option value="">Todas las sedes</option>
+                  {catalogos.sedes.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.nombre}
+                    </option>
+                  ))}
                 </Select>
               </div>
               <div>
-                <label htmlFor='filtro-puesto' className={claseLabel}>Puesto</label>
-                <Select id='filtro-puesto' value={filtros.puestoId} onChange={(e) => actualizar({ puestoId: e.target.value })}>
-                  <option value=''>Todos los puestos</option>
-                  {catalogos.puestos.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+                <label htmlFor="filtro-puesto" className={claseLabel}>
+                  Puesto
+                </label>
+                <Select
+                  id="filtro-puesto"
+                  value={filtros.puestoId}
+                  onChange={(e) => actualizar({ puestoId: e.target.value })}
+                >
+                  <option value="">Todos los puestos</option>
+                  {catalogos.puestos.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.nombre}
+                    </option>
+                  ))}
                 </Select>
               </div>
               <div>
-                <label htmlFor='filtro-documento' className={claseLabel}>Documento (DNI / CE)</label>
-                <input id='filtro-documento' className={claseControl} value={filtros.documento} maxLength={12}
-                  autoComplete='off' placeholder='Ej. 4567'
-                  onChange={(e) => actualizar({ documento: e.target.value.toUpperCase().replace(/[^A-Za-z0-9]/g, '') })} />
+                <label htmlFor="filtro-documento" className={claseLabel}>
+                  Documento (DNI / CE)
+                </label>
+                <input
+                  id="filtro-documento"
+                  className={claseControl}
+                  value={filtros.documento}
+                  maxLength={12}
+                  autoComplete="off"
+                  placeholder="Ej. 4567"
+                  onChange={(e) =>
+                    actualizar({
+                      documento: e.target.value.toUpperCase().replace(/[^A-Za-z0-9]/g, ''),
+                    })
+                  }
+                />
               </div>
             </div>
             {errorCatalogos && (
-              <div className='mt-3'><Alerta>{errorCatalogos}{' '}
-                <button type='button' className='font-medium underline' onClick={cargarCatalogos}>Reintentar</button></Alerta>
+              <div className="mt-3">
+                <Alerta>
+                  {errorCatalogos}{' '}
+                  <button type="button" className="font-medium underline" onClick={cargarCatalogos}>
+                    Reintentar
+                  </button>
+                </Alerta>
               </div>
             )}
           </form>
-        )}
-        pie={resultado && resultado.total > 0 ? (
-          <>
-            <p className='text-[13px] text-ds-text-secondary'>
-              Mostrando {desde.toLocaleString('es-PE')}–{hasta.toLocaleString('es-PE')} de {resultado.total.toLocaleString('es-PE')} registros
-            </p>
-            <Pagination pagina={resultado.pagina} paginas={resultado.paginas} deshabilitada={cargando} onPagina={setPagina} />
-          </>
-        ) : undefined}
+        }
+        pie={
+          resultado && resultado.total > 0 ? (
+            <>
+              <p className="text-[13px] text-ds-text-secondary">
+                Mostrando {desde.toLocaleString('es-PE')}–{hasta.toLocaleString('es-PE')} de{' '}
+                {resultado.total.toLocaleString('es-PE')} registros
+              </p>
+              <Pagination
+                pagina={resultado.pagina}
+                paginas={resultado.paginas}
+                deshabilitada={cargando}
+                onPagina={setPagina}
+              />
+            </>
+          ) : undefined
+        }
       >
         {error && (
-          <div className='px-4 pb-4'>
-            <Alerta>{error}{' '}<button type='button' className='font-medium underline' onClick={recargar}>Reintentar</button></Alerta>
+          <div className="px-4 pb-4">
+            <Alerta>
+              {error}{' '}
+              <button type="button" className="font-medium underline" onClick={recargar}>
+                Reintentar
+              </button>
+            </Alerta>
           </div>
         )}
         <DataTable
-          etiqueta='Usuarios de la empresa'
+          etiqueta="Usuarios de la empresa"
           columnas={COLUMNAS}
           ocupada={cargando && !!resultado}
           estado={
-            !resultado && cargando ? <EmptyState titulo='Buscando usuarios…' />
-              : !resultado ? (
-                <EmptyState icono={<Search />} titulo='Busca usuarios de tu empresa'
-                  descripcion='Escribe al menos 2 letras del nombre o usuario, un DNI, o aplica un filtro de estado, sede o puesto.'
-                  accion={<Button variante='outline' onClick={() => actualizar({ estado: 'activo' })}>Ver usuarios activos</Button>} />
-              ) : usuarios.length === 0 ? (
-                <EmptyState icono={<UserX />} titulo='Sin resultados'
-                  descripcion='Ningún usuario cumple los filtros aplicados.'
-                  accion={<Button variante='outline' onClick={limpiar}>Limpiar filtros</Button>} />
-              ) : undefined
+            !resultado && cargando ? (
+              <EmptyState titulo="Buscando usuarios…" />
+            ) : !resultado ? (
+              <EmptyState
+                icono={<Search />}
+                titulo="Busca usuarios de tu empresa"
+                descripcion="Escribe al menos 2 letras del nombre o usuario, un DNI, o aplica un filtro de estado, sede o puesto."
+                accion={
+                  <Button variante="outline" onClick={() => actualizar({ estado: 'activo' })}>
+                    Ver usuarios activos
+                  </Button>
+                }
+              />
+            ) : usuarios.length === 0 ? (
+              <EmptyState
+                icono={<UserX />}
+                titulo="Sin resultados"
+                descripcion="Ningún usuario cumple los filtros aplicados."
+                accion={
+                  <Button variante="outline" onClick={limpiar}>
+                    Limpiar filtros
+                  </Button>
+                }
+              />
+            ) : undefined
           }
         >
           {usuarios.map((u) => (
             <tr key={u.id} className={claseFila}>
               <td className={claseCelda}>
-                <div className='flex items-center gap-3'>
+                <div className="flex items-center gap-3">
                   <Avatar texto={iniciales(u.nombres, u.apellidos)} semilla={u.id} />
-                  <div className='flex min-w-0 flex-col'>
-                    <span className='max-w-[240px] truncate font-medium' title={`${u.nombres} ${u.apellidos}`}>{u.nombres} {u.apellidos}</span>
-                    <span className='text-[12px] text-ds-text-secondary'>@{u.usuario}</span>
+                  <div className="flex min-w-0 flex-col">
+                    <span
+                      className="max-w-[240px] truncate font-medium"
+                      title={`${u.nombres} ${u.apellidos}`}
+                    >
+                      {u.nombres} {u.apellidos}
+                    </span>
+                    <span className="text-[12px] text-ds-text-secondary">@{u.usuario}</span>
                   </div>
                 </div>
               </td>
               <td className={cn(claseCelda, 'whitespace-nowrap')}>
-                {u.numeroDocumento
-                  ? <><span className='mr-1.5 text-[12px] text-ds-text-secondary'>{u.tipoDocumento}</span>{u.numeroDocumento}</>
-                  : <span className='text-ds-text-secondary'>—</span>}
+                {u.numeroDocumento ? (
+                  <>
+                    <span className="mr-1.5 text-[12px] text-ds-text-secondary">
+                      {u.tipoDocumento}
+                    </span>
+                    {u.numeroDocumento}
+                  </>
+                ) : (
+                  <span className="text-ds-text-secondary">—</span>
+                )}
               </td>
               <td className={claseCelda}>{ROLES[u.rol]}</td>
               <td className={claseCelda}>
-                <div className='flex flex-col'>
+                <div className="flex flex-col">
                   <span>{u.sede?.nombre ?? '—'}</span>
-                  <span className='text-[12px] text-ds-text-secondary'>{u.area?.nombre ?? '—'}</span>
+                  <span className="text-[12px] text-ds-text-secondary">
+                    {u.area?.nombre ?? '—'}
+                  </span>
                 </div>
               </td>
               <td className={claseCelda}>{u.puesto?.nombre ?? '—'}</td>
-              <td className={claseCelda}><StatusBadge activo={u.activo}>{u.activo ? 'Activo' : 'Inactivo'}</StatusBadge></td>
+              <td className={claseCelda}>
+                <StatusBadge activo={u.activo}>{u.activo ? 'Activo' : 'Inactivo'}</StatusBadge>
+              </td>
               <td className={cn(claseCelda, 'text-right')}>
                 {u.id === yo ? (
-                  <span className='whitespace-nowrap text-[12px] text-ds-text-secondary'>Tu usuario</span>
+                  <span className="whitespace-nowrap text-[12px] text-ds-text-secondary">
+                    Tu usuario
+                  </span>
                 ) : (
-                  <ActionMenu etiqueta={`Acciones para ${u.nombres} ${u.apellidos}`} acciones={[
-                    {
-                      etiqueta: 'Restablecer clave', icono: <KeyRound />,
-                      deshabilitada: !u.activo && 'Reactívalo primero',
-                      onSeleccionar: () => { setErrorAccion(null); setPendiente({ usuario: u, accion: 'restablecer' }) },
-                    },
-                    u.activo
-                      ? { etiqueta: 'Desactivar usuario', icono: <CircleX />, destructiva: true,
-                          onSeleccionar: () => { setErrorAccion(null); setPendiente({ usuario: u, accion: 'desactivar' }) } }
-                      : { etiqueta: 'Reactivar usuario', icono: <CircleCheck />,
-                          onSeleccionar: () => { setErrorAccion(null); setPendiente({ usuario: u, accion: 'reactivar' }) } },
-                  ]} />
+                  <ActionMenu
+                    etiqueta={`Acciones para ${u.nombres} ${u.apellidos}`}
+                    acciones={[
+                      {
+                        etiqueta: 'Restablecer clave',
+                        icono: <KeyRound />,
+                        deshabilitada: !u.activo && 'Reactívalo primero',
+                        onSeleccionar: () => {
+                          setErrorAccion(null)
+                          setPendiente({ usuario: u, accion: 'restablecer' })
+                        },
+                      },
+                      u.activo
+                        ? {
+                            etiqueta: 'Desactivar usuario',
+                            icono: <CircleX />,
+                            destructiva: true,
+                            onSeleccionar: () => {
+                              setErrorAccion(null)
+                              setPendiente({ usuario: u, accion: 'desactivar' })
+                            },
+                          }
+                        : {
+                            etiqueta: 'Reactivar usuario',
+                            icono: <CircleCheck />,
+                            onSeleccionar: () => {
+                              setErrorAccion(null)
+                              setPendiente({ usuario: u, accion: 'reactivar' })
+                            },
+                          },
+                    ]}
+                  />
                 )}
               </td>
             </tr>
@@ -410,11 +654,22 @@ export function UsuariosPage() {
           onCerrar={() => setNuevo(false)}
           onCreado={(r) => {
             setNuevo(false)
-            setCredencial(credencialDe('¡Usuario creado!', 'El usuario se registró correctamente.', r.usuario, r.passwordTemporal))
+            setCredencial(
+              credencialDe(
+                '¡Usuario creado!',
+                'El usuario se registró correctamente.',
+                r.usuario,
+                r.passwordTemporal,
+              ),
+            )
             notify.success('Usuario creado', r.usuario.usuario)
             void indicadores.recargar()
             // Muestra al recién creado en el listado (HU-08 CA1) buscándolo por su documento.
-            setFiltros({ ...FILTROS_VACIOS, documento: r.usuario.numeroDocumento ?? '', texto: r.usuario.numeroDocumento ? '' : r.usuario.usuario })
+            setFiltros({
+              ...FILTROS_VACIOS,
+              documento: r.usuario.numeroDocumento ?? '',
+              texto: r.usuario.numeroDocumento ? '' : r.usuario.usuario,
+            })
             setPagina(1)
             recargar()
           }}
@@ -424,7 +679,10 @@ export function UsuariosPage() {
       {carga && (
         <CargaUsuariosModal
           onCerrar={() => setCarga(false)}
-          onTerminar={() => { void indicadores.recargar(); recargar() }}
+          onTerminar={() => {
+            void indicadores.recargar()
+            recargar()
+          }}
         />
       )}
 
@@ -440,7 +698,9 @@ export function UsuariosPage() {
       >
         {pendiente && (
           <p>
-            <strong className='font-medium text-ds-text'>{pendiente.usuario.nombres} {pendiente.usuario.apellidos}</strong>{' '}
+            <strong className="font-medium text-ds-text">
+              {pendiente.usuario.nombres} {pendiente.usuario.apellidos}
+            </strong>{' '}
             (@{pendiente.usuario.usuario}) {TEXTO_ACCION[pendiente.accion].detalle}
           </p>
         )}

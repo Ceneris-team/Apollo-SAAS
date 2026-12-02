@@ -38,7 +38,9 @@ export function cerrarSesion(aviso?: string) {
   try {
     sessionStorage.removeItem(CLAVE_USUARIO)
     if (aviso) sessionStorage.setItem(CLAVE_AVISO, aviso)
-  } catch { /* almacenamiento no disponible */ }
+  } catch {
+    /* almacenamiento no disponible */
+  }
   aplicarTema(null)
   void fetch('/api/auth/logout', { method: 'POST', credentials: 'include' })
     .catch(() => undefined)
@@ -47,7 +49,11 @@ export function cerrarSesion(aviso?: string) {
 
 /** Guarda solo los datos públicos de la sesión; la credencial vive en cookie HttpOnly. */
 export function guardarUsuarioSesion(usuario: UsuarioSesion) {
-  try { sessionStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario)) } catch { /* almacenamiento no disponible */ }
+  try {
+    sessionStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario))
+  } catch {
+    /* almacenamiento no disponible */
+  }
   aplicarTema(usuario.empresa)
 }
 
@@ -56,7 +62,9 @@ export function tomarAvisoLogin() {
   try {
     aviso = sessionStorage.getItem(CLAVE_AVISO)
     sessionStorage.removeItem(CLAVE_AVISO)
-  } catch { /* nada */ }
+  } catch {
+    /* nada */
+  }
   return aviso
 }
 
@@ -66,12 +74,15 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
   let respuesta = await fetch(url, { ...init, credentials: 'include' })
 
   if (respuesta.status === 401 && respuesta.headers.get('X-Auth-Refresh') === 'required') {
-    const renovada = versionSolicitud < versionSesion || await renovarSesion()
+    const renovada = versionSolicitud < versionSesion || (await renovarSesion())
     if (renovada) respuesta = await fetch(url, { ...init, credentials: 'include' })
   }
 
   if (url === '/api/auth/me' && respuesta.ok) {
-    const usuario = await respuesta.clone().json().catch(() => null)
+    const usuario = await respuesta
+      .clone()
+      .json()
+      .catch(() => null)
     if (usuario?.id && usuario?.role) {
       guardarUsuarioSesion(usuario as UsuarioSesion)
       if (usuario.debeCambiarPassword) irACambiarPassword()
@@ -87,7 +98,10 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
   }
 
   if (respuesta.status === 401 || respuesta.status === 403) {
-    const cuerpo = await respuesta.clone().json().catch(() => null)
+    const cuerpo = await respuesta
+      .clone()
+      .json()
+      .catch(() => null)
     const mensaje: string = typeof cuerpo?.message === 'string' ? cuerpo.message : ''
     if (respuesta.status === 403 && /debes cambiar tu contraseña temporal/i.test(mensaje)) {
       irACambiarPassword()
@@ -107,22 +121,28 @@ export async function apiFetch(url: string, init: RequestInit = {}) {
 
 function renovarSesion() {
   if (!refreshEnCurso) {
-    const renovar = () => fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' })
-      .then((respuesta) => {
+    const renovar = () =>
+      fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' }).then((respuesta) => {
         if (!respuesta.ok) return false
         versionSesion += 1
         return true
       })
     refreshEnCurso = renovar()
       .catch(() => false)
-      .finally(() => { refreshEnCurso = null })
+      .finally(() => {
+        refreshEnCurso = null
+      })
   }
   return refreshEnCurso
 }
 
 /** Usuario de la sesión actual (o null si no hay o no se puede leer). */
 export function obtenerUsuarioSesion(): UsuarioSesion | null {
-  try { return JSON.parse(sessionStorage.getItem(CLAVE_USUARIO) ?? 'null') } catch { return null }
+  try {
+    return JSON.parse(sessionStorage.getItem(CLAVE_USUARIO) ?? 'null')
+  } catch {
+    return null
+  }
 }
 
 export function destinoPorRol(rol: string | undefined) {

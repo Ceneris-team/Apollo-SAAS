@@ -4,10 +4,7 @@ import { Reflector } from '@nestjs/core';
 import { AppController } from '../app.controller';
 import { CapacitacionesController } from '../capacitaciones/capacitaciones.module';
 import { EmpresasController } from '../empresas/empresas.controller';
-import {
-  AreasController,
-  PuestosController,
-} from '../organizacion/organizacion.controller';
+import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
 import { SedesController } from '../sedes/sedes.controller';
 import { CargaUsuariosController } from '../usuarios/carga/carga-usuarios.controller';
 import { CatalogosController } from '../usuarios/catalogos';
@@ -24,6 +21,12 @@ import {
 import { SesionGuard } from './sesion.guard';
 import { PerfilController } from './perfil.controller';
 import { Rol } from '../generated/prisma/enums';
+import {
+  MaterialesController,
+  LimiteMaterialController,
+} from '../materiales/materiales.controller';
+import { CapsulasController } from '../capsulas/capsulas.controller';
+import { PreguntasController } from '../preguntas/preguntas.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -50,6 +53,71 @@ const administradorOSupervisor: EntradaMatriz = {
 };
 
 const matriz: Record<string, EntradaMatriz> = {
+  'MaterialesController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.iniciar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.estado': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.firmar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.completar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.cancelar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.reintentar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.reintentarRender': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.diapositivas': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.reordenar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.actualizar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.eliminar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.video': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.recorrido': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.actualizar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.eliminar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.duplicar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'LimiteMaterialController.leer': superadmin,
+  'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,
   'AuthController.login': publico,
   'AuthController.refresh': publico,
@@ -75,8 +143,12 @@ const matriz: Record<string, EntradaMatriz> = {
   'EmpresasController.reactivar': superadmin,
   'EmpresasController.auditoria': superadmin,
   'EmpresasController.actualizarTema': superadmin,
-  'CapacitacionesController.listar': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
-  'CapacitacionesController.crear': { roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'] },
+  'CapacitacionesController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapacitacionesController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,
@@ -106,14 +178,13 @@ const matriz: Record<string, EntradaMatriz> = {
   'CatalogosController.crear': administrador,
 };
 
-const roles: Rol[] = [
-  'SUPERADMIN',
-  'ADMINISTRADOR_EMPRESA',
-  'SUPERVISOR',
-  'TRABAJADOR',
-];
+const roles: Rol[] = ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'];
 
 const controladores = [
+  MaterialesController,
+  LimiteMaterialController,
+  CapsulasController,
+  PreguntasController,
   CapacitacionesController,
   AppController,
   AuthController,
@@ -131,10 +202,7 @@ const rutas = controladores.flatMap((controlador) =>
   Object.getOwnPropertyNames(controlador.prototype)
     .filter((nombre) => nombre !== 'constructor')
     .flatMap((nombre) => {
-      const descriptor = Object.getOwnPropertyDescriptor(
-        controlador.prototype,
-        nombre,
-      );
+      const descriptor = Object.getOwnPropertyDescriptor(controlador.prototype, nombre);
       if (!descriptor || typeof descriptor.value !== 'function') return [];
       const handler = descriptor.value as (...args: never[]) => unknown;
       if (
@@ -147,10 +215,7 @@ const rutas = controladores.flatMap((controlador) =>
     }),
 );
 
-function contexto(
-  handler: (...args: never[]) => unknown,
-  controlador: Type<unknown>,
-) {
+function contexto(handler: (...args: never[]) => unknown, controlador: Type<unknown>) {
   const request: { headers: { cookie: string }; usuario?: UsuarioSesion } = {
     headers: { cookie: 'apollo_access=matrix-test' },
   };
@@ -182,9 +247,7 @@ function usuarioParaRol(rol: Rol) {
 
 describe('Matriz automática de autorización por rol y alcance', () => {
   it('incluye todos los endpoints declarados en la matriz', () => {
-    expect(rutas.map((ruta) => ruta.clave).sort()).toEqual(
-      Object.keys(matriz).sort(),
-    );
+    expect(rutas.map((ruta) => ruta.clave).sort()).toEqual(Object.keys(matriz).sort());
 
     const reflector = new Reflector();
     for (const ruta of rutas) {
@@ -193,12 +256,10 @@ describe('Matriz automática de autorización por rol y alcance', () => {
       expect(reflector.getAllAndOverride<boolean>(ES_PUBLICO, objetivos)).toBe(
         esperado.publico === true ? true : undefined,
       );
-      expect(
-        reflector.getAllAndOverride<Rol[]>(ROLES_METADATA, objetivos),
-      ).toEqual(esperado.roles);
-      expect(
-        reflector.getAllAndOverride<PoliticaAlcance>(ALCANCES, objetivos),
-      ).toEqual(esperado.alcances);
+      expect(reflector.getAllAndOverride<Rol[]>(ROLES_METADATA, objetivos)).toEqual(esperado.roles);
+      expect(reflector.getAllAndOverride<PoliticaAlcance>(ALCANCES, objetivos)).toEqual(
+        esperado.alcances,
+      );
     }
   });
 
@@ -206,15 +267,11 @@ describe('Matriz automática de autorización por rol y alcance', () => {
     for (const rol of roles) {
       const esperado = matriz[ruta.clave];
       const autorizado =
-        esperado.publico === true ||
-        !esperado.roles ||
-        esperado.roles.includes(rol);
+        esperado.publico === true || !esperado.roles || esperado.roles.includes(rol);
 
       it(`${ruta.clave} ${autorizado ? 'permite' : 'deniega'} ${rol}`, async () => {
         const { executionContext } = contexto(ruta.handler, ruta.controlador);
-        const resolverSesion = jest
-          .fn()
-          .mockResolvedValue({ usuario: usuarioParaRol(rol) });
+        const resolverSesion = jest.fn().mockResolvedValue({ usuario: usuarioParaRol(rol) });
         const auth = { resolverSesion } as unknown as AuthService;
         const guard = new SesionGuard(new Reflector(), auth);
 
@@ -224,9 +281,7 @@ describe('Matriz automática de autorización por rol y alcance', () => {
             expect(resolverSesion).not.toHaveBeenCalled();
           }
         } else {
-          await expect(
-            guard.canActivate(executionContext),
-          ).rejects.toMatchObject({
+          await expect(guard.canActivate(executionContext)).rejects.toMatchObject({
             status: 403,
           });
         }
@@ -235,9 +290,7 @@ describe('Matriz automática de autorización por rol y alcance', () => {
   }
 
   it('deniega el alcance de supervisor si falta su sede o área asignada', async () => {
-    const ruta = rutas.find(
-      ({ clave }) => clave === 'UsuariosController.buscar',
-    )!;
+    const ruta = rutas.find(({ clave }) => clave === 'UsuariosController.buscar')!;
     const reflector = new Reflector();
 
     for (const asignacion of [

@@ -21,9 +21,7 @@ import { PerfilService } from './perfil.service';
           process.env.JWT_ACCESS_SECRET ||
           (process.env.NODE_ENV === 'test' ? JWT_TEST_SECRET : undefined);
         if (!secret || Buffer.byteLength(secret, 'utf8') < 32) {
-          throw new Error(
-            'JWT_ACCESS_SECRET must be configured with at least 32 bytes.',
-          );
+          throw new Error('JWT_ACCESS_SECRET must be configured with at least 32 bytes.');
         }
         return {
           secret,
@@ -43,10 +41,6 @@ import { PerfilService } from './perfil.service';
     }),
   ],
   controllers: [AuthController, PerfilController],
-  providers: [
-    AuthService,
-    PerfilService,
-    { provide: APP_GUARD, useClass: SesionGuard },
-  ],
+  providers: [AuthService, PerfilService, { provide: APP_GUARD, useClass: SesionGuard }],
 })
 export class AuthModule {}

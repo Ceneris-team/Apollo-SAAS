@@ -22,15 +22,18 @@ export function SelectorTema() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <IconButton etiqueta={`Cambiar tema (actual: ${etiqueta})`} tamano='sm'>
+        <IconButton etiqueta={`Cambiar tema (actual: ${etiqueta})`} tamano="sm">
           <Icono aria-hidden />
         </IconButton>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align='end' aria-label='Tema de apariencia'>
-        <DropdownMenuRadioGroup value={modo} onValueChange={(valor) => cambiarModo(normalizarModo(valor))}>
+      <DropdownMenuContent align="end" aria-label="Tema de apariencia">
+        <DropdownMenuRadioGroup
+          value={modo}
+          onValueChange={(valor) => cambiarModo(normalizarModo(valor))}
+        >
           {Object.entries(OPCIONES).map(([valor, { etiqueta, icono: IconoOpcion }]) => (
             <DropdownMenuRadioItem key={valor} value={valor}>
-              <IconoOpcion aria-hidden className='size-4' />
+              <IconoOpcion aria-hidden className="size-4" />
               {etiqueta}
             </DropdownMenuRadioItem>
           ))}

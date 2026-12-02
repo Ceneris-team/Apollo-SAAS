@@ -1,41 +1,29 @@
-import { useRef, useState, type ChangeEvent } from "react";
-import {
-  Check,
-  Download,
-  FileSpreadsheet,
-  KeyRound,
-  Upload,
-} from "lucide-react";
-import type { ResultadoCargaDto } from "@apollo/shared/src/dtos/carga-usuarios.dto";
-import { Button } from "../../../shared/components/ui/Button";
-import { Alerta } from "../../../shared/components/ui/Field";
-import { Modal } from "../../../shared/components/ui/Modal";
-import { cargarUsuariosExcel, descargarPlantillaUsuarios } from "./usuariosApi";
+import { useRef, useState, type ChangeEvent } from 'react'
+import { Check, Download, FileSpreadsheet, KeyRound, Upload } from 'lucide-react'
+import type { ResultadoCargaDto } from '@apollo/shared/src/dtos/carga-usuarios.dto'
+import { Button } from '../../../shared/components/ui/Button'
+import { Alerta } from '../../../shared/components/ui/Field'
+import { Modal } from '../../../shared/components/ui/Modal'
+import { cargarUsuariosExcel, descargarPlantillaUsuarios } from './usuariosApi'
 
 function descargar(blob: Blob, nombre: string) {
-  const url = URL.createObjectURL(blob);
-  const enlace = document.createElement("a");
-  enlace.href = url;
-  enlace.download = nombre;
-  enlace.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  const url = URL.createObjectURL(blob)
+  const enlace = document.createElement('a')
+  enlace.href = url
+  enlace.download = nombre
+  enlace.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 0)
 }
 
 function base64ABlob(base64: string) {
-  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))
   return new Blob([bytes], {
-    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  });
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  })
 }
 
-function Resumen({
-  resultado,
-  onCerrar,
-}: {
-  resultado: ResultadoCargaDto;
-  onCerrar: () => void;
-}) {
-  const [claveVisible, setClaveVisible] = useState(true);
+function Resumen({ resultado, onCerrar }: { resultado: ResultadoCargaDto; onCerrar: () => void }) {
+  const [claveVisible, setClaveVisible] = useState(true)
   return (
     <Modal
       abierto
@@ -57,37 +45,27 @@ function Resumen({
     >
       <div className="flex flex-col gap-4 pb-3">
         <p className="text-[14px] text-ds-text-secondary">
-          Se procesaron {resultado.totalFilas.toLocaleString("es-PE")} filas del
-          archivo.
+          Se procesaron {resultado.totalFilas.toLocaleString('es-PE')} filas del archivo.
         </p>
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-ds-card bg-ds-active-bg p-3">
             <p className="text-[12px] text-ds-text-secondary">Creados</p>
-            <p className="mt-1 text-[22px] font-semibold text-ds-active">
-              {resultado.creados}
-            </p>
+            <p className="mt-1 text-[22px] font-semibold text-ds-active">{resultado.creados}</p>
           </div>
           <div className="rounded-ds-card bg-ds-input p-3">
             <p className="text-[12px] text-ds-text-secondary">Omitidos</p>
-            <p className="mt-1 text-[22px] font-semibold">
-              {resultado.omitidos}
-            </p>
+            <p className="mt-1 text-[22px] font-semibold">{resultado.omitidos}</p>
           </div>
           <div className="rounded-ds-card bg-ds-danger-bg p-3">
             <p className="text-[12px] text-ds-text-secondary">Con error</p>
-            <p className="mt-1 text-[22px] font-semibold text-ds-danger">
-              {resultado.conError}
-            </p>
+            <p className="mt-1 text-[22px] font-semibold text-ds-danger">{resultado.conError}</p>
           </div>
         </div>
         {resultado.reporte && (
           <Button
             variante="outline"
             onClick={() =>
-              descargar(
-                base64ABlob(resultado.reporte!),
-                "reporte-carga-usuarios.xlsx",
-              )
+              descargar(base64ABlob(resultado.reporte!), 'reporte-carga-usuarios.xlsx')
             }
           >
             <Download aria-hidden />
@@ -97,15 +75,11 @@ function Resumen({
         {resultado.contrasenas && (
           <div className="rounded-ds-card border border-ds-border bg-ds-input p-4">
             <div className="flex gap-3">
-              <KeyRound
-                aria-hidden
-                className="mt-0.5 size-5 shrink-0 text-ds-primary"
-              />
+              <KeyRound aria-hidden className="mt-0.5 size-5 shrink-0 text-ds-primary" />
               <div>
                 <p className="font-medium">Contraseñas temporales</p>
                 <p className="mt-1 text-[13px] text-ds-text-secondary">
-                  Descarga el Excel protegido y guarda esta clave. No se volverá
-                  a mostrar.
+                  Descarga el Excel protegido y guarda esta clave. No se volverá a mostrar.
                 </p>
               </div>
             </div>
@@ -120,7 +94,7 @@ function Resumen({
                 onClick={() =>
                   descargar(
                     base64ABlob(resultado.contrasenas!.archivo),
-                    "contrasenas-temporales.xlsx",
+                    'contrasenas-temporales.xlsx',
                   )
                 }
               >
@@ -137,7 +111,7 @@ function Resumen({
         )}
       </div>
     </Modal>
-  );
+  )
 }
 
 /** HU-09: guía para descargar plantilla, elegir Excel y mostrar el resultado. */
@@ -145,58 +119,54 @@ export function CargaUsuariosModal({
   onCerrar,
   onTerminar,
 }: {
-  onCerrar: () => void;
-  onTerminar: () => void;
+  onCerrar: () => void
+  onTerminar: () => void
 }) {
-  const input = useRef<HTMLInputElement>(null);
-  const [archivo, setArchivo] = useState<File | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [descargando, setDescargando] = useState(false);
-  const [cargando, setCargando] = useState(false);
-  const [resultado, setResultado] = useState<ResultadoCargaDto | null>(null);
+  const input = useRef<HTMLInputElement>(null)
+  const [archivo, setArchivo] = useState<File | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [descargando, setDescargando] = useState(false)
+  const [cargando, setCargando] = useState(false)
+  const [resultado, setResultado] = useState<ResultadoCargaDto | null>(null)
 
   async function plantilla() {
-    setDescargando(true);
-    setError(null);
+    setDescargando(true)
+    setError(null)
     try {
-      descargar(await descargarPlantillaUsuarios(), "plantilla-usuarios.xlsx");
+      descargar(await descargarPlantillaUsuarios(), 'plantilla-usuarios.xlsx')
     } catch (e) {
-      setError(
-        e instanceof Error ? e.message : "No se pudo descargar la plantilla",
-      );
+      setError(e instanceof Error ? e.message : 'No se pudo descargar la plantilla')
     } finally {
-      setDescargando(false);
+      setDescargando(false)
     }
   }
   function cambiarArchivo(e: ChangeEvent<HTMLInputElement>) {
-    const siguiente = e.target.files?.[0] ?? null;
-    setArchivo(siguiente);
-    setError(null);
+    const siguiente = e.target.files?.[0] ?? null
+    setArchivo(siguiente)
+    setError(null)
   }
   async function enviar() {
     if (!archivo) {
-      setError("Selecciona un archivo Excel .xlsx");
-      return;
+      setError('Selecciona un archivo Excel .xlsx')
+      return
     }
-    setCargando(true);
-    setError(null);
+    setCargando(true)
+    setError(null)
     try {
-      setResultado(await cargarUsuariosExcel(archivo));
-      onTerminar();
+      setResultado(await cargarUsuariosExcel(archivo))
+      onTerminar()
     } catch (e) {
-      setError(
-        e instanceof Error ? e.message : "No se pudo procesar el archivo",
-      );
+      setError(e instanceof Error ? e.message : 'No se pudo procesar el archivo')
     } finally {
-      setCargando(false);
+      setCargando(false)
     }
   }
-  if (resultado) return <Resumen resultado={resultado} onCerrar={onCerrar} />;
+  if (resultado) return <Resumen resultado={resultado} onCerrar={onCerrar} />
   return (
     <Modal
       abierto
       onCerrar={() => {
-        if (!cargando) onCerrar();
+        if (!cargando) onCerrar()
       }}
       titulo="Cargar usuarios desde Excel"
       subtitulo="Carga hasta 5,000 trabajadores en un solo archivo."
@@ -204,12 +174,7 @@ export function CargaUsuariosModal({
       cierreLigero={!cargando}
       footer={
         <>
-          <Button
-            variante="secondary"
-            bloque
-            onClick={onCerrar}
-            disabled={cargando}
-          >
+          <Button variante="secondary" bloque onClick={onCerrar} disabled={cargando}>
             Cancelar
           </Button>
           <Button bloque onClick={() => void enviar()} cargando={cargando}>
@@ -223,8 +188,8 @@ export function CargaUsuariosModal({
         <section className="rounded-ds-card border border-ds-border bg-ds-bg p-4">
           <p className="font-medium">1. Descarga la plantilla</p>
           <p className="mt-1 text-[13px] text-ds-text-secondary">
-            Incluye las columnas requeridas, una fila de ejemplo y las sedes,
-            áreas y puestos disponibles.
+            Incluye las columnas requeridas, una fila de ejemplo y las sedes, áreas y puestos
+            disponibles.
           </p>
           <Button
             variante="outline"
@@ -239,8 +204,8 @@ export function CargaUsuariosModal({
         <section>
           <p className="font-medium">2. Sube el archivo completado</p>
           <p className="mt-1 text-[13px] text-ds-text-secondary">
-            Solo se aceptan archivos .xlsx de hasta 5,000 filas. Las filas
-            inválidas se omiten y recibirás un reporte.
+            Solo se aceptan archivos .xlsx de hasta 5,000 filas. Las filas inválidas se omiten y
+            recibirás un reporte.
           </p>
           <input
             ref={input}
@@ -257,12 +222,10 @@ export function CargaUsuariosModal({
             <FileSpreadsheet aria-hidden className="size-7 text-ds-primary" />
             <span className="min-w-0">
               <span className="block truncate font-medium">
-                {archivo?.name ?? "Seleccionar archivo Excel"}
+                {archivo?.name ?? 'Seleccionar archivo Excel'}
               </span>
               <span className="mt-0.5 block text-[12px] text-ds-text-secondary">
-                {archivo
-                  ? `${(archivo.size / 1024 / 1024).toFixed(2)} MB`
-                  : "Formato .xlsx"}
+                {archivo ? `${(archivo.size / 1024 / 1024).toFixed(2)} MB` : 'Formato .xlsx'}
               </span>
             </span>
           </button>
@@ -270,5 +233,5 @@ export function CargaUsuariosModal({
         {error && <Alerta>{error}</Alerta>}
       </div>
     </Modal>
-  );
+  )
 }

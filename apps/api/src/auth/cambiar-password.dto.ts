@@ -1,10 +1,4 @@
-import {
-  IsNotEmpty,
-  IsString,
-  MaxLength,
-  MinLength,
-  ValidateBy,
-} from 'class-validator';
+import { IsNotEmpty, IsString, MaxLength, MinLength, ValidateBy } from 'class-validator';
 import politica from '@apollo/shared/src/dtos/politica-password.json';
 
 const { minCaracteres, maxCaracteres, requisitos } = politica;
@@ -30,14 +24,11 @@ export class CambiarClaveDto {
     name: 'complejidadPassword',
     validator: {
       validate: (valor: unknown) =>
-        typeof valor === 'string' &&
-        patrones.every(({ expresion }) => expresion.test(valor)),
+        typeof valor === 'string' && patrones.every(({ expresion }) => expresion.test(valor)),
       defaultMessage: (contexto) => {
         const valor: unknown = contexto?.value;
         if (typeof valor !== 'string') return 'Ingresa la nueva contraseña.';
-        const pendientes = patrones.filter(
-          ({ expresion }) => !expresion.test(valor),
-        );
+        const pendientes = patrones.filter(({ expresion }) => !expresion.test(valor));
         return pendientes.map(({ texto }) => `${texto}.`).join(' ');
       },
     },
@@ -53,8 +44,7 @@ export class CambiarClavePerfilDto extends CambiarClaveDto {
     name: 'confirmacionPassword',
     validator: {
       validate: (valor: unknown, contexto) =>
-        valor ===
-        (contexto?.object as CambiarClaveDto | undefined)?.passwordNueva,
+        valor === (contexto?.object as CambiarClaveDto | undefined)?.passwordNueva,
       defaultMessage: () => 'Las contraseñas nuevas no coinciden.',
     },
   })
