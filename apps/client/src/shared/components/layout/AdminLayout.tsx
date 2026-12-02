@@ -108,7 +108,7 @@ function Navegacion({
                       compacta ? 'justify-center' : 'px-3',
                       activo
                         ? 'bg-[#0b0a0a] font-semibold text-white shadow-[0_6px_18px_rgba(0,0,0,.16)]'
-                        : 'text-[#3d4655] hover:bg-[#e9edf4]',
+                        : 'text-[#3d4655] hover:bg-[#e4f3f9]',
                     )}
                   >
                     {item.icono}
@@ -131,7 +131,7 @@ function BotonSalir({ compacto = false }: { compacto?: boolean }) {
       onClick={() => cerrarSesion()}
       title={compacto ? 'Cerrar sesión' : undefined}
       className={cn(
-        'flex h-10 w-full items-center gap-3 rounded-xl text-[14px] text-[#526071] hover:bg-[#e9edf4] hover:text-[#0b0a0a] [&_svg]:size-[19px]',
+        'flex h-10 w-full items-center gap-3 rounded-xl text-[14px] text-[#526071] hover:bg-[#e4f3f9] hover:text-[#0b0a0a] [&_svg]:size-[19px]',
         compacto ? 'justify-center' : 'px-3',
       )}
     >
@@ -227,7 +227,7 @@ export function AdminLayout({
               <IconButton
                 etiqueta="Cerrar menú"
                 tamano="sm"
-                className="text-[#0f2c5d] hover:bg-[#e9edf4]"
+                className="text-[#173e5c] hover:bg-[#e4f3f9]"
                 onClick={() => {
                   setDrawer(false)
                   botonMenu.current?.focus()

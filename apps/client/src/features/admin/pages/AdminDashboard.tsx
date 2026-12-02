@@ -68,7 +68,7 @@ export const AdminDashboard = () => {
     <AdminLayout rol={rol} modulo="Inicio">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[30px] font-bold tracking-[-1px] text-[#0f2c5d]">
+          <h1 className="text-[30px] font-bold tracking-[-1px] text-[#173e5c]">
             Panel de formación
           </h1>
           <p className="mt-1 text-sm text-ds-text-secondary">
@@ -91,7 +91,7 @@ export const AdminDashboard = () => {
           <div key={etiqueta} className="apollo-metric flex items-center gap-4 rounded-ds-card p-5">
             <span
               aria-hidden
-              className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e5edfc] text-[#24549d]"
+              className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e0f2fa] text-[#23658c]"
             >
               <Icono className="size-6" />
             </span>
@@ -114,14 +114,14 @@ export const AdminDashboard = () => {
               <h2 className="text-xl font-bold">Pendientes de revisión</h2>
               <p className="mt-1 text-sm text-white/65">Contenido que espera una decisión</p>
             </div>
-            <span className="rounded-lg bg-[#24549d] px-3 py-1 text-xs font-semibold">
+            <span className="rounded-lg bg-[#23658c] px-3 py-1 text-xs font-semibold">
               {cargando ? '…' : `${enRevision.length} capacitaciones`}
             </span>
           </div>
           <div className="mt-5 divide-y divide-white/15">
             {enRevision.slice(0, 3).map((item) => (
               <div key={item.id} className="flex items-center gap-3 py-3">
-                <FileText aria-hidden className="size-5 shrink-0 text-[#a9c4fb]" />
+                <FileText aria-hidden className="size-5 shrink-0 text-[#b8e4f4]" />
                 <span className="min-w-0 flex-1 truncate font-medium">{item.titulo}</span>
                 <a
                   className="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold hover:bg-white/20"
@@ -160,9 +160,9 @@ export const AdminDashboard = () => {
                   <span>{etiqueta}</span>
                   <strong>{cargando ? '—' : cantidad}</strong>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#e5edfc]">
+                <div className="h-2 overflow-hidden rounded-full bg-[#e0f2fa]">
                   <div
-                    className="h-full rounded-full bg-[#7293d7]"
+                    className="h-full rounded-full bg-[#8fc9e3]"
                     style={{
                       width:
                         !cargando && items.length
@@ -200,7 +200,7 @@ export const AdminDashboard = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="bg-[#e5edfc] text-ds-text-secondary">
+              <thead className="bg-[#e0f2fa] text-ds-text-secondary">
                 <tr>
                   <th className="px-5 py-3">Capacitación</th>
                   <th className="px-5 py-3">Categoría</th>

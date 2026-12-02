@@ -84,7 +84,7 @@ export function LoginPage() {
             <p className="text-[13px] font-semibold uppercase tracking-[.12em] text-ds-accent">
               Tu espacio de aprendizaje
             </p>
-            <h1 className="mt-2 text-[32px] font-bold leading-tight tracking-[-1px] text-[#0f2c5d]">
+            <h1 className="mt-2 text-[32px] font-bold leading-tight tracking-[-1px] text-[#173e5c]">
               Qué bueno tenerte de vuelta
             </h1>
             <p className="mt-1.5 text-[14px] text-ds-text-secondary">
@@ -186,12 +186,12 @@ export function LoginPage() {
         </section>
 
         <aside
-          className="relative hidden flex-col items-center justify-center overflow-hidden bg-[#0f2c5d] p-12 text-white lg:flex"
+          className="relative hidden flex-col items-center justify-center overflow-hidden bg-[#173e5c] p-12 text-white lg:flex"
           aria-label="Aprendizaje y crecimiento"
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-40 -top-36 size-[550px] rounded-full border-[65px] border-[#7293d7]/15"
+            className="pointer-events-none absolute -right-40 -top-36 size-[550px] rounded-full border-[65px] border-[#8fc9e3]/15"
           />
           <div
             aria-hidden
@@ -200,18 +200,18 @@ export function LoginPage() {
           <div className="relative w-full max-w-[440px]">
             <span
               aria-hidden
-              className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-[#b6cdfc]"
+              className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-[#cceefa]"
             >
               <GraduationCap className="size-6" />
             </span>
             <h2 className="mt-6 text-[34px] font-bold leading-tight tracking-[-1px] text-white">
               Aprende. Crece. Avanza.
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-blue-100">
+            <p className="mt-3 text-[15px] leading-relaxed text-sky-100">
               Todo tu desarrollo profesional, en un solo lugar. Continúa donde lo dejaste y alcanza
               tu próximo objetivo.
             </p>
-            <div className="mt-8 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-[13px] text-blue-50">
+            <div className="mt-8 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-[13px] text-sky-50">
               <span aria-hidden className="size-1.5 rounded-full bg-ds-active" />
               Un paso más cerca de tu próximo logro
             </div>

@@ -278,7 +278,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-[30px] font-bold leading-tight tracking-[-1px] text-[#0f2c5d]">
+        <h1 className="text-[30px] font-bold leading-tight tracking-[-1px] text-[#173e5c]">
           {titulo}
         </h1>
         <p className="mt-1 text-[14px] text-ds-text-secondary">{descripcion}</p>
