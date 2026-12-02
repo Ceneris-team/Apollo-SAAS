@@ -2,7 +2,9 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import {
   CircleCheck,
   CircleX,
+  ArrowRightLeft,
   FileUp,
+  History,
   KeyRound,
   ListFilter,
   Plus,
@@ -49,6 +51,9 @@ import {
 } from '../../../shared/components/ui/estilos'
 import { NuevoUsuarioModal } from './NuevoUsuarioModal'
 import { CargaUsuariosModal } from './CargaUsuariosModal'
+import { CambiarPuestoModal } from './CambiarPuestoModal'
+import { HistorialPuestoModal } from './HistorialPuestoModal'
+import { MAX_USUARIOS_CAMBIO } from '@apollo/shared/src/dtos/cambio-puesto.dto'
 import {
   buscarUsuarios,
   cambiarActivoUsuario,
@@ -63,6 +68,7 @@ const ROLES: Record<UsuarioListadoDto['rol'], string> = {
 }
 
 const COLUMNAS = [
+  { titulo: 'Seleccionar', oculto: true, className: 'w-[1%] pr-0' },
   { titulo: 'Nombre / Usuario' },
   { titulo: 'Documento' },
   { titulo: 'Rol' },
@@ -197,6 +203,10 @@ export function UsuariosPage() {
   )
   const [guardandoAccion, setGuardandoAccion] = useState(false)
   const [errorAccion, setErrorAccion] = useState<string | null>(null)
+  // HU-16: selección para el cambio masivo (se conserva al cambiar de página).
+  const [seleccion, setSeleccion] = useState<Map<string, UsuarioListadoDto>>(new Map())
+  const [paraCambio, setParaCambio] = useState<UsuarioListadoDto[] | null>(null)
+  const [paraHistorial, setParaHistorial] = useState<UsuarioListadoDto | null>(null)
   const indicadores = useIndicadores()
   const idPanel = useId()
   const peticion = useRef(0)
@@ -259,6 +269,28 @@ export function UsuariosPage() {
     setPagina(1)
   }
   const recargar = () => setVersion((v) => v + 1)
+
+  // HU-16: selección para el cambio masivo de puesto.
+  const seleccionables = (resultado?.items ?? []).filter((u) => u.id !== yo)
+  const todosEnPagina =
+    seleccionables.length > 0 && seleccionables.every((u) => seleccion.has(u.id))
+  const algunoEnPagina = seleccionables.some((u) => seleccion.has(u.id))
+  const alternar = (u: UsuarioListadoDto) =>
+    setSeleccion((m) => {
+      const nueva = new Map(m)
+      if (nueva.has(u.id)) nueva.delete(u.id)
+      else nueva.set(u.id, u)
+      return nueva
+    })
+  const alternarPagina = () =>
+    setSeleccion((m) => {
+      const nueva = new Map(m)
+      for (const u of seleccionables) {
+        if (todosEnPagina) nueva.delete(u.id)
+        else nueva.set(u.id, u)
+      }
+      return nueva
+    })
 
   const agregarCatalogo = (tipo: TipoCatalogo, item: CatalogoItemDto) =>
     setCatalogos((c) => ({
@@ -529,6 +561,47 @@ export function UsuariosPage() {
             </Alerta>
           </div>
         )}
+        {seleccionables.length > 0 && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ds-border px-4 py-2.5 text-[13px]">
+            <label className="flex cursor-pointer items-center gap-2 text-ds-text">
+              <input
+                type="checkbox"
+                className="size-4 accent-[var(--color-ds-accent)]"
+                checked={todosEnPagina}
+                ref={(el) => {
+                  if (el) el.indeterminate = !todosEnPagina && algunoEnPagina
+                }}
+                onChange={() => alternarPagina()}
+              />
+              Seleccionar esta página
+            </label>
+            {seleccion.size > 0 && (
+              <>
+                <span className="text-ds-text-secondary">
+                  {seleccion.size.toLocaleString('es-PE')} seleccionado
+                  {seleccion.size === 1 ? '' : 's'}
+                  {seleccion.size > MAX_USUARIOS_CAMBIO && ` (máximo ${MAX_USUARIOS_CAMBIO})`}
+                </span>
+                <button
+                  type="button"
+                  className="text-ds-text-secondary underline-offset-2 hover:text-ds-text hover:underline"
+                  onClick={() => setSeleccion(new Map())}
+                >
+                  Limpiar
+                </button>
+                <Button
+                  variante="outline"
+                  className="ml-auto h-9"
+                  disabled={seleccion.size > MAX_USUARIOS_CAMBIO}
+                  onClick={() => setParaCambio([...seleccion.values()])}
+                >
+                  <ArrowRightLeft aria-hidden />
+                  Cambiar puesto ({seleccion.size.toLocaleString('es-PE')})
+                </Button>
+              </>
+            )}
+          </div>
+        )}
         <DataTable
           etiqueta="Usuarios de la empresa"
           columnas={COLUMNAS}
@@ -562,7 +635,21 @@ export function UsuariosPage() {
           }
         >
           {usuarios.map((u) => (
-            <tr key={u.id} className={claseFila}>
+            <tr
+              key={u.id}
+              className={cn(claseFila, seleccion.has(u.id) && 'bg-ds-accent-subtle/40')}
+            >
+              <td className={cn(claseCelda, 'pr-0')}>
+                {u.id !== yo && (
+                  <input
+                    type="checkbox"
+                    className="size-4 accent-[var(--color-ds-accent)]"
+                    aria-label={`Seleccionar a ${u.nombres} ${u.apellidos}`}
+                    checked={seleccion.has(u.id)}
+                    onChange={() => alternar(u)}
+                  />
+                )}
+              </td>
               <td className={claseCelda}>
                 <div className="flex items-center gap-3">
                   <Avatar texto={iniciales(u.nombres, u.apellidos)} semilla={u.id} />
@@ -611,6 +698,16 @@ export function UsuariosPage() {
                   <ActionMenu
                     etiqueta={`Acciones para ${u.nombres} ${u.apellidos}`}
                     acciones={[
+                      {
+                        etiqueta: 'Cambiar puesto',
+                        icono: <ArrowRightLeft />,
+                        onSeleccionar: () => setParaCambio([u]),
+                      },
+                      {
+                        etiqueta: 'Historial de puestos',
+                        icono: <History />,
+                        onSeleccionar: () => setParaHistorial(u),
+                      },
                       {
                         etiqueta: 'Restablecer clave',
                         icono: <KeyRound />,
@@ -705,6 +802,30 @@ export function UsuariosPage() {
           </p>
         )}
       </ConfirmDialog>
+
+      {paraCambio && (
+        <CambiarPuestoModal
+          usuarios={paraCambio}
+          catalogos={catalogos}
+          onCerrar={() => setParaCambio(null)}
+          onHecho={(r) => {
+            const quien =
+              paraCambio.length === 1
+                ? `${paraCambio[0].nombres} ${paraCambio[0].apellidos}`
+                : `${r.cambiados.toLocaleString('es-PE')} usuarios`
+            notify.success(
+              'Puesto actualizado',
+              `${quien} ahora ${paraCambio.length === 1 ? 'es' : 'son'} ${r.destino.puesto} (${r.destino.sede})`,
+            )
+            setParaCambio(null)
+            setSeleccion(new Map())
+            recargar()
+          }}
+        />
+      )}
+      {paraHistorial && (
+        <HistorialPuestoModal usuario={paraHistorial} onCerrar={() => setParaHistorial(null)} />
+      )}
 
       <CredentialDialog datos={credencial} onCerrar={() => setCredencial(null)} />
     </AdminLayout>
