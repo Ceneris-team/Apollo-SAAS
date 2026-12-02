@@ -86,7 +86,7 @@ function Navegacion({
         <div key={seccion} className="mb-6">
           <p
             className={cn(
-              'mb-2 px-3 text-[11px] font-semibold uppercase tracking-[.12em] text-[#6e6e70]',
+              'mb-2 px-3 text-[11px] font-semibold uppercase tracking-[.12em] text-[#6a7485]',
               compacta && 'sr-only',
             )}
           >
@@ -108,7 +108,7 @@ function Navegacion({
                       compacta ? 'justify-center' : 'px-3',
                       activo
                         ? 'bg-[#0b0a0a] font-semibold text-white shadow-[0_6px_18px_rgba(0,0,0,.16)]'
-                        : 'text-[#3d3d3f] hover:bg-[#eeedeb]',
+                        : 'text-[#3d4655] hover:bg-[#e9edf4]',
                     )}
                   >
                     {item.icono}
@@ -131,7 +131,7 @@ function BotonSalir({ compacto = false }: { compacto?: boolean }) {
       onClick={() => cerrarSesion()}
       title={compacto ? 'Cerrar sesión' : undefined}
       className={cn(
-        'flex h-10 w-full items-center gap-3 rounded-xl text-[14px] text-[#5e5e61] hover:bg-[#eeedeb] hover:text-[#0b0a0a] [&_svg]:size-[19px]',
+        'flex h-10 w-full items-center gap-3 rounded-xl text-[14px] text-[#526071] hover:bg-[#e9edf4] hover:text-[#0b0a0a] [&_svg]:size-[19px]',
         compacto ? 'justify-center' : 'px-3',
       )}
     >
@@ -197,7 +197,7 @@ export function AdminLayout({
             <Navegacion rol={rol} actual={actual} />
           </div>
         </div>
-        <div className="border-t border-[#e2e1df] p-2 lg:p-4">
+        <div className="border-t border-[#e4e7ed] p-2 lg:p-4">
           <div className="lg:hidden">
             <BotonSalir compacto />
           </div>
@@ -227,7 +227,7 @@ export function AdminLayout({
               <IconButton
                 etiqueta="Cerrar menú"
                 tamano="sm"
-                className="text-[#171719] hover:bg-[#eeedeb]"
+                className="text-[#0f2c5d] hover:bg-[#e9edf4]"
                 onClick={() => {
                   setDrawer(false)
                   botonMenu.current?.focus()
@@ -239,7 +239,7 @@ export function AdminLayout({
             <div className="flex-1 overflow-y-auto pt-5">
               <Navegacion rol={rol} actual={actual} onNavegar={() => setDrawer(false)} />
             </div>
-            <div className="border-t border-[#e2e1df] p-4">
+            <div className="border-t border-[#e4e7ed] p-4">
               <BotonSalir />
             </div>
           </div>

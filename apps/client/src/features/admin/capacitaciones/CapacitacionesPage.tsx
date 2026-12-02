@@ -153,7 +153,7 @@ export function CapacitacionesPage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[30px] font-bold tracking-[-1px] text-[#171719]">Capacitaciones</h1>
+          <h1 className="text-[30px] font-bold tracking-[-1px] text-[#0f2c5d]">Capacitaciones</h1>
           <p className="mt-1 text-sm text-ds-text-secondary">
             {sesion.role === 'SUPERVISOR'
               ? 'Crea y consulta tus capacitaciones.'

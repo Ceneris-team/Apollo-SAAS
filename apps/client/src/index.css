@@ -14,35 +14,35 @@
       semántica, de modo que las pantallas existentes también responden al tema.
    Los componentes nuevos deben usar los nombres semánticos; ds-* queda por compatibilidad. */
 :root {
-  --background: #e8e7e5;
+  --background: #eceff4;
   --foreground: #0b0a0a;
-  --card: rgb(255 255 255 / 0.76);
+  --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
 
   /* Marca: lo que podrá personalizar cada empresa. */
-  --primary: #0b0b0d;
-  --primary-hover: #303034;
+  --primary: #0f2c5d;
+  --primary-hover: #1b4079;
   --primary-foreground: #ffffff;
   /* Acento de marca fuerte (enlaces, foco, iconos destacados). */
-  --accent-strong: #29292d;
+  --accent-strong: #24549d;
   /* En shadcn, "accent" es el fondo suave de hover/selección (items de menú, ghost). */
-  --accent: #e9e8e6;
+  --accent: #e5edfc;
   --accent-foreground: var(--accent-strong);
 
-  --secondary: #eeedeb;
-  --secondary-hover: #e1e0de;
+  --secondary: #e8edf5;
+  --secondary-hover: #dce4ef;
   --secondary-foreground: var(--foreground);
-  --muted: #eeedeb;
+  --muted: #e8edf5;
   /* #737D8E no alcanza AA (4.5:1) a 12–13 px sobre blanco: se usa la variante oscurecida. */
-  --muted-foreground: #606063;
+  --muted-foreground: #626d7d;
 
-  --border: #d9d8d6;
+  --border: #dce2eb;
   /* Borde de inputs y selects. */
-  --input: #cac9c7;
+  --input: #d3deed;
   /* Fondo de inputs y selects. */
-  --field: rgb(255 255 255 / 0.74);
+  --field: #f8f9fb;
   --ring: var(--accent-strong);
 
   /* Estados: fijos, no personalizables por empresa (significado de cumplimiento). */
@@ -120,8 +120,8 @@
   --radius-ds-control: 10px;
   --radius-ds-card: 16px;
   --radius-ds-modal: 18px;
-  --shadow-ds-modal: 0 24px 70px rgba(20, 20, 21, 0.18);
-  --shadow-ds-menu: 0 10px 28px rgba(20, 20, 21, 0.12);
+  --shadow-ds-modal: 0 24px 70px rgba(15, 44, 93, 0.18);
+  --shadow-ds-menu: 0 10px 28px rgba(15, 44, 93, 0.12);
 }
 
 /* Tokens heredados de la plantilla del dashboard (features/admin/pages). Pendientes de
@@ -132,25 +132,25 @@
   /* Paleta Apollo (tomada del logo):
      Azul intenso #0756A6 · Azul noche #082B50 · Cian vivo #18B8D8
      Turquesa profundo #00A99D · Blanco frío #F5FAFF · Dorado #D9A441 */
-  --color-apollo-azul: #29292d;
-  --color-apollo-noche: #0b0b0d;
+  --color-apollo-azul: #24549d;
+  --color-apollo-noche: #0f2c5d;
   --color-apollo-cian: #18b8d8;
   --color-apollo-turquesa: #00a99d;
-  --color-apollo-fondo: #e8e7e5;
+  --color-apollo-fondo: #ebf0fe;
   --color-apollo-dorado: #d9a441;
 
   /* Superficies: tonos del blanco frío hacia el azul, de la más clara (inputs,
      cabeceras) a la más marcada (chips, botones secundarios). */
-  --color-surface: #e8e7e5;
+  --color-surface: #eceff4;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f5f4f2;
-  --color-surface-container: #eeedeb;
-  --color-surface-container-high: #e2e1df;
-  --color-surface-container-highest: #d4d3d0;
+  --color-surface-container-low: #f4f7fe;
+  --color-surface-container: #e8effd;
+  --color-surface-container-high: #dce7fb;
+  --color-surface-container-highest: #cfdef8;
   --color-on-surface: var(--color-apollo-noche);
   /* Texto secundario: azul noche aclarado (la paleta no trae un gris) */
-  --color-on-surface-variant: #5e5e61;
-  --color-outline: #5e5e61;
+  --color-on-surface-variant: #4e6680;
+  --color-outline: #4e6680;
   --color-primary-fixed-dim: var(--color-apollo-azul);
   --color-on-primary: #ffffff;
   --color-primary-container: var(--color-apollo-noche);
@@ -197,9 +197,8 @@ body {
 /* Lienzo de las pantallas administrativas rediseñadas. */
 .ds-app {
   background:
-    radial-gradient(circle at 83% 2%, rgb(255 255 255 / 0.85), transparent 31rem),
-    radial-gradient(circle at 12% 90%, rgb(191 190 187 / 0.28), transparent 27rem),
-    linear-gradient(145deg, #deddda 0%, #ecebe9 45%, #e4e3e1 100%);
+    radial-gradient(circle at 83% 3%, rgb(172 191 224 / 0.34), transparent 28rem),
+    linear-gradient(180deg, #d9e2f0 0, #e9edf3 16rem, #f1f2f4 42rem);
   color: var(--foreground);
   font-size: 14px;
   line-height: 1.5;
@@ -209,18 +208,15 @@ body {
 /* Apollo conserva su marca; los colores personalizados de una empresa siguen
    aplicándose a las acciones, mientras la navegación identifica a la plataforma. */
 .apollo-sidebar {
-  /* El fondo blanco integra el logo original, cuyo archivo no tiene transparencia. */
   background: #fff;
   color: #0b0a0a;
-  border-right: 1px solid rgb(255 255 255 / 0.8);
-  box-shadow: 8px 0 34px rgb(28 28 29 / 0.06);
-  backdrop-filter: blur(24px) saturate(115%);
+  border-right: 1px solid #e3e6eb;
+  box-shadow: 8px 0 30px rgb(14 28 52 / 0.035);
 }
 .apollo-topbar {
-  background: linear-gradient(115deg, rgb(229 228 225 / 0.82), rgb(248 248 247 / 0.66));
-  border-bottom: 1px solid rgb(255 255 255 / 0.82);
-  box-shadow: 0 5px 24px rgb(22 22 23 / 0.045);
-  backdrop-filter: blur(22px) saturate(120%);
+  background: linear-gradient(115deg, #c9d7ee 0%, #d9e2f1 57%, #e1e7f2 100%);
+  border-bottom: 1px solid #c4d0e2;
+  box-shadow: 0 5px 22px rgb(30 48 79 / 0.045);
 }
 .apollo-company {
   display: inline-flex;
@@ -231,8 +227,8 @@ body {
   padding: 0.35rem 0.75rem 0.35rem 0.4rem;
   border: 1px solid rgb(255 255 255 / 0.85);
   border-radius: 14px;
-  background: rgb(255 255 255 / 0.62);
-  box-shadow: 0 6px 22px rgb(24 24 25 / 0.07);
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: 0 6px 22px rgb(23 39 66 / 0.09);
   backdrop-filter: blur(12px);
 }
 .apollo-company__logo {
@@ -243,14 +239,14 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: #1c1c1e;
+  background: #426ec3;
   color: #fff;
   font-size: 11px;
   font-weight: 700;
 }
 .apollo-company__label {
   display: block;
-  color: #656568;
+  color: #626d7d;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.2;
@@ -260,7 +256,7 @@ body {
 .apollo-company__name {
   display: block;
   overflow: hidden;
-  color: #171719;
+  color: #0f2c5d;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.3;
@@ -276,31 +272,26 @@ body {
   }
 }
 
-.ds-app .rounded-ds-card.bg-white {
-  background: rgb(255 255 255 / 0.69);
-  border-color: rgb(255 255 255 / 0.82);
-}
 .ds-app :is(section, article).rounded-ds-card,
 .ds-app .rounded-ds-card.border {
-  box-shadow: 0 10px 28px rgb(24 24 25 / 0.065), inset 0 1px rgb(255 255 255 / 0.58);
-  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 28px rgb(24 35 53 / 0.065);
 }
 .apollo-metric {
-  background: rgb(255 255 255 / 0.56);
-  border: 1px solid rgb(255 255 255 / 0.84);
-  box-shadow: 0 10px 30px rgb(24 24 25 / 0.07);
-  backdrop-filter: blur(22px) saturate(112%);
+  background: rgb(255 255 255 / 0.86);
+  border: 1px solid rgb(255 255 255 / 0.82);
+  box-shadow: 0 10px 30px rgb(24 35 53 / 0.075);
+  backdrop-filter: blur(16px);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease;
 }
 .apollo-metric:hover {
   transform: translateY(-2px);
-  box-shadow: 0 15px 36px rgb(24 24 25 / 0.11);
+  box-shadow: 0 15px 36px rgb(24 35 53 / 0.11);
 }
 .apollo-feature {
   position: relative;
-  background: radial-gradient(circle at 94% 78%, rgb(255 255 255 / 0.15), transparent 35%), #0b0a0a;
+  background: radial-gradient(circle at 94% 78%, rgb(114 147 215 / 0.25), transparent 35%), #0b0a0a;
   isolation: isolate;
 }
 .apollo-feature::before {
@@ -311,11 +302,11 @@ body {
   bottom: -11rem;
   width: 24rem;
   aspect-ratio: 1;
-  border: 2px solid rgb(255 255 255 / 0.2);
+  border: 2px solid rgb(210 223 247 / 0.19);
   border-radius: 50%;
   box-shadow:
-    0 0 0 3rem rgb(255 255 255 / 0.045),
-    0 0 0 6rem rgb(255 255 255 / 0.035);
+    0 0 0 3rem rgb(114 147 215 / 0.045),
+    0 0 0 6rem rgb(114 147 215 / 0.035);
   pointer-events: none;
 }
 .ds-app h1 {
@@ -325,7 +316,7 @@ body {
   transition: background-color 0.15s ease;
 }
 .ds-app table tbody tr:hover {
-  background: rgb(245 244 242 / 0.86);
+  background: #f6f9ff;
 }
 
 /* Iconos Lucide: trazo 1.65 px con extremos y uniones redondeados. */

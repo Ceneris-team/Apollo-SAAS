@@ -65,7 +65,7 @@ export function CambiarPasswordPage() {
   }
 
   return (
-    <main className="ds-app min-h-screen bg-[#e8e7e5] text-[#0b0a0a]">
+    <main className="ds-app min-h-screen bg-[#ebf0fe] text-[#0b0a0a]">
       <section
         className="flex min-h-screen flex-col justify-between px-6 py-7 sm:px-10 lg:py-9"
         aria-label="Cambio obligatorio de contraseña"
@@ -80,8 +80,8 @@ export function CambiarPasswordPage() {
             Cerrar sesión
           </button>
         </div>
-        <div className="mx-auto my-14 w-full max-w-[480px] rounded-ds-card border border-ds-border bg-white p-8 shadow-[0_12px_35px_rgba(20,20,21,.08)]">
-          <div className="text-xs font-bold uppercase tracking-[.12em] text-[#353537]">
+        <div className="mx-auto my-14 w-full max-w-[480px] rounded-ds-card border border-ds-border bg-white p-8 shadow-[0_12px_35px_rgba(15,44,93,.08)]">
+          <div className="text-xs font-bold uppercase tracking-[.12em] text-[#24549d]">
             Primer ingreso
           </div>
           <h1 className="mb-2 mt-3 text-[30px] font-bold leading-[1.12] tracking-[-1px] sm:text-[34px]">
@@ -113,7 +113,7 @@ export function CambiarPasswordPage() {
               onChange={(event) => setActual(event.target.value)}
               required
               maxLength={1024}
-              className="h-[50px] w-full rounded-ds-control border border-[#d5d4d1] px-[14px] text-sm outline-none focus:border-[#353537] focus:ring-[3px] focus:ring-[#18181a1c]"
+              className="h-[50px] w-full rounded-ds-control border border-[#d3deed] px-[14px] text-sm outline-none focus:border-[#24549d] focus:ring-[3px] focus:ring-[#24549d1c]"
             />
 
             <label
@@ -131,7 +131,7 @@ export function CambiarPasswordPage() {
               required
               minLength={8}
               maxLength={128}
-              className="h-[50px] w-full rounded-ds-control border border-[#d5d4d1] px-[14px] text-sm outline-none focus:border-[#353537] focus:ring-[3px] focus:ring-[#18181a1c]"
+              className="h-[50px] w-full rounded-ds-control border border-[#d3deed] px-[14px] text-sm outline-none focus:border-[#24549d] focus:ring-[3px] focus:ring-[#24549d1c]"
             />
 
             <ul
@@ -166,7 +166,7 @@ export function CambiarPasswordPage() {
               onChange={(event) => setConfirmacion(event.target.value)}
               required
               maxLength={128}
-              className="h-[50px] w-full rounded-ds-control border border-[#d5d4d1] px-[14px] text-sm outline-none focus:border-[#353537] focus:ring-[3px] focus:ring-[#18181a1c]"
+              className="h-[50px] w-full rounded-ds-control border border-[#d3deed] px-[14px] text-sm outline-none focus:border-[#24549d] focus:ring-[3px] focus:ring-[#24549d1c]"
             />
 
             <label className="my-[18px] flex items-center gap-2 text-xs text-[#66605b]">
@@ -174,7 +174,7 @@ export function CambiarPasswordPage() {
                 type="checkbox"
                 checked={mostrar}
                 onChange={(event) => setMostrar(event.target.checked)}
-                className="h-[15px] w-[15px] accent-[#171719]"
+                className="h-[15px] w-[15px] accent-[#0f2c5d]"
               />
               Mostrar contraseñas
             </label>
@@ -182,7 +182,7 @@ export function CambiarPasswordPage() {
             <button
               type="submit"
               disabled={guardando}
-              className="h-[50px] w-full rounded-ds-control border-0 bg-[#171719] text-sm font-bold text-white shadow-[0_5px_12px_#1111132e] transition hover:bg-[#353537] disabled:cursor-wait disabled:opacity-60"
+              className="h-[50px] w-full rounded-ds-control border-0 bg-[#0f2c5d] text-sm font-bold text-white shadow-[0_5px_12px_#0f2c5d2e] transition hover:bg-[#1b4079] disabled:cursor-wait disabled:opacity-60"
             >
               {guardando ? 'Guardando…' : 'Guardar'}
             </button>
