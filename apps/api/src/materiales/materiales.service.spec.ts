@@ -1,7 +1,16 @@
+import { LimiteAlcanzadoException } from '../limites/politica';
 import { MaterialesService } from './materiales.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenMaterial } from './almacen';
 import type { UsuarioSesion } from '../auth/decoradores';
+
+/** HU-03: límites sin tope; ejecuta la acción con el mismo mock de BD. */
+const limitesLibres = (db: unknown) => ({
+  verificar: jest.fn(),
+  conLimite: jest.fn((_e: string, _r: string, _n: unknown, accion: (tx: unknown) => unknown) =>
+    accion(db),
+  ),
+});
 
 describe('HU18: autorización y reanudación', () => {
   const sesion: UsuarioSesion = {
@@ -53,6 +62,7 @@ describe('HU18: autorización y reanudación', () => {
     servicio = new MaterialesService(
       db as unknown as PrismaService,
       almacen as unknown as AlmacenMaterial,
+      limitesLibres(db) as never,
     );
   });
   it('limita al supervisor a su empresa y sus cursos', async () => {
@@ -90,6 +100,46 @@ describe('HU18: autorización y reanudación', () => {
       bytes: 10,
       hashes: [hash],
     });
+    expect(db.materialCapacitacion.create).not.toHaveBeenCalled();
+    expect(almacen.iniciar).not.toHaveBeenCalled();
+  });
+  it('HU-03: un archivo nuevo que no cabe en el almacenamiento no se registra', async () => {
+    db.capacitacion.findFirst.mockResolvedValue({
+      id: 'curso',
+      empresaId: 'empresa',
+      estado: 'DRAFT',
+      empresa: { maxArchivoBytes: 100 },
+    });
+    db.materialCapacitacion.findUnique.mockResolvedValue(null);
+    const limites = {
+      conLimite: jest
+        .fn()
+        .mockRejectedValue(
+          new LimiteAlcanzadoException(
+            { recurso: 'ALMACENAMIENTO', uso: 95n, limite: 100n, ciclo: '100', plan: 'Básico' },
+            10n,
+          ),
+        ),
+    };
+    servicio = new MaterialesService(
+      db as unknown as PrismaService,
+      almacen as unknown as AlmacenMaterial,
+      limites as never,
+    );
+    await expect(
+      servicio.iniciar(sesion, 'curso', {
+        clienteId: 'cliente',
+        nombre: 'a.pdf',
+        bytes: 10,
+        hashes: [hash],
+      }),
+    ).rejects.toThrow(LimiteAlcanzadoException);
+    expect(limites.conLimite).toHaveBeenCalledWith(
+      'empresa',
+      'ALMACENAMIENTO',
+      10,
+      expect.any(Function),
+    );
     expect(db.materialCapacitacion.create).not.toHaveBeenCalled();
     expect(almacen.iniciar).not.toHaveBeenCalled();
   });

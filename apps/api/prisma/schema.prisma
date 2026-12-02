@@ -23,19 +23,27 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
-  maxArchivoBytes Int           @default(1000000000) @map("max_archivo_bytes")
-  id              String        @id @default(uuid()) @db.Uuid
-  razonSocial     String        @map("razon_social") @db.VarChar(200)
-  ruc             String        @unique @db.Char(11)
-  subdominio      String        @unique @db.VarChar(63)
-  logoUrl         String?       @map("logo_url") @db.VarChar(500)
+  maxArchivoBytes           Int           @default(1000000000) @map("max_archivo_bytes")
+  id                        String        @id @default(uuid()) @db.Uuid
+  razonSocial               String        @map("razon_social") @db.VarChar(200)
+  ruc                       String        @unique @db.Char(11)
+  subdominio                String        @unique @db.VarChar(63)
+  logoUrl                   String?       @map("logo_url") @db.VarChar(500)
   /// HT-08: colores de marca (#rrggbb). Null = tema Apollo por defecto.
-  colorPrimario   String?       @map("color_primario") @db.Char(7)
-  colorAcento     String?       @map("color_acento") @db.Char(7)
-  estado          EstadoEmpresa @default(ACTIVA)
-  creadoEn        DateTime      @default(now()) @map("creado_en")
-  actualizadoEn   DateTime      @updatedAt @map("actualizado_en")
+  colorPrimario             String?       @map("color_primario") @db.Char(7)
+  colorAcento               String?       @map("color_acento") @db.Char(7)
+  estado                    EstadoEmpresa @default(ACTIVA)
+  creadoEn                  DateTime      @default(now()) @map("creado_en")
+  actualizadoEn             DateTime      @updatedAt @map("actualizado_en")
+  /// HU-03: plan contratado. Las empresas existentes y las nuevas empiezan en ESTANDAR.
+  planId                    String        @default("ESTANDAR") @map("plan_id") @db.VarChar(20)
+  /// HU-03: excepciones a los límites del plan. Null = se usa el valor del plan.
+  /// Límite efectivo = excepción ?? plan.
+  limiteUsuarios            Int?          @map("limite_usuarios")
+  limiteAlmacenamientoBytes BigInt?       @map("limite_almacenamiento_bytes")
+  limiteCreditosIa          Int?          @map("limite_creditos_ia")
 
+  plan           Plan                   @relation(fields: [planId], references: [id], onDelete: Restrict)
   capacitaciones Capacitacion[]
   usuarios       Usuario[]
   auditoria      AuditoriaEmpresa[]
@@ -44,8 +52,167 @@ model Empresa {
   puestos        Puesto[]
   sesiones       Sesion[]
   subidasS3      SubidaS3[]
+  movimientosIa  MovimientoCreditosIa[]
+  avisosLimite   AvisoLimite[]
+  notificaciones Notificacion[]
+  cambiosLimites CambioLimitesEmpresa[]
 
+  @@index([planId])
   @@map("empresas")
+}
+
+/// HU-03: plan de uso (Básico, Estándar, Premium). Los valores viven en la BD
+/// para poder cambiarlos sin desplegar. Los planes no se eliminan.
+model Plan {
+  /// Código estable: BASICO, ESTANDAR, PREMIUM.
+  id                     String    @id @db.VarChar(20)
+  nombre                 String    @db.VarChar(60)
+  /// Posición en los selectores (de menor a mayor).
+  orden                  Int
+  /// Usuarios activos de la empresa (todos los roles).
+  maxUsuarios            Int       @map("max_usuarios")
+  /// Suma de los materiales de capacitación. 1 GB = 1 000 000 000 bytes, como maxArchivoBytes.
+  maxAlmacenamientoBytes BigInt    @map("max_almacenamiento_bytes")
+  /// Créditos de IA por mes. Si el periodo global es semanal o diario, se prorratean.
+  creditosIaMensuales    Int       @map("creditos_ia_mensuales")
+  actualizadoEn          DateTime  @updatedAt @map("actualizado_en")
+  empresas               Empresa[]
+
+  @@map("planes")
+}
+
+/// HU-03: cada cuánto se recarga la billetera de créditos de IA.
+enum PeriodoCreditosIa {
+  DIARIO
+  SEMANAL
+  MENSUAL
+}
+
+/// HU-03: parámetros globales de la billetera de IA. Tabla de una sola fila (id = 1).
+/// Valores provisionales hasta que los confirme el negocio.
+model ConfiguracionIa {
+  id                   Int               @id @default(1)
+  periodo              PeriodoCreditosIa @default(MENSUAL)
+  /// Valor de referencia de un crédito, en céntimos de sol (10 = S/ 0.10).
+  valorCreditoCentimos Int               @default(10) @map("valor_credito_centimos")
+  /// Intentos adicionales permitidos al regenerar un mismo elemento.
+  maxRegeneraciones    Int               @default(3) @map("max_regeneraciones")
+  actualizadoEn        DateTime          @updatedAt @map("actualizado_en")
+
+  @@map("configuracion_ia")
+}
+
+/// HU-03: operaciones de IA que consumen créditos.
+enum OperacionIa {
+  GENERAR_CAPACITACION
+  GENERAR_PREGUNTAS
+  GENERAR_IMAGEN
+}
+
+/// HU-03: costo en créditos de cada operación de IA (parámetro global).
+model CostoOperacionIa {
+  operacion     OperacionIa @id
+  creditos      Int
+  actualizadoEn DateTime    @updatedAt @map("actualizado_en")
+
+  @@map("costos_operacion_ia")
+}
+
+/// HU-03: movimientos de la billetera de IA. Solo se insertan filas.
+/// Saldo del periodo = límite efectivo − suma de `creditos` del periodo.
+model MovimientoCreditosIa {
+  id         String      @id @default(uuid()) @db.Uuid
+  empresaId  String      @map("empresa_id") @db.Uuid
+  /// Periodo en hora de Perú: "2026-12" (mensual), "2026-W49" (semanal) o "2026-12-02" (diario).
+  periodo    String      @db.VarChar(10)
+  operacion  OperacionIa
+  /// Positivo = consumo; negativo = devolución (p. ej. si la generación falló).
+  creditos   Int
+  usuarioId  String?     @map("usuario_id") @db.Uuid
+  /// Elemento relacionado (capacitación, pregunta…), solo como referencia.
+  referencia String?     @db.VarChar(100)
+  creadoEn   DateTime    @default(now()) @map("creado_en") @db.Timestamptz(6)
+
+  empresa Empresa  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario Usuario? @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, periodo])
+  @@map("movimientos_creditos_ia")
+}
+
+/// HU-03: recursos con límite por empresa.
+enum RecursoLimite {
+  USUARIOS
+  ALMACENAMIENTO
+  CREDITOS_IA
+}
+
+/// HU-03: aviso emitido al cruzar un umbral (80 o 100 %). La clave única garantiza
+/// que cada aviso se emita una sola vez por ciclo.
+model AvisoLimite {
+  id        String        @id @default(uuid()) @db.Uuid
+  empresaId String        @map("empresa_id") @db.Uuid
+  recurso   RecursoLimite
+  /// Porcentaje del límite: 80 o 100.
+  umbral    Int
+  /// Qué rearma el aviso: el periodo para CREDITOS_IA ("2026-12") y el límite
+  /// efectivo para USUARIOS y ALMACENAMIENTO ("250"), así subir el límite lo rearma.
+  ciclo     String        @db.VarChar(40)
+  uso       BigInt
+  limite    BigInt
+  creadoEn  DateTime      @default(now()) @map("creado_en") @db.Timestamptz(6)
+
+  empresa        Empresa        @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  notificaciones Notificacion[]
+
+  @@unique([empresaId, recurso, umbral, ciclo])
+  @@map("avisos_limite")
+}
+
+enum TipoNotificacion {
+  LIMITE_CERCANO
+  LIMITE_ALCANZADO
+}
+
+/// HU-03: notificación dentro del sistema. Se crea una por destinatario
+/// (administradores y supervisores activos de la empresa).
+model Notificacion {
+  id        String           @id @default(uuid()) @db.Uuid
+  empresaId String           @map("empresa_id") @db.Uuid
+  usuarioId String           @map("usuario_id") @db.Uuid
+  tipo      TipoNotificacion
+  titulo    String           @db.VarChar(200)
+  mensaje   String           @db.VarChar(500)
+  avisoId   String?          @map("aviso_id") @db.Uuid
+  leidaEn   DateTime?        @map("leida_en") @db.Timestamptz(6)
+  creadaEn  DateTime         @default(now()) @map("creada_en") @db.Timestamptz(6)
+
+  empresa Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  aviso   AvisoLimite? @relation(fields: [avisoId], references: [id], onDelete: Restrict)
+
+  @@unique([usuarioId, avisoId])
+  @@index([usuarioId, leidaEn, creadaEn])
+  @@map("notificaciones")
+}
+
+/// HU-03: historial de cambios de plan y límites. Solo se insertan filas.
+model CambioLimitesEmpresa {
+  id             String   @id @default(uuid()) @db.Uuid
+  empresaId      String   @map("empresa_id") @db.Uuid
+  planAnteriorId String   @map("plan_anterior_id") @db.VarChar(20)
+  planNuevoId    String   @map("plan_nuevo_id") @db.VarChar(20)
+  /// {limiteUsuarios, limiteAlmacenamientoBytes, limiteCreditosIa} antes y después (bytes como texto).
+  anterior       Json
+  nuevo          Json
+  realizadoPorId String   @map("realizado_por_id") @db.Uuid
+  realizadoEn    DateTime @default(now()) @map("realizado_en") @db.Timestamptz(6)
+
+  empresa      Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  realizadoPor Usuario @relation(fields: [realizadoPorId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, realizadoEn])
+  @@map("cambios_limites_empresa")
 }
 
 model Usuario {
@@ -83,16 +250,19 @@ model Usuario {
   perfilActualizadoEn DateTime?              @map("perfil_actualizado_en") @db.Timestamptz(6)
   passwordCambiadoEn  DateTime?              @map("password_cambiado_en") @db.Timestamptz(6)
 
-  empresa            Empresa?            @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  sede               Sede?               @relation(fields: [sedeId], references: [id], onDelete: Restrict)
-  area               Area?               @relation(fields: [areaId], references: [id], onDelete: Restrict)
-  puesto             Puesto?             @relation(fields: [puestoId], references: [id], onDelete: Restrict)
+  empresa            Empresa?               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  sede               Sede?                  @relation(fields: [sedeId], references: [id], onDelete: Restrict)
+  area               Area?                  @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  puesto             Puesto?                @relation(fields: [puestoId], references: [id], onDelete: Restrict)
   capacitaciones     Capacitacion[]
   auditoria          AuditoriaEmpresa[]
   sesiones           Sesion[]
   subidasS3          SubidaS3[]
   fotoPerfil         FotoPerfil?
   preferenciasPerfil PreferenciasPerfil?
+  notificaciones     Notificacion[]
+  movimientosIa      MovimientoCreditosIa[]
+  cambiosLimites     CambioLimitesEmpresa[]
 
   /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
   @@unique([empresaId, email])

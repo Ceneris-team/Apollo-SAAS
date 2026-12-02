@@ -1,3 +1,4 @@
+import { LimiteAlcanzadoException } from '../limites/politica';
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
@@ -9,8 +10,17 @@ import {
   MSJ_PUESTO_DE_OTRA_AREA,
   MSJ_PUESTO_NO_DISPONIBLE,
   MSJ_USUARIO_DUPLICADO,
+  MSJ_YA_ACTIVO,
   UsuariosService,
 } from './usuarios.service';
+
+/** HU-03: límites sin tope; ejecuta la acción con el mismo mock de BD. */
+const limitesLibres = (db: unknown) => ({
+  verificar: jest.fn(),
+  conLimite: jest.fn((_e: string, _r: string, _n: unknown, accion: (tx: unknown) => unknown) =>
+    accion(db),
+  ),
+});
 
 const SEDE = '11111111-1111-4111-8111-111111111111';
 const AREA = '22222222-2222-4222-8222-222222222222';
@@ -105,7 +115,24 @@ describe('UsuariosService.crear', () => {
         create: jest.fn().mockImplementation(({ data }) => Promise.resolve(data)),
       },
     };
-    service = new UsuariosService(prisma);
+    service = new UsuariosService(prisma, limitesLibres(prisma) as never);
+  });
+
+  it('HU-03: no crea el usuario si la empresa alcanzó su límite', async () => {
+    const limites = {
+      conLimite: jest
+        .fn()
+        .mockRejectedValue(
+          new LimiteAlcanzadoException(
+            { recurso: 'USUARIOS', uso: 250n, limite: 250n, ciclo: '250', plan: 'Estándar' },
+            1n,
+          ),
+        ),
+    };
+    service = new UsuariosService(prisma, limites as never);
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(LimiteAlcanzadoException);
+    expect(limites.conLimite).toHaveBeenCalledWith('emp1', 'USUARIOS', 1, expect.any(Function));
+    expect(prisma.usuario.create).not.toHaveBeenCalled();
   });
 
   it('CA1: registra con contraseña temporal y ligado a la empresa de la sesión', async () => {
@@ -231,7 +258,37 @@ describe('HU-11: desactivar y restablecer contraseña', () => {
         findUniqueOrThrow: jest.fn().mockResolvedValue({ id: U, activo: false }),
       },
     };
-    service = new UsuariosService(prisma);
+    service = new UsuariosService(prisma, limitesLibres(prisma) as never);
+  });
+
+  it('HU-03: reactivar ocupa cupo del plan; desactivar no', async () => {
+    const limites = {
+      conLimite: jest
+        .fn()
+        .mockRejectedValue(
+          new LimiteAlcanzadoException(
+            { recurso: 'USUARIOS', uso: 250n, limite: 250n, ciclo: '250', plan: 'Estándar' },
+            1n,
+          ),
+        ),
+    };
+    service = new UsuariosService(prisma, limites as never);
+    await expect(service.cambiarActivo('emp1', 'admin', U, true)).rejects.toThrow(
+      LimiteAlcanzadoException,
+    );
+    expect(prisma.usuario.updateMany).not.toHaveBeenCalled();
+
+    await service.cambiarActivo('emp1', 'admin', U, false);
+    expect(limites.conLimite).toHaveBeenCalledTimes(1);
+    expect(prisma.usuario.updateMany).toHaveBeenCalledTimes(1);
+  });
+
+  it('HU-03: reactivar a alguien ya activo responde «ya activo» sin pasar por el límite', async () => {
+    prisma.usuario.findFirst.mockResolvedValue({ id: U, activo: true });
+    const limites = { conLimite: jest.fn() };
+    service = new UsuariosService(prisma, limites as never);
+    await expect(service.cambiarActivo('emp1', 'admin', U, true)).rejects.toThrow(MSJ_YA_ACTIVO);
+    expect(limites.conLimite).not.toHaveBeenCalled();
   });
 
   it('CA1: desactiva de forma lógica (solo cambia activo, no borra)', async () => {
@@ -319,7 +376,7 @@ describe('HU-10: buscar y filtrar usuarios', () => {
       },
       $transaction: jest.fn((ops: Promise<unknown>[]) => Promise.all(ops)),
     };
-    service = new UsuariosService(prisma);
+    service = new UsuariosService(prisma, limitesLibres(prisma) as never);
   });
 
   it('detalle 1: exige al menos un filtro', async () => {

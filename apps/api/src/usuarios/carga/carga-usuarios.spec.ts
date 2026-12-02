@@ -1,3 +1,4 @@
+import { LimiteAlcanzadoException } from '../../limites/politica';
 import { BadRequestException } from '@nestjs/common';
 import * as ExcelJS from 'exceljs';
 import officeCrypto from 'officecrypto-tool';
@@ -12,6 +13,14 @@ import {
 } from './carga-usuarios.service';
 import { COLUMNAS, FILA_EJEMPLO, LIMITE_FILAS_CARGA } from './columnas';
 import { normalizarDocumento, validarFilas, type Contexto, type DatosFila } from './validar-filas';
+
+/** HU-03: límites sin tope; ejecuta la acción con el mismo mock de BD. */
+const limitesLibres = (db: unknown) => ({
+  verificar: jest.fn(),
+  conLimite: jest.fn((_e: string, _r: string, _n: unknown, accion: (tx: unknown) => unknown) =>
+    accion(db),
+  ),
+});
 
 const SEDE = '11111111-1111-4111-8111-111111111111';
 const AREA = '22222222-2222-4222-8222-222222222222';
@@ -263,7 +272,7 @@ describe('HU-09: CargaUsuariosService', () => {
       },
       $transaction: jest.fn().mockImplementation((ops: Promise<unknown>[]) => Promise.all(ops)),
     };
-    service = new CargaUsuariosService(prisma);
+    service = new CargaUsuariosService(prisma, limitesLibres(prisma) as never);
   });
 
   const subir = async (filas: Partial<DatosFila>[]) =>
@@ -335,7 +344,7 @@ describe('HU-09: CargaUsuariosService', () => {
   });
 
   it('si otra persona registra un dato igual mientras tanto, solo esa fila queda con error', async () => {
-    prisma.$transaction.mockRejectedValueOnce(
+    prisma.usuario.createMany.mockRejectedValueOnce(
       new Prisma.PrismaClientKnownRequestError('x', {
         code: 'P2002',
         clientVersion: 'test',
@@ -353,6 +362,27 @@ describe('HU-09: CargaUsuariosService', () => {
       fila: 3,
       motivo: MSJ_CHOQUE_CONCURRENTE,
     });
+  });
+
+  it('HU-03: si el lote no cabe en el plan se rechaza entero, sin crear a nadie', async () => {
+    const limites = {
+      verificar: jest
+        .fn()
+        .mockRejectedValue(
+          new LimiteAlcanzadoException(
+            { recurso: 'USUARIOS', uso: 250n, limite: 250n, ciclo: '250', plan: 'Estándar' },
+            1n,
+          ),
+        ),
+      conLimite: jest.fn(),
+    };
+    service = new CargaUsuariosService(prisma, limites as never);
+    await expect(subir([fila(), fila({ numeroDocumento: '22223333' })])).rejects.toThrow(
+      LimiteAlcanzadoException,
+    );
+    expect(limites.verificar).toHaveBeenCalledWith('emp1', 'USUARIOS', 2);
+    expect(limites.conLimite).not.toHaveBeenCalled();
+    expect(prisma.usuario.createMany).not.toHaveBeenCalled();
   });
 
   it('sin archivo responde 400', async () => {

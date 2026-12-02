@@ -8,6 +8,7 @@ import { exigirEditable, filtroCapacitacion } from '../capacitaciones/acceso';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
+import { LimitesService } from '../limites/limites.service';
 import { AlmacenMaterial } from './almacen';
 import { IniciarMaterialDto } from './materiales.dto';
 import { PARTE_BYTES, validarArchivo, validarPartes } from './politica';
@@ -33,6 +34,7 @@ export class MaterialesService {
   constructor(
     private readonly db: PrismaService,
     private readonly almacen: AlmacenMaterial,
+    private readonly limites: LimitesService,
   ) {}
 
   async curso(s: UsuarioSesion, id: string, editar = false) {
@@ -84,19 +86,22 @@ export class MaterialesService {
     if (!m) {
       const materialId = randomUUID();
       try {
-        m = await this.db.materialCapacitacion.create({
-          data: {
-            id: materialId,
-            capacitacionId: id,
-            creadoPorId: s.id,
-            clienteId: dto.clienteId,
-            nombre: dto.nombre,
-            extension,
-            bytes: dto.bytes,
-            hashes: dto.hashes,
-            claveS3: `empresas/${s.empresaId}/capacitaciones/${id}/${materialId}.${extension}`,
-          },
-        });
+        // HU-03: el archivo reserva su espacio al iniciar; se libera si se cancela.
+        m = await this.limites.conLimite(curso.empresaId, 'ALMACENAMIENTO', dto.bytes, (tx) =>
+          tx.materialCapacitacion.create({
+            data: {
+              id: materialId,
+              capacitacionId: id,
+              creadoPorId: s.id,
+              clienteId: dto.clienteId,
+              nombre: dto.nombre,
+              extension,
+              bytes: dto.bytes,
+              hashes: dto.hashes,
+              claveS3: `empresas/${s.empresaId}/capacitaciones/${id}/${materialId}.${extension}`,
+            },
+          }),
+        );
       } catch (e) {
         if ((e as { code?: string }).code !== 'P2002') throw e;
         m = await this.db.materialCapacitacion.findUniqueOrThrow({
