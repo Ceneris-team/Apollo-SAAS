@@ -49,6 +49,7 @@ PPT/PPTX ──LibreOffice (sin interfaz)──▶ PDF ──pdf.js + canvas─�
 - **LibreOffice** solo es necesario para PPT/PPTX; los PDF se renderizan sin él. Instalarlo y poner la ruta en `SOFFICE_PATH`, o tenerlo en el `PATH`. Sin LibreOffice, el render de presentaciones queda en `ERROR` con el motivo «El conversor de presentaciones (LibreOffice) no está instalado».
 - **Fuentes**: LibreOffice no es PowerPoint. En el servidor hay que instalar fuentes métricamente compatibles (Carlito por Calibri, Caladea por Cambria, Liberation por Arial, Times y Courier) para que las diapositivas no se descuadren.
 - El despliegue debe incluir `scripts/renderizar-diapositivas.mjs` junto a `dist`, igual que `inspeccionar-material.cjs`.
+- La imagen runtime de `apps/api/Dockerfile` incluye LibreOffice Impress sin interfaz, las fuentes compatibles y ambos scripts. El proceso `dist/worker.js` importa `MaterialesModule`; el servicio API deja desactivados los pollers y el servicio worker los activa con `S3_MATERIALES_BUCKET`.
 - `RENDER_WORKER=false` desactiva el render en un proceso (por ejemplo, para correrlo en otra máquina).
 - Recomendación: un contenedor del worker con LibreOffice, poppler y las fuentes; y, a medio plazo, CloudFront con cookies firmadas para servir desde Lima.
 

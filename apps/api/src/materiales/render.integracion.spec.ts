@@ -23,6 +23,9 @@ describe('HU20: worker + proceso de render real', () => {
     }),
   };
   const db = {
+    withTenantContext: jest.fn(
+      async (_empresaId: string | null, _plataforma: boolean, action: () => unknown) => action(),
+    ),
     materialCapacitacion: { findFirst: jest.fn(), updateMany: jest.fn() },
   };
 

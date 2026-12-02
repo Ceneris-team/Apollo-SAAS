@@ -43,20 +43,25 @@ model Empresa {
   limiteAlmacenamientoBytes BigInt?       @map("limite_almacenamiento_bytes")
   limiteCreditosIa          Int?          @map("limite_creditos_ia")
 
-  plan             Plan                   @relation(fields: [planId], references: [id], onDelete: Restrict)
-  capacitaciones   Capacitacion[]
-  usuarios         Usuario[]
-  auditoria        AuditoriaEmpresa[]
-  sedes            Sede[]
-  areas            Area[]
-  puestos          Puesto[]
-  sesiones         Sesion[]
-  subidasS3        SubidaS3[]
-  movimientosIa    MovimientoCreditosIa[]
-  avisosLimite     AvisoLimite[]
-  notificaciones   Notificacion[]
-  cambiosLimites   CambioLimitesEmpresa[]
-  historialPuestos HistorialPuesto[]
+  plan                Plan                   @relation(fields: [planId], references: [id], onDelete: Restrict)
+  capacitaciones     Capacitacion[]
+  usuarios           Usuario[]
+  auditoria          AuditoriaEmpresa[]
+  sedes              Sede[]
+  areas              Area[]
+  puestos            Puesto[]
+  sesiones           Sesion[]
+  subidasS3          SubidaS3[]
+  fotosPerfil        FotoPerfil[]
+  preferenciasPerfil PreferenciasPerfil[]
+  materiales         MaterialCapacitacion[]
+  capsulas           Capsula[]
+  preguntas          Pregunta[]
+  movimientosIa      MovimientoCreditosIa[]
+  avisosLimite        AvisoLimite[]
+  notificaciones      Notificacion[]
+  cambiosLimites      CambioLimitesEmpresa[]
+  historialPuestos    HistorialPuesto[]
 
   @@index([planId])
   @@map("empresas")
@@ -297,16 +302,20 @@ enum FrecuenciaResumen {
 }
 
 model FotoPerfil {
-  usuarioId String  @id @map("usuario_id") @db.Uuid
-  tipo      String  @db.VarChar(24)
+  usuarioId String   @id @map("usuario_id") @db.Uuid
+  empresaId String?  @map("empresa_id") @db.Uuid
+  tipo      String   @db.VarChar(24)
   contenido Bytes
-  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  empresa   Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 
+  @@index([empresaId])
   @@map("fotos_perfil")
 }
 
 model PreferenciasPerfil {
   usuarioId        String            @id @map("usuario_id") @db.Uuid
+  empresaId        String?           @map("empresa_id") @db.Uuid
   frecuencia       FrecuenciaResumen @default(SEMANAL)
   nuevosAccesos    Boolean           @default(true) @map("nuevos_accesos")
   intentosFallidos Boolean           @default(true) @map("intentos_fallidos")
@@ -314,8 +323,10 @@ model PreferenciasPerfil {
   nuevasEmpresas   Boolean           @default(true) @map("nuevas_empresas")
   estadoEmpresas   Boolean           @default(true) @map("estado_empresas")
   facturacion      Boolean           @default(false)
+  empresa          Empresa?          @relation(fields: [empresaId], references: [id], onDelete: Cascade)
   usuario          Usuario           @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 
+  @@index([empresaId])
   @@map("preferencias_perfil")
 }
 
@@ -575,6 +586,7 @@ enum EstadoRender {
 
 model MaterialCapacitacion {
   id               String         @id @default(uuid()) @db.Uuid
+  empresaId        String         @map("empresa_id") @db.Uuid
   capacitacionId   String         @map("capacitacion_id") @db.Uuid
   creadoPorId      String         @map("creado_por_id") @db.Uuid
   clienteId        String         @map("cliente_id") @db.Uuid
@@ -591,6 +603,7 @@ model MaterialCapacitacion {
   leaseToken       String?        @map("lease_token") @db.Uuid
   creadoEn         DateTime       @default(now()) @map("creado_en")
   actualizadoEn    DateTime       @updatedAt @map("actualizado_en")
+  empresa          Empresa        @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   creadoPor        Usuario        @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   capacitacion     Capacitacion   @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   capsulas         Capsula[]
@@ -605,6 +618,7 @@ model MaterialCapacitacion {
   renderLeaseToken String?        @map("render_lease_token") @db.Uuid
 
   @@unique([capacitacionId, clienteId])
+  @@index([empresaId])
   @@index([renderEstado, renderLeaseHasta])
   @@index([estado, leaseHasta])
   @@map("materiales_capacitacion")
@@ -619,6 +633,7 @@ enum TipoCapsula {
 
 model Capsula {
   id             String                @id @default(uuid()) @db.Uuid
+  empresaId      String                @map("empresa_id") @db.Uuid
   capacitacionId String                @map("capacitacion_id") @db.Uuid
   materialId     String?               @map("material_id") @db.Uuid
   creadoPorId    String                @map("creado_por_id") @db.Uuid
@@ -631,11 +646,13 @@ model Capsula {
   contenido      Json
   creadoEn       DateTime              @default(now()) @map("creado_en")
   actualizadoEn  DateTime              @updatedAt @map("actualizado_en")
+  empresa        Empresa               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   capacitacion   Capacitacion          @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   material       MaterialCapacitacion? @relation(fields: [materialId], references: [id], onDelete: Restrict)
   creadoPor      Usuario               @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   preguntas      Pregunta[]
 
+  @@index([empresaId])
   @@index([capacitacionId, orden])
   @@index([materialId])
   @@map("capsulas")
@@ -658,6 +675,7 @@ enum OrigenPregunta {
 /// el video se pausa en `segundo` (segundo absoluto del material) para mostrarla.
 model Pregunta {
   id             String         @id @default(uuid()) @db.Uuid
+  empresaId      String         @map("empresa_id") @db.Uuid
   capacitacionId String         @map("capacitacion_id") @db.Uuid
   capsulaId      String?        @map("capsula_id") @db.Uuid
   creadoPorId    String         @map("creado_por_id") @db.Uuid
@@ -672,10 +690,12 @@ model Pregunta {
   orden          Int
   creadoEn       DateTime       @default(now()) @map("creado_en")
   actualizadoEn  DateTime       @updatedAt @map("actualizado_en")
+  empresa        Empresa        @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   capacitacion   Capacitacion   @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   capsula        Capsula?       @relation(fields: [capsulaId], references: [id], onDelete: Restrict)
   creadoPor      Usuario        @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
 
+  @@index([empresaId])
   @@index([capacitacionId, orden])
   @@index([capsulaId, segundo])
   @@map("preguntas")

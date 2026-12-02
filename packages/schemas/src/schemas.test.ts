@@ -26,4 +26,5 @@ test('training input trims required text and defaults the minimum grade', () => 
   assert.equal(result.titulo, 'Inducción')
   assert.equal(result.notaMinima, 11)
   assert.equal(crearCapacitacionSchema.safeParse({ ...result, notaMinima: 21 }).success, false)
+  assert.equal(crearCapacitacionSchema.safeParse({ ...result, notaMinima: 11.111 }).success, false)
 })

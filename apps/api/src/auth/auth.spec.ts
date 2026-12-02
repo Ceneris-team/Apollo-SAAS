@@ -163,6 +163,14 @@ function crearDb() {
     jwt,
     db: {
       $transaction: jest.fn(async (callback: (transaction: typeof tx) => unknown) => callback(tx)),
+      withTenantContext: jest.fn(
+        async (_empresaId: string | null, _plataforma: boolean, action: () => unknown) => action(),
+      ),
+      empresa: {
+        findUnique: jest.fn(async ({ where }: any) =>
+          where.subdominio === cuenta.empresa.subdominio ? { id: EMPRESA_ID } : null,
+        ),
+      },
       ...tx,
     },
   };

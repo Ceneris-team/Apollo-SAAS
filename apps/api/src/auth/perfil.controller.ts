@@ -54,7 +54,7 @@ export class PerfilController {
     @UsuarioActual() usuario: UsuarioSesion,
     @UploadedFile() archivo?: Express.Multer.File,
   ) {
-    return this.perfil.guardarFoto(usuario.id, archivo);
+    return this.perfil.guardarFoto(usuario, archivo);
   }
 
   @Delete('foto')

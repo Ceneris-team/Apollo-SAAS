@@ -1,8 +1,8 @@
 import { BadRequestException, ServiceUnavailableException } from '@nestjs/common';
 import { SendMessageCommand, SQSClient } from '@aws-sdk/client-sqs';
+import { jobMessageSchema } from '@apollo/schemas';
 import { EstadoTrabajoAsync } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
-import { validarMensajeTrabajo } from './job-message.schema';
 import { JobsService } from './jobs.service';
 
 const QUEUE_URL = 'https://sqs.us-east-1.amazonaws.com/123456789012/jobs';
@@ -29,7 +29,7 @@ function crearServicio() {
 }
 
 describe('JobsService', () => {
-  it('stores the job and publishes a JSON-Schema message', async () => {
+  it('stores the job and publishes a message matching the shared schema', async () => {
     const { servicio, create, update, send } = crearServicio();
 
     const result = await servicio.encolar('GENERAR_REPORTE', {
@@ -47,7 +47,7 @@ describe('JobsService', () => {
     const sentCommand = send.mock.calls[0]?.[0];
     expect(sentCommand).toBeInstanceOf(SendMessageCommand);
     const body = sentCommand.input.MessageBody ?? '{}';
-    expect(validarMensajeTrabajo(JSON.parse(body))).toBe(true);
+    expect(jobMessageSchema.safeParse(JSON.parse(body)).success).toBe(true);
     expect(body).toContain(result.id);
     expect(body).toContain('GENERAR_REPORTE');
     expect(body).toContain('reporte-01');

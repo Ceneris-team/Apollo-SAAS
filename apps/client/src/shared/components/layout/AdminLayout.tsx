@@ -30,11 +30,12 @@ interface ItemNav {
 const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
   TRABAJADOR: [
     {
-      seccion: 'Formación',
+      seccion: 'Apollo',
       items: [
+        { etiqueta: 'Inicio', href: '/trabajador', icono: <House aria-hidden /> },
         {
           etiqueta: 'Mis capacitaciones',
-          href: '/mis-capacitaciones',
+          href: '/trabajador/capacitaciones',
           icono: <BookOpen aria-hidden />,
         },
       ],

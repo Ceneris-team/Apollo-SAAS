@@ -22,28 +22,33 @@ async function main() {
   const prisma = new PrismaService();
   try {
     // empresaId es null para el SUPERADMIN: el índice único no aplica a NULL, se valida aquí.
-    const existe = await prisma.usuario.findFirst({ where: { email, empresaId: null } });
+    const existe = await prisma.withTenantContext(null, true, () =>
+      prisma.usuario.findFirst({ where: { email, empresaId: null } }),
+    );
     if (existe) {
       console.log(`Ya existe un superadministrador con ${email}. No se hizo nada.`);
       return;
     }
     const password = process.env.SUPERADMIN_PASSWORD || generarPasswordTemporal(16);
-    await prisma.usuario.create({
-      data: {
-        email,
-        usuario: email
-          .split('@')[0]
-          .replace(/[^a-z0-9._-]/g, '')
-          .padEnd(3, '0')
-          .slice(0, 50),
-        nombres,
-        apellidos,
-        rol: 'SUPERADMIN',
-        empresaId: null,
-        passwordHash: await hashPassword(password),
-        debeCambiarPassword: !process.env.SUPERADMIN_PASSWORD,
-      },
-    });
+    const passwordHash = await hashPassword(password);
+    await prisma.withTenantContext(null, true, () =>
+      prisma.usuario.create({
+        data: {
+          email,
+          usuario: email
+            .split('@')[0]
+            .replace(/[^a-z0-9._-]/g, '')
+            .padEnd(3, '0')
+            .slice(0, 50),
+          nombres,
+          apellidos,
+          rol: 'SUPERADMIN',
+          empresaId: null,
+          passwordHash,
+          debeCambiarPassword: !process.env.SUPERADMIN_PASSWORD,
+        },
+      }),
+    );
     console.log(`Superadministrador creado: ${email}`);
     if (!process.env.SUPERADMIN_PASSWORD)
       console.log(`Contraseña (guárdala, no se vuelve a mostrar): ${password}`);

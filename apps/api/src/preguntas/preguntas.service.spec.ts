@@ -127,6 +127,7 @@ describe('HU26: servicio de preguntas', () => {
     });
     expect(tx.pregunta.create).toHaveBeenCalledWith({
       data: {
+        empresaId: 'empresa',
         capacitacionId: 'curso',
         creadoPorId: 'supervisor',
         tipo: 'OPCION_UNICA',
@@ -299,6 +300,7 @@ describe('HU26: servicio de preguntas', () => {
     await servicio.duplicar(sesion, 'curso', 'p1');
     expect(arg(tx.pregunta.create).data).toEqual(
       expect.objectContaining({
+        empresaId: 'empresa',
         origen: 'MANUAL',
         capsulaId: null,
         segundo: null,

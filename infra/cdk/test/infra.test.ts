@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
 import * as cdk from 'aws-cdk-lib'
 import { Match, Template } from 'aws-cdk-lib/assertions'
 import * as path from 'node:path'
@@ -42,6 +43,7 @@ test('keeps RDS private and configures S3 and the SQS dead-letter policy', () =>
     PubliclyAccessible: false,
     StorageEncrypted: true,
   })
+  template.resourceCountIs('AWS::S3::Bucket', 2)
   const databaseSubnetGroups = template.findResources('AWS::RDS::DBSubnetGroup')
   assert.ok(
     Object.values(databaseSubnetGroups).some(
@@ -69,6 +71,7 @@ test('runs API and worker tasks privately behind CloudFront and a public load ba
   const { compute } = createStacks()
   const template = Template.fromStack(compute)
   const services = template.findResources('AWS::ECS::Service')
+  const taskDefinitions = Object.values(template.findResources('AWS::ECS::TaskDefinition'))
 
   assert.equal(Object.keys(services).length, 2)
   for (const service of Object.values(services)) {
@@ -89,6 +92,111 @@ test('runs API and worker tasks privately behind CloudFront and a public load ba
   template.hasResourceProperties('AWS::ElasticLoadBalancingV2::LoadBalancer', {
     Scheme: 'internet-facing',
   })
+  template.hasResourceProperties('AWS::ECS::TaskDefinition', {
+    ContainerDefinitions: Match.arrayWith([
+      Match.objectLike({
+        Name: 'ApiContainer',
+        Environment: Match.arrayWith([
+          { Name: 'S3_MATERIALES_BUCKET', Value: Match.anyValue() },
+          { Name: 'MATERIALES_WORKER', Value: 'false' },
+          { Name: 'RENDER_WORKER', Value: 'false' },
+        ]),
+      }),
+    ]),
+  })
+  template.hasResourceProperties('AWS::ECS::TaskDefinition', {
+    ContainerDefinitions: Match.arrayWith([
+      Match.objectLike({
+        Name: 'WorkerContainer',
+        Command: ['node', 'dist/worker.js'],
+        Environment: Match.arrayWith([
+          { Name: 'S3_MATERIALES_BUCKET', Value: Match.anyValue() },
+          { Name: 'MATERIALES_WORKER', Value: 'true' },
+          { Name: 'RENDER_WORKER', Value: 'true' },
+        ]),
+      }),
+    ]),
+  })
+
+  for (const containerName of ['ApiContainer', 'WorkerContainer']) {
+    const task = taskDefinitions.find((definition) =>
+      definition.Properties.ContainerDefinitions.some(
+        (container: { Name: string }) => container.Name === containerName,
+      ),
+    )
+    assert.ok(task)
+    const container = task.Properties.ContainerDefinitions.find(
+      (definition: { Name: string }) => definition.Name === containerName,
+    )
+    const uploadsBucket = container.Environment.find(
+      (variable: { Name: string }) => variable.Name === 'S3_BUCKET',
+    )
+    const materialsBucket = container.Environment.find(
+      (variable: { Name: string }) => variable.Name === 'S3_MATERIALES_BUCKET',
+    )
+    assert.ok(uploadsBucket)
+    assert.ok(materialsBucket)
+    assert.notDeepEqual(uploadsBucket.Value, materialsBucket.Value)
+
+    const taskRole = task.Properties.TaskRoleArn['Fn::GetAtt'][0]
+    const rolePolicies = Object.values(template.findResources('AWS::IAM::Policy')).filter(
+      (policy) => policy.Properties.Roles.some((role: { Ref: string }) => role.Ref === taskRole),
+    )
+    assert.ok(
+      rolePolicies.some((policy) =>
+        policy.Properties.PolicyDocument.Statement.some(
+          (statement: { Action: string | string[]; Resource: unknown }) => {
+            const actions = Array.isArray(statement.Action) ? statement.Action : [statement.Action]
+            return (
+              actions.includes('s3:PutObject') &&
+              JSON.stringify(statement.Resource).includes('MaterialsBucket')
+            )
+          },
+        ),
+      ),
+      `${containerName} task role must be able to write to its materials bucket`,
+    )
+  }
+})
+
+test('rewrites SPA routes without changing API error responses', () => {
+  const { compute } = createStacks()
+  const template = Template.fromStack(compute)
+  const distribution = Object.values(template.findResources('AWS::CloudFront::Distribution'))[0]
+    .Properties.DistributionConfig
+  const apiBehaviors = distribution.CacheBehaviors.filter(
+    (behavior: { PathPattern: string }) =>
+      behavior.PathPattern === 'api' || behavior.PathPattern === 'api/*',
+  )
+
+  assert.equal(distribution.CustomErrorResponses, undefined)
+  assert.equal(
+    distribution.DefaultCacheBehavior.FunctionAssociations[0].EventType,
+    'viewer-request',
+  )
+  assert.deepEqual(
+    apiBehaviors.map((behavior: { PathPattern: string }) => behavior.PathPattern).sort(),
+    ['api', 'api/*'],
+  )
+  assert.ok(
+    apiBehaviors.every(
+      (behavior: { FunctionAssociations?: unknown }) => !behavior.FunctionAssociations,
+    ),
+  )
+
+  const functions = Object.values(template.findResources('AWS::CloudFront::Function'))
+  assert.equal(functions.length, 1)
+  const functionCode = functions[0].Properties.FunctionCode
+  assert.match(functionCode, /request\.uri = '\/index\.html'/)
+
+  const pathAfterRewrite = (uri: string, method = 'GET') => {
+    const event = { request: { uri, method } }
+    runInNewContext(`${functionCode}\nhandler(event)`, { event })
+    return event.request.uri
+  }
+  assert.equal(pathAfterRewrite('/admin/capacitaciones'), '/index.html')
+  assert.equal(pathAfterRewrite('/assets/missing.js'), '/assets/missing.js')
+  assert.equal(pathAfterRewrite('/form', 'POST'), '/form')
 })
 
 test('isolates dev, qa, and prod resources and enables production backups', () => {
@@ -112,10 +220,10 @@ test('isolates dev, qa, and prod resources and enables production backups', () =
     const dataTemplate = Template.fromStack(data)
     const computeTemplate = Template.fromStack(compute)
     dataTemplate.resourceCountIs('AWS::RDS::DBInstance', 1)
-    dataTemplate.resourceCountIs('AWS::S3::Bucket', 1)
+    dataTemplate.resourceCountIs('AWS::S3::Bucket', 2)
     computeTemplate.resourceCountIs('AWS::S3::Bucket', 1)
     const database = Object.values(dataTemplate.findResources('AWS::RDS::DBInstance'))[0]
-    const uploadsBucket = Object.values(dataTemplate.findResources('AWS::S3::Bucket'))[0]
+    const dataBuckets = Object.values(dataTemplate.findResources('AWS::S3::Bucket'))
     const clientBucket = Object.values(computeTemplate.findResources('AWS::S3::Bucket'))[0]
 
     dataTemplate.hasResourceProperties('AWS::SecretsManager::Secret', {
@@ -128,8 +236,10 @@ test('isolates dev, qa, and prod resources and enables production backups', () =
     assert.equal(database.Properties.MultiAZ, stage === 'prod')
     assert.equal(database.Properties.DeletionProtection, stage === 'prod')
     assert.ok(
-      uploadsBucket.Properties.Tags.some(
-        (tag: { Key: string; Value: string }) => tag.Key === 'Environment' && tag.Value === stage,
+      dataBuckets.every((bucket) =>
+        bucket.Properties.Tags.some(
+          (tag: { Key: string; Value: string }) => tag.Key === 'Environment' && tag.Value === stage,
+        ),
       ),
     )
     assert.ok(

@@ -25,6 +25,9 @@ describe('HU20: worker de diapositivas', () => {
     renderIntentos: 0,
   };
   const db = {
+    withTenantContext: jest.fn(
+      async (_empresaId: string | null, _plataforma: boolean, action: () => unknown) => action(),
+    ),
     materialCapacitacion: { findFirst: jest.fn(), updateMany: jest.fn() },
   };
   const almacen = { descargar: jest.fn(), subir: jest.fn() };

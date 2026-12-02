@@ -34,31 +34,40 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
   onModuleDestroy() {
     if (this.timer) clearInterval(this.timer);
   }
+
+  private plataforma<T>(action: () => Promise<T>) {
+    return this.db.withTenantContext(null, true, action);
+  }
+
   async tick() {
     if (this.ocupado) return;
     this.ocupado = true;
     let temporal: string | undefined;
     try {
-      const m = await this.db.materialCapacitacion.findFirst({
-        where: {
-          estado: { in: ['COMPLETANDO', 'PROCESANDO'] },
-          OR: [{ leaseHasta: null }, { leaseHasta: { lt: new Date() } }],
-        },
-        orderBy: { creadoEn: 'asc' },
-      });
+      const m = await this.plataforma(() =>
+        this.db.materialCapacitacion.findFirst({
+          where: {
+            estado: { in: ['COMPLETANDO', 'PROCESANDO'] },
+            OR: [{ leaseHasta: null }, { leaseHasta: { lt: new Date() } }],
+          },
+          orderBy: { creadoEn: 'asc' },
+        }),
+      );
       if (!m) return;
       const token = randomUUID();
-      const claim = await this.db.materialCapacitacion.updateMany({
-        where: {
-          id: m.id,
-          estado: m.estado,
-          OR: [{ leaseHasta: null }, { leaseHasta: { lt: new Date() } }],
-        },
-        data: {
-          leaseToken: token,
-          leaseHasta: new Date(Date.now() + 10 * 60_000),
-        },
-      });
+      const claim = await this.plataforma(() =>
+        this.db.materialCapacitacion.updateMany({
+          where: {
+            id: m.id,
+            estado: m.estado,
+            OR: [{ leaseHasta: null }, { leaseHasta: { lt: new Date() } }],
+          },
+          data: {
+            leaseToken: token,
+            leaseHasta: new Date(Date.now() + 10 * 60_000),
+          },
+        }),
+      );
       if (!claim.count) return;
       try {
         if (m.estado === 'COMPLETANDO') {
@@ -73,10 +82,12 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
           }
           if (bytes !== m.bytes)
             throw new Error('El tamaño final no coincide con el archivo seleccionado.');
-          await this.db.materialCapacitacion.updateMany({
-            where: { id: m.id, leaseToken: token },
-            data: { estado: 'PROCESANDO' },
-          });
+          await this.plataforma(() =>
+            this.db.materialCapacitacion.updateMany({
+              where: { id: m.id, leaseToken: token },
+              data: { estado: 'PROCESANDO' },
+            }),
+          );
         }
         temporal = await mkdtemp(join(tmpdir(), 'apollo-material-'));
         const archivo = join(temporal, `original.${m.extension}`);
@@ -98,29 +109,35 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
         };
         if (!resultado.ok || !resultado.metadatos)
           throw new Error(resultado.motivo || 'El archivo no se pudo verificar.');
-        await this.db.materialCapacitacion.updateMany({
-          where: { id: m.id, leaseToken: token },
-          data: {
-            estado: 'LISTO',
-            motivo: null,
-            metadatos: resultado.metadatos,
-            leaseHasta: null,
-            leaseToken: null,
-            // HU-20: los documentos quedan en cola para generar sus diapositivas.
-            renderEstado: ['pdf', 'ppt', 'pptx'].includes(m.extension) ? 'PENDIENTE' : 'NO_APLICA',
-            renderIntentos: 0,
-          },
-        });
+        await this.plataforma(() =>
+          this.db.materialCapacitacion.updateMany({
+            where: { id: m.id, leaseToken: token },
+            data: {
+              estado: 'LISTO',
+              motivo: null,
+              metadatos: resultado.metadatos,
+              leaseHasta: null,
+              leaseToken: null,
+              // HU-20: los documentos quedan en cola para generar sus diapositivas.
+              renderEstado: ['pdf', 'ppt', 'pptx'].includes(m.extension)
+                ? 'PENDIENTE'
+                : 'NO_APLICA',
+              renderIntentos: 0,
+            },
+          }),
+        );
       } catch (e) {
         const motivo = motivoSeguro(
           e,
           'No se pudo completar la verificación del archivo. Reintenta; si persiste, contacta al administrador.',
           'La verificación excedió el tiempo o los recursos disponibles. Reintenta o divide el material.',
         );
-        await this.db.materialCapacitacion.updateMany({
-          where: { id: m.id, leaseToken: token },
-          data: { estado: 'ERROR', motivo, leaseHasta: null, leaseToken: null },
-        });
+        await this.plataforma(() =>
+          this.db.materialCapacitacion.updateMany({
+            where: { id: m.id, leaseToken: token },
+            data: { estado: 'ERROR', motivo, leaseHasta: null, leaseToken: null },
+          }),
+        );
       }
     } finally {
       try {
