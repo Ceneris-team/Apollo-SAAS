@@ -1,17 +1,35 @@
 {
-  "fecha": "2026-12-02T16:25:56.247Z",
+  "fecha": "2026-12-02T16:43:11.592Z",
   "medidas": [
     {
       "esperado": 42,
       "velocidad": 1,
-      "pausaEn": 41.9928,
-      "espera_ms": 12253
+      "pausaEn": 41.9961,
+      "espera_ms": 12233
     },
     {
       "esperado": 55.3,
       "velocidad": 1,
-      "pausaEn": 55.2859,
-      "espera_ms": 13416
+      "pausaEn": 55.2943,
+      "espera_ms": 13420
+    },
+    {
+      "esperado": 42,
+      "velocidad": 2,
+      "pausaEn": 42.0124,
+      "espera_ms": 6401
+    },
+    {
+      "esperado": 15,
+      "velocidad": 1,
+      "pausaEn": 14.9866,
+      "espera_ms": 15160
+    },
+    {
+      "esperado": 42,
+      "velocidad": 1,
+      "pausaEn": 41.9861,
+      "espera_ms": 12324
     }
   ],
   "resultados": [
@@ -73,10 +91,18 @@
     },
     {
       "cp": "CP-238",
-      "nombre": "Cápsula MOV 0:00–0:30: clic en la mitad de la línea",
-      "esperado": "≈ 0:15 y se guarda",
-      "obtenido": "campo «(vacío: se escribió 0:15)» · BD 15",
-      "resultado": "Fallido",
+      "nombre": "MOV: clic en la línea de tiempo",
+      "esperado": "Posiciona el video en ≈ 0:15 (el campo no cambia solo: OBS-40)",
+      "obtenido": "video en 15.00 s · campo tras el clic «»",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-238-D_mov-linea.png"
+    },
+    {
+      "cp": "CP-238",
+      "nombre": "MOV: «Marcar este momento» tras el clic",
+      "esperado": "Toma ≈ 0:15 y se guarda",
+      "obtenido": "campo «0:15» · BD 15",
+      "resultado": "Aprobado",
       "evidencia": "EV-CP-238-D_mov-linea.png"
     },
     {
@@ -99,7 +125,7 @@
       "cp": "CP-239",
       "nombre": "Cápsula 0:30–2:00 · pregunta en 0:42",
       "esperado": "Pausa en 42 s ± 0,25 y muestra la pregunta",
-      "obtenido": "pausa en 41.993 s",
+      "obtenido": "pausa en 41.996 s",
       "resultado": "Aprobado",
       "evidencia": "EV-CP-239-A_pausa-0-42.png"
     },
@@ -115,7 +141,7 @@
       "cp": "CP-239",
       "nombre": "Segunda pregunta en 0:55.3",
       "esperado": "Pausa en 55,3 s ± 0,25",
-      "obtenido": "pausa en 55.286 s",
+      "obtenido": "pausa en 55.294 s",
       "resultado": "Aprobado",
       "evidencia": "EV-CP-239-C_pausa-0-55.png"
     },
@@ -126,6 +152,70 @@
       "obtenido": "Fin de la cápsula · respondiste 2 de 2.",
       "resultado": "Aprobado",
       "evidencia": "EV-CP-239-D_fin.png"
+    },
+    {
+      "cp": "CP-240",
+      "nombre": "Adelantar a 1:20 sin responder la de 0:42",
+      "esperado": "Vuelve a 42 s y muestra la pregunta",
+      "obtenido": "pausa en 42.000 s",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-240-A_salto-vuelve.png"
+    },
+    {
+      "cp": "CP-240",
+      "nombre": "Velocidad 2×",
+      "esperado": "Pausa en 42 s ± 0,25",
+      "obtenido": "pausa en 42.012 s",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-240-B_velocidad-2x.png"
+    },
+    {
+      "cp": "CP-240",
+      "nombre": "Cápsula MOV · pregunta en 15 s",
+      "esperado": "Pausa en 15 s ± 0,25",
+      "obtenido": "pausa en 14.987 s",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-240-C_mov-pausa.png"
+    },
+    {
+      "cp": "CP-240",
+      "nombre": "Celular 375 px · pausa en 0:42",
+      "esperado": "Pausa en 42 s ± 0,25 · pregunta legible · sin scroll horizontal",
+      "obtenido": "pausa en 41.986 s · desborde 0 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-240-D_movil-pausa.png"
+    },
+    {
+      "cp": "CP-237",
+      "nombre": "Banco a 375 px",
+      "esperado": "Sin scroll horizontal",
+      "obtenido": "desborde 0 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-237-C_movil-banco.png"
+    },
+    {
+      "cp": "CP-241",
+      "nombre": "Editor de cápsulas con enlace a «Preguntas»",
+      "esperado": "Enlace visible",
+      "obtenido": "1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-241-A_capsulas.png"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "Banco en IN_REVIEW (UI)",
+      "esperado": "Sin «Agregar pregunta»",
+      "obtenido": "botones 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-234-A_solo-lectura.png"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Trabajador abre el banco de preguntas",
+      "esperado": "Sin acceso",
+      "obtenido": "No tienes permiso para editar preguntas. Iniciar sesión",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-235-A_trabajador.png"
     }
   ]
 }

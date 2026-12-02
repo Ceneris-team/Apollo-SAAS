@@ -155,11 +155,11 @@ try {
   await page.getByLabel('Explicación', { exact: true }).fill('Se revisan antes de cada uso para detectar cortes o desgaste.');
   await page.getByRole('radio', { name: 'Dentro del video' }).click();
   await page.getByLabel('Cápsula de video').selectOption({ index: 2 });
-  await page.locator('video').first().waitFor();
-  await page.waitForFunction(() => document.querySelector('video')?.readyState >= 1, null, { timeout: 20000 }).catch(() => {});
+  await page.waitForFunction(() => { const v = document.querySelector('video'); return v && /392\.mov/.test(v.currentSrc || v.querySelector('source')?.src || '') && v.readyState >= 1; }, null, { timeout: 30000 });
+  await page.waitForTimeout(500);
   const linea = page.locator('div.relative.h-7.cursor-pointer').first();
   const caja = await linea.boundingBox().catch(() => null);
-  if (caja) await page.mouse.click(caja.x + caja.width * 0.5, caja.y + caja.height / 2);
+  if (caja) await linea.click({ position: { x: caja.width * 0.5, y: caja.height / 2 } });
   await page.waitForTimeout(800);
   const trasClic = await page.getByLabel('o escribe el momento').inputValue();
   const tVideo = await page.locator('video').first().evaluate((el) => el.currentTime);
