@@ -1,5 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { LogoCompleto } from '../../../shared/components/Logo'
+import { SelectorTema } from '../../../shared/components/SelectorTema'
+import { Button } from '../../../shared/components/ui/Button'
+import { Alerta } from '../../../shared/components/ui/Field'
+import { claseControl } from '../../../shared/components/ui/estilos'
 import {
   apiFetch,
   cerrarSesion,
@@ -7,12 +11,7 @@ import {
   guardarUsuarioSesion,
 } from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
-
-const REGLAS = [
-  { texto: 'Al menos 8 caracteres', valida: (valor: string) => valor.length >= 8 },
-  { texto: 'Al menos una letra', valida: (valor: string) => /\p{L}/u.test(valor) },
-  { texto: 'Al menos un número', valida: (valor: string) => /\d/.test(valor) },
-]
+import { PASSWORD_MAX, REGLAS_PASSWORD } from '../../../shared/lib/reglasPassword'
 
 export function CambiarPasswordPage() {
   const [actual, setActual] = useState('')
@@ -22,13 +21,13 @@ export function CambiarPasswordPage() {
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const reglasOk = REGLAS.every((regla) => regla.valida(nueva))
+  const reglasOk = REGLAS_PASSWORD.every((regla) => regla.valida(nueva))
 
   async function guardar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     setError(null)
     if (!reglasOk) {
-      setError('La nueva contraseña debe tener al menos 8 caracteres, con letras y números.')
+      setError('Completa los requisitos de contraseña indicados en el formulario.')
       return
     }
     if (nueva === actual) {
@@ -65,40 +64,36 @@ export function CambiarPasswordPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white text-[#211d1a]">
+    <main className="ds-app min-h-screen">
       <section
         className="flex min-h-screen flex-col justify-between px-6 py-7 sm:px-10 lg:py-9"
         aria-label="Cambio obligatorio de contraseña"
       >
         <div className="flex items-center justify-between">
           <LogoCompleto className="h-14" />
-          <button
-            type="button"
-            onClick={() => cerrarSesion()}
-            className="rounded px-3 py-1 text-xs font-semibold text-[#847d77] hover:bg-[#f6f1ec]"
-          >
-            Cerrar sesión
-          </button>
+          <div className="flex items-center gap-2">
+            <SelectorTema />
+            <Button variante="ghost" onClick={() => cerrarSesion()}>
+              Cerrar sesión
+            </Button>
+          </div>
         </div>
         <div className="mx-auto my-14 w-full max-w-[414px]">
-          <div className="text-xs font-bold uppercase tracking-[.12em] text-[#d85d12]">
+          <div className="text-xs font-bold uppercase tracking-[.12em] text-accent-strong">
             Primer ingreso
           </div>
           <h1 className="mb-2 mt-3 text-[30px] font-bold leading-[1.12] tracking-[-1px] sm:text-[34px]">
             Crea tu nueva contraseña
           </h1>
-          <p className="mb-[30px] mt-0 text-[15px] leading-relaxed text-[#817b76]">
+          <p className="mb-[30px] mt-0 text-[15px] leading-relaxed text-muted-foreground">
             Estás usando una contraseña temporal. Cámbiala por una que solo tú conozcas para
             continuar.
           </p>
 
           {error && (
-            <p
-              role="alert"
-              className="mb-5 rounded-lg border border-[#f3c4aa] bg-[#fff4ec] px-4 py-3 text-sm leading-relaxed text-[#963f12]"
-            >
-              {error}
-            </p>
+            <div className="mb-5">
+              <Alerta>{error}</Alerta>
+            </div>
           )}
 
           <form onSubmit={guardar} noValidate>
@@ -113,7 +108,7 @@ export function CambiarPasswordPage() {
               onChange={(event) => setActual(event.target.value)}
               required
               maxLength={1024}
-              className="h-[50px] w-full rounded-lg border border-[#e7e2dd] px-[14px] text-sm outline-none focus:border-[#f47721] focus:ring-[3px] focus:ring-[#f477211c]"
+              className={claseControl}
             />
 
             <label
@@ -129,24 +124,26 @@ export function CambiarPasswordPage() {
               value={nueva}
               onChange={(event) => setNueva(event.target.value)}
               required
-              minLength={8}
-              maxLength={128}
-              className="h-[50px] w-full rounded-lg border border-[#e7e2dd] px-[14px] text-sm outline-none focus:border-[#f47721] focus:ring-[3px] focus:ring-[#f477211c]"
+              maxLength={PASSWORD_MAX * 2}
+              className={claseControl}
             />
 
             <ul
               className="mt-3 flex flex-col gap-1 text-xs"
               aria-label="Requisitos de la contraseña"
             >
-              {REGLAS.map((regla) => {
+              {REGLAS_PASSWORD.map((regla) => {
                 const cumple = regla.valida(nueva)
                 return (
-                  <li key={regla.texto} className={cumple ? 'text-[#2f7d4f]' : 'text-[#9a938d]'}>
+                  <li
+                    key={regla.texto}
+                    className={cumple ? 'text-success' : 'text-muted-foreground'}
+                  >
                     <span aria-hidden="true">{cumple ? '✓' : '○'}</span> {regla.texto}
                   </li>
                 )
               })}
-              <li className={nueva && nueva !== actual ? 'text-[#2f7d4f]' : 'text-[#9a938d]'}>
+              <li className={nueva && nueva !== actual ? 'text-success' : 'text-muted-foreground'}>
                 <span aria-hidden="true">{nueva && nueva !== actual ? '✓' : '○'}</span> Distinta de
                 la contraseña temporal
               </li>
@@ -165,30 +162,26 @@ export function CambiarPasswordPage() {
               value={confirmacion}
               onChange={(event) => setConfirmacion(event.target.value)}
               required
-              maxLength={128}
-              className="h-[50px] w-full rounded-lg border border-[#e7e2dd] px-[14px] text-sm outline-none focus:border-[#f47721] focus:ring-[3px] focus:ring-[#f477211c]"
+              maxLength={PASSWORD_MAX * 2}
+              className={claseControl}
             />
 
-            <label className="my-[18px] flex items-center gap-2 text-xs text-[#66605b]">
+            <label className="my-[18px] flex items-center gap-2 text-xs text-muted-foreground">
               <input
                 type="checkbox"
                 checked={mostrar}
                 onChange={(event) => setMostrar(event.target.checked)}
-                className="h-[15px] w-[15px] accent-[#ed701b]"
+                className="size-[15px] accent-primary"
               />
               Mostrar contraseñas
             </label>
 
-            <button
-              type="submit"
-              disabled={guardando}
-              className="h-[50px] w-full rounded-lg border-0 bg-[#ed701b] text-sm font-bold text-white shadow-[0_5px_12px_#ed701b2e] transition hover:bg-[#d95c0c] disabled:cursor-wait disabled:opacity-60"
-            >
+            <Button type="submit" bloque cargando={guardando} className="h-[50px]">
               {guardando ? 'Guardando…' : 'Guardar'}
-            </button>
+            </Button>
           </form>
         </div>
-        <div className="text-[11px] text-[#a49d97]">
+        <div className="text-[11px] text-muted-foreground">
           © 2026 Apollo · Formación que impulsa tu futuro
         </div>
       </section>

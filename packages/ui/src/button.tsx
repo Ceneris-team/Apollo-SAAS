@@ -6,10 +6,14 @@ import { cn } from './cn'
 
 type Variante = 'primary' | 'secondary' | 'danger' | 'ghost' | 'outline'
 
+const respuestaAlPulsar =
+  'motion-safe:transition-[background-color,border-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.98]'
+
 const boton = cva(
   [
     'inline-flex h-[42px] items-center justify-center gap-2 rounded-ds-control px-4 text-[14px] font-medium',
-    'transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px]',
+    respuestaAlPulsar,
+    'disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px]',
   ],
   {
     variants: {
@@ -67,7 +71,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={clases}
       {...resto}
     >
-      {cargando && <LoaderCircle aria-hidden className="animate-spin" />}
+      {cargando && <LoaderCircle aria-hidden className="motion-safe:animate-spin" />}
       {children}
     </button>
   )
@@ -75,7 +79,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 const botonIcono = cva(
   [
-    'inline-flex shrink-0 items-center justify-center rounded-ds-control text-muted-foreground transition-colors duration-150',
+    'inline-flex shrink-0 items-center justify-center rounded-ds-control text-muted-foreground',
+    respuestaAlPulsar,
     'hover:bg-secondary hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
   ],
   {

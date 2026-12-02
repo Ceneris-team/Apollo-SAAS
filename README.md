@@ -2,6 +2,25 @@
 
 Apollo es una plataforma SaaS multiempresa de capacitaciones impulsada por Inteligencia Artificial. Permite a las empresas automatizar la creación de cursos, validar la identidad de los trabajadores, evaluar su aprendizaje y emitir certificados verificables.
 
+## Contenido
+
+- [Estructura del monorepo](#estructura-del-monorepo)
+- [Desarrollo local](#desarrollo-local)
+- [Docker Compose](#docker-compose)
+- [Revisión de commits](#revisión-de-commits)
+
+## Estructura del monorepo
+
+- `apps/client`: aplicación web React/Vite.
+- `apps/api`: API NestJS y Prisma.
+- `apps/worker`: runtime de workers con handlers registrables y transporte inyectable.
+- `packages/shared`: contratos TypeScript existentes de API/cliente.
+- `packages/schemas`: validación Zod compartida para mensajes, capacitaciones y plantillas.
+- `packages/ui`: componentes React del sistema visual compartidos por aplicaciones web.
+- `packages/game-templates`: catálogo tipado de plantillas de juegos.
+
+Comandos en la raíz: `pnpm build`, `pnpm lint`, `pnpm test` y `pnpm format`. Turbo compila primero las dependencias de workspace. La configuración de ESLint y Prettier es compartida desde la raíz.
+
 ## Desarrollo local
 
 ```sh
@@ -15,17 +34,41 @@ Ejecuta `pnpm --filter api start:dev` en otra terminal para iniciar NestJS. Vite
 
 Ejecuta `pnpm build` para compilar el cliente y el servidor.
 
-## Estructura del monorepo
+## Docker Compose
 
-- `apps/client`: aplicación web React/Vite.
-- `apps/api`: API NestJS y Prisma.
-- `apps/worker`: runtime de workers con handlers registrables y transporte inyectable.
-- `packages/shared`: contratos TypeScript existentes de API/cliente.
-- `packages/schemas`: validación Zod compartida para mensajes, capacitaciones y plantillas.
-- `packages/ui`: componentes React del sistema visual compartidos por aplicaciones web.
-- `packages/game-templates`: catálogo tipado de plantillas de juegos.
+### Inicio rápido
 
-Comandos en la raíz: `pnpm build`, `pnpm lint`, `pnpm test` y `pnpm format`. Turbo compila primero las dependencias de workspace. La configuración de ESLint y Prettier es compartida desde la raíz.
+Desde la raíz del monorepo, crea un archivo local `.env` con `JWT_ACCESS_SECRET` de al menos 32 bytes. Puedes generar el valor con `node -p "require('node:crypto').randomBytes(32).toString('hex')"`.
+
+```sh
+docker compose up -d --build --wait
+docker compose ps -a
+```
+
+Abre `http://localhost:8080`. Nginx sirve el frontend y reenvía `/api` a NestJS con el mismo origen.
+
+### Acceso y frontend
+
+- Puedes cambiar el puerto local con `APOLLO_HTTP_PORT`.
+- Para acceder desde un navegador remoto, sirve el sitio mediante HTTPS para que funcionen las cookies de producción.
+- Si vas a iniciar sesión en un tenant desde `localhost`, configura `VITE_APOLLO_DEFAULT_TENANT` antes de construir el frontend.
+
+### Base de datos y migraciones
+
+- PostgreSQL usa `localhost:5434` para conexiones desde el host y `db:5432` dentro de Compose. Para arrancar únicamente la base de datos, ejecuta `docker compose up -d db`.
+- `migrate` aplica las migraciones de Prisma antes de que arranque la API. Su estado esperado al terminar es `Exited (0)`.
+- Los datos de PostgreSQL y los archivos que sube la API tienen volúmenes separados.
+- `POSTGRES_PASSWORD` tiene un valor predeterminado para desarrollo. Si tu contraseña contiene caracteres especiales, define también `APOLLO_DATABASE_URL` con la contraseña codificada para una URL y el host `db:5432`.
+
+### PostgreSQL externo (RDS)
+
+Para usar RDS u otro PostgreSQL externo, configura `DATABASE_URL` y `JWT_ACCESS_SECRET` en `apps/api/.env` y ejecuta:
+
+```sh
+docker compose -f docker-compose.yml up -d --build --wait
+```
+
+Pasar solo el archivo principal omite el PostgreSQL local.
 
 ## Revisión de commits
 

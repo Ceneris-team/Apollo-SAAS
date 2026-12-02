@@ -8,8 +8,6 @@ export const MSJ_SIN_PERMISO = 'No tienes permiso para realizar esta acción';
 export const MSJ_CAMBIAR_PASSWORD = 'Debes cambiar tu contraseña temporal antes de continuar.';
 export const MSJ_PASSWORD_ACTUAL = 'La contraseña temporal no es correcta.';
 export const MSJ_PASSWORD_IGUAL = 'La nueva contraseña no puede ser igual a la temporal.';
-export const MSJ_PASSWORD_REGLAS =
-  'La nueva contraseña debe tener al menos 8 caracteres, con letras y números.';
 export const MSJ_PASSWORD_NO_PENDIENTE = 'No hay un cambio de contraseña temporal pendiente.';
 export const MSJ_REFRESH_REUTILIZADO =
   'El refresh token ya fue usado. La sesión fue revocada; inicia sesión nuevamente.';

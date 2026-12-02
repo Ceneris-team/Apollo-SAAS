@@ -1,8 +1,11 @@
-import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
+import { NOMBRE_ROL, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
+import { MenuPerfil } from '../../../shared/components/MenuPerfil'
+import { SelectorTema } from '../../../shared/components/SelectorTema'
 
 export const Header = () => {
   // HT-08: la empresa es la del usuario de la sesión, fija (sin selector de empresas).
-  const empresa = obtenerUsuarioSesion()?.empresa
+  const sesion = obtenerUsuarioSesion()
+  const empresa = sesion?.empresa
   return (
     <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 bg-surface-container-low/95 px-4 py-3 backdrop-blur-xl sm:px-8 lg:min-h-16 lg:px-12">
       <div className="flex items-center gap-6">
@@ -22,20 +25,9 @@ export const Header = () => {
           LÍDER SST / EMPRESA
         </span>
       </div>
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-3">
-          <div className="flex flex-col text-right">
-            <span className="font-body-sm text-body-sm text-on-surface font-medium">
-              Ing. Roberto Mendoza
-            </span>
-            <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-              Supervisor Titular SST
-            </span>
-          </div>
-          <div className="w-8 h-8 rounded-full bg-apollo-azul flex items-center justify-center">
-            <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
-          </div>
-        </div>
+      <div className="flex items-center gap-3">
+        <SelectorTema />
+        <MenuPerfil usuario={sesion?.username} rol={sesion ? NOMBRE_ROL[sesion.role] : undefined} />
       </div>
     </header>
   )

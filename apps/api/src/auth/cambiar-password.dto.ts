@@ -1,21 +1,57 @@
-import { IsNotEmpty, IsString, Matches, MaxLength, MinLength } from 'class-validator';
-import { MSJ_PASSWORD_REGLAS } from './mensajes';
+import { IsNotEmpty, IsString, MaxLength, MinLength, ValidateBy } from 'class-validator';
+import politica from '@apollo/shared/src/dtos/politica-password.json';
 
-export const PASSWORD_MIN = 8;
-export const PASSWORD_MAX = 128;
+const { minCaracteres, maxCaracteres, requisitos } = politica;
+const patrones = Object.values(requisitos).map(({ patron, texto }) => ({
+  expresion: new RegExp(patron, 'u'),
+  texto,
+}));
 
-export class CambiarPasswordDto {
+export class CambiarClaveDto {
   @IsString()
-  @IsNotEmpty({ message: 'Ingresa tu contraseña temporal.' })
+  @IsNotEmpty({ message: 'Ingresa tu contraseña actual.' })
   @MaxLength(1024)
   passwordActual!: string;
 
   @IsString()
-  @MinLength(PASSWORD_MIN, { message: MSJ_PASSWORD_REGLAS })
-  @MaxLength(PASSWORD_MAX, {
-    message: 'La nueva contraseña no puede superar los 128 caracteres.',
+  @MinLength(minCaracteres, {
+    message: `La nueva contraseña debe tener al menos ${minCaracteres} caracteres.`,
   })
-  @Matches(/\p{L}/u, { message: MSJ_PASSWORD_REGLAS })
-  @Matches(/\d/, { message: MSJ_PASSWORD_REGLAS })
+  @MaxLength(maxCaracteres, {
+    message: `La nueva contraseña no puede superar los ${maxCaracteres} caracteres.`,
+  })
+  @ValidateBy({
+    name: 'complejidadPassword',
+    validator: {
+      validate: (valor: unknown) =>
+        typeof valor === 'string' && patrones.every(({ expresion }) => expresion.test(valor)),
+      defaultMessage: (contexto) => {
+        const valor: unknown = contexto?.value;
+        if (typeof valor !== 'string') return 'Ingresa la nueva contraseña.';
+        const pendientes = patrones.filter(({ expresion }) => !expresion.test(valor));
+        return pendientes.map(({ texto }) => `${texto}.`).join(' ');
+      },
+    },
+  })
   passwordNueva!: string;
+}
+
+export class CambiarClavePerfilDto extends CambiarClaveDto {
+  @IsString()
+  @IsNotEmpty({ message: 'Confirma la nueva contraseña.' })
+  @MaxLength(maxCaracteres)
+  @ValidateBy({
+    name: 'confirmacionPassword',
+    validator: {
+      validate: (valor: unknown, contexto) =>
+        valor === (contexto?.object as CambiarClaveDto | undefined)?.passwordNueva,
+      defaultMessage: () => 'Las contraseñas nuevas no coinciden.',
+    },
+  })
+  passwordConfirmacion!: string;
+}
+
+export class CambiarPasswordDto extends CambiarClaveDto {
+  @IsNotEmpty({ message: 'Ingresa tu contraseña temporal.' })
+  declare passwordActual: string;
 }

@@ -235,7 +235,7 @@ export function AreasPuestosPage() {
             className={cn(
               'rounded-[6px] px-4 py-1.5 text-[13px] font-medium transition-colors',
               pestana === p
-                ? 'bg-ds-primary text-white'
+                ? 'bg-ds-primary text-primary-foreground'
                 : 'text-ds-text-secondary hover:text-ds-text',
             )}
             onClick={() => cambiarPestana(p)}
