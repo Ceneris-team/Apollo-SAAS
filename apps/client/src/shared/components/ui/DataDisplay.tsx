@@ -241,7 +241,7 @@ export function Pagination({
             className={cn(
               base,
               n === pagina
-                ? 'bg-ds-primary font-medium text-white'
+                ? 'bg-ds-primary font-medium text-primary-foreground'
                 : 'text-ds-text hover:bg-ds-secondary',
             )}
           >

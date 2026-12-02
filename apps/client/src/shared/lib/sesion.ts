@@ -3,6 +3,14 @@ import { aplicarTema } from './tema'
 const CLAVE_AVISO = 'avisoLogin'
 const CLAVE_USUARIO = 'apollo-usuario-sesion'
 export const RUTA_CAMBIAR_PASSWORD = '/cambiar-password'
+export const RUTA_PERFIL = '/perfil'
+
+export const NOMBRE_ROL: Record<string, string> = {
+  SUPERADMIN: 'Superadministrador',
+  ADMINISTRADOR_EMPRESA: 'Administrador de empresa',
+  SUPERVISOR: 'Supervisor',
+  TRABAJADOR: 'Trabajador',
+}
 
 let refreshEnCurso: Promise<boolean> | null = null
 let versionSesion = 0

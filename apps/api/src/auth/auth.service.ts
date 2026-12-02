@@ -9,9 +9,10 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
-import { CambiarPasswordDto } from './cambiar-password.dto';
+import { CambiarClaveDto, CambiarPasswordDto } from './cambiar-password.dto';
 import { LoginDto } from './login.dto';
 import {
+  MSJ_CAMBIAR_PASSWORD,
   MSJ_CREDENCIALES,
   MSJ_EMPRESA_SUSPENDIDA,
   MSJ_PASSWORD_ACTUAL,
@@ -23,6 +24,7 @@ import {
 } from './mensajes';
 import { JWT_ACCESS_TTL_SECONDS } from './jwt.constants';
 import { esHashAntiguo, hashPassword, verifyPassword } from './password';
+import { bloquearSesionesUsuario } from './sesiones-lock';
 
 /** Datos de la empresa que viajan en la sesión (cabecera y tema, HT-08). */
 type EmpresaDeSesion = {
@@ -56,7 +58,7 @@ export class AuthService {
     private readonly jwt: JwtService,
   ) {}
 
-  async login({ usuario: usuarioIngresado, password, subdominio }: LoginDto) {
+  async login({ usuario: usuarioIngresado, password, subdominio }: LoginDto, agente?: string) {
     const usuarioNormalizado = usuarioIngresado.trim().toLowerCase();
     const empresaNormalizada = subdominio?.trim().toLowerCase() ?? '';
     const claveEmpresa = empresaNormalizada || '__platform__';
@@ -83,14 +85,21 @@ export class AuthService {
               usuario: usuarioNormalizado,
               empresa: { subdominio: empresaNormalizada },
             },
-            include: { empresa: true },
+            select: { id: true },
           })
         : null;
       // El SUPERADMIN no pertenece a una empresa y también puede autenticarse con su usuario.
-      const cuenta =
+      const candidata =
         cuentaEmpresa ??
         (await tx.usuario.findFirst({
           where: { usuario: usuarioNormalizado, empresaId: null },
+          select: { id: true },
+        }));
+      if (candidata) await bloquearSesionesUsuario(tx, candidata.id);
+      const cuenta =
+        candidata &&
+        (await tx.usuario.findUnique({
+          where: { id: candidata.id },
           include: { empresa: true },
         }));
       const passwordValido = await verifyPassword(password, cuenta?.passwordHash ?? HASH_RELLENO);
@@ -146,6 +155,7 @@ export class AuthService {
           usuarioId: cuenta.id,
           empresaId: cuenta.empresaId,
           tokenHash: this.hashToken(refreshToken),
+          agente: agente ? Array.from(agente).slice(0, 512).join('') : null,
           ultimaActividad: ahora,
           expiraEn,
         },
@@ -210,6 +220,7 @@ export class AuthService {
     });
     return {
       usuario: this.usuarioPublico(sesion.usuario, sesion.empresa),
+      familiaId: sesion.familiaId,
       expiraEn: expiraEn.toISOString(),
     };
   }
@@ -220,7 +231,8 @@ export class AuthService {
     const tokenHash = this.hashToken(refreshToken);
     const ahora = new Date();
     const resultado = await this.prisma.$transaction(async (tx) => {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${tokenHash}, 0))`;
+      // La rotación y la revocación desde el perfil se serializan por cuenta.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('sesiones:' || "usuario_id"::text, 0)) FROM "sesiones" WHERE "token_hash" = ${tokenHash}`;
       const sesion = await tx.sesion.findUnique({
         where: { tokenHash },
         include: { usuario: true, empresa: true },
@@ -259,6 +271,7 @@ export class AuthService {
           usuarioId: sesion.usuarioId,
           empresaId: sesion.empresaId,
           tokenHash: this.hashToken(refreshTokenNuevo),
+          agente: sesion.agente,
           ultimaActividad: ahora,
           expiraEn,
         },
@@ -284,42 +297,75 @@ export class AuthService {
     return resultado;
   }
 
-  async cambiarPassword(
-    usuarioId: string,
-    token: string | undefined,
-    { passwordActual, passwordNueva }: CambiarPasswordDto,
-  ) {
+  async cambiarPassword(usuarioId: string, token: string | undefined, dto: CambiarPasswordDto) {
     const claims = await this.verificarAccessToken(token);
     if (!claims || claims.sub !== usuarioId) throw new UnauthorizedException(MSJ_SESION);
+    return this.actualizarPassword(usuarioId, claims.sid, dto, true);
+  }
 
+  async actualizarPassword(
+    usuarioId: string,
+    familiaId: string,
+    { passwordActual, passwordNueva }: CambiarClaveDto,
+    temporal = false,
+  ) {
     const cuenta = await this.prisma.usuario.findUnique({
       where: { id: usuarioId },
     });
     if (!cuenta) throw new UnauthorizedException(MSJ_SESION);
-    if (!cuenta.debeCambiarPassword) throw new ConflictException(MSJ_PASSWORD_NO_PENDIENTE);
+    if (temporal && !cuenta.debeCambiarPassword)
+      throw new ConflictException(MSJ_PASSWORD_NO_PENDIENTE);
+    if (!temporal && cuenta.debeCambiarPassword) throw new ForbiddenException(MSJ_CAMBIAR_PASSWORD);
     if (!(await verifyPassword(passwordActual, cuenta.passwordHash)))
-      throw new BadRequestException(MSJ_PASSWORD_ACTUAL);
-    if (passwordNueva === passwordActual) throw new BadRequestException(MSJ_PASSWORD_IGUAL);
+      throw new BadRequestException(
+        temporal ? MSJ_PASSWORD_ACTUAL : 'La contraseña actual no es correcta.',
+      );
+    if (passwordNueva === passwordActual)
+      throw new BadRequestException(
+        temporal ? MSJ_PASSWORD_IGUAL : 'La nueva contraseña debe ser distinta de la actual.',
+      );
 
     const passwordHash = await hashPassword(passwordNueva);
     const actualizado = await this.prisma.$transaction(async (tx) => {
+      await bloquearSesionesUsuario(tx, usuarioId);
+      const ahora = new Date();
+      const sesion = await tx.sesion.findFirst({
+        where: {
+          usuarioId,
+          familiaId,
+          reemplazadaPorId: null,
+          revocadaEn: null,
+          expiraEn: { gt: ahora },
+        },
+        select: { id: true },
+      });
+      if (!sesion) throw new UnauthorizedException(MSJ_SESION);
+
       const { count } = await tx.usuario.updateMany({
         where: {
           id: usuarioId,
+          activo: true,
           passwordHash: cuenta.passwordHash,
-          debeCambiarPassword: true,
+          debeCambiarPassword: temporal,
         },
-        data: { passwordHash, debeCambiarPassword: false },
+        data: {
+          passwordHash,
+          debeCambiarPassword: false,
+          passwordCambiadoEn: ahora,
+        },
       });
-      if (count === 0) throw new ConflictException(MSJ_PASSWORD_NO_PENDIENTE);
+      if (count === 0)
+        throw new ConflictException(
+          temporal ? MSJ_PASSWORD_NO_PENDIENTE : 'La contraseña cambió. Inténtalo de nuevo.',
+        );
 
       const usuario = await tx.usuario.findUniqueOrThrow({
         where: { id: usuarioId },
         include: { empresa: true },
       });
       await tx.sesion.updateMany({
-        where: { usuarioId, revocadaEn: null, NOT: { familiaId: claims.sid } },
-        data: { revocadaEn: new Date() },
+        where: { usuarioId, revocadaEn: null, NOT: { familiaId } },
+        data: { revocadaEn: ahora },
       });
       return usuario;
     });

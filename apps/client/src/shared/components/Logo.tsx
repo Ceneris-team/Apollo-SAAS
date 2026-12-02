@@ -3,7 +3,12 @@ const LOGO = '/apollo-logo.webp'
 /** Logo completo (planeta + "APOLLO"), para el login u otras portadas. */
 export function LogoCompleto({ className = '' }: { className?: string }) {
   return (
-    <img src={LOGO} alt="Apollo" className={'w-auto select-none ' + className} draggable={false} />
+    <img
+      src={LOGO}
+      alt="Apollo"
+      className={'w-auto select-none dark:rounded-md dark:bg-white ' + className}
+      draggable={false}
+    />
   )
 }
 

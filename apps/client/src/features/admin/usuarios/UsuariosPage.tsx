@@ -413,7 +413,7 @@ export function UsuariosPage() {
                   <ListFilter aria-hidden />
                   Filtros
                   {secundarios > 0 && (
-                    <span className="ml-0.5 inline-flex size-5 items-center justify-center rounded-full bg-ds-primary text-[11px] text-white">
+                    <span className="ml-0.5 inline-flex size-5 items-center justify-center rounded-full bg-ds-primary text-[11px] text-primary-foreground">
                       {secundarios}
                       <span className="sr-only"> activos</span>
                     </span>

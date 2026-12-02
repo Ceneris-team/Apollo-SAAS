@@ -6,6 +6,7 @@ import {
   Post,
   Req,
   Res,
+  Headers,
   UnauthorizedException,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
@@ -25,8 +26,12 @@ export class AuthController {
   @Publico()
   @Post('login')
   @HttpCode(200)
-  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) response: Response) {
-    const result = await this.auth.login(dto);
+  async login(
+    @Body() dto: LoginDto,
+    @Res({ passthrough: true }) response: Response,
+    @Headers('user-agent') agente?: string,
+  ) {
+    const result = await this.auth.login(dto, agente);
     response.setHeader('Set-Cookie', [
       ...this.tokenCookies(result.accessToken, result.refreshToken),
       this.clearCookie('apollo_session', '/'),
