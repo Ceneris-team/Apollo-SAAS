@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  Eye,
   PartyPopper,
   Play,
   RotateCcw,
@@ -66,6 +67,7 @@ export function MisCapacitacionesPage() {
   const [data, setData] = useState<MisCapacitacionesDto | null>(null)
   const [error, setError] = useState('')
   const [verAprobadas, setVerAprobadas] = useState(false)
+  const [verConsulta, setVerConsulta] = useState(false)
 
   const cargar = useCallback(async () => {
     setError('')
@@ -112,6 +114,8 @@ export function MisCapacitacionesPage() {
           data={data}
           verAprobadas={verAprobadas}
           onVerAprobadas={() => setVerAprobadas((v) => !v)}
+          verConsulta={verConsulta}
+          onVerConsulta={() => setVerConsulta((v) => !v)}
         />
       )}
     </TrabajadorLayout>
@@ -122,12 +126,18 @@ function Contenido({
   data,
   verAprobadas,
   onVerAprobadas,
+  verConsulta,
+  onVerConsulta,
 }: {
   data: MisCapacitacionesDto
   verAprobadas: boolean
   onVerAprobadas: () => void
+  verConsulta: boolean
+  onVerConsulta: () => void
 }) {
   const { resumen } = data
+  // HU-16: en curso de un puesto anterior; se muestran aparte y no cuentan en el resumen.
+  const consulta = data.capacitaciones.filter((c) => c.soloConsulta)
   const continuar = data.capacitaciones.find((c) => c.id === data.continuarId)
   const porAprobar = resumen.total - resumen.aprobadas
   return (
@@ -174,53 +184,98 @@ function Contenido({
             />
           )}
           {GRUPOS.map((g) => {
-            const items = data.capacitaciones.filter((c) => c.estado === g.estado)
+            const items = data.capacitaciones.filter(
+              (c) => c.estado === g.estado && !c.soloConsulta,
+            )
             if (!items.length) return null
             const plegable = g.estado === 'APROBADA'
-            const abierto = !plegable || verAprobadas
             return (
-              <section key={g.estado} aria-labelledby={`grupo-${g.estado}`}>
-                <h2 id={`grupo-${g.estado}`} className="mb-2.5">
-                  {plegable ? (
-                    <button
-                      type="button"
-                      onClick={onVerAprobadas}
-                      aria-expanded={abierto}
-                      className="flex min-h-11 w-full items-center justify-between rounded-ds-control py-1 text-left text-[13px] font-semibold uppercase tracking-wider text-ds-text-secondary hover:text-ds-text"
-                    >
-                      <span>
-                        {g.titulo} ({items.length})
-                      </span>
-                      <span className="flex items-center gap-1 text-[12px] font-medium normal-case tracking-normal">
-                        {abierto ? 'Ocultar' : 'Ver'}
-                        <ChevronDown
-                          className={cn('size-4 transition-transform', abierto && 'rotate-180')}
-                          aria-hidden
-                        />
-                      </span>
-                    </button>
-                  ) : (
-                    <span className="text-[13px] font-semibold uppercase tracking-wider text-ds-text-secondary">
-                      {g.titulo} ({items.length})
-                    </span>
-                  )}
-                </h2>
-                {/* Una columna en el celular; dos en PC. */}
-                {abierto && (
-                  <ul className="grid gap-2.5 lg:grid-cols-2 lg:gap-3">
-                    {items.map((c) => (
-                      <li key={c.id} className="flex">
-                        <Tarjeta c={c} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
+              <Grupo
+                key={g.estado}
+                id={`grupo-${g.estado}`}
+                titulo={g.titulo}
+                items={items}
+                plegable={plegable}
+                abierto={!plegable || verAprobadas}
+                onAlternar={onVerAprobadas}
+              />
             )
           })}
         </>
       )}
+      {consulta.length > 0 && (
+        <Grupo
+          id="grupo-consulta"
+          titulo="De tu puesto anterior"
+          descripcion="Cambiaste de puesto: estas capacitaciones ya no son obligatorias y quedan solo para consulta."
+          items={consulta}
+          plegable
+          abierto={verConsulta}
+          onAlternar={onVerConsulta}
+        />
+      )}
     </div>
+  )
+}
+
+function Grupo({
+  id,
+  titulo,
+  descripcion,
+  items,
+  plegable,
+  abierto,
+  onAlternar,
+}: {
+  id: string
+  titulo: string
+  descripcion?: string
+  items: MiCapacitacionDto[]
+  plegable: boolean
+  abierto: boolean
+  onAlternar: () => void
+}) {
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="mb-2.5">
+        {plegable ? (
+          <button
+            type="button"
+            onClick={onAlternar}
+            aria-expanded={abierto}
+            className="flex min-h-11 w-full items-center justify-between rounded-ds-control py-1 text-left text-[13px] font-semibold uppercase tracking-wider text-ds-text-secondary hover:text-ds-text"
+          >
+            <span>
+              {titulo} ({items.length})
+            </span>
+            <span className="flex items-center gap-1 text-[12px] font-medium normal-case tracking-normal">
+              {abierto ? 'Ocultar' : 'Ver'}
+              <ChevronDown
+                className={cn('size-4 transition-transform', abierto && 'rotate-180')}
+                aria-hidden
+              />
+            </span>
+          </button>
+        ) : (
+          <span className="text-[13px] font-semibold uppercase tracking-wider text-ds-text-secondary">
+            {titulo} ({items.length})
+          </span>
+        )}
+      </h2>
+      {descripcion && abierto && (
+        <p className="-mt-1 mb-2.5 text-[13px] text-ds-text-secondary">{descripcion}</p>
+      )}
+      {/* Una columna en el celular; dos en PC. */}
+      {abierto && (
+        <ul className="grid gap-2.5 lg:grid-cols-2 lg:gap-3">
+          {items.map((c) => (
+            <li key={c.id} className="flex">
+              <Tarjeta c={c} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }
 
@@ -334,8 +389,10 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
   const IconoU = u?.icono
   const aprobada = c.estado === 'APROBADA'
   const sinIntentos = c.estado === 'SIN_INTENTOS'
-  const accion =
-    c.estado === 'PENDIENTE'
+  // HU-16: las de un puesto anterior no se pueden terminar.
+  const accion = c.soloConsulta
+    ? null
+    : c.estado === 'PENDIENTE'
       ? 'Empezar'
       : c.estado === 'EN_CURSO'
         ? c.nota.mejor !== null
@@ -347,6 +404,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
       className={cn(
         'flex w-full flex-col rounded-ds-card border border-ds-border bg-ds-surface p-4',
         u && `border-l-4 ${u.borde}`,
+        c.soloConsulta && 'bg-ds-bg',
       )}
     >
       <div className="flex items-start gap-3">
@@ -376,6 +434,12 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           >
             <IconoU className="size-3.5" aria-hidden />
             {textoVencimiento(c)}
+          </span>
+        )}
+        {c.soloConsulta && (
+          <span className="flex shrink-0 items-center gap-1 rounded-full bg-ds-secondary px-2 py-1 text-[12px] font-semibold text-ds-text-secondary">
+            <Eye className="size-3.5" aria-hidden />
+            Solo consulta
           </span>
         )}
         {aprobada && (
@@ -433,6 +497,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
             </>
           )}
           {sinIntentos && <> · usaste los {c.nota.intentosMaximos} intentos</>}
+          {c.soloConsulta && <> · ya no es obligatoria</>}
           {aprobada && c.aprobadoEn && <> · aprobada el {fechaCorta(c.aprobadoEn)}</>}
           {!aprobada && c.fechaLimite && !u && <> · hasta el {fechaCorta(c.fechaLimite)}</>}
         </p>
@@ -447,7 +512,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           </Button>
         )}
       </div>
-      {sinIntentos && (
+      {sinIntentos && !c.soloConsulta && (
         <p className="mt-2 rounded-ds-control bg-ds-secondary px-3 py-2 text-[12px] text-ds-text-secondary">
           Consulta con tu supervisor para habilitar un nuevo intento.
         </p>

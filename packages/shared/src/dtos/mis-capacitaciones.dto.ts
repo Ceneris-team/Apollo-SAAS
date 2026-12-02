@@ -32,8 +32,12 @@ export interface MiCapacitacionDto {
   /** Solo para capacitaciones no aprobadas. */
   urgencia: UrgenciaMiCapacitacion | null
   aprobadoEn: string | null
-  /** Aprobada en un puesto anterior: se conserva como historial. */
+  /** De un puesto anterior (no asignada al actual): aprobada (historial) o solo consulta. */
   historial: boolean
+  /** HU-16: asignada al puesto actual; solo estas cuentan como pendientes. */
+  obligatoria: boolean
+  /** HU-16: en curso en un puesto anterior; visible, pero ya no se puede terminar. */
+  soloConsulta: boolean
 }
 
 export interface MisCapacitacionesDto {
@@ -48,10 +52,15 @@ export interface MisCapacitacionesDto {
     enCurso: number
     sinIntentos: number
     aprobadas: number
+    /** HU-16: en curso de un puesto anterior (no cuentan en el total). */
+    soloConsulta: number
     proximoVencimiento: { id: string; titulo: string; diasRestantes: number } | null
   }
   /** Capacitación en curso tocada más recientemente («Continúa donde lo dejaste»). */
   continuarId: string | null
-  /** Ordenadas: pendientes, en curso, sin intentos y aprobadas; dentro de cada grupo, por fecha límite. */
+  /**
+   * Ordenadas: pendientes, en curso, sin intentos y aprobadas; dentro de cada grupo, por fecha
+   * límite. Las de solo consulta (HU-16) van al final.
+   */
   capacitaciones: MiCapacitacionDto[]
 }

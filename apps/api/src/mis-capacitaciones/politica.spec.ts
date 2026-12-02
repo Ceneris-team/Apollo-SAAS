@@ -1,4 +1,4 @@
-import { comparar, diasEntre, estadoDe, porcentaje, urgenciaDe } from './politica';
+import { comparar, diasEntre, estadoDe, porcentaje, puedeContinuar, urgenciaDe } from './politica';
 
 const avance = (extra: Partial<Parameters<typeof estadoDe>[0] & object> = {}) => ({
   capsulasCompletadas: 0,
@@ -91,5 +91,15 @@ describe('HU44: orden de la lista', () => {
       item('Nueva', 'APROBADA', null, '2026-11-01T00:00:00Z'),
     ].sort(comparar);
     expect(lista.map((i) => i.titulo)).toEqual(['Nueva', 'Vieja']);
+  });
+});
+
+describe('HU-16 puedeContinuar', () => {
+  it('solo en capacitaciones del puesto actual, pendientes o en curso', () => {
+    expect(puedeContinuar(true, 'PENDIENTE')).toBe(true);
+    expect(puedeContinuar(true, 'EN_CURSO')).toBe(true);
+    expect(puedeContinuar(true, 'APROBADA')).toBe(false);
+    expect(puedeContinuar(true, 'SIN_INTENTOS')).toBe(false);
+    expect(puedeContinuar(false, 'EN_CURSO')).toBe(false);
   });
 });
