@@ -1,0 +1,11 @@
+[31m[Nest] 22300  - [39m02/12/2026, 10:06:01 a. m. [31m  ERROR[39m [38;5;3m[JobsService] [39m[31mCould not enqueue job 69b1ea51-38fc-445c-807e-5dd1612710b2: Access denied[39m
+[31m[Nest] 26588  - [39m02/12/2026, 10:06:02 a. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mJob 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on attempt 4/4: Processor failed[39m
+[31m[Nest] 26588  - [39m02/12/2026, 10:06:02 a. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mJob 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on attempt 1/4: Temporary processor failure[39m
+
+Test Suites: 26 passed, 26 total
+Tests:       676 passed, 676 total
+Snapshots:   0 total
+Time:        25.296 s, estimated 29 s
+Ran all test suites.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU20\R1-c85abe9\api-jest.json
+jest exit 0

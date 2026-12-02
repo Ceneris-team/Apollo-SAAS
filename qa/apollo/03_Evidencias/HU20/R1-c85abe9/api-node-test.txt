@@ -1,0 +1,17 @@
+✔ extrae páginas de un PDF real (77.1772ms)
+✔ rechaza texto renombrado a PDF (13.0441ms)
+✔ rechaza un PDF truncado aunque conserve su cabecera (11.651ms)
+✔ rechaza texto renombrado a PPT (9.9ms)
+✔ rechaza un ZIP que no es una presentación PPTX (24.4317ms)
+✔ genera tres anchos WebP, vista previa y texto por página (4538.2255ms)
+✔ rechaza un PDF dañado con un mensaje claro (24.6555ms)
+✔ informa si falta LibreOffice para convertir presentaciones (30.8052ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5551.2841
+exit 0

@@ -1,0 +1,28 @@
+OK   CP-223 · PC 1920 al 100 %: resolución elegida → 2560 px · caja 1703×958 · relación 1.5
+OK   CP-222 · Ctrl + rueda amplía → zoom 500 % · 2560 px · caja 8516×4790
+OK   CP-222 · Tecla + hasta el máximo → zoom 500 % · caja 8516×4790
+FAIL CP-223 · PC 1920 al 500 %: calidad de la imagen → 2560 px de origen sobre 8516 px físicos · relación 0.3
+OK   CP-222 · Arrastrar más allá del borde superior izquierdo → izq 0 · arr 0 · der 6596 · aba 3832
+OK   CP-222 · Rueda sin Ctrl con zoom: desplaza → arr -3832 · aba 0 · zoom 500 %
+OK   CP-222 · Tecla 0 → zoom 100 %
+OK   CP-222 · Doble clic amplía y vuelve → 250 % → 100 %
+OK   CP-222 · Botones Acercar / Alejar → 150 % → 100 %
+OK   CP-222 · Pantalla completa disponible → 1
+OK   CP-224 · Teclado: → / Fin / Inicio → Diapositiva 2 de 12 · Diapositiva 12 de 12 · Diapositiva 1 de 12
+OK   CP-224 · Miniaturas → 12 · Diapositiva 5 de 12
+OK   CP-224 · Cápsula PDF páginas 3–5 → Diapositiva 1 de 3
+OK   CP-224 · Cápsula PPTX convertida → Diapositiva 1 de 50
+OK   CP-224 · Cápsula PPT convertida → Diapositiva 1 de 50
+OK   CP-220 · Visor con render en ERROR → No se pueden mostrar estas diapositivas El documento está dañado o protegido con contraseña. Reintentar Volver
+OK   CP-220 · Materiales: estado de diapositivas y botón → 1
+FAIL CP-220 · Visor en PROCESANDO se actualiza solo → preparando=1 · se actualizó=false (90 s)
+OK   CP-221 · Celular 375×812 ×2: aviso de girar y sin scroll horizontal → aviso=1 · scrollX=false · 1280 px · relación 1.71
+OK   CP-221 · Pellizcar amplía → zoom 500 % · 2560 px · relación 0.68
+OK   CP-221 · Arrastrar con el dedo hasta el borde → izq -150 · der 1350 · arr 0 · aba 365
+FAIL CP-223 · Celular al máximo: calidad → zoom 500 % · 2560 px sobre 3750 px físicos · relación 0.68
+OK   CP-221 · Doble toque → 100 % → 250 %
+OK   CP-224 · Deslizar a la izquierda → Diapositiva 2 de 12
+OK   CP-221 · Celular en horizontal → caja 450×253 · scrollX=false · 1280 px
+FAIL CP-226 · Trabajador abre la cápsula de diapositivas (actor de la HU) → tras login: / · visor: «No tienes permiso para ver estas diapositivas. Iniciar sesión» · imágenes 0
+
+26 verificaciones · 22 OK · 4 FAIL

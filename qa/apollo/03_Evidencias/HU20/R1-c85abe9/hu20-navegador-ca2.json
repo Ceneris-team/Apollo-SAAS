@@ -1,0 +1,253 @@
+{
+  "fecha": "2026-12-02T15:36:54.419Z",
+  "mediciones": {
+    "pc500": {
+      "alt": "Diapositiva 1 de 12",
+      "ancho": 2560,
+      "natural": 2560,
+      "cargada": true,
+      "cajaW": 8516,
+      "cajaH": 4790,
+      "escW": 1920,
+      "escH": 958,
+      "izq": -3298,
+      "arr": -1768,
+      "der": 3298,
+      "aba": 2064,
+      "fisicos": 8516,
+      "relacion": 0.3,
+      "dpr": 1,
+      "zoom": "500",
+      "scrollX": false
+    },
+    "movil500": {
+      "alt": "Diapositiva 1 de 12",
+      "ancho": 2560,
+      "natural": 2560,
+      "cargada": true,
+      "cajaW": 1875,
+      "cajaH": 1055,
+      "escW": 375,
+      "escH": 690,
+      "izq": -150,
+      "arr": 0,
+      "der": 1350,
+      "aba": 365,
+      "fisicos": 3750,
+      "relacion": 0.68,
+      "dpr": 2,
+      "zoom": "500",
+      "scrollX": false
+    }
+  },
+  "resultados": [
+    {
+      "cp": "CP-223",
+      "nombre": "PC 1920 al 100 %: resolución elegida",
+      "esperado": "Imagen ≥ píxeles físicos (relación ≥ 1)",
+      "obtenido": "2560 px · caja 1703×958 · relación 1.5",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-222-A_pc-100.png"
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "Ctrl + rueda amplía",
+      "esperado": "Zoom > 100 % y carga la versión de 2560 px",
+      "obtenido": "zoom 500 % · 2560 px · caja 8516×4790",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-222-B_pc-ctrl-rueda.png"
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "Tecla + hasta el máximo",
+      "esperado": "Zoom 500 % (tope)",
+      "obtenido": "zoom 500 % · caja 8516×4790",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-A_pc-500.png"
+    },
+    {
+      "cp": "CP-223",
+      "nombre": "PC 1920 al 500 %: calidad de la imagen",
+      "esperado": "Relación origen/físicos ≥ 1 (sin estirar la imagen)",
+      "obtenido": "2560 px de origen sobre 8516 px físicos · relación 0.3",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-223-A_pc-500.png"
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "Arrastrar más allá del borde superior izquierdo",
+      "esperado": "Sin franjas vacías (la caja cubre el escenario)",
+      "obtenido": "izq 0 · arr 0 · der 6596 · aba 3832",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-222-C_pc-borde.png"
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "Rueda sin Ctrl con zoom: desplaza",
+      "esperado": "Se mueve y sigue sin franjas",
+      "obtenido": "arr -3832 · aba 0 · zoom 500 %",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "Tecla 0",
+      "esperado": "Vuelve al 100 %",
+      "obtenido": "zoom 100 %",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "Doble clic amplía y vuelve",
+      "esperado": "250 % y luego 100 %",
+      "obtenido": "250 % → 100 %",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "Botones Acercar / Alejar",
+      "esperado": "Sube y vuelve a 100 %",
+      "obtenido": "150 % → 100 %",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "Pantalla completa disponible",
+      "esperado": "Botón «Pantalla completa»",
+      "obtenido": "1",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Teclado: → / Fin / Inicio",
+      "esperado": "Diapositiva 2, 12 y 1 de 12",
+      "obtenido": "Diapositiva 2 de 12 · Diapositiva 12 de 12 · Diapositiva 1 de 12",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Miniaturas",
+      "esperado": "12 miniaturas · ir a la 5",
+      "obtenido": "12 · Diapositiva 5 de 12",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-224-A_miniaturas.png"
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Cápsula PDF páginas 3–5",
+      "esperado": "Diapositiva 1 de 3",
+      "obtenido": "Diapositiva 1 de 3",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-224-B_rango-3-5.png"
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Cápsula PPTX convertida",
+      "esperado": "Diapositiva 1 de 50",
+      "obtenido": "Diapositiva 1 de 50",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-218-A_pptx-en-visor.png"
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Cápsula PPT convertida",
+      "esperado": "Diapositiva 1 de 50",
+      "obtenido": "Diapositiva 1 de 50",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-218-B_ppt-en-visor.png"
+    },
+    {
+      "cp": "CP-220",
+      "nombre": "Visor con render en ERROR",
+      "esperado": "Mensaje, motivo y botón Reintentar",
+      "obtenido": "No se pueden mostrar estas diapositivas El documento está dañado o protegido con contraseña. Reintentar Volver",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-220-A_visor-error.png"
+    },
+    {
+      "cp": "CP-220",
+      "nombre": "Materiales: estado de diapositivas y botón",
+      "esperado": "«Reintentar diapositivas» en el PDF dañado",
+      "obtenido": "1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-220-B_materiales-estado.png"
+    },
+    {
+      "cp": "CP-220",
+      "nombre": "Visor en PROCESANDO se actualiza solo",
+      "esperado": "«Estamos preparando…» y luego la diapositiva sin recargar",
+      "obtenido": "preparando=1 · se actualizó=false (90 s)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-220-C_visor-preparando.png"
+    },
+    {
+      "cp": "CP-221",
+      "nombre": "Celular 375×812 ×2: aviso de girar y sin scroll horizontal",
+      "esperado": "Aviso visible · sin scroll horizontal",
+      "obtenido": "aviso=1 · scrollX=false · 1280 px · relación 1.71",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-221-A_movil-100.png"
+    },
+    {
+      "cp": "CP-221",
+      "nombre": "Pellizcar amplía",
+      "esperado": "Zoom > 100 % y cambia a una imagen mayor",
+      "obtenido": "zoom 500 % · 2560 px · relación 0.68",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-221-B_movil-pellizco.png"
+    },
+    {
+      "cp": "CP-221",
+      "nombre": "Arrastrar con el dedo hasta el borde",
+      "esperado": "Se desplaza sin franjas vacías",
+      "obtenido": "izq -150 · der 1350 · arr 0 · aba 365",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-221-C_movil-arrastre.png"
+    },
+    {
+      "cp": "CP-223",
+      "nombre": "Celular al máximo: calidad",
+      "esperado": "Zoom 500 % · 2560 px · relación ≥ 1",
+      "obtenido": "zoom 500 % · 2560 px sobre 3750 px físicos · relación 0.68",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-223-C_movil-500.png"
+    },
+    {
+      "cp": "CP-221",
+      "nombre": "Doble toque",
+      "esperado": "Con zoom → 100 %; sin zoom → 250 %",
+      "obtenido": "100 % → 250 %",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Deslizar a la izquierda",
+      "esperado": "Diapositiva 2 de 12",
+      "obtenido": "Diapositiva 2 de 12",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-224-C_movil-deslizar.png"
+    },
+    {
+      "cp": "CP-221",
+      "nombre": "Celular en horizontal",
+      "esperado": "Diapositiva ajustada, sin scroll",
+      "obtenido": "caja 450×253 · scrollX=false · 1280 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-221-D_movil-horizontal.png"
+    },
+    {
+      "cp": "CP-226",
+      "nombre": "Trabajador abre la cápsula de diapositivas (actor de la HU)",
+      "esperado": "Ve la diapositiva",
+      "obtenido": "tras login: / · visor: «No tienes permiso para ver estas diapositivas. Iniciar sesión» · imágenes 0",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-226-A_trabajador-sin-visor.png"
+    }
+  ]
+}

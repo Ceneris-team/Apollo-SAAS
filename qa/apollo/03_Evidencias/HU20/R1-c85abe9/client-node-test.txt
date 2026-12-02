@@ -1,0 +1,19 @@
+✔ un rechazo 403 detiene la carga sin reenviar el archivo (7.397ms)
+✔ recupera una respuesta perdida sin retransmitir la parte recibida (8.0052ms)
+✔ retransmite una parte que realmente se perdió y completa (5.7167ms)
+✔ al reanudar conserva las partes previas (3.041ms)
+✔ ajusta una diapositiva 16:9 al escenario sin deformarla (1.9614ms)
+✔ el punto bajo el dedo queda quieto al ampliar (0.6229ms)
+✔ no deja franjas vacías al desplazar ni sale del rango de zoom (1.7318ms)
+✔ doble toque alterna entre ampliar y ver completa (0.6455ms)
+✔ elige la imagen más liviana que se ve nítida (0.7194ms)
+✔ distingue deslizar de un movimiento vertical o corto (0.4881ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 788.0589
+exit 0

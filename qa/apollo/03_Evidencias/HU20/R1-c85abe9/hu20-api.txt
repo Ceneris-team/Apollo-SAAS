@@ -1,0 +1,39 @@
+OK   CP-216 · GET diapositivas PDF 12 sin parámetros → 200 · LISTO · total 12 · LQIP 12 · URLs 1–6 (6) · anchos [480,1280,2560] · 12269 B · 52 ms
+OK   CP-216 · Tramo siguiente desde=7 cantidad=6 → 200 · URLs 7–12 (6)
+OK   CP-216 · cantidad=40 (máximo) en el PPTX de 50 → 200 · URLs 1–40 (40) · 73257 B
+OK   CP-216 · Parámetro inválido ?cantidad=41 → 400 · «cantidad must not be greater than 40»
+OK   CP-216 · Parámetro inválido ?cantidad=0 → 400 · «cantidad must not be less than 1»
+OK   CP-216 · Parámetro inválido ?desde=0 → 400 · «desde must not be less than 1»
+OK   CP-216 · Parámetro inválido ?desde=abc → 400 · «desde must not be less than 1 | desde must be an integer number»
+OK   CP-216 · desde=99 mayor que el total (12) → 200 · URLs 12–12 (1)
+OK   CP-216 · URLs estables dentro de la misma hora (caché del navegador) → idénticas
+OK   CP-217 · Diapositiva 1 del PDF en 480/1280/2560 → 480: 200 webp 480×270 8.3 KB · 1280: 200 webp 1280×720 56.7 KB · 2560: 200 webp 2560×1440 145.4 KB · cache «private, max-age=31536000, immutable»
+OK   CP-217 · Dimensiones del manifiesto = imagen real de 2560 → 2560×1440
+OK   CP-217 · Cápsula PDF páginas 3–5 → 200 · total 3 · páginas 3,4,5 · números 1,2,3
+OK   CP-218 · PPTX de 50 diapositivas → 200 · LISTO · total 50 · 1280×960 · desviación 13.8
+OK   CP-218 · PPT de 50 diapositivas → 200 · LISTO · total 50 · 1280×960 · desviación 13.8
+OK   CP-218 · PPT: número real de diapositivas en metadatos → {"diapositivas": 50}
+OK   CP-220 · Lista de materiales con renderEstado y renderMotivo → 200 · {"301":"LISTO","302":"LISTO","303":"LISTO","304":"ERROR","305":"NO_APLICA"} · motivo 304 «El documento está dañado o protegido con contraseña.»
+OK   CP-219 · Cápsula con PDF dañado → 200 · ERROR · «El documento está dañado o protegido con contraseña.» · 0
+OK   CP-219 · Reintentar un render LISTO → 409 · «Las diapositivas de este material no están en error.»
+OK   CP-219 · Reintentar en un video (NO_APLICA) → 409 · «Las diapositivas de este material no están en error.»
+OK   CP-225 · Empresa B reintenta el render de la empresa A → 404 · estado ERROR
+OK   CP-219 · Reintentar el render en ERROR → 201 · PENDIENTE · visor PROCESANDO
+OK   CP-219 · El reintento de un archivo dañado vuelve a ERROR → ERROR|1|El documento está dañado o protegido con contraseña.
+OK   CP-225 · Admin empresa B → cápsula de A → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   CP-225 · Admin empresa B → su propia cápsula (control) → 200 · URLs 6
+OK   CP-225 · Supervisor A2 → curso de A1 → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   CP-225 · Supervisor A1 → curso de A2 → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   CP-225 · Admin A → curso de A2 de su empresa → 200 · URLs 6
+OK   CP-225 · Cápsula de B por la ruta del curso de A1 → 404 · URLs 0 · «Cápsula no encontrada.»
+OK   CP-225 · Cápsula de video → 400 · URLs 0 · «Esta cápsula no es de diapositivas.»
+OK   CP-225 · URL firmada de A con la ruta de una imagen de B → 403
+OK   CP-225 · Imagen sin firma (bucket privado) → 403
+FAIL CP-226 · TRABAJADOR de la empresa A (actor de la HU) → 403 · «No tienes permiso para realizar esta acción»
+OK   CP-226 · SUPERADMIN → 403 · «No tienes permiso para realizar esta acción»
+OK   CP-226 · Sin sesión → 401 · «Tu sesión no es válida o expiró. Inicia sesión nuevamente.»
+OK   CP-226 · Id de cápsula no UUID → 400
+OK   CP-226 · Vigencia de la firma → firmada 2026-12-02T15:00:00.000Z · 7200 s · vence 2026-12-02T17:00:00.000Z · expiraEn 2026-12-02T17:00:00.000Z · resta 98 min
+OK   CP-226 · URL con fecha de firma alterada (caducada) → 403
+
+37 verificaciones · 36 OK · 1 FAIL

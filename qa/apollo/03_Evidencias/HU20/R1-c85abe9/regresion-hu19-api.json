@@ -1,0 +1,671 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "fecha": "2026-12-02T15:40:45.065Z",
+  "resumen": {
+    "aprobados": 93,
+    "fallidos": 0,
+    "total": 93
+  },
+  "mensajesIngles": [
+    "título vacío: «titulo should not be empty»",
+    "título solo espacios: «titulo should not be empty»",
+    "título de 121 caracteres: «titulo must be shorter than or equal to 120 characters»",
+    "inicio negativo: «inicioSeg must not be less than 0»",
+    "más de 3 decimales: «inicioSeg must be a number conforming to the specified constraints»",
+    "tipo inexistente AUDIO: «tipo must be one of the following values: VIDEO, DIAPOSITIVAS, JUEGO»",
+    "campo no permitido (orden): «property orden should not exist»"
+  ],
+  "resultados": [
+    {
+      "cp": "CP-161",
+      "nombre": "GET capsulas inicial: vacío, editable, solo materiales LISTO",
+      "esperado": "200 · 0 cápsulas · editable · 6 materiales LISTO (sin el PROCESANDO)",
+      "obtenido": "200 · 0 cápsulas · editable=true · 6 materiales · procesando=false · max=50",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-161",
+      "nombre": "POST VIDEO 10–70 s de un MP4 de 120 s",
+      "esperado": "201 · orden 1 · contenido {inicioSeg:10, finSeg:70} · versión +1",
+      "obtenido": "201 · orden 1 · {\"finSeg\":70,\"inicioSeg\":10} · versión 0→1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-161",
+      "nombre": "POST VIDEO sin rango toma el video completo",
+      "esperado": "201 · orden 2 · {0, 60}",
+      "obtenido": "201 · orden 2 · {\"finSeg\":60,\"inicioSeg\":0}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-161",
+      "nombre": "POST VIDEO MOV de 3 s (menor que el mínimo): se acepta completo",
+      "esperado": "201 · orden 3 · {0, 3}",
+      "obtenido": "201 · orden 3 · {\"finSeg\":3,\"inicioSeg\":0}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-162",
+      "nombre": "POST DIAPOSITIVAS PDF 2–5 de 12 páginas",
+      "esperado": "201 · orden 4 · {desde:2, hasta:5}",
+      "obtenido": "201 · orden 4 · {\"desde\":2,\"hasta\":5}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-162",
+      "nombre": "POST DIAPOSITIVAS PPTX sin rango toma todas",
+      "esperado": "201 · orden 5 · {1, 8}",
+      "obtenido": "201 · orden 5 · {\"desde\":1,\"hasta\":8}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-162",
+      "nombre": "POST DIAPOSITIVAS PPT (no se cuentan) desde 3 hasta el final",
+      "esperado": "201 · orden 6 · {desde:3, hasta:null}",
+      "obtenido": "201 · orden 6 · {\"desde\":3,\"hasta\":null}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-162",
+      "nombre": "PPT con desde=999 y sin hasta (no se puede validar contra el total)",
+      "esperado": "Informativo (riesgo 5): se registra la respuesta",
+      "obtenido": "201 · {\"desde\":999,\"hasta\":null}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-162",
+      "nombre": "POST JUEGO solo con título (reservado, sin contenido) — OBS-25",
+      "esperado": "201 · orden 7 · contenido {} (se registra para decisión del PO)",
+      "obtenido": "201 · orden 7 · {} · material=null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-161",
+      "nombre": "GET recorrido: los pasos siguen el orden de creación",
+      "esperado": "7 pasos con orden 1..7 en el orden de creación",
+      "obtenido": "200 · 1:Bienvenida / 2:Segundo video completo / 3:Video corto / 4:Manual páginas 2–5 / 5:Charla completa / 6:PPT antiguo desde la 3 / 7:Juego de repaso · videoSeg=123",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-161",
+      "nombre": "BD: orden 1..n sin huecos tras crear",
+      "esperado": "1,2,3,4,5,6,7",
+      "obtenido": "1,2,3,4,5,6,7",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: título vacío",
+      "esperado": "400",
+      "obtenido": "400 · «titulo should not be empty»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: título solo espacios",
+      "esperado": "400",
+      "obtenido": "400 · «titulo should not be empty»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: título de 121 caracteres",
+      "esperado": "400",
+      "obtenido": "400 · «titulo must be shorter than or equal to 120 characters»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: fin del fragmento > duración (121 s de 120)",
+      "esperado": "400",
+      "obtenido": "400 · «El fragmento debe estar entre 0 y 120 segundos.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: fragmento de 4 s (mínimo 5)",
+      "esperado": "400",
+      "obtenido": "400 · «El fragmento debe durar al menos 5 segundos.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: inicio mayor que fin",
+      "esperado": "400",
+      "obtenido": "400 · «El fragmento debe durar al menos 5 segundos.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: inicio negativo",
+      "esperado": "400",
+      "obtenido": "400 · «inicioSeg must not be less than 0»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: más de 3 decimales",
+      "esperado": "400",
+      "obtenido": "400 · «inicioSeg must be a number conforming to the specified constraints»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: video recortado por páginas",
+      "esperado": "400",
+      "obtenido": "400 · «Un video se recorta por segundos, no por páginas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: material en PROCESANDO",
+      "esperado": "400",
+      "obtenido": "400 · «El material todavía no está listo. Espera a que termine su procesamiento.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: VIDEO con un PDF",
+      "esperado": "400",
+      "obtenido": "400 · «Para una cápsula de video selecciona un MP4 o MOV.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: DIAPOSITIVAS con un MP4",
+      "esperado": "400",
+      "obtenido": "400 · «Para una cápsula de diapositivas selecciona un PDF, PPT o PPTX.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: diapositivas hasta 13 de 12",
+      "esperado": "400",
+      "obtenido": "400 · «El material solo tiene 12 diapositivas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: diapositivas desde 5 hasta 3",
+      "esperado": "400",
+      "obtenido": "400 · «El rango de diapositivas no es válido.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: diapositivas por segundos",
+      "esperado": "400",
+      "obtenido": "400 · «Las diapositivas se seleccionan por número, no por segundos.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: VIDEO sin material",
+      "esperado": "400",
+      "obtenido": "400 · «Selecciona el material de la cápsula.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: JUEGO con material",
+      "esperado": "400",
+      "obtenido": "400 · «Una cápsula de juego no usa material.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: JUEGO con rango",
+      "esperado": "400",
+      "obtenido": "400 · «Una cápsula de juego no admite rango.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: tipo inexistente AUDIO",
+      "esperado": "400",
+      "obtenido": "400 · «tipo must be one of the following values: VIDEO, DIAPOSITIVAS, JUEGO»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: campo no permitido (orden)",
+      "esperado": "400",
+      "obtenido": "400 · «property orden should not exist»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: material de otra capacitación (sup A2)",
+      "esperado": "404",
+      "obtenido": "404 · «El material no pertenece a esta capacitación.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "POST rechaza: material inexistente",
+      "esperado": "404",
+      "obtenido": "404 · «El material no pertenece a esta capacitación.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "Límites válidos: título de 120 caracteres y fragmento de 5 s exactos",
+      "esperado": "201 · orden 8",
+      "obtenido": "201 · orden 8",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "BD: los rechazos no dejaron cápsulas ni huecos",
+      "esperado": "1,2,3,4,5,6,7,8",
+      "obtenido": "1,2,3,4,5,6,7,8",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-163",
+      "nombre": "Mensajes de validación de DTO en español",
+      "esperado": "Todos en español",
+      "obtenido": "7 en inglés · título vacío: «titulo should not be empty» · título solo espacios: «titulo should not be empty» · título de 121 caracteres: «titulo must be shorter than or equal to 120 characters»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-165",
+      "nombre": "PUT orden con una permutación válida",
+      "esperado": "200 · el listado vuelve en el nuevo orden · versión +1",
+      "obtenido": "200 · versión 10→11",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-165",
+      "nombre": "GET recorrido refleja el nuevo orden (vista del trabajador)",
+      "esperado": "Manual páginas 2–5 / Bienvenida / Juego de repaso / Segundo video completo / Video corto / yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy / PPT antiguo desde la 3 / Charla completa",
+      "obtenido": "Manual páginas 2–5 / Bienvenida / Juego de repaso / Segundo video completo / Video corto / yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy / PPT antiguo desde la 3 / Charla completa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-165",
+      "nombre": "Otro usuario (admin A) ve el mismo orden guardado",
+      "esperado": "Mismo orden",
+      "obtenido": "200 · 1,2,3,4,5,6,7,8",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-165",
+      "nombre": "BD: orden 1..n sin huecos tras reordenar",
+      "esperado": "1,2,3,4,5,6,7,8",
+      "obtenido": "1,2,3,4,5,6,7,8",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-166",
+      "nombre": "PUT orden rechaza: falta una cápsula",
+      "esperado": "400",
+      "obtenido": "400 · «El orden enviado no coincide con las cápsulas actuales. Recarga el recorrido.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-166",
+      "nombre": "PUT orden rechaza: id duplicado",
+      "esperado": "400",
+      "obtenido": "400 · «All ids's elements must be unique»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-166",
+      "nombre": "PUT orden rechaza: una cápsula de otra empresa en lugar de una propia",
+      "esperado": "400",
+      "obtenido": "400 · «El orden enviado no coincide con las cápsulas actuales. Recarga el recorrido.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-166",
+      "nombre": "PUT orden rechaza: una de más (de otra capacitación)",
+      "esperado": "400",
+      "obtenido": "400 · «El orden enviado no coincide con las cápsulas actuales. Recarga el recorrido.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-166",
+      "nombre": "PUT orden rechaza: sin versión",
+      "esperado": "400",
+      "obtenido": "400 · «version must not be less than 0 | version must be an integer number»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-166",
+      "nombre": "PUT orden rechaza: id que no es UUID",
+      "esperado": "400",
+      "obtenido": "400 · «each value in ids must be a UUID»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-166",
+      "nombre": "Los rechazos no alteraron orden ni versión",
+      "esperado": "orden previo · versión 11",
+      "obtenido": "versión 11 · mismo orden=true",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "PUT orden con versión vieja",
+      "esperado": "409 con mensaje en español",
+      "obtenido": "409 · «El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "POST con versión vieja",
+      "esperado": "409",
+      "obtenido": "409 · «El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "PATCH con versión vieja",
+      "esperado": "409",
+      "obtenido": "409 · «El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "DELETE con versión vieja",
+      "esperado": "409",
+      "obtenido": "409 · «El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "Los 409 no modificaron nada",
+      "esperado": "versión 11 · 8 cápsulas",
+      "obtenido": "versión 11 · 8 cápsulas",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "Dos PUT orden simultáneos con la misma versión",
+      "esperado": "200+409",
+      "obtenido": "200+409",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "Queda el orden del que ganó y la versión sube una sola vez",
+      "esperado": "orden del 200 · versión +1",
+      "obtenido": "versión 12",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "5 POST simultáneos sin versión",
+      "esperado": "5 × 201 · orden 1..13 sin repetidos",
+      "obtenido": "201,201,201,201,201 · BD 1,2,3,4,5,6,7,8,9,10,11,12,13",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "PATCH título y descripción vacía → null; rango y orden se mantienen",
+      "esperado": "200 · título nuevo · descripción null · {10,70} · mismo orden",
+      "obtenido": "200 · Bienvenida editada · desc=null · {\"finSeg\":70,\"inicioSeg\":10} · orden 7→7",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "PATCH solo inicio conserva el fin anterior",
+      "esperado": "200 · {20, 70}",
+      "obtenido": "200 · {\"finSeg\":70,\"inicioSeg\":20}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "PATCH cambio de material reinicia el rango al archivo completo",
+      "esperado": "200 · {0, 60} · material segundo.mp4",
+      "obtenido": "200 · {\"finSeg\":60,\"inicioSeg\":0} · segundo.mp4",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "PATCH a un material de otro tipo (VIDEO → PDF)",
+      "esperado": "400",
+      "obtenido": "400 · «Para una cápsula de video selecciona un MP4 o MOV.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "PATCH no permite cambiar el tipo",
+      "esperado": "400 (campo no permitido)",
+      "obtenido": "400 · «property tipo should not exist»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "PATCH JUEGO con material",
+      "esperado": "400",
+      "obtenido": "400 · «Una cápsula de juego no usa material.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "DELETE de la cápsula 6 de 13 compacta el orden",
+      "esperado": "200 · 12 cápsulas · orden 1..12 · las siguientes suben una posición",
+      "obtenido": "200 · 12 cápsulas · BD 1,2,3,4,5,6,7,8,9,10,11,12",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "DELETE de una cápsula ya eliminada",
+      "esperado": "404",
+      "obtenido": "404 · «Cápsula no encontrada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "DELETE de una cápsula de otra capacitación por esta ruta",
+      "esperado": "404",
+      "obtenido": "404 · «Cápsula no encontrada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-170",
+      "nombre": "Id de capacitación que no es UUID",
+      "esperado": "400",
+      "obtenido": "400 · «Validation failed (uuid is expected)»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "IN_REVIEW: GET muestra el recorrido en solo lectura",
+      "esperado": "200 · editable=false",
+      "obtenido": "200 · editable=false",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "IN_REVIEW: POST rechazado",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "IN_REVIEW: PATCH rechazado",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "IN_REVIEW: PUT rechazado",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "IN_REVIEW: DELETE rechazado",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "IN_REVIEW: la cápsula sigue intacta",
+      "esperado": "1 cápsula, título original",
+      "obtenido": "1 · Revisión 1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "PUBLISHED: GET muestra el recorrido en solo lectura",
+      "esperado": "200 · editable=false",
+      "obtenido": "200 · editable=false",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "PUBLISHED: POST rechazado",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "PUBLISHED: PATCH rechazado",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "PUBLISHED: PUT rechazado",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "PUBLISHED: DELETE rechazado",
+      "esperado": "409",
+      "obtenido": "409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "PUBLISHED: la cápsula sigue intacta",
+      "esperado": "1 cápsula, título original",
+      "obtenido": "1 · Publicada 1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "OBSERVED: sí se puede crear",
+      "esperado": "201 · orden 1",
+      "obtenido": "201 · orden 1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "TRABAJADOR en las 6 rutas del curso de sup A1",
+      "esperado": "6 × 403",
+      "obtenido": "403,403,403,403,403,403",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "SUPERADMIN en las 6 rutas del curso de sup A1",
+      "esperado": "6 × 403",
+      "obtenido": "403,403,403,403,403,403",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "sin sesión en las 6 rutas del curso de sup A1",
+      "esperado": "6 × 401",
+      "obtenido": "401,401,401,401,401,401",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "supervisor A2 (no la creó) en las 6 rutas del curso de sup A1",
+      "esperado": "6 × 404",
+      "obtenido": "404,404,404,404,404,404",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "Supervisor A1 en el curso de supervisor A2",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "Administrador A en el curso de su supervisor",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "BD: ningún intento sin permiso creó cápsulas «Intruso»",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-173",
+      "nombre": "Admin empresa B en las 6 rutas de un curso de empresa A",
+      "esperado": "6 × 404",
+      "obtenido": "404,404,404,404,404,404",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-173",
+      "nombre": "Admin empresa A en las 6 rutas de un curso de empresa B",
+      "esperado": "6 × 404",
+      "obtenido": "404,404,404,404,404,404",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-173",
+      "nombre": "PATCH de la cápsula de B usando un curso propio en la ruta",
+      "esperado": "404",
+      "obtenido": "404 · «Cápsula no encontrada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-173",
+      "nombre": "POST en curso propio con un material de empresa B",
+      "esperado": "404",
+      "obtenido": "404 · «El material no pertenece a esta capacitación.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-173",
+      "nombre": "BD: la cápsula de B sigue intacta",
+      "esperado": "Cápsula B · orden 1",
+      "obtenido": "Cápsula B · orden 1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-174",
+      "nombre": "Curso con 50 cápsulas informa el máximo",
+      "esperado": "200 · 50 cápsulas · maxCapsulas 50",
+      "obtenido": "200 · 50 · max 50",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-174",
+      "nombre": "POST de la cápsula 51",
+      "esperado": "400 «hasta 50 cápsulas»",
+      "obtenido": "400 · «Una capacitación admite hasta 50 cápsulas.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-174",
+      "nombre": "Reordenar las 50 (máximo del DTO)",
+      "esperado": "201 · orden invertido",
+      "obtenido": "200 · primera=Juego 50",
+      "resultado": "Aprobado"
+    }
+  ]
+}

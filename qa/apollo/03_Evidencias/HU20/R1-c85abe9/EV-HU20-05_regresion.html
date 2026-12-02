@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;background:#fff}h1{font-size:16px;margin:0 0 4px;color:#0b2545}h2{font-size:14px;margin:14px 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%;table-layout:fixed}col.c{width:7%}col.e{width:28%}col.x{width:24%}col.o{width:32%}col.r{width:9%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{overflow-wrap:anywhere;padding:3px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+tr.fallo td{background:#fef2f2}pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace;margin:6px 0}</style><h1>Regresión · suites del repositorio sobre dev (CP-227)</h1><div class="sub">Jest 676/676 en 26 suites · commit c85abe9 (dev) en qa-elliot 1d3d963</div><pre>✔ src\preguntas\politica.spec.ts · 23/23
+✔ src\materiales\render.worker.spec.ts · 5/5
+✔ src\materiales\reintentar-render.spec.ts · 5/5
+✔ src\jobs\jobs.service.spec.ts · 4/4
+✔ src\capsulas\diapositivas.service.spec.ts · 8/8
+✔ src\capsulas\video.service.spec.ts · 3/3
+✔ src\materiales\render.spec.ts · 10/10
+✔ src\preguntas\preguntas.service.spec.ts · 18/18
+✔ src\uploads\uploads.service.spec.ts · 4/4
+✔ src\jobs\jobs.worker.spec.ts · 3/3
+✔ src\capsulas\politica.spec.ts · 19/19
+✔ src\capsulas\capsulas.service.spec.ts · 16/16
+✔ src\materiales\politica.spec.ts · 20/20
+✔ src\materiales\materiales.service.spec.ts · 11/11
+✔ src\prisma\database-url.spec.ts · 3/3
+✔ src\usuarios\usuarios.spec.ts · 39/39
+✔ src\empresas\empresas.spec.ts · 53/53
+✔ src\materiales\s3.almacen.spec.ts · 2/2
+✔ src\app.controller.spec.ts · 1/1
+✔ src\organizacion\organizacion.spec.ts · 18/18
+✔ src\capacitaciones\capacitaciones.spec.ts · 32/32
+✔ src\sedes\sedes.spec.ts · 28/28
+✔ src\auth\authorization-matrix.spec.ts · 310/310
+✔ src\auth\auth.spec.ts · 23/23
+✔ src\materiales\render.integracion.spec.ts · 1/1
+✔ src\usuarios\carga\carga-usuarios.spec.ts · 17/17</pre><h2>node --test (API: render e inspección)</h2><pre>ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5551.2841
+exit 0</pre><h2>node --test (cliente: zoom y subida)</h2><pre>ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 788.0589
+exit 0</pre><h2>tsc (build API) · tsc -b y lint del cliente</h2><pre>exit 0
+exit 0
+/usr/bin/bash: line 1: ../../node_modules/.bin/oxlint: No such file or directory
+Found 0 warnings and 0 errors.
+Finished in 24ms on 102 files with 72 rules using 16 threads.
+exit 0</pre><h2>Regresión HU-19 (verificar_hu19_api.mjs)</h2><pre>OK   CP-173 · POST en curso propio con un material de empresa B → 404 · «El material no pertenece a esta capacitación.»
+OK   CP-173 · BD: la cápsula de B sigue intacta → Cápsula B · orden 1
+OK   CP-174 · Curso con 50 cápsulas informa el máximo → 200 · 50 · max 50
+OK   CP-174 · POST de la cápsula 51 → 400 · «Una capacitación admite hasta 50 cápsulas.»
+OK   CP-174 · Reordenar las 50 (máximo del DTO) → 200 · primera=Juego 50
+{"aprobados":93,"fallidos":0,"total":93}</pre>
