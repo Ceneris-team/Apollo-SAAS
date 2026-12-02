@@ -1,0 +1,7 @@
+     usuario      |   puesto_actual    |               titulo               |  estado   |      aprobado_en       | puestos_del_curso  
+------------------+--------------------+------------------------------------+-----------+------------------------+--------------------
+ hu44.t1.operario | Operario de planta | HU44 Borrador asignado             | DRAFT     | 2026-12-01 19:53:13.93 | Operario de planta
+ hu44.t1.operario | Operario de planta | HU44 Solo Electricista             | PUBLISHED | 2026-12-01 19:53:13.93 | Electricista
+ hu44.t2.cambio   | Electricista       | HU44 Operario aprobada (ex puesto) | PUBLISHED | 2026-11-12 19:53:13.93 | Operario de planta
+(3 rows)
+

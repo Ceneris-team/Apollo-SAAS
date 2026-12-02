@@ -1,0 +1,33 @@
+BEGIN
+DELETE 15
+DELETE 23
+DELETE 84
+DELETE 22
+DELETE 10
+DELETE 5
+DELETE 2
+DELETE 2
+SELECT 1
+INSERT 0 2
+INSERT 0 2
+INSERT 0 5
+INSERT 0 10
+INSERT 0 22
+INSERT 0 84
+INSERT 0 23
+INSERT 0 15
+COMMIT
+      usuario      |          rol          | subdominio |      coalesce      
+-------------------+-----------------------+------------+--------------------
+ hu44.admin.a      | ADMINISTRADOR_EMPRESA | qa-hu44-a  | —
+ hu44.admin.b      | ADMINISTRADOR_EMPRESA | qa-hu44-b  | —
+ hu44.sup.a        | SUPERVISOR            | qa-hu44-a  | —
+ hu44.t1.operario  | TRABAJADOR            | qa-hu44-a  | Operario de planta
+ hu44.t2.cambio    | TRABAJADOR            | qa-hu44-a  | Electricista
+ hu44.t3.sinpuesto | TRABAJADOR            | qa-hu44-a  | —
+ hu44.t4.aldia     | TRABAJADOR            | qa-hu44-a  | Almacenero
+ hu44.t5.vacio     | TRABAJADOR            | qa-hu44-a  | Vigilante
+ hu44.t6.operario2 | TRABAJADOR            | qa-hu44-a  | Operario de planta
+ hu44.tb.operario  | TRABAJADOR            | qa-hu44-b  | Operario B
+(10 rows)
+

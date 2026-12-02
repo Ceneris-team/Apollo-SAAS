@@ -1,0 +1,415 @@
+{
+  "web": "http://localhost:4244",
+  "hoy": "2026-12-02",
+  "fecha": "2026-12-02T19:53:46.625Z",
+  "resultados": [
+    {
+      "cp": "CP-252",
+      "nombre": "Destino tras el login del trabajador",
+      "esperado": "/mis-capacitaciones",
+      "obtenido": "/mis-capacitaciones",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-252",
+      "nombre": "Saludo y puesto",
+      "esperado": "Hola, Rosa · Capacitaciones para tu puesto: Operario de planta",
+      "obtenido": "Hola, Rosa · Capacitaciones para tu puesto: Operario de planta",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-253",
+      "nombre": "Grupos en pantalla",
+      "esperado": "Pendientes → En curso → Sin intentos disponibles → Aprobadas",
+      "obtenido": "Pendientes (9) → En curso (3) → Sin intentos disponibles (1) → Aprobadas (4)Ver",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-253",
+      "nombre": "Primera tarjeta",
+      "esperado": "la pendiente vencida hace 2 días",
+      "obtenido": "Pendiente vencida hace 2 días",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-253",
+      "nombre": "Cada pendiente muestra % de avance y nota",
+      "esperado": "9/9 con «0%» y «Sin nota aún»",
+      "obtenido": "9/9",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-253",
+      "nombre": "En curso desaprobada: nota en rojo y quedan intentos",
+      "esperado": "Nota 10/20 · mínima 14 · te quedan 2 intentos · botón Reintentar",
+      "obtenido": "HU44 Desaprobada 10 con intentosSeguridad·30 minVence mañana100%Nota 10/20 · mínima 14 · te quedan 2 intentosReintentar",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-253",
+      "nombre": "Sin intentos",
+      "esperado": "Nota 9/20 · usaste los 3 intentos · consulta con tu supervisor · sin botón",
+      "obtenido": "HU44 Sin intentos vence en 5 díasSeguridad·30 minVence en 5 días100%Nota 9/20 · mínima 14 · usaste los 3 intentosConsulta con tu supervisor para habilitar un nuevo intento.",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-253",
+      "nombre": "Barra de avance accesible",
+      "esperado": "progressbar «Avance de …» con aria-valuenow 50",
+      "obtenido": "50",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-253",
+      "nombre": "«Continúa donde lo dejaste»",
+      "esperado": "la en curso tocada hace 1 h (50 %)",
+      "obtenido": "Continúa donde lo dejasteHU44 En curso 50 % vence en 3 días50%Continuar",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-253",
+      "nombre": "Resumen",
+      "esperado": "«N de M aprobadas» y el vencimiento más cercano",
+      "obtenido": "4 de 17 aprobadas9 pendientes · 3 en curso · 1 sin intentosVenció hace 2 días: HU44 Pendiente vencida hace 2 días",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Destacado de «Pendiente vencida hace 2 días»",
+      "esperado": "borde izquierdo 4px rojo + etiqueta «Venció hace 2 días»",
+      "obtenido": "4px rojo · Venció hace 2 días",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Destacado de «Pendiente vence hoy»",
+      "esperado": "borde izquierdo 4px rojo + etiqueta «Vence hoy»",
+      "obtenido": "4px rojo · Vence hoy",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Destacado de «Desaprobada 10 con intentos»",
+      "esperado": "borde izquierdo 4px ámbar + etiqueta «Vence mañana»",
+      "obtenido": "4px ámbar · Vence mañana",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Destacado de «En curso 50 % vence en 3 días»",
+      "esperado": "borde izquierdo 4px ámbar + etiqueta «Vence en 3 días»",
+      "obtenido": "4px ámbar · Vence en 3 días",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Destacado de «Pendiente vence en 7 días»",
+      "esperado": "borde izquierdo 4px ámbar + etiqueta «Vence en 7 días»",
+      "obtenido": "4px ámbar · Vence en 7 días",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Destacado de «Sin intentos vence en 5 días»",
+      "esperado": "borde izquierdo 4px ámbar + etiqueta «Vence en 5 días»",
+      "obtenido": "4px ámbar · Vence en 5 días",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Sin destacar «Pendiente vence en 8 días»",
+      "esperado": "borde 1px, sin etiqueta de urgencia",
+      "obtenido": "1px · sin etiqueta",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Sin destacar «Pendiente sin fecha límite»",
+      "esperado": "borde 1px, sin etiqueta de urgencia",
+      "obtenido": "1px · sin etiqueta",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Sin destacar «Sin cápsulas»",
+      "esperado": "borde 1px, sin etiqueta de urgencia",
+      "obtenido": "1px · sin etiqueta",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-254",
+      "nombre": "Fecha límite lejana como texto",
+      "esperado": "«hasta el …»",
+      "obtenido": "hasta el 10 dic.Empezar",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-255",
+      "nombre": "Aprobadas plegadas al cargar",
+      "esperado": "aria-expanded=false y sin tarjetas aprobadas",
+      "obtenido": "false · 0 visibles",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-255",
+      "nombre": "Ver aprobadas",
+      "esperado": "4 tarjetas aprobadas, 100 % y sin urgencia",
+      "obtenido": "4 · 100%",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-255_aprobadas_desplegadas.png"
+    },
+    {
+      "cp": "CP-255",
+      "nombre": "Fecha de aprobación a las 21:30 de Lima",
+      "esperado": "día 30 (fecha de Perú)",
+      "obtenido": "1 dic. (UTC sería día 1)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-255_aprobadas_desplegadas.png"
+    },
+    {
+      "cp": "CP-255",
+      "nombre": "Historial rotulado «De un puesto anterior»",
+      "esperado": "solo aprobadas de un puesto anterior",
+      "obtenido": "Borrador asignado | Solo Electricista",
+      "resultado": "Observación",
+      "evidencia": "EV-CP-255_aprobadas_desplegadas.png"
+    },
+    {
+      "cp": "CP-256",
+      "nombre": "«Empezar» informativo",
+      "esperado": "aviso «Pronto podrás hacer la capacitación desde aquí.» sin navegar",
+      "obtenido": "aviso visible · /mis-capacitaciones",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-257",
+      "nombre": "Trabajador abre /admin/usuarios",
+      "esperado": "termina en /mis-capacitaciones",
+      "obtenido": "/mis-capacitaciones · «Hola, Rosa»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-257",
+      "nombre": "Trabajador abre /supervisor/capacitaciones",
+      "esperado": "termina en /mis-capacitaciones",
+      "obtenido": "/mis-capacitaciones · «Hola, Rosa»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-257",
+      "nombre": "Trabajador abre /superadmin/empresas",
+      "esperado": "termina en /mis-capacitaciones",
+      "obtenido": "/mis-capacitaciones · «Hola, Rosa»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-257",
+      "nombre": "Trabajador abre /admin/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas",
+      "esperado": "termina en /mis-capacitaciones",
+      "obtenido": "/mis-capacitaciones · «Hola, Rosa»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-257",
+      "nombre": "Trabajador abre /",
+      "esperado": "ve «Mis capacitaciones»",
+      "obtenido": "/ · «Hola, Rosa»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-257",
+      "nombre": "Errores de consola en la navegación",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-258",
+      "nombre": "celular_375: sin desplazamiento horizontal",
+      "esperado": "0 px",
+      "obtenido": "0 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-258_celular_375.png"
+    },
+    {
+      "cp": "CP-258",
+      "nombre": "celular_375: botones táctiles ≥ 44 px (PR: «controles táctiles de 44 px»)",
+      "esperado": "0 de 16 por debajo de 44 px",
+      "obtenido": "1 de 16: Cambiar tema (actual: Sis 32×32",
+      "resultado": "Observación",
+      "evidencia": "EV-CP-258_celular_375.png"
+    },
+    {
+      "cp": "CP-258",
+      "nombre": "celular_375: una columna de tarjetas",
+      "esperado": "1",
+      "obtenido": "1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-258_celular_375.png"
+    },
+    {
+      "cp": "CP-258",
+      "nombre": "tablet_768: sin desplazamiento horizontal",
+      "esperado": "0 px",
+      "obtenido": "0 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-258_tablet_768.png"
+    },
+    {
+      "cp": "CP-258",
+      "nombre": "tablet_768: botones táctiles ≥ 44 px (PR: «controles táctiles de 44 px»)",
+      "esperado": "0 de 16 por debajo de 44 px",
+      "obtenido": "13 de 16: Cambiar tema (actual: Sis 32×32, Empezar 91×36, Empezar 93×36, Reintentar 103×36",
+      "resultado": "Observación",
+      "evidencia": "EV-CP-258_tablet_768.png"
+    },
+    {
+      "cp": "CP-258",
+      "nombre": "tablet_768: una columna de tarjetas",
+      "esperado": "1",
+      "obtenido": "1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-258_tablet_768.png"
+    },
+    {
+      "cp": "CP-258",
+      "nombre": "PC 1440: dos columnas de tarjetas",
+      "esperado": "2",
+      "obtenido": "2",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-252_pc_1440_lista.png"
+    },
+    {
+      "cp": "CP-259",
+      "nombre": "Fondo oscuro con el tema del sistema",
+      "esperado": "fondo oscuro (luminancia < 0,1)",
+      "obtenido": "rgb(15, 23, 38)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-259_modo_oscuro_375.png"
+    },
+    {
+      "cp": "CP-259",
+      "nombre": "Contraste de la etiqueta «Venció…» en oscuro",
+      "esperado": "≥ 4,5:1 (WCAG AA)",
+      "obtenido": "6.75:1 (rgb(255, 155, 168) sobre rgb(70, 36, 49))",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-259_modo_oscuro_375.png"
+    },
+    {
+      "cp": "CP-260",
+      "nombre": "hu44.t3.sinpuesto",
+      "esperado": "muestra «Aún no tienes un puesto asignado»",
+      "obtenido": "Hola, AnaMis capacitacionesAún no tienes un puesto asignadoTus capacitaciones dependen de tu puesto. Consulta con tu supervisor.Aprobadas (1)Ver",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-260_sin_puesto.png"
+    },
+    {
+      "cp": "CP-260",
+      "nombre": "hu44.t4.aldia",
+      "esperado": "muestra «¡Estás al día!»",
+      "obtenido": "Hola, PedroCapacitaciones para tu puesto: Almacenero1 de 1 aprobadasTodo completado¡Estás al día!Aprobaste todas las capacitaciones de tu puesto.Aprobadas (1)Ver",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-260_al_dia.png"
+    },
+    {
+      "cp": "CP-260",
+      "nombre": "hu44.t5.vacio",
+      "esperado": "muestra «No tienes capacitaciones asignadas»",
+      "obtenido": "Hola, CarlaCapacitaciones para tu puesto: VigilanteNo tienes capacitaciones asignadasCuando tu empresa te asigne una, aparecerá aquí.",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-260_sin_asignaciones.png"
+    },
+    {
+      "cp": "CP-260",
+      "nombre": "Cambio de puesto (Operario → Electricista)",
+      "esperado": "ve «Solo Electricista», la común aprobada y la del puesto anterior con «De un puesto anterior»; no ve la en curso del puesto anterior",
+      "obtenido": "De un puesto anterior",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-260_cambio_de_puesto.png"
+    },
+    {
+      "cp": "CP-261",
+      "nombre": "API responde 500",
+      "esperado": "alerta con mensaje y botón «Reintentar»",
+      "obtenido": "Error internoReintentar",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-261_error_reintentar.png"
+    },
+    {
+      "cp": "CP-261",
+      "nombre": "«Reintentar» tras recuperar la API",
+      "esperado": "carga la lista",
+      "obtenido": "13 tarjetas",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-261_error_reintentar.png"
+    },
+    {
+      "cp": "CP-261",
+      "nombre": "Primer Tab",
+      "esperado": "«Saltar al contenido»",
+      "obtenido": "Saltar al contenido",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-261",
+      "nombre": "Llegar con Tab a «Empezar» y ver el foco",
+      "esperado": "foco visible (outline o anillo)",
+      "obtenido": "solid 2px · none",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-262",
+      "nombre": "Login hu44.admin.a",
+      "esperado": "/admin/usuarios; en /mis-capacitaciones ve «Esta sección es para trabajadores»",
+      "obtenido": "/admin/usuarios · mensaje para trabajadores",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-262",
+      "nombre": "Login hu44.sup.a",
+      "esperado": "/supervisor/capacitaciones; en /mis-capacitaciones ve «Esta sección es para trabajadores»",
+      "obtenido": "/supervisor/capacitaciones · mensaje para trabajadores",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-262",
+      "nombre": "Trabajador con contraseña temporal",
+      "esperado": "cambio obligatorio → /mis-capacitaciones",
+      "obtenido": "/cambiar-password → /mis-capacitaciones",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [NestFactory] Starting Nest application...
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] PrismaModule dependencies initialized +41ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] JwtModule dependencies initialized +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] AppModule dependencies initialized +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] CapacitacionesModule dependencies initialized +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] MisCapacitacionesModule dependencies initialized +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] OrganizacionModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] SedesModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] LimitesModule dependencies initialized +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] JobsModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] PreguntasModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] EmpresasModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] UploadsModule dependencies initialized +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] CapsulasModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] UsuariosModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] MaterialesModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [InstanceLoader] AuthModule dependencies initialized +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] AppController {/api}: +8ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api, GET} route +4ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] CapacitacionesController {/api/capacitaciones}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones, GET} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones, POST} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] MaterialesController {/api/capacitaciones/:cursoId/materiales}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales, GET} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales, POST} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/partes/:numero, POST} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/completar, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/cancelar, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/reintentar, POST} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/reintentar-render, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] LimiteMaterialController {/api/empresas/:id/limite-material}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/limite-material, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/limite-material, PATCH} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] LimitesController {/api}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/planes, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/uso, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/limites, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/limites, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] NotificacionesController {/api/notificaciones}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/notificaciones, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/notificaciones/leidas, PATCH} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/notificaciones/:id/leida, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] CapsulasController {/api/capacitaciones/:cursoId}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/orden, PUT} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/:id, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/:id, DELETE} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/:id/diapositivas, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/:id/video, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/recorrido, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] PreguntasController {/api/capacitaciones/:cursoId/preguntas}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas/:id, PUT} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas/:id, DELETE} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas/:id/duplicar, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] MisCapacitacionesController {/api/mis-capacitaciones}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/mis-capacitaciones, GET} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] AuthController {/api/auth}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/auth/login, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/auth/refresh, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/auth/me, GET} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/auth/cambiar-password, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/auth/logout, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] PerfilController {/api/perfil}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/foto, GET} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/foto, PUT} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/foto, DELETE} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/preferencias, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/preferencias, PUT} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/seguridad/password, PATCH} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/seguridad/sesiones, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/seguridad/sesiones, DELETE} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/perfil/seguridad/sesiones/:id, DELETE} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] EmpresasController {/api/empresas}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas, POST} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/administrador, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/administrador/restablecer-password, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/suspender, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/reactivar, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/tema, PATCH} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/auditoria, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] CargaUsuariosController {/api/usuarios/carga}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/usuarios/carga/plantilla, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/usuarios/carga, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] UsuariosController {/api/usuarios}: +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/usuarios, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/usuarios/sugerir, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/usuarios, POST} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/usuarios/:id/desactivar, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/usuarios/:id/reactivar, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/usuarios/:id/restablecer-password, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] CatalogosController {/api/catalogos}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/catalogos/:tipo, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/catalogos/:tipo, POST} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] AreasController {/api/areas}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/areas, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/areas, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/areas/:id, PATCH} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/areas/:id/desactivar, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/areas/:id/reactivar, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/areas/:id, DELETE} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] PuestosController {/api/puestos}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/puestos, GET} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/puestos, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/puestos/:id, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/puestos/:id/desactivar, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/puestos/:id/reactivar, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/puestos/:id, DELETE} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] SedesController {/api/sedes}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/sedes, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/sedes, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/sedes/:id, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/sedes/:id/desactivar, PATCH} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/sedes/:id/reactivar, PATCH} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] UploadsController {/api/uploads/multipart}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart/:id, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart/:id/parts/:partNumber/url, POST} route +1ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart/:id/complete, POST} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart/:id, DELETE} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RoutesResolver] JobsController {/api/trabajos}: +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [RouterExplorer] Mapped {/api/trabajos/errores, GET} route +0ms
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [JobsWorker] SQS polling is disabled for this process.
+[Nest] 28108  - 02/12/2026, 2:51:41 p. m.     LOG [NestApplication] Nest application successfully started +1ms
+(node:28108) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

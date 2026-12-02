@@ -1,0 +1,10 @@
+[Nest] 29988  - 02/12/2026, 2:50:38 p. m.   ERROR [JobsWorker] Job 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on attempt 4/4: Processor failed
+[Nest] 29988  - 02/12/2026, 2:50:38 p. m.   ERROR [JobsWorker] Job 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on attempt 1/4: Temporary processor failure
+[Nest] 29988  - 02/12/2026, 2:50:38 p. m.   ERROR [JobsService] Could not enqueue job e9fed646-29a5-4145-bbe9-4df40a70d11d: Access denied
+
+Test Suites: 31 passed, 31 total
+Tests:       769 passed, 769 total
+Snapshots:   0 total
+Time:        34.403 s
+Ran all test suites.
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU44\R2-782ad4a\api-jest.json
