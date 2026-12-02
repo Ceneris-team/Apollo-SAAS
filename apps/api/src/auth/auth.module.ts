@@ -10,6 +10,8 @@ import {
   JWT_TEST_SECRET,
 } from './jwt.constants';
 import { SesionGuard } from './sesion.guard';
+import { PerfilController } from './perfil.controller';
+import { PerfilService } from './perfil.service';
 
 @Module({
   imports: [
@@ -38,7 +40,7 @@ import { SesionGuard } from './sesion.guard';
       },
     }),
   ],
-  controllers: [AuthController],
-  providers: [AuthService, { provide: APP_GUARD, useClass: SesionGuard }],
+  controllers: [AuthController, PerfilController],
+  providers: [AuthService, PerfilService, { provide: APP_GUARD, useClass: SesionGuard }],
 })
 export class AuthModule {}

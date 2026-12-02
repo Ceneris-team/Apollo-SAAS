@@ -19,6 +19,7 @@ import {
   type UsuarioSesion,
 } from './decoradores';
 import { SesionGuard } from './sesion.guard';
+import { PerfilController } from './perfil.controller';
 import { Rol } from '../generated/prisma/enums';
 import {
   MaterialesController,
@@ -125,6 +126,17 @@ const matriz: Record<string, EntradaMatriz> = {
   'AuthController.yo': autenticado,
   'AuthController.cambiarPassword': autenticado,
   'AuthController.logout': publico,
+  'PerfilController.obtener': autenticado,
+  'PerfilController.actualizar': autenticado,
+  'PerfilController.foto': autenticado,
+  'PerfilController.guardarFoto': autenticado,
+  'PerfilController.quitarFoto': autenticado,
+  'PerfilController.preferencias': autenticado,
+  'PerfilController.guardarPreferencias': autenticado,
+  'PerfilController.cambiarPassword': autenticado,
+  'PerfilController.sesiones': autenticado,
+  'PerfilController.revocarOtras': autenticado,
+  'PerfilController.revocar': autenticado,
   'EmpresasController.listar': superadmin,
   'EmpresasController.crear': superadmin,
   'EmpresasController.crearAdministrador': superadmin,
@@ -179,6 +191,7 @@ const controladores = [
   CapacitacionesController,
   AppController,
   AuthController,
+  PerfilController,
   EmpresasController,
   AreasController,
   PuestosController,

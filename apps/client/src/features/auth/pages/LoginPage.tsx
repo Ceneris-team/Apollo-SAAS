@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Eye, EyeOff, GraduationCap, LockKeyhole, ShieldCheck, User } from 'lucide-react'
 import { LogoCompleto } from '../../../shared/components/Logo'
+import { SelectorTema } from '../../../shared/components/SelectorTema'
 import { Button, IconButton } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { claseControl, claseLabel } from '../../../shared/components/ui/estilos'
@@ -76,9 +77,12 @@ export function LoginPage() {
           className="flex min-h-screen flex-col justify-between bg-ds-surface px-4 py-7 sm:px-10 lg:px-[clamp(48px,7vw,104px)] lg:py-9"
           aria-label="Acceso a Apollo"
         >
-          <a className="w-fit" href="/login" aria-label="Apollo inicio">
-            <LogoCompleto className="h-14" />
-          </a>
+          <div className="flex items-center justify-between gap-3">
+            <a className="w-fit" href="/login" aria-label="Apollo inicio">
+              <LogoCompleto className="h-14" />
+            </a>
+            <SelectorTema />
+          </div>
 
           <div className="mx-auto my-12 w-full max-w-[400px]">
             <p className="text-[13px] font-medium text-ds-accent">Tu espacio de aprendizaje</p>

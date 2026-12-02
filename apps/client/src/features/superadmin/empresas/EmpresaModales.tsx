@@ -214,7 +214,7 @@ export function NuevaEmpresaModal({
                     ? 'border-ds-danger'
                     : arrastrando
                       ? 'border-ds-accent bg-ds-accent-subtle'
-                      : 'border-[#c9d0da] bg-ds-surface',
+                      : 'border-input bg-ds-surface',
                 )}
               >
                 {vista ? (

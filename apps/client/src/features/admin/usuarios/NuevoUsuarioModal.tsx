@@ -214,7 +214,7 @@ function SelectCatalogo({
             etiqueta={`Guardar ${textos.singular}`}
             onClick={agregar}
             disabled={guardando || !nombre.trim()}
-            className="bg-ds-primary text-white hover:bg-ds-primary-hover hover:text-white"
+            className="bg-ds-primary text-primary-foreground hover:bg-ds-primary-hover hover:text-primary-foreground"
           >
             <Check aria-hidden />
           </IconButton>

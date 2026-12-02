@@ -8,8 +8,9 @@ import { CapacitacionesPage } from './features/admin/capacitaciones/Capacitacion
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
+import { obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
+import { PerfilPage } from './features/perfil/PerfilPage'
 import { UploadsPage } from './features/uploads/UploadsPage'
-import { obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD } from './shared/lib/sesion'
 import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
 import { SedesPage } from './features/admin/sedes/SedesPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
@@ -93,6 +94,12 @@ export default function App() {
     return (
       <ConSesion>
         <CambiarPasswordPage />
+      </ConSesion>
+    )
+  if (pathname === RUTA_PERFIL)
+    return (
+      <ConSesion>
+        <PerfilPage />
       </ConSesion>
     )
   if (pathname === '/superadmin/empresas')

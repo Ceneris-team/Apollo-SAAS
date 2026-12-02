@@ -30,7 +30,9 @@ export class SesionGuard implements CanActivate {
     const objetivos = [ctx.getHandler(), ctx.getClass()];
     if (this.reflector.getAllAndOverride<boolean>(ES_PUBLICO, objetivos)) return true;
 
-    const request = ctx.switchToHttp().getRequest<Request & { usuario?: UsuarioSesion }>();
+    const request = ctx
+      .switchToHttp()
+      .getRequest<Request & { usuario?: UsuarioSesion; familiaSesionId?: string }>();
     const response = ctx.switchToHttp().getResponse<Response>();
     const token = this.readCookie(request.headers.cookie, 'apollo_access');
     const session = await this.auth.resolverSesion(token);
@@ -39,6 +41,7 @@ export class SesionGuard implements CanActivate {
       throw new UnauthorizedException(MSJ_SESION);
     }
 
+    request.familiaSesionId = session.familiaId;
     request.usuario = {
       id: session.usuario.id,
       email: session.usuario.email,

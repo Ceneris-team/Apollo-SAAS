@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn'
 export const claseControl = cn(
   'h-[42px] w-full min-w-0 rounded-ds-control border border-ds-input-border bg-ds-input px-3 text-[14px] text-ds-text',
   'placeholder:text-ds-text-secondary/80 transition-colors duration-150',
-  'hover:border-[#d3d9e2] focus:border-ds-accent focus:bg-ds-surface focus:outline-none focus-visible:outline-none',
+  'hover:border-muted-foreground/50 focus:border-ds-accent focus:bg-ds-surface focus:outline-none focus-visible:outline-none',
   'focus:ring-[3px] focus:ring-ds-accent/15',
   'aria-[invalid=true]:border-ds-danger aria-[invalid=true]:focus:ring-ds-danger/15',
   'disabled:cursor-not-allowed disabled:opacity-60',

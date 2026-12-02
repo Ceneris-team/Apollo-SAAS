@@ -45,11 +45,7 @@ const GRUPOS: { titulo: string; tokens: Token[] }[] = [
       { variable: '--background', clase: 'bg-background', uso: 'Fondo de la aplicación' },
       { variable: '--card', clase: 'bg-card', uso: 'Tarjetas, paneles, modales' },
       { variable: '--foreground', clase: 'text-foreground', uso: 'Texto principal' },
-      {
-        variable: '--muted-foreground',
-        clase: 'text-muted-foreground',
-        uso: 'Texto secundario (AA sobre blanco)',
-      },
+      { variable: '--muted-foreground', clase: 'text-muted-foreground', uso: 'Texto secundario' },
       { variable: '--secondary', clase: 'bg-secondary', uso: 'Botón secundario, chips' },
       { variable: '--field', clase: 'bg-field', uso: 'Fondo de inputs y selects' },
       { variable: '--border', clase: 'border-border', uso: 'Bordes de paneles y tablas' },
@@ -74,19 +70,26 @@ const GRUPOS: { titulo: string; tokens: Token[] }[] = [
 ]
 
 /** Lee el valor actual de cada variable, para que la tabla refleje el tema elegido. */
-function useValores(variables: string[], tema: unknown) {
+function useValores(variables: string[]) {
   const [valores, setValores] = useState<Record<string, string>>({})
   useEffect(() => {
-    const estilos = getComputedStyle(document.documentElement)
-    setValores(Object.fromEntries(variables.map((v) => [v, estilos.getPropertyValue(v).trim()])))
-  }, [variables, tema])
+    const raiz = document.documentElement
+    const leer = () => {
+      const estilos = getComputedStyle(raiz)
+      setValores(Object.fromEntries(variables.map((v) => [v, estilos.getPropertyValue(v).trim()])))
+    }
+    const observador = new MutationObserver(leer)
+    observador.observe(raiz, { attributes: true, attributeFilter: ['class', 'style'] })
+    leer()
+    return () => observador.disconnect()
+  }, [variables])
   return valores
 }
 
 const TODAS = GRUPOS.flatMap((g) => g.tokens.map((t) => t.variable))
 
-function TablaTokens({ tema }: { tema: unknown }) {
-  const valores = useValores(TODAS, tema)
+function TablaTokens() {
+  const valores = useValores(TODAS)
   return (
     <div className="flex flex-col gap-8">
       {GRUPOS.map((grupo) => (
@@ -135,8 +138,8 @@ const meta = {
     docs: {
       description: {
         component:
-          'Capa semántica de colores (`src/index.css`). Cambia «Tema de empresa» en la barra superior: ' +
-          'los tokens de marca cambian y los de estado se mantienen.',
+          'Capa semántica de colores (`src/index.css`). Usa el selector de apariencia para comparar claro y oscuro. ' +
+          '«Tema de empresa» permite combinar ambos modos con los colores de cada marca.',
       },
     },
   },
@@ -145,5 +148,5 @@ const meta = {
 export default meta
 
 export const Colores: StoryObj = {
-  render: (_args, { globals }) => <TablaTokens tema={globals.tema} />,
+  render: () => <TablaTokens />,
 }
