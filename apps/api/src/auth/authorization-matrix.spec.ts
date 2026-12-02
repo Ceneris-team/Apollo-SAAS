@@ -54,10 +54,10 @@ const administradorOSupervisor: EntradaMatriz = {
   },
 };
 
-/** HU-03: las notificaciones son por usuario; el supervisor no necesita sede ni área. */
-const adminOSupervisorEmpresa: EntradaMatriz = {
-  roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
-  alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' },
+/** HU-03/HU-16: las notificaciones son por usuario; basta con pertenecer a la empresa. */
+const usuarioDeEmpresa: EntradaMatriz = {
+  roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
+  alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA', TRABAJADOR: 'EMPRESA' },
 };
 
 const matriz: Record<string, EntradaMatriz> = {
@@ -148,9 +148,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'LimitesController.uso': superadmin,
   'LimitesController.detalle': superadmin,
   'LimitesController.actualizar': superadmin,
-  'NotificacionesController.listar': adminOSupervisorEmpresa,
-  'NotificacionesController.marcarTodas': adminOSupervisorEmpresa,
-  'NotificacionesController.marcarLeida': adminOSupervisorEmpresa,
+  'NotificacionesController.listar': usuarioDeEmpresa,
+  'NotificacionesController.marcarTodas': usuarioDeEmpresa,
+  'NotificacionesController.marcarLeida': usuarioDeEmpresa,
   'EmpresasController.listar': superadmin,
   'EmpresasController.crear': superadmin,
   'EmpresasController.crearAdministrador': superadmin,
@@ -188,6 +188,10 @@ const matriz: Record<string, EntradaMatriz> = {
   'UsuariosController.desactivar': administrador,
   'UsuariosController.reactivar': administrador,
   'UsuariosController.restablecerPassword': administrador,
+  'UsuariosController.impactoPuesto': administrador,
+  'UsuariosController.cambiarPuestoVarios': administrador,
+  'UsuariosController.cambiarPuesto': administrador,
+  'UsuariosController.historialPuesto': administrador,
   'CargaUsuariosController.plantilla': administrador,
   'CargaUsuariosController.procesar': administrador,
   'CatalogosController.listar': administrador,

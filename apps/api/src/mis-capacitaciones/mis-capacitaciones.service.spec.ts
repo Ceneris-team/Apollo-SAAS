@@ -1,5 +1,5 @@
 import { ForbiddenException } from '@nestjs/common';
-import { MisCapacitacionesService } from './mis-capacitaciones.service';
+import { MisCapacitacionesService, MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 
@@ -76,7 +76,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
         actualizadoEn: new Date(),
         capacitacion: cap('anterior'),
       },
-      // Empezada en un puesto anterior y no aprobada: ya no le corresponde.
+      // Empezada en un puesto anterior y no aprobada: HU-16, queda solo para consulta.
       {
         capacitacionId: 'abandonada',
         capsulasCompletadas: 1,
@@ -116,6 +116,8 @@ describe('HU44: servicio Mis capacitaciones', () => {
       ['altura', 'EN_CURSO'],
       ['aprobada', 'APROBADA'],
       ['anterior', 'APROBADA'],
+      // HU-16: en curso de un puesto anterior, al final y solo para consulta.
+      ['abandonada', 'EN_CURSO'],
     ]);
     const altura = r.capacitaciones.find((c) => c.id === 'altura')!;
     expect(altura.avance).toEqual({ porcentaje: 75, completadas: 3, total: 4 });
@@ -141,6 +143,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
       altura: [null, null],
       aprobada: [0, null],
       anterior: [null, null],
+      abandonada: [null, null],
     });
     expect(r.resumen.proximoVencimiento).toEqual({
       id: 'extintores',
@@ -149,10 +152,65 @@ describe('HU44: servicio Mis capacitaciones', () => {
     });
   });
 
-  it('conserva como historial lo aprobado en otro puesto y oculta lo no aprobado de otro puesto', async () => {
+  it('HU-16 CA2: conserva como historial lo aprobado en otro puesto, con su nota', async () => {
     const r = await servicio.listar(sesion, ahora);
-    expect(r.capacitaciones.find((c) => c.id === 'anterior')?.historial).toBe(true);
-    expect(r.capacitaciones.some((c) => c.id === 'abandonada')).toBe(false);
+    expect(r.capacitaciones.find((c) => c.id === 'anterior')).toMatchObject({
+      historial: true,
+      obligatoria: false,
+      soloConsulta: false,
+      estado: 'APROBADA',
+      nota: expect.objectContaining({ mejor: 18 }),
+      aprobadoEn: '2026-06-01T10:00:00.000Z',
+    });
+  });
+
+  it('HU-16: lo que estaba en curso en el puesto anterior queda al final, solo para consulta', async () => {
+    const r = await servicio.listar(sesion, ahora);
+    const ultima = r.capacitaciones.at(-1)!;
+    expect(ultima).toMatchObject({
+      id: 'abandonada',
+      estado: 'EN_CURSO',
+      historial: true,
+      obligatoria: false,
+      soloConsulta: true,
+      fechaLimite: null,
+      urgencia: null,
+    });
+    // No cuenta como pendiente ni se propone para continuar.
+    expect(r.resumen).toMatchObject({ total: 5, enCurso: 1, soloConsulta: 1 });
+    expect(r.continuarId).not.toBe('abandonada');
+  });
+
+  it('HU-16: lo que nunca empezó del puesto anterior desaparece', async () => {
+    db.avanceCapacitacion.findMany.mockResolvedValue([
+      {
+        capacitacionId: 'sinEmpezar',
+        capsulasCompletadas: 0,
+        mejorNota: null,
+        intentosUsados: 0,
+        iniciadoEn: null,
+        aprobadoEn: null,
+        actualizadoEn: new Date(),
+        capacitacion: cap('sinEmpezar'),
+      },
+    ]);
+    const r = await servicio.listar(sesion, ahora);
+    expect(r.capacitaciones.some((c) => c.id === 'sinEmpezar')).toBe(false);
+    expect(r.resumen.soloConsulta).toBe(0);
+  });
+
+  it('HU-16: solo deja continuar capacitaciones del puesto actual', async () => {
+    await expect(servicio.exigirPuedeContinuar(sesion, 'altura', ahora)).resolves.toBeUndefined();
+    await expect(servicio.exigirPuedeContinuar(sesion, 'abandonada', ahora)).rejects.toThrow(
+      MSJ_SOLO_CONSULTA,
+    );
+    // Aprobada o ajena: tampoco.
+    await expect(servicio.exigirPuedeContinuar(sesion, 'aprobada', ahora)).rejects.toThrow(
+      ForbiddenException,
+    );
+    await expect(servicio.exigirPuedeContinuar(sesion, 'otra', ahora)).rejects.toThrow(
+      ForbiddenException,
+    );
   });
 
   it('resume y propone continuar la última en curso', async () => {
@@ -164,6 +222,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
         enCurso: 1,
         sinIntentos: 0,
         aprobadas: 2,
+        soloConsulta: 1,
       }),
     );
     expect(r.continuarId).toBe('altura');

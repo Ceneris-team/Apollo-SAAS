@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
 import { LogoIcono } from '../Logo'
+import { CampanaNotificaciones } from '../CampanaNotificaciones'
 import { MenuPerfil } from '../MenuPerfil'
 import { SelectorTema } from '../SelectorTema'
 
@@ -34,6 +35,8 @@ export function TrabajadorLayout({ children }: { children: ReactNode }) {
           <span className="ml-1 min-w-0 flex-1 truncate text-[14px] font-medium text-ds-text">
             {empresa?.razonSocial ?? 'Apollo'}
           </span>
+          {/* HU-16: avisos de cambio de puesto. */}
+          <CampanaNotificaciones />
           <SelectorTema />
           <MenuPerfil
             usuario={sesion?.username}
