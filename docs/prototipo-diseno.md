@@ -4,7 +4,7 @@ Rama `prototipo-diseno`, basada en `dev` (`902860e`).
 
 ## Dirección visual
 
-- Marco exterior celeste pastel con un lienzo blanco redondeado; barra lateral blanca con el archivo original `apollo-logo.webp` integrado sin recuadro y selección azul pastel en forma de cápsula.
+- Marco exterior celeste pastel con un lienzo blanco redondeado; barra lateral flotante azul grisáceo de esquinas suaves con el archivo original `apollo-logo.webp` integrado y selección azul pastel en forma de cápsula.
 - Tarjetas claras con transparencia sutil, acciones azul profundo, iconos lineales y acentos oscuros pequeños. Los bloques usan radios suaves y espacios regulares.
 - Cabecera blanca sin migas de navegación. La empresa actual aparece a la izquierda en una tarjeta independiente con nombre y logo real de la sesión; no se ofrece un selector de empresas.
 - El mismo sistema de tokens, tarjetas, botones, tablas y modales se aplica a todas las rutas existentes en `dev`.

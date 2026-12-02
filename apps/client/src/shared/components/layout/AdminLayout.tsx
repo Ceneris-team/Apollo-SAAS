@@ -151,7 +151,7 @@ export function AdminLayout({
   children: ReactNode
 }) {
   const sesion = obtenerUsuarioSesion()
-  const actual = window.location.pathname.replace(/\/+$/, '')
+  const actual = window.location.pathname.replace(/\/+$/, '') || '/'
   const [drawer, setDrawer] = useState(false)
   const botonMenu = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -180,14 +180,14 @@ export function AdminLayout({
       >
         Saltar al contenido
       </a>
-      <div className="apollo-shell relative min-h-screen overflow-clip bg-white md:min-h-[calc(100vh-24px)] md:rounded-[26px] lg:min-h-[calc(100vh-40px)] lg:rounded-[30px]">
-        <aside className="apollo-sidebar fixed inset-y-0 left-0 z-30 hidden w-16 flex-col md:inset-y-3 md:left-3 md:flex lg:inset-y-5 lg:left-5 lg:w-52">
+      <div className="apollo-shell relative flex min-h-screen overflow-clip bg-white md:min-h-[calc(100vh-24px)] md:rounded-[26px] lg:min-h-[calc(100vh-40px)] lg:rounded-[30px]">
+        <aside className="apollo-sidebar sticky top-0 z-30 hidden h-screen w-16 shrink-0 flex-col md:top-6 md:my-3 md:ml-3 md:mr-2 md:flex md:h-[calc(100vh-48px)] md:rounded-[20px] lg:top-8 lg:h-[calc(100vh-64px)] lg:w-52 lg:rounded-[24px]">
           <div className="flex h-24 items-center justify-center px-2 lg:px-4">
-            <span className="lg:hidden">
+            <span className="mix-blend-multiply lg:hidden">
               <LogoIcono ancho={34} />
             </span>
             <span className="hidden w-full items-center justify-center lg:flex">
-              <LogoCompleto className="h-[76px]" />
+              <LogoCompleto className="h-[76px] mix-blend-multiply" />
             </span>
           </div>
           <div className="flex-1 overflow-y-auto pt-3">
@@ -219,11 +219,11 @@ export function AdminLayout({
               role="dialog"
               aria-modal="true"
               aria-label="Menú de navegación"
-              className="apollo-sidebar absolute inset-y-0 left-0 flex w-64 max-w-[85vw] flex-col shadow-ds-modal"
+              className="apollo-sidebar absolute inset-y-0 left-0 flex w-64 max-w-[85vw] flex-col rounded-r-[24px] shadow-ds-modal"
             >
               <div className="flex h-20 items-center justify-between pl-4 pr-3">
                 <span>
-                  <LogoCompleto className="h-14" />
+                <LogoCompleto className="h-14 mix-blend-multiply" />
                 </span>
                 <IconButton
                   etiqueta="Cerrar menú"
@@ -246,7 +246,7 @@ export function AdminLayout({
             </div>
           </div>
         )}
-        <div className="md:pl-16 lg:pl-52">
+        <div className="min-w-0 flex-1">
           <header className="apollo-topbar sticky top-0 z-20 flex min-h-20 items-center gap-3 px-5 py-3 sm:px-7 lg:px-9">
             <IconButton
               ref={botonMenu}
