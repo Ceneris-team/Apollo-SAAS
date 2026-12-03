@@ -1,0 +1,17 @@
+{
+  "caso": "CP-076",
+  "rama": "dev",
+  "commit": "81bbdb38280f82f32c34a1e27aec407f4b90d52b",
+  "entorno": "Página real de Usuarios en Chrome local; sesión y respuestas API simuladas.",
+  "filtro": "Lucia",
+  "botonesBuscarAntesDelFiltro": 0,
+  "botonesBuscarDespuesDelFiltro": 0,
+  "solicitudesAntesDePulsarEnter": [
+    "/api/usuarios?pagina=1&tamano=20&nombre=Lucia"
+  ],
+  "resultadoVisibleAntesDePulsarEnter": "Lucia Prueba QA",
+  "solicitudesTrasPulsarEnter": [
+    "/api/usuarios?pagina=1&tamano=20&nombre=Lucia"
+  ],
+  "veredicto": "Fallido: la búsqueda y los resultados se activan al editar el filtro y el formulario carece de un botón Buscar."
+}

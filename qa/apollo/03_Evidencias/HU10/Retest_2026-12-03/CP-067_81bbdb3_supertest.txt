@@ -1,0 +1,9 @@
+(node:23564) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"caso":"CP-067","rama":"dev","sha":"81bbdb38280f82f32c34a1e27aec407f4b90d52b","entorno":"NestJS local con sesión QA simulada y doble de Prisma","metodo":"GET","uri":"/api/usuarios?nombre=%21%21"}
+{"intento":1,"status":400,"body":{"message":"Aplica al menos un filtro para buscar.","error":"Bad Request","statusCode":400}}
+{"intento":2,"status":400,"body":{"message":"Aplica al menos un filtro para buscar.","error":"Bad Request","statusCode":400}}
+{"intento":3,"status":400,"body":{"message":"Aplica al menos un filtro para buscar.","error":"Bad Request","statusCode":400}}
+{"intento":4,"status":400,"body":{"message":"Aplica al menos un filtro para buscar.","error":"Bad Request","statusCode":400}}
+{"llamadasPrisma":{"transaction":0,"count":0,"findMany":0}}
+CP-067 APROBADO (4/4)

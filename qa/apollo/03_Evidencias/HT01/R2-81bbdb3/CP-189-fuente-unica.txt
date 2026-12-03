@@ -1,0 +1,31 @@
+Commit 81bbdb38280f82f32c34a1e27aec407f4b90d52b
+Definiciones y consumidores en la API, el cliente y los paquetes:
+HEAD:apps/api/src/capacitaciones/crear-capacitacion.pipe.ts:7:    const resultado = crearCapacitacionSchema.safeParse(value);
+HEAD:apps/api/src/jobs/jobs.service.spec.ts:50:    expect(jobMessageSchema.safeParse(JSON.parse(body)).success).toBe(true);
+HEAD:apps/api/src/jobs/jobs.service.ts:41:    if (!jobMessageSchema.safeParse(message).success) {
+HEAD:apps/api/src/jobs/jobs.worker.ts:74:    const parsedMessage = jobMessageSchema.safeParse(decoded);
+HEAD:apps/client/src/features/admin/capacitaciones/CapacitacionesPage.tsx:5:  CrearCapacitacionRequestDto,
+HEAD:apps/client/src/features/admin/capacitaciones/CapacitacionesPage.tsx:117:    const cuerpo: CrearCapacitacionRequestDto = {
+HEAD:packages/schemas/src/index.ts:36:export type CrearCapacitacionInput = z.input<typeof crearCapacitacionSchema>
+HEAD:packages/schemas/src/schemas.test.ts:13:  assert.equal(jobMessageSchema.safeParse(valid).success, true)
+HEAD:packages/schemas/src/schemas.test.ts:14:  assert.equal(jobMessageSchema.safeParse({ ...valid, schemaVersion: 2 }).success, false)
+HEAD:packages/schemas/src/schemas.test.ts:15:  assert.equal(jobMessageSchema.safeParse({ ...valid, unexpected: true }).success, false)
+HEAD:packages/schemas/src/schemas.test.ts:28:  assert.equal(crearCapacitacionSchema.safeParse({ ...result, notaMinima: 21 }).success, false)
+HEAD:packages/schemas/src/schemas.test.ts:29:  assert.equal(crearCapacitacionSchema.safeParse({ ...result, notaMinima: 11.111 }).success, false)
+HEAD:packages/shared/src/dtos/capacitacion.dto.ts:1:export interface CrearCapacitacionRequestDto {
+HEAD:packages/shared/src/dtos/capacitacion.dto.ts:9:export interface CapacitacionDto extends CrearCapacitacionRequestDto {
+Definición de la solicitud en @apollo/shared:
+export interface CrearCapacitacionRequestDto {
+  titulo: string
+  descripcion: string
+  categoria: string
+  duracionMinutos: number
+  notaMinima?: number
+  intentos: number
+}
+export interface CapacitacionDto extends CrearCapacitacionRequestDto {
+  id: string
+  empresaId: string
+  creadoPorId: string
+  notaMinima: number
+  estado: 'DRAFT' | 'IN_REVIEW' | 'OBSERVED' | 'APPROVED' | 'PUBLISHED'

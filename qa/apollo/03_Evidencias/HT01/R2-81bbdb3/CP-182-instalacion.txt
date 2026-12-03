@@ -1,0 +1,56 @@
+HEAD=81bbdb38280f82f32c34a1e27aec407f4b90d52b Node=v24.22.3 pnpm=11.25.0 node_modules_preexistente=False
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1194
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1194, reused 930, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\Elliot\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 1194, reused 1192, downloaded 0, added 6
+
+   ╭────────────────────────────────────────────────────────────────────────╮
+   │                                                                        │
+   │                  Update available! 11.25.0 → 12.26.0.                  │
+   │                  Changelog: https://pnpm.io/v/12.26.0                  │
+   │   To update, run: Invoke-WebRequest https://get.pnpm.io/install.ps1    │
+   │                 -UseBasicParsing | Invoke-Expression                   │
+   │                                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+
+Progress: resolved 1194, reused 1193, downloaded 0, added 33
+Progress: resolved 1194, reused 1193, downloaded 0, added 78
+Progress: resolved 1194, reused 1193, downloaded 0, added 152
+Progress: resolved 1194, reused 1193, downloaded 0, added 205
+Progress: resolved 1194, reused 1193, downloaded 0, added 407
+Progress: resolved 1194, reused 1193, downloaded 0, added 585
+Progress: resolved 1194, reused 1193, downloaded 0, added 643
+Progress: resolved 1194, reused 1193, downloaded 0, added 835
+Progress: resolved 1194, reused 1193, downloaded 0, added 917
+Progress: resolved 1194, reused 1193, downloaded 0, added 1155
+Progress: resolved 1194, reused 1193, downloaded 0, added 1192
+Progress: resolved 1194, reused 1193, downloaded 0, added 1194, done
+.../sharp@0.33.5/node_modules/sharp install$ node install/check
+.../sharp@0.33.5/node_modules/sharp install: Done
+
+devDependencies:
++ @eslint/js 9.39.5
++ eslint 9.39.5
++ eslint-plugin-prettier 5.5.7
++ eslint-plugin-react-hooks 5.2.0
++ eslint-plugin-react-refresh 0.4.26
++ globals 17.14.0
++ prettier 3.10.1
++ turbo 2.11.13
++ typescript 5.9.3
++ typescript-eslint 8.74.0
+
+apps/api postinstall$ prisma generate
+apps/api postinstall: Loaded Prisma config from prisma.config.ts.
+apps/api postinstall: Prisma schema loaded from prisma\schema.prisma.
+apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 350ms
+apps/api postinstall: Done
+Done in 18.6s using pnpm v11.25.0
+exit=0

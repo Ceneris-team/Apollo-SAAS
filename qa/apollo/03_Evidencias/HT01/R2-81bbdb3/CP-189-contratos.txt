@@ -1,0 +1,13 @@
+┌─────────┬─────────────────────┬──────────────────────────────┬─────────┬───────┐
+│ (index) │ contrato            │ caso                         │ schemas │ API   │
+├─────────┼─────────────────────┼──────────────────────────────┼─────────┼───────┤
+│ 0       │ 'JobMessage'        │ 'Mensaje válido'             │ true    │ true  │
+│ 1       │ 'JobMessage'        │ 'jobId con versión 0'        │ true    │ true  │
+│ 2       │ 'JobMessage'        │ 'createdAt sin hora ISO'     │ false   │ false │
+│ 3       │ 'JobMessage'        │ 'createdAt fecha corta'      │ false   │ false │
+│ 4       │ 'CrearCapacitacion' │ 'Capacitación válida'        │ true    │ true  │
+│ 5       │ 'CrearCapacitacion' │ 'notaMinima con 3 decimales' │ false   │ false │
+│ 6       │ 'CrearCapacitacion' │ 'duracionMinutos como texto' │ false   │ false │
+└─────────┴─────────────────────┴──────────────────────────────┴─────────┴───────┘
+7/7 decisiones de validación coinciden. Postgres y SQS sustituidos por dobles de prueba.
+exit=0
