@@ -6,8 +6,8 @@ import { VisorDiapositivas } from './VisorDiapositivas'
 /**
  * HU-20: página del visor. Se carga aparte del resto de la app (code-split) para
  * que abrir una cápsula descargue lo mínimo en 4G.
- * Por ahora la usan el creador y el administrador desde la vista previa; el acceso
- * del trabajador llegará cuando exista la asignación de capacitaciones.
+ * La usan el creador y el administrador desde la vista previa y, desde DEF-16, el
+ * trabajador desde «Mis capacitaciones» (la API solo le muestra lo que le toca).
  */
 export function VisorDiapositivasPage({
   cursoId,
@@ -17,6 +17,10 @@ export function VisorDiapositivasPage({
   capsulaId: string
 }) {
   const sesion = obtenerUsuarioSesion()
+  if (sesion?.role === 'TRABAJADOR')
+    return (
+      <VisorDiapositivas cursoId={cursoId} capsulaId={capsulaId} volverA="/mis-capacitaciones" />
+    )
   if (sesion?.role !== 'SUPERVISOR' && sesion?.role !== 'ADMINISTRADOR_EMPRESA') {
     return (
       <main className="ds-app p-8">

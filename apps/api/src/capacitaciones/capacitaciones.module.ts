@@ -3,6 +3,8 @@ import { type CrearCapacitacion } from '@apollo/schemas';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { CapacitacionesService } from './capacitaciones.service';
 import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
+import { AsignacionesController } from './asignaciones/asignaciones.controller';
+import { AsignacionesService } from './asignaciones/asignaciones.service';
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
 @Controller('capacitaciones')
 export class CapacitacionesController {
@@ -21,7 +23,7 @@ export class CapacitacionesController {
   }
 }
 @Module({
-  controllers: [CapacitacionesController],
-  providers: [CapacitacionesService],
+  controllers: [CapacitacionesController, AsignacionesController],
+  providers: [CapacitacionesService, AsignacionesService],
 })
 export class CapacitacionesModule {}

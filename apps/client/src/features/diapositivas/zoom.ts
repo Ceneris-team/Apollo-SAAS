@@ -8,12 +8,17 @@
 export const ANCHOS = [480, 1280, 2560] as const
 export type Ancho = (typeof ANCHOS)[number]
 export const ZOOM_MIN = 1
+/** Tope absoluto; el real de cada diapositiva lo da `zoomMaximo` (DEF-17). */
 export const ZOOM_MAX = 5
 export const ZOOM_DOBLE_TOQUE = 2.5
 
 export interface Tamano {
   ancho: number
   alto: number
+}
+/** Tamaño ajustado de la diapositiva y la escala máxima a la que sigue nítida. */
+export interface Base extends Tamano {
+  zoomMax?: number
 }
 export interface Punto {
   x: number
@@ -36,9 +41,20 @@ export function ajustar(escenario: Tamano, imagen: Tamano): Tamano {
   return { ancho: imagen.ancho * r, alto: imagen.alto * r }
 }
 
+/**
+ * DEF-17: escala a la que la imagen más grande (2560 px) aún da un píxel por
+ * píxel físico de pantalla. Más allá la imagen se estira y el texto se ve borroso,
+ * así que el visor no amplía por encima de este valor.
+ */
+export function zoomMaximo(anchoBase: number, dpr: number, anchoImagen: number): number {
+  if (!anchoBase || !anchoImagen) return ZOOM_MIN
+  const pixeles = Math.min(anchoImagen, ANCHOS[ANCHOS.length - 1])
+  return limitar(pixeles / (anchoBase * Math.max(1, dpr)), ZOOM_MIN, ZOOM_MAX)
+}
+
 /** Impide desplazar la diapositiva ampliada más allá de sus bordes (sin franjas vacías). */
-export function acotar(v: Vista, escenario: Tamano, base: Tamano): Vista {
-  const escala = limitar(v.escala, ZOOM_MIN, ZOOM_MAX)
+export function acotar(v: Vista, escenario: Tamano, base: Base): Vista {
+  const escala = limitar(v.escala, ZOOM_MIN, base.zoomMax ?? ZOOM_MAX)
   const maxX = Math.max(0, (base.ancho * escala - escenario.ancho) / 2)
   const maxY = Math.max(0, (base.alto * escala - escenario.alto) / 2)
   return { escala, x: limitar(v.x, -maxX, maxX), y: limitar(v.y, -maxY, maxY) }
@@ -50,9 +66,9 @@ export function zoomEn(
   escala: number,
   punto: Punto,
   escenario: Tamano,
-  base: Tamano,
+  base: Base,
 ): Vista {
-  const nueva = limitar(escala, ZOOM_MIN, ZOOM_MAX)
+  const nueva = limitar(escala, ZOOM_MIN, base.zoomMax ?? ZOOM_MAX)
   const k = nueva / v.escala
   return acotar(
     { escala: nueva, x: punto.x - (punto.x - v.x) * k, y: punto.y - (punto.y - v.y) * k },
@@ -62,7 +78,7 @@ export function zoomEn(
 }
 
 /** Doble toque o doble clic: amplía en ese punto o vuelve a ver la diapositiva completa. */
-export function alternarZoom(v: Vista, punto: Punto, escenario: Tamano, base: Tamano): Vista {
+export function alternarZoom(v: Vista, punto: Punto, escenario: Tamano, base: Base): Vista {
   return v.escala > 1.05 ? VISTA_INICIAL : zoomEn(v, ZOOM_DOBLE_TOQUE, punto, escenario, base)
 }
 

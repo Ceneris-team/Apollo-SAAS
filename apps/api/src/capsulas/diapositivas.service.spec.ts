@@ -1,3 +1,4 @@
+import { ForbiddenException } from '@nestjs/common';
 import { DiapositivasService, paginasCapsula } from './diapositivas.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenMaterial } from '../materiales/almacen';
@@ -34,6 +35,8 @@ describe('HU20: diapositivas de una cápsula', () => {
   const db = {
     capacitacion: { findFirst: jest.fn() },
     capsula: { findFirst: jest.fn() },
+    usuario: { findFirst: jest.fn() },
+    historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
   };
   const almacen = {
     firmarLectura: jest.fn<Promise<string>, [string, Date, number]>((clave) =>
@@ -49,6 +52,52 @@ describe('HU20: diapositivas de una cápsula', () => {
       db as unknown as PrismaService,
       almacen as unknown as AlmacenMaterial,
     );
+  });
+
+  describe('DEF-16: el trabajador', () => {
+    const trabajador: UsuarioSesion = { ...sesion, id: 'trab', rol: 'TRABAJADOR' };
+
+    it('ve lo publicado de su puesto actual y, con avance, lo de un puesto que tuvo antes', async () => {
+      db.usuario.findFirst.mockResolvedValue({ puestoId: 'puesto' });
+      db.historialPuesto.findMany.mockResolvedValue([
+        { puestoAnteriorId: 'antes' },
+        { puestoAnteriorId: 'puesto' },
+      ]);
+      const r = await servicio.listar(trabajador, 'c', 'k');
+      expect(r.estado).toBe('LISTO');
+      expect(db.capacitacion.findFirst.mock.calls[0][0].where).toEqual({
+        id: 'c',
+        empresaId: 'empresa',
+        estado: 'PUBLISHED',
+        OR: [
+          { asignaciones: { some: { puestoId: 'puesto' } } },
+          {
+            asignaciones: { some: { puestoId: { in: ['antes'] } } },
+            avances: { some: { usuarioId: 'trab' } },
+          },
+        ],
+      });
+    });
+
+    it('DEF-22: sin puesto ni historial no ve nada, aunque tenga avances', async () => {
+      db.usuario.findFirst.mockResolvedValue({ puestoId: null });
+      db.historialPuesto.findMany.mockResolvedValue([]);
+      await servicio.listar(trabajador, 'c', 'k').catch(() => undefined);
+      expect(db.capacitacion.findFirst.mock.calls[0][0].where.OR).toEqual([]);
+    });
+
+    it('CP-225: de otra empresa o no asignada responde 404 sin firmar nada', async () => {
+      db.usuario.findFirst.mockResolvedValue({ puestoId: 'puesto' });
+      db.capacitacion.findFirst.mockResolvedValue(null);
+      await expect(servicio.listar(trabajador, 'otra', 'k')).rejects.toThrow('no tienes acceso');
+      expect(db.capsula.findFirst).not.toHaveBeenCalled();
+      expect(almacen.firmarLectura).not.toHaveBeenCalled();
+    });
+
+    it('un trabajador inactivo o de otra empresa no pasa', async () => {
+      db.usuario.findFirst.mockResolvedValue(null);
+      await expect(servicio.listar(trabajador, 'c', 'k')).rejects.toThrow(ForbiddenException);
+    });
   });
 
   it('devuelve solo las páginas de la cápsula, numeradas desde 1', async () => {

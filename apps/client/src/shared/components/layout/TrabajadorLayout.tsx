@@ -36,8 +36,9 @@ export function TrabajadorLayout({ children }: { children: ReactNode }) {
             {empresa?.razonSocial ?? 'Apollo'}
           </span>
           {/* HU-16: avisos de cambio de puesto. */}
-          <CampanaNotificaciones />
-          <SelectorTema />
+          {/* DEF-23: controles de 44 × 44 px; esta vista se usa sobre todo en el celular. */}
+          <CampanaNotificaciones tactil />
+          <SelectorTema tactil />
           <MenuPerfil
             usuario={sesion?.username}
             rol={sesion?.role ? (NOMBRE_ROL[sesion.role] ?? sesion.role) : undefined}

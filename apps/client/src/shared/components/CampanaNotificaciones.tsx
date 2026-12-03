@@ -16,6 +16,7 @@ import {
 const ICONO: Record<TipoNotificacion, { Icono: typeof Bell; color: string }> = {
   LIMITE_CERCANO: { Icono: TriangleAlert, color: 'text-amber-600 dark:text-amber-400' },
   LIMITE_ALCANZADO: { Icono: CircleAlert, color: 'text-ds-danger' },
+  LIMITE_BLOQUEO: { Icono: CircleAlert, color: 'text-ds-danger' },
   CAMBIO_PUESTO: { Icono: ArrowRightLeft, color: 'text-ds-accent' },
 }
 
@@ -43,7 +44,8 @@ const hace = (iso: string) => {
  * para trabajadores. Al abrir el panel se revisan; cada aviso se marca como
  * leído al seleccionarlo, o todos a la vez.
  */
-export function CampanaNotificaciones() {
+/** `tactil`: área de 44 × 44 px para las vistas pensadas para el celular (DEF-23). */
+export function CampanaNotificaciones({ tactil = false }: { tactil?: boolean }) {
   const [datos, setDatos] = useState<NotificacionesDto | null>(null)
   const [error, setError] = useState(false)
 
@@ -79,7 +81,11 @@ export function CampanaNotificaciones() {
     <DropdownMenu onOpenChange={(abierto) => abierto && void cargar()}>
       <DropdownMenuTrigger
         aria-label={etiqueta}
-        className="relative grid size-10 place-items-center rounded-ds-control text-ds-text-secondary hover:bg-ds-input hover:text-ds-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-ds-input"
+        className={cn(
+          'relative grid place-items-center rounded-ds-control',
+          tactil ? 'size-11' : 'size-10',
+          'text-ds-text-secondary hover:bg-ds-input hover:text-ds-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-ds-input',
+        )}
       >
         <Bell aria-hidden className="size-[19px]" />
         {noLeidas > 0 && (

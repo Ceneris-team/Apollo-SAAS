@@ -16,6 +16,7 @@ import { stat } from 'node:fs/promises';
 import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { AlmacenMaterial, Parte } from './almacen';
+import { tiempoTransferenciaMs } from './politica';
 
 @Injectable()
 export class S3Almacen extends AlmacenMaterial {
@@ -117,8 +118,9 @@ export class S3Almacen extends AlmacenMaterial {
   }
   async descargar(Key: string, destino: string, limite: number) {
     const { Bucket, client } = this.config();
+    const plazo = tiempoTransferenciaMs(limite);
     const r = await client.send(new GetObjectCommand({ Bucket, Key }), {
-      abortSignal: AbortSignal.timeout(180_000),
+      abortSignal: AbortSignal.timeout(plazo),
     });
     if (!r.Body || (r.ContentLength ?? Infinity) > limite)
       throw new Error('Tamaño del objeto inválido');
@@ -133,7 +135,7 @@ export class S3Almacen extends AlmacenMaterial {
       },
     });
     await pipeline(r.Body as Readable, acotar, createWriteStream(destino), {
-      signal: AbortSignal.timeout(180_000),
+      signal: AbortSignal.timeout(plazo),
     });
     if (recibidos !== limite) throw new Error('Descarga incompleta');
   }

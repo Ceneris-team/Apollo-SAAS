@@ -68,7 +68,11 @@ export class CapsulasController {
   ) {
     return this.servicio.eliminar(s, c, id, q.version, q.desanclarPreguntas);
   }
-  /** HU-20: imágenes de una cápsula de diapositivas, con URLs firmadas para el tramo pedido. */
+  /**
+   * HU-20: imágenes de una cápsula de diapositivas, con URLs firmadas para el tramo pedido.
+   * DEF-16: el trabajador también las ve, solo de capacitaciones publicadas que le tocan.
+   */
+  @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
   @Get('capsulas/:id/diapositivas')
   diapositivas(
     @UsuarioActual() s: UsuarioSesion,

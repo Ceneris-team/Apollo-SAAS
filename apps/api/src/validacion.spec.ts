@@ -1,0 +1,72 @@
+import { BadRequestException } from '@nestjs/common';
+import { CrearCapsulaDto, ReordenarCapsulasDto } from './capsulas/capsulas.dto';
+import { LimiteMaterialDto } from './materiales/materiales.dto';
+import { crearValidationPipe, traducirMensaje } from './validacion';
+
+/** Respuesta 400 que daría la API para `cuerpo` contra `dto`. */
+async function mensajes(dto: new () => object, cuerpo: unknown): Promise<string[]> {
+  try {
+    await crearValidationPipe().transform(cuerpo, { type: 'body', metatype: dto });
+  } catch (e) {
+    expect(e).toBeInstanceOf(BadRequestException);
+    return ((e as BadRequestException).getResponse() as { message: string[] }).message;
+  }
+  throw new Error('Se esperaba un 400');
+}
+
+describe('OBS-24: mensajes de validación en español', () => {
+  it.each([
+    ['titulo should not be empty', '«titulo» es obligatorio.'],
+    [
+      'titulo must be shorter than or equal to 120 characters',
+      '«titulo» admite hasta 120 caracteres.',
+    ],
+    ["All ids's elements must be unique", '«ids» no puede tener elementos repetidos.'],
+    ['property orden should not exist', 'El campo «orden» no está permitido.'],
+    ['version must be an integer number', '«version» debe ser un número entero.'],
+    ['inicioSeg must not be less than 0', '«inicioSeg» no puede ser menor que 0.'],
+    ['each value in ids must be a UUID', 'Cada elemento de «ids» no es un identificador válido.'],
+  ])('«%s»', (original, esperado) => {
+    expect(traducirMensaje(original)).toBe(esperado);
+  });
+
+  it('deja intactos los mensajes propios', () => {
+    expect(traducirMensaje('El RUC debe tener 11 dígitos')).toBe('El RUC debe tener 11 dígitos');
+  });
+
+  it('CA-01: título vacío, 121 caracteres, campo no permitido y sin versión → 400 en español', async () => {
+    const todos = [
+      ...(await mensajes(CrearCapsulaDto, { titulo: '', tipo: 'JUEGO' })),
+      ...(await mensajes(CrearCapsulaDto, { titulo: 'x'.repeat(121), tipo: 'JUEGO' })),
+      ...(await mensajes(CrearCapsulaDto, { titulo: 'Ok', tipo: 'JUEGO', orden: 2 })),
+      ...(await mensajes(ReordenarCapsulasDto, { ids: [] })),
+    ];
+    expect(todos).toEqual(
+      expect.arrayContaining([
+        '«titulo» es obligatorio.',
+        '«titulo» admite hasta 120 caracteres.',
+        'El campo «orden» no está permitido.',
+        '«version» debe ser un número entero.',
+      ]),
+    );
+    for (const m of todos) expect(m).not.toMatch(/\b(should|must|property)\b/);
+  });
+
+  it('CA-01: ids duplicados → 400 en español', async () => {
+    const id = '11111111-1111-4111-8111-111111111111';
+    const r = await mensajes(ReordenarCapsulasDto, { ids: [id, id], version: 1 });
+    expect(r).toContain('«ids» no puede tener elementos repetidos.');
+  });
+
+  it('CA-04: el límite de material se informa en GB/MB', async () => {
+    expect(await mensajes(LimiteMaterialDto, { maxArchivoBytes: 5_000_000_001 })).toEqual([
+      'El límite máximo por archivo es 5 GB (5000 MB).',
+    ]);
+    await expect(
+      crearValidationPipe().transform(
+        { maxArchivoBytes: 5_000_000_000 },
+        { type: 'body', metatype: LimiteMaterialDto },
+      ),
+    ).resolves.toMatchObject({ maxArchivoBytes: 5_000_000_000 });
+  });
+});

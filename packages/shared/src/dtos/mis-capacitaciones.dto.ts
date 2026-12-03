@@ -64,3 +64,10 @@ export interface MisCapacitacionesDto {
    */
   capacitaciones: MiCapacitacionDto[]
 }
+
+/** DEF-16: GET /mis-capacitaciones/:id/capsulas. */
+export interface CapsulasDeMiCapacitacionDto {
+  id: string
+  titulo: string
+  capsulas: { id: string; titulo: string; tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO' }[]
+}

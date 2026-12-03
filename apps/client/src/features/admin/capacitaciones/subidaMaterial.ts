@@ -1,6 +1,9 @@
 import { apiFetch } from '../../../shared/lib/sesion'
 import type { MaterialDto } from '@apollo/shared/src/dtos/material.dto'
 
+/** Igual que CODIGO_LIMITE_ALCANZADO de la API (HU-03). */
+export const CODIGO_LIMITE_ALCANZADO = 'LIMITE_ALCANZADO'
+
 export class ErrorApi extends Error {
   readonly status: number
   readonly code?: string
@@ -67,6 +70,9 @@ export async function reintentar<T>(
     } catch (e) {
       if (signal.aborted) throw e
       if (e instanceof ErrorApi && e.code === 'ALMACEN_NO_CONFIGURADO') throw e
+      // DEF-25 (HU-03): sin cupo de almacenamiento no hay nada que reintentar; el 409
+      // llega con su mensaje y se muestra de inmediato, sin sugerir reanudar.
+      if (e instanceof ErrorApi && e.code === CODIGO_LIMITE_ALCANZADO) throw e
       if (
         e instanceof ErrorApi &&
         e.status >= 400 &&

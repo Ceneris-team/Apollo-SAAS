@@ -17,6 +17,7 @@ import {
   generarPasswordTemporal,
 } from './empresas.service';
 import { LOGO_MAX_BYTES, validarLogo } from './logo.validator';
+import { MSJ_RUC_INVALIDO, MSJ_SUBDOMINIO_RESERVADO } from './ruc';
 import { contraste, contrasteConBlancoSuficiente } from './tema';
 import type { PrismaService } from '../prisma/prisma.service';
 
@@ -49,11 +50,10 @@ function errores(datos: Record<string, unknown>) {
   const dto = plainToInstance(CrearEmpresaDto, datos);
   return validateSync(dto).map((e) => e.property);
 }
-
 describe('CrearEmpresaDto', () => {
   const valido = {
     razonSocial: 'Minera',
-    ruc: '20123456789',
+    ruc: '20123456786',
     subdominio: 'minera-1',
   };
 
@@ -61,7 +61,7 @@ describe('CrearEmpresaDto', () => {
     expect(errores(valido)).toEqual([]);
   });
 
-  it.each(['123', '2012345678a', '201234567890', ''])('rechaza RUC "%s"', (ruc) => {
+  it.each(['123', '2012345678a', '201234567860', ''])('rechaza RUC "%s"', (ruc) => {
     expect(errores({ ...valido, ruc })).toContain('ruc');
   });
 
@@ -69,6 +69,33 @@ describe('CrearEmpresaDto', () => {
     'rechaza subdominio "%s"',
     (subdominio) => {
       expect(errores({ ...valido, subdominio })).toContain('subdominio');
+    },
+  );
+
+  it.each(['20123456789', '20131312954', '10463639390'])(
+    'APO-2: rechaza RUC "%s" con el dígito verificador alterado',
+    (ruc) => {
+      const dto = plainToInstance(CrearEmpresaDto, { ...valido, ruc });
+      const [error] = validateSync(dto);
+      expect(error?.property).toBe('ruc');
+      expect(Object.values(error?.constraints ?? {})).toEqual([MSJ_RUC_INVALIDO]);
+    },
+  );
+
+  it.each(['20131312955', '20100047218', '10463639391', '20123456786'])(
+    'APO-2: acepta RUC "%s" con dígito verificador correcto',
+    (ruc) => {
+      expect(errores({ ...valido, ruc })).toEqual([]);
+    },
+  );
+
+  it.each(['www', 'api', 'admin', 'superadmin', 'login', 'apollo', 'mail', 'staging'])(
+    'APO-2: rechaza el subdominio reservado "%s"',
+    (subdominio) => {
+      const dto = plainToInstance(CrearEmpresaDto, { ...valido, subdominio });
+      const [error] = validateSync(dto);
+      expect(error?.property).toBe('subdominio');
+      expect(Object.values(error?.constraints ?? {})).toEqual([MSJ_SUBDOMINIO_RESERVADO]);
     },
   );
 
@@ -126,7 +153,7 @@ describe('validarLogo', () => {
 describe('EmpresasService', () => {
   const dto = {
     razonSocial: 'Minera',
-    ruc: '20123456789',
+    ruc: '20123456786',
     subdominio: 'minera',
   };
   let prisma: PrismaFake;
@@ -153,7 +180,7 @@ describe('EmpresasService', () => {
   });
 
   it('no permite un subdominio ya registrado', async () => {
-    prisma.empresa.findFirst.mockResolvedValue({ ruc: '20999999999' });
+    prisma.empresa.findFirst.mockResolvedValue({ ruc: '20999999990' });
     await expect(service.crear(dto, archivo(PNG))).rejects.toThrow(MSJ_SUBDOMINIO_DUPLICADO);
   });
 
