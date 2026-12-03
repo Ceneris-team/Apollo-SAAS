@@ -1,0 +1,155 @@
+{
+  "rama": "dev",
+  "sha": "81bbdb38280f82f32c34a1e27aec407f4b90d52b",
+  "results": [
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "www",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "api",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "admin",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "app",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "mail",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "static",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "cdn",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "login",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "soporte",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Subdominio reservado",
+      "ruc": "20131312955",
+      "subdominio": "status",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El subdominio está reservado por la plataforma",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "RUC con dígito alterado",
+      "ruc": "20131312954",
+      "subdominio": "qa-r6-ruc-alterado",
+      "httpEsperado": 400,
+      "http": 400,
+      "mensaje": "El RUC no es válido: revisa el dígito verificador",
+      "altas": 0,
+      "registros": [],
+      "pasa": true
+    },
+    {
+      "caso": "Alta de control",
+      "ruc": "20131312955",
+      "subdominio": "api-ventas",
+      "httpEsperado": 201,
+      "http": 201,
+      "mensaje": null,
+      "altas": 1,
+      "registros": [
+        {
+          "ruc": "20131312955",
+          "subdominio": "api-ventas",
+          "estado": "ACTIVA"
+        }
+      ],
+      "pasa": true
+    },
+    {
+      "caso": "Mensajes del formulario",
+      "ruc": "20131312954",
+      "subdominio": "www",
+      "mensajes": [
+        "El RUC no es válido: revisa el dígito verificador",
+        "El subdominio está reservado por la plataforma"
+      ],
+      "solicitudesDeAlta": 0,
+      "pasa": true
+    }
+  ]
+}

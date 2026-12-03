@@ -1,0 +1,13 @@
+Subdominio reservado | www | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | api | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | admin | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | app | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | mail | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | static | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | cdn | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | login | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | soporte | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+Subdominio reservado | status | HTTP 400 | PostgreSQL: 0 | El subdominio está reservado por la plataforma
+RUC con dígito alterado | qa-r6-ruc-alterado | HTTP 400 | PostgreSQL: 0 | El RUC no es válido: revisa el dígito verificador
+Alta de control | api-ventas | HTTP 201 | PostgreSQL: 1 | ACTIVA
+Formulario | mensajes en RUC y subdominio | 0 solicitudes de alta
