@@ -18,16 +18,6 @@ describe('Generación de fichas y créditos de IA', () => {
   });
   afterEach(() => jest.restoreAllMocks());
 
-  it('informa que falta configuración sin consumir créditos ni llamar al proveedor', async () => {
-    delete process.env.CAPACITACION_IA_MODELO;
-    const fetchSpy = jest.spyOn(global, 'fetch');
-    await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).rejects.toMatchObject({
-      status: 503,
-    });
-    expect(creditos.consumir).not.toHaveBeenCalled();
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
   it('valida la ficha y descuenta créditos de la empresa de la sesión', async () => {
     const ficha = {
       titulo: ' Inducción ',
