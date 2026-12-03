@@ -1,0 +1,234 @@
+[
+  {
+    "cp": "CP-098",
+    "nombre": "empresa A · tras ingresar con clave temporal",
+    "esperado": "/cambiar-password con el formulario",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "cp098-a-1-login-formulario.png"
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa A · recarga del formulario",
+    "esperado": "sigue en /cambiar-password",
+    "obtenido": "/cambiar-password · formulario=true",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa A · abre / con la marca temporal activa",
+    "esperado": "vuelve a /cambiar-password, sin Administración ni Mis capacitaciones",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false · h1 «Crea tu nueva contraseña»",
+    "resultado": "Aprobado",
+    "evidencia": "cp098-a-2-abrir-inicio.png"
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa A · abre /mis-capacitaciones con la marca temporal activa",
+    "esperado": "vuelve a /cambiar-password, sin Administración ni Mis capacitaciones",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false · h1 «Crea tu nueva contraseña»",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa A · abre /trabajador con la marca temporal activa",
+    "esperado": "vuelve a /cambiar-password, sin Administración ni Mis capacitaciones",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false · h1 «Crea tu nueva contraseña»",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa A · API protegida con la marca activa",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 403",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "OBS-politica",
+    "nombre": "clave de 8 caracteres con letras y números (mínimo del ticket)",
+    "esperado": "Aceptada según el ticket HU-07",
+    "obtenido": "Rechazada: la política vigente en dev exige 10+ caracteres, mayúscula, minúscula, dígito y símbolo",
+    "resultado": "Divergencia",
+    "evidencia": "obs-politica-a-8-caracteres.png"
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa A · tras Guardar",
+    "esperado": "/mis-capacitaciones, saludo del trabajador y sin Administración",
+    "obtenido": "/mis-capacitaciones · h1 «Hola, Temp A» · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "cp099-a-2-despues-de-guardar.png"
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa A · marca retirada y API protegida",
+    "esperado": "debeCambiarPassword=false y API HTTP 200",
+    "obtenido": "me.debe=false · API HTTP 200",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa A · abrir /cambiar-password ya con clave definitiva",
+    "esperado": "no se queda en el formulario",
+    "obtenido": "/mis-capacitaciones · formulario=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa A · abre / ya con clave definitiva",
+    "esperado": "espacio del trabajador sin Administración",
+    "obtenido": "/ · h1 «Hola, Temp A» · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa A · nuevo ingreso con la clave nueva",
+    "esperado": "/mis-capacitaciones sin formulario",
+    "obtenido": "/mis-capacitaciones · formulario=false · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "cp099-a-3-login-clave-nueva.png"
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa A · la clave temporal ya no ingresa",
+    "esperado": "permanece en /login",
+    "obtenido": "/login",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa B · tras ingresar con clave temporal",
+    "esperado": "/cambiar-password con el formulario",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "cp098-b-1-login-formulario.png"
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa B · recarga del formulario",
+    "esperado": "sigue en /cambiar-password",
+    "obtenido": "/cambiar-password · formulario=true",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa B · abre / con la marca temporal activa",
+    "esperado": "vuelve a /cambiar-password, sin Administración ni Mis capacitaciones",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false · h1 «Crea tu nueva contraseña»",
+    "resultado": "Aprobado",
+    "evidencia": "cp098-b-2-abrir-inicio.png"
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa B · abre /mis-capacitaciones con la marca temporal activa",
+    "esperado": "vuelve a /cambiar-password, sin Administración ni Mis capacitaciones",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false · h1 «Crea tu nueva contraseña»",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa B · abre /trabajador con la marca temporal activa",
+    "esperado": "vuelve a /cambiar-password, sin Administración ni Mis capacitaciones",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false · h1 «Crea tu nueva contraseña»",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-098",
+    "nombre": "empresa B · API protegida con la marca activa",
+    "esperado": "HTTP 403",
+    "obtenido": "HTTP 403",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa B · tras Guardar",
+    "esperado": "/mis-capacitaciones, saludo del trabajador y sin Administración",
+    "obtenido": "/mis-capacitaciones · h1 «Hola, Temp B» · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "cp099-b-2-despues-de-guardar.png"
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa B · marca retirada y API protegida",
+    "esperado": "debeCambiarPassword=false y API HTTP 200",
+    "obtenido": "me.debe=false · API HTTP 200",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa B · abrir /cambiar-password ya con clave definitiva",
+    "esperado": "no se queda en el formulario",
+    "obtenido": "/mis-capacitaciones · formulario=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa B · abre / ya con clave definitiva",
+    "esperado": "espacio del trabajador sin Administración",
+    "obtenido": "/ · h1 «Hola, Temp B» · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa B · nuevo ingreso con la clave nueva",
+    "esperado": "/mis-capacitaciones sin formulario",
+    "obtenido": "/mis-capacitaciones · formulario=false · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "cp099-b-3-login-clave-nueva.png"
+  },
+  {
+    "cp": "CP-099",
+    "nombre": "empresa B · la clave temporal ya no ingresa",
+    "esperado": "permanece en /login",
+    "obtenido": "/login",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-288",
+    "nombre": "empresa A · enlace directo a /admin/usuarios con clave temporal",
+    "esperado": "termina en /cambiar-password, sin Administración",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "cp288-a-enlace-directo-admin.png"
+  },
+  {
+    "cp": "CP-288",
+    "nombre": "empresa A · enlace directo a /supervisor/capacitaciones con clave temporal",
+    "esperado": "termina en /cambiar-password, sin Administración",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-288",
+    "nombre": "empresa A · enlace directo a /superadmin/empresas con clave temporal",
+    "esperado": "termina en /cambiar-password, sin Administración",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-288",
+    "nombre": "empresa B · enlace directo a /admin/usuarios con clave temporal",
+    "esperado": "termina en /cambiar-password, sin Administración",
+    "obtenido": "/cambiar-password · formulario=true · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  }
+]
