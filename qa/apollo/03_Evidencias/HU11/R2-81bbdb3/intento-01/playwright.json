@@ -1,0 +1,504 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\SIGMA\\backend\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/APO-54-R2-81bbdb3/playwright.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\playwright.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/APO-54-R2-81bbdb3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU11/R2-81bbdb3/intento-01/capturas",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/APO-54-R2-81bbdb3",
+        "testIgnore": [],
+        "testMatch": [
+          "retest.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3",
+        "testIgnore": [],
+        "testMatch": "retest.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5154",
+          "channel": "msedge",
+          "trace": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\playwright.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\playwright-original",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "retest.spec.cjs",
+      "file": "retest.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-079 · temporal, hash y revocación de la sesión anterior",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 243,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CP-079 · Reset 200; hash Argon2id; sesión y contraseña anteriores 401; temporal 200 con cambio pendiente.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:06:46.420Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dccac434daaaa92e5ca6-faa701fde445248e52d0",
+          "file": "retest.spec.cjs",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "CP-080 · cambio obligatorio en cuenta 1 de 4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16134,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:132:85",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                      "column": 85,
+                      "line": 132
+                    },
+                    "snippet": "  130 |       status(await save, 200, 'Cambio de contraseña');\n  131 |       await expect(workerPage).toHaveURL(web + panel);\n> 132 |       await expect(workerPage.getByRole('heading', { name: 'Mis capacitaciones' })).toBeVisible();\n      |                                                                                     ^\n  133 |       await workerPage.screenshot({ path: info.outputPath('panel-tras-cambio.png') });\n  134 |       status(await workerPage.request.get('/api/mis-capacitaciones'), 200, 'API de capacitaciones tras el cambio');\n  135 |       const fresh = await request.newContext({ baseURL: web });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                        "column": 85,
+                        "line": 132
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n\n\n  130 |       status(await save, 200, 'Cambio de contraseña');\n  131 |       await expect(workerPage).toHaveURL(web + panel);\n> 132 |       await expect(workerPage.getByRole('heading', { name: 'Mis capacitaciones' })).toBeVisible();\n      |                                                                                     ^\n  133 |       await workerPage.screenshot({ path: info.outputPath('panel-tras-cambio.png') });\n  134 |       status(await workerPage.request.get('/api/mis-capacitaciones'), 200, 'API de capacitaciones tras el cambio');\n  135 |       const fresh = await request.newContext({ baseURL: web });\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:132:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:06:47.186Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-080-·-cambio-obligatorio-en-cuenta-1-de-4\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-080-·-cambio-obligatorio-en-cuenta-1-de-4\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                    "column": 85,
+                    "line": 132
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dccac434daaaa92e5ca6-22269b0c3ef4f9d6c20d",
+          "file": "retest.spec.cjs",
+          "line": 109,
+          "column": 3
+        },
+        {
+          "title": "CP-080 · cambio obligatorio en cuenta 2 de 4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14100,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:132:85",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                      "column": 85,
+                      "line": 132
+                    },
+                    "snippet": "  130 |       status(await save, 200, 'Cambio de contraseña');\n  131 |       await expect(workerPage).toHaveURL(web + panel);\n> 132 |       await expect(workerPage.getByRole('heading', { name: 'Mis capacitaciones' })).toBeVisible();\n      |                                                                                     ^\n  133 |       await workerPage.screenshot({ path: info.outputPath('panel-tras-cambio.png') });\n  134 |       status(await workerPage.request.get('/api/mis-capacitaciones'), 200, 'API de capacitaciones tras el cambio');\n  135 |       const fresh = await request.newContext({ baseURL: web });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                        "column": 85,
+                        "line": 132
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n\n\n  130 |       status(await save, 200, 'Cambio de contraseña');\n  131 |       await expect(workerPage).toHaveURL(web + panel);\n> 132 |       await expect(workerPage.getByRole('heading', { name: 'Mis capacitaciones' })).toBeVisible();\n      |                                                                                     ^\n  133 |       await workerPage.screenshot({ path: info.outputPath('panel-tras-cambio.png') });\n  134 |       status(await workerPage.request.get('/api/mis-capacitaciones'), 200, 'API de capacitaciones tras el cambio');\n  135 |       const fresh = await request.newContext({ baseURL: web });\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:132:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:07:05.005Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-080-·-cambio-obligatorio-en-cuenta-2-de-4\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-080-·-cambio-obligatorio-en-cuenta-2-de-4\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                    "column": 85,
+                    "line": 132
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dccac434daaaa92e5ca6-d97d61c45c39cf0c0440",
+          "file": "retest.spec.cjs",
+          "line": 109,
+          "column": 3
+        },
+        {
+          "title": "CP-080 · cambio obligatorio en cuenta 3 de 4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14703,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:132:85",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                      "column": 85,
+                      "line": 132
+                    },
+                    "snippet": "  130 |       status(await save, 200, 'Cambio de contraseña');\n  131 |       await expect(workerPage).toHaveURL(web + panel);\n> 132 |       await expect(workerPage.getByRole('heading', { name: 'Hola, Cuenta' })).toBeVisible();\n      |                                                                                     ^\n  133 |       await workerPage.screenshot({ path: info.outputPath('panel-tras-cambio.png') });\n  134 |       status(await workerPage.request.get('/api/mis-capacitaciones'), 200, 'API de capacitaciones tras el cambio');\n  135 |       const fresh = await request.newContext({ baseURL: web });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                        "column": 85,
+                        "line": 132
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n\n\n  130 |       status(await save, 200, 'Cambio de contraseña');\n  131 |       await expect(workerPage).toHaveURL(web + panel);\n> 132 |       await expect(workerPage.getByRole('heading', { name: 'Hola, Cuenta' })).toBeVisible();\n      |                                                                                     ^\n  133 |       await workerPage.screenshot({ path: info.outputPath('panel-tras-cambio.png') });\n  134 |       status(await workerPage.request.get('/api/mis-capacitaciones'), 200, 'API de capacitaciones tras el cambio');\n  135 |       const fresh = await request.newContext({ baseURL: web });\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:132:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:07:20.834Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-080-·-cambio-obligatorio-en-cuenta-3-de-4\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-080-·-cambio-obligatorio-en-cuenta-3-de-4\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                    "column": 85,
+                    "line": 132
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dccac434daaaa92e5ca6-7459b51fda380b968e4c",
+          "file": "retest.spec.cjs",
+          "line": 109,
+          "column": 3
+        },
+        {
+          "title": "CP-080 · cambio obligatorio en cuenta 4 de 4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14298,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:132:85",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                      "column": 85,
+                      "line": 132
+                    },
+                    "snippet": "  130 |       status(await save, 200, 'Cambio de contraseña');\n  131 |       await expect(workerPage).toHaveURL(web + panel);\n> 132 |       await expect(workerPage.getByRole('heading', { name: 'Hola, Cuenta' })).toBeVisible();\n      |                                                                                     ^\n  133 |       await workerPage.screenshot({ path: info.outputPath('panel-tras-cambio.png') });\n  134 |       status(await workerPage.request.get('/api/mis-capacitaciones'), 200, 'API de capacitaciones tras el cambio');\n  135 |       const fresh = await request.newContext({ baseURL: web });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                        "column": 85,
+                        "line": 132
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Mis capacitaciones' })\nExpected: visible\nTimeout: 8500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Mis capacitaciones' }) with timeout 8500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Mis capacitaciones' })\u001b[22m\n\n\n  130 |       status(await save, 200, 'Cambio de contraseña');\n  131 |       await expect(workerPage).toHaveURL(web + panel);\n> 132 |       await expect(workerPage.getByRole('heading', { name: 'Hola, Cuenta' })).toBeVisible();\n      |                                                                                     ^\n  133 |       await workerPage.screenshot({ path: info.outputPath('panel-tras-cambio.png') });\n  134 |       status(await workerPage.request.get('/api/mis-capacitaciones'), 200, 'API de capacitaciones tras el cambio');\n  135 |       const fresh = await request.newContext({ baseURL: web });\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:132:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:07:37.536Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-080-·-cambio-obligatorio-en-cuenta-4-de-4\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-080-·-cambio-obligatorio-en-cuenta-4-de-4\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                    "column": 85,
+                    "line": 132
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dccac434daaaa92e5ca6-044bf0dd0a05967da0ae",
+          "file": "retest.spec.cjs",
+          "line": 109,
+          "column": 3
+        },
+        {
+          "title": "CP-088 · alta, desactivación y reactivación",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 259,
+                  "error": {
+                    "message": "Error: Sesión revocada al desactivar\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m401\u001b[39m\nReceived: \u001b[31m403\u001b[39m",
+                    "stack": "Error: Sesión revocada al desactivar\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m401\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n    at status (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:28:82)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:163:3",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                      "column": 82,
+                      "line": 28
+                    },
+                    "snippet": "  26 |   ctx.post('/api/auth/login', { data: { usuario, password, subdominio } });\n  27 | const reset = (ctx, id) => ctx.post('/api/usuarios/' + id + '/restablecer-password');\n> 28 | const status = (response, expected, action) => expect(response.status(), action).toBe(expected);\n     |                                                                                  ^\n  29 |\n  30 | async function webLogin(page, usuario, password) {\n  31 |   await page.goto('/login');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                        "column": 82,
+                        "line": 28
+                      },
+                      "message": "Error: Sesión revocada al desactivar\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m401\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n\n  26 |   ctx.post('/api/auth/login', { data: { usuario, password, subdominio } });\n  27 | const reset = (ctx, id) => ctx.post('/api/usuarios/' + id + '/restablecer-password');\n> 28 | const status = (response, expected, action) => expect(response.status(), action).toBe(expected);\n     |                                                                                  ^\n  29 |\n  30 | async function webLogin(page, usuario, password) {\n  31 |   await page.goto('/login');\n    at status (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:28:82)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs:163:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T21:07:54.424Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-088-·-alta-desactivación-y-reactivación\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU11\\R2-81bbdb3\\intento-01\\capturas\\retest-CP-088-·-alta-desactivación-y-reactivación\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\APO-54-R2-81bbdb3\\retest.spec.cjs",
+                    "column": 82,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dccac434daaaa92e5ca6-a7146f254b773d1af70c",
+          "file": "retest.spec.cjs",
+          "line": 151,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T21:06:45.570Z",
+    "duration": 69766.859,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
