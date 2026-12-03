@@ -1,0 +1,83 @@
+import { ConflictException, ForbiddenException } from '@nestjs/common';
+import type { UsuarioSesion } from '../auth/decoradores';
+import type { Prisma } from '../generated/prisma/client';
+import type { PrismaService } from '../prisma/prisma.service';
+
+/** Estados en los que el creador puede modificar material y recorrido. */
+export const ESTADOS_EDITABLES = ['DRAFT', 'OBSERVED'] as const;
+
+/** Administrador: capacitaciones de su empresa. Supervisor: solo las que creó. */
+export function filtroCapacitacion(s: UsuarioSesion, id: string) {
+  if (!s.empresaId || !['SUPERVISOR', 'ADMINISTRADOR_EMPRESA'].includes(s.rol))
+    throw new ForbiddenException();
+  return { id, empresaId: s.empresaId, ...(s.rol === 'SUPERVISOR' ? { creadoPorId: s.id } : {}) };
+}
+
+/** Puesto actual del trabajador y los que tuvo antes según su historial (HU-16). */
+export interface PuestosTrabajador {
+  actual: string | null;
+  anteriores: string[];
+}
+
+type DbPuestos = Pick<PrismaService, 'usuario' | 'historialPuesto'>;
+
+/** null si el usuario no existe, está inactivo o no es de la empresa de la sesión. */
+export async function puestosDelTrabajador(
+  db: DbPuestos,
+  s: UsuarioSesion,
+): Promise<PuestosTrabajador | null> {
+  if (!s.empresaId) return null;
+  const [usuario, historial] = await Promise.all([
+    db.usuario.findFirst({
+      where: { id: s.id, empresaId: s.empresaId, activo: true },
+      select: { puestoId: true },
+    }),
+    db.historialPuesto.findMany({
+      where: { usuarioId: s.id, empresaId: s.empresaId, puestoAnteriorId: { not: null } },
+      select: { puestoAnteriorId: true },
+    }),
+  ]);
+  if (!usuario) return null;
+  const anteriores = [...new Set(historial.map((h) => h.puestoAnteriorId!))].filter(
+    (p) => p !== usuario.puestoId,
+  );
+  return { actual: usuario.puestoId, anteriores };
+}
+
+/**
+ * DEF-16 (HU-20) y DEF-22 (HU-44): capacitaciones que el trabajador puede
+ * consultar. Solo publicadas de su empresa y asignadas a su puesto actual, o a
+ * un puesto que tuvo antes si ya tiene avance en ellas (historial de HU-16).
+ * Nunca borradores, capacitaciones de otra empresa ni de puestos que no tuvo.
+ */
+export function filtroCapacitacionTrabajador(
+  s: UsuarioSesion,
+  id: string,
+  puestos: PuestosTrabajador,
+): Prisma.CapacitacionWhereInput {
+  if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
+  return {
+    id,
+    empresaId: s.empresaId,
+    estado: 'PUBLISHED',
+    OR: [
+      ...(puestos.actual ? [{ asignaciones: { some: { puestoId: puestos.actual } } }] : []),
+      ...(puestos.anteriores.length
+        ? [
+            {
+              asignaciones: { some: { puestoId: { in: puestos.anteriores } } },
+              avances: { some: { usuarioId: s.id } },
+            },
+          ]
+        : []),
+    ],
+  };
+}
+
+export function esEditable(estado: string) {
+  return (ESTADOS_EDITABLES as readonly string[]).includes(estado);
+}
+
+export function exigirEditable(estado: string, mensaje: string) {
+  if (!esEditable(estado)) throw new ConflictException(mensaje);
+}

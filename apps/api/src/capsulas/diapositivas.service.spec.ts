@@ -1,0 +1,196 @@
+import { ForbiddenException } from '@nestjs/common';
+import { DiapositivasService, paginasCapsula } from './diapositivas.service';
+import { PrismaService } from '../prisma/prisma.service';
+import { AlmacenMaterial } from '../materiales/almacen';
+import type { UsuarioSesion } from '../auth/decoradores';
+
+describe('HU20: diapositivas de una cápsula', () => {
+  const sesion: UsuarioSesion = {
+    id: 'admin',
+    usuario: 'a',
+    email: null,
+    rol: 'ADMINISTRADOR_EMPRESA',
+    empresaId: 'empresa',
+  };
+  const hojas = Array.from({ length: 10 }, (_, i) => ({
+    ancho: 2560,
+    alto: 1440,
+    lqip: `data:image/webp;base64,${i}`,
+  }));
+  const render = {
+    version: 1,
+    prefijo: 'empresas/e/capacitaciones/c/render/m/v1/',
+    paginas: 10,
+    anchos: [480, 1280, 2560],
+    hojas,
+  };
+  const capsula = (extra: object = {}) => ({
+    id: 'k',
+    titulo: 'EPP',
+    tipo: 'DIAPOSITIVAS',
+    contenido: { desde: 3, hasta: 8 },
+    material: { renderEstado: 'LISTO', renderMotivo: null, render },
+    ...extra,
+  });
+  const db = {
+    capacitacion: { findFirst: jest.fn() },
+    capsula: { findFirst: jest.fn() },
+    usuario: { findFirst: jest.fn() },
+    historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
+  };
+  const almacen = {
+    firmarLectura: jest.fn<Promise<string>, [string, Date, number]>((clave) =>
+      Promise.resolve(`https://s3/${clave}?firma`),
+    ),
+  };
+  let servicio: DiapositivasService;
+  beforeEach(() => {
+    jest.clearAllMocks();
+    db.capacitacion.findFirst.mockResolvedValue({ id: 'c' });
+    db.capsula.findFirst.mockResolvedValue(capsula());
+    servicio = new DiapositivasService(
+      db as unknown as PrismaService,
+      almacen as unknown as AlmacenMaterial,
+    );
+  });
+
+  describe('DEF-16: el trabajador', () => {
+    const trabajador: UsuarioSesion = { ...sesion, id: 'trab', rol: 'TRABAJADOR' };
+
+    it('ve lo publicado de su puesto actual y, con avance, lo de un puesto que tuvo antes', async () => {
+      db.usuario.findFirst.mockResolvedValue({ puestoId: 'puesto' });
+      db.historialPuesto.findMany.mockResolvedValue([
+        { puestoAnteriorId: 'antes' },
+        { puestoAnteriorId: 'puesto' },
+      ]);
+      const r = await servicio.listar(trabajador, 'c', 'k');
+      expect(r.estado).toBe('LISTO');
+      expect(db.capacitacion.findFirst.mock.calls[0][0].where).toEqual({
+        id: 'c',
+        empresaId: 'empresa',
+        estado: 'PUBLISHED',
+        OR: [
+          { asignaciones: { some: { puestoId: 'puesto' } } },
+          {
+            asignaciones: { some: { puestoId: { in: ['antes'] } } },
+            avances: { some: { usuarioId: 'trab' } },
+          },
+        ],
+      });
+    });
+
+    it('DEF-22: sin puesto ni historial no ve nada, aunque tenga avances', async () => {
+      db.usuario.findFirst.mockResolvedValue({ puestoId: null });
+      db.historialPuesto.findMany.mockResolvedValue([]);
+      await servicio.listar(trabajador, 'c', 'k').catch(() => undefined);
+      expect(db.capacitacion.findFirst.mock.calls[0][0].where.OR).toEqual([]);
+    });
+
+    it('CP-225: de otra empresa o no asignada responde 404 sin firmar nada', async () => {
+      db.usuario.findFirst.mockResolvedValue({ puestoId: 'puesto' });
+      db.capacitacion.findFirst.mockResolvedValue(null);
+      await expect(servicio.listar(trabajador, 'otra', 'k')).rejects.toThrow('no tienes acceso');
+      expect(db.capsula.findFirst).not.toHaveBeenCalled();
+      expect(almacen.firmarLectura).not.toHaveBeenCalled();
+    });
+
+    it('un trabajador inactivo o de otra empresa no pasa', async () => {
+      db.usuario.findFirst.mockResolvedValue(null);
+      await expect(servicio.listar(trabajador, 'c', 'k')).rejects.toThrow(ForbiddenException);
+    });
+  });
+
+  it('devuelve solo las páginas de la cápsula, numeradas desde 1', async () => {
+    const r = await servicio.listar(sesion, 'c', 'k');
+    expect(r.total).toBe(6);
+    expect(r.diapositivas.map((d) => [d.numero, d.pagina])).toEqual([
+      [1, 3],
+      [2, 4],
+      [3, 5],
+      [4, 6],
+      [5, 7],
+      [6, 8],
+    ]);
+  });
+
+  it('firma solo el tramo pedido para que la primera respuesta sea ligera', async () => {
+    const r = await servicio.listar(sesion, 'c', 'k', 2, 2);
+    expect(r.diapositivas.filter((d) => d.urls).map((d) => d.numero)).toEqual([2, 3]);
+    expect(r.diapositivas[1].urls?.[1280]).toBe(
+      'https://s3/empresas/e/capacitaciones/c/render/m/v1/4-1280.webp?firma',
+    );
+    expect(almacen.firmarLectura).toHaveBeenCalledTimes(6);
+    // Todas llevan la vista previa y las dimensiones para reservar el espacio.
+    expect(r.diapositivas.every((d) => d.lqip && d.ancho && d.alto)).toBe(true);
+  });
+
+  it('usa la misma fecha de firma para todas las URLs (caché del navegador)', async () => {
+    await servicio.listar(sesion, 'c', 'k');
+    const fechas = new Set(almacen.firmarLectura.mock.calls.map((c) => c[1].getTime()));
+    expect(fechas.size).toBe(1);
+  });
+
+  it('informa que aún se procesa sin firmar nada', async () => {
+    db.capsula.findFirst.mockResolvedValue(
+      capsula({
+        material: {
+          renderEstado: 'PROCESANDO',
+          renderMotivo: null,
+          render: null,
+        },
+      }),
+    );
+    const r = await servicio.listar(sesion, 'c', 'k');
+    expect(r).toMatchObject({ estado: 'PROCESANDO', diapositivas: [] });
+    expect(almacen.firmarLectura).not.toHaveBeenCalled();
+  });
+
+  it('transmite el motivo del error de conversión', async () => {
+    db.capsula.findFirst.mockResolvedValue(
+      capsula({
+        material: {
+          renderEstado: 'ERROR',
+          renderMotivo: 'LibreOffice no instalado',
+          render: null,
+        },
+      }),
+    );
+    expect(await servicio.listar(sesion, 'c', 'k')).toMatchObject({
+      estado: 'ERROR',
+      motivo: 'LibreOffice no instalado',
+    });
+  });
+
+  it('respeta el acceso por empresa y creador antes de buscar la cápsula', async () => {
+    db.capacitacion.findFirst.mockResolvedValue(null);
+    await expect(servicio.listar({ ...sesion, rol: 'SUPERVISOR' }, 'c', 'k')).rejects.toThrow(
+      'no tienes acceso',
+    );
+    expect(db.capacitacion.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          id: 'c',
+          empresaId: 'empresa',
+          creadoPorId: 'admin',
+        },
+      }),
+    );
+    expect(db.capsula.findFirst).not.toHaveBeenCalled();
+  });
+
+  it('rechaza cápsulas que no son de diapositivas', async () => {
+    db.capsula.findFirst.mockResolvedValue(capsula({ tipo: 'VIDEO' }));
+    await expect(servicio.listar(sesion, 'c', 'k')).rejects.toThrow('no es de diapositivas');
+  });
+
+  it('acota el rango al número real de páginas (PPT «hasta el final»)', () => {
+    expect(paginasCapsula({ desde: 2, hasta: null }, 7)).toEqual({
+      desde: 2,
+      hasta: 7,
+    });
+    expect(paginasCapsula({ desde: 5, hasta: 40 }, 7)).toEqual({
+      desde: 5,
+      hasta: 7,
+    });
+  });
+});

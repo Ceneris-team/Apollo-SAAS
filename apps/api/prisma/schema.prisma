@@ -1,0 +1,778 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EstadoEmpresa {
+  ACTIVA
+  SUSPENDIDA
+}
+
+/// Rol global de la plataforma. Valores iguales a UserRole de @apollo/shared.
+enum Rol {
+  SUPERADMIN
+  ADMINISTRADOR_EMPRESA
+  SUPERVISOR
+  TRABAJADOR
+}
+
+/// Empresa (tenant). Todo dato de negocio cuelga de su id.
+model Empresa {
+  maxArchivoBytes           BigInt        @default(5000000000) @map("max_archivo_bytes")
+  id                        String        @id @default(uuid()) @db.Uuid
+  razonSocial               String        @map("razon_social") @db.VarChar(200)
+  ruc                       String        @unique @db.Char(11)
+  subdominio                String        @unique @db.VarChar(63)
+  logoUrl                   String?       @map("logo_url") @db.VarChar(500)
+  /// HT-08: colores de marca (#rrggbb). Null = tema Apollo por defecto.
+  colorPrimario             String?       @map("color_primario") @db.Char(7)
+  colorAcento               String?       @map("color_acento") @db.Char(7)
+  estado                    EstadoEmpresa @default(ACTIVA)
+  creadoEn                  DateTime      @default(now()) @map("creado_en")
+  actualizadoEn             DateTime      @updatedAt @map("actualizado_en")
+  /// HU-03: plan contratado. Las empresas existentes y las nuevas empiezan en ESTANDAR.
+  planId                    String        @default("ESTANDAR") @map("plan_id") @db.VarChar(20)
+  /// HU-03: excepciones a los límites del plan. Null = se usa el valor del plan.
+  /// Límite efectivo = excepción ?? plan.
+  limiteUsuarios            Int?          @map("limite_usuarios")
+  limiteAlmacenamientoBytes BigInt?       @map("limite_almacenamiento_bytes")
+  limiteCreditosIa          Int?          @map("limite_creditos_ia")
+
+  plan                Plan                   @relation(fields: [planId], references: [id], onDelete: Restrict)
+  capacitaciones     Capacitacion[]
+  usuarios           Usuario[]
+  auditoria          AuditoriaEmpresa[]
+  sedes              Sede[]
+  areas              Area[]
+  puestos            Puesto[]
+  sesiones           Sesion[]
+  subidasS3          SubidaS3[]
+  fotosPerfil        FotoPerfil[]
+  preferenciasPerfil PreferenciasPerfil[]
+  materiales         MaterialCapacitacion[]
+  capsulas           Capsula[]
+  preguntas          Pregunta[]
+  movimientosIa      MovimientoCreditosIa[]
+  avisosLimite        AvisoLimite[]
+  notificaciones      Notificacion[]
+  cambiosLimites      CambioLimitesEmpresa[]
+  historialPuestos    HistorialPuesto[]
+
+  @@index([planId])
+  @@map("empresas")
+}
+
+/// HU-03: plan de uso (Básico, Estándar, Premium). Los valores viven en la BD
+/// para poder cambiarlos sin desplegar. Los planes no se eliminan.
+model Plan {
+  /// Código estable: BASICO, ESTANDAR, PREMIUM.
+  id                     String    @id @db.VarChar(20)
+  nombre                 String    @db.VarChar(60)
+  /// Posición en los selectores (de menor a mayor).
+  orden                  Int
+  /// Usuarios activos de la empresa (todos los roles).
+  maxUsuarios            Int       @map("max_usuarios")
+  /// Suma de los materiales de capacitación. 1 GB = 1 000 000 000 bytes, como maxArchivoBytes.
+  maxAlmacenamientoBytes BigInt    @map("max_almacenamiento_bytes")
+  /// Créditos de IA por mes. Si el periodo global es semanal o diario, se prorratean.
+  creditosIaMensuales    Int       @map("creditos_ia_mensuales")
+  actualizadoEn          DateTime  @updatedAt @map("actualizado_en")
+  empresas               Empresa[]
+
+  @@map("planes")
+}
+
+/// HU-03: cada cuánto se recarga la billetera de créditos de IA.
+enum PeriodoCreditosIa {
+  DIARIO
+  SEMANAL
+  MENSUAL
+}
+
+/// HU-03: parámetros globales de la billetera de IA. Tabla de una sola fila (id = 1).
+/// Valores provisionales hasta que los confirme el negocio.
+model ConfiguracionIa {
+  id                   Int               @id @default(1)
+  periodo              PeriodoCreditosIa @default(MENSUAL)
+  /// Valor de referencia de un crédito, en céntimos de sol (10 = S/ 0.10).
+  valorCreditoCentimos Int               @default(10) @map("valor_credito_centimos")
+  /// Intentos adicionales permitidos al regenerar un mismo elemento.
+  maxRegeneraciones    Int               @default(3) @map("max_regeneraciones")
+  actualizadoEn        DateTime          @updatedAt @map("actualizado_en")
+
+  @@map("configuracion_ia")
+}
+
+/// HU-03: operaciones de IA que consumen créditos.
+enum OperacionIa {
+  GENERAR_CAPACITACION
+  GENERAR_PREGUNTAS
+  GENERAR_IMAGEN
+}
+
+/// HU-03: costo en créditos de cada operación de IA (parámetro global).
+model CostoOperacionIa {
+  operacion     OperacionIa @id
+  creditos      Int
+  actualizadoEn DateTime    @updatedAt @map("actualizado_en")
+
+  @@map("costos_operacion_ia")
+}
+
+/// HU-03: movimientos de la billetera de IA. Solo se insertan filas.
+/// Saldo del periodo = límite efectivo − suma de `creditos` del periodo.
+model MovimientoCreditosIa {
+  id         String      @id @default(uuid()) @db.Uuid
+  empresaId  String      @map("empresa_id") @db.Uuid
+  /// Periodo en hora de Perú: "2026-12" (mensual), "2026-W49" (semanal) o "2026-12-02" (diario).
+  periodo    String      @db.VarChar(10)
+  operacion  OperacionIa
+  /// Positivo = consumo; negativo = devolución (p. ej. si la generación falló).
+  creditos   Int
+  usuarioId  String?     @map("usuario_id") @db.Uuid
+  /// Elemento relacionado (capacitación, pregunta…), solo como referencia.
+  referencia String?     @db.VarChar(100)
+  creadoEn   DateTime    @default(now()) @map("creado_en") @db.Timestamptz(6)
+
+  empresa Empresa  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario Usuario? @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, periodo])
+  @@map("movimientos_creditos_ia")
+}
+
+/// HU-03: recursos con límite por empresa.
+enum RecursoLimite {
+  USUARIOS
+  ALMACENAMIENTO
+  CREDITOS_IA
+}
+
+/// HU-03: aviso emitido al cruzar un umbral (80 o 100 %). La clave única garantiza
+/// que cada aviso se emita una sola vez por ciclo.
+model AvisoLimite {
+  id        String        @id @default(uuid()) @db.Uuid
+  empresaId String        @map("empresa_id") @db.Uuid
+  recurso   RecursoLimite
+  /// Porcentaje del límite: 80 o 100. 0 = acción bloqueada antes del tope (DEF-24).
+  umbral    Int
+  /// Qué rearma el aviso: el periodo para CREDITOS_IA ("2026-12") y el límite
+  /// efectivo para USUARIOS y ALMACENAMIENTO ("250"), así subir el límite lo rearma.
+  ciclo     String        @db.VarChar(40)
+  uso       BigInt
+  limite    BigInt
+  creadoEn  DateTime      @default(now()) @map("creado_en") @db.Timestamptz(6)
+
+  empresa        Empresa        @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  notificaciones Notificacion[]
+
+  @@unique([empresaId, recurso, umbral, ciclo])
+  @@map("avisos_limite")
+}
+
+enum TipoNotificacion {
+  LIMITE_CERCANO
+  LIMITE_ALCANZADO
+  /// DEF-24: se bloqueó una acción que no cabía, sin que el uso llegue al 100 %.
+  LIMITE_BLOQUEO
+  /// HU-16: se avisa al trabajador de su nuevo puesto y capacitaciones.
+  CAMBIO_PUESTO
+}
+
+/// HU-03: notificación dentro del sistema. Se crea una por destinatario
+/// (administradores y supervisores activos de la empresa).
+model Notificacion {
+  id        String           @id @default(uuid()) @db.Uuid
+  empresaId String           @map("empresa_id") @db.Uuid
+  usuarioId String           @map("usuario_id") @db.Uuid
+  tipo      TipoNotificacion
+  titulo    String           @db.VarChar(200)
+  mensaje   String           @db.VarChar(500)
+  avisoId   String?          @map("aviso_id") @db.Uuid
+  leidaEn   DateTime?        @map("leida_en") @db.Timestamptz(6)
+  creadaEn  DateTime         @default(now()) @map("creada_en") @db.Timestamptz(6)
+
+  empresa Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  aviso   AvisoLimite? @relation(fields: [avisoId], references: [id], onDelete: Restrict)
+
+  @@unique([usuarioId, avisoId])
+  @@index([usuarioId, leidaEn, creadaEn])
+  @@map("notificaciones")
+}
+
+/// HU-03: historial de cambios de plan y límites. Solo se insertan filas.
+model CambioLimitesEmpresa {
+  id             String   @id @default(uuid()) @db.Uuid
+  empresaId      String   @map("empresa_id") @db.Uuid
+  planAnteriorId String   @map("plan_anterior_id") @db.VarChar(20)
+  planNuevoId    String   @map("plan_nuevo_id") @db.VarChar(20)
+  /// {limiteUsuarios, limiteAlmacenamientoBytes, limiteCreditosIa} antes y después (bytes como texto).
+  anterior       Json
+  nuevo          Json
+  realizadoPorId String   @map("realizado_por_id") @db.Uuid
+  realizadoEn    DateTime @default(now()) @map("realizado_en") @db.Timestamptz(6)
+
+  empresa      Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  realizadoPor Usuario @relation(fields: [realizadoPorId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, realizadoEn])
+  @@map("cambios_limites_empresa")
+}
+
+model Usuario {
+  materialesCreados   MaterialCapacitacion[]
+  capsulasCreadas     Capsula[]
+  preguntasCreadas    Pregunta[]
+  asignacionesCreadas AsignacionCapacitacion[] @relation("AsignadoPor")
+  avances             AvanceCapacitacion[]
+  id                  String                   @id @default(uuid()) @db.Uuid
+  /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
+  empresaId           String?                  @map("empresa_id") @db.Uuid
+  nombres             String                   @db.VarChar(120)
+  apellidos           String                   @db.VarChar(120)
+  /// Nombre de usuario para iniciar sesión; único dentro de la empresa (HU-08).
+  usuario             String                   @db.VarChar(50)
+  /// Opcional: los trabajadores pueden no tener correo.
+  email               String?                  @db.VarChar(254)
+  tipoDocumento       TipoDocumento?           @map("tipo_documento")
+  numeroDocumento     String?                  @map("numero_documento") @db.VarChar(12)
+  sedeId              String?                  @map("sede_id") @db.Uuid
+  areaId              String?                  @map("area_id") @db.Uuid
+  puestoId            String?                  @map("puesto_id") @db.Uuid
+  passwordHash        String                   @map("password_hash")
+  rol                 Rol
+  debeCambiarPassword Boolean                  @default(true) @map("debe_cambiar_password")
+  activo              Boolean                  @default(true)
+  /// Los tokens emitidos antes de esta fecha dejan de valer (p. ej. al restablecer la contraseña, HU-11).
+  sesionesDesde       DateTime?                @map("sesiones_desde")
+  /// HU-10: nombres + apellidos + usuario normalizados. Lo calcula un trigger de la BD
+  /// (migración hu10_busqueda_usuarios); no escribirlo desde la aplicación.
+  busqueda            String                   @default("") @db.VarChar(300)
+  creadoEn            DateTime                 @default(now()) @map("creado_en")
+  telefono            String?                  @db.VarChar(16)
+  regionPerfil        RegionPerfil             @default(ES_PE) @map("region_perfil")
+  perfilActualizadoEn DateTime?                @map("perfil_actualizado_en") @db.Timestamptz(6)
+  passwordCambiadoEn  DateTime?                @map("password_cambiado_en") @db.Timestamptz(6)
+
+  empresa            Empresa?               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  sede               Sede?                  @relation(fields: [sedeId], references: [id], onDelete: Restrict)
+  area               Area?                  @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  puesto             Puesto?                @relation(fields: [puestoId], references: [id], onDelete: Restrict)
+  capacitaciones     Capacitacion[]
+  auditoria          AuditoriaEmpresa[]
+  sesiones           Sesion[]
+  subidasS3          SubidaS3[]
+  fotoPerfil         FotoPerfil?
+  preferenciasPerfil PreferenciasPerfil?
+  notificaciones     Notificacion[]
+  movimientosIa      MovimientoCreditosIa[]
+  cambiosLimites     CambioLimitesEmpresa[]
+  historialPuestos   HistorialPuesto[]      @relation("HistorialDelUsuario")
+  cambiosDePuesto    HistorialPuesto[]      @relation("CambioPuestoPor")
+
+  /// El mismo correo puede existir en empresas distintas, no dentro de la misma.
+  @@unique([empresaId, email])
+  @@unique([empresaId, usuario])
+  @@unique([empresaId, tipoDocumento, numeroDocumento])
+  @@index([empresaId])
+  // La migración de búsqueda habilita la extensión pg_trgm para estos índices.
+  @@index([busqueda(ops: raw("gin_trgm_ops"))], type: Gin, map: "usuarios_busqueda_trgm_idx")
+  @@index([numeroDocumento(ops: raw("gin_trgm_ops"))], type: Gin, map: "usuarios_numero_documento_trgm_idx")
+  @@index([empresaId, sedeId], map: "usuarios_empresa_sede_idx")
+  @@index([empresaId, puestoId], map: "usuarios_empresa_puesto_idx")
+  @@index([empresaId, apellidos, nombres], map: "usuarios_empresa_orden_idx")
+  @@map("usuarios")
+}
+
+enum RegionPerfil {
+  ES_PE
+  ES_ES
+  EN_US
+}
+
+enum FrecuenciaResumen {
+  DIARIA
+  SEMANAL
+  MENSUAL
+  DESACTIVADA
+}
+
+model FotoPerfil {
+  usuarioId String   @id @map("usuario_id") @db.Uuid
+  empresaId String?  @map("empresa_id") @db.Uuid
+  tipo      String   @db.VarChar(24)
+  contenido Bytes
+  empresa   Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([empresaId])
+  @@map("fotos_perfil")
+}
+
+model PreferenciasPerfil {
+  usuarioId        String            @id @map("usuario_id") @db.Uuid
+  empresaId        String?           @map("empresa_id") @db.Uuid
+  frecuencia       FrecuenciaResumen @default(SEMANAL)
+  nuevosAccesos    Boolean           @default(true) @map("nuevos_accesos")
+  intentosFallidos Boolean           @default(true) @map("intentos_fallidos")
+  cambiosSeguridad Boolean           @default(true) @map("cambios_seguridad")
+  nuevasEmpresas   Boolean           @default(true) @map("nuevas_empresas")
+  estadoEmpresas   Boolean           @default(true) @map("estado_empresas")
+  facturacion      Boolean           @default(false)
+  empresa          Empresa?          @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  usuario          Usuario           @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([empresaId])
+  @@map("preferencias_perfil")
+}
+
+enum AccionEmpresa {
+  SUSPENDER
+  REACTIVAR
+}
+
+/// Bitácora de suspensiones y reactivaciones. Solo se insertan filas (HU-02).
+model AuditoriaEmpresa {
+  id             String        @id @default(uuid()) @db.Uuid
+  empresaId      String        @map("empresa_id") @db.Uuid
+  accion         AccionEmpresa
+  estadoAnterior EstadoEmpresa @map("estado_anterior")
+  estadoNuevo    EstadoEmpresa @map("estado_nuevo")
+  motivo         String?       @db.VarChar(500)
+  realizadoPorId String        @map("realizado_por_id") @db.Uuid
+  realizadoEn    DateTime      @default(now()) @map("realizado_en")
+
+  empresa      Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  realizadoPor Usuario @relation(fields: [realizadoPorId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, realizadoEn])
+  @@map("auditoria_empresas")
+}
+
+enum TipoDocumento {
+  DNI
+  CE
+}
+
+/// Catálogos por empresa (HU-08). El nombre es único por empresa sin
+/// distinguir mayúsculas: índice funcional creado en la migración.
+/// HU-14: una sede inactiva (o fuera de su vigencia) se conserva con su historial,
+/// pero ya no recibe usuarios nuevos. Las sedes no se eliminan.
+model Sede {
+  id            String    @id @default(uuid()) @db.Uuid
+  empresaId     String    @map("empresa_id") @db.Uuid
+  nombre        String    @db.VarChar(120)
+  /// Dirección en texto; más adelante se complementará con un mapa.
+  ubicacion     String?   @db.VarChar(250)
+  vigenciaDesde DateTime? @map("vigencia_desde") @db.Date
+  vigenciaHasta DateTime? @map("vigencia_hasta") @db.Date
+  activa        Boolean   @default(true)
+  creadoEn      DateTime  @default(now()) @map("creado_en")
+
+  empresa           Empresa           @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuarios          Usuario[]
+  historialAnterior HistorialPuesto[] @relation("SedeAnterior")
+  historialNueva    HistorialPuesto[] @relation("SedeNueva")
+
+  @@index([empresaId])
+  @@map("sedes")
+}
+
+/// HU-15: un área inactiva conserva sus puestos y trabajadores, pero ni ella ni
+/// sus puestos admiten usuarios nuevos.
+model Area {
+  id        String   @id @default(uuid()) @db.Uuid
+  empresaId String   @map("empresa_id") @db.Uuid
+  nombre    String   @db.VarChar(120)
+  activa    Boolean  @default(true)
+  creadoEn  DateTime @default(now()) @map("creado_en")
+
+  empresa           Empresa           @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuarios          Usuario[]
+  puestos           Puesto[]
+  historialAnterior HistorialPuesto[] @relation("AreaAnterior")
+  historialNueva    HistorialPuesto[] @relation("AreaNueva")
+
+  @@index([empresaId])
+  @@map("areas")
+}
+
+/// HU-15: un puesto pertenece a una sola área. Con trabajadores asignados no se
+/// elimina: solo se desactiva.
+model Puesto {
+  id        String   @id @default(uuid()) @db.Uuid
+  empresaId String   @map("empresa_id") @db.Uuid
+  /// Nulo solo en puestos creados antes de HU-15 que aún no tienen área: no admiten usuarios nuevos.
+  areaId    String?  @map("area_id") @db.Uuid
+  nombre    String   @db.VarChar(120)
+  activo    Boolean  @default(true)
+  creadoEn  DateTime @default(now()) @map("creado_en")
+
+  empresa           Empresa                  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  area              Area?                    @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  usuarios          Usuario[]
+  asignaciones      AsignacionCapacitacion[]
+  historialAnterior HistorialPuesto[]        @relation("PuestoAnterior")
+  historialNuevo    HistorialPuesto[]        @relation("PuestoNuevo")
+
+  @@index([empresaId])
+  @@index([areaId])
+  @@map("puestos")
+}
+
+/// Acumulador de fallos por empresa/subdominio y nombre de usuario.
+model IntentoLogin {
+  id               String    @id @default(uuid()) @db.Uuid
+  claveEmpresa     String    @map("clave_empresa") @db.VarChar(63)
+  usuario          String    @db.VarChar(50)
+  intentosFallidos Int       @default(0) @map("intentos_fallidos")
+  bloqueadoHasta   DateTime? @map("bloqueado_hasta") @db.Timestamptz(6)
+  actualizadoEn    DateTime  @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+
+  @@unique([claveEmpresa, usuario], map: "intentos_login_empresa_usuario_key")
+  @@index([bloqueadoHasta], map: "intentos_login_bloqueado_hasta_idx")
+  @@map("intentos_login")
+}
+
+/// Cada fila representa un refresh token dentro de una familia de sesión;
+/// solo se conserva el hash y las filas anteriores registran la rotación.
+model Sesion {
+  id               String    @id @default(uuid()) @db.Uuid
+  usuarioId        String    @map("usuario_id") @db.Uuid
+  empresaId        String?   @map("empresa_id") @db.Uuid
+  familiaId        String    @default(uuid()) @map("familia_id") @db.Uuid
+  familiaCreadaEn  DateTime  @default(now()) @map("familia_creada_en") @db.Timestamptz(6)
+  tokenHash        String    @unique(map: "sesiones_token_hash_key") @map("token_hash") @db.VarChar(64)
+  reemplazadaPorId String?   @unique(map: "sesiones_reemplazada_por_key") @map("reemplazada_por_id") @db.Uuid
+  creadaEn         DateTime  @default(now()) @map("creada_en") @db.Timestamptz(6)
+  ultimaActividad  DateTime  @default(now()) @map("ultima_actividad") @db.Timestamptz(6)
+  expiraEn         DateTime  @map("expira_en") @db.Timestamptz(6)
+  revocadaEn       DateTime? @map("revocada_en") @db.Timestamptz(6)
+  agente           String?   @db.VarChar(512)
+
+  usuario        Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  empresa        Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  reemplazadaPor Sesion?  @relation("RotacionSesion", fields: [reemplazadaPorId], references: [id], onDelete: Cascade)
+  sesionAnterior Sesion?  @relation("RotacionSesion")
+
+  @@index([familiaId, revocadaEn, expiraEn], map: "sesiones_familia_estado_idx")
+  @@index([empresaId, usuarioId, revocadaEn], map: "sesiones_empresa_usuario_revocada_idx")
+  @@index([expiraEn], map: "sesiones_expira_en_idx")
+  @@map("sesiones")
+}
+
+/// HU-17: estados alineados con TrainingStatus del contrato compartido.
+enum EstadoCapacitacion {
+  DRAFT
+  IN_REVIEW
+  OBSERVED
+  APPROVED
+  PUBLISHED
+}
+
+model Capacitacion {
+  materiales       MaterialCapacitacion[]
+  capsulas         Capsula[]
+  preguntas        Pregunta[]
+  /// HU-19: control optimista del recorrido; sube en cada cambio de cápsulas.
+  versionCapsulas  Int                      @default(0) @map("version_capsulas")
+  asignaciones     AsignacionCapacitacion[]
+  avances          AvanceCapacitacion[]
+  /// HU-26: control optimista del banco de preguntas.
+  versionPreguntas Int                      @default(0) @map("version_preguntas")
+  id               String                   @id @default(uuid()) @db.Uuid
+  empresaId        String                   @map("empresa_id") @db.Uuid
+  creadoPorId      String                   @map("creado_por_id") @db.Uuid
+  titulo           String                   @db.VarChar(200)
+  descripcion      String                   @db.VarChar(5000)
+  categoria        String                   @db.VarChar(120)
+  duracionMinutos  Int                      @map("duracion_minutos")
+  notaMinima       Float                    @default(11) @map("nota_minima")
+  intentos         Int
+  estado           EstadoCapacitacion       @default(DRAFT)
+  creadoEn         DateTime                 @default(now()) @map("creado_en")
+  empresa          Empresa                  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  creadoPor        Usuario                  @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, creadoPorId, creadoEn])
+  @@map("capacitaciones")
+}
+
+enum EstadoSubidaS3 {
+  INICIADA
+  COMPLETADA
+  ABORTADA
+
+  @@map("estado_subida_s3")
+}
+
+enum EstadoTrabajoAsync {
+  PENDIENTE
+  PROCESANDO
+  REINTENTANDO
+  COMPLETADO
+  COLA_ERRORES
+  ERROR_ENVIO
+
+  @@map("estado_trabajo_async")
+}
+
+/// Estado de una carga multipart iniciada directamente contra S3.
+model SubidaS3 {
+  id            String         @id @default(uuid()) @db.Uuid
+  usuarioId     String         @map("usuario_id") @db.Uuid
+  empresaId     String         @map("empresa_id") @db.Uuid
+  claveObjeto   String         @unique(map: "subidas_s3_clave_objeto_key") @map("clave_objeto") @db.VarChar(512)
+  uploadId      String         @map("upload_id") @db.VarChar(2048)
+  nombreArchivo String         @map("nombre_archivo") @db.VarChar(255)
+  tipoContenido String         @map("tipo_contenido") @db.VarChar(255)
+  tamanoBytes   BigInt         @map("tamano_bytes")
+  tamanoParte   Int            @map("tamano_parte")
+  estado        EstadoSubidaS3 @default(INICIADA)
+  expiraEn      DateTime       @map("expira_en") @db.Timestamptz(6)
+  creadaEn      DateTime       @default(now()) @map("creada_en") @db.Timestamptz(6)
+  completadaEn  DateTime?      @map("completada_en") @db.Timestamptz(6)
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  empresa Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+
+  @@index([usuarioId, estado], map: "subidas_s3_usuario_estado_idx")
+  @@index([empresaId, estado], map: "subidas_s3_empresa_estado_idx")
+  @@index([expiraEn], map: "subidas_s3_expira_en_idx")
+  @@map("subidas_s3")
+}
+
+/// Registro durable del estado de un trabajo en la cola SQS (HT-10).
+model TrabajoAsync {
+  id            String             @id @default(uuid()) @db.Uuid
+  tipo          String             @db.VarChar(100)
+  estado        EstadoTrabajoAsync @default(PENDIENTE)
+  payload       Json
+  intentos      Int                @default(0)
+  sqsMessageId  String?            @map("sqs_message_id") @db.VarChar(128)
+  ultimoError   String?            @map("ultimo_error") @db.VarChar(2000)
+  creadoEn      DateTime           @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime           @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  iniciadoEn    DateTime?          @map("iniciado_en") @db.Timestamptz(6)
+  finalizadoEn  DateTime?          @map("finalizado_en") @db.Timestamptz(6)
+
+  @@index([estado, actualizadoEn], map: "trabajos_async_estado_actualizado_idx")
+  @@map("trabajos_async")
+}
+
+// El estado del archivo es independiente de la aprobación del curso.
+enum EstadoMaterial {
+  INICIANDO
+  SUBIENDO
+  COMPLETANDO
+  PROCESANDO
+  LISTO
+  ERROR
+  CANCELADO
+}
+
+/// HU-20: generación de imágenes por diapositiva (PDF, PPT, PPTX).
+enum EstadoRender {
+  NO_APLICA
+  PENDIENTE
+  PROCESANDO
+  LISTO
+  ERROR
+}
+
+model MaterialCapacitacion {
+  id               String         @id @default(uuid()) @db.Uuid
+  empresaId        String         @map("empresa_id") @db.Uuid
+  capacitacionId   String         @map("capacitacion_id") @db.Uuid
+  creadoPorId      String         @map("creado_por_id") @db.Uuid
+  clienteId        String         @map("cliente_id") @db.Uuid
+  nombre           String         @db.VarChar(240)
+  extension        String         @db.VarChar(5)
+  bytes            BigInt
+  hashes           Json
+  claveS3          String         @unique @map("clave_s3")
+  uploadId         String?        @map("upload_id")
+  estado           EstadoMaterial @default(INICIANDO)
+  motivo           String?        @db.VarChar(500)
+  metadatos        Json?
+  leaseHasta       DateTime?      @map("lease_hasta")
+  leaseToken       String?        @map("lease_token") @db.Uuid
+  creadoEn         DateTime       @default(now()) @map("creado_en")
+  actualizadoEn    DateTime       @updatedAt @map("actualizado_en")
+  empresa          Empresa        @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  creadoPor        Usuario        @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  capacitacion     Capacitacion   @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  capsulas         Capsula[]
+  /// HU-20: imágenes por diapositiva. Independiente de `estado`: el material
+  /// puede estar LISTO mientras sus diapositivas aún se generan.
+  renderEstado     EstadoRender   @default(NO_APLICA) @map("render_estado")
+  renderMotivo     String?        @map("render_motivo") @db.VarChar(500)
+  /// Manifiesto: {version, prefijo, paginas, anchos, hojas: [{ancho, alto, lqip}]}
+  render           Json?
+  renderIntentos   Int            @default(0) @map("render_intentos")
+  renderLeaseHasta DateTime?      @map("render_lease_hasta")
+  renderLeaseToken String?        @map("render_lease_token") @db.Uuid
+
+  @@unique([capacitacionId, clienteId])
+  @@index([empresaId])
+  @@index([renderEstado, renderLeaseHasta])
+  @@index([estado, leaseHasta])
+  @@map("materiales_capacitacion")
+}
+
+/// HU-19: cada cápsula es un paso del recorrido del trabajador.
+enum TipoCapsula {
+  VIDEO
+  DIAPOSITIVAS
+  JUEGO
+}
+
+model Capsula {
+  id             String                @id @default(uuid()) @db.Uuid
+  empresaId      String                @map("empresa_id") @db.Uuid
+  capacitacionId String                @map("capacitacion_id") @db.Uuid
+  materialId     String?               @map("material_id") @db.Uuid
+  creadoPorId    String                @map("creado_por_id") @db.Uuid
+  tipo           TipoCapsula
+  titulo         String                @db.VarChar(120)
+  descripcion    String?               @db.VarChar(1000)
+  /// Posición 1..n, sin huecos dentro de la capacitación.
+  orden          Int
+  /// VIDEO: {inicioSeg, finSeg} · DIAPOSITIVAS: {desde, hasta} · JUEGO: {}
+  contenido      Json
+  creadoEn       DateTime              @default(now()) @map("creado_en")
+  actualizadoEn  DateTime              @updatedAt @map("actualizado_en")
+  empresa        Empresa               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  capacitacion   Capacitacion          @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  material       MaterialCapacitacion? @relation(fields: [materialId], references: [id], onDelete: Restrict)
+  creadoPor      Usuario               @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  preguntas      Pregunta[]
+
+  @@index([empresaId])
+  @@index([capacitacionId, orden])
+  @@index([materialId])
+  @@map("capsulas")
+}
+
+/// HU-26: tipos de pregunta del banco de la capacitación.
+enum TipoPregunta {
+  OPCION_UNICA
+  OPCION_MULTIPLE
+  VERDADERO_FALSO
+}
+
+/// HU-26: quién redactó la pregunta. La generación con IA llega en otra HU.
+enum OrigenPregunta {
+  MANUAL
+  IA
+}
+
+/// HU-26: pregunta del banco. Si está anclada a una cápsula de VIDEO,
+/// el video se pausa en `segundo` (segundo absoluto del material) para mostrarla.
+model Pregunta {
+  id             String         @id @default(uuid()) @db.Uuid
+  empresaId      String         @map("empresa_id") @db.Uuid
+  capacitacionId String         @map("capacitacion_id") @db.Uuid
+  capsulaId      String?        @map("capsula_id") @db.Uuid
+  creadoPorId    String         @map("creado_por_id") @db.Uuid
+  tipo           TipoPregunta
+  origen         OrigenPregunta @default(MANUAL)
+  enunciado      String         @db.VarChar(500)
+  /// [{id, texto, correcta}] en el orden en que el creador las escribió.
+  opciones       Json
+  explicacion    String         @db.VarChar(1000)
+  segundo        Float?
+  /// Posición 1..n dentro del banco.
+  orden          Int
+  creadoEn       DateTime       @default(now()) @map("creado_en")
+  actualizadoEn  DateTime       @updatedAt @map("actualizado_en")
+  empresa        Empresa        @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  capacitacion   Capacitacion   @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  capsula        Capsula?       @relation(fields: [capsulaId], references: [id], onDelete: Restrict)
+  creadoPor      Usuario        @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId])
+  @@index([capacitacionId, orden])
+  @@index([capsulaId, segundo])
+  @@map("preguntas")
+}
+
+/// HU-44: capacitación que deben completar los trabajadores de un puesto.
+/// La pantalla para crearlas llegará en otra HU; mientras tanto se cargan con el script seed-hu44.
+model AsignacionCapacitacion {
+  id             String       @id @default(uuid()) @db.Uuid
+  capacitacionId String       @map("capacitacion_id") @db.Uuid
+  puestoId       String       @map("puesto_id") @db.Uuid
+  /// Día límite (calendario de Perú). Null: sin fecha límite.
+  fechaLimite    DateTime?    @map("fecha_limite") @db.Date
+  asignadoPorId  String       @map("asignado_por_id") @db.Uuid
+  creadoEn       DateTime     @default(now()) @map("creado_en")
+  capacitacion   Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  puesto         Puesto       @relation(fields: [puestoId], references: [id], onDelete: Restrict)
+  asignadoPor    Usuario      @relation("AsignadoPor", fields: [asignadoPorId], references: [id], onDelete: Restrict)
+
+  @@unique([capacitacionId, puestoId])
+  @@index([puestoId])
+  @@map("asignaciones_capacitacion")
+}
+
+/// HU-44: avance de un trabajador en una capacitación. Lo escribirá la ejecución
+/// del curso; aquí solo se lee para la lista «Mis capacitaciones».
+model AvanceCapacitacion {
+  id                  String       @id @default(uuid()) @db.Uuid
+  usuarioId           String       @map("usuario_id") @db.Uuid
+  capacitacionId      String       @map("capacitacion_id") @db.Uuid
+  capsulasCompletadas Int          @default(0) @map("capsulas_completadas")
+  /// Mejor nota sobre 20; null mientras no rinda la evaluación.
+  mejorNota           Float?       @map("mejor_nota")
+  intentosUsados      Int          @default(0) @map("intentos_usados")
+  iniciadoEn          DateTime?    @map("iniciado_en")
+  aprobadoEn          DateTime?    @map("aprobado_en")
+  actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
+  usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+
+  @@unique([usuarioId, capacitacionId])
+  @@index([capacitacionId])
+  @@map("avances_capacitacion")
+}
+
+/// HU-16: cambios de sede, área y puesto de un usuario. Solo se insertan filas.
+/// Las capacitaciones se asignan al puesto (HU-44), así que cambiar `Usuario.puestoId`
+/// ya le asigna las del nuevo puesto; esta tabla guarda quién lo movió y cuándo.
+model HistorialPuesto {
+  id               String   @id @default(uuid()) @db.Uuid
+  empresaId        String   @map("empresa_id") @db.Uuid
+  usuarioId        String   @map("usuario_id") @db.Uuid
+  /// Nulos si el usuario no tenía sede, área o puesto antes del cambio.
+  sedeAnteriorId   String?  @map("sede_anterior_id") @db.Uuid
+  areaAnteriorId   String?  @map("area_anterior_id") @db.Uuid
+  puestoAnteriorId String?  @map("puesto_anterior_id") @db.Uuid
+  sedeNuevaId      String   @map("sede_nueva_id") @db.Uuid
+  areaNuevaId      String   @map("area_nueva_id") @db.Uuid
+  puestoNuevoId    String   @map("puesto_nuevo_id") @db.Uuid
+  /// Mismo valor para todos los usuarios de un cambio masivo; null si fue individual.
+  loteId           String?  @map("lote_id") @db.Uuid
+  realizadoPorId   String   @map("realizado_por_id") @db.Uuid
+  realizadoEn      DateTime @default(now()) @map("realizado_en") @db.Timestamptz(6)
+
+  empresa        Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario        Usuario @relation("HistorialDelUsuario", fields: [usuarioId], references: [id], onDelete: Restrict)
+  realizadoPor   Usuario @relation("CambioPuestoPor", fields: [realizadoPorId], references: [id], onDelete: Restrict)
+  sedeAnterior   Sede?   @relation("SedeAnterior", fields: [sedeAnteriorId], references: [id], onDelete: Restrict)
+  areaAnterior   Area?   @relation("AreaAnterior", fields: [areaAnteriorId], references: [id], onDelete: Restrict)
+  puestoAnterior Puesto? @relation("PuestoAnterior", fields: [puestoAnteriorId], references: [id], onDelete: Restrict)
+  sedeNueva      Sede    @relation("SedeNueva", fields: [sedeNuevaId], references: [id], onDelete: Restrict)
+  areaNueva      Area    @relation("AreaNueva", fields: [areaNuevaId], references: [id], onDelete: Restrict)
+  puestoNuevo    Puesto  @relation("PuestoNuevo", fields: [puestoNuevoId], references: [id], onDelete: Restrict)
+
+  @@index([usuarioId, realizadoEn])
+  @@index([empresaId, realizadoEn])
+  @@map("historial_puestos")
+}
