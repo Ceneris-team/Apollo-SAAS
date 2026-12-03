@@ -7,6 +7,13 @@ import { hoyEnPeru } from '../sedes/sedes.service';
 export const CODIGO_LIMITE_ALCANZADO = 'LIMITE_ALCANZADO';
 
 export type Umbral = 80 | 100;
+/**
+ * DEF-24: una acción que no cabe en lo que queda se bloquea aunque el uso no
+ * llegue al 100 %. Ese aviso es distinto de «alcanzó su límite» y se guarda con
+ * umbral 0 para emitirse una vez por ciclo sin consumir el aviso del tope real.
+ */
+export const UMBRAL_BLOQUEO = 0;
+export type TipoAviso = Umbral | typeof UMBRAL_BLOQUEO;
 
 /** Umbral más alto alcanzado por el uso, o null si aún no llega al 80 %. */
 export function umbralAlcanzado(uso: bigint, limite: bigint): Umbral | null {
@@ -81,14 +88,27 @@ const NOMBRE_RECURSO: Record<RecursoLimite, string> = {
   CREDITOS_IA: 'créditos de IA',
 };
 
+/** Qué puede hacer la empresa cuando una acción no cabe (DEF-24). */
+const SALIDA_BLOQUEO: Record<RecursoLimite, string> = {
+  USUARIOS: 'Desactiva usuarios o solicita ampliar el plan.',
+  ALMACENAMIENTO: 'Libera espacio o solicita ampliar el plan.',
+  CREDITOS_IA: 'Espera el siguiente periodo o solicita ampliar el plan.',
+};
+
 const detalleUso = (e: EstadoLimite) =>
   e.recurso === 'ALMACENAMIENTO'
     ? `${formatoBytes(e.uso)} de ${formatoBytes(e.limite)}`
     : `${numero(e.uso)} de ${numero(e.limite)}`;
 
 /** Título y mensaje de la notificación dentro del sistema. */
-export function textoAviso(e: EstadoLimite, umbral: Umbral) {
+export function textoAviso(e: EstadoLimite, umbral: TipoAviso) {
   const recurso = NOMBRE_RECURSO[e.recurso];
+  if (umbral === UMBRAL_BLOQUEO) {
+    return {
+      titulo: `Se bloqueó una acción por falta de ${recurso}`,
+      mensaje: `Van ${detalleUso(e)} del plan ${e.plan}: la acción necesitaba más de lo que queda. ${SALIDA_BLOQUEO[e.recurso]}`,
+    };
+  }
   if (umbral === 80) {
     return {
       titulo: `Tu empresa usa el 80 % de su límite de ${recurso}`,
@@ -97,7 +117,7 @@ export function textoAviso(e: EstadoLimite, umbral: Umbral) {
   }
   return {
     titulo: `Tu empresa alcanzó su límite de ${recurso}`,
-    mensaje: `Van ${detalleUso(e)} del plan ${e.plan}. Las nuevas acciones que lo superen se bloquean hasta liberar espacio o ampliar el plan.`,
+    mensaje: `Van ${detalleUso(e)} del plan ${e.plan}. Las nuevas acciones que lo superen se bloquean. ${SALIDA_BLOQUEO[e.recurso]}`,
   };
 }
 

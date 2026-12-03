@@ -1,7 +1,16 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
-import { filtroCapacitacion } from '../capacitaciones/acceso';
+import {
+  filtroCapacitacion,
+  filtroCapacitacionTrabajador,
+  puestosDelTrabajador,
+} from '../capacitaciones/acceso';
 import { AlmacenMaterial } from '../materiales/almacen';
 import {
   ANCHOS_RENDER,
@@ -39,6 +48,14 @@ export class DiapositivasService {
     private readonly almacen: AlmacenMaterial,
   ) {}
 
+  /** Creador o administrador según HU-17; trabajador solo lo publicado que le corresponde. */
+  private async filtro(s: UsuarioSesion, cursoId: string) {
+    if (s.rol !== 'TRABAJADOR') return filtroCapacitacion(s, cursoId);
+    const puestos = await puestosDelTrabajador(this.db, s);
+    if (!puestos) throw new ForbiddenException();
+    return filtroCapacitacionTrabajador(s, cursoId, puestos);
+  }
+
   /**
    * HU-20: diapositivas de una cápsula. Todas llevan dimensiones y vista previa
    * (para reservar el espacio y mostrar algo al instante); solo el tramo pedido
@@ -52,7 +69,7 @@ export class DiapositivasService {
     cantidad = CANTIDAD_POR_DEFECTO,
   ) {
     const curso = await this.db.capacitacion.findFirst({
-      where: filtroCapacitacion(s, cursoId),
+      where: await this.filtro(s, cursoId),
       select: { id: true },
     });
     if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');

@@ -28,6 +28,7 @@ import {
 import { CapsulasController } from '../capsulas/capsulas.controller';
 import { PreguntasController } from '../preguntas/preguntas.controller';
 import { LimitesController, NotificacionesController } from '../limites/limites.controller';
+import { AsignacionesController } from '../capacitaciones/asignaciones/asignaciones.controller';
 import { MisCapacitacionesController } from '../mis-capacitaciones/mis-capacitaciones.controller';
 
 type EntradaMatriz = {
@@ -86,7 +87,7 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.diapositivas': {
-    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
   'CapsulasController.listar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
@@ -125,6 +126,7 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.capsulas': { roles: ['TRABAJADOR'] },
   'LimiteMaterialController.leer': superadmin,
   'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,
@@ -196,6 +198,8 @@ const matriz: Record<string, EntradaMatriz> = {
   'CargaUsuariosController.procesar': administrador,
   'CatalogosController.listar': administrador,
   'CatalogosController.crear': administrador,
+  'AsignacionesController.listar': administrador,
+  'AsignacionesController.guardar': administrador,
 };
 
 const roles: Rol[] = ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'];
@@ -219,6 +223,7 @@ const controladores = [
   UsuariosController,
   CargaUsuariosController,
   CatalogosController,
+  AsignacionesController,
 ] satisfies Type<unknown>[];
 
 const rutas = controladores.flatMap((controlador) =>

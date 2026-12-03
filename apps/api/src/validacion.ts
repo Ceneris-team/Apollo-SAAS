@@ -1,0 +1,101 @@
+import { BadRequestException, ValidationPipe, type ValidationError } from '@nestjs/common';
+
+/**
+ * OBS-24 / OBS-26: los DTO que no traen mensaje propio responden con el texto
+ * por defecto de class-validator, en inglés («titulo should not be empty»).
+ * Aquí se traducen al español; los mensajes propios (ya en español) se dejan
+ * tal cual. Se reconoce el texto por defecto por su forma, así que una nueva
+ * regla sin traducción solo conserva el mensaje original.
+ */
+type Traduccion = [RegExp, (campo: string, valor: string) => string];
+
+const TRADUCCIONES: Traduccion[] = [
+  [/^property (\S+) should not exist$/, (c) => `El campo «${c}» no está permitido.`],
+  [/^All (\S+)'s elements must be unique$/, (c) => `«${c}» no puede tener elementos repetidos.`],
+  [
+    /^nested property (\S+) must be either object or array$/,
+    (c) => `«${c}» debe ser un objeto o una lista.`,
+  ],
+  [/^(\S+) should not be empty$/, (c) => `«${c}» es obligatorio.`],
+  [/^(\S+) should not be null or undefined$/, (c) => `«${c}» es obligatorio.`],
+  [
+    /^(\S+) must be shorter than or equal to (\d+) characters$/,
+    (c, v) => `«${c}» admite hasta ${v} caracteres.`,
+  ],
+  [
+    /^(\S+) must be longer than or equal to (\d+) characters$/,
+    (c, v) => `«${c}» debe tener al menos ${v} caracteres.`,
+  ],
+  [/^(\S+) must be an integer number$/, (c) => `«${c}» debe ser un número entero.`],
+  [
+    /^(\S+) must be a number conforming to the specified constraints$/,
+    (c) => `«${c}» debe ser un número.`,
+  ],
+  [/^(\S+) must be a number string$/, (c) => `«${c}» debe ser un número.`],
+  [/^(\S+) must be a positive number$/, (c) => `«${c}» debe ser un número positivo.`],
+  [/^(\S+) must not be less than (\S+)$/, (c, v) => `«${c}» no puede ser menor que ${v}.`],
+  [/^(\S+) must not be greater than (\S+)$/, (c, v) => `«${c}» no puede ser mayor que ${v}.`],
+  [/^(\S+) must be a string$/, (c) => `«${c}» debe ser un texto.`],
+  [/^(\S+) must be a boolean value$/, (c) => `«${c}» debe ser verdadero o falso.`],
+  [/^(\S+) must be a UUID$/, (c) => `«${c}» no es un identificador válido.`],
+  [/^(\S+) must be an array$/, (c) => `«${c}» debe ser una lista.`],
+  [/^(\S+) must be an object$/, (c) => `«${c}» debe ser un objeto.`],
+  [
+    /^(\S+) must be one of the following values: (.*)$/,
+    (c, v) => `«${c}» debe ser uno de estos valores: ${v}.`,
+  ],
+  [/^(\S+) must be a valid enum value$/, (c) => `«${c}» no tiene un valor permitido.`],
+  [
+    /^(\S+) must contain at least (\d+) elements?$/,
+    (c, v) => `«${c}» debe tener al menos ${v} elementos.`,
+  ],
+  [
+    /^(\S+) must contain no more than (\d+) elements?$/,
+    (c, v) => `«${c}» admite hasta ${v} elementos.`,
+  ],
+  [/^(\S+) must match .* regular expression$/, (c) => `«${c}» no tiene el formato esperado.`],
+  [/^(\S+) must be a Date instance$/, (c) => `«${c}» debe ser una fecha.`],
+  [/^(\S+) must be a valid ISO 8601 date string$/, (c) => `«${c}» debe ser una fecha válida.`],
+  [/^(\S+) must be an email$/, (c) => `«${c}» debe ser un correo electrónico válido.`],
+  [/^(\S+) must be a URL address$/, (c) => `«${c}» debe ser una URL válida.`],
+  [/^(\S+) must be a hexadecimal color$/, (c) => `«${c}» debe ser un color hexadecimal.`],
+];
+
+/** Traduce un mensaje por defecto; `ruta` reemplaza al nombre del campo (p. ej. «partes.0.numero»). */
+export function traducirMensaje(mensaje: string, ruta?: string): string {
+  const cadaUno = /^each value in (.+)$/.exec(mensaje);
+  const texto = cadaUno ? cadaUno[1] : mensaje;
+  for (const [patron, traducir] of TRADUCCIONES) {
+    const m = patron.exec(texto);
+    if (!m) continue;
+    const campo = ruta ?? m[1];
+    const traducido = traducir(campo, m[2] ?? '');
+    return cadaUno
+      ? `Cada elemento de ${traducido.charAt(0).toLowerCase()}${traducido.slice(1)}`
+      : traducido;
+  }
+  return mensaje;
+}
+
+/** Aplana los errores (incluidos los anidados) en mensajes en español, como hace Nest. */
+export function mensajesValidacion(errores: ValidationError[], padre?: string): string[] {
+  return errores.flatMap((e) => {
+    const ruta = padre ? `${padre}.${e.property}` : e.property;
+    const propios = Object.values(e.constraints ?? {}).map((m) =>
+      traducirMensaje(m, padre ? ruta : undefined),
+    );
+    return [...propios, ...mensajesValidacion(e.children ?? [], ruta)];
+  });
+}
+
+/** El mismo pipe para la aplicación y las pruebas e2e. */
+export function crearValidationPipe() {
+  return new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+    transform: true,
+    // Sin repetir: un campo ausente puede fallar varias reglas con el mismo mensaje.
+    exceptionFactory: (errores) =>
+      new BadRequestException([...new Set(mensajesValidacion(errores))]),
+  });
+}

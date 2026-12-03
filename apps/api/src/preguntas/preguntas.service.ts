@@ -68,7 +68,7 @@ export class PreguntasService {
   private async mutar(
     s: UsuarioSesion,
     cursoId: string,
-    version: number | undefined,
+    version: number,
     cambio: (tx: Tx) => Promise<void>,
   ) {
     await this.db.$transaction(async (tx) => {
@@ -76,7 +76,8 @@ export class PreguntasService {
         where: {
           id: cursoId,
           estado: { in: [...ESTADOS_EDITABLES] },
-          ...(version === undefined ? {} : { versionPreguntas: version }),
+          // DEF-20: siempre condicionado a la versión que vio el cliente.
+          versionPreguntas: version,
         },
         data: { versionPreguntas: { increment: 1 } },
       });
@@ -206,7 +207,7 @@ export class PreguntasService {
     });
   }
 
-  async eliminar(s: UsuarioSesion, cursoId: string, id: string, version?: number) {
+  async eliminar(s: UsuarioSesion, cursoId: string, id: string, version: number) {
     await this.curso(s, cursoId, true);
     return this.mutar(s, cursoId, version, async (tx) => {
       const p = await tx.pregunta.findFirst({
@@ -222,7 +223,7 @@ export class PreguntasService {
   }
 
   /** Copia al final del banco. La copia queda suelta: anclada chocaría con la original en el mismo segundo. */
-  async duplicar(s: UsuarioSesion, cursoId: string, id: string, version?: number) {
+  async duplicar(s: UsuarioSesion, cursoId: string, id: string, version: number) {
     await this.curso(s, cursoId, true);
     return this.mutar(s, cursoId, version, async (tx) => {
       const p = await tx.pregunta.findFirst({

@@ -11,6 +11,7 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
+import { normalizar } from '../nombre-usuario';
 
 export const MSJ_SIN_FILTROS = 'Aplica al menos un filtro para buscar.';
 export const MSJ_AREA_NO_VALIDA = 'El área no es válida';
@@ -76,9 +77,27 @@ export class BuscarUsuariosDto {
   tamano: number = TAMANO_PAGINA_DEFECTO;
 }
 
-/** Detalle 1 de HU-10: por el volumen de registros se exige al menos un filtro. */
+/**
+ * Palabras con las que se busca por nombre, ya normalizadas: «!!» o «¿?» no
+ * dejan ninguna y no cuentan como filtro (DEF-06).
+ */
+export function palabrasNombre(nombre: string | undefined) {
+  return normalizar(nombre ?? '')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/**
+ * Detalle 1 de HU-10: por el volumen de registros se exige al menos un filtro
+ * efectivo, evaluado después de normalizar los valores.
+ */
 export function tieneFiltros(dto: BuscarUsuariosDto) {
   return Boolean(
-    dto.nombre || dto.documento || dto.sedeId || dto.areaId || dto.puestoId || dto.estado,
+    palabrasNombre(dto.nombre).length > 0 ||
+    dto.documento ||
+    dto.sedeId ||
+    dto.areaId ||
+    dto.puestoId ||
+    dto.estado,
   );
 }

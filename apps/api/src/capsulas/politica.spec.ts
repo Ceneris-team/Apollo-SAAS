@@ -1,4 +1,4 @@
-import { contenidoCapsula, validarOrden } from './politica';
+import { contenidoCapsula, MSJ_INICIO_FIN, MSJ_PPT_SIN_TOTAL, validarOrden } from './politica';
 
 const video = {
   extension: 'mp4',
@@ -44,12 +44,32 @@ describe('HU19: contenido de la cápsula', () => {
       expect(() => contenidoCapsula('DIAPOSITIVAS', pdf, r)).toThrow();
     },
   );
-  it('en PPT sin conteo permite llegar hasta el final', () => {
-    expect(contenidoCapsula('DIAPOSITIVAS', ppt, { desde: 3 })).toEqual({ desde: 3, hasta: null });
-    expect(contenidoCapsula('DIAPOSITIVAS', ppt, { desde: 3, hasta: 8 })).toEqual({
+  it('OBS-27: en PPT sin conteo solo se admite la presentación completa', () => {
+    expect(contenidoCapsula('DIAPOSITIVAS', ppt, {})).toEqual({ desde: 1, hasta: null });
+    expect(contenidoCapsula('DIAPOSITIVAS', ppt, { desde: 1 })).toEqual({ desde: 1, hasta: null });
+    for (const r of [{ desde: 999 }, { desde: 3 }, { desde: 3, hasta: 8 }, { desde: 1, hasta: 4 }])
+      expect(() => contenidoCapsula('DIAPOSITIVAS', ppt, r)).toThrow(MSJ_PPT_SIN_TOTAL);
+  });
+  it('OBS-27: con el PPT ya contado se valida contra su total', () => {
+    const contado = { ...ppt, metadatos: { ...ppt.metadatos, diapositivas: 10 } };
+    expect(contenidoCapsula('DIAPOSITIVAS', contado, { desde: 3, hasta: 8 })).toEqual({
       desde: 3,
       hasta: 8,
     });
+    expect(() => contenidoCapsula('DIAPOSITIVAS', contado, { desde: 999 })).toThrow(
+      'solo tiene 10 diapositivas',
+    );
+  });
+  it('OBS-26: inicio mayor que el fin se informa como orden invertido', () => {
+    expect(() => contenidoCapsula('VIDEO', video, { inicioSeg: 70, finSeg: 10 })).toThrow(
+      MSJ_INICIO_FIN,
+    );
+    expect(() => contenidoCapsula('VIDEO', video, { inicioSeg: 10, finSeg: 10 })).toThrow(
+      MSJ_INICIO_FIN,
+    );
+    expect(() => contenidoCapsula('VIDEO', video, { inicioSeg: 10, finSeg: 12 })).toThrow(
+      'al menos 5 segundos',
+    );
   });
   it('exige material listo y del formato del tipo', () => {
     expect(() => contenidoCapsula('VIDEO', { ...video, estado: 'PROCESANDO' }, {})).toThrow(

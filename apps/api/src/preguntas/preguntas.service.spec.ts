@@ -7,7 +7,8 @@ import {
 import { PreguntasService } from './preguntas.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
-import type { GuardarPreguntaDto } from './preguntas.dto';
+import { GuardarPreguntaDto, MSJ_VERSION_PREGUNTAS, VersionPreguntasDto } from './preguntas.dto';
+import { crearValidationPipe } from '../validacion';
 
 describe('HU26: servicio de preguntas', () => {
   const sesion: UsuarioSesion = {
@@ -37,6 +38,7 @@ describe('HU26: servicio de preguntas', () => {
       { texto: 'Una vez al mes', correcta: false },
     ],
     explicacion: 'Se revisa antes de cada uso.',
+    version: 4,
   };
   const tx = {
     capacitacion: { updateMany: jest.fn() },
@@ -150,6 +152,7 @@ describe('HU26: servicio de preguntas', () => {
       enunciado: 'El casco es opcional.',
       esVerdadera: false,
       explicacion: 'Es obligatorio.',
+      version: 4,
     });
     expect(arg(tx.pregunta.create).data.opciones).toEqual([
       { id: 'v', texto: 'Verdadero', correcta: false },
@@ -277,7 +280,7 @@ describe('HU26: servicio de preguntas', () => {
 
   it('al eliminar compacta el orden del banco', async () => {
     tx.pregunta.findFirst.mockResolvedValue({ id: 'p2', orden: 2 });
-    await servicio.eliminar(sesion, 'curso', 'p2');
+    await servicio.eliminar(sesion, 'curso', 'p2', 4);
     expect(tx.pregunta.delete).toHaveBeenCalledWith({ where: { id: 'p2' } });
     expect(tx.pregunta.updateMany).toHaveBeenCalledWith({
       where: { capacitacionId: 'curso', orden: { gt: 2 } },
@@ -297,7 +300,7 @@ describe('HU26: servicio de preguntas', () => {
       segundo: 30,
       orden: 1,
     });
-    await servicio.duplicar(sesion, 'curso', 'p1');
+    await servicio.duplicar(sesion, 'curso', 'p1', 4);
     expect(arg(tx.pregunta.create).data).toEqual(
       expect.objectContaining({
         empresaId: 'empresa',
@@ -307,5 +310,31 @@ describe('HU26: servicio de preguntas', () => {
         orden: 4,
       }),
     );
+  });
+
+  it('DEF-20: toda mutación se condiciona a la versión del banco', async () => {
+    await servicio.crear(sesion, 'curso', unica);
+    expect(arg(tx.capacitacion.updateMany).where).toMatchObject({ versionPreguntas: 4 });
+    tx.capacitacion.updateMany.mockResolvedValue({ count: 0 });
+    await expect(
+      servicio.actualizar(sesion, 'curso', 'p1', { ...unica, version: 3 }),
+    ).rejects.toThrow(ConflictException);
+    await expect(servicio.eliminar(sesion, 'curso', 'p1', 3)).rejects.toThrow(ConflictException);
+    await expect(servicio.duplicar(sesion, 'curso', 'p1', 3)).rejects.toThrow(ConflictException);
+  });
+
+  it('DEF-20: sin «version» la API responde 400 en POST, PUT, DELETE y duplicar', async () => {
+    const pipe = crearValidationPipe();
+    const sinVersion = { ...unica } as Partial<GuardarPreguntaDto>;
+    delete sinVersion.version;
+    await expect(
+      pipe.transform(sinVersion, { type: 'body', metatype: GuardarPreguntaDto }),
+    ).rejects.toMatchObject({ response: { message: [MSJ_VERSION_PREGUNTAS] } });
+    await expect(
+      pipe.transform({}, { type: 'query', metatype: VersionPreguntasDto }),
+    ).rejects.toMatchObject({ response: { message: [MSJ_VERSION_PREGUNTAS] } });
+    await expect(
+      pipe.transform({ version: '4' }, { type: 'query', metatype: VersionPreguntasDto }),
+    ).resolves.toMatchObject({ version: 4 });
   });
 });

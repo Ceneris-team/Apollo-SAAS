@@ -25,5 +25,8 @@ export class IniciarMaterialDto {
   hashes!: string[];
 }
 export class LimiteMaterialDto {
-  @IsInt() @Min(1) @Max(MAX_ARCHIVO) maxArchivoBytes!: number;
+  @IsInt({ message: 'El límite debe expresarse en bytes enteros.' })
+  @Min(1, { message: 'El límite debe ser mayor que cero.' })
+  @Max(MAX_ARCHIVO, { message: 'El límite máximo por archivo es 5 GB (5000 MB).' })
+  maxArchivoBytes!: number;
 }

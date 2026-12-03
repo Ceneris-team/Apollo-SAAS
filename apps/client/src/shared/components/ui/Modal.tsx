@@ -133,7 +133,13 @@ export function Modal({
         )}
       </div>
       {mostrarCerrar && (
-        <IconButton etiqueta="Cerrar" tamano="sm" onClick={onCerrar} className="-mr-1.5 -mt-1">
+        <IconButton
+          etiqueta="Cerrar"
+          tamano="sm"
+          onClick={onCerrar}
+          // DEF-23: en celular y tablet el área táctil llega a 44 × 44 px.
+          className="-mr-1.5 -mt-1 max-lg:size-11"
+        >
           <X aria-hidden />
         </IconButton>
       )}

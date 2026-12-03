@@ -17,6 +17,8 @@ import {
 } from 'class-validator';
 import { TipoPregunta } from '../generated/prisma/enums';
 import { MAX_OPCIONES, MAX_TEXTO_OPCION } from './politica';
+export const MSJ_VERSION_PREGUNTAS =
+  'Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 
@@ -47,14 +49,17 @@ export class GuardarPreguntaDto {
   @IsNumber({ allowNaN: false, allowInfinity: false, maxDecimalPlaces: 3 })
   @Min(0)
   segundo?: number | null;
-  /** Versión del banco que vio el cliente; si no coincide, 409. */
-  @IsOptional() @IsInt() @Min(0) version?: number;
+  /** Versión del banco que vio el cliente; si no coincide, 409. Obligatoria (DEF-20). */
+  @IsInt({ message: MSJ_VERSION_PREGUNTAS })
+  @Min(0, { message: MSJ_VERSION_PREGUNTAS })
+  version!: number;
 }
 
 export class VersionPreguntasDto {
-  @IsOptional()
-  @Transform(({ value }) => (value === undefined ? undefined : Number(value)))
-  @IsInt()
-  @Min(0)
-  version?: number;
+  @Transform(({ value }: { value: unknown }) =>
+    value === undefined || value === '' ? undefined : Number(value),
+  )
+  @IsInt({ message: MSJ_VERSION_PREGUNTAS })
+  @Min(0, { message: MSJ_VERSION_PREGUNTAS })
+  version!: number;
 }

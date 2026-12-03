@@ -5,6 +5,9 @@ import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { materialApi } from '../../admin/capacitaciones/subidaMaterial'
 
+/** HU-18 detalle 1: 5 GB por defecto y como máximo configurable (GB decimal). */
+const MAX_ARCHIVO_BYTES = 5_000_000_000
+
 export function LimiteMaterialModal({
   empresaId,
   nombre,
@@ -39,8 +42,8 @@ export function LimiteMaterialModal({
     e.preventDefault()
     if (guardando || cargando) return
     const bytes = Number(valor) * 1_000_000
-    if (!valor.trim() || !Number.isSafeInteger(bytes) || bytes < 1 || bytes > 1_000_000_000) {
-      setError('Ingresa un límite mayor que cero y de hasta 1000 MB (1 GB).')
+    if (!valor.trim() || !Number.isSafeInteger(bytes) || bytes < 1 || bytes > MAX_ARCHIVO_BYTES) {
+      setError('Ingresa un límite mayor que cero y de hasta 5000 MB (5 GB).')
       return
     }
     setGuardando(true)
@@ -69,14 +72,14 @@ export function LimiteMaterialModal({
         <Field
           id="max-archivo"
           label="Tamaño máximo por archivo (MB)"
-          ayuda="1000 MB equivalen a 1 GB. El límite se aplica a nuevas cargas; no elimina archivos existentes."
+          ayuda="1000 MB equivalen a 1 GB; el máximo es 5000 MB (5 GB). El límite se aplica a nuevas cargas; no elimina archivos existentes."
         >
           <input
             id="max-archivo"
             className={claseControl}
             type="number"
             min="0.000001"
-            max="1000"
+            max="5000"
             step="any"
             required
             value={valor}

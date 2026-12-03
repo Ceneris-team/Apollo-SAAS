@@ -113,7 +113,7 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
         temporal = await mkdtemp(join(tmpdir(), 'apollo-render-'));
         const archivo = join(temporal, `original.${m.extension}`);
         const salida = join(temporal, 'salida');
-        await this.almacen.descargar(m.claveS3, archivo, m.bytes);
+        await this.almacen.descargar(m.claveS3, archivo, Number(m.bytes));
         const { stdout } = await promisify(execFile)(
           process.execPath,
           [

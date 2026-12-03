@@ -4,7 +4,9 @@ import {
   LOGO_MAX_BYTES,
   LOGO_TIPOS,
   RUC_REGEX,
+  rucValido,
   SUBDOMINIO_REGEX,
+  SUBDOMINIOS_RESERVADOS,
   type CrearAdministradorResponseDto,
   type EmpresaDto,
 } from '@apollo/shared/src/dtos/empresa.dto'
@@ -36,9 +38,12 @@ function validarEmpresa(razonSocial: string, ruc: string, subdominio: string, lo
   else if (logo.size > LOGO_MAX_BYTES) errores.logo = 'El logo no puede superar los 2 MB'
   if (!razonSocial.trim()) errores.razonSocial = 'La razón social es obligatoria'
   if (!RUC_REGEX.test(ruc)) errores.ruc = 'El RUC debe tener 11 dígitos'
+  else if (!rucValido(ruc)) errores.ruc = 'El RUC no es válido: revisa el dígito verificador'
   if (!SUBDOMINIO_REGEX.test(subdominio))
     errores.subdominio =
       'Solo letras minúsculas, números y guiones (sin guion al inicio ni al final)'
+  else if (SUBDOMINIOS_RESERVADOS.has(subdominio))
+    errores.subdominio = 'El subdominio está reservado por la plataforma'
   return errores
 }
 

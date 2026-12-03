@@ -23,7 +23,7 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
-  maxArchivoBytes           Int           @default(1000000000) @map("max_archivo_bytes")
+  maxArchivoBytes           BigInt        @default(5000000000) @map("max_archivo_bytes")
   id                        String        @id @default(uuid()) @db.Uuid
   razonSocial               String        @map("razon_social") @db.VarChar(200)
   ruc                       String        @unique @db.Char(11)
@@ -159,7 +159,7 @@ model AvisoLimite {
   id        String        @id @default(uuid()) @db.Uuid
   empresaId String        @map("empresa_id") @db.Uuid
   recurso   RecursoLimite
-  /// Porcentaje del límite: 80 o 100.
+  /// Porcentaje del límite: 80 o 100. 0 = acción bloqueada antes del tope (DEF-24).
   umbral    Int
   /// Qué rearma el aviso: el periodo para CREDITOS_IA ("2026-12") y el límite
   /// efectivo para USUARIOS y ALMACENAMIENTO ("250"), así subir el límite lo rearma.
@@ -178,6 +178,8 @@ model AvisoLimite {
 enum TipoNotificacion {
   LIMITE_CERCANO
   LIMITE_ALCANZADO
+  /// DEF-24: se bloqueó una acción que no cabía, sin que el uso llegue al 100 %.
+  LIMITE_BLOQUEO
   /// HU-16: se avisa al trabajador de su nuevo puesto y capacitaciones.
   CAMBIO_PUESTO
 }
@@ -592,7 +594,7 @@ model MaterialCapacitacion {
   clienteId        String         @map("cliente_id") @db.Uuid
   nombre           String         @db.VarChar(240)
   extension        String         @db.VarChar(5)
-  bytes            Int
+  bytes            BigInt
   hashes           Json
   claveS3          String         @unique @map("clave_s3")
   uploadId         String?        @map("upload_id")

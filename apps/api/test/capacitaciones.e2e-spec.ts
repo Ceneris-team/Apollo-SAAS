@@ -1,4 +1,4 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
@@ -6,6 +6,7 @@ import type { App } from 'supertest/types';
 import { AuthService } from '../src/auth/auth.service';
 import { SesionGuard } from '../src/auth/sesion.guard';
 import { PrismaService } from '../src/prisma/prisma.service';
+import { crearValidationPipe } from '../src/validacion';
 import { CapacitacionesController } from '../src/capacitaciones/capacitaciones.module';
 import { CapacitacionesService } from '../src/capacitaciones/capacitaciones.service';
 
@@ -59,13 +60,7 @@ describe('HU-17 HTTP y autorización', () => {
     }).compile();
     app = module.createNestApplication();
     app.setGlobalPrefix('api');
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-      }),
-    );
+    app.useGlobalPipes(crearValidationPipe());
     await app.init();
   });
   beforeEach(() => {
@@ -131,17 +126,20 @@ describe('HU-17 HTTP y autorización', () => {
       .expect(201);
     expect((response.body as { notaMinima: number }).notaMinima).toBe(notaMinima);
   });
-  it.each(['TRABAJADOR', 'SUPERADMIN'])('%s no puede crear ni listar: 403', async (rol) => {
+  it.each(['TRABAJADOR', 'SUPERADMIN'])('%s no puede crear: 403', async (rol) => {
     await request(app.getHttpServer())
       .post('/api/capacitaciones')
       .set('Cookie', `apollo_access=${rol}`)
       .send(datos)
       .expect(403);
+    expect(create).not.toHaveBeenCalled();
+  });
+  // Desde la integración de trabajadores (66bc444) el TRABAJADOR sí puede listar (HU-44).
+  it('SUPERADMIN no puede listar: 403', async () => {
     await request(app.getHttpServer())
       .get('/api/capacitaciones')
-      .set('Cookie', `apollo_access=${rol}`)
+      .set('Cookie', 'apollo_access=SUPERADMIN')
       .expect(403);
-    expect(create).not.toHaveBeenCalled();
     expect(findMany).not.toHaveBeenCalled();
   });
   it('sin sesión: 401 y ninguna escritura', async () => {
