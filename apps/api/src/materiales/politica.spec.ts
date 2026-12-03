@@ -1,5 +1,11 @@
 import { BadRequestException, PayloadTooLargeException } from '@nestjs/common';
-import { MAX_ARCHIVO, PARTE_BYTES, validarArchivo, validarPartes } from './politica';
+import {
+  MAX_ARCHIVO,
+  PARTE_BYTES,
+  tiempoTransferenciaMs,
+  validarArchivo,
+  validarPartes,
+} from './politica';
 
 const hash = Buffer.alloc(32, 1).toString('base64');
 describe('HU18: límites e integridad', () => {
@@ -23,6 +29,29 @@ describe('HU18: límites e integridad', () => {
       PayloadTooLargeException,
     );
   });
+  it('DEF-09: el máximo es 5 GB y un archivo de 2 GB entra', () => {
+    expect(MAX_ARCHIVO).toBe(5_000_000_000);
+    const bytes = 2_000_000_000;
+    expect(
+      validarArchivo(
+        'video.mp4',
+        bytes,
+        Array(Math.ceil(bytes / PARTE_BYTES)).fill(hash),
+        MAX_ARCHIVO,
+      ),
+    ).toBe('mp4');
+    expect(() => validarArchivo('video.mp4', MAX_ARCHIVO + 1, [], MAX_ARCHIVO)).toThrow(
+      'El tamaño máximo por archivo de tu empresa es 5 GB.',
+    );
+    expect(() => validarArchivo('video.mp4', 1_500_000_000, [], 1_000_000_000)).toThrow('1 GB');
+    expect(() => validarArchivo('video.mp4', 800_000_000, [], 750_000_000)).toThrow('750 MB');
+  });
+
+  it('DEF-09: el plazo de descarga crece con el tamaño', () => {
+    expect(tiempoTransferenciaMs(1)).toBe(181_000);
+    expect(tiempoTransferenciaMs(5_000_000_000)).toBe(1_180_000);
+  });
+
   it('respeta un límite menor por empresa', () => {
     expect(() => validarArchivo('a.pdf', 101, [hash], 100)).toThrow('100 bytes');
   });

@@ -28,6 +28,19 @@ const DELEGATES = new Set([
   'materialCapacitacion',
   'capsula',
   'pregunta',
+  // DEF-28: aunque estas tablas no tienen RLS propia, sus consultas incluyen
+  // tablas que sí (usuarios, capacitaciones, puestos…). Fuera del contexto del
+  // tenant esas relaciones llegan como null con el rol restringido de la API.
+  'plan',
+  'configuracionIa',
+  'costoOperacionIa',
+  'movimientoCreditosIa',
+  'avisoLimite',
+  'notificacion',
+  'cambioLimitesEmpresa',
+  'asignacionCapacitacion',
+  'avanceCapacitacion',
+  'historialPuesto',
 ]);
 
 const QUERY_OPERATIONS = new Set([

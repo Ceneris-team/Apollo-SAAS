@@ -17,6 +17,7 @@ const TRAMO = 8
 /** Renovar las URLs antes de que caduquen (un visor puede quedar abierto mucho rato). */
 const MARGEN_EXPIRACION_MS = 5 * 60_000
 const ESPERA_PROCESANDO_MS = 4000
+const ESPERA_MAX_MS = 30_000
 
 /**
  * HU-20: carga las diapositivas de una cápsula por tramos. La primera petición
@@ -95,11 +96,29 @@ export function useDiapositivas(cursoId: string, capsulaId: string) {
     }
   }, [pedir])
 
-  // Mientras el servidor genera las imágenes, volver a consultar.
+  // Mientras el servidor genera las imágenes, volver a consultar hasta LISTO o ERROR.
+  // DEF-18: si la respuesta sigue en PROCESANDO el estado no cambia y el efecto no se
+  // vuelve a ejecutar, así que el propio ciclo programa la siguiente consulta, con una
+  // espera que crece hasta ESPERA_MAX_MS. Al cambiar de estado o desmontar se detiene.
   useEffect(() => {
     if (datos.estado !== 'PROCESANDO') return
-    const t = setTimeout(() => void pedir(1, 6), ESPERA_PROCESANDO_MS)
-    return () => clearTimeout(t)
+    let cancelado = false
+    let intento = 0
+    let t: ReturnType<typeof setTimeout> | undefined
+    const programar = () => {
+      const espera = Math.min(ESPERA_PROCESANDO_MS * 1.5 ** intento, ESPERA_MAX_MS)
+      t = setTimeout(async () => {
+        if (cancelado) return
+        intento += 1
+        await pedir(1, 6)
+        if (!cancelado) programar()
+      }, espera)
+    }
+    programar()
+    return () => {
+      cancelado = true
+      clearTimeout(t)
+    }
   }, [datos.estado, pedir])
 
   /** Asegura las URLs alrededor de `numero` (y renueva todas si están por caducar). */

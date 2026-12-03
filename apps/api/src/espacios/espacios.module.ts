@@ -133,7 +133,10 @@ export class EspaciosController {
       skip: (consulta.pagina - 1) * POR_PAGINA,
       take: POR_PAGINA + 1,
     });
-    return pagina(filas, consulta.pagina);
+    return pagina(
+      filas.map(({ bytes, ...archivo }) => ({ ...archivo, bytes: Number(bytes) })),
+      consulta.pagina,
+    );
   }
 
   @Get('archivos-equipo/:id')

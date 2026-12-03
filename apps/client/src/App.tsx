@@ -47,7 +47,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
   if (estado === 'error')
     return (
       <main className="ds-app grid min-h-screen place-items-center p-6">
-        <div role="alert" className="max-w-md text-center">
+        <div role="alert" className="max-w-[28rem] text-center">
           <p>No se pudo verificar tu sesión. Comprueba tu conexión e inténtalo nuevamente.</p>
           <button
             type="button"
@@ -72,8 +72,9 @@ function RutaPrivada({ ruta }: { ruta: string }) {
     return <Redirigir destino="/trabajador/capacitaciones" />
   if (ruta !== inicio && !ruta.startsWith(`${inicio}/`)) return <Redirigir destino={inicio} />
 
+  // DEF-16: el trabajador abre el visor desde «Mis capacitaciones» (/trabajador/…).
   const visor = ruta.match(
-    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+    /^\/(?:admin|supervisor|trabajador)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
   )
   if (visor)
     return (

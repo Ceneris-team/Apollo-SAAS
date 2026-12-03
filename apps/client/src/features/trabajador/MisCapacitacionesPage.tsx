@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import {
   AlertTriangle,
   BookOpenCheck,
@@ -19,14 +19,15 @@ import type {
   MisCapacitacionesDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
+import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 import { Button } from '../../shared/components/ui/Button'
 import { cn } from '../../shared/lib/cn'
 import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
-import { notify } from '../../shared/lib/toast'
 import {
   cargarMisCapacitaciones,
   duracion,
   fechaCorta,
+  fechaCortaEnLima,
   nota,
   textoVencimiento,
 } from './misCapacitaciones'
@@ -57,9 +58,11 @@ const URGENCIA = {
   },
 } as const
 
-/** Mientras no exista la ejecución del curso (otra HU), el botón solo avisa. */
-const abrir = (c: MiCapacitacionDto) =>
-  notify.info(c.titulo, 'Pronto podrás hacer la capacitación desde aquí.')
+/**
+ * DEF-16: mientras no exista la ejecución del curso (otra HU), el botón abre su
+ * recorrido para ver las diapositivas.
+ */
+const AbrirCapacitacion = createContext<(c: MiCapacitacionDto) => void>(() => undefined)
 
 /** HU-44: «Mis capacitaciones» del trabajador según su puesto. */
 type Vista = 'inicio' | 'cursos' | 'progreso'
@@ -70,6 +73,7 @@ export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
   const [error, setError] = useState('')
   const [verAprobadas, setVerAprobadas] = useState(vista === 'progreso')
   const [verConsulta, setVerConsulta] = useState(false)
+  const [abierta, setAbierta] = useState<MiCapacitacionDto | null>(null)
 
   const cargar = useCallback(async () => {
     setError('')
@@ -112,15 +116,18 @@ export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
       ) : !data ? (
         <Esqueleto />
       ) : (
-        <Contenido
-          data={data}
-          vista={vista}
-          verAprobadas={verAprobadas}
-          onVerAprobadas={() => setVerAprobadas((v) => !v)}
-          verConsulta={verConsulta}
-          onVerConsulta={() => setVerConsulta((v) => !v)}
-        />
+        <AbrirCapacitacion.Provider value={setAbierta}>
+          <Contenido
+            data={data}
+            vista={vista}
+            verAprobadas={verAprobadas}
+            onVerAprobadas={() => setVerAprobadas((v) => !v)}
+            verConsulta={verConsulta}
+            onVerConsulta={() => setVerConsulta((v) => !v)}
+          />
+        </AbrirCapacitacion.Provider>
       )}
+      <CapsulasCapacitacionModal capacitacion={abierta} onCerrar={() => setAbierta(null)} />
     </TrabajadorLayout>
   )
 }
@@ -372,6 +379,7 @@ function Resumen({ data }: { data: MisCapacitacionesDto }) {
 }
 
 function Continuar({ c }: { c: MiCapacitacionDto }) {
+  const abrir = useContext(AbrirCapacitacion)
   return (
     <section
       aria-labelledby="continuar"
@@ -428,6 +436,7 @@ function descargarConstancia(curso: MiCapacitacionDto) {
 }
 
 function Tarjeta({ c }: { c: MiCapacitacionDto }) {
+  const abrir = useContext(AbrirCapacitacion)
   const u = c.urgencia ? URGENCIA[c.urgencia] : null
   const IconoU = u?.icono
   const aprobada = c.estado === 'APROBADA'
@@ -541,7 +550,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           )}
           {sinIntentos && <> · usaste los {c.nota.intentosMaximos} intentos</>}
           {c.soloConsulta && <> · ya no es obligatoria</>}
-          {aprobada && c.aprobadoEn && <> · aprobada el {fechaCorta(c.aprobadoEn)}</>}
+          {aprobada && c.aprobadoEn && <> · aprobada el {fechaCortaEnLima(c.aprobadoEn)}</>}
           {!aprobada && c.fechaLimite && !u && <> · hasta el {fechaCorta(c.fechaLimite)}</>}
         </p>
         {aprobada && (
@@ -553,7 +562,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
         {accion && (
           <Button
             variante={c.estado === 'PENDIENTE' && u ? 'primary' : 'outline'}
-            className="h-11 sm:h-9"
+            className="h-11"
             onClick={() => abrir(c)}
           >
             {accion}

@@ -18,7 +18,10 @@ describe('Alcance de los espacios por rol', () => {
     $transaction: jest.fn((operaciones: Promise<unknown>[]) => Promise.all(operaciones)),
     usuario: { findMany: jest.fn().mockResolvedValue([]), count: jest.fn().mockResolvedValue(0) },
     avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
-    materialCapacitacion: { findFirst: jest.fn().mockResolvedValue(null) },
+    materialCapacitacion: {
+      findFirst: jest.fn().mockResolvedValue(null),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
   };
   const almacen = {
     firmarLectura: jest.fn().mockResolvedValue('https://archivos.example/archivo'),
@@ -29,6 +32,19 @@ describe('Alcance de los espacios por rol', () => {
   );
 
   beforeEach(() => jest.clearAllMocks());
+
+  it('mantiene el tamaño de archivo como número después de migrar a BIGINT', async () => {
+    prisma.materialCapacitacion.findMany.mockResolvedValueOnce([
+      {
+        id: 'material',
+        nombre: 'video.mp4',
+        bytes: 5_000_000_000n,
+        capacitacion: { titulo: 'Inducción' },
+      },
+    ]);
+    const resultado = await controller.archivos(sesion, { pagina: 1 });
+    expect(resultado.items[0].bytes).toBe(5_000_000_000);
+  });
 
   it('lista solo trabajadores del equipo y evita devolver claves o documentos', async () => {
     await controller.equipo(sesion, { pagina: 1 });

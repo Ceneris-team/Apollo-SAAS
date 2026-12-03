@@ -28,7 +28,7 @@ describe('POST /empresas con un logo demasiado grande (e2e)', () => {
     const res = await request(app.getHttpServer())
       .post('/empresas')
       .field('razonSocial', 'Minera')
-      .field('ruc', '20123456789')
+      .field('ruc', '20123456786')
       .field('subdominio', 'minera')
       .attach('logo', Buffer.alloc(LOGO_MAX_BYTES * 2 + 1), 'logo.png');
 
