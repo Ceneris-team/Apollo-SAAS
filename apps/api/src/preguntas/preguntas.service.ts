@@ -172,6 +172,7 @@ export class PreguntasService {
       const ancla = await this.anclaje(tx, cursoId, dto);
       await tx.pregunta.create({
         data: {
+          empresaId: s.empresaId!,
           capacitacionId: cursoId,
           creadoPorId: s.id,
           tipo: dto.tipo,
@@ -235,6 +236,7 @@ export class PreguntasService {
         throw new BadRequestException(`Una capacitación admite hasta ${MAX_PREGUNTAS} preguntas.`);
       await tx.pregunta.create({
         data: {
+          empresaId: s.empresaId!,
           capacitacionId: cursoId,
           creadoPorId: s.id,
           tipo: p.tipo,

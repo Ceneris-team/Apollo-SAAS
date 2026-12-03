@@ -8,7 +8,7 @@ export const COLOR_HEX_REGEX = /^#[0-9a-fA-F]{6}$/
 export const CONTRASTE_MINIMO = 4.5
 
 /** Colores de marca por defecto (tema Apollo). */
-export const TEMA_APOLLO = { colorPrimario: '#142a44', colorAcento: '#155ba1' } as const
+export const TEMA_APOLLO = { colorPrimario: '#173e5c', colorAcento: '#23658c' } as const
 
 export interface TemaEmpresa {
   colorPrimario: string | null

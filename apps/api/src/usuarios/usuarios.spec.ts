@@ -374,7 +374,9 @@ describe('HU-10: buscar y filtrar usuarios', () => {
         count: jest.fn().mockResolvedValue(45),
         findMany: jest.fn().mockResolvedValue([]),
       },
-      $transaction: jest.fn((ops: Promise<unknown>[]) => Promise.all(ops)),
+      $transaction: jest.fn((ops: Promise<unknown>[] | ((tx: any) => unknown)) =>
+        typeof ops === 'function' ? ops(prisma) : Promise.all(ops),
+      ),
     };
     service = new UsuariosService(prisma, limitesLibres(prisma) as never);
   });

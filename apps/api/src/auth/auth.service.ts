@@ -63,112 +63,129 @@ export class AuthService {
     const empresaNormalizada = subdominio?.trim().toLowerCase() ?? '';
     const claveEmpresa = empresaNormalizada || '__platform__';
 
-    const resultado = await this.prisma.$transaction(async (tx) => {
-      // Evita que dos fallos simultáneos pierdan incrementos del contador.
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${claveEmpresa}:${usuarioNormalizado}`}, 0))`;
-      const ahora = new Date();
-      const intento = await tx.intentoLogin.findUnique({
-        where: {
-          claveEmpresa_usuario: { claveEmpresa, usuario: usuarioNormalizado },
-        },
-      });
-      if (intento?.bloqueadoHasta && intento.bloqueadoHasta > ahora) {
-        return {
-          tipo: 'bloqueado' as const,
-          segundos: Math.ceil((intento.bloqueadoHasta.getTime() - ahora.getTime()) / 1000),
-        };
-      }
-
-      const cuentaEmpresa = empresaNormalizada
-        ? await tx.usuario.findFirst({
-            where: {
-              usuario: usuarioNormalizado,
-              empresa: { subdominio: empresaNormalizada },
-            },
-            select: { id: true },
-          })
-        : null;
-      // El SUPERADMIN no pertenece a una empresa y también puede autenticarse con su usuario.
-      const candidata =
-        cuentaEmpresa ??
-        (await tx.usuario.findFirst({
-          where: { usuario: usuarioNormalizado, empresaId: null },
+    const empresa = empresaNormalizada
+      ? await this.prisma.empresa.findUnique({
+          where: { subdominio: empresaNormalizada },
           select: { id: true },
-        }));
-      if (candidata) await bloquearSesionesUsuario(tx, candidata.id);
-      const cuenta =
-        candidata &&
-        (await tx.usuario.findUnique({
-          where: { id: candidata.id },
-          include: { empresa: true },
-        }));
-      const passwordValido = await verifyPassword(password, cuenta?.passwordHash ?? HASH_RELLENO);
+        })
+      : null;
+    const resultado = await this.prisma.withTenantContext(
+      empresa?.id ?? null,
+      false,
+      () =>
+        this.prisma.$transaction(async (tx) => {
+          // Evita que dos fallos simultáneos pierdan incrementos del contador.
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${claveEmpresa}:${usuarioNormalizado}`}, 0))`;
+          const ahora = new Date();
+          const intento = await tx.intentoLogin.findUnique({
+            where: {
+              claveEmpresa_usuario: { claveEmpresa, usuario: usuarioNormalizado },
+            },
+          });
+          if (intento?.bloqueadoHasta && intento.bloqueadoHasta > ahora) {
+            return {
+              tipo: 'bloqueado' as const,
+              segundos: Math.ceil((intento.bloqueadoHasta.getTime() - ahora.getTime()) / 1000),
+            };
+          }
 
-      if (!cuenta || !passwordValido) {
-        const intentosFallidos =
-          intento?.bloqueadoHasta && intento.bloqueadoHasta <= ahora
-            ? 1
-            : (intento?.intentosFallidos ?? 0) + 1;
-        const bloqueadoHasta =
-          intentosFallidos >= MAX_INTENTOS ? new Date(ahora.getTime() + DURACION_BLOQUEO_MS) : null;
-        await tx.intentoLogin.upsert({
-          where: {
-            claveEmpresa_usuario: { claveEmpresa, usuario: usuarioNormalizado },
-          },
-          create: {
-            claveEmpresa,
-            usuario: usuarioNormalizado,
-            intentosFallidos,
-            bloqueadoHasta,
-          },
-          update: { intentosFallidos, bloqueadoHasta },
-        });
-        if (bloqueadoHasta)
+          const cuentaEmpresa = empresaNormalizada
+            ? await tx.usuario.findFirst({
+                where: {
+                  usuario: usuarioNormalizado,
+                  empresa: { subdominio: empresaNormalizada },
+                },
+                select: { id: true },
+              })
+            : null;
+          // El SUPERADMIN no pertenece a una empresa y también puede autenticarse con su usuario.
+          const candidata =
+            cuentaEmpresa ??
+            (await tx.usuario.findFirst({
+              where: { usuario: usuarioNormalizado, empresaId: null },
+              select: { id: true },
+            }));
+          if (candidata) await bloquearSesionesUsuario(tx, candidata.id);
+          const cuenta =
+            candidata &&
+            (await tx.usuario.findUnique({
+              where: { id: candidata.id },
+              include: { empresa: true },
+            }));
+          const passwordValido = await verifyPassword(
+            password,
+            cuenta?.passwordHash ?? HASH_RELLENO,
+          );
+
+          if (!cuenta || !passwordValido) {
+            const intentosFallidos =
+              intento?.bloqueadoHasta && intento.bloqueadoHasta <= ahora
+                ? 1
+                : (intento?.intentosFallidos ?? 0) + 1;
+            const bloqueadoHasta =
+              intentosFallidos >= MAX_INTENTOS
+                ? new Date(ahora.getTime() + DURACION_BLOQUEO_MS)
+                : null;
+            await tx.intentoLogin.upsert({
+              where: {
+                claveEmpresa_usuario: { claveEmpresa, usuario: usuarioNormalizado },
+              },
+              create: {
+                claveEmpresa,
+                usuario: usuarioNormalizado,
+                intentosFallidos,
+                bloqueadoHasta,
+              },
+              update: { intentosFallidos, bloqueadoHasta },
+            });
+            if (bloqueadoHasta)
+              return {
+                tipo: 'bloqueado' as const,
+                segundos: Math.ceil(DURACION_BLOQUEO_MS / 1000),
+              };
+            return { tipo: 'invalido' as const };
+          }
+
+          // Migración transparente: una clave antigua (bcrypt) correcta pasa a argon2id.
+          if (esHashAntiguo(cuenta.passwordHash)) {
+            await tx.usuario.update({
+              where: { id: cuenta.id },
+              data: { passwordHash: await hashPassword(password) },
+            });
+          }
+
+          if (!cuenta.activo) return { tipo: 'inactivo' as const };
+          if (cuenta.empresa?.estado === 'SUSPENDIDA') return { tipo: 'suspendido' as const };
+          await tx.intentoLogin.deleteMany({
+            where: { claveEmpresa, usuario: usuarioNormalizado },
+          });
+          const refreshToken = randomBytes(32).toString('base64url');
+          const familiaId = randomUUID();
+          const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
+          const access = await this.crearAccessToken(cuenta, familiaId, ahora);
+          await tx.sesion.create({
+            data: {
+              familiaId,
+              familiaCreadaEn: ahora,
+              usuarioId: cuenta.id,
+              empresaId: cuenta.empresaId,
+              tokenHash: this.hashToken(refreshToken),
+              agente: agente ? Array.from(agente).slice(0, 512).join('') : null,
+              ultimaActividad: ahora,
+              expiraEn,
+            },
+          });
+
           return {
-            tipo: 'bloqueado' as const,
-            segundos: Math.ceil(DURACION_BLOQUEO_MS / 1000),
+            tipo: 'correcto' as const,
+            accessToken: access.token,
+            refreshToken,
+            expiraEn: access.expiraEn,
+            usuario: this.usuarioPublico(cuenta, cuenta.empresa),
           };
-        return { tipo: 'invalido' as const };
-      }
-
-      // Migración transparente: una clave antigua (bcrypt) correcta pasa a argon2id.
-      if (esHashAntiguo(cuenta.passwordHash)) {
-        await tx.usuario.update({
-          where: { id: cuenta.id },
-          data: { passwordHash: await hashPassword(password) },
-        });
-      }
-
-      if (!cuenta.activo) return { tipo: 'inactivo' as const };
-      if (cuenta.empresa?.estado === 'SUSPENDIDA') return { tipo: 'suspendido' as const };
-      await tx.intentoLogin.deleteMany({
-        where: { claveEmpresa, usuario: usuarioNormalizado },
-      });
-      const refreshToken = randomBytes(32).toString('base64url');
-      const familiaId = randomUUID();
-      const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
-      const access = await this.crearAccessToken(cuenta, familiaId, ahora);
-      await tx.sesion.create({
-        data: {
-          familiaId,
-          familiaCreadaEn: ahora,
-          usuarioId: cuenta.id,
-          empresaId: cuenta.empresaId,
-          tokenHash: this.hashToken(refreshToken),
-          agente: agente ? Array.from(agente).slice(0, 512).join('') : null,
-          ultimaActividad: ahora,
-          expiraEn,
-        },
-      });
-
-      return {
-        tipo: 'correcto' as const,
-        accessToken: access.token,
-        refreshToken,
-        expiraEn: access.expiraEn,
-        usuario: this.usuarioPublico(cuenta, cuenta.empresa),
-      };
-    });
+        }),
+      true,
+    );
 
     if (resultado.tipo === 'bloqueado') {
       throw new HttpException(
@@ -191,38 +208,44 @@ export class AuthService {
   async resolverSesion(accessToken: string | undefined) {
     const claims = await this.verificarAccessToken(accessToken);
     if (!claims) return null;
-    const ahora = new Date();
-    const sesion = await this.prisma.sesion.findFirst({
-      where: {
-        familiaId: claims.sid,
-        reemplazadaPorId: null,
-        revocadaEn: null,
-        expiraEn: { gt: ahora },
-      },
-      include: { usuario: true, empresa: true },
-    });
-    if (
-      !sesion ||
-      sesion.usuario.id !== claims.sub ||
-      (sesion.usuario.empresaId ?? null) !== claims.tenantId
-    )
-      return null;
-    if (!sesion.usuario.activo) throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
-    if (sesion.empresa?.estado === 'SUSPENDIDA')
-      throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
-    if (sesion.usuario.sesionesDesde && sesion.familiaCreadaEn <= sesion.usuario.sesionesDesde)
-      return null;
+    return this.prisma.withTenantContext(
+      claims.tenantId,
+      claims.role === 'SUPERADMIN',
+      async () => {
+        const ahora = new Date();
+        const sesion = await this.prisma.sesion.findFirst({
+          where: {
+            familiaId: claims.sid,
+            reemplazadaPorId: null,
+            revocadaEn: null,
+            expiraEn: { gt: ahora },
+          },
+          include: { usuario: true, empresa: true },
+        });
+        if (
+          !sesion ||
+          sesion.usuario.id !== claims.sub ||
+          (sesion.usuario.empresaId ?? null) !== claims.tenantId
+        )
+          return null;
+        if (!sesion.usuario.activo) throw new ForbiddenException(MSJ_USUARIO_INACTIVO);
+        if (sesion.empresa?.estado === 'SUSPENDIDA')
+          throw new ForbiddenException(MSJ_EMPRESA_SUSPENDIDA);
+        if (sesion.usuario.sesionesDesde && sesion.familiaCreadaEn <= sesion.usuario.sesionesDesde)
+          return null;
 
-    const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
-    await this.prisma.sesion.update({
-      where: { id: sesion.id },
-      data: { ultimaActividad: ahora, expiraEn },
-    });
-    return {
-      usuario: this.usuarioPublico(sesion.usuario, sesion.empresa),
-      familiaId: sesion.familiaId,
-      expiraEn: expiraEn.toISOString(),
-    };
+        const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
+        await this.prisma.sesion.update({
+          where: { id: sesion.id },
+          data: { ultimaActividad: ahora, expiraEn },
+        });
+        return {
+          usuario: this.usuarioPublico(sesion.usuario, sesion.empresa),
+          familiaId: sesion.familiaId,
+          expiraEn: expiraEn.toISOString(),
+        };
+      },
+    );
   }
 
   async refrescar(refreshToken: string | undefined) {
@@ -230,65 +253,78 @@ export class AuthService {
 
     const tokenHash = this.hashToken(refreshToken);
     const ahora = new Date();
-    const resultado = await this.prisma.$transaction(async (tx) => {
-      // La rotación y la revocación desde el perfil se serializan por cuenta.
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('sesiones:' || "usuario_id"::text, 0)) FROM "sesiones" WHERE "token_hash" = ${tokenHash}`;
-      const sesion = await tx.sesion.findUnique({
-        where: { tokenHash },
-        include: { usuario: true, empresa: true },
-      });
-      if (!sesion) return { tipo: 'invalido' as const };
-
-      if (sesion.reemplazadaPorId) {
-        await tx.sesion.updateMany({
-          where: { familiaId: sesion.familiaId, revocadaEn: null },
-          data: { revocadaEn: ahora },
-        });
-        return { tipo: 'reutilizado' as const };
-      }
-
-      if (sesion.revocadaEn || sesion.expiraEn <= ahora) return { tipo: 'invalido' as const };
-      if (!sesion.usuario.activo) return { tipo: 'inactivo' as const };
-      if (sesion.empresa?.estado === 'SUSPENDIDA') return { tipo: 'suspendido' as const };
-      if (sesion.usuario.sesionesDesde && sesion.familiaCreadaEn <= sesion.usuario.sesionesDesde) {
-        await tx.sesion.updateMany({
-          where: { familiaId: sesion.familiaId, revocadaEn: null },
-          data: { revocadaEn: ahora },
-        });
-        return { tipo: 'invalido' as const };
-      }
-
-      const refreshTokenNuevo = randomBytes(32).toString('base64url');
-      const sesionNuevaId = randomUUID();
-      const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
-      const access = await this.crearAccessToken(sesion.usuario, sesion.familiaId, ahora);
-
-      await tx.sesion.create({
-        data: {
-          id: sesionNuevaId,
-          familiaId: sesion.familiaId,
-          familiaCreadaEn: sesion.familiaCreadaEn,
-          usuarioId: sesion.usuarioId,
-          empresaId: sesion.empresaId,
-          tokenHash: this.hashToken(refreshTokenNuevo),
-          agente: sesion.agente,
-          ultimaActividad: ahora,
-          expiraEn,
-        },
-      });
-      await tx.sesion.update({
-        where: { id: sesion.id },
-        data: { reemplazadaPorId: sesionNuevaId },
-      });
-
-      return {
-        tipo: 'correcto' as const,
-        accessToken: access.token,
-        refreshToken: refreshTokenNuevo,
-        expiraEn: access.expiraEn,
-        usuario: this.usuarioPublico(sesion.usuario, sesion.empresa),
-      };
+    const sesionTenant = await this.prisma.sesion.findUnique({
+      where: { tokenHash },
+      select: { empresaId: true },
     });
+    const resultado = await this.prisma.withTenantContext(
+      sesionTenant?.empresaId ?? null,
+      false,
+      () =>
+        this.prisma.$transaction(async (tx) => {
+          // La rotación y la revocación desde el perfil se serializan por cuenta.
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('sesiones:' || "usuario_id"::text, 0)) FROM "sesiones" WHERE "token_hash" = ${tokenHash}`;
+          const sesion = await tx.sesion.findUnique({
+            where: { tokenHash },
+            include: { usuario: true, empresa: true },
+          });
+          if (!sesion) return { tipo: 'invalido' as const };
+
+          if (sesion.reemplazadaPorId) {
+            await tx.sesion.updateMany({
+              where: { familiaId: sesion.familiaId, revocadaEn: null },
+              data: { revocadaEn: ahora },
+            });
+            return { tipo: 'reutilizado' as const };
+          }
+
+          if (sesion.revocadaEn || sesion.expiraEn <= ahora) return { tipo: 'invalido' as const };
+          if (!sesion.usuario.activo) return { tipo: 'inactivo' as const };
+          if (sesion.empresa?.estado === 'SUSPENDIDA') return { tipo: 'suspendido' as const };
+          if (
+            sesion.usuario.sesionesDesde &&
+            sesion.familiaCreadaEn <= sesion.usuario.sesionesDesde
+          ) {
+            await tx.sesion.updateMany({
+              where: { familiaId: sesion.familiaId, revocadaEn: null },
+              data: { revocadaEn: ahora },
+            });
+            return { tipo: 'invalido' as const };
+          }
+
+          const refreshTokenNuevo = randomBytes(32).toString('base64url');
+          const sesionNuevaId = randomUUID();
+          const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
+          const access = await this.crearAccessToken(sesion.usuario, sesion.familiaId, ahora);
+
+          await tx.sesion.create({
+            data: {
+              id: sesionNuevaId,
+              familiaId: sesion.familiaId,
+              familiaCreadaEn: sesion.familiaCreadaEn,
+              usuarioId: sesion.usuarioId,
+              empresaId: sesion.empresaId,
+              tokenHash: this.hashToken(refreshTokenNuevo),
+              agente: sesion.agente,
+              ultimaActividad: ahora,
+              expiraEn,
+            },
+          });
+          await tx.sesion.update({
+            where: { id: sesion.id },
+            data: { reemplazadaPorId: sesionNuevaId },
+          });
+
+          return {
+            tipo: 'correcto' as const,
+            accessToken: access.token,
+            refreshToken: refreshTokenNuevo,
+            expiraEn: access.expiraEn,
+            usuario: this.usuarioPublico(sesion.usuario, sesion.empresa),
+          };
+        }),
+      true,
+    );
 
     if (resultado.tipo === 'reutilizado') throw new UnauthorizedException(MSJ_REFRESH_REUTILIZADO);
     if (resultado.tipo === 'invalido') throw new UnauthorizedException(MSJ_SESION);

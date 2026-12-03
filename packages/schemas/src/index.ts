@@ -23,7 +23,12 @@ export const crearCapacitacionSchema = z
     descripcion: z.string().trim().min(1).max(5000),
     categoria: z.string().trim().min(1).max(120),
     duracionMinutos: z.number().int().min(1).max(2_147_483_647),
-    notaMinima: z.number().min(0).max(20).default(11),
+    notaMinima: z
+      .number()
+      .min(0)
+      .max(20)
+      .refine((value) => Math.round(value * 100) / 100 === value)
+      .default(11),
     intentos: z.number().int().min(1).max(2_147_483_647),
   })
   .strict()

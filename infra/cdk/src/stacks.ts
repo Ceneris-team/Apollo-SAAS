@@ -13,6 +13,21 @@ import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager'
 import * as sqs from 'aws-cdk-lib/aws-sqs'
 import { Construct } from 'constructs'
 
+const browserUploadCors: s3.CorsRule[] = [
+  {
+    allowedMethods: [
+      s3.HttpMethods.GET,
+      s3.HttpMethods.HEAD,
+      s3.HttpMethods.POST,
+      s3.HttpMethods.PUT,
+    ],
+    allowedOrigins: ['*'],
+    allowedHeaders: ['*'],
+    exposedHeaders: ['ETag'],
+    maxAge: 3600,
+  },
+]
+
 export type DeploymentStage = 'dev' | 'qa' | 'prod'
 
 export interface ApolloStackProps extends StackProps {
@@ -108,6 +123,7 @@ export interface DataStackProps extends ApolloStackProps {
 export class DataStack extends Stack {
   readonly database: rds.DatabaseInstance
   readonly uploadsBucket: s3.Bucket
+  readonly materialsBucket: s3.Bucket
   readonly jobsQueue: sqs.Queue
   readonly deadLetterQueue: sqs.Queue
 
@@ -145,20 +161,17 @@ export class DataStack extends Stack {
       versioned: true,
       removalPolicy: RemovalPolicy.RETAIN,
       lifecycleRules: [{ abortIncompleteMultipartUploadAfter: Duration.days(7) }],
-      cors: [
-        {
-          allowedMethods: [
-            s3.HttpMethods.GET,
-            s3.HttpMethods.HEAD,
-            s3.HttpMethods.POST,
-            s3.HttpMethods.PUT,
-          ],
-          allowedOrigins: ['*'],
-          allowedHeaders: ['*'],
-          exposedHeaders: ['ETag'],
-          maxAge: 3600,
-        },
-      ],
+      cors: browserUploadCors,
+    })
+
+    this.materialsBucket = new s3.Bucket(this, 'MaterialsBucket', {
+      encryption: s3.BucketEncryption.S3_MANAGED,
+      enforceSSL: true,
+      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      versioned: true,
+      removalPolicy: RemovalPolicy.RETAIN,
+      lifecycleRules: [{ abortIncompleteMultipartUploadAfter: Duration.days(7) }],
+      cors: browserUploadCors,
     })
 
     this.deadLetterQueue = new sqs.Queue(this, 'JobsDeadLetterQueue', {
@@ -183,6 +196,7 @@ export class DataStack extends Stack {
       value: this.database.secret!.secretArn,
     })
     new CfnOutput(this, 'UploadsBucketName', { value: this.uploadsBucket.bucketName })
+    new CfnOutput(this, 'MaterialsBucketName', { value: this.materialsBucket.bucketName })
     new CfnOutput(this, 'JobsQueueUrl', { value: this.jobsQueue.queueUrl })
     new CfnOutput(this, 'JobsDeadLetterQueueUrl', {
       value: this.deadLetterQueue.queueUrl,
@@ -227,9 +241,24 @@ export class ComputeStack extends Stack {
         excludePunctuation: true,
       },
     })
+    const runtimeDatabaseSecret = new secretsmanager.Secret(this, 'RuntimeDatabaseSecret', {
+      secretName: `apollo/${props.stage}/database-runtime`,
+      description: 'Restricted, non-owner database role used by API and worker tasks.',
+      generateSecretString: {
+        secretStringTemplate: JSON.stringify({ username: 'apollo_runtime' }),
+        generateStringKey: 'password',
+        passwordLength: 40,
+        excludePunctuation: true,
+      },
+    })
     const image = new ecrAssets.DockerImageAsset(this, 'ApiImage', {
       directory: props.repoRoot,
       file: 'apps/api/Dockerfile',
+    })
+    const migrationImage = new ecrAssets.DockerImageAsset(this, 'MigrationImage', {
+      directory: props.repoRoot,
+      file: 'apps/api/Dockerfile',
+      target: 'migrate',
     })
     const baseEnvironment = {
       AWS_REGION: Stack.of(this).region,
@@ -238,6 +267,7 @@ export class ComputeStack extends Stack {
       DB_NAME: 'apollo',
       DB_SSLMODE: 'require',
       S3_BUCKET: props.data.uploadsBucket.bucketName,
+      S3_MATERIALES_BUCKET: props.data.materialsBucket.bucketName,
       S3_REGION: Stack.of(this).region,
       SQS_QUEUE_URL: props.data.jobsQueue.queueUrl,
     }
@@ -246,14 +276,41 @@ export class ComputeStack extends Stack {
       cpu: 512,
       memoryLimitMiB: 1024,
     })
+    const apiMigrationContainer = apiTask.addContainer('MigrationContainer', {
+      image: ecs.ContainerImage.fromDockerImageAsset(migrationImage),
+      workingDirectory: '/repo/apps/api',
+      environment: baseEnvironment,
+      essential: false,
+      logging: ecs.LogDrivers.awsLogs({
+        streamPrefix: 'apollo-api-migrations',
+        logRetention: logs.RetentionDays.ONE_MONTH,
+      }),
+    })
+    apiMigrationContainer.addSecret(
+      'DB_USER',
+      ecs.Secret.fromSecretsManager(databaseSecret, 'username'),
+    )
+    apiMigrationContainer.addSecret(
+      'DB_PASSWORD',
+      ecs.Secret.fromSecretsManager(databaseSecret, 'password'),
+    )
+    apiMigrationContainer.addSecret(
+      'APP_DB_USER',
+      ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'username'),
+    )
+    apiMigrationContainer.addSecret(
+      'APP_DB_PASSWORD',
+      ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
+    )
     const apiContainer = apiTask.addContainer('ApiContainer', {
       image: ecs.ContainerImage.fromDockerImageAsset(image),
-      workingDirectory: '/app/apps/api',
-      command: ['sh', '-c', 'pnpm exec prisma migrate deploy && node dist/main.js'],
+      workingDirectory: '/repo/apps/api',
       environment: {
         ...baseEnvironment,
         PORT: '3000',
         SQS_WORKER_ENABLED: 'false',
+        MATERIALES_WORKER: 'false',
+        RENDER_WORKER: 'false',
       },
       logging: ecs.LogDrivers.awsLogs({
         streamPrefix: 'apollo-api',
@@ -270,11 +327,22 @@ export class ComputeStack extends Stack {
         startPeriod: Duration.seconds(90),
       },
     })
+    apiContainer.addContainerDependencies({
+      container: apiMigrationContainer,
+      condition: ecs.ContainerDependencyCondition.SUCCESS,
+    })
     apiContainer.addPortMappings({ containerPort: 3000 })
-    apiContainer.addSecret('DB_USER', ecs.Secret.fromSecretsManager(databaseSecret, 'username'))
-    apiContainer.addSecret('DB_PASSWORD', ecs.Secret.fromSecretsManager(databaseSecret, 'password'))
+    apiContainer.addSecret(
+      'DB_USER',
+      ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'username'),
+    )
+    apiContainer.addSecret(
+      'DB_PASSWORD',
+      ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
+    )
     apiContainer.addSecret('JWT_ACCESS_SECRET', ecs.Secret.fromSecretsManager(jwtSecret))
     props.data.uploadsBucket.grantReadWrite(apiTask.taskRole)
+    props.data.materialsBucket.grantReadWrite(apiTask.taskRole)
     props.data.jobsQueue.grantSendMessages(apiTask.taskRole)
 
     const apiService = new ecs.FargateService(this, 'ApiService', {
@@ -291,26 +359,62 @@ export class ComputeStack extends Stack {
       cpu: 512,
       memoryLimitMiB: 1024,
     })
+    const workerMigrationContainer = workerTask.addContainer('MigrationContainer', {
+      image: ecs.ContainerImage.fromDockerImageAsset(migrationImage),
+      workingDirectory: '/repo/apps/api',
+      environment: baseEnvironment,
+      essential: false,
+      logging: ecs.LogDrivers.awsLogs({
+        streamPrefix: 'apollo-worker-migrations',
+        logRetention: logs.RetentionDays.ONE_MONTH,
+      }),
+    })
+    workerMigrationContainer.addSecret(
+      'DB_USER',
+      ecs.Secret.fromSecretsManager(databaseSecret, 'username'),
+    )
+    workerMigrationContainer.addSecret(
+      'DB_PASSWORD',
+      ecs.Secret.fromSecretsManager(databaseSecret, 'password'),
+    )
+    workerMigrationContainer.addSecret(
+      'APP_DB_USER',
+      ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'username'),
+    )
+    workerMigrationContainer.addSecret(
+      'APP_DB_PASSWORD',
+      ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
+    )
     const workerContainer = workerTask.addContainer('WorkerContainer', {
       image: ecs.ContainerImage.fromDockerImageAsset(image),
-      workingDirectory: '/app/apps/api',
-      command: ['sh', '-c', 'pnpm exec prisma migrate deploy && node dist/worker.js'],
+      workingDirectory: '/repo/apps/api',
+      command: ['node', 'dist/worker.js'],
       environment: {
         ...baseEnvironment,
         SQS_WORKER_ENABLED: 'true',
+        MATERIALES_WORKER: 'true',
+        RENDER_WORKER: 'true',
       },
       logging: ecs.LogDrivers.awsLogs({
         streamPrefix: 'apollo-worker',
         logRetention: logs.RetentionDays.ONE_MONTH,
       }),
     })
-    workerContainer.addSecret('DB_USER', ecs.Secret.fromSecretsManager(databaseSecret, 'username'))
+    workerContainer.addContainerDependencies({
+      container: workerMigrationContainer,
+      condition: ecs.ContainerDependencyCondition.SUCCESS,
+    })
+    workerContainer.addSecret(
+      'DB_USER',
+      ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'username'),
+    )
     workerContainer.addSecret(
       'DB_PASSWORD',
-      ecs.Secret.fromSecretsManager(databaseSecret, 'password'),
+      ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
     )
     workerContainer.addSecret('JWT_ACCESS_SECRET', ecs.Secret.fromSecretsManager(jwtSecret))
     props.data.uploadsBucket.grantReadWrite(workerTask.taskRole)
+    props.data.materialsBucket.grantReadWrite(workerTask.taskRole)
     props.data.jobsQueue.grantConsumeMessages(workerTask.taskRole)
 
     new ecs.FargateService(this, 'WorkerService', {
@@ -344,39 +448,47 @@ export class ComputeStack extends Stack {
       },
     })
 
+    const spaFallback = new cloudfront.Function(this, 'SpaFallback', {
+      code: cloudfront.FunctionCode.fromInline(`
+function handler(event) {
+  var request = event.request;
+  if (request.method !== 'GET' && request.method !== 'HEAD') return request;
+  var lastSegment = request.uri.substring(request.uri.lastIndexOf('/') + 1);
+  if (lastSegment === '' || lastSegment.indexOf('.') === -1) {
+    request.uri = '/index.html';
+  }
+  return request;
+}
+      `),
+    })
+    const apiOrigin = new origins.LoadBalancerV2Origin(loadBalancer, {
+      protocolPolicy: cloudfront.OriginProtocolPolicy.HTTP_ONLY,
+    })
+    const apiBehavior: cloudfront.BehaviorOptions = {
+      origin: apiOrigin,
+      viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+      allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
+      cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+      originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+      compress: true,
+    }
     const distribution = new cloudfront.Distribution(this, 'Distribution', {
       defaultRootObject: 'index.html',
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(clientBucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+        functionAssociations: [
+          {
+            function: spaFallback,
+            eventType: cloudfront.FunctionEventType.VIEWER_REQUEST,
+          },
+        ],
         compress: true,
       },
       additionalBehaviors: {
-        'api/*': {
-          origin: new origins.LoadBalancerV2Origin(loadBalancer, {
-            protocolPolicy: cloudfront.OriginProtocolPolicy.HTTP_ONLY,
-          }),
-          viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
-          allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
-          cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
-          originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
-          compress: true,
-        },
+        api: apiBehavior,
+        'api/*': apiBehavior,
       },
-      errorResponses: [
-        {
-          httpStatus: 403,
-          responseHttpStatus: 200,
-          responsePagePath: '/index.html',
-          ttl: Duration.seconds(0),
-        },
-        {
-          httpStatus: 404,
-          responseHttpStatus: 200,
-          responsePagePath: '/index.html',
-          ttl: Duration.seconds(0),
-        },
-      ],
     })
 
     new s3deploy.BucketDeployment(this, 'DeployClientAssets', {

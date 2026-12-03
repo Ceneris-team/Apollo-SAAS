@@ -56,13 +56,19 @@ describe('APO-342 · HTTP real y PostgreSQL 17', () => {
     }).compile();
     app = module.createNestApplication();
     app.setGlobalPrefix('api');
-    app.useGlobalPipes(new ValidationPipe({
-      whitelist: true, forbidNonWhitelisted: true, transform: true,
-    }));
+    app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    );
     await app.init();
     db = module.get(PrismaService);
     jwt = module.get(JwtService);
-    const rows = await db.$queryRaw<Array<{ major: number }>>`SELECT current_setting('server_version_num')::int / 10000 AS major`;
+    const rows = await db.$queryRaw<
+      Array<{ major: number }>
+    >`SELECT current_setting('server_version_num')::int / 10000 AS major`;
     expect(rows[0].major).toBe(17);
     argonHash = await hashPassword(password);
   }, 20000);
@@ -76,7 +82,9 @@ describe('APO-342 · HTTP real y PostgreSQL 17', () => {
     const company = await db.empresa.create({
       data: {
         razonSocial: 'QA ' + suffix,
-        ruc: String(parseInt(run, 16) % 1_000_000_000).padStart(9, '0') + String(count).padStart(2, '0'),
+        ruc:
+          String(parseInt(run, 16) % 1_000_000_000).padStart(9, '0') +
+          String(count).padStart(2, '0'),
         subdominio: 'qa-' + suffix,
       },
     });
@@ -91,9 +99,16 @@ describe('APO-342 · HTTP real y PostgreSQL 17', () => {
     });
     const user = await db.usuario.create({
       data: {
-        nombres: 'QA', apellidos: 'Ficticio', usuario: 'qa.probe',
-        rol: role, passwordHash, debeCambiarPassword: false,
-        empresaId: company.id, sedeId: site.id, areaId: area.id, puestoId: position.id,
+        nombres: 'QA',
+        apellidos: 'Ficticio',
+        usuario: 'qa.probe',
+        rol: role,
+        passwordHash,
+        debeCambiarPassword: false,
+        empresaId: company.id,
+        sedeId: site.id,
+        areaId: area.id,
+        puestoId: position.id,
       },
     });
     return { company, site, position, user };
@@ -102,7 +117,9 @@ describe('APO-342 · HTTP real y PostgreSQL 17', () => {
   const http = () => request(app.getHttpServer());
   function login(data: Awaited<ReturnType<typeof fixture>>, key = password) {
     return http().post('/api/auth/login').send({
-      usuario: data.user.usuario, subdominio: data.company.subdominio, password: key,
+      usuario: data.user.usuario,
+      subdominio: data.company.subdominio,
+      password: key,
     });
   }
 
@@ -126,12 +143,15 @@ describe('APO-342 · HTTP real y PostgreSQL 17', () => {
     const data = await fixture();
     const initial = await login(data).expect(200);
     const independent = await login(data).expect(200);
-    const current = await http().post('/api/auth/refresh')
-      .set('Cookie', cookie(initial, refresh)).expect(200);
+    const current = await http()
+      .post('/api/auth/refresh')
+      .set('Cookie', cookie(initial, refresh))
+      .expect(200);
     const claims = jwt.verify<Claims>(value(cookie(current, access)));
     await http().post('/api/auth/refresh').set('Cookie', cookie(initial, refresh)).expect(401);
     const family = await db.sesion.findMany({
-      where: { familiaId: claims.sid }, select: { revocadaEn: true },
+      where: { familiaId: claims.sid },
+      select: { revocadaEn: true },
     });
     expect(family).toHaveLength(2);
     expect(family.every((session) => session.revocadaEn !== null)).toBe(true);
@@ -161,16 +181,22 @@ describe('APO-342 · HTTP real y PostgreSQL 17', () => {
     const session = await login(data).expect(200);
     const claims = jwt.verify<Claims>(value(cookie(session, access)));
     expect(claims).toMatchObject({
-      sub: data.user.id, tenantId: data.company.id, role: 'SUPERVISOR',
-      siteId: data.site.id, positionId: data.position.id, tokenUse: 'access',
+      sub: data.user.id,
+      tenantId: data.company.id,
+      role: 'SUPERVISOR',
+      siteId: data.site.id,
+      positionId: data.position.id,
+      tokenUse: 'access',
     });
   });
 
   it('CP-134 · rota el refresh y persiste sucesores con hashes en la misma familia', async () => {
     const data = await fixture();
     const initial = await login(data).expect(200);
-    const next = await http().post('/api/auth/refresh')
-      .set('Cookie', cookie(initial, refresh)).expect(200);
+    const next = await http()
+      .post('/api/auth/refresh')
+      .set('Cookie', cookie(initial, refresh))
+      .expect(200);
     expect(cookie(next, refresh) !== cookie(initial, refresh)).toBe(true);
     const rows = await db.sesion.findMany({
       where: { usuarioId: data.user.id },
@@ -215,7 +241,10 @@ describe('APO-342 · HTTP real y PostgreSQL 17', () => {
     const supervisor = await fixture('SUPERVISOR');
     for (const data of [a, b]) {
       const result = await login(data).expect(200);
-      const seats = await http().get('/api/sedes').set('Cookie', cookie(result, access)).expect(200);
+      const seats = await http()
+        .get('/api/sedes')
+        .set('Cookie', cookie(result, access))
+        .expect(200);
       expect(seats.body.map((site: { id: string }) => site.id)).toEqual([data.site.id]);
     }
     const result = await login(supervisor).expect(200);

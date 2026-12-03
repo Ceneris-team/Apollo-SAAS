@@ -13,8 +13,8 @@ cdk.out
 .env.*
 **/.env
 **/.env.*
-!.env.example
-!**/.env.example
+apps/api/.env
+apps/api/.env.*
 
 # Logs
 *.log
@@ -31,3 +31,6 @@ cdk.out
 **/Dockerfile
 docker-compose*.yml
 compose*.yaml
+
+# Documentación y evidencias QA (no forman parte de la imagen)
+qa

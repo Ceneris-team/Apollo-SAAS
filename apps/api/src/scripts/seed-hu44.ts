@@ -210,6 +210,7 @@ async function main() {
       });
       await prisma.capsula.createMany({
         data: [1, 2, 3, 4].map((orden) => ({
+          empresaId: empresa.id,
           capacitacionId: capacitacion.id,
           creadoPorId: admin.id,
           tipo: 'JUEGO' as const,

@@ -165,23 +165,28 @@ export class PerfilService {
     return foto;
   }
 
-  async guardarFoto(usuarioId: string, archivo: Express.Multer.File | undefined) {
+  async guardarFoto(usuario: UsuarioSesion, archivo: Express.Multer.File | undefined) {
     if (!archivo?.buffer?.length) throw new BadRequestException('Selecciona una imagen.');
     const tipo = tipoFoto(archivo.buffer);
     const contenido = new Uint8Array(archivo.buffer);
-    await this.prisma.$transaction([
-      this.prisma.fotoPerfil.upsert({
-        where: { usuarioId },
-        create: { usuarioId, tipo, contenido },
+    await this.prisma.$transaction(async (tx) => {
+      await tx.fotoPerfil.upsert({
+        where: { usuarioId: usuario.id },
+        create: {
+          usuarioId: usuario.id,
+          empresaId: usuario.empresaId,
+          tipo,
+          contenido,
+        },
         update: { tipo, contenido },
-      }),
-      this.prisma.usuario.update({
-        where: { id: usuarioId },
+      });
+      await tx.usuario.update({
+        where: { id: usuario.id },
         data: { perfilActualizadoEn: new Date() },
         select: { id: true },
-      }),
-    ]);
-    return this.obtener(usuarioId);
+      });
+    });
+    return this.obtener(usuario.id);
   }
 
   async quitarFoto(usuarioId: string) {
@@ -211,7 +216,11 @@ export class PerfilService {
     const preferencias = this.aplicarPolitica(usuario, dto);
     return this.prisma.preferenciasPerfil.upsert({
       where: { usuarioId: usuario.id },
-      create: { usuarioId: usuario.id, ...preferencias },
+      create: {
+        usuarioId: usuario.id,
+        empresaId: usuario.empresaId,
+        ...preferencias,
+      },
       update: preferencias,
       select: camposPreferencias,
     });

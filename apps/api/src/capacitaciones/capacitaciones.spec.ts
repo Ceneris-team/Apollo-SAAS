@@ -1,5 +1,6 @@
-import { ValidationPipe, ForbiddenException } from '@nestjs/common';
-import { CrearCapacitacionDto } from './crear-capacitacion.dto';
+import { ForbiddenException } from '@nestjs/common';
+import { crearCapacitacionSchema } from '@apollo/schemas';
+import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
 import { CapacitacionesService } from './capacitaciones.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsuarioSesion } from '../auth/decoradores';
@@ -13,16 +14,8 @@ const valido = {
   duracionMinutos: 60,
   intentos: 3,
 };
-const pipe = new ValidationPipe({
-  transform: true,
-  whitelist: true,
-  forbidNonWhitelisted: true,
-});
-const validar = (body: unknown) =>
-  pipe.transform(body, {
-    type: 'body',
-    metatype: CrearCapacitacionDto,
-  }) as Promise<CrearCapacitacionDto>;
+const pipe = new CrearCapacitacionPipe();
+const validar = async (body: unknown) => pipe.transform(body);
 const sesion: UsuarioSesion = {
   id: 'creador',
   empresaId: 'empresa-a',
@@ -86,17 +79,23 @@ describe('HU-17: creación de capacitación', () => {
       'ADMINISTRADOR_EMPRESA',
       'SUPERVISOR',
     ]);
+    expect(Reflect.getMetadata(ROLES, CapacitacionesController.prototype.listar)).toEqual([
+      'ADMINISTRADOR_EMPRESA',
+      'SUPERVISOR',
+      'TRABAJADOR',
+    ]);
+    expect(Reflect.getMetadata(ROLES, CapacitacionesController.prototype.crear)).toBeUndefined();
   });
   it.each(['TRABAJADOR', 'SUPERADMIN'] as const)('impide crear al rol %s', (rol) => {
-    expect(() => service.crear({ ...sesion, rol }, new CrearCapacitacionDto())).toThrow(
+    expect(() => service.crear({ ...sesion, rol }, crearCapacitacionSchema.parse(valido))).toThrow(
       ForbiddenException,
     );
     expect(prisma.capacitacion.create).not.toHaveBeenCalled();
   });
   it('rechaza creadores sin empresa', () => {
-    expect(() => service.crear({ ...sesion, empresaId: null }, new CrearCapacitacionDto())).toThrow(
-      ForbiddenException,
-    );
+    expect(() =>
+      service.crear({ ...sesion, empresaId: null }, crearCapacitacionSchema.parse(valido)),
+    ).toThrow(ForbiddenException);
   });
   it('el supervisor consulta solo sus registros de su empresa', async () => {
     await service.listar(sesion);
@@ -110,6 +109,19 @@ describe('HU-17: creación de capacitación', () => {
     await service.listar({ ...sesion, rol: 'ADMINISTRADOR_EMPRESA' });
     expect(prisma.capacitacion.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ where: { empresaId: 'empresa-a' } }),
+    );
+  });
+  it('el trabajador solo consulta capacitaciones publicadas de su empresa', async () => {
+    await service.listar({ ...sesion, rol: 'TRABAJADOR' });
+    expect(prisma.capacitacion.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { empresaId: 'empresa-a', estado: 'PUBLISHED' },
+      }),
+    );
+  });
+  it('rechaza consultar capacitaciones para un trabajador sin empresa', () => {
+    expect(() => service.listar({ ...sesion, rol: 'TRABAJADOR', empresaId: null })).toThrow(
+      ForbiddenException,
     );
   });
 });

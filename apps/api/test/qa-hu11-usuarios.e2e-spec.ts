@@ -25,38 +25,19 @@ describe('QA APO-54 · HU-11 · PostgreSQL', () => {
   let passwordHash: string;
 
   const http = () => request(app.getHttpServer());
-  const ingresar = (
-    usuario: string,
-    clave = password,
-    subdominio = subdominioA,
-  ) =>
-    http()
-      .post('/api/auth/login')
-      .send({ usuario, password: clave, subdominio });
-  const consultarSesion = (cookie: string) =>
-    http().get('/api/auth/me').set('Cookie', cookie);
-  const cambiarEstado = (
-    id: string,
-    accion = 'desactivar',
-    cookie = cookieAdmin,
-  ) => http().patch(`/api/usuarios/${id}/${accion}`).set('Cookie', cookie);
+  const ingresar = (usuario: string, clave = password, subdominio = subdominioA) =>
+    http().post('/api/auth/login').send({ usuario, password: clave, subdominio });
+  const consultarSesion = (cookie: string) => http().get('/api/auth/me').set('Cookie', cookie);
+  const cambiarEstado = (id: string, accion = 'desactivar', cookie = cookieAdmin) =>
+    http().patch(`/api/usuarios/${id}/${accion}`).set('Cookie', cookie);
   const restablecer = (id: string, cookie = cookieAdmin) =>
-    http()
-      .post(`/api/usuarios/${id}/restablecer-password`)
-      .set('Cookie', cookie);
+    http().post(`/api/usuarios/${id}/restablecer-password`).set('Cookie', cookie);
   const buscar = (estado: 'activo' | 'inactivo', nombre: string) =>
-    http()
-      .get('/api/usuarios')
-      .query({ estado, nombre })
-      .set('Cookie', cookieAdmin);
+    http().get('/api/usuarios').query({ estado, nombre }).set('Cookie', cookieAdmin);
 
   function sesionDe(respuesta: request.Response) {
-    const cabeceras: string[] = ([] as string[]).concat(
-      respuesta.headers['set-cookie'] ?? [],
-    );
-    const cookie = cabeceras.find((valor) =>
-      valor.startsWith('apollo_session='),
-    );
+    const cabeceras: string[] = ([] as string[]).concat(respuesta.headers['set-cookie'] ?? []);
+    const cookie = cabeceras.find((valor) => valor.startsWith('apollo_session='));
     if (!cookie) throw new Error('El inicio no emitió una cookie de sesión');
     return cookie.split(';')[0];
   }
@@ -89,14 +70,8 @@ describe('QA APO-54 · HU-11 · PostgreSQL', () => {
     });
 
   beforeAll(async () => {
-    const db = new URL(
-      process.env.DATABASE_URL ?? 'postgresql://invalid/invalid',
-    );
-    if (
-      db.hostname !== '127.0.0.1' ||
-      db.port !== '55454' ||
-      db.pathname !== '/apollo54'
-    )
+    const db = new URL(process.env.DATABASE_URL ?? 'postgresql://invalid/invalid');
+    if (db.hostname !== '127.0.0.1' || db.port !== '55454' || db.pathname !== '/apollo54')
       throw new Error('Se requiere la base local desechable de APO-54');
     const module = await Test.createTestingModule({
       imports: [AppModule],
@@ -240,13 +215,9 @@ describe('QA APO-54 · HU-11 · PostgreSQL', () => {
       },
     });
     expect(usuario).toEqual({ ...antes, activo: false });
-    expect(
-      await prisma.auditoriaEmpresa.findUnique({ where: { id: evento.id } }),
-    ).toEqual(evento);
+    expect(await prisma.auditoriaEmpresa.findUnique({ where: { id: evento.id } })).toEqual(evento);
     const inactivos = await buscar('inactivo', nombre).expect(200);
-    expect(inactivos.body.items.map((item: { id: string }) => item.id)).toEqual(
-      [id],
-    );
+    expect(inactivos.body.items.map((item: { id: string }) => item.id)).toEqual([id]);
     const activos = await buscar('activo', nombre).expect(200);
     expect(activos.body.items).toHaveLength(0);
   });
@@ -257,11 +228,9 @@ describe('QA APO-54 · HU-11 · PostgreSQL', () => {
     const previa = sesionDe(await ingresar(nombre).expect(200));
     const respuesta = await restablecer(id).expect(200);
     const temporal: string = respuesta.body.passwordTemporal;
-    expect(
-      typeof temporal === 'string' &&
-        temporal.length === 12 &&
-        temporal !== password,
-    ).toBe(true);
+    expect(typeof temporal === 'string' && temporal.length === 12 && temporal !== password).toBe(
+      true,
+    );
     const almacenado = await prisma.usuario.findUniqueOrThrow({
       where: { id },
     });
@@ -274,9 +243,7 @@ describe('QA APO-54 · HU-11 · PostgreSQL', () => {
     const nueva = await ingresar(nombre, temporal).expect(200);
     expect(nueva.body.user.debeCambiarPassword).toBe(true);
     const listado = await buscar('activo', nombre).expect(200);
-    expect(Object.keys(listado.body.items[0])).not.toContain(
-      'passwordTemporal',
-    );
+    expect(Object.keys(listado.body.items[0])).not.toContain('passwordTemporal');
     expect(Object.keys(listado.body.items[0])).not.toContain('passwordHash');
   });
 
@@ -378,9 +345,7 @@ describe('QA APO-54 · HU-11 · PostgreSQL', () => {
     await ingresar(nombre, passwordTemporal).expect(403);
     await cambiarEstado(id, 'reactivar').expect(200);
     expect((await datosDe(id)).activo).toBe(true);
-    const nueva = sesionDe(
-      await ingresar(nombre, passwordTemporal).expect(200),
-    );
+    const nueva = sesionDe(await ingresar(nombre, passwordTemporal).expect(200));
     await consultarSesion(nueva).expect(200);
   });
 });

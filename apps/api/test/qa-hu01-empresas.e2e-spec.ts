@@ -100,7 +100,11 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
     const admin = await http()
       .post(`/api/empresas/${empresa.body.id}/administrador`)
       .set('Cookie', cookieSuper)
-      .send({ nombres: 'Ana', apellidos: `Prueba ${secuencia}`, email: `admin${secuencia}@qa-hu01.test` })
+      .send({
+        nombres: 'Ana',
+        apellidos: `Prueba ${secuencia}`,
+        email: `admin${secuencia}@qa-hu01.test`,
+      })
       .expect(201);
     return { datos, empresa: empresa.body, admin: admin.body };
   }
@@ -110,7 +114,9 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
     const nest = modulo.createNestApplication<NestExpressApplication>();
     // Igual que src/main.ts
     nest.setGlobalPrefix('api');
-    nest.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
+    nest.useGlobalPipes(
+      new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
+    );
     nest.useStaticAssets(join(process.cwd(), 'uploads'), {
       prefix: '/api/uploads/',
       setHeaders: (res) => {
@@ -143,7 +149,9 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
       const nombre = e.logoUrl?.split('/').pop();
       if (nombre) await unlink(join(LOGOS_DIR, nombre)).catch(() => undefined);
     }
-    const quedan = await prisma.empresa.count({ where: { subdominio: { startsWith: PREFIJO_SUB } } });
+    const quedan = await prisma.empresa.count({
+      where: { subdominio: { startsWith: PREFIJO_SUB } },
+    });
     expect(quedan).toBe(0);
     await app.close();
   });
@@ -151,8 +159,14 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
   describe('CP-001 CA1 · alta válida con PNG queda Activa', () => {
     it('201, estado ACTIVA, logoUrl con el id y datos persistidos', async () => {
       const datos = datosEmpresa();
-      const res = await postEmpresa({ ...datos, razonSocial: `  ${datos.razonSocial}  ` }).expect(201);
-      expect(res.body).toMatchObject({ ruc: datos.ruc, subdominio: datos.subdominio, estado: 'ACTIVA' });
+      const res = await postEmpresa({ ...datos, razonSocial: `  ${datos.razonSocial}  ` }).expect(
+        201,
+      );
+      expect(res.body).toMatchObject({
+        ruc: datos.ruc,
+        subdominio: datos.subdominio,
+        estado: 'ACTIVA',
+      });
       expect(res.body.razonSocial).toBe(datos.razonSocial); // recortada
       expect(res.body.logoUrl).toBe(`/api/uploads/logos/${res.body.id}.png`);
       const bd = await prisma.empresa.findUnique({ where: { id: res.body.id } });
@@ -163,7 +177,11 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
 
   describe('CP-002 CA1 · alta válida con SVG limpio', () => {
     it('201 y logo guardado como .svg', async () => {
-      const res = await postEmpresa(datosEmpresa(), { buffer: SVG_LIMPIO, nombre: 'logo.svg', tipo: 'image/svg+xml' }).expect(201);
+      const res = await postEmpresa(datosEmpresa(), {
+        buffer: SVG_LIMPIO,
+        nombre: 'logo.svg',
+        tipo: 'image/svg+xml',
+      }).expect(201);
       expect(res.body.logoUrl).toMatch(/\.svg$/);
     });
   });
@@ -173,8 +191,15 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
       const datos = datosEmpresa();
       const creada = await postEmpresa(datos).expect(201);
       const lista = await http().get('/api/empresas').set('Cookie', cookieSuper).expect(200);
-      const fila = (lista.body as Array<Record<string, unknown>>).find((e) => e.id === creada.body.id);
-      expect(fila).toMatchObject({ razonSocial: datos.razonSocial, ruc: datos.ruc, estado: 'ACTIVA', administrador: null });
+      const fila = (lista.body as Array<Record<string, unknown>>).find(
+        (e) => e.id === creada.body.id,
+      );
+      expect(fila).toMatchObject({
+        razonSocial: datos.razonSocial,
+        ruc: datos.ruc,
+        estado: 'ACTIVA',
+        administrador: null,
+      });
     });
   });
 
@@ -218,13 +243,17 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
   });
 
   describe('CP-007 APO-4 · formato del RUC', () => {
-    it.each(['2012345678', '201234567890', '2012345678a', '', '20 12345678', '２０１２３４５６７８９'])(
-      'RUC «%s» → 400 «El RUC debe tener 11 dígitos»',
-      async (ruc) => {
-        const res = await postEmpresa({ ...datosEmpresa(), ruc }).expect(400);
-        expect(JSON.stringify(res.body.message)).toContain('El RUC debe tener 11 dígitos');
-      },
-    );
+    it.each([
+      '2012345678',
+      '201234567890',
+      '2012345678a',
+      '',
+      '20 12345678',
+      '２０１２３４５６７８９',
+    ])('RUC «%s» → 400 «El RUC debe tener 11 dígitos»', async (ruc) => {
+      const res = await postEmpresa({ ...datosEmpresa(), ruc }).expect(400);
+      expect(JSON.stringify(res.body.message)).toContain('El RUC debe tener 11 dígitos');
+    });
     it('razón social vacía o de solo espacios → 400', async () => {
       const res = await postEmpresa({ ...datosEmpresa(), razonSocial: '   ' }).expect(400);
       expect(JSON.stringify(res.body.message)).toContain('La razón social es obligatoria');
@@ -236,13 +265,21 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
   });
 
   describe('CP-008 D1 · formato del subdominio', () => {
-    it.each(['QA-HU01-MAYUS', 'qa_hu01', 'qa hu01', '-qa-hu01', 'qa-hu01-', 'qa.hu01', 'ñandú', ''])(
-      'subdominio «%s» → 400',
-      async (subdominio) => {
-        const res = await postEmpresa({ ...datosEmpresa(), subdominio }).expect(400);
-        expect(JSON.stringify(res.body.message)).toContain('El subdominio solo admite letras minúsculas, números y guiones');
-      },
-    );
+    it.each([
+      'QA-HU01-MAYUS',
+      'qa_hu01',
+      'qa hu01',
+      '-qa-hu01',
+      'qa-hu01-',
+      'qa.hu01',
+      'ñandú',
+      '',
+    ])('subdominio «%s» → 400', async (subdominio) => {
+      const res = await postEmpresa({ ...datosEmpresa(), subdominio }).expect(400);
+      expect(JSON.stringify(res.body.message)).toContain(
+        'El subdominio solo admite letras minúsculas, números y guiones',
+      );
+    });
     it('63 caracteres → 201; 64 → 400', async () => {
       const base = `${PREFIJO_SUB}${sello}-l`;
       await postEmpresa({ ...datosEmpresa(), subdominio: base.padEnd(63, 'x') }).expect(201);
@@ -254,22 +291,36 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
     it('409 «El subdominio ya está registrado»', async () => {
       const datos = datosEmpresa();
       await postEmpresa(datos).expect(201);
-      const res = await postEmpresa({ ...datosEmpresa(), subdominio: datos.subdominio }).expect(409);
+      const res = await postEmpresa({ ...datosEmpresa(), subdominio: datos.subdominio }).expect(
+        409,
+      );
       expect(res.body.message).toBe('El subdominio ya está registrado');
     });
   });
 
   describe('CP-010 D3 · tamaño del logo', () => {
     it('2 MB exactos → 201', async () => {
-      await postEmpresa(datosEmpresa(), { buffer: pngDeTamano(MB2), nombre: 'logo.png', tipo: 'image/png' }).expect(201);
+      await postEmpresa(datosEmpresa(), {
+        buffer: pngDeTamano(MB2),
+        nombre: 'logo.png',
+        tipo: 'image/png',
+      }).expect(201);
     });
     it('2 MB + 1 byte → 400 «El logo no puede superar los 2 MB»', async () => {
-      const res = await postEmpresa(datosEmpresa(), { buffer: pngDeTamano(MB2 + 1), nombre: 'logo.png', tipo: 'image/png' }).expect(400);
+      const res = await postEmpresa(datosEmpresa(), {
+        buffer: pngDeTamano(MB2 + 1),
+        nombre: 'logo.png',
+        tipo: 'image/png',
+      }).expect(400);
       expect(res.body.message).toBe('El logo no puede superar los 2 MB');
     });
     it('más de 4 MB → rechazado por multer (413) sin crear la empresa', async () => {
       const datos = datosEmpresa();
-      const res = await postEmpresa(datos, { buffer: pngDeTamano(MB2 * 2 + 1), nombre: 'logo.png', tipo: 'image/png' });
+      const res = await postEmpresa(datos, {
+        buffer: pngDeTamano(MB2 * 2 + 1),
+        nombre: 'logo.png',
+        tipo: 'image/png',
+      });
       expect(res.status).toBe(413);
       // Se registra el mensaje real para el informe (no lo exige el ticket).
       console.log(`[CP-010] mensaje 413: ${JSON.stringify(res.body.message)}`);
@@ -283,22 +334,41 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
       expect(res.body.message).toBe('El logo es obligatorio');
     });
     it('JPG renombrado a .png → 400 «El logo debe ser una imagen PNG o SVG»', async () => {
-      const res = await postEmpresa(datosEmpresa(), { buffer: JPG_FALSO, nombre: 'logo.png', tipo: 'image/png' }).expect(400);
+      const res = await postEmpresa(datosEmpresa(), {
+        buffer: JPG_FALSO,
+        nombre: 'logo.png',
+        tipo: 'image/png',
+      }).expect(400);
       expect(res.body.message).toBe('El logo debe ser una imagen PNG o SVG');
     });
     it.each([
       ['<script>', '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'],
       ['onload=', '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"></svg>'],
-      ['javascript:', '<svg xmlns="http://www.w3.org/2000/svg"><a href="javascript:alert(1)"><text>x</text></a></svg>'],
-      ['<foreignObject>', '<svg xmlns="http://www.w3.org/2000/svg"><foreignObject><iframe src="x"/></foreignObject></svg>'],
+      [
+        'javascript:',
+        '<svg xmlns="http://www.w3.org/2000/svg"><a href="javascript:alert(1)"><text>x</text></a></svg>',
+      ],
+      [
+        '<foreignObject>',
+        '<svg xmlns="http://www.w3.org/2000/svg"><foreignObject><iframe src="x"/></foreignObject></svg>',
+      ],
     ])('SVG con %s → 400', async (_n, svg) => {
-      const res = await postEmpresa(datosEmpresa(), { buffer: Buffer.from(svg), nombre: 'logo.svg', tipo: 'image/svg+xml' });
+      const res = await postEmpresa(datosEmpresa(), {
+        buffer: Buffer.from(svg),
+        nombre: 'logo.svg',
+        tipo: 'image/svg+xml',
+      });
       expect(res.status).toBe(400);
       expect(res.body.message).toBe('El SVG contiene scripts o contenido activo no permitido');
     });
     it('OBS-02 · javascript: con entidades (&#106;) pasa el filtro, pero la CSP impide ejecutarlo', async () => {
-      const svg = '<svg xmlns="http://www.w3.org/2000/svg"><a href="&#106;avascript:alert(1)"><text>x</text></a></svg>';
-      const res = await postEmpresa(datosEmpresa(), { buffer: Buffer.from(svg), nombre: 'logo.svg', tipo: 'image/svg+xml' });
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg"><a href="&#106;avascript:alert(1)"><text>x</text></a></svg>';
+      const res = await postEmpresa(datosEmpresa(), {
+        buffer: Buffer.from(svg),
+        nombre: 'logo.svg',
+        tipo: 'image/svg+xml',
+      });
       expect(res.status).toBe(201); // comportamiento observado: el filtro regex no decodifica entidades
       const logo = await http().get(res.body.logoUrl).expect(200);
       expect(logo.headers['content-security-policy']).toContain("default-src 'none'"); // mitigación
@@ -311,7 +381,11 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
 
   describe('CP-012 D3 · el logo se sirve con cabeceras de seguridad', () => {
     it('GET logoUrl → 200 image/png, CSP y nosniff; sin path traversal', async () => {
-      const creada = await postEmpresa(datosEmpresa(), { buffer: PNG_1X1, nombre: '../../evil.png', tipo: 'image/png' }).expect(201);
+      const creada = await postEmpresa(datosEmpresa(), {
+        buffer: PNG_1X1,
+        nombre: '../../evil.png',
+        tipo: 'image/png',
+      }).expect(201);
       expect(creada.body.logoUrl).toBe(`/api/uploads/logos/${creada.body.id}.png`);
       const logo = await http().get(creada.body.logoUrl).expect(200);
       expect(logo.headers['content-type']).toContain('image/png');
@@ -319,7 +393,11 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
       expect(logo.headers['x-content-type-options']).toBe('nosniff');
     });
     it('SVG servido con CSP que bloquea scripts', async () => {
-      const creada = await postEmpresa(datosEmpresa(), { buffer: SVG_LIMPIO, nombre: 'l.svg', tipo: 'image/svg+xml' }).expect(201);
+      const creada = await postEmpresa(datosEmpresa(), {
+        buffer: SVG_LIMPIO,
+        nombre: 'l.svg',
+        tipo: 'image/svg+xml',
+      }).expect(201);
       const logo = await http().get(creada.body.logoUrl).expect(200);
       expect(logo.headers['content-type']).toContain('image/svg+xml');
       expect(logo.headers['content-security-policy']).toContain("default-src 'none'");
@@ -329,14 +407,20 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
   describe('CP-013 CA3 · se crea el primer administrador con contraseña temporal', () => {
     it('201: rol ADMINISTRADOR_EMPRESA, ligado a la empresa, debe cambiarla y solo el hash en BD', async () => {
       const { empresa, admin } = await crearEmpresaConAdmin();
-      expect(admin.usuario).toMatchObject({ empresaId: empresa.id, rol: 'ADMINISTRADOR_EMPRESA', debeCambiarPassword: true });
+      expect(admin.usuario).toMatchObject({
+        empresaId: empresa.id,
+        rol: 'ADMINISTRADOR_EMPRESA',
+        debeCambiarPassword: true,
+      });
       expect(admin.passwordTemporal).toMatch(/^[A-HJ-NP-Za-km-z2-9]{12}$/);
       const bd = await prisma.usuario.findUniqueOrThrow({ where: { id: admin.usuario.id } });
       expect(bd.empresaId).toBe(empresa.id);
       expect(bd.passwordHash).not.toContain(admin.passwordTemporal);
       expect(bd.passwordHash).toMatch(/^\$argon2id\$/);
       const lista = await http().get('/api/empresas').set('Cookie', cookieSuper).expect(200);
-      const fila = (lista.body as Array<{ id: string; administrador: { email: string } | null }>).find((e) => e.id === empresa.id);
+      const fila = (
+        lista.body as Array<{ id: string; administrador: { email: string } | null }>
+      ).find((e) => e.id === empresa.id);
       expect(fila?.administrador?.email).toBe(admin.usuario.email);
       expect(JSON.stringify(lista.body)).not.toContain(admin.passwordTemporal);
     });
@@ -359,10 +443,22 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
     });
     it('empresa inexistente → 404; id no UUID → 400; correo inválido → 400', async () => {
       const cuerpo = { nombres: 'A', apellidos: 'B', email: 'a@qa-hu01.test' };
-      await http().post('/api/empresas/7b0c2f9e-1d3a-4c5b-9e8f-0a1b2c3d4e5f/administrador').set('Cookie', cookieSuper).send(cuerpo).expect(404);
-      await http().post('/api/empresas/123/administrador').set('Cookie', cookieSuper).send(cuerpo).expect(400);
+      await http()
+        .post('/api/empresas/7b0c2f9e-1d3a-4c5b-9e8f-0a1b2c3d4e5f/administrador')
+        .set('Cookie', cookieSuper)
+        .send(cuerpo)
+        .expect(404);
+      await http()
+        .post('/api/empresas/123/administrador')
+        .set('Cookie', cookieSuper)
+        .send(cuerpo)
+        .expect(400);
       const creada = await postEmpresa(datosEmpresa()).expect(201);
-      await http().post(`/api/empresas/${creada.body.id}/administrador`).set('Cookie', cookieSuper).send({ ...cuerpo, email: 'no-es-correo' }).expect(400);
+      await http()
+        .post(`/api/empresas/${creada.body.id}/administrador`)
+        .set('Cookie', cookieSuper)
+        .send({ ...cuerpo, email: 'no-es-correo' })
+        .expect(400);
     });
   });
 
@@ -376,7 +472,11 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
         .set('Cookie', cookieSuper)
         .send({ nombres: 'X', apellidos: 'Y', email: 'x@qa-hu01.test', [campo]: valor })
         .expect(400);
-      expect(await prisma.usuario.count({ where: { empresaId: { in: [creada.body.id, otra.body.id] } } })).toBe(0);
+      expect(
+        await prisma.usuario.count({
+          where: { empresaId: { in: [creada.body.id, otra.body.id] } },
+        }),
+      ).toBe(0);
     });
   });
 
@@ -384,7 +484,11 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
     it('el admin de A inicia sesión en A y no ve empresas ni usuarios de B', async () => {
       const A = await crearEmpresaConAdmin();
       const B = await crearEmpresaConAdmin();
-      const { res, cookie } = await login(A.admin.usuario.usuario, A.admin.passwordTemporal, A.datos.subdominio);
+      const { res, cookie } = await login(
+        A.admin.usuario.usuario,
+        A.admin.passwordTemporal,
+        A.datos.subdominio,
+      );
       expect(res.status).toBe(200);
       expect(res.body.user.debeCambiarPassword).toBe(true);
 
@@ -398,13 +502,20 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
 
       // Su listado de usuarios solo trae usuarios de A
       // HU-10 exige al menos un filtro: los dos admins se llaman «Ana»
-      const usuarios = await http().get('/api/usuarios?nombre=Ana').set('Cookie', cookie).expect(200);
+      const usuarios = await http()
+        .get('/api/usuarios?nombre=Ana')
+        .set('Cookie', cookie)
+        .expect(200);
       const items = usuarios.body.items as Array<{ id: string }>;
       expect(items.map((u) => u.id)).toContain(A.admin.usuario.id);
       expect(items.map((u) => u.id)).not.toContain(B.admin.usuario.id);
 
       // La contraseña de A no abre la empresa B
-      const cruzado = await login(A.admin.usuario.usuario, A.admin.passwordTemporal, B.datos.subdominio);
+      const cruzado = await login(
+        A.admin.usuario.usuario,
+        A.admin.passwordTemporal,
+        B.datos.subdominio,
+      );
       expect(cruzado.res.status).toBe(401);
     });
   });
@@ -413,11 +524,18 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
     it('sin sesión → 401 en listar, crear y crear administrador', async () => {
       await http().get('/api/empresas').expect(401);
       await postEmpresa(datosEmpresa(), undefined, '').expect(401);
-      await http().post('/api/empresas/7b0c2f9e-1d3a-4c5b-9e8f-0a1b2c3d4e5f/administrador').send({}).expect(401);
+      await http()
+        .post('/api/empresas/7b0c2f9e-1d3a-4c5b-9e8f-0a1b2c3d4e5f/administrador')
+        .send({})
+        .expect(401);
     });
     it('con sesión de ADMINISTRADOR_EMPRESA → 403 al crear empresa', async () => {
       const A = await crearEmpresaConAdmin();
-      const { cookie } = await login(A.admin.usuario.usuario, A.admin.passwordTemporal, A.datos.subdominio);
+      const { cookie } = await login(
+        A.admin.usuario.usuario,
+        A.admin.passwordTemporal,
+        A.datos.subdominio,
+      );
       await postEmpresa(datosEmpresa(), undefined, cookie).expect(403);
     });
   });

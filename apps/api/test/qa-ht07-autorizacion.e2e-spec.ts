@@ -60,9 +60,7 @@ describe('APO-347 · Autorización HTTP en NestJS', () => {
   });
 
   function consultar(
-    usuarioSesion: Partial<
-      Omit<typeof sesion, 'tenantId' | 'sedeId' | 'areaId'>
-    > & {
+    usuarioSesion: Partial<Omit<typeof sesion, 'tenantId' | 'sedeId' | 'areaId'>> & {
       tenantId?: string | null;
       sedeId?: string | null;
       areaId?: string | null;
@@ -101,9 +99,7 @@ describe('APO-347 · Autorización HTTP en NestJS', () => {
       activo: true,
     };
     const predicado = { where: expect.objectContaining(where) };
-    expect(usuario.findMany).toHaveBeenCalledWith(
-      expect.objectContaining(predicado),
-    );
+    expect(usuario.findMany).toHaveBeenCalledWith(expect.objectContaining(predicado));
     expect(usuario.count).toHaveBeenCalledWith(predicado);
   });
 

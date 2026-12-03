@@ -91,6 +91,7 @@ export class MaterialesService {
           tx.materialCapacitacion.create({
             data: {
               id: materialId,
+              empresaId: curso.empresaId,
               capacitacionId: id,
               creadoPorId: s.id,
               clienteId: dto.clienteId,

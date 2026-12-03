@@ -7,8 +7,10 @@ export function StatusBadge({ activo, children }: { activo: boolean; children: R
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[5px] px-[9px] py-1 text-[12px] font-medium leading-none',
-        activo ? 'bg-ds-active-bg text-ds-active' : 'bg-ds-inactive-bg text-ds-inactive',
+        'inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none',
+        activo
+          ? 'border-ds-active/15 bg-ds-active-bg text-ds-active'
+          : 'border-ds-inactive/15 bg-ds-inactive-bg text-ds-inactive',
       )}
     >
       <span aria-hidden className="size-1.5 rounded-full bg-current" />
@@ -30,14 +32,17 @@ export function StatCard({
   nota?: string
 }) {
   return (
-    <div className="min-w-0 rounded-ds-card border border-ds-border bg-ds-surface p-4">
+    <div className="min-w-0 rounded-ds-card border border-transparent bg-ds-surface p-5">
       <div className="flex items-start justify-between gap-2">
         <p className="text-[13px] font-medium text-ds-text-secondary">{etiqueta}</p>
-        <span aria-hidden className="text-ds-text-secondary [&_svg]:size-[18px]">
+        <span
+          aria-hidden
+          className="flex size-10 items-center justify-center rounded-full bg-[#202b31] text-white [&_svg]:size-[19px]"
+        >
           {icono}
         </span>
       </div>
-      <p className="mt-2 text-[29px] font-semibold leading-tight tracking-[-0.5px] text-ds-text">
+      <p className="mt-2 text-[29px] font-semibold leading-tight tracking-[-1px] text-ds-text">
         {valor === null ? (
           <span
             className="inline-block h-[30px] w-12 animate-pulse rounded bg-ds-secondary align-middle"
@@ -91,20 +96,20 @@ export function DataPanel({
   return (
     <section
       aria-label={titulo}
-      className="min-w-0 overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface"
+      className="min-w-0 overflow-hidden rounded-ds-card border border-transparent bg-ds-surface"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
-        <h2 className="text-[16px] font-semibold text-ds-text">{titulo}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
+        <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ds-text">{titulo}</h2>
         {contador && (
           <p className="text-[12px] text-ds-text-secondary" aria-live="polite">
             {contador}
           </p>
         )}
       </div>
-      {toolbar && <div className="p-4">{toolbar}</div>}
+      {toolbar && <div className="px-5 pb-5 pt-4">{toolbar}</div>}
       {children}
       {pie && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ds-border px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ds-border px-5 py-3">
           {pie}
         </div>
       )}
@@ -129,20 +134,20 @@ export function DataTable({
 }) {
   return (
     <>
-      <div className="w-full overflow-x-auto border-t border-ds-border">
+      <div className="apollo-table-viewport mx-3 mb-3 w-[calc(100%-1.5rem)] overflow-x-auto rounded-[17px] bg-white/75">
         <table
           aria-label={etiqueta}
           aria-busy={ocupada || undefined}
-          className="w-full min-w-[860px] border-collapse text-left text-[13px]"
+          className="apollo-table w-full min-w-[860px] border-collapse text-left text-[13px]"
         >
           <thead>
-            <tr className="bg-ds-input">
+            <tr>
               {columnas.map((c) => (
                 <th
                   key={c.titulo}
                   scope="col"
                   className={cn(
-                    'h-11 whitespace-nowrap px-4 text-[12px] font-medium text-ds-text-secondary',
+                    'h-12 whitespace-nowrap px-5 text-[11px] font-semibold text-ds-text-secondary',
                     c.className,
                   )}
                 >
@@ -151,14 +156,10 @@ export function DataTable({
               ))}
             </tr>
           </thead>
-          <tbody
-            className={cn('divide-y divide-ds-border transition-opacity', ocupada && 'opacity-60')}
-          >
-            {children}
-          </tbody>
+          <tbody className={cn('transition-opacity', ocupada && 'opacity-60')}>{children}</tbody>
         </table>
       </div>
-      {estado && <div className="border-t border-ds-border">{estado}</div>}
+      {estado && <div>{estado}</div>}
     </>
   )
 }
@@ -241,7 +242,7 @@ export function Pagination({
             className={cn(
               base,
               n === pagina
-                ? 'bg-ds-primary font-medium text-primary-foreground'
+                ? 'bg-ds-primary font-medium text-white'
                 : 'text-ds-text hover:bg-ds-secondary',
             )}
           >
@@ -275,7 +276,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.6px] text-ds-text">
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-1px] text-[#152a36]">
           {titulo}
         </h1>
         <p className="mt-1 text-[14px] text-ds-text-secondary">{descripcion}</p>

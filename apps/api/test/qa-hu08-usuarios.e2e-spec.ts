@@ -41,7 +41,10 @@ function credencialesQa() {
 let secuencia = 0;
 const sello = Date.now().toString().slice(-5);
 let dniSec = 0;
-const nuevoDni = () => String(40000000 + Number(sello) * 10 + ++dniSec).padStart(8, '0').slice(-8);
+const nuevoDni = () =>
+  String(40000000 + Number(sello) * 10 + ++dniSec)
+    .padStart(8, '0')
+    .slice(-8);
 
 interface Empresa {
   id: string;
@@ -91,7 +94,11 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       await http()
         .post(`/api/empresas/${empresa.id}/administrador`)
         .set('Cookie', cookieSuper)
-        .send({ nombres: 'Ana', apellidos: `Admin ${secuencia}`, email: `admin${secuencia}@qa-hu08.test` })
+        .send({
+          nombres: 'Ana',
+          apellidos: `Admin ${secuencia}`,
+          email: `admin${secuencia}@qa-hu08.test`,
+        })
         .expect(201)
     ).body;
     const { res, cookie } = await login(admin.usuario.usuario, admin.passwordTemporal, subdominio);
@@ -101,10 +108,22 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       prisma.area.create({ data: { empresaId: empresa.id, nombre: 'Área QA' } }),
       prisma.puesto.create({ data: { empresaId: empresa.id, nombre: 'Puesto QA' } }),
     ]);
-    return { id: empresa.id, subdominio, cookieAdmin: cookie, adminId: admin.usuario.id, sedeId: sede.id, areaId: area.id, puestoId: puesto.id };
+    return {
+      id: empresa.id,
+      subdominio,
+      cookieAdmin: cookie,
+      adminId: admin.usuario.id,
+      sedeId: sede.id,
+      areaId: area.id,
+      puestoId: puesto.id,
+    };
   }
 
-  type Cuerpo = Record<string, unknown> & { usuario: string; numeroDocumento: string; email?: string };
+  type Cuerpo = Record<string, unknown> & {
+    usuario: string;
+    numeroDocumento: string;
+    email?: string;
+  };
   const cuerpo = (E: Empresa, extra: Record<string, unknown> = {}): Cuerpo => ({
     nombres: 'Luis Alberto',
     apellidos: 'Quispe Mamani',
@@ -128,7 +147,9 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
     const modulo = await Test.createTestingModule({ imports: [AppModule] }).compile();
     const nest = modulo.createNestApplication<NestExpressApplication>();
     nest.setGlobalPrefix('api');
-    nest.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
+    nest.useGlobalPipes(
+      new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
+    );
     await nest.init();
     app = nest;
     prisma = app.get(PrismaService);
@@ -149,9 +170,13 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
     const ids = empresas.map((e) => e.id);
     await prisma.sesion.deleteMany({ where: { empresaId: { in: ids } } });
     await prisma.$transaction(async (tx) => {
-      await tx.$executeRawUnsafe('ALTER TABLE "auditoria_empresas" DISABLE TRIGGER auditoria_empresas_sin_cambios');
+      await tx.$executeRawUnsafe(
+        'ALTER TABLE "auditoria_empresas" DISABLE TRIGGER auditoria_empresas_sin_cambios',
+      );
       await tx.auditoriaEmpresa.deleteMany({ where: { empresaId: { in: ids } } });
-      await tx.$executeRawUnsafe('ALTER TABLE "auditoria_empresas" ENABLE TRIGGER auditoria_empresas_sin_cambios');
+      await tx.$executeRawUnsafe(
+        'ALTER TABLE "auditoria_empresas" ENABLE TRIGGER auditoria_empresas_sin_cambios',
+      );
     });
     await prisma.usuario.deleteMany({ where: { empresaId: { in: ids } } });
     await prisma.sede.deleteMany({ where: { empresaId: { in: ids } } });
@@ -163,7 +188,9 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       const nombre = e.logoUrl?.split('/').pop();
       if (nombre) await unlink(join(LOGOS_DIR, nombre)).catch(() => undefined);
     }
-    expect(await prisma.empresa.count({ where: { subdominio: { startsWith: PREFIJO_SUB } } })).toBe(0);
+    expect(await prisma.empresa.count({ where: { subdominio: { startsWith: PREFIJO_SUB } } })).toBe(
+      0,
+    );
     await app.close();
   });
 
@@ -196,8 +223,14 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
   describe('CP-040 CA1/D1 · alta con carné de extranjería y sin correo', () => {
     it('201 con CE de 9 y de 12 caracteres; correo null', async () => {
       for (const ce of [`C${sello}123`.slice(0, 9), `X${sello}ABCDEF`.slice(0, 12)]) {
-        const res = await crear(A, cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce })).expect(201);
-        expect(res.body.usuario).toMatchObject({ tipoDocumento: 'CE', numeroDocumento: ce, email: null });
+        const res = await crear(A, cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce })).expect(
+          201,
+        );
+        expect(res.body.usuario).toMatchObject({
+          tipoDocumento: 'CE',
+          numeroDocumento: ce,
+          email: null,
+        });
       }
     });
   });
@@ -212,7 +245,10 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
         .set('Cookie', A.cookieAdmin)
         .expect(200);
       expect(lista.body.total).toBe(1);
-      expect(lista.body.items[0]).toMatchObject({ usuario: body.usuario, numeroDocumento: body.numeroDocumento });
+      expect(lista.body.items[0]).toMatchObject({
+        usuario: body.usuario,
+        numeroDocumento: body.numeroDocumento,
+      });
       const texto = JSON.stringify(lista.body);
       expect(texto).not.toContain('passwordHash');
       expect(texto).not.toContain(passwordTemporal);
@@ -225,13 +261,23 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       const { passwordTemporal } = (await crear(A, body).expect(201)).body;
       const { res, cookie } = await login(body.usuario, passwordTemporal, A.subdominio);
       expect(res.status).toBe(200);
-      expect(res.body.user).toMatchObject({ username: body.usuario, role: 'SUPERVISOR', debeCambiarPassword: true });
+      expect(res.body.user).toMatchObject({
+        username: body.usuario,
+        role: 'SUPERVISOR',
+        debeCambiarPassword: true,
+      });
       const me = await http().get('/api/auth/me').set('Cookie', cookie);
       expect(JSON.stringify(me.body)).not.toContain(passwordTemporal);
-      const lista = await http().get('/api/usuarios').query({ nombre: 'Quispe' }).set('Cookie', A.cookieAdmin).expect(200);
+      const lista = await http()
+        .get('/api/usuarios')
+        .query({ nombre: 'Quispe' })
+        .set('Cookie', A.cookieAdmin)
+        .expect(200);
       expect(JSON.stringify(lista.body)).not.toContain(passwordTemporal);
       // Otra clave incorrecta no entra (la temporal es la única válida).
-      expect((await login(body.usuario, `${passwordTemporal}x`, A.subdominio)).res.status).toBe(401);
+      expect((await login(body.usuario, `${passwordTemporal}x`, A.subdominio)).res.status).toBe(
+        401,
+      );
     });
   });
 
@@ -251,15 +297,20 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       const body = cuerpo(A, extra);
       const res = await crear(A, body).expect(400);
       expect(JSON.stringify(res.body.message)).toContain(mensaje);
-      expect(await prisma.usuario.count({ where: { empresaId: A.id, usuario: body.usuario } })).toBe(0);
+      expect(
+        await prisma.usuario.count({ where: { empresaId: A.id, usuario: body.usuario } }),
+      ).toBe(0);
     });
   });
 
   describe('CP-044 D1 · DNI de 8 dígitos', () => {
-    it.each(['1234567', '123456789', '1234567A', '1234 567', '12.34567'])('DNI "%s" → 400', async (dni) => {
-      const res = await crear(A, cuerpo(A, { numeroDocumento: dni })).expect(400);
-      expect(JSON.stringify(res.body.message)).toContain('El DNI debe tener 8 dígitos');
-    });
+    it.each(['1234567', '123456789', '1234567A', '1234 567', '12.34567'])(
+      'DNI "%s" → 400',
+      async (dni) => {
+        const res = await crear(A, cuerpo(A, { numeroDocumento: dni })).expect(400);
+        expect(JSON.stringify(res.body.message)).toContain('El DNI debe tener 8 dígitos');
+      },
+    );
     it('8 dígitos con ceros iniciales y espacios alrededor → 201 sin espacios', async () => {
       const dni = `00${sello}9`.slice(0, 8);
       const res = await crear(A, cuerpo(A, { numeroDocumento: ` ${dni} ` })).expect(201);
@@ -268,13 +319,22 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
   });
 
   describe('CP-045 D1 · carné de extranjería alternativo', () => {
-    it.each(['C1234567', 'C123456789012', 'C1234-5678', 'C1234 5678'])('CE "%s" → 400', async (ce) => {
-      const res = await crear(A, cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce })).expect(400);
-      expect(JSON.stringify(res.body.message)).toContain('El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos');
-    });
+    it.each(['C1234567', 'C123456789012', 'C1234-5678', 'C1234 5678'])(
+      'CE "%s" → 400',
+      async (ce) => {
+        const res = await crear(A, cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce })).expect(
+          400,
+        );
+        expect(JSON.stringify(res.body.message)).toContain(
+          'El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos',
+        );
+      },
+    );
     it('minúsculas se guardan en mayúsculas', async () => {
       const ce = `ce${sello}xyz`.slice(0, 10);
-      const res = await crear(A, cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce })).expect(201);
+      const res = await crear(A, cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce })).expect(
+        201,
+      );
       expect(res.body.usuario.numeroDocumento).toBe(ce.toUpperCase());
     });
   });
@@ -289,7 +349,10 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
 
       const ce = `D${sello}777`.slice(0, 9);
       await crear(A, cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce })).expect(201);
-      const res2 = await crear(A, cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce.toLowerCase() })).expect(409);
+      const res2 = await crear(
+        A,
+        cuerpo(A, { tipoDocumento: 'CE', numeroDocumento: ce.toLowerCase() }),
+      ).expect(409);
       expect(res2.body.message).toBe(MSJ_CE_DUP);
     });
   });
@@ -312,14 +375,18 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       );
       const estados = respuestas.map((r) => r.status).sort();
       expect(estados).toEqual([201, 409, 409, 409, 409]);
-      for (const r of respuestas.filter((x) => x.status === 409)) expect(r.body.message).toBe(MSJ_DNI_DUP);
+      for (const r of respuestas.filter((x) => x.status === 409))
+        expect(r.body.message).toBe(MSJ_DNI_DUP);
       expect(await filas(A.id, dni)).toBe(1);
     });
     it('5 POST en paralelo con el mismo usuario → 1 creado y 4 × 409 con el aviso del usuario', async () => {
       const usuario = `carrera${sello}`;
-      const respuestas = await Promise.all(Array.from({ length: 5 }, () => crear(A, cuerpo(A, { usuario }))));
+      const respuestas = await Promise.all(
+        Array.from({ length: 5 }, () => crear(A, cuerpo(A, { usuario }))),
+      );
       expect(respuestas.map((r) => r.status).sort()).toEqual([201, 409, 409, 409, 409]);
-      for (const r of respuestas.filter((x) => x.status === 409)) expect(r.body.message).toBe(MSJ_USUARIO_DUPLICADO);
+      for (const r of respuestas.filter((x) => x.status === 409))
+        expect(r.body.message).toBe(MSJ_USUARIO_DUPLICADO);
     });
   });
 
@@ -343,11 +410,16 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       for (const u of esperado) {
         const s = await sugerir(E, 'Juan Carlos', 'Pérez Rojas').expect(200);
         expect(s.body.usuario).toBe(u);
-        await crear(E, cuerpo(E, { nombres: 'Juan Carlos', apellidos: 'Pérez Rojas', usuario: s.body.usuario })).expect(201);
+        await crear(
+          E,
+          cuerpo(E, { nombres: 'Juan Carlos', apellidos: 'Pérez Rojas', usuario: s.body.usuario }),
+        ).expect(201);
       }
     });
     it('sin tildes ni ñ y en minúsculas', async () => {
-      expect((await sugerir(A, 'Íñigo', 'Ñaupari Ávila').expect(200)).body.usuario).toBe('inaupari');
+      expect((await sugerir(A, 'Íñigo', 'Ñaupari Ávila').expect(200)).body.usuario).toBe(
+        'inaupari',
+      );
       expect((await sugerir(A, 'JOSÉ', 'MUÑOZ').expect(200)).body.usuario).toBe('jmunoz');
     });
     it('solo cuenta los usuarios de la propia empresa', async () => {
@@ -359,7 +431,13 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       expect((await sugerir(F, 'María', 'Rojas').expect(200)).body.usuario).toBe('mrojas');
     });
     it('la sugerencia siempre cumple el formato de usuario', async () => {
-      const casos: [string, string][] = [['Li', 'O'], ['A', 'B'], ['María José', 'De la Cruz Huamán'], ['---', '!!!'], ['N'.repeat(120), 'P'.repeat(120)]];
+      const casos: [string, string][] = [
+        ['Li', 'O'],
+        ['A', 'B'],
+        ['María José', 'De la Cruz Huamán'],
+        ['---', '!!!'],
+        ['N'.repeat(120), 'P'.repeat(120)],
+      ];
       for (const [n, a] of casos) {
         const s = (await sugerir(A, n, a).expect(200)).body.usuario as string;
         expect(s).toMatch(/^[a-z0-9](?:[a-z0-9._-]{1,48})[a-z0-9]$/);
@@ -373,11 +451,24 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
       const sugerido = (await sugerir(A, 'Rosa', 'Flores').expect(200)).body.usuario;
       const propio = `rosa.flores_${sello}`;
       expect(propio).not.toBe(sugerido);
-      const res = await crear(A, cuerpo(A, { nombres: 'Rosa', apellidos: 'Flores', usuario: propio })).expect(201);
+      const res = await crear(
+        A,
+        cuerpo(A, { nombres: 'Rosa', apellidos: 'Flores', usuario: propio }),
+      ).expect(201);
       expect(res.body.usuario.usuario).toBe(propio);
-      for (const malo of ['ab', 'rosa flores', '.rosa', 'rosa.', 'rosa@flores', 'ñandu', 'x'.repeat(51)]) {
+      for (const malo of [
+        'ab',
+        'rosa flores',
+        '.rosa',
+        'rosa.',
+        'rosa@flores',
+        'ñandu',
+        'x'.repeat(51),
+      ]) {
         const r = await crear(A, cuerpo(A, { usuario: malo })).expect(400);
-        expect(JSON.stringify(r.body.message)).toContain('El usuario debe tener de 3 a 50 caracteres');
+        expect(JSON.stringify(r.body.message)).toContain(
+          'El usuario debe tener de 3 a 50 caracteres',
+        );
       }
     });
   });
@@ -405,10 +496,15 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
   });
 
   describe('CP-053 Seguridad · sin escalar rol ni colar campos', () => {
-    it.each(['ADMINISTRADOR_EMPRESA', 'SUPERADMIN', 'trabajador', ''])('rol "%s" → 400', async (rol) => {
-      const res = await crear(A, cuerpo(A, { rol })).expect(400);
-      expect(JSON.stringify(res.body.message)).toContain('El rol debe ser Supervisor o Trabajador');
-    });
+    it.each(['ADMINISTRADOR_EMPRESA', 'SUPERADMIN', 'trabajador', ''])(
+      'rol "%s" → 400',
+      async (rol) => {
+        const res = await crear(A, cuerpo(A, { rol })).expect(400);
+        expect(JSON.stringify(res.body.message)).toContain(
+          'El rol debe ser Supervisor o Trabajador',
+        );
+      },
+    );
     it.each([
       ['empresaId', () => ({ empresaId: B.id })],
       ['activo', () => ({ activo: false })],

@@ -18,27 +18,27 @@
    Los componentes nuevos deben usar los nombres semánticos; ds-* queda por compatibilidad. */
 :root {
   color-scheme: light;
-  --background: #f8f9fb;
-  --foreground: #172033;
-  --card: #ffffff;
+  --background: #e4f0f6;
+  --foreground: #152a36;
+  --card: rgb(246 249 250 / 0.86);
   --card-foreground: var(--foreground);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
 
   --primary-foreground: #ffffff;
 
-  --secondary: #f0f2f6;
-  --secondary-hover: #e6e9ef;
+  --secondary: #edf5f8;
+  --secondary-hover: #d8ebf3;
   --secondary-foreground: var(--foreground);
-  --muted: #f0f2f6;
+  --muted: #edf5f8;
   /* #737D8E no alcanza AA (4.5:1) a 12–13 px sobre blanco: se usa la variante oscurecida. */
-  --muted-foreground: #626d7d;
+  --muted-foreground: #526a79;
 
-  --border: #e7e9ee;
+  --border: #dbeaf1;
   /* Borde de inputs y selects. */
-  --input: #e2e6ed;
+  --input: #c8dfe9;
   /* Fondo de inputs y selects. */
-  --field: #f7f8fa;
+  --field: #f9fcfd;
 
   /* Estados: fijos, no personalizables por empresa (significado de cumplimiento). */
   --destructive: #b42330;
@@ -57,10 +57,10 @@
 
 :root,
 [data-marca] {
-  --primary: var(--marca-primary, #142a44);
-  --primary-hover: var(--marca-primary-hover, #20517e);
-  --accent-strong: var(--marca-accent-strong, #155ba1);
-  --accent: var(--marca-accent, #eaf2fa);
+  --primary: var(--marca-primary, #173e5c);
+  --primary-hover: var(--marca-primary-hover, #245b7c);
+  --accent-strong: var(--marca-accent-strong, #23658c);
+  --accent: var(--marca-accent, #e0f2fa);
   --accent-foreground: var(--accent-strong);
   --ring: var(--accent-strong);
 }
@@ -186,9 +186,9 @@
   --color-ds-warning-bg: var(--warning-subtle);
   --color-ds-overlay: var(--overlay);
 
-  --radius-ds-control: 6px;
-  --radius-ds-card: 9px;
-  --radius-ds-modal: 12px;
+  --radius-ds-control: 12px;
+  --radius-ds-card: 22px;
+  --radius-ds-modal: 24px;
   --shadow-ds-modal: 0 15px 50px rgba(0, 0, 0, 0.09);
   --shadow-ds-menu: 0 8px 24px rgba(20, 32, 51, 0.1);
 }
@@ -201,21 +201,21 @@
   /* Paleta Apollo (tomada del logo):
      Azul intenso #0756A6 · Azul noche #082B50 · Cian vivo #18B8D8
      Turquesa profundo #00A99D · Blanco frío #F5FAFF · Dorado #D9A441 */
-  --color-apollo-azul: #0756a6;
-  --color-apollo-noche: #082b50;
+  --color-apollo-azul: #23658c;
+  --color-apollo-noche: #173e5c;
   --color-apollo-cian: #18b8d8;
   --color-apollo-turquesa: #00a99d;
-  --color-apollo-fondo: #f5faff;
+  --color-apollo-fondo: #e4f0f6;
   --color-apollo-dorado: #d9a441;
 
   /* Superficies: tonos del blanco frío hacia el azul, de la más clara (inputs,
      cabeceras) a la más marcada (chips, botones secundarios). */
   --color-surface: var(--color-apollo-fondo);
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #eaf3fc;
-  --color-surface-container: #deecf9;
-  --color-surface-container-high: #cbe0f4;
-  --color-surface-container-highest: #b9d5ef;
+  --color-surface-container-low: #f6fbfe;
+  --color-surface-container: #e7f5fb;
+  --color-surface-container-high: #d7ecf6;
+  --color-surface-container-highest: #c5e2f0;
   --color-on-surface: var(--color-apollo-noche);
   /* Texto secundario: azul noche aclarado (la paleta no trae un gris) */
   --color-on-surface-variant: #4e6680;
@@ -261,11 +261,201 @@ body {
 
 /* Lienzo de las pantallas administrativas rediseñadas. */
 .ds-app {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 83% 3%, rgb(219 236 249 / 0.85), transparent 32rem),
+    linear-gradient(145deg, #dce8f4, #e8f2f8 55%, #dae9f1);
   color: var(--foreground);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+.dark .ds-app {
+  background: linear-gradient(145deg, #0d1624, #142136 60%, #101b2c);
+}
+
+/* Superficies compartidas por administradores, supervisor, trabajador y superadmin. */
+.apollo-shell {
+  background: #fff;
+  box-shadow: 0 18px 48px rgb(47 81 104 / 0.11);
+}
+.apollo-sidebar {
+  background: linear-gradient(180deg, #eef6fa, #e7f1f7);
+  border: 1px solid #dceaf1;
+}
+.apollo-sidebar .apollo-brand-image {
+  mix-blend-mode: multiply;
+}
+.apollo-topbar {
+  background: rgb(255 255 255 / 0.9);
+  border-bottom: 1px solid #f0f4f6;
+  backdrop-filter: blur(18px);
+}
+.apollo-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  max-width: min(45vw, 320px);
+  padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+  border: 1px solid #e5eef3;
+  border-radius: 15px;
+  background: #f5f9fb;
+}
+.apollo-company__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #327aa4;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.apollo-company__label {
+  display: block;
+  color: #526a79;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.apollo-company__name {
+  display: block;
+  overflow: hidden;
+  color: #173e5c;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-app :is(section, article).rounded-ds-card,
+.ds-app .rounded-ds-card.border {
+  backdrop-filter: blur(16px);
+}
+.apollo-metric {
+  background: rgb(242 246 248 / 0.88);
+  border: 1px solid transparent;
+  backdrop-filter: blur(16px);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.apollo-metric:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgb(52 91 113 / 0.07);
+}
+.apollo-feature {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(circle at 94% 78%, rgb(183 216 238 / 0.8), transparent 40%), #dfeef5;
+}
+.apollo-feature::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -7rem;
+  bottom: -11rem;
+  width: 24rem;
+  aspect-ratio: 1;
+  border: 2px solid rgb(124 174 204 / 0.2);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3rem rgb(255 255 255 / 0.12),
+    0 0 0 6rem rgb(255 255 255 / 0.08);
+  pointer-events: none;
+}
+.apollo-table {
+  font-variant-numeric: tabular-nums;
+}
+.apollo-table-viewport {
+  scrollbar-color: #bad5e2 transparent;
+  scrollbar-width: thin;
+}
+.apollo-table thead {
+  background: rgb(235 245 249 / 0.54);
+}
+.apollo-table thead th {
+  border-bottom: 1px solid rgb(205 226 236 / 0.55);
+  color: #576c77;
+}
+.apollo-table tbody tr {
+  border-bottom: 1px solid rgb(210 225 233 / 0.56);
+  transition: background-color 150ms ease;
+}
+.apollo-table tbody tr:last-child {
+  border-bottom: 0;
+}
+.apollo-table tbody tr:hover,
+.apollo-table tbody tr:focus-within {
+  background: rgb(226 245 252 / 0.55);
+}
+.apollo-table tbody td:first-child {
+  color: #173e5c;
+}
+
+/* El modo oscuro conserva las mismas formas y jerarquía sin superficies claras. */
+.dark .apollo-shell {
+  background: #142033;
+}
+.dark .apollo-sidebar {
+  background: linear-gradient(180deg, #1d3048, #17283d);
+  border-color: #354b63;
+}
+.dark .apollo-sidebar .apollo-brand-image {
+  mix-blend-mode: normal;
+}
+.dark .apollo-topbar {
+  background: rgb(23 34 51 / 0.92);
+  border-color: #34465e;
+}
+.dark .apollo-company {
+  background: #243348;
+  border-color: #3d526c;
+}
+.dark .apollo-company__label {
+  color: #aab9cd;
+}
+.dark .apollo-company__name {
+  color: #e7edf6;
+}
+.dark .apollo-metric {
+  background: #202f43;
+  border-color: #34465e;
+}
+.dark .apollo-feature {
+  background: radial-gradient(circle at 94% 78%, #294b65, transparent 45%), #20354a;
+}
+.dark .apollo-table thead {
+  background: #23364b;
+}
+.dark .apollo-table thead th {
+  color: #b5c7d7;
+  border-color: #40566e;
+}
+.dark .apollo-table tbody tr {
+  border-color: #34465e;
+}
+.dark .apollo-table tbody tr:hover,
+.dark .apollo-table tbody tr:focus-within {
+  background: #293d53;
+}
+.dark .apollo-table tbody td:first-child {
+  color: #e7edf6;
+}
+
+@media (max-width: 480px) {
+  .apollo-company {
+    max-width: 52vw;
+  }
+  .apollo-company__label {
+    font-size: 9px;
+  }
 }
 
 /* Iconos Lucide: trazo 1.65 px con extremos y uniones redondeados. */

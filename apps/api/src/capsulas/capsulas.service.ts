@@ -172,6 +172,7 @@ export class CapsulasService {
         throw new BadRequestException(`Una capacitación admite hasta ${MAX_CAPSULAS} cápsulas.`);
       await tx.capsula.create({
         data: {
+          empresaId: s.empresaId!,
           capacitacionId: cursoId,
           creadoPorId: s.id,
           tipo: dto.tipo,

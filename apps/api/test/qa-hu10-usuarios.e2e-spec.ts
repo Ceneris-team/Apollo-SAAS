@@ -6,8 +6,7 @@ import { hashPassword } from '../src/auth/password';
 import { Prisma } from '../src/generated/prisma/client';
 import { PrismaService } from '../src/prisma/prisma.service';
 
-const uuid = (n: number) =>
-  `49000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const uuid = (n: number) => `49000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const A = uuid(1);
 const B = uuid(2);
 const SEDE = uuid(3);
@@ -17,14 +16,7 @@ const OTRO_PUESTO = uuid(6);
 const AREA = uuid(7);
 const ADMIN = uuid(8);
 const OBJETIVO = uuid(11);
-const DNIS = [
-  '77004901',
-  '77004902',
-  '77114903',
-  '77004904',
-  '77004905',
-  '77004906',
-];
+const DNIS = ['77004901', '77004902', '77114903', '77004904', '77004905', '77004906'];
 const AND_FILTERS = {
   nombre: 'NUNEZ lucia',
   documento: '770049',
@@ -49,30 +41,20 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
       .expect(200);
     const cookies: string[] = [].concat(response.headers['set-cookie'] ?? []);
     const cookie = cookies.find((item) => item.startsWith('apollo_session='));
-    if (!cookie)
-      throw new Error('No se emitió la cookie de la sesión sintética');
+    if (!cookie) throw new Error('No se emitió la cookie de la sesión sintética');
     return cookie.split(';')[0];
   }
 
-  const buscar = (
-    query: Record<string, string | number | undefined>,
-    cookie = cookieA,
-  ) => http().get('/api/usuarios').query(query).set('Cookie', cookie);
+  const buscar = (query: Record<string, string | number | undefined>, cookie = cookieA) =>
+    http().get('/api/usuarios').query(query).set('Cookie', cookie);
 
   beforeAll(async () => {
-    const url = new URL(
-      process.env.DATABASE_URL ?? 'postgresql://invalid/invalid',
-    );
-    if (
-      url.hostname !== '127.0.0.1' ||
-      url.port !== '55449' ||
-      url.pathname !== '/apollo49'
-    ) {
+    const url = new URL(process.env.DATABASE_URL ?? 'postgresql://invalid/invalid');
+    if (url.hostname !== '127.0.0.1' || url.port !== '55449' || url.pathname !== '/apollo49') {
       throw new Error('La suite requiere la base desechable local de APO-49');
     }
     password = process.env.APO49_FIXTURE_PASSWORD ?? '';
-    if (!password)
-      throw new Error('Falta la contraseña efímera de los datos sintéticos');
+    if (!password) throw new Error('Falta la contraseña efímera de los datos sintéticos');
 
     const module = await Test.createTestingModule({
       imports: [AppModule],
@@ -158,37 +140,32 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
       })),
       skipDuplicates: true,
     });
-    const trabajadores: Prisma.UsuarioCreateManyInput[] = DNIS.map(
-      (numeroDocumento, index) => ({
-        id: uuid(11 + index),
-        empresaId: A,
-        nombres: index === 1 ? 'Diana' : 'Lucía',
-        apellidos: 'Núñez',
-        usuario: `qa49objetivo${index}`,
-        tipoDocumento: 'DNI',
-        numeroDocumento,
-        sedeId: index === 3 ? OTRA_SEDE : SEDE,
-        puestoId: index === 4 ? OTRO_PUESTO : PUESTO,
-        areaId: AREA,
-        activo: index !== 5,
-        rol: 'TRABAJADOR',
-        passwordHash,
-      }),
-    );
-    const paginables: Prisma.UsuarioCreateManyInput[] = Array.from(
-      { length: 21 },
-      (_, index) => ({
-        id: uuid(100 + index),
-        empresaId: A,
-        nombres: 'Caso Paginable',
-        apellidos: 'Homónimo',
-        usuario: `qa49pagina${index}`,
-        sedeId: index < 20 ? SEDE : OTRA_SEDE,
-        puestoId: index < 19 ? PUESTO : OTRO_PUESTO,
-        rol: 'TRABAJADOR',
-        passwordHash,
-      }),
-    );
+    const trabajadores: Prisma.UsuarioCreateManyInput[] = DNIS.map((numeroDocumento, index) => ({
+      id: uuid(11 + index),
+      empresaId: A,
+      nombres: index === 1 ? 'Diana' : 'Lucía',
+      apellidos: 'Núñez',
+      usuario: `qa49objetivo${index}`,
+      tipoDocumento: 'DNI',
+      numeroDocumento,
+      sedeId: index === 3 ? OTRA_SEDE : SEDE,
+      puestoId: index === 4 ? OTRO_PUESTO : PUESTO,
+      areaId: AREA,
+      activo: index !== 5,
+      rol: 'TRABAJADOR',
+      passwordHash,
+    }));
+    const paginables: Prisma.UsuarioCreateManyInput[] = Array.from({ length: 21 }, (_, index) => ({
+      id: uuid(100 + index),
+      empresaId: A,
+      nombres: 'Caso Paginable',
+      apellidos: 'Homónimo',
+      usuario: `qa49pagina${index}`,
+      sedeId: index < 20 ? SEDE : OTRA_SEDE,
+      puestoId: index < 19 ? PUESTO : OTRO_PUESTO,
+      rol: 'TRABAJADOR',
+      passwordHash,
+    }));
     await prisma.usuario.createMany({
       data: [
         ...trabajadores,
@@ -205,8 +182,7 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
       skipDuplicates: true,
     });
     const cuentasAlba = 2;
-    const cantidadRelleno =
-      10_000 - cuentasAlba - trabajadores.length - paginables.length;
+    const cantidadRelleno = 10_000 - cuentasAlba - trabajadores.length - paginables.length;
     for (let start = 0; start < cantidadRelleno; start += 500) {
       const length = Math.min(500, cantidadRelleno - start);
       await prisma.usuario.createMany({
@@ -215,9 +191,7 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
           return {
             empresaId: A,
             nombres: ['María', 'José', 'Julián', 'Sara'][i % 4],
-            apellidos: ['Torres', 'Quispe', 'Pérez', 'Rojas'][
-              Math.floor(i / 4) % 4
-            ],
+            apellidos: ['Torres', 'Quispe', 'Pérez', 'Rojas'][Math.floor(i / 4) % 4],
             usuario: `qa49volumen${i}`,
             tipoDocumento: 'DNI',
             numeroDocumento: String(88000000 + i),
@@ -232,9 +206,7 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
         skipDuplicates: true,
       });
     }
-    expect(await prisma.usuario.count({ where: { empresaId: A } })).toBe(
-      10_000,
-    );
+    expect(await prisma.usuario.count({ where: { empresaId: A } })).toBe(10_000);
     cookieA = await login('qa49admin', 'qa-apo49-alba');
     cookieB = await login('qa49admin', 'qa-apo49-brisa');
   }, 120_000);
@@ -260,30 +232,22 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
       for (const { query, ids } of escenarios) {
         const { body } = await buscar(query).expect(200);
         expect(body.total).toBe(ids.length);
-        expect(body.items.map((row: { id: string }) => row.id).sort()).toEqual(
-          ids.map(uuid),
-        );
+        expect(body.items.map((row: { id: string }) => row.id).sort()).toEqual(ids.map(uuid));
       }
 
       const sede = (await buscar({ sedeId: OTRA_SEDE }).expect(200)).body;
       expect(sede.total).toBe(2495);
-      expect(
-        sede.items.every(
-          (row: { sede: { id: string } }) => row.sede.id === OTRA_SEDE,
-        ),
-      ).toBe(true);
+      expect(sede.items.every((row: { sede: { id: string } }) => row.sede.id === OTRA_SEDE)).toBe(
+        true,
+      );
       const puesto = (await buscar({ puestoId: OTRO_PUESTO }).expect(200)).body;
       expect(puesto.total).toBe(3327);
       expect(
-        puesto.items.every(
-          (row: { puesto: { id: string } }) => row.puesto.id === OTRO_PUESTO,
-        ),
+        puesto.items.every((row: { puesto: { id: string } }) => row.puesto.id === OTRO_PUESTO),
       ).toBe(true);
       const estado = (await buscar({ estado: 'inactivo' }).expect(200)).body;
       expect(estado.total).toBe(1996);
-      expect(
-        estado.items.every((row: { activo: boolean }) => !row.activo),
-      ).toBe(true);
+      expect(estado.items.every((row: { activo: boolean }) => !row.activo)).toBe(true);
     });
   });
 
@@ -291,9 +255,7 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
     it('incluye solo el usuario que cumple los cinco filtros', async () => {
       const { body } = await buscar(AND_FILTERS).expect(200);
       expect(body.total).toBe(1);
-      expect(body.items.map((row: { id: string }) => row.id)).toEqual([
-        OBJETIVO,
-      ]);
+      expect(body.items.map((row: { id: string }) => row.id)).toEqual([OBJETIVO]);
       const vacio = await buscar({
         ...AND_FILTERS,
         documento: '773333',
@@ -330,14 +292,10 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
             pagina,
             tamano: 20,
           });
-          expect(body.items).toHaveLength(
-            Math.max(0, Math.min(20, expected - 20 * (pagina - 1))),
-          );
+          expect(body.items).toHaveLength(Math.max(0, Math.min(20, expected - 20 * (pagina - 1))));
           visibles.push(...body.items.map((row: { id: string }) => row.id));
         }
-        expect(visibles).toEqual(
-          Array.from({ length: expected }, (_, i) => uuid(100 + i)),
-        );
+        expect(visibles).toEqual(Array.from({ length: expected }, (_, i) => uuid(100 + i)));
       }
     });
   });

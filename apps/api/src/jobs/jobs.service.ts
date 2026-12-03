@@ -7,11 +7,11 @@ import {
 } from '@nestjs/common';
 import { SendMessageCommand, SendMessageCommandOutput, SQSClient } from '@aws-sdk/client-sqs';
 import { randomUUID } from 'node:crypto';
+import { jobMessageSchema, type JobMessage } from '@apollo/schemas';
 import { EstadoTrabajoAsync } from '../generated/prisma/enums';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { MAX_SQS_MESSAGE_BYTES, SQS_CLIENT, SQS_QUEUE_URL } from './jobs.constants';
-import { JobMessage, validarMensajeTrabajo } from './job-message.schema';
 
 @Injectable()
 export class JobsService {
@@ -38,8 +38,8 @@ export class JobsService {
       createdAt: new Date().toISOString(),
       ...(correlationId ? { correlationId } : {}),
     };
-    if (!validarMensajeTrabajo(message)) {
-      throw new BadRequestException('The job message does not match its JSON Schema.');
+    if (!jobMessageSchema.safeParse(message).success) {
+      throw new BadRequestException('The job message does not match the shared schema.');
     }
 
     const body = JSON.stringify(message);
@@ -49,7 +49,7 @@ export class JobsService {
       );
     }
 
-    const normalizedMessage = JSON.parse(body) as JobMessage;
+    const normalizedMessage = jobMessageSchema.parse(JSON.parse(body));
     await this.prisma.trabajoAsync.create({
       data: {
         id: message.jobId,

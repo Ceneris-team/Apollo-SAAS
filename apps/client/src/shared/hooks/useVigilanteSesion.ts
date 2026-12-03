@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { apiFetch } from '../lib/sesion'
+import { useEffect, useState } from 'react'
+import { apiFetch, destinoPorRol, obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD } from '../lib/sesion'
 
 /** No renovar la sesión varias veces por un solo gesto o evento de teclado. */
 const ESPERA_MINIMA_MS = 15_000
@@ -10,18 +10,45 @@ const ESPERA_MINIMA_MS = 15_000
  * la sesión expire después de 30 minutos sin actividad.
  */
 export function useVigilanteSesion() {
+  const [estadoInicial, setEstadoInicial] = useState<'verificando' | 'lista' | 'error'>(
+    'verificando',
+  )
+
   useEffect(() => {
     let ultimaRevision = 0
     let enCurso = false
+    let verificada = false
+    let activa = true
 
     const revisar = async () => {
       if (enCurso) return
       enCurso = true
       ultimaRevision = Date.now()
       try {
-        await apiFetch('/api/auth/me')
+        const respuesta = await apiFetch('/api/auth/me')
+        if (!respuesta.ok) {
+          if (!verificada && activa) setEstadoInicial('error')
+          return
+        }
+
+        const usuario = obtenerUsuarioSesion()
+        if (!usuario) {
+          if (!verificada && activa) setEstadoInicial('error')
+          return
+        }
+        if (usuario.debeCambiarPassword && window.location.pathname !== RUTA_CAMBIAR_PASSWORD) {
+          window.location.assign(RUTA_CAMBIAR_PASSWORD)
+          return
+        }
+        if (!usuario.debeCambiarPassword && window.location.pathname === RUTA_CAMBIAR_PASSWORD) {
+          window.location.assign(destinoPorRol(usuario.role))
+          return
+        }
+
+        verificada = true
+        if (activa) setEstadoInicial('lista')
       } catch {
-        // Sin red: se vuelve a comprobar en la siguiente actividad.
+        if (!verificada && activa) setEstadoInicial('error')
       } finally {
         enCurso = false
       }
@@ -47,6 +74,7 @@ export function useVigilanteSesion() {
     window.addEventListener('scroll', alInteractuar, { passive: true })
     document.addEventListener('visibilitychange', alCambiarVisibilidad)
     return () => {
+      activa = false
       window.removeEventListener('pointerdown', alInteractuar)
       window.removeEventListener('keydown', alInteractuar)
       window.removeEventListener('touchstart', alInteractuar)
@@ -54,4 +82,6 @@ export function useVigilanteSesion() {
       document.removeEventListener('visibilitychange', alCambiarVisibilidad)
     }
   }, [])
+
+  return estadoInicial
 }

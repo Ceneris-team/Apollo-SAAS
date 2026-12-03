@@ -160,7 +160,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'EmpresasController.auditoria': superadmin,
   'EmpresasController.actualizarTema': superadmin,
   'CapacitacionesController.listar': {
-    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
   'CapacitacionesController.crear': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],

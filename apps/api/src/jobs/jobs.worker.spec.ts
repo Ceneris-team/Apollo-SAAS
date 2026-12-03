@@ -4,9 +4,9 @@ import {
   MessageSystemAttributeName,
   SQSClient,
 } from '@aws-sdk/client-sqs';
+import type { JobMessage } from '@apollo/schemas';
 import { EstadoTrabajoAsync } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
-import type { JobMessage } from './job-message.schema';
 import { JobProcessorRegistry } from './job-processor.registry';
 import { JobsWorker } from './jobs.worker';
 
