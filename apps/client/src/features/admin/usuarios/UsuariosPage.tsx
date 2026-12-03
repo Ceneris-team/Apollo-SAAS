@@ -190,7 +190,10 @@ export function UsuariosPage() {
     puestos: [],
   })
   const [errorCatalogos, setErrorCatalogos] = useState<string | null>(null)
+  // CP-076 (HU-10 CA-01): `filtros` es lo que el usuario está escribiendo; la
+  // búsqueda usa `aplicados`, que solo cambia al pulsar «Buscar» (o Enter).
   const [filtros, setFiltros] = useState(FILTROS_VACIOS)
+  const [aplicados, setAplicados] = useState(FILTROS_VACIOS)
   const [pagina, setPagina] = useState(1)
   const [version, setVersion] = useState(0)
   const [resultado, setResultado] = useState<BuscarUsuariosResponseDto | null>(null)
@@ -214,11 +217,13 @@ export function UsuariosPage() {
   const bloqueado = accesoDenegado || esAccesoDenegado(indicadores.error)
   const idPanel = useId()
   const peticion = useRef(0)
-  const claveAnterior = useRef('')
   const yo = obtenerUsuarioSesion()?.id
 
-  const { filtros: filtrosApi, aviso } = aFiltrosApi(filtros)
+  const { aviso } = aFiltrosApi(filtros)
+  const { filtros: filtrosApi } = aFiltrosApi(aplicados)
   const clave = filtrosApi ? JSON.stringify(filtrosApi) : ''
+  /** Hay cambios escritos que todavía no se buscaron. */
+  const pendientes = JSON.stringify(filtros) !== JSON.stringify(aplicados)
 
   const cargarCatalogos = useCallback(() => {
     setErrorCatalogos(null)
@@ -234,11 +239,10 @@ export function UsuariosPage() {
     cargarCatalogos()
   }, [cargarCatalogos])
 
-  // Búsqueda en vivo contra el API con debounce; ignora respuestas obsoletas.
+  // Busca con los filtros aplicados (al pulsar «Buscar», al paginar o al recargar);
+  // ignora respuestas obsoletas.
   useEffect(() => {
     if (bloqueado) return
-    const cambioFiltros = clave !== claveAnterior.current
-    claveAnterior.current = clave
     if (!clave) {
       peticion.current++
       setResultado(null)
@@ -247,36 +251,34 @@ export function UsuariosPage() {
       return
     }
     const id = ++peticion.current
-    const temporizador = window.setTimeout(
-      async () => {
-        setCargando(true)
-        try {
-          const r = await buscarUsuarios(JSON.parse(clave) as BuscarUsuariosFiltros, pagina)
-          if (id !== peticion.current) return
-          setResultado(r)
-          setError(null)
-        } catch (e) {
-          if (id !== peticion.current) return
-          setResultado(null)
-          if (esAccesoDenegado(e)) setAccesoDenegado(true)
-          else setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
-        } finally {
-          if (id === peticion.current) setCargando(false)
-        }
-      },
-      cambioFiltros ? 350 : 0,
-    )
-    return () => window.clearTimeout(temporizador)
+    void (async () => {
+      setCargando(true)
+      try {
+        const r = await buscarUsuarios(JSON.parse(clave) as BuscarUsuariosFiltros, pagina)
+        if (id !== peticion.current) return
+        setResultado(r)
+        setError(null)
+      } catch (e) {
+        if (id !== peticion.current) return
+        setResultado(null)
+        if (esAccesoDenegado(e)) setAccesoDenegado(true)
+        else setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
+      } finally {
+        if (id === peticion.current) setCargando(false)
+      }
+    })()
   }, [bloqueado, clave, pagina, version])
 
-  const actualizar = (cambios: Partial<Filtros>) => {
-    setFiltros((f) => ({ ...f, ...cambios }))
+  /** Cambia los filtros en edición; no busca hasta pulsar «Buscar». */
+  const actualizar = (cambios: Partial<Filtros>) => setFiltros((f) => ({ ...f, ...cambios }))
+  /** Aplica unos filtros y busca desde la primera página. */
+  const buscarCon = (f: Filtros) => {
+    setFiltros(f)
+    setAplicados(f)
     setPagina(1)
+    setVersion((v) => v + 1)
   }
-  const limpiar = () => {
-    setFiltros(FILTROS_VACIOS)
-    setPagina(1)
-  }
+  const limpiar = () => buscarCon(FILTROS_VACIOS)
   const recargar = () => setVersion((v) => v + 1)
 
   // HU-16: selección para el cambio masivo de puesto.
@@ -425,7 +427,7 @@ export function UsuariosPage() {
             aria-label="Buscar usuarios"
             onSubmit={(e) => {
               e.preventDefault()
-              recargar()
+              buscarCon(filtros)
             }}
           >
             <div className="flex flex-col gap-3 lg:flex-row">
@@ -478,6 +480,10 @@ export function UsuariosPage() {
                       <span className="sr-only"> activos</span>
                     </span>
                   )}
+                </Button>
+                <Button type="submit" variante={pendientes ? 'primary' : 'outline'}>
+                  <Search aria-hidden />
+                  Buscar
                 </Button>
                 {hayFiltros && (
                   <Button variante="ghost" onClick={limpiar} className="px-3">
@@ -641,9 +647,12 @@ export function UsuariosPage() {
               <EmptyState
                 icono={<Search />}
                 titulo="Busca usuarios de tu empresa"
-                descripcion="Escribe al menos 2 letras del nombre o usuario, un DNI, o aplica un filtro de estado, sede o puesto."
+                descripcion="Escribe al menos 2 letras del nombre o usuario, un DNI, o elige un filtro de estado, sede o puesto, y pulsa «Buscar»."
                 accion={
-                  <Button variante="outline" onClick={() => actualizar({ estado: 'activo' })}>
+                  <Button
+                    variante="outline"
+                    onClick={() => buscarCon({ ...FILTROS_VACIOS, estado: 'activo' })}
+                  >
                     Ver usuarios activos
                   </Button>
                 }
@@ -790,13 +799,11 @@ export function UsuariosPage() {
             notify.success('Usuario creado', r.usuario.usuario)
             void indicadores.recargar()
             // Muestra al recién creado en el listado (HU-08 CA1) buscándolo por su documento.
-            setFiltros({
+            buscarCon({
               ...FILTROS_VACIOS,
               documento: r.usuario.numeroDocumento ?? '',
               texto: r.usuario.numeroDocumento ? '' : r.usuario.usuario,
             })
-            setPagina(1)
-            recargar()
           }}
         />
       )}
