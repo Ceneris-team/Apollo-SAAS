@@ -1,0 +1,11 @@
+(node:6760) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/qa-apo43-cp117-r2.e2e-spec.ts (6.065 s)
+  √ CP-117 | el trabajador importado recibe la capacitación publicada de su puesto (2678 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        6.311 s
+Ran all test suites within paths "test/qa-apo43-cp117-r2.e2e-spec.ts".
+Test results written to: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU09\R2-81bbdb3\jest-cp117.json

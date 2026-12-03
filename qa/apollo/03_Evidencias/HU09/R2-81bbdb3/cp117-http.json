@@ -1,0 +1,106 @@
+{
+  "precondicion": {
+    "altaHttp": 201,
+    "id": "6e6d5333-9571-471e-a329-710ed3de26b0",
+    "estadoInicial": "DRAFT",
+    "estadoQA": "PUBLISHED"
+  },
+  "asignacionAntes": {
+    "http": 200,
+    "capacitacion": {
+      "id": "6e6d5333-9571-471e-a329-710ed3de26b0",
+      "titulo": "Inducción de Operador QA",
+      "estado": "PUBLISHED"
+    },
+    "asignaciones": [
+      {
+        "puestoId": "6c1f0545-1265-4e7f-938d-3a0c92e20944",
+        "puesto": "Operador QA",
+        "area": "Área QA",
+        "fechaLimite": "2026-12-17",
+        "trabajadores": 0
+      }
+    ]
+  },
+  "cargaExcel": {
+    "http": 200,
+    "totalFilas": 1,
+    "creados": 1,
+    "omitidos": 0,
+    "conError": 0
+  },
+  "trabajadorPostgres": {
+    "rol": "TRABAJADOR",
+    "puestoId": "6c1f0545-1265-4e7f-938d-3a0c92e20944",
+    "activo": true
+  },
+  "asignacionDespues": {
+    "http": 200,
+    "capacitacion": {
+      "id": "6e6d5333-9571-471e-a329-710ed3de26b0",
+      "titulo": "Inducción de Operador QA",
+      "estado": "PUBLISHED"
+    },
+    "asignaciones": [
+      {
+        "puestoId": "6c1f0545-1265-4e7f-938d-3a0c92e20944",
+        "puesto": "Operador QA",
+        "area": "Área QA",
+        "fechaLimite": "2026-12-17",
+        "trabajadores": 1
+      }
+    ]
+  },
+  "misCapacitaciones": {
+    "http": 200,
+    "trabajador": {
+      "nombres": "Ana",
+      "puesto": "Operador QA"
+    },
+    "hoy": "2026-12-03",
+    "sinPuesto": false,
+    "resumen": {
+      "total": 1,
+      "pendientes": 1,
+      "enCurso": 0,
+      "sinIntentos": 0,
+      "aprobadas": 0,
+      "soloConsulta": 0,
+      "proximoVencimiento": {
+        "id": "6e6d5333-9571-471e-a329-710ed3de26b0",
+        "titulo": "Inducción de Operador QA",
+        "diasRestantes": 14
+      }
+    },
+    "continuarId": null,
+    "capacitaciones": [
+      {
+        "id": "6e6d5333-9571-471e-a329-710ed3de26b0",
+        "titulo": "Inducción de Operador QA",
+        "descripcion": "Capacitación ficticia del CP-117",
+        "categoria": "QA",
+        "duracionMinutos": 20,
+        "estado": "PENDIENTE",
+        "avance": {
+          "porcentaje": 0,
+          "completadas": 0,
+          "total": 0
+        },
+        "nota": {
+          "mejor": null,
+          "minima": 11,
+          "intentosUsados": 0,
+          "intentosMaximos": 2,
+          "intentosRestantes": 2
+        },
+        "fechaLimite": "2026-12-17",
+        "diasRestantes": 14,
+        "urgencia": null,
+        "aprobadoEn": null,
+        "historial": false,
+        "obligatoria": true,
+        "soloConsulta": false
+      }
+    ]
+  }
+}
