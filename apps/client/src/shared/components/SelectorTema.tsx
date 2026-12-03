@@ -15,14 +15,19 @@ const OPCIONES = {
   system: { etiqueta: 'Sistema', icono: Monitor },
 } satisfies Record<ModoTema, { etiqueta: string; icono: typeof Sun }>
 
-export function SelectorTema() {
+/** `tactil`: área de 44 × 44 px para las vistas pensadas para el celular (DEF-23). */
+export function SelectorTema({ tactil = false }: { tactil?: boolean }) {
   const { modo, cambiarModo } = useModoTema()
   const { etiqueta, icono: Icono } = OPCIONES[modo]
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <IconButton etiqueta={`Cambiar tema (actual: ${etiqueta})`} tamano="sm">
+        <IconButton
+          etiqueta={`Cambiar tema (actual: ${etiqueta})`}
+          tamano="sm"
+          className={tactil ? 'size-11' : undefined}
+        >
           <Icono aria-hidden />
         </IconButton>
       </DropdownMenuTrigger>

@@ -27,6 +27,7 @@ import {
   cargarMisCapacitaciones,
   duracion,
   fechaCorta,
+  fechaCortaEnLima,
   nota,
   textoVencimiento,
 } from './misCapacitaciones'
@@ -506,14 +507,14 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           )}
           {sinIntentos && <> · usaste los {c.nota.intentosMaximos} intentos</>}
           {c.soloConsulta && <> · ya no es obligatoria</>}
-          {aprobada && c.aprobadoEn && <> · aprobada el {fechaCorta(c.aprobadoEn)}</>}
+          {aprobada && c.aprobadoEn && <> · aprobada el {fechaCortaEnLima(c.aprobadoEn)}</>}
           {!aprobada && c.fechaLimite && !u && <> · hasta el {fechaCorta(c.fechaLimite)}</>}
         </p>
         {/* En el celular, objetivos táctiles de 44 px. */}
         {accion && (
           <Button
             variante={c.estado === 'PENDIENTE' && u ? 'primary' : 'outline'}
-            className="h-11 sm:h-9"
+            className="h-11"
             onClick={() => abrir(c)}
           >
             {accion}

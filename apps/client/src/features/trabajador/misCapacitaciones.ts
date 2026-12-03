@@ -22,7 +22,19 @@ export function textoVencimiento(c: Pick<MiCapacitacionDto, 'diasRestantes' | 'e
   return `Vence en ${d} días`
 }
 
-/** "2026-12-04" → "4 dic" (sin desfase de zona horaria). */
+/**
+ * DEF-21: un instante (p. ej. la fecha de aprobación) se muestra en el día de
+ * Lima. Cortar el ISO en UTC adelanta un día lo aprobado después de las 19:00.
+ */
+export function fechaCortaEnLima(iso: string) {
+  return new Intl.DateTimeFormat('es-PE', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'America/Lima',
+  }).format(new Date(iso))
+}
+
+/** "2026-12-04" → "4 dic" (sin desfase de zona horaria). Solo para fechas sin hora. */
 export function fechaCorta(iso: string) {
   const [a, m, d] = iso.slice(0, 10).split('-').map(Number)
   return new Intl.DateTimeFormat('es-PE', {

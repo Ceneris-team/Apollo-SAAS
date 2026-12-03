@@ -6,7 +6,11 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
-import { filtroCapacitacion, filtroCapacitacionTrabajador } from '../capacitaciones/acceso';
+import {
+  filtroCapacitacion,
+  filtroCapacitacionTrabajador,
+  puestosDelTrabajador,
+} from '../capacitaciones/acceso';
 import { AlmacenMaterial } from '../materiales/almacen';
 import {
   ANCHOS_RENDER,
@@ -47,14 +51,9 @@ export class DiapositivasService {
   /** Creador o administrador según HU-17; trabajador solo lo publicado que le corresponde. */
   private async filtro(s: UsuarioSesion, cursoId: string) {
     if (s.rol !== 'TRABAJADOR') return filtroCapacitacion(s, cursoId);
-    const usuario = s.empresaId
-      ? await this.db.usuario.findFirst({
-          where: { id: s.id, empresaId: s.empresaId, activo: true },
-          select: { puestoId: true },
-        })
-      : null;
-    if (!usuario) throw new ForbiddenException();
-    return filtroCapacitacionTrabajador(s, cursoId, usuario.puestoId);
+    const puestos = await puestosDelTrabajador(this.db, s);
+    if (!puestos) throw new ForbiddenException();
+    return filtroCapacitacionTrabajador(s, cursoId, puestos);
   }
 
   /**

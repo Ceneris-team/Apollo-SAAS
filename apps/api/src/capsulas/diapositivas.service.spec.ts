@@ -36,6 +36,7 @@ describe('HU20: diapositivas de una cápsula', () => {
     capacitacion: { findFirst: jest.fn() },
     capsula: { findFirst: jest.fn() },
     usuario: { findFirst: jest.fn() },
+    historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
   };
   const almacen = {
     firmarLectura: jest.fn<Promise<string>, [string, Date, number]>((clave) =>
@@ -56,8 +57,12 @@ describe('HU20: diapositivas de una cápsula', () => {
   describe('DEF-16: el trabajador', () => {
     const trabajador: UsuarioSesion = { ...sesion, id: 'trab', rol: 'TRABAJADOR' };
 
-    it('ve las diapositivas de una capacitación publicada de su puesto o con avance', async () => {
+    it('ve lo publicado de su puesto actual y, con avance, lo de un puesto que tuvo antes', async () => {
       db.usuario.findFirst.mockResolvedValue({ puestoId: 'puesto' });
+      db.historialPuesto.findMany.mockResolvedValue([
+        { puestoAnteriorId: 'antes' },
+        { puestoAnteriorId: 'puesto' },
+      ]);
       const r = await servicio.listar(trabajador, 'c', 'k');
       expect(r.estado).toBe('LISTO');
       expect(db.capacitacion.findFirst.mock.calls[0][0].where).toEqual({
@@ -66,17 +71,19 @@ describe('HU20: diapositivas de una cápsula', () => {
         estado: 'PUBLISHED',
         OR: [
           { asignaciones: { some: { puestoId: 'puesto' } } },
-          { avances: { some: { usuarioId: 'trab' } } },
+          {
+            asignaciones: { some: { puestoId: { in: ['antes'] } } },
+            avances: { some: { usuarioId: 'trab' } },
+          },
         ],
       });
     });
 
-    it('sin puesto solo ve lo que ya empezó', async () => {
+    it('DEF-22: sin puesto ni historial no ve nada, aunque tenga avances', async () => {
       db.usuario.findFirst.mockResolvedValue({ puestoId: null });
-      await servicio.listar(trabajador, 'c', 'k');
-      expect(db.capacitacion.findFirst.mock.calls[0][0].where.OR).toEqual([
-        { avances: { some: { usuarioId: 'trab' } } },
-      ]);
+      db.historialPuesto.findMany.mockResolvedValue([]);
+      await servicio.listar(trabajador, 'c', 'k').catch(() => undefined);
+      expect(db.capacitacion.findFirst.mock.calls[0][0].where.OR).toEqual([]);
     });
 
     it('CP-225: de otra empresa o no asignada responde 404 sin firmar nada', async () => {

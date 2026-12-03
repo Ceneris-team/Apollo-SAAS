@@ -82,7 +82,7 @@ export function CapsulasCapacitacionModal({
                 <span className="min-w-0 flex-1 break-words text-sm text-ds-text">{k.titulo}</span>
                 {k.tipo === 'DIAPOSITIVAS' ? (
                   <a
-                    className="inline-flex h-11 shrink-0 items-center rounded-ds-control px-3 text-[13px] font-medium text-ds-accent hover:underline sm:h-9"
+                    className="inline-flex h-11 shrink-0 items-center rounded-ds-control px-3 text-[13px] font-medium text-ds-accent hover:underline"
                     href={rutaVisorTrabajador(datos.id, k.id)}
                   >
                     Ver diapositivas

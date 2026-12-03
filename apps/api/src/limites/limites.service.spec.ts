@@ -3,7 +3,12 @@ import { Prisma } from '../generated/prisma/client';
 import type { PrismaService } from '../prisma/prisma.service';
 import { CreditosIaService } from './creditos-ia.service';
 import { LimitesService } from './limites.service';
-import { CODIGO_LIMITE_ALCANZADO, LimiteAlcanzadoException, periodoIa } from './politica';
+import {
+  CODIGO_LIMITE_ALCANZADO,
+  LimiteAlcanzadoException,
+  periodoIa,
+  UMBRAL_BLOQUEO,
+} from './politica';
 
 const EMP = 'emp1';
 
@@ -145,6 +150,40 @@ describe('HU-03 LimitesService', () => {
       LimiteAlcanzadoException,
     );
     expect(db.avisoLimite.create).toHaveBeenCalledTimes(1);
+  });
+
+  it('DEF-24: un bloqueo antes del tope no avisa «alcanzó su límite»; el tope real sí', async () => {
+    // 248 de 250: una carga de 5 no cabe, pero el uso no llegó al límite.
+    db.usuario.count.mockResolvedValue(248);
+    await expect(limites.conLimite(EMP, 'USUARIOS', 5, jest.fn())).rejects.toThrow(
+      LimiteAlcanzadoException,
+    );
+    expect(db.avisoLimite.create.mock.calls[0][0].data).toMatchObject({
+      umbral: UMBRAL_BLOQUEO,
+      uso: 248n,
+      limite: 250n,
+    });
+    const bloqueo = db.notificacion.createMany.mock.calls[0][0].data[0];
+    expect(bloqueo.tipo).toBe('LIMITE_BLOQUEO');
+    expect(bloqueo.titulo).toBe('Se bloqueó una acción por falta de usuarios activos');
+    expect(bloqueo.titulo).not.toMatch(/alcanzó/);
+
+    // Después, un alta que deja el uso justo en 250 sí emite el aviso del 100 %.
+    db.avisoLimite.create.mockClear();
+    db.notificacion.createMany.mockClear();
+    db.usuario.count.mockResolvedValue(249);
+    await limites.conLimite(EMP, 'USUARIOS', 1, async () => 'ok');
+    expect(db.avisoLimite.create.mock.calls[0][0].data).toMatchObject({ umbral: 100, uso: 250n });
+    expect(db.notificacion.createMany.mock.calls[0][0].data[0]).toMatchObject({
+      tipo: 'LIMITE_ALCANZADO',
+      titulo: 'Tu empresa alcanzó su límite de usuarios activos',
+    });
+  });
+
+  it('DEF-24: verificar también usa el aviso de bloqueo si el uso no llegó al tope', async () => {
+    db.usuario.count.mockResolvedValue(240);
+    await expect(limites.verificar(EMP, 'USUARIOS', 40)).rejects.toThrow(LimiteAlcanzadoException);
+    expect(db.avisoLimite.create.mock.calls[0][0].data).toMatchObject({ umbral: UMBRAL_BLOQUEO });
   });
 
   it('si el límite bajó por debajo del uso, también bloquea (no borra nada)', async () => {

@@ -7,9 +7,16 @@ import {
   LimiteAlcanzadoException,
   periodoIa,
   textoAviso,
-  type Umbral,
+  type TipoAviso,
+  UMBRAL_BLOQUEO,
   umbralAlcanzado,
 } from './politica';
+
+const TIPO_NOTIFICACION = {
+  80: 'LIMITE_CERCANO',
+  100: 'LIMITE_ALCANZADO',
+  [UMBRAL_BLOQUEO]: 'LIMITE_BLOQUEO',
+} as const satisfies Record<TipoAviso, string>;
 
 type Db = Prisma.TransactionClient | PrismaService;
 
@@ -95,7 +102,7 @@ export class LimitesService {
     const n = BigInt(cantidad);
     const estado = await this.estado(this.prisma, empresaId, recurso);
     if (estado.uso + n > estado.limite) {
-      await this.avisar(empresaId, estado, 100);
+      await this.avisarBloqueo(empresaId, estado);
       throw new LimiteAlcanzadoException(estado, n);
     }
     return estado;
@@ -131,7 +138,7 @@ export class LimitesService {
       return resultado;
     } catch (error) {
       if (error instanceof LimiteAlcanzadoException) {
-        await this.avisar(empresaId, error.estado, 100);
+        await this.avisarBloqueo(empresaId, error.estado);
       }
       throw error;
     }
@@ -142,9 +149,23 @@ export class LimitesService {
    * crea una notificación para cada administrador y supervisor activo.
    * Nunca hace fallar la acción principal: los errores solo se registran.
    */
-  async avisar(empresaId: string, estado: EstadoLimite, forzar?: Umbral) {
-    const umbral = forzar ?? umbralAlcanzado(estado.uso, estado.limite);
-    if (!umbral) return;
+  async avisar(empresaId: string, estado: EstadoLimite) {
+    const umbral = umbralAlcanzado(estado.uso, estado.limite);
+    if (umbral) await this.emitir(empresaId, estado, umbral);
+  }
+
+  /**
+   * CA2 (DEF-24): al bloquear se avisa. Si el uso ya llegó al tope es el aviso
+   * «alcanzó su límite»; si no, el de «acción bloqueada», que no consume el del
+   * 100 %: ese llega cuando el uso real alcance el límite.
+   */
+  async avisarBloqueo(empresaId: string, estado: EstadoLimite) {
+    if (estado.uso >= estado.limite) await this.emitir(empresaId, estado, 100);
+    else await this.emitir(empresaId, estado, UMBRAL_BLOQUEO);
+  }
+
+  /** Crea el aviso una sola vez por ciclo y una notificación por destinatario. */
+  private async emitir(empresaId: string, estado: EstadoLimite, umbral: TipoAviso) {
     const clave = { empresaId, recurso: estado.recurso, umbral, ciclo: estado.ciclo };
     try {
       const existe = await this.prisma.avisoLimite.findUnique({
@@ -170,7 +191,7 @@ export class LimitesService {
           data: destinatarios.map((d) => ({
             empresaId,
             usuarioId: d.id,
-            tipo: umbral === 80 ? ('LIMITE_CERCANO' as const) : ('LIMITE_ALCANZADO' as const),
+            tipo: TIPO_NOTIFICACION[umbral],
             titulo,
             mensaje,
             avisoId: aviso.id,

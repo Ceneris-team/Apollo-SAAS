@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { filtroCapacitacionTrabajador } from '../capacitaciones/acceso';
+import { filtroCapacitacionTrabajador, puestosDelTrabajador } from '../capacitaciones/acceso';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { hoyEnPeru } from '../sedes/sedes.service';
@@ -80,7 +80,8 @@ export class MisCapacitacionesService {
           })
         : Promise.resolve([] as AsignacionVisible[]),
       this.db.avanceCapacitacion.findMany({
-        where: { usuarioId: s.id, capacitacion: { empresaId: s.empresaId } },
+        // DEF-22: un borrador nunca cuenta, aunque tenga avance.
+        where: { usuarioId: s.id, capacitacion: { empresaId: s.empresaId, estado: 'PUBLISHED' } },
         select: {
           capacitacionId: true,
           capsulasCompletadas: true,
@@ -140,8 +141,14 @@ export class MisCapacitacionesService {
     const asignadas = new Set(items.map((i) => i.id));
     // HU-16: lo que tiene avance pero ya no es del puesto actual (cambió de puesto).
     const consulta: typeof items = [];
+    // DEF-22: el historial necesita un antecedente válido: la capacitación tuvo
+    // que estar asignada a un puesto que el trabajador ocupó antes (HU-16).
+    const deAntes = await this.dePuestosAnteriores(
+      s,
+      avances.map((a) => a.capacitacionId).filter((id) => !asignadas.has(id)),
+    );
     for (const a of avances) {
-      if (asignadas.has(a.capacitacionId)) continue;
+      if (asignadas.has(a.capacitacionId) || !deAntes.has(a.capacitacionId)) continue;
       const item = armar(a.capacitacion, null, true);
       // CA2: lo aprobado se conserva como historial, con su nota y fecha.
       if (item.estado === 'APROBADA') items.push(item);
@@ -193,19 +200,28 @@ export class MisCapacitacionesService {
     };
   }
 
+  /** Capacitaciones (de `ids`) asignadas a algún puesto que el trabajador tuvo antes. */
+  private async dePuestosAnteriores(s: UsuarioSesion, ids: string[]) {
+    if (!ids.length) return new Set<string>();
+    const puestos = await puestosDelTrabajador(this.db, s);
+    if (!puestos?.anteriores.length) return new Set<string>();
+    const asignaciones = await this.db.asignacionCapacitacion.findMany({
+      where: { capacitacionId: { in: ids }, puestoId: { in: puestos.anteriores } },
+      select: { capacitacionId: true },
+    });
+    return new Set(asignaciones.map((a) => a.capacitacionId));
+  }
+
   /**
    * DEF-16 (HU-20): cápsulas de una capacitación visible para el trabajador, en
    * el orden del recorrido. Mismo filtro que el visor de diapositivas.
    */
   async capsulas(s: UsuarioSesion, capacitacionId: string) {
     if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
-    const usuario = await this.db.usuario.findFirst({
-      where: { id: s.id, empresaId: s.empresaId, activo: true },
-      select: { puestoId: true },
-    });
-    if (!usuario) throw new ForbiddenException();
+    const puestos = await puestosDelTrabajador(this.db, s);
+    if (!puestos) throw new ForbiddenException();
     const curso = await this.db.capacitacion.findFirst({
-      where: filtroCapacitacionTrabajador(s, capacitacionId, usuario.puestoId),
+      where: filtroCapacitacionTrabajador(s, capacitacionId, puestos),
       select: {
         id: true,
         titulo: true,

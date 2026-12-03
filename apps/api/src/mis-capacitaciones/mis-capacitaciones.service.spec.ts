@@ -30,7 +30,11 @@ describe('HU44: servicio Mis capacitaciones', () => {
     capacitacion: { findFirst: jest.fn() },
     asignacionCapacitacion: { findMany: jest.fn() },
     avanceCapacitacion: { findMany: jest.fn() },
+    historialPuesto: { findMany: jest.fn() },
   };
+  /** Asignaciones del puesto actual (lista) y de los puestos anteriores (antecedentes). */
+  let actuales: object[];
+  let deAntes: { capacitacionId: string; puestoId: string }[];
   let servicio: MisCapacitacionesService;
   beforeEach(() => {
     jest.clearAllMocks();
@@ -39,12 +43,35 @@ describe('HU44: servicio Mis capacitaciones', () => {
       puestoId: 'operario',
       puesto: { nombre: 'Operario' },
     });
-    db.asignacionCapacitacion.findMany.mockResolvedValue([
+    actuales = [
       { fechaLimite: dia('2026-12-04'), capacitacion: cap('epp') },
       { fechaLimite: dia('2026-11-30'), capacitacion: cap('extintores') },
       { fechaLimite: null, capacitacion: cap('altura') },
       { fechaLimite: dia('2026-12-01'), capacitacion: cap('aprobada') },
-    ]);
+    ];
+    // Juan fue Soldador antes de ser Operario (HU-16).
+    db.historialPuesto.findMany.mockResolvedValue([{ puestoAnteriorId: 'soldador' }]);
+    deAntes = [
+      { capacitacionId: 'anterior', puestoId: 'soldador' },
+      { capacitacionId: 'abandonada', puestoId: 'soldador' },
+    ];
+    // Como Prisma: responde según el filtro pedido.
+    db.asignacionCapacitacion.findMany.mockImplementation(
+      ({
+        where,
+      }: {
+        where: { puestoId: string | { in: string[] }; capacitacionId?: { in: string[] } };
+      }) =>
+        Promise.resolve(
+          typeof where.puestoId === 'string'
+            ? actuales
+            : deAntes.filter(
+                (a) =>
+                  (where.puestoId as { in: string[] }).in.includes(a.puestoId) &&
+                  (!where.capacitacionId || where.capacitacionId.in.includes(a.capacitacionId)),
+              ),
+        ),
+    );
     db.avanceCapacitacion.findMany.mockResolvedValue([
       {
         capacitacionId: 'altura',
@@ -243,6 +270,46 @@ describe('HU44: servicio Mis capacitaciones', () => {
     expect(r.capacitaciones).toEqual([]);
   });
 
+  it('DEF-22: no muestra como historial lo que no tiene antecedente válido', async () => {
+    db.avanceCapacitacion.findMany.mockResolvedValue([
+      // Aprobada en un curso exclusivo de Electricista: Juan nunca fue Electricista.
+      {
+        capacitacionId: 'electricista',
+        capsulasCompletadas: 4,
+        mejorNota: 17,
+        intentosUsados: 1,
+        iniciadoEn: new Date(),
+        aprobadoEn: new Date('2026-10-01T10:00:00Z'),
+        actualizadoEn: new Date(),
+        capacitacion: cap('electricista'),
+      },
+      {
+        capacitacionId: 'anterior',
+        capsulasCompletadas: 4,
+        mejorNota: 18,
+        intentosUsados: 1,
+        iniciadoEn: new Date(),
+        aprobadoEn: new Date('2026-06-01T10:00:00Z'),
+        actualizadoEn: new Date(),
+        capacitacion: cap('anterior'),
+      },
+    ]);
+    deAntes.push({ capacitacionId: 'electricista', puestoId: 'electricista' });
+    const r = await servicio.listar(sesion, ahora);
+    const historial = r.capacitaciones.filter((c) => c.historial).map((c) => c.id);
+    expect(historial).toEqual(['anterior']);
+    // Los borradores ni siquiera se leen como avance.
+    expect((db.avanceCapacitacion.findMany.mock.calls[0] as [{ where: unknown }])[0].where).toEqual(
+      { usuarioId: 'juan', capacitacion: { empresaId: 'empresa', estado: 'PUBLISHED' } },
+    );
+  });
+
+  it('DEF-22: sin puestos anteriores no hay historial aunque haya avances', async () => {
+    db.historialPuesto.findMany.mockResolvedValue([]);
+    const r = await servicio.listar(sesion, ahora);
+    expect(r.capacitaciones.some((c) => c.historial)).toBe(false);
+  });
+
   describe('DEF-16: cápsulas para abrir las diapositivas', () => {
     it('lista las cápsulas en orden con el filtro del trabajador', async () => {
       const curso = {
@@ -258,7 +325,10 @@ describe('HU44: servicio Mis capacitaciones', () => {
         estado: 'PUBLISHED',
         OR: [
           { asignaciones: { some: { puestoId: 'operario' } } },
-          { avances: { some: { usuarioId: 'juan' } } },
+          {
+            asignaciones: { some: { puestoId: { in: ['soldador'] } } },
+            avances: { some: { usuarioId: 'juan' } },
+          },
         ],
       });
     });
