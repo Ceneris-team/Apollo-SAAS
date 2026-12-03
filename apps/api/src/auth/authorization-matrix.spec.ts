@@ -3,6 +3,7 @@ import { METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { Reflector } from '@nestjs/core';
 import { AppController } from '../app.controller';
 import { CapacitacionesController } from '../capacitaciones/capacitaciones.module';
+import { EspaciosController } from '../espacios/espacios.module';
 import { EmpresasController } from '../empresas/empresas.controller';
 import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
 import { SedesController } from '../sedes/sedes.controller';
@@ -165,6 +166,19 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapacitacionesController.crear': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'CapacitacionesController.evaluar': administrador,
+  'CapacitacionesController.sugerir': administrador,
+  'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
+  'EspaciosController.capacitaciones': {
+    roles: ['SUPERVISOR'],
+    alcances: { SUPERVISOR: 'SEDE_AREA' },
+  },
+  'EspaciosController.archivos': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
+  'EspaciosController.abrirArchivo': {
+    roles: ['SUPERVISOR'],
+    alcances: { SUPERVISOR: 'SEDE_AREA' },
+  },
+  'EspaciosController.reportes': administradorOSupervisor,
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,
@@ -209,6 +223,7 @@ const controladores = [
   PreguntasController,
   MisCapacitacionesController,
   CapacitacionesController,
+  EspaciosController,
   AppController,
   AuthController,
   PerfilController,

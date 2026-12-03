@@ -1,12 +1,44 @@
-import { Body, Controller, Get, Module, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Module,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import { type CrearCapacitacion } from '@apollo/schemas';
-import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { Transform } from 'class-transformer';
+import { IsNotEmpty, IsNumber, IsString, Max, MaxLength, Min } from 'class-validator';
+import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { CapacitacionesService } from './capacitaciones.service';
 import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
+import { ContenidoIaService } from './contenido-ia.service';
+import { LimitesModule } from '../limites/limites.module';
+
+class EvaluarDto {
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  @Max(20)
+  notaMinima!: number;
+}
+
+class TemaIaDto {
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(1000)
+  tema!: string;
+}
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
 @Controller('capacitaciones')
 export class CapacitacionesController {
-  constructor(private readonly capacitaciones: CapacitacionesService) {}
+  constructor(
+    private readonly capacitaciones: CapacitacionesService,
+    private readonly ia: ContenidoIaService,
+  ) {}
   @Get()
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
   listar(@UsuarioActual() sesion: UsuarioSesion) {
@@ -19,9 +51,29 @@ export class CapacitacionesController {
   ) {
     return this.capacitaciones.crear(sesion, dto);
   }
+
+  @Roles('ADMINISTRADOR_EMPRESA')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
+  @Patch(':id/evaluacion')
+  evaluar(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: EvaluarDto,
+  ) {
+    return this.capacitaciones.evaluar(sesion, id, dto.notaMinima);
+  }
+
+  @Roles('ADMINISTRADOR_EMPRESA')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
+  @Post('sugerir-con-ia')
+  @HttpCode(200)
+  sugerir(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: TemaIaDto) {
+    return this.ia.sugerir(sesion.empresaId!, sesion.id, dto.tema);
+  }
 }
 @Module({
+  imports: [LimitesModule],
   controllers: [CapacitacionesController],
-  providers: [CapacitacionesService],
+  providers: [CapacitacionesService, ContenidoIaService],
 })
 export class CapacitacionesModule {}

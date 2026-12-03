@@ -1,16 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import {
-  BookOpen,
-  Building2,
-  CloudUpload,
-  House,
-  Layers,
-  LogOut,
-  MapPin,
-  Menu,
-  Users,
-  X,
-} from 'lucide-react'
+import { LogOut, Menu, X } from 'lucide-react'
+import { enlaceActivo, NAVEGACION, type Rol } from '../../lib/espacios'
 import { cerrarSesion, NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
 import { cn } from '../../lib/cn'
 import { LogoCompleto, LogoIcono } from '../Logo'
@@ -19,76 +9,6 @@ import { CampanaNotificaciones } from '../CampanaNotificaciones'
 import { MenuPerfil } from '../MenuPerfil'
 import { SelectorTema } from '../SelectorTema'
 import { IconButton } from '../ui/Button'
-
-type Rol = 'SUPERADMIN' | 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR' | 'TRABAJADOR'
-interface ItemNav {
-  etiqueta: string
-  href: string
-  icono: ReactNode
-}
-
-const NAVEGACION: Record<Rol, { seccion: string; items: ItemNav[] }[]> = {
-  TRABAJADOR: [
-    {
-      seccion: 'Apollo',
-      items: [
-        { etiqueta: 'Inicio', href: '/trabajador', icono: <House aria-hidden /> },
-        {
-          etiqueta: 'Mis capacitaciones',
-          href: '/trabajador/capacitaciones',
-          icono: <BookOpen aria-hidden />,
-        },
-      ],
-    },
-  ],
-  SUPERVISOR: [
-    {
-      seccion: 'Formación',
-      items: [
-        { etiqueta: 'Inicio', href: '/', icono: <House aria-hidden /> },
-        {
-          etiqueta: 'Capacitaciones',
-          href: '/supervisor/capacitaciones',
-          icono: <BookOpen aria-hidden />,
-        },
-      ],
-    },
-  ],
-  ADMINISTRADOR_EMPRESA: [
-    {
-      seccion: 'Formación',
-      items: [
-        { etiqueta: 'Inicio', href: '/', icono: <House aria-hidden /> },
-        {
-          etiqueta: 'Capacitaciones',
-          href: '/admin/capacitaciones',
-          icono: <BookOpen aria-hidden />,
-        },
-      ],
-    },
-    {
-      seccion: 'Organización',
-      items: [
-        { etiqueta: 'Usuarios', href: '/admin/usuarios', icono: <Users aria-hidden /> },
-        { etiqueta: 'Sedes', href: '/admin/sedes', icono: <MapPin aria-hidden /> },
-        {
-          etiqueta: 'Áreas y puestos',
-          href: '/admin/areas-puestos',
-          icono: <Layers aria-hidden />,
-        },
-        { etiqueta: 'Archivos', href: '/admin/archivos', icono: <CloudUpload aria-hidden /> },
-      ],
-    },
-  ],
-  SUPERADMIN: [
-    {
-      seccion: 'Plataforma',
-      items: [
-        { etiqueta: 'Empresas', href: '/superadmin/empresas', icono: <Building2 aria-hidden /> },
-      ],
-    },
-  ],
-}
 
 function Navegacion({
   rol,
@@ -115,8 +35,7 @@ function Navegacion({
           </p>
           <ul className="flex flex-col gap-1.5">
             {items.map((item) => {
-              const activo =
-                actual === item.href || (item.href !== '/' && actual.startsWith(item.href + '/'))
+              const activo = enlaceActivo(actual, item)
               return (
                 <li key={item.href}>
                   <a
@@ -132,7 +51,7 @@ function Navegacion({
                         : 'text-[#394c58] hover:bg-[#edf7fb]',
                     )}
                   >
-                    {item.icono}
+                    <item.Icono aria-hidden />
                     <span className={cn(compacta && 'sr-only')}>{item.etiqueta}</span>
                   </a>
                 </li>
@@ -179,17 +98,44 @@ export function AdminLayout({
   const botonMenu = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
 
+  function cerrarMenu() {
+    setDrawer(false)
+    requestAnimationFrame(() => botonMenu.current?.focus())
+  }
+
   useEffect(() => {
     if (!drawer) return
     panel.current?.querySelector<HTMLElement>('a, button')?.focus()
     const tecla = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setDrawer(false)
-        botonMenu.current?.focus()
+        cerrarMenu()
+      }
+      if (e.key === 'Tab') {
+        const opciones = panel.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not(:disabled)',
+        )
+        if (!opciones?.length) return
+        const primero = opciones[0]
+        const ultimo = opciones[opciones.length - 1]
+        if (e.shiftKey && document.activeElement === primero) {
+          e.preventDefault()
+          ultimo.focus()
+        } else if (!e.shiftKey && document.activeElement === ultimo) {
+          e.preventDefault()
+          primero.focus()
+        }
       }
     }
     document.addEventListener('keydown', tecla)
-    return () => document.removeEventListener('keydown', tecla)
+    const escritorio = window.matchMedia('(min-width: 48rem)')
+    const alEnsachar = () => {
+      if (escritorio.matches) setDrawer(false)
+    }
+    escritorio.addEventListener('change', alEnsachar)
+    return () => {
+      document.removeEventListener('keydown', tecla)
+      escritorio.removeEventListener('change', alEnsachar)
+    }
   }, [drawer])
 
   const nombre = usuario ?? sesion?.username ?? ''
@@ -235,7 +181,7 @@ export function AdminLayout({
           <div className="fixed inset-0 z-40 md:hidden">
             <div
               className="ds-overlay-anim absolute inset-0 bg-ds-overlay"
-              onClick={() => setDrawer(false)}
+              onClick={cerrarMenu}
               aria-hidden
             />
             <div
@@ -253,10 +199,7 @@ export function AdminLayout({
                   etiqueta="Cerrar menú"
                   tamano="sm"
                   className="text-[#173e5c] hover:bg-[#e4f3f9]"
-                  onClick={() => {
-                    setDrawer(false)
-                    botonMenu.current?.focus()
-                  }}
+                  onClick={cerrarMenu}
                 >
                   <X aria-hidden />
                 </IconButton>
@@ -270,18 +213,20 @@ export function AdminLayout({
             </div>
           </div>
         )}
-        <div className="min-w-0 flex-1">
-          <header className="apollo-topbar sticky top-0 z-20 flex min-h-20 items-center gap-3 px-5 py-3 sm:px-7 lg:px-9">
+        <div inert={drawer} className="min-w-0 flex-1">
+          <header className="apollo-topbar sticky top-0 z-20 flex min-h-16 items-center gap-2 px-3 py-3 sm:min-h-20 sm:gap-3 sm:px-7 lg:px-9">
             <IconButton
               ref={botonMenu}
               etiqueta="Abrir menú"
-              className="-ml-2 md:hidden"
+              className="shrink-0 md:hidden"
               aria-expanded={drawer}
               onClick={() => setDrawer(true)}
             >
               <Menu aria-hidden />
             </IconButton>
-            <EmpresaActual empresa={sesion?.empresa} />
+            <div className="min-w-0">
+              <EmpresaActual empresa={sesion?.empresa} />
+            </div>
             <div className="min-w-0 flex-1 text-sm font-semibold text-ds-text">
               <span className="sr-only">{modulo}</span>
             </div>
@@ -294,7 +239,7 @@ export function AdminLayout({
           <main
             id="contenido"
             tabIndex={-1}
-            className="px-5 pb-8 pt-4 focus:outline-none sm:px-7 lg:px-9 lg:pb-10 lg:pt-5"
+            className="px-4 pb-8 pt-4 focus:outline-none sm:px-7 lg:px-9 lg:pb-10 lg:pt-5"
           >
             <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-5">{children}</div>
           </main>

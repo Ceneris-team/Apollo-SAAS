@@ -1,4 +1,5 @@
 import { CapacitacionesModule } from './capacitaciones/capacitaciones.module';
+import { EspaciosModule } from './espacios/espacios.module';
 import { MaterialesModule } from './materiales/materiales.module';
 import { CapsulasModule } from './capsulas/capsulas.module';
 import { PreguntasModule } from './preguntas/preguntas.module';
@@ -20,6 +21,7 @@ import { TenantRlsInterceptor } from './prisma/tenant-rls.interceptor';
 @Module({
   imports: [
     CapacitacionesModule,
+    EspaciosModule,
     MaterialesModule,
     CapsulasModule,
     PreguntasModule,
