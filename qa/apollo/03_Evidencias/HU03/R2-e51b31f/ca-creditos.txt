@@ -1,0 +1,5 @@
+FAIL CP-273 · Consumos 100 + 10 + 2×5 = 120 de 150; el aviso del 80 % llega al cruzarlo, no antes → 150 → 30 (periodo 2026-12) · a 110: sin aviso · a 120: 
+FAIL CP-273 · Generar una capacitación (100) con 30 disponibles se bloquea y avisa → 409 LIMITE_ALCANZADO «Tu empresa no tiene créditos de IA suficientes: quedan 30 de 150 en este periodo y la operación cuesta 100.» · movimientos=3 · 
+FAIL CP-274 · Aviso de créditos al llegar al 100 % → Antes:  · saldo final: 0 · aviso: 
+
+3 verificaciones · 3 fallidas → C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU03/R2-e51b31f/ca-creditos.json

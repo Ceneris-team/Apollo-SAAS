@@ -1,0 +1,56 @@
+
+Running 1 test using 1 worker
+
+(node:25952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL CP-283 · Al subir un PDF de 1 MB sin espacio, el mensaje del límite aparece de inmediato → a los 5 s: «Esperando conexión para iniciar» · 2 intento(s) de iniciar (409 LIMITE_ALCANZADO)
+(node:25220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+FAIL CP-283 · Tiempo y texto final del bloqueo de material → a los 90 s, tras 9 intentos: «El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar. Las partes confirmadas se conservan; pulsa Reanudar.»
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+2 verificaciones · 2 fallidas · 0 observaciones
+  x  1 ..\..\qa-run\hu03-r2.spec.cjs:6:1 › HU-03 · CA-02 · mensaje de bloqueo de almacenamiento en Edge (1.6m)
+
+
+  1) ..\..\qa-run\hu03-r2.spec.cjs:6:1 › HU-03 · CA-02 · mensaje de bloqueo de almacenamiento en Edge 
+
+    Error: a los 5 s: «Esperando conexión para iniciar» · 2 intento(s) de iniciar (409 LIMITE_ALCANZADO)
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "Fallido"
+
+      17 |   for (const resultado of resultados) {
+      18 |     await test.step(resultado.cp + ' · ' + resultado.nombre, async () => {
+    > 19 |       expect.soft(resultado.resultado, resultado.obtenido).not.toBe('Fallido');
+         |                                                                ^
+      20 |     });
+      21 |   }
+      22 | });
+        at C:\Proyectos\APOLO\APO-12-retest-e51b31f\qa-run\hu03-r2.spec.cjs:19:64
+        at C:\Proyectos\APOLO\APO-12-retest-e51b31f\qa-run\hu03-r2.spec.cjs:18:5
+
+    Error: a los 90 s, tras 9 intentos: «El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar. Las partes confirmadas se conservan; pulsa Reanudar.»
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "Fallido"
+
+      17 |   for (const resultado of resultados) {
+      18 |     await test.step(resultado.cp + ' · ' + resultado.nombre, async () => {
+    > 19 |       expect.soft(resultado.resultado, resultado.obtenido).not.toBe('Fallido');
+         |                                                                ^
+      20 |     });
+      21 |   }
+      22 | });
+        at C:\Proyectos\APOLO\APO-12-retest-e51b31f\qa-run\hu03-r2.spec.cjs:19:64
+        at C:\Proyectos\APOLO\APO-12-retest-e51b31f\qa-run\hu03-r2.spec.cjs:18:5
+
+    attachment #1: Resultado original de la automatización (application/json) ──────────────────────
+    ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU03\R2-e51b31f\playwright-result\hu03-r2-HU-03-·-CA-02-·-me-d86a5-o-de-almacenamiento-en-Edge\attachments\Resultado-original-de-la-automatización-7778a679dd5c21c4b438ec4eda1b74f81e34ae3f.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\..\Apollo-SAAS\qa\apollo\03_Evidencias\HU03\R2-e51b31f\playwright-result\hu03-r2-HU-03-·-CA-02-·-me-d86a5-o-de-almacenamiento-en-Edge\error-context.md
+
+  1 failed
+    ..\..\qa-run\hu03-r2.spec.cjs:6:1 › HU-03 · CA-02 · mensaje de bloqueo de almacenamiento en Edge 

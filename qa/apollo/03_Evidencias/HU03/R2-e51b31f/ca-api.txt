@@ -1,0 +1,19 @@
+OK   CP-275 · Al llegar a 8 de 10 (80 %) se avisa a administrador y supervisor, no al trabajador → alta 201 · hu03.admin.a, hu03.sup.a
+OK   CP-275 · Texto del aviso al 80 % → Tu empresa usa el 80 % de su límite de usuarios activos | Van 8 de 10 del plan Estándar. Al llegar al 100 % se bloquearán nuevas acciones.
+OK   CP-275 · El aviso del 80 % se emite una sola vez por ciclo → alta 201 · avisos 80 %=1
+OK   CP-269 · Con 10 de 10 activos, crear un usuario se bloquea con 409 LIMITE_ALCANZADO y mensaje claro → alta 10: 201 · alta 11: 409 · LIMITE_ALCANZADO · «Tu empresa alcanzó el límite de 10 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.» · activos=10
+OK   CP-274 · Al alcanzar el límite se avisa a administrador y supervisor (una vez por ciclo) → hu03.admin.a, hu03.sup.a · avisos 100 %=1
+OK   CP-270 · Reactivar se bloquea con el límite lleno; desactivar libera cupo; reactivar un activo no consume cupo → 409 LIMITE_ALCANZADO · 200 · 200 · 409 «El usuario ya está activo» · activos=10
+FAIL CP-266 · Con 10/10 se bloquea; el superadmin sube a 12 y la siguiente alta pasa sin reiniciar la API → 409 · 500 · 201 · activos=11
+OK   CP-275 · Cambiar el límite rearma los avisos (nuevo ciclo) → avisos 80 %=2 · ciclos=80:10, 100:10, 80:12
+ERROR:  cambios_limites_empresa es de solo inserción
+CONTEXT:  PL/pgSQL function hu03_solo_insercion() line 3 at RAISE
+FAIL CP-267 · El historial guarda antes/después y autor; guardar sin cambios no crea registro; no se puede editar → undefined → undefined · undefined · registros=1 (tras guardar igual: 500) · inmutable=sí
+FAIL CP-276 · Al fijar 2 con 2 activos se avisa al instante y se bloquean altas; volver al plan (50) las permite → 500 · LIMITE_ALCANZADO · 409 · 500 · 201 · uso 3/50
+FAIL CP-272 · Subir 6 MB (81 %) avisa; subir 30 MB que no caben se bloquea con mensaje de espacio libre → 500  · avisos 80 %: hu03.admin.c, hu03.sup.c · 409 LIMITE_ALCANZADO «El archivo no cabe en el almacenamiento de tu empresa: quedan 19 MB libres de 100 MB del plan Estándar.»
+FAIL CP-272 · Cancelar la subida libera su espacio y un archivo que completa exactamente el 100 % se permite → 400  · uso 81000000 · 409 · uso 81000000 · avisos 100 %=1
+OK   CP-271 · Rechazo total de un lote que no cabe → 409 LIMITE_ALCANZADO · activos=2
+FAIL CP-274 · Aviso de usuarios al alcanzar el 100 % tras rechazar el lote → A 2/5: ["Van 2 de 5 del plan Estándar. Las nuevas acciones que lo superen se bloquean hasta liberar espacio o ampliar el plan."] · altas=201,201,201 · final=5/5 · avisos nuevos=0
+FAIL CP-274 · Aviso de almacenamiento al llegar al tope → ["Van 81 MB de 100 MB del plan Estándar. Las nuevas acciones que lo superen se bloquean hasta liberar espacio o ampliar el plan."]
+
+15 verificaciones · 7 fallidas · 0 observaciones → C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU03/R2-e51b31f/ca-api.json

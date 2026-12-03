@@ -1,0 +1,226 @@
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [NestFactory] Starting Nest application...
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] PrismaModule dependencies initialized +40ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] JwtModule dependencies initialized +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] CapacitacionesModule dependencies initialized +2ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] MisCapacitacionesModule dependencies initialized +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] OrganizacionModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] SedesModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] LimitesModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] JobsModule dependencies initialized +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] PreguntasModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] EmpresasModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] UploadsModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] CapsulasModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] MaterialesModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] AuthModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [InstanceLoader] UsuariosModule dependencies initialized +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] AppController {/api}: +8ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api, GET} route +3ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] CapacitacionesController {/api/capacitaciones}: +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] MaterialesController {/api/capacitaciones/:cursoId/materiales}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales, GET} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales, POST} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/partes/:numero, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/completar, POST} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/cancelar, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/reintentar, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/materiales/:id/reintentar-render, POST} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] LimiteMaterialController {/api/empresas/:id/limite-material}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/limite-material, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/limite-material, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] LimitesController {/api}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/planes, GET} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/uso, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/limites, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/limites, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] NotificacionesController {/api/notificaciones}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/notificaciones, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/notificaciones/leidas, PATCH} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/notificaciones/:id/leida, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] CapsulasController {/api/capacitaciones/:cursoId}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas, POST} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/orden, PUT} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/:id, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/:id, DELETE} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/:id/diapositivas, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/capsulas/:id/video, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/recorrido, GET} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] PreguntasController {/api/capacitaciones/:cursoId/preguntas}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas/:id, PUT} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas/:id, DELETE} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/capacitaciones/:cursoId/preguntas/:id/duplicar, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] MisCapacitacionesController {/api/mis-capacitaciones}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/mis-capacitaciones, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] AuthController {/api/auth}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/auth/login, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/auth/refresh, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/auth/me, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/auth/cambiar-password, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/auth/logout, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] PerfilController {/api/perfil}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil, GET} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/foto, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/foto, PUT} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/foto, DELETE} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/preferencias, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/preferencias, PUT} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/seguridad/password, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/seguridad/sesiones, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/seguridad/sesiones, DELETE} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/perfil/seguridad/sesiones/:id, DELETE} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] EmpresasController {/api/empresas}: +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/administrador, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/administrador/restablecer-password, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/suspender, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/reactivar, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/tema, PATCH} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/empresas/:id/auditoria, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] CargaUsuariosController {/api/usuarios/carga}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/carga/plantilla, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/carga, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] UsuariosController {/api/usuarios}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/sugerir, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/:id/desactivar, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/:id/reactivar, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/:id/restablecer-password, POST} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/puesto/impacto, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/puesto, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/:id/puesto, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/usuarios/:id/historial-puesto, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] CatalogosController {/api/catalogos}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/catalogos/:tipo, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/catalogos/:tipo, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] AreasController {/api/areas}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/areas, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/areas, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/areas/:id, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/areas/:id/desactivar, PATCH} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/areas/:id/reactivar, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/areas/:id, DELETE} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] PuestosController {/api/puestos}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/puestos, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/puestos, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/puestos/:id, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/puestos/:id/desactivar, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/puestos/:id/reactivar, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/puestos/:id, DELETE} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] SedesController {/api/sedes}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/sedes, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/sedes, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/sedes/:id, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/sedes/:id/desactivar, PATCH} route +1ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/sedes/:id/reactivar, PATCH} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] UploadsController {/api/uploads/multipart}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart/:id, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart/:id/parts/:partNumber/url, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart/:id/complete, POST} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/uploads/multipart/:id, DELETE} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RoutesResolver] JobsController {/api/trabajos}: +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [RouterExplorer] Mapped {/api/trabajos/errores, GET} route +0ms
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [JobsWorker] SQS polling is disabled for this process.
+[Nest] 20316  - 03/12/2026, 11:08:22 a. m.     LOG [NestApplication] Nest application successfully started +1ms
+(node:20316) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[Nest] 20316  - 03/12/2026, 11:09:01 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:09:01 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:09:01 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:09:02 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:09:02 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:09:02 a. m.   ERROR [ExceptionsHandler] S3ServiceException [InternalError]: We encountered an internal error, please try again.
+    at ProtocolLib.getErrorSchemaOrThrowBaseException (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@aws-sdk+core@3.981.2\node_modules\@aws-sdk\core\dist-cjs\submodules\protocols\index.js:79:67)
+    at S3RestXmlProtocol.handleError (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@aws-sdk+core@3.981.2\node_modules\@aws-sdk\core\dist-cjs\submodules\protocols\index.js:1390:65)
+    at S3RestXmlProtocol.deserializeResponse (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@smithy+core@3.41.1\node_modules\@smithy\core\dist-cjs\submodules\protocols\index.js:663:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@smithy+core@3.41.1\node_modules\@smithy\core\dist-cjs\submodules\schema\index.js:23:24
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@aws-sdk+middleware-sdk-s3@3.972.92\node_modules\@aws-sdk\middleware-sdk-s3\dist-cjs\submodules\s3\index.js:380:20
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@smithy+core@3.41.1\node_modules\@smithy\core\dist-cjs\submodules\retry\index.js:211:50
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@aws-sdk+middleware-sdk-s3@3.972.92\node_modules\@aws-sdk\middleware-sdk-s3\dist-cjs\submodules\s3\index.js:62:28
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@aws-sdk+middleware-sdk-s3@3.972.92\node_modules\@aws-sdk\middleware-sdk-s3\dist-cjs\submodules\s3\index.js:89:20
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@aws-sdk+core@3.981.2\node_modules\@aws-sdk\core\dist-cjs\submodules\client\index.js:138:26
+    at async S3Almacen.iniciar (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\materiales\s3.almacen.js:37:19)
+    at async MaterialesService.iniciar (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\materiales\materiales.service.js:132:34)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48 {
+  '$fault': 'server',
+  '$retryable': undefined,
+  '$metadata': {
+    httpStatusCode: 500,
+    requestId: '18EDCA320C0AAABC640D8F24',
+    extendedRequestId: undefined,
+    cfId: undefined,
+    attempts: 3,
+    totalRetryDelay: 114
+  },
+  Code: 'InternalError',
+  Resource: '/apollo-qa-hu03-r2/empresas/03030000-0000-4000-8000-000000000003/capacitaciones/03030000-0000-4000-8000-000000000201/cde530d7-4995-4b43-b404-12069ff6f43b.pdf',
+  RequestId: '18EDCA320C0AAABC640D8F24',
+  Key: 'empresas/03030000-0000-4000-8000-000000000003/capacitaciones/03030000-0000-4000-8000-000000000201/cde530d7-4995-4b43-b404-12069ff6f43b.pdf',
+  BucketName: 'apollo-qa-hu03-r2'
+}
+[Nest] 20316  - 03/12/2026, 11:10:52 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:10:52 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:10:52 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:10:53 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48
+[Nest] 20316  - 03/12/2026, 11:10:53 a. m.   ERROR [ExceptionsHandler] TypeError: Cannot read properties of null (reading 'nombres')
+    at C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:147:49
+    at Array.map (<anonymous>)
+    at LimitesEmpresaService.detalle (C:\Proyectos\APOLO\APO-12-retest-e51b31f\apps\api\dist\limites\limites-empresa.service.js:141:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:63:48

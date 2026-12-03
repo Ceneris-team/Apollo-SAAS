@@ -1,0 +1,244 @@
+{
+  "fecha": "2026-12-03T16:09:03.714Z",
+  "base": "http://127.0.0.1:3122",
+  "resultados": [
+    {
+      "cp": "CP-275",
+      "nombre": "Al llegar a 8 de 10 (80 %) se avisa a administrador y supervisor, no al trabajador",
+      "esperado": "hu03.admin.a, hu03.sup.a",
+      "obtenido": "alta 201 · hu03.admin.a, hu03.sup.a",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-275",
+      "nombre": "Texto del aviso al 80 %",
+      "esperado": "Indica recurso, uso, límite y plan",
+      "obtenido": "Tu empresa usa el 80 % de su límite de usuarios activos | Van 8 de 10 del plan Estándar. Al llegar al 100 % se bloquearán nuevas acciones.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-275",
+      "nombre": "El aviso del 80 % se emite una sola vez por ciclo",
+      "esperado": "9 de 10: sigue 1 aviso de 80 %",
+      "obtenido": "alta 201 · avisos 80 %=1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-269",
+      "nombre": "Con 10 de 10 activos, crear un usuario se bloquea con 409 LIMITE_ALCANZADO y mensaje claro",
+      "esperado": "409 · LIMITE_ALCANZADO · 10 activos",
+      "obtenido": "alta 10: 201 · alta 11: 409 · LIMITE_ALCANZADO · «Tu empresa alcanzó el límite de 10 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.» · activos=10",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-274",
+      "nombre": "Al alcanzar el límite se avisa a administrador y supervisor (una vez por ciclo)",
+      "esperado": "hu03.admin.a, hu03.sup.a · 1 aviso de 100 %",
+      "obtenido": "hu03.admin.a, hu03.sup.a · avisos 100 %=1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-270",
+      "nombre": "Reactivar se bloquea con el límite lleno; desactivar libera cupo; reactivar un activo no consume cupo",
+      "esperado": "reactivar 409 LIMITE · desactivar 200 · reactivar 200 · ya activo 409 (no LIMITE)",
+      "obtenido": "409 LIMITE_ALCANZADO · 200 · 200 · 409 «El usuario ya está activo» · activos=10",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-266",
+      "nombre": "Con 10/10 se bloquea; el superadmin sube a 12 y la siguiente alta pasa sin reiniciar la API",
+      "esperado": "antes 409 · PATCH 200 · después 201 · 11 activos",
+      "obtenido": "409 · 500 · 201 · activos=11",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-275",
+      "nombre": "Cambiar el límite rearma los avisos (nuevo ciclo)",
+      "esperado": "aviso 80 % del ciclo 12 emitido al guardar (10 de 12 = 83 %)",
+      "obtenido": "avisos 80 %=2 · ciclos=80:10, 100:10, 80:12",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-267",
+      "nombre": "El historial guarda antes/después y autor; guardar sin cambios no crea registro; no se puede editar",
+      "esperado": "anterior 10 → nuevo 12 · autor superadmin · 1 registro · UPDATE rechazado",
+      "obtenido": "undefined → undefined · undefined · registros=1 (tras guardar igual: 500) · inmutable=sí",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-276",
+      "nombre": "Al fijar 2 con 2 activos se avisa al instante y se bloquean altas; volver al plan (50) las permite",
+      "esperado": "PATCH 200 · aviso «alcanzó» · 409 · PATCH 200 · 201 · uso 3/50",
+      "obtenido": "500 · LIMITE_ALCANZADO · 409 · 500 · 201 · uso 3/50",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-272",
+      "nombre": "Subir 6 MB (81 %) avisa; subir 30 MB que no caben se bloquea con mensaje de espacio libre",
+      "esperado": "iniciar 6 MB 2xx · aviso 80 % admin y sup · 30 MB 409 LIMITE_ALCANZADO",
+      "obtenido": "500  · avisos 80 %: hu03.admin.c, hu03.sup.c · 409 LIMITE_ALCANZADO «El archivo no cabe en el almacenamiento de tu empresa: quedan 19 MB libres de 100 MB del plan Estándar.»",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-272",
+      "nombre": "Cancelar la subida libera su espacio y un archivo que completa exactamente el 100 % se permite",
+      "esperado": "cancelar 2xx · uso 75 MB · 25 MB 2xx · uso 100 MB",
+      "obtenido": "400  · uso 81000000 · 409 · uso 81000000 · avisos 100 %=1",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-271",
+      "nombre": "Rechazo total de un lote que no cabe",
+      "esperado": "409 LIMITE_ALCANZADO y 2 activos",
+      "obtenido": "409 LIMITE_ALCANZADO · activos=2",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-274",
+      "nombre": "Aviso de usuarios al alcanzar el 100 % tras rechazar el lote",
+      "esperado": "Sin aviso de 100 % a 2/5 y aviso nuevo al llegar a 5/5",
+      "obtenido": "A 2/5: [\"Van 2 de 5 del plan Estándar. Las nuevas acciones que lo superen se bloquean hasta liberar espacio o ampliar el plan.\"] · altas=201,201,201 · final=5/5 · avisos nuevos=0",
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-274",
+      "nombre": "Aviso de almacenamiento al llegar al tope",
+      "esperado": "El aviso indica 100 MB de 100 MB",
+      "obtenido": "[\"Van 81 MB de 100 MB del plan Estándar. Las nuevas acciones que lo superen se bloquean hasta liberar espacio o ampliar el plan.\"]",
+      "resultado": "Fallido"
+    }
+  ],
+  "trazas": [
+    {
+      "cp": "CP-275",
+      "paso": "alta 8 de 10",
+      "status": 201,
+      "body": {
+        "usuario": {
+          "id": "f46ee326-0b05-4150-b0c9-507dac1cb046",
+          "nombres": "Nuevo 8",
+          "apellidos": "QA HU03",
+          "usuario": "hu03.n8.1.70300001",
+          "email": null,
+          "tipoDocumento": "DNI",
+          "numeroDocumento": "70300001",
+          "rol": "TRABAJADOR",
+          "activo": true,
+          "debeCambiarPassword": true,
+          "creadoEn": "2026-12-03T16:08:59.179Z",
+          "sede": {
+            "id": "03030000-0000-4000-8000-000000000011",
+            "nombre": "Sede Lima"
+          },
+          "area": {
+            "id": "03030000-0000-4000-8000-000000000021",
+            "nombre": "Operaciones"
+          },
+          "puesto": {
+            "id": "03030000-0000-4000-8000-000000000031",
+            "nombre": "Operario"
+          }
+        },
+        "passwordTemporal": "yTxRmpsNujMd"
+      }
+    },
+    {
+      "cp": "CP-269",
+      "paso": "alta 11 de 10",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "Tu empresa alcanzó el límite de 10 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.",
+        "recurso": "USUARIOS",
+        "uso": 10,
+        "limite": 10
+      }
+    },
+    {
+      "cp": "CP-270",
+      "paso": "reactivar con 10/10",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "Tu empresa alcanzó el límite de 10 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.",
+        "recurso": "USUARIOS",
+        "uso": 10,
+        "limite": 10
+      }
+    },
+    {
+      "cp": "CP-270",
+      "paso": "reactivar ya activo",
+      "status": 409,
+      "body": {
+        "message": "El usuario ya está activo",
+        "error": "Conflict",
+        "statusCode": 409
+      }
+    },
+    {
+      "cp": "CP-266",
+      "paso": "PATCH A 12",
+      "status": 500,
+      "body": {
+        "statusCode": 500,
+        "message": "Internal server error"
+      }
+    },
+    {
+      "cp": "CP-276",
+      "paso": "alta B con 2/2",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "Tu empresa alcanzó el límite de 2 usuarios activos del plan Básico. Desactiva usuarios o solicita ampliar el plan.",
+        "recurso": "USUARIOS",
+        "uso": 2,
+        "limite": 2
+      }
+    },
+    {
+      "cp": "CP-272",
+      "paso": "iniciar 6 MB",
+      "status": 500,
+      "body": {
+        "statusCode": 500,
+        "message": "Internal server error"
+      }
+    },
+    {
+      "cp": "CP-272",
+      "paso": "iniciar 30 MB con 81/100",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "El archivo no cabe en el almacenamiento de tu empresa: quedan 19 MB libres de 100 MB del plan Estándar.",
+        "recurso": "ALMACENAMIENTO",
+        "uso": 81000000,
+        "limite": 100000000
+      }
+    },
+    {
+      "cp": "CP-271",
+      "paso": "Carga de cuatro filas con tres cupos",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "Esta carga crearía 4 usuarios, pero tu plan Estándar solo admite 3 más (2 de 5 usuarios activos).",
+        "recurso": "USUARIOS",
+        "uso": 2,
+        "limite": 5
+      }
+    }
+  ]
+}

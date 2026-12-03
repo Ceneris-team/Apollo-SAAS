@@ -1,0 +1,34 @@
+BEGIN
+DELETE 0
+DELETE 0
+ALTER TABLE
+DELETE 0
+ALTER TABLE
+ALTER TABLE
+DELETE 0
+ALTER TABLE
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+INSERT 0 5
+INSERT 0 5
+INSERT 0 5
+INSERT 0 5
+INSERT 0 17
+INSERT 0 1
+INSERT 0 1
+COMMIT
+ subdominio | plan_id  | activos 
+------------+----------+---------
+ qa-hu03-a  | ESTANDAR |       7
+ qa-hu03-b  | BASICO   |       2
+ qa-hu03-c  | ESTANDAR |       3
+ qa-hu03-d  | ESTANDAR |       2
+ qa-hu03-e  | ESTANDAR |       2
+(5 rows)
+

@@ -1,0 +1,47 @@
+{
+  "ca01": [
+    {
+      "paso": "preparar 11/11",
+      "status": 500
+    },
+    {
+      "limite": 12,
+      "antes": {
+        "status": 409,
+        "codigo": null,
+        "activos": 11
+      },
+      "patch": 500,
+      "despues": {
+        "status": 409,
+        "codigo": null,
+        "activos": 11
+      },
+      "detalle": 500,
+      "persistido": "12"
+    },
+    {
+      "limite": 13,
+      "antes": {
+        "status": 409,
+        "codigo": null,
+        "activos": 11
+      },
+      "patch": 500,
+      "despues": {
+        "status": 201,
+        "codigo": null,
+        "activos": 12
+      },
+      "detalle": 500,
+      "persistido": "13"
+    }
+  ],
+  "ca02": {
+    "antes": "2/106000000",
+    "despues": "2/106000000",
+    "status": 409,
+    "codigo": "LIMITE_ALCANZADO",
+    "mensaje": "El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar."
+  }
+}

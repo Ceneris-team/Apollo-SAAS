@@ -1,0 +1,26 @@
+{
+  "fecha": "2026-12-03T16:09:46.869Z",
+  "resultados": [
+    {
+      "cp": "CP-273",
+      "nombre": "Consumos 100 + 10 + 2×5 = 120 de 150; el aviso del 80 % llega al cruzarlo, no antes",
+      "esperado": "saldo 150 → 30 · sin aviso a 110 · aviso a 120 para admin y sup",
+      "obtenido": "150 → 30 (periodo 2026-12) · a 110: sin aviso · a 120: hu03.admin.d, hu03.sup.d",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-273",
+      "nombre": "Generar una capacitación (100) con 30 disponibles se bloquea y avisa",
+      "esperado": "409 LIMITE_ALCANZADO · sin movimiento nuevo · aviso por el rechazo para admin y sup",
+      "obtenido": "409 LIMITE_ALCANZADO «Tu empresa no tiene créditos de IA suficientes: quedan 30 de 150 en este periodo y la operación cuesta 100.» · movimientos=3 · hu03.admin.d, hu03.sup.d",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-274",
+      "nombre": "Aviso de créditos al llegar al 100 %",
+      "esperado": "Sin aviso de 100 % a 120/150 y aviso con 150 de 150 tras el último consumo",
+      "obtenido": "Antes: hu03.admin.d, hu03.sup.d · saldo final: 0 · aviso: Van 120 de 150 del plan Estándar. Las nuevas acciones que lo superen se bloquean hasta liberar espacio o ampliar el plan.",
+      "resultado": "Fallido"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+file:///C:/Proyectos/APOLO/APO-12-retest-e51b31f/qa-run/ca-confirmacion.mjs:23
+  if (r.status !== 200) throw new Error(`login ${usuario}: ${r.status} ${await r.text()}`);
+                              ^
+
+Error: login hu03.t1.a: 403 {"message":"Tu usuario está desactivado. Comunícate con el administrador de tu empresa.","error":"Forbidden","statusCode":403}
+    at login (file:///C:/Proyectos/APOLO/APO-12-retest-e51b31f/qa-run/ca-confirmacion.mjs:23:31)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Proyectos/APOLO/APO-12-retest-e51b31f/qa-run/ca-confirmacion.mjs:65:15
+
+Node.js v24.22.3

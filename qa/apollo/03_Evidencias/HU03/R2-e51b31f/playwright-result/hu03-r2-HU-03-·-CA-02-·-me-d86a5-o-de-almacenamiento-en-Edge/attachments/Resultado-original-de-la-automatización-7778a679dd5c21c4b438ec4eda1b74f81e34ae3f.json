@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-03T16:11:20.024Z",
+  "resultados": [
+    {
+      "cp": "CP-283",
+      "nombre": "Al subir un PDF de 1 MB sin espacio, el mensaje del límite aparece de inmediato",
+      "esperado": "«El archivo no cabe en el almacenamiento…» en ≤ 5 s",
+      "obtenido": "a los 5 s: «Esperando conexión para iniciar» · 2 intento(s) de iniciar (409 LIMITE_ALCANZADO)",
+      "resultado": "Fallido",
+      "evidencia": "EV-HU03-08_CP-283_bloqueo-material-5s.png"
+    },
+    {
+      "cp": "CP-283",
+      "nombre": "Tiempo y texto final del bloqueo de material",
+      "esperado": "Mensaje del límite sin reintentos ni «pulsa Reanudar»",
+      "obtenido": "a los 90 s, tras 9 intentos: «El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar. Las partes confirmadas se conservan; pulsa Reanudar.»",
+      "resultado": "Fallido",
+      "evidencia": "EV-HU03-08_CP-283_bloqueo-material-final.png"
+    }
+  ]
+}
