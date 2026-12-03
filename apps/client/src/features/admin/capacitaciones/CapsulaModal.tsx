@@ -111,8 +111,9 @@ export function CapsulaModal({
   // Validación local equivalente a la de la API, para avisar antes de enviar.
   const inicioSeg = leerTiempo(rango.inicio),
     finSeg = leerTiempo(rango.fin)
-  const desde = Number(rango.desde),
-    hasta = rango.hasta.trim() ? Number(rango.hasta) : null
+  // OBS-27: sin el total de un PPT (aún sin preparar) solo vale la presentación completa.
+  const desde = total ? Number(rango.desde) : 1,
+    hasta = total && rango.hasta.trim() ? Number(rango.hasta) : null
   const errores = {
     titulo: !titulo.trim()
       ? 'Escribe un título para la cápsula.'
@@ -127,16 +128,20 @@ export function CapsulaModal({
           ? 'Usa el formato m:ss.'
           : duracion && finSeg > duracion + 0.001
             ? `El video dura ${tiempo(duracion)}.`
-            : inicioSeg !== null &&
-                finSeg - inicioSeg < Math.min(MIN_FRAGMENTO, duracion ?? MIN_FRAGMENTO)
-              ? `Debe terminar al menos ${MIN_FRAGMENTO} s después del inicio.`
-              : ''
+            : inicioSeg !== null && inicioSeg >= finSeg
+              ? 'El inicio debe ser menor que el fin.'
+              : inicioSeg !== null &&
+                  finSeg - inicioSeg < Math.min(MIN_FRAGMENTO, duracion ?? MIN_FRAGMENTO)
+                ? `Debe terminar al menos ${MIN_FRAGMENTO} s después del inicio.`
+                : ''
         : '',
     desde:
       tipo === 'DIAPOSITIVAS' && material
         ? !Number.isInteger(desde) || desde < 1
           ? 'Indica un número desde 1.'
-          : ''
+          : total && desde > total
+            ? `El material tiene ${total} diapositivas.`
+            : ''
         : '',
     hasta:
       tipo === 'DIAPOSITIVAS' && material
@@ -446,8 +451,9 @@ export function CapsulaModal({
                         type="number"
                         min={1}
                         max={total ?? undefined}
+                        disabled={!total}
                         className={claseControl}
-                        value={rango.desde}
+                        value={total ? rango.desde : '1'}
                         onChange={(e) => setRango((r) => ({ ...r, desde: e.target.value }))}
                       />
                     </Field>
@@ -455,15 +461,16 @@ export function CapsulaModal({
                       id="capsula-hasta"
                       label="Hasta"
                       error={mostrar('hasta')}
-                      ayuda={!total ? 'Vacío: hasta el final.' : undefined}
+                      ayuda={!total ? 'Hasta el final.' : undefined}
                     >
                       <input
                         id="capsula-hasta"
                         type="number"
                         min={1}
                         max={total ?? undefined}
+                        disabled={!total}
                         className={claseControl}
-                        value={rango.hasta}
+                        value={total ? rango.hasta : ''}
                         onChange={(e) => setRango((r) => ({ ...r, hasta: e.target.value }))}
                         placeholder={total ? String(total) : 'Final'}
                       />
@@ -473,7 +480,7 @@ export function CapsulaModal({
                     <span>
                       {total
                         ? `El archivo tiene ${total} ${material.extension === 'pdf' ? 'páginas' : 'diapositivas'}`
-                        : 'No se pudo contar las diapositivas de este PPT.'}
+                        : 'Aún no se conoce cuántas diapositivas tiene este PPT: la cápsula usará la presentación completa. Cuando termine de prepararse podrás elegir un grupo.'}
                     </span>
                     {total && (
                       <button

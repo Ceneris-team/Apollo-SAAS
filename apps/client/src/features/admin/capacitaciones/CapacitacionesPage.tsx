@@ -9,6 +9,7 @@ import { Button } from '../../../shared/components/ui/Button'
 import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { apiFetch, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
+import { AsignarPuestosModal } from './AsignarPuestosModal'
 
 const inicial = {
   titulo: '',
@@ -55,6 +56,7 @@ export function CapacitacionesPage() {
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
   const [exito, setExito] = useState('')
+  const [asignando, setAsignando] = useState<CapacitacionDto | null>(null)
   const enviando = useRef(false)
   const formulario = useRef<HTMLFormElement>(null)
   useEffect(() => {
@@ -289,7 +291,9 @@ export function CapacitacionesPage() {
               <tbody>
                 {items.map((item) => (
                   <tr key={item.id} className="text-ds-text">
-                    <td className="max-w-sm break-words px-5 py-4 font-medium">{item.titulo}</td>
+                    <td className="max-w-[24rem] break-words px-5 py-4 font-medium">
+                      {item.titulo}
+                    </td>
                     <td className="px-5 py-4">{item.categoria}</td>
                     <td className="whitespace-nowrap px-5 py-4">{item.duracionMinutos} min</td>
                     <td className="px-5 py-4">{item.notaMinima} / 20</td>
@@ -323,6 +327,15 @@ export function CapacitacionesPage() {
                         >
                           Organizar cápsulas
                         </a>
+                        {sesion.role === 'ADMINISTRADOR_EMPRESA' && (
+                          <button
+                            type="button"
+                            className="text-left font-medium text-ds-accent hover:underline"
+                            onClick={() => setAsignando(item)}
+                          >
+                            Asignar a puestos
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -332,6 +345,7 @@ export function CapacitacionesPage() {
           </div>
         )}
       </section>
+      <AsignarPuestosModal capacitacion={asignando} onCerrar={() => setAsignando(null)} />
     </AdminLayout>
   )
 }

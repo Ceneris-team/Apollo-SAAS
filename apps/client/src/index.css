@@ -232,6 +232,9 @@
   --color-on-error: #ffffff;
   --color-error-container: #fbe3e1;
   --color-on-error-container: #8c1d18;
+  /* Ojo (DEF-19): con Tailwind v4 estos tokens también definen max-w-sm y max-w-md
+     (0.75rem y 1rem), no los anchos de contenedor. Para anchos máximos usar valores
+     explícitos: max-w-[24rem] en lugar de max-w-sm y max-w-[28rem] en lugar de max-w-md. */
   --spacing-sm: 0.75rem;
   --spacing-md: 1rem;
   --font-headline-sm: var(--font-sans);

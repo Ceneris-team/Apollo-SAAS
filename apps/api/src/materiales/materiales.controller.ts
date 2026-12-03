@@ -93,15 +93,16 @@ export class LimiteMaterialController {
       select: { maxArchivoBytes: true },
     });
     if (!empresa) throw new NotFoundException('Empresa no encontrada.');
-    return empresa;
+    return { maxArchivoBytes: Number(empresa.maxArchivoBytes) };
   }
   @Patch()
   async guardar(@Param('id', ParseUUIDPipe) id: string, @Body() dto: LimiteMaterialDto) {
     await this.leer(id);
-    return this.db.empresa.update({
+    const empresa = await this.db.empresa.update({
       where: { id },
       data: { maxArchivoBytes: dto.maxArchivoBytes },
       select: { maxArchivoBytes: true },
     });
+    return { maxArchivoBytes: Number(empresa.maxArchivoBytes) };
   }
 }

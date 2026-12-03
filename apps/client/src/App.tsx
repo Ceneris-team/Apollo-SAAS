@@ -37,7 +37,7 @@ function ConSesion({ children }: { children: React.ReactNode }) {
   if (estado === 'error')
     return (
       <main className="ds-app grid min-h-screen place-items-center p-6">
-        <div role="alert" className="max-w-md text-center">
+        <div role="alert" className="max-w-[28rem] text-center">
           <p>No se pudo verificar tu sesión. Comprueba tu conexión e inténtalo nuevamente.</p>
           <button
             type="button"
@@ -90,8 +90,9 @@ export default function App() {
       </ConSesion>
     )
 
+  // DEF-16: el trabajador abre el visor desde «Mis capacitaciones» (/trabajador/…).
   const visor = pathname.match(
-    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+    /^\/(?:admin|supervisor|trabajador)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
   )
   if (visor)
     return (

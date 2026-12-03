@@ -27,6 +27,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
   const dia = (iso: string) => new Date(`${iso}T00:00:00Z`);
   const db = {
     usuario: { findFirst: jest.fn() },
+    capacitacion: { findFirst: jest.fn() },
     asignacionCapacitacion: { findMany: jest.fn() },
     avanceCapacitacion: { findMany: jest.fn() },
   };
@@ -240,5 +241,34 @@ describe('HU44: servicio Mis capacitaciones', () => {
     expect(db.asignacionCapacitacion.findMany).not.toHaveBeenCalled();
     expect(r.sinPuesto).toBe(true);
     expect(r.capacitaciones).toEqual([]);
+  });
+
+  describe('DEF-16: cápsulas para abrir las diapositivas', () => {
+    it('lista las cápsulas en orden con el filtro del trabajador', async () => {
+      const curso = {
+        id: 'epp',
+        titulo: 'EPP',
+        capsulas: [{ id: 'k', titulo: 'A', tipo: 'DIAPOSITIVAS' }],
+      };
+      db.capacitacion.findFirst.mockResolvedValue(curso);
+      await expect(servicio.capsulas(sesion, 'epp')).resolves.toEqual(curso);
+      expect(db.capacitacion.findFirst.mock.calls[0][0].where).toEqual({
+        id: 'epp',
+        empresaId: 'empresa',
+        estado: 'PUBLISHED',
+        OR: [
+          { asignaciones: { some: { puestoId: 'operario' } } },
+          { avances: { some: { usuarioId: 'juan' } } },
+        ],
+      });
+    });
+
+    it('lo que no le toca responde 404 y otros roles 403', async () => {
+      db.capacitacion.findFirst.mockResolvedValue(null);
+      await expect(servicio.capsulas(sesion, 'otra')).rejects.toThrow('no tienes acceso');
+      await expect(servicio.capsulas({ ...sesion, rol: 'SUPERVISOR' }, 'epp')).rejects.toThrow(
+        ForbiddenException,
+      );
+    });
   });
 });

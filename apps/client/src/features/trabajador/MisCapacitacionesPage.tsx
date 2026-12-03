@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import {
   AlertTriangle,
   BookOpenCheck,
@@ -19,10 +19,10 @@ import type {
   MisCapacitacionesDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
+import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 import { Button } from '../../shared/components/ui/Button'
 import { cn } from '../../shared/lib/cn'
 import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
-import { notify } from '../../shared/lib/toast'
 import {
   cargarMisCapacitaciones,
   duracion,
@@ -57,9 +57,11 @@ const URGENCIA = {
   },
 } as const
 
-/** Mientras no exista la ejecución del curso (otra HU), el botón solo avisa. */
-const abrir = (c: MiCapacitacionDto) =>
-  notify.info(c.titulo, 'Pronto podrás hacer la capacitación desde aquí.')
+/**
+ * DEF-16: mientras no exista la ejecución del curso (otra HU), el botón abre su
+ * recorrido para ver las diapositivas.
+ */
+const AbrirCapacitacion = createContext<(c: MiCapacitacionDto) => void>(() => undefined)
 
 /** HU-44: «Mis capacitaciones» del trabajador según su puesto. */
 export function MisCapacitacionesPage() {
@@ -68,6 +70,7 @@ export function MisCapacitacionesPage() {
   const [error, setError] = useState('')
   const [verAprobadas, setVerAprobadas] = useState(false)
   const [verConsulta, setVerConsulta] = useState(false)
+  const [abierta, setAbierta] = useState<MiCapacitacionDto | null>(null)
 
   const cargar = useCallback(async () => {
     setError('')
@@ -110,14 +113,17 @@ export function MisCapacitacionesPage() {
       ) : !data ? (
         <Esqueleto />
       ) : (
-        <Contenido
-          data={data}
-          verAprobadas={verAprobadas}
-          onVerAprobadas={() => setVerAprobadas((v) => !v)}
-          verConsulta={verConsulta}
-          onVerConsulta={() => setVerConsulta((v) => !v)}
-        />
+        <AbrirCapacitacion.Provider value={setAbierta}>
+          <Contenido
+            data={data}
+            verAprobadas={verAprobadas}
+            onVerAprobadas={() => setVerAprobadas((v) => !v)}
+            verConsulta={verConsulta}
+            onVerConsulta={() => setVerConsulta((v) => !v)}
+          />
+        </AbrirCapacitacion.Provider>
       )}
+      <CapsulasCapacitacionModal capacitacion={abierta} onCerrar={() => setAbierta(null)} />
     </TrabajadorLayout>
   )
 }
@@ -347,6 +353,7 @@ function Resumen({ data }: { data: MisCapacitacionesDto }) {
 }
 
 function Continuar({ c }: { c: MiCapacitacionDto }) {
+  const abrir = useContext(AbrirCapacitacion)
   return (
     <section
       aria-labelledby="continuar"
@@ -385,6 +392,7 @@ function Continuar({ c }: { c: MiCapacitacionDto }) {
 }
 
 function Tarjeta({ c }: { c: MiCapacitacionDto }) {
+  const abrir = useContext(AbrirCapacitacion)
   const u = c.urgencia ? URGENCIA[c.urgencia] : null
   const IconoU = u?.icono
   const aprobada = c.estado === 'APROBADA'

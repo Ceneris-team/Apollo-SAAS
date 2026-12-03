@@ -31,7 +31,8 @@ import {
   elegirAncho,
   VISTA_INICIAL,
   zoomEn,
-  ZOOM_MAX,
+  zoomMaximo,
+  type Base,
   ZOOM_MIN,
   type Ancho,
   type Punto,
@@ -52,7 +53,7 @@ const CLAVE_AVISO_GIRO = 'apollo:aviso-girar-visto'
 /**
  * HU-20 (APO-98): visor de diapositivas para celular y PC.
  * - Muestra al instante una vista previa borrosa y luego la imagen del tamaño justo.
- * - Al ampliar carga la versión de 2560 px: el zoom no pierde calidad.
+ * - Al ampliar carga la versión de 2560 px y no amplía más de lo que esta muestra nítido.
  * - Celular: deslizar para avanzar, pellizcar para ampliar, arrastrar para desplazar y doble toque.
  * - PC: flechas, +/−, Ctrl + rueda, doble clic, F para pantalla completa.
  */
@@ -81,8 +82,11 @@ export function VisorDiapositivas({
   const primeraMedida = useRef(false)
 
   const hoja = d.diapositivas[actual - 1]
-  const base = hoja ? ajustar(tam, hoja) : { ancho: 0, alto: 0 }
   const dpr = typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1
+  const ajustada = hoja ? ajustar(tam, hoja) : { ancho: 0, alto: 0 }
+  // DEF-17: no se amplía más allá de lo que la imagen de 2560 px muestra nítido.
+  const zoomMax = hoja ? zoomMaximo(ajustada.ancho, dpr, hoja.ancho) : ZOOM_MIN
+  const base: Base = { ...ajustada, zoomMax }
   const deseado = elegirAncho(base.ancho, dpr, vista.escala, redLenta())
   const urlsActual = d.urls.get(actual)
   const mostrado = cargadas[actual]
@@ -90,6 +94,13 @@ export function VisorDiapositivas({
   // Últimos valores para los manejadores nativos (rueda, teclado) sin re-suscribirse.
   const ultimo = useRef({ vista, tam, base, actual, total: d.total })
   ultimo.current = { vista, tam, base, actual, total: d.total }
+
+  // Si la pantalla cambia (giro, ventana) y el máximo nítido baja, se ajusta el zoom actual.
+  useEffect(() => {
+    setVista((v) =>
+      v.escala > zoomMax + 0.001 ? acotar(v, ultimo.current.tam, ultimo.current.base) : v,
+    )
+  }, [zoomMax])
 
   useLayoutEffect(() => {
     const el = escenario.current
@@ -612,9 +623,13 @@ export function VisorDiapositivas({
             type="button"
             className={cn(boton, 'hidden sm:inline-flex')}
             onClick={() => zoom(vista.escala * PASO_ZOOM)}
-            disabled={vista.escala >= ZOOM_MAX - 0.01}
+            disabled={vista.escala >= zoomMax - 0.01}
             aria-label="Acercar"
-            title="Acercar (+)"
+            title={
+              vista.escala >= zoomMax - 0.01
+                ? `Máximo nítido: ${Math.round(zoomMax * 100)} %`
+                : `Acercar (+) · máximo ${Math.round(zoomMax * 100)} %`
+            }
           >
             <ZoomIn />
           </button>
@@ -653,7 +668,7 @@ function Estado({
       {estado === 'ERROR' ? (
         <>
           <p className="font-medium">No se pueden mostrar estas diapositivas</p>
-          <p className="max-w-md text-sm text-white/65">
+          <p className="max-w-[28rem] text-sm text-white/65">
             {motivo || 'Ocurrió un problema al cargarlas.'}
           </p>
           <div className="mt-2 flex gap-2">
@@ -682,7 +697,7 @@ function Estado({
               : 'Cargando diapositivas'}
           </p>
           {estado === 'PROCESANDO' && (
-            <p className="max-w-sm text-sm text-white/65">
+            <p className="max-w-[24rem] text-sm text-white/65">
               La presentación se está convirtiendo para verse igual en todos los dispositivos. Esta
               pantalla se actualizará sola.
             </p>

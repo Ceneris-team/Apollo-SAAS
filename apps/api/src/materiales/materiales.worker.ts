@@ -7,7 +7,7 @@ import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenMaterial } from './almacen';
-import { validarPartes } from './politica';
+import { tiempoTransferenciaMs, validarPartes } from './politica';
 import { motivoSeguro } from './errores';
 import type { Prisma } from '../generated/prisma/client';
 
@@ -64,7 +64,8 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
           },
           data: {
             leaseToken: token,
-            leaseHasta: new Date(Date.now() + 10 * 60_000),
+            // La descarga de un archivo grande (hasta 5 GB) puede superar los 10 minutos base.
+            leaseHasta: new Date(Date.now() + 10 * 60_000 + tiempoTransferenciaMs(Number(m.bytes))),
           },
         }),
       );
@@ -76,11 +77,11 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
           if (bytes === null) {
             if (!m.uploadId) throw new Error('La sesión de subida no existe.');
             const partes = await this.almacen.partes(m.claveS3, m.uploadId);
-            validarPartes(partes, m.bytes, m.hashes as string[]);
+            validarPartes(partes, Number(m.bytes), m.hashes as string[]);
             await this.almacen.completar(m.claveS3, m.uploadId, partes);
             bytes = await this.almacen.existe(m.claveS3);
           }
-          if (bytes !== m.bytes)
+          if (bytes !== Number(m.bytes))
             throw new Error('El tamaño final no coincide con el archivo seleccionado.');
           await this.plataforma(() =>
             this.db.materialCapacitacion.updateMany({
@@ -91,7 +92,7 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
         }
         temporal = await mkdtemp(join(tmpdir(), 'apollo-material-'));
         const archivo = join(temporal, `original.${m.extension}`);
-        await this.almacen.descargar(m.claveS3, archivo, m.bytes);
+        await this.almacen.descargar(m.claveS3, archivo, Number(m.bytes));
         const { stdout } = await promisify(execFile)(
           process.execPath,
           [

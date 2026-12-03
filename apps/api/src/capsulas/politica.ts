@@ -5,6 +5,9 @@ export const MAX_CAPSULAS = 50;
 /** Fragmento de video mínimo (o el video completo si dura menos). */
 export const MIN_FRAGMENTO_SEG = 5;
 export const MAX_DIAPOSITIVA = 1000;
+export const MSJ_INICIO_FIN = 'El inicio debe ser menor que el fin.';
+export const MSJ_PPT_SIN_TOTAL =
+  'Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo.';
 
 const EXTENSIONES: Record<Exclude<TipoCapsula, 'JUEGO'>, string[]> = {
   VIDEO: ['mp4', 'mov'],
@@ -86,6 +89,8 @@ export function contenidoCapsula(
       throw new BadRequestException(
         `El fragmento debe estar entre 0 y ${redondear(duracion)} segundos.`,
       );
+    // OBS-26: si el orden está invertido, decirlo antes que hablar de la duración mínima.
+    if (inicioSeg >= finSeg) throw new BadRequestException(MSJ_INICIO_FIN);
     if (finSeg - inicioSeg < Math.min(MIN_FRAGMENTO_SEG, redondear(duracion))) {
       throw new BadRequestException(
         `El fragmento debe durar al menos ${MIN_FRAGMENTO_SEG} segundos.`,
@@ -98,6 +103,8 @@ export function contenidoCapsula(
   const total = totalDiapositivas(material.metadatos);
   const desde = r.desde ?? 1;
   const hasta = r.hasta ?? total;
+  if (total !== null && Number.isInteger(desde) && desde > total)
+    throw new BadRequestException(`El material solo tiene ${total} diapositivas.`);
   if (
     !Number.isInteger(desde) ||
     desde < 1 ||
@@ -105,9 +112,13 @@ export function contenidoCapsula(
   ) {
     throw new BadRequestException('El rango de diapositivas no es válido.');
   }
-  if (total !== null && hasta !== null && hasta > total)
+  // OBS-27: sin el total (PPT todavía sin preparar) no se puede comprobar un grupo:
+  // solo se admite la presentación completa hasta que el render cuente las diapositivas.
+  if (total === null && (desde !== 1 || hasta !== null))
+    throw new BadRequestException(MSJ_PPT_SIN_TOTAL);
+  if (total !== null && (desde > total || (hasta !== null && hasta > total)))
     throw new BadRequestException(`El material solo tiene ${total} diapositivas.`);
-  if (hasta !== null && hasta > MAX_DIAPOSITIVA)
+  if (desde > MAX_DIAPOSITIVA || (hasta !== null && hasta > MAX_DIAPOSITIVA))
     throw new BadRequestException('El rango de diapositivas no es válido.');
   return { desde, hasta };
 }

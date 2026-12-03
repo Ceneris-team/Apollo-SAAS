@@ -4,7 +4,12 @@ import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { BuscarUsuariosDto, MSJ_SIN_FILTROS } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
-import { candidatosUsuario, elegirUsuarioLibre, normalizar } from './nombre-usuario';
+import {
+  apellidosAgrupados,
+  candidatosUsuario,
+  elegirUsuarioLibre,
+  normalizar,
+} from './nombre-usuario';
 import {
   MSJ_AREA_NO_DISPONIBLE,
   MSJ_PUESTO_DE_OTRA_AREA,
@@ -59,6 +64,19 @@ describe('nombre de usuario (APO-40)', () => {
       'juan.perez',
     );
     expect(elegirUsuarioLibre('Juan', 'Pérez', new Set(['jperez', 'juan.perez']))).toBe('jperez2');
+  });
+
+  it('CA-03 (DEF-05): los apellidos compuestos no se cortan en la partícula', () => {
+    const gen = candidatosUsuario('María José', 'De la Cruz Huamán');
+    expect([...Array(3)].map(() => gen.next().value)).toEqual([
+      'mdelacruz',
+      'mdelacruzh',
+      'maria.delacruz',
+    ]);
+    expect(apellidosAgrupados('Del Río San Martín')).toEqual(['delrio', 'sanmartin']);
+    expect(apellidosAgrupados('Ortega y Gasset Pérez')).toEqual(['ortegaygasset', 'perez']);
+    expect(apellidosAgrupados('Pérez Rojas')).toEqual(['perez', 'rojas']);
+    expect(elegirUsuarioLibre('Ana', 'de los Santos', new Set())).toBe('adelossantos');
   });
 
   it('siempre devuelve al menos 3 caracteres', () => {
@@ -389,6 +407,26 @@ describe('HU-10: buscar y filtrar usuarios', () => {
       MSJ_SIN_FILTROS,
     );
     expect(prisma.usuario.findMany).not.toHaveBeenCalled();
+  });
+
+  it('DEF-06: un nombre que queda vacío al normalizarse no cuenta como filtro', async () => {
+    for (const nombre of ['!!', '¿?', ' ** ']) {
+      const { d, errores } = dto({ nombre });
+      expect(errores).toEqual([]);
+      await expect(service.buscar('emp1', d, administrador)).rejects.toThrow(
+        new BadRequestException(MSJ_SIN_FILTROS),
+      );
+    }
+    expect(prisma.usuario.count).not.toHaveBeenCalled();
+    expect(prisma.usuario.findMany).not.toHaveBeenCalled();
+
+    // Con otro filtro efectivo la búsqueda sigue y el nombre vacío se ignora.
+    await service.buscar('emp1', dto({ nombre: '!!', estado: 'activo' }).d, administrador);
+    expect(prisma.usuario.findMany.mock.calls[0][0].where).toMatchObject({
+      empresaId: 'emp1',
+      AND: [],
+      activo: true,
+    });
   });
 
   it('CA1: combina todos los filtros con Y y siempre dentro de la empresa', async () => {

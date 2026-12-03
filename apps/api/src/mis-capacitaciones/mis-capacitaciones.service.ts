@@ -1,4 +1,5 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { filtroCapacitacionTrabajador } from '../capacitaciones/acceso';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { hoyEnPeru } from '../sedes/sedes.service';
@@ -190,6 +191,29 @@ export class MisCapacitacionesService {
         return publico;
       }),
     };
+  }
+
+  /**
+   * DEF-16 (HU-20): cápsulas de una capacitación visible para el trabajador, en
+   * el orden del recorrido. Mismo filtro que el visor de diapositivas.
+   */
+  async capsulas(s: UsuarioSesion, capacitacionId: string) {
+    if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
+    const usuario = await this.db.usuario.findFirst({
+      where: { id: s.id, empresaId: s.empresaId, activo: true },
+      select: { puestoId: true },
+    });
+    if (!usuario) throw new ForbiddenException();
+    const curso = await this.db.capacitacion.findFirst({
+      where: filtroCapacitacionTrabajador(s, capacitacionId, usuario.puestoId),
+      select: {
+        id: true,
+        titulo: true,
+        capsulas: { orderBy: { orden: 'asc' }, select: { id: true, titulo: true, tipo: true } },
+      },
+    });
+    if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
+    return curso;
   }
 
   /**

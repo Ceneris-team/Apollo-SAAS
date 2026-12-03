@@ -23,7 +23,7 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
-  maxArchivoBytes           Int           @default(1000000000) @map("max_archivo_bytes")
+  maxArchivoBytes           BigInt        @default(5000000000) @map("max_archivo_bytes")
   id                        String        @id @default(uuid()) @db.Uuid
   razonSocial               String        @map("razon_social") @db.VarChar(200)
   ruc                       String        @unique @db.Char(11)
@@ -592,7 +592,7 @@ model MaterialCapacitacion {
   clienteId        String         @map("cliente_id") @db.Uuid
   nombre           String         @db.VarChar(240)
   extension        String         @db.VarChar(5)
-  bytes            Int
+  bytes            BigInt
   hashes           Json
   claveS3          String         @unique @map("clave_s3")
   uploadId         String?        @map("upload_id")

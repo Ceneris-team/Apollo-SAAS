@@ -8,7 +8,12 @@ import {
 import { Prisma } from '../generated/prisma/client';
 import { generarPasswordTemporal } from '../empresas/empresas.service';
 import { PrismaService } from '../prisma/prisma.service';
-import { BuscarUsuariosDto, MSJ_SIN_FILTROS, tieneFiltros } from './dto/buscar-usuarios.dto';
+import {
+  BuscarUsuariosDto,
+  MSJ_SIN_FILTROS,
+  palabrasNombre,
+  tieneFiltros,
+} from './dto/buscar-usuarios.dto';
 import { CE_REGEX, CrearUsuarioDto, DNI_REGEX } from './dto/crear-usuario.dto';
 import { elegirUsuarioLibre, normalizar } from './nombre-usuario';
 import { hashPassword } from '../auth/password';
@@ -80,9 +85,7 @@ export class UsuariosService {
     }
 
     // Cada palabra del nombre debe aparecer (en nombres, apellidos o usuario).
-    const palabras = normalizar(dto.nombre ?? '')
-      .split(/\s+/)
-      .filter(Boolean);
+    const palabras = palabrasNombre(dto.nombre);
     const where: Prisma.UsuarioWhereInput = {
       empresaId,
       AND: palabras.map((p) => ({ busqueda: { contains: p } })),

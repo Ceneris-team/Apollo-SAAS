@@ -19,7 +19,8 @@ export function publico(m: MaterialCapacitacion) {
     id: m.id,
     clienteId: m.clienteId,
     nombre: m.nombre,
-    bytes: m.bytes,
+    // BIGINT en la base (DEF-09); hasta 5 GB cabe sin pérdida en un número.
+    bytes: Number(m.bytes),
     estado: m.estado,
     motivo: m.motivo,
     metadatos: m.metadatos,
@@ -62,7 +63,7 @@ export class MaterialesService {
         titulo: curso.titulo,
         estado: curso.estado,
       },
-      maxArchivoBytes: curso.empresa.maxArchivoBytes,
+      maxArchivoBytes: Number(curso.empresa.maxArchivoBytes),
       parteBytes: PARTE_BYTES,
       materiales: materiales.map(publico),
     };
@@ -73,7 +74,7 @@ export class MaterialesService {
       dto.nombre,
       dto.bytes,
       dto.hashes,
-      curso.empresa.maxArchivoBytes,
+      Number(curso.empresa.maxArchivoBytes),
     );
     let m = await this.db.materialCapacitacion.findUnique({
       where: {
@@ -116,7 +117,7 @@ export class MaterialesService {
       }
     }
     if (
-      m.bytes !== dto.bytes ||
+      Number(m.bytes) !== dto.bytes ||
       m.nombre !== dto.nombre ||
       JSON.stringify(m.hashes) !== JSON.stringify(dto.hashes)
     )
@@ -193,7 +194,11 @@ export class MaterialesService {
     if (['COMPLETANDO', 'PROCESANDO', 'LISTO'].includes(m.estado)) return publico(m);
     if (m.estado !== 'SUBIENDO' || !m.uploadId)
       throw new ConflictException('Esta carga no se puede completar.');
-    validarPartes(await this.almacen.partes(m.claveS3, m.uploadId), m.bytes, m.hashes as string[]);
+    validarPartes(
+      await this.almacen.partes(m.claveS3, m.uploadId),
+      Number(m.bytes),
+      m.hashes as string[],
+    );
     // La fila persistente es también el trabajo pendiente: no existe ventana entre guardar y encolar.
     await this.db.materialCapacitacion.updateMany({
       where: { id, estado: 'SUBIENDO' },
