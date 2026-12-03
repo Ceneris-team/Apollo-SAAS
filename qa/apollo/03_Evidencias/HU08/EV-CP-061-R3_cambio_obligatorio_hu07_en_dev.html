@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;width:900px}h1{font-size:16px;margin:0 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{padding:3px 6px;border-bottom:1px solid #e5e7eb}.ok{color:#15803d;font-weight:600}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace}</style><h1>DEF-04 · cambio obligatorio de la contraseña temporal (HU-07) en dev</h1><div class="sub">Revisión de código y pruebas automatizadas; el retest en pantalla queda para el cierre del sprint</div><pre>apps/api/src/auth/sesion.guard.ts (dev 81bbdb3)
+if (session.usuario.debeCambiarPassword &amp;&amp;
+    !this.reflector.getAllAndOverride&lt;boolean&gt;(PERMITE_CLAVE_TEMPORAL, objetivos)) {
+  throw new ForbiddenException(MSJ_CAMBIAR_PASSWORD);  // 403 «Debes cambiar tu contraseña temporal antes de continuar.»
+}
+apps/client: features/auth/pages/CambiarPasswordPage.tsx y LoginPage.tsx (pantalla de cambio obligatorio)
+
+Pruebas HU-07 en auth.spec.ts: 5 aprobadas de 5</pre>
