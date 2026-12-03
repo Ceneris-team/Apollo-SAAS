@@ -1,5 +1,5 @@
 import { BadGatewayException, Injectable, ServiceUnavailableException } from '@nestjs/common';
-import { crearCapacitacionSchema } from '@apollo/schemas';
+import { fichaCapacitacionIaSchema, generarValidado } from '@apollo/schemas';
 import { CreditosIaService } from '../limites/creditos-ia.service';
 
 @Injectable()
@@ -17,37 +17,48 @@ export class ContenidoIaService {
 
     const consumo = await this.creditos.consumir(empresaId, 'GENERAR_CAPACITACION', { usuarioId });
     try {
-      const respuesta = await fetch(url, {
-        method: 'POST',
-        redirect: 'error',
-        signal: AbortSignal.timeout(20_000),
-        headers: {
-          'Content-Type': 'application/json',
-          ...(apiKey && { Authorization: `Bearer ${apiKey}` }),
-        },
-        body: JSON.stringify({
-          model,
-          max_completion_tokens: 800,
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Redacta en español una ficha editable para capacitación laboral. Devuelve solo un objeto JSON con titulo, descripcion, categoria y duracionMinutos (entero positivo). Usa el mensaje del usuario como tema y contexto.',
-            },
-            { role: 'user', content: tema },
-          ],
-        }),
+      const ficha = await generarValidado(fichaCapacitacionIaSchema, async (correcciones) => {
+        const messages = [
+          {
+            role: 'system',
+            content:
+              'Redacta en español una ficha editable para capacitación laboral. Devuelve solo un objeto JSON con titulo, descripcion, categoria y duracionMinutos (entero positivo). Usa el mensaje del usuario como tema y contexto.',
+          },
+          { role: 'user', content: tema },
+          ...(correcciones
+            ? [
+                {
+                  role: 'user',
+                  content: `La respuesta anterior no cumplió el esquema JSON requerido:\n${correcciones}\nCorrige esos errores y devuelve únicamente el objeto JSON válido.`,
+                },
+              ]
+            : []),
+        ];
+
+        const respuesta = await fetch(url, {
+          method: 'POST',
+          redirect: 'error',
+          signal: AbortSignal.timeout(20_000),
+          headers: {
+            'Content-Type': 'application/json',
+            ...(apiKey && { Authorization: `Bearer ${apiKey}` }),
+          },
+          body: JSON.stringify({
+            model,
+            max_completion_tokens: 800,
+            response_format: { type: 'json_object' },
+            messages,
+          }),
+        });
+        if (!respuesta.ok) throw new Error('Error del proveedor');
+        const cuerpo = (await respuesta.json()) as {
+          choices?: { message?: { content?: unknown } }[];
+        };
+        const contenido = cuerpo?.choices?.[0]?.message?.content;
+        return typeof contenido === 'string' ? contenido : '';
       });
-      if (!respuesta.ok) throw new Error('Error del proveedor');
-      const cuerpo = (await respuesta.json()) as {
-        choices?: { message?: { content?: unknown } }[];
-      };
-      const contenido = cuerpo?.choices?.[0]?.message?.content;
-      if (typeof contenido !== 'string') throw new Error('Propuesta vacía');
-      const datos: unknown = JSON.parse(contenido);
-      if (!datos || typeof datos !== 'object' || Array.isArray(datos))
-        throw new Error('Formato inválido');
-      return crearCapacitacionSchema.parse({ ...datos, notaMinima: 11, intentos: 1 });
+
+      return { ...ficha, notaMinima: 11, intentos: 1 };
     } catch {
       if (consumo) await this.creditos.devolver(consumo.id);
       throw new BadGatewayException(

@@ -36,6 +36,17 @@ export const crearCapacitacionSchema = z
 export type CrearCapacitacionInput = z.input<typeof crearCapacitacionSchema>
 export type CrearCapacitacion = z.output<typeof crearCapacitacionSchema>
 
+export const fichaCapacitacionIaSchema = crearCapacitacionSchema
+  .pick({
+    titulo: true,
+    descripcion: true,
+    categoria: true,
+    duracionMinutos: true,
+  })
+  .strict()
+
+export type FichaCapacitacionIa = z.output<typeof fichaCapacitacionIaSchema>
+
 export const gameTemplateSchema = z
   .object({
     id: z

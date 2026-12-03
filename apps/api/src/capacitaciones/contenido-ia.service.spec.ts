@@ -18,6 +18,16 @@ describe('Generación de fichas y créditos de IA', () => {
   });
   afterEach(() => jest.restoreAllMocks());
 
+  it('informa que falta configuración sin consumir créditos ni llamar al proveedor', async () => {
+    delete process.env.CAPACITACION_IA_MODELO;
+    const fetchSpy = jest.spyOn(global, 'fetch');
+    await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).rejects.toMatchObject({
+      status: 503,
+    });
+    expect(creditos.consumir).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it('valida la ficha y descuenta créditos de la empresa de la sesión', async () => {
     const ficha = {
       titulo: ' Inducción ',
@@ -39,12 +49,66 @@ describe('Generación de fichas y créditos de IA', () => {
     expect(creditos.devolver).not.toHaveBeenCalled();
   });
 
-  it('devuelve el consumo si la propuesta no pasa la validación', async () => {
-    const respuesta = Response.json({ choices: [{ message: { content: '{}' } }] });
-    jest.spyOn(global, 'fetch').mockResolvedValue(respuesta);
+  it('devuelve el consumo si la propuesta no pasa la validación tras reintentar', async () => {
+    const fetchSpy = jest
+      .spyOn(global, 'fetch')
+      .mockImplementation(async () => Response.json({ choices: [{ message: { content: '{}' } }] }));
     await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).rejects.toMatchObject({
       status: 502,
     });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(creditos.devolver).toHaveBeenCalledWith('consumo');
+  });
+
+  it('reintenta una vez con los errores de Zod cuando la primera respuesta es inválida y logra recuperarse', async () => {
+    const fichaValida = {
+      titulo: 'Seguridad eléctrica',
+      descripcion: 'Prevención de riesgos eléctricos',
+      categoria: 'SST',
+      duracionMinutos: 45,
+    };
+    const fetchSpy = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValueOnce(
+        Response.json({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({ ...fichaValida, duracionMinutos: 0 }),
+              },
+            },
+          ],
+        }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          choices: [{ message: { content: JSON.stringify(fichaValida) } }],
+        }),
+      );
+
+    await expect(
+      servicio.sugerir('empresa', 'administrador', 'Seguridad eléctrica'),
+    ).resolves.toEqual({
+      ...fichaValida,
+      notaMinima: 11,
+      intentos: 1,
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    const segundoCuerpo = JSON.parse((fetchSpy.mock.calls[1][1] as RequestInit).body as string) as {
+      messages: { role: string; content: string }[];
+    };
+    expect(segundoCuerpo.messages.at(-1)?.content).toContain('duracionMinutos:');
+    expect(creditos.devolver).not.toHaveBeenCalled();
+  });
+
+  it('no reintenta si el proveedor falla y devuelve el consumo', async () => {
+    const fetchSpy = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(new Response(null, { status: 503 }));
+    await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).rejects.toMatchObject({
+      status: 502,
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(creditos.devolver).toHaveBeenCalledWith('consumo');
   });
 });

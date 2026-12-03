@@ -12,6 +12,7 @@ import {
   PreguntaSchema,
   PuntajeSchema,
   VerdaderoFalsoSchema,
+  fichaCapacitacionIaSchema,
   generarValidado,
   type Juego,
 } from './index.js'
@@ -254,4 +255,35 @@ test('generarValidado propaga errores del proveedor sin reintentarlos como error
   })
   await assert.rejects(generarValidado(generar), falla)
   assert.equal(generar.mock.callCount(), 1)
+})
+
+test('generarValidado valida esquemas de capacitación y cápsula con Zod y limpia bloques Markdown', async () => {
+  const fichaValida = {
+    titulo: ' Uso de EPP ',
+    descripcion: 'Capacitación práctica de seguridad.',
+    categoria: 'SST',
+    duracionMinutos: 25,
+  }
+  const generar = test.mock.fn(async (correcciones?: string) =>
+    correcciones
+      ? `\`\`\`json\n${JSON.stringify(fichaValida)}\n\`\`\``
+      : JSON.stringify({ ...fichaValida, duracionMinutos: -5, extra: true }),
+  )
+
+  const resultado = await generarValidado(fichaCapacitacionIaSchema, generar)
+  assert.deepEqual(resultado, { ...fichaValida, titulo: 'Uso de EPP' })
+  assert.equal(generar.mock.callCount(), 2)
+  const errores = generar.mock.calls[1].arguments[0] ?? ''
+  assert.match(errores, /duracionMinutos:/)
+  assert.match(errores, /contenido:/)
+
+  const capsulaInvalida = test.mock.fn(async () => JSON.stringify({ title: '' }))
+  await assert.rejects(generarValidado(CapsulaTeoriaSchema, capsulaInvalida), (error: unknown) => {
+    assert.ok(error instanceof ErrorGeneracionInvalida)
+    assert.equal(error.intentos, 2)
+    assert.match(error.detalle, /title:/)
+    assert.match(error.detalle, /sourceReference:/)
+    return true
+  })
+  assert.equal(capsulaInvalida.mock.callCount(), 2)
 })
