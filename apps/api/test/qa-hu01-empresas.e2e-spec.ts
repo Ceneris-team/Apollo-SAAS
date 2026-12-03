@@ -1,3 +1,4 @@
+import '../src/bigint-json';
 /**
  * QA · APO-2 · HU-01 Crear una empresa en la plataforma.
  * Pruebas de API contra la app real (prefijo /api, ValidationPipe global,
@@ -90,7 +91,7 @@ describe('QA APO-2 HU-01 · Crear empresa (API)', () => {
     const cookie = ([] as string[])
       .concat(res.headers['set-cookie'] ?? [])
       .map((c) => c.split(';')[0])
-      .find((c) => c.startsWith('apollo_session='));
+      .find((c) => c.startsWith('apollo_access='));
     return { res, cookie: cookie ?? '' };
   }
 

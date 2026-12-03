@@ -1,0 +1,191 @@
+[
+  {
+    "cp": "CP-089",
+    "nombre": "login trabajador A",
+    "rol": "TRABAJADOR",
+    "empresa": "qa-hu44-a",
+    "resultado": "Informativo"
+  },
+  {
+    "cp": "CP-089",
+    "nombre": "login trabajador B",
+    "rol": "TRABAJADOR",
+    "empresa": "qa-hu44-b",
+    "resultado": "Informativo"
+  },
+  {
+    "cp": "CP-089",
+    "nombre": "login administrador",
+    "rol": "ADMINISTRADOR_EMPRESA",
+    "empresa": "qa-hu44-a",
+    "resultado": "Informativo"
+  },
+  {
+    "cp": "CP-089",
+    "nombre": "login supervisor",
+    "rol": "SUPERVISOR",
+    "empresa": "qa-hu44-a",
+    "resultado": "Informativo"
+  },
+  {
+    "cp": "CP-089",
+    "nombre": "login superadministrador",
+    "rol": "SUPERADMIN",
+    "empresa": null,
+    "resultado": "Informativo"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador A · GET /usuarios",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador A · GET /empresas",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador A · GET /areas",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador A · GET /puestos",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador A · GET /sedes",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador A · GET /trabajos",
+    "esperado": 403,
+    "obtenido": 404,
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador B · GET /usuarios",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador B · GET /empresas",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador B · GET /areas",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador B · GET /puestos",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador B · GET /sedes",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador B · GET /trabajos",
+    "esperado": 403,
+    "obtenido": 404,
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador A · GET /mis-capacitaciones",
+    "esperado": 200,
+    "obtenido": 200,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador A · GET /perfil",
+    "esperado": 200,
+    "obtenido": 200,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador B · GET /mis-capacitaciones",
+    "esperado": 200,
+    "obtenido": 200,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "trabajador B · GET /perfil",
+    "esperado": 200,
+    "obtenido": 200,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "administrador · GET /mis-capacitaciones (ruta del trabajador)",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "supervisor · GET /empresas (ruta del superadmin)",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "administrador · GET /empresas (ruta del superadmin)",
+    "esperado": 403,
+    "obtenido": 403,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "superadministrador · GET /empresas",
+    "esperado": 200,
+    "obtenido": 200,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "sin sesión · GET /mis-capacitaciones",
+    "esperado": 401,
+    "obtenido": 401,
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-nuevo-2",
+    "nombre": "sin sesión · GET /usuarios",
+    "esperado": 401,
+    "obtenido": 401,
+    "resultado": "Aprobado"
+  }
+]

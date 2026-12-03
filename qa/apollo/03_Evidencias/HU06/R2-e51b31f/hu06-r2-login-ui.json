@@ -1,0 +1,34 @@
+[
+  {
+    "cp": "CP-091",
+    "nombre": "mismo mensaje para usuario inexistente y clave incorrecta",
+    "esperado": "mensajes idénticos, sin indicar cuál dato falló",
+    "obtenido": "«Usuario o contraseña incorrectos.» / «Usuario o contraseña incorrectos.»",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-login-clave-incorrecta.png"
+  },
+  {
+    "cp": "CP-090",
+    "nombre": "el formulario no pide correo electrónico",
+    "esperado": "solo usuario y contraseña",
+    "obtenido": "Usuario | Contraseña | Recordar mi usuario",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-092",
+    "nombre": "cinco fallos seguidos bloquean la cuenta 15 minutos",
+    "esperado": "mensaje de bloqueo; con clave correcta sigue bloqueada; bloqueo persistido ≈15 min",
+    "obtenido": "5.º: «Tu cuenta está bloqueada temporalmente. Intenta nuevamente en 15 minutos.» · intento con clave correcta: «Tu cuenta está bloqueada temporalmente. Intenta nuevamente en 15 minutos.» · bloqueo 15 min=t",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-login-bloqueo.png"
+  },
+  {
+    "cp": "CP-097",
+    "nombre": "el formulario exige usuario y contraseña",
+    "esperado": "ambos campos vacíos se marcan obligatorios y no se llama al login",
+    "obtenido": "2 campos obligatorios (usuario, password) · mensaje «Rellene este campo.» · llamadas a login=0",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-login-obligatorios.png"
+  }
+]

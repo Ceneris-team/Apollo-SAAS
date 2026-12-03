@@ -1,3 +1,4 @@
+import '../src/bigint-json';
 /**
  * QA · APO-7 · HU-02 Suspender o reactivar una empresa.
  * Pruebas de API contra la app real (prefijo /api, ValidationPipe global,
@@ -64,7 +65,7 @@ describe('QA APO-7 HU-02 · Suspender o reactivar empresa (API)', () => {
     const cookie = ([] as string[])
       .concat(res.headers['set-cookie'] ?? [])
       .map((c) => c.split(';')[0])
-      .find((c) => c.startsWith('apollo_session='));
+      .find((c) => c.startsWith('apollo_access='));
     return { res, cookie: cookie ?? '' };
   }
 
@@ -95,20 +96,26 @@ describe('QA APO-7 HU-02 · Suspender o reactivar empresa (API)', () => {
         })
         .expect(201)
     ).body;
+    // Setup: HU-05 exige cambiar la clave temporal antes de operar; se omite ese paso aquí.
+    await prisma.usuario.update({
+      where: { id: admin.usuario.id },
+      data: { debeCambiarPassword: false },
+    });
     const adminLogin = await login(admin.usuario.usuario, admin.passwordTemporal, datos.subdominio);
     expect(adminLogin.res.status).toBe(200);
 
-    const [sede, area, puesto] = await Promise.all([
+    const [sede, area] = await Promise.all([
       prisma.sede.create({
         data: { empresaId: empresa.id, nombre: 'Sede QA' },
       }),
       prisma.area.create({
         data: { empresaId: empresa.id, nombre: 'Área QA' },
       }),
-      prisma.puesto.create({
-        data: { empresaId: empresa.id, nombre: 'Puesto QA' },
-      }),
     ]);
+    // El puesto ahora pertenece a un área (regla de HU-08).
+    const puesto = await prisma.puesto.create({
+      data: { empresaId: empresa.id, areaId: area.id, nombre: 'Puesto QA' },
+    });
     const trabajador = (
       await http()
         .post('/api/usuarios')
@@ -225,8 +232,8 @@ describe('QA APO-7 HU-02 · Suspender o reactivar empresa (API)', () => {
     });
     await prisma.usuario.deleteMany({ where: { empresaId: { in: ids } } });
     await prisma.sede.deleteMany({ where: { empresaId: { in: ids } } });
-    await prisma.area.deleteMany({ where: { empresaId: { in: ids } } });
     await prisma.puesto.deleteMany({ where: { empresaId: { in: ids } } });
+    await prisma.area.deleteMany({ where: { empresaId: { in: ids } } });
     await prisma.empresa.deleteMany({ where: { id: { in: ids } } });
     await prisma.intentoLogin.deleteMany({
       where: { claveEmpresa: { startsWith: PREFIJO_SUB } },

@@ -1,0 +1,122 @@
+[
+  {
+    "cp": "CP-089",
+    "nombre": "trabajador empresa A llega a su inicio",
+    "esperado": "/mis-capacitaciones, sin panel de Administración",
+    "obtenido": "/mis-capacitaciones · h1 «Hola, Rosa» · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-worker-a.png"
+  },
+  {
+    "cp": "CP-089b",
+    "nombre": "trabajador A escribe /admin/usuarios",
+    "esperado": "vuelve a /mis-capacitaciones sin panel administrativo",
+    "obtenido": "/mis-capacitaciones · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-worker-a-ruta-admin.png"
+  },
+  {
+    "cp": "CP-089b",
+    "nombre": "trabajador A escribe /supervisor/capacitaciones",
+    "esperado": "vuelve a /mis-capacitaciones sin panel administrativo",
+    "obtenido": "/mis-capacitaciones · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089b",
+    "nombre": "trabajador A escribe /superadmin/empresas",
+    "esperado": "vuelve a /mis-capacitaciones sin panel administrativo",
+    "obtenido": "/mis-capacitaciones · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089b",
+    "nombre": "trabajador A escribe /trabajador",
+    "esperado": "vuelve a /mis-capacitaciones sin panel administrativo",
+    "obtenido": "/trabajador · panelAdmin=false",
+    "resultado": "Fallido",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089c",
+    "nombre": "trabajador A abre la raíz /",
+    "esperado": "muestra «Mis capacitaciones»",
+    "obtenido": "/ · h1 «Hola, Rosa» · panelAdmin=false",
+    "resultado": "Fallido",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089",
+    "nombre": "trabajador empresa B llega a su inicio",
+    "esperado": "/mis-capacitaciones, sin panel de Administración",
+    "obtenido": "/mis-capacitaciones · h1 «Hola, Jorge» · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-worker-b.png"
+  },
+  {
+    "cp": "CP-089b",
+    "nombre": "trabajador B escribe /admin/usuarios",
+    "esperado": "vuelve a /mis-capacitaciones sin panel administrativo",
+    "obtenido": "/mis-capacitaciones · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089b",
+    "nombre": "trabajador B escribe /supervisor/capacitaciones",
+    "esperado": "vuelve a /mis-capacitaciones sin panel administrativo",
+    "obtenido": "/mis-capacitaciones · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089b",
+    "nombre": "trabajador B escribe /superadmin/empresas",
+    "esperado": "vuelve a /mis-capacitaciones sin panel administrativo",
+    "obtenido": "/mis-capacitaciones · panelAdmin=false",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089b",
+    "nombre": "trabajador B escribe /trabajador",
+    "esperado": "vuelve a /mis-capacitaciones sin panel administrativo",
+    "obtenido": "/trabajador · panelAdmin=false",
+    "resultado": "Fallido",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089c",
+    "nombre": "trabajador B abre la raíz /",
+    "esperado": "muestra «Mis capacitaciones»",
+    "obtenido": "/ · h1 «Hola, Jorge» · panelAdmin=false",
+    "resultado": "Fallido",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-089d",
+    "nombre": "administrador llega a su inicio",
+    "esperado": "/admin/usuarios",
+    "obtenido": "/admin/usuarios · h1 «Usuarios»",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-admin.png"
+  },
+  {
+    "cp": "CP-089d",
+    "nombre": "supervisor llega a su inicio",
+    "esperado": "/supervisor/capacitaciones",
+    "obtenido": "/supervisor/capacitaciones · h1 «Capacitaciones»",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-supervisor.png"
+  },
+  {
+    "cp": "CP-089d",
+    "nombre": "superadministrador llega a su inicio",
+    "esperado": "/superadmin/empresas",
+    "obtenido": "/superadmin/empresas · h1 «Empresas»",
+    "resultado": "Aprobado",
+    "evidencia": "ui-r2-superadmin.png"
+  }
+]
