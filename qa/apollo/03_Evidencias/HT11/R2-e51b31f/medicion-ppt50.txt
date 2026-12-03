@@ -1,0 +1,5 @@
+{"evento":"carga_registrada","id":"6a8ab083-9533-4f12-88c0-dc93810a1459","bucket":"apo365-materiales","sha256":"6348a69928fbbc8f58bf93b1a8ce697147121f2dea0903286f3e8d013194771f"}
+{"evento":"estado","estado":"PENDIENTE","motivo":null,"segundos":0.238,"intentos":0}
+{"evento":"estado","estado":"PROCESANDO","motivo":null,"segundos":6.96,"intentos":1}
+{"evento":"estado","estado":"LISTO","motivo":null,"segundos":152.895,"intentos":1}
+{"resultado":"PASA","segundos":152.895,"limite":180,"paginas":50,"textos_validados":50,"webp_validados":150,"intentos":1,"bucket":"apo365-materiales","id":"6a8ab083-9533-4f12-88c0-dc93810a1459"}

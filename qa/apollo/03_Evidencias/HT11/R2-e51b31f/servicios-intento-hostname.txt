@@ -1,0 +1,22 @@
+Unknown: UnknownError
+    at ProtocolLib.getErrorSchemaOrThrowBaseException (/repo/node_modules/.pnpm/@aws-sdk+core@3.981.2/node_modules/@aws-sdk/core/dist-cjs/submodules/protocols/index.js:79:67)
+    at S3RestXmlProtocol.handleError (/repo/node_modules/.pnpm/@aws-sdk+core@3.981.2/node_modules/@aws-sdk/core/dist-cjs/submodules/protocols/index.js:1390:65)
+    at S3RestXmlProtocol.deserializeResponse (/repo/node_modules/.pnpm/@smithy+core@3.41.1/node_modules/@smithy/core/dist-cjs/submodules/protocols/index.js:663:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async /repo/node_modules/.pnpm/@smithy+core@3.41.1/node_modules/@smithy/core/dist-cjs/submodules/schema/index.js:23:24
+    at async /repo/node_modules/.pnpm/@aws-sdk+middleware-sdk-s3@3.972.92/node_modules/@aws-sdk/middleware-sdk-s3/dist-cjs/submodules/s3/index.js:380:20
+    at async /repo/node_modules/.pnpm/@smithy+core@3.41.1/node_modules/@smithy/core/dist-cjs/submodules/retry/index.js:211:50
+    at async /repo/node_modules/.pnpm/@aws-sdk+middleware-sdk-s3@3.972.92/node_modules/@aws-sdk/middleware-sdk-s3/dist-cjs/submodules/s3/index.js:62:28
+    at async /repo/node_modules/.pnpm/@aws-sdk+middleware-sdk-s3@3.972.92/node_modules/@aws-sdk/middleware-sdk-s3/dist-cjs/submodules/s3/index.js:89:20
+    at async /repo/node_modules/.pnpm/@aws-sdk+core@3.981.2/node_modules/@aws-sdk/core/dist-cjs/submodules/client/index.js:138:26 {
+  '$fault': 'client',
+  '$retryable': undefined,
+  '$metadata': {
+    httpStatusCode: 405,
+    requestId: undefined,
+    extendedRequestId: undefined,
+    cfId: undefined,
+    attempts: 1,
+    totalRetryDelay: 0
+  }
+}

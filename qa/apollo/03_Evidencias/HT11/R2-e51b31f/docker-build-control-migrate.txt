@@ -1,0 +1,87 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.control
+#1 transferring dockerfile: 2.66kB 0.0s done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 DONE 0.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 432B done
+#5 DONE 0.0s
+
+#6 [base 1/3] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 17.33kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 7/8] COPY packages/schemas/ packages/schemas/
+#8 CACHED
+
+#9 [manifests 3/5] COPY apps/api/package.json apps/api/package.json
+#9 CACHED
+
+#10 [build 5/8] COPY apps/api/ apps/api/
+#10 CACHED
+
+#11 [build 2/8] COPY apps/api/src/prisma/database-url.ts apps/api/src/prisma/database-url.ts
+#11 CACHED
+
+#12 [build 4/8] RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked     DATABASE_URL=postgresql://build:build@localhost:5432/build     pnpm --filter api... install --frozen-lockfile --store-dir /pnpm/store
+#12 CACHED
+
+#13 [base 3/3] WORKDIR /repo
+#13 CACHED
+
+#14 [manifests 2/5] COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+#14 CACHED
+
+#15 [manifests 4/5] COPY packages/shared/package.json packages/shared/package.json
+#15 CACHED
+
+#16 [manifests 5/5] COPY packages/schemas/package.json packages/schemas/package.json
+#16 CACHED
+
+#17 [build 3/8] COPY apps/api/prisma/ apps/api/prisma/
+#17 CACHED
+
+#18 [manifests 1/5] RUN corepack enable
+#18 CACHED
+
+#19 [base 2/3] RUN apt-get -o Acquire::Retries=3 update     && apt-get -o Acquire::Retries=3 install -y --no-install-recommends openssl ca-certificates     && rm -rf /var/lib/apt/lists/*
+#19 CACHED
+
+#20 [build 1/8] COPY apps/api/prisma.config.ts apps/api/prisma.config.ts
+#20 CACHED
+
+#21 [build 6/8] COPY packages/shared/ packages/shared/
+#21 CACHED
+
+#22 [build 8/8] RUN pnpm --filter api... run build
+#22 CACHED
+
+#23 [migrate 1/1] WORKDIR /repo/apps/api
+#23 DONE 0.0s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 51.1s done
+#24 exporting manifest sha256:575b8842ff1ad6a1242dad822c52b338571c5d56966e617ce035b2adb303d001 0.0s done
+#24 exporting config sha256:88e9ad8e81d9432fbf6b72f12502f06b8a8046e3af5ef3d61a36808072b82412 0.0s done
+#24 exporting attestation manifest sha256:8a4891b30d62fbcb639b4e691623a68c0f2a7cd3d2a47c47eb37ac38a16a0d62 0.0s done
+#24 exporting manifest list sha256:1cd55bb1ad36ecca26bf91e6e2bd8b5e9de8468452fa572d72317ddf6012da9d 0.0s done
+#24 naming to docker.io/library/apollo-apo365-r2:control-migrate done
+#24 unpacking to docker.io/library/apollo-apo365-r2:control-migrate
+#24 unpacking to docker.io/library/apollo-apo365-r2:control-migrate 23.6s done
+#24 DONE 74.9s

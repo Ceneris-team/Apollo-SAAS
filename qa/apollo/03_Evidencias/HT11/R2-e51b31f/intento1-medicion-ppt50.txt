@@ -1,0 +1,17 @@
+{"evento":"carga_registrada","id":"d7fdf8b8-1bc7-4021-a423-8518521037c0","bucket":"apo365-materiales","sha256":"6348a69928fbbc8f58bf93b1a8ce697147121f2dea0903286f3e8d013194771f"}
+{"evento":"estado","estado":"PENDIENTE","motivo":null,"segundos":0.381,"intentos":0}
+{"evento":"estado","estado":"PROCESANDO","motivo":null,"segundos":6.801,"intentos":1}
+{"evento":"estado","estado":"ERROR","motivo":"No se pudieron generar las diapositivas. Reintenta; si persiste, contacta al administrador.","segundos":170.086,"intentos":1}
+AssertionError [ERR_ASSERTION]: No se pudieron generar las diapositivas. Reintenta; si persiste, contacta al administrador.
+
+'ERROR' !== 'LISTO'
+
+    at run (/qa/retest-apo365.cjs:79:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'ERROR',
+  expected: 'LISTO',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

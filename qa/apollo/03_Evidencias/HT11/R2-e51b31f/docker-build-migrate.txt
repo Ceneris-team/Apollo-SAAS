@@ -1,0 +1,236 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.57kB 0.0s done
+#1 DONE 0.1s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.9s done
+#3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.3s done
+#3 DONE 1.3s
+
+#4 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#4 DONE 0.4s
+
+#5 [base 1/3] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#5 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#5 sha256:f9db264c01c1854c1f463815cb6377a454fdce5ef506777bca08f22e572b8914 446B / 446B 0.1s done
+#5 sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459 1.71MB / 1.71MB 0.3s done
+#5 sha256:6eea7ad2630a50dadd2a15ab97fd309b361344b4ded59f28f811551626d52b45 3.31kB / 3.31kB 0.3s done
+#5 extracting sha256:6eea7ad2630a50dadd2a15ab97fd309b361344b4ded59f28f811551626d52b45 0.0s done
+#5 sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 51.27MB / 51.27MB 3.1s done
+#5 extracting sha256:6cf912a7a325f565f74ae60cf0dd02d2750fddb4a1a1f47114ae7988a8f41eb8 1.4s done
+#5 extracting sha256:c7862c65d490aa90c80014fb8afe6066df74cdc29d11e40719be50007544a459 0.1s done
+#5 extracting sha256:f9db264c01c1854c1f463815cb6377a454fdce5ef506777bca08f22e572b8914 0.0s done
+#5 DONE 4.7s
+
+#6 [base 2/3] RUN apt-get -o Acquire::Retries=3 update     && apt-get -o Acquire::Retries=3 install -y --no-install-recommends openssl ca-certificates     && rm -rf /var/lib/apt/lists/*
+#6 0.896 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#6 0.924 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#6 0.943 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#6 0.994 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#6 1.376 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#6 1.385 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [386 kB]
+#6 2.233 Fetched 9424 kB in 2s (5690 kB/s)
+#6 2.233 Reading package lists...
+#6 2.677 Reading package lists...
+#6 3.088 Building dependency tree...
+#6 3.167 Reading state information...
+#6 3.255 The following additional packages will be installed:
+#6 3.255   libssl3
+#6 3.272 The following NEW packages will be installed:
+#6 3.273   ca-certificates libssl3 openssl
+#6 3.302 0 upgraded, 3 newly installed, 0 to remove and 6 not upgraded.
+#6 3.302 Need to get 3643 kB of archives.
+#6 3.302 After this operation, 8955 kB of additional disk space will be used.
+#6 3.302 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#6 3.396 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#6 3.454 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#6 3.627 debconf: delaying package configuration, since apt-utils is not installed
+#6 3.658 Fetched 3643 kB in 0s (20.0 MB/s)
+#6 3.690 Selecting previously unselected package libssl3:amd64.
+#6 3.690 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6096 files and directories currently installed.)
+#6 3.728 Preparing to unpack .../libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#6 3.738 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#6 3.917 Selecting previously unselected package openssl.
+#6 3.917 Preparing to unpack .../openssl_3.0.22-1~deb12u2_amd64.deb ...
+#6 3.922 Unpacking openssl (3.0.22-1~deb12u2) ...
+#6 4.070 Selecting previously unselected package ca-certificates.
+#6 4.071 Preparing to unpack .../ca-certificates_20250419~deb12u2_all.deb ...
+#6 4.075 Unpacking ca-certificates (20250419~deb12u2) ...
+#6 4.130 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#6 4.142 Setting up openssl (3.0.22-1~deb12u2) ...
+#6 4.156 Setting up ca-certificates (20250419~deb12u2) ...
+#6 4.253 debconf: unable to initialize frontend: Dialog
+#6 4.253 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 4.253 debconf: falling back to frontend: Readline
+#6 4.253 debconf: unable to initialize frontend: Readline
+#6 4.253 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#6 4.253 debconf: falling back to frontend: Teletype
+#6 4.645 Updating certificates in /etc/ssl/certs...
+#6 5.203 148 added, 0 removed; done.
+#6 5.231 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#6 5.269 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#6 5.276 Updating certificates in /etc/ssl/certs...
+#6 5.672 0 added, 0 removed; done.
+#6 5.672 Running hooks in /etc/ca-certificates/update.d...
+#6 5.674 done.
+#6 DONE 5.9s
+
+#7 [base 3/3] WORKDIR /repo
+#7 DONE 0.0s
+
+#8 [manifests 1/5] RUN corepack enable
+#8 DONE 0.4s
+
+#9 [internal] load .dockerignore
+#9 transferring context: 432B 0.0s done
+#9 DONE 0.1s
+
+#10 [internal] load build context
+#10 transferring context: 1.30MB 0.3s done
+#10 DONE 0.4s
+
+#11 [manifests 2/5] COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+#11 DONE 0.1s
+
+#12 [manifests 3/5] COPY apps/api/package.json apps/api/package.json
+#12 DONE 0.1s
+
+#13 [manifests 4/5] COPY packages/shared/package.json packages/shared/package.json
+#13 DONE 0.1s
+
+#14 [manifests 5/5] COPY packages/schemas/package.json packages/schemas/package.json
+#14 DONE 0.1s
+
+#15 [build 1/7] COPY apps/api/prisma.config.ts apps/api/prisma.config.ts
+#15 DONE 0.1s
+
+#16 [build 2/7] COPY apps/api/prisma/ apps/api/prisma/
+#16 DONE 0.1s
+
+#17 [build 3/7] RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked     DATABASE_URL=postgresql://build:build@localhost:5432/build     pnpm --filter api... install --frozen-lockfile --store-dir /pnpm/store
+#17 46.22 ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-11.25.0.tgz
+#17 50.34 Scope: 3 of 4 workspace projects
+#17 50.68 ? Verifying lockfile against supply-chain policies (1334 entries)...
+#17 50.71 Lockfile is up to date, resolution step is skipped
+#17 51.14 Progress: resolved 1, reused 0, downloaded 0, added 0
+#17 51.79 .                                        |    +1006 ++++++++++++++++++++++++++++
+#17 52.17 Progress: resolved 1006, reused 59, downloaded 0, added 0
+#17 53.17 Progress: resolved 1006, reused 254, downloaded 0, added 0
+#17 54.08 Packages are copied from the content-addressable store to the virtual store.
+#17 54.08   Content-addressable store is at: /pnpm/store/v11
+#17 54.08   Virtual store is at:             node_modules/.pnpm
+#17 54.25 Progress: resolved 1006, reused 490, downloaded 91, added 2
+#17 55.31 Progress: resolved 1006, reused 490, downloaded 209, added 12
+#17 56.44 Progress: resolved 1006, reused 490, downloaded 247, added 14
+#17 57.50 Progress: resolved 1006, reused 490, downloaded 264, added 15
+#17 58.53 Progress: resolved 1006, reused 490, downloaded 324, added 18
+#17 59.54 Progress: resolved 1006, reused 490, downloaded 434, added 27
+#17 60.55 Progress: resolved 1006, reused 490, downloaded 513, added 37
+#17 60.98 [WARN] Request took 10215ms: https://registry.npmjs.org/@aws-sdk%2Fcredential-provider-web-identity
+#17 61.15 [WARN] Request took 10331ms: https://registry.npmjs.org/@babel%2Fparser
+#17 61.24 [WARN] Request took 10488ms: https://registry.npmjs.org/@aws-sdk%2Fcredential-provider-env
+#17 61.25 [WARN] Request took 10461ms: https://registry.npmjs.org/@babel%2Fcore
+#17 61.31 [WARN] Request took 10560ms: https://registry.npmjs.org/@aws-sdk%2Fcredential-provider-process
+#17 61.46 [WARN] Request took 10695ms: https://registry.npmjs.org/@aws-sdk%2Fmiddleware-sdk-s3
+#17 61.59 Progress: resolved 1006, reused 490, downloaded 514, added 42
+#17 61.77 [WARN] Request took 10993ms: https://registry.npmjs.org/@aws-sdk%2Ftoken-providers
+#17 61.83 [WARN] Request took 11102ms: https://registry.npmjs.org/@aws-cdk%2Fasset-awscli-v1
+#17 62.43 [WARN] Request took 11672ms: https://registry.npmjs.org/@aws-sdk%2Fcredential-provider-sso
+#17 62.59 Progress: resolved 1006, reused 490, downloaded 514, added 75
+#17 62.69 [WARN] Request took 11943ms: https://registry.npmjs.org/@aws-sdk%2Fcredential-provider-node
+#17 62.79 [WARN] Request took 12043ms: https://registry.npmjs.org/@aws-sdk%2Fcredential-provider-ini
+#17 63.25 [WARN] Request took 12525ms: https://registry.npmjs.org/@aws-cdk%2Fcloud-assembly-schema
+#17 63.38 [WARN] Request took 12612ms: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner
+#17 63.62 Progress: resolved 1006, reused 490, downloaded 514, added 140
+#17 63.75 [WARN] Request took 13022ms: https://registry.npmjs.org/@angular-devkit%2Fschematics
+#17 63.95 [WARN] Request took 13232ms: https://registry.npmjs.org/@angular-devkit%2Fcore
+#17 64.22 [WARN] Request took 13502ms: https://registry.npmjs.org/@angular-devkit%2Fschematics-cli
+#17 64.68 Progress: resolved 1006, reused 490, downloaded 514, added 224
+#17 64.73 [WARN] Request took 13992ms: https://registry.npmjs.org/@aws-sdk%2Fclient-sqs
+#17 65.58 [WARN] Request took 15216ms: https://registry.npmjs.org/pnpm
+#17 65.65 
+#17 65.65    ╭──────────────────────────────────────────────────────────────────────╮
+#17 65.65    │                                                                      │
+#17 65.65    │                 Update available! 11.25.0 → 12.26.0.                 │
+#17 65.65    │                 Changelog: https://pnpm.io/v/12.26.0                 │
+#17 65.65    │   To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -   │
+#17 65.65    │                                                                      │
+#17 65.65    ╰──────────────────────────────────────────────────────────────────────╯
+#17 65.65 
+#17 65.71 Progress: resolved 1006, reused 490, downloaded 514, added 251
+#17 66.40 [WARN] Request took 15661ms: https://registry.npmjs.org/@aws-sdk%2Fclient-s3
+#17 66.74 Progress: resolved 1006, reused 490, downloaded 515, added 278
+#17 67.74 Progress: resolved 1006, reused 490, downloaded 515, added 367
+#17 68.76 Progress: resolved 1006, reused 490, downloaded 515, added 498
+#17 69.77 Progress: resolved 1006, reused 490, downloaded 515, added 628
+#17 70.79 Progress: resolved 1006, reused 490, downloaded 515, added 798
+#17 71.83 Progress: resolved 1006, reused 490, downloaded 515, added 938
+#17 72.33 Progress: resolved 1006, reused 490, downloaded 515, added 1006, done
+#17 77.66 [WARN] Request took 11090ms: https://registry.npmjs.org/@typescript-eslint%2Fparser
+#17 77.86 [WARN] Request took 16245ms: https://registry.npmjs.org/@prisma%2Fengines
+#17 78.17 [WARN] Request took 11471ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+#17 78.71 [WARN] Request took 12173ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+#17 80.37 [WARN] Request took 18767ms: https://registry.npmjs.org/@prisma%2Fdebug
+#17 80.71 [WARN] Request took 19045ms: https://registry.npmjs.org/@prisma%2Fget-platform
+#17 82.12 [WARN] Request took 20477ms: https://registry.npmjs.org/@prisma%2Ffetch-engine
+#17 83.57 [WARN] Request took 10978ms: https://registry.npmjs.org/prisma
+#17 84.53 [WARN] Request took 22974ms: https://registry.npmjs.org/@prisma%2Fclient
+#17 86.52 ✓ Lockfile passes supply-chain policies (1334 entries in 35.8s)
+#17 86.54 .../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+#17 86.54 .../node_modules/@prisma/engines postinstall$ node scripts/postinstall.js
+#17 86.68 .../sharp@0.33.5/node_modules/sharp install$ node install/check
+#17 86.70 .../node_modules/@parcel/watcher install: Done
+#17 86.71 .../esbuild@0.25.12/node_modules/esbuild postinstall$ node install.js
+#17 86.83 .../esbuild@0.25.12/node_modules/esbuild postinstall: Done
+#17 86.83 .../sharp@0.33.5/node_modules/sharp install: Done
+#17 88.70 .../node_modules/@prisma/engines postinstall: Done
+#17 88.88 .../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+#17 88.99 .../node_modules/prisma preinstall: Done
+#17 89.71 apps/api postinstall$ prisma generate
+#17 91.45 apps/api postinstall: Failed to load config file "/repo/apps/api/prisma.config.ts" as a TypeScript/JavaScript module. Error: Error: Cannot find module './src/prisma/database-url'
+#17 91.46 apps/api postinstall: Require stack:
+#17 91.46 apps/api postinstall: - /repo/apps/api/prisma.config.ts
+#17 91.47 apps/api postinstall: Failed
+#17 91.60 [ELIFECYCLE] Command failed with exit code 1.
+#17 ERROR: process "/bin/sh -c DATABASE_URL=postgresql://build:build@localhost:5432/build     pnpm --filter api... install --frozen-lockfile --store-dir /pnpm/store" did not complete successfully: exit code: 1
+------
+ > [build 3/7] RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked     DATABASE_URL=postgresql://build:build@localhost:5432/build     pnpm --filter api... install --frozen-lockfile --store-dir /pnpm/store:
+86.83 .../sharp@0.33.5/node_modules/sharp install: Done
+88.70 .../node_modules/@prisma/engines postinstall: Done
+88.88 .../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+88.99 .../node_modules/prisma preinstall: Done
+89.71 apps/api postinstall$ prisma generate
+91.45 apps/api postinstall: Failed to load config file "/repo/apps/api/prisma.config.ts" as a TypeScript/JavaScript module. Error: Error: Cannot find module './src/prisma/database-url'
+91.46 apps/api postinstall: Require stack:
+91.46 apps/api postinstall: - /repo/apps/api/prisma.config.ts
+91.47 apps/api postinstall: Failed
+91.60 [ELIFECYCLE] Command failed with exit code 1.
+------
+ERROR: failed to build: failed to solve: process "/bin/sh -c DATABASE_URL=postgresql://build:build@localhost:5432/build     pnpm --filter api... install --frozen-lockfile --store-dir /pnpm/store" did not complete successfully: exit code: 1

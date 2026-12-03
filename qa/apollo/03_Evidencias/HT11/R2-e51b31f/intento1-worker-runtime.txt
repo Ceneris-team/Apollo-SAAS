@@ -1,0 +1,2 @@
+image=sha256:6b4b75766a884476df2930148abadeb971c17628f421261d97992490dd4c8bf2 command=["node","dist/worker.js"] cpu=500000000 mem=1073741824
+{"S3_MATERIALES_BUCKET":"apo365-materiales","S3_BUCKET":"apo365-uploads","MATERIALES_WORKER":"true","RENDER_WORKER":"true","SQS_WORKER_ENABLED":"true"}

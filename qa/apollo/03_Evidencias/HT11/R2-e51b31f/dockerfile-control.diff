@@ -1,0 +1,12 @@
+diff --git a/apps/api/Dockerfile b/C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT11/R2-e51b31f/Dockerfile.control
+index 5893012..6aa007f 100644
+--- a/apps/api/Dockerfile
++++ b/C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT11/R2-e51b31f/Dockerfile.control
+@@ -18,6 +18,7 @@ COPY packages/schemas/package.json packages/schemas/package.json
+ 
+ FROM manifests AS build
+ COPY apps/api/prisma.config.ts apps/api/prisma.config.ts
++COPY apps/api/src/prisma/database-url.ts apps/api/src/prisma/database-url.ts
+ COPY apps/api/prisma/ apps/api/prisma/
+ # The install script generates Prisma using a placeholder URL, without connecting.
+ RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \

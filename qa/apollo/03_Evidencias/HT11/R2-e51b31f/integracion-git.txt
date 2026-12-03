@@ -1,0 +1,20 @@
+e51b31f6ebd1138ca2fd3d5a7b13c400517d04c1
+correccion_en_dev=True
+infra/cdk/src/stacks.ts:270:      S3_MATERIALES_BUCKET: props.data.materialsBucket.bucketName,
+infra/cdk/src/stacks.ts:391:      command: ['node', 'dist/worker.js'],
+infra/cdk/src/stacks.ts:396:        RENDER_WORKER: 'true',
+infra/cdk/src/stacks.ts:417:    props.data.materialsBucket.grantReadWrite(workerTask.taskRole)
+apps/api/src/worker.module.ts:3:import { MaterialesModule } from './materiales/materiales.module';
+apps/api/src/worker.module.ts:6:@Module({ imports: [JobsModule, MaterialesModule, PrismaModule] })
+apps/api/Dockerfile:25:    pnpm --filter api... install --frozen-lockfile --store-dir /pnpm/store
+apps/api/Dockerfile:27:COPY apps/api/ apps/api/
+apps/api/Dockerfile:38:    pnpm --filter api... install --prod --frozen-lockfile --ignore-scripts --store-dir /pnpm/store
+apps/api/Dockerfile:42:ENV SOFFICE_PATH=/usr/bin/soffice
+apps/api/Dockerfile:45:      libreoffice-impress \
+apps/api/prisma.config.ts:3:import { createDatabaseConnectionString } from './src/prisma/database-url';
+infra/cdk/src/stacks.ts:358:    const workerTask = new ecs.FargateTaskDefinition(this, 'WorkerTask', {
+infra/cdk/src/stacks.ts-359-      cpu: 512,
+infra/cdk/src/stacks.ts-360-      memoryLimitMiB: 1024,
+infra/cdk/src/stacks.ts-361-    })
+infra/cdk/src/stacks.ts-362-    const workerMigrationContainer = workerTask.addContainer('MigrationContainer', {
+infra/cdk/src/stacks.ts-363-      image: ecs.ContainerImage.fromDockerImageAsset(migrationImage),
