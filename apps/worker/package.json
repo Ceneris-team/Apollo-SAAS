@@ -9,6 +9,7 @@
     "test": "pnpm run build && node --test dist/worker-runtime.test.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@apollo/schemas": "workspace:*"
   },
   "devDependencies": {
