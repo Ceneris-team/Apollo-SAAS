@@ -27,7 +27,7 @@ function Navegacion({
         <div key={seccion} className="mb-7">
           <p
             className={cn(
-              'mb-3 px-3 text-[10px] font-semibold uppercase tracking-[.1em] text-[#798c98]',
+              'mb-3 px-3 text-[10px] font-semibold uppercase tracking-[.1em] text-ds-text-secondary',
               compacta && 'sr-only',
             )}
           >
@@ -47,8 +47,8 @@ function Navegacion({
                       'flex h-10 items-center gap-3 rounded-full text-[13px] font-medium transition-colors [&_svg]:size-[18px]',
                       compacta ? 'justify-center' : 'px-3',
                       activo
-                        ? 'bg-[#8bbbd5] font-semibold text-[#122f42] shadow-[0_5px_14px_rgba(77,146,181,.16)]'
-                        : 'text-[#394c58] hover:bg-[#edf7fb]',
+                        ? 'bg-ds-accent-subtle font-semibold text-ds-accent ring-1 ring-inset ring-ds-accent/25'
+                        : 'text-ds-text hover:bg-ds-secondary',
                     )}
                   >
                     <item.Icono aria-hidden />
@@ -71,7 +71,7 @@ function BotonSalir({ compacto = false }: { compacto?: boolean }) {
       onClick={() => cerrarSesion()}
       title={compacto ? 'Cerrar sesión' : undefined}
       className={cn(
-        'flex h-10 w-full items-center gap-3 rounded-full text-[13px] text-[#526071] hover:bg-[#edf7fb] hover:text-[#0b0a0a] [&_svg]:size-[18px]',
+        'flex h-10 w-full items-center gap-3 rounded-full text-[13px] text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text [&_svg]:size-[18px]',
         compacto ? 'justify-center' : 'px-3',
       )}
     >
@@ -146,18 +146,18 @@ export function AdminLayout({
     <div className="ds-app min-h-screen w-full font-sans md:p-3 lg:p-5">
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-white focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-popover focus:px-3 focus:py-2 focus:text-popover-foreground"
       >
         Saltar al contenido
       </a>
-      <div className="apollo-shell relative flex min-h-screen overflow-clip bg-white md:min-h-[calc(100vh-24px)] md:rounded-[26px] lg:min-h-[calc(100vh-40px)] lg:rounded-[30px]">
+      <div className="apollo-shell relative flex min-h-screen overflow-clip text-ds-text md:min-h-[calc(100vh-24px)] md:rounded-[26px] lg:min-h-[calc(100vh-40px)] lg:rounded-[30px]">
         <aside className="apollo-sidebar sticky top-0 z-30 hidden h-screen w-16 shrink-0 flex-col md:top-6 md:my-3 md:ml-3 md:mr-2 md:flex md:h-[calc(100vh-48px)] md:rounded-[20px] lg:top-8 lg:h-[calc(100vh-64px)] lg:w-52 lg:rounded-[24px]">
           <div className="flex h-24 items-center justify-center px-2 lg:px-4">
-            <span className="mix-blend-multiply lg:hidden">
+            <span className="grid place-items-center mix-blend-multiply lg:hidden dark:overflow-hidden dark:rounded-md dark:mix-blend-normal">
               <LogoIcono ancho={34} />
             </span>
             <span className="hidden w-full items-center justify-center lg:flex">
-              <LogoCompleto className="h-[76px] mix-blend-multiply" />
+              <LogoCompleto className="h-[76px] mix-blend-multiply dark:mix-blend-normal" />
             </span>
           </div>
           <div className="flex-1 overflow-y-auto pt-3">
@@ -168,7 +168,7 @@ export function AdminLayout({
               <Navegacion rol={rol} actual={actual} />
             </div>
           </div>
-          <div className="border-t border-[#edf2f5] p-2 lg:p-4">
+          <div className="border-t border-ds-border p-2 lg:p-4">
             <div className="lg:hidden">
               <BotonSalir compacto />
             </div>
@@ -193,12 +193,12 @@ export function AdminLayout({
             >
               <div className="flex h-20 items-center justify-between pl-4 pr-3">
                 <span>
-                  <LogoCompleto className="h-14 mix-blend-multiply" />
+                  <LogoCompleto className="h-14 mix-blend-multiply dark:mix-blend-normal" />
                 </span>
                 <IconButton
                   etiqueta="Cerrar menú"
                   tamano="sm"
-                  className="text-[#173e5c] hover:bg-[#e4f3f9]"
+                  className="text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text"
                   onClick={cerrarMenu}
                 >
                   <X aria-hidden />
@@ -207,7 +207,7 @@ export function AdminLayout({
               <div className="flex-1 overflow-y-auto pt-5">
                 <Navegacion rol={rol} actual={actual} onNavegar={() => setDrawer(false)} />
               </div>
-              <div className="border-t border-[#edf2f5] p-4">
+              <div className="border-t border-ds-border p-4">
                 <BotonSalir />
               </div>
             </div>

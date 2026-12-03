@@ -17,10 +17,10 @@ export function TrabajadorLayout({ children }: { children: ReactNode }) {
   const empresa = sesion?.empresa
   const ruta = window.location.pathname.replace(/\/+$/, '')
   return (
-    <div className="ds-app min-h-screen w-full bg-ds-bg font-sans">
+    <div className="ds-app min-h-screen w-full bg-ds-bg font-sans text-ds-text">
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-ds-control focus:bg-ds-surface focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-ds-control focus:bg-popover focus:px-3 focus:py-2 focus:text-popover-foreground"
       >
         Saltar al contenido
       </a>

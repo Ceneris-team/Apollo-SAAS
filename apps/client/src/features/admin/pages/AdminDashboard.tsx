@@ -68,7 +68,7 @@ export const AdminDashboard = () => {
     <AdminLayout rol={rol} modulo="Inicio">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[28px] font-semibold tracking-[-1px] text-[#152a36]">
+          <h1 className="text-[28px] font-semibold tracking-[-1px] text-ds-text">
             Panel de formación
           </h1>
           <p className="mt-1 text-sm text-ds-text-secondary">
@@ -94,7 +94,7 @@ export const AdminDashboard = () => {
           >
             <span
               aria-hidden
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#202b31] text-white"
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
             >
               <Icono className="size-[19px]" />
             </span>
@@ -109,7 +109,7 @@ export const AdminDashboard = () => {
       </section>
       <div className="grid gap-3 xl:grid-cols-2">
         <section
-          className="apollo-feature overflow-hidden rounded-ds-card p-6 text-[#172c38]"
+          className="apollo-feature overflow-hidden rounded-ds-card p-6 text-ds-text"
           aria-label="Pendientes de revisión"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -117,19 +117,21 @@ export const AdminDashboard = () => {
               <h2 className="text-[18px] font-semibold tracking-[-0.03em]">
                 Pendientes de revisión
               </h2>
-              <p className="mt-1 text-sm text-[#597180]">Contenido que espera una decisión</p>
+              <p className="mt-1 text-sm text-ds-text-secondary">
+                Contenido que espera una decisión
+              </p>
             </div>
-            <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-[#315d76]">
+            <span className="rounded-full bg-ds-surface px-3 py-1 text-xs font-medium text-ds-accent">
               {cargando ? '…' : `${enRevision.length} capacitaciones`}
             </span>
           </div>
-          <div className="mt-5 divide-y divide-[#b8d4e2]/60">
+          <div className="mt-5 divide-y divide-ds-border">
             {enRevision.slice(0, 3).map((item) => (
               <div key={item.id} className="flex items-center gap-3 py-3">
-                <FileText aria-hidden className="size-5 shrink-0 text-[#3c7a9d]" />
+                <FileText aria-hidden className="size-5 shrink-0 text-ds-accent" />
                 <span className="min-w-0 flex-1 truncate font-medium">{item.titulo}</span>
                 <a
-                  className="shrink-0 rounded-full bg-white/70 px-3 py-1.5 text-xs font-medium hover:bg-white"
+                  className="shrink-0 rounded-full bg-ds-surface px-3 py-1.5 text-xs font-medium text-ds-text hover:bg-ds-secondary-hover"
                   href={ruta}
                 >
                   Revisar <span aria-hidden>→</span>
@@ -137,17 +139,19 @@ export const AdminDashboard = () => {
               </div>
             ))}
             {!cargando && !enRevision.length && (
-              <p className="py-7 text-sm text-[#597180]">No hay capacitaciones en revisión.</p>
+              <p className="py-7 text-sm text-ds-text-secondary">
+                No hay capacitaciones en revisión.
+              </p>
             )}
             {cargando && (
-              <p role="status" className="py-7 text-sm text-[#597180]">
+              <p role="status" className="py-7 text-sm text-ds-text-secondary">
                 Cargando pendientes…
               </p>
             )}
           </div>
         </section>
         <section
-          className="rounded-ds-card border border-ds-border bg-white p-6"
+          className="rounded-ds-card border border-ds-border bg-ds-surface p-6"
           aria-label="Distribución por estado"
         >
           <h2 className="text-[18px] font-semibold tracking-[-0.03em] text-ds-text">
@@ -167,9 +171,9 @@ export const AdminDashboard = () => {
                   <span>{etiqueta}</span>
                   <strong>{cargando ? '—' : cantidad}</strong>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#e0f2fa]">
+                <div className="h-2 overflow-hidden rounded-full bg-ds-accent-subtle">
                   <div
-                    className="h-full rounded-full bg-[#8fc9e3]"
+                    className="h-full rounded-full bg-ds-accent"
                     style={{
                       width:
                         !cargando && items.length
@@ -184,7 +188,7 @@ export const AdminDashboard = () => {
         </section>
       </div>
       <section
-        className="overflow-hidden rounded-ds-card border border-ds-border bg-white"
+        className="overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface"
         aria-label="Capacitaciones recientes"
       >
         <div className="flex items-center justify-between gap-3 p-5">
@@ -205,7 +209,7 @@ export const AdminDashboard = () => {
             Aún no hay capacitaciones. Crea la primera desde el módulo de formación.
           </p>
         ) : (
-          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px] bg-white/75">
+          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px]">
             <table className="apollo-table w-full min-w-[600px] border-collapse text-left text-sm">
               <thead>
                 <tr>

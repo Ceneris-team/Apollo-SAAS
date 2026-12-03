@@ -334,7 +334,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
             </p>
           </div>
         ) : (
-          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px] bg-white/75">
+          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px]">
             <table className="apollo-table w-full min-w-[850px] border-collapse text-left text-sm">
               <thead>
                 <tr>
