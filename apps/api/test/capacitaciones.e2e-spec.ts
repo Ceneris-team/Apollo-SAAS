@@ -9,6 +9,7 @@ import { PrismaService } from '../src/prisma/prisma.service';
 import { crearValidationPipe } from '../src/validacion';
 import { CapacitacionesController } from '../src/capacitaciones/capacitaciones.module';
 import { CapacitacionesService } from '../src/capacitaciones/capacitaciones.service';
+import { ContenidoIaService } from '../src/capacitaciones/contenido-ia.service';
 
 // HTTP, ValidationPipe y guard reales; autenticación y persistencia simuladas.
 // No sustituye la prueba integrada contra PostgreSQL.
@@ -16,6 +17,7 @@ describe('HU-17 HTTP y autorización', () => {
   let app: INestApplication<App>;
   const create = jest.fn();
   const findMany = jest.fn();
+  const sugerir = jest.fn();
   const datos = {
     titulo: 'Inducción',
     descripcion: 'Seguridad',
@@ -29,6 +31,7 @@ describe('HU-17 HTTP y autorización', () => {
       controllers: [CapacitacionesController],
       providers: [
         CapacitacionesService,
+        { provide: ContenidoIaService, useValue: { sugerir } },
         {
           provide: PrismaService,
           useValue: { capacitacion: { create, findMany } },
@@ -67,9 +70,29 @@ describe('HU-17 HTTP y autorización', () => {
     jest.clearAllMocks();
     create.mockImplementation(({ data }) => Promise.resolve({ id: 'capacitacion-qa', ...data }));
     findMany.mockResolvedValue([]);
+    sugerir.mockResolvedValue({ ...datos, notaMinima: 11 });
   });
   afterAll(async () => {
     await app.close();
+  });
+
+  it('genera una propuesta para la empresa de la sesión y solo guarda al confirmar el borrador', async () => {
+    const api = request(app.getHttpServer());
+    const propuesta = await api
+      .post('/api/capacitaciones/sugerir-con-ia')
+      .set('Cookie', 'apollo_access=ADMINISTRADOR_EMPRESA')
+      .send({ tema: '  Inducción  ' })
+      .expect(200);
+    expect(sugerir).toHaveBeenCalledWith('empresa-a', 'creador', 'Inducción');
+    expect(create).not.toHaveBeenCalled();
+
+    const borrador = await api
+      .post('/api/capacitaciones')
+      .set('Cookie', 'apollo_access=ADMINISTRADOR_EMPRESA')
+      .send(propuesta.body)
+      .expect(201);
+    expect(borrador.body).toMatchObject({ empresaId: 'empresa-a', estado: 'DRAFT' });
+    expect(create).toHaveBeenCalledTimes(1);
   });
 
   it.each(['SUPERVISOR', 'ADMINISTRADOR_EMPRESA'])(

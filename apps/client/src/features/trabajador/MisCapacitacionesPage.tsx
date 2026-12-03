@@ -65,11 +65,13 @@ const URGENCIA = {
 const AbrirCapacitacion = createContext<(c: MiCapacitacionDto) => void>(() => undefined)
 
 /** HU-44: «Mis capacitaciones» del trabajador según su puesto. */
-export function MisCapacitacionesPage() {
+type Vista = 'inicio' | 'cursos' | 'progreso'
+
+export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
   const sesion = obtenerUsuarioSesion()
   const [data, setData] = useState<MisCapacitacionesDto | null>(null)
   const [error, setError] = useState('')
-  const [verAprobadas, setVerAprobadas] = useState(false)
+  const [verAprobadas, setVerAprobadas] = useState(vista === 'progreso')
   const [verConsulta, setVerConsulta] = useState(false)
   const [abierta, setAbierta] = useState<MiCapacitacionDto | null>(null)
 
@@ -117,6 +119,7 @@ export function MisCapacitacionesPage() {
         <AbrirCapacitacion.Provider value={setAbierta}>
           <Contenido
             data={data}
+            vista={vista}
             verAprobadas={verAprobadas}
             onVerAprobadas={() => setVerAprobadas((v) => !v)}
             verConsulta={verConsulta}
@@ -131,12 +134,14 @@ export function MisCapacitacionesPage() {
 
 function Contenido({
   data,
+  vista,
   verAprobadas,
   onVerAprobadas,
   verConsulta,
   onVerConsulta,
 }: {
   data: MisCapacitacionesDto
+  vista: Vista
   verAprobadas: boolean
   onVerAprobadas: () => void
   verConsulta: boolean
@@ -147,14 +152,23 @@ function Contenido({
   const consulta = data.capacitaciones.filter((c) => c.soloConsulta)
   const continuar = data.capacitaciones.find((c) => c.id === data.continuarId)
   const porAprobar = resumen.total - resumen.aprobadas
+  const grupos = GRUPOS.filter(({ estado }) => vista !== 'progreso' || estado !== 'PENDIENTE')
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-semibold text-ds-text">Hola, {data.trabajador.nombres}</h1>
+        <h1 className="text-2xl font-semibold text-ds-text">
+          {vista === 'inicio'
+            ? `Hola, ${data.trabajador.nombres}`
+            : vista === 'progreso'
+              ? 'Mi progreso y constancias'
+              : 'Mis capacitaciones'}
+        </h1>
         <p className="mt-1 text-sm text-ds-text-secondary">
-          {data.trabajador.puesto
-            ? `Capacitaciones para tu puesto: ${data.trabajador.puesto}`
-            : 'Mis capacitaciones'}
+          {vista === 'progreso'
+            ? 'Consulta tu avance y descarga constancias de muestra de tus cursos aprobados.'
+            : data.trabajador.puesto
+              ? `Capacitaciones para tu puesto: ${data.trabajador.puesto}`
+              : 'Mis capacitaciones'}
         </p>
       </header>
 
@@ -190,27 +204,38 @@ function Contenido({
               texto="Aprobaste todas las capacitaciones de tu puesto."
             />
           )}
-          {GRUPOS.map((g) => {
-            const items = data.capacitaciones.filter(
-              (c) => c.estado === g.estado && !c.soloConsulta,
-            )
-            if (!items.length) return null
-            const plegable = g.estado === 'APROBADA'
-            return (
-              <Grupo
-                key={g.estado}
-                id={`grupo-${g.estado}`}
-                titulo={g.titulo}
-                items={items}
-                plegable={plegable}
-                abierto={!plegable || verAprobadas}
-                onAlternar={onVerAprobadas}
-              />
-            )
-          })}
+          {vista !== 'inicio' &&
+            grupos.map((g) => {
+              const items = data.capacitaciones.filter(
+                (c) => c.estado === g.estado && !c.soloConsulta,
+              )
+              if (!items.length) return null
+              const plegable = g.estado === 'APROBADA'
+              return (
+                <Grupo
+                  key={g.estado}
+                  id={`grupo-${g.estado}`}
+                  titulo={g.titulo}
+                  items={items}
+                  plegable={plegable}
+                  abierto={!plegable || verAprobadas}
+                  onAlternar={onVerAprobadas}
+                />
+              )
+            })}
+          {vista === 'inicio' && (
+            <Button asChild className="self-start">
+              <a href="/trabajador/capacitaciones">Ver mis capacitaciones</a>
+            </Button>
+          )}
+          {vista === 'progreso' && resumen.total === resumen.pendientes && (
+            <p className="text-sm text-ds-text-secondary">
+              Tu progreso aparecerá cuando comiences una capacitación.
+            </p>
+          )}
         </>
       )}
-      {consulta.length > 0 && (
+      {vista !== 'inicio' && consulta.length > 0 && (
         <Grupo
           id="grupo-consulta"
           titulo="De tu puesto anterior"
@@ -392,6 +417,24 @@ function Continuar({ c }: { c: MiCapacitacionDto }) {
   )
 }
 
+function descargarConstancia(curso: MiCapacitacionDto) {
+  const persona = obtenerUsuarioSesion()?.username ?? 'Participante'
+  const lineas = [
+    'Constancia de muestra — sin validez oficial',
+    `Participante: ${persona}`,
+    `Capacitación: ${curso.titulo}`,
+  ]
+  if (curso.aprobadoEn) lineas.push(`Aprobación: ${fechaCorta(curso.aprobadoEn)}`)
+  const url = URL.createObjectURL(
+    new Blob([lineas.join('\r\n')], { type: 'text/plain;charset=utf-8' }),
+  )
+  const enlace = document.createElement('a')
+  enlace.href = url
+  enlace.download = `constancia-demo-${curso.id}.txt`
+  enlace.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 function Tarjeta({ c }: { c: MiCapacitacionDto }) {
   const abrir = useContext(AbrirCapacitacion)
   const u = c.urgencia ? URGENCIA[c.urgencia] : null
@@ -510,6 +553,11 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           {aprobada && c.aprobadoEn && <> · aprobada el {fechaCortaEnLima(c.aprobadoEn)}</>}
           {!aprobada && c.fechaLimite && !u && <> · hasta el {fechaCorta(c.fechaLimite)}</>}
         </p>
+        {aprobada && (
+          <Button variante="outline" onClick={() => descargarConstancia(c)}>
+            Constancia de muestra
+          </Button>
+        )}
         {/* En el celular, objetivos táctiles de 44 px. */}
         {accion && (
           <Button

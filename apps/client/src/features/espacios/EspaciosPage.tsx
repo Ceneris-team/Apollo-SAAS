@@ -1,0 +1,401 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { Building2, FileText, Users } from 'lucide-react'
+import type { CatalogoItemDto } from '@apollo/shared/src/dtos/usuario.dto'
+import { AdminLayout } from '../../shared/components/layout/AdminLayout'
+import { Button } from '../../shared/components/ui/Button'
+import { EmptyState, PageHeader, StatCard } from '../../shared/components/ui/DataDisplay'
+import { Alerta, Field, Select } from '../../shared/components/ui/Field'
+import { apiFetch } from '../../shared/lib/sesion'
+import { esAccesoDenegado, leerRespuesta } from '../../shared/lib/respuestaApi'
+import { listarCatalogo } from '../admin/usuarios/usuariosApi'
+
+type Pagina<T> = { items: T[]; pagina: number; siguiente: boolean }
+type Miembro = {
+  id: string
+  nombres: string
+  apellidos: string
+  activo: boolean
+  puesto: { nombre: string } | null
+}
+type Equipo = Pagina<Miembro> & { activos: number; total: number }
+type Archivo = { id: string; nombre: string; bytes: number; capacitacion: { titulo: string } }
+type Avance = {
+  id: string
+  trabajador: string
+  sede: string | null
+  area: string | null
+  capacitacion: string
+  nota: number | null
+  avance: number
+  aprobada: boolean
+}
+type Curso = { id: string; titulo: string; categoria: string; notaMinima: number }
+
+function usePagina<T>(ruta: string, filtros = '') {
+  const [pagina, setPagina] = useState(1)
+  const [revision, setRevision] = useState(0)
+  const [resultado, setResultado] = useState<{ datos?: T; error?: unknown; clave: string }>()
+  const url = `/api/espacios/${ruta}?pagina=${pagina}${filtros}`
+  const clave = `${url}:${revision}`
+
+  useEffect(() => {
+    const control = new AbortController()
+    apiFetch(url, { signal: control.signal })
+      .then(leerRespuesta<T>)
+      .then((datos) => {
+        if (!control.signal.aborted) setResultado({ datos, clave })
+      })
+      .catch((error: unknown) => {
+        if (!control.signal.aborted) setResultado({ error, clave })
+      })
+    return () => control.abort()
+  }, [clave, url])
+
+  return {
+    ...(resultado?.clave === clave ? resultado : undefined),
+    setPagina,
+    recargar: () => setRevision((n) => n + 1),
+  }
+}
+
+function Listado<T extends { id: string }>({
+  datos,
+  error,
+  recargar,
+  setPagina,
+  vacio,
+  fila,
+}: {
+  datos?: Pagina<T>
+  error?: unknown
+  recargar: () => void
+  setPagina: (n: number) => void
+  vacio: string
+  fila: (item: T) => ReactNode
+}) {
+  if (error)
+    return (
+      <Alerta>
+        {esAccesoDenegado(error) ? (
+          'Tu cuenta no tiene acceso a estos datos. Si eres supervisor, verifica que tengas una sede y un área asignadas.'
+        ) : (
+          <>
+            No se pudieron cargar los datos.{' '}
+            <button type="button" className="font-medium underline" onClick={recargar}>
+              Reintentar
+            </button>
+          </>
+        )}
+      </Alerta>
+    )
+  if (!datos)
+    return (
+      <p role="status" className="text-sm text-ds-text-secondary">
+        Cargando…
+      </p>
+    )
+  return (
+    <section
+      aria-label="Resultados"
+      className="overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface"
+    >
+      {datos.items.length ? (
+        <ul className="divide-y divide-ds-border">
+          {datos.items.map((item) => (
+            <li key={item.id} className="min-w-0 px-4 py-4 sm:px-5">
+              {fila(item)}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState titulo={vacio} />
+      )}
+      {(datos.pagina > 1 || datos.siguiente) && (
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-ds-border px-4 py-3">
+          <Button
+            variante="outline"
+            disabled={datos.pagina === 1}
+            onClick={() => setPagina(datos.pagina - 1)}
+          >
+            Anterior
+          </Button>
+          <span className="text-sm">Página {datos.pagina}</span>
+          <Button
+            variante="outline"
+            disabled={!datos.siguiente}
+            onClick={() => setPagina(datos.pagina + 1)}
+          >
+            Siguiente
+          </Button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+export function EquipoPage({ inicio = false }: { inicio?: boolean }) {
+  const listado = usePagina<Equipo>('equipo')
+  return (
+    <AdminLayout rol="SUPERVISOR" modulo={inicio ? 'Inicio' : 'Mi equipo'}>
+      <PageHeader
+        titulo={inicio ? 'Inicio de supervisión' : 'Mi equipo'}
+        descripcion="Trabajadores de tu sede y área asignadas."
+      />
+      {listado.datos && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <StatCard etiqueta="Trabajadores" valor={listado.datos.total} icono={<Users />} />
+          <StatCard etiqueta="Activos" valor={listado.datos.activos} icono={<Users />} />
+        </div>
+      )}
+      {inicio && (
+        <div className="flex flex-wrap gap-2">
+          <Button asChild>
+            <a href="/supervisor/equipo">Ver mi equipo</a>
+          </Button>
+          <Button asChild variante="outline">
+            <a href="/supervisor/reportes">Ver reportes</a>
+          </Button>
+        </div>
+      )}
+      <Listado
+        {...listado}
+        vacio="No hay trabajadores en tu sede y área"
+        fila={(miembro) => (
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p className="break-words font-semibold">
+                {miembro.nombres} {miembro.apellidos}
+              </p>
+              <p className="text-sm text-ds-text-secondary">
+                {miembro.puesto?.nombre ?? 'Sin puesto'}
+              </p>
+            </div>
+            <span className="text-sm text-ds-text-secondary">
+              {miembro.activo ? 'Activo' : 'Inactivo'}
+            </span>
+          </div>
+        )}
+      />
+    </AdminLayout>
+  )
+}
+
+function SeguimientoPage() {
+  const listado = usePagina<Pagina<Curso>>('capacitaciones-equipo')
+  return (
+    <AdminLayout rol="SUPERVISOR" modulo="Capacitaciones">
+      <PageHeader
+        titulo="Capacitaciones de mi equipo"
+        descripcion="Cursos publicados asignados a los puestos de tu equipo."
+        accion={
+          <Button variante="outline" asChild>
+            <a href="/supervisor/reportes">Ver avance</a>
+          </Button>
+        }
+      />
+      <Listado
+        {...listado}
+        vacio="Tu equipo aún no tiene capacitaciones asignadas"
+        fila={(curso) => (
+          <>
+            <p className="font-semibold">{curso.titulo}</p>
+            <p className="text-sm text-ds-text-secondary">
+              {curso.categoria} · Nota mínima {curso.notaMinima}/20
+            </p>
+          </>
+        )}
+      />
+      <p className="text-sm text-ds-text-secondary">
+        Las asignaciones se registran por puesto. La asignación exclusiva a tu sede y área aún está
+        pendiente.
+      </p>
+    </AdminLayout>
+  )
+}
+
+function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
+  const [sedes, setSedes] = useState<CatalogoItemDto[]>([])
+  const [areas, setAreas] = useState<CatalogoItemDto[]>([])
+  const [errorCatalogo, setErrorCatalogo] = useState(false)
+  const [sedeId, setSede] = useState('')
+  const [areaId, setArea] = useState('')
+  const filtros = new URLSearchParams({
+    ...(sedeId && { sedeId }),
+    ...(areaId && { areaId }),
+  }).toString()
+  const listado = usePagina<Pagina<Avance>>('reportes', filtros ? `&${filtros}` : '')
+  const administrador = rol === 'ADMINISTRADOR_EMPRESA'
+
+  useEffect(() => {
+    if (!administrador) return
+    let activo = true
+    Promise.all([listarCatalogo('sedes'), listarCatalogo('areas')])
+      .then(([sedes, areas]) => {
+        if (!activo) return
+        setSedes(sedes)
+        setAreas(areas)
+      })
+      .catch(() => {
+        if (activo) setErrorCatalogo(true)
+      })
+    return () => {
+      activo = false
+    }
+  }, [administrador])
+
+  return (
+    <AdminLayout rol={rol} modulo="Reportes">
+      <PageHeader
+        titulo="Reportes de formación"
+        descripcion={
+          administrador
+            ? 'Avance y notas por capacitación dentro de tu empresa.'
+            : 'Avance y notas de los trabajadores de tu sede y área.'
+        }
+      />
+      {administrador &&
+        (errorCatalogo ? (
+          <Alerta>No se pudieron cargar los filtros de sede y área.</Alerta>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field id="reporte-sede" label="Sede">
+              <Select
+                id="reporte-sede"
+                value={sedeId}
+                onChange={(e) => {
+                  setSede(e.target.value)
+                  listado.setPagina(1)
+                }}
+              >
+                <option value="">Todas las sedes</option>
+                {sedes.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.nombre}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field id="reporte-area" label="Área">
+              <Select
+                id="reporte-area"
+                value={areaId}
+                onChange={(e) => {
+                  setArea(e.target.value)
+                  listado.setPagina(1)
+                }}
+              >
+                <option value="">Todas las áreas</option>
+                {areas.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.nombre}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          </div>
+        ))}
+      <Listado
+        {...listado}
+        vacio="Aún no hay avances registrados"
+        fila={(avance) => (
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(9rem,16rem)] sm:items-center">
+            <div>
+              <p className="break-words font-semibold">{avance.capacitacion}</p>
+              <p className="text-sm text-ds-text-secondary">
+                {[avance.trabajador, avance.sede, avance.area].filter(Boolean).join(' · ')}
+              </p>
+            </div>
+            <div>
+              <div className="flex flex-wrap justify-between gap-2 text-sm">
+                <span>
+                  {avance.nota === null ? 'Sin nota' : `${avance.nota}/20`}
+                  {avance.aprobada && ' · Aprobada'}
+                </span>
+                <strong>{avance.avance}%</strong>
+              </div>
+              <progress
+                className="h-2 w-full accent-ds-accent"
+                aria-label={`Avance de ${avance.trabajador} en ${avance.capacitacion}`}
+                max={100}
+                value={avance.avance}
+              />
+            </div>
+          </div>
+        )}
+      />
+      <p className="text-sm text-ds-text-secondary">
+        El sistema registra notas por capacitación. El desglose por juego y la emisión oficial de
+        constancias están pendientes.
+      </p>
+    </AdminLayout>
+  )
+}
+
+export function ReportesPage({
+  rol,
+  capacitaciones = false,
+}: {
+  rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'
+  capacitaciones?: boolean
+}) {
+  return capacitaciones ? <SeguimientoPage /> : <Avances rol={rol} />
+}
+
+export function ArchivosEquipoPage() {
+  const listado = usePagina<Pagina<Archivo>>('archivos-equipo')
+  return (
+    <AdminLayout rol="SUPERVISOR" modulo="Archivos">
+      <PageHeader
+        titulo="Archivos del equipo"
+        descripcion="Materiales disponibles de los cursos asignados a tu equipo."
+      />
+      <Listado
+        {...listado}
+        vacio="No hay archivos disponibles para tu equipo"
+        fila={(archivo) => (
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex min-w-0 items-start gap-3">
+              <FileText className="size-5 shrink-0 text-ds-accent" aria-hidden />
+              <div className="min-w-0">
+                <p className="break-words font-semibold">{archivo.nombre}</p>
+                <p className="text-sm text-ds-text-secondary">
+                  {archivo.capacitacion.titulo} ·{' '}
+                  {(archivo.bytes / 1024).toLocaleString('es-PE', { maximumFractionDigits: 1 })} KB
+                </p>
+              </div>
+            </div>
+            <Button asChild variante="outline">
+              <a
+                href={`/api/espacios/archivos-equipo/${archivo.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Abrir ${archivo.nombre} en otra pestaña`}
+              >
+                Abrir archivo
+              </a>
+            </Button>
+          </div>
+        )}
+      />
+    </AdminLayout>
+  )
+}
+
+export function SuperadminInicio() {
+  return (
+    <AdminLayout rol="SUPERADMIN" modulo="Inicio">
+      <PageHeader
+        titulo="Administración de la plataforma"
+        descripcion="Gestiona las empresas, sus planes y los límites de uso de Apollo."
+      />
+      <section className="grid gap-3 sm:grid-cols-2">
+        <Button asChild className="justify-start">
+          <a href="/superadmin/empresas">
+            <Building2 aria-hidden />
+            Gestionar empresas
+          </a>
+        </Button>
+      </section>
+    </AdminLayout>
+  )
+}

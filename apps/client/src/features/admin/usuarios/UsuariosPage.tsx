@@ -23,6 +23,7 @@ import type {
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
 import { cn } from '../../../shared/lib/cn'
+import { esAccesoDenegado } from '../../../shared/lib/respuestaApi'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { ActionMenu } from '../../../shared/components/ui/ActionMenu'
 import { Button } from '../../../shared/components/ui/Button'
@@ -162,7 +163,7 @@ function credencialDe(
 /** Indicadores reales de la empresa: el API devuelve el total de cada estado (tamaño de página 1). */
 function useIndicadores() {
   const [valores, setValores] = useState<{ activos: number; inactivos: number } | null>(null)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<unknown>(null)
   const cargar = useCallback(async () => {
     try {
       const [activos, inactivos] = await Promise.all([
@@ -170,9 +171,10 @@ function useIndicadores() {
         buscarUsuarios({ estado: 'inactivo' }, 1, 1),
       ])
       setValores({ activos: activos.total, inactivos: inactivos.total })
-      setError(false)
-    } catch {
-      setError(true)
+      setError(null)
+    } catch (fallo) {
+      setValores(null)
+      setError(fallo)
     }
   }, [])
   useEffect(() => {
@@ -194,6 +196,7 @@ export function UsuariosPage() {
   const [resultado, setResultado] = useState<BuscarUsuariosResponseDto | null>(null)
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [accesoDenegado, setAccesoDenegado] = useState(false)
   const [panelFiltros, setPanelFiltros] = useState(false)
   const [nuevo, setNuevo] = useState(false)
   const [carga, setCarga] = useState(false)
@@ -208,6 +211,7 @@ export function UsuariosPage() {
   const [paraCambio, setParaCambio] = useState<UsuarioListadoDto[] | null>(null)
   const [paraHistorial, setParaHistorial] = useState<UsuarioListadoDto | null>(null)
   const indicadores = useIndicadores()
+  const bloqueado = accesoDenegado || esAccesoDenegado(indicadores.error)
   const idPanel = useId()
   const peticion = useRef(0)
   const claveAnterior = useRef('')
@@ -220,9 +224,11 @@ export function UsuariosPage() {
     setErrorCatalogos(null)
     void Promise.all([listarCatalogo('sedes'), listarCatalogo('areas'), listarCatalogo('puestos')])
       .then(([sedes, areas, puestos]) => setCatalogos({ sedes, areas, puestos }))
-      .catch((e) =>
-        setErrorCatalogos(e instanceof Error ? e.message : 'No se pudieron cargar los catálogos'),
-      )
+      .catch((e: unknown) => {
+        if (esAccesoDenegado(e)) setAccesoDenegado(true)
+        else
+          setErrorCatalogos(e instanceof Error ? e.message : 'No se pudieron cargar los catálogos')
+      })
   }, [])
   useEffect(() => {
     cargarCatalogos()
@@ -230,6 +236,7 @@ export function UsuariosPage() {
 
   // Búsqueda en vivo contra el API con debounce; ignora respuestas obsoletas.
   useEffect(() => {
+    if (bloqueado) return
     const cambioFiltros = clave !== claveAnterior.current
     claveAnterior.current = clave
     if (!clave) {
@@ -250,7 +257,9 @@ export function UsuariosPage() {
           setError(null)
         } catch (e) {
           if (id !== peticion.current) return
-          setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
+          setResultado(null)
+          if (esAccesoDenegado(e)) setAccesoDenegado(true)
+          else setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
         } finally {
           if (id === peticion.current) setCargando(false)
         }
@@ -258,7 +267,7 @@ export function UsuariosPage() {
       cambioFiltros ? 350 : 0,
     )
     return () => window.clearTimeout(temporizador)
-  }, [clave, pagina, version])
+  }, [bloqueado, clave, pagina, version])
 
   const actualizar = (cambios: Partial<Filtros>) => {
     setFiltros((f) => ({ ...f, ...cambios }))
@@ -340,9 +349,22 @@ export function UsuariosPage() {
   const total = indicadores.valores
     ? indicadores.valores.activos + indicadores.valores.inactivos
     : null
-  const notaIndicador = indicadores.error ? 'No disponible' : undefined
   const desde = resultado && resultado.total > 0 ? (resultado.pagina - 1) * resultado.tamano + 1 : 0
   const hasta = resultado ? Math.min(resultado.pagina * resultado.tamano, resultado.total) : 0
+
+  if (bloqueado)
+    return (
+      <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Usuarios">
+        <PageHeader titulo="Usuarios" descripcion="Gestiona las cuentas de tu empresa." />
+        <Alerta>
+          Acceso denegado a Usuarios. Confirma con el responsable de la plataforma que tu cuenta
+          esté vinculada a la empresa como administradora.
+        </Alerta>
+        <Button asChild variante="outline" className="self-start">
+          <a href="/admin">Volver al inicio</a>
+        </Button>
+      </AdminLayout>
+    )
 
   return (
     <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Usuarios">
@@ -363,26 +385,32 @@ export function UsuariosPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard
-          etiqueta="Total usuarios"
-          valor={indicadores.error ? null : total}
-          icono={<Users />}
-          nota={notaIndicador}
-        />
-        <StatCard
-          etiqueta="Activos"
-          valor={indicadores.error ? null : (indicadores.valores?.activos ?? null)}
-          icono={<CircleCheck className="text-ds-active" />}
-          nota={notaIndicador}
-        />
-        <StatCard
-          etiqueta="Inactivos"
-          valor={indicadores.error ? null : (indicadores.valores?.inactivos ?? null)}
-          icono={<CircleX />}
-          nota={notaIndicador}
-        />
-      </div>
+      {indicadores.error ? (
+        <Alerta>
+          No se pudieron cargar los indicadores.{' '}
+          <button
+            type="button"
+            className="font-medium underline"
+            onClick={() => void indicadores.recargar()}
+          >
+            Reintentar
+          </button>
+        </Alerta>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatCard etiqueta="Total usuarios" valor={total} icono={<Users />} />
+          <StatCard
+            etiqueta="Activos"
+            valor={indicadores.valores?.activos ?? null}
+            icono={<CircleCheck className="text-ds-active" />}
+          />
+          <StatCard
+            etiqueta="Inactivos"
+            valor={indicadores.valores?.inactivos ?? null}
+            icono={<CircleX />}
+          />
+        </div>
+      )}
 
       <DataPanel
         titulo="Listado de usuarios"
