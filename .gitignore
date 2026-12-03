@@ -1,80 +1,24 @@
-# Dependencies and build output
-node_modules/
-dist/
-dist-ssr/
-build/
-*.tsbuildinfo
+# Nestjs specific
+/dist
+/node_modules
+/build
+/tmp
 
-# Caches and test artifacts
-.pnpm-store/
-.turbo/
-.vite/
-.eslintcache
-coverage/
-.nyc_output/
-
-# Logs, temporary files and diagnostics
-logs/
-tmp/
-.tmp/
-.temp/
-pids/
+# Logs
+logs
 *.log
 npm-debug.log*
 pnpm-debug.log*
-yarn-error.log*
 yarn-debug.log*
+yarn-error.log*
 lerna-debug.log*
-*.pid
-*.pid.lock
-*.seed
-report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
-# Local environment and credentials
+# dotenv environment variable files
 .env
-.env.*
-!.env.example
-!.env.*.example
-*.local
-.aws/
-*.key
-*.pem
-*.p12
-*.pfx
+.env.development
+.env.test
+.env.production
 
-# Editors and OS metadata
-**/.vscode/*
-!**/.vscode/extensions.json
-!/apps/api/.vscode/settings.json
-!/apps/api/.vscode/tasks.json
-!/apps/api/.vscode/launch.json
-.idea/
-.c9/
-.settings/
-.project
-.classpath
-*.launch
-*.sublime-workspace
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# Local tooling and Git metadata backups
-/.qodo/
-/.git-local/
-
-# Prisma client generado y logos subidos en local
-apps/api/src/generated/
-apps/api/uploads/
-
-# Storybook (catálogo del sistema de diseño)
-storybook-static/
-
-# AWS CDK output and context
-cdk.out/
-cdk.context.json
+# temp directory
+.temp
+.tmp
