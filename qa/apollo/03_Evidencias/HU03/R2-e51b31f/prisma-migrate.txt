@@ -1,0 +1,19 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo", schema "public" at "127.0.0.1:5542"
+
+23 migrations found in prisma/migrations
+
+Applying migration `20261205120000_hu03_limites_empresa`
+Applying migration `20261206120000_hu16_historial_puestos`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261205120000_hu03_limites_empresa/
+    └─ migration.sql
+  └─ 20261206120000_hu16_historial_puestos/
+    └─ migration.sql
+
+All migrations have been successfully applied.

@@ -1,0 +1,10 @@
+   subdominio   | plan_id  | sin_excepciones 
+----------------+----------+-----------------
+ qa-previa-hu03 | ESTANDAR | t
+(1 row)
+
+  rolname  | rolsuper | rolbypassrls 
+-----------+----------+--------------
+ apo12_app | f        | f
+(1 row)
+

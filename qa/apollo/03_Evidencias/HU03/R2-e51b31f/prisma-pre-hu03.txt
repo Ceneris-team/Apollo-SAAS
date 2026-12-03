@@ -1,0 +1,76 @@
+Loaded Prisma config from qa-prisma-r2.config.ts.
+
+Prisma schema loaded from ..\..\qa-run\pre-hu03\schema.prisma.
+Datasource "db": PostgreSQL database "apollo", schema "public" at "127.0.0.1:5542"
+
+21 migrations found in prisma/migrations
+
+Applying migration `20261125202006_hu01_empresas`
+Applying migration `20261126120000_hu02_suspension_auditoria`
+Applying migration `20261126160000_hu08_usuarios_catalogos`
+Applying migration `20261126180000_hu06_login`
+Applying migration `20261126190000_hu11_sesiones_desde`
+Applying migration `20261126200000_hu10_busqueda_usuarios`
+Applying migration `20261127120000_hu14_sedes`
+Applying migration `20261127180000_hu15_areas_puestos`
+Applying migration `20261127190000_ht06_jwt_refresh_rotation`
+Applying migration `20261127210000_ht08_tema_empresa`
+Applying migration `20261130100000_ht09_s3_multipart`
+Applying migration `20261130110000_ht10_sqs_jobs`
+Applying migration `20261130120000_hu17_capacitaciones`
+Applying migration `20261130150000_hu18_materiales`
+Applying migration `20261201120000_hu19_capsulas`
+Applying migration `20261201211102_hu13_perfil`
+Applying migration `20261201211200_hu13_restaurar_indices_usuarios`
+Applying migration `20261202120000_hu20_render_diapositivas`
+Applying migration `20261203120000_hu26_preguntas`
+Applying migration `20261203130000_ht05_rls_tenants`
+Applying migration `20261204120000_hu44_asignaciones_avances`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261125202006_hu01_empresas/
+    └─ migration.sql
+  └─ 20261126120000_hu02_suspension_auditoria/
+    └─ migration.sql
+  └─ 20261126160000_hu08_usuarios_catalogos/
+    └─ migration.sql
+  └─ 20261126180000_hu06_login/
+    └─ migration.sql
+  └─ 20261126190000_hu11_sesiones_desde/
+    └─ migration.sql
+  └─ 20261126200000_hu10_busqueda_usuarios/
+    └─ migration.sql
+  └─ 20261127120000_hu14_sedes/
+    └─ migration.sql
+  └─ 20261127180000_hu15_areas_puestos/
+    └─ migration.sql
+  └─ 20261127190000_ht06_jwt_refresh_rotation/
+    └─ migration.sql
+  └─ 20261127210000_ht08_tema_empresa/
+    └─ migration.sql
+  └─ 20261130100000_ht09_s3_multipart/
+    └─ migration.sql
+  └─ 20261130110000_ht10_sqs_jobs/
+    └─ migration.sql
+  └─ 20261130120000_hu17_capacitaciones/
+    └─ migration.sql
+  └─ 20261130150000_hu18_materiales/
+    └─ migration.sql
+  └─ 20261201120000_hu19_capsulas/
+    └─ migration.sql
+  └─ 20261201211102_hu13_perfil/
+    └─ migration.sql
+  └─ 20261201211200_hu13_restaurar_indices_usuarios/
+    └─ migration.sql
+  └─ 20261202120000_hu20_render_diapositivas/
+    └─ migration.sql
+  └─ 20261203120000_hu26_preguntas/
+    └─ migration.sql
+  └─ 20261203130000_ht05_rls_tenants/
+    └─ migration.sql
+  └─ 20261204120000_hu44_asignaciones_avances/
+    └─ migration.sql
+
+All migrations have been successfully applied.
