@@ -1,0 +1,67 @@
+.ht18-zona {
+  display: grid;
+  gap: 1rem;
+  color: var(--foreground, CanvasText);
+}
+
+.ht18-control {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border, currentColor);
+  background: var(--card, Canvas);
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.ht18-control:focus-visible {
+  outline: 2px solid var(--accent-strong, Highlight);
+  outline-offset: 2px;
+}
+
+.ht18-control[aria-pressed='true'],
+.ht18-control[data-sobre] {
+  box-shadow: inset 0 0 0 2px var(--accent-strong, Highlight);
+}
+
+.ht18-pieza {
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  gap: 0.25rem;
+}
+
+.ht18-pieza[data-arrastrando] {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ht18-seleccionar {
+  flex: 1;
+}
+
+.ht18-arrastrar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.ht18-destino {
+  inline-size: 100%;
+  border-style: dashed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht18-zona {
+    scroll-behavior: auto;
+  }
+
+  .ht18-control {
+    transition: none;
+  }
+}

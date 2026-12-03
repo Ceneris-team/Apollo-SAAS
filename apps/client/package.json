@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test scripts/*.test.cjs && vitest run src",
     "build": "tsc -b && vite build",
     "lint": "oxlint . && eslint . --config ../../eslint.config.mjs",
     "lint:ox": "oxlint .",
