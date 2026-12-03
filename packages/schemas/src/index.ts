@@ -54,3 +54,8 @@ export const gameTemplateSchema = z
 export type GameTemplate = z.infer<typeof gameTemplateSchema>
 
 export { z }
+export { IdSchema, TextoSchema, ElementoSchema, PuntajeSchema } from './comun.js'
+export type { Id, Texto, Elemento, Puntaje } from './comun.js'
+export * from './contenido.js'
+export * from './juegos/index.js'
+export { ErrorGeneracionInvalida, generarValidado } from './validar.js'

@@ -15,7 +15,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "lint": "eslint src --config ../../eslint.config.mjs",
-    "test": "pnpm run build && node --test dist/schemas.test.js"
+    "test": "pnpm run build && node --test dist/schemas.test.js dist/salidas-ia.test.js"
   },
   "dependencies": {
     "zod": "^3.25.0"
