@@ -89,26 +89,35 @@ export class EspaciosController {
   ) {}
 
   @Get('equipo')
+  @Header('Cache-Control', 'private, no-store')
   async equipo(@UsuarioActual() sesion: UsuarioSesion, @Query() consulta: PaginaDto) {
     const where = alcance(sesion);
-    const [filas, activos, total] = await this.prisma.$transaction([
-      this.prisma.usuario.findMany({
-        where,
-        select: {
-          id: true,
-          nombres: true,
-          apellidos: true,
-          activo: true,
-          puesto: { select: { nombre: true } },
-        },
-        orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }],
-        skip: (consulta.pagina - 1) * POR_PAGINA,
-        take: POR_PAGINA + 1,
-      }),
-      this.prisma.usuario.count({ where: { ...where, activo: true } }),
-      this.prisma.usuario.count({ where }),
-    ]);
-    return { ...pagina(filas, consulta.pagina), activos, total };
+    const [filas, activos, total] = await this.prisma.$transaction((tx) =>
+      Promise.all([
+        tx.usuario.findMany({
+          where,
+          select: {
+            id: true,
+            nombres: true,
+            apellidos: true,
+            activo: true,
+            tipoDocumento: true,
+            numeroDocumento: true,
+            puesto: { select: { nombre: true } },
+          },
+          orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }],
+          skip: (consulta.pagina - 1) * POR_PAGINA,
+          take: POR_PAGINA + 1,
+        }),
+        tx.usuario.count({ where: { ...where, activo: true } }),
+        tx.usuario.count({ where }),
+      ]),
+    );
+    const equipo = filas.map(({ tipoDocumento, numeroDocumento, ...trabajador }) => ({
+      ...trabajador,
+      dni: tipoDocumento === 'DNI' ? numeroDocumento : null,
+    }));
+    return { ...pagina(equipo, consulta.pagina), activos, total };
   }
 
   @Get('capacitaciones-equipo')

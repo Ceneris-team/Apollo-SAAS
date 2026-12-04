@@ -4,6 +4,7 @@ import type {
   CatalogoItemDto,
   CrearUsuarioRequestDto,
   CrearUsuarioResponseDto,
+  EditarUsuarioRequestDto,
   TipoCatalogo,
   UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
@@ -93,6 +94,10 @@ export async function restablecerPassword(id: string) {
 
 // HU-16: cambio de sede, área y puesto
 const jsonPatch = (cuerpo: unknown): RequestInit => ({ ...json(cuerpo), method: 'PATCH' })
+
+export async function editarUsuario(id: string, datos: EditarUsuarioRequestDto) {
+  return leer<UsuarioListadoDto>(await apiFetch(`/api/usuarios/${id}/datos`, jsonPatch(datos)))
+}
 
 export async function vistaPreviaCambioPuesto(usuarioIds: string[], puestoId: string) {
   return leer<VistaPreviaCambioPuestoDto>(

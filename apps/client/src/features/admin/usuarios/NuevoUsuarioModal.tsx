@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Check, Plus, X } from 'lucide-react'
 import {
-  CE_REGEX,
   DNI_REGEX,
   USUARIO_REGEX,
   type CatalogoItemDto,
   type CrearUsuarioResponseDto,
   type RolAsignable,
   type TipoCatalogo,
-  type TipoDocumento,
 } from '@apollo/shared/src/dtos/usuario.dto'
 import { Button, IconButton } from '../../../shared/components/ui/Button'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
@@ -20,7 +18,7 @@ import { crearCatalogo, crearUsuario, sugerirUsuario } from './usuariosApi'
 const VACIO = {
   nombres: '',
   apellidos: '',
-  tipoDocumento: 'DNI' as TipoDocumento,
+  tipoDocumento: 'DNI' as const,
   numeroDocumento: '',
   usuario: '',
   rol: 'TRABAJADOR' as RolAsignable,
@@ -35,10 +33,7 @@ function validar(f: Formulario) {
   const e: Record<string, string> = {}
   if (!f.nombres.trim()) e.nombres = 'Los nombres son obligatorios'
   if (!f.apellidos.trim()) e.apellidos = 'Los apellidos son obligatorios'
-  if (f.tipoDocumento === 'DNI' && !DNI_REGEX.test(f.numeroDocumento))
-    e.numeroDocumento = 'El DNI debe tener 8 dígitos'
-  if (f.tipoDocumento === 'CE' && !CE_REGEX.test(f.numeroDocumento))
-    e.numeroDocumento = 'El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos'
+  if (!DNI_REGEX.test(f.numeroDocumento)) e.numeroDocumento = 'El DNI debe tener 8 dígitos'
   if (!USUARIO_REGEX.test(f.usuario))
     e.usuario = 'De 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo'
   if (!f.sedeId) e.sedeId = 'Selecciona una sede'
@@ -292,11 +287,10 @@ export function NuevoUsuarioModal({
   const cambiar = <K extends keyof Formulario>(campo: K, valor: Formulario[K]) => {
     setF((actual) => ({ ...actual, [campo]: valor }))
     // El error de un campo desaparece en cuanto se corrige.
-    const conError = campo === 'tipoDocumento' ? 'numeroDocumento' : campo
     setErrores((e) => {
-      if (!(conError in e)) return e
+      if (!(campo in e)) return e
       const resto = { ...e }
-      delete resto[conError]
+      delete resto[campo]
       return resto
     })
   }
@@ -351,7 +345,6 @@ export function NuevoUsuarioModal({
     }
   }
 
-  const esDni = f.tipoDocumento === 'DNI'
   const areasDisponibles = catalogos.areas.filter((a) => a.disponible !== false)
   const puestosDelArea = f.areaId
     ? catalogos.puestos.filter((p) => p.areaId === f.areaId && p.disponible !== false)
@@ -429,41 +422,16 @@ export function NuevoUsuarioModal({
               onChange={(e) => cambiar('usuario', e.target.value.toLowerCase().replace(/\s/g, ''))}
             />
           </Field>
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3">
-            <Field id="tipoDocumento" label="Tipo de documento">
-              <Select
-                id="tipoDocumento"
-                value={f.tipoDocumento}
-                onChange={(e) => cambiar('tipoDocumento', e.target.value as TipoDocumento)}
-              >
-                <option value="DNI">DNI</option>
-                <option value="CE">Carné de extranjería</option>
-              </Select>
-            </Field>
-            <Field
+          <Field id="numeroDocumento" label="DNI" error={errores.numeroDocumento} ayuda="8 dígitos">
+            <input
               id="numeroDocumento"
-              label="Número"
-              error={errores.numeroDocumento}
-              ayuda={esDni ? '8 dígitos' : '9 a 12 caracteres alfanuméricos'}
-            >
-              <input
-                id="numeroDocumento"
-                className={claseControl}
-                value={f.numeroDocumento}
-                autoComplete="off"
-                inputMode={esDni ? 'numeric' : 'text'}
-                maxLength={esDni ? 8 : 12}
-                onChange={(e) =>
-                  cambiar(
-                    'numeroDocumento',
-                    esDni
-                      ? e.target.value.replace(/\D/g, '')
-                      : e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''),
-                  )
-                }
-              />
-            </Field>
-          </div>
+              className={claseControl}
+              value={f.numeroDocumento}
+              autoComplete="off"
+              inputMode="numeric"
+              onChange={(e) => cambiar('numeroDocumento', e.target.value)}
+            />
+          </Field>
           <Field id="rol" label="Rol del usuario">
             <Select
               id="rol"

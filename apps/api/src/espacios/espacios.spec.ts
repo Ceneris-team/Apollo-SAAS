@@ -15,7 +15,7 @@ describe('Alcance de los espacios por rol', () => {
   };
   const equipo = { empresaId: 'empresa', sedeId: 'sede', areaId: 'area', rol: 'TRABAJADOR' };
   const prisma = {
-    $transaction: jest.fn((operaciones: Promise<unknown>[]) => Promise.all(operaciones)),
+    $transaction: jest.fn((ejecutar: (tx: unknown) => unknown) => ejecutar(prisma)),
     usuario: { findMany: jest.fn().mockResolvedValue([]), count: jest.fn().mockResolvedValue(0) },
     avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     materialCapacitacion: {
@@ -46,8 +46,12 @@ describe('Alcance de los espacios por rol', () => {
     expect(resultado.items[0].bytes).toBe(5_000_000_000);
   });
 
-  it('lista solo trabajadores del equipo y evita devolver claves o documentos', async () => {
-    await controller.equipo(sesion, { pagina: 1 });
+  it('lista el DNI en modo consulta solo para trabajadores de la sede y el área', async () => {
+    prisma.usuario.findMany.mockResolvedValueOnce([
+      { id: 'con-dni', tipoDocumento: 'DNI', numeroDocumento: '01234567' },
+      { id: 'con-ce', tipoDocumento: 'CE', numeroDocumento: '000123456' },
+    ]);
+    const resultado = await controller.equipo(sesion, { pagina: 1 });
     expect(prisma.usuario.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: equipo,
@@ -56,10 +60,16 @@ describe('Alcance de los espacios por rol', () => {
           nombres: true,
           apellidos: true,
           activo: true,
+          tipoDocumento: true,
+          numeroDocumento: true,
           puesto: { select: { nombre: true } },
         },
       }),
     );
+    expect(resultado.items).toEqual([
+      { id: 'con-dni', dni: '01234567' },
+      { id: 'con-ce', dni: null },
+    ]);
   });
 
   it('rechaza un filtro fuera de la sede o área del supervisor sin leer avances', async () => {

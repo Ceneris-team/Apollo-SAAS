@@ -17,6 +17,7 @@ import { ActualizarTemaDto } from './dto/actualizar-tema.dto';
 import { validarLogo } from './logo.validator';
 import { contrasteConBlancoSuficiente } from './tema';
 import { hashPassword } from '../auth/password';
+import { bloquearIntentosLogin, bloquearSesionesUsuario } from '../auth/sesiones-lock';
 
 export const MSJ_RUC_DUPLICADO = 'El RUC ya está registrado';
 export const MSJ_SUBDOMINIO_DUPLICADO = 'El subdominio ya está registrado';
@@ -126,6 +127,7 @@ export class EmpresasService {
       const usuario = await this.prisma.usuario.create({
         data: {
           ...dto,
+          tipoDocumento: 'DNI',
           // Es el primer usuario de la empresa: el candidato preferido siempre está libre.
           usuario: elegirUsuarioLibre(dto.nombres, dto.apellidos, new Set()),
           empresaId,
@@ -147,7 +149,10 @@ export class EmpresasService {
       // La contraseña temporal solo se devuelve en esta respuesta; en BD queda el hash.
       return { usuario, passwordTemporal };
     } catch (error) {
-      if (this.esDuplicado(error)) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        if (/numero_?documento/i.test(JSON.stringify(error.meta ?? {}))) {
+          throw new ConflictException('El DNI ya está registrado en esta empresa');
+        }
         throw new ConflictException('El correo ya está registrado en esta empresa');
       }
       throw error;
@@ -163,6 +168,7 @@ export class EmpresasService {
     const empresa = await this.prisma.empresa.findUnique({
       where: { id: empresaId },
       select: {
+        subdominio: true,
         usuarios: {
           where: { rol: 'ADMINISTRADOR_EMPRESA' },
           select: { id: true, nombres: true, apellidos: true, usuario: true },
@@ -175,15 +181,20 @@ export class EmpresasService {
     if (!administrador) throw new NotFoundException(MSJ_SIN_ADMIN);
 
     const passwordTemporal = generarPasswordTemporal();
-    const { count } = await this.prisma.usuario.updateMany({
-      where: { id: administrador.id, activo: true },
-      data: {
-        passwordHash: await hashPassword(passwordTemporal),
-        debeCambiarPassword: true,
-        sesionesDesde: new Date(),
-      },
+    const passwordHash = await hashPassword(passwordTemporal);
+    await this.prisma.$transaction(async (tx) => {
+      await bloquearIntentosLogin(tx, empresa.subdominio, administrador.usuario);
+      await bloquearSesionesUsuario(tx, administrador.id);
+      const { count } = await tx.usuario.updateMany({
+        where: { id: administrador.id, empresaId, rol: 'ADMINISTRADOR_EMPRESA', activo: true },
+        data: { passwordHash, debeCambiarPassword: true, sesionesDesde: new Date() },
+      });
+      if (count === 0) throw new ConflictException(MSJ_ADMIN_INACTIVO);
+
+      await tx.intentoLogin.deleteMany({
+        where: { claveEmpresa: empresa.subdominio, usuario: administrador.usuario },
+      });
     });
-    if (count === 0) throw new ConflictException(MSJ_ADMIN_INACTIVO);
     // Solo se devuelve en esta respuesta; en BD queda el hash.
     return { usuario: administrador, passwordTemporal };
   }
