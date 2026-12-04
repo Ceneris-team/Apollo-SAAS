@@ -95,6 +95,7 @@ export interface CrearAdministradorRequestDto {
   nombres: string
   apellidos: string
   email: string
+  numeroDocumento: string
 }
 
 export interface CrearAdministradorResponseDto {

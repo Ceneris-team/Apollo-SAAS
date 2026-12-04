@@ -201,6 +201,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'UsuariosController.buscar': administradorOSupervisor,
   'UsuariosController.sugerir': administrador,
   'UsuariosController.crear': administrador,
+  'UsuariosController.editar': administrador,
   'UsuariosController.desactivar': administrador,
   'UsuariosController.reactivar': administrador,
   'UsuariosController.restablecerPassword': administrador,

@@ -126,6 +126,7 @@ export class EmpresasService {
       const usuario = await this.prisma.usuario.create({
         data: {
           ...dto,
+          tipoDocumento: 'DNI',
           // Es el primer usuario de la empresa: el candidato preferido siempre está libre.
           usuario: elegirUsuarioLibre(dto.nombres, dto.apellidos, new Set()),
           empresaId,
@@ -147,7 +148,10 @@ export class EmpresasService {
       // La contraseña temporal solo se devuelve en esta respuesta; en BD queda el hash.
       return { usuario, passwordTemporal };
     } catch (error) {
-      if (this.esDuplicado(error)) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        if (/numero_?documento/i.test(JSON.stringify(error.meta ?? {}))) {
+          throw new ConflictException('El DNI ya está registrado en esta empresa');
+        }
         throw new ConflictException('El correo ya está registrado en esta empresa');
       }
       throw error;

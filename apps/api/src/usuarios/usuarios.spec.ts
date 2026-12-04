@@ -1,9 +1,12 @@
 import { LimiteAlcanzadoException } from '../limites/politica';
-import { BadRequestException, ConflictException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { BuscarUsuariosDto, MSJ_SIN_FILTROS } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
+import { EditarUsuarioDto } from './dto/editar-usuario.dto';
+import { PerfilService } from '../auth/perfil.service';
+import { Prisma } from '../generated/prisma/client';
 import {
   apellidosAgrupados,
   candidatosUsuario,
@@ -90,6 +93,11 @@ describe('CrearUsuarioDto', () => {
 
   it('acepta datos válidos', () => {
     expect(errores(valido)).toEqual([]);
+  });
+
+  it('exige DNI para las altas', () => {
+    expect(errores({ ...valido, numeroDocumento: undefined })).toContain('numeroDocumento');
+    expect(errores({ ...valido, tipoDocumento: 'CE' })).toContain('tipoDocumento');
   });
 
   it('no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA', () => {
@@ -204,14 +212,14 @@ describe('UsuariosService.crear', () => {
     ).rejects.toThrow(BadRequestException);
   });
 
-  it('acepta carné de extranjería alfanumérico', async () => {
+  it('rechaza altas con carné de extranjería', async () => {
     await expect(
       service.crear('emp1', {
         ...valido,
         tipoDocumento: 'CE',
         numeroDocumento: '001234567',
       }),
-    ).resolves.toBeDefined();
+    ).rejects.toThrow(BadRequestException);
   });
 
   it('rechaza una sede de otra empresa', async () => {
@@ -260,6 +268,89 @@ describe('UsuariosService.crear', () => {
     });
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_PUESTO_DE_OTRA_AREA);
     expect(prisma.usuario.create).not.toHaveBeenCalled();
+  });
+});
+
+describe('DEF-27: edición del DNI', () => {
+  it.each(['', '1234567', '123456789', '1234567A', 12345678, null])(
+    'rechaza el DNI inválido %p',
+    (dni) => {
+      expect(validateSync(plainToInstance(EditarUsuarioDto, { dni }))).toEqual([
+        expect.objectContaining({ property: 'dni' }),
+      ]);
+    },
+  );
+
+  function contexto(numeroDocumento: string | null = '12345678') {
+    const usuario = {
+      id: 'usuario',
+      empresaId: 'empresa',
+      tipoDocumento: numeroDocumento ? 'DNI' : null,
+      numeroDocumento,
+    };
+    const prisma = {
+      usuario: {
+        findFirst: jest.fn().mockResolvedValue(usuario),
+        findUniqueOrThrow: jest.fn().mockResolvedValue(usuario),
+        update: jest.fn(({ data }) => Promise.resolve(Object.assign(usuario, data))),
+      },
+    };
+    return {
+      prisma,
+      service: new UsuariosService(prisma as never, limitesLibres(prisma) as never),
+      perfil: new PerfilService(prisma as never),
+    };
+  }
+
+  it.each(['12345678', null])(
+    'CP-293: muestra el nuevo DNI en el perfil si antes tenía %p',
+    async (anterior) => {
+      const { service, prisma, perfil } = contexto(anterior);
+      const dni = '01234567';
+      expect(validateSync(plainToInstance(EditarUsuarioDto, { dni }))).toEqual([]);
+      await service.editar('empresa', 'usuario', { dni, numeroDocumentoAnterior: anterior });
+      expect(prisma.usuario.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({ empresaId: 'empresa', numeroDocumento: anterior }),
+          data: expect.objectContaining({ tipoDocumento: 'DNI', numeroDocumento: dni }),
+        }),
+      );
+      await expect(perfil.obtener('usuario')).resolves.toMatchObject({
+        tipoDocumento: 'DNI',
+        numeroDocumento: dni,
+      });
+    },
+  );
+
+  it('traduce la restricción única de la empresa a un error claro', async () => {
+    const { service, prisma } = contexto();
+    prisma.usuario.update.mockRejectedValue(
+      new Prisma.PrismaClientKnownRequestError('duplicado', {
+        code: 'P2002',
+        clientVersion: 'test',
+        meta: { target: ['empresa_id', 'tipo_documento', 'numero_documento'] },
+      }),
+    );
+    await expect(
+      service.editar('empresa', 'usuario', {
+        dni: '01234567',
+        numeroDocumentoAnterior: '12345678',
+      }),
+    ).rejects.toThrow('El DNI ya está registrado en tu empresa');
+  });
+
+  it('rechaza usuarios de otra empresa y confirmaciones sobre un valor desactualizado', async () => {
+    const { service, prisma } = contexto();
+    const dto = { dni: '01234567', numeroDocumentoAnterior: '87654321' };
+    await expect(service.editar('empresa', 'usuario', dto)).rejects.toThrow(ConflictException);
+    prisma.usuario.findFirst.mockResolvedValue(null);
+    await expect(service.editar('otra empresa', 'usuario', dto)).rejects.toThrow(NotFoundException);
+    expect(prisma.usuario.findFirst).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        where: { id: 'usuario', empresaId: 'otra empresa' },
+      }),
+    );
+    expect(prisma.usuario.update).not.toHaveBeenCalled();
   });
 });
 

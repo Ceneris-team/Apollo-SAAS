@@ -193,6 +193,7 @@ describe('EmpresasService', () => {
       nombres: 'Ana',
       apellidos: 'Rojas',
       email: 'ana@x.pe',
+      numeroDocumento: '01234567',
     });
 
     const { data } = argumento<{ data: { passwordHash: string } }>(prisma.usuario.create);
@@ -200,6 +201,8 @@ describe('EmpresasService', () => {
       empresaId: 'e1',
       rol: 'ADMINISTRADOR_EMPRESA',
       debeCambiarPassword: true,
+      tipoDocumento: 'DNI',
+      numeroDocumento: '01234567',
     });
     expect(passwordTemporal).toHaveLength(12);
     expect(data.passwordHash).not.toContain(passwordTemporal);
@@ -214,6 +217,7 @@ describe('EmpresasService', () => {
         nombres: 'A',
         apellidos: 'B',
         email: 'a@b.pe',
+        numeroDocumento: '01234567',
       }),
     ).rejects.toThrow(MSJ_YA_TIENE_ADMIN);
   });
