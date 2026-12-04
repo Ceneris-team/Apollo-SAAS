@@ -58,6 +58,16 @@ export class UsuariosController {
     };
   }
 
+  @Get('disponible')
+  async disponible(@UsuarioActual() sesion: UsuarioSesion, @Query('usuario') usuario = '') {
+    return {
+      disponible: await this.usuarios.usuarioDisponible(
+        sesion.empresaId!,
+        String(usuario).slice(0, 50),
+      ),
+    };
+  }
+
   @Post()
   crear(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: CrearUsuarioDto) {
     return this.usuarios.crear(sesion.empresaId!, dto);

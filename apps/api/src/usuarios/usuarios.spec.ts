@@ -202,6 +202,15 @@ describe('UsuariosService.crear', () => {
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_USUARIO_DUPLICADO);
   });
 
+  it('avisa si el nombre de usuario ya está en uso, solo dentro de la empresa', async () => {
+    prisma.usuario.findFirst.mockResolvedValueOnce({ id: 'x' });
+    await expect(service.usuarioDisponible('emp1', ' JPerez ')).resolves.toBe(false);
+    expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { empresaId: 'emp1', usuario: 'jperez' } }),
+    );
+    await expect(service.usuarioDisponible('emp1', 'libre')).resolves.toBe(true);
+  });
+
   it.each([
     ['DNI', '1234567'],
     ['DNI', '1234567A'],

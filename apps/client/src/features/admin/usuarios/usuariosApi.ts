@@ -45,6 +45,13 @@ export async function sugerirUsuario(nombres: string, apellidos: string) {
     .usuario
 }
 
+/** HU-08: indica si el nombre de usuario sigue libre en la empresa. */
+export async function usuarioDisponible(usuario: string) {
+  const params = new URLSearchParams({ usuario })
+  return (await leer<{ disponible: boolean }>(await apiFetch(`/api/usuarios/disponible?${params}`)))
+    .disponible
+}
+
 export async function crearUsuario(datos: CrearUsuarioRequestDto) {
   return leer<CrearUsuarioResponseDto>(await apiFetch('/api/usuarios', json(datos)))
 }

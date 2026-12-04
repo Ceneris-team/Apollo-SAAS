@@ -13,7 +13,10 @@ import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { Alerta, Field, Select } from '../../../shared/components/ui/Field'
 import { claseControl, claseLabel } from '../../../shared/components/ui/estilos'
 import { Modal } from '../../../shared/components/ui/Modal'
-import { crearCatalogo, crearUsuario, sugerirUsuario } from './usuariosApi'
+import { crearCatalogo, crearUsuario, sugerirUsuario, usuarioDisponible } from './usuariosApi'
+
+const msjUsuarioEnUso = (usuario: string) =>
+  `El nombre de usuario «${usuario}» ya está en uso en tu empresa. Elige otro.`
 
 const VACIO = {
   nombres: '',
@@ -281,6 +284,8 @@ export function NuevoUsuarioModal({
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [descartar, setDescartar] = useState(false)
+  // Último nombre de usuario que la API reportó en uso; el aviso se ve mientras siga escrito.
+  const [ocupado, setOcupado] = useState<string | null>(null)
   const enviando = useRef(false)
   // Última sugerencia: si el usuario no la editó, se puede reemplazar por una nueva.
   const sugerida = useRef('')
@@ -317,6 +322,19 @@ export function NuevoUsuarioModal({
     }
   }
 
+  /** Devuelve false si el nombre de usuario ya está en uso en la empresa. */
+  async function comprobarUsuario(usuario: string) {
+    if (!USUARIO_REGEX.test(usuario)) return true
+    if (ocupado === usuario) return false
+    try {
+      const libre = await usuarioDisponible(usuario)
+      if (!libre) setOcupado(usuario)
+      return libre
+    } catch {
+      return true // al guardar, la API lo vuelve a validar
+    }
+  }
+
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (enviando.current) return
@@ -335,6 +353,13 @@ export function NuevoUsuarioModal({
     }
     enviando.current = true
     setGuardando(true)
+    // El aviso sale en su campo aunque otro dato (p. ej. el DNI) también esté repetido.
+    if (!(await comprobarUsuario(f.usuario))) {
+      enviando.current = false
+      setGuardando(false)
+      document.getElementById('usuario')?.focus()
+      return
+    }
     try {
       const resultado = await crearUsuario({ ...f, email: f.email.trim() || undefined })
       onCreado(resultado)
@@ -409,7 +434,10 @@ export function NuevoUsuarioModal({
           <Field
             id="usuario"
             label="Nombre de usuario"
-            error={errores.usuario}
+            error={
+              errores.usuario ??
+              (ocupado && ocupado === f.usuario ? msjUsuarioEnUso(ocupado) : undefined)
+            }
             ayuda="Se sugiere a partir del nombre; puedes cambiarlo."
           >
             <input
@@ -419,6 +447,7 @@ export function NuevoUsuarioModal({
               maxLength={50}
               autoComplete="off"
               onFocus={() => void sugerir()}
+              onBlur={() => void comprobarUsuario(f.usuario)}
               onChange={(e) => cambiar('usuario', e.target.value.toLowerCase().replace(/\s/g, ''))}
             />
           </Field>
