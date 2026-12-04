@@ -1,7 +1,8 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { Check, Download, FileSpreadsheet, KeyRound, Upload } from 'lucide-react'
+import { AlertTriangle, Check, Download, FileSpreadsheet, KeyRound, Upload } from 'lucide-react'
 import type { ResultadoCargaDto } from '@apollo/shared/src/dtos/carga-usuarios.dto'
 import { Button } from '../../../shared/components/ui/Button'
+import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { Modal } from '../../../shared/components/ui/Modal'
 import { cargarUsuariosExcel, descargarPlantillaUsuarios } from './usuariosApi'
@@ -24,93 +25,121 @@ function base64ABlob(base64: string) {
 
 function Resumen({ resultado, onCerrar }: { resultado: ResultadoCargaDto; onCerrar: () => void }) {
   const [claveVisible, setClaveVisible] = useState(true)
+  const [descargado, setDescargado] = useState(false)
+  const [confirmarCierre, setConfirmarCierre] = useState(false)
+  // La clave y el Excel de contraseñas no se guardan: cerrar sin ellos es irreversible.
+  const pedirCierre = () => (resultado.contrasenas ? setConfirmarCierre(true) : onCerrar())
   return (
-    <Modal
-      abierto
-      onCerrar={onCerrar}
-      titulo="Carga terminada"
-      ancho={520}
-      cierreLigero={false}
-      mostrarCerrar={false}
-      icono={
-        <span className="flex size-12 items-center justify-center rounded-full bg-ds-active-bg text-ds-active">
-          <Check aria-hidden className="size-6" />
-        </span>
-      }
-      footer={
-        <Button bloque onClick={onCerrar}>
-          Entendido
-        </Button>
-      }
-    >
-      <div className="flex flex-col gap-4 pb-3">
-        <p className="text-[14px] text-ds-text-secondary">
-          Se procesaron {resultado.totalFilas.toLocaleString('es-PE')} filas del archivo.
-        </p>
-        <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-ds-card bg-ds-active-bg p-3">
-            <p className="text-[12px] text-ds-text-secondary">Creados</p>
-            <p className="mt-1 text-[22px] font-semibold text-ds-active">{resultado.creados}</p>
-          </div>
-          <div className="rounded-ds-card bg-ds-input p-3">
-            <p className="text-[12px] text-ds-text-secondary">Omitidos</p>
-            <p className="mt-1 text-[22px] font-semibold">{resultado.omitidos}</p>
-          </div>
-          <div className="rounded-ds-card bg-ds-danger-bg p-3">
-            <p className="text-[12px] text-ds-text-secondary">Con error</p>
-            <p className="mt-1 text-[22px] font-semibold text-ds-danger">{resultado.conError}</p>
-          </div>
-        </div>
-        {resultado.reporte && (
-          <Button
-            variante="outline"
-            onClick={() =>
-              descargar(base64ABlob(resultado.reporte!), 'reporte-carga-usuarios.xlsx')
-            }
-          >
-            <Download aria-hidden />
-            Descargar reporte de errores
+    <>
+      <Modal
+        abierto
+        onCerrar={pedirCierre}
+        titulo="Carga terminada"
+        ancho={520}
+        cierreLigero={false}
+        mostrarCerrar={false}
+        icono={
+          <span className="flex size-12 items-center justify-center rounded-full bg-ds-active-bg text-ds-active">
+            <Check aria-hidden className="size-6" />
+          </span>
+        }
+        footer={
+          <Button bloque onClick={pedirCierre}>
+            Entendido
           </Button>
-        )}
-        {resultado.contrasenas && (
-          <div className="rounded-ds-card border border-ds-border bg-ds-input p-4">
-            <div className="flex gap-3">
-              <KeyRound aria-hidden className="mt-0.5 size-5 shrink-0 text-ds-primary" />
-              <div>
-                <p className="font-medium">Contraseñas temporales</p>
-                <p className="mt-1 text-[13px] text-ds-text-secondary">
-                  Descarga el Excel protegido y guarda esta clave. No se volverá a mostrar.
+        }
+      >
+        <div className="flex flex-col gap-4 pb-3">
+          <p className="text-[14px] text-ds-text-secondary">
+            Se procesaron {resultado.totalFilas.toLocaleString('es-PE')} filas del archivo.
+          </p>
+          <div className="grid grid-cols-3 gap-3">
+            <div className="rounded-ds-card bg-ds-active-bg p-3">
+              <p className="text-[12px] text-ds-text-secondary">Creados</p>
+              <p className="mt-1 text-[22px] font-semibold text-ds-active">{resultado.creados}</p>
+            </div>
+            <div className="rounded-ds-card bg-ds-input p-3">
+              <p className="text-[12px] text-ds-text-secondary">Omitidos</p>
+              <p className="mt-1 text-[22px] font-semibold">{resultado.omitidos}</p>
+            </div>
+            <div className="rounded-ds-card bg-ds-danger-bg p-3">
+              <p className="text-[12px] text-ds-text-secondary">Con error</p>
+              <p className="mt-1 text-[22px] font-semibold text-ds-danger">{resultado.conError}</p>
+            </div>
+          </div>
+          {resultado.reporte && (
+            <Button
+              variante="outline"
+              onClick={() =>
+                descargar(base64ABlob(resultado.reporte!), 'reporte-carga-usuarios.xlsx')
+              }
+            >
+              <Download aria-hidden />
+              Descargar reporte de errores
+            </Button>
+          )}
+          {resultado.contrasenas && (
+            <div className="rounded-ds-card border border-ds-border bg-ds-input p-4">
+              <div className="flex gap-3">
+                <KeyRound aria-hidden className="mt-0.5 size-5 shrink-0 text-ds-primary" />
+                <div>
+                  <p className="font-medium">Contraseñas temporales</p>
+                  <p className="mt-1 text-[13px] text-ds-text-secondary">
+                    Descarga el Excel protegido y guarda la clave para abrirlo.
+                  </p>
+                </div>
+              </div>
+              <div
+                role="note"
+                className="mt-3 flex gap-2.5 rounded-ds-control border border-ds-warning/30 bg-ds-warning-bg px-3 py-2.5 text-[13px] text-ds-text"
+              >
+                <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-ds-warning" />
+                <p>
+                  <strong className="font-semibold">Solo se muestran una vez.</strong> Al cerrar
+                  esta ventana ya no podrás ver la clave ni volver a descargar el Excel de
+                  contraseñas.
                 </p>
               </div>
-            </div>
-            {claveVisible && (
               <code className="mt-3 block select-all break-all rounded-ds-control bg-ds-surface px-3 py-2 font-mono text-[15px] font-medium">
-                {resultado.contrasenas.clave}
+                {claveVisible ? resultado.contrasenas.clave : '•'.repeat(12)}
               </code>
-            )}
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Button
-                variante="outline"
-                onClick={() =>
-                  descargar(
-                    base64ABlob(resultado.contrasenas!.archivo),
-                    'contrasenas-temporales.xlsx',
-                  )
-                }
-              >
-                <Download aria-hidden />
-                Descargar contraseñas
-              </Button>
-              {claveVisible && (
-                <Button variante="ghost" onClick={() => setClaveVisible(false)}>
-                  Ocultar clave
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button
+                  variante="outline"
+                  onClick={() => {
+                    descargar(
+                      base64ABlob(resultado.contrasenas!.archivo),
+                      'contrasenas-temporales.xlsx',
+                    )
+                    setDescargado(true)
+                  }}
+                >
+                  <Download aria-hidden />
+                  Descargar contraseñas
                 </Button>
-              )}
+                <Button variante="ghost" onClick={() => setClaveVisible((v) => !v)}>
+                  {claveVisible ? 'Ocultar clave' : 'Mostrar clave'}
+                </Button>
+              </div>
             </div>
-          </div>
-        )}
-      </div>
-    </Modal>
+          )}
+        </div>
+      </Modal>
+      <ConfirmDialog
+        abierto={confirmarCierre}
+        titulo="¿Cerrar la ventana?"
+        textoConfirmar="Cerrar de todos modos"
+        destructiva
+        onCerrar={() => setConfirmarCierre(false)}
+        onConfirmar={onCerrar}
+      >
+        <p>
+          {descargado
+            ? 'Después de cerrar no podrás volver a ver la clave ni descargar el Excel de contraseñas. Asegúrate de haber guardado la clave.'
+            : 'Aún no has descargado el Excel de contraseñas. Si cierras ahora, no podrás volver a descargarlo ni ver la clave, y tendrás que restablecer la contraseña de cada usuario creado.'}
+        </p>
+      </ConfirmDialog>
+    </>
   )
 }
 
