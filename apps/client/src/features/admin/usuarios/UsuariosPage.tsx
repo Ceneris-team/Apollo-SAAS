@@ -7,6 +7,7 @@ import {
   History,
   KeyRound,
   ListFilter,
+  Pencil,
   Plus,
   RotateCcw,
   Search,
@@ -54,10 +55,12 @@ import { NuevoUsuarioModal } from './NuevoUsuarioModal'
 import { CargaUsuariosModal } from './CargaUsuariosModal'
 import { CambiarPuestoModal } from './CambiarPuestoModal'
 import { HistorialPuestoModal } from './HistorialPuestoModal'
+import { EditarUsuarioModal } from './EditarUsuarioModal'
 import { MAX_USUARIOS_CAMBIO } from '@apollo/shared/src/dtos/cambio-puesto.dto'
 import {
   buscarUsuarios,
   cambiarActivoUsuario,
+  editarUsuario,
   listarCatalogo,
   restablecerPassword,
 } from './usuariosApi'
@@ -213,6 +216,7 @@ export function UsuariosPage() {
   const [seleccion, setSeleccion] = useState<Map<string, UsuarioListadoDto>>(new Map())
   const [paraCambio, setParaCambio] = useState<UsuarioListadoDto[] | null>(null)
   const [paraHistorial, setParaHistorial] = useState<UsuarioListadoDto | null>(null)
+  const [paraEditar, setParaEditar] = useState<UsuarioListadoDto | null>(null)
   const indicadores = useIndicadores()
   const bloqueado = accesoDenegado || esAccesoDenegado(indicadores.error)
   const idPanel = useId()
@@ -736,6 +740,11 @@ export function UsuariosPage() {
                     etiqueta={`Acciones para ${u.nombres} ${u.apellidos}`}
                     acciones={[
                       {
+                        etiqueta: 'Editar datos',
+                        icono: <Pencil />,
+                        onSeleccionar: () => setParaEditar(u),
+                      },
+                      {
                         etiqueta: 'Cambiar puesto',
                         icono: <ArrowRightLeft />,
                         onSeleccionar: () => setParaCambio([u]),
@@ -860,6 +869,25 @@ export function UsuariosPage() {
       )}
       {paraHistorial && (
         <HistorialPuestoModal usuario={paraHistorial} onCerrar={() => setParaHistorial(null)} />
+      )}
+      {paraEditar && (
+        <EditarUsuarioModal
+          usuario={paraEditar}
+          guardar={(datos) => editarUsuario(paraEditar.id, datos)}
+          onCerrar={() => setParaEditar(null)}
+          onGuardado={(usuario) => {
+            setParaEditar(null)
+            setSeleccion(new Map())
+            setResultado(
+              (actual) =>
+                actual && {
+                  ...actual,
+                  items: actual.items.map((item) => (item.id === usuario.id ? usuario : item)),
+                },
+            )
+            notify.success('Datos del usuario actualizados')
+          }}
+        />
       )}
 
       <CredentialDialog datos={credencial} onCerrar={() => setCredencial(null)} />

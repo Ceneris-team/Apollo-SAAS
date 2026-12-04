@@ -13,6 +13,7 @@ import {
   Search,
   SearchX,
   UserPlus,
+  Users,
 } from 'lucide-react'
 import type { EmpresaListadoDto } from '@apollo/shared/src/dtos/empresa.dto'
 import type { UsoEmpresaDto } from '@apollo/shared/src/dtos/limites.dto'
@@ -45,6 +46,7 @@ import {
 } from '../../../shared/components/ui/estilos'
 import { AdministradorModal, NuevaEmpresaModal } from './EmpresaModales'
 import { TemaEmpresaModal } from './TemaEmpresaModal'
+import { PanelEmpresa } from './PanelEmpresa'
 import {
   cambiarEstadoEmpresa,
   listarEmpresas,
@@ -66,6 +68,7 @@ const frase = (texto: string) => (texto.endsWith('.') ? texto : `${texto}.`)
 
 const NOTAS_CREDENCIAL = [
   'La contraseña solo se muestra una vez.',
+  'Ingresa el subdominio y el nombre de usuario en la pantalla de acceso.',
   'Deberá cambiarla al iniciar sesión.',
 ]
 
@@ -205,6 +208,7 @@ function DialogoRestablecerAdmin({
         filas: [
           { etiqueta: 'Nombre completo', valor: `${r.usuario.nombres} ${r.usuario.apellidos}` },
           { etiqueta: 'Nombre de usuario', valor: r.usuario.usuario },
+          { etiqueta: 'Subdominio de la empresa', valor: empresa.subdominio },
         ],
         password: r.passwordTemporal,
         notas: NOTAS_CREDENCIAL,
@@ -253,7 +257,10 @@ export function EmpresasPage() {
   const [busqueda, setBusqueda] = useState('')
   const [estado, setEstado] = useState<'' | 'ACTIVA' | 'SUSPENDIDA'>('')
   const [nueva, setNueva] = useState(false)
-  const [paraAdmin, setParaAdmin] = useState<{ id: string; razonSocial: string } | null>(null)
+  const [paraAdmin, setParaAdmin] = useState<Pick<
+    EmpresaListadoDto,
+    'id' | 'razonSocial' | 'subdominio'
+  > | null>(null)
   const [confirmar, setConfirmar] = useState<EmpresaListadoDto | null>(null)
   const [restablecer, setRestablecer] = useState<EmpresaListadoDto | null>(null)
   const [paraLimite, setParaLimite] = useState<EmpresaListadoDto | null>(null)
@@ -262,6 +269,7 @@ export function EmpresasPage() {
   const [paraPlan, setParaPlan] = useState<EmpresaListadoDto | null>(null)
   const [usos, setUsos] = useState<Map<string, UsoEmpresaDto> | null>(null)
   const [soloCerca, setSoloCerca] = useState(false)
+  const [empresaSeleccionada, setEmpresaSeleccionada] = useState<EmpresaListadoDto | null>(null)
 
   // El uso es secundario: si falla, el listado se muestra igual sin la columna llena.
   const cargarUso = useCallback(async () => {
@@ -299,6 +307,19 @@ export function EmpresasPage() {
   )
   const valor = (n: number) => (cargando || errorListado ? null : n)
   const filtrando = !!(termino || estado || soloCerca)
+
+  if (empresaSeleccionada)
+    return (
+      <AdminLayout rol="SUPERADMIN" modulo="Empresas">
+        <PanelEmpresa
+          empresa={empresaSeleccionada}
+          volver={() => {
+            setEmpresaSeleccionada(null)
+            void cargar()
+          }}
+        />
+      </AdminLayout>
+    )
 
   return (
     <AdminLayout rol="SUPERADMIN" modulo="Empresas">
@@ -463,12 +484,14 @@ export function EmpresasPage() {
                   <td className={claseCelda}>
                     <div className="flex items-center gap-3">
                       <LogoEmpresa url={empresa.logoUrl} />
-                      <span
-                        className="max-w-[260px] truncate font-medium"
+                      <button
+                        type="button"
+                        className="max-w-[260px] truncate text-left font-medium hover:underline"
                         title={empresa.razonSocial}
+                        onClick={() => setEmpresaSeleccionada(empresa)}
                       >
                         {empresa.razonSocial}
-                      </span>
+                      </button>
                     </div>
                   </td>
                   <td className={cn(claseCelda, 'whitespace-nowrap tabular-nums')}>
@@ -518,6 +541,11 @@ export function EmpresasPage() {
                     <ActionMenu
                       etiqueta={`Acciones para ${empresa.razonSocial}`}
                       acciones={[
+                        {
+                          etiqueta: 'Ver usuarios y capacitaciones',
+                          icono: <Users />,
+                          onSeleccionar: () => setEmpresaSeleccionada(empresa),
+                        },
                         admin
                           ? {
                               etiqueta: 'Restablecer clave del administrador',
@@ -595,6 +623,8 @@ export function EmpresasPage() {
                   valor: `${r.usuario.nombres} ${r.usuario.apellidos}`,
                 },
                 { etiqueta: 'Correo electrónico', valor: r.usuario.email },
+                { etiqueta: 'Nombre de usuario', valor: r.usuario.usuario },
+                { etiqueta: 'Subdominio de la empresa', valor: paraAdmin.subdominio },
               ],
               password: r.passwordTemporal,
               notas: NOTAS_CREDENCIAL,

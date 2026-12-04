@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { Eye, EyeOff, GraduationCap, LockKeyhole, ShieldCheck, User } from 'lucide-react'
+import { Building2, Eye, EyeOff, GraduationCap, LockKeyhole, ShieldCheck, User } from 'lucide-react'
+import { SUBDOMINIOS_RESERVADOS } from '@apollo/shared/src/dtos/empresa.dto'
 import { LogoCompleto } from '../../../shared/components/Logo'
 import { SelectorTema } from '../../../shared/components/SelectorTema'
 import { Button, IconButton } from '../../../shared/components/ui/Button'
@@ -16,6 +17,7 @@ import { notify } from '../../../shared/lib/toast'
 
 export function LoginPage() {
   const [usuario, setUsuario] = useState(() => localStorage.getItem('apollo-usuario') ?? '')
+  const [subdominio, setSubdominio] = useState(subdominioActual)
   const [password, setPassword] = useState('')
   const [mostrarPassword, setMostrarPassword] = useState(false)
   const [recordarUsuario, setRecordarUsuario] = useState(false)
@@ -34,7 +36,7 @@ export function LoginPage() {
         body: JSON.stringify({
           usuario: usuario.trim(),
           password,
-          subdominio: subdominioActual() || undefined,
+          subdominio: subdominio.trim().toLowerCase() || undefined,
         }),
       })
       const data = await respuesta.json().catch(() => null)
@@ -100,6 +102,33 @@ export function LoginPage() {
             )}
 
             <form onSubmit={ingresar} className="mt-7 flex flex-col gap-4">
+              <div>
+                <label htmlFor="subdominio" className={claseLabel}>
+                  Subdominio de la empresa
+                </label>
+                <div className="relative">
+                  <Building2
+                    aria-hidden
+                    className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-ds-text-secondary"
+                  />
+                  <input
+                    id="subdominio"
+                    name="subdominio"
+                    autoCapitalize="none"
+                    autoComplete="off"
+                    spellCheck={false}
+                    maxLength={63}
+                    value={subdominio}
+                    onChange={(event) => setSubdominio(event.target.value)}
+                    placeholder="mi-empresa"
+                    aria-describedby="ayuda-subdominio"
+                    className={cn(claseControl, 'pl-10')}
+                  />
+                </div>
+                <p id="ayuda-subdominio" className="mt-1 text-[12px] text-ds-text-secondary">
+                  Déjalo vacío para ingresar como superadmin.
+                </p>
+              </div>
               <div>
                 <label htmlFor="usuario" className={claseLabel}>
                   Usuario
@@ -219,7 +248,8 @@ export function LoginPage() {
 function subdominioActual() {
   const host = window.location.hostname.toLowerCase()
   const local = import.meta.env.VITE_APOLLO_DEFAULT_TENANT
-  if (host === 'localhost' || /^\d+(?:\.\d+){3}$/.test(host)) return local ?? ''
+  if (host === 'localhost' || host === '[::1]' || /^\d+(?:\.\d+){3}$/.test(host)) return local ?? ''
   const partes = host.split('.')
-  return partes.length > 2 ? partes[0] : ''
+  const subdominio = partes.length > 2 || host.endsWith('.localhost') ? partes[0] : ''
+  return SUBDOMINIOS_RESERVADOS.has(subdominio) ? '' : subdominio
 }

@@ -26,6 +26,9 @@ import { esRol, INICIO } from './shared/lib/espacios'
 import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
+const PracticaInteraccionPage = import.meta.env.DEV
+  ? lazy(() => import('./features/player/juegos/PracticaInteraccionPage'))
+  : null
 
 function Redirigir({ destino }: { destino: string }) {
   useEffect(() => window.location.replace(destino), [destino])
@@ -139,5 +142,11 @@ function RutaPrivada({ ruta }: { ruta: string }) {
 
 export default function App() {
   const ruta = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (PracticaInteraccionPage && ruta === '/dev/ht-18')
+    return (
+      <Suspense fallback={<p role="status">Cargando la práctica…</p>}>
+        <PracticaInteraccionPage />
+      </Suspense>
+    )
   return ruta === '/login' ? <LoginPage /> : <RutaPrivada ruta={ruta} />
 }
