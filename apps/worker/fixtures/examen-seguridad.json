@@ -1,0 +1,124 @@
+{
+  "titulo": "Inducción de seguridad en el trabajo",
+  "bloques": [
+    {
+      "id": "clasificar-condiciones",
+      "juego": {
+        "tipo": "clasificacion",
+        "columnas": [
+          { "id": "segura", "texto": "Condición segura" },
+          { "id": "riesgo", "texto": "Condición de riesgo" }
+        ],
+        "tarjetas": [
+          { "id": "pasillo-libre", "texto": "Pasillo libre de obstáculos", "columnaId": "segura" },
+          {
+            "id": "salida-bloqueada",
+            "texto": "Salida de emergencia bloqueada",
+            "columnaId": "riesgo"
+          },
+          { "id": "zona-senalizada", "texto": "Zona de trabajo señalizada", "columnaId": "segura" },
+          { "id": "piso-mojado", "texto": "Piso mojado sin aviso", "columnaId": "riesgo" }
+        ]
+      }
+    },
+    {
+      "id": "ordenar-aviso",
+      "juego": {
+        "tipo": "orden",
+        "pasos": [
+          { "id": "avisar", "texto": "Reportar el riesgo al supervisor", "posicion": 3 },
+          { "id": "detener", "texto": "Detener la tarea de forma segura", "posicion": 1 },
+          { "id": "alejarse", "texto": "Alejarse del área de riesgo", "posicion": 2 }
+        ]
+      }
+    },
+    {
+      "id": "emparejar-proteccion",
+      "juego": {
+        "tipo": "emparejar",
+        "pares": [
+          {
+            "id": "cabeza",
+            "izquierda": { "tipo": "texto", "texto": "Protección de la cabeza" },
+            "derecha": {
+              "tipo": "imagen",
+              "url": "https://example.org/fixtures/casco.png",
+              "textoAlternativo": "Casco de seguridad"
+            }
+          },
+          {
+            "id": "ojos",
+            "izquierda": { "tipo": "texto", "texto": "Protección ocular" },
+            "derecha": { "tipo": "texto", "texto": "Gafas de seguridad" }
+          },
+          {
+            "id": "oidos",
+            "izquierda": { "tipo": "texto", "texto": "Protección auditiva" },
+            "derecha": { "tipo": "texto", "texto": "Protectores auditivos" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "evaluar-afirmaciones",
+      "juego": {
+        "tipo": "verdadero_falso",
+        "tiempoPorAfirmacionSeg": 20,
+        "afirmaciones": [
+          {
+            "id": "salidas",
+            "texto": "Las salidas de emergencia deben estar libres.",
+            "esVerdadera": true
+          },
+          {
+            "id": "reportar",
+            "texto": "Solo se reporta un riesgo si ya causó un accidente.",
+            "esVerdadera": false
+          },
+          {
+            "id": "epp",
+            "texto": "Hay que revisar el estado del equipo de protección antes de usarlo.",
+            "esVerdadera": true
+          },
+          {
+            "id": "senal",
+            "texto": "Una señal de advertencia permite ignorar el peligro.",
+            "esVerdadera": false
+          },
+          {
+            "id": "ruta",
+            "texto": "Conviene conocer la ruta de evacuación antes de iniciar la jornada.",
+            "esVerdadera": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "decidir-ante-riesgo",
+      "juego": {
+        "tipo": "escenario",
+        "nodoInicialId": "inicio",
+        "nodos": [
+          {
+            "id": "inicio",
+            "texto": "Encuentras una salida de emergencia bloqueada por cajas.",
+            "opciones": [
+              { "texto": "Informar desde una zona segura", "siguienteNodoId": "reporte" },
+              { "texto": "Continuar sin informar", "siguienteNodoId": "sin-aviso" }
+            ]
+          },
+          {
+            "id": "reporte",
+            "texto": "El equipo recibe el aviso y puede restablecer el acceso.",
+            "opciones": []
+          },
+          {
+            "id": "sin-aviso",
+            "texto": "La obstrucción sigue presente y el equipo desconoce el riesgo.",
+            "opciones": []
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -36,6 +36,17 @@ export const crearCapacitacionSchema = z
 export type CrearCapacitacionInput = z.input<typeof crearCapacitacionSchema>
 export type CrearCapacitacion = z.output<typeof crearCapacitacionSchema>
 
+export const fichaCapacitacionIaSchema = crearCapacitacionSchema
+  .pick({
+    titulo: true,
+    descripcion: true,
+    categoria: true,
+    duracionMinutos: true,
+  })
+  .strict()
+
+export type FichaCapacitacionIa = z.output<typeof fichaCapacitacionIaSchema>
+
 export const gameTemplateSchema = z
   .object({
     id: z
@@ -54,3 +65,8 @@ export const gameTemplateSchema = z
 export type GameTemplate = z.infer<typeof gameTemplateSchema>
 
 export { z }
+export { IdSchema, TextoSchema, ElementoSchema, PuntajeSchema } from './comun.js'
+export type { Id, Texto, Elemento, Puntaje } from './comun.js'
+export * from './contenido.js'
+export * from './juegos/index.js'
+export { ErrorGeneracionInvalida, generarValidado } from './validar.js'

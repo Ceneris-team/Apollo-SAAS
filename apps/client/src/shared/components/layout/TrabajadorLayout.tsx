@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { cn } from '../../lib/cn'
+import { enlaceActivo, NAVEGACION } from '../../lib/espacios'
 import { NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
 import { LogoIcono } from '../Logo'
 import { CampanaNotificaciones } from '../CampanaNotificaciones'
@@ -13,11 +15,12 @@ import { SelectorTema } from '../SelectorTema'
 export function TrabajadorLayout({ children }: { children: ReactNode }) {
   const sesion = obtenerUsuarioSesion()
   const empresa = sesion?.empresa
+  const ruta = window.location.pathname.replace(/\/+$/, '')
   return (
-    <div className="ds-app min-h-screen w-full bg-ds-bg font-sans">
+    <div className="ds-app min-h-screen w-full bg-ds-bg font-sans text-ds-text">
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-ds-control focus:bg-ds-surface focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-ds-control focus:bg-popover focus:px-3 focus:py-2 focus:text-popover-foreground"
       >
         Saltar al contenido
       </a>
@@ -44,6 +47,27 @@ export function TrabajadorLayout({ children }: { children: ReactNode }) {
             rol={sesion?.role ? (NOMBRE_ROL[sesion.role] ?? sesion.role) : undefined}
           />
         </div>
+        <nav
+          aria-label="Mi formación"
+          className="mx-auto grid max-w-5xl grid-cols-3 gap-1 px-3 sm:flex sm:gap-5 sm:px-8"
+        >
+          {NAVEGACION.TRABAJADOR[0].items.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={enlaceActivo(ruta, item) ? 'page' : undefined}
+              className={cn(
+                'flex min-h-12 min-w-0 items-center justify-center gap-2 border-b-2 px-1 text-center text-xs font-medium sm:px-3 sm:text-sm',
+                enlaceActivo(ruta, item)
+                  ? 'border-ds-accent text-ds-accent'
+                  : 'border-transparent text-ds-text-secondary hover:text-ds-text',
+              )}
+            >
+              <item.Icono aria-hidden className="hidden size-4 shrink-0 sm:block" />
+              {item.etiqueta}
+            </a>
+          ))}
+        </nav>
       </header>
       <main
         id="contenido"

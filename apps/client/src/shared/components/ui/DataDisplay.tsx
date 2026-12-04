@@ -37,7 +37,7 @@ export function StatCard({
         <p className="text-[13px] font-medium text-ds-text-secondary">{etiqueta}</p>
         <span
           aria-hidden
-          className="flex size-10 items-center justify-center rounded-full bg-[#202b31] text-white [&_svg]:size-[19px]"
+          className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground [&_svg]:size-[19px]"
         >
           {icono}
         </span>
@@ -134,7 +134,7 @@ export function DataTable({
 }) {
   return (
     <>
-      <div className="apollo-table-viewport mx-3 mb-3 w-[calc(100%-1.5rem)] overflow-x-auto rounded-[17px] bg-white/75">
+      <div className="apollo-table-viewport mx-3 mb-3 w-[calc(100%-1.5rem)] overflow-x-auto rounded-[17px]">
         <table
           aria-label={etiqueta}
           aria-busy={ocupada || undefined}
@@ -242,7 +242,7 @@ export function Pagination({
             className={cn(
               base,
               n === pagina
-                ? 'bg-ds-primary font-medium text-white'
+                ? 'bg-primary font-medium text-primary-foreground'
                 : 'text-ds-text hover:bg-ds-secondary',
             )}
           >
@@ -276,7 +276,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-[-1px] text-[#152a36]">
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-1px] text-ds-text">
           {titulo}
         </h1>
         <p className="mt-1 text-[14px] text-ds-text-secondary">{descripcion}</p>

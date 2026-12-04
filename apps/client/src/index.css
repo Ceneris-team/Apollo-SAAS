@@ -377,7 +377,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 .apollo-table-viewport {
-  scrollbar-color: #bad5e2 transparent;
+  background: var(--card);
+  scrollbar-color: var(--input) transparent;
   scrollbar-width: thin;
 }
 .apollo-table thead {

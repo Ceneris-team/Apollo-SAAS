@@ -5,6 +5,8 @@ import * as bcrypt from 'bcryptjs';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { AuthService } from './auth.service';
+import { EmpresasService } from '../empresas/empresas.service';
+import type { PrismaService } from '../prisma/prisma.service';
 import { CambiarClavePerfilDto, CambiarPasswordDto } from './cambiar-password.dto';
 import { JWT_ACCESS_AUDIENCE, JWT_ACCESS_ISSUER, JWT_TEST_SECRET } from './jwt.constants';
 import {
@@ -53,6 +55,12 @@ function crearDb() {
   };
   const tx = {
     $executeRaw: jest.fn(async () => 1),
+    empresa: {
+      findUnique: jest.fn(async ({ where }: any) => {
+        if (where.id === EMPRESA_ID) return { ...cuenta.empresa, usuarios: [cuenta] };
+        return where.subdominio === cuenta.empresa.subdominio ? { id: EMPRESA_ID } : null;
+      }),
+    },
     intentoLogin: {
       findUnique: jest.fn(async () => intento),
       upsert: jest.fn(async ({ create, update }: any) => {
@@ -80,8 +88,11 @@ function crearDb() {
       updateMany: jest.fn(async ({ where, data }: any) => {
         if (
           where.id !== cuenta.id ||
-          where.passwordHash !== cuenta.passwordHash ||
-          where.debeCambiarPassword !== cuenta.debeCambiarPassword ||
+          (where.empresaId !== undefined && where.empresaId !== cuenta.empresaId) ||
+          (where.rol !== undefined && where.rol !== cuenta.rol) ||
+          (where.passwordHash !== undefined && where.passwordHash !== cuenta.passwordHash) ||
+          (where.debeCambiarPassword !== undefined &&
+            where.debeCambiarPassword !== cuenta.debeCambiarPassword) ||
           where.activo !== cuenta.activo
         )
           return { count: 0 };
@@ -166,11 +177,6 @@ function crearDb() {
       withTenantContext: jest.fn(
         async (_empresaId: string | null, _plataforma: boolean, action: () => unknown) => action(),
       ),
-      empresa: {
-        findUnique: jest.fn(async ({ where }: any) =>
-          where.subdominio === cuenta.empresa.subdominio ? { id: EMPRESA_ID } : null,
-        ),
-      },
       ...tx,
     },
   };
@@ -190,6 +196,46 @@ describe('HU-06 login y sesión', () => {
     auth = new AuthService(state.db as any, state.jwt);
   });
   afterEach(() => jest.useRealTimers());
+
+  it('permite usar de inmediato la temporal del superadmin tras bloquear al administrador', async () => {
+    const acceso = { usuario: 'ana.demo', subdominio: 'demo' };
+    const anterior = await auth.login({ ...acceso, password: 'Correcta-123' });
+    for (let intento = 0; intento < 4; intento++) {
+      await expect(auth.login({ ...acceso, password: 'erronea' })).rejects.toThrow(
+        MSJ_CREDENCIALES,
+      );
+    }
+    await expect(auth.login({ ...acceso, password: 'erronea' })).rejects.toMatchObject({
+      status: 423,
+    });
+
+    const empresas = new EmpresasService(state.db as unknown as PrismaService);
+    const { passwordTemporal } = await empresas.restablecerPasswordAdministrador(EMPRESA_ID);
+    expect(state.intento).toBeNull();
+    await expect(auth.resolverSesion(anterior.accessToken)).resolves.toBeNull();
+    await expect(auth.login({ ...acceso, password: 'Correcta-123' })).rejects.toThrow(
+      MSJ_CREDENCIALES,
+    );
+
+    const nuevaSesion = await auth.login({ ...acceso, password: passwordTemporal });
+    expect(nuevaSesion.usuario).toMatchObject({
+      role: 'ADMINISTRADOR_EMPRESA',
+      debeCambiarPassword: true,
+    });
+    await expect(auth.resolverSesion(nuevaSesion.accessToken)).resolves.toMatchObject({
+      usuario: { tenantId: EMPRESA_ID, debeCambiarPassword: true },
+    });
+    const passwordNueva = 'MiClave2026!';
+    await expect(
+      auth.cambiarPassword(USUARIO_ID, nuevaSesion.accessToken, {
+        passwordActual: passwordTemporal,
+        passwordNueva,
+      }),
+    ).resolves.toMatchObject({ debeCambiarPassword: false });
+    await expect(auth.login({ ...acceso, password: passwordNueva })).resolves.toMatchObject({
+      usuario: { debeCambiarPassword: false },
+    });
+  });
 
   it('acepta una clave antigua (bcrypt) y la vuelve a guardar con argon2id', async () => {
     state.cuenta.passwordHash = bcrypt.hashSync('Antigua-123', 4);
@@ -362,6 +408,13 @@ describe('HU-06 login y sesión', () => {
     await expect(auth.resolverSesion(result.accessToken)).rejects.toThrow(
       'Tu usuario está desactivado',
     );
+    await expect(
+      auth.login({
+        usuario: 'ana.demo',
+        password: 'Correcta-123',
+        subdominio: 'demo',
+      }),
+    ).rejects.toThrow('Tu usuario está desactivado');
   });
 
   it('rota el refresh token y revoca toda la familia si se reutiliza el anterior', async () => {
@@ -475,32 +528,38 @@ describe('HU-07 cambiar la contraseña temporal', () => {
     ).rejects.toThrow(MSJ_PASSWORD_NO_PENDIENTE);
   });
 
-  it('aplica la política de longitud y complejidad en ambos flujos', () => {
-    for (const dto of [CambiarPasswordDto, CambiarClavePerfilDto]) {
-      const errores = (passwordNueva: string) =>
-        validateSync(
-          plainToInstance(dto, {
-            passwordActual: 'anterior',
-            passwordNueva,
-            passwordConfirmacion: passwordNueva,
-          }),
-        ).map(({ property }) => property);
+  it('aplica el criterio HU-07 al cambio temporal y conserva la política general en el perfil', () => {
+    const errores = (
+      dto: typeof CambiarPasswordDto | typeof CambiarClavePerfilDto,
+      passwordNueva: string,
+    ) =>
+      validateSync(
+        plainToInstance(dto, {
+          passwordActual: 'anterior',
+          passwordNueva,
+          passwordConfirmacion: passwordNueva,
+        }),
+      ).map(({ property }) => property);
 
-      for (const invalida of [
-        'Abcdefg1!',
-        'sinmayuscula1!',
-        'SINMINUSCULA1!',
-        'SinNumero!',
-        'SinSimbolo1',
-        'SinSimbolo1 ',
-        `Aa1!${'a'.repeat(125)}`,
-      ]) {
-        expect(errores(invalida)).toContain('passwordNueva');
-      }
-
-      expect(errores('Äbcdefgh1!')).toEqual([]);
-      expect(errores(`Aa1!${'😀'.repeat(124)}`)).toEqual([]);
+    expect(errores(CambiarPasswordDto, 'Abcd1234')).toEqual([]);
+    for (const invalida of ['Abc1234', 'abcdefgh', '12345678', `Aa1!${'a'.repeat(125)}`]) {
+      expect(errores(CambiarPasswordDto, invalida)).toContain('passwordNueva');
     }
+
+    expect(errores(CambiarClavePerfilDto, 'Abcd1234')).toContain('passwordNueva');
+    for (const invalida of [
+      'Abcdefg1!',
+      'sinmayuscula1!',
+      'SINMINUSCULA1!',
+      'SinNumero!',
+      'SinSimbolo1',
+      'SinSimbolo1 ',
+      `Aa1!${'a'.repeat(125)}`,
+    ]) {
+      expect(errores(CambiarClavePerfilDto, invalida)).toContain('passwordNueva');
+    }
+    expect(errores(CambiarClavePerfilDto, 'Äbcdefgh1!')).toEqual([]);
+    expect(errores(CambiarClavePerfilDto, `Aa1!${'😀'.repeat(124)}`)).toEqual([]);
   });
 });
 

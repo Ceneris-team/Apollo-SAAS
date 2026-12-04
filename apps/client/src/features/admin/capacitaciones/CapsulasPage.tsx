@@ -496,7 +496,7 @@ function TarjetaCapsula({
     >
       {asa}
       <span
-        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ds-primary text-sm font-semibold text-white tabular-nums"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground tabular-nums"
         aria-hidden
       >
         {numero}

@@ -14,6 +14,23 @@ const region =
 const account = process.env.CDK_DEFAULT_ACCOUNT
 const env = account && region ? { account, region } : undefined
 
+// HT-25: los valores llegan desde el workflow de despliegue; en un deploy local quedan vacíos.
+const textoOpcional = (valor: unknown) =>
+  typeof valor === 'string' && valor.trim() ? valor.trim() : undefined
+const alertEmails = (
+  textoOpcional(app.node.tryGetContext('alertEmails')) ??
+  textoOpcional(process.env.ALERT_EMAILS) ??
+  ''
+)
+  .split(',')
+  .map((email) => email.trim())
+  .filter(Boolean)
+const observability = {
+  sentryDsn: textoOpcional(process.env.SENTRY_DSN_API),
+  sentryRelease: textoOpcional(process.env.SENTRY_RELEASE) ?? textoOpcional(process.env.GITHUB_SHA),
+  alertEmails,
+}
+
 const network = new NetworkStack(app, `Apollo-${stage}-Network`, { env, stage })
 const data = new DataStack(app, `Apollo-${stage}-Data`, {
   env,
@@ -25,6 +42,7 @@ new ComputeStack(app, `Apollo-${stage}-Compute`, {
   stage,
   network,
   data,
+  observability,
   repoRoot: fileURLToPath(new URL('../../../../', import.meta.url)),
   clientAssetsPath: path.resolve(
     fileURLToPath(new URL('../../../../', import.meta.url)),

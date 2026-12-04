@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { apiFetch, destinoPorRol, obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD } from '../lib/sesion'
+import {
+  apiFetch,
+  destinoPorRol,
+  obtenerUsuarioSesion,
+  RUTA_CAMBIAR_PASSWORD,
+  type UsuarioSesion,
+} from '../lib/sesion'
 
 /** No renovar la sesión varias veces por un solo gesto o evento de teclado. */
 const ESPERA_MINIMA_MS = 15_000
@@ -13,6 +19,7 @@ export function useVigilanteSesion() {
   const [estadoInicial, setEstadoInicial] = useState<'verificando' | 'lista' | 'error'>(
     'verificando',
   )
+  const [usuario, setUsuario] = useState<UsuarioSesion | null>(null)
 
   useEffect(() => {
     let ultimaRevision = 0
@@ -46,7 +53,10 @@ export function useVigilanteSesion() {
         }
 
         verificada = true
-        if (activa) setEstadoInicial('lista')
+        if (activa) {
+          setUsuario(usuario)
+          setEstadoInicial('lista')
+        }
       } catch {
         if (!verificada && activa) setEstadoInicial('error')
       } finally {
@@ -83,5 +93,5 @@ export function useVigilanteSesion() {
     }
   }, [])
 
-  return estadoInicial
+  return { estado: estadoInicial, usuario }
 }

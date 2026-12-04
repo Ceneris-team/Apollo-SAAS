@@ -4,6 +4,7 @@ import type {
   CatalogoItemDto,
   CrearUsuarioRequestDto,
   CrearUsuarioResponseDto,
+  EditarUsuarioRequestDto,
   TipoCatalogo,
   UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
@@ -15,19 +16,7 @@ import type {
   VistaPreviaCambioPuestoDto,
 } from '@apollo/shared/src/dtos/cambio-puesto.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
-
-async function leer<T>(respuesta: Response): Promise<T> {
-  const cuerpo = await respuesta.json().catch(() => null)
-  if (!respuesta.ok) {
-    const mensaje = cuerpo?.message
-    throw new Error(
-      Array.isArray(mensaje)
-        ? mensaje.join('. ')
-        : (mensaje ?? 'No se pudo completar la operación'),
-    )
-  }
-  return cuerpo as T
-}
+import { leerRespuesta as leer } from '../../../shared/lib/respuestaApi'
 
 const json = (cuerpo: unknown): RequestInit => ({
   method: 'POST',
@@ -105,6 +94,10 @@ export async function restablecerPassword(id: string) {
 
 // HU-16: cambio de sede, área y puesto
 const jsonPatch = (cuerpo: unknown): RequestInit => ({ ...json(cuerpo), method: 'PATCH' })
+
+export async function editarUsuario(id: string, datos: EditarUsuarioRequestDto) {
+  return leer<UsuarioListadoDto>(await apiFetch(`/api/usuarios/${id}/datos`, jsonPatch(datos)))
+}
 
 export async function vistaPreviaCambioPuesto(usuarioIds: string[], puestoId: string) {
   return leer<VistaPreviaCambioPuestoDto>(

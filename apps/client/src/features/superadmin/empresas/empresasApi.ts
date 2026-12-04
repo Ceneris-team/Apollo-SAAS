@@ -6,6 +6,12 @@ import type {
   EmpresaListadoDto,
   RestablecerPasswordAdministradorResponseDto,
 } from '@apollo/shared/src/dtos/empresa.dto'
+import type { CapacitacionDto } from '@apollo/shared/src/dtos/capacitacion.dto'
+import type {
+  BuscarUsuariosResponseDto,
+  EditarUsuarioRequestDto,
+  UsuarioListadoDto,
+} from '@apollo/shared/src/dtos/usuario.dto'
 
 import { apiFetch } from '../../../shared/lib/sesion'
 
@@ -36,6 +42,61 @@ export async function leer<T>(respuesta: Response): Promise<T> {
 
 export async function listarEmpresas() {
   return leer<EmpresaListadoDto[]>(await apiFetch(BASE))
+}
+
+type CapacitacionEmpresa = Pick<
+  CapacitacionDto,
+  'id' | 'titulo' | 'categoria' | 'duracionMinutos' | 'estado'
+>
+type CapacitacionesEmpresa = Omit<BuscarUsuariosResponseDto, 'items'> & {
+  items: CapacitacionEmpresa[]
+}
+
+export async function listarUsuariosEmpresa(
+  empresaId: string,
+  pagina: number,
+  signal: AbortSignal,
+) {
+  return leer<BuscarUsuariosResponseDto>(
+    await apiFetch(`${BASE}/${empresaId}/usuarios?pagina=${pagina}`, { signal }),
+  )
+}
+
+export async function listarCapacitacionesEmpresa(
+  empresaId: string,
+  pagina: number,
+  signal: AbortSignal,
+) {
+  return leer<CapacitacionesEmpresa>(
+    await apiFetch(`${BASE}/${empresaId}/capacitaciones?pagina=${pagina}`, { signal }),
+  )
+}
+
+export async function editarUsuarioEmpresa(
+  empresaId: string,
+  usuarioId: string,
+  datos: EditarUsuarioRequestDto,
+) {
+  return leer<UsuarioListadoDto>(
+    await apiFetch(`${BASE}/${empresaId}/usuarios/${usuarioId}/datos`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos),
+    }),
+  )
+}
+
+export async function cambiarActivoUsuarioEmpresa(
+  empresaId: string,
+  usuarioId: string,
+  activo: boolean,
+) {
+  return leer<UsuarioListadoDto>(
+    await apiFetch(
+      `${BASE}/${empresaId}/usuarios/${usuarioId}/${activo ? 'reactivar' : 'desactivar'}`,
+      { method: 'PATCH' },
+    ),
+  )
 }
 
 export async function crearEmpresa(datos: {
