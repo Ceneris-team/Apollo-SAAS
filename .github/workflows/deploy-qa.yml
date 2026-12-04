@@ -29,6 +29,16 @@ jobs:
       APP_DB_USER: apollo_runtime
       APP_DB_PASSWORD: apollo-runtime-ci-password
       RLS_TEST_DATABASE_URL: postgresql://apollo_runtime:apollo-runtime-ci-password@localhost:5432/apollo?schema=public
+      # HT-25 observabilidad. Los DSN de Sentry son públicos (viajan en el JS del navegador).
+      SENTRY_DSN_API: https://e353dafe06a82468c3b7e9c3301b5a5a@o4512540098822144.ingest.us.sentry.io/4512540141879296
+      VITE_SENTRY_DSN: https://4efcad0820a1e392826099255dfc0c2b@o4512540098822144.ingest.us.sentry.io/4512540187361280
+      VITE_SENTRY_ENVIRONMENT: qa
+      SENTRY_RELEASE: ${{ github.sha }}
+      # Opcionales: sin el token no se suben source maps; sin correos no hay suscriptores.
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+      SENTRY_PROJECT_CLIENT: ${{ vars.SENTRY_PROJECT_CLIENT }}
+      ALERT_EMAILS: ${{ vars.ALERT_EMAILS }}
     services:
       postgres:
         image: postgres:16-alpine

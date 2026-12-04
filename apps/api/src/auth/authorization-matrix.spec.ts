@@ -3,12 +3,14 @@ import { METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { Reflector } from '@nestjs/core';
 import { AppController } from '../app.controller';
 import { CapacitacionesController } from '../capacitaciones/capacitaciones.module';
+import { EspaciosController } from '../espacios/espacios.module';
 import { EmpresasController } from '../empresas/empresas.controller';
 import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
 import { SedesController } from '../sedes/sedes.controller';
 import { CargaUsuariosController } from '../usuarios/carga/carga-usuarios.controller';
 import { CatalogosController } from '../usuarios/catalogos';
 import { UsuariosController } from '../usuarios/usuarios.controller';
+import { PanelEmpresaController } from '../usuarios/panel-empresa.controller';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import {
@@ -167,6 +169,19 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapacitacionesController.crear': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'CapacitacionesController.evaluar': administrador,
+  'CapacitacionesController.sugerir': administrador,
+  'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
+  'EspaciosController.capacitaciones': {
+    roles: ['SUPERVISOR'],
+    alcances: { SUPERVISOR: 'SEDE_AREA' },
+  },
+  'EspaciosController.archivos': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
+  'EspaciosController.abrirArchivo': {
+    roles: ['SUPERVISOR'],
+    alcances: { SUPERVISOR: 'SEDE_AREA' },
+  },
+  'EspaciosController.reportes': administradorOSupervisor,
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,
@@ -187,6 +202,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'UsuariosController.buscar': administradorOSupervisor,
   'UsuariosController.sugerir': administrador,
   'UsuariosController.crear': administrador,
+  'UsuariosController.editar': administrador,
   'UsuariosController.desactivar': administrador,
   'UsuariosController.reactivar': administrador,
   'UsuariosController.restablecerPassword': administrador,
@@ -194,6 +210,11 @@ const matriz: Record<string, EntradaMatriz> = {
   'UsuariosController.cambiarPuestoVarios': administrador,
   'UsuariosController.cambiarPuesto': administrador,
   'UsuariosController.historialPuesto': administrador,
+  'PanelEmpresaController.listarUsuarios': superadmin,
+  'PanelEmpresaController.listarCapacitaciones': superadmin,
+  'PanelEmpresaController.editarUsuario': superadmin,
+  'PanelEmpresaController.desactivarUsuario': superadmin,
+  'PanelEmpresaController.reactivarUsuario': superadmin,
   'CargaUsuariosController.plantilla': administrador,
   'CargaUsuariosController.procesar': administrador,
   'CatalogosController.listar': administrador,
@@ -213,6 +234,7 @@ const controladores = [
   PreguntasController,
   MisCapacitacionesController,
   CapacitacionesController,
+  EspaciosController,
   AppController,
   AuthController,
   PerfilController,
@@ -221,6 +243,7 @@ const controladores = [
   PuestosController,
   SedesController,
   UsuariosController,
+  PanelEmpresaController,
   CargaUsuariosController,
   CatalogosController,
   AsignacionesController,

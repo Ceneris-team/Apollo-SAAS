@@ -1,5 +1,6 @@
 import { Transform } from 'class-transformer';
-import { IsEmail, IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsString, Matches, MaxLength } from 'class-validator';
+import { DNI_REGEX } from '../../usuarios/dto/crear-usuario.dto';
 
 const recortar = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;
@@ -16,6 +17,10 @@ export class CrearAdministradorDto {
   @IsNotEmpty({ message: 'Los apellidos son obligatorios' })
   @MaxLength(120)
   apellidos!: string;
+
+  @Transform(recortar)
+  @Matches(DNI_REGEX, { message: 'El DNI debe tener 8 dígitos numéricos' })
+  numeroDocumento!: string;
 
   @Transform(({ value }: { value: unknown }) =>
     typeof value === 'string' ? value.trim().toLowerCase() : value,

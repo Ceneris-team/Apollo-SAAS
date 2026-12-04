@@ -1,7 +1,13 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import type { CrearCapacitacion } from '@apollo/schemas';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsuarioSesion } from '../auth/decoradores';
+import { ESTADOS_EDITABLES } from './acceso';
 @Injectable()
 export class CapacitacionesService {
   constructor(private readonly prisma: PrismaService) {}
@@ -17,7 +23,18 @@ export class CapacitacionesService {
         throw new ForbiddenException('No tienes permiso para consultar capacitaciones');
       }
       return this.prisma.capacitacion.findMany({
-        where: { empresaId: sesion.empresaId, estado: 'PUBLISHED' },
+        where: {
+          empresaId: sesion.empresaId,
+          estado: 'PUBLISHED',
+          asignaciones: {
+            some: {
+              puesto: {
+                empresaId: sesion.empresaId,
+                usuarios: { some: { id: sesion.id, empresaId: sesion.empresaId } },
+              },
+            },
+          },
+        },
         orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
       });
     }
@@ -46,5 +63,20 @@ export class CapacitacionesService {
         intentos: dto.intentos,
       },
     });
+  }
+
+  async evaluar(sesion: UsuarioSesion, id: string, notaMinima: number) {
+    if (sesion.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
+    const where = { id, empresaId: this.empresa(sesion) };
+    const actualizado = await this.prisma.capacitacion.updateMany({
+      where: { ...where, estado: { in: [...ESTADOS_EDITABLES] } },
+      data: { notaMinima },
+    });
+    if (actualizado.count) return { notaMinima };
+    if (!(await this.prisma.capacitacion.findFirst({ where, select: { id: true } })))
+      throw new NotFoundException('No se encontró la capacitación.');
+    throw new ConflictException(
+      'Solo puedes actualizar la nota mínima de capacitaciones en borrador u observadas.',
+    );
   }
 }

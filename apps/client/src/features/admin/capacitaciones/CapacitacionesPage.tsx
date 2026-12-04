@@ -45,7 +45,7 @@ async function leer<T>(response: Response): Promise<T> {
     )
   return data as T
 }
-export function CapacitacionesPage() {
+export function CapacitacionesPage({ asistida = false }: { asistida?: boolean }) {
   const sesion = obtenerUsuarioSesion()
   const permitido = sesion?.role === 'ADMINISTRADOR_EMPRESA' || sesion?.role === 'SUPERVISOR'
   const [items, setItems] = useState<CapacitacionDto[]>([])
@@ -56,6 +56,10 @@ export function CapacitacionesPage() {
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
   const [exito, setExito] = useState('')
+  const [tema, setTema] = useState('')
+  const [generando, setGenerando] = useState(false)
+  const [errorIa, setErrorIa] = useState('')
+  const solicitandoIa = useRef(false)
   const [asignando, setAsignando] = useState<CapacitacionDto | null>(null)
   const enviando = useRef(false)
   const formulario = useRef<HTMLFormElement>(null)
@@ -81,6 +85,39 @@ export function CapacitacionesPage() {
   useEffect(() => {
     if (abierto) formulario.current?.querySelector('input')?.focus()
   }, [abierto])
+
+  async function sugerir(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (solicitandoIa.current || !tema.trim()) return
+    solicitandoIa.current = true
+    setGenerando(true)
+    setErrorIa('')
+    setExito('')
+    try {
+      const propuesta = await leer<CrearCapacitacionRequestDto>(
+        await apiFetch('/api/capacitaciones/sugerir-con-ia', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tema: tema.trim() }),
+        }),
+      )
+      setDatos({
+        titulo: propuesta.titulo,
+        descripcion: propuesta.descripcion,
+        categoria: propuesta.categoria,
+        duracionMinutos: String(propuesta.duracionMinutos),
+        notaMinima: String(propuesta.notaMinima ?? 11),
+        intentos: String(propuesta.intentos),
+      })
+      setErrores({})
+      setAbierto(true)
+    } catch (fallo) {
+      setErrorIa(fallo instanceof Error ? fallo.message : 'No se pudo generar la propuesta.')
+    } finally {
+      setGenerando(false)
+      solicitandoIa.current = false
+    }
+  }
 
   async function guardar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -151,20 +188,24 @@ export function CapacitacionesPage() {
   return (
     <AdminLayout
       rol={sesion.role as 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR'}
-      modulo="Capacitaciones"
+      modulo={asistida ? 'Contenido IA' : 'Capacitaciones'}
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[30px] font-bold tracking-[-1px] text-[#173e5c]">Capacitaciones</h1>
+          <h1 className="text-[30px] font-bold tracking-[-1px] text-ds-text">
+            {asistida ? 'Contenido IA' : 'Capacitaciones'}
+          </h1>
           <p className="mt-1 text-sm text-ds-text-secondary">
-            {sesion.role === 'SUPERVISOR'
-              ? 'Crea y consulta tus capacitaciones.'
-              : 'Gestiona las capacitaciones de tu empresa.'}
+            {asistida
+              ? 'Genera una ficha de capacitación, revísala y guárdala como borrador.'
+              : sesion.role === 'SUPERVISOR'
+                ? 'Crea y consulta tus capacitaciones.'
+                : 'Gestiona las capacitaciones de tu empresa.'}
           </p>
         </div>
         {!abierto && (
           <Button
-            disabled={cargando}
+            disabled={cargando || generando}
             onClick={() => {
               setAbierto(true)
               setExito('')
@@ -172,11 +213,37 @@ export function CapacitacionesPage() {
             }}
           >
             <Plus aria-hidden />
-            Nueva capacitación
+            {asistida ? 'Crear manualmente' : 'Nueva capacitación'}
           </Button>
         )}
       </div>
       {error && <Alerta>{error}</Alerta>}
+      {asistida && !abierto && (
+        <form
+          onSubmit={sugerir}
+          className="space-y-4 rounded-ds-card border border-ds-border bg-ds-surface p-5"
+        >
+          {errorIa && <Alerta>{errorIa}</Alerta>}
+          <Field
+            id="tema-ia"
+            label="Tema de la capacitación"
+            ayuda="Describe el objetivo y a quién va dirigida."
+          >
+            <textarea
+              id="tema-ia"
+              required
+              maxLength={1000}
+              disabled={generando}
+              value={tema}
+              onChange={(e) => setTema(e.target.value)}
+              className={claseControl + ' h-28 py-3'}
+            />
+          </Field>
+          <Button type="submit" cargando={generando} disabled={!tema.trim()}>
+            Generar propuesta
+          </Button>
+        </form>
+      )}
       {exito && (
         <p role="status" className="rounded-ds-control bg-ds-accent-subtle p-4 text-ds-accent">
           {exito}
@@ -247,7 +314,7 @@ export function CapacitacionesPage() {
               Cancelar
             </Button>
             <Button type="submit" cargando={guardando}>
-              Crear
+              {asistida ? 'Guardar borrador' : 'Crear'}
             </Button>
           </div>
         </form>
@@ -269,7 +336,7 @@ export function CapacitacionesPage() {
             </p>
           </div>
         ) : (
-          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px] bg-white/75">
+          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px]">
             <table className="apollo-table w-full min-w-[850px] border-collapse text-left text-sm">
               <thead>
                 <tr>

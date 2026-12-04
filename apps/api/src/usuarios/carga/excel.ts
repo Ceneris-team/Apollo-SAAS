@@ -79,7 +79,7 @@ export async function generarPlantilla(catalogos: Catalogos) {
   // Hoja oculta con los valores válidos para las listas desplegables.
   const listas = libro.addWorksheet('Listas', { state: 'hidden' });
   const columnasListas: [string, string[]][] = [
-    ['Tipo de documento', ['DNI', 'CE']],
+    ['Tipo de documento', ['DNI']],
     ['Rol', ['Trabajador', 'Supervisor']],
     ['Sedes', catalogos.sedes],
     ['Áreas', catalogos.areas],
@@ -91,7 +91,7 @@ export async function generarPlantilla(catalogos: Catalogos) {
     valores.forEach((v, j) => (listas.getCell(`${letra}${j + 2}`).value = v));
     return valores.length ? `Listas!$${letra}$2:$${letra}$${valores.length + 1}` : null;
   });
-  listaDesplegable(hoja, letraDe('tipoDocumento'), rangos[0], 'Usa DNI o CE.');
+  listaDesplegable(hoja, letraDe('tipoDocumento'), rangos[0], 'Usa DNI.');
   listaDesplegable(hoja, letraDe('rol'), rangos[1], 'Usa Trabajador o Supervisor.');
   listaDesplegable(
     hoja,
@@ -123,7 +123,7 @@ export async function generarPlantilla(catalogos: Catalogos) {
     `1. Completa la hoja «${NOMBRE_HOJA}»: una fila por usuario, desde la fila 2.`,
     '2. La fila de ejemplo (en gris) se ignora al subir el archivo; puedes borrarla.',
     `3. Máximo ${LIMITE_FILAS_CARGA.toLocaleString('es-PE')} usuarios por archivo.`,
-    '4. Si el DNI o CE ya está registrado en tu empresa, la fila se omite.',
+    '4. Si el DNI ya está registrado en tu empresa, la fila se omite.',
     '5. Las filas con errores no se crean; al terminar podrás descargar un reporte con el motivo de cada una.',
     '6. Las contraseñas temporales se entregan en un archivo Excel protegido con clave.',
   ]) {

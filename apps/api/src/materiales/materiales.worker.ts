@@ -9,6 +9,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenMaterial } from './almacen';
 import { tiempoTransferenciaMs, validarPartes } from './politica';
 import { motivoSeguro } from './errores';
+import { esFalloInesperado, reportarError } from '../observabilidad/reportar';
 import type { Prisma } from '../generated/prisma/client';
 
 @Injectable()
@@ -128,6 +129,10 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
           }),
         );
       } catch (e) {
+        // HT-25: los archivos rechazados por validación no son errores a investigar.
+        if (esFalloInesperado(e)) {
+          reportarError(e, { etapa: 'verificacion', material_id: m.id, empresa_id: m.empresaId });
+        }
         const motivo = motivoSeguro(
           e,
           'No se pudo completar la verificación del archivo. Reintenta; si persiste, contacta al administrador.',
