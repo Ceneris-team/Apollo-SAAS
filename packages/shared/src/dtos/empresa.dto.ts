@@ -104,6 +104,7 @@ export interface CrearAdministradorResponseDto {
     empresaId: string
     nombres: string
     apellidos: string
+    usuario: string
     email: string
     rol: 'ADMINISTRADOR_EMPRESA'
     debeCambiarPassword: boolean

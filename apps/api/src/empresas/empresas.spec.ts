@@ -25,6 +25,8 @@ type Delegado = Record<string, jest.Mock>;
 interface PrismaFake {
   empresa: Delegado;
   usuario: Delegado;
+  intentoLogin?: Delegado;
+  $executeRaw?: jest.Mock;
   $transaction?: jest.Mock;
 }
 interface ConData {
@@ -189,7 +191,7 @@ describe('EmpresasService', () => {
     prisma.usuario.count.mockResolvedValue(0);
     prisma.usuario.create.mockImplementation(({ data }: ConData) => Promise.resolve(data));
 
-    const { passwordTemporal } = await service.crearAdministrador('e1', {
+    const { usuario, passwordTemporal } = await service.crearAdministrador('e1', {
       nombres: 'Ana',
       apellidos: 'Rojas',
       email: 'ana@x.pe',
@@ -205,6 +207,7 @@ describe('EmpresasService', () => {
       numeroDocumento: '01234567',
     });
     expect(passwordTemporal).toHaveLength(12);
+    expect(usuario.usuario).toBe('arojas');
     expect(data.passwordHash).not.toContain(passwordTemporal);
     expect(data.passwordHash).toMatch(/^\$argon2id\$/);
   });
@@ -299,9 +302,12 @@ describe('Restablecer la contraseña del administrador (superadmin)', () => {
   beforeEach(() => {
     prisma = {
       empresa: {
-        findUnique: jest.fn().mockResolvedValue({ usuarios: [ADMIN] }),
+        findUnique: jest.fn().mockResolvedValue({ subdominio: 'demo', usuarios: [ADMIN] }),
       },
       usuario: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
+      intentoLogin: { deleteMany: jest.fn().mockResolvedValue({ count: 1 }) },
+      $executeRaw: jest.fn().mockResolvedValue(1),
+      $transaction: jest.fn((fn: (tx: PrismaFake) => unknown) => fn(prisma)),
     };
     service = servicio(prisma);
   });
@@ -314,10 +320,18 @@ describe('Restablecer la contraseña del administrador (superadmin)', () => {
       where: unknown;
       data: Record<string, unknown>;
     }>(prisma.usuario.updateMany);
-    expect(where).toEqual({ id: 'adm1', activo: true });
+    expect(where).toEqual({
+      id: 'adm1',
+      empresaId: EMP,
+      rol: 'ADMINISTRADOR_EMPRESA',
+      activo: true,
+    });
     expect(data.passwordHash).toMatch(/^\$argon2id\$/);
     expect(data.debeCambiarPassword).toBe(true);
     expect(data.sesionesDesde).toBeInstanceOf(Date);
+    expect(prisma.intentoLogin?.deleteMany).toHaveBeenCalledWith({
+      where: { claveEmpresa: 'demo', usuario: ADMIN.usuario },
+    });
   });
 
   it('404 si la empresa no existe o no tiene administrador', async () => {
@@ -333,6 +347,7 @@ describe('Restablecer la contraseña del administrador (superadmin)', () => {
   it('409 si el administrador está desactivado', async () => {
     prisma.usuario.updateMany.mockResolvedValue({ count: 0 });
     await expect(service.restablecerPasswordAdministrador(EMP)).rejects.toThrow(MSJ_ADMIN_INACTIVO);
+    expect(prisma.intentoLogin?.deleteMany).not.toHaveBeenCalled();
   });
 });
 

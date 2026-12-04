@@ -68,6 +68,7 @@ const frase = (texto: string) => (texto.endsWith('.') ? texto : `${texto}.`)
 
 const NOTAS_CREDENCIAL = [
   'La contraseña solo se muestra una vez.',
+  'Ingresa el subdominio y el nombre de usuario en la pantalla de acceso.',
   'Deberá cambiarla al iniciar sesión.',
 ]
 
@@ -207,6 +208,7 @@ function DialogoRestablecerAdmin({
         filas: [
           { etiqueta: 'Nombre completo', valor: `${r.usuario.nombres} ${r.usuario.apellidos}` },
           { etiqueta: 'Nombre de usuario', valor: r.usuario.usuario },
+          { etiqueta: 'Subdominio de la empresa', valor: empresa.subdominio },
         ],
         password: r.passwordTemporal,
         notas: NOTAS_CREDENCIAL,
@@ -255,7 +257,10 @@ export function EmpresasPage() {
   const [busqueda, setBusqueda] = useState('')
   const [estado, setEstado] = useState<'' | 'ACTIVA' | 'SUSPENDIDA'>('')
   const [nueva, setNueva] = useState(false)
-  const [paraAdmin, setParaAdmin] = useState<{ id: string; razonSocial: string } | null>(null)
+  const [paraAdmin, setParaAdmin] = useState<Pick<
+    EmpresaListadoDto,
+    'id' | 'razonSocial' | 'subdominio'
+  > | null>(null)
   const [confirmar, setConfirmar] = useState<EmpresaListadoDto | null>(null)
   const [restablecer, setRestablecer] = useState<EmpresaListadoDto | null>(null)
   const [paraLimite, setParaLimite] = useState<EmpresaListadoDto | null>(null)
@@ -618,6 +623,8 @@ export function EmpresasPage() {
                   valor: `${r.usuario.nombres} ${r.usuario.apellidos}`,
                 },
                 { etiqueta: 'Correo electrónico', valor: r.usuario.email },
+                { etiqueta: 'Nombre de usuario', valor: r.usuario.usuario },
+                { etiqueta: 'Subdominio de la empresa', valor: paraAdmin.subdominio },
               ],
               password: r.passwordTemporal,
               notas: NOTAS_CREDENCIAL,
