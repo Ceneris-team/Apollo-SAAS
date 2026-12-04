@@ -528,32 +528,38 @@ describe('HU-07 cambiar la contraseña temporal', () => {
     ).rejects.toThrow(MSJ_PASSWORD_NO_PENDIENTE);
   });
 
-  it('aplica la política de longitud y complejidad en ambos flujos', () => {
-    for (const dto of [CambiarPasswordDto, CambiarClavePerfilDto]) {
-      const errores = (passwordNueva: string) =>
-        validateSync(
-          plainToInstance(dto, {
-            passwordActual: 'anterior',
-            passwordNueva,
-            passwordConfirmacion: passwordNueva,
-          }),
-        ).map(({ property }) => property);
+  it('aplica el criterio HU-07 al cambio temporal y conserva la política general en el perfil', () => {
+    const errores = (
+      dto: typeof CambiarPasswordDto | typeof CambiarClavePerfilDto,
+      passwordNueva: string,
+    ) =>
+      validateSync(
+        plainToInstance(dto, {
+          passwordActual: 'anterior',
+          passwordNueva,
+          passwordConfirmacion: passwordNueva,
+        }),
+      ).map(({ property }) => property);
 
-      for (const invalida of [
-        'Abcdefg1!',
-        'sinmayuscula1!',
-        'SINMINUSCULA1!',
-        'SinNumero!',
-        'SinSimbolo1',
-        'SinSimbolo1 ',
-        `Aa1!${'a'.repeat(125)}`,
-      ]) {
-        expect(errores(invalida)).toContain('passwordNueva');
-      }
-
-      expect(errores('Äbcdefgh1!')).toEqual([]);
-      expect(errores(`Aa1!${'😀'.repeat(124)}`)).toEqual([]);
+    expect(errores(CambiarPasswordDto, 'Abcd1234')).toEqual([]);
+    for (const invalida of ['Abc1234', 'abcdefgh', '12345678', `Aa1!${'a'.repeat(125)}`]) {
+      expect(errores(CambiarPasswordDto, invalida)).toContain('passwordNueva');
     }
+
+    expect(errores(CambiarClavePerfilDto, 'Abcd1234')).toContain('passwordNueva');
+    for (const invalida of [
+      'Abcdefg1!',
+      'sinmayuscula1!',
+      'SINMINUSCULA1!',
+      'SinNumero!',
+      'SinSimbolo1',
+      'SinSimbolo1 ',
+      `Aa1!${'a'.repeat(125)}`,
+    ]) {
+      expect(errores(CambiarClavePerfilDto, invalida)).toContain('passwordNueva');
+    }
+    expect(errores(CambiarClavePerfilDto, 'Äbcdefgh1!')).toEqual([]);
+    expect(errores(CambiarClavePerfilDto, `Aa1!${'😀'.repeat(124)}`)).toEqual([]);
   });
 });
 

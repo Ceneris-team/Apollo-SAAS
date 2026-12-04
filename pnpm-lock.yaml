@@ -574,7 +574,11 @@ importers:
         specifier: ^5.7.3
         version: 5.9.3
 
-  packages/shared: {}
+  packages/shared:
+    dependencies:
+      '@apollo/schemas':
+        specifier: workspace:*
+        version: link:../schemas
 
   packages/ui:
     dependencies:

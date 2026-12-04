@@ -1,11 +1,7 @@
-export interface CrearCapacitacionRequestDto {
-  titulo: string
-  descripcion: string
-  categoria: string
-  duracionMinutos: number
-  notaMinima?: number
-  intentos: number
-}
+import type { CrearCapacitacionInput } from '@apollo/schemas'
+
+export type CrearCapacitacionRequestDto = CrearCapacitacionInput
+
 export interface CapacitacionDto extends CrearCapacitacionRequestDto {
   id: string
   empresaId: string
