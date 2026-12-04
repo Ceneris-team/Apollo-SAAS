@@ -17,6 +17,7 @@ COPY packages/shared/package.json packages/shared/package.json
 COPY packages/schemas/package.json packages/schemas/package.json
 
 FROM manifests AS build
+COPY apps/api/src/prisma/database-url.ts apps/api/src/prisma/database-url.ts
 COPY apps/api/prisma.config.ts apps/api/prisma.config.ts
 COPY apps/api/prisma/ apps/api/prisma/
 # The install script generates Prisma using a placeholder URL, without connecting.
