@@ -1,0 +1,5 @@
+export { Destino } from './Destino'
+export { Elemento } from './Elemento'
+export { ZonaJuego } from './ZonaJuego'
+export { arrayMove as reordenar } from '@dnd-kit/sortable'
+export type { MoverElemento } from './tipos'
