@@ -9,6 +9,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
 import { AlmacenMaterial } from './almacen';
 import { motivoSeguro } from './errores';
+import { esFalloInesperado, reportarError } from '../observabilidad/reportar';
 import {
   ANCHOS_RENDER,
   CACHE_IMAGEN,
@@ -182,6 +183,10 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
           }),
         );
       } catch (e) {
+        // HT-25: los archivos rechazados por validación no son errores a investigar.
+        if (esFalloInesperado(e)) {
+          reportarError(e, { etapa: 'diapositivas', material_id: m.id, empresa_id: m.empresaId });
+        }
         const motivo = motivoSeguro(
           e,
           'No se pudieron generar las diapositivas. Reintenta; si persiste, contacta al administrador.',

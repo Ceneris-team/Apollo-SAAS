@@ -10,6 +10,7 @@ import { Injectable, Logger, OnModuleDestroy, OnModuleInit, Inject } from '@nest
 import { jobMessageSchema } from '@apollo/schemas';
 import { EstadoTrabajoAsync } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
+import { reportarError } from '../observabilidad/reportar';
 import {
   MAX_JOB_ATTEMPTS,
   SQS_CLIENT,
@@ -151,6 +152,14 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
       this.logger.error(
         `Job ${jobMessage.jobId} failed on attempt ${attempt}/${MAX_JOB_ATTEMPTS}: ${errorMessage}`,
       );
+      // HT-25: a Sentry solo el fallo definitivo; los reintentos intermedios quedan en el log.
+      if (finalAttempt) {
+        reportarError(error, {
+          job_id: jobMessage.jobId,
+          job_type: jobMessage.type,
+          intentos: attempt,
+        });
+      }
       return;
     } finally {
       clearInterval(heartbeat);
@@ -187,6 +196,7 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
             await this.processMessage(message);
           } catch (error) {
             this.logger.error(`Could not process an SQS message: ${this.errorMessage(error)}`);
+            reportarError(error, { origen: 'sqs' });
           }
         }
       } catch (error) {
