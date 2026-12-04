@@ -125,6 +125,35 @@ export class UsuariosService {
     return elegirUsuarioLibre(nombres, apellidos, new Set(existentes.map((u) => u.usuario)));
   }
 
+  /** HU-08: avisa en el formulario si el nombre de usuario ya está en uso en la empresa. */
+  async usuarioDisponible(empresaId: string, usuario: string) {
+    const existente = await this.prisma.usuario.findFirst({
+      where: { empresaId, usuario: usuario.trim().toLowerCase() },
+      select: { id: true },
+    });
+    return !existente;
+  }
+
+  /**
+   * HU-08: personas de la empresa con los mismos nombres y apellidos. Solo es un
+   * aviso (dos personas distintas pueden llamarse igual), no bloquea el alta.
+   */
+  async homonimos(empresaId: string, nombres: string, apellidos: string) {
+    const limpiar = (texto: string) => texto.trim().replace(/\s+/g, ' ');
+    const [n, a] = [limpiar(nombres), limpiar(apellidos)];
+    if (!n || !a) return [];
+    return this.prisma.usuario.findMany({
+      where: {
+        empresaId,
+        nombres: { equals: n, mode: 'insensitive' },
+        apellidos: { equals: a, mode: 'insensitive' },
+      },
+      select: { usuario: true, tipoDocumento: true, numeroDocumento: true, activo: true },
+      orderBy: { usuario: 'asc' },
+      take: 5,
+    });
+  }
+
   async crear(empresaId: string, dto: CrearUsuarioDto) {
     if (dto.tipoDocumento !== 'DNI' || !DNI_REGEX.test(dto.numeroDocumento)) {
       throw new BadRequestException('El DNI debe tener 8 dígitos numéricos');

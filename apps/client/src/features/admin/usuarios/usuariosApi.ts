@@ -45,6 +45,27 @@ export async function sugerirUsuario(nombres: string, apellidos: string) {
     .usuario
 }
 
+/** HU-08: indica si el nombre de usuario sigue libre en la empresa. */
+export async function usuarioDisponible(usuario: string) {
+  const params = new URLSearchParams({ usuario })
+  return (await leer<{ disponible: boolean }>(await apiFetch(`/api/usuarios/disponible?${params}`)))
+    .disponible
+}
+
+export type Homonimo = {
+  usuario: string
+  tipoDocumento: 'DNI' | 'CE'
+  numeroDocumento: string
+  activo: boolean
+}
+
+/** HU-08: usuarios de la empresa con los mismos nombres y apellidos (solo aviso). */
+export async function buscarHomonimos(nombres: string, apellidos: string) {
+  const params = new URLSearchParams({ nombres, apellidos })
+  return (await leer<{ usuarios: Homonimo[] }>(await apiFetch(`/api/usuarios/homonimos?${params}`)))
+    .usuarios
+}
+
 export async function crearUsuario(datos: CrearUsuarioRequestDto) {
   return leer<CrearUsuarioResponseDto>(await apiFetch('/api/usuarios', json(datos)))
 }

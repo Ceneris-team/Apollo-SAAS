@@ -43,7 +43,8 @@ import {
   CredentialDialog,
   type DatosCredencial,
 } from '../../../shared/components/ui/Dialogs'
-import { Alerta, Select } from '../../../shared/components/ui/Field'
+import { Alerta } from '../../../shared/components/ui/Field'
+import { Combobox, type OpcionCombobox } from '../../../shared/components/ui/Combobox'
 import {
   claseCelda,
   claseControl,
@@ -93,6 +94,10 @@ interface Filtros {
   documento: string
 }
 const FILTROS_VACIOS: Filtros = { texto: '', estado: '', sedeId: '', puestoId: '', documento: '' }
+const OPCIONES_ESTADO: OpcionCombobox[] = [
+  { valor: 'activo', etiqueta: 'Activos' },
+  { valor: 'inactivo', etiqueta: 'Inactivos' },
+]
 
 /**
  * Traduce la barra a los filtros del API (HU-10). El API exige al menos un
@@ -460,15 +465,13 @@ export function UsuariosPage() {
                   <label htmlFor="filtro-estado" className="sr-only">
                     Estado
                   </label>
-                  <Select
+                  <Combobox
                     id="filtro-estado"
-                    value={filtros.estado}
-                    onChange={(e) => actualizar({ estado: e.target.value as Filtros['estado'] })}
-                  >
-                    <option value="">Todos los estados</option>
-                    <option value="activo">Activos</option>
-                    <option value="inactivo">Inactivos</option>
-                  </Select>
+                    valor={filtros.estado}
+                    textoTodos="Todos los estados"
+                    opciones={OPCIONES_ESTADO}
+                    onCambio={(estado) => actualizar({ estado: estado as Filtros['estado'] })}
+                  />
                 </div>
                 <Button
                   variante="outline"
@@ -511,35 +514,25 @@ export function UsuariosPage() {
                 <label htmlFor="filtro-sede" className={claseLabel}>
                   Sede
                 </label>
-                <Select
+                <Combobox
                   id="filtro-sede"
-                  value={filtros.sedeId}
-                  onChange={(e) => actualizar({ sedeId: e.target.value })}
-                >
-                  <option value="">Todas las sedes</option>
-                  {catalogos.sedes.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.nombre}
-                    </option>
-                  ))}
-                </Select>
+                  valor={filtros.sedeId}
+                  textoTodos="Todas las sedes"
+                  opciones={catalogos.sedes.map((s) => ({ valor: s.id, etiqueta: s.nombre }))}
+                  onCambio={(sedeId) => actualizar({ sedeId })}
+                />
               </div>
               <div>
                 <label htmlFor="filtro-puesto" className={claseLabel}>
                   Puesto
                 </label>
-                <Select
+                <Combobox
                   id="filtro-puesto"
-                  value={filtros.puestoId}
-                  onChange={(e) => actualizar({ puestoId: e.target.value })}
-                >
-                  <option value="">Todos los puestos</option>
-                  {catalogos.puestos.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.nombre}
-                    </option>
-                  ))}
-                </Select>
+                  valor={filtros.puestoId}
+                  textoTodos="Todos los puestos"
+                  opciones={catalogos.puestos.map((p) => ({ valor: p.id, etiqueta: p.nombre }))}
+                  onCambio={(puestoId) => actualizar({ puestoId })}
+                />
               </div>
               <div>
                 <label htmlFor="filtro-documento" className={claseLabel}>

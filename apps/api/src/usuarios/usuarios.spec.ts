@@ -202,6 +202,32 @@ describe('UsuariosService.crear', () => {
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_USUARIO_DUPLICADO);
   });
 
+  it('avisa si el nombre de usuario ya está en uso, solo dentro de la empresa', async () => {
+    prisma.usuario.findFirst.mockResolvedValueOnce({ id: 'x' });
+    await expect(service.usuarioDisponible('emp1', ' JPerez ')).resolves.toBe(false);
+    expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { empresaId: 'emp1', usuario: 'jperez' } }),
+    );
+    await expect(service.usuarioDisponible('emp1', 'libre')).resolves.toBe(true);
+  });
+
+  it('busca homónimos sin distinguir mayúsculas ni espacios de más, dentro de la empresa', async () => {
+    prisma.usuario.findMany = jest.fn().mockResolvedValue([]);
+    await service.homonimos('emp1', '  Juan   Carlos ', 'PÉREZ  rojas');
+    expect(prisma.usuario.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          empresaId: 'emp1',
+          nombres: { equals: 'Juan Carlos', mode: 'insensitive' },
+          apellidos: { equals: 'PÉREZ rojas', mode: 'insensitive' },
+        },
+      }),
+    );
+    prisma.usuario.findMany.mockClear();
+    await expect(service.homonimos('emp1', 'Juan', '  ')).resolves.toEqual([]);
+    expect(prisma.usuario.findMany).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['DNI', '1234567'],
     ['DNI', '1234567A'],
