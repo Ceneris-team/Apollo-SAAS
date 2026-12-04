@@ -68,6 +68,21 @@ export class UsuariosController {
     };
   }
 
+  @Get('homonimos')
+  async homonimos(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Query('nombres') nombres = '',
+    @Query('apellidos') apellidos = '',
+  ) {
+    return {
+      usuarios: await this.usuarios.homonimos(
+        sesion.empresaId!,
+        String(nombres).slice(0, 120),
+        String(apellidos).slice(0, 120),
+      ),
+    };
+  }
+
   @Post()
   crear(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: CrearUsuarioDto) {
     return this.usuarios.crear(sesion.empresaId!, dto);

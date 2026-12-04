@@ -211,6 +211,23 @@ describe('UsuariosService.crear', () => {
     await expect(service.usuarioDisponible('emp1', 'libre')).resolves.toBe(true);
   });
 
+  it('busca homónimos sin distinguir mayúsculas ni espacios de más, dentro de la empresa', async () => {
+    prisma.usuario.findMany = jest.fn().mockResolvedValue([]);
+    await service.homonimos('emp1', '  Juan   Carlos ', 'PÉREZ  rojas');
+    expect(prisma.usuario.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          empresaId: 'emp1',
+          nombres: { equals: 'Juan Carlos', mode: 'insensitive' },
+          apellidos: { equals: 'PÉREZ rojas', mode: 'insensitive' },
+        },
+      }),
+    );
+    prisma.usuario.findMany.mockClear();
+    await expect(service.homonimos('emp1', 'Juan', '  ')).resolves.toEqual([]);
+    expect(prisma.usuario.findMany).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['DNI', '1234567'],
     ['DNI', '1234567A'],
