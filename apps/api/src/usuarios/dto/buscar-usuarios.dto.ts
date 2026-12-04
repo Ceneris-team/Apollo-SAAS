@@ -21,8 +21,23 @@ export const TAMANO_PAGINA_MAX = 100;
 const recortar = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() || undefined : value;
 
+export class PaginacionDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  pagina: number = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(TAMANO_PAGINA_MAX)
+  tamano: number = TAMANO_PAGINA_DEFECTO;
+}
+
 /** HU-10 (APO-50): filtros de la búsqueda; todos se combinan con Y. */
-export class BuscarUsuariosDto {
+export class BuscarUsuariosDto extends PaginacionDto {
   /** Fragmento de nombres, apellidos o usuario (sin importar tildes ni mayúsculas). */
   @IsOptional()
   @Transform(recortar)
@@ -62,19 +77,6 @@ export class BuscarUsuariosDto {
     message: 'El estado debe ser activo o inactivo',
   })
   estado?: 'activo' | 'inactivo';
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  pagina: number = 1;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  @Max(TAMANO_PAGINA_MAX)
-  tamano: number = TAMANO_PAGINA_DEFECTO;
 }
 
 /**

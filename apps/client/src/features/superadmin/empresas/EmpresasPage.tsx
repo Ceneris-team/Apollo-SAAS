@@ -13,6 +13,7 @@ import {
   Search,
   SearchX,
   UserPlus,
+  Users,
 } from 'lucide-react'
 import type { EmpresaListadoDto } from '@apollo/shared/src/dtos/empresa.dto'
 import type { UsoEmpresaDto } from '@apollo/shared/src/dtos/limites.dto'
@@ -45,6 +46,7 @@ import {
 } from '../../../shared/components/ui/estilos'
 import { AdministradorModal, NuevaEmpresaModal } from './EmpresaModales'
 import { TemaEmpresaModal } from './TemaEmpresaModal'
+import { PanelEmpresa } from './PanelEmpresa'
 import {
   cambiarEstadoEmpresa,
   listarEmpresas,
@@ -262,6 +264,7 @@ export function EmpresasPage() {
   const [paraPlan, setParaPlan] = useState<EmpresaListadoDto | null>(null)
   const [usos, setUsos] = useState<Map<string, UsoEmpresaDto> | null>(null)
   const [soloCerca, setSoloCerca] = useState(false)
+  const [empresaSeleccionada, setEmpresaSeleccionada] = useState<EmpresaListadoDto | null>(null)
 
   // El uso es secundario: si falla, el listado se muestra igual sin la columna llena.
   const cargarUso = useCallback(async () => {
@@ -299,6 +302,19 @@ export function EmpresasPage() {
   )
   const valor = (n: number) => (cargando || errorListado ? null : n)
   const filtrando = !!(termino || estado || soloCerca)
+
+  if (empresaSeleccionada)
+    return (
+      <AdminLayout rol="SUPERADMIN" modulo="Empresas">
+        <PanelEmpresa
+          empresa={empresaSeleccionada}
+          volver={() => {
+            setEmpresaSeleccionada(null)
+            void cargar()
+          }}
+        />
+      </AdminLayout>
+    )
 
   return (
     <AdminLayout rol="SUPERADMIN" modulo="Empresas">
@@ -463,12 +479,14 @@ export function EmpresasPage() {
                   <td className={claseCelda}>
                     <div className="flex items-center gap-3">
                       <LogoEmpresa url={empresa.logoUrl} />
-                      <span
-                        className="max-w-[260px] truncate font-medium"
+                      <button
+                        type="button"
+                        className="max-w-[260px] truncate text-left font-medium hover:underline"
                         title={empresa.razonSocial}
+                        onClick={() => setEmpresaSeleccionada(empresa)}
                       >
                         {empresa.razonSocial}
-                      </span>
+                      </button>
                     </div>
                   </td>
                   <td className={cn(claseCelda, 'whitespace-nowrap tabular-nums')}>
@@ -518,6 +536,11 @@ export function EmpresasPage() {
                     <ActionMenu
                       etiqueta={`Acciones para ${empresa.razonSocial}`}
                       acciones={[
+                        {
+                          etiqueta: 'Ver usuarios y capacitaciones',
+                          icono: <Users />,
+                          onSeleccionar: () => setEmpresaSeleccionada(empresa),
+                        },
                         admin
                           ? {
                               etiqueta: 'Restablecer clave del administrador',

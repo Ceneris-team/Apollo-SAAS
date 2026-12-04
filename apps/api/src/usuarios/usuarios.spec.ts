@@ -557,7 +557,7 @@ describe('HU-10: buscar y filtrar usuarios', () => {
     expect(r).toMatchObject({ total: 45, pagina: 3, tamano: 20, paginas: 3 });
   });
 
-  it('limita la búsqueda del supervisor a su sede y área', async () => {
+  it('limita la búsqueda del supervisor a los trabajadores de su sede y área', async () => {
     const { d, errores } = dto({ nombre: 'Juan', sedeId: SEDE, areaId: AREA });
     expect(errores).toHaveLength(0);
     await service.buscar('emp1', d, supervisor);
@@ -565,6 +565,7 @@ describe('HU-10: buscar y filtrar usuarios', () => {
       empresaId: 'emp1',
       sedeId: SEDE,
       areaId: AREA,
+      rol: 'TRABAJADOR',
     });
   });
 

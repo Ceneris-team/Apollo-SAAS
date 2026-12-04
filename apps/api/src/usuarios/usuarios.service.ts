@@ -73,16 +73,18 @@ export class UsuariosService {
     dto: BuscarUsuariosDto,
     actor: Pick<UsuarioSesion, 'rol' | 'sedeId' | 'areaId'>,
   ) {
-    if (!tieneFiltros(dto)) throw new BadRequestException(MSJ_SIN_FILTROS);
+    if (actor.rol !== 'SUPERADMIN' && !tieneFiltros(dto)) {
+      throw new BadRequestException(MSJ_SIN_FILTROS);
+    }
 
-    let alcance: Pick<Prisma.UsuarioWhereInput, 'sedeId' | 'areaId'> = {};
+    let alcance: Pick<Prisma.UsuarioWhereInput, 'sedeId' | 'areaId' | 'rol'> = {};
     if (actor.rol === 'SUPERVISOR') {
       const { sedeId, areaId } = actor;
       if (!sedeId || !areaId) throw new ForbiddenException(MSJ_SIN_PERMISO);
       if ((dto.sedeId && dto.sedeId !== sedeId) || (dto.areaId && dto.areaId !== areaId)) {
         throw new ForbiddenException(MSJ_SIN_PERMISO);
       }
-      alcance = { sedeId, areaId };
+      alcance = { sedeId, areaId, rol: 'TRABAJADOR' };
     }
 
     // Cada palabra del nombre debe aparecer (en nombres, apellidos o usuario).

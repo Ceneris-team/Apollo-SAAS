@@ -10,6 +10,7 @@ import { SedesController } from '../sedes/sedes.controller';
 import { CargaUsuariosController } from '../usuarios/carga/carga-usuarios.controller';
 import { CatalogosController } from '../usuarios/catalogos';
 import { UsuariosController } from '../usuarios/usuarios.controller';
+import { PanelEmpresaController } from '../usuarios/panel-empresa.controller';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import {
@@ -209,6 +210,11 @@ const matriz: Record<string, EntradaMatriz> = {
   'UsuariosController.cambiarPuestoVarios': administrador,
   'UsuariosController.cambiarPuesto': administrador,
   'UsuariosController.historialPuesto': administrador,
+  'PanelEmpresaController.listarUsuarios': superadmin,
+  'PanelEmpresaController.listarCapacitaciones': superadmin,
+  'PanelEmpresaController.editarUsuario': superadmin,
+  'PanelEmpresaController.desactivarUsuario': superadmin,
+  'PanelEmpresaController.reactivarUsuario': superadmin,
   'CargaUsuariosController.plantilla': administrador,
   'CargaUsuariosController.procesar': administrador,
   'CatalogosController.listar': administrador,
@@ -237,6 +243,7 @@ const controladores = [
   PuestosController,
   SedesController,
   UsuariosController,
+  PanelEmpresaController,
   CargaUsuariosController,
   CatalogosController,
   AsignacionesController,

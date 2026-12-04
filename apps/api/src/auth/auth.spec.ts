@@ -362,6 +362,13 @@ describe('HU-06 login y sesión', () => {
     await expect(auth.resolverSesion(result.accessToken)).rejects.toThrow(
       'Tu usuario está desactivado',
     );
+    await expect(
+      auth.login({
+        usuario: 'ana.demo',
+        password: 'Correcta-123',
+        subdominio: 'demo',
+      }),
+    ).rejects.toThrow('Tu usuario está desactivado');
   });
 
   it('rota el refresh token y revoca toda la familia si se reutiliza el anterior', async () => {

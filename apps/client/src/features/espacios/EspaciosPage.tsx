@@ -15,6 +15,7 @@ type Miembro = {
   nombres: string
   apellidos: string
   activo: boolean
+  dni: string | null
   puesto: { nombre: string } | null
 }
 type Equipo = Pagina<Miembro> & { activos: number; total: number }
@@ -169,6 +170,7 @@ export function EquipoPage({ inicio = false }: { inicio?: boolean }) {
               <p className="text-sm text-ds-text-secondary">
                 {miembro.puesto?.nombre ?? 'Sin puesto'}
               </p>
+              {miembro.dni && <p className="text-sm text-ds-text-secondary">DNI {miembro.dni}</p>}
             </div>
             <span className="text-sm text-ds-text-secondary">
               {miembro.activo ? 'Activo' : 'Inactivo'}
