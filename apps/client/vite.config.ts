@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  optimizeDeps: { include: ['@apollo/schemas'] },
   resolve: {
     // Alias `@/` → `src/` (lo usan los componentes de shadcn/ui y components.json).
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
