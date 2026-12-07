@@ -1,9 +1,12 @@
 import { LimiteAlcanzadoException } from '../limites/politica';
-import { BadRequestException, ConflictException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import { BuscarUsuariosDto, MSJ_SIN_FILTROS } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
+import { EditarUsuarioDto } from './dto/editar-usuario.dto';
+import { PerfilService } from '../auth/perfil.service';
+import { Prisma } from '../generated/prisma/client';
 import {
   apellidosAgrupados,
   candidatosUsuario,
@@ -90,6 +93,11 @@ describe('CrearUsuarioDto', () => {
 
   it('acepta datos válidos', () => {
     expect(errores(valido)).toEqual([]);
+  });
+
+  it('exige DNI para las altas', () => {
+    expect(errores({ ...valido, numeroDocumento: undefined })).toContain('numeroDocumento');
+    expect(errores({ ...valido, tipoDocumento: 'CE' })).toContain('tipoDocumento');
   });
 
   it('no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA', () => {
@@ -194,6 +202,32 @@ describe('UsuariosService.crear', () => {
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_USUARIO_DUPLICADO);
   });
 
+  it('avisa si el nombre de usuario ya está en uso, solo dentro de la empresa', async () => {
+    prisma.usuario.findFirst.mockResolvedValueOnce({ id: 'x' });
+    await expect(service.usuarioDisponible('emp1', ' JPerez ')).resolves.toBe(false);
+    expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { empresaId: 'emp1', usuario: 'jperez' } }),
+    );
+    await expect(service.usuarioDisponible('emp1', 'libre')).resolves.toBe(true);
+  });
+
+  it('busca homónimos sin distinguir mayúsculas ni espacios de más, dentro de la empresa', async () => {
+    prisma.usuario.findMany = jest.fn().mockResolvedValue([]);
+    await service.homonimos('emp1', '  Juan   Carlos ', 'PÉREZ  rojas');
+    expect(prisma.usuario.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          empresaId: 'emp1',
+          nombres: { equals: 'Juan Carlos', mode: 'insensitive' },
+          apellidos: { equals: 'PÉREZ rojas', mode: 'insensitive' },
+        },
+      }),
+    );
+    prisma.usuario.findMany.mockClear();
+    await expect(service.homonimos('emp1', 'Juan', '  ')).resolves.toEqual([]);
+    expect(prisma.usuario.findMany).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['DNI', '1234567'],
     ['DNI', '1234567A'],
@@ -204,14 +238,14 @@ describe('UsuariosService.crear', () => {
     ).rejects.toThrow(BadRequestException);
   });
 
-  it('acepta carné de extranjería alfanumérico', async () => {
+  it('rechaza altas con carné de extranjería', async () => {
     await expect(
       service.crear('emp1', {
         ...valido,
         tipoDocumento: 'CE',
         numeroDocumento: '001234567',
       }),
-    ).resolves.toBeDefined();
+    ).rejects.toThrow(BadRequestException);
   });
 
   it('rechaza una sede de otra empresa', async () => {
@@ -260,6 +294,89 @@ describe('UsuariosService.crear', () => {
     });
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_PUESTO_DE_OTRA_AREA);
     expect(prisma.usuario.create).not.toHaveBeenCalled();
+  });
+});
+
+describe('DEF-27: edición del DNI', () => {
+  it.each(['', '1234567', '123456789', '1234567A', 12345678, null])(
+    'rechaza el DNI inválido %p',
+    (dni) => {
+      expect(validateSync(plainToInstance(EditarUsuarioDto, { dni }))).toEqual([
+        expect.objectContaining({ property: 'dni' }),
+      ]);
+    },
+  );
+
+  function contexto(numeroDocumento: string | null = '12345678') {
+    const usuario = {
+      id: 'usuario',
+      empresaId: 'empresa',
+      tipoDocumento: numeroDocumento ? 'DNI' : null,
+      numeroDocumento,
+    };
+    const prisma = {
+      usuario: {
+        findFirst: jest.fn().mockResolvedValue(usuario),
+        findUniqueOrThrow: jest.fn().mockResolvedValue(usuario),
+        update: jest.fn(({ data }) => Promise.resolve(Object.assign(usuario, data))),
+      },
+    };
+    return {
+      prisma,
+      service: new UsuariosService(prisma as never, limitesLibres(prisma) as never),
+      perfil: new PerfilService(prisma as never),
+    };
+  }
+
+  it.each(['12345678', null])(
+    'CP-293: muestra el nuevo DNI en el perfil si antes tenía %p',
+    async (anterior) => {
+      const { service, prisma, perfil } = contexto(anterior);
+      const dni = '01234567';
+      expect(validateSync(plainToInstance(EditarUsuarioDto, { dni }))).toEqual([]);
+      await service.editar('empresa', 'usuario', { dni, numeroDocumentoAnterior: anterior });
+      expect(prisma.usuario.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({ empresaId: 'empresa', numeroDocumento: anterior }),
+          data: expect.objectContaining({ tipoDocumento: 'DNI', numeroDocumento: dni }),
+        }),
+      );
+      await expect(perfil.obtener('usuario')).resolves.toMatchObject({
+        tipoDocumento: 'DNI',
+        numeroDocumento: dni,
+      });
+    },
+  );
+
+  it('traduce la restricción única de la empresa a un error claro', async () => {
+    const { service, prisma } = contexto();
+    prisma.usuario.update.mockRejectedValue(
+      new Prisma.PrismaClientKnownRequestError('duplicado', {
+        code: 'P2002',
+        clientVersion: 'test',
+        meta: { target: ['empresa_id', 'tipo_documento', 'numero_documento'] },
+      }),
+    );
+    await expect(
+      service.editar('empresa', 'usuario', {
+        dni: '01234567',
+        numeroDocumentoAnterior: '12345678',
+      }),
+    ).rejects.toThrow('El DNI ya está registrado en tu empresa');
+  });
+
+  it('rechaza usuarios de otra empresa y confirmaciones sobre un valor desactualizado', async () => {
+    const { service, prisma } = contexto();
+    const dto = { dni: '01234567', numeroDocumentoAnterior: '87654321' };
+    await expect(service.editar('empresa', 'usuario', dto)).rejects.toThrow(ConflictException);
+    prisma.usuario.findFirst.mockResolvedValue(null);
+    await expect(service.editar('otra empresa', 'usuario', dto)).rejects.toThrow(NotFoundException);
+    expect(prisma.usuario.findFirst).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        where: { id: 'usuario', empresaId: 'otra empresa' },
+      }),
+    );
+    expect(prisma.usuario.update).not.toHaveBeenCalled();
   });
 });
 
@@ -466,7 +583,7 @@ describe('HU-10: buscar y filtrar usuarios', () => {
     expect(r).toMatchObject({ total: 45, pagina: 3, tamano: 20, paginas: 3 });
   });
 
-  it('limita la búsqueda del supervisor a su sede y área', async () => {
+  it('limita la búsqueda del supervisor a los trabajadores de su sede y área', async () => {
     const { d, errores } = dto({ nombre: 'Juan', sedeId: SEDE, areaId: AREA });
     expect(errores).toHaveLength(0);
     await service.buscar('emp1', d, supervisor);
@@ -474,6 +591,7 @@ describe('HU-10: buscar y filtrar usuarios', () => {
       empresaId: 'emp1',
       sedeId: SEDE,
       areaId: AREA,
+      rol: 'TRABAJADOR',
     });
   });
 

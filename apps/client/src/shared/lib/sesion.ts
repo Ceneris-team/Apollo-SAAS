@@ -1,4 +1,5 @@
 import { aplicarTema } from './tema'
+import { esRol, INICIO } from './espacios'
 
 const CLAVE_AVISO = 'avisoLogin'
 const CLAVE_USUARIO = 'apollo-usuario-sesion'
@@ -182,11 +183,7 @@ function normalizarEmpresaSesion(valor: unknown): EmpresaSesion | null {
 }
 
 export function destinoPorRol(rol: string | undefined) {
-  if (rol === 'SUPERVISOR') return '/supervisor/capacitaciones'
-  if (rol === 'SUPERADMIN') return '/superadmin/empresas'
-  if (rol === 'ADMINISTRADOR_EMPRESA') return '/admin/usuarios'
-  if (rol === 'TRABAJADOR') return '/mis-capacitaciones'
-  return '/login'
+  return esRol(rol) ? INICIO[rol] : '/login'
 }
 
 function irACambiarPassword() {

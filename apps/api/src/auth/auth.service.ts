@@ -24,7 +24,7 @@ import {
 } from './mensajes';
 import { JWT_ACCESS_TTL_SECONDS } from './jwt.constants';
 import { esHashAntiguo, hashPassword, verifyPassword } from './password';
-import { bloquearSesionesUsuario } from './sesiones-lock';
+import { bloquearIntentosLogin, bloquearSesionesUsuario } from './sesiones-lock';
 
 /** Datos de la empresa que viajan en la sesión (cabecera y tema, HT-08). */
 type EmpresaDeSesion = {
@@ -75,7 +75,7 @@ export class AuthService {
       () =>
         this.prisma.$transaction(async (tx) => {
           // Evita que dos fallos simultáneos pierdan incrementos del contador.
-          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${claveEmpresa}:${usuarioNormalizado}`}, 0))`;
+          await bloquearIntentosLogin(tx, claveEmpresa, usuarioNormalizado);
           const ahora = new Date();
           const intento = await tx.intentoLogin.findUnique({
             where: {
@@ -161,17 +161,22 @@ export class AuthService {
           });
           const refreshToken = randomBytes(32).toString('base64url');
           const familiaId = randomUUID();
-          const expiraEn = new Date(ahora.getTime() + DURACION_SESION_MS);
-          const access = await this.crearAccessToken(cuenta, familiaId, ahora);
+          const inicioSesion = new Date(Date.now());
+          // Incluso en el mismo milisegundo, esta sesión nació después del restablecimiento.
+          const familiaCreadaEn = new Date(
+            Math.max(inicioSesion.getTime(), (cuenta.sesionesDesde?.getTime() ?? 0) + 1),
+          );
+          const expiraEn = new Date(inicioSesion.getTime() + DURACION_SESION_MS);
+          const access = await this.crearAccessToken(cuenta, familiaId, inicioSesion);
           await tx.sesion.create({
             data: {
               familiaId,
-              familiaCreadaEn: ahora,
+              familiaCreadaEn,
               usuarioId: cuenta.id,
               empresaId: cuenta.empresaId,
               tokenHash: this.hashToken(refreshToken),
               agente: agente ? Array.from(agente).slice(0, 512).join('') : null,
-              ultimaActividad: ahora,
+              ultimaActividad: inicioSesion,
               expiraEn,
             },
           });

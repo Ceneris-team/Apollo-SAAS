@@ -11,7 +11,7 @@ import {
   guardarUsuarioSesion,
 } from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
-import { PASSWORD_MAX, REGLAS_PASSWORD } from '../../../shared/lib/reglasPassword'
+import { PASSWORD_MAX, REGLAS_PASSWORD_TEMPORAL } from '../../../shared/lib/reglasPassword'
 
 export function CambiarPasswordPage() {
   const [actual, setActual] = useState('')
@@ -21,7 +21,7 @@ export function CambiarPasswordPage() {
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const reglasOk = REGLAS_PASSWORD.every((regla) => regla.valida(nueva))
+  const reglasOk = REGLAS_PASSWORD_TEMPORAL.every((regla) => regla.valida(nueva))
 
   async function guardar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
@@ -132,7 +132,7 @@ export function CambiarPasswordPage() {
               className="mt-3 flex flex-col gap-1 text-xs"
               aria-label="Requisitos de la contraseña"
             >
-              {REGLAS_PASSWORD.map((regla) => {
+              {REGLAS_PASSWORD_TEMPORAL.map((regla) => {
                 const cumple = regla.valida(nueva)
                 return (
                   <li

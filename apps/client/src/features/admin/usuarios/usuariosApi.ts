@@ -4,6 +4,7 @@ import type {
   CatalogoItemDto,
   CrearUsuarioRequestDto,
   CrearUsuarioResponseDto,
+  EditarUsuarioRequestDto,
   TipoCatalogo,
   UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
@@ -15,19 +16,7 @@ import type {
   VistaPreviaCambioPuestoDto,
 } from '@apollo/shared/src/dtos/cambio-puesto.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
-
-async function leer<T>(respuesta: Response): Promise<T> {
-  const cuerpo = await respuesta.json().catch(() => null)
-  if (!respuesta.ok) {
-    const mensaje = cuerpo?.message
-    throw new Error(
-      Array.isArray(mensaje)
-        ? mensaje.join('. ')
-        : (mensaje ?? 'No se pudo completar la operación'),
-    )
-  }
-  return cuerpo as T
-}
+import { leerRespuesta as leer } from '../../../shared/lib/respuestaApi'
 
 const json = (cuerpo: unknown): RequestInit => ({
   method: 'POST',
@@ -54,6 +43,27 @@ export async function sugerirUsuario(nombres: string, apellidos: string) {
   const params = new URLSearchParams({ nombres, apellidos })
   return (await leer<{ usuario: string }>(await apiFetch(`/api/usuarios/sugerir?${params}`)))
     .usuario
+}
+
+/** HU-08: indica si el nombre de usuario sigue libre en la empresa. */
+export async function usuarioDisponible(usuario: string) {
+  const params = new URLSearchParams({ usuario })
+  return (await leer<{ disponible: boolean }>(await apiFetch(`/api/usuarios/disponible?${params}`)))
+    .disponible
+}
+
+export type Homonimo = {
+  usuario: string
+  tipoDocumento: 'DNI' | 'CE'
+  numeroDocumento: string
+  activo: boolean
+}
+
+/** HU-08: usuarios de la empresa con los mismos nombres y apellidos (solo aviso). */
+export async function buscarHomonimos(nombres: string, apellidos: string) {
+  const params = new URLSearchParams({ nombres, apellidos })
+  return (await leer<{ usuarios: Homonimo[] }>(await apiFetch(`/api/usuarios/homonimos?${params}`)))
+    .usuarios
 }
 
 export async function crearUsuario(datos: CrearUsuarioRequestDto) {
@@ -105,6 +115,10 @@ export async function restablecerPassword(id: string) {
 
 // HU-16: cambio de sede, área y puesto
 const jsonPatch = (cuerpo: unknown): RequestInit => ({ ...json(cuerpo), method: 'PATCH' })
+
+export async function editarUsuario(id: string, datos: EditarUsuarioRequestDto) {
+  return leer<UsuarioListadoDto>(await apiFetch(`/api/usuarios/${id}/datos`, jsonPatch(datos)))
+}
 
 export async function vistaPreviaCambioPuesto(usuarioIds: string[], puestoId: string) {
   return leer<VistaPreviaCambioPuestoDto>(

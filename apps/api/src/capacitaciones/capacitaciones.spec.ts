@@ -111,11 +111,22 @@ describe('HU-17: creación de capacitación', () => {
       expect.objectContaining({ where: { empresaId: 'empresa-a' } }),
     );
   });
-  it('el trabajador solo consulta capacitaciones publicadas de su empresa', async () => {
+  it('el trabajador solo consulta capacitaciones publicadas asignadas a su puesto', async () => {
     await service.listar({ ...sesion, rol: 'TRABAJADOR' });
     expect(prisma.capacitacion.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { empresaId: 'empresa-a', estado: 'PUBLISHED' },
+        where: {
+          empresaId: 'empresa-a',
+          estado: 'PUBLISHED',
+          asignaciones: {
+            some: {
+              puesto: {
+                empresaId: 'empresa-a',
+                usuarios: { some: { id: sesion.id, empresaId: 'empresa-a' } },
+              },
+            },
+          },
+        },
       }),
     );
   });

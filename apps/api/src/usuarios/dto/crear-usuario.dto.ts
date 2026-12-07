@@ -20,7 +20,6 @@ export type RolAsignable = (typeof ROLES_ASIGNABLES)[number];
 
 export const DNI_REGEX = /^\d{8}$/;
 /** Carné de extranjería: 9 a 12 caracteres alfanuméricos. */
-export const CE_REGEX = /^[A-Z0-9]{9,12}$/;
 
 export class CrearUsuarioDto {
   @Transform(recortar)
@@ -35,15 +34,11 @@ export class CrearUsuarioDto {
   @MaxLength(120)
   apellidos!: string;
 
-  @IsIn(['DNI', 'CE'], { message: 'El tipo de documento debe ser DNI o CE' })
+  @IsIn(['DNI'], { message: 'El DNI es obligatorio para usuarios nuevos' })
   tipoDocumento!: 'DNI' | 'CE';
 
-  // El formato depende del tipo: lo valida el servicio con DNI_REGEX / CE_REGEX.
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim().toUpperCase() : value,
-  )
-  @IsString()
-  @IsNotEmpty({ message: 'El número de documento es obligatorio' })
+  @Transform(recortar)
+  @Matches(DNI_REGEX, { message: 'El DNI debe tener 8 dígitos numéricos' })
   numeroDocumento!: string;
 
   @Transform(({ value }: { value: unknown }) =>

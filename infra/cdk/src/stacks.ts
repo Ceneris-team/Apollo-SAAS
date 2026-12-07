@@ -1,5 +1,7 @@
 import { CfnOutput, Duration, RemovalPolicy, Stack, Tags, type StackProps } from 'aws-cdk-lib'
 import * as cloudfront from 'aws-cdk-lib/aws-cloudfront'
+import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch'
+import * as cloudwatchActions from 'aws-cdk-lib/aws-cloudwatch-actions'
 import * as origins from 'aws-cdk-lib/aws-cloudfront-origins'
 import * as ec2 from 'aws-cdk-lib/aws-ec2'
 import * as ecs from 'aws-cdk-lib/aws-ecs'
@@ -10,6 +12,8 @@ import * as rds from 'aws-cdk-lib/aws-rds'
 import * as s3 from 'aws-cdk-lib/aws-s3'
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment'
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager'
+import * as sns from 'aws-cdk-lib/aws-sns'
+import * as snsSubscriptions from 'aws-cdk-lib/aws-sns-subscriptions'
 import * as sqs from 'aws-cdk-lib/aws-sqs'
 import { Construct } from 'constructs'
 
@@ -209,7 +213,24 @@ export interface ComputeStackProps extends ApolloStackProps {
   data: DataStack
   repoRoot: string
   clientAssetsPath: string
+  /** HT-25: Sentry y destinatarios de las alertas. Todo es opcional. */
+  observability?: ObservabilityProps
 }
+
+export interface ObservabilityProps {
+  /** DSN del proyecto de Sentry del backend (API y worker). Sin DSN, Sentry queda apagado. */
+  sentryDsn?: string
+  /** Versión desplegada (p. ej. el SHA del commit) para agrupar los errores por release. */
+  sentryRelease?: string
+  /** Correos suscritos a las alertas; cada uno debe confirmar el correo de AWS SNS. */
+  alertEmails?: string[]
+}
+
+/** HT-25: la alerta salta si más del 2 % de las respuestas de la API son 5xx en 5 minutos. */
+export const API_ERROR_RATE_THRESHOLD_PERCENT = 2
+/** Errores del worker en 5 minutos que indican un problema persistente (no un reintento aislado). */
+export const WORKER_ERROR_LOGS_THRESHOLD = 5
+const ALARM_PERIOD = Duration.minutes(5)
 
 export class ComputeStack extends Stack {
   constructor(scope: Construct, id: string, props: ComputeStackProps) {
@@ -270,6 +291,13 @@ export class ComputeStack extends Stack {
       S3_MATERIALES_BUCKET: props.data.materialsBucket.bucketName,
       S3_REGION: Stack.of(this).region,
       SQS_QUEUE_URL: props.data.jobsQueue.queueUrl,
+      // HT-25: entorno de los logs y de Sentry. Sin SENTRY_DSN el SDK no envía nada.
+      SENTRY_ENVIRONMENT: props.stage,
+      LOG_LEVEL: 'info',
+      ...(props.observability?.sentryDsn ? { SENTRY_DSN: props.observability.sentryDsn } : {}),
+      ...(props.observability?.sentryRelease
+        ? { SENTRY_RELEASE: props.observability.sentryRelease }
+        : {}),
     }
 
     const apiTask = new ecs.FargateTaskDefinition(this, 'ApiTask', {
@@ -302,6 +330,10 @@ export class ComputeStack extends Stack {
       'APP_DB_PASSWORD',
       ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
     )
+    const apiLogDriver = new ecs.AwsLogDriver({
+      streamPrefix: 'apollo-api',
+      logRetention: logs.RetentionDays.ONE_MONTH,
+    })
     const apiContainer = apiTask.addContainer('ApiContainer', {
       image: ecs.ContainerImage.fromDockerImageAsset(image),
       workingDirectory: '/repo/apps/api',
@@ -312,10 +344,7 @@ export class ComputeStack extends Stack {
         MATERIALES_WORKER: 'false',
         RENDER_WORKER: 'false',
       },
-      logging: ecs.LogDrivers.awsLogs({
-        streamPrefix: 'apollo-api',
-        logRetention: logs.RetentionDays.ONE_MONTH,
-      }),
+      logging: apiLogDriver,
       healthCheck: {
         command: [
           'CMD-SHELL',
@@ -385,6 +414,10 @@ export class ComputeStack extends Stack {
       'APP_DB_PASSWORD',
       ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
     )
+    const workerLogDriver = new ecs.AwsLogDriver({
+      streamPrefix: 'apollo-worker',
+      logRetention: logs.RetentionDays.ONE_MONTH,
+    })
     const workerContainer = workerTask.addContainer('WorkerContainer', {
       image: ecs.ContainerImage.fromDockerImageAsset(image),
       workingDirectory: '/repo/apps/api',
@@ -395,10 +428,7 @@ export class ComputeStack extends Stack {
         MATERIALES_WORKER: 'true',
         RENDER_WORKER: 'true',
       },
-      logging: ecs.LogDrivers.awsLogs({
-        streamPrefix: 'apollo-worker',
-        logRetention: logs.RetentionDays.ONE_MONTH,
-      }),
+      logging: workerLogDriver,
     })
     workerContainer.addContainerDependencies({
       container: workerMigrationContainer,
@@ -447,6 +477,8 @@ export class ComputeStack extends Stack {
         interval: Duration.seconds(30),
       },
     })
+
+    this.addAlarms(props, loadBalancer, workerLogDriver)
 
     const spaFallback = new cloudfront.Function(this, 'SpaFallback', {
       code: cloudfront.FunctionCode.fromInline(`
@@ -508,5 +540,76 @@ function handler(event) {
     new CfnOutput(this, 'ClientAssetsBucketName', {
       value: clientBucket.bucketName,
     })
+  }
+
+  /** HT-25 (APO-435): alarmas de CloudWatch que avisan al equipo por SNS. */
+  private addAlarms(
+    props: ComputeStackProps,
+    loadBalancer: elbv2.ApplicationLoadBalancer,
+    workerLogDriver: ecs.AwsLogDriver,
+  ) {
+    const alertsTopic = new sns.Topic(this, 'AlertsTopic', {
+      topicName: `apollo-${props.stage}-alertas`,
+      displayName: `Apollo ${props.stage} - alertas`,
+    })
+    for (const email of props.observability?.alertEmails ?? []) {
+      alertsTopic.addSubscription(new snsSubscriptions.EmailSubscription(email))
+    }
+    const notify = new cloudwatchActions.SnsAction(alertsTopic)
+
+    // Criterio 1: más del 2 % de errores de la API en 5 minutos. Cuenta los 5xx de la
+    // API y los que genera el propio balanceador cuando no hay tareas sanas (502/503).
+    const apiErrorRate = new cloudwatch.MathExpression({
+      label: 'Porcentaje de respuestas 5xx de la API',
+      expression: 'IF(requests > 0, 100 * (FILL(target5xx, 0) + FILL(elb5xx, 0)) / requests, 0)',
+      usingMetrics: {
+        requests: loadBalancer.metrics.requestCount({ period: ALARM_PERIOD, statistic: 'Sum' }),
+        target5xx: loadBalancer.metrics.httpCodeTarget(elbv2.HttpCodeTarget.TARGET_5XX_COUNT, {
+          period: ALARM_PERIOD,
+          statistic: 'Sum',
+        }),
+        elb5xx: loadBalancer.metrics.httpCodeElb(elbv2.HttpCodeElb.ELB_5XX_COUNT, {
+          period: ALARM_PERIOD,
+          statistic: 'Sum',
+        }),
+      },
+      period: ALARM_PERIOD,
+    })
+    const apiErrorRateAlarm = apiErrorRate.createAlarm(this, 'ApiErrorRateAlarm', {
+      alarmName: `apollo-${props.stage}-api-errores-5xx`,
+      alarmDescription: `Más del ${API_ERROR_RATE_THRESHOLD_PERCENT} % de las respuestas de la API de Apollo (${props.stage}) fueron errores 5xx en 5 minutos. Revisa Sentry y los logs de CloudWatch (filtra por level = "error").`,
+      threshold: API_ERROR_RATE_THRESHOLD_PERCENT,
+      comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+      evaluationPeriods: 1,
+      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+    })
+
+    // El worker no responde HTTP: sus fallos se detectan contando los logs con level "error".
+    const workerLogGroup = workerLogDriver.logGroup
+    if (!workerLogGroup) throw new Error('The worker log driver must create its log group.')
+    const workerErrors = new logs.MetricFilter(this, 'WorkerErrorLogsMetricFilter', {
+      logGroup: workerLogGroup,
+      filterPattern: logs.FilterPattern.stringValue('$.level', '=', 'error'),
+      metricNamespace: `Apollo/${props.stage}`,
+      metricName: 'WorkerErrorLogs',
+      metricValue: '1',
+      defaultValue: 0,
+    }).metric({ period: ALARM_PERIOD, statistic: 'Sum' })
+    const workerErrorsAlarm = workerErrors.createAlarm(this, 'WorkerErrorLogsAlarm', {
+      alarmName: `apollo-${props.stage}-worker-errores`,
+      alarmDescription: `El worker de Apollo (${props.stage}) registró ${WORKER_ERROR_LOGS_THRESHOLD} o más errores en 5 minutos (cola SQS, materiales o diapositivas). Revisa Sentry y los logs del worker.`,
+      threshold: WORKER_ERROR_LOGS_THRESHOLD,
+      comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+      evaluationPeriods: 1,
+      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+    })
+
+    for (const alarm of [apiErrorRateAlarm, workerErrorsAlarm]) {
+      alarm.addAlarmAction(notify)
+      // También avisa cuando se recupera, para saber que el incidente terminó.
+      alarm.addOkAction(notify)
+    }
+
+    new CfnOutput(this, 'AlertsTopicArn', { value: alertsTopic.topicArn })
   }
 }

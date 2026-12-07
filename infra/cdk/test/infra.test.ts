@@ -4,11 +4,22 @@ import { runInNewContext } from 'node:vm'
 import * as cdk from 'aws-cdk-lib'
 import { Match, Template } from 'aws-cdk-lib/assertions'
 import * as path from 'node:path'
-import { ComputeStack, DataStack, NetworkStack, type DeploymentStage } from '../src/stacks.js'
+import {
+  API_ERROR_RATE_THRESHOLD_PERCENT,
+  ComputeStack,
+  DataStack,
+  NetworkStack,
+  type DeploymentStage,
+  type ObservabilityProps,
+} from '../src/stacks.js'
 
 const env = { account: '111111111111', region: 'us-east-1' }
 
-function createStacks(stage: DeploymentStage = 'dev', app = new cdk.App()) {
+function createStacks(
+  stage: DeploymentStage = 'dev',
+  app = new cdk.App(),
+  observability?: ObservabilityProps,
+) {
   const prefix = `Test${stage}`
   const network = new NetworkStack(app, `${prefix}Network`, { env, stage })
   const data = new DataStack(app, `${prefix}Data`, { env, stage, network })
@@ -20,6 +31,7 @@ function createStacks(stage: DeploymentStage = 'dev', app = new cdk.App()) {
     data,
     repoRoot,
     clientAssetsPath: path.resolve(import.meta.dirname, '../../test/fixtures/web'),
+    observability,
   })
 
   return { network, data, compute }
@@ -248,4 +260,104 @@ test('isolates dev, qa, and prod resources and enables production backups', () =
       ),
     )
   }
+})
+
+test('HT-25: alerts the team when more than 2% of API responses are 5xx in 5 minutes', () => {
+  const { compute } = createStacks('qa', new cdk.App(), {
+    alertEmails: ['equipo@example.com', 'guardia@example.com'],
+  })
+  const template = Template.fromStack(compute)
+
+  template.hasResourceProperties('AWS::SNS::Topic', { TopicName: 'apollo-qa-alertas' })
+  template.resourceCountIs('AWS::SNS::Subscription', 2)
+  template.hasResourceProperties('AWS::SNS::Subscription', {
+    Protocol: 'email',
+    Endpoint: 'equipo@example.com',
+  })
+
+  const alarms = template.findResources('AWS::CloudWatch::Alarm')
+  const apiAlarm = Object.values(alarms).find(
+    (alarm) => alarm.Properties.AlarmName === 'apollo-qa-api-errores-5xx',
+  )
+  assert.ok(apiAlarm, 'the API error-rate alarm must exist')
+  const props = apiAlarm.Properties
+  assert.equal(props.Threshold, API_ERROR_RATE_THRESHOLD_PERCENT)
+  assert.equal(props.Threshold, 2)
+  assert.equal(props.ComparisonOperator, 'GreaterThanThreshold')
+  assert.equal(props.EvaluationPeriods, 1)
+  assert.equal(props.TreatMissingData, 'notBreaching')
+  assert.equal(props.AlarmActions.length, 1)
+  assert.equal(props.OKActions.length, 1)
+
+  const expression = props.Metrics.find((metric: { ReturnData?: boolean }) => metric.ReturnData)
+  assert.match(
+    expression.Expression,
+    /100 \* \(FILL\(target5xx, 0\) \+ FILL\(elb5xx, 0\)\) \/ requests/,
+  )
+  const inputs = props.Metrics.filter((metric: { MetricStat?: unknown }) => metric.MetricStat)
+  assert.deepEqual(
+    inputs
+      .map(
+        (metric: { MetricStat: { Metric: { MetricName: string } } }) =>
+          metric.MetricStat.Metric.MetricName,
+      )
+      .sort(),
+    ['HTTPCode_ELB_5XX_Count', 'HTTPCode_Target_5XX_Count', 'RequestCount'],
+  )
+  for (const metric of inputs) {
+    assert.equal(metric.MetricStat.Period, 300)
+    assert.equal(metric.MetricStat.Stat, 'Sum')
+  }
+})
+
+test('HT-25: counts structured worker error logs and alerts on repeated failures', () => {
+  const { compute } = createStacks('prod')
+  const template = Template.fromStack(compute)
+
+  template.hasResourceProperties('AWS::Logs::MetricFilter', {
+    FilterPattern: '{ $.level = "error" }',
+    MetricTransformations: [
+      Match.objectLike({
+        MetricNamespace: 'Apollo/prod',
+        MetricName: 'WorkerErrorLogs',
+        MetricValue: '1',
+      }),
+    ],
+  })
+  template.hasResourceProperties('AWS::CloudWatch::Alarm', {
+    AlarmName: 'apollo-prod-worker-errores',
+    Namespace: 'Apollo/prod',
+    MetricName: 'WorkerErrorLogs',
+    Period: 300,
+    Threshold: 5,
+  })
+  // Sin correos configurados el tema existe igual, listo para suscribirse después.
+  template.resourceCountIs('AWS::SNS::Subscription', 0)
+})
+
+test('HT-25: passes the Sentry DSN and environment to the API and worker only when configured', () => {
+  const dsn = 'https://clave@o0.ingest.us.sentry.io/1'
+  const configured = Template.fromStack(
+    createStacks('qa', new cdk.App(), { sentryDsn: dsn, sentryRelease: 'abc123' }).compute,
+  )
+  for (const name of ['ApiContainer', 'WorkerContainer']) {
+    configured.hasResourceProperties('AWS::ECS::TaskDefinition', {
+      ContainerDefinitions: Match.arrayWith([
+        Match.objectLike({
+          Name: name,
+          Environment: Match.arrayWith([
+            { Name: 'SENTRY_ENVIRONMENT', Value: 'qa' },
+            { Name: 'SENTRY_DSN', Value: dsn },
+            { Name: 'SENTRY_RELEASE', Value: 'abc123' },
+          ]),
+        }),
+      ]),
+    })
+  }
+
+  const unconfigured = Template.fromStack(createStacks('dev').compute)
+  const environments = Object.values(unconfigured.findResources('AWS::ECS::TaskDefinition'))
+    .flatMap((task) => task.Properties.ContainerDefinitions)
+    .flatMap((container: { Environment?: { Name: string }[] }) => container.Environment ?? [])
+  assert.ok(!environments.some((variable) => variable.Name === 'SENTRY_DSN'))
 })

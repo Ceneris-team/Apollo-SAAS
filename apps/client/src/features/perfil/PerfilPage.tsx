@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { AdminLayout } from '../../shared/components/layout/AdminLayout'
+import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
 import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
 import { cn } from '../../shared/lib/cn'
@@ -97,8 +98,8 @@ export function PerfilPage() {
       </main>
     )
 
-  return (
-    <AdminLayout rol={perfil.rol} modulo="Mi perfil" usuario={perfil.usuario}>
+  const contenido = (
+    <>
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Mi perfil</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -155,6 +156,13 @@ export function PerfilPage() {
           )}
         </div>
       ))}
+    </>
+  )
+  return perfil.rol === 'TRABAJADOR' ? (
+    <TrabajadorLayout>{contenido}</TrabajadorLayout>
+  ) : (
+    <AdminLayout rol={perfil.rol} modulo="Mi perfil" usuario={perfil.usuario}>
+      {contenido}
     </AdminLayout>
   )
 }

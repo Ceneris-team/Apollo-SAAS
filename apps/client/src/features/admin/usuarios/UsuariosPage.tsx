@@ -7,6 +7,7 @@ import {
   History,
   KeyRound,
   ListFilter,
+  Pencil,
   Plus,
   RotateCcw,
   Search,
@@ -23,6 +24,7 @@ import type {
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
 import { cn } from '../../../shared/lib/cn'
+import { esAccesoDenegado } from '../../../shared/lib/respuestaApi'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { ActionMenu } from '../../../shared/components/ui/ActionMenu'
 import { Button } from '../../../shared/components/ui/Button'
@@ -41,7 +43,8 @@ import {
   CredentialDialog,
   type DatosCredencial,
 } from '../../../shared/components/ui/Dialogs'
-import { Alerta, Select } from '../../../shared/components/ui/Field'
+import { Alerta } from '../../../shared/components/ui/Field'
+import { Combobox, type OpcionCombobox } from '../../../shared/components/ui/Combobox'
 import {
   claseCelda,
   claseControl,
@@ -53,10 +56,12 @@ import { NuevoUsuarioModal } from './NuevoUsuarioModal'
 import { CargaUsuariosModal } from './CargaUsuariosModal'
 import { CambiarPuestoModal } from './CambiarPuestoModal'
 import { HistorialPuestoModal } from './HistorialPuestoModal'
+import { EditarUsuarioModal } from './EditarUsuarioModal'
 import { MAX_USUARIOS_CAMBIO } from '@apollo/shared/src/dtos/cambio-puesto.dto'
 import {
   buscarUsuarios,
   cambiarActivoUsuario,
+  editarUsuario,
   listarCatalogo,
   restablecerPassword,
 } from './usuariosApi'
@@ -89,6 +94,10 @@ interface Filtros {
   documento: string
 }
 const FILTROS_VACIOS: Filtros = { texto: '', estado: '', sedeId: '', puestoId: '', documento: '' }
+const OPCIONES_ESTADO: OpcionCombobox[] = [
+  { valor: 'activo', etiqueta: 'Activos' },
+  { valor: 'inactivo', etiqueta: 'Inactivos' },
+]
 
 /**
  * Traduce la barra a los filtros del API (HU-10). El API exige al menos un
@@ -162,7 +171,7 @@ function credencialDe(
 /** Indicadores reales de la empresa: el API devuelve el total de cada estado (tamaño de página 1). */
 function useIndicadores() {
   const [valores, setValores] = useState<{ activos: number; inactivos: number } | null>(null)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<unknown>(null)
   const cargar = useCallback(async () => {
     try {
       const [activos, inactivos] = await Promise.all([
@@ -170,9 +179,10 @@ function useIndicadores() {
         buscarUsuarios({ estado: 'inactivo' }, 1, 1),
       ])
       setValores({ activos: activos.total, inactivos: inactivos.total })
-      setError(false)
-    } catch {
-      setError(true)
+      setError(null)
+    } catch (fallo) {
+      setValores(null)
+      setError(fallo)
     }
   }, [])
   useEffect(() => {
@@ -188,12 +198,16 @@ export function UsuariosPage() {
     puestos: [],
   })
   const [errorCatalogos, setErrorCatalogos] = useState<string | null>(null)
+  // CP-076 (HU-10 CA-01): `filtros` es lo que el usuario está escribiendo; la
+  // búsqueda usa `aplicados`, que solo cambia al pulsar «Buscar» (o Enter).
   const [filtros, setFiltros] = useState(FILTROS_VACIOS)
+  const [aplicados, setAplicados] = useState(FILTROS_VACIOS)
   const [pagina, setPagina] = useState(1)
   const [version, setVersion] = useState(0)
   const [resultado, setResultado] = useState<BuscarUsuariosResponseDto | null>(null)
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [accesoDenegado, setAccesoDenegado] = useState(false)
   const [panelFiltros, setPanelFiltros] = useState(false)
   const [nuevo, setNuevo] = useState(false)
   const [carga, setCarga] = useState(false)
@@ -207,31 +221,37 @@ export function UsuariosPage() {
   const [seleccion, setSeleccion] = useState<Map<string, UsuarioListadoDto>>(new Map())
   const [paraCambio, setParaCambio] = useState<UsuarioListadoDto[] | null>(null)
   const [paraHistorial, setParaHistorial] = useState<UsuarioListadoDto | null>(null)
+  const [paraEditar, setParaEditar] = useState<UsuarioListadoDto | null>(null)
   const indicadores = useIndicadores()
+  const bloqueado = accesoDenegado || esAccesoDenegado(indicadores.error)
   const idPanel = useId()
   const peticion = useRef(0)
-  const claveAnterior = useRef('')
   const yo = obtenerUsuarioSesion()?.id
 
-  const { filtros: filtrosApi, aviso } = aFiltrosApi(filtros)
+  const { aviso } = aFiltrosApi(filtros)
+  const { filtros: filtrosApi } = aFiltrosApi(aplicados)
   const clave = filtrosApi ? JSON.stringify(filtrosApi) : ''
+  /** Hay cambios escritos que todavía no se buscaron. */
+  const pendientes = JSON.stringify(filtros) !== JSON.stringify(aplicados)
 
   const cargarCatalogos = useCallback(() => {
     setErrorCatalogos(null)
     void Promise.all([listarCatalogo('sedes'), listarCatalogo('areas'), listarCatalogo('puestos')])
       .then(([sedes, areas, puestos]) => setCatalogos({ sedes, areas, puestos }))
-      .catch((e) =>
-        setErrorCatalogos(e instanceof Error ? e.message : 'No se pudieron cargar los catálogos'),
-      )
+      .catch((e: unknown) => {
+        if (esAccesoDenegado(e)) setAccesoDenegado(true)
+        else
+          setErrorCatalogos(e instanceof Error ? e.message : 'No se pudieron cargar los catálogos')
+      })
   }, [])
   useEffect(() => {
     cargarCatalogos()
   }, [cargarCatalogos])
 
-  // Búsqueda en vivo contra el API con debounce; ignora respuestas obsoletas.
+  // Busca con los filtros aplicados (al pulsar «Buscar», al paginar o al recargar);
+  // ignora respuestas obsoletas.
   useEffect(() => {
-    const cambioFiltros = clave !== claveAnterior.current
-    claveAnterior.current = clave
+    if (bloqueado) return
     if (!clave) {
       peticion.current++
       setResultado(null)
@@ -240,34 +260,34 @@ export function UsuariosPage() {
       return
     }
     const id = ++peticion.current
-    const temporizador = window.setTimeout(
-      async () => {
-        setCargando(true)
-        try {
-          const r = await buscarUsuarios(JSON.parse(clave) as BuscarUsuariosFiltros, pagina)
-          if (id !== peticion.current) return
-          setResultado(r)
-          setError(null)
-        } catch (e) {
-          if (id !== peticion.current) return
-          setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
-        } finally {
-          if (id === peticion.current) setCargando(false)
-        }
-      },
-      cambioFiltros ? 350 : 0,
-    )
-    return () => window.clearTimeout(temporizador)
-  }, [clave, pagina, version])
+    void (async () => {
+      setCargando(true)
+      try {
+        const r = await buscarUsuarios(JSON.parse(clave) as BuscarUsuariosFiltros, pagina)
+        if (id !== peticion.current) return
+        setResultado(r)
+        setError(null)
+      } catch (e) {
+        if (id !== peticion.current) return
+        setResultado(null)
+        if (esAccesoDenegado(e)) setAccesoDenegado(true)
+        else setError(e instanceof Error ? e.message : 'No se pudo completar la búsqueda')
+      } finally {
+        if (id === peticion.current) setCargando(false)
+      }
+    })()
+  }, [bloqueado, clave, pagina, version])
 
-  const actualizar = (cambios: Partial<Filtros>) => {
-    setFiltros((f) => ({ ...f, ...cambios }))
+  /** Cambia los filtros en edición; no busca hasta pulsar «Buscar». */
+  const actualizar = (cambios: Partial<Filtros>) => setFiltros((f) => ({ ...f, ...cambios }))
+  /** Aplica unos filtros y busca desde la primera página. */
+  const buscarCon = (f: Filtros) => {
+    setFiltros(f)
+    setAplicados(f)
     setPagina(1)
+    setVersion((v) => v + 1)
   }
-  const limpiar = () => {
-    setFiltros(FILTROS_VACIOS)
-    setPagina(1)
-  }
+  const limpiar = () => buscarCon(FILTROS_VACIOS)
   const recargar = () => setVersion((v) => v + 1)
 
   // HU-16: selección para el cambio masivo de puesto.
@@ -340,9 +360,22 @@ export function UsuariosPage() {
   const total = indicadores.valores
     ? indicadores.valores.activos + indicadores.valores.inactivos
     : null
-  const notaIndicador = indicadores.error ? 'No disponible' : undefined
   const desde = resultado && resultado.total > 0 ? (resultado.pagina - 1) * resultado.tamano + 1 : 0
   const hasta = resultado ? Math.min(resultado.pagina * resultado.tamano, resultado.total) : 0
+
+  if (bloqueado)
+    return (
+      <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Usuarios">
+        <PageHeader titulo="Usuarios" descripcion="Gestiona las cuentas de tu empresa." />
+        <Alerta>
+          Acceso denegado a Usuarios. Confirma con el responsable de la plataforma que tu cuenta
+          esté vinculada a la empresa como administradora.
+        </Alerta>
+        <Button asChild variante="outline" className="self-start">
+          <a href="/admin">Volver al inicio</a>
+        </Button>
+      </AdminLayout>
+    )
 
   return (
     <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Usuarios">
@@ -363,26 +396,32 @@ export function UsuariosPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard
-          etiqueta="Total usuarios"
-          valor={indicadores.error ? null : total}
-          icono={<Users />}
-          nota={notaIndicador}
-        />
-        <StatCard
-          etiqueta="Activos"
-          valor={indicadores.error ? null : (indicadores.valores?.activos ?? null)}
-          icono={<CircleCheck className="text-ds-active" />}
-          nota={notaIndicador}
-        />
-        <StatCard
-          etiqueta="Inactivos"
-          valor={indicadores.error ? null : (indicadores.valores?.inactivos ?? null)}
-          icono={<CircleX />}
-          nota={notaIndicador}
-        />
-      </div>
+      {indicadores.error ? (
+        <Alerta>
+          No se pudieron cargar los indicadores.{' '}
+          <button
+            type="button"
+            className="font-medium underline"
+            onClick={() => void indicadores.recargar()}
+          >
+            Reintentar
+          </button>
+        </Alerta>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatCard etiqueta="Total usuarios" valor={total} icono={<Users />} />
+          <StatCard
+            etiqueta="Activos"
+            valor={indicadores.valores?.activos ?? null}
+            icono={<CircleCheck className="text-ds-active" />}
+          />
+          <StatCard
+            etiqueta="Inactivos"
+            valor={indicadores.valores?.inactivos ?? null}
+            icono={<CircleX />}
+          />
+        </div>
+      )}
 
       <DataPanel
         titulo="Listado de usuarios"
@@ -397,7 +436,7 @@ export function UsuariosPage() {
             aria-label="Buscar usuarios"
             onSubmit={(e) => {
               e.preventDefault()
-              recargar()
+              buscarCon(filtros)
             }}
           >
             <div className="flex flex-col gap-3 lg:flex-row">
@@ -426,15 +465,13 @@ export function UsuariosPage() {
                   <label htmlFor="filtro-estado" className="sr-only">
                     Estado
                   </label>
-                  <Select
+                  <Combobox
                     id="filtro-estado"
-                    value={filtros.estado}
-                    onChange={(e) => actualizar({ estado: e.target.value as Filtros['estado'] })}
-                  >
-                    <option value="">Todos los estados</option>
-                    <option value="activo">Activos</option>
-                    <option value="inactivo">Inactivos</option>
-                  </Select>
+                    valor={filtros.estado}
+                    textoTodos="Todos los estados"
+                    opciones={OPCIONES_ESTADO}
+                    onCambio={(estado) => actualizar({ estado: estado as Filtros['estado'] })}
+                  />
                 </div>
                 <Button
                   variante="outline"
@@ -450,6 +487,10 @@ export function UsuariosPage() {
                       <span className="sr-only"> activos</span>
                     </span>
                   )}
+                </Button>
+                <Button type="submit" variante={pendientes ? 'primary' : 'outline'}>
+                  <Search aria-hidden />
+                  Buscar
                 </Button>
                 {hayFiltros && (
                   <Button variante="ghost" onClick={limpiar} className="px-3">
@@ -473,35 +514,25 @@ export function UsuariosPage() {
                 <label htmlFor="filtro-sede" className={claseLabel}>
                   Sede
                 </label>
-                <Select
+                <Combobox
                   id="filtro-sede"
-                  value={filtros.sedeId}
-                  onChange={(e) => actualizar({ sedeId: e.target.value })}
-                >
-                  <option value="">Todas las sedes</option>
-                  {catalogos.sedes.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.nombre}
-                    </option>
-                  ))}
-                </Select>
+                  valor={filtros.sedeId}
+                  textoTodos="Todas las sedes"
+                  opciones={catalogos.sedes.map((s) => ({ valor: s.id, etiqueta: s.nombre }))}
+                  onCambio={(sedeId) => actualizar({ sedeId })}
+                />
               </div>
               <div>
                 <label htmlFor="filtro-puesto" className={claseLabel}>
                   Puesto
                 </label>
-                <Select
+                <Combobox
                   id="filtro-puesto"
-                  value={filtros.puestoId}
-                  onChange={(e) => actualizar({ puestoId: e.target.value })}
-                >
-                  <option value="">Todos los puestos</option>
-                  {catalogos.puestos.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.nombre}
-                    </option>
-                  ))}
-                </Select>
+                  valor={filtros.puestoId}
+                  textoTodos="Todos los puestos"
+                  opciones={catalogos.puestos.map((p) => ({ valor: p.id, etiqueta: p.nombre }))}
+                  onCambio={(puestoId) => actualizar({ puestoId })}
+                />
               </div>
               <div>
                 <label htmlFor="filtro-documento" className={claseLabel}>
@@ -613,9 +644,12 @@ export function UsuariosPage() {
               <EmptyState
                 icono={<Search />}
                 titulo="Busca usuarios de tu empresa"
-                descripcion="Escribe al menos 2 letras del nombre o usuario, un DNI, o aplica un filtro de estado, sede o puesto."
+                descripcion="Escribe al menos 2 letras del nombre o usuario, un DNI, o elige un filtro de estado, sede o puesto, y pulsa «Buscar»."
                 accion={
-                  <Button variante="outline" onClick={() => actualizar({ estado: 'activo' })}>
+                  <Button
+                    variante="outline"
+                    onClick={() => buscarCon({ ...FILTROS_VACIOS, estado: 'activo' })}
+                  >
                     Ver usuarios activos
                   </Button>
                 }
@@ -699,6 +733,11 @@ export function UsuariosPage() {
                     etiqueta={`Acciones para ${u.nombres} ${u.apellidos}`}
                     acciones={[
                       {
+                        etiqueta: 'Editar datos',
+                        icono: <Pencil />,
+                        onSeleccionar: () => setParaEditar(u),
+                      },
+                      {
                         etiqueta: 'Cambiar puesto',
                         icono: <ArrowRightLeft />,
                         onSeleccionar: () => setParaCambio([u]),
@@ -762,13 +801,11 @@ export function UsuariosPage() {
             notify.success('Usuario creado', r.usuario.usuario)
             void indicadores.recargar()
             // Muestra al recién creado en el listado (HU-08 CA1) buscándolo por su documento.
-            setFiltros({
+            buscarCon({
               ...FILTROS_VACIOS,
               documento: r.usuario.numeroDocumento ?? '',
               texto: r.usuario.numeroDocumento ? '' : r.usuario.usuario,
             })
-            setPagina(1)
-            recargar()
           }}
         />
       )}
@@ -825,6 +862,25 @@ export function UsuariosPage() {
       )}
       {paraHistorial && (
         <HistorialPuestoModal usuario={paraHistorial} onCerrar={() => setParaHistorial(null)} />
+      )}
+      {paraEditar && (
+        <EditarUsuarioModal
+          usuario={paraEditar}
+          guardar={(datos) => editarUsuario(paraEditar.id, datos)}
+          onCerrar={() => setParaEditar(null)}
+          onGuardado={(usuario) => {
+            setParaEditar(null)
+            setSeleccion(new Map())
+            setResultado(
+              (actual) =>
+                actual && {
+                  ...actual,
+                  items: actual.items.map((item) => (item.id === usuario.id ? usuario : item)),
+                },
+            )
+            notify.success('Datos del usuario actualizados')
+          }}
+        />
       )}
 
       <CredentialDialog datos={credencial} onCerrar={() => setCredencial(null)} />

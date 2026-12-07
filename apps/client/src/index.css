@@ -377,7 +377,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 .apollo-table-viewport {
-  scrollbar-color: #bad5e2 transparent;
+  background: var(--card);
+  scrollbar-color: var(--input) transparent;
   scrollbar-width: thin;
 }
 .apollo-table thead {
@@ -433,6 +434,12 @@ body {
 }
 .dark .apollo-feature {
   background: radial-gradient(circle at 94% 78%, #294b65, transparent 45%), #20354a;
+}
+/* El contenedor trae bg-white/75 (pensado para el tema claro); esta regla fuera de capa
+   le gana a la utilidad de Tailwind y evita filas claras con texto claro. */
+.dark .apollo-table-viewport {
+  background: #1a2a3d;
+  scrollbar-color: #40566e transparent;
 }
 .dark .apollo-table thead {
   background: #23364b;

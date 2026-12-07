@@ -51,7 +51,7 @@ Abre `http://localhost:8080`. Nginx sirve el frontend y reenvía `/api` a NestJS
 
 - Puedes cambiar el puerto local con `APOLLO_HTTP_PORT`.
 - Para acceder desde un navegador remoto, sirve el sitio mediante HTTPS para que funcionen las cookies de producción.
-- Si vas a iniciar sesión en un tenant desde `localhost`, configura `VITE_APOLLO_DEFAULT_TENANT` antes de construir el frontend.
+- Para iniciar sesión en una empresa desde `localhost`, escribe su subdominio en el formulario. Puedes prellenarlo con `VITE_APOLLO_DEFAULT_TENANT` antes de construir el frontend.
 
 ### Base de datos y migraciones
 

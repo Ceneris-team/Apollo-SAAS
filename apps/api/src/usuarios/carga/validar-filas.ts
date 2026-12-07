@@ -1,5 +1,5 @@
 import { isEmail } from 'class-validator';
-import { CE_REGEX, DNI_REGEX } from '../dto/crear-usuario.dto';
+import { DNI_REGEX } from '../dto/crear-usuario.dto';
 import { elegirUsuarioLibre, normalizar, USUARIO_REGEX } from '../nombre-usuario';
 import { claveNombre, type ClaveColumna } from './columnas';
 
@@ -17,7 +17,7 @@ export interface FilaValida {
   usuario: {
     nombres: string;
     apellidos: string;
-    tipoDocumento: 'DNI' | 'CE';
+    tipoDocumento: 'DNI';
     numeroDocumento: string;
     rol: 'TRABAJADOR' | 'SUPERVISOR';
     sedeId: string;
@@ -47,19 +47,12 @@ export interface Contexto {
   emails: Set<string>;
 }
 
-const TIPOS: Record<string, 'DNI' | 'CE'> = {
-  dni: 'DNI',
-  ce: 'CE',
-  'carne de extranjeria': 'CE',
-  'carnet de extranjeria': 'CE',
-};
 const ROLES: Record<string, 'TRABAJADOR' | 'SUPERVISOR'> = {
   trabajador: 'TRABAJADOR',
   supervisor: 'SUPERVISOR',
 };
 
 const limpiar = (texto: string) => texto.trim().replace(/\s+/g, ' ');
-const nombreDoc = (tipo: 'DNI' | 'CE') => (tipo === 'DNI' ? 'DNI' : 'carné de extranjería');
 
 /** Sin espacios y en mayúsculas. Los ceros que Excel quita a un DNI numérico se recuperan en leerFilas. */
 export function normalizarDocumento(numero: string) {
@@ -92,28 +85,24 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
     if (!apellidos) errores.push('Los apellidos son obligatorios');
     else if (apellidos.length > 120) errores.push('Los apellidos admiten hasta 120 caracteres');
 
-    const tipo = TIPOS[normalizar(datos.tipoDocumento)];
+    const esDni = normalizar(datos.tipoDocumento) === 'dni';
     if (!datos.tipoDocumento.trim()) errores.push('El tipo de documento es obligatorio');
-    else if (!tipo) errores.push('El tipo de documento debe ser DNI o CE');
+    else if (!esDni) errores.push('El tipo de documento debe ser DNI');
 
     const numero = normalizarDocumento(datos.numeroDocumento);
-    let documentoValido = false;
     if (!numero) errores.push('El número de documento es obligatorio');
-    else if (tipo === 'DNI' && !DNI_REGEX.test(numero)) errores.push('El DNI debe tener 8 dígitos');
-    else if (tipo === 'CE' && !CE_REGEX.test(numero))
-      errores.push('El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos');
-    else documentoValido = !!tipo;
+    else if (esDni && !DNI_REGEX.test(numero)) errores.push('El DNI debe tener 8 dígitos');
 
     // Documento ya registrado o repetido: la fila se omite (no es un error de datos).
-    if (documentoValido) {
-      const clave = `${tipo}:${numero}`;
+    if (esDni && DNI_REGEX.test(numero)) {
+      const clave = `DNI:${numero}`;
       const previa = docsArchivo.get(clave);
       if (ctx.documentos.has(clave)) {
         noCreadas.push({
           fila,
           datos,
           estado: 'OMITIDA',
-          motivo: `El ${nombreDoc(tipo)} ya está registrado en tu empresa`,
+          motivo: 'El DNI ya está registrado en tu empresa',
         });
         continue;
       }
@@ -122,7 +111,7 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
           fila,
           datos,
           estado: 'OMITIDA',
-          motivo: `El ${nombreDoc(tipo)} se repite en la fila ${previa}; solo se registra la primera`,
+          motivo: `El DNI se repite en la fila ${previa}; solo se registra la primera`,
         });
         continue;
       }
@@ -190,7 +179,7 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
       usuario: {
         nombres,
         apellidos,
-        tipoDocumento: tipo,
+        tipoDocumento: 'DNI',
         numeroDocumento: numero,
         rol,
         sedeId: sede!.id,

@@ -105,7 +105,7 @@ describe('HU-09: validarFilas', () => {
       }),
       expect.objectContaining({
         fila: 5,
-        motivo: 'El tipo de documento debe ser DNI o CE. El rol debe ser Trabajador o Supervisor',
+        motivo: 'El tipo de documento debe ser DNI. El rol debe ser Trabajador o Supervisor',
       }),
     ]);
   });

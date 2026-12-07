@@ -10,6 +10,7 @@ import {
   type CrearAdministradorResponseDto,
   type EmpresaDto,
 } from '@apollo/shared/src/dtos/empresa.dto'
+import { DNI_REGEX } from '@apollo/shared/src/dtos/usuario.dto'
 import { cn } from '../../../shared/lib/cn'
 import { Button, IconButton } from '../../../shared/components/ui/Button'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
@@ -346,12 +347,13 @@ export function AdministradorModal({
   const [nombres, setNombres] = useState('')
   const [apellidos, setApellidos] = useState('')
   const [email, setEmail] = useState('')
+  const [numeroDocumento, setNumeroDocumento] = useState('')
   const [errores, setErrores] = useState<Record<string, string>>({})
   const [error, setError] = useState<string | null>(null)
   const [guardando, setGuardando] = useState(false)
   const enviando = useRef(false)
   const { pedirCierre, dialogo } = useDescartar(
-    !!(nombres || apellidos || email),
+    !!(nombres || apellidos || email || numeroDocumento),
     guardando,
     onCerrar,
   )
@@ -363,6 +365,7 @@ export function AdministradorModal({
     const e: Record<string, string> = {}
     if (!nombres.trim()) e.nombres = 'Los nombres son obligatorios'
     if (!apellidos.trim()) e.apellidos = 'Los apellidos son obligatorios'
+    if (!DNI_REGEX.test(numeroDocumento)) e.dni = 'El DNI debe tener 8 dígitos numéricos'
     if (!email.trim()) e.email = 'El correo es obligatorio'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) e.email = 'Ingresa un correo válido'
     setErrores(e)
@@ -373,7 +376,7 @@ export function AdministradorModal({
     enviando.current = true
     setGuardando(true)
     try {
-      onCreado(await crearAdministrador(empresa.id, { nombres, apellidos, email }))
+      onCreado(await crearAdministrador(empresa.id, { nombres, apellidos, email, numeroDocumento }))
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo crear el administrador')
       enviando.current = false
@@ -442,6 +445,19 @@ export function AdministradorModal({
               />
             </Field>
           </div>
+          <Field id="admin-dni" label="DNI" error={errores.dni} ayuda="8 dígitos">
+            <input
+              id="admin-dni"
+              className={claseControl}
+              value={numeroDocumento}
+              inputMode="numeric"
+              autoComplete="off"
+              onChange={(e) => {
+                setNumeroDocumento(e.target.value)
+                setErrores(sinError('dni'))
+              }}
+            />
+          </Field>
           <Field id="admin-email" label="Correo electrónico" error={errores.email}>
             <input
               id="admin-email"

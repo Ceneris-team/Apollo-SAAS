@@ -14,7 +14,8 @@ import {
   palabrasNombre,
   tieneFiltros,
 } from './dto/buscar-usuarios.dto';
-import { CE_REGEX, CrearUsuarioDto, DNI_REGEX } from './dto/crear-usuario.dto';
+import { CrearUsuarioDto, DNI_REGEX } from './dto/crear-usuario.dto';
+import type { EditarUsuarioDto } from './dto/editar-usuario.dto';
 import { elegirUsuarioLibre, normalizar } from './nombre-usuario';
 import { hashPassword } from '../auth/password';
 import { MSJ_SIN_PERMISO } from '../auth/mensajes';
@@ -72,16 +73,18 @@ export class UsuariosService {
     dto: BuscarUsuariosDto,
     actor: Pick<UsuarioSesion, 'rol' | 'sedeId' | 'areaId'>,
   ) {
-    if (!tieneFiltros(dto)) throw new BadRequestException(MSJ_SIN_FILTROS);
+    if (actor.rol !== 'SUPERADMIN' && !tieneFiltros(dto)) {
+      throw new BadRequestException(MSJ_SIN_FILTROS);
+    }
 
-    let alcance: Pick<Prisma.UsuarioWhereInput, 'sedeId' | 'areaId'> = {};
+    let alcance: Pick<Prisma.UsuarioWhereInput, 'sedeId' | 'areaId' | 'rol'> = {};
     if (actor.rol === 'SUPERVISOR') {
       const { sedeId, areaId } = actor;
       if (!sedeId || !areaId) throw new ForbiddenException(MSJ_SIN_PERMISO);
       if ((dto.sedeId && dto.sedeId !== sedeId) || (dto.areaId && dto.areaId !== areaId)) {
         throw new ForbiddenException(MSJ_SIN_PERMISO);
       }
-      alcance = { sedeId, areaId };
+      alcance = { sedeId, areaId, rol: 'TRABAJADOR' };
     }
 
     // Cada palabra del nombre debe aparecer (en nombres, apellidos o usuario).
@@ -122,14 +125,38 @@ export class UsuariosService {
     return elegirUsuarioLibre(nombres, apellidos, new Set(existentes.map((u) => u.usuario)));
   }
 
+  /** HU-08: avisa en el formulario si el nombre de usuario ya está en uso en la empresa. */
+  async usuarioDisponible(empresaId: string, usuario: string) {
+    const existente = await this.prisma.usuario.findFirst({
+      where: { empresaId, usuario: usuario.trim().toLowerCase() },
+      select: { id: true },
+    });
+    return !existente;
+  }
+
+  /**
+   * HU-08: personas de la empresa con los mismos nombres y apellidos. Solo es un
+   * aviso (dos personas distintas pueden llamarse igual), no bloquea el alta.
+   */
+  async homonimos(empresaId: string, nombres: string, apellidos: string) {
+    const limpiar = (texto: string) => texto.trim().replace(/\s+/g, ' ');
+    const [n, a] = [limpiar(nombres), limpiar(apellidos)];
+    if (!n || !a) return [];
+    return this.prisma.usuario.findMany({
+      where: {
+        empresaId,
+        nombres: { equals: n, mode: 'insensitive' },
+        apellidos: { equals: a, mode: 'insensitive' },
+      },
+      select: { usuario: true, tipoDocumento: true, numeroDocumento: true, activo: true },
+      orderBy: { usuario: 'asc' },
+      take: 5,
+    });
+  }
+
   async crear(empresaId: string, dto: CrearUsuarioDto) {
-    const formato = dto.tipoDocumento === 'DNI' ? DNI_REGEX : CE_REGEX;
-    if (!formato.test(dto.numeroDocumento)) {
-      throw new BadRequestException(
-        dto.tipoDocumento === 'DNI'
-          ? 'El DNI debe tener 8 dígitos'
-          : 'El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos',
-      );
+    if (dto.tipoDocumento !== 'DNI' || !DNI_REGEX.test(dto.numeroDocumento)) {
+      throw new BadRequestException('El DNI debe tener 8 dígitos numéricos');
     }
 
     await this.validarCatalogos(empresaId, dto);
@@ -178,6 +205,49 @@ export class UsuariosService {
       return { usuario: creado, passwordTemporal };
     } catch (error) {
       throw this.traducirDuplicado(error, dto.tipoDocumento);
+    }
+  }
+
+  async editar(empresaId: string, id: string, dto: EditarUsuarioDto) {
+    const { dni, numeroDocumentoAnterior, nombres, apellidos, email } = dto;
+    const donde = { id, empresaId };
+    const actual = await this.prisma.usuario.findFirst({
+      where: donde,
+      select: SELECCION_LISTADO,
+    });
+    if (!actual) throw new NotFoundException('El usuario no existe en esta empresa');
+
+    const cambioDni = dni !== undefined;
+    if (cambioDni && numeroDocumentoAnterior !== actual.numeroDocumento) {
+      throw new ConflictException('El documento cambió. Vuelve a abrir la edición.');
+    }
+    if (!cambioDni && nombres === undefined && apellidos === undefined && email === undefined) {
+      return actual;
+    }
+
+    try {
+      return await this.prisma.usuario.update({
+        where: {
+          ...donde,
+          ...(cambioDni && {
+            tipoDocumento: actual.tipoDocumento,
+            numeroDocumento: numeroDocumentoAnterior,
+          }),
+        },
+        data: {
+          nombres,
+          apellidos,
+          email,
+          ...(cambioDni && { tipoDocumento: 'DNI', numeroDocumento: dni }),
+          perfilActualizadoEn: new Date(),
+        },
+        select: SELECCION_LISTADO,
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+        throw new ConflictException('Los datos cambiaron. Vuelve a abrir la edición.');
+      }
+      throw this.traducirDuplicado(error, 'DNI');
     }
   }
 

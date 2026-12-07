@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -12,7 +13,8 @@ import {
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { BuscarUsuariosDto } from './dto/buscar-usuarios.dto';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
-import { UsuariosService } from './usuarios.service';
+import { EditarUsuarioDto } from './dto/editar-usuario.dto';
+import { MSJ_NO_A_SI_MISMO, UsuariosService } from './usuarios.service';
 import {
   CambiarPuestoDto,
   CambiarPuestoMasivoDto,
@@ -56,9 +58,44 @@ export class UsuariosController {
     };
   }
 
+  @Get('disponible')
+  async disponible(@UsuarioActual() sesion: UsuarioSesion, @Query('usuario') usuario = '') {
+    return {
+      disponible: await this.usuarios.usuarioDisponible(
+        sesion.empresaId!,
+        String(usuario).slice(0, 50),
+      ),
+    };
+  }
+
+  @Get('homonimos')
+  async homonimos(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Query('nombres') nombres = '',
+    @Query('apellidos') apellidos = '',
+  ) {
+    return {
+      usuarios: await this.usuarios.homonimos(
+        sesion.empresaId!,
+        String(nombres).slice(0, 120),
+        String(apellidos).slice(0, 120),
+      ),
+    };
+  }
+
   @Post()
   crear(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: CrearUsuarioDto) {
     return this.usuarios.crear(sesion.empresaId!, dto);
+  }
+
+  @Patch(':id/datos')
+  editar(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+    @Body() dto: EditarUsuarioDto,
+  ) {
+    if (id === sesion.id) throw new BadRequestException(MSJ_NO_A_SI_MISMO);
+    return this.usuarios.editar(sesion.empresaId!, id, dto);
   }
 
   // HU-11

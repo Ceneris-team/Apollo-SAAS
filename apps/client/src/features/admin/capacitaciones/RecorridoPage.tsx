@@ -117,7 +117,7 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
                       className={cn(
                         'relative z-[1] flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums',
                         i === 0
-                          ? 'bg-ds-primary text-white ring-4 ring-ds-accent-subtle'
+                          ? 'bg-primary text-primary-foreground ring-4 ring-ds-accent-subtle'
                           : 'border-2 border-ds-border bg-ds-surface text-ds-text-secondary',
                       )}
                     >

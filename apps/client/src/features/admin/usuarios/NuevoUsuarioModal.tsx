@@ -1,26 +1,66 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Check, Plus, X } from 'lucide-react'
+import { AlertTriangle, Check, Plus, X } from 'lucide-react'
 import {
-  CE_REGEX,
   DNI_REGEX,
   USUARIO_REGEX,
   type CatalogoItemDto,
   type CrearUsuarioResponseDto,
   type RolAsignable,
   type TipoCatalogo,
-  type TipoDocumento,
 } from '@apollo/shared/src/dtos/usuario.dto'
 import { Button, IconButton } from '../../../shared/components/ui/Button'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { Alerta, Field, Select } from '../../../shared/components/ui/Field'
 import { claseControl, claseLabel } from '../../../shared/components/ui/estilos'
 import { Modal } from '../../../shared/components/ui/Modal'
-import { crearCatalogo, crearUsuario, sugerirUsuario } from './usuariosApi'
+import {
+  buscarHomonimos,
+  crearCatalogo,
+  crearUsuario,
+  sugerirUsuario,
+  usuarioDisponible,
+  type Homonimo,
+} from './usuariosApi'
+
+const msjUsuarioEnUso = (usuario: string) =>
+  `El nombre de usuario «${usuario}» ya está en uso en tu empresa. Elige otro.`
+
+/** Misma comparación que la API: sin mayúsculas ni espacios de más. */
+const claveNombre = (nombres: string, apellidos: string) =>
+  [nombres, apellidos].map((t) => t.trim().replace(/\s+/g, ' ').toLowerCase()).join('|')
+
+/** Aviso (no bloquea): ya hay personas con los mismos nombres y apellidos en la empresa. */
+function AvisoHomonimos({ usuarios }: { usuarios: Homonimo[] }) {
+  const cuantos =
+    usuarios.length === 1
+      ? 'un usuario'
+      : `${usuarios.length >= 5 ? 'al menos ' : ''}${usuarios.length} usuarios`
+  return (
+    <div
+      role="status"
+      className="flex gap-2.5 rounded-ds-control border border-ds-warning/30 bg-ds-warning-bg px-3 py-2.5 text-[13px] text-ds-text"
+    >
+      <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-ds-warning" />
+      <p>
+        Ya hay {cuantos} con el mismo nombre y apellidos en tu empresa:{' '}
+        {usuarios.map((u, i) => (
+          <span key={u.usuario}>
+            {i > 0 && ', '}
+            <strong className="font-semibold">@{u.usuario}</strong> ({u.tipoDocumento}{' '}
+            {u.numeroDocumento}
+            {u.activo ? '' : ', desactivado'})
+          </span>
+        ))}
+        . Verifica que no sea la misma persona antes de crearlo.
+      </p>
+    </div>
+  )
+}
 
 const VACIO = {
   nombres: '',
   apellidos: '',
-  tipoDocumento: 'DNI' as TipoDocumento,
+  tipoDocumento: 'DNI' as const,
   numeroDocumento: '',
   usuario: '',
   rol: 'TRABAJADOR' as RolAsignable,
@@ -35,10 +75,7 @@ function validar(f: Formulario) {
   const e: Record<string, string> = {}
   if (!f.nombres.trim()) e.nombres = 'Los nombres son obligatorios'
   if (!f.apellidos.trim()) e.apellidos = 'Los apellidos son obligatorios'
-  if (f.tipoDocumento === 'DNI' && !DNI_REGEX.test(f.numeroDocumento))
-    e.numeroDocumento = 'El DNI debe tener 8 dígitos'
-  if (f.tipoDocumento === 'CE' && !CE_REGEX.test(f.numeroDocumento))
-    e.numeroDocumento = 'El carné de extranjería debe tener de 9 a 12 caracteres alfanuméricos'
+  if (!DNI_REGEX.test(f.numeroDocumento)) e.numeroDocumento = 'El DNI debe tener 8 dígitos'
   if (!USUARIO_REGEX.test(f.usuario))
     e.usuario = 'De 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo'
   if (!f.sedeId) e.sedeId = 'Selecciona una sede'
@@ -286,17 +323,21 @@ export function NuevoUsuarioModal({
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [descartar, setDescartar] = useState(false)
+  // Último nombre de usuario que la API reportó en uso; el aviso se ve mientras siga escrito.
+  const [ocupado, setOcupado] = useState<string | null>(null)
+  // Homónimos del último nombre consultado; solo se muestran si el nombre no cambió.
+  const [homonimos, setHomonimos] = useState<{ clave: string; usuarios: Homonimo[] } | null>(null)
+  const ultimaClave = useRef('')
   const enviando = useRef(false)
   // Última sugerencia: si el usuario no la editó, se puede reemplazar por una nueva.
   const sugerida = useRef('')
   const cambiar = <K extends keyof Formulario>(campo: K, valor: Formulario[K]) => {
     setF((actual) => ({ ...actual, [campo]: valor }))
     // El error de un campo desaparece en cuanto se corrige.
-    const conError = campo === 'tipoDocumento' ? 'numeroDocumento' : campo
     setErrores((e) => {
-      if (!(conError in e)) return e
+      if (!(campo in e)) return e
       const resto = { ...e }
-      delete resto[conError]
+      delete resto[campo]
       return resto
     })
   }
@@ -323,6 +364,37 @@ export function NuevoUsuarioModal({
     }
   }
 
+  async function revisarHomonimos() {
+    if (!f.nombres.trim() || !f.apellidos.trim()) return
+    const clave = claveNombre(f.nombres, f.apellidos)
+    if (clave === ultimaClave.current) return
+    ultimaClave.current = clave
+    try {
+      const usuarios = await buscarHomonimos(f.nombres, f.apellidos)
+      // Una respuesta vieja no pisa la del último nombre consultado.
+      if (clave === ultimaClave.current) setHomonimos({ clave, usuarios })
+    } catch {
+      ultimaClave.current = '' // el aviso es opcional; se reintenta en el próximo cambio
+    }
+  }
+  const avisoHomonimos =
+    homonimos?.clave === claveNombre(f.nombres, f.apellidos) && homonimos.usuarios.length
+      ? homonimos.usuarios
+      : null
+
+  /** Devuelve false si el nombre de usuario ya está en uso en la empresa. */
+  async function comprobarUsuario(usuario: string) {
+    if (!USUARIO_REGEX.test(usuario)) return true
+    if (ocupado === usuario) return false
+    try {
+      const libre = await usuarioDisponible(usuario)
+      if (!libre) setOcupado(usuario)
+      return libre
+    } catch {
+      return true // al guardar, la API lo vuelve a validar
+    }
+  }
+
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (enviando.current) return
@@ -341,6 +413,13 @@ export function NuevoUsuarioModal({
     }
     enviando.current = true
     setGuardando(true)
+    // El aviso sale en su campo aunque otro dato (p. ej. el DNI) también esté repetido.
+    if (!(await comprobarUsuario(f.usuario))) {
+      enviando.current = false
+      setGuardando(false)
+      document.getElementById('usuario')?.focus()
+      return
+    }
     try {
       const resultado = await crearUsuario({ ...f, email: f.email.trim() || undefined })
       onCreado(resultado)
@@ -351,7 +430,6 @@ export function NuevoUsuarioModal({
     }
   }
 
-  const esDni = f.tipoDocumento === 'DNI'
   const areasDisponibles = catalogos.areas.filter((a) => a.disponible !== false)
   const puestosDelArea = f.areaId
     ? catalogos.puestos.filter((p) => p.areaId === f.areaId && p.disponible !== false)
@@ -400,6 +478,7 @@ export function NuevoUsuarioModal({
                 maxLength={120}
                 autoComplete="off"
                 onChange={(e) => cambiar('nombres', e.target.value)}
+                onBlur={() => void revisarHomonimos()}
               />
             </Field>
             <Field id="apellidos" label="Apellidos" error={errores.apellidos}>
@@ -410,13 +489,18 @@ export function NuevoUsuarioModal({
                 maxLength={120}
                 autoComplete="off"
                 onChange={(e) => cambiar('apellidos', e.target.value)}
+                onBlur={() => void revisarHomonimos()}
               />
             </Field>
           </div>
+          {avisoHomonimos && <AvisoHomonimos usuarios={avisoHomonimos} />}
           <Field
             id="usuario"
             label="Nombre de usuario"
-            error={errores.usuario}
+            error={
+              errores.usuario ??
+              (ocupado && ocupado === f.usuario ? msjUsuarioEnUso(ocupado) : undefined)
+            }
             ayuda="Se sugiere a partir del nombre; puedes cambiarlo."
           >
             <input
@@ -426,44 +510,20 @@ export function NuevoUsuarioModal({
               maxLength={50}
               autoComplete="off"
               onFocus={() => void sugerir()}
+              onBlur={() => void comprobarUsuario(f.usuario)}
               onChange={(e) => cambiar('usuario', e.target.value.toLowerCase().replace(/\s/g, ''))}
             />
           </Field>
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-3">
-            <Field id="tipoDocumento" label="Tipo de documento">
-              <Select
-                id="tipoDocumento"
-                value={f.tipoDocumento}
-                onChange={(e) => cambiar('tipoDocumento', e.target.value as TipoDocumento)}
-              >
-                <option value="DNI">DNI</option>
-                <option value="CE">Carné de extranjería</option>
-              </Select>
-            </Field>
-            <Field
+          <Field id="numeroDocumento" label="DNI" error={errores.numeroDocumento} ayuda="8 dígitos">
+            <input
               id="numeroDocumento"
-              label="Número"
-              error={errores.numeroDocumento}
-              ayuda={esDni ? '8 dígitos' : '9 a 12 caracteres alfanuméricos'}
-            >
-              <input
-                id="numeroDocumento"
-                className={claseControl}
-                value={f.numeroDocumento}
-                autoComplete="off"
-                inputMode={esDni ? 'numeric' : 'text'}
-                maxLength={esDni ? 8 : 12}
-                onChange={(e) =>
-                  cambiar(
-                    'numeroDocumento',
-                    esDni
-                      ? e.target.value.replace(/\D/g, '')
-                      : e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''),
-                  )
-                }
-              />
-            </Field>
-          </div>
+              className={claseControl}
+              value={f.numeroDocumento}
+              autoComplete="off"
+              inputMode="numeric"
+              onChange={(e) => cambiar('numeroDocumento', e.target.value)}
+            />
+          </Field>
           <Field id="rol" label="Rol del usuario">
             <Select
               id="rol"
