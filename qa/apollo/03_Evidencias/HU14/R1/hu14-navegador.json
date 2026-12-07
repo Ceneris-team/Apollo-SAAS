@@ -1,0 +1,186 @@
+[
+  {
+    "cp": "CP-311",
+    "nombre": "Listado inicial con estados",
+    "esperado": "5 sedes: Activa, Inactiva, Programada, Vencida",
+    "obtenido": "5 filas",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-311_listado_inicial.png"
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Estado de «Sede Central»",
+    "esperado": "Activa",
+    "obtenido": "Sede Central Av. Argentina 100, Lima Sin vencimiento 2 Activa",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Estado de «Almacén Inactivo»",
+    "esperado": "Inactiva",
+    "obtenido": "Almacén Inactivo Callao Sin vencimiento 1 Inactiva No admite usuarios nuevos",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Estado de «Obra Programada»",
+    "esperado": "Programada",
+    "obtenido": "Obra Programada Arequipa Desde 08 dic. 2026 0 Programada Su vigencia aún no empieza",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Estado de «Obra Vencida»",
+    "esperado": "Vencida",
+    "obtenido": "Obra Vencida Cusco Hasta 06 dic. 2026 0 Vencida Su vigencia ya terminó",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Estado de «Sede Solo Hoy»",
+    "esperado": "Activa",
+    "obtenido": "Sede Solo Hoy Piura 07 dic. 2026 – 07 dic. 2026 0 Activa",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "La empresa A no ve sedes de B",
+    "esperado": "sin «Sede de la Empresa B»",
+    "obtenido": "0",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-297",
+    "nombre": "La sede creada aparece en el listado",
+    "esperado": "nombre, ubicación, vigencia y Activa",
+    "obtenido": "Planta Lurín Antigua Panamericana Sur km 40 01 ene. 2026 – 31 dic. 2027 0 Activa",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-297_listado.png"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Nombre vacío",
+    "esperado": "«El nombre es obligatorio»",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Fin anterior al inicio",
+    "esperado": "mensaje en el campo",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-299_fechas.png"
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Esc con cambios pide confirmar el descarte",
+    "esperado": "diálogo «Descartar»",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-300",
+    "nombre": "Duplicado en minúsculas muestra el mensaje y no cierra",
+    "esperado": "mensaje visible",
+    "obtenido": "visible",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-300_duplicado.png"
+  },
+  {
+    "cp": "CP-301",
+    "nombre": "«Planta Lurin» junto a «Planta Lurín»",
+    "esperado": "rechazado: 1 fila",
+    "obtenido": "2 filas en el listado",
+    "resultado": "Fallido",
+    "evidencia": "EV-CP-301_duplicado_tilde.png"
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Buscar sin tilde por nombre",
+    "esperado": "Almacén Inactivo",
+    "obtenido": "1",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Buscar por ubicación",
+    "esperado": "Obra Programada",
+    "obtenido": "1",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Sin resultados",
+    "esperado": "estado vacío con «Limpiar filtros»",
+    "obtenido": "1",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Filtro por estado (Todos los estados / Activas / Inactivas o fuera de vigencia)",
+    "esperado": "disponibles + no disponibles = 7; no disponibles = 3",
+    "obtenido": "4 + 3",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-311_filtro_no_disponibles.png"
+  },
+  {
+    "cp": "CP-308",
+    "nombre": "Editar deshabilitado en sede inactiva",
+    "esperado": "deshabilitado",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-308_menu_inactiva.png"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "Confirmación y desactivación",
+    "esperado": "avisa que los usuarios siguen asignados; fila Inactiva",
+    "obtenido": "Sede Central Av. Argentina 100, Lima Sin vencimiento 2 Inactiva No admite usuarios nuevos",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-309_confirmar_desactivar.png"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "Reactivación",
+    "esperado": "fila Activa",
+    "obtenido": "Sede Central Av. Argentina 100, Lima Sin vencimiento 2 Activa",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-306",
+    "nombre": "Selector de sede en «Nuevo usuario»",
+    "esperado": "sin Almacén Inactivo, Obra Programada ni Obra Vencida",
+    "obtenido": "Planta Lurin · Planta Lurín · Sede Central · Sede Solo Hoy",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-306_selector_sede.png"
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "A 375 px la página no desborda",
+    "esperado": "0 px",
+    "obtenido": "0 px",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-311_375px.png"
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Sin errores de JavaScript",
+    "esperado": "0",
+    "obtenido": "0",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  }
+]

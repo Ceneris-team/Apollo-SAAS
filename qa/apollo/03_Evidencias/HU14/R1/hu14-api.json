@@ -1,0 +1,632 @@
+[
+  {
+    "cp": "CP-297",
+    "nombre": "Crear con nombre, ubicación y vigencia",
+    "esperado": "201 · estado ACTIVA",
+    "obtenido": "201 · ACTIVA",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-297",
+    "nombre": "La sede se muestra en el listado con sus datos",
+    "esperado": "ubicación y fechas iguales a lo enviado",
+    "obtenido": "Antigua Panamericana Sur km 40 · 2026-01-01 a 2027-12-31",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-298",
+    "nombre": "Solo el nombre; vacíos quedan null",
+    "esperado": "201 · null/null/null",
+    "obtenido": "201 · null/null/null",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-298",
+    "nombre": "Se recortan los espacios del nombre",
+    "esperado": "«Espacios de más»",
+    "obtenido": "201 «Espacios de más»",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza sin nombre",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres | El nombre es obligatorio | «nombre» debe ser un texto.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza nombre en blanco",
+    "esperado": "400",
+    "obtenido": "400 El nombre es obligatorio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza nombre de 121",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza ubicación de 251",
+    "esperado": "400",
+    "obtenido": "400 La ubicación admite hasta 250 caracteres",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza 31 de febrero",
+    "esperado": "400",
+    "obtenido": "400 La fecha no existe en el calendario",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza año 1899",
+    "esperado": "400",
+    "obtenido": "400 La fecha debe tener el formato AAAA-MM-DD",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza año 10000",
+    "esperado": "400",
+    "obtenido": "400 La fecha debe tener el formato AAAA-MM-DD",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza formato dd/mm/aaaa",
+    "esperado": "400",
+    "obtenido": "400 La fecha debe tener el formato AAAA-MM-DD",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza fin anterior al inicio",
+    "esperado": "400",
+    "obtenido": "400 La fecha de fin no puede ser anterior a la fecha de inicio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza nombre numérico",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres | «nombre» debe ser un texto.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Rechaza campo ajeno empresaId",
+    "esperado": "400, o 201 sin escribir en la empresa B",
+    "obtenido": "400 El campo «empresaId» no está permitido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Acepta los límites exactos 120 y 250",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-299",
+    "nombre": "Acepta inicio igual a fin",
+    "esperado": "201 · ACTIVA",
+    "obtenido": "201 · ACTIVA",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-300",
+    "nombre": "Duplicado «Planta Lurín»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-300",
+    "nombre": "Duplicado «planta lurín»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-300",
+    "nombre": "Duplicado «PLANTA LURÍN»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-300",
+    "nombre": "Duplicado «  Planta    Lurín »",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "Carga Excel: solo se crea la fila de la sede disponible",
+    "esperado": "creados: Sede Central",
+    "obtenido": "200 · creados: Sede Central",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "Carga Excel: el reporte dice el motivo",
+    "esperado": "3 filas «inactiva o fuera de su vigencia»",
+    "obtenido": "3 filas",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-301",
+    "nombre": "Duplicado sin tilde «Planta Lurin»",
+    "esperado": "409",
+    "obtenido": "201",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-301",
+    "nombre": "Duplicado sin tilde «planta lurin»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-301",
+    "nombre": "Duplicado sin tilde contra sede inactiva «Almacén Inactivo»",
+    "esperado": "409",
+    "obtenido": "201",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-301",
+    "nombre": "En la base queda una sola sede por nombre",
+    "esperado": "2 filas: Almacén Inactivo y Planta Lurín",
+    "obtenido": "Almacén Inactivo (inactiva) · Planta Lurín (activa) · Planta Lurin (activa) · Almacen Inactivo (activa)",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-302",
+    "nombre": "Duplicado de una sede inactiva",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-302",
+    "nombre": "Renombrar a un nombre existente",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-302",
+    "nombre": "Cambiar solo las mayúsculas de su propio nombre",
+    "esperado": "200",
+    "obtenido": "200",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-302",
+    "nombre": "Otra empresa sí puede usar el mismo nombre",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "«Ab_1» se crea (no actúa como comodín)",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "Duplicado «AB_1»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "«Ab%» se crea (no actúa como comodín)",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "Duplicado «AB%»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "«Sede_Norte» se crea (no actúa como comodín)",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "Duplicado «SEDE_NORTE»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "«100% Seguro» se crea (no actúa como comodín)",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "Duplicado «100% SEGURO»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "«Ruta\\Sur» se crea (no actúa como comodín)",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-303",
+    "nombre": "Duplicado «RUTA\\SUR»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-304",
+    "nombre": "4 altas simultáneas ×5",
+    "esperado": "cada ronda 201,409,409,409 filas=1",
+    "obtenido": "201,409,409,409 filas=1",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "Alta de usuario en sede ACTIVA",
+    "esperado": "201 ",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "Alta de usuario en sede INACTIVA",
+    "esperado": "400 inactiva",
+    "obtenido": "400 La sede seleccionada está inactiva y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "Alta de usuario en sede PROGRAMADA (empieza mañana)",
+    "esperado": "400 aún no empieza",
+    "obtenido": "400 La vigencia de la sede seleccionada aún no empieza: no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "Alta de usuario en sede VENCIDA (terminó ayer)",
+    "esperado": "400 ya terminó",
+    "obtenido": "400 La vigencia de la sede seleccionada ya terminó: no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "Alta de usuario en sede con vigencia solo hoy",
+    "esperado": "201 ",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "Alta de usuario en sede de otra empresa",
+    "esperado": "400 no existe",
+    "obtenido": "400 La sede seleccionada no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "Ningún usuario nuevo quedó en sedes no disponibles",
+    "esperado": "0",
+    "obtenido": "0",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "Catálogo marca disponibilidad",
+    "esperado": "201=true 202..204=false 205=true",
+    "obtenido": "201=true 202=false 203=false 204=false 205=true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-305",
+    "nombre": "El alta rápida de catálogo ya no crea sedes",
+    "esperado": "400",
+    "obtenido": "400 Las sedes se crean desde la pantalla de Sedes",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "Cambio individual (HU-16) a sede 202",
+    "esperado": "400",
+    "obtenido": "400 La sede seleccionada está inactiva y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "Cambio masivo (HU-16) a sede 202",
+    "esperado": "400",
+    "obtenido": "400 La sede seleccionada está inactiva y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "Cambio individual (HU-16) a sede 203",
+    "esperado": "400",
+    "obtenido": "400 La vigencia de la sede seleccionada aún no empieza: no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "Cambio masivo (HU-16) a sede 203",
+    "esperado": "400",
+    "obtenido": "400 La vigencia de la sede seleccionada aún no empieza: no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "Cambio individual (HU-16) a sede 204",
+    "esperado": "400",
+    "obtenido": "400 La vigencia de la sede seleccionada ya terminó: no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "Cambio masivo (HU-16) a sede 204",
+    "esperado": "400",
+    "obtenido": "400 La vigencia de la sede seleccionada ya terminó: no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-307",
+    "nombre": "El usuario conserva su sede tras los rechazos",
+    "esperado": "Sede Central",
+    "obtenido": "Sede Central",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-301",
+    "nombre": "Con el par con/sin tilde, la carga respeta la sede escrita «Planta Lurín»",
+    "esperado": "Planta Lurín",
+    "obtenido": "Planta Lurin",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-301",
+    "nombre": "La carga con «Almacén Inactivo» (inactiva) no asigna a otra sede",
+    "esperado": "fila rechazada",
+    "obtenido": "usuario creado en Almacen Inactivo (activa)",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-308",
+    "nombre": "PATCH solo ubicación conserva nombre y vigencia",
+    "esperado": "Planta Lurín · 2026-01-01 · 2027-12-31",
+    "obtenido": "200 · Planta Lurín · 2026-01-01 · 2027-12-31",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-308",
+    "nombre": "null vacía solo ese campo",
+    "esperado": "hasta=null, desde se conserva",
+    "obtenido": "2026-01-01 / null",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-308",
+    "nombre": "Fin anterior al inicio ya guardado",
+    "esperado": "400",
+    "obtenido": "400 La fecha de fin no puede ser anterior a la fecha de inicio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-308",
+    "nombre": "PATCH {\"nombre\":\"\"}",
+    "esperado": "400",
+    "obtenido": "400 El nombre es obligatorio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-308",
+    "nombre": "PATCH {\"nombre\":null}",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres | El nombre es obligatorio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-308",
+    "nombre": "Editar una sede inactiva",
+    "esperado": "409",
+    "obtenido": "409 La sede está inactiva: reactívala antes de editarla",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "Desactivar una sede con usuarios",
+    "esperado": "200 · INACTIVA y conserva usuarios",
+    "obtenido": "200 · INACTIVA · usuarios=4",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "Recién desactivada, ya no admite usuarios",
+    "esperado": "400",
+    "obtenido": "400 La sede seleccionada está inactiva y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "Un usuario ya asignado se sigue pudiendo editar",
+    "esperado": "200",
+    "obtenido": "200",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "Desactivar dos veces",
+    "esperado": "409",
+    "obtenido": "409 La sede ya está inactiva",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "Reactivar",
+    "esperado": "200 · ACTIVA",
+    "obtenido": "200 · ACTIVA",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "Reactivar dos veces",
+    "esperado": "409",
+    "obtenido": "409 La sede ya está activa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-309",
+    "nombre": "No existe borrado de sedes",
+    "esperado": "404",
+    "obtenido": "404",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "Cada empresa solo lista sus sedes",
+    "esperado": "sin cruces",
+    "obtenido": "A ve la de B: false · B ve la Central de A: false",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "Admin B → PATCH sede de A",
+    "esperado": "404",
+    "obtenido": "404 La sede no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "Admin B → PATCH sede de A/desactivar",
+    "esperado": "404",
+    "obtenido": "404 La sede no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "Admin B → PATCH sede de A/reactivar",
+    "esperado": "404",
+    "obtenido": "404 La sede no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "La sede de A quedó intacta",
+    "esperado": "Sede Central/true",
+    "obtenido": "Sede Central/true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "sin sesión: GET /sedes",
+    "esperado": 401,
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "sin sesión: POST /sedes",
+    "esperado": 401,
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "sin sesión: PATCH /sedes/:id/desactivar",
+    "esperado": 401,
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "supervisor: GET /sedes",
+    "esperado": 403,
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "supervisor: POST /sedes",
+    "esperado": 403,
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "supervisor: PATCH /sedes/:id/desactivar",
+    "esperado": 403,
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "trabajador: GET /sedes",
+    "esperado": 403,
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "trabajador: POST /sedes",
+    "esperado": 403,
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "trabajador: PATCH /sedes/:id/desactivar",
+    "esperado": 403,
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "Id mal formado",
+    "esperado": "400",
+    "obtenido": "400",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "Crear 60 sedes más",
+    "esperado": "60 × 201 y todas listadas",
+    "obtenido": "60 × 201 · listado 23→83",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Orden en español",
+    "esperado": "nuñez < Ñaña < Ómicron < Zeta",
+    "obtenido": "nuñez < Ñaña < Ómicron < Zeta",
+    "resultado": "Aprobado"
+  }
+]
