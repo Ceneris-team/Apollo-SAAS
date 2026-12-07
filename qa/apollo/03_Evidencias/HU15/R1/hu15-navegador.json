@@ -1,0 +1,274 @@
+[
+  {
+    "cp": "CP-326",
+    "nombre": "Listado inicial de puestos",
+    "esperado": "4 puestos de la empresa A, sin los de B",
+    "obtenido": "4 filas",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-326_listado.png"
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Indicadores: 3 áreas, 4 puestos, 3 admiten trabajadores",
+    "esperado": "3 / 4 / 3",
+    "obtenido": "Áreas y puestos Organiza los puestos de trabajo por área para asignar las capacitaciones de cada trabajador. Nueva área Nuevo puesto Áreas 3 Puestos 4 Puestos que admiten trabajadores 3 ",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Aviso de puestos sin área",
+    "esperado": "aviso visible y fila «Sin área»",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-314",
+    "nombre": "El alta solo ofrece áreas activas",
+    "esperado": "Mantenimiento, Operaciones",
+    "obtenido": "Mantenimiento, Operaciones",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-314",
+    "nombre": "Sin área no guarda",
+    "esperado": "«Selecciona el área a la que pertenece»",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-314_sin_area.png"
+  },
+  {
+    "cp": "CP-314",
+    "nombre": "El puesto creado aparece dentro del área elegida",
+    "esperado": "Electricista · Mantenimiento · Activo",
+    "obtenido": "Electricista Mantenimiento 0 Activo",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-314_formulario.png"
+  },
+  {
+    "cp": "CP-314",
+    "nombre": "El filtro por área lo muestra",
+    "esperado": "2 filas: Electricista y Soldador",
+    "obtenido": "2 filas",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-314_filtro_area.png"
+  },
+  {
+    "cp": "CP-319",
+    "nombre": "Eliminar un puesto con trabajadores no se permite",
+    "esperado": "«No se puede eliminar», 2 trabajadores, sin botón Eliminar",
+    "obtenido": "Cancelar / Desactivar puesto",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-319_no_se_puede_eliminar.png"
+  },
+  {
+    "cp": "CP-319",
+    "nombre": "Esc cierra sin cambios",
+    "esperado": "0 diálogos y puesto Activo",
+    "obtenido": "Operario Operaciones 2 Activo",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-319",
+    "nombre": "Ofrece desactivar y lo desactiva conservando los trabajadores",
+    "esperado": "fila Inactivo con 2 trabajadores",
+    "obtenido": "Operario Operaciones 2 Inactivo No admite trabajadores nuevos",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-319_confirmar_desactivar.png"
+  },
+  {
+    "cp": "CP-319",
+    "nombre": "Inactivo con trabajadores: solo informa",
+    "esperado": "«Entendido», sin Eliminar",
+    "obtenido": "No se puede eliminar el puesto Operario tiene 2 trabajadores asignados. Ya está inactivo y conserva su historial. Cancelar Entendido",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-319",
+    "nombre": "Editar deshabilitado en puesto inactivo",
+    "esperado": "deshabilitado",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-319",
+    "nombre": "Reactivar",
+    "esperado": "fila Activo",
+    "obtenido": "Operario Operaciones 2 Activo",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-320",
+    "nombre": "Puesto sin trabajadores se elimina tras confirmar",
+    "esperado": "aviso irreversible y la fila desaparece",
+    "obtenido": "0 filas",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-316",
+    "nombre": "Editar puesto con trabajadores: área bloqueada",
+    "esperado": "selector deshabilitado con explicación",
+    "obtenido": "deshabilitado=true",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-316_area_bloqueada.png"
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Pestaña Áreas",
+    "esperado": "3 áreas con conteos",
+    "obtenido": "3 · Operaciones 2 3 Activa",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-326_areas.png"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Área en uso: no se elimina y ofrece desactivar",
+    "esperado": "«Desactivar área»",
+    "obtenido": "No se puede eliminar el área Operaciones tiene 3 trabajadores asignados. Puedes desactivarla: deja de admitir trabajadores nuevos y conserva su historial. Cancelar Desactivar área",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-321_area_en_uso.png"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Sus puestos quedan «Área inactiva»",
+    "esperado": "Área inactiva",
+    "obtenido": "Soldador Mantenimiento 0 Área inactiva No admite trabajadores nuevos",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-321_puesto_area_inactiva.png"
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "El indicador de puestos que admiten trabajadores baja",
+    "esperado": "admiten 2",
+    "obtenido": "Áreas y puestos Organiza los puestos de trabajo por área para asignar las capacitaciones de cada trabajador. Nueva área Nuevo puesto Áreas 3 Puestos 4 Puestos que admiten trabajadores 2 ",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Filtro «No admiten trabajadores»",
+    "esperado": "Puesto Antiguo y Soldador",
+    "obtenido": "Puesto Antiguo, Soldador",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Filtro «Admiten trabajadores»",
+    "esperado": "2 filas",
+    "obtenido": "2",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Filtro «Sin área»",
+    "esperado": "Puesto Antiguo",
+    "obtenido": "1",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Buscar por área",
+    "esperado": "Soldador",
+    "obtenido": "1",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Sin resultados",
+    "esperado": "estado vacío con «Limpiar filtros»",
+    "obtenido": "1",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Limpiar filtros",
+    "esperado": "4 filas",
+    "obtenido": "4",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "No ofrece áreas inactivas",
+    "esperado": "solo Operaciones",
+    "obtenido": "Operaciones",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-323",
+    "nombre": "Sin área elegida, el puesto está bloqueado",
+    "esperado": "deshabilitado",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-323",
+    "nombre": "Solo ofrece los puestos del área elegida",
+    "esperado": "Operario, Vigilante",
+    "obtenido": "Operario, Vigilante",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-323_puestos_del_area.png"
+  },
+  {
+    "cp": "CP-324",
+    "nombre": "El alta rápida crea y selecciona el puesto",
+    "esperado": "Gruero seleccionado",
+    "obtenido": "Gruero",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-324_alta_rapida.png"
+  },
+  {
+    "cp": "CP-323",
+    "nombre": "Al cambiar de área se limpia el puesto anterior",
+    "esperado": "puesto sin elegir",
+    "obtenido": "El área no tiene puestos activos",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-324",
+    "nombre": "El puesto del alta rápida quedó en el área elegida",
+    "esperado": "Gruero · Operaciones",
+    "obtenido": "Gruero Operaciones 0 Activo",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Crear «Produccion» existiendo «Producción»",
+    "esperado": "rechazado: 1 área",
+    "obtenido": "2 áreas en el listado",
+    "resultado": "Fallido",
+    "evidencia": "EV-CP-317_duplicado_tilde.png"
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "A 375 px la página no desborda",
+    "esperado": "0 px",
+    "obtenido": "0 px",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-326_375px.png"
+  },
+  {
+    "cp": "CP-326",
+    "nombre": "Sin errores de JavaScript",
+    "esperado": "0",
+    "obtenido": "0",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  }
+]

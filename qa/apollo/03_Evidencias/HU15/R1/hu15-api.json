@@ -1,0 +1,912 @@
+[
+  {
+    "cp": "CP-313",
+    "nombre": "Crear puesto eligiendo el área",
+    "esperado": "201 · área Mantenimiento · disponible",
+    "obtenido": "201 · Mantenimiento · true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-313",
+    "nombre": "El listado lo muestra dentro del área",
+    "esperado": "Mantenimiento",
+    "obtenido": "Mantenimiento",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-313",
+    "nombre": "Queda guardado en la base con esa área",
+    "esperado": "area_id de Mantenimiento",
+    "obtenido": "Mantenimiento",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-313",
+    "nombre": "El área cuenta el puesto",
+    "esperado": "2 puestos",
+    "obtenido": "2",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-313",
+    "nombre": "Recorta espacios del nombre",
+    "esperado": "«Jefe de Turno»",
+    "obtenido": "201 «Jefe de Turno»",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto sin área",
+    "esperado": "400",
+    "obtenido": "400 Selecciona el área a la que pertenece el puesto",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto área vacía",
+    "esperado": "400",
+    "obtenido": "400 Selecciona el área a la que pertenece el puesto",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto área con id inválido",
+    "esperado": "400",
+    "obtenido": "400 Selecciona el área a la que pertenece el puesto",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto área inexistente",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto área de otra empresa",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto área inactiva",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada está inactiva: reactívala o elige otra",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto sin nombre",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres | El nombre es obligatorio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto nombre en blanco",
+    "esperado": "400",
+    "obtenido": "400 El nombre es obligatorio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto nombre de 121",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto nombre numérico",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres | El nombre es obligatorio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Puesto campo ajeno empresaId",
+    "esperado": "400, o 201 sin escribir en B",
+    "obtenido": "400 El campo «empresaId» no está permitido.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Acepta 120 caracteres",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Área {}",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres | El nombre es obligatorio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Área {\"nombre\":\"  \"}",
+    "esperado": "400",
+    "obtenido": "400 El nombre es obligatorio",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-315",
+    "nombre": "Área {\"nombre\":\"xxxxxxxxxxxxxxxxxxx",
+    "esperado": "400",
+    "obtenido": "400 El nombre admite hasta 120 caracteres",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-316",
+    "nombre": "Puesto sin trabajadores se mueve de área y queda en una sola",
+    "esperado": "200 · Operaciones",
+    "obtenido": "200 · Operaciones",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-316",
+    "nombre": "Puesto con trabajadores no cambia de área",
+    "esperado": "409",
+    "obtenido": "409 El puesto tiene trabajadores asignados: no se puede mover a otra área",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-316",
+    "nombre": "Guardar sin cambiar el área sí se permite",
+    "esperado": "200",
+    "obtenido": "200",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-316",
+    "nombre": "No se mueve a un área inactiva",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada está inactiva: reactívala o elige otra",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-316",
+    "nombre": "No se mueve a un área de otra empresa",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-330",
+    "nombre": "Editar con areaId null se rechaza sin error interno",
+    "esperado": "400 o 200, nunca 500",
+    "obtenido": "500 · conserva Operaciones",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-316",
+    "nombre": "Puesto «Sin área» no admite trabajadores",
+    "esperado": "400",
+    "obtenido": "400 El puesto seleccionado no pertenece al área elegida",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-316",
+    "nombre": "Puesto «Sin área» puede recibir su área",
+    "esperado": "200 · disponible",
+    "obtenido": "200 · true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-318",
+    "nombre": "DELETE de «Operario» (trabajadores activos)",
+    "esperado": "409 con la cantidad",
+    "obtenido": "409 El puesto tiene 2 trabajadores asignados: no se puede eliminar, solo desactivar",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-318",
+    "nombre": "«Operario» sigue existiendo",
+    "esperado": "1 puesto",
+    "obtenido": "1",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-318",
+    "nombre": "DELETE de «Vigilante» (trabajadores solo inactivos)",
+    "esperado": "409 con la cantidad",
+    "obtenido": "409 El puesto tiene 1 trabajador asignado: no se puede eliminar, solo desactivar",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-318",
+    "nombre": "«Vigilante» sigue existiendo",
+    "esperado": "1 puesto",
+    "obtenido": "1",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-318",
+    "nombre": "La salida es desactivar",
+    "esperado": "200 · inactivo · conserva 2 trabajadores",
+    "obtenido": "200 · activo=false · usuarios=2",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-318",
+    "nombre": "Ya inactivo, tampoco se elimina",
+    "esperado": "409",
+    "obtenido": "409 El puesto tiene 2 trabajadores asignados: no se puede eliminar, solo desactivar",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Alta en puesto inactivo",
+    "esperado": "400",
+    "obtenido": "400 El puesto seleccionado está inactivo y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Carga Excel en puesto inactivo",
+    "esperado": "fila rechazada «inactivo»",
+    "obtenido": "200 · creado: ninguno",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Alta rápida de puesto en área inactiva",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada está inactiva: reactívala o elige otra",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Cambio de puesto (HU-16) a un puesto disponible",
+    "esperado": "200",
+    "obtenido": "200",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Cambio individual a puesto inactivo",
+    "esperado": "400",
+    "obtenido": "400 El puesto seleccionado está inactivo y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Cambio masivo a puesto inactivo",
+    "esperado": "400",
+    "obtenido": "400 El puesto seleccionado está inactivo y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "El trabajador ya asignado conserva su puesto y se puede editar",
+    "esperado": "200 · sigue en Operario",
+    "obtenido": "200 · sigue en Operario",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "El historial conserva el puesto anterior",
+    "esperado": "contiene Operario",
+    "obtenido": "200 · true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Editar un puesto inactivo",
+    "esperado": "409",
+    "obtenido": "409 El puesto está inactivo: reactívalo antes de editarlo",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Desactivar dos veces",
+    "esperado": "409",
+    "obtenido": "409 El puesto ya está inactivo",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Reactivar",
+    "esperado": "200 · disponible",
+    "obtenido": "200 · true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Reactivar dos veces",
+    "esperado": "409",
+    "obtenido": "409 El puesto ya está activo",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-320",
+    "nombre": "DELETE de un puesto sin trabajadores",
+    "esperado": "204 y desaparece",
+    "obtenido": "204 · filas=0",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-320",
+    "nombre": "Eliminar dos veces",
+    "esperado": "404",
+    "obtenido": "404 El puesto no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-323",
+    "nombre": "Alta con puesto de otra área",
+    "esperado": "400 «no pertenece»",
+    "obtenido": "400 El puesto seleccionado no pertenece al área elegida",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-323",
+    "nombre": "Alta con puesto del área elegida",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-323",
+    "nombre": "Cambio de puesto con puesto de otra área",
+    "esperado": "400",
+    "obtenido": "400 El puesto seleccionado no pertenece al área elegida",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-323",
+    "nombre": "Carga Excel: solo crea la fila con puesto de su área",
+    "esperado": "solo la segunda",
+    "obtenido": "ninguno · Mantenimiento / Soldador",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-323",
+    "nombre": "El catálogo informa el área de cada puesto",
+    "esperado": "Soldador → Mantenimiento",
+    "obtenido": "true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-324",
+    "nombre": "Alta rápida crea el puesto dentro del área",
+    "esperado": "201 · Mantenimiento",
+    "obtenido": "201 · Mantenimiento",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-324",
+    "nombre": "Alta rápida sin área",
+    "esperado": "400",
+    "obtenido": "400 Selecciona primero el área del puesto",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Crear área",
+    "esperado": "201 · activa",
+    "obtenido": "201 · true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Renombrar área",
+    "esperado": "200",
+    "obtenido": "200 · Logística y Almacén",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Eliminar área vacía",
+    "esperado": "204",
+    "obtenido": "204",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Eliminar área con puestos y trabajadores",
+    "esperado": "409",
+    "obtenido": "409 El área tiene puestos registrados: no se puede eliminar, solo desactivar",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Eliminar área con puesto y sin trabajadores",
+    "esperado": "409",
+    "obtenido": "409 El área tiene puestos registrados: no se puede eliminar, solo desactivar",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Eliminar área con trabajadores y sin puestos",
+    "esperado": "409 «trabajadores»",
+    "obtenido": "409 El área tiene trabajadores asignados: no se puede eliminar, solo desactivar",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Desactivar área con trabajadores",
+    "esperado": "200 · inactiva y conserva datos",
+    "obtenido": "200 · activa=false · puestos=4 · usuarios=3",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Sus puestos dejan de admitir trabajadores sin desactivarse",
+    "esperado": "activo=true · disponible=false",
+    "obtenido": "activo=true · disponible=false",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Alta en área inactiva",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada está inactiva y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Carga Excel en área inactiva",
+    "esperado": "fila rechazada",
+    "obtenido": "fila rechazada",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-322",
+    "nombre": "Cambio de puesto hacia un área inactiva",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada está inactiva y no admite usuarios nuevos",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Crear puesto en área desactivada",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada está inactiva: reactívala o elige otra",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Editar área inactiva",
+    "esperado": "409",
+    "obtenido": "409 El área está inactiva: reactívala antes de editarla",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Desactivar área dos veces",
+    "esperado": "409",
+    "obtenido": "409 El área ya está inactiva",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-321",
+    "nombre": "Reactivar área devuelve la disponibilidad",
+    "esperado": "200 · puesto disponible",
+    "obtenido": "200 · true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Área duplicada «operaciones»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un área con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Área duplicada «OPERACIONES»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un área con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Área duplicada «  Operaciones  »",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un área con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Puesto duplicado «operario» (aun en otra área)",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un puesto con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Puesto duplicado « OPERARIO » (aun en otra área)",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un puesto con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Área duplicada contra una inactiva",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un área con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Renombrar área a un nombre usado",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un área con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Renombrar puesto a un nombre usado",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un puesto con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Otra empresa puede usar el mismo nombre de área",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Área «Zona_1» no actúa como comodín",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Su duplicado «ZONA_1»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un área con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Área «100% Calidad» no actúa como comodín",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Su duplicado «100% CALIDAD»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un área con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Área «Ruta\\Sur» no actúa como comodín",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Su duplicado «RUTA\\SUR»",
+    "esperado": "409",
+    "obtenido": "409 Ya existe un área con ese nombre",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Área «Produccion» existiendo «Producción»",
+    "esperado": "409",
+    "obtenido": "201",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Puesto «Tecnico» existiendo «Técnico»",
+    "esperado": "409",
+    "obtenido": "201",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "Carga Excel «Producción / Técnico» respeta lo escrito",
+    "esperado": "usuario en Producción / Técnico",
+    "obtenido": "Produccion / Tecnico",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "4 altas simultáneas de áreas ×5",
+    "esperado": "201,409,409,409 filas=1",
+    "obtenido": "201,409,409,409 filas=1",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-317",
+    "nombre": "4 altas simultáneas de puestos ×5",
+    "esperado": "201,409,409,409 filas=1",
+    "obtenido": "201,409,409,409 filas=1",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Cada empresa solo lista lo suyo",
+    "esperado": "sin cruces",
+    "obtenido": "A ve B: false · B ve A: false",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B → PATCH /areas/:idA",
+    "esperado": "404",
+    "obtenido": "404 El área no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B → PATCH /areas/:idA/desactivar",
+    "esperado": "404",
+    "obtenido": "404 El área no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B → PATCH /areas/:idA/reactivar",
+    "esperado": "404",
+    "obtenido": "404 El área no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B → DELETE /areas/:idA",
+    "esperado": "404",
+    "obtenido": "404 El área no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B → PATCH /puestos/:idA",
+    "esperado": "404",
+    "obtenido": "404 El puesto no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B → PATCH /puestos/:idA/desactivar",
+    "esperado": "404",
+    "obtenido": "404 El puesto no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B → PATCH /puestos/:idA/reactivar",
+    "esperado": "404",
+    "obtenido": "404 El puesto no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B → DELETE /puestos/:idA",
+    "esperado": "404",
+    "obtenido": "404 El puesto no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Admin B crea puesto en área de A",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Alta con área y puesto de otra empresa",
+    "esperado": "400",
+    "obtenido": "400 El área seleccionada no existe en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "El puesto de A quedó intacto",
+    "esperado": "Operario/true",
+    "obtenido": "Operario/true",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-327",
+    "nombre": "Id mal formado",
+    "esperado": "400",
+    "obtenido": "400",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "sin sesión: GET /areas",
+    "esperado": "401",
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "sin sesión: GET /puestos",
+    "esperado": "401",
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "sin sesión: POST /areas",
+    "esperado": "401",
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "sin sesión: POST /puestos",
+    "esperado": "401",
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "sin sesión: DELETE /puestos/:id",
+    "esperado": "401",
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "sin sesión: PATCH /areas/:id/desactivar",
+    "esperado": "401",
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "supervisor: GET /areas",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "supervisor: GET /puestos",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "supervisor: POST /areas",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "supervisor: POST /puestos",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "supervisor: DELETE /puestos/:id",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "supervisor: PATCH /areas/:id/desactivar",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "trabajador: GET /areas",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "trabajador: GET /puestos",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "trabajador: POST /areas",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "trabajador: POST /puestos",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "trabajador: DELETE /puestos/:id",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "trabajador: PATCH /areas/:id/desactivar",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "superadmin: GET /areas",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "superadmin: GET /puestos",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "superadmin: POST /areas",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "superadmin: POST /puestos",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "superadmin: DELETE /puestos/:id",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-328",
+    "nombre": "superadmin: PATCH /areas/:id/desactivar",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-329",
+    "nombre": "24 carreras: eliminar puesto mientras se le asigna un trabajador",
+    "esperado": "sin 500",
+    "obtenido": "{\"alta 500 / borrar 204\":11,\"alta 201 / borrar 409\":13} · con 500: 11",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-329",
+    "nombre": "24 carreras: eliminar área mientras se le crea un puesto",
+    "esperado": "sin 500",
+    "obtenido": "{\"alta 400 / borrar 204\":20,\"alta 500 / borrar 204\":4} · con 500: 4",
+    "resultado": "Fallido"
+  },
+  {
+    "cp": "CP-329",
+    "nombre": "Sin trabajadores huérfanos",
+    "esperado": "0",
+    "obtenido": "0",
+    "resultado": "Aprobado"
+  }
+]
