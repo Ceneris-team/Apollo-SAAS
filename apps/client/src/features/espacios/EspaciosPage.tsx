@@ -141,7 +141,12 @@ export function EquipoPage({ inicio = false }: { inicio?: boolean }) {
       />
       {listado.datos && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <StatCard etiqueta="Trabajadores" valor={listado.datos.total} icono={<Users />} />
+          <StatCard
+            destacada
+            etiqueta="Trabajadores"
+            valor={listado.datos.total}
+            icono={<Users />}
+          />
           <StatCard etiqueta="Activos" valor={listado.datos.activos} icono={<Users />} />
         </div>
       )}

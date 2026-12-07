@@ -223,7 +223,7 @@ export function AreasPuestosPage() {
       <div
         role="tablist"
         aria-label="Ver"
-        className="inline-flex w-fit rounded-[8px] border border-ds-input-border bg-ds-surface p-1"
+        className="inline-flex w-fit gap-1 rounded-full bg-ds-surface p-1"
       >
         {(['puestos', 'areas'] as const).map((p) => (
           <button
@@ -233,10 +233,10 @@ export function AreasPuestosPage() {
             aria-selected={pestana === p}
             aria-controls="panel-organizacion"
             className={cn(
-              'rounded-[6px] px-4 py-1.5 text-[13px] font-medium transition-colors',
+              'h-10 rounded-full px-5 text-[14px] font-medium transition-colors',
               pestana === p
-                ? 'bg-ds-primary text-primary-foreground'
-                : 'text-ds-text-secondary hover:text-ds-text',
+                ? 'bg-strong text-strong-foreground'
+                : 'text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text',
             )}
             onClick={() => cambiarPestana(p)}
           >

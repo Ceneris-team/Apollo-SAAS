@@ -439,7 +439,7 @@ export function UsuariosPage() {
               buscarCon(filtros)
             }}
           >
-            <div className="flex flex-col gap-3 lg:flex-row">
+            <div className="flex flex-col gap-3 xl:flex-row">
               <div className="relative min-w-0 flex-1">
                 <label htmlFor="buscar-usuarios" className="sr-only">
                   Buscar por nombre, usuario o DNI
@@ -460,8 +460,8 @@ export function UsuariosPage() {
                   onChange={(e) => actualizar({ texto: e.target.value })}
                 />
               </div>
-              <div className="flex gap-3">
-                <div className="min-w-0 flex-1 lg:w-48 lg:flex-none">
+              <div className="flex flex-wrap gap-3">
+                <div className="min-w-0 flex-1 xl:w-48 xl:flex-none">
                   <label htmlFor="filtro-estado" className="sr-only">
                     Estado
                   </label>

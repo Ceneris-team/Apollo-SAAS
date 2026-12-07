@@ -296,7 +296,30 @@ img.apollo-company__logo {
 .apollo-table {
   font-variant-numeric: tabular-nums;
 }
+
+/* Barras de avance nativas (<progress>): pista suave y relleno azul de acción. */
+progress {
+  appearance: none;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--secondary-hover);
+}
+progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--secondary-hover);
+}
+progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--primary);
+}
+progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--primary);
+}
 .apollo-table-viewport {
+  position: relative;
   background: var(--card);
   scrollbar-color: var(--input) transparent;
   scrollbar-width: thin;

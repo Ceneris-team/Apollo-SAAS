@@ -299,7 +299,7 @@ export function AdminLayout({
                 ))}
               </nav>
             ) : null}
-            <h1 className="truncate text-[22px] font-semibold leading-8 tracking-[-0.025em] text-ds-text sm:text-[28px] sm:leading-9">
+            <h1 className="line-clamp-2 break-words text-[22px] font-semibold leading-8 tracking-[-0.025em] text-ds-text sm:text-[28px] sm:leading-9">
               {titulo?.titulo ?? modulo}
             </h1>
           </div>
