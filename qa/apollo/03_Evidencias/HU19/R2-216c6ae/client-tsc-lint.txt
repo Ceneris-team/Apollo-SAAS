@@ -1,0 +1,10 @@
+$ tsc -b
+exit=0
+$ npm run lint
+
+> client@0.0.0 lint
+> oxlint . && eslint . --config ../../eslint.config.mjs
+
+Found 0 warnings and 0 errors.
+Finished in 29ms on 145 files with 72 rules using 16 threads.
+exit=0

@@ -1,0 +1,24 @@
+OK   CP-164 · Editor carga las 3 cápsulas sembradas y la vista del trabajador → Bienvenida / Reglamento / Uso de EPP
+OK   CP-164 · Fragmento de 3 s: el modal muestra el error y no guarda → Mensaje visible
+OK   CP-164 · La cápsula nueva aparece al final de la lista y en la vista del trabajador → Casco y barbiquejo · vista: Casco y barbiquejo
+FAIL CP-167 · R2 · Arrastre con ratón de «Casco y barbiquejo» sobre «Bienvenida» → Bienvenida / Reglamento / Uso de EPP / Casco y barbiquejo (antes: Bienvenida / Reglamento / Uso de EPP / Casco y barbiquejo)
+OK   CP-167 · Tras arrastrar: nuevo orden en la lista, barra fija y la vista del trabajador aún con el orden guardado → Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP · barra=true · vista: Bienvenida / Reglamento / Uso de EPP / Casco y barbiquejo
+OK   CP-167 · Guardar y recargar: el orden persiste en la lista y en la vista del trabajador → Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP · vista: Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP
+OK   CP-167 · Vista previa /recorrido muestra los pasos en el orden guardado (CA2) → 135 < 222 < 288 < 369
+FAIL CP-168 · Reordenar con teclado (Espacio, ↑↑, Espacio) con anuncio en español → Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP · anuncio: ««Uso de EPP» quedó en la posición 4. Recuerda guardar el orden.»
+OK   CP-168 · Con cambios sin guardar, recargar pide confirmación → beforeunload
+OK   CP-168 · Descartar restaura el orden guardado y oculta la barra → Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP · barra=false
+OK   CP-168 · Menú «Bajar» mueve una posición y pide guardar → Casco y barbiquejo / Bienvenida / Uso de EPP / Reglamento · barra=true
+OK   CP-168 · Con orden sin guardar, Editar y Nueva cápsula quedan bloqueados → editar aria-disabled=true · nueva=true
+OK   CP-169 · R2 · OBS-29 · pestaña nueva con la URL pegada (cookie válida, sessionStorage vacío) → editor=true · asas=4 · url=/admin/capacitaciones/19190000-0000-4000-8000-000000000208/capsulas · permiso denegado=false
+OK   CP-169 · R2 · OBS-29 · sin sesión, la URL del editor lleva al login → url=/login · asas=0
+FAIL CP-169 · R2 · Arrastre con ratón de «Uso de EPP» sobre «Casco y barbiquejo» → Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP (antes: Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP)
+OK   CP-169 · Pestaña con versión vieja guarda: aviso de conflicto y recarga con el orden de la otra pestaña → aviso=true · Uso de EPP / Casco y barbiquejo / Bienvenida / Reglamento
+OK   CP-171 · Capacitación IN_REVIEW: sin asas de arrastre ni botón Nueva cápsula → 0 asas · 0 botones
+OK   CP-174 · Curso con 50 cápsulas: Nueva cápsula deshabilitado con aviso del máximo → disabled=true · title=Máximo 50 cápsulas
+OK   CP-172 · Trabajador abre la URL del editor: no ve ni puede editar cápsulas → asas=0 · títulos visibles=0 · url=/trabajador
+OK   CP-172 · R2 · OBS-29 · trabajador en pestaña nueva con cookie: sigue sin acceso → asas=0 · títulos=0 · url=/trabajador
+OK   CP-175 · Editor a 375 px sin desborde horizontal → 0 px · vista visible
+OK   CP-175 · A 375 px: menú Subir y barra Guardar/Descartar visibles sin desborde → barra=true · 0 px
+OK   CP-175 · Vista previa del recorrido a 375 px → 0 px
+{"aprobados":20,"fallidos":3,"total":23}

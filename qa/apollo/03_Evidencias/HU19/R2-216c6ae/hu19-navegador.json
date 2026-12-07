@@ -1,0 +1,195 @@
+{
+  "web": "http://qa-hu19-a.app.localhost:5173",
+  "fecha": "2026-12-07T21:06:42.531Z",
+  "resumen": {
+    "aprobados": 20,
+    "fallidos": 3,
+    "total": 23
+  },
+  "resultados": [
+    {
+      "cp": "CP-164",
+      "nombre": "Editor carga las 3 cápsulas sembradas y la vista del trabajador",
+      "esperado": "Bienvenida / Reglamento / Uso de EPP",
+      "obtenido": "Bienvenida / Reglamento / Uso de EPP",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-164-A_editor-inicial.png"
+    },
+    {
+      "cp": "CP-164",
+      "nombre": "Fragmento de 3 s: el modal muestra el error y no guarda",
+      "esperado": "Mensaje de mínimo 5 s; modal abierto",
+      "obtenido": "Mensaje visible",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-164-B_validacion-fragmento.png"
+    },
+    {
+      "cp": "CP-164",
+      "nombre": "La cápsula nueva aparece al final de la lista y en la vista del trabajador",
+      "esperado": "Último: Casco y barbiquejo (lista y vista)",
+      "obtenido": "Casco y barbiquejo · vista: Casco y barbiquejo",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-164-C_capsula-agregada-al-final.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "R2 · Arrastre con ratón de «Casco y barbiquejo» sobre «Bienvenida»",
+      "esperado": "«Casco y barbiquejo» queda en la posición 1",
+      "obtenido": "Bienvenida / Reglamento / Uso de EPP / Casco y barbiquejo (antes: Bienvenida / Reglamento / Uso de EPP / Casco y barbiquejo)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-167-R2_arrastre-raton-casco-y-barbiquejo.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Tras arrastrar: nuevo orden en la lista, barra fija y la vista del trabajador aún con el orden guardado",
+      "esperado": "Lista: Casco primero · barra visible · vista sin cambios con «Sin guardar»",
+      "obtenido": "Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP · barra=true · vista: Bienvenida / Reglamento / Uso de EPP / Casco y barbiquejo",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-167-A_arrastre-sin-guardar.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Guardar y recargar: el orden persiste en la lista y en la vista del trabajador",
+      "esperado": "Casco / Bienvenida / Reglamento / Uso de EPP",
+      "obtenido": "Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP · vista: Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-167-B_guardado-y-recargado.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Vista previa /recorrido muestra los pasos en el orden guardado (CA2)",
+      "esperado": "Casco → Bienvenida → Reglamento → Uso de EPP",
+      "obtenido": "135 < 222 < 288 < 369",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-167-C_vista-previa-recorrido.png"
+    },
+    {
+      "cp": "CP-168",
+      "nombre": "Reordenar con teclado (Espacio, ↑↑, Espacio) con anuncio en español",
+      "esperado": "Uso de EPP pasa a la posición 2 · anuncio «quedó en la posición…»",
+      "obtenido": "Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP · anuncio: ««Uso de EPP» quedó en la posición 4. Recuerda guardar el orden.»",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-168-A_teclado.png"
+    },
+    {
+      "cp": "CP-168",
+      "nombre": "Con cambios sin guardar, recargar pide confirmación",
+      "esperado": "Diálogo beforeunload",
+      "obtenido": "beforeunload",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-168",
+      "nombre": "Descartar restaura el orden guardado y oculta la barra",
+      "esperado": "Casco / Bienvenida / Reglamento / Uso de EPP · sin barra",
+      "obtenido": "Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP · barra=false",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-168-B_descartar.png"
+    },
+    {
+      "cp": "CP-168",
+      "nombre": "Menú «Bajar» mueve una posición y pide guardar",
+      "esperado": "Reglamento en la posición 4 · barra visible",
+      "obtenido": "Casco y barbiquejo / Bienvenida / Uso de EPP / Reglamento · barra=true",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-168",
+      "nombre": "Con orden sin guardar, Editar y Nueva cápsula quedan bloqueados",
+      "esperado": "Editar deshabilitado · Nueva cápsula deshabilitado",
+      "obtenido": "editar aria-disabled=true · nueva=true",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-168-C_menu-con-cambios-pendientes.png"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "R2 · OBS-29 · pestaña nueva con la URL pegada (cookie válida, sessionStorage vacío)",
+      "esperado": "Abre el editor sin volver a iniciar sesión y con las cápsulas",
+      "obtenido": "editor=true · asas=4 · url=/admin/capacitaciones/19190000-0000-4000-8000-000000000208/capsulas · permiso denegado=false",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-169-B_pestana-nueva-con-cookie.png"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "R2 · OBS-29 · sin sesión, la URL del editor lleva al login",
+      "esperado": "Redirige a /login sin mostrar cápsulas",
+      "obtenido": "url=/login · asas=0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-169-C_sin-sesion-al-login.png"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "R2 · Arrastre con ratón de «Uso de EPP» sobre «Casco y barbiquejo»",
+      "esperado": "«Uso de EPP» queda en la posición 1",
+      "obtenido": "Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP (antes: Casco y barbiquejo / Bienvenida / Reglamento / Uso de EPP)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-169-R2_arrastre-raton-uso-de-epp.png"
+    },
+    {
+      "cp": "CP-169",
+      "nombre": "Pestaña con versión vieja guarda: aviso de conflicto y recarga con el orden de la otra pestaña",
+      "esperado": "Aviso «otra pestaña» · lista = Uso de EPP primero",
+      "obtenido": "aviso=true · Uso de EPP / Casco y barbiquejo / Bienvenida / Reglamento",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-169-A_conflicto-pestanas.png"
+    },
+    {
+      "cp": "CP-171",
+      "nombre": "Capacitación IN_REVIEW: sin asas de arrastre ni botón Nueva cápsula",
+      "esperado": "0 asas · 0 botones",
+      "obtenido": "0 asas · 0 botones",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-171-A_en-revision-solo-lectura.png"
+    },
+    {
+      "cp": "CP-174",
+      "nombre": "Curso con 50 cápsulas: Nueva cápsula deshabilitado con aviso del máximo",
+      "esperado": "Deshabilitado · title «Máximo 50 cápsulas»",
+      "obtenido": "disabled=true · title=Máximo 50 cápsulas",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-174-A_limite-50.png"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "Trabajador abre la URL del editor: no ve ni puede editar cápsulas",
+      "esperado": "Sin lista de cápsulas ni asas",
+      "obtenido": "asas=0 · títulos visibles=0 · url=/trabajador",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-172-A_trabajador-sin-acceso.png"
+    },
+    {
+      "cp": "CP-172",
+      "nombre": "R2 · OBS-29 · trabajador en pestaña nueva con cookie: sigue sin acceso",
+      "esperado": "Sin lista de cápsulas ni asas",
+      "obtenido": "asas=0 · títulos=0 · url=/trabajador",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-172-B_trabajador-pestana-nueva.png"
+    },
+    {
+      "cp": "CP-175",
+      "nombre": "Editor a 375 px sin desborde horizontal",
+      "esperado": "scrollWidth − clientWidth = 0",
+      "obtenido": "0 px · vista visible",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-175-A_movil-375-editor.png"
+    },
+    {
+      "cp": "CP-175",
+      "nombre": "A 375 px: menú Subir y barra Guardar/Descartar visibles sin desborde",
+      "esperado": "Barra visible · 0 px",
+      "obtenido": "barra=true · 0 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-175-B_movil-375-barra-guardar.png"
+    },
+    {
+      "cp": "CP-175",
+      "nombre": "Vista previa del recorrido a 375 px",
+      "esperado": "Sin desborde",
+      "obtenido": "0 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-175-C_movil-375-recorrido.png"
+    }
+  ]
+}

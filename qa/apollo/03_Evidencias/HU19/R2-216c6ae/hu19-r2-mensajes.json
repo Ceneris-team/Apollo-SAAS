@@ -1,0 +1,99 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "fecha": "2026-12-07T21:07:49.162Z",
+  "resumen": {
+    "aprobados": 11,
+    "fallidos": 0,
+    "total": 11
+  },
+  "resultados": [
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Auth",
+      "nombre": "POST /auth/login sin contraseña",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El usuario no es válido | «password» admite hasta 1024 caracteres. | La contraseña es obligatoria | «password» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Auth",
+      "nombre": "POST /auth/login con campo extra",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El campo «hack» no está permitido. | El usuario no es válido",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Usuarios",
+      "nombre": "POST /usuarios vacío",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · «nombres» admite hasta 120 caracteres. | Los nombres son obligatorios | «nombres» debe ser un texto. | «apellidos» admite hasta 120 caracteres. | Los apellidos son obligatorios | «apellidos» debe ser un texto. | El DNI es obligatorio para usuarios nuevos | El DNI debe tener 8 dígitos numéricos | El ",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Usuarios",
+      "nombre": "POST /usuarios con email inválido y campo extra",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El campo «extra» no está permitido. | El DNI es obligatorio para usuarios nuevos | El DNI debe tener 8 dígitos numéricos | El usuario debe tener de 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo | El rol debe ser Supervisor o Trabajador | Selecciona una sede | Selecciona un área |",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Usuarios",
+      "nombre": "GET /usuarios?pagina=abc",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · «pagina» no puede ser menor que 1. | «pagina» debe ser un número entero.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Sedes",
+      "nombre": "POST /sedes vacío",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El nombre admite hasta 120 caracteres | El nombre es obligatorio | «nombre» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Empresas",
+      "nombre": "POST /empresas vacío (superadmin)",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · La razón social admite hasta 200 caracteres | La razón social es obligatoria | «razonSocial» debe ser un texto. | El RUC debe tener 11 dígitos | «ruc» debe ser un texto. | El subdominio solo admite letras minúsculas, números y guiones (sin guion al inicio ni al final, máx. 63) | «subdominio» debe se",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Empresas",
+      "nombre": "PATCH /empresas/:id/tema con color inválido",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Materiales",
+      "nombre": "PATCH límite de material con texto",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El límite máximo por archivo es 5 GB (5000 MB). | El límite debe ser mayor que cero. | El límite debe expresarse en bytes enteros.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Materiales",
+      "nombre": "POST material vacío",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · «clienteId» no es un identificador válido. | «nombre» admite hasta 240 caracteres. | «nombre» es obligatorio. | «nombre» debe ser un texto. | «bytes» no puede ser menor que 1. | «bytes» debe ser un número entero. | Cada elemento de «hashes» no tiene el formato esperado. | Cada elemento de «hashes» d",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Preguntas",
+      "nombre": "POST pregunta vacía",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · «tipo» debe ser uno de estos valores: OPCION_UNICA, OPCION_MULTIPLE, VERDADERO_FALSO. | «enunciado» admite hasta 500 caracteres. | «enunciado» es obligatorio. | «enunciado» debe ser un texto. | «explicacion» admite hasta 1000 caracteres. | «explicacion» es obligatorio. | «explicacion» debe ser un te",
+      "resultado": "Aprobado"
+    }
+  ]
+}

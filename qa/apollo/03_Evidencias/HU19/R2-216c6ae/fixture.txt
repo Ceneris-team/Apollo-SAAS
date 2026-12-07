@@ -1,0 +1,22 @@
+BEGIN
+DELETE 58
+DELETE 15
+DELETE 8
+DELETE 5
+DELETE 2
+INSERT 0 2
+INSERT 0 5
+INSERT 0 8
+INSERT 0 15
+INSERT 0 6
+INSERT 0 50
+COMMIT
+   usuario    |          rol          | subdominio 
+--------------+-----------------------+------------
+ hu19.admin.a | ADMINISTRADOR_EMPRESA | qa-hu19-a
+ hu19.admin.b | ADMINISTRADOR_EMPRESA | qa-hu19-b
+ hu19.sup1.a  | SUPERVISOR            | qa-hu19-a
+ hu19.sup2.a  | SUPERVISOR            | qa-hu19-a
+ hu19.trab.a  | TRABAJADOR            | qa-hu19-a
+(5 rows)
+

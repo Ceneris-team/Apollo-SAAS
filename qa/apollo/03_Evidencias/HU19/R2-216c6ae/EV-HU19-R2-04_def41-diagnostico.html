@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;background:#fff}h1{font-size:16px;margin:0 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%;table-layout:fixed}col.c{width:7%}col.e{width:30%}col.x{width:25%}col.o{width:29%}col.r{width:9%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{overflow-wrap:anywhere;padding:3px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top}tr:nth-child(even) td{background:#f8fafc}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+tr.fallo td{background:#fef2f2}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace;margin:6px 0}</style><h1>DEF-41 · El arrastre (ratón y teclado) deja la cápsula en otra posición</h1><div class="sub">diagnostico_hu19_r2_def41.mjs · misma página con y sin el backdrop-filter de .rounded-ds-card (a846beb) · commit 216c6ae</div><pre>== App real (con backdrop-filter) · SECTION backdrop-filter=blur(16px) top=342
+Inicial: Bienvenida / Reglamento / Uso de EPP
+Ratón «Uso de EPP» → «Bienvenida»: puntero en y=463 · tarjeta flotante en y=590 · resultado: Bienvenida / Reglamento / Uso de EPP (esperado: Uso de EPP / Bienvenida / Reglamento)
+Teclado «Uso de EPP» ↑↑: resultado: Bienvenida / Reglamento / Uso de EPP · anuncio: ««Uso de EPP» quedó en la posición 3. Recuerda guardar el orden.» (esperado: posición 1)
+== SIN backdrop-filter (control) · ninguna sección con backdrop-filter
+Inicial: Bienvenida / Reglamento / Uso de EPP
+Ratón «Uso de EPP» → «Bienvenida»: puntero en y=463 · tarjeta flotante en y=422 · resultado: Uso de EPP / Bienvenida / Reglamento (esperado: Uso de EPP / Bienvenida / Reglamento)
+Teclado «Uso de EPP» ↑↑: resultado: Uso de EPP / Bienvenida / Reglamento · anuncio: ««Uso de EPP» quedó en la posición 1. Recuerda guardar el orden.» (esperado: posición 1)
+</pre>

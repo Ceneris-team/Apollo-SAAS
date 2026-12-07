@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;background:#fff}h1{font-size:16px;margin:0 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%;table-layout:fixed}col.c{width:7%}col.e{width:30%}col.x{width:25%}col.o{width:29%}col.r{width:9%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{overflow-wrap:anywhere;padding:3px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top}tr:nth-child(even) td{background:#f8fafc}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+tr.fallo td{background:#fef2f2}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace;margin:6px 0}</style><h1>Smoke, sanity y entorno de la ronda 2</h1><div class="sub">PostgreSQL apollo-qa-db · API compilada (nest build) en :3000 · cliente Vite :5173 · commit 216c6ae</div><h1>Smoke y sanity</h1><pre>OK   SMOKE login hu19.sup1.a → 200
+OK   SMOKE login hu19.admin.a → 200
+OK   SMOKE login hu19.trab.a → 200
+OK   SMOKE login superadmin QA → 200
+OK   SMOKE /auth/me con cookie → 200 rol=SUPERVISOR
+OK   SMOKE GET capsulas curso UI (admin A) → 200 · 3 cápsulas
+OK   SMOKE GET recorrido → 200 · 3 pasos
+OK   SANITY OBS-26 · POST válido → 201
+OK   SANITY OBS-26 · título vacío en español → 400 · ["«titulo» es obligatorio."]
+OK   SANITY OBS-27 · PPT completo → 201 · {"desde":1,"hasta":null}
+OK   SANITY OBS-27 · PPT desde 999 → 400 · "Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo."
+</pre><h1>prisma migrate status</h1><pre>Loaded Prisma config from prisma.config.ts.
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo", schema "public" at "127.0.0.1:5434"
+25 migrations found in prisma/migrations
+Database schema is up to date!</pre><h1>Fixture preparar_hu19_r2_fixture.sql (empresa_id por RLS)</h1><pre>BEGIN
+DELETE 58
+DELETE 15
+DELETE 8
+DELETE 5
+DELETE 2
+INSERT 0 2
+INSERT 0 5
+INSERT 0 8
+INSERT 0 15
+INSERT 0 6
+INSERT 0 50
+COMMIT
+   usuario    |          rol          | subdominio 
+--------------+-----------------------+------------
+ hu19.admin.a | ADMINISTRADOR_EMPRESA | qa-hu19-a
+ hu19.admin.b | ADMINISTRADOR_EMPRESA | qa-hu19-b
+ hu19.sup1.a  | SUPERVISOR            | qa-hu19-a
+ hu19.sup2.a  | SUPERVISOR            | qa-hu19-a
+ hu19.trab.a  | TRABAJADOR            | qa-hu19-a
+(5 rows)
+
+</pre>

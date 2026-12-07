@@ -1,0 +1,108 @@
+OK   CP-161 · GET capsulas inicial: vacío, editable, solo materiales LISTO → 200 · 0 cápsulas · editable=true · 6 materiales · procesando=false · max=50
+OK   CP-161 · POST VIDEO 10–70 s de un MP4 de 120 s → 201 · orden 1 · {"finSeg":70,"inicioSeg":10} · versión 0→1
+OK   CP-161 · POST VIDEO sin rango toma el video completo → 201 · orden 2 · {"finSeg":60,"inicioSeg":0}
+OK   CP-161 · POST VIDEO MOV de 3 s (menor que el mínimo): se acepta completo → 201 · orden 3 · {"finSeg":3,"inicioSeg":0}
+OK   CP-162 · POST DIAPOSITIVAS PDF 2–5 de 12 páginas → 201 · orden 4 · {"desde":2,"hasta":5}
+OK   CP-162 · POST DIAPOSITIVAS PPTX sin rango toma todas → 201 · orden 5 · {"desde":1,"hasta":8}
+OK   CP-162 · R2 · OBS-27 · PPT (no se cuentan) desde 3 → rechazo explicado → 400 · «Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo.»
+OK   CP-162 · R2 · PPT (no se cuentan) sin rango = presentación completa → 201 · orden 6 · {"desde":1,"hasta":null}
+OK   CP-162 · R2 · OBS-27 · PPT con desde=999 y sin hasta → 400 · «Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo.»
+OK   CP-162 · R2 · OBS-27 · PPT con desde=1 y hasta=2 (grupo sin total) → 400 · «Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para elegir un grupo.»
+OK   CP-162 · R2 · PDF de 12 páginas con desde=999 → 400 · «El material solo tiene 12 diapositivas.»
+OK   CP-162 · POST JUEGO solo con título (reservado, sin contenido) — OBS-25 → 201 · orden 7 · {} · material=null
+OK   CP-161 · GET recorrido: los pasos siguen el orden de creación → 200 · 1:Bienvenida / 2:Segundo video completo / 3:Video corto / 4:Manual páginas 2–5 / 5:Charla completa / 6:PPT antiguo desde la 3 / 7:Juego de repaso · videoSeg=123
+OK   CP-161 · BD: orden 1..n sin huecos tras crear → 1,2,3,4,5,6,7
+OK   CP-163 · POST rechaza: título vacío → 400 · ««titulo» es obligatorio.»
+OK   CP-163 · POST rechaza: título solo espacios → 400 · ««titulo» es obligatorio.»
+OK   CP-163 · POST rechaza: título de 121 caracteres → 400 · ««titulo» admite hasta 120 caracteres.»
+OK   CP-163 · POST rechaza: fin del fragmento > duración (121 s de 120) → 400 · «El fragmento debe estar entre 0 y 120 segundos.»
+OK   CP-163 · POST rechaza: fragmento de 4 s (mínimo 5) → 400 · «El fragmento debe durar al menos 5 segundos.»
+OK   CP-163 · POST rechaza: inicio mayor que fin → 400 · «El inicio debe ser menor que el fin.»
+OK   CP-163 · POST rechaza: inicio negativo → 400 · ««inicioSeg» no puede ser menor que 0.»
+OK   CP-163 · POST rechaza: más de 3 decimales → 400 · ««inicioSeg» debe ser un número.»
+OK   CP-163 · POST rechaza: video recortado por páginas → 400 · «Un video se recorta por segundos, no por páginas.»
+OK   CP-163 · POST rechaza: material en PROCESANDO → 400 · «El material todavía no está listo. Espera a que termine su procesamiento.»
+OK   CP-163 · POST rechaza: VIDEO con un PDF → 400 · «Para una cápsula de video selecciona un MP4 o MOV.»
+OK   CP-163 · POST rechaza: DIAPOSITIVAS con un MP4 → 400 · «Para una cápsula de diapositivas selecciona un PDF, PPT o PPTX.»
+OK   CP-163 · POST rechaza: diapositivas hasta 13 de 12 → 400 · «El material solo tiene 12 diapositivas.»
+OK   CP-163 · POST rechaza: diapositivas desde 5 hasta 3 → 400 · «El rango de diapositivas no es válido.»
+OK   CP-163 · POST rechaza: diapositivas por segundos → 400 · «Las diapositivas se seleccionan por número, no por segundos.»
+OK   CP-163 · POST rechaza: VIDEO sin material → 400 · «Selecciona el material de la cápsula.»
+OK   CP-163 · POST rechaza: JUEGO con material → 400 · «Una cápsula de juego no usa material.»
+OK   CP-163 · POST rechaza: JUEGO con rango → 400 · «Una cápsula de juego no admite rango.»
+OK   CP-163 · POST rechaza: tipo inexistente AUDIO → 400 · ««tipo» debe ser uno de estos valores: VIDEO, DIAPOSITIVAS, JUEGO.»
+OK   CP-163 · POST rechaza: campo no permitido (orden) → 400 · «El campo «orden» no está permitido.»
+OK   CP-163 · POST rechaza: material de otra capacitación (sup A2) → 404 · «El material no pertenece a esta capacitación.»
+OK   CP-163 · POST rechaza: material inexistente → 404 · «El material no pertenece a esta capacitación.»
+OK   CP-163 · Límites válidos: título de 120 caracteres y fragmento de 5 s exactos → 201 · orden 8
+OK   CP-163 · BD: los rechazos no dejaron cápsulas ni huecos → 1,2,3,4,5,6,7,8
+OK   CP-163 · R2 · OBS-26 · Mensajes de validación de DTO en español → Todos en español (22 rechazos)
+OK   CP-163 · R2 · OBS-26 · mensaje: título vacío → 400 · ««titulo» es obligatorio.»
+OK   CP-163 · R2 · OBS-26 · mensaje: inicio mayor que fin → 400 · «El inicio debe ser menor que el fin.»
+OK   CP-163 · R2 · OBS-26 · mensaje: inicio igual a fin → 400 · «El inicio debe ser menor que el fin.»
+OK   CP-163 · R2 · OBS-26 · mensaje: fragmento de 4 s (sigue la regla de 5 s) → 400 · «El fragmento debe durar al menos 5 segundos.»
+OK   CP-163 · R2 · OBS-26 · mensaje: campo no permitido (orden) → 400 · «El campo «orden» no está permitido.»
+OK   CP-163 · R2 · OBS-26 · mensaje: título de 121 caracteres → 400 · ««titulo» admite hasta 120 caracteres.»
+OK   CP-163 · R2 · OBS-26 · mensaje: tipo inexistente AUDIO → 400 · ««tipo» debe ser uno de estos valores: VIDEO, DIAPOSITIVAS, JUEGO.»
+OK   CP-163 · R2 · BD: los rechazos adicionales no dejaron cápsulas → 1,2,3,4,5,6,7,8
+OK   CP-165 · PUT orden con una permutación válida → 200 · versión 8→9
+OK   CP-165 · GET recorrido refleja el nuevo orden (vista del trabajador) → Manual páginas 2–5 / Bienvenida / Juego de repaso / Segundo video completo / Video corto / yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy / PPT antiguo desde la 3 / Charla completa
+OK   CP-165 · Otro usuario (admin A) ve el mismo orden guardado → 200 · 1,2,3,4,5,6,7,8
+OK   CP-165 · BD: orden 1..n sin huecos tras reordenar → 1,2,3,4,5,6,7,8
+OK   CP-166 · PUT orden rechaza: falta una cápsula → 400 · «El orden enviado no coincide con las cápsulas actuales. Recarga el recorrido.»
+OK   CP-166 · PUT orden rechaza: id duplicado → 400 · ««ids» no puede tener elementos repetidos.»
+OK   CP-166 · R2 · OBS-26 · id duplicado en español → «ids» no puede tener elementos repetidos.
+OK   CP-166 · PUT orden rechaza: una cápsula de otra empresa en lugar de una propia → 400 · «El orden enviado no coincide con las cápsulas actuales. Recarga el recorrido.»
+OK   CP-166 · PUT orden rechaza: una de más (de otra capacitación) → 400 · «El orden enviado no coincide con las cápsulas actuales. Recarga el recorrido.»
+OK   CP-166 · PUT orden rechaza: sin versión → 400 · ««version» no puede ser menor que 0. | «version» debe ser un número entero.»
+OK   CP-166 · R2 · OBS-26 · falta de versión en español → «version» no puede ser menor que 0. | «version» debe ser un número entero.
+OK   CP-166 · PUT orden rechaza: id que no es UUID → 400 · «Cada elemento de «ids» no es un identificador válido.»
+OK   CP-166 · R2 · OBS-26 · todos los rechazos de PUT orden en español → Ninguno en inglés
+OK   CP-166 · Los rechazos no alteraron orden ni versión → versión 9 · mismo orden=true
+OK   CP-169 · PUT orden con versión vieja → 409 · «El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   CP-169 · POST con versión vieja → 409 · «El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   CP-169 · PATCH con versión vieja → 409 · «El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   CP-169 · DELETE con versión vieja → 409 · «El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   CP-169 · Los 409 no modificaron nada → versión 9 · 8 cápsulas
+OK   CP-169 · Dos PUT orden simultáneos con la misma versión → 200+409
+OK   CP-169 · Queda el orden del que ganó y la versión sube una sola vez → versión 10
+OK   CP-169 · 5 POST simultáneos sin versión → 201,201,201,201,201 · BD 1,2,3,4,5,6,7,8,9,10,11,12,13
+OK   CP-170 · PATCH título y descripción vacía → null; rango y orden se mantienen → 200 · Bienvenida editada · desc=null · {"finSeg":70,"inicioSeg":10} · orden 7→7
+OK   CP-170 · PATCH solo inicio conserva el fin anterior → 200 · {"finSeg":70,"inicioSeg":20}
+OK   CP-170 · PATCH cambio de material reinicia el rango al archivo completo → 200 · {"finSeg":60,"inicioSeg":0} · segundo.mp4
+OK   CP-170 · PATCH a un material de otro tipo (VIDEO → PDF) → 400 · «Para una cápsula de video selecciona un MP4 o MOV.»
+OK   CP-170 · PATCH no permite cambiar el tipo → 400 · «El campo «tipo» no está permitido.»
+OK   CP-170 · PATCH JUEGO con material → 400 · «Una cápsula de juego no usa material.»
+OK   CP-170 · DELETE de la cápsula 6 de 13 compacta el orden → 200 · 12 cápsulas · BD 1,2,3,4,5,6,7,8,9,10,11,12
+OK   CP-170 · DELETE de una cápsula ya eliminada → 404 · «Cápsula no encontrada.»
+OK   CP-170 · DELETE de una cápsula de otra capacitación por esta ruta → 404 · «Cápsula no encontrada.»
+OK   CP-170 · Id de capacitación que no es UUID → 400 · «Validation failed (uuid is expected)»
+OK   CP-171 · IN_REVIEW: GET muestra el recorrido en solo lectura → 200 · editable=false
+OK   CP-171 · IN_REVIEW: POST rechazado → 409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»
+OK   CP-171 · IN_REVIEW: PATCH rechazado → 409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»
+OK   CP-171 · IN_REVIEW: PUT rechazado → 409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»
+OK   CP-171 · IN_REVIEW: DELETE rechazado → 409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»
+OK   CP-171 · IN_REVIEW: la cápsula sigue intacta → 1 · Revisión 1
+OK   CP-171 · PUBLISHED: GET muestra el recorrido en solo lectura → 200 · editable=false
+OK   CP-171 · PUBLISHED: POST rechazado → 409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»
+OK   CP-171 · PUBLISHED: PATCH rechazado → 409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»
+OK   CP-171 · PUBLISHED: PUT rechazado → 409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»
+OK   CP-171 · PUBLISHED: DELETE rechazado → 409 · «Solo puedes modificar las cápsulas de un borrador o una capacitación observada.»
+OK   CP-171 · PUBLISHED: la cápsula sigue intacta → 1 · Publicada 1
+OK   CP-171 · OBSERVED: sí se puede crear → 201 · orden 1
+OK   CP-172 · TRABAJADOR en las 6 rutas del curso de sup A1 → 403,403,403,403,403,403
+OK   CP-172 · SUPERADMIN en las 6 rutas del curso de sup A1 → 403,403,403,403,403,403
+OK   CP-172 · sin sesión en las 6 rutas del curso de sup A1 → 401,401,401,401,401,401
+OK   CP-172 · supervisor A2 (no la creó) en las 6 rutas del curso de sup A1 → 404,404,404,404,404,404
+OK   CP-172 · Supervisor A1 en el curso de supervisor A2 → 404 · «La capacitación no existe o no tienes acceso.»
+OK   CP-172 · Administrador A en el curso de su supervisor → 200
+OK   CP-172 · BD: ningún intento sin permiso creó cápsulas «Intruso» → 0
+OK   CP-173 · Admin empresa B en las 6 rutas de un curso de empresa A → 404,404,404,404,404,404
+OK   CP-173 · Admin empresa A en las 6 rutas de un curso de empresa B → 404,404,404,404,404,404
+OK   CP-173 · PATCH de la cápsula de B usando un curso propio en la ruta → 404 · «Cápsula no encontrada.»
+OK   CP-173 · POST en curso propio con un material de empresa B → 404 · «El material no pertenece a esta capacitación.»
+OK   CP-173 · BD: la cápsula de B sigue intacta → Cápsula B · orden 1
+OK   CP-174 · Curso con 50 cápsulas informa el máximo → 200 · 50 · max 50
+OK   CP-174 · POST de la cápsula 51 → 400 · «Una capacitación admite hasta 50 cápsulas.»
+OK   CP-174 · Reordenar las 50 (máximo del DTO) → 200 · primera=Juego 50
+{"aprobados":107,"fallidos":0,"total":107}
