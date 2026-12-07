@@ -1,0 +1,374 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "fecha": "2026-12-07T15:47:10.490Z",
+  "auditoria": {
+    "antes": "0",
+    "despues": "0"
+  },
+  "resultados": [
+    {
+      "cp": "CP-331",
+      "nombre": "Guardar colores válidos en mayúsculas y con espacios",
+      "esperado": "200 · en minúsculas",
+      "obtenido": "200 · #6d28d9 / #0e7490",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-331",
+      "nombre": "La respuesta devuelve solo id y colores",
+      "esperado": "id, colorPrimario, colorAcento",
+      "obtenido": "id, colorPrimario, colorAcento",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = \"#fff\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = \"#fff\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = \"red\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = \"red\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = \"#GGGGGG\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = \"#GGGGGG\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = \"6d28d9\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = \"6d28d9\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = \"#6d28d9ff\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = \"#6d28d9ff\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = \"rgb(0,0,0)\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = \"rgb(0,0,0)\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = \"#000000; --x:1\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = \"#000000; --x:1\"",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = 123",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB | «colorPrimario» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = 123",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB | «colorAcento» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = [\"#000000\"]",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB | «colorPrimario» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = [\"#000000\"]",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB | «colorAcento» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = {\"a\":1}",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB | «colorPrimario» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = {\"a\":1}",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB | «colorAcento» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorPrimario = true",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB | «colorPrimario» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "colorAcento = true",
+      "esperado": "400",
+      "obtenido": "400 El color debe tener el formato #RRGGBB | «colorAcento» debe ser un texto.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-332",
+      "nombre": "Los rechazos no cambian lo guardado",
+      "esperado": "#6d28d9 / #0e7490",
+      "obtenido": "#6d28d9 / #0e7490",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "colorPrimario #ffe066",
+      "esperado": "400",
+      "obtenido": "400 El color primario es demasiado claro: el texto blanco encima no se leería (contraste mínimo 4.5:1)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "colorAcento #ffe066",
+      "esperado": "400",
+      "obtenido": "400 El color de acento es demasiado claro para enlaces y textos sobre blanco (contraste mínimo 4.5:1)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "colorPrimario #777777",
+      "esperado": "400",
+      "obtenido": "400 El color primario es demasiado claro: el texto blanco encima no se leería (contraste mínimo 4.5:1)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "colorAcento #777777",
+      "esperado": "400",
+      "obtenido": "400 El color de acento es demasiado claro para enlaces y textos sobre blanco (contraste mínimo 4.5:1)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "colorPrimario #ffffff",
+      "esperado": "400",
+      "obtenido": "400 El color primario es demasiado claro: el texto blanco encima no se leería (contraste mínimo 4.5:1)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "colorPrimario #767676",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "colorAcento #767676",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "colorPrimario #000000",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-333",
+      "nombre": "Un color válido y otro sin contraste: no se guarda ninguno",
+      "esperado": "400 · sin cambios",
+      "obtenido": "400 · #6d28d9 / #0e7490",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-334",
+      "nombre": "Campo ausente no cambia",
+      "esperado": "#14532d / #0e7490",
+      "obtenido": "#14532d / #0e7490",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-334",
+      "nombre": "null vuelve al color por defecto",
+      "esperado": "#14532d / null",
+      "obtenido": "200 · #14532d / null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-334",
+      "nombre": "'' vuelve al color por defecto",
+      "esperado": "null / null",
+      "obtenido": "200 · null / null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-334",
+      "nombre": "Cuerpo vacío no falla ni cambia",
+      "esperado": "200 · null / null",
+      "obtenido": "200 · null / null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-334",
+      "nombre": "Campos ajenos no se escriben",
+      "esperado": "razón social intacta",
+      "obtenido": "400 El campo «razonSocial» no está permitido. | El campo «estado» no está permitido. · QA HT08 Empresa A SAC",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-335",
+      "nombre": "admin no puede cambiar el tema",
+      "esperado": "403",
+      "obtenido": "403 No tienes permiso para realizar esta acción",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-335",
+      "nombre": "supervisor no puede cambiar el tema",
+      "esperado": "403",
+      "obtenido": "403 No tienes permiso para realizar esta acción",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-335",
+      "nombre": "trabajador no puede cambiar el tema",
+      "esperado": "403",
+      "obtenido": "403 No tienes permiso para realizar esta acción",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-335",
+      "nombre": "admin de otra empresa no puede cambiar el tema",
+      "esperado": "403",
+      "obtenido": "403 No tienes permiso para realizar esta acción",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-335",
+      "nombre": "Sin sesión",
+      "esperado": "401",
+      "obtenido": "401 Tu sesión no es válida o expiró. Inicia sesión nuevamente.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-335",
+      "nombre": "Empresa inexistente",
+      "esperado": "404",
+      "obtenido": "404 La empresa no existe",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-335",
+      "nombre": "Id inválido",
+      "esperado": "400",
+      "obtenido": "400 Validation failed (uuid v 4 is expected)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-335",
+      "nombre": "Los intentos denegados no cambian el tema",
+      "esperado": "#6d28d9 / #0e7490",
+      "obtenido": "#6d28d9 / #0e7490",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "/auth/me de admin trae la marca de su empresa",
+      "esperado": "#6d28d9 / #0e7490",
+      "obtenido": "200 · QA HT08 Empresa A SAC · #6d28d9 / #0e7490",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "/auth/me de supervisor trae la marca de su empresa",
+      "esperado": "#6d28d9 / #0e7490",
+      "obtenido": "200 · QA HT08 Empresa A SAC · #6d28d9 / #0e7490",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "/auth/me de trabajador trae la marca de su empresa",
+      "esperado": "#6d28d9 / #0e7490",
+      "obtenido": "200 · QA HT08 Empresa A SAC · #6d28d9 / #0e7490",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-339",
+      "nombre": "La empresa B no recibe colores de A",
+      "esperado": "colores null",
+      "obtenido": "QA HT08 Empresa B SAC · null / null",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-339",
+      "nombre": "El superadmin no tiene empresa",
+      "esperado": "empresa null",
+      "obtenido": "null",
+      "resultado": "Aprobado"
+    }
+  ]
+}

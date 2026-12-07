@@ -1,0 +1,930 @@
+{
+  "fecha": "2026-12-07T15:53:25.278Z",
+  "entradas": 39,
+  "docs": {
+    "Fundamentos/Introducción": {
+      "texto": 2024,
+      "ejemplos": 0,
+      "botonesCodigo": 0,
+      "bloquesCodigo": 2,
+      "filasProps": 0
+    },
+    "Fundamentos/Tokens": {
+      "texto": 1640,
+      "ejemplos": 2,
+      "botonesCodigo": 1,
+      "bloquesCodigo": 0,
+      "filasProps": 0
+    },
+    "Componentes/ActionMenu": {
+      "texto": 500,
+      "ejemplos": 2,
+      "botonesCodigo": 1,
+      "bloquesCodigo": 0,
+      "filasProps": 2
+    },
+    "Componentes/Button": {
+      "texto": 1081,
+      "ejemplos": 18,
+      "botonesCodigo": 9,
+      "bloquesCodigo": 0,
+      "filasProps": 7
+    },
+    "Componentes/Datos": {
+      "texto": 1116,
+      "ejemplos": 12,
+      "botonesCodigo": 6,
+      "bloquesCodigo": 0,
+      "filasProps": 5
+    },
+    "Componentes/Formularios": {
+      "texto": 961,
+      "ejemplos": 14,
+      "botonesCodigo": 7,
+      "bloquesCodigo": 0,
+      "filasProps": 6
+    },
+    "Componentes/Modal": {
+      "texto": 1024,
+      "ejemplos": 12,
+      "botonesCodigo": 6,
+      "bloquesCodigo": 0,
+      "filasProps": 6
+    },
+    "Primitivas shadcn/Catálogo": {
+      "texto": 711,
+      "ejemplos": 12,
+      "botonesCodigo": 6,
+      "bloquesCodigo": 0,
+      "filasProps": 0
+    }
+  },
+  "cobertura": [
+    {
+      "archivo": "ActionMenu.tsx",
+      "exportados": [
+        "ActionMenu"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "Button.tsx",
+      "exportados": [
+        "Button",
+        "IconButton"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "Combobox.tsx",
+      "exportados": [
+        "Combobox"
+      ],
+      "faltan": [
+        "Combobox"
+      ]
+    },
+    {
+      "archivo": "DataDisplay.tsx",
+      "exportados": [
+        "StatusBadge",
+        "StatCard",
+        "Avatar",
+        "DataPanel",
+        "DataTable",
+        "EmptyState",
+        "Pagination",
+        "PageHeader"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "Dialogs.tsx",
+      "exportados": [
+        "ConfirmDialog",
+        "CredentialDialog"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "Field.tsx",
+      "exportados": [
+        "Select",
+        "Field",
+        "Alerta"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "Modal.tsx",
+      "exportados": [
+        "Modal"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "sonner.tsx",
+      "exportados": [
+        "Toaster"
+      ],
+      "faltan": [
+        "Toaster"
+      ]
+    },
+    {
+      "archivo": "UsoLimite.tsx",
+      "exportados": [
+        "BarraUso",
+        "BarraUsoCompacta"
+      ],
+      "faltan": [
+        "BarraUso",
+        "BarraUsoCompacta"
+      ]
+    },
+    {
+      "archivo": "base/avatar.tsx",
+      "exportados": [
+        "Avatar",
+        "AvatarImage",
+        "AvatarFallback",
+        "AvatarBadge",
+        "AvatarGroup",
+        "AvatarGroupCount"
+      ],
+      "faltan": [
+        "AvatarImage",
+        "AvatarBadge",
+        "AvatarGroup",
+        "AvatarGroupCount"
+      ]
+    },
+    {
+      "archivo": "base/badge.tsx",
+      "exportados": [
+        "Badge"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "base/button.tsx",
+      "exportados": [
+        "Button"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "base/card.tsx",
+      "exportados": [
+        "Card",
+        "CardHeader",
+        "CardFooter",
+        "CardTitle",
+        "CardAction",
+        "CardDescription",
+        "CardContent"
+      ],
+      "faltan": [
+        "CardFooter",
+        "CardAction"
+      ]
+    },
+    {
+      "archivo": "base/dialog.tsx",
+      "exportados": [
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogFooter",
+        "DialogHeader",
+        "DialogOverlay",
+        "DialogPortal",
+        "DialogTitle",
+        "DialogTrigger"
+      ],
+      "faltan": [
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogFooter",
+        "DialogHeader",
+        "DialogOverlay",
+        "DialogPortal",
+        "DialogTitle",
+        "DialogTrigger"
+      ]
+    },
+    {
+      "archivo": "base/dropdown-menu.tsx",
+      "exportados": [
+        "DropdownMenu",
+        "DropdownMenuPortal",
+        "DropdownMenuTrigger",
+        "DropdownMenuContent",
+        "DropdownMenuGroup",
+        "DropdownMenuLabel",
+        "DropdownMenuItem",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuRadioGroup",
+        "DropdownMenuRadioItem",
+        "DropdownMenuSeparator",
+        "DropdownMenuShortcut",
+        "DropdownMenuSub",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuSubContent"
+      ],
+      "faltan": [
+        "DropdownMenuPortal",
+        "DropdownMenuTrigger",
+        "DropdownMenuContent",
+        "DropdownMenuGroup",
+        "DropdownMenuLabel",
+        "DropdownMenuItem",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuRadioGroup",
+        "DropdownMenuRadioItem",
+        "DropdownMenuSeparator",
+        "DropdownMenuShortcut",
+        "DropdownMenuSub",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuSubContent"
+      ]
+    },
+    {
+      "archivo": "base/input.tsx",
+      "exportados": [
+        "Input"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "base/label.tsx",
+      "exportados": [
+        "Label"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "base/progress.tsx",
+      "exportados": [
+        "Progress"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "base/separator.tsx",
+      "exportados": [
+        "Separator"
+      ],
+      "faltan": []
+    },
+    {
+      "archivo": "base/table.tsx",
+      "exportados": [
+        "Table",
+        "TableHeader",
+        "TableBody",
+        "TableFooter",
+        "TableHead",
+        "TableRow",
+        "TableCell",
+        "TableCaption"
+      ],
+      "faltan": [
+        "TableFooter",
+        "TableCaption"
+      ]
+    },
+    {
+      "archivo": "base/tooltip.tsx",
+      "exportados": [
+        "Tooltip",
+        "TooltipTrigger",
+        "TooltipContent",
+        "TooltipProvider"
+      ],
+      "faltan": [
+        "TooltipProvider"
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "cp": "CP-344",
+      "nombre": "Fundamentos/Introducción › Docs carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Fundamentos/Tokens › Docs carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Fundamentos/Tokens › Colores carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/ActionMenu › Docs carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/ActionMenu › Básico carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › Docs carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › Primario carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › Variantes carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › Con icono carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › Cargando carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › Deshabilitado carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › Bloque (pie de modal) carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › Como enlace (asChild) carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Button › IconButton carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Datos › Docs carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Datos › PageHeader carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Datos › StatCard carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Datos › StatusBadge y Avatar carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Datos › DataPanel + DataTable carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Datos › EmptyState carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Formularios › Docs carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Formularios › Campo carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Formularios › Con error carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Formularios › Select carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Formularios › Deshabilitado carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Formularios › Alerta carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Formularios › Formulario completo carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Modal › Docs carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Modal › Básico carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Modal › Sin cierre ligero carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Modal › Encabezado con icono carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Modal › ConfirmDialog carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Componentes/Modal › CredentialDialog carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Primitivas shadcn/Catálogo › Docs carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Primitivas shadcn/Catálogo › Card carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Primitivas shadcn/Catálogo › Badge carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Primitivas shadcn/Catálogo › Progress carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Primitivas shadcn/Catálogo › Table carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Primitivas shadcn/Catálogo › Avatar, Tooltip, Input, Separator, Button carga",
+      "esperado": "renderiza sin errores",
+      "obtenido": "renderiza",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componentes/ActionMenu: ejemplos y código",
+      "esperado": "≥ 1 ejemplo y «Show code»",
+      "obtenido": "2 ejemplos · 1 «Show code» · 2 filas de props",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componentes/Button: ejemplos y código",
+      "esperado": "≥ 1 ejemplo y «Show code»",
+      "obtenido": "18 ejemplos · 9 «Show code» · 7 filas de props",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componentes/Datos: ejemplos y código",
+      "esperado": "≥ 1 ejemplo y «Show code»",
+      "obtenido": "12 ejemplos · 6 «Show code» · 5 filas de props",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componentes/Formularios: ejemplos y código",
+      "esperado": "≥ 1 ejemplo y «Show code»",
+      "obtenido": "14 ejemplos · 7 «Show code» · 6 filas de props",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componentes/Modal: ejemplos y código",
+      "esperado": "≥ 1 ejemplo y «Show code»",
+      "obtenido": "12 ejemplos · 6 «Show code» · 6 filas de props",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Primitivas shadcn/Catálogo: ejemplos y código",
+      "esperado": "≥ 1 ejemplo y «Show code»",
+      "obtenido": "12 ejemplos · 6 «Show code» · 0 filas de props",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Button»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "Button Componentes | Avatar, Tooltip, Input, Separator, Button Primitivas shadcn Catálogo",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Modal»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "Modal Componentes | Bloque (pie de modal) Componentes Button",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «ConfirmDialog»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "ConfirmDialog Componentes Modal",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-343_buscar_ConfirmDialog.png"
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «CredentialDialog»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "CredentialDialog Componentes Modal",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «ActionMenu»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "ActionMenu Componentes",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «IconButton»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "IconButton Componentes Button",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «StatCard»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "StatCard Componentes Datos",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «DataTable»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "DataPanel + DataTable Componentes Datos",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «EmptyState»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "EmptyState Componentes Datos",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Select»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "Select Componentes Formularios",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Alerta»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "Alerta Componentes Formularios",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Card»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "Card Primitivas shadcn Catálogo | StatCard Componentes Datos",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Badge»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "Badge Primitivas shadcn Catálogo | StatusBadge y Avatar Componentes Datos",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Tooltip»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "Avatar, Tooltip, Input, Separator, Button Primitivas shadcn Catálogo",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Combobox»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "sin resultados",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-343_buscar_Combobox.png"
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «UsoLimite»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "sin resultados",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-343_buscar_UsoLimite.png"
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Buscar «Toaster»",
+      "esperado": "aparece en los resultados",
+      "obtenido": "sin resultados",
+      "resultado": "Fallido",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido Button.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "documentado",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido Modal.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "documentado",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido ActionMenu.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "documentado",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido Field.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "documentado",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido DataDisplay.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "documentado",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido Dialogs.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "documentado",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido Combobox.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "sin documentación (Combobox)",
+      "resultado": "Fallido",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido UsoLimite.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "sin documentación (BarraUso, BarraUsoCompacta)",
+      "resultado": "Fallido",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-343",
+      "nombre": "Componente compartido sonner.tsx documentado",
+      "esperado": "presente en el catálogo",
+      "obtenido": "sin documentación (Toaster)",
+      "resultado": "Fallido",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Tema de empresa «apollo» cambia el Button",
+      "esperado": "#173e5c · rgb(23, 62, 92)",
+      "obtenido": "#173e5c · rgb(23, 62, 92)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-344_tema_apollo.png"
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Tema de empresa «vino» cambia el Button",
+      "esperado": "#7a1f5c · rgb(122, 31, 92)",
+      "obtenido": "#7a1f5c · rgb(122, 31, 92)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-344_tema_vino.png"
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Tema de empresa «verde» cambia el Button",
+      "esperado": "#14532d · rgb(20, 83, 45)",
+      "obtenido": "#14532d · rgb(20, 83, 45)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-344_tema_verde.png"
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Tema de empresa «naranja» cambia el Button",
+      "esperado": "#9a3412 · rgb(154, 52, 18)",
+      "obtenido": "#9a3412 · rgb(154, 52, 18)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-344_tema_naranja.png"
+    },
+    {
+      "cp": "CP-344",
+      "nombre": "Apariencia oscura con tema de empresa",
+      "esperado": "clase dark",
+      "obtenido": "dark",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-344_oscuro.png"
+    },
+    {
+      "cp": "CP-342",
+      "nombre": "Catálogo · DataTable con tema naranja: primera columna",
+      "esperado": "no queda en el azul Apollo",
+      "obtenido": "rgb(23, 62, 92)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-342_catalogo_datatable_naranja.png"
+    }
+  ]
+}

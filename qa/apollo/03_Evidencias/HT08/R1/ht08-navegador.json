@@ -1,0 +1,471 @@
+{
+  "fecha": "2026-12-07T15:51:19.066Z",
+  "resultados": [
+    {
+      "cp": "CP-336",
+      "nombre": "Sin tema: campos vacíos, Guardar deshabilitado y vista previa Apollo",
+      "esperado": "'' · '' · deshabilitado · #173e5c",
+      "obtenido": "'' · '' · deshabilitado · #173e5c",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-336",
+      "nombre": "Color sin contraste: avisa y bloquea Guardar",
+      "esperado": "aviso 4.5:1 · deshabilitado · previa sin cambiar",
+      "obtenido": "Muy claro: contraste 1.3:1 con el blanco (mínimo 4.5:1) · deshabilitado · #173e5c",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-336_sin_contraste.png"
+    },
+    {
+      "cp": "CP-336",
+      "nombre": "Formato incompleto: avisa y bloquea",
+      "esperado": "Usa el formato #RRGGBB",
+      "obtenido": "Usa el formato #RRGGBB",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-336",
+      "nombre": "Vista previa usa los colores escritos",
+      "esperado": "botón #14532d · enlace #9d174d",
+      "obtenido": "#14532d · #9d174d",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-336_vista_previa.png"
+    },
+    {
+      "cp": "CP-336",
+      "nombre": "La vista previa no tiñe la página del superadmin",
+      "esperado": "primary #173e5c",
+      "obtenido": "#173e5c",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-336",
+      "nombre": "Restablecer deja el campo vacío",
+      "esperado": "''",
+      "obtenido": "''",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-336",
+      "nombre": "Al reabrir muestra lo guardado",
+      "esperado": "#14532d · #9d174d",
+      "obtenido": "#14532d · #9d174d",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "admin: variables de la empresa",
+      "esperado": "--primary #14532d · --accent-strong #9d174d",
+      "obtenido": "#14532d · #9d174d",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-337_admin.png"
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "supervisor: variables de la empresa",
+      "esperado": "--primary #14532d · --accent-strong #9d174d",
+      "obtenido": "#14532d · #9d174d",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-337_supervisor.png"
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "trabajador: variables de la empresa",
+      "esperado": "--primary #14532d · --accent-strong #9d174d",
+      "obtenido": "#14532d · #9d174d",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-337_trabajador.png"
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "Botón principal del admin usa el primario",
+      "esperado": "fondo #14532d",
+      "obtenido": "texto #ffffff sobre #14532d (9.11:1)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "Navegación activa usa el acento",
+      "esperado": "texto #9d174d",
+      "obtenido": "texto #9d174d sobre #f5e8ed (6.63:1)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "El anillo de foco usa el acento",
+      "esperado": "--ring #9d174d",
+      "obtenido": "#9d174d · Inicio",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-342",
+      "nombre": "Nombre de la empresa en la cabecera sigue el tema",
+      "esperado": "distinto del azul Apollo #173e5c",
+      "obtenido": "texto #173e5c sobre #f5f9fb (10.55:1)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-342_cabecera_y_tabla.png"
+    },
+    {
+      "cp": "CP-342",
+      "nombre": "Recuadro de iniciales de la empresa sigue el tema",
+      "esperado": "distinto del azul fijo #327aa4",
+      "obtenido": "texto #ffffff sobre #327aa4 (4.71:1)",
+      "resultado": "Fallido",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-342",
+      "nombre": "Primera columna de la tabla sigue el tema o un token",
+      "esperado": "distinto del azul Apollo #173e5c",
+      "obtenido": "texto #173e5c sobre #f6f9fa (10.57:1)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-342_tabla_con_tema.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "Icono del indicador «Total usuarios» con tema de empresa",
+      "esperado": "≥ 3:1",
+      "obtenido": "texto #ffffff sobre #14532d (9.11:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_iconos_indicadores.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "Icono del indicador «Activos» con tema de empresa",
+      "esperado": "≥ 3:1",
+      "obtenido": "texto #147a5b sobre #14532d (1.72:1)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-341_iconos_indicadores.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "Icono del indicador «Inactivos» con tema de empresa",
+      "esperado": "≥ 3:1",
+      "obtenido": "texto #ffffff sobre #14532d (9.11:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_iconos_indicadores.png"
+    },
+    {
+      "cp": "CP-338",
+      "nombre": "Sesión abierta recibe el tema nuevo sin recargar (tras interactuar)",
+      "esperado": "#9a3412 · #0f766e",
+      "obtenido": "#9a3412 · #0f766e · botón #9a3412",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-338_sesion_abierta.png"
+    },
+    {
+      "cp": "CP-338",
+      "nombre": "Al recargar se aplica el tema nuevo",
+      "esperado": "#9a3412 · #0f766e",
+      "obtenido": "#9a3412 · #0f766e",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-338",
+      "nombre": "Quitar el tema devuelve Apollo",
+      "esperado": "#173e5c · #23658c · sin variables en <html>",
+      "obtenido": "#173e5c · #23658c · «»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-339",
+      "nombre": "La empresa B ve el tema Apollo",
+      "esperado": "#173e5c · #23658c",
+      "obtenido": "#173e5c · #23658c",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-339_empresa_B.png"
+    },
+    {
+      "cp": "CP-339",
+      "nombre": "El superadmin ve el tema Apollo",
+      "esperado": "#173e5c · #23658c",
+      "obtenido": "#173e5c · #23658c",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-340",
+      "nombre": "Tras cerrar sesión el login no conserva el tema",
+      "esperado": "#173e5c · sin variables",
+      "obtenido": "#173e5c · «»",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-340_login_sin_tema.png"
+    },
+    {
+      "cp": "CP-340",
+      "nombre": "El siguiente usuario de otra empresa no hereda el tema",
+      "esperado": "#173e5c · #23658c",
+      "obtenido": "#173e5c · #23658c",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-340",
+      "nombre": "Sesión perdida: el login no conserva el tema",
+      "esperado": "#173e5c · sin variables",
+      "obtenido": "#173e5c · «»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "empresa (#14532d) · light (sistema): modo aplicado",
+      "esperado": "claro",
+      "obtenido": "claro",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_empresa_light.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "empresa · light: texto del botón principal",
+      "esperado": "≥ 4.5:1",
+      "obtenido": "texto #ffffff sobre #14532d (9.11:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_empresa_light.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "empresa · light: opción activa del menú",
+      "esperado": "≥ 4.5:1",
+      "obtenido": "texto #9d174d sobre #f5e8ed (6.63:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_empresa_light.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "empresa (#14532d) · dark (sistema): modo aplicado",
+      "esperado": "oscuro",
+      "obtenido": "oscuro",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_empresa_dark.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "empresa · dark: texto del botón principal",
+      "esperado": "≥ 4.5:1",
+      "obtenido": "texto #101827 sobre #a1baab (8.57:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_empresa_dark.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "empresa · dark: opción activa del menú",
+      "esperado": "≥ 4.5:1",
+      "obtenido": "texto #ddaec1 sobre #333647 (6.19:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_empresa_dark.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "limite (#767676) · light (sistema): modo aplicado",
+      "esperado": "claro",
+      "obtenido": "claro",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_limite_light.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "limite · light: texto del botón principal",
+      "esperado": "≥ 4.5:1",
+      "obtenido": "texto #ffffff sobre #767676 (4.54:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_limite_light.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "limite · light: opción activa del menú",
+      "esperado": "≥ 4.5:1",
+      "obtenido": "texto #767676 sobre #f1f1f1 (4.02:1)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-341_limite_light.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "limite (#767676) · dark (sistema): modo aplicado",
+      "esperado": "oscuro",
+      "obtenido": "oscuro",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_limite_dark.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "limite · dark: texto del botón principal",
+      "esperado": "≥ 4.5:1",
+      "obtenido": "texto #101827 sobre #c8c8c8 (10.62:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_limite_dark.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "limite · dark: opción activa del menú",
+      "esperado": "≥ 4.5:1",
+      "obtenido": "texto #cfcfcf sobre #313a49 (7.36:1)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-341_limite_dark.png"
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "Selector Oscuro mantiene la marca (derivada del primario)",
+      "esperado": "oscuro · primario distinto de Apollo oscuro",
+      "obtenido": "oscuro · #a1baab",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "Selector Claro vuelve a los colores de la empresa",
+      "esperado": "#14532d",
+      "obtenido": "#14532d",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-341",
+      "nombre": "Selector Sistema sigue al navegador (claro)",
+      "esperado": "claro · #14532d",
+      "obtenido": "claro · #14532d",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-337",
+      "nombre": "Sin errores de JavaScript en las pantallas",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    }
+  ],
+  "medidas": {
+    "navActiva": {
+      "texto": "#9d174d",
+      "fondo": "#f5e8ed",
+      "contraste": 6.63
+    },
+    "foco": {
+      "elemento": "Inicio",
+      "outline": "rgb(157, 23, 77)",
+      "sombra": "none",
+      "ring": "#9d174d"
+    },
+    "iconos": [
+      {
+        "tarjeta": "Total usuarios",
+        "texto": "#ffffff",
+        "fondo": "#14532d",
+        "contraste": 9.11
+      },
+      {
+        "tarjeta": "Activos",
+        "texto": "#147a5b",
+        "fondo": "#14532d",
+        "contraste": 1.72
+      },
+      {
+        "tarjeta": "Inactivos",
+        "texto": "#ffffff",
+        "fondo": "#14532d",
+        "contraste": 9.11
+      }
+    ],
+    "fijos": {
+      "nombreEmpresa": {
+        "texto": "#173e5c",
+        "fondo": "#f5f9fb",
+        "contraste": 10.55
+      },
+      "iniciales": {
+        "texto": "#ffffff",
+        "fondo": "#327aa4",
+        "contraste": 4.71
+      },
+      "primeraCelda": {
+        "texto": "#173e5c",
+        "fondo": "#f6f9fa",
+        "contraste": 10.57
+      }
+    },
+    "empresa_light": {
+      "oscuro": false,
+      "boton": {
+        "texto": "#ffffff",
+        "fondo": "#14532d",
+        "contraste": 9.11
+      },
+      "nav": {
+        "texto": "#9d174d",
+        "fondo": "#f5e8ed",
+        "contraste": 6.63
+      },
+      "variables": {
+        "primary": "#14532d",
+        "accent": "#9d174d",
+        "marca": "--marca-primary: #14532d; --marca-primary-hover: #114726; --marca-accent-strong: #9d174d; --marca-accent: #f5e8ed;"
+      }
+    },
+    "empresa_dark": {
+      "oscuro": true,
+      "boton": {
+        "texto": "#101827",
+        "fondo": "#a1baab",
+        "contraste": 8.57
+      },
+      "nav": {
+        "texto": "#ddaec1",
+        "fondo": "#333647",
+        "contraste": 6.19
+      },
+      "variables": {
+        "primary": "#a1baab",
+        "accent": "#ddaec1",
+        "marca": "--marca-primary: #14532d; --marca-primary-hover: #114726; --marca-accent-strong: #9d174d; --marca-accent: #f5e8ed;"
+      }
+    },
+    "limite_light": {
+      "oscuro": false,
+      "boton": {
+        "texto": "#ffffff",
+        "fondo": "#767676",
+        "contraste": 4.54
+      },
+      "nav": {
+        "texto": "#767676",
+        "fondo": "#f1f1f1",
+        "contraste": 4.02
+      },
+      "variables": {
+        "primary": "#767676",
+        "accent": "#767676",
+        "marca": "--marca-primary: #767676; --marca-primary-hover: #646464; --marca-accent-strong: #767676; --marca-accent: #f1f1f1;"
+      }
+    },
+    "limite_dark": {
+      "oscuro": true,
+      "boton": {
+        "texto": "#101827",
+        "fondo": "#c8c8c8",
+        "contraste": 10.62
+      },
+      "nav": {
+        "texto": "#cfcfcf",
+        "fondo": "#313a49",
+        "contraste": 7.36
+      },
+      "variables": {
+        "primary": "#c8c8c8",
+        "accent": "#cfcfcf",
+        "marca": "--marca-primary: #767676; --marca-primary-hover: #646464; --marca-accent-strong: #767676; --marca-accent: #f1f1f1;"
+      }
+    }
+  }
+}
