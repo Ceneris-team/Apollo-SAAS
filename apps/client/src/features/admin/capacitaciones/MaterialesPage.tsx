@@ -248,7 +248,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
       ) : (
         <>
           <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
-            <section className="rounded-ds-card border border-ds-border bg-ds-surface p-6">
+            <section className="rounded-ds-card bg-ds-surface p-6">
               <h2 className="text-lg font-semibold text-ds-text">Material de capacitación</h2>
               {!editable ? (
                 <p className="mt-4 text-sm text-ds-text-secondary">
@@ -348,7 +348,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                 </>
               )}
             </section>
-            <aside className="rounded-ds-card border border-ds-border bg-ds-surface p-6 text-sm">
+            <aside className="rounded-ds-card bg-ds-surface p-6 text-sm">
               <h2 className="font-semibold text-ds-text">De archivo a material listo</h2>
               <ol className="mt-5 space-y-4 text-ds-text-secondary">
                 <li>
@@ -370,7 +370,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
               </p>
             </aside>
           </div>
-          <section className="rounded-ds-card border border-ds-border bg-ds-surface p-6">
+          <section className="rounded-ds-card bg-ds-surface p-6">
             <div className="flex items-center justify-between gap-4">
               <h2 className="text-lg font-semibold text-ds-text">
                 Archivos cargados{' '}

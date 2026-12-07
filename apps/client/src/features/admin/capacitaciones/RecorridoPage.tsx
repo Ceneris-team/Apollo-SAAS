@@ -87,7 +87,7 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
           </p>
 
           {!data.pasos.length ? (
-            <div className="mt-6 rounded-ds-card border border-ds-border bg-ds-surface">
+            <div className="mt-6 rounded-ds-card bg-ds-surface">
               <EmptyState
                 icono={<Layers />}
                 titulo="El recorrido está vacío"
@@ -123,7 +123,7 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
                     >
                       {p.orden}
                     </span>
-                    <article className="min-w-0 flex-1 rounded-ds-card border border-ds-border bg-ds-surface p-4">
+                    <article className="min-w-0 flex-1 rounded-ds-card bg-ds-surface p-4">
                       <div className="flex items-start gap-3">
                         <span
                           className={cn(

@@ -19,7 +19,12 @@ export function VisorDiapositivasPage({
   const sesion = obtenerUsuarioSesion()
   if (sesion?.role === 'TRABAJADOR')
     return (
-      <VisorDiapositivas cursoId={cursoId} capsulaId={capsulaId} volverA="/mis-capacitaciones" />
+      // v2: vuelve al curso por módulos de donde se abrió.
+      <VisorDiapositivas
+        cursoId={cursoId}
+        capsulaId={capsulaId}
+        volverA={`/trabajador/capacitaciones/${cursoId}`}
+      />
     )
   if (sesion?.role !== 'SUPERVISOR' && sesion?.role !== 'ADMINISTRADOR_EMPRESA') {
     return (

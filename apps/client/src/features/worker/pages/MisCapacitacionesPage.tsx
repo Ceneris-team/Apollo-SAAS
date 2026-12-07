@@ -73,10 +73,7 @@ export function MisCapacitacionesPage() {
       ) : capacitaciones.length ? (
         <section aria-label="Capacitaciones publicadas" className="grid gap-4 md:grid-cols-2">
           {capacitaciones.map((capacitacion) => (
-            <article
-              key={capacitacion.id}
-              className="rounded-ds-card border border-ds-border bg-ds-surface p-5"
-            >
+            <article key={capacitacion.id} className="rounded-ds-card bg-ds-surface p-5">
               <div className="flex items-start gap-3">
                 <BookOpen aria-hidden className="mt-1 size-5 shrink-0 text-ds-accent" />
                 <div className="min-w-0">
@@ -96,7 +93,7 @@ export function MisCapacitacionesPage() {
         </section>
       ) : (
         !error && (
-          <p className="rounded-ds-card border border-ds-border bg-ds-surface p-5 text-sm text-ds-text-secondary">
+          <p className="rounded-ds-card bg-ds-surface p-5 text-sm text-ds-text-secondary">
             Aún no hay capacitaciones publicadas para tu empresa.
           </p>
         )

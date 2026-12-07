@@ -4,6 +4,7 @@ import type { CapacitacionDto } from '@apollo/shared/src/dtos/capacitacion.dto'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
+import { StatCard } from '../../../shared/components/ui/DataDisplay'
 import { obtenerUsuarioSesion, apiFetch } from '../../../shared/lib/sesion'
 
 const ESTADOS: Record<CapacitacionDto['estado'], string> = {
@@ -85,31 +86,21 @@ export const AdminDashboard = () => {
       {error && <Alerta>{error}</Alerta>}
       <section
         aria-label="Indicadores de formación"
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
       >
-        {resumen.map(({ etiqueta, valor, icono: Icono }) => (
-          <div
+        {resumen.map(({ etiqueta, valor, icono: Icono }, i) => (
+          <StatCard
             key={etiqueta}
-            className="apollo-metric flex items-center gap-4 rounded-ds-card px-5 py-5"
-          >
-            <span
-              aria-hidden
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
-            >
-              <Icono className="size-[19px]" />
-            </span>
-            <div>
-              <p className="text-sm text-ds-text-secondary">{etiqueta}</p>
-              <p className="text-[29px] font-semibold leading-tight tracking-[-1px] text-ds-text">
-                {cargando ? '—' : valor.toLocaleString('es-PE')}
-              </p>
-            </div>
-          </div>
+            destacada={i === 0}
+            etiqueta={etiqueta}
+            valor={cargando ? null : valor}
+            icono={<Icono />}
+          />
         ))}
       </section>
-      <div className="grid gap-3 xl:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <section
-          className="apollo-feature overflow-hidden rounded-ds-card p-6 text-ds-text"
+          className="overflow-hidden rounded-ds-card bg-ds-surface p-6 text-ds-text"
           aria-label="Pendientes de revisión"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -121,7 +112,7 @@ export const AdminDashboard = () => {
                 Contenido que espera una decisión
               </p>
             </div>
-            <span className="rounded-full bg-ds-surface px-3 py-1 text-xs font-medium text-ds-accent">
+            <span className="rounded-full bg-ds-accent-subtle px-3 py-1 text-xs font-semibold text-ds-accent">
               {cargando ? '…' : `${enRevision.length} capacitaciones`}
             </span>
           </div>
@@ -131,7 +122,7 @@ export const AdminDashboard = () => {
                 <FileText aria-hidden className="size-5 shrink-0 text-ds-accent" />
                 <span className="min-w-0 flex-1 truncate font-medium">{item.titulo}</span>
                 <a
-                  className="shrink-0 rounded-full bg-ds-surface px-3 py-1.5 text-xs font-medium text-ds-text hover:bg-ds-secondary-hover"
+                  className="shrink-0 rounded-full bg-ds-secondary px-3 py-1.5 text-xs font-semibold text-ds-text hover:bg-ds-secondary-hover"
                   href={ruta}
                 >
                   Revisar <span aria-hidden>→</span>
@@ -150,10 +141,7 @@ export const AdminDashboard = () => {
             )}
           </div>
         </section>
-        <section
-          className="rounded-ds-card border border-ds-border bg-ds-surface p-6"
-          aria-label="Distribución por estado"
-        >
+        <section className="rounded-ds-card bg-ds-surface p-6" aria-label="Distribución por estado">
           <h2 className="text-[18px] font-semibold tracking-[-0.03em] text-ds-text">
             Estado de la formación
           </h2>
@@ -188,7 +176,7 @@ export const AdminDashboard = () => {
         </section>
       </div>
       <section
-        className="overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface"
+        className="overflow-hidden rounded-ds-card bg-ds-surface"
         aria-label="Capacitaciones recientes"
       >
         <div className="flex items-center justify-between gap-3 p-5">
@@ -209,7 +197,7 @@ export const AdminDashboard = () => {
             Aún no hay capacitaciones. Crea la primera desde el módulo de formación.
           </p>
         ) : (
-          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px]">
+          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
             <table className="apollo-table w-full min-w-[600px] border-collapse text-left text-sm">
               <thead>
                 <tr>

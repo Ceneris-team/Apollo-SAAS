@@ -1,4 +1,5 @@
 import { Monitor, Moon, Sun } from 'lucide-react'
+import { cn } from '../lib/cn'
 import { normalizarModo, useModoTema, type ModoTema } from '../lib/modoTema'
 import { IconButton } from './ui/Button'
 import {
@@ -26,7 +27,11 @@ export function SelectorTema({ tactil = false }: { tactil?: boolean }) {
         <IconButton
           etiqueta={`Cambiar tema (actual: ${etiqueta})`}
           tamano="sm"
-          className={tactil ? 'size-11' : undefined}
+          // v2: botón circular blanco sobre el lienzo (44 px, también cumple DEF-23).
+          className={cn(
+            'size-11 bg-ds-surface text-ds-text hover:bg-ds-secondary',
+            tactil && 'size-11',
+          )}
         >
           <Icono aria-hidden />
         </IconButton>

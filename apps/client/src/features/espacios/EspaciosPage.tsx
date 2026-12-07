@@ -96,10 +96,7 @@ function Listado<T extends { id: string }>({
       </p>
     )
   return (
-    <section
-      aria-label="Resultados"
-      className="overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface"
-    >
+    <section aria-label="Resultados" className="overflow-hidden rounded-ds-card bg-ds-surface">
       {datos.items.length ? (
         <ul className="divide-y divide-ds-border">
           {datos.items.map((item) => (

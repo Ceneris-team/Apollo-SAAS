@@ -78,7 +78,7 @@ export function UploadsPage() {
       />
 
       <section
-        className="flex max-w-3xl flex-col gap-5 rounded-ds-card border border-ds-border bg-ds-surface p-5 shadow-ds-card sm:p-7"
+        className="flex max-w-3xl flex-col gap-5 rounded-ds-card bg-ds-surface p-5 shadow-ds-card sm:p-7"
         aria-labelledby="subida-titulo"
       >
         <div className="flex items-start gap-3">

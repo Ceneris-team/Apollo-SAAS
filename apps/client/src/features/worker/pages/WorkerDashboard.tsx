@@ -9,7 +9,7 @@ export function WorkerDashboard() {
     <AdminLayout rol="TRABAJADOR" modulo="Inicio">
       <section
         aria-labelledby="inicio-trabajador"
-        className="rounded-ds-card border border-ds-border bg-ds-surface p-6 sm:p-8"
+        className="rounded-ds-card bg-ds-surface p-6 sm:p-8"
       >
         <div className="mb-5 grid size-11 place-items-center rounded-ds-control bg-ds-accent-subtle text-ds-accent">
           <BookOpen aria-hidden className="size-5" />

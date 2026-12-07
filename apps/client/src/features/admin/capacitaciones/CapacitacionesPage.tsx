@@ -219,10 +219,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
       </div>
       {error && <Alerta>{error}</Alerta>}
       {asistida && !abierto && (
-        <form
-          onSubmit={sugerir}
-          className="space-y-4 rounded-ds-card border border-ds-border bg-ds-surface p-5"
-        >
+        <form onSubmit={sugerir} className="space-y-4 rounded-ds-card bg-ds-surface p-5">
           {errorIa && <Alerta>{errorIa}</Alerta>}
           <Field
             id="tema-ia"
@@ -254,7 +251,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
           ref={formulario}
           noValidate
           onSubmit={guardar}
-          className="rounded-ds-card border border-ds-border bg-ds-surface p-6"
+          className="rounded-ds-card bg-ds-surface p-6"
         >
           <div className="mb-6 flex items-start gap-3">
             <BookOpen className="text-ds-accent" aria-hidden />
@@ -321,7 +318,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
       )}
       <section
         aria-label="Listado de capacitaciones"
-        className="overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface"
+        className="overflow-hidden rounded-ds-card bg-ds-surface"
       >
         {cargando ? (
           <p role="status" className="p-8 text-ds-text-secondary">
@@ -336,7 +333,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
             </p>
           </div>
         ) : (
-          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px]">
+          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
             <table className="apollo-table w-full min-w-[850px] border-collapse text-left text-sm">
               <thead>
                 <tr>

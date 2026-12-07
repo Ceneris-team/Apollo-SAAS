@@ -19,7 +19,7 @@ import type {
   MisCapacitacionesDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
-import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
+import { rutaCursoTrabajador } from './CursoModulosPage'
 import { Button } from '../../shared/components/ui/Button'
 import { cn } from '../../shared/lib/cn'
 import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
@@ -59,10 +59,11 @@ const URGENCIA = {
 } as const
 
 /**
- * DEF-16: mientras no exista la ejecución del curso (otra HU), el botón abre su
- * recorrido para ver las diapositivas.
+ * v2 (cápsula = módulo): el botón abre la vista del curso por módulos. Mientras no exista
+ * la ejecución completa (otra HU), desde ahí se abren las diapositivas (DEF-16).
  */
-const AbrirCapacitacion = createContext<(c: MiCapacitacionDto) => void>(() => undefined)
+const abrirCurso = (c: MiCapacitacionDto) => window.location.assign(rutaCursoTrabajador(c.id))
+const AbrirCapacitacion = createContext<(c: MiCapacitacionDto) => void>(abrirCurso)
 
 /** HU-44: «Mis capacitaciones» del trabajador según su puesto. */
 type Vista = 'inicio' | 'cursos' | 'progreso'
@@ -73,7 +74,6 @@ export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
   const [error, setError] = useState('')
   const [verAprobadas, setVerAprobadas] = useState(vista === 'progreso')
   const [verConsulta, setVerConsulta] = useState(false)
-  const [abierta, setAbierta] = useState<MiCapacitacionDto | null>(null)
 
   const cargar = useCallback(async () => {
     setError('')
@@ -103,10 +103,7 @@ export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
   return (
     <TrabajadorLayout>
       {error ? (
-        <div
-          role="alert"
-          className="rounded-ds-card border border-ds-border bg-ds-surface p-6 text-center"
-        >
+        <div role="alert" className="rounded-ds-card bg-ds-surface p-6 text-center">
           <p className="text-sm text-ds-text">{error}</p>
           <Button variante="outline" className="mt-4" onClick={() => void cargar()}>
             <RotateCcw />
@@ -116,7 +113,7 @@ export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
       ) : !data ? (
         <Esqueleto />
       ) : (
-        <AbrirCapacitacion.Provider value={setAbierta}>
+        <AbrirCapacitacion.Provider value={abrirCurso}>
           <Contenido
             data={data}
             vista={vista}
@@ -127,7 +124,6 @@ export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
           />
         </AbrirCapacitacion.Provider>
       )}
-      <CapsulasCapacitacionModal capacitacion={abierta} onCerrar={() => setAbierta(null)} />
     </TrabajadorLayout>
   )
 }
@@ -321,7 +317,7 @@ function Resumen({ data }: { data: MisCapacitacionesDto }) {
   return (
     <section
       aria-label="Resumen"
-      className="flex flex-col justify-center rounded-ds-card border border-ds-border bg-ds-surface p-4"
+      className="flex flex-col justify-center rounded-ds-card bg-ds-surface p-4"
     >
       <div className="flex items-center gap-4">
         <svg viewBox="0 0 64 64" className="size-16 shrink-0 -rotate-90" aria-hidden>
@@ -381,17 +377,17 @@ function Resumen({ data }: { data: MisCapacitacionesDto }) {
 function Continuar({ c }: { c: MiCapacitacionDto }) {
   const abrir = useContext(AbrirCapacitacion)
   return (
-    <section
-      aria-labelledby="continuar"
-      className="rounded-ds-card bg-primary p-4 text-primary-foreground shadow-sm"
-    >
-      <p id="continuar" className="text-[12px] font-semibold uppercase tracking-wider opacity-75">
+    <section aria-labelledby="continuar" className="apollo-destacada rounded-ds-card p-5 sm:p-6">
+      <p
+        id="continuar"
+        className="text-[12px] font-semibold uppercase tracking-wider text-strong-muted"
+      >
         Continúa donde lo dejaste
       </p>
       <p className="mt-1.5 break-words text-lg font-semibold">{c.titulo}</p>
       <div className="mt-3 flex items-center gap-3">
         <div
-          className="h-2 flex-1 overflow-hidden rounded-full bg-primary-foreground/20"
+          className="h-2 flex-1 overflow-hidden rounded-full bg-white/15"
           role="progressbar"
           aria-valuenow={c.avance.porcentaje}
           aria-valuemin={0}
@@ -399,7 +395,7 @@ function Continuar({ c }: { c: MiCapacitacionDto }) {
           aria-label="Avance"
         >
           <div
-            className="h-full rounded-full bg-primary-foreground"
+            className="h-full rounded-full bg-highlight"
             style={{ width: `${c.avance.porcentaje}%` }}
           />
         </div>
@@ -408,7 +404,7 @@ function Continuar({ c }: { c: MiCapacitacionDto }) {
       <button
         type="button"
         onClick={() => abrir(c)}
-        className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-ds-control bg-card text-[15px] font-semibold text-primary transition-colors hover:bg-field sm:w-auto sm:px-6"
+        className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white text-[15px] font-semibold text-[#0b1b3a] transition-colors hover:bg-ds-accent-subtle sm:w-auto sm:px-7"
       >
         <Play className="size-[18px]" aria-hidden />
         {c.nota.mejor !== null ? 'Reintentar la evaluación' : 'Continuar'}
@@ -454,7 +450,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
   return (
     <article
       className={cn(
-        'flex w-full flex-col rounded-ds-card border border-ds-border bg-ds-surface p-4',
+        'flex w-full flex-col rounded-ds-card bg-ds-surface p-4',
         u && `border-l-4 ${u.borde}`,
         c.soloConsulta && 'bg-ds-bg',
       )}
@@ -588,7 +584,7 @@ function Vacio({
   texto: string
 }) {
   return (
-    <div className="flex flex-col items-center rounded-ds-card border border-ds-border bg-ds-surface px-6 py-10 text-center">
+    <div className="flex flex-col items-center rounded-ds-card bg-ds-surface px-6 py-10 text-center">
       <span
         className="flex size-12 items-center justify-center rounded-full bg-ds-accent-subtle text-ds-accent [&_svg]:size-6"
         aria-hidden

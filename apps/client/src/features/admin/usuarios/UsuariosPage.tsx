@@ -409,7 +409,7 @@ export function UsuariosPage() {
         </Alerta>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <StatCard etiqueta="Total usuarios" valor={total} icono={<Users />} />
+          <StatCard destacada etiqueta="Total usuarios" valor={total} icono={<Users />} />
           <StatCard
             etiqueta="Activos"
             valor={indicadores.valores?.activos ?? null}

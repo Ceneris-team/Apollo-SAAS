@@ -278,10 +278,7 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
             </p>
           )}
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
-            <section
-              aria-labelledby="titulo-capsulas"
-              className="rounded-ds-card border border-ds-border bg-ds-surface"
-            >
+            <section aria-labelledby="titulo-capsulas" className="rounded-ds-card bg-ds-surface">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ds-border px-5 py-4">
                 <div>
                   <h2 id="titulo-capsulas" className="font-semibold text-ds-text">
@@ -400,7 +397,7 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
             <div
               role="region"
               aria-label="Cambios de orden sin guardar"
-              className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-ds-card border border-ds-border bg-ds-surface px-5 py-3 shadow-ds-modal"
+              className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-ds-card bg-ds-surface px-5 py-3 shadow-ds-modal"
             >
               <p className="text-sm text-ds-text">
                 <span
@@ -645,7 +642,7 @@ function VistaGuardada({
   return (
     <aside
       aria-labelledby="titulo-vista"
-      className="rounded-ds-card border border-ds-border bg-ds-surface p-5 xl:sticky xl:top-4"
+      className="rounded-ds-card bg-ds-surface p-5 xl:sticky xl:top-4"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 id="titulo-vista" className="font-semibold text-ds-text">

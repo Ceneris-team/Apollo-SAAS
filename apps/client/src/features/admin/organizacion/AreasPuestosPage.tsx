@@ -200,7 +200,7 @@ export function AreasPuestosPage() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard etiqueta="Áreas" valor={areas?.length ?? null} icono={<Layers />} />
+        <StatCard destacada etiqueta="Áreas" valor={areas?.length ?? null} icono={<Layers />} />
         <StatCard
           etiqueta="Puestos"
           valor={puestos?.length ?? null}

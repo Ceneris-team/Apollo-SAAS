@@ -190,10 +190,7 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
               }}
             />
           ) : (
-            <section
-              aria-labelledby="titulo-banco"
-              className="rounded-ds-card border border-ds-border bg-ds-surface"
-            >
+            <section aria-labelledby="titulo-banco" className="rounded-ds-card bg-ds-surface">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ds-border px-5 py-4">
                 <div>
                   <h2 id="titulo-banco" className="font-semibold text-ds-text">

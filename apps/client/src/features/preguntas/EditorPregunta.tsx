@@ -102,10 +102,7 @@ export function EditorPregunta({
   }
 
   return (
-    <section
-      aria-labelledby="titulo-editor"
-      className="rounded-ds-card border border-ds-border bg-ds-surface"
-    >
+    <section aria-labelledby="titulo-editor" className="rounded-ds-card bg-ds-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ds-border px-5 py-4">
         <div>
           <h2 id="titulo-editor" className="font-semibold text-ds-text">

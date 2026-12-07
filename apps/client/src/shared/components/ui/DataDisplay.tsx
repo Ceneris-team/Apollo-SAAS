@@ -19,30 +19,55 @@ export function StatusBadge({ activo, children }: { activo: boolean; children: R
   )
 }
 
-/** Tarjeta de indicador: etiqueta, icono y valor real (o «—» si no se pudo obtener). */
+/**
+ * Tarjeta de indicador: etiqueta, icono y valor real (o «—» si no se pudo obtener).
+ * `destacada`: superficie marina; como máximo una por vista (el dato más importante).
+ */
 export function StatCard({
   etiqueta,
   valor,
   icono,
   nota,
+  destacada = false,
 }: {
   etiqueta: string
   valor: number | null
   icono: ReactNode
   nota?: string
+  destacada?: boolean
 }) {
   return (
-    <div className="min-w-0 rounded-ds-card border border-transparent bg-ds-surface p-5">
+    <div
+      className={cn(
+        'min-w-0 rounded-ds-card p-6',
+        destacada ? 'apollo-destacada' : 'bg-ds-surface',
+      )}
+    >
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[13px] font-medium text-ds-text-secondary">{etiqueta}</p>
+        <p
+          className={cn(
+            'text-[14px] font-medium',
+            destacada ? 'text-strong-muted' : 'text-ds-text-secondary',
+          )}
+        >
+          {etiqueta}
+        </p>
         <span
           aria-hidden
-          className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground [&_svg]:size-[19px]"
+          className={cn(
+            'flex size-10 items-center justify-center rounded-full [&_svg]:size-[19px]',
+            destacada ? 'bg-white/10 text-white' : 'bg-ds-accent-subtle text-ds-accent',
+          )}
         >
           {icono}
         </span>
       </div>
-      <p className="mt-2 text-[29px] font-semibold leading-tight tracking-[-1px] text-ds-text">
+      <p
+        className={cn(
+          'mt-3 text-[30px] font-semibold leading-tight tracking-[-0.02em] tabular-nums',
+          destacada ? 'text-white' : 'text-ds-text',
+        )}
+      >
         {valor === null ? (
           <span
             className="inline-block h-[30px] w-12 animate-pulse rounded bg-ds-secondary align-middle"
@@ -52,7 +77,16 @@ export function StatCard({
           valor.toLocaleString('es-PE')
         )}
       </p>
-      {nota && <p className="mt-0.5 text-[12px] text-ds-text-secondary">{nota}</p>}
+      {nota && (
+        <p
+          className={cn(
+            'mt-1 text-[12px]',
+            destacada ? 'text-strong-muted' : 'text-ds-text-secondary',
+          )}
+        >
+          {nota}
+        </p>
+      )}
     </div>
   )
 }
@@ -94,22 +128,19 @@ export function DataPanel({
   pie?: ReactNode
 }) {
   return (
-    <section
-      aria-label={titulo}
-      className="min-w-0 overflow-hidden rounded-ds-card border border-transparent bg-ds-surface"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
-        <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ds-text">{titulo}</h2>
+    <section aria-label={titulo} className="min-w-0 overflow-hidden rounded-ds-card bg-ds-surface">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-6 pt-6">
+        <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ds-text">{titulo}</h2>
         {contador && (
           <p className="text-[12px] text-ds-text-secondary" aria-live="polite">
             {contador}
           </p>
         )}
       </div>
-      {toolbar && <div className="px-5 pb-5 pt-4">{toolbar}</div>}
+      {toolbar && <div className="px-6 pb-5 pt-4">{toolbar}</div>}
       {children}
       {pie && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ds-border px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ds-border px-6 py-3.5">
           {pie}
         </div>
       )}
@@ -134,7 +165,7 @@ export function DataTable({
 }) {
   return (
     <>
-      <div className="apollo-table-viewport mx-3 mb-3 w-[calc(100%-1.5rem)] overflow-x-auto rounded-[17px]">
+      <div className="apollo-table-viewport mx-3 mb-3 w-[calc(100%-1.5rem)] overflow-x-auto">
         <table
           aria-label={etiqueta}
           aria-busy={ocupada || undefined}
@@ -147,7 +178,7 @@ export function DataTable({
                   key={c.titulo}
                   scope="col"
                   className={cn(
-                    'h-12 whitespace-nowrap px-5 text-[11px] font-semibold text-ds-text-secondary',
+                    'h-12 whitespace-nowrap px-5 text-[13px] font-medium text-ds-text-secondary',
                     c.className,
                   )}
                 >
@@ -182,12 +213,12 @@ export function EmptyState({
         {icono && (
           <span
             aria-hidden
-            className="mb-3 flex size-10 items-center justify-center rounded-full bg-ds-secondary text-ds-text-secondary [&_svg]:size-5"
+            className="mb-3 flex size-14 items-center justify-center rounded-[18px] bg-ds-accent-subtle text-ds-accent [&_svg]:size-6"
           >
             {icono}
           </span>
         )}
-        <p className="text-[14px] font-medium text-ds-text">{titulo}</p>
+        <p className="text-[16px] font-semibold text-ds-text">{titulo}</p>
         {descripcion && <p className="mt-1 text-[13px] text-ds-text-secondary">{descripcion}</p>}
         {accion && <div className="mt-4">{accion}</div>}
       </div>
@@ -214,7 +245,7 @@ export function Pagination({
     else if (numeros[numeros.length - 1] !== '…') numeros.push('…')
   }
   const base =
-    'inline-flex size-8 items-center justify-center rounded-ds-control text-[13px] transition-colors duration-150 disabled:opacity-40'
+    'inline-flex size-9 items-center justify-center rounded-full text-[13px] transition-colors duration-150 disabled:opacity-40'
   return (
     <nav aria-label="Paginación" className="flex items-center gap-1">
       <button
@@ -242,7 +273,7 @@ export function Pagination({
             className={cn(
               base,
               n === pagina
-                ? 'bg-primary font-medium text-primary-foreground'
+                ? 'bg-strong font-semibold text-strong-foreground'
                 : 'text-ds-text hover:bg-ds-secondary',
             )}
           >
@@ -276,7 +307,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-[-1px] text-ds-text">
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-ds-text">
           {titulo}
         </h1>
         <p className="mt-1 text-[14px] text-ds-text-secondary">{descripcion}</p>

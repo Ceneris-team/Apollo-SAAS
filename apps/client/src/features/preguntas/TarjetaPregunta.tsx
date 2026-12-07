@@ -45,12 +45,7 @@ export function TarjetaPregunta({
   }
 
   return (
-    <div
-      className={cn(
-        'rounded-ds-card border border-ds-border bg-ds-surface p-4 shadow-sm',
-        className,
-      )}
-    >
+    <div className={cn('rounded-ds-card bg-ds-surface p-4', className)}>
       <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-ds-accent">
         <CircleHelp className="size-3.5" aria-hidden />
         {pregunta.tipo === 'VERDADERO_FALSO'

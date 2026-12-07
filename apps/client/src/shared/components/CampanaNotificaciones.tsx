@@ -82,9 +82,10 @@ export function CampanaNotificaciones({ tactil = false }: { tactil?: boolean }) 
       <DropdownMenuTrigger
         aria-label={etiqueta}
         className={cn(
-          'relative grid place-items-center rounded-ds-control',
-          tactil ? 'size-11' : 'size-10',
-          'text-ds-text-secondary hover:bg-ds-input hover:text-ds-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-ds-input',
+          // v2: botón circular blanco sobre el lienzo; 44 px en todas las vistas.
+          'relative grid size-11 place-items-center rounded-full bg-ds-surface',
+          tactil && 'size-11',
+          'text-ds-text hover:bg-ds-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-ds-secondary',
         )}
       >
         <Bell aria-hidden className="size-[19px]" />
