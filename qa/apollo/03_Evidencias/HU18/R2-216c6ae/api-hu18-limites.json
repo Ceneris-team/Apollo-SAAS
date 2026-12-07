@@ -1,0 +1,100 @@
+{
+  "resumen": {
+    "fecha": "2026-12-07T17:07:43.357Z",
+    "total": 7,
+    "aprobados": 7
+  },
+  "resultados": [
+    {
+      "cp": "CP-347",
+      "id": "a",
+      "descripcion": "Configurar exactamente 5 GB",
+      "esperado": "200 · 5000000000",
+      "status": 200,
+      "respuesta": {
+        "maxArchivoBytes": 5000000000
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-347",
+      "id": "b",
+      "descripcion": "Configurar 5 GB + 1 byte",
+      "esperado": "400 en español con el máximo",
+      "status": 400,
+      "respuesta": {
+        "message": [
+          "El límite máximo por archivo es 5 GB (5000 MB)."
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-347",
+      "id": "c",
+      "descripcion": "Archivo de 5 GB exactos",
+      "esperado": "Pasa la validación (503 sin S3)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-347",
+      "id": "d",
+      "descripcion": "Archivo de 5 GB + 1 byte",
+      "esperado": "413 «… es 5 GB.»",
+      "status": 413,
+      "respuesta": {
+        "message": "El tamaño máximo por archivo de tu empresa es 5 GB.",
+        "error": "Payload Too Large",
+        "statusCode": 413
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-347",
+      "id": "e",
+      "descripcion": "Archivo de 2,2 GB (supera el antiguo INTEGER)",
+      "esperado": "Pasa la validación (503)",
+      "status": 503,
+      "respuesta": {
+        "code": "ALMACEN_NO_CONFIGURADO",
+        "message": "La carga de materiales aún no está configurada. Contacta al administrador."
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-347",
+      "id": "f",
+      "descripcion": "Límite 750 MB y archivo de 800 MB",
+      "esperado": "413 «… es 750 MB.»",
+      "status": 413,
+      "respuesta": {
+        "message": "El tamaño máximo por archivo de tu empresa es 750 MB.",
+        "error": "Payload Too Large",
+        "statusCode": 413
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-347",
+      "id": "g",
+      "descripcion": "Límite 0",
+      "esperado": "400 en español",
+      "status": 400,
+      "respuesta": {
+        "message": [
+          "El límite debe ser mayor que cero."
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "resultado": "Aprobado"
+    }
+  ]
+}

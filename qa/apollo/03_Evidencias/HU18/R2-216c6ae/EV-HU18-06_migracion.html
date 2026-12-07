@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;background:#fff}h1{font-size:16px;margin:0 0 4px;color:#0b2545}.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}td{padding:3px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top;word-break:break-word}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace;margin:8px 0}</style><h1>Migración 20261207120000_hu18_material_5gb sobre datos de la ronda 1 (CP-348)</h1><div class="sub">PostgreSQL apollo-qa-db · antes y después de prisma migrate deploy</div><pre>== ANTES de migrar ==
+ max_archivo_bytes | count 
+-------------------+-------
+          50000000 |     1
+        1000000000 |    16
+(2 rows)
+
+       table_name        |    column_name    | data_type 
+-------------------------+-------------------+-----------
+ empresas                | max_archivo_bytes | integer
+ materiales_capacitacion | bytes             | integer
+(2 rows)
+
+== DESPUÉS de migrar ==
+ max_archivo_bytes | count 
+-------------------+-------
+          50000000 |     1
+        5000000000 |    16
+(2 rows)
+
+ subdominio | max_archivo_bytes 
+------------+-------------------
+ qa-hu18-a  |          50000000
+ qa-hu18-b  |        5000000000
+(2 rows)
+
+       table_name        |    column_name    | data_type 
+-------------------------+-------------------+-----------
+ empresas                | max_archivo_bytes | bigint
+ materiales_capacitacion | bytes             | bigint
+(2 rows)
+
+</pre>

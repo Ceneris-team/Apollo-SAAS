@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-07T17:25:19.029Z",
+  "resultados": [
+    {
+      "cp": "CP-159",
+      "descripcion": "URL firmada, integridad y acceso al objeto",
+      "ok": true,
+      "obtenido": {
+        "expiraSegundos": 300,
+        "checksumFirmado": true,
+        "secretoEnUrl": false,
+        "parametros": [
+          "X-Amz-Algorithm",
+          "X-Amz-Content-Sha256",
+          "X-Amz-Credential",
+          "X-Amz-Date",
+          "X-Amz-Expires",
+          "X-Amz-Signature",
+          "X-Amz-SignedHeaders",
+          "partNumber",
+          "uploadId",
+          "x-id"
+        ],
+        "putFirmaAlterada": 403,
+        "putContenidoAlterado": 400,
+        "putCorrecto": 200,
+        "lecturaAnonima": 403
+      },
+      "resultado": "Aprobado"
+    }
+  ]
+}

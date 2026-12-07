@@ -1,0 +1,12 @@
+✔ un rechazo 403 detiene la carga sin reenviar el archivo (3.6618ms)
+✔ recupera una respuesta perdida sin retransmitir la parte recibida (3.2127ms)
+✔ retransmite una parte que realmente se perdió y completa (3.4321ms)
+✔ al reanudar conserva las partes previas (1.119ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 345.6339

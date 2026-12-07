@@ -1,0 +1,19 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo", schema "public" at "127.0.0.1:5434"
+
+25 migrations found in prisma/migrations
+
+Applying migration `20261207120000_hu18_material_5gb`
+Applying migration `20261208120000_hu03_aviso_bloqueo`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261207120000_hu18_material_5gb/
+    └─ migration.sql
+  └─ 20261208120000_hu03_aviso_bloqueo/
+    └─ migration.sql
+
+All migrations have been successfully applied.
