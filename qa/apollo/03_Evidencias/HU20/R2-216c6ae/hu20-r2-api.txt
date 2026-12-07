@@ -1,0 +1,49 @@
+OK   Smoke — · Migraciones aplicadas (última) → 20261208120000_hu03_aviso_bloqueo
+OK   Smoke — · GET /api/ → 200
+OK   Smoke — · Inicio de sesión hu20.admin.a → 200 · 79 ms
+OK   Smoke — · Inicio de sesión hu20.sup1.a → 200 · 82 ms
+OK   Smoke — · Inicio de sesión hu20.trab.a → 200 · 65 ms
+OK   Smoke — · Inicio de sesión hu20.trab2.a → 200 · 59 ms
+OK   Smoke — · Inicio de sesión hu20.admin.b → 200 · 55 ms
+OK   Smoke — · Inicio de sesión hu20.trab.b → 200 · 52 ms
+OK   Smoke — · /auth/me del trabajador → 200 · TRABAJADOR
+OK   Sanity CP-226 · Trabajador · capacitación publicada de su puesto → 200 · LISTO · total 12 · URLs 6
+OK   Sanity CP-226 · Trabajador · borrador asignado a su puesto (negativa) → 404 · «La capacitación no existe o no tienes acceso.»
+OK   Re-testing CP-226 · Trabajador · descarga la imagen firmada (1280 px) → 200 · image/webp · 58064 B
+OK   Re-testing CP-226 · Trabajador · tramo siguiente desde=7 → 200 · URLs 6
+OK   Re-testing CP-226 · «Mis capacitaciones» del trabajador (HU-20) → 200 · 651, 655
+OK   Re-testing CP-226 · GET /mis-capacitaciones/:id/capsulas (su curso) → 200 · DIAPOSITIVAS:671
+OK   Seguridad CP-225 · Trabajador · puesto anterior CON avance (HU-16) · diapositivas → 200 · URLs 6
+OK   Seguridad CP-225 · Trabajador · puesto anterior CON avance (HU-16) · mis-capacitaciones/:id/capsulas → 200
+OK   Seguridad CP-225 · Trabajador · puesto anterior SIN avance · diapositivas → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador · puesto anterior SIN avance · mis-capacitaciones/:id/capsulas → 404 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador · publicada de otro puesto · diapositivas → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador · publicada de otro puesto · mis-capacitaciones/:id/capsulas → 404 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador A · publicada de la empresa B · diapositivas → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador A · publicada de la empresa B · mis-capacitaciones/:id/capsulas → 404 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador · cápsula de otro curso por la ruta de su curso · diapositivas → 404 · URLs 0 · «Cápsula no encontrada.»
+OK   Seguridad CP-225 · Trabajador · borrador de la R1 sin asignar (paso de la R1) · diapositivas → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador · borrador de la R1 sin asignar (paso de la R1) · mis-capacitaciones/:id/capsulas → 404 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador A2 (otro puesto) · curso del puesto Operario · diapositivas → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador A2 (otro puesto) · curso del puesto Operario · mis-capacitaciones/:id/capsulas → 404 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador A2 · su curso (control) · diapositivas → 200 · URLs 6
+OK   Seguridad CP-225 · Trabajador A2 · su curso (control) · mis-capacitaciones/:id/capsulas → 200
+OK   Seguridad CP-225 · Trabajador B · curso de la empresa A · diapositivas → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador B · curso de la empresa A · mis-capacitaciones/:id/capsulas → 404 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Trabajador B · su curso (control) · diapositivas → 200 · URLs 6
+OK   Seguridad CP-225 · Trabajador B · su curso (control) · mis-capacitaciones/:id/capsulas → 200
+OK   Seguridad CP-225 · Supervisor creador · curso publicado (sin cambio) · diapositivas → 200 · URLs 6
+OK   Seguridad CP-225 · Supervisor creador · curso publicado (sin cambio) · mis-capacitaciones/:id/capsulas → 403 · «No tienes permiso para realizar esta acción»
+OK   Seguridad CP-225 · Admin A · curso publicado (sin cambio) · diapositivas → 200 · URLs 6
+OK   Seguridad CP-225 · Admin A · curso publicado (sin cambio) · mis-capacitaciones/:id/capsulas → 403 · «No tienes permiso para realizar esta acción»
+OK   Seguridad CP-225 · Admin B · curso de A · diapositivas → 404 · URLs 0 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad CP-225 · Admin B · curso de A · mis-capacitaciones/:id/capsulas → 403 · «No tienes permiso para realizar esta acción»
+OK   Seguridad CP-225 · Sin sesión · diapositivas → 401 · URLs 0 · «Tu sesión no es válida o expiró. Inicia sesión nuevamente.»
+OK   Seguridad CP-225 · Sin sesión · mis-capacitaciones/:id/capsulas → 401 · «Tu sesión no es válida o expiró. Inicia sesión nuevamente.»
+OK   Seguridad CP-226 · Trabajador · reintentar el render → 403 · «No tienes permiso para realizar esta acción»
+OK   Seguridad CP-226 · Trabajador · listado de cápsulas del editor → 403 · «No tienes permiso para realizar esta acción»
+OK   Seguridad CP-226 · Trabajador · cantidad fuera de rango → 400 · ««cantidad» no puede ser mayor que 40.»
+OK   Seguridad CP-226 · Trabajador desactivado con sesión vigente → 403 · URLs 0
+OK   Seguridad CP-225 · URL firmada del trabajador A con la ruta de una imagen de B → 403
+
+47 verificaciones · 47 OK · 0 FAIL

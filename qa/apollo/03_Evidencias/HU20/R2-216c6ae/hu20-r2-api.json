@@ -1,0 +1,382 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "fecha": "2026-12-07T22:23:48.488Z",
+  "resultados": [
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "Migraciones aplicadas (última)",
+      "esperado": "la última migración de dev",
+      "obtenido": "20261208120000_hu03_aviso_bloqueo",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "GET /api/",
+      "esperado": "2xx",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "Inicio de sesión hu20.admin.a",
+      "esperado": "200",
+      "obtenido": "200 · 79 ms",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "Inicio de sesión hu20.sup1.a",
+      "esperado": "200",
+      "obtenido": "200 · 82 ms",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "Inicio de sesión hu20.trab.a",
+      "esperado": "200",
+      "obtenido": "200 · 65 ms",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "Inicio de sesión hu20.trab2.a",
+      "esperado": "200",
+      "obtenido": "200 · 59 ms",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "Inicio de sesión hu20.admin.b",
+      "esperado": "200",
+      "obtenido": "200 · 55 ms",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "Inicio de sesión hu20.trab.b",
+      "esperado": "200",
+      "obtenido": "200 · 52 ms",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Smoke",
+      "cp": "—",
+      "nombre": "/auth/me del trabajador",
+      "esperado": "200 · TRABAJADOR",
+      "obtenido": "200 · TRABAJADOR",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Sanity",
+      "cp": "CP-226",
+      "nombre": "Trabajador · capacitación publicada de su puesto",
+      "esperado": "200 · LISTO · 12 · URLs del tramo",
+      "obtenido": "200 · LISTO · total 12 · URLs 6",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Sanity",
+      "cp": "CP-226",
+      "nombre": "Trabajador · borrador asignado a su puesto (negativa)",
+      "esperado": "404 · sin URLs",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Re-testing",
+      "cp": "CP-226",
+      "nombre": "Trabajador · descarga la imagen firmada (1280 px)",
+      "esperado": "200 · image/webp",
+      "obtenido": "200 · image/webp · 58064 B",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Re-testing",
+      "cp": "CP-226",
+      "nombre": "Trabajador · tramo siguiente desde=7",
+      "esperado": "200 · 6 URLs",
+      "obtenido": "200 · URLs 6",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Re-testing",
+      "cp": "CP-226",
+      "nombre": "«Mis capacitaciones» del trabajador (HU-20)",
+      "esperado": "651 y 655 · nunca 652, 653, 654, 656",
+      "obtenido": "200 · 651, 655",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Re-testing",
+      "cp": "CP-226",
+      "nombre": "GET /mis-capacitaciones/:id/capsulas (su curso)",
+      "esperado": "200 · la cápsula de diapositivas",
+      "obtenido": "200 · DIAPOSITIVAS:671",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · puesto anterior CON avance (HU-16) · diapositivas",
+      "esperado": "200",
+      "obtenido": "200 · URLs 6",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · puesto anterior CON avance (HU-16) · mis-capacitaciones/:id/capsulas",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · puesto anterior SIN avance · diapositivas",
+      "esperado": "404",
+      "obtenido": "404 · URLs 0 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · puesto anterior SIN avance · mis-capacitaciones/:id/capsulas",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · publicada de otro puesto · diapositivas",
+      "esperado": "404",
+      "obtenido": "404 · URLs 0 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · publicada de otro puesto · mis-capacitaciones/:id/capsulas",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador A · publicada de la empresa B · diapositivas",
+      "esperado": "404",
+      "obtenido": "404 · URLs 0 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador A · publicada de la empresa B · mis-capacitaciones/:id/capsulas",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · cápsula de otro curso por la ruta de su curso · diapositivas",
+      "esperado": "404",
+      "obtenido": "404 · URLs 0 · «Cápsula no encontrada.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · borrador de la R1 sin asignar (paso de la R1) · diapositivas",
+      "esperado": "404",
+      "obtenido": "404 · URLs 0 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador · borrador de la R1 sin asignar (paso de la R1) · mis-capacitaciones/:id/capsulas",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador A2 (otro puesto) · curso del puesto Operario · diapositivas",
+      "esperado": "404",
+      "obtenido": "404 · URLs 0 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador A2 (otro puesto) · curso del puesto Operario · mis-capacitaciones/:id/capsulas",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador A2 · su curso (control) · diapositivas",
+      "esperado": "200",
+      "obtenido": "200 · URLs 6",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador A2 · su curso (control) · mis-capacitaciones/:id/capsulas",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador B · curso de la empresa A · diapositivas",
+      "esperado": "404",
+      "obtenido": "404 · URLs 0 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador B · curso de la empresa A · mis-capacitaciones/:id/capsulas",
+      "esperado": "404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador B · su curso (control) · diapositivas",
+      "esperado": "200",
+      "obtenido": "200 · URLs 6",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Trabajador B · su curso (control) · mis-capacitaciones/:id/capsulas",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Supervisor creador · curso publicado (sin cambio) · diapositivas",
+      "esperado": "200",
+      "obtenido": "200 · URLs 6",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Supervisor creador · curso publicado (sin cambio) · mis-capacitaciones/:id/capsulas",
+      "esperado": "403",
+      "obtenido": "403 · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Admin A · curso publicado (sin cambio) · diapositivas",
+      "esperado": "200",
+      "obtenido": "200 · URLs 6",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Admin A · curso publicado (sin cambio) · mis-capacitaciones/:id/capsulas",
+      "esperado": "403",
+      "obtenido": "403 · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Admin B · curso de A · diapositivas",
+      "esperado": "404",
+      "obtenido": "404 · URLs 0 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Admin B · curso de A · mis-capacitaciones/:id/capsulas",
+      "esperado": "403",
+      "obtenido": "403 · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Sin sesión · diapositivas",
+      "esperado": "401",
+      "obtenido": "401 · URLs 0 · «Tu sesión no es válida o expiró. Inicia sesión nuevamente.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "Sin sesión · mis-capacitaciones/:id/capsulas",
+      "esperado": "401",
+      "obtenido": "401 · «Tu sesión no es válida o expiró. Inicia sesión nuevamente.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-226",
+      "nombre": "Trabajador · reintentar el render",
+      "esperado": "403",
+      "obtenido": "403 · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-226",
+      "nombre": "Trabajador · listado de cápsulas del editor",
+      "esperado": "403",
+      "obtenido": "403 · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-226",
+      "nombre": "Trabajador · cantidad fuera de rango",
+      "esperado": "400",
+      "obtenido": "400 · ««cantidad» no puede ser mayor que 40.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-226",
+      "nombre": "Trabajador desactivado con sesión vigente",
+      "esperado": "401/403/404 · sin URLs",
+      "obtenido": "403 · URLs 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "fase": "Seguridad",
+      "cp": "CP-225",
+      "nombre": "URL firmada del trabajador A con la ruta de una imagen de B",
+      "esperado": "403",
+      "obtenido": "403",
+      "resultado": "Aprobado"
+    }
+  ]
+}

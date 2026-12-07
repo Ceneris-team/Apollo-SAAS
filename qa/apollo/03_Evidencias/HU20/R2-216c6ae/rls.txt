@@ -1,0 +1,52 @@
+$ node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testRegex=rls.integration.test.ts
+FAIL src/prisma/rls.integration.test.ts
+  ● PostgreSQL tenant RLS integration › hides another tenant from SQL and returns 404 for its API resource
+
+    RLS_TEST_DATABASE_URL is required for this integration test.
+
+    [0m [90m 22 |[39m     [36mconst[39m databaseUrl [33m=[39m process[33m.[39menv[33m.[39m[33mRLS_TEST_DATABASE_URL[39m[33m;[39m
+     [90m 23 |[39m     [36mif[39m ([33m![39mdatabaseUrl)
+    [31m[1m>[22m[39m[90m 24 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'RLS_TEST_DATABASE_URL is required for this integration test.'[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 25 |[39m     databaseUrlAnterior [33m=[39m process[33m.[39menv[33m.[39m[33mDATABASE_URL[39m[33m;[39m
+     [90m 26 |[39m     process[33m.[39menv[33m.[39m[33mDATABASE_URL[39m [33m=[39m databaseUrl[33m;[39m
+     [90m 27 |[39m     prisma [33m=[39m [36mnew[39m [33mPrismaService[39m()[33m;[39m[0m
+
+      at Object.<anonymous> (prisma/rls.integration.test.ts:24:13)
+
+  ● PostgreSQL tenant RLS integration › runs as a non-bypass role against a table forced to use RLS
+
+    RLS_TEST_DATABASE_URL is required for this integration test.
+
+    [0m [90m 22 |[39m     [36mconst[39m databaseUrl [33m=[39m process[33m.[39menv[33m.[39m[33mRLS_TEST_DATABASE_URL[39m[33m;[39m
+     [90m 23 |[39m     [36mif[39m ([33m![39mdatabaseUrl)
+    [31m[1m>[22m[39m[90m 24 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'RLS_TEST_DATABASE_URL is required for this integration test.'[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 25 |[39m     databaseUrlAnterior [33m=[39m process[33m.[39menv[33m.[39m[33mDATABASE_URL[39m[33m;[39m
+     [90m 26 |[39m     process[33m.[39menv[33m.[39m[33mDATABASE_URL[39m [33m=[39m databaseUrl[33m;[39m
+     [90m 27 |[39m     prisma [33m=[39m [36mnew[39m [33mPrismaService[39m()[33m;[39m[0m
+
+      at Object.<anonymous> (prisma/rls.integration.test.ts:24:13)
+
+  ● PostgreSQL tenant RLS integration › rejects writes that try to assign another tenant id
+
+    RLS_TEST_DATABASE_URL is required for this integration test.
+
+    [0m [90m 22 |[39m     [36mconst[39m databaseUrl [33m=[39m process[33m.[39menv[33m.[39m[33mRLS_TEST_DATABASE_URL[39m[33m;[39m
+     [90m 23 |[39m     [36mif[39m ([33m![39mdatabaseUrl)
+    [31m[1m>[22m[39m[90m 24 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m([32m'RLS_TEST_DATABASE_URL is required for this integration test.'[39m)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 25 |[39m     databaseUrlAnterior [33m=[39m process[33m.[39menv[33m.[39m[33mDATABASE_URL[39m[33m;[39m
+     [90m 26 |[39m     process[33m.[39menv[33m.[39m[33mDATABASE_URL[39m [33m=[39m databaseUrl[33m;[39m
+     [90m 27 |[39m     prisma [33m=[39m [36mnew[39m [33mPrismaService[39m()[33m;[39m[0m
+
+      at Object.<anonymous> (prisma/rls.integration.test.ts:24:13)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total
+Snapshots:   0 total
+Time:        1.414 s, estimated 2 s
+Ran all test suites.
+C:\Proyectos\APOLO\Apollo-SAAS\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] api@0.0.1 test:rls: `node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testRegex=rls.integration.test.ts`
+Exit status 1

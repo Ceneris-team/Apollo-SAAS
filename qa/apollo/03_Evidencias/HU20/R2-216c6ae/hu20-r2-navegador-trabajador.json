@@ -1,0 +1,132 @@
+{
+  "fecha": "2026-12-07T22:31:29.832Z",
+  "mediciones": {},
+  "resultados": [
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "PC 1920 · «Mis capacitaciones» lista su curso y no los ajenos",
+      "esperado": "Ve «HU20 R2 Publicada · mi puesto» · 0 ajenos",
+      "obtenido": "visible · ajenos 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R2-A_mis-capacitaciones-pc.png"
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "PC 1920 · el recorrido ofrece «Ver diapositivas»",
+      "esperado": "/trabajador/capacitaciones/651/capsulas/671/diapositivas",
+      "obtenido": "/trabajador/capacitaciones/20200000-0000-4000-8000-000000000651/capsulas/20200000-0000-4000-8000-000000000671/diapositivas",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R2-B_recorrido-pc.png"
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "PC 1920 · el Trabajador ve la diapositiva",
+      "esperado": "Diapositiva 1 de 12 cargada",
+      "obtenido": "Diapositiva 1 de 12 · 2560 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R2-C_visor-trabajador-pc.png"
+    },
+    {
+      "cp": "CP-224",
+      "def": "DEF-16",
+      "nombre": "PC 1920 · navegar a la siguiente",
+      "esperado": "Diapositiva 2 de 12",
+      "obtenido": "Diapositiva 2 de 12",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "PC 1920 · «Volver» lleva a sus capacitaciones",
+      "esperado": "/trabajador/capacitaciones",
+      "obtenido": "/trabajador/capacitaciones",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-225",
+      "def": "DEF-16",
+      "nombre": "PC 1920 · enlace directo a un curso de otro puesto",
+      "esperado": "Mensaje de error · 0 imágenes",
+      "obtenido": "«No se pueden mostrar estas diapositivas La capacitación no existe o no tienes acceso.» · imágenes 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R2-D_curso-ajeno-pc.png"
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "PC 1920 · ruta /supervisor/… con sesión de trabajador",
+      "esperado": "Ve su curso (la API decide) o lo redirige; nunca lo ajeno",
+      "obtenido": "/trabajador · imágenes 0",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "Celular 375 ×3 · «Mis capacitaciones» lista su curso y no los ajenos",
+      "esperado": "Ve «HU20 R2 Publicada · mi puesto» · 0 ajenos",
+      "obtenido": "visible · ajenos 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R2-A_mis-capacitaciones-movil.png"
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "Celular 375 ×3 · el recorrido ofrece «Ver diapositivas»",
+      "esperado": "/trabajador/capacitaciones/651/capsulas/671/diapositivas",
+      "obtenido": "/trabajador/capacitaciones/20200000-0000-4000-8000-000000000651/capsulas/20200000-0000-4000-8000-000000000671/diapositivas",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R2-B_recorrido-movil.png"
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "Celular 375 ×3 · el Trabajador ve la diapositiva",
+      "esperado": "Diapositiva 1 de 12 cargada",
+      "obtenido": "Diapositiva 1 de 12 · 1280 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R2-C_visor-trabajador-movil.png"
+    },
+    {
+      "cp": "CP-224",
+      "def": "DEF-16",
+      "nombre": "Celular 375 ×3 · navegar a la siguiente",
+      "esperado": "Diapositiva 2 de 12",
+      "obtenido": "Diapositiva 2 de 12",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "Celular 375 ×3 · «Volver» lleva a sus capacitaciones",
+      "esperado": "/trabajador/capacitaciones",
+      "obtenido": "/trabajador/capacitaciones",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-225",
+      "def": "DEF-16",
+      "nombre": "Celular 375 ×3 · enlace directo a un curso de otro puesto",
+      "esperado": "Mensaje de error · 0 imágenes",
+      "obtenido": "«No se pueden mostrar estas diapositivas La capacitación no existe o no tienes acceso.» · imágenes 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R2-D_curso-ajeno-movil.png"
+    },
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "Celular 375 ×3 · ruta /supervisor/… con sesión de trabajador",
+      "esperado": "Ve su curso (la API decide) o lo redirige; nunca lo ajeno",
+      "obtenido": "/trabajador · imágenes 0",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    }
+  ]
+}

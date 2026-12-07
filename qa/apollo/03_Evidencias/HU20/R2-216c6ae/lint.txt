@@ -1,0 +1,11 @@
+$ turbo run lint && pnpm format:check
+
+   • turbo 2.11.13
+   • Packages in scope: @apollo/game-templates, @apollo/infra, @apollo/schemas, @apollo/shared, @apollo/ui, @apollo/worker, api, client
+   • Running lint in 8 packages
+   • Remote caching disabled
+
+  x Unable to find package manager binary: cannot find binary path
+  `-> cannot find binary path
+
+[ELIFECYCLE] Command failed with exit code 1.

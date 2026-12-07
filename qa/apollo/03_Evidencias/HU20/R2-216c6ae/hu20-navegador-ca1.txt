@@ -1,0 +1,6 @@
+OK   CP-214 · Desde la app (Ver diapositivas) · 4G lento (1,6 Mbps · 150 ms · CPU 4×) → mediana 2691 ms · 3055 / 2989 / 2492 / 2691 / 2418 ms · visor anota 2832 / 2824 / 2369 / 2555 / 2300
+FAIL CP-215 · Enlace directo sin caché · 4G lento (1,6 Mbps · 150 ms · CPU 4×) → mediana 3876 ms · 3987 / 3865 / 3944 / 3876 / 3874 ms · visor anota 3958 / 3844 / 3904 / 3846 / 3828
+OK   CP-214 · Desde la app (Ver diapositivas) · Fast 4G (9 Mbps · 170 ms · CPU 4×) → mediana 2020 ms · 2030 / 2020 / 2182 / 1855 / 1819 ms · visor anota 1895 / 1916 / 2055 / 1772 / 1746
+OK   CP-215 · Enlace directo sin caché · Fast 4G (9 Mbps · 170 ms · CPU 4×) → mediana 2071 ms · 2027 / 2000 / 2071 / 2109 / 2082 ms · visor anota 1997 / 1968 / 2033 / 2049 / 2058
+
+4 verificaciones · 3 OK · 1 FAIL

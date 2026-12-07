@@ -1,0 +1,139 @@
+{
+  "fecha": "2026-12-07T22:28:55.226Z",
+  "mediciones": {
+    "lento-app": {
+      "red": "4G lento (1,6 Mbps · 150 ms · CPU 4×)",
+      "tiempos": [
+        {
+          "qa": 3055,
+          "visor": 2832
+        },
+        {
+          "qa": 2989,
+          "visor": 2824
+        },
+        {
+          "qa": 2492,
+          "visor": 2369
+        },
+        {
+          "qa": 2691,
+          "visor": 2555
+        },
+        {
+          "qa": 2418,
+          "visor": 2300
+        }
+      ]
+    },
+    "lento-directo": {
+      "red": "4G lento (1,6 Mbps · 150 ms · CPU 4×)",
+      "tiempos": [
+        {
+          "qa": 3987,
+          "visor": 3958
+        },
+        {
+          "qa": 3865,
+          "visor": 3844
+        },
+        {
+          "qa": 3944,
+          "visor": 3904
+        },
+        {
+          "qa": 3876,
+          "visor": 3846
+        },
+        {
+          "qa": 3874,
+          "visor": 3828
+        }
+      ]
+    },
+    "fast4g-app": {
+      "red": "Fast 4G (9 Mbps · 170 ms · CPU 4×)",
+      "tiempos": [
+        {
+          "qa": 2030,
+          "visor": 1895
+        },
+        {
+          "qa": 2020,
+          "visor": 1916
+        },
+        {
+          "qa": 2182,
+          "visor": 2055
+        },
+        {
+          "qa": 1855,
+          "visor": 1772
+        },
+        {
+          "qa": 1819,
+          "visor": 1746
+        }
+      ]
+    },
+    "fast4g-directo": {
+      "red": "Fast 4G (9 Mbps · 170 ms · CPU 4×)",
+      "tiempos": [
+        {
+          "qa": 2027,
+          "visor": 1997
+        },
+        {
+          "qa": 2000,
+          "visor": 1968
+        },
+        {
+          "qa": 2071,
+          "visor": 2033
+        },
+        {
+          "qa": 2109,
+          "visor": 2049
+        },
+        {
+          "qa": 2082,
+          "visor": 2058
+        }
+      ]
+    }
+  },
+  "resultados": [
+    {
+      "cp": "CP-214",
+      "nombre": "Desde la app (Ver diapositivas) · 4G lento (1,6 Mbps · 150 ms · CPU 4×)",
+      "esperado": "Mediana < 3000 ms (5 repeticiones)",
+      "obtenido": "mediana 2691 ms · 3055 / 2989 / 2492 / 2691 / 2418 ms · visor anota 2832 / 2824 / 2369 / 2555 / 2300",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-214-A_primera-diapositiva-lento.png"
+    },
+    {
+      "cp": "CP-215",
+      "nombre": "Enlace directo sin caché · 4G lento (1,6 Mbps · 150 ms · CPU 4×)",
+      "esperado": "Mediana < 3000 ms (5 repeticiones)",
+      "obtenido": "mediana 3876 ms · 3987 / 3865 / 3944 / 3876 / 3874 ms · visor anota 3958 / 3844 / 3904 / 3846 / 3828",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-215-A_primera-diapositiva-lento.png"
+    },
+    {
+      "cp": "CP-214",
+      "nombre": "Desde la app (Ver diapositivas) · Fast 4G (9 Mbps · 170 ms · CPU 4×)",
+      "esperado": "Mediana < 3000 ms (5 repeticiones)",
+      "obtenido": "mediana 2020 ms · 2030 / 2020 / 2182 / 1855 / 1819 ms · visor anota 1895 / 1916 / 2055 / 1772 / 1746",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-214-B_primera-diapositiva-fast4g.png"
+    },
+    {
+      "cp": "CP-215",
+      "nombre": "Enlace directo sin caché · Fast 4G (9 Mbps · 170 ms · CPU 4×)",
+      "esperado": "Mediana < 3000 ms (5 repeticiones)",
+      "obtenido": "mediana 2071 ms · 2027 / 2000 / 2071 / 2109 / 2082 ms · visor anota 1997 / 1968 / 2033 / 2049 / 2058",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-215-B_primera-diapositiva-fast4g.png"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "fecha": "2026-12-07T22:36:11.899Z",
+  "mediciones": {
+    "sondeoListo": {
+      "peticiones": [
+        {
+          "s": 0.1,
+          "estado": ""
+        },
+        {
+          "s": 1.6,
+          "estado": "PROCESANDO"
+        },
+        {
+          "s": 6.3,
+          "estado": "PROCESANDO"
+        },
+        {
+          "s": 12.5,
+          "estado": "PROCESANDO"
+        },
+        {
+          "s": 21.5,
+          "estado": "PROCESANDO"
+        },
+        {
+          "s": 35.1,
+          "estado": "PROCESANDO"
+        },
+        {
+          "s": 55.4,
+          "estado": "LISTO"
+        }
+      ],
+      "enProcesando": 6,
+      "demoraHastaListo": "12.0"
+    },
+    "sondeoError": {
+      "peticiones": [
+        {
+          "s": 0.2,
+          "estado": ""
+        },
+        {
+          "s": 0.7,
+          "estado": "PROCESANDO"
+        },
+        {
+          "s": 4.7,
+          "estado": "PROCESANDO"
+        },
+        {
+          "s": 10.7,
+          "estado": "ERROR"
+        },
+        {
+          "s": 46.6,
+          "estado": ""
+        },
+        {
+          "s": 47,
+          "estado": "PROCESANDO"
+        },
+        {
+          "s": 51,
+          "estado": "PROCESANDO"
+        }
+      ]
+    }
+  },
+  "resultados": [
+    {
+      "cp": "CP-220",
+      "def": "DEF-19",
+      "nombre": "PC 1920 · texto de «preparando»",
+      "esperado": "párrafo legible (≈ 384 px, 2–4 líneas)",
+      "obtenido": "384 px · 2 líneas · max-width 384px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-220-R2-A_preparando.png"
+    },
+    {
+      "cp": "CP-220",
+      "def": "DEF-18",
+      "nombre": "PROCESANDO 40 s: sigue consultando",
+      "esperado": "≥ 4 consultas con espera creciente (≤ 30 s)",
+      "obtenido": "6 consultas · 0.1 / 1.6 / 6.3 / 12.5 / 21.5 / 35.1 s",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-220",
+      "def": "DEF-18",
+      "nombre": "Al pasar a LISTO se actualiza solo",
+      "esperado": "Diapositiva 1 de 12 sin recargar (≤ 30 s)",
+      "obtenido": "sí · 12.0 s después",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-220-R2-B_listo-sin-recargar.png"
+    },
+    {
+      "cp": "CP-220",
+      "def": "DEF-18",
+      "nombre": "En LISTO deja de consultar el estado",
+      "esperado": "0 consultas nuevas en 35 s (salvo tramos)",
+      "obtenido": "0 nuevas · estados —",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-220",
+      "def": "DEF-18",
+      "nombre": "PROCESANDO → ERROR se actualiza solo",
+      "esperado": "muestra el error sin recargar",
+      "obtenido": "sí",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-220-R2-C_error.png"
+    },
+    {
+      "cp": "CP-220",
+      "def": "DEF-18",
+      "nombre": "En ERROR deja de consultar",
+      "esperado": "0 consultas en 35 s",
+      "obtenido": "0",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-220",
+      "def": "DEF-19",
+      "nombre": "PC 1920 · motivo del error",
+      "esperado": "párrafo legible (≈ 448 px, ≤ 3 líneas)",
+      "obtenido": "448 px · 2 líneas · max-width 448px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-220-R2-C_error.png"
+    },
+    {
+      "cp": "CP-220",
+      "def": "DEF-18",
+      "nombre": "Cerrar el visor en PROCESANDO",
+      "esperado": "0 consultas al visor después de salir",
+      "obtenido": "0",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-220",
+      "def": "DEF-19",
+      "nombre": "Celular 375 · texto de «preparando»",
+      "esperado": "ocupa el ancho disponible, sin cortar palabras",
+      "obtenido": "327 px · 60 px de alto",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-220-R2-D_preparando-movil.png"
+    }
+  ]
+}

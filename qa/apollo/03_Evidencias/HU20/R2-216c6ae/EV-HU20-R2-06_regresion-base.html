@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><style>body{font:13px Segoe UI,Arial,sans-serif;margin:16px;color:#1f2937;background:#fff}h1{font-size:16px;margin:0 0 4px;color:#0b2545}h2{font-size:14px;margin:14px 0 4px;color:#0b2545}
+.sub{color:#6b7280;margin-bottom:10px}table{border-collapse:collapse;width:100%;table-layout:fixed;margin-bottom:6px}col.f{width:9%}col.c{width:7%}col.e{width:30%}col.x{width:20%}col.o{width:25%}col.r{width:9%}th{background:#0b2545;color:#fff;text-align:left;padding:4px 6px}
+td{overflow-wrap:anywhere;padding:3px 6px;border-bottom:1px solid #e5e7eb;vertical-align:top}tr:nth-child(even) td{background:#f8fafc}.ok{color:#15803d;font-weight:600}.ko{color:#b91c1c;font-weight:600}
+tr.fallo td{background:#fef2f2}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:6px;white-space:pre-wrap;font:12px Consolas,monospace;margin:6px 0}</style><h1>Regresión base · Jest API, pruebas del cliente, tsc y lint del producto</h1><div class="sub">Jest 956/956 en 38 suites · reporte jest-stare en jest-stare/index.html · commit 216c6ae</div><table><tr><th>Suite</th><th>Pruebas</th><th>Estado</th></tr><tr><td>uploads.service.spec.ts</td><td>4</td><td class="ok">passed</td></tr><tr><td>jobs.worker.spec.ts</td><td>3</td><td class="ok">passed</td></tr><tr><td>asignaciones.spec.ts</td><td>7</td><td class="ok">passed</td></tr><tr><td>capacitaciones.spec.ts</td><td>34</td><td class="ok">passed</td></tr><tr><td>limites-empresa.service.spec.ts</td><td>10</td><td class="ok">passed</td></tr><tr><td>usuarios.spec.ts</td><td>57</td><td class="ok">passed</td></tr><tr><td>cambio-puesto.spec.ts</td><td>13</td><td class="ok">passed</td></tr><tr><td>contenido-ia.service.spec.ts</td><td>4</td><td class="ok">passed</td></tr><tr><td>validacion.spec.ts</td><td>11</td><td class="ok">passed</td></tr><tr><td>empresas.spec.ts</td><td>68</td><td class="ok">passed</td></tr><tr><td>espacios.spec.ts</td><td>4</td><td class="ok">passed</td></tr><tr><td>sedes.spec.ts</td><td>28</td><td class="ok">passed</td></tr><tr><td>preguntas.service.spec.ts</td><td>20</td><td class="ok">passed</td></tr><tr><td>app.controller.spec.ts</td><td>1</td><td class="ok">passed</td></tr><tr><td>organizacion.spec.ts</td><td>18</td><td class="ok">passed</td></tr><tr><td>diapositivas.service.spec.ts</td><td>12</td><td class="ok">passed</td></tr><tr><td>worker.module.spec.ts</td><td>1</td><td class="ok">passed</td></tr><tr><td>s3.almacen.spec.ts</td><td>2</td><td class="ok">passed</td></tr><tr><td>render.spec.ts</td><td>10</td><td class="ok">passed</td></tr><tr><td>politica.spec.ts</td><td>23</td><td class="ok">passed</td></tr><tr><td>capsulas.service.spec.ts</td><td>16</td><td class="ok">passed</td></tr><tr><td>render.worker.spec.ts</td><td>5</td><td class="ok">passed</td></tr><tr><td>materiales.service.spec.ts</td><td>12</td><td class="ok">passed</td></tr><tr><td>politica.spec.ts</td><td>18</td><td class="ok">passed</td></tr><tr><td>politica.spec.ts</td><td>21</td><td class="ok">passed</td></tr><tr><td>jobs.service.spec.ts</td><td>4</td><td class="ok">passed</td></tr><tr><td>database-url.spec.ts</td><td>3</td><td class="ok">passed</td></tr><tr><td>politica.spec.ts</td><td>22</td><td class="ok">passed</td></tr><tr><td>limites.service.spec.ts</td><td>16</td><td class="ok">passed</td></tr><tr><td>reintentar-render.spec.ts</td><td>5</td><td class="ok">passed</td></tr><tr><td>politica.spec.ts</td><td>8</td><td class="ok">passed</td></tr><tr><td>video.service.spec.ts</td><td>3</td><td class="ok">passed</td></tr><tr><td>mis-capacitaciones.service.spec.ts</td><td>14</td><td class="ok">passed</td></tr><tr><td>observabilidad.spec.ts</td><td>6</td><td class="ok">passed</td></tr><tr><td>authorization-matrix.spec.ts</td><td>430</td><td class="ok">passed</td></tr><tr><td>auth.spec.ts</td><td>24</td><td class="ok">passed</td></tr><tr><td>render.integracion.spec.ts</td><td>1</td><td class="ok">passed</td></tr><tr><td>carga-usuarios.spec.ts</td><td>18</td><td class="ok">passed</td></tr></table>
+   <h2>Pruebas del cliente (pnpm --filter client test)</h2><pre>ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 878.5383
+ RUN  v5.1.2 C:/Proyectos/APOLO/Apollo-SAAS/apps/client
+ Test Files  5 passed (5)
+      Tests  14 passed (14)
+   Start at  17:33:34
+   Duration  7.20s (environment 50%, import 36%, tests 11%, transform 2%)</pre>
+   <h2>tsc API (tsconfig.build.json) y cliente (tsc -b)</h2><pre>api: sin errores
+client: sin errores</pre>
+   <h2>Lint (eslint src + test de dev · oxlint + eslint cliente)</h2><pre>C:\Proyectos\APOLO\Apollo-SAAS\apps\api\test\jest-e2e.json
+  0:0  warning  File ignored because no matching configuration was supplied
+✖ 1 problem (0 errors, 1 warning)
+$ oxlint . &amp;&amp; eslint . --config ../../eslint.config.mjs
+Found 0 warnings and 0 errors.
+Finished in 25ms on 145 files with 72 rules using 16 threads.</pre>
+   <h2>Aislamiento RLS</h2><pre>test:rls 3/3 sobre el mismo commit 216c6ae (regresión de HU-15 R1, 03_Evidencias/HU15/R1/regresion.log).</pre>

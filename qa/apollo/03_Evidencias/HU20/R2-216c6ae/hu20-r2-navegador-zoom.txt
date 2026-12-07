@@ -1,0 +1,29 @@
+OK   CP-223 DEF-17 · PC 1920×1080 ×1 · nítido en el máximo → zoom 150 % · 2560 px en 2560 px físicos · relación 1
+OK   CP-223 DEF-17 · PC 1920×1080 ×1 · se puede ampliar (CA2) → máximo 150 % (ancho ajustado 1703 px × 1)
+OK   CP-223 DEF-17 · PC 1920×1080 ×1 · botón «+» en el tope → desactivado=true · «Máximo nítido: 150 %»
+OK   CP-223 DEF-17 · PC 1366×768 ×1 · nítido en el máximo → zoom 223 % · 2560 px en 2560 px físicos · relación 1
+OK   CP-223 DEF-17 · PC 1366×768 ×1 · se puede ampliar (CA2) → máximo 223 % (ancho ajustado 1148 px × 1)
+OK   CP-223 DEF-17 · PC 1366×768 ×1 · botón «+» en el tope → desactivado=true · «Máximo nítido: 223 %»
+OK   CP-223 DEF-17 · PC 1024×768 ×1,25 (caso del dev) · nítido en el máximo → zoom 200 % · 2560 px en 2560 px físicos · relación 1
+OK   CP-223 DEF-17 · PC 1024×768 ×1,25 (caso del dev) · se puede ampliar (CA2) → máximo 200 % (ancho ajustado 1024 px × 1.25)
+OK   CP-223 DEF-17 · PC 1024×768 ×1,25 (caso del dev) · botón «+» en el tope → desactivado=true · «Máximo nítido: 200 %»
+OK   CP-223 DEF-17 · Laptop 1536×864 ×1,25 (Windows 125 %) · nítido en el máximo → zoom 155 % · 2560 px en 2560 px físicos · relación 1
+OK   CP-223 DEF-17 · Laptop 1536×864 ×1,25 (Windows 125 %) · se puede ampliar (CA2) → máximo 155 % (ancho ajustado 1319 px × 1.25)
+OK   CP-223 DEF-17 · Laptop 1536×864 ×1,25 (Windows 125 %) · botón «+» en el tope → desactivado=true · «Máximo nítido: 155 %»
+FAIL CP-223 DEF-17 · Laptop 1440×900 ×2 (retina) · nítido en el máximo → zoom 100 % · 2560 px en 2766 px físicos · relación 0.93
+FAIL CP-223 DEF-17 · Laptop 1440×900 ×2 (retina) · se puede ampliar (CA2) → máximo 100 % (ancho ajustado 1383 px × 2)
+OK   CP-223 DEF-17 · Laptop 1440×900 ×2 (retina) · botón «+» en el tope → desactivado=true · «Máximo nítido: 100 %»
+FAIL CP-223 DEF-17 · Monitor 2560×1440 ×1,5 · nítido en el máximo → zoom 100 % · 2560 px en 3515 px físicos · relación 0.73
+FAIL CP-223 DEF-17 · Monitor 2560×1440 ×1,5 · se puede ampliar (CA2) → máximo 100 % (ancho ajustado 2343 px × 1.5)
+OK   CP-223 DEF-17 · Monitor 2560×1440 ×1,5 · botón «+» en el tope → desactivado=true · «Máximo nítido: 100 %»
+OK   CP-223 DEF-17 · Celular 375×812 ×3 · nítido en el máximo → zoom 227 % · 2560 px en 2559 px físicos · relación 1
+OK   CP-223 DEF-17 · Celular 375×812 ×3 · se puede ampliar (CA2) → máximo 227 % (ancho ajustado 375 px × 3)
+OK   CP-223 DEF-17 · Celular 812×375 ×3 (horizontal) · nítido en el máximo → zoom 190 % · 2560 px en 2559 px físicos · relación 1
+OK   CP-223 DEF-17 · Celular 812×375 ×3 (horizontal) · se puede ampliar (CA2) → máximo 190 % (ancho ajustado 450 px × 3)
+OK   CP-223 DEF-17 · Tablet 768×1024 ×2 · nítido en el máximo → zoom 167 % · 2560 px en 2560 px físicos · relación 1
+OK   CP-223 DEF-17 · Tablet 768×1024 ×2 · se puede ampliar (CA2) → máximo 167 % (ancho ajustado 768 px × 2)
+OK   CP-222 DEF-17 · PC 1920 · doble clic (250 % pedido) → 150 %
+OK   CP-222 DEF-17 · PC 1920 · segundo doble clic → 100 %
+OK   CP-223 DEF-17 · Ventana 1920 → 1280 con zoom al máximo → zoom 150 % · relación 1.6
+
+27 verificaciones · 23 OK · 4 FAIL

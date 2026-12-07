@@ -1,0 +1,28 @@
+OK   CP-223 · PC 1920 al 100 %: resolución elegida → 2560 px · caja 1703×958 · relación 1.5
+OK   CP-222 · Ctrl + rueda amplía → zoom 150 % · 2560 px · caja 2560×1440
+FAIL CP-222 · Tecla + hasta el máximo → zoom 150 % · caja 2560×1440
+OK   CP-223 · PC 1920 al 500 %: calidad de la imagen → 2560 px de origen sobre 2560 px físicos · relación 1
+OK   CP-222 · Arrastrar más allá del borde superior izquierdo → izq 0 · arr 0 · der 640 · aba 482
+FAIL CP-222 · Rueda sin Ctrl con zoom: desplaza → arr -482 · aba 0 · zoom 150 %
+OK   CP-222 · Tecla 0 → zoom 100 %
+FAIL CP-222 · Doble clic amplía y vuelve → 150 % → 100 %
+OK   CP-222 · Botones Acercar / Alejar → 150 % → 100 %
+OK   CP-222 · Pantalla completa disponible → 1
+OK   CP-224 · Teclado: → / Fin / Inicio → Diapositiva 2 de 12 · Diapositiva 12 de 12 · Diapositiva 1 de 12
+OK   CP-224 · Miniaturas → 12 · Diapositiva 5 de 12
+OK   CP-224 · Cápsula PDF páginas 3–5 → Diapositiva 1 de 3
+OK   CP-224 · Cápsula PPTX convertida → Diapositiva 1 de 50
+OK   CP-224 · Cápsula PPT convertida → Diapositiva 1 de 50
+OK   CP-220 · Visor con render en ERROR → No se pueden mostrar estas diapositivas El documento está dañado o protegido con contraseña. Reintentar Volver
+OK   CP-220 · Materiales: estado de diapositivas y botón → 1
+OK   CP-220 · Visor en PROCESANDO se actualiza solo → preparando=1 · se actualizó=true (12 s)
+OK   CP-221 · Celular 375×812 ×2: aviso de girar y sin scroll horizontal → aviso=1 · scrollX=false · 1280 px · relación 1.71
+OK   CP-221 · Pellizcar amplía → zoom 341 % · 2560 px · relación 1
+OK   CP-221 · Arrastrar con el dedo hasta el borde → izq 0 · der 905 · arr 0 · aba 30
+FAIL CP-223 · Celular al máximo: calidad → zoom 341 % · 2560 px sobre 2560 px físicos · relación 1
+FAIL CP-221 · Doble toque → 146 % → 366 %
+OK   CP-224 · Deslizar a la izquierda → Diapositiva 2 de 12
+OK   CP-221 · Celular en horizontal → caja 450×253 · scrollX=false · 1280 px
+FAIL CP-226 · Trabajador abre la cápsula de diapositivas (actor de la HU) → tras login: /trabajador · visor: «Saltar al contenido QA HU20 Empresa A SAC HU Inicio Mis capacitaciones Mi progreso y constancias Hola, Trabajador A Capacitaciones para tu puesto: HU20 Operario» · imágenes 0
+
+26 verificaciones · 20 OK · 6 FAIL

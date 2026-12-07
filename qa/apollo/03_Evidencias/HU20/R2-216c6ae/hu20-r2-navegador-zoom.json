@@ -1,0 +1,351 @@
+{
+  "fecha": "2026-12-07T22:32:36.933Z",
+  "mediciones": {
+    "zoom": [
+      {
+        "pantalla": "PC 1920×1080 ×1",
+        "dpr": 1,
+        "anchoAjustado": 1703,
+        "zoomMax": 150,
+        "esperado": 150,
+        "imagen": 2560,
+        "relacion": 1,
+        "titulo": "Máximo nítido: 150 %",
+        "desactivado": true
+      },
+      {
+        "pantalla": "PC 1366×768 ×1",
+        "dpr": 1,
+        "anchoAjustado": 1148,
+        "zoomMax": 223,
+        "esperado": 222,
+        "imagen": 2560,
+        "relacion": 1,
+        "titulo": "Máximo nítido: 223 %",
+        "desactivado": true
+      },
+      {
+        "pantalla": "PC 1024×768 ×1,25 (caso del dev)",
+        "dpr": 1.25,
+        "anchoAjustado": 1024,
+        "zoomMax": 200,
+        "esperado": 200,
+        "imagen": 2560,
+        "relacion": 1,
+        "titulo": "Máximo nítido: 200 %",
+        "desactivado": true
+      },
+      {
+        "pantalla": "Laptop 1536×864 ×1,25 (Windows 125 %)",
+        "dpr": 1.25,
+        "anchoAjustado": 1319,
+        "zoomMax": 155,
+        "esperado": 155,
+        "imagen": 2560,
+        "relacion": 1,
+        "titulo": "Máximo nítido: 155 %",
+        "desactivado": true
+      },
+      {
+        "pantalla": "Laptop 1440×900 ×2 (retina)",
+        "dpr": 2,
+        "anchoAjustado": 1383,
+        "zoomMax": 100,
+        "esperado": 100,
+        "imagen": 2560,
+        "relacion": 0.93,
+        "titulo": "Máximo nítido: 100 %",
+        "desactivado": true
+      },
+      {
+        "pantalla": "Monitor 2560×1440 ×1,5",
+        "dpr": 1.5,
+        "anchoAjustado": 2343,
+        "zoomMax": 100,
+        "esperado": 100,
+        "imagen": 2560,
+        "relacion": 0.73,
+        "titulo": "Máximo nítido: 100 %",
+        "desactivado": true
+      },
+      {
+        "pantalla": "Celular 375×812 ×3",
+        "dpr": 3,
+        "anchoAjustado": 375,
+        "zoomMax": 227,
+        "esperado": 227,
+        "imagen": 2560,
+        "relacion": 1,
+        "titulo": "Máximo nítido: 228 %",
+        "desactivado": true
+      },
+      {
+        "pantalla": "Celular 812×375 ×3 (horizontal)",
+        "dpr": 3,
+        "anchoAjustado": 450,
+        "zoomMax": 190,
+        "esperado": 189,
+        "imagen": 2560,
+        "relacion": 1,
+        "titulo": "Máximo nítido: 190 %",
+        "desactivado": true
+      },
+      {
+        "pantalla": "Tablet 768×1024 ×2",
+        "dpr": 2,
+        "anchoAjustado": 768,
+        "zoomMax": 167,
+        "esperado": 166,
+        "imagen": 2560,
+        "relacion": 1,
+        "titulo": "Máximo nítido: 167 %",
+        "desactivado": true
+      }
+    ]
+  },
+  "resultados": [
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1920×1080 ×1 · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 150 % · 2560 px en 2560 px físicos · relación 1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R2-01_PC-1920-1080-1.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1920×1080 ×1 · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 150 % (ancho ajustado 1703 px × 1)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1920×1080 ×1 · botón «+» en el tope",
+      "esperado": "desactivado · «Máximo nítido: N %»",
+      "obtenido": "desactivado=true · «Máximo nítido: 150 %»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1366×768 ×1 · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 223 % · 2560 px en 2560 px físicos · relación 1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R2-02_PC-1366-768-1.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1366×768 ×1 · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 223 % (ancho ajustado 1148 px × 1)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1366×768 ×1 · botón «+» en el tope",
+      "esperado": "desactivado · «Máximo nítido: N %»",
+      "obtenido": "desactivado=true · «Máximo nítido: 223 %»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1024×768 ×1,25 (caso del dev) · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 200 % · 2560 px en 2560 px físicos · relación 1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R2-03_PC-1024-768-1-25-caso-del-dev.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1024×768 ×1,25 (caso del dev) · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 200 % (ancho ajustado 1024 px × 1.25)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "PC 1024×768 ×1,25 (caso del dev) · botón «+» en el tope",
+      "esperado": "desactivado · «Máximo nítido: N %»",
+      "obtenido": "desactivado=true · «Máximo nítido: 200 %»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Laptop 1536×864 ×1,25 (Windows 125 %) · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 155 % · 2560 px en 2560 px físicos · relación 1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R2-04_Laptop-1536-864-1-25-Windows-125.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Laptop 1536×864 ×1,25 (Windows 125 %) · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 155 % (ancho ajustado 1319 px × 1.25)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Laptop 1536×864 ×1,25 (Windows 125 %) · botón «+» en el tope",
+      "esperado": "desactivado · «Máximo nítido: N %»",
+      "obtenido": "desactivado=true · «Máximo nítido: 155 %»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Laptop 1440×900 ×2 (retina) · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 100 % · 2560 px en 2766 px físicos · relación 0.93",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-223-R2-05_Laptop-1440-900-2-retina.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Laptop 1440×900 ×2 (retina) · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 100 % (ancho ajustado 1383 px × 2)",
+      "resultado": "Fallido",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Laptop 1440×900 ×2 (retina) · botón «+» en el tope",
+      "esperado": "desactivado · «Máximo nítido: N %»",
+      "obtenido": "desactivado=true · «Máximo nítido: 100 %»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Monitor 2560×1440 ×1,5 · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 100 % · 2560 px en 3515 px físicos · relación 0.73",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-223-R2-06_Monitor-2560-1440-1-5.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Monitor 2560×1440 ×1,5 · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 100 % (ancho ajustado 2343 px × 1.5)",
+      "resultado": "Fallido",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Monitor 2560×1440 ×1,5 · botón «+» en el tope",
+      "esperado": "desactivado · «Máximo nítido: N %»",
+      "obtenido": "desactivado=true · «Máximo nítido: 100 %»",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Celular 375×812 ×3 · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 227 % · 2560 px en 2559 px físicos · relación 1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R2-07_Celular-375-812-3.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Celular 375×812 ×3 · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 227 % (ancho ajustado 375 px × 3)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Celular 812×375 ×3 (horizontal) · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 190 % · 2560 px en 2559 px físicos · relación 1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R2-08_Celular-812-375-3-horizontal.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Celular 812×375 ×3 (horizontal) · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 190 % (ancho ajustado 450 px × 3)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Tablet 768×1024 ×2 · nítido en el máximo",
+      "esperado": "px de origen / px físicos ≥ 0,98",
+      "obtenido": "zoom 167 % · 2560 px en 2560 px físicos · relación 1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R2-09_Tablet-768-1024-2.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Tablet 768×1024 ×2 · se puede ampliar (CA2)",
+      "esperado": "zoom máximo > 100 %",
+      "obtenido": "máximo 167 % (ancho ajustado 768 px × 2)",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-222",
+      "def": "DEF-17",
+      "nombre": "PC 1920 · doble clic (250 % pedido)",
+      "esperado": "queda en el máximo nítido (≤ 151 %)",
+      "obtenido": "150 %",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-222",
+      "def": "DEF-17",
+      "nombre": "PC 1920 · segundo doble clic",
+      "esperado": "vuelve a 100 %",
+      "obtenido": "100 %",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-17",
+      "nombre": "Ventana 1920 → 1280 con zoom al máximo",
+      "esperado": "el zoom se reajusta y sigue nítido",
+      "obtenido": "zoom 150 % · relación 1.6",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    }
+  ]
+}

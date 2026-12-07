@@ -1,0 +1,11 @@
+OK   CP-220 DEF-19 · PC 1920 · texto de «preparando» → 384 px · 2 líneas · max-width 384px
+OK   CP-220 DEF-18 · PROCESANDO 40 s: sigue consultando → 6 consultas · 0.1 / 1.6 / 6.3 / 12.5 / 21.5 / 35.1 s
+OK   CP-220 DEF-18 · Al pasar a LISTO se actualiza solo → sí · 12.0 s después
+OK   CP-220 DEF-18 · En LISTO deja de consultar el estado → 0 nuevas · estados —
+OK   CP-220 DEF-18 · PROCESANDO → ERROR se actualiza solo → sí
+OK   CP-220 DEF-18 · En ERROR deja de consultar → 0
+OK   CP-220 DEF-19 · PC 1920 · motivo del error → 448 px · 2 líneas · max-width 448px
+OK   CP-220 DEF-18 · Cerrar el visor en PROCESANDO → 0
+OK   CP-220 DEF-19 · Celular 375 · texto de «preparando» → 327 px · 60 px de alto
+
+9 verificaciones · 9 OK · 0 FAIL
