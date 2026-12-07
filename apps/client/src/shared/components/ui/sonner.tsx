@@ -11,11 +11,14 @@ export function Toaster({ ...props }: ToasterProps) {
       className="toaster group"
       toastOptions={{
         classNames: {
+          // v2 (prototipo): pastilla marina con texto blanco.
           toast:
-            'group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg',
-          description: 'group-[.toast]:text-muted-foreground',
-          actionButton: 'group-[.toast]:bg-primary group-[.toast]:text-primary-foreground',
-          cancelButton: 'group-[.toast]:bg-muted group-[.toast]:text-muted-foreground',
+            'group toast group-[.toaster]:!rounded-full group-[.toaster]:!border-0 group-[.toaster]:!bg-strong group-[.toaster]:!text-white group-[.toaster]:!shadow-ds-menu group-[.toaster]:!font-sans group-[.toaster]:!px-5',
+          description: 'group-[.toast]:!text-strong-muted',
+          actionButton:
+            'group-[.toast]:!rounded-full group-[.toast]:!bg-white/15 group-[.toast]:!text-white',
+          cancelButton:
+            'group-[.toast]:!rounded-full group-[.toast]:!bg-white/10 group-[.toast]:!text-strong-muted',
         },
       }}
       {...props}

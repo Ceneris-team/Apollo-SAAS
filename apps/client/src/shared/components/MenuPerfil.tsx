@@ -1,10 +1,14 @@
-import { LogOut, UserRound } from 'lucide-react'
+import { LogOut, Monitor, Moon, Sun, UserRound } from 'lucide-react'
+import { normalizarModo, useModoTema } from '../lib/modoTema'
 import { PESTANAS_PERFIL } from '../lib/pestanasPerfil'
 import { cerrarSesion, obtenerUsuarioSesion, RUTA_PERFIL } from '../lib/sesion'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/base/dropdown-menu'
@@ -21,12 +25,19 @@ function inicialesEmpresa(razonSocial: string) {
   )
 }
 
+const TEMAS = [
+  { valor: 'light', etiqueta: 'Claro', icono: Sun },
+  { valor: 'dark', etiqueta: 'Oscuro', icono: Moon },
+  { valor: 'system', etiqueta: 'Sistema', icono: Monitor },
+] as const
+
 /**
  * v2: avatar circular que abre el menú de la cuenta: quién es, a qué empresa pertenece
- * (con su rol), las pestañas del perfil (HU-13) y «Cerrar sesión».
+ * (con su rol), las pestañas del perfil (HU-13), el tema de apariencia y «Cerrar sesión».
  */
 export function MenuPerfil({ usuario, rol }: { usuario?: string; rol?: string }) {
   const sesion = obtenerUsuarioSesion()
+  const { modo, cambiarModo } = useModoTema()
   const empresa = sesion?.empresa
   const iniciales = usuario ? usuario.slice(0, 2).toUpperCase() : null
   return (
@@ -97,6 +108,25 @@ export function MenuPerfil({ usuario, rol }: { usuario?: string; rol?: string })
               </a>
             </DropdownMenuItem>
           ))}
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel className="px-3 text-[12px] font-medium text-ds-text-secondary">
+            Apariencia
+          </DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={modo}
+            onValueChange={(valor) => cambiarModo(normalizarModo(valor))}
+          >
+            {TEMAS.map(({ valor, etiqueta, icono: Icono }) => (
+              <DropdownMenuRadioItem
+                key={valor}
+                value={valor}
+                className="rounded-ds-control py-2.5"
+              >
+                <Icono aria-hidden className="size-4" />
+                {etiqueta}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             variant="destructive"

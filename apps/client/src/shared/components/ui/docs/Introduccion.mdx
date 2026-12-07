@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 
-<Meta title='Fundamentos/Introducción' />
+<Meta title="Fundamentos/Introducción" />
 
 # Sistema de diseño Apollo
 
@@ -22,12 +22,12 @@ usuario y sobrescribe las variables CSS de la capa semántica.
 
 ## Capas
 
-| Capa | Dónde | Para qué |
-| --- | --- | --- |
-| Tokens semánticos | `src/index.css` (`:root`) | `--primary`, `--background`, `--border`… Lo que cambia el tema. |
-| Utilidades Tailwind | `@theme inline` | `bg-primary`, `text-muted-foreground`, `border-input`… |
-| Primitivas shadcn/ui | `shared/components/ui/base/` | Radix + cva, en inglés. Se agregan con `pnpm ui:add <nombre>`. |
-| Componentes Apollo | `shared/components/ui/*.tsx` | API en español (`Button`, `Modal`, `ActionMenu`…). **Las pantallas usan estos.** |
+| Capa                 | Dónde                        | Para qué                                                                         |
+| -------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
+| Tokens semánticos    | `src/index.css` (`:root`)    | `--primary`, `--background`, `--border`… Lo que cambia el tema.                  |
+| Utilidades Tailwind  | `@theme inline`              | `bg-primary`, `text-muted-foreground`, `border-input`…                           |
+| Primitivas shadcn/ui | `shared/components/ui/base/` | Radix + cva, en inglés. Se agregan con `pnpm ui:add <nombre>`.                   |
+| Componentes Apollo   | `shared/components/ui/*.tsx` | API en español (`Button`, `Modal`, `ActionMenu`…). **Las pantallas usan estos.** |
 
 ## Reglas
 

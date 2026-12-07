@@ -1,19 +1,137 @@
 import type { ReactNode } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Clock3 } from 'lucide-react'
 import { cn } from '../../lib/cn'
+import { TituloPagina, type Miga } from '../layout/TituloPagina'
 
-/** Estado con punto de 6 px: verde suave (activo) o rosa grisáceo (inactivo/suspendido). */
+/** Estado en pastilla (prototipo): verde con ícono si está activo, gris si no. */
 export function StatusBadge({ activo, children }: { activo: boolean; children: ReactNode }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none',
-        activo
-          ? 'border-ds-active/15 bg-ds-active-bg text-ds-active'
-          : 'border-ds-inactive/15 bg-ds-inactive-bg text-ds-inactive',
+        'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12px] font-semibold',
+        activo ? 'bg-ds-active-bg text-ds-active' : 'bg-ds-inactive-bg text-ds-inactive',
       )}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-current" />
+      {activo && <CheckCircle2 aria-hidden className="size-3.5" />}
+      {children}
+    </span>
+  )
+}
+
+export type TonoPastilla = 'exito' | 'aviso' | 'peligro' | 'primario' | 'neutro' | 'marino'
+
+const TONOS_PASTILLA: Record<TonoPastilla, string> = {
+  exito: 'bg-ds-active-bg text-ds-active',
+  aviso: 'bg-ds-warning-bg text-ds-warning',
+  peligro: 'bg-ds-danger-bg text-ds-danger',
+  primario: 'bg-ds-accent-subtle text-ds-accent',
+  neutro: 'bg-ds-secondary-hover text-ds-text-secondary',
+  marino: 'bg-strong text-strong-foreground',
+}
+
+/** Pastilla de estado del prototipo (28 px): color de estado siempre con texto y, si aplica, ícono. */
+export function Pastilla({
+  tono = 'neutro',
+  icono,
+  children,
+  className,
+}: {
+  tono?: TonoPastilla
+  icono?: ReactNode
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12px] font-semibold [&_svg]:size-3.5',
+        TONOS_PASTILLA[tono],
+        className,
+      )}
+    >
+      {icono}
+      {children}
+    </span>
+  )
+}
+
+export type EstadoCapacitacion = 'DRAFT' | 'IN_REVIEW' | 'OBSERVED' | 'APPROVED' | 'PUBLISHED'
+
+export const ESTADO_CAPACITACION: Record<
+  EstadoCapacitacion,
+  { etiqueta: string; tono: TonoPastilla; icono?: ReactNode }
+> = {
+  DRAFT: { etiqueta: 'Borrador', tono: 'neutro' },
+  IN_REVIEW: { etiqueta: 'En revisión', tono: 'aviso', icono: <Clock3 aria-hidden /> },
+  OBSERVED: { etiqueta: 'Observada', tono: 'peligro', icono: <AlertTriangle aria-hidden /> },
+  APPROVED: { etiqueta: 'Aprobada', tono: 'primario', icono: <CheckCircle2 aria-hidden /> },
+  PUBLISHED: { etiqueta: 'Publicada', tono: 'exito', icono: <CheckCircle2 aria-hidden /> },
+}
+
+/** Estado de una capacitación (HU-17) con su color y su ícono. */
+export function EstadoCapacitacionBadge({ estado }: { estado: EstadoCapacitacion }) {
+  const e = ESTADO_CAPACITACION[estado]
+  return (
+    <Pastilla tono={e.tono} icono={e.icono}>
+      {e.etiqueta}
+    </Pastilla>
+  )
+}
+
+/** Filtro en pastillas (el activo en marino), con contador opcional. */
+export function FiltroPastillas<T extends string>({
+  etiqueta,
+  opciones,
+  valor,
+  onCambiar,
+}: {
+  etiqueta: string
+  opciones: { valor: T; etiqueta: string; cantidad?: number }[]
+  valor: T
+  onCambiar: (v: T) => void
+}) {
+  return (
+    <div role="group" aria-label={etiqueta} className="flex flex-wrap gap-2">
+      {opciones.map((o) => (
+        <button
+          key={o.valor}
+          type="button"
+          aria-pressed={valor === o.valor}
+          onClick={() => onCambiar(o.valor)}
+          className={cn(
+            'inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[14px] font-medium transition-colors',
+            valor === o.valor
+              ? 'bg-strong text-strong-foreground'
+              : 'bg-ds-surface text-ds-text hover:bg-ds-secondary',
+          )}
+        >
+          {o.etiqueta}
+          {o.cantidad !== undefined && (
+            <span
+              className={cn(
+                'tabular-nums',
+                valor === o.valor ? 'text-strong-muted' : 'text-ds-text-secondary',
+              )}
+            >
+              {o.cantidad}
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Mosaico cuadrado con ícono (tipos de contenido, filas de tabla). */
+export function Mosaico({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'grid size-11 shrink-0 place-items-center rounded-ds-control bg-ds-accent-subtle text-ds-accent [&_svg]:size-[18px]',
+        className,
+      )}
+    >
       {children}
     </span>
   )
@@ -294,25 +412,26 @@ export function Pagination({
   )
 }
 
-/** Título de página (26 px/600), descripción y acción principal a la derecha. */
+/**
+ * Cabecera de página v2 (prototipo): el título va a la barra superior del layout y aquí
+ * queda la descripción a la izquierda y la acción principal a la derecha.
+ */
 export function PageHeader({
   titulo,
   descripcion,
   accion,
+  migas,
 }: {
   titulo: string
   descripcion: string
   accion?: ReactNode
+  migas?: Miga[]
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="min-w-0">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-ds-text">
-          {titulo}
-        </h1>
-        <p className="mt-1 text-[14px] text-ds-text-secondary">{descripcion}</p>
-      </div>
-      {accion}
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <TituloPagina titulo={titulo} migas={migas} />
+      <p className="min-w-0 max-w-2xl text-[14px] text-ds-text-secondary">{descripcion}</p>
+      {accion && <div className="flex flex-wrap items-center gap-2.5">{accion}</div>}
     </div>
   )
 }

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { enlaceActivo, NAVEGACION, type Rol } from '../../lib/espacios'
 import { NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
 import { cn } from '../../lib/cn'
-import { LogoCompleto, LogoIcono } from '../Logo'
+import { MarcaApollo } from '../Logo'
 import { EmpresaActual } from '../EmpresaActual'
 import { CampanaNotificaciones } from '../CampanaNotificaciones'
 import { MenuPerfil } from '../MenuPerfil'
-import { SelectorTema } from '../SelectorTema'
+import { ProveedorTitulo, type Titulo } from './TituloPagina'
 import { IconButton } from '../ui/Button'
 
 /** v2: la barra lateral se puede plegar a un riel de iconos; la preferencia se recuerda. */
@@ -122,6 +122,7 @@ export function AdminLayout({
   const actual = window.location.pathname.replace(/\/+$/, '') || '/'
   const [drawer, setDrawer] = useState(false)
   const [plegada, setPlegada] = useState(leerPlegada)
+  const [titulo, setTitulo] = useState<Titulo | null>(null)
   const botonMenu = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
 
@@ -204,14 +205,7 @@ export function AdminLayout({
           )}
         >
           <a href={NAVEGACION[rol][0].items[0].href} aria-label="Apollo, inicio" className="grid">
-            <span className={cn('grid place-items-center', !plegada && 'lg:hidden')}>
-              <LogoIcono ancho={40} />
-            </span>
-            {!plegada && (
-              <span className="hidden lg:block">
-                <LogoCompleto className="h-11" />
-              </span>
-            )}
+            <MarcaApollo conNombre={!plegada} nombreClassName="hidden lg:inline" />
           </a>
           <IconButton
             etiqueta={plegada ? 'Expandir menú lateral' : 'Contraer menú lateral'}
@@ -259,7 +253,7 @@ export function AdminLayout({
             className="apollo-sidebar absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col rounded-r-ds-modal py-4 shadow-ds-modal"
           >
             <div className="mb-4 flex items-center justify-between pl-5 pr-3">
-              <LogoCompleto className="h-11" />
+              <MarcaApollo conNombre />
               <IconButton
                 etiqueta="Cerrar menú"
                 tamano="sm"
@@ -279,7 +273,7 @@ export function AdminLayout({
         </div>
       )}
       <div inert={drawer} className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 flex min-h-16 items-center gap-2 bg-ds-bg/95 px-4 py-3 sm:gap-3 sm:px-8 sm:py-4">
+        <header className="sticky top-0 z-20 flex min-h-16 items-center gap-2 bg-ds-bg/95 px-4 py-3 sm:gap-3 sm:px-8 sm:pb-3 sm:pt-6">
           <IconButton
             ref={botonMenu}
             etiqueta="Abrir menú"
@@ -290,7 +284,24 @@ export function AdminLayout({
             <Menu aria-hidden />
           </IconButton>
           <div className="min-w-0 flex-1">
-            <span className="sr-only">{modulo}</span>
+            {titulo?.migas?.length ? (
+              <nav
+                aria-label="Migas de pan"
+                className="mb-0.5 flex flex-wrap items-center gap-1.5 text-[13px] text-ds-text-secondary"
+              >
+                {titulo.migas.map((m) => (
+                  <span key={m.href} className="flex items-center gap-1.5">
+                    <a href={m.href} className="font-medium hover:text-ds-text hover:underline">
+                      {m.etiqueta}
+                    </a>
+                    <ChevronRight aria-hidden className="size-3.5" />
+                  </span>
+                ))}
+              </nav>
+            ) : null}
+            <h1 className="truncate text-[22px] font-semibold leading-8 tracking-[-0.025em] text-ds-text sm:text-[28px] sm:leading-9">
+              {titulo?.titulo ?? modulo}
+            </h1>
           </div>
           <div className="min-w-0">
             <EmpresaActual empresa={sesion?.empresa} />
@@ -298,7 +309,6 @@ export function AdminLayout({
           {(sesion?.role === 'ADMINISTRADOR_EMPRESA' || sesion?.role === 'SUPERVISOR') && (
             <CampanaNotificaciones />
           )}
-          <SelectorTema />
           <MenuPerfil usuario={nombre} rol={rolSesion} />
         </header>
         <main
@@ -306,7 +316,9 @@ export function AdminLayout({
           tabIndex={-1}
           className="px-4 pb-10 pt-2 focus:outline-none sm:px-8 lg:pt-3"
         >
-          <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-5">{children}</div>
+          <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-5">
+            <ProveedorTitulo onCambiar={setTitulo}>{children}</ProveedorTitulo>
+          </div>
         </main>
       </div>
     </div>

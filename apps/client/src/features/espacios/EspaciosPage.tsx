@@ -387,13 +387,22 @@ export function SuperadminInicio() {
         titulo="Administración de la plataforma"
         descripcion="Gestiona las empresas, sus planes y los límites de uso de Apollo."
       />
-      <section className="grid gap-3 sm:grid-cols-2">
-        <Button asChild className="justify-start">
-          <a href="/superadmin/empresas">
-            <Building2 aria-hidden />
-            Gestionar empresas
-          </a>
-        </Button>
+      <section className="apollo-destacada flex flex-wrap items-center gap-5 rounded-ds-card p-6 sm:p-7">
+        <span aria-hidden className="grid size-14 place-items-center rounded-[18px] bg-white/10">
+          <Building2 className="size-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[20px] font-semibold tracking-[-0.015em]">Empresas</p>
+          <p className="mt-0.5 text-[14px] text-strong-muted">
+            Planes, límites de uso, tema de marca y administradores de cada empresa.
+          </p>
+        </div>
+        <a
+          href="/superadmin/empresas"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[#0b1b3a] hover:bg-ds-accent-subtle"
+        >
+          Gestionar empresas
+        </a>
       </section>
     </AdminLayout>
   )

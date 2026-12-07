@@ -151,7 +151,7 @@ export function Combobox({
           ref={lista}
           id={idLista}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-30 mt-1 max-h-60 overflow-auto rounded-ds-control border border-ds-border bg-ds-surface py-1 text-[14px] shadow-lg"
+          className="absolute left-0 right-0 top-full z-30 mt-2 max-h-60 overflow-auto rounded-ds-card bg-popover p-2 text-[14px] shadow-ds-menu"
         >
           {visibles.length === 0 ? (
             <li className="px-3 py-2 text-ds-text-secondary">Sin coincidencias</li>

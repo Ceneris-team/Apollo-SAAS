@@ -145,6 +145,7 @@ export function PanelEmpresa({
     <>
       <PageHeader
         titulo={empresa.razonSocial}
+        migas={[{ etiqueta: 'Empresas', href: '/superadmin/empresas' }]}
         descripcion={`RUC ${empresa.ruc}`}
         accion={
           <Button variante="secondary" onClick={volver}>

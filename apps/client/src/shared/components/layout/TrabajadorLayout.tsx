@@ -2,11 +2,10 @@ import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { enlaceActivo, NAVEGACION } from '../../lib/espacios'
 import { NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
-import { LogoIcono } from '../Logo'
+import { MarcaApollo } from '../Logo'
 import { EmpresaActual } from '../EmpresaActual'
 import { CampanaNotificaciones } from '../CampanaNotificaciones'
 import { MenuPerfil } from '../MenuPerfil'
-import { SelectorTema } from '../SelectorTema'
 
 /**
  * HU-44: layout del trabajador. Pensado primero para el celular: una columna de contenido
@@ -63,7 +62,7 @@ export function TrabajadorLayout({
       <header className="sticky top-0 z-20 bg-ds-bg/95 py-3">
         <div className={cn(contenedor, 'flex items-center gap-2 sm:gap-3')}>
           <a href="/trabajador" aria-label="Apollo, inicio" className="shrink-0">
-            <LogoIcono ancho={38} />
+            <MarcaApollo nombreClassName="hidden sm:inline" />
           </a>
           {navegacion('ml-2 hidden gap-1 rounded-full bg-ds-surface p-1 lg:flex')}
           <span className="flex-1" />
@@ -72,7 +71,6 @@ export function TrabajadorLayout({
           </div>
           {/* HU-16: avisos de cambio de puesto. DEF-23: controles de 44 × 44 px. */}
           <CampanaNotificaciones tactil />
-          <SelectorTema tactil />
           <MenuPerfil
             usuario={sesion?.username}
             rol={sesion?.role ? (NOMBRE_ROL[sesion.role] ?? sesion.role) : undefined}

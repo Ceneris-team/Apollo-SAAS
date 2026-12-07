@@ -394,7 +394,7 @@ export function EditorPregunta({
             <div
               id="pregunta-momento"
               tabIndex={-1}
-              className="rounded-ds-card border border-ds-border p-4"
+              className="rounded-ds-control bg-ds-secondary p-4"
             >
               <SelectorMomento
                 cursoId={cursoId}
@@ -421,7 +421,7 @@ export function EditorPregunta({
 
         <aside aria-label="Vista previa" className="lg:sticky lg:top-4 lg:self-start">
           <p className="mb-2 text-[13px] font-medium text-ds-text">Así la verá el trabajador</p>
-          <div className="rounded-[22px] border border-ds-border bg-ds-bg p-3">
+          <div className="rounded-ds-control bg-ds-secondary p-3">
             <TarjetaPregunta
               modo="vista"
               pregunta={{

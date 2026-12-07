@@ -14,7 +14,7 @@ import {
 
 /** Icono y color por tipo de aviso (HU-03 límites, HU-16 cambio de puesto). */
 const ICONO: Record<TipoNotificacion, { Icono: typeof Bell; color: string }> = {
-  LIMITE_CERCANO: { Icono: TriangleAlert, color: 'text-amber-600 dark:text-amber-400' },
+  LIMITE_CERCANO: { Icono: TriangleAlert, color: 'text-ds-warning' },
   LIMITE_ALCANZADO: { Icono: CircleAlert, color: 'text-ds-danger' },
   LIMITE_BLOQUEO: { Icono: CircleAlert, color: 'text-ds-danger' },
   CAMBIO_PUESTO: { Icono: ArrowRightLeft, color: 'text-ds-accent' },

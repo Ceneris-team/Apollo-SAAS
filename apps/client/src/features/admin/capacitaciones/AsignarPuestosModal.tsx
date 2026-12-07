@@ -172,7 +172,7 @@ export function AsignarPuestosModal({
               const marcado = elegidos.has(p.id)
               const idCampo = `asignar-${p.id}`
               return (
-                <li key={p.id} className="rounded-ds-control border border-ds-border p-3">
+                <li key={p.id} className="rounded-ds-control bg-ds-secondary p-3">
                   <label htmlFor={idCampo} className="flex cursor-pointer items-start gap-3">
                     <input
                       id={idCampo}

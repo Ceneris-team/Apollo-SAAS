@@ -1,8 +1,16 @@
 import { useState, type FormEvent } from 'react'
-import { Building2, Eye, EyeOff, GraduationCap, LockKeyhole, ShieldCheck, User } from 'lucide-react'
+import {
+  ArrowRight,
+  Building2,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  ShieldCheck,
+  TrendingUp,
+  User,
+} from 'lucide-react'
 import { SUBDOMINIOS_RESERVADOS } from '@apollo/shared/src/dtos/empresa.dto'
-import { LogoCompleto } from '../../../shared/components/Logo'
-import { SelectorTema } from '../../../shared/components/SelectorTema'
+import { MarcaApollo } from '../../../shared/components/Logo'
 import { Button, IconButton } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { claseControl, claseLabel } from '../../../shared/components/ui/estilos'
@@ -85,18 +93,21 @@ export function LoginPage() {
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_90%_0%,rgb(26_95_208/0.32),transparent_70%)]"
           />
-          <div className="relative flex items-center gap-3 text-[18px] font-bold tracking-[-0.02em]">
-            <span className="grid size-10 place-items-center rounded-ds-control bg-white/10">
-              <GraduationCap aria-hidden className="size-5" />
-            </span>
-            Apollo
+          <div className="relative">
+            <MarcaApollo claro />
           </div>
           <div
             aria-hidden
             className="relative ml-auto mt-16 w-[290px] rounded-ds-card border border-white/10 bg-white/[0.06] p-5"
           >
-            <p className="text-[12px] text-strong-muted">Tu avance de formación</p>
-            <p className="mt-1 text-[26px] font-bold tracking-[-0.02em]">Paso a paso</p>
+            <p className="text-[12px] text-strong-muted">Cumplimiento del equipo</p>
+            <div className="mt-1 flex items-center justify-between">
+              <p className="text-[26px] font-bold tracking-[-0.02em]">Al día</p>
+              <span className="flex items-center gap-1 text-[12px] font-semibold text-[#7ee0a6]">
+                <TrendingUp className="size-3.5" />
+                En avance
+              </span>
+            </div>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15">
               <div className="h-full w-3/4 rounded-full bg-highlight" />
             </div>
@@ -118,10 +129,9 @@ export function LoginPage() {
           aria-label="Acceso a Apollo"
         >
           <div className="flex items-center justify-between gap-3">
-            <a className="w-fit" href="/login" aria-label="Apollo inicio">
-              <LogoCompleto className="h-12" />
+            <a className="w-fit lg:invisible" href="/login" aria-label="Apollo inicio">
+              <MarcaApollo />
             </a>
-            <SelectorTema />
           </div>
 
           <div className="mx-auto my-10 w-full max-w-[400px]">
@@ -239,7 +249,14 @@ export function LoginPage() {
               </label>
 
               <Button type="submit" bloque cargando={cargando} className="h-[52px] text-[15px]">
-                {cargando ? 'Ingresando…' : 'Ingresar'}
+                {cargando ? (
+                  'Ingresando…'
+                ) : (
+                  <>
+                    Ingresar
+                    <ArrowRight aria-hidden />
+                  </>
+                )}
               </Button>
               <p className="flex items-center justify-center gap-1.5 text-[12px] text-ds-text-secondary">
                 <ShieldCheck aria-hidden className="size-4" />

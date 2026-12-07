@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   CheckCircle2,
   FileText,
-  Layers,
   LoaderCircle,
   MonitorSmartphone,
   Pause,
@@ -16,6 +14,7 @@ import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { hashesArchivo, materialApi, reintentar, subirPartes } from './subidaMaterial'
+import { CabeceraCapacitacion } from './CabeceraCapacitacion'
 
 const nombres = {
   INICIANDO: 'Preparando carga',
@@ -197,35 +196,13 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
       rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
       modulo="Material de capacitación"
     >
-      <a
-        href={sesion.role === 'SUPERVISOR' ? '/supervisor/capacitaciones' : '/admin/capacitaciones'}
-        className="flex items-center gap-2 text-sm text-ds-text-secondary"
-      >
-        <ArrowLeft className="size-4" />
-        Volver a capacitaciones
-      </a>
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-ds-accent">
-            Preparación del contenido
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold text-ds-text">
-            {data?.capacitacion.titulo ?? 'Material de capacitación'}
-          </h1>
-          <p className="mt-2 text-sm text-ds-text-secondary">
-            Carga el material que servirá de base para tu capacitación. Un archivo listo no implica
-            que el curso esté aprobado.
-          </p>
-        </div>
-        <Button variante="outline" asChild>
-          <a
-            href={`${sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin'}/capacitaciones/${cursoId}/capsulas`}
-          >
-            <Layers />
-            Organizar cápsulas
-          </a>
-        </Button>
-      </header>
+      <CabeceraCapacitacion
+        rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
+        cursoId={cursoId}
+        actual="materiales"
+        titulo={data?.capacitacion.titulo ?? 'Material de capacitación'}
+        descripcion="Carga el material que servirá de base para tu capacitación. Un archivo listo no implica que el curso esté aprobado."
+      />
       {error && <Alerta>{error}</Alerta>}
       {aviso && (
         <p

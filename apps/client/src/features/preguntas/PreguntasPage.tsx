@@ -1,17 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import {
-  Archive,
-  ArrowLeft,
-  Clapperboard,
-  Copy,
-  Eye,
-  Layers,
-  Lock,
-  Pencil,
-  Plus,
-  Sparkles,
-  Trash2,
-} from 'lucide-react'
+import { Archive, Clapperboard, Copy, Lock, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { AdminLayout } from '../../shared/components/layout/AdminLayout'
 import { ActionMenu } from '../../shared/components/ui/ActionMenu'
@@ -22,9 +10,9 @@ import { Alerta } from '../../shared/components/ui/Field'
 import { cn } from '../../shared/lib/cn'
 import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import { notify } from '../../shared/lib/toast'
-import { rutaBase } from '../admin/capacitaciones/capsulas'
 import { EditorPregunta } from './EditorPregunta'
 import { ErrorApi, preguntasApi, tiempoCorto, TIPOS_PREGUNTA } from './preguntas'
+import { CabeceraCapacitacion } from '../admin/capacitaciones/CabeceraCapacitacion'
 
 type Filtro = 'todas' | 'video' | 'banco'
 const mensaje = (e: unknown, alterno: string) => (e instanceof Error ? e.message : alterno)
@@ -111,48 +99,18 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
         <a href="/login">Iniciar sesión</a>
       </main>
     )
-  const base = rutaBase(sesion.role, cursoId)
-
   return (
     <AdminLayout
       rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
       modulo="Preguntas de la capacitación"
     >
-      <a
-        href={`${base}/capsulas`}
-        className="flex w-fit items-center gap-2 text-sm text-ds-text-secondary hover:text-ds-text"
-      >
-        <ArrowLeft className="size-4" />
-        Volver al recorrido
-      </a>
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-ds-accent">
-            Banco de preguntas
-          </p>
-          <h1 className="mt-2 break-words text-2xl font-semibold text-ds-text">
-            {data?.capacitacion.titulo ?? 'Preguntas'}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-ds-text-secondary">
-            Agrega preguntas para completar lo que falte o para crear la evaluación sin IA. Si una
-            pregunta va dentro del video, el video se pausará en ese momento para mostrarla.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Button variante="outline" asChild>
-            <a href={`${base}/capsulas`}>
-              <Layers />
-              Cápsulas
-            </a>
-          </Button>
-          <Button variante="outline" asChild>
-            <a href={`${base}/recorrido`}>
-              <Eye />
-              Probar como trabajador
-            </a>
-          </Button>
-        </div>
-      </header>
+      <CabeceraCapacitacion
+        rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
+        cursoId={cursoId}
+        actual="preguntas"
+        titulo={data?.capacitacion.titulo ?? 'Preguntas'}
+        descripcion="Agrega preguntas para completar lo que falte o para crear la evaluación sin IA. Si una pregunta va dentro del video, el video se pausará en ese momento para mostrarla."
+      />
       {error && <Alerta>{error}</Alerta>}
       {!data ? (
         !error && (
@@ -211,7 +169,7 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
                     <div
                       role="tablist"
                       aria-label="Filtrar preguntas"
-                      className="flex rounded-ds-control bg-ds-secondary p-0.5"
+                      className="flex gap-1 rounded-full bg-ds-secondary p-1"
                     >
                       {(['todas', 'video', 'banco'] as Filtro[]).map((f) => (
                         <button
@@ -221,9 +179,9 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
                           aria-selected={filtro === f}
                           onClick={() => setFiltro(f)}
                           className={cn(
-                            'rounded-[calc(var(--radius-ds-control)-2px)] px-3 py-1.5 text-[13px] transition-colors',
+                            'h-9 rounded-full px-4 text-[13px] font-medium transition-colors',
                             filtro === f
-                              ? 'bg-ds-surface font-medium text-ds-text shadow-sm'
+                              ? 'bg-strong text-strong-foreground'
                               : 'text-ds-text-secondary hover:text-ds-text',
                           )}
                         >

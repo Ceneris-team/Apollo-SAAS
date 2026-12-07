@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { BookOpen, Plus } from 'lucide-react'
+import { BookOpen, CircleHelp, Eye, FileUp, Layers, Plus, Users } from 'lucide-react'
 import type {
   CapacitacionDto,
   CrearCapacitacionRequestDto,
 } from '@apollo/shared/src/dtos/capacitacion.dto'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
+import { ActionMenu } from '../../../shared/components/ui/ActionMenu'
+import {
+  EmptyState,
+  ESTADO_CAPACITACION,
+  EstadoCapacitacionBadge,
+  FiltroPastillas,
+  Mosaico,
+  type EstadoCapacitacion,
+} from '../../../shared/components/ui/DataDisplay'
+import { TituloPagina } from '../../../shared/components/layout/TituloPagina'
 import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { apiFetch, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
@@ -27,13 +37,6 @@ const etiquetas: Record<Campo, string> = {
   duracionMinutos: 'Duración (minutos)',
   notaMinima: 'Nota mínima',
   intentos: 'Intentos permitidos',
-}
-const estados = {
-  DRAFT: 'Borrador',
-  IN_REVIEW: 'En revisión',
-  OBSERVED: 'Observada',
-  APPROVED: 'Aprobada',
-  PUBLISHED: 'Publicada',
 }
 async function leer<T>(response: Response): Promise<T> {
   const data = await response.json().catch(() => null)
@@ -61,6 +64,8 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
   const [errorIa, setErrorIa] = useState('')
   const solicitandoIa = useRef(false)
   const [asignando, setAsignando] = useState<CapacitacionDto | null>(null)
+  const [filtro, setFiltro] = useState<'TODAS' | EstadoCapacitacion>('TODAS')
+  const visibles = filtro === 'TODAS' ? items : items.filter((i) => i.estado === filtro)
   const enviando = useRef(false)
   const formulario = useRef<HTMLFormElement>(null)
   useEffect(() => {
@@ -190,12 +195,10 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
       rol={sesion.role as 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR'}
       modulo={asistida ? 'Contenido IA' : 'Capacitaciones'}
     >
+      <TituloPagina titulo={asistida ? 'Contenido IA' : 'Capacitaciones'} />
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-[30px] font-bold tracking-[-1px] text-ds-text">
-            {asistida ? 'Contenido IA' : 'Capacitaciones'}
-          </h1>
-          <p className="mt-1 text-sm text-ds-text-secondary">
+        <div className="min-w-0">
+          <p className="text-[14px] text-ds-text-secondary">
             {asistida
               ? 'Genera una ficha de capacitación, revísala y guárdala como borrador.'
               : sesion.role === 'SUPERVISOR'
@@ -219,7 +222,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
       </div>
       {error && <Alerta>{error}</Alerta>}
       {asistida && !abierto && (
-        <form onSubmit={sugerir} className="space-y-4 rounded-ds-card bg-ds-surface p-5">
+        <form onSubmit={sugerir} className="space-y-4 rounded-ds-card bg-ds-surface p-6">
           {errorIa && <Alerta>{errorIa}</Alerta>}
           <Field
             id="tema-ia"
@@ -254,9 +257,11 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
           className="rounded-ds-card bg-ds-surface p-6"
         >
           <div className="mb-6 flex items-start gap-3">
-            <BookOpen className="text-ds-accent" aria-hidden />
+            <Mosaico>
+              <BookOpen />
+            </Mosaico>
             <div>
-              <h2 className="text-lg font-semibold text-ds-text">Nueva capacitación</h2>
+              <h2 className="text-[17px] font-semibold text-ds-text">Nueva capacitación</h2>
               <p className="mt-1 text-sm text-ds-text-secondary">
                 Todos los campos son obligatorios. Se guardará como Borrador.
               </p>
@@ -316,94 +321,133 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
           </div>
         </form>
       )}
+      {!cargando && items.length > 0 && (
+        <FiltroPastillas<'TODAS' | EstadoCapacitacion>
+          etiqueta="Filtrar por estado"
+          valor={filtro}
+          onCambiar={setFiltro}
+          opciones={[
+            { valor: 'TODAS', etiqueta: 'Todas', cantidad: items.length },
+            ...(Object.keys(ESTADO_CAPACITACION) as EstadoCapacitacion[]).map((e) => ({
+              valor: e,
+              etiqueta: ESTADO_CAPACITACION[e].etiqueta,
+              cantidad: items.filter((i) => i.estado === e).length,
+            })),
+          ]}
+        />
+      )}
       <section
         aria-label="Listado de capacitaciones"
         className="overflow-hidden rounded-ds-card bg-ds-surface"
       >
+        <div className="px-6 pb-3 pt-6">
+          <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ds-text">
+            Listado de capacitaciones
+          </h2>
+        </div>
         {cargando ? (
-          <p role="status" className="p-8 text-ds-text-secondary">
+          <p role="status" className="px-6 pb-8 text-ds-text-secondary">
             Cargando capacitaciones…
           </p>
-        ) : !items.length ? (
-          <div className="p-10 text-center">
-            <BookOpen className="mx-auto mb-3 text-ds-accent" aria-hidden />
-            <h2 className="font-medium text-ds-text">Todavía no hay capacitaciones</h2>
-            <p className="mt-1 text-sm text-ds-text-secondary">
-              Crea la primera para empezar a preparar su contenido.
-            </p>
-          </div>
+        ) : !visibles.length ? (
+          <EmptyState
+            icono={<BookOpen />}
+            titulo={
+              items.length
+                ? 'No hay capacitaciones en este estado'
+                : 'Todavía no hay capacitaciones'
+            }
+            descripcion={
+              items.length
+                ? 'Cambia el filtro para ver las demás.'
+                : 'Crea la primera para empezar a preparar su contenido.'
+            }
+          />
         ) : (
           <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
-            <table className="apollo-table w-full min-w-[850px] border-collapse text-left text-sm">
+            <table className="apollo-table w-full min-w-[820px] border-collapse text-left text-sm">
               <thead>
                 <tr>
-                  {[
-                    'Capacitación',
-                    'Categoría',
-                    'Duración',
-                    'Nota mínima',
-                    'Intentos',
-                    'Estado',
-                    'Contenido',
-                  ].map((t) => (
-                    <th key={t} scope="col" className="px-5 py-3.5 text-[11px] font-semibold">
+                  {['Capacitación', 'Duración', 'Nota mínima', 'Intentos', 'Estado'].map((t) => (
+                    <th key={t} scope="col" className="h-12 px-4 text-[13px]">
                       {t}
                     </th>
                   ))}
+                  <th scope="col" className="h-12 px-4 text-[13px]">
+                    <span className="sr-only">Acciones</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {items.map((item) => (
-                  <tr key={item.id} className="text-ds-text">
-                    <td className="max-w-[24rem] break-words px-5 py-4 font-medium">
-                      {item.titulo}
-                    </td>
-                    <td className="px-5 py-4">{item.categoria}</td>
-                    <td className="whitespace-nowrap px-5 py-4">{item.duracionMinutos} min</td>
-                    <td className="px-5 py-4">{item.notaMinima} / 20</td>
-                    <td className="px-5 py-4">{item.intentos}</td>
-                    <td className="px-5 py-4">
-                      <span className="inline-flex items-center rounded-full border border-ds-accent/15 bg-ds-accent-subtle px-2.5 py-1 text-[11px] font-medium text-ds-accent">
-                        {estados[item.estado]}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      <div className="flex flex-col gap-1 whitespace-nowrap">
-                        <a
-                          className="font-medium text-ds-accent hover:underline"
-                          href={
-                            (sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') +
-                            '/capacitaciones/' +
-                            item.id +
-                            '/materiales'
-                          }
-                        >
-                          Abrir material
+                {visibles.map((item) => {
+                  const base =
+                    (sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') +
+                    '/capacitaciones/' +
+                    item.id
+                  return (
+                    <tr key={item.id} className="text-ds-text">
+                      <td className="px-4 py-3">
+                        <a href={`${base}/capsulas`} className="flex items-center gap-3.5">
+                          <Mosaico>
+                            <BookOpen />
+                          </Mosaico>
+                          <span className="min-w-0">
+                            <span className="block max-w-[24rem] break-words font-semibold hover:underline">
+                              {item.titulo}
+                            </span>
+                            <span className="block text-[12px] text-ds-text-secondary">
+                              {item.categoria}
+                            </span>
+                          </span>
                         </a>
-                        <a
-                          className="font-medium text-ds-accent hover:underline"
-                          href={
-                            (sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') +
-                            '/capacitaciones/' +
-                            item.id +
-                            '/capsulas'
-                          }
-                        >
-                          Organizar cápsulas
-                        </a>
-                        {sesion.role === 'ADMINISTRADOR_EMPRESA' && (
-                          <button
-                            type="button"
-                            className="text-left font-medium text-ds-accent hover:underline"
-                            onClick={() => setAsignando(item)}
-                          >
-                            Asignar a puestos
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3">{item.duracionMinutos} min</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-semibold">
+                        {item.notaMinima} / 20
+                      </td>
+                      <td className="px-4 py-3">{item.intentos}</td>
+                      <td className="px-4 py-3">
+                        <EstadoCapacitacionBadge estado={item.estado} />
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <ActionMenu
+                          etiqueta={`Acciones de ${item.titulo}`}
+                          acciones={[
+                            {
+                              etiqueta: 'Material',
+                              icono: <FileUp />,
+                              onSeleccionar: () => window.location.assign(`${base}/materiales`),
+                            },
+                            {
+                              etiqueta: 'Cápsulas',
+                              icono: <Layers />,
+                              onSeleccionar: () => window.location.assign(`${base}/capsulas`),
+                            },
+                            {
+                              etiqueta: 'Preguntas',
+                              icono: <CircleHelp />,
+                              onSeleccionar: () => window.location.assign(`${base}/preguntas`),
+                            },
+                            {
+                              etiqueta: 'Recorrido',
+                              icono: <Eye />,
+                              onSeleccionar: () => window.location.assign(`${base}/recorrido`),
+                            },
+                            ...(sesion.role === 'ADMINISTRADOR_EMPRESA'
+                              ? [
+                                  {
+                                    etiqueta: 'Asignar a puestos',
+                                    icono: <Users />,
+                                    onSeleccionar: () => setAsignando(item),
+                                  },
+                                ]
+                              : []),
+                          ]}
+                        />
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>

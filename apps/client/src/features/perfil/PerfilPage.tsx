@@ -9,6 +9,7 @@ import { PerfilDatos } from './PerfilDatos'
 import { PerfilNotificaciones } from './PerfilNotificaciones'
 import { PerfilSeguridad } from './PerfilSeguridad'
 import { mensajePerfil, perfilApi, type Perfil } from './perfilApi'
+import { TituloPagina } from '../../shared/components/layout/TituloPagina'
 
 type Pestana = (typeof PESTANAS)[number]['id']
 
@@ -101,15 +102,15 @@ export function PerfilPage() {
   const contenido = (
     <>
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Mi perfil</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <TituloPagina titulo="Mi perfil" />
+        <p className="mt-1 text-[14px] text-muted-foreground">
           Administra tu información personal, credenciales y preferencias.
         </p>
       </div>
       <div
         role="tablist"
         aria-label="Secciones de mi perfil"
-        className="flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-xl bg-field p-1 sm:gap-1"
+        className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-card p-1 [scrollbar-width:none]"
       >
         {PESTANAS.map(({ id, etiqueta, icono: Icono }, indice) => (
           <button
@@ -126,11 +127,11 @@ export function PerfilPage() {
             onClick={() => activar(id)}
             onKeyDown={(event) => navegar(event, indice)}
             className={cn(
-              'flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-ring sm:gap-2 sm:px-4 sm:text-sm',
-              'motion-safe:transition-[background-color,color,box-shadow,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:scale-[1.025] motion-safe:active:scale-[0.97]',
+              'flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-medium outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-ring',
+              'motion-safe:transition-colors motion-safe:duration-150',
               pestana === id
-                ? 'bg-card text-foreground shadow-xs'
-                : 'text-muted-foreground hover:bg-card/60',
+                ? 'bg-strong text-strong-foreground'
+                : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
             )}
           >
             <Icono className="hidden size-4 sm:block" aria-hidden />

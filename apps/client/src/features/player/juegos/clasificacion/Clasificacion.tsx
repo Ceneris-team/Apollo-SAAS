@@ -26,7 +26,7 @@ export function Clasificacion({ juego }: { juego: Extract<Juego, { tipo: 'clasif
         </ul>
         <ul aria-label="Columnas" className="space-y-2">
           {juego.columnas.map(({ id, texto }) => (
-            <li key={id} className="rounded-lg border border-ds-border p-2">
+            <li key={id} className="rounded-ds-control bg-ds-secondary p-2">
               <Destino id={id} etiqueta={texto} />
               <ul aria-label={`Tarjetas en ${texto}`} className="space-y-1 px-2">
                 {juego.tarjetas

@@ -130,7 +130,7 @@ export function PerfilSesiones({
           {sesiones.map((sesion) => (
             <li key={sesion.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-field text-muted-foreground">
+                <span className="grid size-11 shrink-0 place-items-center rounded-ds-control bg-card text-muted-foreground">
                   <Laptop aria-hidden className="size-4" />
                 </span>
                 <div>

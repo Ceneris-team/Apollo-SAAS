@@ -508,7 +508,7 @@ export function UsuariosPage() {
             <div
               id={idPanel}
               hidden={!panelFiltros}
-              className="mt-3 grid grid-cols-1 gap-3 rounded-ds-card border border-ds-border bg-ds-bg p-3 sm:grid-cols-3"
+              className="mt-3 grid grid-cols-1 gap-3 rounded-ds-control bg-ds-secondary p-3 sm:grid-cols-3"
             >
               <div>
                 <label htmlFor="filtro-sede" className={claseLabel}>
