@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">1 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">13 passed, 13 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT10\\R1-812dc96\\jest-stare-api&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-360 · HT-10 · GET &#x2F;api&#x2F;trabajos&#x2F;errores (CP-392 a CP-394)&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-360 · HT-10 · GET &#x2F;api&#x2F;trabajos&#x2F;errores (CP-392 a CP-394)&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 1,
+  &quot;numPassedTests&quot;: 13,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 13,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1796940208681,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\qa-ht10-trabajos.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-392 · SUPERADMIN de plataforma ve los trabajos con error&quot;
+          ],
+          &quot;duration&quot;: 73,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-392 · SUPERADMIN de plataforma ve los trabajos con error lista COLA_ERRORES y ERROR_ENVIO con intentos y último error, sin payload&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lista COLA_ERRORES y ERROR_ENVIO con intentos y último error, sin payload&quot;,
+          &quot;startAt&quot;: 1796940212181
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-392 · SUPERADMIN de plataforma ve los trabajos con error&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-392 · SUPERADMIN de plataforma ve los trabajos con error no lista un trabajo PROCESANDO con 4 intentos (atascado tras una caída)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no lista un trabajo PROCESANDO con 4 intentos (atascado tras una caída)&quot;,
+          &quot;startAt&quot;: 1796940212254
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-393 · los demás roles y alcances no acceden&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden ADMINISTRADOR_EMPRESA { tenantId: &#39;36000000-0000-4000-8000-0000000000e1&#39; } → 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ADMINISTRADOR_EMPRESA { tenantId: &#39;36000000-0000-4000-8000-0000000000e1&#39; } → 403&quot;,
+          &quot;startAt&quot;: 1796940212269
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-393 · los demás roles y alcances no acceden&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden SUPERVISOR {\n  tenantId: &#39;36000000-0000-4000-8000-0000000000e1&#39;,\n  sedeId: &#39;s&#39;,\n  areaId: &#39;a&#39;\n} → 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SUPERVISOR {\n  tenantId: &#39;36000000-0000-4000-8000-0000000000e1&#39;,\n  sedeId: &#39;s&#39;,\n  areaId: &#39;a&#39;\n} → 403&quot;,
+          &quot;startAt&quot;: 1796940212274
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-393 · los demás roles y alcances no acceden&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden TRABAJADOR {\n  tenantId: &#39;36000000-0000-4000-8000-0000000000e1&#39;,\n  sedeId: &#39;s&#39;,\n  areaId: &#39;a&#39;\n} → 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;TRABAJADOR {\n  tenantId: &#39;36000000-0000-4000-8000-0000000000e1&#39;,\n  sedeId: &#39;s&#39;,\n  areaId: &#39;a&#39;\n} → 403&quot;,
+          &quot;startAt&quot;: 1796940212278
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-393 · los demás roles y alcances no acceden&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden SUPERADMIN { tenantId: &#39;36000000-0000-4000-8000-0000000000e1&#39; } → 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SUPERADMIN { tenantId: &#39;36000000-0000-4000-8000-0000000000e1&#39; } → 403&quot;,
+          &quot;startAt&quot;: 1796940212282
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-393 · los demás roles y alcances no acceden&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden sin sesión → 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión → 401&quot;,
+          &quot;startAt&quot;: 1796940212286
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-394 · límites del parámetro limit&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit&#x3D;0 → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limit&#x3D;0 → 400&quot;,
+          &quot;startAt&quot;: 1796940212290
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-394 · límites del parámetro limit&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit&#x3D;101 → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limit&#x3D;101 → 400&quot;,
+          &quot;startAt&quot;: 1796940212295
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-394 · límites del parámetro limit&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit&#x3D;-1 → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limit&#x3D;-1 → 400&quot;,
+          &quot;startAt&quot;: 1796940212302
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-394 · límites del parámetro limit&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit&#x3D;abc → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limit&#x3D;abc → 400&quot;,
+          &quot;startAt&quot;: 1796940212306
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-394 · límites del parámetro limit&quot;
+          ],
+          &quot;duration&quot;: 10,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit&#x3D;1 → 1 fila&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limit&#x3D;1 → 1 fila&quot;,
+          &quot;startAt&quot;: 1796940212311
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte&quot;,
+            &quot;CP-394 · límites del parámetro limit&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit&#x3D;100 → 200 y como máximo 100 filas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limit&#x3D;100 → 200 y como máximo 100 filas&quot;,
+          &quot;startAt&quot;: 1796940212321
+        }
+      ],
+      &quot;numPassingTests&quot;: 13,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1796940208877,
+        &quot;end&quot;: 1796940212344
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

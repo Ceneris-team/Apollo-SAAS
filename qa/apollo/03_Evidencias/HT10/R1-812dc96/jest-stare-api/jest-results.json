@@ -1,0 +1,308 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 13,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 13,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1796940208681,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\qa-ht10-trabajos.e2e-spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-392 · SUPERADMIN de plataforma ve los trabajos con error"
+          ],
+          "duration": 73,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-392 · SUPERADMIN de plataforma ve los trabajos con error lista COLA_ERRORES y ERROR_ENVIO con intentos y último error, sin payload",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lista COLA_ERRORES y ERROR_ENVIO con intentos y último error, sin payload",
+          "startAt": 1796940212181
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-392 · SUPERADMIN de plataforma ve los trabajos con error"
+          ],
+          "duration": 14,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-392 · SUPERADMIN de plataforma ve los trabajos con error no lista un trabajo PROCESANDO con 4 intentos (atascado tras una caída)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no lista un trabajo PROCESANDO con 4 intentos (atascado tras una caída)",
+          "startAt": 1796940212254
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-393 · los demás roles y alcances no acceden"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden ADMINISTRADOR_EMPRESA { tenantId: '36000000-0000-4000-8000-0000000000e1' } → 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "ADMINISTRADOR_EMPRESA { tenantId: '36000000-0000-4000-8000-0000000000e1' } → 403",
+          "startAt": 1796940212269
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-393 · los demás roles y alcances no acceden"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden SUPERVISOR {\n  tenantId: '36000000-0000-4000-8000-0000000000e1',\n  sedeId: 's',\n  areaId: 'a'\n} → 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "SUPERVISOR {\n  tenantId: '36000000-0000-4000-8000-0000000000e1',\n  sedeId: 's',\n  areaId: 'a'\n} → 403",
+          "startAt": 1796940212274
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-393 · los demás roles y alcances no acceden"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden TRABAJADOR {\n  tenantId: '36000000-0000-4000-8000-0000000000e1',\n  sedeId: 's',\n  areaId: 'a'\n} → 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "TRABAJADOR {\n  tenantId: '36000000-0000-4000-8000-0000000000e1',\n  sedeId: 's',\n  areaId: 'a'\n} → 403",
+          "startAt": 1796940212278
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-393 · los demás roles y alcances no acceden"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden SUPERADMIN { tenantId: '36000000-0000-4000-8000-0000000000e1' } → 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "SUPERADMIN { tenantId: '36000000-0000-4000-8000-0000000000e1' } → 403",
+          "startAt": 1796940212282
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-393 · los demás roles y alcances no acceden"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-393 · los demás roles y alcances no acceden sin sesión → 401",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin sesión → 401",
+          "startAt": 1796940212286
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-394 · límites del parámetro limit"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit=0 → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limit=0 → 400",
+          "startAt": 1796940212290
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-394 · límites del parámetro limit"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit=101 → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limit=101 → 400",
+          "startAt": 1796940212295
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-394 · límites del parámetro limit"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit=-1 → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limit=-1 → 400",
+          "startAt": 1796940212302
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-394 · límites del parámetro limit"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit=abc → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limit=abc → 400",
+          "startAt": 1796940212306
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-394 · límites del parámetro limit"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit=1 → 1 fila",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limit=1 → 1 fila",
+          "startAt": 1796940212311
+        },
+        {
+          "ancestorTitles": [
+            "APO-360 · HT-10 · consulta de trabajos fallidos para soporte",
+            "CP-394 · límites del parámetro limit"
+          ],
+          "duration": 12,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-360 · HT-10 · consulta de trabajos fallidos para soporte CP-394 · límites del parámetro limit limit=100 → 200 y como máximo 100 filas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limit=100 → 200 y como máximo 100 filas",
+          "startAt": 1796940212321
+        }
+      ],
+      "numPassingTests": 13,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1796940208877,
+        "end": 1796940212344
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}
