@@ -1,0 +1,478 @@
+import { useEffect, useState } from 'react'
+import {
+  ArrowLeft,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Gamepad2,
+  ListChecks,
+  Lock,
+  Presentation,
+  Video,
+} from 'lucide-react'
+import type {
+  CapsulasDeMiCapacitacionDto,
+  MiCapacitacionDto,
+} from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
+import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
+import { Button } from '../../shared/components/ui/Button'
+import { Alerta } from '../../shared/components/ui/Field'
+import { cn } from '../../shared/lib/cn'
+import { apiFetch } from '../../shared/lib/sesion'
+import { cargarMisCapacitaciones, fechaCorta, nota } from './misCapacitaciones'
+
+export const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
+  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas`
+
+export const rutaCursoTrabajador = (cursoId: string) => `/trabajador/capacitaciones/${cursoId}`
+
+type Capsula = CapsulasDeMiCapacitacionDto['capsulas'][number]
+
+const TIPO = {
+  DIAPOSITIVAS: { etiqueta: 'Diapositivas', icono: Presentation },
+  VIDEO: { etiqueta: 'Video', icono: Video },
+  JUEGO: { etiqueta: 'Actividad práctica', icono: Gamepad2 },
+} as const
+
+/** Paso del índice: un módulo (una cápsula) o la evaluación final. */
+type Paso = { tipo: 'modulo'; indice: number } | { tipo: 'final' }
+
+/**
+ * Vista del curso por módulos (decisión de diseño: cápsula = módulo). El índice lateral
+ * muestra cada cápsula del recorrido como «Módulo n» en el orden guardado y cierra con la
+ * evaluación final. El avance sale de `avance.completadas` (HU-44): los primeros n módulos
+ * están hechos y el siguiente es el actual. Mientras no exista la ejecución completa del
+ * curso (otra HU), solo se abren las cápsulas de diapositivas (DEF-16).
+ */
+export function CursoModulosPage({ cursoId }: { cursoId: string }) {
+  const [curso, setCurso] = useState<MiCapacitacionDto | null>(null)
+  const [recorrido, setRecorrido] = useState<CapsulasDeMiCapacitacionDto | null>(null)
+  const [error, setError] = useState('')
+  const [paso, setPaso] = useState<Paso | null>(null)
+  const [indiceAbierto, setIndiceAbierto] = useState(false)
+
+  useEffect(() => {
+    let activo = true
+    void (async () => {
+      try {
+        const [mias, r] = await Promise.all([
+          cargarMisCapacitaciones(),
+          apiFetch(`/api/mis-capacitaciones/${cursoId}/capsulas`),
+        ])
+        const cuerpo = await r.json().catch(() => null)
+        if (!activo) return
+        if (!r.ok) throw new Error(cuerpo?.message || 'No se pudo abrir la capacitación.')
+        const datos = cuerpo as CapsulasDeMiCapacitacionDto
+        const encontrado = mias.capacitaciones.find((c) => c.id === cursoId) ?? null
+        setRecorrido(datos)
+        setCurso(encontrado)
+        const hechos = encontrado?.avance.completadas ?? 0
+        setPaso(
+          datos.capsulas.length && hechos < datos.capsulas.length
+            ? { tipo: 'modulo', indice: hechos }
+            : { tipo: 'final' },
+        )
+      } catch (e) {
+        if (activo) setError(e instanceof Error ? e.message : 'No se pudo abrir la capacitación.')
+      }
+    })()
+    return () => {
+      activo = false
+    }
+  }, [cursoId])
+
+  if (error)
+    return (
+      <TrabajadorLayout>
+        <div className="flex flex-col gap-4">
+          <Alerta>{error}</Alerta>
+          <Volver />
+        </div>
+      </TrabajadorLayout>
+    )
+
+  if (!recorrido || !paso)
+    return (
+      <TrabajadorLayout>
+        <p role="status" className="py-10 text-center text-sm text-ds-text-secondary">
+          Cargando la capacitación…
+        </p>
+      </TrabajadorLayout>
+    )
+
+  const capsulas = recorrido.capsulas
+  const total = capsulas.length
+  const hechos = Math.min(curso?.avance.completadas ?? 0, total)
+  const aprobada = curso?.estado === 'APROBADA'
+  const pasos: Paso[] = [
+    ...capsulas.map((_, indice) => ({ tipo: 'modulo' as const, indice })),
+    { tipo: 'final' },
+  ]
+  const posicion = pasos.findIndex((p) =>
+    p.tipo === 'final' ? paso.tipo === 'final' : paso.tipo === 'modulo' && p.indice === paso.indice,
+  )
+  const anterior = pasos[posicion - 1]
+  const siguiente = pasos[posicion + 1]
+  const nombrePaso = (p: Paso) =>
+    p.tipo === 'final' ? 'Evaluación final' : `Módulo ${p.indice + 1}: ${capsulas[p.indice].titulo}`
+
+  function ir(p: Paso) {
+    setPaso(p)
+    setIndiceAbierto(false)
+    document.getElementById('modulo-actual')?.focus()
+  }
+
+  return (
+    <TrabajadorLayout ancho>
+      <div className="flex flex-col gap-5">
+        <header className="apollo-destacada flex flex-wrap items-center gap-x-6 gap-y-4 rounded-ds-card px-6 py-5">
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] text-strong-muted">
+              Capacitación
+              {curso?.fechaLimite && !aprobada && ` · vence el ${fechaCorta(curso.fechaLimite)}`}
+            </p>
+            <h1 className="mt-0.5 break-words text-[20px] font-bold leading-7 tracking-[-0.015em]">
+              {recorrido.titulo}
+            </h1>
+          </div>
+          <div className="flex w-full items-center gap-3 sm:w-64">
+            <span className="whitespace-nowrap text-[13px] text-strong-muted">
+              {hechos} de {total} módulos
+            </span>
+            <div
+              className="h-2 flex-1 overflow-hidden rounded-full bg-white/15"
+              role="progressbar"
+              aria-valuenow={curso?.avance.porcentaje ?? 0}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Avance de la capacitación"
+            >
+              <div
+                className="h-full rounded-full bg-highlight"
+                style={{ width: `${curso?.avance.porcentaje ?? 0}%` }}
+              />
+            </div>
+            <span className="text-[13px] font-semibold tabular-nums">
+              {curso?.avance.porcentaje ?? 0}%
+            </span>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variante="ghost"
+              className="h-10 bg-white/10 text-white hover:bg-white/20 hover:text-white lg:hidden"
+              aria-expanded={indiceAbierto}
+              aria-controls="indice-curso"
+              onClick={() => setIndiceAbierto((v) => !v)}
+            >
+              <ListChecks aria-hidden />
+              Contenido
+            </Button>
+            <Button
+              asChild
+              variante="ghost"
+              className="h-10 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+            >
+              <a href="/trabajador/capacitaciones">
+                <ArrowLeft aria-hidden />
+                Salir
+              </a>
+            </Button>
+          </div>
+        </header>
+
+        {curso?.soloConsulta && (
+          <Alerta>
+            Esta capacitación es de tu puesto anterior: puedes consultarla, pero ya no terminarla.
+          </Alerta>
+        )}
+
+        <div className="grid items-start gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+          <nav
+            id="indice-curso"
+            aria-label="Contenido del curso"
+            className={cn(
+              'rounded-ds-card bg-ds-surface p-2 lg:sticky lg:top-24 lg:block',
+              !indiceAbierto && 'hidden',
+            )}
+          >
+            <p className="px-3 pb-2 pt-3 text-[14px] font-semibold text-ds-text">
+              Contenido del curso
+            </p>
+            <ol className="flex flex-col gap-0.5">
+              {capsulas.map((k, i) => (
+                <li key={k.id}>
+                  <ItemModulo
+                    capsula={k}
+                    indice={i}
+                    estado={
+                      i < hechos ? 'hecho' : i === hechos && !aprobada ? 'actual' : 'pendiente'
+                    }
+                    seleccionado={paso.tipo === 'modulo' && paso.indice === i}
+                    onSeleccionar={() => ir({ tipo: 'modulo', indice: i })}
+                  />
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => ir({ tipo: 'final' })}
+                  aria-current={paso.tipo === 'final' ? 'step' : undefined}
+                  className={cn(
+                    'flex w-full items-center gap-3 rounded-ds-control px-3 py-2.5 text-left transition-colors',
+                    paso.tipo === 'final' ? 'bg-ds-accent-subtle' : 'hover:bg-ds-secondary',
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'grid size-[34px] shrink-0 place-items-center rounded-full',
+                      aprobada
+                        ? 'bg-ds-active-bg text-ds-active'
+                        : 'bg-ds-secondary-hover text-ds-text-secondary',
+                    )}
+                  >
+                    {aprobada ? <Check className="size-4" /> : <Lock className="size-3.5" />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[14px] font-semibold leading-5 text-ds-text">
+                      Evaluación final
+                    </span>
+                    <span className="block text-[12px] text-ds-text-secondary">
+                      {aprobada
+                        ? `Aprobada · nota ${curso?.nota.mejor === null || !curso ? '—' : nota(curso.nota.mejor)}`
+                        : hechos < total
+                          ? `Se desbloquea al completar los ${total} módulos`
+                          : 'Disponible'}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            </ol>
+          </nav>
+
+          <article
+            id="modulo-actual"
+            tabIndex={-1}
+            aria-live="polite"
+            className="min-w-0 overflow-hidden rounded-ds-card bg-ds-surface focus:outline-none"
+          >
+            <div className="p-5 sm:p-8">
+              {paso.tipo === 'modulo' ? (
+                <DetalleModulo
+                  cursoId={recorrido.id}
+                  capsula={capsulas[paso.indice]}
+                  indice={paso.indice}
+                  hecho={paso.indice < hechos}
+                />
+              ) : (
+                <DetalleFinal curso={curso} faltan={total - hechos} />
+              )}
+            </div>
+            <div className="flex flex-wrap gap-3 border-t border-ds-border px-5 py-4 sm:px-8">
+              {anterior && (
+                <button
+                  type="button"
+                  onClick={() => ir(anterior)}
+                  className="flex max-w-full flex-col gap-0.5 rounded-ds-control bg-ds-secondary px-4 py-3 text-left text-[14px] font-semibold text-ds-text hover:bg-ds-secondary-hover sm:max-w-[48%]"
+                >
+                  <span className="flex items-center gap-1 text-[12px] font-medium text-ds-text-secondary">
+                    <ChevronLeft aria-hidden className="size-3.5" />
+                    Anterior
+                  </span>
+                  <span className="truncate">{nombrePaso(anterior)}</span>
+                </button>
+              )}
+              {siguiente && (
+                <button
+                  type="button"
+                  onClick={() => ir(siguiente)}
+                  className="ml-auto flex max-w-full flex-col items-end gap-0.5 rounded-ds-control bg-primary px-4 py-3 text-right text-[14px] font-semibold text-primary-foreground hover:bg-primary-hover sm:max-w-[48%]"
+                >
+                  <span className="flex items-center gap-1 text-[12px] font-medium opacity-80">
+                    Siguiente
+                    <ChevronRight aria-hidden className="size-3.5" />
+                  </span>
+                  <span className="max-w-full truncate">{nombrePaso(siguiente)}</span>
+                </button>
+              )}
+            </div>
+          </article>
+        </div>
+      </div>
+    </TrabajadorLayout>
+  )
+}
+
+function Volver() {
+  return (
+    <Button asChild variante="outline" className="self-start">
+      <a href="/trabajador/capacitaciones">
+        <ArrowLeft aria-hidden />
+        Mis capacitaciones
+      </a>
+    </Button>
+  )
+}
+
+function ItemModulo({
+  capsula,
+  indice,
+  estado,
+  seleccionado,
+  onSeleccionar,
+}: {
+  capsula: Capsula
+  indice: number
+  estado: 'hecho' | 'actual' | 'pendiente'
+  seleccionado: boolean
+  onSeleccionar: () => void
+}) {
+  const tipo = TIPO[capsula.tipo]
+  return (
+    <button
+      type="button"
+      onClick={onSeleccionar}
+      aria-current={seleccionado ? 'step' : undefined}
+      className={cn(
+        'flex w-full items-center gap-3 rounded-ds-control px-3 py-2.5 text-left transition-colors',
+        seleccionado ? 'bg-ds-accent-subtle' : 'hover:bg-ds-secondary',
+      )}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          'grid size-[34px] shrink-0 place-items-center rounded-full text-[12px] font-bold tabular-nums',
+          estado === 'hecho' && 'bg-ds-active-bg text-ds-active',
+          estado === 'actual' && 'bg-primary text-primary-foreground',
+          estado === 'pendiente' && 'bg-ds-secondary-hover text-ds-text-secondary',
+        )}
+      >
+        {estado === 'hecho' ? <Check className="size-4" /> : indice + 1}
+      </span>
+      <span className="min-w-0">
+        <span
+          className={cn(
+            'block break-words text-[14px] font-semibold leading-5',
+            seleccionado ? 'text-ds-accent' : 'text-ds-text',
+          )}
+        >
+          Módulo {indice + 1}: {capsula.titulo}
+        </span>
+        <span className="block text-[12px] text-ds-text-secondary">
+          {tipo.etiqueta} ·{' '}
+          {estado === 'hecho' ? 'Completado' : estado === 'actual' ? 'En curso' : 'Sin empezar'}
+        </span>
+      </span>
+    </button>
+  )
+}
+
+function DetalleModulo({
+  cursoId,
+  capsula,
+  indice,
+  hecho,
+}: {
+  cursoId: string
+  capsula: Capsula
+  indice: number
+  hecho: boolean
+}) {
+  const tipo = TIPO[capsula.tipo]
+  const Icono = tipo.icono
+  return (
+    <>
+      <p className="text-[13px] text-ds-text-secondary">Módulo {indice + 1}</p>
+      <h2 className="mt-1 break-words text-[26px] font-bold leading-[34px] tracking-[-0.025em] text-ds-text">
+        {capsula.titulo}
+      </h2>
+      <div className="mt-6 flex flex-wrap items-center gap-5 rounded-ds-card bg-ds-accent-subtle p-5 sm:p-6">
+        <span
+          aria-hidden
+          className="grid size-16 shrink-0 place-items-center rounded-[18px] bg-ds-surface text-ds-accent"
+        >
+          <Icono className="size-7" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[12px] font-bold uppercase tracking-[.04em] text-ds-accent">
+            {tipo.etiqueta}
+          </p>
+          <p className="mt-1 text-[15px] text-ds-text">
+            {capsula.tipo === 'DIAPOSITIVAS'
+              ? 'Revisa las diapositivas a tu ritmo. Puedes acercar la imagen para leer los detalles.'
+              : capsula.tipo === 'VIDEO'
+                ? 'Mira el video completo. Se detendrá en algunos momentos para hacerte preguntas.'
+                : 'Pon en práctica lo aprendido con una actividad interactiva.'}
+          </p>
+          {hecho && (
+            <p className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ds-active">
+              <Check aria-hidden className="size-4" />
+              Completado
+            </p>
+          )}
+        </div>
+        {capsula.tipo === 'DIAPOSITIVAS' ? (
+          <Button asChild className="h-12 px-6">
+            <a href={rutaVisorTrabajador(cursoId, capsula.id)}>
+              <Presentation aria-hidden />
+              {hecho ? 'Repasar' : 'Abrir módulo'}
+            </a>
+          </Button>
+        ) : (
+          <Button disabled className="h-12 px-6">
+            Disponible pronto
+          </Button>
+        )}
+      </div>
+    </>
+  )
+}
+
+function DetalleFinal({ curso, faltan }: { curso: MiCapacitacionDto | null; faltan: number }) {
+  const aprobada = curso?.estado === 'APROBADA'
+  const reglas = curso
+    ? [
+        ['Nota mínima', `${nota(curso.nota.minima)} / 20`],
+        ['Intentos', `${curso.nota.intentosUsados} de ${curso.nota.intentosMaximos}`],
+        ['Mejor nota', curso.nota.mejor === null ? '—' : nota(curso.nota.mejor)],
+      ]
+    : []
+  return (
+    <>
+      <p className="text-[13px] text-ds-text-secondary">Cierre del curso</p>
+      <h2 className="mt-1 text-[26px] font-bold leading-[34px] tracking-[-0.025em] text-ds-text">
+        Evaluación final
+      </h2>
+      {reglas.length > 0 && (
+        <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+          {reglas.map(([etiqueta, valor]) => (
+            <div key={etiqueta} className="rounded-ds-control bg-ds-secondary p-4">
+              <dt className="text-[12px] text-ds-text-secondary">{etiqueta}</dt>
+              <dd className="mt-1 text-[20px] font-semibold tabular-nums text-ds-text">{valor}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div className="mt-5 flex flex-wrap items-center gap-4 rounded-ds-card bg-ds-secondary p-5">
+        <span
+          aria-hidden
+          className="grid size-14 shrink-0 place-items-center rounded-[18px] bg-ds-surface text-ds-text-secondary"
+        >
+          {aprobada ? <Check className="size-6 text-ds-active" /> : <Lock className="size-6" />}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] font-semibold text-ds-text">
+            {aprobada
+              ? 'Aprobaste esta capacitación'
+              : faltan > 0
+                ? `Te ${faltan === 1 ? 'falta 1 módulo' : `faltan ${faltan} módulos`} para desbloquearla`
+                : 'La evaluación estará disponible pronto'}
+          </p>
+          <p className="text-[13px] text-ds-text-secondary">
+            Tu mejor nota es la que cuenta para aprobar.
+          </p>
+        </div>
+      </div>
+    </>
+  )
+}

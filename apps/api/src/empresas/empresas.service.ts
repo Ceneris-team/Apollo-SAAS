@@ -15,7 +15,7 @@ import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import { ActualizarTemaDto } from './dto/actualizar-tema.dto';
 import { validarLogo } from './logo.validator';
-import { contrasteConBlancoSuficiente } from './tema';
+import { errorColorTema } from './tema';
 import { hashPassword } from '../auth/password';
 import { bloquearIntentosLogin, bloquearSesionesUsuario } from '../auth/sesiones-lock';
 
@@ -26,10 +26,9 @@ export const MSJ_YA_SUSPENDIDA = 'La empresa ya está suspendida';
 export const MSJ_YA_ACTIVA = 'La empresa ya está activa';
 export const MSJ_SIN_ADMIN = 'La empresa aún no tiene administrador';
 export const MSJ_ADMIN_INACTIVO = 'El administrador está desactivado';
-export const MSJ_CONTRASTE_PRIMARIO =
-  'El color primario es demasiado claro: el texto blanco encima no se leería (contraste mínimo 4.5:1)';
-export const MSJ_CONTRASTE_ACENTO =
-  'El color de acento es demasiado claro para enlaces y textos sobre blanco (contraste mínimo 4.5:1)';
+/** DEF-36: el motivo dice dónde no se leería el color, igual que el formulario. */
+export const msjContrastePrimario = (motivo: string) => `Color primario: ${motivo}`;
+export const msjContrasteAcento = (motivo: string) => `Color de acento: ${motivo}`;
 
 export const LOGOS_DIR = join(process.cwd(), 'uploads', 'logos');
 const LOGOS_URL = '/api/uploads/logos';
@@ -245,14 +244,15 @@ export class EmpresasService {
 
   /**
    * HT-08: colores de marca. Un campo ausente no se modifica; null vuelve al color
-   * por defecto de Apollo. Se rechazan colores que no contrastan con el blanco.
+   * por defecto de Apollo. DEF-36: se rechazan colores que no contrastan en los
+   * fondos donde se usan (blanco, lienzo y el tinte del menú activo).
    */
   async actualizarTema(empresaId: string, dto: ActualizarTemaDto) {
     const { colorPrimario, colorAcento } = dto;
-    if (colorPrimario && !contrasteConBlancoSuficiente(colorPrimario))
-      throw new BadRequestException(MSJ_CONTRASTE_PRIMARIO);
-    if (colorAcento && !contrasteConBlancoSuficiente(colorAcento))
-      throw new BadRequestException(MSJ_CONTRASTE_ACENTO);
+    const errorPrimario = colorPrimario ? errorColorTema('colorPrimario', colorPrimario) : null;
+    if (errorPrimario) throw new BadRequestException(msjContrastePrimario(errorPrimario));
+    const errorAcento = colorAcento ? errorColorTema('colorAcento', colorAcento) : null;
+    if (errorAcento) throw new BadRequestException(msjContrasteAcento(errorAcento));
     try {
       return await this.prisma.empresa.update({
         where: { id: empresaId },

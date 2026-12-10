@@ -14,7 +14,12 @@ import {
   normalizar,
 } from './nombre-usuario';
 import {
+  catalogoEliminado,
   MSJ_AREA_NO_DISPONIBLE,
+  MSJ_AREA_NO_EXISTE,
+  MSJ_CATALOGO_NO_EXISTE,
+  MSJ_PUESTO_NO_EXISTE,
+  MSJ_SEDE_NO_EXISTE,
   MSJ_PUESTO_DE_OTRA_AREA,
   MSJ_PUESTO_NO_DISPONIBLE,
   MSJ_USUARIO_DUPLICADO,
@@ -159,6 +164,22 @@ describe('UsuariosService.crear', () => {
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow(LimiteAlcanzadoException);
     expect(limites.conLimite).toHaveBeenCalledWith('emp1', 'USUARIOS', 1, expect.any(Function));
     expect(prisma.usuario.create).not.toHaveBeenCalled();
+  });
+
+  it('DEF-31: si el puesto se elimina entre la validación y el alta, responde 400 (no 500)', async () => {
+    prisma.usuario.create.mockRejectedValueOnce(
+      new Prisma.PrismaClientKnownRequestError('x', {
+        code: 'P2003',
+        clientVersion: 'test',
+        meta: {
+          modelName: 'Usuario',
+          driverAdapterError: { cause: { constraint: { index: 'usuarios_puesto_id_fkey' } } },
+        },
+      }),
+    );
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      new BadRequestException(MSJ_PUESTO_NO_EXISTE),
+    );
   });
 
   it('CA1: registra con contraseña temporal y ligado a la empresa de la sesión', async () => {
@@ -617,5 +638,36 @@ describe('HU-10: buscar y filtrar usuarios', () => {
     expect(d.documento).toBe('AB12');
     expect(d.nombre).toBeUndefined();
     expect(d).toMatchObject({ pagina: 1, tamano: 20 });
+  });
+});
+
+describe('DEF-31: catalogoEliminado', () => {
+  const fk = (index: string) =>
+    new Prisma.PrismaClientKnownRequestError('x', {
+      code: 'P2003',
+      clientVersion: 'test',
+      meta: { driverAdapterError: { cause: { constraint: { index } } } },
+    });
+
+  it('dice qué catálogo se eliminó, también desde el historial de cambios de puesto', () => {
+    expect(catalogoEliminado(fk('usuarios_sede_id_fkey'))?.message).toBe(MSJ_SEDE_NO_EXISTE);
+    expect(catalogoEliminado(fk('usuarios_area_id_fkey'))?.message).toBe(MSJ_AREA_NO_EXISTE);
+    expect(catalogoEliminado(fk('usuarios_puesto_id_fkey'))?.message).toBe(MSJ_PUESTO_NO_EXISTE);
+    expect(catalogoEliminado(fk('historial_puestos_area_nueva_id_fkey'))?.message).toBe(
+      MSJ_AREA_NO_EXISTE,
+    );
+    expect(catalogoEliminado(fk('historial_puestos_puesto_nuevo_id_fkey'))?.message).toBe(
+      MSJ_PUESTO_NO_EXISTE,
+    );
+    expect(catalogoEliminado(fk('otra'))?.message).toBe(MSJ_CATALOGO_NO_EXISTE);
+  });
+
+  it('otros errores siguen su camino', () => {
+    expect(catalogoEliminado(new Error('x'))).toBeNull();
+    expect(
+      catalogoEliminado(
+        new Prisma.PrismaClientKnownRequestError('x', { code: 'P2002', clientVersion: 'test' }),
+      ),
+    ).toBeNull();
   });
 });

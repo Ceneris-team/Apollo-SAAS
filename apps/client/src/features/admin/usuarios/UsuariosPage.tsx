@@ -409,11 +409,12 @@ export function UsuariosPage() {
         </Alerta>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <StatCard etiqueta="Total usuarios" valor={total} icono={<Users />} />
+          <StatCard destacada etiqueta="Total usuarios" valor={total} icono={<Users />} />
           <StatCard
             etiqueta="Activos"
             valor={indicadores.valores?.activos ?? null}
-            icono={<CircleCheck className="text-ds-active" />}
+            icono={<CircleCheck />}
+            tono="exito"
           />
           <StatCard
             etiqueta="Inactivos"
@@ -439,7 +440,7 @@ export function UsuariosPage() {
               buscarCon(filtros)
             }}
           >
-            <div className="flex flex-col gap-3 lg:flex-row">
+            <div className="flex flex-col gap-3 xl:flex-row">
               <div className="relative min-w-0 flex-1">
                 <label htmlFor="buscar-usuarios" className="sr-only">
                   Buscar por nombre, usuario o DNI
@@ -460,8 +461,8 @@ export function UsuariosPage() {
                   onChange={(e) => actualizar({ texto: e.target.value })}
                 />
               </div>
-              <div className="flex gap-3">
-                <div className="min-w-0 flex-1 lg:w-48 lg:flex-none">
+              <div className="flex flex-wrap gap-3">
+                <div className="min-w-0 flex-1 xl:w-48 xl:flex-none">
                   <label htmlFor="filtro-estado" className="sr-only">
                     Estado
                   </label>
@@ -508,7 +509,7 @@ export function UsuariosPage() {
             <div
               id={idPanel}
               hidden={!panelFiltros}
-              className="mt-3 grid grid-cols-1 gap-3 rounded-ds-card border border-ds-border bg-ds-bg p-3 sm:grid-cols-3"
+              className="mt-3 grid grid-cols-1 gap-3 rounded-ds-control bg-ds-secondary p-3 sm:grid-cols-3"
             >
               <div>
                 <label htmlFor="filtro-sede" className={claseLabel}>

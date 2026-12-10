@@ -14,7 +14,7 @@ import {
 
 /** Icono y color por tipo de aviso (HU-03 límites, HU-16 cambio de puesto). */
 const ICONO: Record<TipoNotificacion, { Icono: typeof Bell; color: string }> = {
-  LIMITE_CERCANO: { Icono: TriangleAlert, color: 'text-amber-600 dark:text-amber-400' },
+  LIMITE_CERCANO: { Icono: TriangleAlert, color: 'text-ds-warning' },
   LIMITE_ALCANZADO: { Icono: CircleAlert, color: 'text-ds-danger' },
   LIMITE_BLOQUEO: { Icono: CircleAlert, color: 'text-ds-danger' },
   CAMBIO_PUESTO: { Icono: ArrowRightLeft, color: 'text-ds-accent' },
@@ -82,9 +82,10 @@ export function CampanaNotificaciones({ tactil = false }: { tactil?: boolean }) 
       <DropdownMenuTrigger
         aria-label={etiqueta}
         className={cn(
-          'relative grid place-items-center rounded-ds-control',
-          tactil ? 'size-11' : 'size-10',
-          'text-ds-text-secondary hover:bg-ds-input hover:text-ds-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-ds-input',
+          // v2: botón circular blanco sobre el lienzo; 44 px en todas las vistas.
+          'relative grid size-11 place-items-center rounded-full bg-ds-surface',
+          tactil && 'size-11',
+          'text-ds-text hover:bg-ds-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-ds-secondary',
         )}
       >
         <Bell aria-hidden className="size-[19px]" />

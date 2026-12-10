@@ -1,3 +1,4 @@
+import { claveCatalogo } from '../../organizacion/clave-catalogo';
 import { normalizar } from '../nombre-usuario';
 
 /** CA3: máximo de filas de datos por archivo (igual que LIMITE_FILAS_CARGA en @apollo/shared). */
@@ -115,9 +116,12 @@ export const FILA_EJEMPLO: Record<ClaveColumna, string> = {
 export const normalizarTitulo = (texto: string) =>
   normalizar(texto.replace(/\(opcional\)/i, '')).replace(/\s+/g, ' ');
 
-/** Clave de búsqueda de un nombre de catálogo (sede, área, puesto): sin tildes, mayúsculas ni espacios de más. */
-export const claveNombre = (texto: string) =>
-  texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+/**
+ * Clave de búsqueda de un nombre de catálogo (sede, área, puesto): sin tildes,
+ * mayúsculas ni espacios de más. DEF-29: es la misma regla que el índice único
+ * de la base de datos, así la carga nunca confunde dos nombres distintos.
+ */
+export const claveNombre = claveCatalogo;
 
 export function esFilaEjemplo(fila: Record<ClaveColumna, string>) {
   return (

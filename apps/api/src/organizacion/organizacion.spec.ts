@@ -8,14 +8,16 @@ import {
   MSJ_AREA_CON_PUESTOS,
   MSJ_AREA_CON_USUARIOS,
   MSJ_AREA_DUPLICADA,
+  MSJ_AREA_NO_EXISTE,
   MSJ_EDITAR_AREA_INACTIVA,
 } from './areas.service';
-import { GuardarPuestoDto } from './organizacion.dto';
+import { ActualizarPuestoDto, GuardarPuestoDto } from './organizacion.dto';
 import {
   MSJ_AREA_DEL_PUESTO_INACTIVA,
   MSJ_AREA_DEL_PUESTO_NO_EXISTE,
   MSJ_CAMBIAR_AREA_CON_TRABAJADORES,
   MSJ_PUESTO_DUPLICADO,
+  MSJ_PUESTO_NO_EXISTE,
   MSJ_PUESTO_YA_INACTIVO,
   msjPuestoConTrabajadores,
   PuestosService,
@@ -60,6 +62,21 @@ describe('GuardarPuestoDto', () => {
   });
 });
 
+describe('ActualizarPuestoDto', () => {
+  const errores = (datos: object) =>
+    validateSync(plainToInstance(ActualizarPuestoDto, datos)).map((e) => e.property);
+
+  it('DEF-32: areaId null responde 400 en lugar de llegar a la BD', () => {
+    expect(errores({ areaId: null })).toEqual(['areaId']);
+    expect(errores({ areaId: '' })).toEqual(['areaId']);
+  });
+
+  it('el área ausente se conserva', () => {
+    expect(errores({ nombre: 'Operario' })).toEqual([]);
+    expect(errores({ areaId: AREA })).toEqual([]);
+  });
+});
+
 describe('HU-15: PuestosService', () => {
   let prisma: any;
   let service: PuestosService;
@@ -70,13 +87,14 @@ describe('HU-15: PuestosService', () => {
       puesto: {
         findMany: jest.fn().mockResolvedValue([]),
         findFirst: jest.fn().mockResolvedValue(null),
-        findUniqueOrThrow: jest.fn().mockResolvedValue(puestoBD({ activo: false })),
+        findUnique: jest.fn().mockResolvedValue(puestoBD({ activo: false })),
         create: jest.fn().mockImplementation(({ data }) => Promise.resolve(puestoBD(data))),
         update: jest.fn().mockImplementation(({ data }) => Promise.resolve(puestoBD(data))),
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
         delete: jest.fn().mockResolvedValue({}),
       },
       usuario: { count: jest.fn().mockResolvedValue(0) },
+      $queryRaw: jest.fn().mockResolvedValue([]),
     };
     service = new PuestosService(prisma);
   });
@@ -130,7 +148,7 @@ describe('HU-15: PuestosService', () => {
   });
 
   it('no repite el nombre en la empresa (también por carrera en la BD)', async () => {
-    prisma.puesto.findFirst.mockResolvedValueOnce({ id: 'otro' });
+    prisma.$queryRaw.mockResolvedValueOnce([{ id: 'otro' }]);
     await expect(service.crear('emp1', { nombre: 'operario', areaId: AREA })).rejects.toThrow(
       MSJ_PUESTO_DUPLICADO,
     );
@@ -196,6 +214,37 @@ describe('HU-15: PuestosService', () => {
     });
   });
 
+  it('DEF-33: no recibe un área que dejaría a sus trabajadores con un puesto de otra área', async () => {
+    existente({ areaId: null, _count: { usuarios: 2 } });
+    prisma.usuario.count.mockResolvedValueOnce(1);
+    await expect(service.actualizar('emp1', PUESTO, { areaId: AREA })).rejects.toThrow(
+      MSJ_CAMBIAR_AREA_CON_TRABAJADORES,
+    );
+    expect(prisma.usuario.count).toHaveBeenCalledWith({
+      where: { puestoId: PUESTO, areaId: { not: AREA } },
+    });
+    expect(prisma.puesto.update).not.toHaveBeenCalled();
+  });
+
+  it('DEF-31: si el área se elimina entre la validación y el guardado, responde 400 (no 500)', async () => {
+    prisma.puesto.create.mockRejectedValueOnce(errorPrisma('P2003'));
+    await expect(service.crear('emp1', { nombre: 'Operario', areaId: AREA })).rejects.toThrow(
+      new BadRequestException(MSJ_AREA_DEL_PUESTO_NO_EXISTE),
+    );
+  });
+
+  it('DEF-31: si el puesto se elimina mientras se edita o se borra dos veces, responde 404', async () => {
+    existente();
+    prisma.puesto.update.mockRejectedValueOnce(errorPrisma('P2025'));
+    await expect(service.actualizar('emp1', PUESTO, { nombre: 'Otro' })).rejects.toThrow(
+      new NotFoundException(MSJ_PUESTO_NO_EXISTE),
+    );
+    prisma.puesto.delete.mockRejectedValueOnce(errorPrisma('P2025'));
+    await expect(service.eliminar('emp1', PUESTO)).rejects.toThrow(NotFoundException);
+    prisma.puesto.findUnique.mockResolvedValueOnce(null);
+    await expect(service.cambiarActivo('emp1', PUESTO, false)).rejects.toThrow(NotFoundException);
+  });
+
   it('un puesto de otra empresa responde 404', async () => {
     await expect(service.eliminar('emp1', PUESTO)).rejects.toThrow(NotFoundException);
   });
@@ -230,6 +279,7 @@ describe('HU-15: AreasService', () => {
         update: jest.fn().mockImplementation(({ data }) => Promise.resolve(areaBD(data))),
         delete: jest.fn().mockResolvedValue({}),
       },
+      $queryRaw: jest.fn().mockResolvedValue([]),
     };
     service = new AreasService(prisma);
   });
@@ -240,8 +290,25 @@ describe('HU-15: AreasService', () => {
       puestos: 0,
       usuarios: 0,
     });
-    prisma.area.findFirst.mockResolvedValueOnce({ id: 'otra' });
-    await expect(service.crear('emp1', 'producción')).rejects.toThrow(MSJ_AREA_DUPLICADA);
+    prisma.$queryRaw.mockResolvedValueOnce([{ id: 'otra' }]);
+    await expect(service.crear('emp1', 'Produccion')).rejects.toThrow(MSJ_AREA_DUPLICADA);
+    // La comparación la hace clave_catalogo() en la BD, igual que el índice único.
+    const [partes, ...valores] = prisma.$queryRaw.mock.calls.at(-1);
+    expect(partes.join('?')).toContain('clave_catalogo("nombre") = clave_catalogo(?)');
+    expect(valores).toEqual(expect.arrayContaining(['emp1', 'Produccion']));
+    prisma.area.create.mockRejectedValueOnce(errorPrisma('P2002'));
+    await expect(service.crear('emp1', 'Producción')).rejects.toThrow(MSJ_AREA_DUPLICADA);
+  });
+
+  it('DEF-31: un área eliminada mientras se edita o se borra responde 404', async () => {
+    prisma.area.findFirst.mockResolvedValueOnce({ id: AREA, nombre: 'P', activa: true });
+    prisma.area.update.mockRejectedValueOnce(errorPrisma('P2025'));
+    await expect(service.renombrar('emp1', AREA, 'Nueva')).rejects.toThrow(
+      new NotFoundException(MSJ_AREA_NO_EXISTE),
+    );
+    prisma.area.findFirst.mockResolvedValueOnce(areaBD());
+    prisma.area.delete.mockRejectedValueOnce(errorPrisma('P2025'));
+    await expect(service.eliminar('emp1', AREA)).rejects.toThrow(NotFoundException);
   });
 
   it('un área inactiva no se edita hasta reactivarla', async () => {

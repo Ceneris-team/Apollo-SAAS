@@ -1,11 +1,6 @@
 import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { RotateCcw } from 'lucide-react'
-import {
-  COLOR_HEX_REGEX,
-  CONTRASTE_MINIMO,
-  TEMA_APOLLO,
-  contraste,
-} from '@apollo/shared/src/utils/tema.util'
+import { TEMA_APOLLO, errorColorTema } from '@apollo/shared/src/utils/tema.util'
 import type { EmpresaDto } from '@apollo/shared/src/dtos/empresa.dto'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta, Field } from '../../../shared/components/ui/Field'
@@ -30,14 +25,12 @@ const CAMPOS: { campo: Campo; label: string; uso: string }[] = [
   },
 ]
 
-/** Error de un color escrito: formato o contraste insuficiente con el blanco. */
-function errorColor(valor: string): string | null {
-  if (!valor) return null
-  if (!COLOR_HEX_REGEX.test(valor)) return 'Usa el formato #RRGGBB'
-  const ratio = contraste(valor, '#ffffff')
-  if (ratio < CONTRASTE_MINIMO)
-    return `Muy claro: contraste ${ratio.toFixed(1)}:1 con el blanco (mínimo ${CONTRASTE_MINIMO}:1)`
-  return null
+/**
+ * Error de un color escrito: formato o contraste insuficiente en alguno de los
+ * fondos donde se usa (DEF-36: no solo el blanco). Vacío = color de Apollo.
+ */
+function errorColor(campo: Campo, valor: string): string | null {
+  return valor ? errorColorTema(campo, valor) : null
 }
 
 /**
@@ -64,8 +57,8 @@ export function TemaEmpresaModal({
   const enviando = useRef(false)
 
   const errores = {
-    colorPrimario: errorColor(valores.colorPrimario),
-    colorAcento: errorColor(valores.colorAcento),
+    colorPrimario: errorColor('colorPrimario', valores.colorPrimario),
+    colorAcento: errorColor('colorAcento', valores.colorAcento),
   }
   const hayErrores = Boolean(errores.colorPrimario || errores.colorAcento)
   const sinCambios =

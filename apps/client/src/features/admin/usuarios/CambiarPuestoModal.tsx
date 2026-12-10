@@ -267,7 +267,7 @@ export function CambiarPuestoModal({
           <section
             aria-live="polite"
             aria-label="Efecto en las capacitaciones"
-            className="rounded-ds-control border border-ds-border p-3"
+            className="rounded-ds-control bg-ds-secondary p-3"
           >
             {errorPreview ? (
               <p className="text-[13px] text-ds-danger">{errorPreview}</p>

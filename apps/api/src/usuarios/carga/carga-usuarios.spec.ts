@@ -364,6 +364,25 @@ describe('HU-09: CargaUsuariosService', () => {
     });
   });
 
+  it('DEF-31: si eliminan el puesto mientras se procesa, esa fila queda con error (no 500)', async () => {
+    const fkPuesto = () =>
+      new Prisma.PrismaClientKnownRequestError('x', {
+        code: 'P2003',
+        clientVersion: 'test',
+        meta: {
+          driverAdapterError: { cause: { constraint: { index: 'usuarios_puesto_id_fkey' } } },
+        },
+      });
+    prisma.usuario.createMany.mockRejectedValueOnce(fkPuesto());
+    prisma.usuario.create.mockResolvedValueOnce({ id: 'a' }).mockRejectedValueOnce(fkPuesto());
+    const r = await subir([fila(), fila({ numeroDocumento: '22223333' })]);
+    expect(r).toMatchObject({ creados: 1, conError: 1 });
+    expect(r.noCreadas[0]).toMatchObject({
+      fila: 3,
+      motivo: 'El puesto seleccionado no existe en tu empresa',
+    });
+  });
+
   it('HU-03: si el lote no cabe en el plan se rechaza entero, sin crear a nadie', async () => {
     const limites = {
       verificar: jest

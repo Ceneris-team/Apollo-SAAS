@@ -13,13 +13,13 @@ import {
 
 const COLOR_BARRA: Record<NivelUso, string> = {
   normal: 'bg-ds-active',
-  cercano: 'bg-amber-500',
+  cercano: 'bg-ds-warning',
   alcanzado: 'bg-ds-danger',
 }
 
 const COLOR_TEXTO: Record<NivelUso, string> = {
   normal: 'text-ds-text-secondary',
-  cercano: 'text-amber-700 dark:text-amber-400',
+  cercano: 'text-ds-warning',
   alcanzado: 'text-ds-danger',
 }
 

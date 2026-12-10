@@ -11,7 +11,7 @@ const respuestaAlPulsar =
 
 const boton = cva(
   [
-    'inline-flex h-[42px] items-center justify-center gap-2 rounded-ds-control px-4 text-[14px] font-medium',
+    'inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold',
     respuestaAlPulsar,
     'disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px]',
   ],
@@ -22,7 +22,7 @@ const boton = cva(
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary-hover',
         danger: 'bg-destructive text-destructive-foreground hover:bg-destructive-hover',
         ghost: 'bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground',
-        outline: 'border border-input bg-card text-foreground hover:bg-field',
+        outline: 'border border-input bg-card text-foreground hover:bg-secondary',
       } satisfies Record<Variante, string>,
       bloque: {
         true: 'w-full min-w-0 shrink',
@@ -79,15 +79,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 const botonIcono = cva(
   [
-    'inline-flex shrink-0 items-center justify-center rounded-ds-control text-muted-foreground',
+    'inline-flex shrink-0 items-center justify-center rounded-full text-muted-foreground',
     respuestaAlPulsar,
     'hover:bg-secondary hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50',
   ],
   {
     variants: {
       tamano: {
-        sm: 'size-8 [&_svg]:size-4',
-        md: 'size-[42px] [&_svg]:size-[18px]',
+        sm: 'size-9 [&_svg]:size-4',
+        md: 'size-11 [&_svg]:size-[18px]',
       },
     },
     defaultVariants: { tamano: 'md' },

@@ -154,7 +154,7 @@ export function PerfilSeguridad({
             </fieldset>
             <ul
               aria-label="Requisitos de contraseña"
-              className="mt-4 flex flex-wrap gap-x-4 gap-y-2 rounded-lg bg-field p-3 text-xs"
+              className="mt-4 flex flex-wrap gap-x-4 gap-y-2 rounded-ds-control bg-secondary p-3 text-[13px]"
             >
               {REGLAS_PASSWORD.map((regla) => {
                 const cumple = regla.valida(claves.nueva)

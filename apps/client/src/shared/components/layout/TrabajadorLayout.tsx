@@ -2,77 +2,90 @@ import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { enlaceActivo, NAVEGACION } from '../../lib/espacios'
 import { NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
-import { LogoIcono } from '../Logo'
+import { MarcaApollo } from '../Logo'
+import { EmpresaActual } from '../EmpresaActual'
 import { CampanaNotificaciones } from '../CampanaNotificaciones'
 import { MenuPerfil } from '../MenuPerfil'
-import { SelectorTema } from '../SelectorTema'
 
 /**
- * HU-44: layout del trabajador. Pensado primero para el celular: cabecera de 56 px
- * con la marca de la empresa y una columna de contenido; en PC se ensancha.
- * HU-13: los mismos controles de tema y menú de perfil (con «Cerrar sesión») que el resto de la app.
+ * HU-44: layout del trabajador. Pensado primero para el celular: una columna de contenido
+ * que en PC se ensancha. v2: cabecera sobre el lienzo con la navegación en pastillas, la
+ * empresa de la cuenta y los mismos controles de tema y perfil que el resto de la app (HU-13).
+ * `ancho`: más espacio para la vista del curso por módulos (índice lateral + contenido).
  */
-export function TrabajadorLayout({ children }: { children: ReactNode }) {
+export function TrabajadorLayout({
+  children,
+  ancho = false,
+}: {
+  children: ReactNode
+  ancho?: boolean
+}) {
   const sesion = obtenerUsuarioSesion()
-  const empresa = sesion?.empresa
   const ruta = window.location.pathname.replace(/\/+$/, '')
+  const contenedor = cn(
+    'mx-auto w-full px-4 lg:px-8',
+    ancho ? 'max-w-7xl' : 'max-w-3xl lg:max-w-5xl',
+  )
+  const enlaces = NAVEGACION.TRABAJADOR[0].items
+  // La vista del curso cuelga de «Mis capacitaciones».
+  const activo = (item: (typeof enlaces)[number]) => enlaceActivo(ruta, item)
+
+  const navegacion = (clase: string) => (
+    <nav aria-label="Mi formación" className={clase}>
+      {enlaces.map((item) => (
+        <a
+          key={item.href}
+          href={item.href}
+          aria-current={activo(item) ? 'page' : undefined}
+          className={cn(
+            'flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-[14px] font-medium transition-colors',
+            activo(item)
+              ? 'bg-ds-accent-subtle font-semibold text-ds-accent'
+              : 'text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text',
+          )}
+        >
+          <item.Icono aria-hidden className="hidden size-4 shrink-0 sm:block lg:hidden" />
+          {item.etiqueta}
+        </a>
+      ))}
+    </nav>
+  )
+
   return (
-    <div className="ds-app min-h-screen w-full bg-ds-bg font-sans text-ds-text">
+    <div className="ds-app min-h-screen w-full font-sans text-[15px] text-ds-text">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-ds-control focus:bg-popover focus:px-3 focus:py-2 focus:text-popover-foreground"
       >
         Saltar al contenido
       </a>
-      <header className="sticky top-0 z-20 border-b border-ds-border bg-ds-surface">
-        <div className="mx-auto flex h-14 w-full max-w-3xl items-center gap-2 px-4 lg:max-w-5xl lg:px-8">
-          {empresa?.logoUrl ? (
-            <img
-              src={empresa.logoUrl}
-              alt=""
-              className="size-8 shrink-0 rounded-ds-control object-contain"
-            />
-          ) : (
-            <LogoIcono ancho={30} />
-          )}
-          <span className="ml-1 min-w-0 flex-1 truncate text-[14px] font-medium text-ds-text">
-            {empresa?.razonSocial ?? 'Apollo'}
-          </span>
-          {/* HU-16: avisos de cambio de puesto. */}
-          {/* DEF-23: controles de 44 × 44 px; esta vista se usa sobre todo en el celular. */}
+      <header className="sticky top-0 z-20 bg-ds-bg/95 py-3">
+        <div className={cn(contenedor, 'flex items-center gap-2 sm:gap-3')}>
+          <a href="/trabajador" aria-label="Apollo, inicio" className="shrink-0">
+            <MarcaApollo nombreClassName="hidden sm:inline" />
+          </a>
+          {navegacion('ml-2 hidden gap-1 rounded-full bg-ds-surface p-1 lg:flex')}
+          <span className="flex-1" />
+          <div className="min-w-0">
+            <EmpresaActual empresa={sesion?.empresa} />
+          </div>
+          {/* HU-16: avisos de cambio de puesto. DEF-23: controles de 44 × 44 px. */}
           <CampanaNotificaciones tactil />
-          <SelectorTema tactil />
           <MenuPerfil
             usuario={sesion?.username}
             rol={sesion?.role ? (NOMBRE_ROL[sesion.role] ?? sesion.role) : undefined}
           />
         </div>
-        <nav
-          aria-label="Mi formación"
-          className="mx-auto grid max-w-5xl grid-cols-3 gap-1 px-3 sm:flex sm:gap-5 sm:px-8"
-        >
-          {NAVEGACION.TRABAJADOR[0].items.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={enlaceActivo(ruta, item) ? 'page' : undefined}
-              className={cn(
-                'flex min-h-12 min-w-0 items-center justify-center gap-2 border-b-2 px-1 text-center text-xs font-medium sm:px-3 sm:text-sm',
-                enlaceActivo(ruta, item)
-                  ? 'border-ds-accent text-ds-accent'
-                  : 'border-transparent text-ds-text-secondary hover:text-ds-text',
-              )}
-            >
-              <item.Icono aria-hidden className="hidden size-4 shrink-0 sm:block" />
-              {item.etiqueta}
-            </a>
-          ))}
-        </nav>
+        <div className={cn(contenedor, 'mt-2 lg:hidden')}>
+          {navegacion(
+            'flex gap-1 overflow-x-auto rounded-full bg-ds-surface p-1 [scrollbar-width:none]',
+          )}
+        </div>
       </header>
       <main
         id="contenido"
         tabIndex={-1}
-        className="mx-auto w-full max-w-3xl px-4 py-5 focus:outline-none sm:py-8 lg:max-w-5xl lg:px-8"
+        className={cn(contenedor, 'py-5 focus:outline-none sm:py-6')}
       >
         {children}
       </main>
