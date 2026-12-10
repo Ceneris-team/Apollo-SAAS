@@ -32,6 +32,29 @@ export const MSJ_AREA_NO_DISPONIBLE =
 export const MSJ_PUESTO_NO_DISPONIBLE =
   'El puesto seleccionado está inactivo y no admite usuarios nuevos';
 export const MSJ_PUESTO_DE_OTRA_AREA = 'El puesto seleccionado no pertenece al área elegida';
+export const MSJ_SEDE_NO_EXISTE = 'La sede seleccionada no existe en tu empresa';
+export const MSJ_AREA_NO_EXISTE = 'El área seleccionada no existe en tu empresa';
+export const MSJ_PUESTO_NO_EXISTE = 'El puesto seleccionado no existe en tu empresa';
+export const MSJ_CATALOGO_NO_EXISTE =
+  'La sede, el área o el puesto seleccionado ya no existe en tu empresa';
+
+/**
+ * DEF-31: la sede, el área o el puesto se eliminó entre la validación y el
+ * guardado. La llave foránea lo detiene; se responde lo mismo que si la
+ * petición hubiera llegado un instante después, en lugar de un 500.
+ */
+export function catalogoEliminado(error: unknown) {
+  if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2003') {
+    return null;
+  }
+  const detalle = JSON.stringify(error.meta ?? {});
+  if (/sede_(nueva_)?id_fkey/.test(detalle)) return new BadRequestException(MSJ_SEDE_NO_EXISTE);
+  if (/area_(nueva_)?id_fkey/.test(detalle)) return new BadRequestException(MSJ_AREA_NO_EXISTE);
+  if (/puesto_(nuevo_)?id_fkey/.test(detalle)) {
+    return new BadRequestException(MSJ_PUESTO_NO_EXISTE);
+  }
+  return new BadRequestException(MSJ_CATALOGO_NO_EXISTE);
+}
 export const MSJ_USUARIO_DUPLICADO = 'El nombre de usuario ya existe en tu empresa';
 export const MSJ_EMAIL_DUPLICADO = 'El correo ya está registrado en tu empresa';
 export const MSJ_YA_INACTIVO = 'El usuario ya está desactivado';
@@ -204,7 +227,7 @@ export class UsuariosService {
       // Se devuelve una sola vez para entregarla al trabajador; en BD queda el hash.
       return { usuario: creado, passwordTemporal };
     } catch (error) {
-      throw this.traducirDuplicado(error, dto.tipoDocumento);
+      throw catalogoEliminado(error) ?? this.traducirDuplicado(error, dto.tipoDocumento);
     }
   }
 
@@ -338,12 +361,12 @@ export class UsuariosService {
         select: { activo: true, areaId: true },
       }),
     ]);
-    if (!sede) throw new BadRequestException('La sede seleccionada no existe en tu empresa');
+    if (!sede) throw new BadRequestException(MSJ_SEDE_NO_EXISTE);
     const estado = estadoSede(sede);
     if (estado !== 'ACTIVA') throw new BadRequestException(MSJ_SEDE_NO_DISPONIBLE[estado]);
-    if (!area) throw new BadRequestException('El área seleccionada no existe en tu empresa');
+    if (!area) throw new BadRequestException(MSJ_AREA_NO_EXISTE);
     if (!area.activa) throw new BadRequestException(MSJ_AREA_NO_DISPONIBLE);
-    if (!puesto) throw new BadRequestException('El puesto seleccionado no existe en tu empresa');
+    if (!puesto) throw new BadRequestException(MSJ_PUESTO_NO_EXISTE);
     if (!puesto.activo) throw new BadRequestException(MSJ_PUESTO_NO_DISPONIBLE);
     if (puesto.areaId !== dto.areaId) throw new BadRequestException(MSJ_PUESTO_DE_OTRA_AREA);
   }

@@ -139,7 +139,8 @@ export function SedesPage() {
         <StatCard
           etiqueta="Admiten usuarios"
           valor={disponibles}
-          icono={<CircleCheck className="text-ds-active" />}
+          icono={<CircleCheck />}
+          tono="exito"
         />
         <StatCard
           etiqueta="Inactivas o fuera de vigencia"

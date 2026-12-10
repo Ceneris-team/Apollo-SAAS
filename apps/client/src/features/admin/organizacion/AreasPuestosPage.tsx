@@ -209,7 +209,8 @@ export function AreasPuestosPage() {
         <StatCard
           etiqueta="Puestos que admiten trabajadores"
           valor={puestosDisponibles}
-          icono={<CircleCheck className="text-ds-active" />}
+          icono={<CircleCheck />}
+          tono="exito"
         />
       </div>
 

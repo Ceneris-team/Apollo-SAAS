@@ -24,6 +24,12 @@ import {
   textoCelda,
 } from './excel';
 import { type Contexto, type FilaLeida, type FilaNoCreada, validarFilas } from './validar-filas';
+import { catalogoEliminado } from '../usuarios.service';
+
+/** P2002: dato repetido; P2003: sede, área o puesto eliminado entre la validación y el guardado. */
+const esChoqueConcurrente = (error: unknown) =>
+  error instanceof Prisma.PrismaClientKnownRequestError &&
+  (error.code === 'P2002' || error.code === 'P2003');
 
 /** Tamaño máximo del archivo: 5,000 filas ocupan bastante menos. */
 export const MAX_BYTES_ARCHIVO = 10 * 1024 * 1024;
@@ -173,9 +179,9 @@ export class CargaUsuariosService {
         });
       validas.forEach((_, i) => creadas.add(i));
     } catch (error) {
-      if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002')
-        throw error;
-      // Alguien registró un dato igual mientras tanto: se crean una por una para saber cuáles chocan.
+      if (!esChoqueConcurrente(error)) throw error;
+      // Alguien registró un dato igual, o eliminó una sede, un área o un puesto
+      // (DEF-31), mientras tanto: se crean una por una para saber cuáles fallan.
       for (const [i, d] of datos.entries()) {
         try {
           await this.limites.conLimite(empresaId, 'USUARIOS', 1, (tx) =>
@@ -184,16 +190,12 @@ export class CargaUsuariosService {
           creadas.add(i);
         } catch (e) {
           const limite = e instanceof LimiteAlcanzadoException;
-          if (
-            !limite &&
-            (!(e instanceof Prisma.PrismaClientKnownRequestError) || e.code !== 'P2002')
-          )
-            throw e;
+          if (!limite && !esChoqueConcurrente(e)) throw e;
           noCreadas.push({
             fila: validas[i].fila,
             datos: validas[i].datos,
             estado: 'ERROR',
-            motivo: limite ? e.message : MSJ_CHOQUE_CONCURRENTE,
+            motivo: limite ? e.message : (catalogoEliminado(e)?.message ?? MSJ_CHOQUE_CONCURRENTE),
           });
         }
       }

@@ -413,7 +413,8 @@ export function UsuariosPage() {
           <StatCard
             etiqueta="Activos"
             valor={indicadores.valores?.activos ?? null}
-            icono={<CircleCheck className="text-ds-active" />}
+            icono={<CircleCheck />}
+            tono="exito"
           />
           <StatCard
             etiqueta="Inactivos"

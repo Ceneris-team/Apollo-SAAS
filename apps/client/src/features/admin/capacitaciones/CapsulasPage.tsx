@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   closestCenter,
   DndContext,
@@ -344,13 +345,22 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                       ))}
                     </ol>
                   </SortableContext>
-                  <DragOverlay
-                    dropAnimation={{ duration: 180, easing: 'cubic-bezier(0.2, 0, 0, 1)' }}
-                  >
-                    {activa && (
-                      <TarjetaCapsula capsula={activa} numero={posicion(activa.id)} flotando />
-                    )}
-                  </DragOverlay>
+                  {/* DEF-41: la tarjeta flotante va en un portal en <body>. Es position:
+                      fixed, y un ancestro con backdrop-filter, filter o transform la
+                      desplazaba (130 px bajo el puntero) y rompía el orden al soltar. El
+                      envoltorio «contents» conserva la tipografía y los iconos de la app. */}
+                  {createPortal(
+                    <div className="ds-app contents">
+                      <DragOverlay
+                        dropAnimation={{ duration: 180, easing: 'cubic-bezier(0.2, 0, 0, 1)' }}
+                      >
+                        {activa && (
+                          <TarjetaCapsula capsula={activa} numero={posicion(activa.id)} flotando />
+                        )}
+                      </DragOverlay>
+                    </div>,
+                    document.body,
+                  )}
                 </DndContext>
               )}
             </section>

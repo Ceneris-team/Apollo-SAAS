@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Building2, Plus, SearchX, Users } from 'lucide-react'
+import { Building2, CircleCheck, CircleX, Plus, SearchX, Users } from 'lucide-react'
 import { Button } from '../Button'
 import { ActionMenu } from '../ActionMenu'
 import {
@@ -77,6 +77,27 @@ export const Indicadores: Story = {
       <StatCard etiqueta="Usuarios activos" valor={248} icono={<Users />} nota="+12 este mes" />
       <StatCard etiqueta="Empresas" valor={14} icono={<Building2 />} />
       <StatCard etiqueta="Cargando" valor={null} icono={<Users />} />
+    </div>
+  ),
+}
+
+export const IndicadoresDeEstado: Story = {
+  name: 'StatCard con tono de estado',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`tono="exito"` o `tono="inactivo"`: el icono usa el par fijo del estado y no el tinte ' +
+          'de la marca, así se distingue con cualquier tema de empresa (prueba «Empresa demo · ' +
+          'verde»). Por defecto `tono="marca"`.',
+      },
+    },
+  },
+  render: () => (
+    <div className="grid max-w-[720px] grid-cols-3 gap-4">
+      <StatCard destacada etiqueta="Total usuarios" valor={262} icono={<Users />} />
+      <StatCard etiqueta="Activos" valor={248} icono={<CircleCheck />} tono="exito" />
+      <StatCard etiqueta="Inactivos" valor={14} icono={<CircleX />} tono="inactivo" />
     </div>
   ),
 }

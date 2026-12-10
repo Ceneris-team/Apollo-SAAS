@@ -5,7 +5,6 @@ import { Prisma } from '../generated/prisma/client';
 import { CatalogosService, MSJ_SEDES_EN_SU_PANTALLA, TipoCatalogo } from '../usuarios/catalogos';
 import { ActualizarSedeDto, GuardarSedeDto } from './sede.dto';
 import {
-  escaparLike,
   estadoSede,
   hoyEnPeru,
   ordenarPorNombre,
@@ -19,6 +18,12 @@ import {
 
 const SEDE_ID = '11111111-1111-4111-8111-111111111111';
 const fecha = (texto: string) => new Date(`${texto}T00:00:00Z`);
+
+/** Consulta de nombre ocupado (DEF-29): texto SQL y parámetros de la última llamada a $queryRaw. */
+const consultaNombre = (queryRaw: jest.Mock) => {
+  const [partes, ...valores] = queryRaw.mock.calls.at(-1) as [TemplateStringsArray, ...unknown[]];
+  return { sql: partes.join('?'), valores };
+};
 
 const enBD = (extra: object = {}) => ({
   id: SEDE_ID,
@@ -106,6 +111,7 @@ describe('HU-14: SedesService', () => {
         update: jest.fn().mockImplementation(({ data }) => Promise.resolve(enBD(data))),
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
       },
+      $queryRaw: jest.fn().mockResolvedValue([]),
     };
     service = new SedesService(prisma);
   });
@@ -141,18 +147,15 @@ describe('HU-14: SedesService', () => {
   });
 
   it('CA2: no permite un nombre ya existente (sin distinguir mayúsculas, también inactivas)', async () => {
-    prisma.sede.findFirst.mockResolvedValue({ id: 'otra' });
+    prisma.$queryRaw.mockResolvedValue([{ id: 'otra' }]);
     await expect(service.crear('emp1', { nombre: 'planta lurín' })).rejects.toThrow(
       new ConflictException(MSJ_SEDE_DUPLICADA),
     );
-    expect(prisma.sede.findFirst).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: {
-          empresaId: 'emp1',
-          nombre: { equals: 'planta lurín', mode: 'insensitive' },
-        },
-      }),
-    );
+    const { sql, valores } = consultaNombre(prisma.$queryRaw);
+    // Sin filtro por «activa»: las inactivas también ocupan el nombre.
+    expect(sql).toContain('clave_catalogo("nombre") = clave_catalogo(?)');
+    expect(sql).not.toContain('activa');
+    expect(valores).toEqual(expect.arrayContaining(['emp1', 'planta lurín', null]));
     expect(prisma.sede.create).not.toHaveBeenCalled();
   });
 
@@ -169,19 +172,13 @@ describe('HU-14: SedesService', () => {
   });
 
   it('CA2: al editar, el nombre no puede chocar con otra sede (sí puede conservar el suyo)', async () => {
-    prisma.sede.findFirst
-      .mockResolvedValueOnce({ id: SEDE_ID, activa: true })
-      .mockResolvedValueOnce(null);
+    prisma.sede.findFirst.mockResolvedValue({ id: SEDE_ID, activa: true });
     await service.actualizar('emp1', SEDE_ID, { nombre: 'Planta Lurín' });
-    expect(prisma.sede.findFirst).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        where: expect.objectContaining({ id: { not: SEDE_ID } }),
-      }),
+    expect(consultaNombre(prisma.$queryRaw).valores).toEqual(
+      expect.arrayContaining(['emp1', 'Planta Lurín', SEDE_ID]),
     );
 
-    prisma.sede.findFirst
-      .mockResolvedValueOnce({ id: SEDE_ID, activa: true })
-      .mockResolvedValueOnce({ id: 'otra' });
+    prisma.$queryRaw.mockResolvedValueOnce([{ id: 'otra' }]);
     await expect(service.actualizar('emp1', SEDE_ID, { nombre: 'Otra' })).rejects.toThrow(
       MSJ_SEDE_DUPLICADA,
     );
@@ -286,12 +283,6 @@ describe('HU-14: catálogo de sedes para el formulario de usuario', () => {
 });
 
 describe('HU-14: correcciones de QA', () => {
-  it('escapa los comodines de ILIKE para comparar nombres exactos', () => {
-    expect(escaparLike('Ab_1')).toBe(String.raw`Ab\_1`);
-    expect(escaparLike('100% Lima')).toBe(String.raw`100\% Lima`);
-    expect(escaparLike(String.raw`a\b`)).toBe(String.raw`a\\b`);
-  });
-
   it('ordena en español: Ñ después de N, tildes y mayúsculas juntas', () => {
     const nombres = ordenarPorNombre(
       ['Ñaña', 'zeta', 'Nazca', 'Ácido', 'abeja', 'Sede 10', 'Sede 2'].map((nombre) => ({
