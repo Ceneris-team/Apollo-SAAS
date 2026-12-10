@@ -1,0 +1,88 @@
+$ turbo run build
+
+   • turbo 2.11.13
+   • Packages in scope: @apollo/game-templates, @apollo/infra, @apollo/schemas, @apollo/shared, @apollo/ui, @apollo/worker, api, client
+   • Running build in 8 packages
+   • Remote caching disabled
+
+@apollo/infra:build: cache hit, replaying logs 2db4e778369e794b
+@apollo/infra:build: $ tsc -p tsconfig.json
+@apollo/ui:build: cache hit, replaying logs 8c000121d0e707c8
+@apollo/ui:build: $ tsc -p tsconfig.json
+@apollo/schemas:build: cache hit, replaying logs daae2664199bc845
+@apollo/schemas:build: $ tsc -p tsconfig.json
+@apollo/shared:build: cache miss, executing 7a11af4c04852dcc
+@apollo/game-templates:build: cache hit, replaying logs 40548a58f11b72cc
+@apollo/game-templates:build: $ tsc -p tsconfig.json
+@apollo/worker:build: cache hit, replaying logs 810257e39a8230a0
+@apollo/worker:build: $ tsc -p tsconfig.json
+@apollo/shared:build: $ tsc -p tsconfig.json
+api:build: cache miss, executing e2ed594ff288ccf3
+client:build: cache miss, executing 0e88dca6dc08c448
+api:build: $ nest build
+client:build: $ tsc -b && vite build
+client:build: vite v6.4.6 building for production...
+client:build: transforming...
+client:build: ✓ 2730 modules transformed.
+client:build: rendering chunks...
+client:build: computing gzip size...
+client:build: dist/index.html                                                        1.00 kB │ gzip:   0.55 kB
+client:build: dist/assets/inter-vietnamese-400-normal-DMkecbls.woff2                 4.97 kB
+client:build: dist/assets/inter-vietnamese-600-normal-Cc8MFFhd.woff2                 5.10 kB
+client:build: dist/assets/inter-vietnamese-500-normal-DOriooB6.woff2                 5.11 kB
+client:build: dist/assets/inter-greek-ext-400-normal-DGGRlc-M.woff2                  5.26 kB
+client:build: dist/assets/inter-greek-ext-500-normal-C4iEst2y.woff2                  5.43 kB
+client:build: dist/assets/inter-greek-ext-600-normal-DRtmH8MT.woff2                  5.43 kB
+client:build: dist/assets/inter-vietnamese-400-normal-Bbgyi5SW.woff                  6.50 kB
+client:build: dist/assets/inter-vietnamese-500-normal-mJboJaSs.woff                  6.60 kB
+client:build: dist/assets/inter-vietnamese-600-normal-BuLX-rYi.woff                  6.64 kB
+client:build: dist/assets/inter-greek-ext-400-normal-KugGGMne.woff                   7.06 kB
+client:build: dist/assets/inter-greek-ext-500-normal-2j5mBUwD.woff                   7.19 kB
+client:build: dist/assets/inter-greek-ext-600-normal-B8X0CLgF.woff                   7.21 kB
+client:build: dist/assets/inter-cyrillic-400-normal-obahsSVq.woff2                   7.71 kB
+client:build: dist/assets/inter-greek-400-normal-B4URO6DV.woff2                      7.78 kB
+client:build: dist/assets/inter-cyrillic-500-normal-BasfLYem.woff2                   7.90 kB
+client:build: dist/assets/inter-greek-500-normal-BIZE56-Y.woff2                      7.92 kB
+client:build: dist/assets/inter-greek-600-normal-plRanbMR.woff2                      7.94 kB
+client:build: dist/assets/inter-cyrillic-600-normal-CWCymEST.woff2                   7.97 kB
+client:build: dist/assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2    8.35 kB
+client:build: dist/assets/inter-cyrillic-400-normal-HOLc17fK.woff                    9.78 kB
+client:build: dist/assets/inter-greek-400-normal-q2sYcFCs.woff                       9.92 kB
+client:build: dist/assets/inter-cyrillic-600-normal-4D_pXhcN.woff                    9.94 kB
+client:build: dist/assets/inter-cyrillic-500-normal-CxZf_p3X.woff                    9.94 kB
+client:build: dist/assets/inter-greek-500-normal-Xzm54t5V.woff                       9.98 kB
+client:build: dist/assets/inter-greek-600-normal-BZpKdvQh.woff                      10.03 kB
+client:build: dist/assets/inter-cyrillic-ext-400-normal-BQZuk6qB.woff2              10.23 kB
+client:build: dist/assets/inter-cyrillic-ext-500-normal-B0yAr1jD.woff2              10.43 kB
+client:build: dist/assets/inter-cyrillic-ext-600-normal-Dfes3d0z.woff2              10.48 kB
+client:build: dist/assets/inter-cyrillic-ext-400-normal-DQukG94-.woff               13.34 kB
+client:build: dist/assets/inter-cyrillic-ext-500-normal-BmqWE9Dz.woff               13.45 kB
+client:build: dist/assets/inter-cyrillic-ext-600-normal-Bcila6Z-.woff               13.46 kB
+client:build: dist/assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2    21.73 kB
+client:build: dist/assets/inter-latin-400-normal-C38fXH4l.woff2                     23.66 kB
+client:build: dist/assets/inter-latin-500-normal-Cerq10X2.woff2                     24.27 kB
+client:build: dist/assets/inter-latin-600-normal-LgqL8muc.woff2                     24.45 kB
+client:build: dist/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2        27.35 kB
+client:build: dist/assets/inter-latin-400-normal-CyCys3Eg.woff                      30.70 kB
+client:build: dist/assets/inter-latin-600-normal-CiBQ2DWP.woff                      31.26 kB
+client:build: dist/assets/inter-latin-500-normal-BL9OpVg8.woff                      31.28 kB
+client:build: dist/assets/inter-latin-ext-400-normal-C1nco2VV.woff2                 35.00 kB
+client:build: dist/assets/inter-latin-ext-500-normal-CV4jyFjo.woff2                 36.02 kB
+client:build: dist/assets/inter-latin-ext-600-normal-D2bJ5OIk.woff2                 36.26 kB
+client:build: dist/assets/inter-latin-ext-400-normal-77YHD8bZ.woff                  47.56 kB
+client:build: dist/assets/inter-latin-ext-500-normal-BxGbmqWO.woff                  48.49 kB
+client:build: dist/assets/inter-latin-ext-600-normal-CIVaiw4L.woff                  48.67 kB
+client:build: dist/assets/index-C0RC4DmZ.css                                       100.88 kB │ gzip:  19.45 kB
+client:build: dist/assets/VisorDiapositivasPage-D4VcLMbT.js                         19.45 kB │ gzip:   7.21 kB
+client:build: dist/assets/index-MKSsyQLD.js                                        927.63 kB │ gzip: 282.08 kB
+client:build: 
+client:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+client:build: - Using dynamic import() to code-split the application
+client:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+client:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+client:build: ✓ built in 7.77s
+
+ Tasks:    8 successful, 8 total
+Cached:    5 cached, 8 total
+  Time:    24.298s 
+

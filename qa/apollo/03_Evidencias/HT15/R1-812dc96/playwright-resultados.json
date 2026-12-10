@@ -1,0 +1,293 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\PANGEA\\backend\\qa\\playwright_ht06\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "qa/apollo/scripts/qa_ht15.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht15.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT15/R1-812dc96/playwright-result",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht15.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT15\\R1-812dc96\\playwright-result",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht15.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "channel": "msedge",
+          "locale": "es-PE",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT15\\R1-812dc96/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT15\\R1-812dc96/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht15.spec.cjs",
+      "file": "qa_ht15.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-370 el contenido válido se renderiza como juegos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1732,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T20:39:16.857Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c6c41d87c18c61d824f-50786b194da76656dc53",
+          "file": "qa_ht15.spec.cjs",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "CP-372 los 5 juegos válidos del examen se renderizan",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1261,
+                  "error": {
+                    "message": "Error: Verdadero/falso y escenario no se dibujan\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m3\u001b[39m",
+                    "stack": "Error: Verdadero/falso y escenario no se dibujan\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m3\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht15.spec.cjs:22:65",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht15.spec.cjs",
+                      "column": 65,
+                      "line": 22
+                    },
+                    "snippet": "  20 |   await page.screenshot({ path: `${SALIDA}/CP-372_cinco_juegos.png`, fullPage: true });\n  21 |   console.log(`Tipos en el examen: ${tipos.join(', ')} · bloques dibujados: ${visibles}`);\n> 22 |   expect(visibles, 'Verdadero/falso y escenario no se dibujan').toBe(tipos.length);\n     |                                                                 ^\n  23 | });\n  24 |\n  25 | const casos = {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht15.spec.cjs",
+                        "column": 65,
+                        "line": 22
+                      },
+                      "message": "Error: Verdadero/falso y escenario no se dibujan\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m3\u001b[39m\n\n  20 |   await page.screenshot({ path: `${SALIDA}/CP-372_cinco_juegos.png`, fullPage: true });\n  21 |   console.log(`Tipos en el examen: ${tipos.join(', ')} · bloques dibujados: ${visibles}`);\n> 22 |   expect(visibles, 'Verdadero/falso y escenario no se dibujan').toBe(tipos.length);\n     |                                                                 ^\n  23 | });\n  24 |\n  25 | const casos = {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht15.spec.cjs:22:65"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Tipos en el examen: clasificacion, orden, emparejar, verdadero_falso, escenario · bloques dibujados: 3\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T20:39:19.195Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT15\\R1-812dc96\\playwright-result\\qa_ht15-CP-372-los-5-juegos-válidos-del-examen-se-renderizan\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht15.spec.cjs",
+                    "column": 65,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7c6c41d87c18c61d824f-1d8faf4c31cefc8fa70c",
+          "file": "qa_ht15.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-371 contenido inválido (columna inexistente) no se renderiza",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1710,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T20:39:21.317Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c6c41d87c18c61d824f-ac23bc4854fb748c9439",
+          "file": "qa_ht15.spec.cjs",
+          "line": 30,
+          "column": 3
+        },
+        {
+          "title": "CP-371 contenido inválido (posición repetida) no se renderiza",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1445,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T20:39:23.414Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7c6c41d87c18c61d824f-a5f44ba9170313360666",
+          "file": "qa_ht15.spec.cjs",
+          "line": 30,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T20:39:16.349Z",
+    "duration": 8868.757,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,19 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo", schema "public" at "127.0.0.1:5434"
+
+27 migrations found in prisma/migrations
+
+Applying migration `20261210120000_catalogos_nombre_sin_tildes`
+Applying migration `20261210130000_hu15_reparar_puestos_de_otra_area`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261210120000_catalogos_nombre_sin_tildes/
+    └─ migration.sql
+  └─ 20261210130000_hu15_reparar_puestos_de_otra_area/
+    └─ migration.sql
+
+All migrations have been successfully applied.

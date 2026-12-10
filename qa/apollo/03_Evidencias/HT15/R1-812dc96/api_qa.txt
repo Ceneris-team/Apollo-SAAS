@@ -1,0 +1,35 @@
+HTTP 200 · llamadas IA 1 · créditos +100 · capacitaciones +0
+✔ CP-368 salida válida: 200, una llamada, consume y no guarda hasta confirmar (3758.5414ms)
+HTTP 200 · llamadas IA 2 · créditos +100 · capacitaciones +0
+✔ CP-368 inválida y luego válida: reintenta una vez con las correcciones (45.8478ms)
+HTTP 502 · llamadas IA 2 · créditos +0 · capacitaciones +0
+✔ CP-368 dos inválidas (no es JSON): 502, dos llamadas, sin guardar ni cobrar (64.6106ms)
+HTTP 502 · llamadas IA 2 · créditos +0 · capacitaciones +0
+✔ CP-368 dos inválidas (campo faltante): 502, dos llamadas, sin guardar ni cobrar (61.9319ms)
+HTTP 502 · llamadas IA 2 · créditos +0 · capacitaciones +0
+✔ CP-368 dos inválidas (campo de más): 502, dos llamadas, sin guardar ni cobrar (58.0029ms)
+HTTP 502 · llamadas IA 2 · créditos +0 · capacitaciones +0
+✔ CP-368 dos inválidas (respuesta vacía): 502, dos llamadas, sin guardar ni cobrar (60.4061ms)
+HTTP 502 · llamadas IA 1 · créditos +0 · capacitaciones +0
+✔ CP-368 error del proveedor: 502 y devuelve el crédito (55.8714ms)
+HTTP 403 · llamadas IA 0 · créditos +0 · capacitaciones +0
+✔ CP-368 supervisor: 403 sin llamar a la IA (19.4066ms)
+HTTP 403 · llamadas IA 0 · créditos +0 · capacitaciones +0
+✔ CP-368 trabajador: 403 sin llamar a la IA (19.3055ms)
+HTTP 401 · llamadas IA 0 · créditos +0 · capacitaciones +0
+✔ CP-368 sin sesión: 401 sin llamar a la IA (5.491ms)
+✔ CP-368 guardar una ficha mal formada: 400 y ninguna fila (38.9521ms)
+HTTP 409 · llamadas IA 0 · créditos +0 · capacitaciones +0
+✔ CP-368 sin créditos: no llama a la IA (83.2871ms)
+limpieza movimientos_creditos_ia: movimientos_creditos_ia es de solo inserción
+limpieza avisos_limite: update or delete on table "avisos_limite" violates foreign key constraint "notificaciones_aviso_id_fkey" on table "notificaciones"
+limpieza usuarios: update or delete on table "usuarios" violates foreign key constraint "movimientos_creditos_ia_usuario_id_fkey" on table "movimientos_creditos_ia"
+limpieza empresas: update or delete on table "empresas" violates foreign key constraint "usuarios_empresa_id_fkey" on table "usuarios"
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4464.2438

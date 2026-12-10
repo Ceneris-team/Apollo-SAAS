@@ -1,0 +1,187 @@
+Archivos del cliente que validan con JuegoSchema: apps/client/src/features/player/juegos/PracticaInteraccionPage.tsx
+App.tsx carga la práctica solo en desarrollo: true
+Tipos sin componente: verdadero_falso, escenario
+Registro del handler fuera de pruebas: ninguno
+Script de arranque del worker: no existe
+Implementaciones de guardarResultado: ninguna
+API que usa PreguntaSchema o CapsulaTeoriaSchema: ninguno
+emparejar con dos pares iguales: ACEPTA
+escenario de un solo nodo sin opciones: ACEPTA
+clasificación con todas las tarjetas en una columna: ACEPTA
+✖ CP-372 el cliente valida con JuegoSchema fuera de la página de desarrollo (11.3467ms)
+✖ CP-372 el cliente tiene componente para los 5 tipos de juego (6.8001ms)
+✖ CP-373 el worker en ejecución registra GENERAR_EXAMEN (0.7247ms)
+✖ CP-373 el resultado del examen se guarda con una implementación real (31.9505ms)
+✖ CP-373 preguntas y cápsulas usan el esquema compartido en el backend (16.0948ms)
+✖ CP-374 rechaza emparejar con dos pares iguales (1.6266ms)
+✖ CP-374 rechaza escenario de un solo nodo sin opciones (0.3957ms)
+✖ CP-374 rechaza clasificación con todas las tarjetas en una columna (0.3537ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.3559
+
+✖ failing tests:
+
+test at qa\apollo\scripts\qa_ht15_defectos.test.mjs:29:1
+✖ CP-372 el cliente valida con JuegoSchema fuera de la página de desarrollo (11.3467ms)
+  AssertionError [ERR_ASSERTION]: Solo /dev/ht-18 (import.meta.env.DEV) valida con JuegoSchema
+      at TestContext.<anonymous> (file:///C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht15_defectos.test.mjs:35:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at qa\apollo\scripts\qa_ht15_defectos.test.mjs:38:1
+✖ CP-372 el cliente tiene componente para los 5 tipos de juego (6.8001ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'verdadero_falso',
+  +   'escenario'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht15_defectos.test.mjs:45:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'verdadero_falso', 'escenario' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at qa\apollo\scripts\qa_ht15_defectos.test.mjs:49:1
+✖ CP-373 el worker en ejecución registra GENERAR_EXAMEN (0.7247ms)
+  AssertionError [ERR_ASSERTION]: Ningún arranque del worker registra el handler del examen
+      at TestContext.<anonymous> (file:///C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht15_defectos.test.mjs:56:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at qa\apollo\scripts\qa_ht15_defectos.test.mjs:59:1
+✖ CP-373 el resultado del examen se guarda con una implementación real (31.9505ms)
+  AssertionError [ERR_ASSERTION]: guardarResultado solo existe en el contrato y en las pruebas
+      at TestContext.<anonymous> (file:///C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht15_defectos.test.mjs:62:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at qa\apollo\scripts\qa_ht15_defectos.test.mjs:65:1
+✖ CP-373 preguntas y cápsulas usan el esquema compartido en el backend (16.0948ms)
+  AssertionError [ERR_ASSERTION]: El backend valida preguntas con su propio DTO, no con el esquema Zod compartido
+      at TestContext.<anonymous> (file:///C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht15_defectos.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at qa\apollo\scripts\qa_ht15_defectos.test.mjs:91:3
+✖ CP-374 rechaza emparejar con dos pares iguales (1.6266ms)
+  AssertionError [ERR_ASSERTION]: El esquema acepta emparejar con dos pares iguales
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht15_defectos.test.mjs:94:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa\apollo\scripts\qa_ht15_defectos.test.mjs:91:3
+✖ CP-374 rechaza escenario de un solo nodo sin opciones (0.3957ms)
+  AssertionError [ERR_ASSERTION]: El esquema acepta escenario de un solo nodo sin opciones
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht15_defectos.test.mjs:94:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa\apollo\scripts\qa_ht15_defectos.test.mjs:91:3
+✖ CP-374 rechaza clasificación con todas las tarjetas en una columna (0.3537ms)
+  AssertionError [ERR_ASSERTION]: El esquema acepta clasificación con todas las tarjetas en una columna
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht15_defectos.test.mjs:94:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

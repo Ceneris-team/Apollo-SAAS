@@ -12,6 +12,16 @@ test('CP-370 el contenido válido se renderiza como juegos', async ({ page }) =>
   await page.screenshot({ path: `${SALIDA}/CP-370_juegos_validos.png`, fullPage: true });
 });
 
+test('CP-372 los 5 juegos válidos del examen se renderizan', async ({ page }) => {
+  await page.goto(URL_PRACTICA);
+  await expect(titulo(page, 'Clasificación')).toBeVisible();
+  const tipos = examen.bloques.map((b) => b.juego.tipo);
+  const visibles = (await page.locator('main').getByRole('heading').count()) - 1; // sin el h1 del examen
+  await page.screenshot({ path: `${SALIDA}/CP-372_cinco_juegos.png`, fullPage: true });
+  console.log(`Tipos en el examen: ${tipos.join(', ')} · bloques dibujados: ${visibles}`);
+  expect(visibles, 'Verdadero/falso y escenario no se dibujan').toBe(tipos.length);
+});
+
 const casos = {
   'columna inexistente': (e) => { e.bloques.find((b) => b.juego.tipo === 'clasificacion').juego.tarjetas[0].columnaId = 'no-existe'; },
   'posición repetida': (e) => { const p = e.bloques.find((b) => b.juego.tipo === 'orden').juego.pasos; p[1].posicion = p[0].posicion; },
