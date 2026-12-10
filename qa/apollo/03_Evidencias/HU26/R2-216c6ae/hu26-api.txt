@@ -1,0 +1,90 @@
+OK   CP-228 · GET banco inicial → 200 · 0 preguntas · editable=true · {"maxPreguntas":100,"maxPorCapsula":10,"separacionMinSeg":5,"minOpciones":2,"maxOpciones":6} · video Video 0:30–2:00 30-120, Video completo 0-120, MOV 0:00–0:30 0-30
+OK   CP-228 · Crear OPCION_UNICA (3 opciones, 1 correcta, explicación) → 201 · orden 1 · MANUAL · a✓,b,c · versión 0→1 · cápsula null
+OK   CP-228 · Crear OPCION_MULTIPLE (2 de 4 correctas) → 201 · orden 2 · correctas a,b
+OK   CP-228 · Crear VERDADERO_FALSO con esVerdadera=false → 201 · orden 3 · [{"id":"v","texto":"Verdadero","correcta":false},{"id":"f","texto":"Falso","correcta":true}]
+OK   CP-228 · Persistencia en la BD → 1:OPCION_UNICA:MANUAL 2:OPCION_MULTIPLE:MANUAL 3:VERDADERO_FALSO:MANUAL · autor 1
+OK   CP-229 · Sin explicación → 400 · ««explicacion» es obligatorio.»
+OK   CP-229 · Explicación solo espacios → 400 · ««explicacion» es obligatorio.»
+OK   CP-229 · Sin enunciado → 400 · ««enunciado» es obligatorio.»
+OK   CP-229 · Enunciado de 501 caracteres → 400 · ««enunciado» admite hasta 500 caracteres.»
+OK   CP-229 · Explicación de 1001 caracteres → 400 · ««explicacion» admite hasta 1000 caracteres.»
+OK   CP-229 · Opción de 201 caracteres → 400 · «Cada opción admite hasta 200 caracteres.»
+OK   CP-229 · ÚNICA con 1 opción → 400 · «Escribe entre 2 y 6 opciones.»
+OK   CP-229 · ÚNICA con 7 opciones → 400 · ««opciones» admite hasta 6 elementos.»
+OK   CP-229 · ÚNICA con 2 correctas → 400 · «Marca exactamente una opción correcta.»
+OK   CP-229 · ÚNICA sin correcta → 400 · «Marca exactamente una opción correcta.»
+OK   CP-229 · Opción vacía → 400 · «Ninguna opción puede quedar vacía.»
+OK   CP-229 · Opciones repetidas (mayúsculas y espacios) → 400 · «Hay opciones repetidas.»
+OK   CP-229 · MÚLTIPLE con 2 opciones → 400 · «Escribe entre 3 y 6 opciones.»
+OK   CP-229 · MÚLTIPLE con 1 correcta → 400 · «En una pregunta de varias correctas marca al menos dos opciones correctas.»
+OK   CP-229 · MÚLTIPLE con todas correctas → 400 · «Deja al menos una opción incorrecta.»
+OK   CP-229 · V/F sin esVerdadera → 400 · «Indica si el enunciado es verdadero o falso.»
+OK   CP-229 · V/F con opciones propias → 400 · «Una pregunta de verdadero o falso no lleva opciones propias.»
+OK   CP-229 · ÚNICA con esVerdadera → 400 · «Solo una pregunta de verdadero o falso usa "esVerdadera".»
+OK   CP-229 · Tipo inexistente → 400 · ««tipo» debe ser uno de estos valores: OPCION_UNICA, OPCION_MULTIPLE, VERDADERO_FALSO.»
+OK   CP-229 · Forzar origen IA → 400 · «El campo «origen» no está permitido.»
+OK   CP-229 · Forzar orden → 400 · «El campo «orden» no está permitido.»
+OK   CP-229 · Ningún rechazo se guardó → 3
+OK   CP-229 · ÚNICA con 6 opciones (máximo) → 201 · 6 opciones · ids abcdef
+OK   CP-229 · MÚLTIPLE con 6 opciones y 5 correctas → 201 · 6 opciones · ids abcdef
+OK   CP-229 · Límites exactos 500 / 1000 / 200 → 201 · 2 opciones · ids ab
+OK   CP-229 · Espacios sobrantes → 201 · «Espacios   al  inicio» · «Uno dos»
+OK   CP-231 · Anclar en 0:42 a la cápsula 0:30–2:00 → 201 · cápsula …501 · segundo 42
+OK   CP-231 · Segundo 29.9 (antes del inicio 0:30) → 400 · «Elige un momento entre 0:30 y 1:59.»
+OK   CP-231 · Segundo 119.1 (después de finSeg-1) → 400 · «Elige un momento entre 0:30 y 1:59.»
+OK   CP-231 · Segundo 45 (a 3 s de la de 42) → 400 · «Ya hay una pregunta en 0:42. Deja al menos 5 segundos entre preguntas.»
+OK   CP-231 · Segundo 46.96 (se redondea a 47.0 → justo 5 s) → 201 · segundo 47
+OK   CP-231 · Segundo 119 (último permitido) → 201 · segundo 119
+OK   CP-231 · Segundo 30 (inicio exacto) → 201 · segundo 30
+OK   CP-231 · Cápsula de DIAPOSITIVAS → 400 · «Solo se pueden anclar preguntas a una cápsula de video.»
+OK   CP-231 · Cápsula de otra capacitación (Sup A2) → 404 · «La cápsula no pertenece a esta capacitación.»
+OK   CP-231 · Cápsula de otra empresa → 404 · «La cápsula no pertenece a esta capacitación.»
+OK   CP-231 · capsulaId sin segundo → 400 · «Para que la pregunta aparezca en el video elige la cápsula y el momento.»
+OK   CP-231 · segundo sin capsulaId → 400 · «Para que la pregunta aparezca en el video elige la cápsula y el momento.»
+OK   CP-231 · Segundo negativo → 400 · ««segundo» no puede ser menor que 0.»
+OK   CP-231 · Segundo con 4 decimales → 400 · ««segundo» debe ser un número.»
+OK   CP-231 · MOV 0:00–0:30 en 0:15 → 201 · segundo 15
+OK   CP-231 · Pregunta 11 en una cápsula con 10 → 400 · «Una cápsula de video admite hasta 10 preguntas.»
+OK   CP-231 · En la misma capacitación, suelta en el banco → 201
+OK   CP-230 · PUT cambia el tipo de ÚNICA a MÚLTIPLE → 200 · orden 1 · OPCION_MULTIPLE · MANUAL
+OK   CP-230 · PUT mueve el ancla de 42 a 50 s (a 3 s de la de 47) → 400 · «Ya hay una pregunta en 0:47. Deja al menos 5 segundos entre preguntas.»
+OK   CP-230 · PUT mueve el ancla de 42 a 37 s → 200 · segundo 37
+OK   CP-230 · Duplicar una anclada → 201 · orden 13/13 · MANUAL · cápsula null
+OK   CP-230 · Eliminar la pregunta 2 → 200 · 1,2,3,4,5,6,7,8,9,10,11,12
+OK   CP-230 · Eliminar una pregunta de la empresa B por la ruta propia → 404 · «Pregunta no encontrada.»
+OK   CP-230 · Pregunta 101 → 400 · «Una capacitación admite hasta 100 preguntas.»
+OK   CP-230 · Duplicar con 100 → 400 · «Una capacitación admite hasta 100 preguntas.»
+OK   CP-232 · Recortar la cápsula a 0:30–0:45 (deja fuera 47 y 119) → 409 · PREGUNTAS_ANCLADAS · 47, 119 · «2 preguntas del video quedarían fuera de la cápsula. Desánclalas para continuar.»
+OK   CP-232 · Repetir con desanclarPreguntas=true → 200 · ancladas 30,37 (antes 4) · total banco 12
+OK   CP-232 · Borrar la cápsula MOV con una pregunta → 409 · PREGUNTAS_ANCLADAS · «Una pregunta del video quedaría fuera de la cápsula. Desánclala para continuar.»
+OK   CP-232 · Borrar con desanclarPreguntas=true → 200 · preguntas 12→12 · cápsula 0
+OK   CP-232 · Editar el título de una cápsula sin preguntas afectadas → 200
+OK   CP-233 · PUT con versión vieja → 409 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   CP-233 · POST sin «version» → 400 · versión 18→undefined · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+FAIL CP-233 · A guarda con versión; B guarda sin versión sobre la misma pregunta → A 200 · B 400 · queda «Cambio de la pestaña A»
+OK   CP-233 · DELETE sin «version» → 400 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   CP-233 · Dos altas simultáneas con la misma versión → 201 + 409
+OK   CP-233 · Orden del banco tras todo lo anterior → 1,2,3,4,5,6,7,8,9,10,11,12,13
+OK   CP-234 · GET en IN_REVIEW → editable=false · 1
+OK   CP-234 · POST en IN_REVIEW → 409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»
+OK   CP-234 · PUT en IN_REVIEW → 409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»
+OK   CP-234 · DELETE en IN_REVIEW → 409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»
+OK   CP-234 · Duplicar en IN_REVIEW → 409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»
+OK   CP-234 · POST en PUBLISHED → 409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»
+OK   CP-234 · POST anclada en OBSERVED → 201
+OK   CP-235 · Admin B → curso de A → 404 · 404 · 404 · 404 · 404
+OK   CP-235 · Admin A → curso de B → 404 · 404 · 404 · 404 · 404
+OK   CP-235 · Sup A2 → curso de Sup A1 → 404 · 404 · 404 · 404 · 404
+OK   CP-235 · Trabajador A → 403 · 403 · 403 · 403 · 403
+OK   CP-235 · Superadmin → 403 · 403 · 403 · 403 · 403
+OK   CP-235 · Sin sesión → 401 · 401 · 401 · 401 · 401
+OK   CP-235 · Datos de B intactos → Pregunta de la empresa B · 20
+OK   CP-235 · Admin A → curso de Sup A1 de su empresa → 200 · 13 preguntas
+OK   CP-235 · Id de pregunta no UUID → 400 · «Validation failed (uuid is expected)»
+OK   CP-235 · GET video de la cápsula (dueño) → 200 · fragmento 30-45 · url true
+OK   CP-235 · GET video · Admin B → 404 · «La capacitación no existe o no tienes acceso.»
+OK   CP-235 · GET video · Sup A2 → 404 · «La capacitación no existe o no tienes acceso.»
+OK   CP-235 · GET video · Trabajador → 403 · «No tienes permiso para realizar esta acción»
+OK   CP-235 · GET video · Cápsula de diapositivas → 400 · «Esta cápsula no es de video.»
+
+88 verificaciones · 87 OK · 1 FAIL · mensajes en inglés: 0

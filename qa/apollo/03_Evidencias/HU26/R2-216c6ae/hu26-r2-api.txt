@@ -1,0 +1,47 @@
+OK   Smoke · — · login hu26.sup1.a → 200
+OK   Smoke · — · login hu26.sup2.a → 200
+OK   Smoke · — · login hu26.admin.a → 200
+OK   Smoke · — · login hu26.admin.b → 200
+OK   Smoke · — · login hu26.trab.a → 200
+OK   Smoke · — · login superadmin QA → 200
+OK   Smoke · — · GET banco del curso de Sup A2 → 200 · version=0 · 0 preguntas
+OK   Smoke · — · Migración RLS: preguntas sin empresa_id → 0
+OK   Smoke · — · RLS activo y forzado en preguntas → true|true
+OK   Sanity · CP-228 · POST con versión → 201 · versión 0→1
+OK   Sanity · CP-229 · PUT con versión → 200 · versión 1→2
+OK   Sanity · CP-229 · Duplicar con versión → 201 · 2 preguntas
+OK   Sanity · CP-229 · DELETE con versión → 200 · 1 preguntas
+OK   Sanity · CP-233 · Negativa: POST sin versión → 400 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   Re-testing · CP-233 · POST sin «version» → 400 · preguntas·versión 1·4→1·4 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   Re-testing · CP-233 · PUT sin «version» → 400 · preguntas·versión 1·4→1·4 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   Re-testing · CP-233 · DELETE sin «version» → 400 · preguntas·versión 1·4→1·4 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   Re-testing · CP-233 · Duplicar sin «version» → 400 · preguntas·versión 1·4→1·4 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   Re-testing · CP-233 · POST con versión vieja → 409 · preguntas·versión 1·4→1·4 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   Re-testing · CP-233 · PUT con versión vieja → 409 · preguntas·versión 1·4→1·4 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   Re-testing · CP-233 · DELETE con versión vieja → 409 · preguntas·versión 1·4→1·4 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   Re-testing · CP-233 · Duplicar con versión vieja → 409 · preguntas·versión 1·4→1·4 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»
+OK   Re-testing · CP-233 · A guarda con versión; B sin versión y luego con la versión vieja → A 200 · B 400 y 409 · queda «Cambio de la pestaña A»
+OK   Re-testing · CP-233 · Dos altas simultáneas con la misma versión → 201 + 409
+OK   Re-testing · CP-233 · Orden del banco tras todo lo anterior → 1,2
+OK   API · CP-233 · POST con version negativa (-1) → 400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   API · CP-233 · POST con version decimal (1.5) → 400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   API · CP-233 · POST con version texto ("abc") → 400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   API · CP-233 · POST con version null → 400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   API · CP-233 · DELETE con version vacía (?version=) → 400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   API · CP-233 · DELETE con version texto (?version=abc) → 400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   API · CP-233 · DELETE con version negativa (?version=-1) → 400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»
+OK   API · CP-233 · POST sin versión y sin enunciado ni explicación → 400 · ««enunciado» admite hasta 500 caracteres. | «enunciado» es obligatorio. | «enunciado» debe ser un texto. | «explicacion» admite hasta 1000 caracteres. | «explicacion» es obligatorio. | «explicacion» debe ser un texto. | F»
+OK   Seguridad · CP-235 · Preguntas creadas y duplicadas por la API guardan la empresa del curso → 2·2
+OK   Seguridad · CP-235 · Ninguna pregunta de la BD con empresa distinta a la de su curso → 0
+OK   Seguridad · CP-235 · Admin A · GET banco de B → 404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad · CP-235 · Admin A · PUT con la versión real de B → 404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad · CP-235 · Admin A · DELETE con la versión real de B → 404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad · CP-235 · Admin A · Duplicar con la versión real de B → 404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad · CP-235 · Admin A · POST en el curso de B con su versión → 404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad · CP-235 · Trabajador · POST con versión → 403 · «No tienes permiso para realizar esta acción»
+OK   Seguridad · CP-235 · Supervisor A1 · POST en curso ajeno (de Sup A2) con versión → 404 · «La capacitación no existe o no tienes acceso.»
+OK   Seguridad · CP-235 · Superadmin · POST con versión en un curso de A → 403 · fila empresa=— · «No tienes permiso para realizar esta acción»
+OK   Seguridad · CP-235 · Superadmin · duplicar con versión → 403 · «No tienes permiso para realizar esta acción»
+OK   Seguridad · CP-234 · Curso publicado · POST con su versión real → 409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»
+
+45 verificaciones · 45 OK · 0 FAIL

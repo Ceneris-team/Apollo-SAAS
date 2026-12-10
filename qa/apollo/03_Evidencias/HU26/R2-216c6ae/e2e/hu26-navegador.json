@@ -1,0 +1,221 @@
+{
+  "fecha": "2026-12-10T14:50:03.100Z",
+  "medidas": [
+    {
+      "esperado": 42,
+      "velocidad": 1,
+      "pausaEn": 41.9964,
+      "espera_ms": 12289
+    },
+    {
+      "esperado": 55.3,
+      "velocidad": 1,
+      "pausaEn": 55.2897,
+      "espera_ms": 13455
+    },
+    {
+      "esperado": 42,
+      "velocidad": 2,
+      "pausaEn": 41.988,
+      "espera_ms": 6171
+    },
+    {
+      "esperado": 15,
+      "velocidad": 1,
+      "pausaEn": 14.99,
+      "espera_ms": 15113
+    },
+    {
+      "esperado": 42,
+      "velocidad": 1,
+      "pausaEn": 41.9817,
+      "espera_ms": 12206
+    }
+  ],
+  "resultados": [
+    {
+      "cp": "CP-236",
+      "nombre": "Banco vacío",
+      "esperado": "«Todavía no hay preguntas» y botón para agregar",
+      "obtenido": "visible",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-236-A_banco-vacio.png"
+    },
+    {
+      "cp": "CP-236",
+      "nombre": "Guardar vacío",
+      "esperado": "Errores en español por campo y no se guarda",
+      "obtenido": "3 avisos: Escribe la pregunta o la afirmación. | Completa el texto de todas las opciones o quita las vacías. | Explica por qué esa es la respuesta: el trabajador la verá al responder. · BD 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-236-B_validacion-vacio.png"
+    },
+    {
+      "cp": "CP-236",
+      "nombre": "Guardar «Una correcta» en el banco",
+      "esperado": "Se guarda (1 en BD, suelta, MANUAL)",
+      "obtenido": "1 · OPCION_UNICA:banco:MANUAL",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-236-C_una-correcta-vista-previa.png"
+    },
+    {
+      "cp": "CP-236",
+      "nombre": "«Varias correctas» con todas marcadas",
+      "esperado": "Aviso «deja al menos una incorrecta» y no se guarda",
+      "obtenido": "Marcaste todas como correctas: deja al menos una incorrecta. · BD 1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-236-D_varias-todas-correctas.png"
+    },
+    {
+      "cp": "CP-238",
+      "nombre": "Anclar escribiendo 0:42 en la cápsula 0:30–2:00",
+      "esperado": "Se guarda con segundo 42",
+      "obtenido": "42",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-238-A_momento-escrito.png"
+    },
+    {
+      "cp": "CP-238",
+      "nombre": "«Marcar este momento» en 0:44 (a 2 s de 0:42)",
+      "esperado": "Toma 0:44 y avisa/impide por estar a menos de 5 s",
+      "obtenido": "campo «0:44» · aviso «Muy cerca de «¿Cuáles son señales de peligro en un izaje?» (0:42).» · BD 2",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-238-B_aviso-menos-5s.png"
+    },
+    {
+      "cp": "CP-238",
+      "nombre": "Tecla M con el video en 0:55.3",
+      "esperado": "Toma 0:55.3 y se guarda",
+      "obtenido": "campo «0:55.3» · BD 55.3",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-238-C_tecla-m.png"
+    },
+    {
+      "cp": "CP-238",
+      "nombre": "MOV: clic en la línea de tiempo",
+      "esperado": "Posiciona el video en ≈ 0:15 (el campo no cambia solo: OBS-40)",
+      "obtenido": "video en 15.00 s · campo tras el clic «»",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-238-D_mov-linea.png"
+    },
+    {
+      "cp": "CP-238",
+      "nombre": "MOV: «Marcar este momento» tras el clic",
+      "esperado": "Toma ≈ 0:15 y se guarda",
+      "obtenido": "campo «0:15» · BD 15",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-238-D_mov-linea.png"
+    },
+    {
+      "cp": "CP-237",
+      "nombre": "Filtros Todas / En el video / Solo banco",
+      "esperado": "BD: 4 · 3 · 1",
+      "obtenido": "{\"Todas\":4,\"En el video\":3,\"Solo banco\":1} · BD 4 · 3 ancladas",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-237-A_filtros.png"
+    },
+    {
+      "cp": "CP-237",
+      "nombre": "Duplicar y eliminar desde el menú",
+      "esperado": "5 tras duplicar · 4 tras eliminar con confirmación",
+      "obtenido": "5 → 4",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-237-B_confirmar-eliminar.png"
+    },
+    {
+      "cp": "CP-239",
+      "nombre": "Cápsula 0:30–2:00 · pregunta en 0:42",
+      "esperado": "Pausa en 42 s ± 0,25 y muestra la pregunta",
+      "obtenido": "pausa en 41.996 s",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-239-A_pausa-0-42.png"
+    },
+    {
+      "cp": "CP-239",
+      "nombre": "Responder con 1 de 2 correctas",
+      "esperado": "Resultado parcial/incorrecto y la explicación",
+      "obtenido": "CORRECTAS · explicación true",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-239-B_explicacion.png"
+    },
+    {
+      "cp": "CP-239",
+      "nombre": "Segunda pregunta en 0:55.3",
+      "esperado": "Pausa en 55,3 s ± 0,25",
+      "obtenido": "pausa en 55.290 s",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-239-C_pausa-0-55.png"
+    },
+    {
+      "cp": "CP-239",
+      "nombre": "Fin del fragmento",
+      "esperado": "«Fin de la cápsula · respondiste 2 de 2»",
+      "obtenido": "Fin de la cápsula · respondiste 2 de 2.",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-239-D_fin.png"
+    },
+    {
+      "cp": "CP-240",
+      "nombre": "Adelantar a 1:20 sin responder la de 0:42",
+      "esperado": "Vuelve a 42 s y muestra la pregunta",
+      "obtenido": "pausa en 42.000 s",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-240-A_salto-vuelve.png"
+    },
+    {
+      "cp": "CP-240",
+      "nombre": "Velocidad 2×",
+      "esperado": "Pausa en 42 s ± 0,25",
+      "obtenido": "pausa en 41.988 s",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-240-B_velocidad-2x.png"
+    },
+    {
+      "cp": "CP-240",
+      "nombre": "Cápsula MOV · pregunta en 15 s",
+      "esperado": "Pausa en 15 s ± 0,25",
+      "obtenido": "pausa en 14.990 s",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-240-C_mov-pausa.png"
+    },
+    {
+      "cp": "CP-240",
+      "nombre": "Celular 375 px · pausa en 0:42",
+      "esperado": "Pausa en 42 s ± 0,25 · pregunta legible · sin scroll horizontal",
+      "obtenido": "pausa en 41.982 s · desborde 0 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-240-D_movil-pausa.png"
+    },
+    {
+      "cp": "CP-237",
+      "nombre": "Banco a 375 px",
+      "esperado": "Sin scroll horizontal",
+      "obtenido": "desborde 0 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-237-C_movil-banco.png"
+    },
+    {
+      "cp": "CP-241",
+      "nombre": "Editor de cápsulas con enlace a «Preguntas»",
+      "esperado": "Enlace visible",
+      "obtenido": "1",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-241-A_capsulas.png"
+    },
+    {
+      "cp": "CP-234",
+      "nombre": "Banco en IN_REVIEW (UI)",
+      "esperado": "Sin «Agregar pregunta»",
+      "obtenido": "botones 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-234-A_solo-lectura.png"
+    },
+    {
+      "cp": "CP-235",
+      "nombre": "Trabajador abre el banco de preguntas",
+      "esperado": "Sin acceso",
+      "obtenido": "Saltar al contenido QA HU26 Empresa A SAC HU hu26.trab.a Trabajador Inicio Mis capacitaciones Mi progreso y constancias ",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-235-A_trabajador.png"
+    }
+  ]
+}

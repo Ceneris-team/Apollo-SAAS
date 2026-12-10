@@ -1,0 +1,369 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "fecha": "2026-12-10T14:45:46.450Z",
+  "total": 45,
+  "aprobados": 45,
+  "fallidos": 0,
+  "resultados": [
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "login hu26.sup1.a",
+      "esperado": "200 con cookie",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "login hu26.sup2.a",
+      "esperado": "200 con cookie",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "login hu26.admin.a",
+      "esperado": "200 con cookie",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "login hu26.admin.b",
+      "esperado": "200 con cookie",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "login hu26.trab.a",
+      "esperado": "200 con cookie",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "login superadmin QA",
+      "esperado": "200 con cookie",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "GET banco del curso de Sup A2",
+      "esperado": "200 · version numérica · editable",
+      "obtenido": "200 · version=0 · 0 preguntas",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "Migración RLS: preguntas sin empresa_id",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Smoke",
+      "cp": "—",
+      "nombre": "RLS activo y forzado en preguntas",
+      "esperado": "true|true",
+      "obtenido": "true|true",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Sanity",
+      "cp": "CP-228",
+      "nombre": "POST con versión",
+      "esperado": "201 · versión +1",
+      "obtenido": "201 · versión 0→1",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Sanity",
+      "cp": "CP-229",
+      "nombre": "PUT con versión",
+      "esperado": "200 · versión +1",
+      "obtenido": "200 · versión 1→2",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Sanity",
+      "cp": "CP-229",
+      "nombre": "Duplicar con versión",
+      "esperado": "201/200 · una pregunta más",
+      "obtenido": "201 · 2 preguntas",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Sanity",
+      "cp": "CP-229",
+      "nombre": "DELETE con versión",
+      "esperado": "200 · una pregunta menos",
+      "obtenido": "200 · 1 preguntas",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Sanity",
+      "cp": "CP-233",
+      "nombre": "Negativa: POST sin versión",
+      "esperado": "400",
+      "obtenido": "400 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "POST sin «version»",
+      "esperado": "400 «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.» y nada cambia",
+      "obtenido": "400 · preguntas·versión 1·4→1·4 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "PUT sin «version»",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 1·4→1·4 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "DELETE sin «version»",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 1·4→1·4 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "Duplicar sin «version»",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 1·4→1·4 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "POST con versión vieja",
+      "esperado": "409 y nada cambia",
+      "obtenido": "409 · preguntas·versión 1·4→1·4 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "PUT con versión vieja",
+      "esperado": "409 y nada cambia",
+      "obtenido": "409 · preguntas·versión 1·4→1·4 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "DELETE con versión vieja",
+      "esperado": "409 y nada cambia",
+      "obtenido": "409 · preguntas·versión 1·4→1·4 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "Duplicar con versión vieja",
+      "esperado": "409 y nada cambia",
+      "obtenido": "409 · preguntas·versión 1·4→1·4 · «El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "A guarda con versión; B sin versión y luego con la versión vieja",
+      "esperado": "A 200 · B 400 y 409 · queda el cambio de A",
+      "obtenido": "A 200 · B 400 y 409 · queda «Cambio de la pestaña A»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "Dos altas simultáneas con la misma versión",
+      "esperado": "1 éxito + 1 409",
+      "obtenido": "201 + 409",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Re-testing",
+      "cp": "CP-233",
+      "nombre": "Orden del banco tras todo lo anterior",
+      "esperado": "1..n sin huecos ni repetidos",
+      "obtenido": "1,2",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "API",
+      "cp": "CP-233",
+      "nombre": "POST con version negativa (-1)",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "API",
+      "cp": "CP-233",
+      "nombre": "POST con version decimal (1.5)",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "API",
+      "cp": "CP-233",
+      "nombre": "POST con version texto (\"abc\")",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "API",
+      "cp": "CP-233",
+      "nombre": "POST con version null",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "API",
+      "cp": "CP-233",
+      "nombre": "DELETE con version vacía (?version=)",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "API",
+      "cp": "CP-233",
+      "nombre": "DELETE con version texto (?version=abc)",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "API",
+      "cp": "CP-233",
+      "nombre": "DELETE con version negativa (?version=-1)",
+      "esperado": "400 mensaje único y nada cambia",
+      "obtenido": "400 · preguntas·versión 2·6→2·6 · «Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "API",
+      "cp": "CP-233",
+      "nombre": "POST sin versión y sin enunciado ni explicación",
+      "esperado": "400 con un mensaje por campo, en español, sin repetidos",
+      "obtenido": "400 · ««enunciado» admite hasta 500 caracteres. | «enunciado» es obligatorio. | «enunciado» debe ser un texto. | «explicacion» admite hasta 1000 caracteres. | «explicacion» es obligatorio. | «explicacion» debe ser un texto. | F»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Preguntas creadas y duplicadas por la API guardan la empresa del curso",
+      "esperado": "n·n",
+      "obtenido": "2·2",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Ninguna pregunta de la BD con empresa distinta a la de su curso",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Admin A · GET banco de B",
+      "esperado": "404 y B sin cambios",
+      "obtenido": "404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Admin A · PUT con la versión real de B",
+      "esperado": "404 y B sin cambios",
+      "obtenido": "404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Admin A · DELETE con la versión real de B",
+      "esperado": "404 y B sin cambios",
+      "obtenido": "404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Admin A · Duplicar con la versión real de B",
+      "esperado": "404 y B sin cambios",
+      "obtenido": "404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Admin A · POST en el curso de B con su versión",
+      "esperado": "404 y B sin cambios",
+      "obtenido": "404 · B Pregunta de la empresa B·1→Pregunta de la empresa B·1 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Trabajador · POST con versión",
+      "esperado": "403",
+      "obtenido": "403 · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Supervisor A1 · POST en curso ajeno (de Sup A2) con versión",
+      "esperado": "403/404",
+      "obtenido": "404 · «La capacitación no existe o no tienes acceso.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Superadmin · POST con versión en un curso de A",
+      "esperado": "403/404 controlado, o 201 con empresa A; nunca 500",
+      "obtenido": "403 · fila empresa=— · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-235",
+      "nombre": "Superadmin · duplicar con versión",
+      "esperado": "nunca 500",
+      "obtenido": "403 · «No tienes permiso para realizar esta acción»",
+      "resultado": "Aprobado"
+    },
+    {
+      "tipo": "Seguridad",
+      "cp": "CP-234",
+      "nombre": "Curso publicado · POST con su versión real",
+      "esperado": "409/403 solo lectura",
+      "obtenido": "409 · «Solo puedes modificar las preguntas de un borrador o una capacitación observada.»",
+      "resultado": "Aprobado"
+    }
+  ]
+}

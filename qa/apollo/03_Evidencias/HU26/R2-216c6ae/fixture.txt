@@ -1,0 +1,25 @@
+BEGIN
+DELETE 131
+DELETE 10
+DELETE 10
+DELETE 9
+DELETE 5
+DELETE 2
+INSERT 0 2
+INSERT 0 5
+INSERT 0 9
+INSERT 0 10
+INSERT 0 11
+INSERT 0 2
+INSERT 0 100
+INSERT 0 10
+COMMIT
+   usuario    |          rol          | subdominio 
+--------------+-----------------------+------------
+ hu26.admin.a | ADMINISTRADOR_EMPRESA | qa-hu26-a
+ hu26.admin.b | ADMINISTRADOR_EMPRESA | qa-hu26-b
+ hu26.sup1.a  | SUPERVISOR            | qa-hu26-a
+ hu26.sup2.a  | SUPERVISOR            | qa-hu26-a
+ hu26.trab.a  | TRABAJADOR            | qa-hu26-a
+(5 rows)
+
