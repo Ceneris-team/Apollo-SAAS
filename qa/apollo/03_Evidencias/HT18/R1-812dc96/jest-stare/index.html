@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">8 passed, 8 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">32 passed, 32 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT18\\R1-812dc96\\jest-stare&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-399 · HT-18 · Vitest del cliente&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-399 · HT-18 · Vitest del cliente&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numTotalTestSuites&quot;: 8,
+  &quot;numPassedTestSuites&quot;: 8,
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numTotalTests&quot;: 32,
+  &quot;numPassedTests&quot;: 32,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0,
+    &quot;didUpdate&quot;: false
+  },
+  &quot;startTime&quot;: 1796936856954,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:&#x2F;Proyectos&#x2F;APOLO&#x2F;Apollo-SAAS&#x2F;apps&#x2F;client&#x2F;src&#x2F;shared&#x2F;lib&#x2F;tamano.test.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-40: redondea los GB a 2 decimales y los MB a 1&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-40: redondea los GB a 2 decimales y los MB a 1&quot;,
+          &quot;duration&quot;: 25.0899,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        }
+      ],
+      &quot;numPassingTests&quot;: 1,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1796936857201,
+        &quot;end&quot;: 1796936857226.0898
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:&#x2F;Proyectos&#x2F;APOLO&#x2F;Apollo-SAAS&#x2F;apps&#x2F;client&#x2F;src&#x2F;shared&#x2F;lib&#x2F;tema.test.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa DEF-34: el tema por defecto del formulario es el mismo que el de index.css&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-34: el tema por defecto del formulario es el mismo que el de index.css&quot;,
+          &quot;duration&quot;: 1.6517000000000053,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa DEF-36: valida el acento contra el lienzo y el menú activo, no solo el blanco&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-36: valida el acento contra el lienzo y el menú activo, no solo el blanco&quot;,
+          &quot;duration&quot;: 1.2040999999999826,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #1a5fd0: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#1a5fd0: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.5462000000000273,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #767676: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#767676: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.22849999999999682,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #777777: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#777777: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.27000000000001023,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #c2410c: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#c2410c: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.2961999999999989,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #b23c0a: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#b23c0a: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.28870000000000573,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #14532d: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#14532d: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.19510000000002492,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #0f766e: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#0f766e: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.29930000000001655,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #7a1f5c: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#7a1f5c: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.466700000000003,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #9d174d: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#9d174d: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.24260000000001014,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #000000: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#000000: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.1605000000000132,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #ffffff: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#ffffff: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.13159999999999172,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #f5d742: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#f5d742: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.12600000000000477,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #9ad0ff: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#9ad0ff: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.12569999999999482,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #2d2d2d: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#2d2d2d: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.08799999999999386,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa #5b6cff: el formulario y la API deciden lo mismo&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;#5b6cff: el formulario y la API deciden lo mismo&quot;,
+          &quot;duration&quot;: 0.09360000000000923,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        }
+      ],
+      &quot;numPassingTests&quot;: 17,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1796936857210,
+        &quot;end&quot;: 1796936857217.1257
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:&#x2F;Proyectos&#x2F;APOLO&#x2F;Apollo-SAAS&#x2F;apps&#x2F;client&#x2F;src&#x2F;features&#x2F;auth&#x2F;pages&#x2F;LoginPage.test.tsx&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;envía la empresa elegida ( Nueva-Empresa ) al iniciar sesión desde la URL compartida&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;envía la empresa elegida ( Nueva-Empresa ) al iniciar sesión desde la URL compartida&quot;,
+          &quot;duration&quot;: 245.47710000000006,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;envía la empresa elegida () al iniciar sesión desde la URL compartida&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;envía la empresa elegida () al iniciar sesión desde la URL compartida&quot;,
+          &quot;duration&quot;: 101.72460000000046,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        }
+      ],
+      &quot;numPassingTests&quot;: 2,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1796936861539,
+        &quot;end&quot;: 1796936861886.7246
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:&#x2F;Proyectos&#x2F;APOLO&#x2F;Apollo-SAAS&#x2F;apps&#x2F;client&#x2F;src&#x2F;features&#x2F;player&#x2F;juegos&#x2F;juegos.test.tsx&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;muestra la tarjeta en la columna que eligió el trabajador&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;muestra la tarjeta en la columna que eligió el trabajador&quot;,
+          &quot;duration&quot;: 315.9711000000002,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;actualiza el orden de los pasos al elegir su nueva posición&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;actualiza el orden de los pasos al elegir su nueva posición&quot;,
+          &quot;duration&quot;: 106.79289999999992,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;asocia la opción elegida y libera la pieza que la tenía antes&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;asocia la opción elegida y libera la pieza que la tenía antes&quot;,
+          &quot;duration&quot;: 198.90800000000036,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        }
+      ],
+      &quot;numPassingTests&quot;: 3,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1796936860367,
+        &quot;end&quot;: 1796936860988.908
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:&#x2F;Proyectos&#x2F;APOLO&#x2F;Apollo-SAAS&#x2F;apps&#x2F;client&#x2F;src&#x2F;features&#x2F;player&#x2F;juegos&#x2F;interaccion&#x2F;__tests__&#x2F;accesibilidad.test.tsx&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;expone controles con nombre y no presenta violaciones detectables por axe&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;expone controles con nombre y no presenta violaciones detectables por axe&quot;,
+          &quot;duration&quot;: 537.1008999999995,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        }
+      ],
+      &quot;numPassingTests&quot;: 1,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1796936861567,
+        &quot;end&quot;: 1796936862104.1008
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:&#x2F;Proyectos&#x2F;APOLO&#x2F;Apollo-SAAS&#x2F;apps&#x2F;client&#x2F;src&#x2F;features&#x2F;player&#x2F;juegos&#x2F;interaccion&#x2F;__tests__&#x2F;tactil.test.tsx&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;permite tocar una tarjeta y luego el destino&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;permite tocar una tarjeta y luego el destino&quot;,
+          &quot;duration&quot;: 277.8523,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;tocar dos veces deselecciona y un destino sin selección no mueve la tarjeta&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;tocar dos veces deselecciona y un destino sin selección no mueve la tarjeta&quot;,
+          &quot;duration&quot;: 135.27980000000025,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;suelta fuera de los destinos sin mover la tarjeta&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;suelta fuera de los destinos sin mover la tarjeta&quot;,
+          &quot;duration&quot;: 47.846000000000004,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;activa el arrastre táctil tras mantener el asa y coloca la pieza&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;activa el arrastre táctil tras mantener el asa y coloca la pieza&quot;,
+          &quot;duration&quot;: 225.3112000000001,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        }
+      ],
+      &quot;numPassingTests&quot;: 4,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1796936860365,
+        &quot;end&quot;: 1796936861051.3113
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:&#x2F;Proyectos&#x2F;APOLO&#x2F;Apollo-SAAS&#x2F;apps&#x2F;client&#x2F;src&#x2F;features&#x2F;player&#x2F;juegos&#x2F;interaccion&#x2F;__tests__&#x2F;teclado.test.tsx&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;selecciona con Espacio, navega con Tab y coloca con Intro&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;selecciona con Espacio, navega con Tab y coloca con Intro&quot;,
+          &quot;duration&quot;: 340.8496,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;cancela con Escape y conserva el foco&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cancela con Escape y conserva el foco&quot;,
+          &quot;duration&quot;: 124.41049999999996,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;arrastra con el sensor de teclado y suelta en el segundo destino&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;arrastra con el sensor de teclado y suelta en el segundo destino&quot;,
+          &quot;duration&quot;: 297.49789999999985,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;fullName&quot;: &quot;arrastra y suelta con el sensor de mouse&quot;,
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;arrastra y suelta con el sensor de mouse&quot;,
+          &quot;duration&quot;: 39.03600000000006,
+          &quot;failureMessages&quot;: [],
+          &quot;meta&quot;: {},
+          &quot;tags&quot;: [],
+          &quot;benchmarks&quot;: []
+        }
+      ],
+      &quot;numPassingTests&quot;: 4,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1796936860363,
+        &quot;end&quot;: 1796936861165.036
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ]
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

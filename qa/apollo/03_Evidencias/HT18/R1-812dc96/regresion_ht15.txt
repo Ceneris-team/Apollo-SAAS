@@ -1,0 +1,33 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 qa\apollo\_local\reg_ht15.spec.cjs:9:1 › CP-370 el contenido válido se renderiza como juegos (2.2s)
+Tipos en el examen: clasificacion, orden, emparejar, verdadero_falso, escenario · bloques dibujados: 3
+  x  2 qa\apollo\_local\reg_ht15.spec.cjs:15:1 › CP-372 los 5 juegos válidos del examen se renderizan (1.2s)
+  ok 3 qa\apollo\_local\reg_ht15.spec.cjs:30:3 › CP-371 contenido inválido (columna inexistente) no se renderiza (1.5s)
+  ok 4 qa\apollo\_local\reg_ht15.spec.cjs:30:3 › CP-371 contenido inválido (posición repetida) no se renderiza (1.9s)
+
+
+  1) qa\apollo\_local\reg_ht15.spec.cjs:15:1 › CP-372 los 5 juegos válidos del examen se renderizan 
+
+    Error: Verdadero/falso y escenario no se dibujan
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5
+    Received: 3
+
+      20 |   await page.screenshot({ path: `${SALIDA}/CP-372_cinco_juegos.png`, fullPage: true });
+      21 |   console.log(`Tipos en el examen: ${tipos.join(', ')} · bloques dibujados: ${visibles}`);
+    > 22 |   expect(visibles, 'Verdadero/falso y escenario no se dibujan').toBe(tipos.length);
+         |                                                                 ^
+      23 | });
+      24 |
+      25 | const casos = {
+        at C:\Proyectos\APOLO\Apollo-SAAS\qa\apollo\_local\reg_ht15.spec.cjs:22:65
+
+    Error Context: qa\apollo\03_Evidencias\HT18\R1-812dc96\regresion-result\regresion-result\reg_ht15-CP-372-los-5-jueg-a2dd5-os-del-examen-se-renderizan\error-context.md
+
+  1 failed
+    qa\apollo\_local\reg_ht15.spec.cjs:15:1 › CP-372 los 5 juegos válidos del examen se renderizan ─
+  3 passed (10.9s)

@@ -1,0 +1,606 @@
+{
+  "numTotalTestSuites": 8,
+  "numPassedTestSuites": 8,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 32,
+  "numPassedTests": 32,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796936856954,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:/Proyectos/APOLO/Apollo-SAAS/apps/client/src/shared/lib/tamano.test.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "DEF-40: redondea los GB a 2 decimales y los MB a 1",
+          "status": "passed",
+          "title": "DEF-40: redondea los GB a 2 decimales y los MB a 1",
+          "duration": 25.0899,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "numPassingTests": 1,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1796936857201,
+        "end": 1796936857226.0898
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:/Proyectos/APOLO/Apollo-SAAS/apps/client/src/shared/lib/tema.test.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa DEF-34: el tema por defecto del formulario es el mismo que el de index.css",
+          "status": "passed",
+          "title": "DEF-34: el tema por defecto del formulario es el mismo que el de index.css",
+          "duration": 1.6517000000000053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa DEF-36: valida el acento contra el lienzo y el menú activo, no solo el blanco",
+          "status": "passed",
+          "title": "DEF-36: valida el acento contra el lienzo y el menú activo, no solo el blanco",
+          "duration": 1.2040999999999826,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #1a5fd0: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#1a5fd0: el formulario y la API deciden lo mismo",
+          "duration": 0.5462000000000273,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #767676: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#767676: el formulario y la API deciden lo mismo",
+          "duration": 0.22849999999999682,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #777777: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#777777: el formulario y la API deciden lo mismo",
+          "duration": 0.27000000000001023,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #c2410c: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#c2410c: el formulario y la API deciden lo mismo",
+          "duration": 0.2961999999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #b23c0a: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#b23c0a: el formulario y la API deciden lo mismo",
+          "duration": 0.28870000000000573,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #14532d: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#14532d: el formulario y la API deciden lo mismo",
+          "duration": 0.19510000000002492,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #0f766e: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#0f766e: el formulario y la API deciden lo mismo",
+          "duration": 0.29930000000001655,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #7a1f5c: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#7a1f5c: el formulario y la API deciden lo mismo",
+          "duration": 0.466700000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #9d174d: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#9d174d: el formulario y la API deciden lo mismo",
+          "duration": 0.24260000000001014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #000000: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#000000: el formulario y la API deciden lo mismo",
+          "duration": 0.1605000000000132,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #ffffff: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#ffffff: el formulario y la API deciden lo mismo",
+          "duration": 0.13159999999999172,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #f5d742: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#f5d742: el formulario y la API deciden lo mismo",
+          "duration": 0.12600000000000477,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #9ad0ff: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#9ad0ff: el formulario y la API deciden lo mismo",
+          "duration": 0.12569999999999482,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #2d2d2d: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#2d2d2d: el formulario y la API deciden lo mismo",
+          "duration": 0.08799999999999386,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "HT-08: tema por empresa"
+          ],
+          "fullName": "HT-08: tema por empresa #5b6cff: el formulario y la API deciden lo mismo",
+          "status": "passed",
+          "title": "#5b6cff: el formulario y la API deciden lo mismo",
+          "duration": 0.09360000000000923,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "numPassingTests": 17,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1796936857210,
+        "end": 1796936857217.1257
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:/Proyectos/APOLO/Apollo-SAAS/apps/client/src/features/auth/pages/LoginPage.test.tsx",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "envía la empresa elegida ( Nueva-Empresa ) al iniciar sesión desde la URL compartida",
+          "status": "passed",
+          "title": "envía la empresa elegida ( Nueva-Empresa ) al iniciar sesión desde la URL compartida",
+          "duration": 245.47710000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "envía la empresa elegida () al iniciar sesión desde la URL compartida",
+          "status": "passed",
+          "title": "envía la empresa elegida () al iniciar sesión desde la URL compartida",
+          "duration": 101.72460000000046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "numPassingTests": 2,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1796936861539,
+        "end": 1796936861886.7246
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:/Proyectos/APOLO/Apollo-SAAS/apps/client/src/features/player/juegos/juegos.test.tsx",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "muestra la tarjeta en la columna que eligió el trabajador",
+          "status": "passed",
+          "title": "muestra la tarjeta en la columna que eligió el trabajador",
+          "duration": 315.9711000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "actualiza el orden de los pasos al elegir su nueva posición",
+          "status": "passed",
+          "title": "actualiza el orden de los pasos al elegir su nueva posición",
+          "duration": 106.79289999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "asocia la opción elegida y libera la pieza que la tenía antes",
+          "status": "passed",
+          "title": "asocia la opción elegida y libera la pieza que la tenía antes",
+          "duration": 198.90800000000036,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "numPassingTests": 3,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1796936860367,
+        "end": 1796936860988.908
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:/Proyectos/APOLO/Apollo-SAAS/apps/client/src/features/player/juegos/interaccion/__tests__/accesibilidad.test.tsx",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "expone controles con nombre y no presenta violaciones detectables por axe",
+          "status": "passed",
+          "title": "expone controles con nombre y no presenta violaciones detectables por axe",
+          "duration": 537.1008999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "numPassingTests": 1,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1796936861567,
+        "end": 1796936862104.1008
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:/Proyectos/APOLO/Apollo-SAAS/apps/client/src/features/player/juegos/interaccion/__tests__/tactil.test.tsx",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "permite tocar una tarjeta y luego el destino",
+          "status": "passed",
+          "title": "permite tocar una tarjeta y luego el destino",
+          "duration": 277.8523,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "tocar dos veces deselecciona y un destino sin selección no mueve la tarjeta",
+          "status": "passed",
+          "title": "tocar dos veces deselecciona y un destino sin selección no mueve la tarjeta",
+          "duration": 135.27980000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "suelta fuera de los destinos sin mover la tarjeta",
+          "status": "passed",
+          "title": "suelta fuera de los destinos sin mover la tarjeta",
+          "duration": 47.846000000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "activa el arrastre táctil tras mantener el asa y coloca la pieza",
+          "status": "passed",
+          "title": "activa el arrastre táctil tras mantener el asa y coloca la pieza",
+          "duration": 225.3112000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "numPassingTests": 4,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1796936860365,
+        "end": 1796936861051.3113
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:/Proyectos/APOLO/Apollo-SAAS/apps/client/src/features/player/juegos/interaccion/__tests__/teclado.test.tsx",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "selecciona con Espacio, navega con Tab y coloca con Intro",
+          "status": "passed",
+          "title": "selecciona con Espacio, navega con Tab y coloca con Intro",
+          "duration": 340.8496,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "cancela con Escape y conserva el foco",
+          "status": "passed",
+          "title": "cancela con Escape y conserva el foco",
+          "duration": 124.41049999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "arrastra con el sensor de teclado y suelta en el segundo destino",
+          "status": "passed",
+          "title": "arrastra con el sensor de teclado y suelta en el segundo destino",
+          "duration": 297.49789999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "arrastra y suelta con el sensor de mouse",
+          "status": "passed",
+          "title": "arrastra y suelta con el sensor de mouse",
+          "duration": 39.03600000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "numPassingTests": 4,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1796936860363,
+        "end": 1796936861165.036
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ]
+}

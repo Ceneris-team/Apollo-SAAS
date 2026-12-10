@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 [iphone-webkit] › qa\apollo\scripts\qa_ht18.spec.cjs:75:1 › CP-375 tocar la tarjeta y luego la columna la mueve @tactil (3.6s)
+  ok 2 [iphone-webkit] › qa\apollo\scripts\qa_ht18.spec.cjs:86:1 › CP-376 tocar y colocar en Orden y Emparejar @tactil (4.6s)
+  ok 3 [iphone-webkit] › qa\apollo\scripts\qa_ht18.spec.cjs:138:1 › CP-385 ancho de celular: sin desborde y controles de 44 px @tactil (2.6s)
+
+  3 passed (11.6s)

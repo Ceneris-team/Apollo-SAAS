@@ -1,0 +1,43 @@
+
+ RUN  v5.1.2 C:/Proyectos/APOLO/Apollo-SAAS/apps/client
+
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > DEF-34: el tema por defecto del formulario es el mismo que el de index.css 2ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > DEF-36: valida el acento contra el lienzo y el menú activo, no solo el blanco 1ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #1a5fd0: el formulario y la API deciden lo mismo 1ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #767676: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #777777: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #c2410c: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #b23c0a: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #14532d: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #0f766e: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #7a1f5c: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #9d174d: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #000000: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #ffffff: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #f5d742: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #9ad0ff: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #2d2d2d: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tema.test.ts > HT-08: tema por empresa > #5b6cff: el formulario y la API deciden lo mismo 0ms
+ ✓ src/shared/lib/tamano.test.ts > DEF-40: redondea los GB a 2 decimales y los MB a 1 25ms
+ ✓ src/features/player/juegos/interaccion/__tests__/tactil.test.tsx > permite tocar una tarjeta y luego el destino 278ms
+ ✓ src/features/player/juegos/juegos.test.tsx > muestra la tarjeta en la columna que eligió el trabajador 316ms
+ ✓ src/features/player/juegos/interaccion/__tests__/teclado.test.tsx > selecciona con Espacio, navega con Tab y coloca con Intro 341ms
+ ✓ src/features/player/juegos/interaccion/__tests__/tactil.test.tsx > tocar dos veces deselecciona y un destino sin selección no mueve la tarjeta 135ms
+ ✓ src/features/player/juegos/interaccion/__tests__/tactil.test.tsx > suelta fuera de los destinos sin mover la tarjeta 48ms
+ ✓ src/features/player/juegos/juegos.test.tsx > actualiza el orden de los pasos al elegir su nueva posición 107ms
+ ✓ src/features/player/juegos/interaccion/__tests__/teclado.test.tsx > cancela con Escape y conserva el foco 124ms
+ ✓ src/features/player/juegos/juegos.test.tsx > asocia la opción elegida y libera la pieza que la tenía antes 199ms
+ ✓ src/features/player/juegos/interaccion/__tests__/tactil.test.tsx > activa el arrastre táctil tras mantener el asa y coloca la pieza 225ms
+ ✓ src/features/player/juegos/interaccion/__tests__/teclado.test.tsx > arrastra con el sensor de teclado y suelta en el segundo destino 297ms
+ ✓ src/features/player/juegos/interaccion/__tests__/teclado.test.tsx > arrastra y suelta con el sensor de mouse 39ms
+ ✓ src/features/auth/pages/LoginPage.test.tsx > envía la empresa elegida ( Nueva-Empresa ) al iniciar sesión desde la URL compartida 245ms
+ ✓ src/features/auth/pages/LoginPage.test.tsx > envía la empresa elegida () al iniciar sesión desde la URL compartida 102ms
+ ✓ src/features/player/juegos/interaccion/__tests__/accesibilidad.test.tsx > expone controles con nombre y no presenta violaciones detectables por axe 537ms
+
+ Test Files  7 passed (7)
+      Tests  32 passed (32)
+   Start at  16:07:36
+   Duration  5.15s (environment 49%, import 34%, tests 14%, transform 2%, worker 1%)
+
+JSON report written to C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT18/R1-812dc96/vitest_cliente.json
+exit 0
