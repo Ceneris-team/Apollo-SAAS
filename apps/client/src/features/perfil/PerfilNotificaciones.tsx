@@ -161,7 +161,10 @@ function Preferencias({ iniciales, perfil }: { iniciales: PreferenciasPerfil; pe
               },
               { icono: Monitor, canal: 'Alertas en navegador', dato: 'Push no disponible' },
             ].map(({ icono: Icono, canal, dato }) => (
-              <div key={canal} className="flex min-w-0 items-center gap-3 rounded-lg bg-field p-3">
+              <div
+                key={canal}
+                className="flex min-w-0 items-center gap-3 rounded-ds-control bg-secondary p-3"
+              >
                 <Icono aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                 <div className="min-w-0">
                   <dt className="text-xs text-muted-foreground">{canal}</dt>

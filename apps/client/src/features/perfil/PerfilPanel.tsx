@@ -21,20 +21,14 @@ export function PerfilPanel({
   className?: string
 }) {
   return (
-    <section
-      className={cn(
-        'min-w-0 rounded-xl border border-border bg-card p-4 shadow-xs hover:shadow-sm focus-within:shadow-sm sm:p-6',
-        'motion-safe:transition-shadow motion-safe:duration-200 motion-safe:ease-out',
-        className,
-      )}
-    >
+    <section className={cn('min-w-0 rounded-ds-card bg-card p-5 sm:p-6', className)}>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-field text-foreground">
+          <span className="grid size-11 shrink-0 place-items-center rounded-ds-control bg-accent text-accent-strong">
             <Icono aria-hidden className="size-[18px]" />
           </span>
           <div className="self-center">
-            <h2 className="text-base font-semibold text-foreground">{titulo}</h2>
+            <h2 className="text-[17px] font-semibold text-foreground">{titulo}</h2>
             {descripcion && <p className="mt-0.5 text-sm text-muted-foreground">{descripcion}</p>}
           </div>
         </div>
@@ -47,13 +41,13 @@ export function PerfilPanel({
 
 export function PerfilIdentidad({ rol }: { rol: Perfil['rol'] }) {
   return (
-    <section className="overflow-hidden rounded-xl bg-primary p-5 text-primary-foreground shadow-sm sm:p-6">
-      <div className="mb-3 flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-primary-foreground/80">
+    <section className="apollo-destacada overflow-hidden rounded-ds-card p-5 sm:p-6">
+      <div className="mb-3 flex items-center justify-between gap-2 text-[12px] font-semibold uppercase tracking-[.04em] text-strong-muted">
         Entorno Apollo <Network aria-hidden className="size-[18px]" />
       </div>
       <h2 className="text-base font-semibold">Gestión Central de Identidad</h2>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-primary-foreground/10 p-3 text-xs">
-        <span className="text-primary-foreground/80">Rol</span>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-ds-control bg-white/10 p-3 text-[13px]">
+        <span className="text-strong-muted">Rol</span>
         <span className="font-semibold">{NOMBRE_ROL[rol]}</span>
       </div>
     </section>
@@ -62,7 +56,7 @@ export function PerfilIdentidad({ rol }: { rol: Perfil['rol'] }) {
 
 export function PerfilAviso({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-start gap-3 rounded-xl border border-border bg-accent px-4 py-3 text-sm text-foreground">
+    <p className="flex items-start gap-3 rounded-ds-control bg-accent px-4 py-3 text-sm text-foreground">
       <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-strong" />
       <span>{children}</span>
     </p>

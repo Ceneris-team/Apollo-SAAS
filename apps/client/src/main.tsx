@@ -8,7 +8,9 @@ import { AppProviders } from './app/providers'
 import { obtenerUsuarioSesion } from './shared/lib/sesion'
 import { aplicarTema } from './shared/lib/tema'
 import { ErrorInesperado } from './shared/components/ErrorInesperado'
-// Inter servida desde el propio bundle (sin dependencias remotas): pesos 400, 500 y 600.
+// Fuentes servidas desde el propio bundle (sin dependencias remotas): Plus Jakarta Sans
+// (variable) para toda la interfaz e Inter como respaldo.
+import '@fontsource-variable/plus-jakarta-sans'
 import '@fontsource/inter/400.css'
 import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'

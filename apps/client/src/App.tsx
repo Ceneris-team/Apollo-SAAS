@@ -4,6 +4,7 @@ import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
 import { PreguntasPage } from './features/preguntas/PreguntasPage'
 import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
+import { CursoModulosPage } from './features/trabajador/CursoModulosPage'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
@@ -85,6 +86,10 @@ function RutaPrivada({ ruta }: { ruta: string }) {
         <VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} />
       </Suspense>
     )
+  // v2: curso del trabajador por módulos (cápsula = módulo).
+  const cursoTrabajador = ruta.match(/^\/trabajador\/capacitaciones\/([0-9a-f-]{36})$/i)
+  if (cursoTrabajador)
+    return <CursoModulosPage key={cursoTrabajador[1]} cursoId={cursoTrabajador[1]} />
   const curso = ruta.match(
     /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas)$/i,
   )

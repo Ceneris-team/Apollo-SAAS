@@ -79,7 +79,7 @@ function Resumen({ resultado, onCerrar }: { resultado: ResultadoCargaDto; onCerr
             </Button>
           )}
           {resultado.contrasenas && (
-            <div className="rounded-ds-card border border-ds-border bg-ds-input p-4">
+            <div className="rounded-ds-control bg-ds-secondary p-4">
               <div className="flex gap-3">
                 <KeyRound aria-hidden className="mt-0.5 size-5 shrink-0 text-ds-primary" />
                 <div>
@@ -214,7 +214,7 @@ export function CargaUsuariosModal({
       }
     >
       <div className="flex flex-col gap-5 pb-3">
-        <section className="rounded-ds-card border border-ds-border bg-ds-bg p-4">
+        <section className="rounded-ds-control bg-ds-secondary p-4">
           <p className="font-medium">1. Descarga la plantilla</p>
           <p className="mt-1 text-[13px] text-ds-text-secondary">
             Incluye las columnas requeridas, una fila de ejemplo y las sedes, áreas y puestos

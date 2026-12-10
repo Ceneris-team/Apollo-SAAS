@@ -111,7 +111,7 @@ export function Modal({
   const encabezado = icono ? (
     <div className="flex flex-col items-center px-6 pb-4 pt-7 text-center">
       {icono}
-      <DialogPrimitive.Title className="mt-4 text-[19px] font-semibold leading-snug tracking-[-0.2px] text-foreground">
+      <DialogPrimitive.Title className="mt-4 text-[20px] font-bold leading-7 tracking-[-0.02em] text-foreground">
         {titulo}
       </DialogPrimitive.Title>
       {subtitulo && (
@@ -123,7 +123,7 @@ export function Modal({
   ) : (
     <div className="flex items-start gap-3 px-6 pb-4 pt-6">
       <div className="min-w-0 flex-1">
-        <DialogPrimitive.Title className="text-[19px] font-semibold leading-snug tracking-[-0.2px] text-foreground">
+        <DialogPrimitive.Title className="text-[20px] font-bold leading-7 tracking-[-0.02em] text-foreground">
           {titulo}
         </DialogPrimitive.Title>
         {subtitulo && (
@@ -138,7 +138,7 @@ export function Modal({
           tamano="sm"
           onClick={onCerrar}
           // DEF-23: en celular y tablet el área táctil llega a 44 × 44 px.
-          className="-mr-1.5 -mt-1 max-lg:size-11"
+          className="-mr-1 -mt-1 bg-secondary hover:bg-secondary-hover max-lg:size-11"
         >
           <X aria-hidden />
         </IconButton>

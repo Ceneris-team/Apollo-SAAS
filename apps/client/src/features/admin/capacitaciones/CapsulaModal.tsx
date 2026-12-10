@@ -274,7 +274,7 @@ export function CapsulaModal({
                 type="button"
                 disabled={sinMaterial}
                 onClick={() => elegirTipo(t)}
-                className="group flex items-center gap-4 rounded-ds-card border border-ds-border p-4 text-left transition-colors hover:border-ds-accent hover:bg-ds-accent-subtle/40 focus-visible:border-ds-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ds-accent/15 disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:border-ds-border disabled:hover:bg-transparent"
+                className="group flex items-center gap-4 rounded-ds-control bg-ds-secondary p-4 text-left transition-colors hover:border-ds-accent hover:bg-ds-accent-subtle/40 focus-visible:border-ds-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ds-accent/15 disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:border-ds-border disabled:hover:bg-transparent"
               >
                 <span
                   className={cn(
@@ -381,7 +381,7 @@ export function CapsulaModal({
               </Field>
 
               {material && tipo === 'VIDEO' && (
-                <fieldset className="rounded-ds-card border border-ds-border p-4">
+                <fieldset className="rounded-ds-control bg-ds-secondary p-4">
                   <legend className="px-1 text-[13px] font-medium text-ds-text">
                     Fragmento del video
                   </legend>
@@ -437,7 +437,7 @@ export function CapsulaModal({
               )}
 
               {material && tipo === 'DIAPOSITIVAS' && (
-                <fieldset className="rounded-ds-card border border-ds-border p-4">
+                <fieldset className="rounded-ds-control bg-ds-secondary p-4">
                   <legend className="px-1 text-[13px] font-medium text-ds-text">
                     Grupo de diapositivas
                   </legend>

@@ -335,7 +335,12 @@ export function EmpresasPage() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard etiqueta="Total empresas" valor={valor(empresas.length)} icono={<Building2 />} />
+        <StatCard
+          destacada
+          etiqueta="Total empresas"
+          valor={valor(empresas.length)}
+          icono={<Building2 />}
+        />
         <StatCard
           etiqueta="Activas"
           valor={valor(activas)}
