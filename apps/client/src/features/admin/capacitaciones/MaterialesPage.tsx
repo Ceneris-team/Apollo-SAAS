@@ -15,6 +15,7 @@ import { Alerta } from '../../../shared/components/ui/Field'
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { hashesArchivo, materialApi, reintentar, subirPartes } from './subidaMaterial'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
+import { formatoTamano } from '../../../shared/lib/tamano'
 
 const nombres = {
   INICIANDO: 'Preparando carga',
@@ -25,10 +26,6 @@ const nombres = {
   ERROR: 'Error',
   CANCELADO: 'Cancelado',
 }
-const tamaño = (n: number) =>
-  n >= 1_000_000_000
-    ? `${n / 1_000_000_000} GB`
-    : `${(n / 1_000_000).toLocaleString('es-PE', { maximumFractionDigits: 1 })} MB`
 export function MaterialesPage({ cursoId }: { cursoId: string }) {
   const sesion = obtenerUsuarioSesion()
   const permitido = sesion?.role === 'SUPERVISOR' || sesion?.role === 'ADMINISTRADOR_EMPRESA'
@@ -88,7 +85,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
     }
     if (file.size === 0 || file.size > data.maxArchivoBytes) {
       setError(
-        `El archivo debe tener contenido y no superar ${tamaño(data.maxArchivoBytes)} (${data.maxArchivoBytes.toLocaleString('es-PE')} bytes).`,
+        `El archivo debe tener contenido y no superar ${formatoTamano(data.maxArchivoBytes)} (${data.maxArchivoBytes.toLocaleString('es-PE')} bytes).`,
       )
       return
     }
@@ -260,7 +257,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                         : 'Arrastra tu material aquí'}
                     </p>
                     <p className="mt-2 text-sm text-ds-text-secondary">
-                      PPT, PPTX, PDF, MP4 o MOV · Máximo {tamaño(data.maxArchivoBytes)}
+                      PPT, PPTX, PDF, MP4 o MOV · Máximo {formatoTamano(data.maxArchivoBytes)}
                     </p>
                     <Button
                       variante="outline"
@@ -276,7 +273,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                       <p className="break-all text-sm font-medium text-ds-text">
                         {seleccionado.name}{' '}
                         <span className="font-normal text-ds-text-secondary">
-                          · {tamaño(seleccionado.size)}
+                          · {formatoTamano(seleccionado.size)}
                         </span>
                       </p>
                       {ocupado && (
@@ -292,7 +289,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                             aria-label={progreso.texto}
                           />
                           <p className="mt-1 text-xs text-ds-text-secondary">
-                            {tamaño(progreso.bytes)} de {tamaño(seleccionado.size)}
+                            {formatoTamano(progreso.bytes)} de {formatoTamano(seleccionado.size)}
                           </p>
                         </div>
                       )}
@@ -379,7 +376,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                     <div className="min-w-0 flex-1">
                       <p className="break-all text-sm font-medium text-ds-text">{m.nombre}</p>
                       <p className="mt-1 text-xs text-ds-text-secondary">
-                        {tamaño(m.bytes)}
+                        {formatoTamano(m.bytes)}
                         {m.metadatos?.paginas ? ` · ${m.metadatos.paginas} páginas` : ''}
                         {m.metadatos?.diapositivas
                           ? ` · ${m.metadatos.diapositivas} diapositivas`

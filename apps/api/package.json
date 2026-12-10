@@ -20,7 +20,7 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "eslint src test --config ../../eslint.config.mjs",
-    "test": "jest",
+    "test": "jest && node --test scripts/inspeccionar-material.test.cjs scripts/inspeccion-por-partes.test.cjs",
     "test:rls": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testRegex=rls.integration.test.ts",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",

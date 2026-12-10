@@ -7,8 +7,6 @@ import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import {
   EmpresasService,
   MSJ_ADMIN_INACTIVO,
-  MSJ_CONTRASTE_ACENTO,
-  MSJ_CONTRASTE_PRIMARIO,
   MSJ_RUC_DUPLICADO,
   MSJ_SIN_ADMIN,
   MSJ_SUBDOMINIO_DUPLICADO,
@@ -18,7 +16,7 @@ import {
 } from './empresas.service';
 import { LOGO_MAX_BYTES, validarLogo } from './logo.validator';
 import { MSJ_RUC_INVALIDO, MSJ_SUBDOMINIO_RESERVADO } from './ruc';
-import { contraste, contrasteConBlancoSuficiente } from './tema';
+import { contraste, errorColorTema } from './tema';
 import type { PrismaService } from '../prisma/prisma.service';
 
 type Delegado = Record<string, jest.Mock>;
@@ -359,9 +357,20 @@ describe('HT-08: tema por empresa', () => {
     });
 
     it('acepta el azul de Apollo y rechaza un amarillo claro', () => {
-      expect(contrasteConBlancoSuficiente('#142a44')).toBe(true);
-      expect(contrasteConBlancoSuficiente('#155ba1')).toBe(true);
-      expect(contrasteConBlancoSuficiente('#f5d742')).toBe(false);
+      expect(errorColorTema('colorPrimario', '#1a5fd0')).toBeNull();
+      expect(errorColorTema('colorAcento', '#1a5fd0')).toBeNull();
+      expect(errorColorTema('colorPrimario', '#142a44')).toBeNull();
+      expect(errorColorTema('colorPrimario', '#f5d742')).toMatch(/botón principal/);
+    });
+
+    it('DEF-36: mide el acento sobre su fondo real, no solo sobre el blanco', () => {
+      // #767676 da 4.54:1 sobre blanco, pero 4.0:1 sobre el lienzo y el menú activo.
+      expect(contraste('#767676', '#ffffff')).toBeGreaterThan(4.5);
+      expect(errorColorTema('colorAcento', '#767676')).toBe(
+        'Contraste insuficiente en los enlaces sobre el fondo de la pantalla: 4.0:1 (mínimo 4.5:1)',
+      );
+      // Naranja que pasaba contra el blanco y falla en el menú activo.
+      expect(errorColorTema('colorAcento', '#c2410c')).toMatch(/menú activo.*4\.4:1/);
     });
   });
 
@@ -426,9 +435,12 @@ describe('HT-08: tema por empresa', () => {
     it('rechaza un primario o acento demasiado claro sin guardar nada', async () => {
       await expect(
         servicio(prisma).actualizarTema(ID, { colorPrimario: '#f5d742' }),
-      ).rejects.toThrow(new BadRequestException(MSJ_CONTRASTE_PRIMARIO));
+      ).rejects.toThrow(/^Color primario: Contraste insuficiente en el texto blanco del botón/);
       await expect(servicio(prisma).actualizarTema(ID, { colorAcento: '#9ad0ff' })).rejects.toThrow(
-        new BadRequestException(MSJ_CONTRASTE_ACENTO),
+        /^Color de acento: Contraste insuficiente/,
+      );
+      await expect(servicio(prisma).actualizarTema(ID, { colorAcento: '#767676' })).rejects.toThrow(
+        BadRequestException,
       );
       expect(prisma.empresa.update).not.toHaveBeenCalled();
     });

@@ -604,7 +604,7 @@ function Continuar({ c }: { c: MiCapacitacionDto }) {
       <button
         type="button"
         onClick={() => abrir(c)}
-        className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[#0b1b3a] transition-colors hover:bg-ds-accent-subtle sm:w-auto"
+        className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-strong transition-colors hover:bg-ds-accent-subtle sm:w-auto"
       >
         <Play className="size-[18px]" aria-hidden />
         {c.nota.mejor !== null ? 'Reintentar la evaluación' : 'Continuar'}

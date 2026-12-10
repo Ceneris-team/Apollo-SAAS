@@ -404,7 +404,7 @@ export function SuperadminInicio() {
         </div>
         <a
           href="/superadmin/empresas"
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-[#0b1b3a] hover:bg-ds-accent-subtle"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-strong hover:bg-ds-accent-subtle"
         >
           Gestionar empresas
         </a>

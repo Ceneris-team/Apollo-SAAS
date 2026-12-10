@@ -6,8 +6,9 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { escaparLike, ordenarPorNombre } from '../sedes/sedes.service';
-import { esDuplicado, esReferenciado } from './areas.service';
+import { ordenarPorNombre } from '../sedes/sedes.service';
+import { esDuplicado, esReferenciado, noExiste } from './areas.service';
+import { nombreCatalogoOcupado } from './clave-catalogo';
 import { ActualizarPuestoDto, GuardarPuestoDto } from './organizacion.dto';
 
 export const MSJ_PUESTO_DUPLICADO = 'Ya existe un puesto con ese nombre';
@@ -79,6 +80,8 @@ export class PuestosService {
       );
     } catch (error) {
       if (esDuplicado(error)) throw new ConflictException(MSJ_PUESTO_DUPLICADO);
+      // DEF-31: el área se eliminó entre la validación y el guardado.
+      if (esReferenciado(error)) throw new BadRequestException(MSJ_AREA_DEL_PUESTO_NO_EXISTE);
       throw error;
     }
   }
@@ -95,9 +98,16 @@ export class PuestosService {
       await this.exigirAreaActiva(empresaId, dto.areaId);
       // Los trabajadores guardan su propia área: moverlos de área en silencio
       // los dejaría con un puesto que no pertenece a su área. Un puesto anterior
-      // a HU-15 (sin área) sí puede recibir la suya.
+      // a HU-15 (sin área) sí puede recibir la suya, siempre que no deje a un
+      // trabajador con un puesto de otra área (DEF-33).
       if (actual.areaId && actual._count.usuarios > 0)
         throw new ConflictException(MSJ_CAMBIAR_AREA_CON_TRABAJADORES);
+      if (!actual.areaId && actual._count.usuarios > 0) {
+        const deOtraArea = await this.prisma.usuario.count({
+          where: { puestoId, areaId: { not: dto.areaId } },
+        });
+        if (deOtraArea > 0) throw new ConflictException(MSJ_CAMBIAR_AREA_CON_TRABAJADORES);
+      }
       datos.areaId = dto.areaId;
     }
     try {
@@ -110,6 +120,8 @@ export class PuestosService {
       );
     } catch (error) {
       if (esDuplicado(error)) throw new ConflictException(MSJ_PUESTO_DUPLICADO);
+      if (esReferenciado(error)) throw new BadRequestException(MSJ_AREA_DEL_PUESTO_NO_EXISTE);
+      if (noExiste(error)) throw new NotFoundException(MSJ_PUESTO_NO_EXISTE);
       throw error;
     }
   }
@@ -123,12 +135,12 @@ export class PuestosService {
     });
     if (count === 0)
       throw new ConflictException(activo ? MSJ_PUESTO_YA_ACTIVO : MSJ_PUESTO_YA_INACTIVO);
-    return aRespuesta(
-      await this.prisma.puesto.findUniqueOrThrow({
-        where: { id: puestoId },
-        select: SELECCION,
-      }),
-    );
+    const puesto = await this.prisma.puesto.findUnique({
+      where: { id: puestoId },
+      select: SELECCION,
+    });
+    if (!puesto) throw new NotFoundException(MSJ_PUESTO_NO_EXISTE);
+    return aRespuesta(puesto);
   }
 
   /**
@@ -149,6 +161,7 @@ export class PuestosService {
         });
         throw new ConflictException(msjPuestoConTrabajadores(Math.max(usuarios, 1)));
       }
+      if (noExiste(error)) throw new NotFoundException(MSJ_PUESTO_NO_EXISTE);
       throw error;
     }
   }
@@ -177,16 +190,10 @@ export class PuestosService {
     if (!area.activa) throw new BadRequestException(MSJ_AREA_DEL_PUESTO_INACTIVA);
   }
 
-  /** Único por empresa sin distinguir mayúsculas, contando también los inactivos. */
+  /** DEF-30: único por empresa sin distinguir mayúsculas ni tildes, contando los inactivos. */
   private async exigirNombreLibre(empresaId: string, nombre: string, excepto?: string) {
-    const existente = await this.prisma.puesto.findFirst({
-      where: {
-        empresaId,
-        nombre: { equals: escaparLike(nombre), mode: 'insensitive' },
-        ...(excepto && { id: { not: excepto } }),
-      },
-      select: { id: true },
-    });
-    if (existente) throw new ConflictException(MSJ_PUESTO_DUPLICADO);
+    if (await nombreCatalogoOcupado(this.prisma, 'puestos', empresaId, nombre, excepto)) {
+      throw new ConflictException(MSJ_PUESTO_DUPLICADO);
+    }
   }
 }

@@ -1,7 +1,8 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { escaparLike, ordenarPorNombre } from '../sedes/sedes.service';
+import { ordenarPorNombre } from '../sedes/sedes.service';
+import { nombreCatalogoOcupado } from './clave-catalogo';
 
 export const MSJ_AREA_DUPLICADA = 'Ya existe un área con ese nombre';
 export const MSJ_AREA_NO_EXISTE = 'El área no existe en tu empresa';
@@ -30,6 +31,11 @@ function aRespuesta({ _count, ...area }: AreaBD) {
 /** Dos guardados simultáneos pueden pasar el chequeo previo: el índice único tiene la última palabra. */
 export function esDuplicado(error: unknown) {
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
+}
+
+/** DEF-31: el registro desapareció entre la lectura y la escritura (otro lo eliminó). */
+export function noExiste(error: unknown) {
+  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025';
 }
 
 /** Borrado bloqueado por una llave foránea (alguien asignó un trabajador mientras tanto). */
@@ -79,6 +85,7 @@ export class AreasService {
       );
     } catch (error) {
       if (esDuplicado(error)) throw new ConflictException(MSJ_AREA_DUPLICADA);
+      if (noExiste(error)) throw new NotFoundException(MSJ_AREA_NO_EXISTE);
       throw error;
     }
   }
@@ -95,12 +102,12 @@ export class AreasService {
     });
     if (count === 0)
       throw new ConflictException(activa ? MSJ_AREA_YA_ACTIVA : MSJ_AREA_YA_INACTIVA);
-    return aRespuesta(
-      await this.prisma.area.findUniqueOrThrow({
-        where: { id: areaId },
-        select: SELECCION,
-      }),
-    );
+    const area = await this.prisma.area.findUnique({
+      where: { id: areaId },
+      select: SELECCION,
+    });
+    if (!area) throw new NotFoundException(MSJ_AREA_NO_EXISTE);
+    return aRespuesta(area);
   }
 
   /** Solo un área vacía (sin puestos ni trabajadores) se elimina; si no, se desactiva. */
@@ -116,6 +123,7 @@ export class AreasService {
       await this.prisma.area.delete({ where: { id: areaId } });
     } catch (error) {
       if (esReferenciado(error)) throw new ConflictException(MSJ_AREA_CON_PUESTOS);
+      if (noExiste(error)) throw new NotFoundException(MSJ_AREA_NO_EXISTE);
       throw error;
     }
   }
@@ -130,16 +138,10 @@ export class AreasService {
     return area;
   }
 
-  /** Sin distinguir mayúsculas y contando también las áreas inactivas. */
+  /** DEF-30: sin distinguir mayúsculas ni tildes, contando también las áreas inactivas. */
   private async exigirNombreLibre(empresaId: string, nombre: string, excepto?: string) {
-    const existente = await this.prisma.area.findFirst({
-      where: {
-        empresaId,
-        nombre: { equals: escaparLike(nombre), mode: 'insensitive' },
-        ...(excepto && { id: { not: excepto } }),
-      },
-      select: { id: true },
-    });
-    if (existente) throw new ConflictException(MSJ_AREA_DUPLICADA);
+    if (await nombreCatalogoOcupado(this.prisma, 'areas', empresaId, nombre, excepto)) {
+      throw new ConflictException(MSJ_AREA_DUPLICADA);
+    }
   }
 }

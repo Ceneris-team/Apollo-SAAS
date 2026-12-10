@@ -138,6 +138,17 @@ export function Mosaico({ children, className }: { children: ReactNode; classNam
 }
 
 /**
+ * Fondo y color del icono de un indicador. `marca` sigue el tema de la empresa;
+ * los estados usan su propio par fijo (DEF-35): un icono verde sobre el tinte de
+ * una marca verde quedaba casi invisible.
+ */
+const TONOS_ICONO = {
+  marca: 'bg-ds-accent-subtle text-ds-accent',
+  exito: 'bg-ds-active-bg text-ds-active',
+  inactivo: 'bg-ds-inactive-bg text-ds-inactive',
+} as const
+
+/**
  * Tarjeta de indicador: etiqueta, icono y valor real (o «—» si no se pudo obtener).
  * `destacada`: superficie marina; como máximo una por vista (el dato más importante).
  */
@@ -147,12 +158,14 @@ export function StatCard({
   icono,
   nota,
   destacada = false,
+  tono = 'marca',
 }: {
   etiqueta: string
   valor: number | null
   icono: ReactNode
   nota?: string
   destacada?: boolean
+  tono?: keyof typeof TONOS_ICONO
 }) {
   return (
     <div
@@ -174,7 +187,7 @@ export function StatCard({
           aria-hidden
           className={cn(
             'flex size-10 items-center justify-center rounded-full [&_svg]:size-[19px]',
-            destacada ? 'bg-white/10 text-white' : 'bg-ds-accent-subtle text-ds-accent',
+            destacada ? 'bg-white/10 text-white' : TONOS_ICONO[tono],
           )}
         >
           {icono}

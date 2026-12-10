@@ -341,11 +341,7 @@ export function EmpresasPage() {
           valor={valor(empresas.length)}
           icono={<Building2 />}
         />
-        <StatCard
-          etiqueta="Activas"
-          valor={valor(activas)}
-          icono={<CircleCheck className="text-ds-active" />}
-        />
+        <StatCard etiqueta="Activas" valor={valor(activas)} icono={<CircleCheck />} tono="exito" />
         <StatCard
           etiqueta="Suspendidas"
           valor={valor(empresas.length - activas)}

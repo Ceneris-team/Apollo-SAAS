@@ -82,7 +82,7 @@ export function MenuPerfil({ usuario, rol }: { usuario?: string; rol?: string })
           ) : (
             <span
               aria-hidden
-              className="apollo-destacada grid size-10 shrink-0 place-items-center rounded-full text-[12px] font-bold"
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-[12px] font-bold text-primary-foreground"
             >
               {empresa ? inicialesEmpresa(empresa.razonSocial) : 'AP'}
             </span>
