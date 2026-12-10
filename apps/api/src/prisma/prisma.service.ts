@@ -27,6 +27,8 @@ const DELEGATES = new Set([
   'trabajoAsync',
   'materialCapacitacion',
   'capsula',
+  'juegoRevision',
+  'intentoJuego',
   'pregunta',
   // DEF-28: aunque estas tablas no tienen RLS propia, sus consultas incluyen
   // tablas que sí (usuarios, capacitaciones, puestos…). Fuera del contexto del

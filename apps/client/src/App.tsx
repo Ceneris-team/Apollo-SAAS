@@ -26,8 +26,13 @@ import { esRol, INICIO } from './shared/lib/espacios'
 import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
+const JuegoTrabajadorPage = lazy(() => import('./features/player/juegos/JuegoTrabajadorPage'))
+const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
 const PracticaInteraccionPage = import.meta.env.DEV
   ? lazy(() => import('./features/player/juegos/PracticaInteraccionPage'))
+  : null
+const PracticaMotorPage = import.meta.env.DEV
+  ? lazy(() => import('./features/player/juegos/PracticaMotorPage'))
   : null
 
 function Redirigir({ destino }: { destino: string }) {
@@ -74,6 +79,30 @@ function RutaPrivada({ ruta }: { ruta: string }) {
   if (ruta === '/mis-capacitaciones' && usuario.role === 'TRABAJADOR')
     return <Redirigir destino="/trabajador/capacitaciones" />
   if (ruta !== inicio && !ruta.startsWith(`${inicio}/`)) return <Redirigir destino={inicio} />
+
+  const juego = ruta.match(
+    /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/juego$/i,
+  )
+  if (juego)
+    return (
+      <Suspense fallback={<p role="status">Cargando juego…</p>}>
+        <JuegoTrabajadorPage key={juego[2]} cursoId={juego[1]} capsulaId={juego[2]} />
+      </Suspense>
+    )
+  const autorJuego = ruta.match(
+    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/juego$/i,
+  )
+  if (autorJuego)
+    return (
+      <Suspense fallback={<p role="status">Cargando revisión…</p>}>
+        <JuegoAutorPage
+          key={autorJuego[2]}
+          cursoId={autorJuego[1]}
+          capsulaId={autorJuego[2]}
+          puedePublicar={usuario.role === 'ADMINISTRADOR_EMPRESA'}
+        />
+      </Suspense>
+    )
 
   // DEF-16: el trabajador abre el visor desde «Mis capacitaciones» (/trabajador/…).
   const visor = ruta.match(
@@ -142,6 +171,12 @@ function RutaPrivada({ ruta }: { ruta: string }) {
 
 export default function App() {
   const ruta = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (PracticaMotorPage && ruta === '/dev/ht-17')
+    return (
+      <Suspense fallback={<p role="status">Cargando la práctica…</p>}>
+        <PracticaMotorPage />
+      </Suspense>
+    )
   if (PracticaInteraccionPage && ruta === '/dev/ht-18')
     return (
       <Suspense fallback={<p role="status">Cargando la práctica…</p>}>

@@ -382,6 +382,9 @@ importers:
 
   apps/client:
     dependencies:
+      '@apollo/game-templates':
+        specifier: workspace:*
+        version: link:../../packages/game-templates
       '@apollo/schemas':
         specifier: workspace:*
         version: link:../../packages/schemas
@@ -415,6 +418,9 @@ importers:
       lucide-react:
         specifier: ^1.81.0
         version: 1.81.0(@types/react@19.3.0)(react@19.3.1)
+      pdfjs-dist:
+        specifier: 4.10.38
+        version: 4.10.38
       radix-ui:
         specifier: ^1.8.1
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

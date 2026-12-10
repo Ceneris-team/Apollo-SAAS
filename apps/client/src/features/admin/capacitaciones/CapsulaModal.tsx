@@ -360,8 +360,7 @@ export function CapsulaModal({
 
           {tipo === 'JUEGO' ? (
             <p className="rounded-ds-control bg-ds-secondary px-3 py-2.5 text-[13px] text-ds-text-secondary">
-              La cápsula quedará reservada en el recorrido. La configuración del juego estará
-              disponible en una próxima versión.
+              Guarda la cápsula y abre «Configurar juego» para agregar el contenido.
             </p>
           ) : (
             <>

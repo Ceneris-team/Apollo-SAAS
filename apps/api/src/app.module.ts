@@ -16,6 +16,7 @@ import { SedesModule } from './sedes/sedes.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { JobsModule } from './jobs/jobs.module';
+import { JuegosModule } from './juegos/juegos.module';
 import { TenantRlsInterceptor } from './prisma/tenant-rls.interceptor';
 
 @Module({
@@ -34,6 +35,7 @@ import { TenantRlsInterceptor } from './prisma/tenant-rls.interceptor';
     OrganizacionModule,
     UploadsModule,
     JobsModule,
+    JuegosModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_INTERCEPTOR, useClass: TenantRlsInterceptor }],

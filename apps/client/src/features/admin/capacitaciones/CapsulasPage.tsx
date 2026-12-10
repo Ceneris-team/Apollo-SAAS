@@ -376,7 +376,9 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                           onEliminar={() => setBorrar(c)}
                           bloqueo={bloqueoCambios}
                           onVer={() =>
-                            window.location.assign(`${base}/capsulas/${c.id}/diapositivas`)
+                            window.location.assign(
+                              `${base}/capsulas/${c.id}/${c.tipo === 'JUEGO' ? 'juego' : 'diapositivas'}`,
+                            )
                           }
                         />
                       ))}
@@ -517,11 +519,6 @@ function TarjetaCapsula({
           {capsula.material ? ` · ${capsula.material.nombre}` : ''}
         </p>
       </div>
-      {capsula.tipo === 'JUEGO' && (
-        <span className="hidden rounded-ds-control bg-ds-secondary px-2 py-1 text-xs text-ds-text-secondary sm:inline">
-          Próximamente
-        </span>
-      )}
       {movida && !flotando && (
         <span className="hidden rounded-ds-control bg-ds-accent-subtle px-2 py-1 text-xs text-ds-accent sm:inline">
           Movida
@@ -577,18 +574,29 @@ function FilaCapsula({
         numero={numero}
         movida={movida}
         asa={
-          editable && (
-            <button
-              ref={setActivatorNodeRef}
-              type="button"
-              {...attributes}
-              {...listeners}
-              aria-label={`Mover «${capsula.titulo}», posición ${numero} de ${total}`}
-              className="flex h-10 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text focus-visible:outline-2 focus-visible:outline-ds-accent active:cursor-grabbing"
-            >
-              <GripVertical className="size-4" aria-hidden />
-            </button>
-          )
+          <>
+            {capsula.tipo === 'JUEGO' && (
+              <button
+                type="button"
+                className="shrink-0 px-2 py-2 text-sm text-ds-accent hover:underline"
+                onClick={onVer}
+              >
+                Configurar juego
+              </button>
+            )}
+            {editable && (
+              <button
+                ref={setActivatorNodeRef}
+                type="button"
+                {...attributes}
+                {...listeners}
+                aria-label={`Mover «${capsula.titulo}», posición ${numero} de ${total}`}
+                className="flex h-10 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text focus-visible:outline-2 focus-visible:outline-ds-accent active:cursor-grabbing"
+              >
+                <GripVertical className="size-4" aria-hidden />
+              </button>
+            )}
+          </>
         }
         acciones={
           editable && (

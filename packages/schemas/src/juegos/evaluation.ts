@@ -1,0 +1,242 @@
+import { z } from 'zod'
+import { ElementoSchema, IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
+import { gameContractSchema, gameTemplateKey } from './gameContract.schema.js'
+import type { GameContract } from './gameContract.schema.js'
+import { scoreGame } from './score.js'
+
+const steps = z
+  .array(ElementoSchema.extend({ explanation: TextoSchema }))
+  .min(3)
+  .max(10)
+export const ordenarContentSchema = z
+  .object({
+    type: z.literal('ordenar'),
+    version: z.literal(1),
+    content: z
+      .object({
+        steps: z
+          .array(
+            z
+              .object({ id: IdSchema, text: TextoSchema.max(200), explanation: TextoSchema })
+              .strict(),
+          )
+          .min(3)
+          .max(10),
+      })
+      .strict(),
+  })
+  .strict()
+  .superRefine(({ content }, ctx) => validarIdsUnicos(content.steps, 'steps', ctx))
+
+const orderSchema = gameContractSchema.extend({
+  templateId: z.literal('drag_drop_blocks'),
+  version: z.literal('1.0'),
+  data: z
+    .object({ steps })
+    .strict()
+    .superRefine(({ steps }, ctx) => validarIdsUnicos(steps, 'steps', ctx)),
+})
+const orderPublicSchema = orderSchema.extend({
+  data: z.object({ steps: z.array(ElementoSchema).min(3).max(10) }).strict(),
+})
+const orderAnswer = z
+  .array(IdSchema)
+  .min(3)
+  .max(10)
+  .refine((ids) => new Set(ids).size === ids.length, 'Hay identificadores repetidos.')
+
+const pdfPublicSchema = gameContractSchema
+  .extend({
+    templateId: z.literal('document_viewer'),
+    version: z.literal('1.0'),
+    assets: gameContractSchema.shape.assets.unwrap(),
+    data: z
+      .object({
+        title: TextoSchema.max(200),
+        documentAsset: IdSchema,
+        pages: z.number().int().min(1).max(10_000),
+      })
+      .strict(),
+  })
+  .superRefine(({ data, assets }, ctx) => {
+    if (!Object.hasOwn(assets, data.documentAsset)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['data', 'documentAsset'],
+        message: 'El PDF debe estar referenciado en assets.',
+      })
+    }
+  })
+const pdfAnswer = z.object({ lastPage: z.number().int().min(1).max(10_000) }).strict()
+
+export interface GameReviewItem {
+  itemId: string
+  item: string
+  userAnswer: string
+  correctAnswer: string
+  explanation: string
+}
+
+export interface EvaluatedGame {
+  score: number
+  maxScore: number
+  passed: boolean
+  answers: string[] | { lastPage: number }
+  review: GameReviewItem[]
+}
+
+function shuffle<T>(items: readonly T[], random: () => number): T[] {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+export const orderGame = {
+  schema: orderSchema,
+  publicSchema: orderPublicSchema,
+  toPublic(content: z.infer<typeof orderSchema>, random = Math.random) {
+    const { templateId, version, config, data } = content
+    return {
+      templateId,
+      version,
+      config,
+      data: {
+        steps: shuffle(
+          data.steps.map(({ id, texto }) => ({ id, texto })),
+          random,
+        ),
+      },
+    }
+  },
+  answerSchema(content: z.infer<typeof orderSchema>) {
+    const valid = new Set(content.data.steps.map(({ id }) => id))
+    return orderAnswer.refine(
+      (ids) => ids.length === valid.size && ids.every((id) => valid.has(id)),
+      'Envía cada paso de esta actividad exactamente una vez.',
+    )
+  },
+  score(content: z.infer<typeof orderSchema>, answer: string[]) {
+    return content.data.steps.filter(({ id }, index) => answer[index] === id).length
+  },
+  review(content: z.infer<typeof orderSchema>, answer: string[]): GameReviewItem[] {
+    const positions = new Map(answer.map((id, index) => [id, index + 1]))
+    return content.data.steps.flatMap(({ id, texto, explanation }, index) =>
+      answer[index] === id
+        ? []
+        : [
+            {
+              itemId: id,
+              item: texto,
+              userAnswer: `Posición ${positions.get(id)}`,
+              correctAnswer: `Posición ${index + 1}`,
+              explanation,
+            },
+          ],
+    )
+  },
+}
+
+export const pdfGame = {
+  schema: pdfPublicSchema,
+  publicSchema: pdfPublicSchema,
+  toPublic(content: z.infer<typeof pdfPublicSchema>) {
+    const { data, assets } = content
+    return { ...content, assets: { [data.documentAsset]: assets[data.documentAsset] } }
+  },
+  answerSchema(content: z.infer<typeof pdfPublicSchema>) {
+    return pdfAnswer.refine(
+      ({ lastPage }) => lastPage === content.data.pages,
+      'Completa todas las páginas del documento.',
+    )
+  },
+  score(content: z.infer<typeof pdfPublicSchema>, answer: z.infer<typeof pdfAnswer>) {
+    return Number(answer.lastPage === content.data.pages)
+  },
+  review(): GameReviewItem[] {
+    return []
+  },
+}
+
+export const evaluationTemplates = {
+  'drag_drop_blocks:1.0': orderGame,
+  'document_viewer:1.0': pdfGame,
+} as const
+
+export function getPublicGameSchema(reference: Pick<GameContract, 'templateId' | 'version'>) {
+  return getEvaluationTemplate(reference)?.publicSchema
+}
+
+export function getEvaluationSchema(
+  reference: Pick<GameContract, 'templateId' | 'version'>,
+): z.ZodType<GameContract> | undefined {
+  return getEvaluationTemplate(reference)?.schema
+}
+
+function getEvaluationTemplate(reference: Pick<GameContract, 'templateId' | 'version'>) {
+  const key = gameTemplateKey(reference)
+  return Object.hasOwn(evaluationTemplates, key)
+    ? evaluationTemplates[key as keyof typeof evaluationTemplates]
+    : undefined
+}
+
+export function normalizeEvaluationContent(input: unknown) {
+  if (z.object({ type: z.literal('ordenar') }).safeParse(input).success) {
+    const { content } = ordenarContentSchema.parse(input)
+    return orderSchema.parse({
+      templateId: 'drag_drop_blocks',
+      version: '1.0',
+      config: {
+        pointsPerHit: 1,
+        passingScore: content.steps.length,
+        requireCompletion: true,
+      },
+      data: {
+        steps: content.steps.map(({ id, text, explanation }) => ({
+          id,
+          texto: text,
+          explanation,
+        })),
+      },
+    })
+  }
+  const reference = gameContractSchema.parse(input)
+  return gameTemplateKey(reference) === 'drag_drop_blocks:1.0'
+    ? orderGame.schema.parse(input)
+    : pdfGame.schema.parse(input)
+}
+
+export function publicEvaluationContent(input: GameContract): GameContract {
+  return input.templateId === 'drag_drop_blocks'
+    ? orderGame.toPublic(orderGame.schema.parse(input))
+    : pdfGame.toPublic(pdfGame.schema.parse(input))
+}
+
+export function evaluateGame(input: GameContract, submitted: unknown): EvaluatedGame {
+  if (input.templateId === 'drag_drop_blocks') {
+    const content = orderGame.schema.parse(input)
+    const answer = orderGame.answerSchema(content).parse(submitted)
+    return outcome(
+      content.config,
+      orderGame.score(content, answer),
+      content.data.steps.length,
+      answer,
+      orderGame.review(content, answer),
+    )
+  }
+  const content = pdfGame.schema.parse(input)
+  const answer = pdfGame.answerSchema(content).parse(submitted)
+  return outcome(content.config, pdfGame.score(content, answer), 1, answer, pdfGame.review())
+}
+
+function outcome(
+  config: GameContract['config'],
+  hits: number,
+  count: number,
+  answers: EvaluatedGame['answers'],
+  review: GameReviewItem[],
+): EvaluatedGame {
+  return { ...scoreGame(config, { hits, total: count, completed: true, answers }), answers, review }
+}

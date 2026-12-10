@@ -8,14 +8,13 @@ import { Modal } from '../../shared/components/ui/Modal'
 import { Alerta } from '../../shared/components/ui/Field'
 import { apiFetch } from '../../shared/lib/sesion'
 
-export const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
+const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
   `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas`
 
 const ICONO = { VIDEO: Video, DIAPOSITIVAS: Presentation, JUEGO: Gamepad2 } as const
 
 /**
- * DEF-16 (HU-20): mientras no exista la ejecución completa del curso, el
- * trabajador ve el recorrido y puede abrir las cápsulas de diapositivas.
+ * Recorrido y acceso a las cápsulas que ya tienen reproductor.
  */
 export function CapsulasCapacitacionModal({
   capacitacion,
@@ -86,6 +85,13 @@ export function CapsulasCapacitacionModal({
                     href={rutaVisorTrabajador(datos.id, k.id)}
                   >
                     Ver diapositivas
+                  </a>
+                ) : k.tipo === 'JUEGO' ? (
+                  <a
+                    className="inline-flex h-11 shrink-0 items-center px-3 text-[13px] font-medium text-ds-accent hover:underline"
+                    href={`/trabajador/capacitaciones/${datos.id}/capsulas/${k.id}/juego`}
+                  >
+                    Abrir juego
                   </a>
                 ) : (
                   <span className="shrink-0 text-[12px] text-ds-text-secondary">Pronto</span>

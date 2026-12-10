@@ -23,6 +23,8 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
+  revisionesJuego    JuegoRevision[]
+  intentosJuego      IntentoJuego[]
   maxArchivoBytes           BigInt        @default(5000000000) @map("max_archivo_bytes")
   id                        String        @id @default(uuid()) @db.Uuid
   razonSocial               String        @map("razon_social") @db.VarChar(200)
@@ -226,6 +228,8 @@ model CambioLimitesEmpresa {
 }
 
 model Usuario {
+  juegosPublicados    JuegoRevision[]          @relation("JuegoPublicadoPor")
+  intentosJuego       IntentoJuego[]
   materialesCreados   MaterialCapacitacion[]
   capsulasCreadas     Capsula[]
   preguntasCreadas    Pregunta[]
@@ -634,6 +638,7 @@ enum TipoCapsula {
 }
 
 model Capsula {
+  revisionesJuego JuegoRevision[]
   id             String                @id @default(uuid()) @db.Uuid
   empresaId      String                @map("empresa_id") @db.Uuid
   capacitacionId String                @map("capacitacion_id") @db.Uuid
@@ -661,6 +666,47 @@ model Capsula {
 }
 
 /// HU-26: tipos de pregunta del banco de la capacitación.
+enum EstadoJuegoRevision {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+}
+
+model JuegoRevision {
+  id             String              @id @default(uuid()) @db.Uuid
+  empresaId      String              @map("empresa_id") @db.Uuid
+  capsulaId      String              @map("capsula_id") @db.Uuid
+  estado         EstadoJuegoRevision @default(DRAFT)
+  contenido      Json
+  creadoEn       DateTime            @default(now()) @map("creado_en")
+  publicadoEn    DateTime?           @map("publicado_en")
+  publicadoPorId String?             @map("publicado_por_id") @db.Uuid
+  empresa        Empresa             @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  capsula        Capsula             @relation(fields: [capsulaId], references: [id], onDelete: Cascade)
+  publicadoPor   Usuario?            @relation("JuegoPublicadoPor", fields: [publicadoPorId], references: [id], onDelete: Restrict)
+  intentos       IntentoJuego[]
+
+  @@index([empresaId, capsulaId, publicadoEn])
+  @@map("juegos_revisiones")
+}
+
+model IntentoJuego {
+  id           String        @id @default(uuid()) @db.Uuid
+  empresaId    String        @map("empresa_id") @db.Uuid
+  usuarioId    String        @map("usuario_id") @db.Uuid
+  revisionId   String        @map("revision_id") @db.Uuid
+  clave        String        @db.Uuid
+  resultado    Json
+  completadoEn DateTime      @default(now()) @map("completado_en")
+  empresa      Empresa       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario      Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  revision     JuegoRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+
+  @@unique([usuarioId, revisionId, clave])
+  @@index([empresaId, usuarioId, completadoEn])
+  @@map("intentos_juego")
+}
+
 enum TipoPregunta {
   OPCION_UNICA
   OPCION_MULTIPLE
