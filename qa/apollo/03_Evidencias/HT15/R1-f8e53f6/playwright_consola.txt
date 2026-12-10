@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 qa\apollo\scripts\qa_ht15.spec.cjs:9:1 › CP-370 el contenido válido se renderiza como juegos (1.7s)
+  ok 2 qa\apollo\scripts\qa_ht15.spec.cjs:20:3 › CP-371 contenido inválido (columna inexistente) no se renderiza (1.8s)
+  ok 3 qa\apollo\scripts\qa_ht15.spec.cjs:20:3 › CP-371 contenido inválido (posición repetida) no se renderiza (1.3s)
+
+  3 passed (6.8s)

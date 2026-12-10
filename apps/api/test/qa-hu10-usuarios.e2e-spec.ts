@@ -1,6 +1,7 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
+import '../src/bigint-json';
 import { AppModule } from '../src/app.module';
 import { hashPassword } from '../src/auth/password';
 import { Prisma } from '../src/generated/prisma/client';
@@ -40,7 +41,7 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
       .send({ usuario, password, subdominio })
       .expect(200);
     const cookies: string[] = [].concat(response.headers['set-cookie'] ?? []);
-    const cookie = cookies.find((item) => item.startsWith('apollo_session='));
+    const cookie = cookies.find((item) => item.startsWith('apollo_access='));
     if (!cookie) throw new Error('No se emitió la cookie de la sesión sintética');
     return cookie.split(';')[0];
   }

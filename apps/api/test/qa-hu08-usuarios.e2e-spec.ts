@@ -18,7 +18,9 @@ import { readFileSync } from 'node:fs';
 import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import request from 'supertest';
+import '../src/bigint-json';
 import { AppModule } from '../src/app.module';
+import { rucValido } from '../src/empresas/ruc';
 import { LOGOS_DIR } from '../src/empresas/empresas.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { MSJ_EMAIL_DUPLICADO, MSJ_USUARIO_DUPLICADO } from '../src/usuarios/usuarios.service';
@@ -72,7 +74,7 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
     const cookie = ([] as string[])
       .concat(res.headers['set-cookie'] ?? [])
       .map((c) => c.split(';')[0])
-      .find((c) => c.startsWith('apollo_session='));
+      .find((c) => c.startsWith('apollo_access='));
     return { res, cookie: cookie ?? '' };
   }
 
@@ -85,7 +87,7 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
         .post('/api/empresas')
         .set('Cookie', cookieSuper)
         .field('razonSocial', `QA HU08 Empresa ${secuencia} S.A.C.`)
-        .field('ruc', `20${n}`)
+        .field('ruc', [...'0123456789'].map((d) => `20${n.slice(-8)}${d}`).find(rucValido)!)
         .field('subdominio', subdominio)
         .attach('logo', PNG_1X1, { filename: 'logo.png', contentType: 'image/png' })
         .expect(201)
@@ -98,16 +100,28 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
           nombres: 'Ana',
           apellidos: `Admin ${secuencia}`,
           email: `admin${secuencia}@qa-hu08.test`,
+          numeroDocumento: nuevoDni(),
         })
         .expect(201)
     ).body;
-    const { res, cookie } = await login(admin.usuario.usuario, admin.passwordTemporal, subdominio);
+    // HU-06: la contraseña temporal solo permite cambiarla.
+    const temporal = await login(admin.usuario.usuario, admin.passwordTemporal, subdominio);
+    expect(temporal.res.status).toBe(200);
+    const nueva = `Qa-${admin.passwordTemporal}-1a`;
+    await http()
+      .post('/api/auth/cambiar-password')
+      .set('Cookie', temporal.cookie)
+      .send({ passwordActual: admin.passwordTemporal, passwordNueva: nueva })
+      .expect(200);
+    const { res, cookie } = await login(admin.usuario.usuario, nueva, subdominio);
     expect(res.status).toBe(200);
-    const [sede, area, puesto] = await Promise.all([
+    const [sede, area] = await Promise.all([
       prisma.sede.create({ data: { empresaId: empresa.id, nombre: 'Sede QA' } }),
       prisma.area.create({ data: { empresaId: empresa.id, nombre: 'Área QA' } }),
-      prisma.puesto.create({ data: { empresaId: empresa.id, nombre: 'Puesto QA' } }),
     ]);
+    const puesto = await prisma.puesto.create({
+      data: { empresaId: empresa.id, areaId: area.id, nombre: 'Puesto QA' },
+    });
     return {
       id: empresa.id,
       subdominio,
@@ -180,8 +194,8 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
     });
     await prisma.usuario.deleteMany({ where: { empresaId: { in: ids } } });
     await prisma.sede.deleteMany({ where: { empresaId: { in: ids } } });
-    await prisma.area.deleteMany({ where: { empresaId: { in: ids } } });
     await prisma.puesto.deleteMany({ where: { empresaId: { in: ids } } });
+    await prisma.area.deleteMany({ where: { empresaId: { in: ids } } });
     await prisma.empresa.deleteMany({ where: { id: { in: ids } } });
     await prisma.intentoLogin.deleteMany({ where: { claveEmpresa: { startsWith: PREFIJO_SUB } } });
     for (const e of empresas) {
@@ -197,7 +211,8 @@ describe('QA APO-38 HU-08 · Crear un usuario (API)', () => {
   describe('CP-039 CA1 · alta con DNI válido', () => {
     it('201, contraseña temporal, debe cambiarla, solo hash en BD y empresa de la sesión', async () => {
       const body = cuerpo(A);
-      const res = await crear(A, body).expect(201);
+      const res = await crear(A, body);
+      expect({ status: res.status, message: res.body.message }).toMatchObject({ status: 201 });
       const { usuario, passwordTemporal } = res.body;
       expect(typeof passwordTemporal).toBe('string');
       expect(passwordTemporal.length).toBeGreaterThanOrEqual(8);

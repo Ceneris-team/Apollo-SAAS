@@ -1,0 +1,966 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\PANGEA\\backend\\qa\\playwright_hu23\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "qa/apollo/scripts/qa_hu13_r2.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU13/R2-216c6ae/playwright-result",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu13_r2.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu13_r2.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "channel": "msedge",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU13/R2-216c6ae/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU13/R2-216c6ae/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu13_r2.spec.cjs",
+      "file": "qa_hu13_r2.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-291 · el trabajador ve DNI, sede y puesto en solo lectura y no puede cambiarlos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "respuesta",
+                  "description": "PATCH /perfil con dni → 400"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2420,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:40.271Z",
+                  "annotations": [
+                    {
+                      "type": "respuesta",
+                      "description": "PATCH /perfil con dni → 400"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "cp291-perfil-solo-lectura",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-291-·-el-tra-fd9f3-ctura-y-no-puede-cambiarlos\\attachments\\cp291-perfil-solo-lectura-08ed9c03121fd46ea92459545d087a659ce241c0.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-3ecd712a76c047831fa4",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "CP-293 · DEF-27: el administrador cambia DNI, sede y puesto y el perfil del titular los muestra",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7236,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:42.913Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp293-editar-dni",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-293-·-DEF-27-08d7a-fil-del-titular-los-muestra\\attachments\\cp293-editar-dni-e8ea5d95cb4d46e655c19d23bef82fded79401f6.png"
+                    },
+                    {
+                      "name": "cp293-confirmacion",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-293-·-DEF-27-08d7a-fil-del-titular-los-muestra\\attachments\\cp293-confirmacion-a59d665227b74022256633159ac232da5079fdca.png"
+                    },
+                    {
+                      "name": "cp293-listado-actualizado",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-293-·-DEF-27-08d7a-fil-del-titular-los-muestra\\attachments\\cp293-listado-actualizado-aa9a19d50f0492f9a822ce5f47b4f33ee0e808e7.png"
+                    },
+                    {
+                      "name": "cp293-perfil-actualizado",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-293-·-DEF-27-08d7a-fil-del-titular-los-muestra\\attachments\\cp293-perfil-actualizado-189c64e7c192eab29e9184c3c3b78aca3c0eb3e8.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-45235437ccbce859f351",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "CP-358 · el modal rechaza un DNI de 7 dígitos y un DNI repetido sin cambiar el dato",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4039,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:50.157Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp358-dni-invalido",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-358-·-el-mod-bbccb-epetido-sin-cambiar-el-dato\\attachments\\cp358-dni-invalido-23e74c07e95241d3f18eeadf0a936bd9da630e09.png"
+                    },
+                    {
+                      "name": "cp358-dni-repetido",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-358-·-el-mod-bbccb-epetido-sin-cambiar-el-dato\\attachments\\cp358-dni-repetido-3de1fba8a0f5dc97dae28154e0b1f3166896b3bc.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-4f10ccaa1950b13d0a40",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "CP-359 · solo el administrador de la propia empresa edita el DNI",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "respuesta",
+                  "description": "sin sesión → 401"
+                },
+                {
+                  "type": "respuesta",
+                  "description": "trabajador → 403"
+                },
+                {
+                  "type": "respuesta",
+                  "description": "el propio titular → 403"
+                },
+                {
+                  "type": "respuesta",
+                  "description": "supervisor → 403"
+                },
+                {
+                  "type": "respuesta",
+                  "description": "administrador de otra empresa → 404"
+                },
+                {
+                  "type": "respuesta",
+                  "description": "administrador sobre sí mismo → 400"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 469,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:54.205Z",
+                  "annotations": [
+                    {
+                      "type": "respuesta",
+                      "description": "sin sesión → 401"
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "trabajador → 403"
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "el propio titular → 403"
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "supervisor → 403"
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "administrador de otra empresa → 404"
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "administrador sobre sí mismo → 400"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-3cca07bf228233adb4c7",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 113,
+          "column": 1
+        },
+        {
+          "title": "CP-360 · la API valida formato, duplicado y edición sobre un documento desactualizado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "respuesta",
+                  "description": "7 dígitos → 400 [\"El DNI debe tener 8 dígitos numéricos\"]"
+                },
+                {
+                  "type": "respuesta",
+                  "description": "con letras → 400 [\"El DNI debe tener 8 dígitos numéricos\"]"
+                },
+                {
+                  "type": "respuesta",
+                  "description": "9 dígitos → 400 [\"El DNI debe tener 8 dígitos numéricos\"]"
+                },
+                {
+                  "type": "respuesta",
+                  "description": "repetido → 409 \"El DNI ya está registrado en tu empresa\""
+                },
+                {
+                  "type": "respuesta",
+                  "description": "documento anterior desactualizado → 409 \"El documento cambió. Vuelve a abrir la edición.\""
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 281,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:54.693Z",
+                  "annotations": [
+                    {
+                      "type": "respuesta",
+                      "description": "7 dígitos → 400 [\"El DNI debe tener 8 dígitos numéricos\"]"
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "con letras → 400 [\"El DNI debe tener 8 dígitos numéricos\"]"
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "9 dígitos → 400 [\"El DNI debe tener 8 dígitos numéricos\"]"
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "repetido → 409 \"El DNI ya está registrado en tu empresa\""
+                    },
+                    {
+                      "type": "respuesta",
+                      "description": "documento anterior desactualizado → 409 \"El documento cambió. Vuelve a abrir la edición.\""
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-72bb17be3967779f1a45",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "CP-290 · API del perfil: consulta la cuenta y conserva el cambio de contraseña",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 206,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:54.984Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-305a5e20b79be321c871",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "title": "CP-294 · rechaza la contraseña actual incorrecta y conserva la vigente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2177,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:55.200Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp294-clave-incorrecta",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-294-·-rechaz-1ce8e-recta-y-conserva-la-vigente\\attachments\\cp294-clave-incorrecta-cd0eb64d053b4c2e1fbbbb5d3560c66e62e36bc4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-bcee24431c2a34d0ca86",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "title": "CP-295 · rechaza una confirmación distinta y conserva la vigente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2184,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:57.393Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp295-confirmacion-distinta",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-295-·-rechaz-f12c4-tinta-y-conserva-la-vigente\\attachments\\cp295-confirmacion-distinta-cc2e31aa9ec0356f3129ea1996e6526b932f1de7.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-3f59de743f2cd268b57e",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 175,
+          "column": 1
+        },
+        {
+          "title": "CP-296 · la confirmación vacía impide el cambio",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2330,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:16:59.585Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp296-confirmacion-vacia",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-296-·-la-confirmación-vacía-impide-el-cambio\\attachments\\cp296-confirmacion-vacia-b1f9a345c754a844aa79e01a27364e0b0de872ff.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-7726dfe47e0385177148",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 182,
+          "column": 1
+        },
+        {
+          "title": "CP-292 · CA1: el perfil confirma el cambio y solo acepta la contraseña nueva",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2219,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:17:01.925Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp292-confirmacion",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-292-·-CA1-el-42d01--acepta-la-contraseña-nueva\\attachments\\cp292-confirmacion-c0eee01a03426f7dcb466652b76fac6ca9e94ce7.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-8a3abbb2116e63aaeeb8",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "CP-361 · usabilidad del modal «Editar datos» a 375 px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "medidas",
+                  "description": "Cerrar 44×44 · nombres 295×42 · apellidos 295×42 · email 295×42 · dni 295×42 · Cancelar 142×42 · Guardar cambios 142×42"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3344,
+                  "error": {
+                    "message": "Error: controles por debajo de 44 px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 32\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"nombres\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"apellidos\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"email\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"dni\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Cancelar\",\u001b[39m\n\u001b[31m+     \"w\": 142,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Guardar cambios\",\u001b[39m\n\u001b[31m+     \"w\": 142,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: controles por debajo de 44 px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 32\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"nombres\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"apellidos\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"email\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"dni\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Cancelar\",\u001b[39m\n\u001b[31m+     \"w\": 142,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Guardar cambios\",\u001b[39m\n\u001b[31m+     \"w\": 142,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs:206:113",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                      "column": 113,
+                      "line": 206
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 204 |\u001b[39m     test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'medidas'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m medidas\u001b[33m.\u001b[39mmap((m) \u001b[33m=>\u001b[39m \u001b[32m`${m.n} ${m.w}×${m.h}`\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m' · '\u001b[39m) })\u001b[33m;\u001b[39m\n \u001b[90m 205 |\u001b[39m     expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m window\u001b[33m.\u001b[39minnerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 206 |\u001b[39m     \u001b[36mif\u001b[39m (ancho \u001b[33m<\u001b[39m \u001b[35m1440\u001b[39m) expect\u001b[33m.\u001b[39msoft(medidas\u001b[33m.\u001b[39mfilter((m) \u001b[33m=>\u001b[39m m\u001b[33m.\u001b[39mh \u001b[33m<\u001b[39m \u001b[35m44\u001b[39m \u001b[33m||\u001b[39m m\u001b[33m.\u001b[39mw \u001b[33m<\u001b[39m \u001b[35m44\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'controles por debajo de 44 px'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 207 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 208 |\u001b[39m     \u001b[36mawait\u001b[39m expect(dlg)\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m 209 |\u001b[39m   })\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                        "column": 113,
+                        "line": 206
+                      },
+                      "message": "Error: controles por debajo de 44 px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 32\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"nombres\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"apellidos\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"email\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"dni\",\u001b[39m\n\u001b[31m+     \"w\": 295,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Cancelar\",\u001b[39m\n\u001b[31m+     \"w\": 142,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Guardar cambios\",\u001b[39m\n\u001b[31m+     \"w\": 142,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  204 |     test.info().annotations.push({ type: 'medidas', description: medidas.map((m) => `${m.n} ${m.w}×${m.h}`).join(' · ') });\n  205 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);\n> 206 |     if (ancho < 1440) expect.soft(medidas.filter((m) => m.h < 44 || m.w < 44), 'controles por debajo de 44 px').toEqual([]);\n      |                                                                                                                 ^\n  207 |     await page.keyboard.press('Escape');\n  208 |     await expect(dlg).toBeHidden();\n  209 |   });\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs:206:113"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:17:04.155Z",
+                  "annotations": [
+                    {
+                      "type": "medidas",
+                      "description": "Cerrar 44×44 · nombres 295×42 · apellidos 295×42 · email 295×42 · dni 295×42 · Cancelar 142×42 · Guardar cambios 142×42"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "cp361-modal-375",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\attachments\\cp361-modal-375-767bdb7da7fd010e8101c2519620336930476b74.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\test-failed-7.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-d6fa7-dal-«Editar-datos»-a-375-px\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                    "column": 113,
+                    "line": 206
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-65f698660d3392699485",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 198,
+          "column": 3
+        },
+        {
+          "title": "CP-361 · usabilidad del modal «Editar datos» a 768 px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "medidas",
+                  "description": "Cerrar 44×44 · nombres 472×42 · apellidos 472×42 · email 472×42 · dni 472×42 · Cancelar 230×42 · Guardar cambios 230×42"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3338,
+                  "error": {
+                    "message": "Error: controles por debajo de 44 px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 32\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"nombres\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"apellidos\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"email\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"dni\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Cancelar\",\u001b[39m\n\u001b[31m+     \"w\": 230,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Guardar cambios\",\u001b[39m\n\u001b[31m+     \"w\": 230,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: controles por debajo de 44 px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 32\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"nombres\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"apellidos\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"email\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"dni\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Cancelar\",\u001b[39m\n\u001b[31m+     \"w\": 230,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Guardar cambios\",\u001b[39m\n\u001b[31m+     \"w\": 230,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs:206:113",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                      "column": 113,
+                      "line": 206
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 204 |\u001b[39m     test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'medidas'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m medidas\u001b[33m.\u001b[39mmap((m) \u001b[33m=>\u001b[39m \u001b[32m`${m.n} ${m.w}×${m.h}`\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m' · '\u001b[39m) })\u001b[33m;\u001b[39m\n \u001b[90m 205 |\u001b[39m     expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m window\u001b[33m.\u001b[39minnerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 206 |\u001b[39m     \u001b[36mif\u001b[39m (ancho \u001b[33m<\u001b[39m \u001b[35m1440\u001b[39m) expect\u001b[33m.\u001b[39msoft(medidas\u001b[33m.\u001b[39mfilter((m) \u001b[33m=>\u001b[39m m\u001b[33m.\u001b[39mh \u001b[33m<\u001b[39m \u001b[35m44\u001b[39m \u001b[33m||\u001b[39m m\u001b[33m.\u001b[39mw \u001b[33m<\u001b[39m \u001b[35m44\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'controles por debajo de 44 px'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 207 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 208 |\u001b[39m     \u001b[36mawait\u001b[39m expect(dlg)\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m 209 |\u001b[39m   })\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                        "column": 113,
+                        "line": 206
+                      },
+                      "message": "Error: controles por debajo de 44 px\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 32\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"nombres\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"apellidos\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"email\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"dni\",\u001b[39m\n\u001b[31m+     \"w\": 472,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Cancelar\",\u001b[39m\n\u001b[31m+     \"w\": 230,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"h\": 42,\u001b[39m\n\u001b[31m+     \"n\": \"Guardar cambios\",\u001b[39m\n\u001b[31m+     \"w\": 230,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  204 |     test.info().annotations.push({ type: 'medidas', description: medidas.map((m) => `${m.n} ${m.w}×${m.h}`).join(' · ') });\n  205 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);\n> 206 |     if (ancho < 1440) expect.soft(medidas.filter((m) => m.h < 44 || m.w < 44), 'controles por debajo de 44 px').toEqual([]);\n      |                                                                                                                 ^\n  207 |     await page.keyboard.press('Escape');\n  208 |     await expect(dlg).toBeHidden();\n  209 |   });\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs:206:113"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:17:08.930Z",
+                  "annotations": [
+                    {
+                      "type": "medidas",
+                      "description": "Cerrar 44×44 · nombres 472×42 · apellidos 472×42 · email 472×42 · dni 472×42 · Cancelar 230×42 · Guardar cambios 230×42"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "cp361-modal-768",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-3d02d-dal-«Editar-datos»-a-768-px\\attachments\\cp361-modal-768-acf033034dd68faae909f01e8f2afe2ff9b4f7e7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-3d02d-dal-«Editar-datos»-a-768-px\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-3d02d-dal-«Editar-datos»-a-768-px\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                    "column": 113,
+                    "line": 206
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-3a4e51537422546b15ef",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 198,
+          "column": 3
+        },
+        {
+          "title": "CP-361 · usabilidad del modal «Editar datos» a 1440 px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "medidas",
+                  "description": "Cerrar 32×32 · nombres 472×42 · apellidos 472×42 · email 472×42 · dni 472×42 · Cancelar 230×42 · Guardar cambios 230×42"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3184,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:17:13.157Z",
+                  "annotations": [
+                    {
+                      "type": "medidas",
+                      "description": "Cerrar 32×32 · nombres 472×42 · apellidos 472×42 · email 472×42 · dni 472×42 · Cancelar 230×42 · Guardar cambios 230×42"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "cp361-modal-1440",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-361-·-usabil-f284b-al-«Editar-datos»-a-1440-px\\attachments\\cp361-modal-1440-b0b915529a5f90c055e4fbb6885f40afa213cfff.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-e6df22f77d3c20703186",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 198,
+          "column": 3
+        },
+        {
+          "title": "CP-045 (HU-08) · se puede crear un usuario con carné de extranjería",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "respuesta",
+                  "description": "POST /usuarios con CE → 400 [\"El DNI es obligatorio para usuarios nuevos\",\"El DNI debe tener 8 dígitos numéricos\"]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 136,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs:216:20",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                      "column": 20,
+                      "line": 216
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 214 |\u001b[39m   \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api(a\u001b[33m.\u001b[39mcookie\u001b[33m,\u001b[39m \u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/usuarios'\u001b[39m\u001b[33m,\u001b[39m { nombres\u001b[33m:\u001b[39m \u001b[32m'Extranjero'\u001b[39m\u001b[33m,\u001b[39m apellidos\u001b[33m:\u001b[39m \u001b[32m'QA HU13'\u001b[39m\u001b[33m,\u001b[39m usuario\u001b[33m:\u001b[39m \u001b[32m'hu13.ce'\u001b[39m\u001b[33m,\u001b[39m tipoDocumento\u001b[33m:\u001b[39m \u001b[32m'CE'\u001b[39m\u001b[33m,\u001b[39m numeroDocumento\u001b[33m:\u001b[39m \u001b[32m'C12345678'\u001b[39m\u001b[33m,\u001b[39m rol\u001b[33m:\u001b[39m \u001b[32m'TRABAJADOR'\u001b[39m\u001b[33m,\u001b[39m sedeId\u001b[33m:\u001b[39m id(\u001b[35m31\u001b[39m)\u001b[33m,\u001b[39m areaId\u001b[33m:\u001b[39m id(\u001b[35m11\u001b[39m)\u001b[33m,\u001b[39m puestoId\u001b[33m:\u001b[39m id(\u001b[35m21\u001b[39m) })\u001b[33m;\u001b[39m\n \u001b[90m 215 |\u001b[39m   test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'respuesta'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[32m`POST /usuarios con CE → ${r.status} ${JSON.stringify(r.body.message ?? '')}`\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 216 |\u001b[39m   expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 217 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 218 |\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                        "column": 20,
+                        "line": 216
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n\n  214 |   const r = await api(a.cookie, 'POST', '/usuarios', { nombres: 'Extranjero', apellidos: 'QA HU13', usuario: 'hu13.ce', tipoDocumento: 'CE', numeroDocumento: 'C12345678', rol: 'TRABAJADOR', sedeId: id(31), areaId: id(11), puestoId: id(21) });\n  215 |   test.info().annotations.push({ type: 'respuesta', description: `POST /usuarios con CE → ${r.status} ${JSON.stringify(r.body.message ?? '')}` });\n> 216 |   expect(r.status).toBe(201);\n      |                    ^\n  217 | });\n  218 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs:216:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T16:17:16.566Z",
+                  "annotations": [
+                    {
+                      "type": "respuesta",
+                      "description": "POST /usuarios con CE → 400 [\"El DNI es obligatorio para usuarios nuevos\",\"El DNI debe tener 8 dígitos numéricos\"]"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-045-HU-08-·--ad7f0-io-con-carné-de-extranjería\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU13\\R2-216c6ae\\playwright-result\\qa_hu13_r2-CP-045-HU-08-·--ad7f0-io-con-carné-de-extranjería\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu13_r2.spec.cjs",
+                    "column": 20,
+                    "line": 216
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0df11b4e44c47302d88b-6d2f39f89541497f337a",
+          "file": "qa_hu13_r2.spec.cjs",
+          "line": 212,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T16:16:39.863Z",
+    "duration": 37154.244,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

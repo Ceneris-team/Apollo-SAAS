@@ -1,0 +1,22 @@
+$ pnpm run build && node --test dist/worker-runtime.test.js dist/generar-examen.test.js
+$ tsc -p tsconfig.json
+✔ ensambla los cinco juegos válidos en el orden del plan y confirma el trabajo (4.9625ms)
+✔ reintenta únicamente el bloque clasificacion con el error de validación (2.13ms)
+✔ reintenta únicamente el bloque orden con el error de validación (2.0692ms)
+✔ reintenta únicamente el bloque emparejar con el error de validación (2.6494ms)
+✔ reintenta únicamente el bloque verdadero_falso con el error de validación (0.8261ms)
+✔ reintenta únicamente el bloque escenario con el error de validación (1.0106ms)
+✔ registra el fallo definitivo después de dos respuestas inválidas y no guarda un examen parcial (0.7711ms)
+✔ rechaza un tipo de juego distinto al solicitado aunque el objeto sea válido (1.2558ms)
+✔ propaga una falla de proveedor sin guardar resultado ni confirmar el mensaje (1.0605ms)
+✔ dispatches a message to its registered worker handler (1.1396ms)
+✔ acknowledges a message only after its handler succeeds (1.0796ms)
+✔ does not acknowledge a message if its handler fails (0.7476ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.7276

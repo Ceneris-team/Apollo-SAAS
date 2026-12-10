@@ -1,0 +1,27 @@
+$ pnpm run build && node --test dist/schemas.test.js dist/salidas-ia.test.js
+$ tsc -p tsconfig.json
+✔ los esquemas atómicos recortan texto y rechazan valores fuera de límites (4.2903ms)
+✔ la cápsula de teoría valida sus preguntas, escenarios y referencia de origen (1.7192ms)
+✔ JuegoSchema discrimina y valida las cinco variantes (1.5506ms)
+✔ clasificación exige de 2 a 4 columnas y de 4 a 12 tarjetas (0.7287ms)
+✔ clasificación señala el ID exacto de la tarjeta con columna inexistente (0.3561ms)
+✔ orden admite pasos desordenados y exige posiciones únicas y correlativas (0.9271ms)
+✔ emparejar discrimina texto e imagen y comprueba el número de pares (0.7491ms)
+✔ verdadero o falso valida los límites de afirmaciones y del temporizador (1.2792ms)
+✔ escenario señala el nodo inicial y los destinos que falten (0.4061ms)
+✔ escenario rechaza ciclos, nodos desconectados y ramas de cuatro niveles (0.5474ms)
+✔ generarValidado devuelve el juego en el primer intento válido (1.613ms)
+✔ generarValidado envía la ruta del error al reintentar (1.4494ms)
+✔ generarValidado reintenta una vez ante JSON inválido y aborta antes del guardado (1.126ms)
+✔ generarValidado propaga errores del proveedor sin reintentarlos como errores de contenido (0.2534ms)
+✔ generarValidado valida esquemas de capacitación y cápsula con Zod y limpia bloques Markdown (0.9265ms)
+✔ job schema validates versioned messages and rejects unknown envelope fields (3.1151ms)
+✔ training input trims required text and defaults the minimum grade (1.0725ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.8599

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
+import '../src/bigint-json';
 import { AppModule } from '../src/app.module';
 import { hashPassword, verifyPassword } from '../src/auth/password';
 import { PrismaService } from '../src/prisma/prisma.service';
@@ -37,7 +38,7 @@ describe('QA APO-54 · HU-11 · PostgreSQL', () => {
 
   function sesionDe(respuesta: request.Response) {
     const cabeceras: string[] = ([] as string[]).concat(respuesta.headers['set-cookie'] ?? []);
-    const cookie = cabeceras.find((valor) => valor.startsWith('apollo_session='));
+    const cookie = cabeceras.find((valor) => valor.startsWith('apollo_access='));
     if (!cookie) throw new Error('El inicio no emitió una cookie de sesión');
     return cookie.split(';')[0];
   }
