@@ -1,0 +1,35 @@
+﻿node.exe : C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\oxlint@0.15.15\node_modules\oxlint\bin\oxlint:116
+En línea: 1 Carácter: 1
++ & "C:\Users\Elliot\AppData\Local\SIGMA-local\node-v24.22.3-win-x64/no ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Proyectos\AP...\bin\oxlint:116:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    throw result.error;
+    ^
+
+Error: spawnSync 
+C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@oxlint+win32-x64@0.15.15\node_modules\@oxlint\win32-x64\oxlint.exe 
+UNKNOWN
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at Object.spawnSync (node:child_process:929:24)
+    at Object.<anonymous> 
+(C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\oxlint@0.15.15\node_modules\oxlint\bin\oxlint:101:43)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'spawnSync C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\@oxlint+win32-x64@0.15.15\\node_modules\\
+@oxlint\\win32-x64\\oxlint.exe',
+  path: 'C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\@oxlint+win32-x64@0.15.15\\node_modules\\@oxlint\\win3
+2-x64\\oxlint.exe',
+  spawnargs: [ '.' ]
+}
+
+Node.js v24.22.3
+exit 1

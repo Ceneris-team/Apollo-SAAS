@@ -1,0 +1,8 @@
+﻿corepack : $ nest build
+En línea: 7 Carácter: 1
++ corepack pnpm run build *> "..\..\$E\api-build.txt"; "exit $LASTEXITC ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ nest build:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit 0

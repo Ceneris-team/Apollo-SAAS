@@ -1,0 +1,8 @@
+﻿node : La empresa no tiene un administrador activo.
+En línea: 5 Carácter: 23
++ ... n in 1,2) { node dist/scripts/seed-hu44.js --empresa qa-hu44-a --pues ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (La empresa no t...strador activo.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit 1

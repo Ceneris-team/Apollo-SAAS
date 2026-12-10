@@ -1,0 +1,35 @@
+﻿corepack : $ node --test scripts/*.test.cjs && vitest run src
+En línea: 9 Carácter: 1
++ corepack pnpm run test *> "$E\client-test.txt"; "exit $LASTEXITCODE"  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ node --test s... vitest run src:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+✔ un rechazo 403 detiene la carga sin reenviar el archivo (3.6916ms)
+✔ recupera una respuesta perdida sin retransmitir la parte recibida (3.3815ms)
+✔ retransmite una parte que realmente se perdió y completa (3.5265ms)
+✔ al reanudar conserva las partes previas (1.1363ms)
+✔ ajusta una diapositiva 16:9 al escenario sin deformarla (0.813ms)
+✔ el punto bajo el dedo queda quieto al ampliar (0.2873ms)
+✔ no deja franjas vacías al desplazar ni sale del rango de zoom (0.8335ms)
+✔ doble toque alterna entre ampliar y ver completa (0.1618ms)
+✔ elige la imagen más liviana que se ve nítida (0.19ms)
+✔ distingue deslizar de un movimiento vertical o corto (0.1311ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.6219
+
+ RUN  v5.1.2 C:/Proyectos/APOLO/Apollo-SAAS/apps/client
+
+
+ Test Files  5 passed (5)
+      Tests  14 passed (14)
+   Start at  10:22:51
+   Duration  4.71s (environment 50%, import 34%, tests 14%, transform 2%)
+
+exit 0

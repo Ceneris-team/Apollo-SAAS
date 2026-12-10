@@ -1,0 +1,20 @@
+﻿node.exe : [Nest] 25268  - 10/12/2026, 10:22:38 a. m.   ERROR [JobsWorker] Job 69af8e4b-ed35-4f44-8711-7723767a0e95 
+failed on attempt 4/4: Processor failed
+En línea: 1 Carácter: 1
++ & "C:\Users\Elliot\AppData\Local\SIGMA-local\node-v24.22.3-win-x64/no ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([Nest] 25268  -...rocessor failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[Nest] 25268  - 10/12/2026, 10:22:38 a. m.   ERROR [JobsWorker] Job 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on 
+attempt 1/4: Temporary processor failure
+[Nest] 21776  - 10/12/2026, 10:22:40 a. m.   ERROR [JobsService] Could not enqueue job 
+6239d36a-b0de-4324-9a66-87f9ab36b18a: Access denied
+
+Test Suites: 38 passed, 38 total
+Tests:       956 passed, 956 total
+Snapshots:   0 total
+Time:        14.133 s, estimated 20 s
+Ran all test suites.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU44\R3-216c6ae\api-jest.json
+exit 0

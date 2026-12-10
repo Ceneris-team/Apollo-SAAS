@@ -1,0 +1,70 @@
+OK   CP-243 · GET /mis-capacitaciones del trabajador Operario → 200 · hoy 2026-12-10 (Lima 2026-12-10)
+OK   CP-243 · Orden de grupos → PENDIENTE → EN_CURSO → SIN_INTENTOS → APROBADA
+OK   CP-243 · Orden dentro de cada grupo (vence antes primero; sin fecha al final; aprobadas más reciente primero) → Pendiente vencida hace 2 días | Pendiente vence hoy | Operario en curso (ex puesto) | Pendiente vence en 7 días | Pendiente vence en 8 días | Operario aprobada (ex puesto) | Común Operario y Electricista | Sin cápsulas | Pendiente sin fecha límite | Desaprobada 10 con intentos | En curso 50 % vence en 3 días | En curso cápsulas excedidas | Sin intentos vence en 5 días | Aprobada con 18.5 | Aprobada con 14 exacto
+OK   CP-243 · Resumen (sin contar el historial) → {"total":15,"pendientes":9,"enCurso":3,"sinIntentos":1,"aprobadas":2,"soloConsulta":0,"proximoVencimiento":{"id":"44440000-0000-4000-8000-000000000201","titulo":"HU44 Pendiente vencida hace 2 días","diasRestantes":-2}}
+OK   CP-244 · Todas traen avance.porcentaje y nota → 15/15
+OK   CP-244 · Pendiente sin avance → 0 % · 0/4 · nota null · restan 3
+OK   CP-244 · En curso 2 de 4 cápsulas → 50 % · 2/4 · nota null
+OK   CP-244 · Desaprobada con intentos (10 < 14, 1 de 3) → EN_CURSO · 100 % · nota 10/14 · restan 2
+OK   CP-244 · Sin intentos (9, 3 de 3) → SIN_INTENTOS · nota 9 · restan 0
+OK   CP-244 · Aprobada con la nota mínima exacta (14 = 14) → APROBADA · 100 %
+OK   CP-244 · Aprobada 18.5 con 3/4 cápsulas registradas → APROBADA · 100 % · 4/4 · nota 18.5
+OK   CP-244 · Cápsulas registradas (9) > total (4) → 100 % · 4/4
+OK   CP-244 · Capacitación sin cápsulas → 0 % · 0/0
+OK   CP-245 · Urgencia de «Pendiente vencida hace 2 días» → -2:VENCIDA
+OK   CP-245 · Urgencia de «Pendiente vence hoy» → 0:HOY
+OK   CP-245 · Urgencia de «Desaprobada 10 con intentos» → 1:PRONTO
+OK   CP-245 · Urgencia de «En curso 50 % vence en 3 días» → 3:PRONTO
+OK   CP-245 · Urgencia de «Pendiente vence en 7 días» → 7:PRONTO
+OK   CP-245 · Urgencia de «Pendiente vence en 8 días» → 8:null
+OK   CP-245 · Urgencia de «Pendiente sin fecha límite» → null:null
+OK   CP-245 · Urgencia de «Aprobada con 18.5» → 20:null
+OK   CP-245 · Urgencia de «Aprobada con 14 exacto» → -10:null
+OK   CP-245 · fechaLimite = hoy de Lima + días → 2026-12-10
+OK   CP-246 · No muestra la en revisión (sin avance) → ausente
+OK   CP-246 · No muestra la aprobada por revisor (no publicada) (sin avance) → ausente
+OK   CP-246 · No muestra la de la empresa B asignada a su puesto (sin avance) → ausente
+OK   CP-246 · Asignadas visibles del Operario (sin historial) → 15
+OK   CP-246 · Borrador asignado a su puesto actual con avance aprobado → ausente
+OK   CP-246 · Aprobada de una capacitación que no está asignada a su puesto → ausente
+OK   CP-246 · Otro trabajador del mismo puesto, sin avances → 200 · 15 · estados PENDIENTE · aprobadas 0
+OK   CP-247 · Trabajador que pasó de Operario a Electricista → 200 · Solo Electricista | Común Operario y Electricista | Operario aprobada (ex puesto) (historial) | Operario en curso (ex puesto) (historial)
+OK   CP-247 · En curso del puesto anterior (HU-16): solo consulta → soloConsulta true · posición 4/4 · urgencia null · resumen {"total":3,"pendientes":1,"enCurso":0,"sinIntentos":0,"aprobadas":2,"soloConsulta":1,"proximoVencimiento":{"id":"44440000-0000-4000-8000-000000000217","titulo":"HU44 Solo Electricista","diasRestantes":4}}
+OK   CP-247 · Asignada a los dos puestos y aprobada → 1 vez · historial false
+OK   CP-247 · Historial sin urgencia ni fecha → null · null
+OK   CP-246 · GET /mis-capacitaciones/:id/capsulas · borrador asignado (Rosa) → 404
+OK   CP-246 · Visor de diapositivas · borrador asignado (Rosa) → 404 · La capacitación no existe o no tienes acceso.
+OK   CP-246 · GET /mis-capacitaciones/:id/capsulas · curso solo de Electricista (Rosa) → 404
+OK   CP-246 · Visor de diapositivas · curso solo de Electricista (Rosa) → 404 · La capacitación no existe o no tienes acceso.
+OK   CP-246 · GET /mis-capacitaciones/:id/capsulas · en revisión (Rosa) → 404
+OK   CP-246 · Visor de diapositivas · en revisión (Rosa) → 404 · La capacitación no existe o no tienes acceso.
+OK   CP-246 · GET /mis-capacitaciones/:id/capsulas · aprobada de su puesto anterior (Luis) → 200
+OK   CP-246 · Visor de diapositivas · aprobada de su puesto anterior (Luis) → 400 · Esta cápsula no es de diapositivas.
+OK   CP-246 · GET /mis-capacitaciones/:id/capsulas · en curso de su puesto anterior (Luis) → 200
+OK   CP-246 · Visor de diapositivas · en curso de su puesto anterior (Luis) → 400 · Esta cápsula no es de diapositivas.
+OK   CP-246 · GET /mis-capacitaciones/:id/capsulas · asignada a su puesto (Rosa) → 200
+OK   CP-246 · Visor de diapositivas · asignada a su puesto (Rosa) → 400 · Esta cápsula no es de diapositivas.
+OK   CP-246 · GET /mis-capacitaciones/:id/capsulas · del puesto anterior sin avance (Luis) → 404
+OK   CP-246 · Visor de diapositivas · del puesto anterior sin avance (Luis) → 404 · La capacitación no existe o no tienes acceso.
+OK   CP-250 · Empresa B pide las cápsulas de una capacitación de A (con avance) → 404
+OBS  CP-248 · Trabajador sin puesto con una aprobada anterior → 200 · sinPuesto true · puesto null · 
+OK   CP-248 · Trabajador al día → 200 · {"total":1,"pendientes":0,"enCurso":0,"sinIntentos":0,"aprobadas":1,"soloConsulta":0,"proximoVencimiento":null}
+OK   CP-248 · Puesto sin asignaciones → 200 · 0 · sinPuesto false · continuar null
+OK   CP-249 · continuarId = en curso con actividad más reciente → 44440000-0000-4000-8000-000000000206
+OK   CP-249 · La respuesta no expone actualizadoEn ni datos de otros usuarios → ["id","titulo","descripcion","categoria","duracionMinutos","estado","avance","nota","fechaLimite","diasRestantes","urgencia","aprobadoEn","historial","obligatoria","soloConsulta"]
+OK   CP-250 · Sin sesión → 401
+OK   CP-250 · Rol ADMINISTRADOR_EMPRESA → 403
+OK   CP-250 · Rol SUPERVISOR → 403
+OK   CP-250 · Rol SUPERADMIN → 403
+OK   CP-250 · Trabajador de la empresa B → 200 · Curso de la empresa B
+OK   CP-250 · Empresa A no ve la capacitación de B asignada (por error de datos) a su puesto → ausente
+OK   CP-250 · Trabajador A con cabeceras de tenant B → 200 · 15
+OK   CP-250 · Métodos de escritura → 404,404,404,404
+OK   CP-250 · GET no escribe avances → 15/54 → 15/54
+OK   CP-251 · Fecha de hoy a las 23:30 del 02/12 en Lima (UTC 04:30) → 2026-12-02
+OK   CP-251 · Fecha de hoy a las 00:00 del 03/12 en Lima (UTC 05:00) → 2026-12-03
+OK   CP-251 · Fecha de hoy a las 00:00 del 02/12 en Lima (UTC 05:00) → 2026-12-02
+OK   CP-251 · Límite 02/12 consultado a las 23:30 del 02/12 en Lima → HOY
+OK   CP-245 · Urgencia de una SIN_INTENTOS que vence en 5 días → 5:PRONTO
+
+67/68 aprobadas · 0 fallidas · 1 observaciones

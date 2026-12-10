@@ -1,0 +1,1308 @@
+[10:11:55] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"c7e6244a-a06e-4453-b100-f7b685bb23b8","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000211/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":48}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:55] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"8b709f57-ddf1-416c-a14b-ae7394db9d66","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000211/capsulas/5f188bdf-d9ba-46f6-b520-e32bbd33d18c/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":42}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:55] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f9b99459-61d8-4f57-8e1a-790eb0d4db76","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000217/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":40}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:56] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"9a42f74c-5383-4764-aacb-fbe78ee37585","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000217/capsulas/6b992411-1a2c-4617-b236-d4a4aae17ade/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":40}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:56] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"0ef7b51e-92a2-4847-9040-9c36eec37cf0","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000212/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":45}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:56] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"e00e90f7-1063-497f-a47e-3115d7f09ca0","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000212/capsulas/77dda393-d1bd-47d1-a90f-c9b7bab13c3d/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":55}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:57] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"b39d6e70-4310-4b6b-96d6-129a080ab40a","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000219/capsulas/dc3dfa86-cc56-4f2c-a011-bed527eadf74/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":122}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:11:57] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"4d6f0de1-eeb6-4dce-9a33-e29124e0657e","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000218/capsulas/72ee9aa7-8712-40c9-96a7-36dd883e4b98/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":74}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:11:58] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"ca815870-70c5-40f0-8537-7de0d61cd4d9","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/aaa5e7fd-555f-4c85-b0d2-43fb6e23e505/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":74}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:11:58] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"c1b96dfe-9844-4d76-b85c-efa06beed1c5","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":59}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:58] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"3c3b901a-2155-4c2e-8fac-4ed9c5e1a255","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/aaa5e7fd-555f-4c85-b0d2-43fb6e23e505/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":39}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:58] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"a255d2d7-9f78-4282-9cd6-ad114ad64af8","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000109","empresaId":"44440000-0000-4000-8000-000000000002","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":36}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:11:58] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"0e53df11-44db-43a5-8132-6c9219f17989","method":"GET","url":"/api/mis-capacitaciones"},"res":{"statusCode":401},"responseTime":1}[39m
+[10:11:58] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"7a495a40-3543-4ef4-a5a7-94fe37b29f92","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000101","empresaId":"44440000-0000-4000-8000-000000000001","rol":"ADMINISTRADOR_EMPRESA","res":{"statusCode":403},"responseTime":14}[39m
+[10:11:58] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"e9ddf483-d517-41c6-a0c3-d4a3303fd60e","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":13}[39m
+[10:11:58] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f2725d2a-caac-44b3-aa40-af2ba3563f14","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"8b06890f-2681-402a-86c9-06963f922cac","empresaId":"plataforma","rol":"SUPERADMIN","res":{"statusCode":403},"responseTime":12}[39m
+[10:11:58] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"75630723-852e-4936-9e76-9bf9b2d32666","method":"POST","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:11:58] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"6cd78b53-2fc1-46f0-848e-ee323bc5487d","method":"PUT","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:11:58] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f06d3849-2f75-4114-a68b-d877fe3c71b2","method":"PATCH","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:11:58] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"428eb087-7b76-4052-97b3-10dbc12e431c","method":"DELETE","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:12:30] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"1f1eb716-34fe-42f8-a0a0-64c9c3694955","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000211/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":29}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:30] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"ec831adc-090e-4df0-83a3-e2c2ba1807f7","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000211/capsulas/5f188bdf-d9ba-46f6-b520-e32bbd33d18c/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":29}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:30] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"9cee42a2-51da-42a1-bffc-8eeb6e329e46","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000217/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":25}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:30] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f38d1430-92bc-4308-b5bf-bfac338f822b","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000217/capsulas/6b992411-1a2c-4617-b236-d4a4aae17ade/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":23}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:30] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"9a820628-627a-423b-a0ea-fa83f536d5bf","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000212/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":22}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:31] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"b1a21951-7aa0-4dcc-8b62-89b849a200a1","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000212/capsulas/77dda393-d1bd-47d1-a90f-c9b7bab13c3d/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":39}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:31] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"fc3fb23f-4358-4751-8286-712a7ce87633","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000219/capsulas/dc3dfa86-cc56-4f2c-a011-bed527eadf74/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":50}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:12:31] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"5fa9527d-24af-47b9-88c5-b6bb7a71034e","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000218/capsulas/72ee9aa7-8712-40c9-96a7-36dd883e4b98/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":47}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:12:32] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"e5379fa1-00b8-48f0-8cdc-707144d3f77b","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/aaa5e7fd-555f-4c85-b0d2-43fb6e23e505/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":50}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:12:32] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"1a8a9c34-2b08-4111-8f28-517ccb5f3013","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":44}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:32] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"3e6c0d7d-7e89-42da-a6db-36ed7bece16f","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/aaa5e7fd-555f-4c85-b0d2-43fb6e23e505/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":30}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:32] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"c34d991c-b0fb-4eb1-a2eb-056b13853a51","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000109","empresaId":"44440000-0000-4000-8000-000000000002","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":32}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:32] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"3f7f239a-0661-4b07-a893-9ceff53ccc7f","method":"GET","url":"/api/mis-capacitaciones"},"res":{"statusCode":401},"responseTime":1}[39m
+[10:12:32] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"0da67081-6497-45a2-a469-c7d6070a6e80","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000101","empresaId":"44440000-0000-4000-8000-000000000001","rol":"ADMINISTRADOR_EMPRESA","res":{"statusCode":403},"responseTime":21}[39m
+[10:12:32] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"97eece15-cdea-49a1-9a35-81ea0b2ea3f3","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":24}[39m
+[10:12:32] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"4ca007c9-a385-4cad-8cf1-6396e9affa8f","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"8b06890f-2681-402a-86c9-06963f922cac","empresaId":"plataforma","rol":"SUPERADMIN","res":{"statusCode":403},"responseTime":20}[39m
+[10:12:32] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"fa0ec38a-e504-44eb-a75a-5e794f524982","method":"POST","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:12:32] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"72c5f4fd-f11c-4daa-8536-ca2bf68334a7","method":"PUT","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:12:32] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"cf9a119b-8b4e-4f26-baaf-20ad1f4751e4","method":"PATCH","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:12:32] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"bd0ebe24-70d3-4701-a026-8fdfb3ea6354","method":"DELETE","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:12:37] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"79217605-2044-45fa-b2b7-e2c311bfd9ee","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000211/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":58}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:37] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"4100d008-5506-4405-b3fb-8f7512139a7f","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000211/capsulas/5f188bdf-d9ba-46f6-b520-e32bbd33d18c/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":40}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:37] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"6b6bbe7c-8256-4e0b-a23f-0f088bccadff","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000217/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":46}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:38] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"56377591-86bc-4e69-8cb8-c0971f5de644","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000217/capsulas/6b992411-1a2c-4617-b236-d4a4aae17ade/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":45}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:38] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f458ceaf-4b3c-45af-8188-ab64355a1711","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000212/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":38}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:38] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"263f286a-a0ff-4906-ada7-edb37f7e022b","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000212/capsulas/77dda393-d1bd-47d1-a90f-c9b7bab13c3d/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":40}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:38] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"21bf7232-6f1c-4ce5-b71d-56ff77050c04","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000219/capsulas/dc3dfa86-cc56-4f2c-a011-bed527eadf74/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":53}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:12:39] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"b350d443-5867-4749-b6b0-0042663cba85","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000218/capsulas/72ee9aa7-8712-40c9-96a7-36dd883e4b98/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":52}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:12:39] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"87a0fd7a-f20f-45e0-a368-10cf355bf110","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/aaa5e7fd-555f-4c85-b0d2-43fb6e23e505/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":57}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:12:39] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"10e942d4-2848-49cd-902a-abbad697ea7d","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":51}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:39] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"59ba346e-6f55-466f-8d91-9498fb25a5e4","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/aaa5e7fd-555f-4c85-b0d2-43fb6e23e505/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":48}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:39] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"55702f24-f435-46af-97c7-a58935241d3b","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000109","empresaId":"44440000-0000-4000-8000-000000000002","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":43}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:12:40] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"edb0cdc5-30cf-4ac0-a581-4592e8c1f428","method":"GET","url":"/api/mis-capacitaciones"},"res":{"statusCode":401},"responseTime":1}[39m
+[10:12:40] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"192ee94f-1fe9-44f6-bab9-e05c8daee6d2","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000101","empresaId":"44440000-0000-4000-8000-000000000001","rol":"ADMINISTRADOR_EMPRESA","res":{"statusCode":403},"responseTime":23}[39m
+[10:12:40] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"b3c64140-411c-43cd-bb0e-8e3ecb93cf22","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":27}[39m
+[10:12:40] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"a2e185eb-2c53-4d97-9888-d514210493e2","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"8b06890f-2681-402a-86c9-06963f922cac","empresaId":"plataforma","rol":"SUPERADMIN","res":{"statusCode":403},"responseTime":20}[39m
+[10:12:40] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"fda20729-e075-4346-a90a-30b971ff66b9","method":"POST","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:12:40] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"ebb54873-626d-4990-abec-04d8b792670b","method":"PUT","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:12:40] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"4e10a3c1-a794-4c16-acbc-7118fe7311c6","method":"PATCH","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:12:40] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"e4458fd4-7176-432a-b5cf-e543a894155b","method":"DELETE","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:13:02] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"25da5f86-cc77-4de7-b817-98fb9a671de8","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000211/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":50}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:03] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"d18d69f6-dfc1-4eeb-aa07-cef38d9857c8","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000211/capsulas/bce55240-915e-4118-88b4-9e63eaef716b/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":38}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:03] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f85b8262-7c11-48a4-83f4-fa0a77e4169d","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000217/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":38}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:03] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"bded7900-d477-465a-a26e-76107a65fbef","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000217/capsulas/d8298704-056e-45ab-9fec-985de4f3b07c/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":42}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:03] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"3f10d462-78aa-44b5-9d35-575b720d5405","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000212/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":55}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:03] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"16921792-a95d-4cbc-b44e-303bc961c093","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000212/capsulas/22dcba59-c6ea-4823-95c9-ad89dc7bfe78/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":67}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:04] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"eaca4688-97be-4fcb-beee-240777245412","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000219/capsulas/56ce88a2-5df8-43d1-9e6b-e7a7ce9d4aaa/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":57}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:13:05] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"862de9c1-c08d-4673-bbbd-67e246a561f9","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000218/capsulas/ba7c3cdd-b7fa-4bdf-be2d-b1555f6948bb/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":102}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:13:05] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"fdd50da5-22f4-47bc-aa15-1c272612e8a3","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/e962fcf8-11d6-4ca4-a839-b03306745e5b/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":52}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:13:05] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"87d7db1e-1dd6-442d-a308-2bfe6e49b984","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":50}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:05] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f30adfec-10b7-4cfb-97be-da9d761a9335","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/e962fcf8-11d6-4ca4-a839-b03306745e5b/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":33}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:05] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"b32c8322-29cf-4e8a-b7c9-d6fabddb891f","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000109","empresaId":"44440000-0000-4000-8000-000000000002","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":34}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:05] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"d31bf0d7-1161-4d61-b435-e506d859cdda","method":"GET","url":"/api/mis-capacitaciones"},"res":{"statusCode":401},"responseTime":0}[39m
+[10:13:06] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"15ddc29c-43ea-4c95-9301-ea3f3dab7f7c","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000101","empresaId":"44440000-0000-4000-8000-000000000001","rol":"ADMINISTRADOR_EMPRESA","res":{"statusCode":403},"responseTime":27}[39m
+[10:13:06] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"c94c250f-bd07-4f87-90f4-11969a8d15cd","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":20}[39m
+[10:13:06] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"afe80fe3-ad53-4057-b103-365b01ad56fc","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"8b06890f-2681-402a-86c9-06963f922cac","empresaId":"plataforma","rol":"SUPERADMIN","res":{"statusCode":403},"responseTime":19}[39m
+[10:13:06] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"ceb7bf85-a0f7-41e0-b0b6-1382d4031ae2","method":"POST","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:13:06] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"7cb62a1b-0af6-4764-99bd-f385d5e5e96f","method":"PUT","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:13:06] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"44a2f4dc-407c-45b3-a2ac-cd6236e4c07c","method":"PATCH","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":0}[39m
+[10:13:06] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"3bd9ba0b-d473-4f14-becb-e4b8e6ff2a02","method":"DELETE","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:13:09] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"653e996b-7713-4418-a7d2-5e6f9f8c9106","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000211/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":47}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:09] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"67bb3678-6ac2-46f8-8748-20a7789cd90a","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000211/capsulas/bce55240-915e-4118-88b4-9e63eaef716b/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":71}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:10] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"a1a23773-9a09-47ec-8c6c-1ace5164209d","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000217/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":40}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:10] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"c7f70c2c-0fdd-41ad-a5e9-d9b356ab476a","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000217/capsulas/d8298704-056e-45ab-9fec-985de4f3b07c/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":36}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:10] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"aa0628c0-2ee4-4698-87df-a47b5110706d","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000212/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":37}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:10] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"bb0324cc-2d15-4bf7-bbd6-ef1f803cb086","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000212/capsulas/22dcba59-c6ea-4823-95c9-ad89dc7bfe78/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":36}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:11] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"7c944557-64ce-4147-a807-8200506e9bf9","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000219/capsulas/56ce88a2-5df8-43d1-9e6b-e7a7ce9d4aaa/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":69}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:13:11] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"1abae2f4-4214-450e-ab5d-5b286cd2cfcf","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000218/capsulas/ba7c3cdd-b7fa-4bdf-be2d-b1555f6948bb/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":74}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:13:12] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"a02e8de4-7b71-4cbb-b4a2-118d934222b7","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/e962fcf8-11d6-4ca4-a839-b03306745e5b/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000103","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":400},"responseTime":116}[39m
+    err: {
+      "type": "BadRequestException",
+      "message": "Esta cápsula no es de diapositivas.",
+      "stack":
+          BadRequestException: Esta cápsula no es de diapositivas.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:60:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "Esta cápsula no es de diapositivas.",
+        "stack":
+            
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "status": 400,
+      "options": {},
+      "name": "BadRequestException"
+    }
+[10:13:12] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"cb6ef669-34bc-47a5-96ae-868829120614","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":118}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:12] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"6049e08c-0fab-4244-8d62-98eb7f1dede4","method":"GET","url":"/api/capacitaciones/44440000-0000-4000-8000-000000000201/capsulas/e962fcf8-11d6-4ca4-a839-b03306745e5b/diapositivas"},"usuarioId":"44440000-0000-4000-8000-000000000104","empresaId":"44440000-0000-4000-8000-000000000001","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":46}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at DiapositivasService.listar (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\capsulas\diapositivas.service.js:48:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:12] [33mWARN[39m: [36mrequest errored[39m [90m{"servicio":"api","entorno":"local","req":{"id":"1991b684-ad90-4b06-a381-02156055bb93","method":"GET","url":"/api/mis-capacitaciones/44440000-0000-4000-8000-000000000201/capsulas"},"usuarioId":"44440000-0000-4000-8000-000000000109","empresaId":"44440000-0000-4000-8000-000000000002","rol":"TRABAJADOR","res":{"statusCode":404},"responseTime":51}[39m
+    err: {
+      "type": "NotFoundException",
+      "message": "La capacitación no existe o no tienes acceso.",
+      "stack":
+          NotFoundException: La capacitación no existe o no tienes acceso.
+              at MisCapacitacionesService.capsulas (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\dist\mis-capacitaciones\mis-capacitaciones.service.js:194:19)
+              at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+              at async C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\router\router-execution-context.js:69:46
+      "response": {
+        "type": "Object",
+        "message": "La capacitación no existe o no tienes acceso.",
+        "stack":
+            
+        "error": "Not Found",
+        "statusCode": 404
+      },
+      "status": 404,
+      "options": {},
+      "name": "NotFoundException"
+    }
+[10:13:12] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"833d809d-ffb3-448e-940b-ea743e1dfe0f","method":"GET","url":"/api/mis-capacitaciones"},"res":{"statusCode":401},"responseTime":1}[39m
+[10:13:12] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f86c2cb0-9ac9-4ef1-9322-aaecd6fc029b","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000101","empresaId":"44440000-0000-4000-8000-000000000001","rol":"ADMINISTRADOR_EMPRESA","res":{"statusCode":403},"responseTime":25}[39m
+[10:13:13] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"e6ec2313-12fb-4fca-9804-198dd4f52b70","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":28}[39m
+[10:13:13] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"1680cee7-8f30-4f4e-9b98-b8ca2356d99f","method":"GET","url":"/api/mis-capacitaciones"},"usuarioId":"8b06890f-2681-402a-86c9-06963f922cac","empresaId":"plataforma","rol":"SUPERADMIN","res":{"statusCode":403},"responseTime":23}[39m
+[10:13:13] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"b5728318-7451-42d6-97ac-a3c41ed21d31","method":"POST","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:13:13] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"5302c925-bd1e-47f6-87ff-80cbe67432cf","method":"PUT","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:13:13] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"f51a3cca-abb2-4cc7-8f9e-ea67202d7c67","method":"PATCH","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:13:13] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"7db76f6c-a5bf-4d62-bfa0-70856a1df67a","method":"DELETE","url":"/api/mis-capacitaciones"},"res":{"statusCode":404},"responseTime":1}[39m
+[10:18:56] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"2321a5d2-e1d8-4e6f-83ec-f5a60ab7f592","method":"GET","url":"/api/espacios/equipo"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":14}[39m
+[10:18:57] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"d78aa996-e660-4198-a80c-d308ebb71d13","method":"GET","url":"/api/espacios/equipo"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":15}[39m
+[10:21:03] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"337c789d-22bc-49b3-baf4-02dcb7b1cf8c","method":"GET","url":"/api/espacios/equipo"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":22}[39m
+[10:21:04] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"af4d108e-3f1a-4a2a-9f7a-67f6859fd44e","method":"GET","url":"/api/espacios/equipo"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":36}[39m
+[10:22:18] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"4f72c45c-c7a0-4d66-b7db-9d3b31128281","method":"GET","url":"/api/espacios/equipo"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":18}[39m
+[10:22:19] [33mWARN[39m: [36mrequest completed[39m [90m{"servicio":"api","entorno":"local","req":{"id":"42d48283-8efd-486c-944f-f08f0d2c877b","method":"GET","url":"/api/espacios/equipo"},"usuarioId":"44440000-0000-4000-8000-000000000102","empresaId":"44440000-0000-4000-8000-000000000001","rol":"SUPERVISOR","res":{"statusCode":403},"responseTime":18}[39m
+(node:24820) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

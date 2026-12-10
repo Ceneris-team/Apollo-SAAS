@@ -1,0 +1,429 @@
+{
+  "trabajador": {
+    "nombres": "Rosa",
+    "puesto": "Operario de planta"
+  },
+  "hoy": "2026-12-10",
+  "sinPuesto": false,
+  "resumen": {
+    "total": 15,
+    "pendientes": 9,
+    "enCurso": 3,
+    "sinIntentos": 1,
+    "aprobadas": 2,
+    "soloConsulta": 0,
+    "proximoVencimiento": {
+      "id": "44440000-0000-4000-8000-000000000201",
+      "titulo": "HU44 Pendiente vencida hace 2 días",
+      "diasRestantes": -2
+    }
+  },
+  "continuarId": "44440000-0000-4000-8000-000000000206",
+  "capacitaciones": [
+    {
+      "id": "44440000-0000-4000-8000-000000000201",
+      "titulo": "HU44 Pendiente vencida hace 2 días",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-08",
+      "diasRestantes": -2,
+      "urgencia": "VENCIDA",
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000202",
+      "titulo": "HU44 Pendiente vence hoy",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 45,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-10",
+      "diasRestantes": 0,
+      "urgencia": "HOY",
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000218",
+      "titulo": "HU44 Operario en curso (ex puesto)",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-16",
+      "diasRestantes": 6,
+      "urgencia": "PRONTO",
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000203",
+      "titulo": "HU44 Pendiente vence en 7 días",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Calidad",
+      "duracionMinutos": 60,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-17",
+      "diasRestantes": 7,
+      "urgencia": "PRONTO",
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000204",
+      "titulo": "HU44 Pendiente vence en 8 días",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Calidad",
+      "duracionMinutos": 90,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-18",
+      "diasRestantes": 8,
+      "urgencia": null,
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000219",
+      "titulo": "HU44 Operario aprobada (ex puesto)",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-19",
+      "diasRestantes": 9,
+      "urgencia": null,
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000222",
+      "titulo": "HU44 Común Operario y Electricista",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-22",
+      "diasRestantes": 12,
+      "urgencia": null,
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000214",
+      "titulo": "HU44 Sin cápsulas",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 0
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2027-01-09",
+      "diasRestantes": 30,
+      "urgencia": null,
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000205",
+      "titulo": "HU44 Pendiente sin fecha límite",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Ambiental",
+      "duracionMinutos": 20,
+      "estado": "PENDIENTE",
+      "avance": {
+        "porcentaje": 0,
+        "completadas": 0,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": null,
+      "diasRestantes": null,
+      "urgencia": null,
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000207",
+      "titulo": "HU44 Desaprobada 10 con intentos",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "EN_CURSO",
+      "avance": {
+        "porcentaje": 100,
+        "completadas": 4,
+        "total": 4
+      },
+      "nota": {
+        "mejor": 10,
+        "minima": 14,
+        "intentosUsados": 1,
+        "intentosMaximos": 3,
+        "intentosRestantes": 2
+      },
+      "fechaLimite": "2026-12-11",
+      "diasRestantes": 1,
+      "urgencia": "PRONTO",
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000206",
+      "titulo": "HU44 En curso 50 % vence en 3 días",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "EN_CURSO",
+      "avance": {
+        "porcentaje": 50,
+        "completadas": 2,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-13",
+      "diasRestantes": 3,
+      "urgencia": "PRONTO",
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000215",
+      "titulo": "HU44 En curso cápsulas excedidas",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "EN_CURSO",
+      "avance": {
+        "porcentaje": 100,
+        "completadas": 4,
+        "total": 4
+      },
+      "nota": {
+        "mejor": null,
+        "minima": 14,
+        "intentosUsados": 0,
+        "intentosMaximos": 3,
+        "intentosRestantes": 3
+      },
+      "fechaLimite": "2026-12-25",
+      "diasRestantes": 15,
+      "urgencia": null,
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000208",
+      "titulo": "HU44 Sin intentos vence en 5 días",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "SIN_INTENTOS",
+      "avance": {
+        "porcentaje": 100,
+        "completadas": 4,
+        "total": 4
+      },
+      "nota": {
+        "mejor": 9,
+        "minima": 14,
+        "intentosUsados": 3,
+        "intentosMaximos": 3,
+        "intentosRestantes": 0
+      },
+      "fechaLimite": "2026-12-15",
+      "diasRestantes": 5,
+      "urgencia": "PRONTO",
+      "aprobadoEn": null,
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000210",
+      "titulo": "HU44 Aprobada con 18.5",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "APROBADA",
+      "avance": {
+        "porcentaje": 100,
+        "completadas": 4,
+        "total": 4
+      },
+      "nota": {
+        "mejor": 18.5,
+        "minima": 14,
+        "intentosUsados": 2,
+        "intentosMaximos": 3,
+        "intentosRestantes": 1
+      },
+      "fechaLimite": "2026-12-30",
+      "diasRestantes": 20,
+      "urgencia": null,
+      "aprobadoEn": "2026-12-08T15:13:00.373Z",
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    },
+    {
+      "id": "44440000-0000-4000-8000-000000000209",
+      "titulo": "HU44 Aprobada con 14 exacto",
+      "descripcion": "Curso QA HU-44",
+      "categoria": "Seguridad",
+      "duracionMinutos": 30,
+      "estado": "APROBADA",
+      "avance": {
+        "porcentaje": 100,
+        "completadas": 4,
+        "total": 4
+      },
+      "nota": {
+        "mejor": 14,
+        "minima": 14,
+        "intentosUsados": 1,
+        "intentosMaximos": 3,
+        "intentosRestantes": 2
+      },
+      "fechaLimite": "2026-11-30",
+      "diasRestantes": -10,
+      "urgencia": null,
+      "aprobadoEn": "2026-11-28T15:13:00.373Z",
+      "historial": false,
+      "obligatoria": true,
+      "soloConsulta": false
+    }
+  ]
+}

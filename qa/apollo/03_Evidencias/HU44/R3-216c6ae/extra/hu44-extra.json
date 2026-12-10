@@ -1,0 +1,98 @@
+[
+  {
+    "cp": "CP-258",
+    "nombre": "celular_375: «Constancia de muestra» ≥ 44 px",
+    "esperado": "≥ 44 × 44 px",
+    "obtenido": "188×42",
+    "resultado": "Fallido",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "celular_375: pestañas de navegación ≥ 44 px",
+    "esperado": "0 de 3 por debajo",
+    "obtenido": "0 de 3",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "celular_375: «Ver diapositivas» ≥ 44 px",
+    "esperado": "≥ 44 × 44 px",
+    "obtenido": "123×44",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-258_diapositivas_celular_375.png"
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "celular_375: «X» del recorrido",
+    "esperado": "≥ 44 × 44 px",
+    "obtenido": "44×44",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-258_diapositivas_celular_375.png"
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "celular_375: «X» del modal «Nuevo usuario» (compartido)",
+    "esperado": "≥ 44 × 44 px, sin desborde",
+    "obtenido": "44×44 · desborde 0 px",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-258_modal_admin_celular_375.png"
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "tablet_768: «Constancia de muestra» ≥ 44 px",
+    "esperado": "≥ 44 × 44 px",
+    "obtenido": "188×42",
+    "resultado": "Fallido",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "tablet_768: pestañas de navegación ≥ 44 px",
+    "esperado": "0 de 3 por debajo",
+    "obtenido": "0 de 3",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "tablet_768: «Ver diapositivas» ≥ 44 px",
+    "esperado": "≥ 44 × 44 px",
+    "obtenido": "123×44",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-258_diapositivas_tablet_768.png"
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "tablet_768: «X» del recorrido",
+    "esperado": "≥ 44 × 44 px",
+    "obtenido": "44×44",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-258_diapositivas_tablet_768.png"
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "tablet_768: «X» del modal «Nuevo usuario» (compartido)",
+    "esperado": "≥ 44 × 44 px, sin desborde",
+    "obtenido": "44×44 · desborde 0 px",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-258_modal_admin_tablet_768.png"
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "pc_1440: «X» del recorrido",
+    "esperado": "32 × 32 (PC sin cambio)",
+    "obtenido": "32×32",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-258_diapositivas_pc_1440.png"
+  },
+  {
+    "cp": "CP-258",
+    "nombre": "pc_1440: «X» del modal «Nuevo usuario» (compartido)",
+    "esperado": "32 × 32, sin desborde",
+    "obtenido": "32×32 · desborde 0 px",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-258_modal_admin_pc_1440.png"
+  }
+]

@@ -1,0 +1,14 @@
+FAIL CP-258 · celular_375: «Constancia de muestra» ≥ 44 px → 188×42
+OK   CP-258 · celular_375: pestañas de navegación ≥ 44 px → 0 de 3
+OK   CP-258 · celular_375: «Ver diapositivas» ≥ 44 px → 123×44
+OK   CP-258 · celular_375: «X» del recorrido → 44×44
+OK   CP-258 · celular_375: «X» del modal «Nuevo usuario» (compartido) → 44×44 · desborde 0 px
+FAIL CP-258 · tablet_768: «Constancia de muestra» ≥ 44 px → 188×42
+OK   CP-258 · tablet_768: pestañas de navegación ≥ 44 px → 0 de 3
+OK   CP-258 · tablet_768: «Ver diapositivas» ≥ 44 px → 123×44
+OK   CP-258 · tablet_768: «X» del recorrido → 44×44
+OK   CP-258 · tablet_768: «X» del modal «Nuevo usuario» (compartido) → 44×44 · desborde 0 px
+OK   CP-258 · pc_1440: «X» del recorrido → 32×32
+OK   CP-258 · pc_1440: «X» del modal «Nuevo usuario» (compartido) → 32×32 · desborde 0 px
+
+10/12 aprobadas

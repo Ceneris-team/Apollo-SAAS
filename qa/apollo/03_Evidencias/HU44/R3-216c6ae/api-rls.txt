@@ -1,0 +1,16 @@
+﻿corepack : $ node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand 
+--testRegex=rls.integration.test.ts
+En línea: 6 Carácter: 1
++ corepack pnpm run test:rls *> "$E\api-rls.txt"; "exit $LASTEXITCODE"  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ node --experi...gration.test.ts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(node:4732) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        1.088 s
+Ran all test suites.
+exit 0
