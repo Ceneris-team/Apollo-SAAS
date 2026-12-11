@@ -614,6 +614,15 @@ enum EstadoRender {
   ERROR
 }
 
+/// HT-12: transcodificación de video a HLS adaptativo.
+enum EstadoVideo {
+  NO_APLICA
+  PENDIENTE
+  PROCESANDO
+  LISTO
+  ERROR
+}
+
 model MaterialCapacitacion {
   id               String         @id @default(uuid()) @db.Uuid
   empresaId        String         @map("empresa_id") @db.Uuid
@@ -646,10 +655,20 @@ model MaterialCapacitacion {
   renderIntentos   Int            @default(0) @map("render_intentos")
   renderLeaseHasta DateTime?      @map("render_lease_hasta")
   renderLeaseToken String?        @map("render_lease_token") @db.Uuid
+  /// HT-12: estado y salidas del trabajo MediaConvert.
+  videoEstado       EstadoVideo   @default(NO_APLICA) @map("video_estado")
+  videoMotivo       String?       @map("video_motivo") @db.VarChar(500)
+  videoJobId        String?       @map("video_job_id")
+  videoManifestKey  String?       @map("video_manifest_key")
+  videoThumbnailKey String?       @map("video_thumbnail_key")
+  videoIntentos     Int           @default(0) @map("video_intentos")
+  videoLeaseHasta   DateTime?     @map("video_lease_hasta")
+  videoLeaseToken   String?       @map("video_lease_token") @db.Uuid
 
   @@unique([capacitacionId, clienteId])
   @@index([empresaId])
   @@index([renderEstado, renderLeaseHasta])
+  @@index([videoEstado, videoLeaseHasta])
   @@index([estado, leaseHasta])
   @@map("materiales_capacitacion")
 }

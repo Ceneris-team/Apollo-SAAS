@@ -7,7 +7,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import { MSJ_NO_A_SI_MISMO, UsuariosService } from '../usuarios.service';
+import { catalogoEliminado, MSJ_NO_A_SI_MISMO, UsuariosService } from '../usuarios.service';
 import type { CambiarPuestoDto } from './cambio-puesto.dto';
 import {
   calcularImpacto,
@@ -142,61 +142,67 @@ export class CambioPuestoService {
     const destino = await this.nombresDestino(empresaId, dto);
     const loteId = masivo ? randomUUID() : null;
 
-    return this.prisma.$transaction(
-      async (tx) => {
-        // Bloquea las filas: otro cambio simultáneo no puede dejar un historial con datos viejos.
-        await tx.$queryRaw`SELECT id FROM usuarios WHERE id = ANY(${ids}::uuid[]) FOR UPDATE`;
-        const usuarios = await this.cargarUsuarios(tx, empresaId, ids);
-        const aCambiar = usuarios.filter(
-          (u) => u.sedeId !== dto.sedeId || u.areaId !== dto.areaId || u.puestoId !== dto.puestoId,
-        );
-        if (!aCambiar.length)
-          throw new ConflictException(masivo ? MSJ_SIN_CAMBIOS_VARIOS : MSJ_SIN_CAMBIOS);
+    return this.prisma
+      .$transaction(
+        async (tx) => {
+          // Bloquea las filas: otro cambio simultáneo no puede dejar un historial con datos viejos.
+          await tx.$queryRaw`SELECT id FROM usuarios WHERE id = ANY(${ids}::uuid[]) FOR UPDATE`;
+          const usuarios = await this.cargarUsuarios(tx, empresaId, ids);
+          const aCambiar = usuarios.filter(
+            (u) =>
+              u.sedeId !== dto.sedeId || u.areaId !== dto.areaId || u.puestoId !== dto.puestoId,
+          );
+          if (!aCambiar.length)
+            throw new ConflictException(masivo ? MSJ_SIN_CAMBIOS_VARIOS : MSJ_SIN_CAMBIOS);
 
-        const impactos = await this.impactos(tx, empresaId, aCambiar, dto.puestoId);
-        const cambiados = aCambiar.map((u) => u.id);
-        await tx.usuario.updateMany({
-          where: { id: { in: cambiados }, empresaId },
-          data: { sedeId: dto.sedeId, areaId: dto.areaId, puestoId: dto.puestoId },
-        });
-        await tx.historialPuesto.createMany({
-          data: aCambiar.map((u) => ({
-            empresaId,
-            usuarioId: u.id,
-            sedeAnteriorId: u.sedeId,
-            areaAnteriorId: u.areaId,
-            puestoAnteriorId: u.puestoId,
-            sedeNuevaId: dto.sedeId,
-            areaNuevaId: dto.areaId,
-            puestoNuevoId: dto.puestoId,
-            loteId,
-            realizadoPorId: actorId,
-          })),
-        });
-        // Aviso dentro del sistema a cada usuario activo movido.
-        await tx.notificacion.createMany({
-          data: aCambiar
-            .filter((u) => u.activo)
-            .map((u) => ({
+          const impactos = await this.impactos(tx, empresaId, aCambiar, dto.puestoId);
+          const cambiados = aCambiar.map((u) => u.id);
+          await tx.usuario.updateMany({
+            where: { id: { in: cambiados }, empresaId },
+            data: { sedeId: dto.sedeId, areaId: dto.areaId, puestoId: dto.puestoId },
+          });
+          await tx.historialPuesto.createMany({
+            data: aCambiar.map((u) => ({
               empresaId,
               usuarioId: u.id,
-              tipo: 'CAMBIO_PUESTO' as const,
-              ...textoAvisoCambio(
-                destino,
-                impactos.get(u.id) ?? IMPACTO_VACIO,
-                u.puestoId !== dto.puestoId,
-              ),
+              sedeAnteriorId: u.sedeId,
+              areaAnteriorId: u.areaId,
+              puestoAnteriorId: u.puestoId,
+              sedeNuevaId: dto.sedeId,
+              areaNuevaId: dto.areaId,
+              puestoNuevoId: dto.puestoId,
+              loteId,
+              realizadoPorId: actorId,
             })),
-        });
-        return {
-          cambiados: cambiados.length,
-          sinCambios: usuarios.length - cambiados.length,
-          destino,
-          ...sumarImpactos([...impactos.values()]),
-        };
-      },
-      { timeout: 30_000 },
-    );
+          });
+          // Aviso dentro del sistema a cada usuario activo movido.
+          await tx.notificacion.createMany({
+            data: aCambiar
+              .filter((u) => u.activo)
+              .map((u) => ({
+                empresaId,
+                usuarioId: u.id,
+                tipo: 'CAMBIO_PUESTO' as const,
+                ...textoAvisoCambio(
+                  destino,
+                  impactos.get(u.id) ?? IMPACTO_VACIO,
+                  u.puestoId !== dto.puestoId,
+                ),
+              })),
+          });
+          return {
+            cambiados: cambiados.length,
+            sinCambios: usuarios.length - cambiados.length,
+            destino,
+            ...sumarImpactos([...impactos.values()]),
+          };
+        },
+        { timeout: 30_000 },
+      )
+      .catch((error: unknown) => {
+        // DEF-31: la sede, el área o el puesto destino se eliminó mientras tanto.
+        throw catalogoEliminado(error) ?? error;
+      });
   }
 
   /** HU-16: cambios de sede, área y puesto del usuario, del más reciente al más antiguo. */

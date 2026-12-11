@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Check, Plus, X } from 'lucide-react'
+import { AlertTriangle, Check, Plus, X } from 'lucide-react'
 import {
   DNI_REGEX,
   USUARIO_REGEX,
@@ -13,7 +13,49 @@ import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { Alerta, Field, Select } from '../../../shared/components/ui/Field'
 import { claseControl, claseLabel } from '../../../shared/components/ui/estilos'
 import { Modal } from '../../../shared/components/ui/Modal'
-import { crearCatalogo, crearUsuario, sugerirUsuario } from './usuariosApi'
+import {
+  buscarHomonimos,
+  crearCatalogo,
+  crearUsuario,
+  sugerirUsuario,
+  usuarioDisponible,
+  type Homonimo,
+} from './usuariosApi'
+
+const msjUsuarioEnUso = (usuario: string) =>
+  `El nombre de usuario «${usuario}» ya está en uso en tu empresa. Elige otro.`
+
+/** Misma comparación que la API: sin mayúsculas ni espacios de más. */
+const claveNombre = (nombres: string, apellidos: string) =>
+  [nombres, apellidos].map((t) => t.trim().replace(/\s+/g, ' ').toLowerCase()).join('|')
+
+/** Aviso (no bloquea): ya hay personas con los mismos nombres y apellidos en la empresa. */
+function AvisoHomonimos({ usuarios }: { usuarios: Homonimo[] }) {
+  const cuantos =
+    usuarios.length === 1
+      ? 'un usuario'
+      : `${usuarios.length >= 5 ? 'al menos ' : ''}${usuarios.length} usuarios`
+  return (
+    <div
+      role="status"
+      className="flex gap-2.5 rounded-ds-control border border-ds-warning/30 bg-ds-warning-bg px-3 py-2.5 text-[13px] text-ds-text"
+    >
+      <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-ds-warning" />
+      <p>
+        Ya hay {cuantos} con el mismo nombre y apellidos en tu empresa:{' '}
+        {usuarios.map((u, i) => (
+          <span key={u.usuario}>
+            {i > 0 && ', '}
+            <strong className="font-semibold">@{u.usuario}</strong> ({u.tipoDocumento}{' '}
+            {u.numeroDocumento}
+            {u.activo ? '' : ', desactivado'})
+          </span>
+        ))}
+        . Verifica que no sea la misma persona antes de crearlo.
+      </p>
+    </div>
+  )
+}
 
 const VACIO = {
   nombres: '',
@@ -281,6 +323,11 @@ export function NuevoUsuarioModal({
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [descartar, setDescartar] = useState(false)
+  // Último nombre de usuario que la API reportó en uso; el aviso se ve mientras siga escrito.
+  const [ocupado, setOcupado] = useState<string | null>(null)
+  // Homónimos del último nombre consultado; solo se muestran si el nombre no cambió.
+  const [homonimos, setHomonimos] = useState<{ clave: string; usuarios: Homonimo[] } | null>(null)
+  const ultimaClave = useRef('')
   const enviando = useRef(false)
   // Última sugerencia: si el usuario no la editó, se puede reemplazar por una nueva.
   const sugerida = useRef('')
@@ -317,6 +364,37 @@ export function NuevoUsuarioModal({
     }
   }
 
+  async function revisarHomonimos() {
+    if (!f.nombres.trim() || !f.apellidos.trim()) return
+    const clave = claveNombre(f.nombres, f.apellidos)
+    if (clave === ultimaClave.current) return
+    ultimaClave.current = clave
+    try {
+      const usuarios = await buscarHomonimos(f.nombres, f.apellidos)
+      // Una respuesta vieja no pisa la del último nombre consultado.
+      if (clave === ultimaClave.current) setHomonimos({ clave, usuarios })
+    } catch {
+      ultimaClave.current = '' // el aviso es opcional; se reintenta en el próximo cambio
+    }
+  }
+  const avisoHomonimos =
+    homonimos?.clave === claveNombre(f.nombres, f.apellidos) && homonimos.usuarios.length
+      ? homonimos.usuarios
+      : null
+
+  /** Devuelve false si el nombre de usuario ya está en uso en la empresa. */
+  async function comprobarUsuario(usuario: string) {
+    if (!USUARIO_REGEX.test(usuario)) return true
+    if (ocupado === usuario) return false
+    try {
+      const libre = await usuarioDisponible(usuario)
+      if (!libre) setOcupado(usuario)
+      return libre
+    } catch {
+      return true // al guardar, la API lo vuelve a validar
+    }
+  }
+
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (enviando.current) return
@@ -335,6 +413,13 @@ export function NuevoUsuarioModal({
     }
     enviando.current = true
     setGuardando(true)
+    // El aviso sale en su campo aunque otro dato (p. ej. el DNI) también esté repetido.
+    if (!(await comprobarUsuario(f.usuario))) {
+      enviando.current = false
+      setGuardando(false)
+      document.getElementById('usuario')?.focus()
+      return
+    }
     try {
       const resultado = await crearUsuario({ ...f, email: f.email.trim() || undefined })
       onCreado(resultado)
@@ -393,6 +478,7 @@ export function NuevoUsuarioModal({
                 maxLength={120}
                 autoComplete="off"
                 onChange={(e) => cambiar('nombres', e.target.value)}
+                onBlur={() => void revisarHomonimos()}
               />
             </Field>
             <Field id="apellidos" label="Apellidos" error={errores.apellidos}>
@@ -403,13 +489,18 @@ export function NuevoUsuarioModal({
                 maxLength={120}
                 autoComplete="off"
                 onChange={(e) => cambiar('apellidos', e.target.value)}
+                onBlur={() => void revisarHomonimos()}
               />
             </Field>
           </div>
+          {avisoHomonimos && <AvisoHomonimos usuarios={avisoHomonimos} />}
           <Field
             id="usuario"
             label="Nombre de usuario"
-            error={errores.usuario}
+            error={
+              errores.usuario ??
+              (ocupado && ocupado === f.usuario ? msjUsuarioEnUso(ocupado) : undefined)
+            }
             ayuda="Se sugiere a partir del nombre; puedes cambiarlo."
           >
             <input
@@ -419,6 +510,7 @@ export function NuevoUsuarioModal({
               maxLength={50}
               autoComplete="off"
               onFocus={() => void sugerir()}
+              onBlur={() => void comprobarUsuario(f.usuario)}
               onChange={(e) => cambiar('usuario', e.target.value.toLowerCase().replace(/\s/g, ''))}
             />
           </Field>

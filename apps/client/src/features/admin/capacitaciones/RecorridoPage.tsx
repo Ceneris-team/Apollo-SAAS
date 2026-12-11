@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, CircleHelp, Clock, Flag, Layers, Play } from 'lucide-react'
+import { CircleHelp, Clock, Flag, Layers, Play } from 'lucide-react'
 import type { RecorridoDto } from '@apollo/shared/src/dtos/capsula.dto'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
@@ -11,6 +11,7 @@ import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { capsulasApi, duracionTexto, resumen, rutaBase, TIPOS } from './capsulas'
 import { preguntasApi } from '../../preguntas/preguntas'
 import { CapsulasCapacitacionModal } from '../../trabajador/CapsulasCapacitacionModal'
+import { CabeceraCapacitacion } from './CabeceraCapacitacion'
 
 /**
  * Vista previa del recorrido con el orden guardado, tal como lo seguirá el trabajador.
@@ -54,13 +55,13 @@ export function RecorridoPage({
       rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
       modulo="Vista del trabajador"
     >
-      <a
-        href={`${base}/capsulas`}
-        className="flex w-fit items-center gap-2 text-sm text-ds-text-secondary hover:text-ds-text"
-      >
-        <ArrowLeft className="size-4" />
-        Volver al editor de cápsulas
-      </a>
+      <CabeceraCapacitacion
+        rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
+        cursoId={cursoId}
+        actual="recorrido"
+        titulo={data?.capacitacion.titulo ?? 'Recorrido'}
+        descripcion="Vista previa del recorrido en el orden guardado, tal como lo verá el trabajador."
+      />
       {error && <Alerta>{error}</Alerta>}
       {!data ? (
         !error && (
@@ -73,9 +74,9 @@ export function RecorridoPage({
           <p className="w-fit rounded-ds-control bg-ds-accent-subtle px-2.5 py-1 text-xs font-medium text-ds-accent">
             Vista previa · así lo verá el trabajador
           </p>
-          <h1 className="mt-3 break-words text-2xl font-semibold text-ds-text">
+          <h2 className="mt-3 break-words text-[20px] font-bold tracking-[-0.02em] text-ds-text">
             {data.capacitacion.titulo}
-          </h1>
+          </h2>
           <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ds-text-secondary">
             <span className="flex items-center gap-1.5">
               <Layers className="size-4" aria-hidden />
@@ -95,7 +96,7 @@ export function RecorridoPage({
           )}
 
           {!data.pasos.length && !data.preguntasSueltas ? (
-            <div className="mt-6 rounded-ds-card border border-ds-border bg-ds-surface">
+            <div className="mt-6 rounded-ds-card bg-ds-surface">
               <EmptyState
                 icono={<Layers />}
                 titulo="El recorrido está vacío"
@@ -134,7 +135,7 @@ export function RecorridoPage({
                     >
                       {p.orden}
                     </span>
-                    <article className="min-w-0 flex-1 rounded-ds-card border border-ds-border bg-ds-surface p-4">
+                    <article className="min-w-0 flex-1 rounded-ds-card bg-ds-surface p-4">
                       <div className="flex items-start gap-3">
                         <span
                           className={cn(

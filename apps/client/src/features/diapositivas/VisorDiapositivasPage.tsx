@@ -26,7 +26,7 @@ export function VisorDiapositivasPage({
       <VisorDiapositivas
         cursoId={cursoId}
         capsulaId={capsulaId}
-        volverA="/mis-capacitaciones"
+        volverA={`/trabajador/capacitaciones/${cursoId}`}
         integrado={integrado}
         alCompletar={alCompletar}
       />

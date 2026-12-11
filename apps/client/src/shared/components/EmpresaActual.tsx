@@ -20,7 +20,7 @@ export function EmpresaActual({ empresa }: { empresa: EmpresaSesion | null | und
         </span>
       )}
       <span className="min-w-0">
-        <span className="apollo-company__label">Empresa actual</span>
+        <span className="apollo-company__label">Empresa</span>
         <span className="apollo-company__name">{empresa.razonSocial}</span>
       </span>
     </div>

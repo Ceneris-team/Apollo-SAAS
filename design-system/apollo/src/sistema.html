@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Apollo · Prototipo del sistema (Soft Blue)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/*BASE*/
+/* ═══════════ COMPONENTES DEL SISTEMA ═══════════ */
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--surface-2);border-radius:999px}
+.seg button{height:36px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--text-secondary);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgb(11 27 58 / .12)}
+.dropzone{border:2px dashed var(--border-strong);border-radius:var(--r-lg);background:var(--surface-2);padding:32px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;cursor:pointer;transition:border-color var(--fast),background var(--fast)}
+.dropzone:hover,.dropzone.over{border-color:var(--primary);background:var(--primary-subtle)}
+.dropzone .type-tile{width:56px;height:56px;border-radius:18px;background:var(--surface)}
+.file-row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-md);background:var(--surface-2)}
+.file-row .grow b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-row .grow small{display:block;font-size:12px;color:var(--text-tertiary)}
+.file-row .progress{margin-top:8px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.steps li{display:flex;gap:14px;padding:10px 0;position:relative}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:40px;bottom:-6px;width:2px;background:var(--surface-3)}
+.steps b{display:block;font-size:14px}
+.steps small{display:block;font-size:12px;color:var(--text-tertiary)}
+.unsaved{display:flex;align-items:center;gap:12px;margin:0 16px 12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--warning-subtle);color:var(--warning);font-size:13px;font-weight:600}
+.q-card{display:flex;gap:14px;padding:16px;border-radius:var(--r-md);background:var(--surface-2)}
+.q-card .n{width:32px;height:32px;border-radius:99px;background:var(--surface);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--text-secondary);flex:none}
+.q-card p{font-weight:600;margin:6px 0 8px}
+.opt-row{display:flex;align-items:center;gap:10px}
+.opt-row .input{height:44px}
+.radio-btn{width:22px;height:22px;border-radius:99px;border:2px solid var(--border-strong);background:var(--surface);cursor:pointer;flex:none;display:grid;place-items:center;padding:0}
+.radio-btn[aria-checked="true"]{border-color:var(--success)}
+.radio-btn[aria-checked="true"]::after{content:"";width:10px;height:10px;border-radius:99px;background:var(--success)}
+.vtrack{position:relative;height:40px;border-radius:12px;background:var(--navy-900);margin-top:8px;overflow:hidden}
+.vtrack i{position:absolute;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--blue-300)}
+.vtrack i.sel{background:#fff;width:4px;box-shadow:0 0 0 3px rgb(255 255 255 / .25)}
+.vtrack span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--strong-muted)}
+.usage{display:flex;flex-direction:column;gap:18px}
+.usage-row .row{justify-content:space-between;font-size:13px;margin-bottom:8px}
+.usage-row b{font-weight:600}
+.usage-row .bar{height:10px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.sede{padding:22px;display:flex;flex-direction:column;gap:14px}
+.sede h3{font-size:17px;font-weight:600}
+.meta-list{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-secondary)}
+.meta-list span{display:flex;align-items:center;gap:8px}
+.two-pane{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+.pick-list{display:flex;flex-direction:column;gap:4px;padding:0 12px 12px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:var(--r-md);background:none;text-align:left;cursor:pointer}
+.pick:hover{background:var(--surface-2)}
+.pick[aria-current="true"]{background:var(--primary-subtle)}
+.pick[aria-current="true"] b{color:var(--primary)}
+.pick b{display:block;font-size:14px;font-weight:600}
+.pick small{display:block;font-size:12px;color:var(--text-tertiary)}
+.timeline-v{list-style:none;margin:0;padding:0}
+.timeline-v li{display:flex;gap:14px;padding-bottom:18px;position:relative}
+.timeline-v li:not(:last-child)::after{content:"";position:absolute;left:7px;top:20px;bottom:0;width:2px;background:var(--surface-3)}
+.timeline-v .dot{width:16px;height:16px;border-radius:99px;border:3px solid var(--primary);background:var(--surface);flex:none;margin-top:2px}
+.timeline-v li:not(:first-child) .dot{border-color:var(--border-strong)}
+.timeline-v b{display:block;font-size:14px}
+.timeline-v small{display:block;font-size:12px;color:var(--text-tertiary)}
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:var(--r-md);background:var(--primary-subtle);color:var(--text);font-size:13px;line-height:19px}
+.callout .icon{color:var(--primary);margin-top:1px}
+.callout.warn{background:var(--warning-subtle)}.callout.warn .icon{color:var(--warning)}
+.callout.danger{background:var(--danger-subtle)}.callout.danger .icon{color:var(--danger)}
+.cred{font-family:ui-monospace,'Cascadia Code',monospace;font-size:13px;background:var(--surface-2);padding:4px 8px;border-radius:8px}
+.toggle-row{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:0}
+.toggle-row b{display:block;font-size:14px}
+.toggle-row small{display:block;font-size:12px;color:var(--text-tertiary)}
+.device{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-md);background:var(--surface-2)}
+.device b{display:block;font-size:14px}
+.device small{display:block;font-size:12px;color:var(--text-tertiary)}
+.req{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.req li{display:flex;align-items:center;gap:8px;color:var(--text-tertiary)}
+.req li.ok{color:var(--success)}
+.swatch-pick{display:flex;gap:10px;flex-wrap:wrap}
+.swatch-pick button{width:36px;height:36px;border-radius:999px;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--border-strong);cursor:pointer}
+.swatch-pick button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--text)}
+.brand-preview{border-radius:var(--r-md);padding:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}
+.full{position:fixed;inset:34px 0 0;z-index:50;background:var(--surface);overflow:auto}
+.center-card{max-width:460px;margin:8vh auto;padding:0 24px;display:flex;flex-direction:column;gap:20px}
+.num-input{width:96px;text-align:right}
+.mini-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini{padding:14px 16px;border-radius:var(--r-md);background:var(--surface-2)}
+.mini small{display:block;font-size:12px;color:var(--text-tertiary)}
+.mini b{display:block;font-size:20px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.hbar{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;padding:8px 0;font-size:13px}
+.hbar .bar{height:10px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--text-secondary)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:1180px){.two-pane{grid-template-columns:1fr}}
+@media (max-width:760px){.mini-kpis{grid-template-columns:1fr}.hbar{grid-template-columns:90px 1fr 40px}}
+</style>
+</head>
+<body class="on-login">
+<!--ICONS-->
+
+<div class="proto-bar" role="region" aria-label="Controles del prototipo">
+  <strong>Apollo · Sistema</strong>
+  <button class="proto-link" data-full="login">Login</button>
+  <button class="proto-link" data-full="cambio">Cambio de contraseña</button>
+  <span style="color:#7d8db0">Ver como</span>
+  <div class="proto-seg" id="roleSeg">
+    <button data-role="superadmin" aria-pressed="false">Superadmin</button>
+    <button data-role="admin" aria-pressed="true">Administrador</button>
+    <button data-role="supervisor" aria-pressed="false">Supervisor</button>
+  </div>
+  <a class="proto-link" href="prototipo-trabajador.html" style="text-decoration:none">Trabajador →</a>
+  <span class="sp"></span>
+  <button class="proto-link" id="themeBtn"><svg class="icon"><use href="#i-moon"/></svg><span>Modo oscuro</span></button>
+  <span style="color:#7d8db0">Datos de ejemplo</span>
+</div>
+
+<!-- ═══════════ PANTALLAS COMPLETAS ═══════════ -->
+<section class="login" aria-label="Iniciar sesión">
+  <div class="login-art">
+    <div class="login-brand"><span class="brand-mark"><svg class="icon"><use href="#i-arrow-ur"/></svg></span>Apollo</div>
+    <div class="float-cards" aria-hidden="true">
+      <div class="float"><small>Cumplimiento del equipo</small><div class="row" style="justify-content:space-between;margin-top:4px"><b>78%</b><span class="trend up" style="color:#7ee0a6;font-size:12px"><svg class="icon icon-xs"><use href="#i-trend-up"/></svg>4 pts</span></div><div class="bar"><i style="width:78%"></i></div></div>
+    </div>
+    <h1>Lleva la formación de tu equipo al <mark>siguiente</mark> nivel</h1>
+    <p class="lead">Presentaciones, videos, documentos y juegos en un solo recorrido, con seguimiento por supervisor y constancias al día.</p>
+  </div>
+  <div class="login-form">
+    <form class="inner" id="loginForm" novalidate>
+      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-arrow-ur"/></svg></span><span class="brand-name">Apollo</span></div>
+      <div><h2>Bienvenido de vuelta</h2><p class="muted" style="margin-top:6px">Ingresa con el usuario que te dio tu empresa.</p></div>
+      <div class="alert hidden" id="loginAlert" role="alert"><svg class="icon"><use href="#i-alert"/></svg><div><b>Tu cuenta está inactiva</b><span>Comunícate con tu coordinador para que la reactive.</span></div></div>
+      <div class="field"><label class="label" for="lu">Usuario</label><div class="input-wrap"><svg class="icon"><use href="#i-user"/></svg><input class="input" id="lu" autocomplete="username" placeholder="DNI o correo" /></div><span class="help">Prueba «inactivo» para ver la cuenta inactiva o «nuevo» para el cambio de contraseña obligatorio.</span></div>
+      <div class="field"><div class="row" style="justify-content:space-between"><label class="label" for="lp">Contraseña</label><a href="#" data-toast="Te enviamos un enlace a tu correo" style="font-size:13px">Olvidé mi contraseña</a></div><div class="input-wrap"><svg class="icon"><use href="#i-lock"/></svg><input class="input" id="lp" type="password" autocomplete="current-password" placeholder="••••••••" style="padding-right:48px" /><button type="button" class="eye" data-eye="lp" aria-label="Mostrar contraseña"><svg class="icon icon-sm"><use href="#i-eye"/></svg></button></div></div>
+      <label class="check"><input type="checkbox" checked /> Mantener la sesión iniciada</label>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">Ingresar<svg class="icon"><use href="#i-arrow-r"/></svg></button>
+      <div class="divider">o ingresa con tu cuenta corporativa</div>
+      <div class="sso">
+        <button type="button" class="btn btn-secondary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="7.5" height="7.5" fill="#f25022"/><rect x="8.5" width="7.5" height="7.5" fill="#7fba00"/><rect y="8.5" width="7.5" height="7.5" fill="#00a4ef"/><rect x="8.5" y="8.5" width="7.5" height="7.5" fill="#ffb900"/></svg>Microsoft</button>
+        <button type="button" class="btn btn-secondary"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google</button>
+      </div>
+      <div class="login-foot"><span>© 2026 Apollo</span><span>v2.0</span></div>
+    </form>
+  </div>
+</section>
+
+<section class="full hidden" id="cambio" aria-label="Cambiar contraseña">
+  <div class="center-card">
+    <div class="brand" style="padding:0;margin:0"><span class="brand-mark"><svg class="icon"><use href="#i-arrow-ur"/></svg></span><span class="brand-name">Apollo</span></div>
+    <div><h2 style="font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.03em">Crea tu contraseña</h2><p class="muted" style="margin-top:6px">Es tu primer ingreso. Reemplaza la contraseña temporal que te dio tu empresa.</p></div>
+    <div class="field"><label class="label" for="np1">Nueva contraseña</label><div class="input-wrap"><svg class="icon"><use href="#i-lock"/></svg><input class="input" id="np1" type="password" style="padding-right:48px" /><button type="button" class="eye" data-eye="np1" aria-label="Mostrar contraseña"><svg class="icon icon-sm"><use href="#i-eye"/></svg></button></div></div>
+    <ul class="req" id="req"><li data-r="len"><svg class="icon icon-sm"><use href="#i-check-c"/></svg>Al menos 8 caracteres</li><li data-r="up"><svg class="icon icon-sm"><use href="#i-check-c"/></svg>Una mayúscula</li><li data-r="num"><svg class="icon icon-sm"><use href="#i-check-c"/></svg>Un número</li></ul>
+    <div class="field"><label class="label" for="np2">Repite la contraseña</label><input class="input" id="np2" type="password" /></div>
+    <button class="btn btn-primary btn-lg btn-block" id="cambioBtn">Guardar y continuar</button>
+  </div>
+</section>
+
+<div class="app">
+  <aside class="sidebar" aria-label="Barra lateral">
+    <div class="side-head"><div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-arrow-ur"/></svg></span><span class="brand-name">Apollo</span></div><button class="collapse-btn" id="collapseBtn" aria-label="Contraer menú lateral" aria-expanded="true"><svg class="icon"><use href="#i-panel"/></svg></button></div>
+    <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+    <div class="promo" id="promo"><b>Plan Estándar</b><p>512 de 540 usuarios activos. Amplía tu plan antes de cargar más trabajadores.</p><div class="progress"><div class="bar"><i style="width:95%"></i></div><span class="p" style="color:#fff">95%</span></div><button class="btn btn-sm" data-toast="Solicitud enviada al equipo de Apollo">Ampliar plan</button></div>
+    <div class="account"><span class="avatar avatar-sm" id="accAvatar">LC</span><div class="acc-info"><b id="accName">Lucía Campos</b><span id="accCo">Minera Norte S.A.C.</span></div></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <div class="grow" id="titleBox"><div class="crumb" id="crumbs"></div><h1 id="pageTitle">Inicio</h1></div>
+      <div class="company-pill" id="coPill" title="Empresa de la cuenta"><span class="co-logo" id="coLogo">MN</span><span class="co-text"><small id="coLabel">Empresa</small><b id="coName">Minera Norte S.A.C.</b></span></div>
+      <button class="icon-btn dot" aria-label="Notificaciones, 3 nuevas" data-toast="3 avisos: 2 materiales listos y 1 límite de usuarios al 95%"><svg class="icon"><use href="#i-bell"/></svg></button>
+      <div class="me">
+        <button id="meBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Mi cuenta"><span class="avatar" id="meAvatar">LC</span></button>
+        <div class="popover hidden" id="meMenu" role="menu">
+          <div class="me-head"><span class="avatar" id="meAvatar2">LC</span><div><b id="meName">Lucía Campos</b><span id="meMail">lcampos@mineranorte.pe</span></div></div>
+          <div class="me-co"><span class="co-logo" id="meCoLogo">MN</span><div><small>Empresa</small><b id="meCo">Minera Norte S.A.C.</b><span id="meRole">Administradora · Sede Lima</span></div></div>
+          <div class="me-actions"><button class="menu-item" role="menuitem" data-go="perfil"><svg class="icon"><use href="#i-user"/></svg>Mi perfil</button><button class="menu-item" role="menuitem" data-full="login"><svg class="icon"><use href="#i-logout"/></svg>Cerrar sesión</button></div>
+        </div>
+      </div>
+    </header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div id="layer"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s)
+const $$ = (s, r = document) => [...r.querySelectorAll(s)]
+const ic = (id, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`
+const ini = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('')
+const progress = (p, cls = '') => `<div class="progress ${cls}"><div class="bar"><i style="width:${p}%"></i></div><span class="p">${p}%</span></div>`
+const BADGE = {
+  Borrador: ['', ''], 'En revisión': ['warning', 'clock'], Observada: ['danger', 'alert'], Aprobada: ['primary', 'check-c'], Publicada: ['success', 'check-c'],
+  Listo: ['success', 'check-c'], Subiendo: ['primary', 'cloud'], Procesando: ['warning', 'clock'], Error: ['danger', 'alert'], Pausado: ['', 'pause'],
+  Activo: ['success', 'check-c'], Activa: ['success', 'check-c'], Inactivo: ['', ''], Inactiva: ['', ''], Programada: ['primary', 'calendar'], Vencida: ['danger', 'alert'],
+  'Sin área': ['warning', 'alert'], 'Área inactiva': ['warning', 'alert'], 'Sin puesto': ['warning', 'alert'], 'Al día': ['success', 'check-c'], 'Por vencer': ['warning', 'clock'], Vencido: ['danger', 'alert'], 'Sin iniciar': ['', ''],
+  Manual: ['', 'pencil'], IA: ['primary', 'sparkles'], Suspendida: ['danger', 'power'],
+}
+const badge = (t) => { const [k, i] = BADGE[t] || ['', '']; return `<span class="badge ${k ? 'badge-' + k : ''}">${i ? ic(i, 'icon icon-xs') : ''}${t}</span>` }
+const TIPO = { VIDEO: ['video', 'Video'], DIAPOSITIVAS: ['ppt', 'Diapositivas'], JUEGO: ['game', 'Juego'], PDF: ['doc', 'PDF'], PPTX: ['ppt', 'PPTX'], MP4: ['video', 'MP4'], XLSX: ['sheet', 'Excel'] }
+const card = (title, body, extra = '', sub = '') => `<div class="card"><div class="card-h"><div><h2>${title}</h2>${sub ? `<p class="subtle" style="font-size:13px">${sub}</p>` : ''}</div>${extra}</div>${body}</div>`
+const kpi = (l, v, d = '', featured = false) => `<div class="kpi ${featured ? 'featured' : ''}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`
+const up = (t) => `<span class="trend up">${ic('trend-up', 'icon icon-xs')}${t}</span>`
+const warn = (t) => `<span class="trend warn">${ic('clock', 'icon icon-xs')}${t}</span>`
+const menuBtn = (id, label) => `<button class="icon-btn soft" data-rowmenu="${id}" aria-label="Acciones de ${label}" data-stop>${ic('more', 'icon icon-sm')}</button>`
+
+/* ═══════════ DATOS DE EJEMPLO ═══════════ */
+const D = {
+  caps: [
+    { id: 1, t: 'Seguridad en trabajos en altura', cat: 'Seguridad y salud', por: 'Lucía Campos', dur: 58, nota: 14, int: 3, ncap: 7, npreg: 14, e: 'Borrador', upd: 'hace 2 h' },
+    { id: 2, t: 'Uso de EPP en planta', cat: 'Seguridad y salud', por: 'María Fernández', dur: 35, nota: 11, int: 2, ncap: 5, npreg: 9, e: 'Publicada', upd: 'ayer' },
+    { id: 3, t: 'Prevención del hostigamiento laboral', cat: 'Cumplimiento legal', por: 'Lucía Campos', dur: 40, nota: 13, int: 3, ncap: 5, npreg: 12, e: 'En revisión', upd: 'hace 3 días' },
+    { id: 4, t: 'Atención al cliente · protocolo 2027', cat: 'Comercial', por: 'Jorge Salas', dur: 30, nota: 11, int: 1, ncap: 4, npreg: 6, e: 'Observada', upd: '28 nov' },
+    { id: 5, t: 'Manejo de sustancias peligrosas', cat: 'Seguridad y salud', por: 'María Fernández', dur: 45, nota: 15, int: 2, ncap: 0, npreg: 0, e: 'Borrador', upd: '25 nov' },
+    { id: 6, t: 'Primeros auxilios básicos', cat: 'Seguridad y salud', por: 'Lucía Campos', dur: 30, nota: 12, int: 3, ncap: 4, npreg: 8, e: 'Aprobada', upd: '20 nov' },
+  ],
+  mats: [
+    { n: 'Marco-normativo-altura.pptx', tipo: 'PPTX', size: '18.4 MB', e: 'Listo', det: '18 diapositivas · imágenes listas' },
+    { n: 'Inspeccion-del-arnes.mp4', tipo: 'MP4', size: '214 MB', e: 'Listo', det: '06:40 · 1080p' },
+    { n: 'PETS-ALT-01.pdf', tipo: 'PDF', size: '2.1 MB', e: 'Procesando', det: 'Generando imágenes de las páginas…' },
+    { n: 'Rescate-en-altura.mp4', tipo: 'MP4', size: '486 MB', e: 'Subiendo', det: '64% · 12.4 MB/s · quedan 18 s', p: 64 },
+    { n: 'Anclajes-v2.mov', tipo: 'MP4', size: '1.3 GB', e: 'Error', det: 'Supera el máximo de 1 GB por archivo' },
+  ],
+  capsulas: [
+    { t: 'DIAPOSITIVAS', n: 'Introducción y marco normativo', mat: 'Marco-normativo-altura.pptx', r: 'Diapositivas 1–10' },
+    { t: 'VIDEO', n: 'Inspección del arnés', mat: 'Inspeccion-del-arnes.mp4', r: '00:00–06:40', q: 2 },
+    { t: 'DIAPOSITIVAS', n: 'Procedimiento PETS-ALT-01', mat: 'PETS-ALT-01.pdf', r: 'Páginas 1–6' },
+    { t: 'VIDEO', n: 'Rescate en altura · parte 1', mat: 'Rescate-en-altura.mp4', r: '00:00–04:30', q: 2 },
+    { t: 'VIDEO', n: 'Rescate en altura · parte 2', mat: 'Rescate-en-altura.mp4', r: '04:30–09:15', q: 1 },
+    { t: 'DIAPOSITIVAS', n: 'Puntos de anclaje', mat: 'Marco-normativo-altura.pptx', r: 'Diapositivas 11–18' },
+    { t: 'JUEGO', n: 'Ordena el procedimiento de ascenso', mat: '—', r: 'Ordenar · 5 pasos' },
+  ],
+  preg: [
+    { tipo: 'Opción única', o: 'Manual', txt: 'Antes de iniciar un rescate, ¿qué es lo primero que debes hacer?', a: 'Rescate en altura · parte 1 · 03:12' },
+    { tipo: 'Verdadero o falso', o: 'Manual', txt: 'El arnés puede usarse si tiene una costura deshilachada, siempre que no esté rota.', a: 'Inspección del arnés · 02:05' },
+    { tipo: 'Opción múltiple', o: 'IA', txt: '¿Cuáles de estos elementos forman el sistema de detención de caídas?', a: '' },
+    { tipo: 'Opción única', o: 'Manual', txt: '¿A qué altura mínima se considera trabajo en altura según el PETS-ALT-01?', a: '' },
+    { tipo: 'Opción única', o: 'IA', txt: '¿Qué resistencia mínima debe tener un punto de anclaje por trabajador?', a: 'Inspección del arnés · 05:30' },
+    { tipo: 'Verdadero o falso', o: 'Manual', txt: 'La línea de vida se conecta antes de colocarse el arnés.', a: '' },
+  ],
+  users: [
+    { n: 'Rosa Quispe Mamani', u: '45821936', rol: 'Trabajador', sede: 'Arequipa', p: 'Operadora de grúa', area: 'Operaciones', e: 'Activo', ac: 'hoy 08:14' },
+    { n: 'Diego Ramos Torres', u: '70315284', rol: 'Trabajador', sede: 'Arequipa', p: 'Técnico electricista', area: 'Mantenimiento', e: 'Activo', ac: 'hoy 07:52' },
+    { n: 'María Fernández Ruiz', u: 'mfernandez', rol: 'Supervisor', sede: 'Arequipa', p: 'Supervisora de turno', area: 'Operaciones', e: 'Activo', ac: 'ayer' },
+    { n: 'Jorge Salas Vera', u: 'jsalas', rol: 'Supervisor', sede: 'Lima', p: 'Jefe comercial', area: 'Comercial', e: 'Activo', ac: 'hace 2 días' },
+    { n: 'Pedro Condori Apaza', u: '72648103', rol: 'Trabajador', sede: 'Arequipa', p: 'Técnico electricista', area: 'Mantenimiento', e: 'Inactivo', ac: 'hace 41 días' },
+    { n: 'Iván Salazar Poma', u: '71154398', rol: 'Trabajador', sede: 'Cusco', p: '—', area: '', e: 'Sin puesto', ac: 'nunca' },
+    { n: 'Carmen Rojas Lima', u: '47702264', rol: 'Trabajador', sede: 'Lima', p: 'Analista de almacén', area: 'Almacén', e: 'Activo', ac: 'hoy 09:30' },
+  ],
+  sedes: [
+    { n: 'Sede Lima', dir: 'Av. Javier Prado Este 4200, Surco', desde: '01/01/2024', hasta: 'Sin fecha de fin', u: 214, e: 'Activa' },
+    { n: 'Sede Arequipa', dir: 'Parque Industrial, Cerro Colorado', desde: '15/03/2024', hasta: 'Sin fecha de fin', u: 268, e: 'Activa' },
+    { n: 'Sede Cusco', dir: 'Av. de la Cultura 1820', desde: '01/02/2027', hasta: '31/01/2028', u: 12, e: 'Programada', det: 'Su vigencia aún no empieza' },
+    { n: 'Campamento Tintaya', dir: 'Espinar, Cusco', desde: '01/03/2023', hasta: '30/11/2026', u: 0, e: 'Vencida', det: 'Su vigencia ya terminó' },
+    { n: 'Oficina Trujillo', dir: 'Av. España 1230', desde: '01/06/2024', hasta: 'Sin fecha de fin', u: 0, e: 'Inactiva', det: 'No admite usuarios nuevos' },
+  ],
+  areas: [
+    { n: 'Operaciones', e: 'Activa', puestos: [['Operador de grúa', 46, 4, 'Activo'], ['Supervisor de turno', 8, 5, 'Activo'], ['Ayudante de operaciones', 31, 3, 'Activo']] },
+    { n: 'Mantenimiento', e: 'Activa', puestos: [['Técnico electricista', 22, 4, 'Activo'], ['Técnico mecánico', 19, 4, 'Activo'], ['Soldador', 0, 2, 'Inactivo']] },
+    { n: 'Almacén', e: 'Activa', puestos: [['Analista de almacén', 12, 3, 'Activo'], ['Montacarguista', 9, 4, 'Activo']] },
+    { n: 'Comercial', e: 'Activa', puestos: [['Jefe comercial', 3, 2, 'Activo'], ['Asesor de ventas', 27, 2, 'Activo']] },
+    { n: 'Proyectos 2025', e: 'Inactiva', puestos: [['Residente de obra', 0, 1, 'Área inactiva']] },
+  ],
+  files: [
+    { n: 'Plantilla-carga-usuarios.xlsx', tipo: 'XLSX', size: '84 KB', por: 'Lucía Campos', f: 'hoy', e: 'Listo' },
+    { n: 'Reglamento-interno-SST-2027.pdf', tipo: 'PDF', size: '5.6 MB', por: 'Lucía Campos', f: 'ayer', e: 'Listo' },
+    { n: 'Charla-5-minutos-diciembre.mp4', tipo: 'MP4', size: '142 MB', por: 'María Fernández', f: '2 dic', e: 'Listo' },
+    { n: 'Inventario-EPP.pptx', tipo: 'PPTX', size: '9.1 MB', por: 'Jorge Salas', f: '29 nov', e: 'Procesando' },
+  ],
+  equipo: [
+    { n: 'Rosa Quispe Mamani', p: 'Operadora de grúa', av: 92, pend: 1, v: '14 dic', e: 'Por vencer' },
+    { n: 'Diego Ramos Torres', p: 'Técnico electricista', av: 58, pend: 2, v: '18 dic', e: 'Al día' },
+    { n: 'Jorge Huamán Ccori', p: 'Operador de grúa', av: 100, pend: 0, v: '16 dic', e: 'Por vencer' },
+    { n: 'Pedro Condori Apaza', p: 'Técnico electricista', av: 34, pend: 3, v: '29 nov', e: 'Vencido' },
+    { n: 'Ana Lucía Vargas', p: 'Operadora de grúa', av: 100, pend: 0, v: '20 abr', e: 'Al día' },
+    { n: 'Iván Salazar Poma', p: 'Ayudante', av: 0, pend: 4, v: '—', e: 'Sin iniciar' },
+  ],
+  empresas: [
+    { n: 'Minera Norte S.A.C.', ruc: '20601234567', plan: 'Estándar', u: [512, 540], s: [38.2, 50], ia: 184.5, e: 'Activa', c: '#1a5fd0' },
+    { n: 'Agroexport del Sur S.A.', ruc: '20554433221', plan: 'Premium', u: [702, 1000], s: [96.4, 200], ia: 1120, e: 'Activa', c: '#0f766e' },
+    { n: 'Constructora Andina E.I.R.L.', ruc: '20488776655', plan: 'Básico', u: [49, 50], s: [8.9, 10], ia: 12.3, e: 'Activa', c: '#b45309' },
+    { n: 'Clínica San Gabriel S.A.C.', ruc: '20511223344', plan: 'Estándar', u: [188, 250], s: [21.1, 50], ia: 240, e: 'Activa', c: '#7c3aed' },
+    { n: 'Transportes Ruta Sur S.R.L.', ruc: '20399887766', plan: 'Básico', u: [0, 50], s: [0.4, 10], ia: 0, e: 'Suspendida', c: '#475569' },
+  ],
+}
+
+/* ═══════════ CUENTAS Y NAVEGACIÓN (shared/lib/espacios.ts) ═══════════ */
+const CUENTAS = {
+  superadmin: { me: 'AP', name: 'Equipo Apollo', mail: 'soporte@apollo.pe', rol: 'Superadministrador', co: 'Apollo · Plataforma', coLogo: 'AP', coLabel: 'Plataforma' },
+  admin: { me: 'LC', name: 'Lucía Campos', mail: 'lcampos@mineranorte.pe', rol: 'Administradora · Sede Lima', co: 'Minera Norte S.A.C.', coLogo: 'MN', coLabel: 'Empresa' },
+  supervisor: { me: 'MF', name: 'María Fernández', mail: 'mfernandez@mineranorte.pe', rol: 'Supervisora · Sede Arequipa', co: 'Minera Norte S.A.C.', coLogo: 'MN', coLabel: 'Empresa' },
+}
+const NAV = {
+  superadmin: [['Plataforma', [['sa-inicio', 'Inicio', 'home'], ['empresas', 'Empresas', 'building']]]],
+  admin: [
+    ['Formación', [['inicio', 'Inicio', 'home'], ['capacitaciones', 'Capacitaciones', 'book'], ['ia', 'Contenido IA', 'sparkles'], ['evaluacion', 'Evaluación', 'cap']]],
+    ['Organización', [['usuarios', 'Usuarios', 'users'], ['sedes', 'Sedes', 'pin'], ['areas', 'Áreas y puestos', 'layers'], ['archivos', 'Archivos', 'cloud']]],
+    ['Seguimiento', [['reportes', 'Reportes', 'chart']]],
+  ],
+  supervisor: [['Equipo', [['sup-inicio', 'Inicio', 'home'], ['equipo', 'Mi equipo', 'users'], ['capacitaciones', 'Capacitaciones', 'book'], ['reportes', 'Reportes', 'chart'], ['archivos', 'Archivos', 'cloud']]]],
+}
+const HOME = { superadmin: 'sa-inicio', admin: 'inicio', supervisor: 'sup-inicio' }
+let role = 'admin', view = 'inicio', st = { capFiltro: 'Todas', capTab: 'material', capId: 1, qFiltro: 'Todas', ordenSucio: false, areaSel: 0, perfilTab: 'datos', paused: false, userFiltro: { q: '', e: '', sede: '', p: '' }, sel: new Set() }
+
+/* ═══════════ VISTAS ═══════════ */
+const V = {}
+V.inicio = () => ({ title: 'Inicio', html: `
+  <div class="page-tools"><button class="btn btn-primary" data-modal="nuevaCap">${ic('plus', 'icon icon-sm')}Nueva capacitación</button></div>
+  <div class="stack">
+    <div class="kpis">${kpi('Capacitaciones publicadas', '12 <span style="font-size:16px;font-weight:500;color:var(--strong-muted)">de 24</span>', up('3') + ' este mes', true)}${kpi('En revisión', '3', warn('Pendientes') + ' de aprobación')}${kpi('Observadas', '2', '<span class="trend down">' + ic('alert', 'icon icon-xs') + 'Corregir</span> antes de publicar')}${kpi('Borradores', '7', 'en preparación')}</div>
+    <div class="grid-main">
+      ${card('Capacitaciones por estado', `<div class="card-b">${[['Publicada', 12, 'var(--strong)'], ['Aprobada', 1, 'var(--blue-400)'], ['En revisión', 3, 'var(--highlight)'], ['Observada', 2, 'var(--blue-200)'], ['Borrador', 7, 'var(--surface-3)']].map(([l, n, c]) => `<div class="hbar"><span class="muted">${l}</span><div class="bar"><i style="width:${(n / 12) * 100}%;background:${c}"></i></div><b class="num" style="text-align:right">${n}</b></div>`).join('')}</div>`, `<button class="icon-btn soft" data-go="capacitaciones" aria-label="Ver capacitaciones">${ic('arrow-ur', 'icon icon-sm')}</button>`)}
+      ${card('Uso del plan', `<div class="card-b usage">
+        <div class="usage-row"><div class="row"><span>${ic('users', 'icon icon-sm')} Usuarios activos</span><b class="num">512 / 540</b></div><div class="bar"><i style="width:95%;background:var(--warning)"></i></div><small class="subtle" style="font-size:12px">Te avisamos al llegar al 90%</small></div>
+        <div class="usage-row"><div class="row"><span>${ic('db', 'icon icon-sm')} Almacenamiento</span><b class="num">38.2 / 50 GB</b></div><div class="bar"><i style="width:76%"></i></div></div>
+        <div class="usage-row"><div class="row"><span>${ic('wallet', 'icon icon-sm')} Saldo de IA</span><b class="num">S/ 184.50</b></div><div class="bar"><i style="width:50%"></i></div><small class="subtle" style="font-size:12px">Se recarga cada lunes · valores provisionales</small></div>
+      </div>`, '<span class="badge badge-primary">Plan Estándar</span>')}
+    </div>
+    ${card('Actividad reciente', tablaCaps(D.caps.slice(0, 4)), `<button class="btn btn-ghost btn-sm" data-go="capacitaciones">Ver todas</button>`)}
+  </div>` })
+
+function tablaCaps(rows) {
+  return `<div class="table-wrap"><table class="tbl"><thead><tr><th>Capacitación</th><th>Creada por</th><th class="r">Duración</th><th class="r">Nota mín.</th><th class="r">Cápsulas</th><th>Estado</th><th></th></tr></thead><tbody>
+  ${rows.map((c) => `<tr class="clickable" data-cap="${c.id}" tabindex="0"><td><div class="thumb"><span class="type-tile">${ic('book')}</span><div><span class="first">${c.t}</span><span class="sub">${c.cat} · ${c.upd}</span></div></div></td><td class="muted">${c.por}</td><td class="r">${c.dur} min</td><td class="r" style="font-weight:600">${c.nota} / 20</td><td class="r">${c.ncap || '—'}</td><td>${badge(c.e)}</td><td class="r">${menuBtn('cap' + c.id, c.t)}</td></tr>`).join('')}
+  </tbody></table></div>`
+}
+V.capacitaciones = () => {
+  const est = ['Todas', 'Borrador', 'En revisión', 'Observada', 'Aprobada', 'Publicada']
+  let rows = D.caps.filter((c) => st.capFiltro === 'Todas' || c.e === st.capFiltro)
+  if (role === 'supervisor') rows = rows.filter((c) => c.por === 'María Fernández')
+  return { title: 'Capacitaciones', html: `
+  <div class="page-tools" style="justify-content:space-between"><div class="pills" data-group="capFiltro">${est.map((e) => `<button class="pill" aria-pressed="${st.capFiltro === e}" data-val="${e}">${e} <span class="subtle num" style="margin-left:4px">${e === 'Todas' ? D.caps.length : D.caps.filter((c) => c.e === e).length}</span></button>`).join('')}</div>
+  <button class="btn btn-primary" data-modal="nuevaCap">${ic('plus', 'icon icon-sm')}Nueva capacitación</button></div>
+  ${role === 'supervisor' ? '<div class="callout" style="margin-bottom:20px">' + ic('alert', 'icon icon-sm') + '<span>Como supervisora ves y editas solo las capacitaciones que creaste. Solo se editan en <b>Borrador</b> u <b>Observada</b>.</span></div>' : ''}
+  ${rows.length ? card('Listado de capacitaciones', tablaCaps(rows), `<div class="input-wrap" style="width:260px">${ic('search', 'icon icon-sm')}<input class="input" style="height:40px;border-radius:999px" placeholder="Buscar por título" aria-label="Buscar capacitación"/></div>`) : `<div class="card"><div class="empty"><span class="type-tile">${ic('book', 'icon icon-lg')}</span><h3>No hay capacitaciones en este estado</h3><p>Cambia el filtro o crea una nueva capacitación.</p><button class="btn btn-primary btn-sm" data-modal="nuevaCap">Nueva capacitación</button></div></div>`}` }
+}
+V.capdet = () => {
+  const c = D.caps.find((x) => x.id === st.capId) || D.caps[0]
+  const editable = ['Borrador', 'Observada'].includes(c.e)
+  const tabs = [['material', 'Material', D.mats.length], ['capsulas', 'Cápsulas', D.capsulas.length], ['preguntas', 'Preguntas', D.preg.length], ['recorrido', 'Recorrido', '']]
+  const body = { material: tabMaterial, capsulas: tabCapsulas, preguntas: tabPreguntas, recorrido: tabRecorrido }[st.capTab]()
+  return { crumbs: ['Capacitaciones'], title: c.t, html: `
+  <div class="page-tools" style="justify-content:space-between">
+    <div class="tabs" role="tablist" style="margin:0">${tabs.map(([k, l, n]) => `<button class="tab" role="tab" aria-selected="${st.capTab === k}" data-captab="${k}">${l}${n !== '' ? ` <span class="count">${n}</span>` : ''}</button>`).join('')}</div>
+    <div class="row">${badge(c.e)}<button class="btn btn-secondary btn-sm" data-modal="editCap">${ic('pencil', 'icon icon-sm')}Datos</button>${editable ? `<button class="btn btn-primary btn-sm" data-toast="Capacitación enviada a revisión">${ic('send', 'icon icon-sm')}Enviar a revisión</button>` : ''}</div>
+  </div>
+  ${!editable ? `<div class="callout warn" style="margin-bottom:20px">${ic('lock', 'icon icon-sm')}<span>Esta capacitación está <b>${c.e.toLowerCase()}</b>: su material, cápsulas y preguntas no se pueden modificar.</span></div>` : ''}
+  ${body}` }
+}
+function tabMaterial() {
+  return `<div class="grid-main">
+  <div class="card"><div class="card-h"><div><h2>Material de capacitación</h2><p class="subtle" style="font-size:13px">PPT, PPTX, PDF, MP4 y MOV · máximo 1 GB por archivo</p></div><button class="icon-btn soft" aria-label="Actualizar materiales" data-toast="Materiales actualizados">${ic('refresh', 'icon icon-sm')}</button></div>
+  <div class="card-b stack" style="gap:12px">
+    <label class="dropzone" id="drop"><input type="file" class="sr-only" multiple accept=".ppt,.pptx,.pdf,.mp4,.mov" /><span class="type-tile">${ic('cloud', 'icon icon-lg')}</span><b>Arrastra tus archivos o haz clic para elegirlos</b><span class="subtle" style="font-size:13px">La carga se pausa y se reanuda si pierdes conexión</span></label>
+    ${D.mats.map((m, i) => `<div class="file-row"><span class="type-tile" style="background:var(--surface)">${ic(TIPO[m.tipo][0])}</span><div class="grow"><b>${m.n}</b><small>${m.size} · ${m.e === 'Subiendo' && st.paused ? 'En pausa · 64%' : m.det}</small>${m.e === 'Subiendo' ? progress(m.p) : ''}</div>${badge(m.e === 'Subiendo' && st.paused ? 'Pausado' : m.e)}
+      ${m.e === 'Subiendo' ? `<button class="icon-btn soft" data-pause aria-label="${st.paused ? 'Reanudar' : 'Pausar'} carga">${ic(st.paused ? 'play' : 'pause', 'icon icon-sm')}</button>` : m.e === 'Error' ? `<button class="btn btn-secondary btn-sm" data-toast="Elige un archivo de hasta 1 GB">Reemplazar</button>` : menuBtn('mat' + i, m.n)}</div>`).join('')}
+  </div></div>
+  <div class="card"><div class="card-h"><h2>De archivo a material listo</h2></div><div class="card-b"><ol class="steps">
+    <li><span class="state done">${ic('check', 'icon icon-xs')}</span><div><b>Subir</b><small>Por partes de 16 MB, directo a S3. Si se corta, se reanuda.</small></div></li>
+    <li><span class="state done">${ic('check', 'icon icon-xs')}</span><div><b>Verificar</b><small>Revisamos páginas, diapositivas o la pista de video.</small></div></li>
+    <li><span class="state cur">3</span><div><b>Generar imágenes</b><small>Cada diapositiva se convierte en imagen ligera para verse bien en 4G.</small></div></li>
+    <li><span class="state">4</span><div><b>Listo</b><small>Ya puedes usarlo en cápsulas. «Listo» no aprueba la capacitación.</small></div></li>
+  </ol></div></div></div>`
+}
+function tabCapsulas() {
+  return `${card('Cápsulas', `${st.ordenSucio ? `<div class="unsaved">${ic('alert', 'icon icon-sm')}Cambios de orden sin guardar<span class="grow"></span><button class="btn btn-ghost btn-sm" data-orden="descartar">Descartar</button><button class="btn btn-primary btn-sm" data-orden="guardar">Guardar orden</button></div>` : ''}
+  <div class="capsulas">${D.capsulas.map((c, i) => `<div class="capsula"><span class="idx num">${i + 1}</span><span class="type-tile">${ic(TIPO[c.t][0])}</span><div class="grow"><div class="t">${c.n}</div><div class="m"><span>${TIPO[c.t][1]}</span><i></i><span>${c.mat}</span><i></i><span>${c.r}</span>${c.q ? `<i></i><span>${c.q} preguntas</span>` : ''}</div></div>
+    <button class="icon-btn soft" style="background:transparent" data-mv="${i}" data-d="-1" aria-label="Subir ${c.n}" ${i === 0 ? 'disabled' : ''}>${ic('chev-u', 'icon icon-sm')}</button><button class="icon-btn soft" style="background:transparent" data-mv="${i}" data-d="1" aria-label="Bajar ${c.n}" ${i === D.capsulas.length - 1 ? 'disabled' : ''}>${ic('chev-d', 'icon icon-sm')}</button>${menuBtn('cps' + i, c.n)}</div>`).join('')}</div>`,
+  `<button class="btn btn-primary btn-sm" data-modal="nuevaCapsula">${ic('plus', 'icon icon-sm')}Agregar cápsula</button>`, 'Se crean a partir de material listo. Un video puede dividirse en varias cápsulas. Máximo 50.')}`
+}
+function tabPreguntas() {
+  const f = st.qFiltro
+  const rows = D.preg.filter((q) => f === 'Todas' || (f === 'Ancladas a video' ? q.a : !q.a))
+  return `${card('Banco de preguntas', `<div class="toolbar"><div class="pills" data-group="qFiltro">${['Todas', 'Ancladas a video', 'Sueltas'].map((x) => `<button class="filter-chip" aria-pressed="${f === x}" data-val="${x}">${x}</button>`).join('')}</div></div>
+  <div class="capsulas">${rows.map((q, i) => `<div class="q-card"><span class="n">${i + 1}</span><div class="grow"><div class="row" style="flex-wrap:wrap">${badge(q.o)}<span class="chip">${q.tipo}</span>${q.a ? `<span class="chip">${ic('clock', 'icon icon-xs')}${q.a}</span>` : '<span class="chip">Banco · evaluación final</span>'}</div><p>${q.txt}</p></div>${menuBtn('q' + i, 'pregunta ' + (i + 1))}</div>`).join('')}</div>`,
+  `<button class="btn btn-primary btn-sm" data-modal="pregunta">${ic('plus', 'icon icon-sm')}Nueva pregunta</button>`, 'Ancladas: pausan el video en ese segundo. Sueltas: van a la evaluación final. Hasta 10 por cápsula, separadas 5 s.')}`
+}
+function tabRecorrido() {
+  return `<div class="grid-main">${card('Vista previa del recorrido', `<div class="capsulas">${D.capsulas.map((c, i) => `<div class="capsula"><span class="state ${i === 0 ? 'cur' : ''}">${i + 1}</span><span class="type-tile">${ic(TIPO[c.t][0])}</span><div class="grow"><div class="t">${c.n}</div><div class="m"><span>${TIPO[c.t][1]}</span><i></i><span>${c.r}</span></div></div></div>`).join('')}<div class="capsula final"><span class="state">${ic('lock', 'icon icon-xs')}</span><span class="type-tile">${ic('quiz')}</span><div class="grow"><div class="t">Evaluación final</div><div class="m"><span>Banco de preguntas</span><i></i><span>Nota mínima 14 / 20</span><i></i><span>3 intentos</span></div></div></div></div>`, '', 'Así lo verá el trabajador, en el orden guardado')}
+  <div class="stack">${kpi('Duración estimada', '58 min', '7 cápsulas + evaluación', true)}<div class="card"><div class="card-b" style="padding-top:24px"><p class="muted" style="margin-bottom:14px">Abre la vista del trabajador para recorrerla por módulos.</p><a class="btn btn-secondary btn-block" href="prototipo-trabajador.html" style="text-decoration:none">${ic('eye', 'icon icon-sm')}Ver como trabajador</a></div></div></div></div>`
+}
+V.ia = () => ({ title: 'Contenido IA', html: `<div class="grid-main">
+  ${card('Generar con IA', `<div class="card-b stack" style="gap:16px">
+    <div class="field"><label class="label" for="ia1">Material de partida</label><select class="select" id="ia1"><option>PETS-ALT-01.pdf · 6 páginas</option><option>Marco-normativo-altura.pptx · 18 diapositivas</option><option>Inspeccion-del-arnes.mp4 · 06:40</option></select></div>
+    <div class="field"><label class="label" for="ia2">¿Qué debe aprender el trabajador?</label><textarea class="input" id="ia2" placeholder="Ej. Identificar los pasos del procedimiento de ascenso y los puntos de anclaje válidos."></textarea></div>
+    <div class="field"><span class="label">La IA propondrá</span><label class="check"><input type="checkbox" checked/> Cápsulas a partir del material</label><label class="check"><input type="checkbox" checked/> Preguntas para el banco (podrás editarlas)</label><label class="check"><input type="checkbox"/> Un juego de ordenar o emparejar</label></div>
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><span class="muted" style="font-size:13px">Costo estimado: <b class="num" style="color:var(--text)">S/ 2.40</b></span><button class="btn btn-primary" data-toast="Generando propuesta… te avisaremos al terminar">${ic('sparkles', 'icon icon-sm')}Generar propuesta</button></div>
+  </div>`, '', 'Crea una capacitación asistida: revisas y corriges todo antes de publicar.')}
+  <div class="stack">${kpi('Saldo de IA', 'S/ 184.50', 'de S/ 370.00 · se recarga cada lunes', true)}
+  ${card('Propuestas recientes', `<ul class="due-list" style="margin:0;padding:0 16px 16px">${[['Uso de extintores', 'Lista para revisar', 'IA'], ['Ergonomía en oficina', 'Generando…', 'Procesando'], ['Bloqueo y etiquetado', 'Aplicada a borrador', 'Listo']].map(([t, d, b]) => `<li><span class="type-tile" style="width:40px;height:40px">${ic('sparkles', 'icon icon-sm')}</span><div class="grow"><div class="t">${t}</div><div class="m">${d}</div></div>${badge(b)}</li>`).join('')}</ul>`)}</div></div>` })
+V.evaluacion = () => ({ title: 'Evaluación', html: card('Nota mínima por capacitación', `<div class="table-wrap"><table class="tbl"><thead><tr><th>Capacitación</th><th>Estado</th><th class="r">Intentos</th><th class="r">Preguntas</th><th class="r">Nota mínima (sobre 20)</th></tr></thead><tbody>
+  ${D.caps.map((c) => { const ed = ['Borrador', 'Observada'].includes(c.e); return `<tr><td><span class="first">${c.t}</span><span class="sub">${c.cat}</span></td><td>${badge(c.e)}</td><td class="r">${c.int}</td><td class="r">${c.npreg}</td><td class="r"><div class="row" style="justify-content:flex-end"><input class="input num-input num" type="number" min="0" max="20" step="0.01" value="${c.nota}" ${ed ? '' : 'disabled'} aria-label="Nota mínima de ${c.t}"/>${ed ? `<button class="btn btn-soft btn-sm" data-toast="Nota mínima guardada">Guardar</button>` : `<span class="subtle" title="Solo editable en borrador u observada">${ic('lock', 'icon icon-sm')}</span>`}</div></td></tr>` }).join('')}
+  </tbody></table></div>`, '', 'Consulta y configura la nota mínima. Solo se edita en borrador u observada; por defecto es 11.') })
+
+V.usuarios = () => {
+  const f = st.userFiltro
+  const rows = D.users.filter((u) => (u.n + u.u).toLowerCase().includes(f.q) && (!f.e || u.e === f.e) && (!f.sede || u.sede === f.sede) && (!f.p || u.p.toLowerCase().includes(f.p.toLowerCase())))
+  return { title: 'Usuarios', html: `
+  <div class="page-tools"><button class="btn btn-secondary" data-modal="carga">${ic('sheet', 'icon icon-sm')}Carga masiva</button><button class="btn btn-primary" data-modal="nuevoUser">${ic('user-plus', 'icon icon-sm')}Nuevo usuario</button></div>
+  <div class="stack">
+  <div class="kpis">${kpi('Usuarios activos', '512 <span style="font-size:16px;font-weight:500;color:var(--strong-muted)">de 540</span>', warn('95%') + ' del plan', true)}${kpi('Inactivos', '18', 'no cuentan en el plan')}${kpi('Sin puesto', '6', '<span class="trend warn">' + ic('alert', 'icon icon-xs') + 'Asignar</span> para recibir cursos')}${kpi('Supervisores', '14', 'en 3 sedes')}</div>
+  ${card('Usuarios', `<div class="toolbar">
+    <div class="input-wrap">${ic('search', 'icon icon-sm')}<input class="input" id="uq" value="${f.q}" placeholder="Nombre, DNI o usuario" aria-label="Buscar usuario"/></div>
+    <select class="select select-pill" data-uf="e" aria-label="Estado" style="background-color:var(--surface-2)"><option value="">Todos los estados</option>${['Activo', 'Inactivo', 'Sin puesto'].map((x) => `<option ${f.e === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+    <select class="select select-pill" data-uf="sede" aria-label="Sede" style="background-color:var(--surface-2)"><option value="">Todas las sedes</option>${['Lima', 'Arequipa', 'Cusco'].map((x) => `<option ${f.sede === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+    <input class="input" style="height:40px;border-radius:999px;width:200px" list="puestosList" data-uf="p" value="${f.p}" placeholder="Puesto (escribe)" aria-label="Filtrar por puesto"/><datalist id="puestosList">${D.areas.flatMap((a) => a.puestos.map((p) => `<option value="${p[0]}">`)).join('')}</datalist>
+  </div>
+  ${rows.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>Usuario</th><th>Rol</th><th>Sede</th><th>Puesto</th><th>Estado</th><th>Último acceso</th><th></th></tr></thead><tbody>
+  ${rows.map((u) => `<tr><td><div class="person"><span class="avatar avatar-sm">${ini(u.n)}</span><div><span class="first">${u.n}</span><span class="sub">${/^\d+$/.test(u.u) ? 'DNI ' : '@'}${u.u}</span></div></div></td><td class="muted">${u.rol}</td><td class="muted">${u.sede}</td><td><span class="first" style="font-weight:500">${u.p}</span><span class="sub">${u.area}</span></td><td>${badge(u.e)}</td><td class="muted">${u.ac}</td><td class="r">${menuBtn('u' + D.users.indexOf(u), u.n)}</td></tr>`).join('')}
+  </tbody></table></div>` : `<div class="empty"><span class="type-tile">${ic('search', 'icon icon-lg')}</span><h3>Sin resultados</h3><p>Ningún usuario coincide con los filtros.</p><button class="btn btn-secondary btn-sm" data-clearuf>Limpiar filtros</button></div>`}`)}</div>` }
+}
+V.sedes = () => ({ title: 'Sedes', html: `<div class="page-tools"><button class="btn btn-primary" data-modal="sede">${ic('plus', 'icon icon-sm')}Nueva sede</button></div>
+  <div class="cards-grid">${D.sedes.map((s, i) => `<article class="card sede"><div class="row" style="justify-content:space-between"><span class="type-tile">${ic('pin')}</span><div class="row">${badge(s.e)}${menuBtn('s' + i, s.n)}</div></div><div><h3>${s.n}</h3>${s.det ? `<p class="subtle" style="font-size:12px">${s.det}</p>` : ''}</div>
+  <div class="meta-list"><span>${ic('pin', 'icon icon-sm')}${s.dir}</span><span>${ic('calendar', 'icon icon-sm')}${s.desde} → ${s.hasta}</span><span>${ic('users', 'icon icon-sm')}${s.u} usuarios</span></div></article>`).join('')}</div>` })
+V.areas = () => {
+  const a = D.areas[st.areaSel]
+  return { title: 'Áreas y puestos', html: `<div class="page-tools"><button class="btn btn-secondary" data-modal="area">${ic('plus', 'icon icon-sm')}Nueva área</button><button class="btn btn-primary" data-modal="puesto">${ic('plus', 'icon icon-sm')}Agregar puesto</button></div>
+  <div class="two-pane">${card('Áreas', `<div class="pick-list">${D.areas.map((x, i) => `<button class="pick" data-area="${i}" aria-current="${i === st.areaSel}"><span class="type-tile" style="width:40px;height:40px">${ic('layers', 'icon icon-sm')}</span><span class="grow"><b>${x.n}</b><small>${x.puestos.length} puestos · ${x.puestos.reduce((s, p) => s + p[1], 0)} trabajadores</small></span>${x.e === 'Inactiva' ? badge('Inactiva') : ''}</button>`).join('')}</div>`)}
+  ${card('Puestos de ' + a.n, `<div class="table-wrap"><table class="tbl"><thead><tr><th>Puesto</th><th class="r">Trabajadores</th><th class="r">Capacitaciones asignadas</th><th>Estado</th><th></th></tr></thead><tbody>${a.puestos.map((p, i) => `<tr><td class="first">${p[0]}</td><td class="r">${p[1]}</td><td class="r">${p[2]}</td><td>${badge(p[3])}${p[3] !== 'Activo' ? `<span class="sub" style="margin-top:4px">No admite trabajadores nuevos</span>` : ''}</td><td class="r">${menuBtn('p' + i, p[0])}</td></tr>`).join('')}</tbody></table></div>`, menuBtn('area', a.n))}</div>` }
+}
+V.archivos = () => ({ title: 'Archivos', html: `<div class="grid-main">${card('Archivos de la empresa', `<div class="card-b" style="padding-bottom:12px"><label class="dropzone" style="padding:24px"><input type="file" class="sr-only"/><span class="type-tile">${ic('cloud', 'icon icon-lg')}</span><b>Sube documentos, presentaciones o videos</b></label></div><div class="table-wrap"><table class="tbl"><thead><tr><th>Archivo</th><th class="r">Tamaño</th><th>Subido por</th><th>Fecha</th><th>Estado</th><th></th></tr></thead><tbody>${D.files.map((f, i) => `<tr><td><div class="thumb"><span class="type-tile">${ic(TIPO[f.tipo][0])}</span><span class="first">${f.n}</span></div></td><td class="r">${f.size}</td><td class="muted">${f.por}</td><td class="muted">${f.f}</td><td>${badge(f.e)}</td><td class="r">${menuBtn('f' + i, f.n)}</td></tr>`).join('')}</tbody></table></div>`)}
+  <div class="stack">${kpi('Almacenamiento', '38.2 GB', 'de 50 GB del plan · solo cuentan los materiales', true)}${card('Por tipo', `<div class="card-b">${[['Videos', 29.4], ['Presentaciones', 6.1], ['PDF', 2.7]].map(([l, g]) => `<div class="hbar"><span class="muted">${l}</span><div class="bar"><i style="width:${(g / 38.2) * 100}%"></i></div><b class="num" style="text-align:right">${g}</b></div>`).join('')}</div>`)}</div></div>` })
+V.reportes = () => ({ title: 'Reportes', html: `<div class="page-tools"><select class="select select-pill" aria-label="Periodo"><option>Diciembre 2026</option><option>Noviembre 2026</option></select><button class="btn btn-strong" data-toast="Descargando reporte en Excel…">${ic('download', 'icon icon-sm')}Descargar Excel</button></div>
+  <div class="stack"><div class="kpis">${kpi('Cumplimiento', '78%', up('4 pts') + ' vs. noviembre', true)}${kpi('Aprobadas', '1,284', 'constancias emitidas')}${kpi('En curso', '346', 'trabajadores')}${kpi('Sin intentos', '21', '<span class="trend down">' + ic('alert', 'icon icon-xs') + 'Reasignar</span>')}</div>
+  <div class="grid-main">${card('Cumplimiento por área', `<div class="card-b">${[['Operaciones', 86], ['Mantenimiento', 81], ['Almacén', 74], ['Comercial', 69]].map(([a, p]) => `<div class="hbar"><span class="muted">${a}</span><div class="bar"><i style="width:${p}%"></i></div><b class="num" style="text-align:right">${p}%</b></div>`).join('')}</div>`)}
+  ${card('Por capacitación', `<div class="card-b">${D.caps.filter((c) => c.e === 'Publicada' || c.id < 4).slice(0, 4).map((c, i) => `<div style="padding:8px 0"><div class="row" style="justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="font-weight:600">${c.t}</span></div>${progress([72, 88, 41, 64][i])}</div>`).join('')}</div>`)}</div></div>` })
+V['sup-inicio'] = () => ({ title: 'Hola, María', html: `<div class="stack"><div class="kpis">${kpi('Equipo al día', '6 <span style="font-size:16px;font-weight:500;color:var(--strong-muted)">de 10</span>', up('2') + ' vs. noviembre', true)}${kpi('Por vencer', '2', warn('30 días'))}${kpi('Vencidos', '1', '<span class="trend down">' + ic('alert', 'icon icon-xs') + 'Acción</span> requerida')}${kpi('Mis capacitaciones', '2', '1 publicada · 1 borrador')}</div>
+  <div class="grid-main">${card('Necesitan atención', `<ul class="due-list" style="margin:0;padding:0 16px 16px">${D.equipo.filter((w) => w.e !== 'Al día').map((w) => `<li><span class="avatar avatar-sm">${ini(w.n)}</span><div class="grow"><div class="t">${w.n}</div><div class="m">${w.p} · ${w.pend} pendientes · vence ${w.v}</div></div>${badge(w.e)}</li>`).join('')}</ul>`, `<button class="btn btn-ghost btn-sm" data-go="equipo">Ver equipo</button>`)}
+  ${card('Mi equipo', `<div class="card-b"><div class="ring-card" style="margin:0"><div class="grow"><b style="font-size:15px">Avance promedio</b><p class="subtle" style="font-size:12px;margin-top:2px">Sede Arequipa · turno día</p></div><div class="ring" style="--p:64"><span>64%</span></div></div></div>`)}</div></div>` })
+V.equipo = () => ({ title: 'Mi equipo', html: card('Trabajadores', `<div class="toolbar"><div class="input-wrap">${ic('search', 'icon icon-sm')}<input class="input" placeholder="Buscar por nombre o DNI" aria-label="Buscar"/></div>${['Todos', 'Por vencer', 'Vencidos', 'Sin iniciar'].map((x, i) => `<button class="filter-chip" aria-pressed="${i === 0}">${x}</button>`).join('')}</div>
+  <div class="table-wrap"><table class="tbl"><thead><tr><th>Trabajador</th><th>Puesto</th><th>Avance</th><th class="r">Pendientes</th><th>Próximo vencimiento</th><th>Estado</th></tr></thead><tbody>${D.equipo.map((w) => `<tr><td><div class="person"><span class="avatar avatar-sm">${ini(w.n)}</span><span class="first">${w.n}</span></div></td><td class="muted">${w.p}</td><td style="min-width:170px">${progress(w.av)}</td><td class="r" style="font-weight:600">${w.pend}</td><td class="muted">${w.v}</td><td>${badge(w.e)}</td></tr>`).join('')}</tbody></table></div>`, `<button class="btn btn-strong btn-sm" data-toast="Recordatorio enviado a 4 trabajadores">${ic('send', 'icon icon-sm')}Recordar pendientes</button>`) })
+V['sa-inicio'] = () => ({ title: 'Inicio', html: `<div class="stack"><div class="kpis">${kpi('Empresas activas', '4 <span style="font-size:16px;font-weight:500;color:var(--strong-muted)">de 5</span>', up('1') + ' este mes', true)}${kpi('Usuarios en la plataforma', '1,451', 'activos en todas las empresas')}${kpi('Almacenamiento', '165 GB', 'de 310 GB asignados')}${kpi('Gasto de IA', 'S/ 1,556', 'este mes · provisional')}</div>
+  ${card('Empresas cerca de su límite', `<div class="table-wrap"><table class="tbl"><thead><tr><th>Empresa</th><th>Plan</th><th>Usuarios</th><th>Almacenamiento</th></tr></thead><tbody>${D.empresas.filter((e) => e.u[0] / e.u[1] > 0.7).map((e) => `<tr class="clickable" data-emp="${D.empresas.indexOf(e)}"><td><div class="thumb"><span class="co-logo" style="background:${e.c}">${ini(e.n)}</span><span class="first">${e.n}</span></div></td><td>${badge(e.plan)}</td><td style="min-width:180px">${progress(Math.round((e.u[0] / e.u[1]) * 100))}</td><td style="min-width:180px">${progress(Math.round((e.s[0] / e.s[1]) * 100))}</td></tr>`).join('')}</tbody></table></div>`, `<button class="btn btn-ghost btn-sm" data-go="empresas">Ver empresas</button>`)}</div>` })
+V.empresas = () => ({ title: 'Empresas', html: `<div class="page-tools"><button class="btn btn-primary" data-modal="empresa">${ic('plus', 'icon icon-sm')}Nueva empresa</button></div>
+  ${card('Empresas', `<div class="table-wrap"><table class="tbl"><thead><tr><th>Empresa</th><th>Plan</th><th>Usuarios</th><th>Almacenamiento</th><th class="r">Saldo IA</th><th>Estado</th><th></th></tr></thead><tbody>${D.empresas.map((e, i) => `<tr class="clickable" data-emp="${i}" tabindex="0"><td><div class="thumb"><span class="co-logo" style="background:${e.c}">${ini(e.n)}</span><div><span class="first">${e.n}</span><span class="sub">RUC ${e.ruc}</span></div></div></td><td>${badge(e.plan)}</td><td style="min-width:170px"><span class="sub num">${e.u[0]} / ${e.u[1]}</span>${progress(Math.round((e.u[0] / e.u[1]) * 100))}</td><td style="min-width:170px"><span class="sub num">${e.s[0]} / ${e.s[1]} GB</span>${progress(Math.round((e.s[0] / e.s[1]) * 100))}</td><td class="r num" style="font-weight:600">S/ ${e.ia.toFixed(2)}</td><td>${badge(e.e)}</td><td class="r">${menuBtn('e' + i, e.n)}</td></tr>`).join('')}</tbody></table></div>`, '', 'Toca una empresa para ver su plan, límites y tema.')}` })
+V.perfil = () => {
+  const u = CUENTAS[role], t = st.perfilTab
+  const tabs = [['datos', 'Datos'], ['notif', 'Notificaciones'], ['seg', 'Seguridad'], ['ses', 'Sesiones']]
+  const body = {
+    datos: `<div class="card-b" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px"><div class="field"><label class="label" for="pf1">Nombre completo</label><input class="input" id="pf1" value="${u.name}"/></div><div class="field"><label class="label" for="pf2">Correo</label><input class="input" id="pf2" value="${u.mail}"/></div><div class="field"><label class="label" for="pf3">Teléfono <span class="opt">(opcional)</span></label><input class="input" id="pf3" placeholder="999 999 999"/></div><div class="field"><span class="label">Empresa y rol</span><div class="me-co" style="margin:0"><span class="co-logo">${u.coLogo}</span><div><b>${u.co}</b><span>${u.rol}</span></div></div></div><div class="row"><button class="btn btn-primary" data-toast="Datos guardados">Guardar cambios</button></div></div>`,
+    notif: `<div class="card-b">${[['Recordatorios de vencimiento', 'Te avisamos 7 días antes y el mismo día', true], ['Material listo', 'Cuando un archivo termina de procesarse', true], ['Límites del plan', 'Al llegar al 90% de usuarios o almacenamiento', true], ['Resumen semanal', 'Cada lunes, el avance de tu equipo', false]].map(([b, s, on]) => `<label class="toggle-row"><span class="grow"><b>${b}</b><small>${s}</small></span><input type="checkbox" class="switch" ${on ? 'checked' : ''}/></label>`).join('')}</div>`,
+    seg: `<div class="card-b stack" style="max-width:440px;gap:16px"><div class="field"><label class="label" for="ps1">Contraseña actual</label><input class="input" id="ps1" type="password"/></div><div class="field"><label class="label" for="ps2">Nueva contraseña</label><input class="input" id="ps2" type="password"/><span class="help">Al menos 8 caracteres, una mayúscula y un número.</span></div><div class="field"><label class="label" for="ps3">Repite la contraseña</label><input class="input" id="ps3" type="password"/></div><div class="row"><button class="btn btn-primary" data-toast="Contraseña actualizada. Cerramos tus otras sesiones.">Cambiar contraseña</button></div></div>`,
+    ses: `<div class="card-b stack" style="gap:10px">${[['monitor', 'Chrome en Windows', 'Lima · esta sesión', true], ['phone', 'Safari en iPhone', 'Arequipa · hace 2 h', false], ['monitor', 'Edge en Windows', 'Lima · hace 3 días', false]].map(([i, b, s, cur]) => `<div class="device"><span class="type-tile" style="background:var(--surface)">${ic(i)}</span><div class="grow"><b>${b}</b><small>${s}</small></div>${cur ? badge('Activo') : `<button class="btn btn-secondary btn-sm" data-toast="Sesión cerrada">Cerrar</button>`}</div>`).join('')}<div class="row" style="justify-content:flex-end"><button class="btn btn-soft" data-toast="Cerramos tus otras 2 sesiones">Cerrar las demás sesiones</button></div></div>`,
+  }[t]
+  return { title: 'Mi perfil', html: `<div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" aria-selected="${t === k}" data-ptab="${k}">${l}</button>`).join('')}</div><div class="card">${body}</div>` }
+}
+
+/* ═══════════ MODALES ═══════════ */
+const foot = (ok, msg, cls = 'btn-primary') => `<div class="ov-f"><button class="btn btn-secondary" data-close>Cancelar</button><button class="btn ${cls}" data-confirm="${msg}">${ok}</button></div>`
+const head = (t, s = '') => `<div class="ov-h"><div><h2 id="ovT">${t}</h2>${s ? `<p class="muted" style="font-size:13px">${s}</p>` : ''}</div><button class="icon-btn soft" data-close aria-label="Cerrar">${ic('x', 'icon icon-sm')}</button></div>`
+const fld = (id, l, v = '', ph = '', extra = '') => `<div class="field"><label class="label" for="${id}">${l}</label><input class="input" id="${id}" value="${v}" placeholder="${ph}" ${extra}/></div>`
+const sel = (id, l, opts) => `<div class="field"><label class="label" for="${id}">${l}</label><select class="select" id="${id}">${opts.map((o) => `<option>${o}</option>`).join('')}</select></div>`
+const g2 = (a, b) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${a}${b}</div>`
+const g3 = (a, b, c) => `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">${a}${b}${c}</div>`
+const M = {
+  nuevaCap: () => head('Nueva capacitación', 'Se crea como borrador. Agregarás el material y las cápsulas después.') + `<div class="ov-b">${fld('c1', 'Título', '', 'Ej. Uso de extintores')}<div class="field"><label class="label" for="c2">Descripción</label><textarea class="input" id="c2" placeholder="Qué aprenderá el trabajador"></textarea></div>${fld('c3', 'Categoría', '', 'Ej. Seguridad y salud')}${g3(fld('c4', 'Duración (min)', '30', '', 'type="number" min="1"'), fld('c5', 'Intentos', '1', '', 'type="number" min="1"'), fld('c6', 'Nota mínima /20', '11', '', 'type="number" min="0" max="20" step="0.01"'))}</div>` + foot('Crear borrador', 'Capacitación creada como borrador'),
+  editCap: () => head('Datos de la capacitación') + `<div class="ov-b">${fld('e1', 'Título', 'Seguridad en trabajos en altura')}${fld('e3', 'Categoría', 'Seguridad y salud')}${g3(fld('e4', 'Duración (min)', '58'), fld('e5', 'Intentos', '3'), fld('e6', 'Nota mínima /20', '14'))}</div>` + foot('Guardar', 'Datos guardados'),
+  nuevaCapsula: () => head('Agregar cápsula', 'Se agrega al final del recorrido.') + `<div class="ov-b"><div class="field"><span class="label">Tipo</span><div class="seg" data-seg>${['video:Video', 'ppt:Diapositivas', 'game:Juego'].map((x, i) => { const [k, l] = x.split(':'); return `<button aria-pressed="${i === 0}">${ic(k, 'icon icon-sm')}${l}</button>` }).join('')}</div></div>${fld('k1', 'Título', '', 'Ej. Rescate en altura · parte 3')}${sel('k2', 'Material (solo los listos)', ['Rescate-en-altura.mp4 · 09:15', 'Inspeccion-del-arnes.mp4 · 06:40'])}${g2(fld('k3', 'Desde', '04:30'), fld('k4', 'Hasta', '09:15'))}<p class="help">Mínimo 5 segundos. Puedes usar el mismo video en varias cápsulas.</p></div>` + foot('Agregar cápsula', 'Cápsula agregada al final'),
+  pregunta: () => head('Nueva pregunta') + `<div class="ov-b"><div class="field"><span class="label">Tipo</span><div class="seg" data-seg><button aria-pressed="true">Opción única</button><button aria-pressed="false">Opción múltiple</button><button aria-pressed="false">Verdadero o falso</button></div></div>
+    <div class="field"><label class="label" for="q1">Enunciado</label><textarea class="input" id="q1">Antes de iniciar un rescate, ¿qué es lo primero que debes hacer?</textarea></div>
+    <div class="field"><span class="label">Opciones · marca la correcta</span>${['Asegurar tu propia posición y equipo', 'Bajar inmediatamente al trabajador', 'Retirar el arnés del trabajador'].map((o, i) => `<div class="opt-row"><button class="radio-btn" role="radio" aria-checked="${i === 0}" aria-label="Marcar como correcta" data-correct></button><input class="input" value="${o}" aria-label="Opción ${i + 1}"/><button class="icon-btn soft" aria-label="Quitar opción">${ic('x', 'icon icon-sm')}</button></div>`).join('')}<button class="btn btn-ghost btn-sm" style="align-self:flex-start">${ic('plus', 'icon icon-sm')}Agregar opción</button></div>
+    <div class="field"><label class="label" for="q2">Explicación</label><textarea class="input" id="q2" placeholder="Se muestra al trabajador después de responder">Si no aseguras tu posición, puedes convertirte en una segunda víctima.</textarea></div>
+    <label class="toggle-row" style="padding-top:0"><span class="grow"><b>Anclar a un video</b><small>El video se pausa en ese segundo y muestra la pregunta</small></span><input type="checkbox" class="switch" checked/></label>
+    ${g2(sel('q3', 'Cápsula de video', ['Rescate en altura · parte 1', 'Inspección del arnés']), fld('q4', 'Segundo', '03:12'))}
+    <div class="vtrack" aria-hidden="true"><span>00:00</span><i style="left:24%"></i><i class="sel" style="left:71%"></i></div><p class="help">Las marcas blancas son otras preguntas de esta cápsula. Deben estar separadas al menos 5 s.</p></div>` + foot('Guardar pregunta', 'Pregunta guardada en el banco'),
+  nuevoUser: () => head('Nuevo usuario', 'Le daremos una contraseña temporal que deberá cambiar al ingresar.') + `<div class="ov-b">${g2(fld('n1', 'Nombres', 'Rosa'), fld('n2', 'Apellidos', 'Quispe Mamani'))}<div class="callout warn">${ic('alert', 'icon icon-sm')}<span>Ya existe <b>Rosa Quispe Mamani</b> (DNI 45821936) en Sede Arequipa. Revisa que no sea la misma persona.</span></div>${g2(fld('n3', 'DNI', ''), fld('n4', 'Correo', '', 'opcional'))}${g2(sel('n5', 'Rol', ['Trabajador', 'Supervisor', 'Administrador']), sel('n6', 'Sede', ['Sede Arequipa', 'Sede Lima', 'Sede Cusco']))}${sel('n7', 'Puesto', ['Operadora de grúa · Operaciones', 'Técnico electricista · Mantenimiento'])}</div>` + foot('Crear usuario', 'Usuario creado. Contraseña temporal copiada.'),
+  carga: () => head('Carga masiva de usuarios', 'Sube el Excel con la plantilla de Apollo.') + `<div class="ov-b"><ol class="steps"><li><span class="state done">${ic('check', 'icon icon-xs')}</span><div><b>Descarga la plantilla</b><small><a href="#" data-toast="Plantilla descargada">Plantilla-carga-usuarios.xlsx</a></small></div></li><li><span class="state done">${ic('check', 'icon icon-xs')}</span><div><b>Sube el archivo</b><small>usuarios-arequipa-dic.xlsx · 50 filas</small></div></li><li><span class="state cur">3</span><div><b>Revisa</b><small>48 filas válidas · 2 con errores (fila 12: DNI repetido · fila 31: puesto inexistente)</small></div></li></ol>
+    <div class="callout danger">${ic('key', 'icon icon-sm')}<span><b>Las credenciales solo se muestran una vez.</b> Descárgalas al terminar; después no podrás volver a verlas.</span></div>
+    <div class="table-wrap" style="padding:0"><table class="tbl"><thead><tr><th>Usuario</th><th>Contraseña temporal</th></tr></thead><tbody>${[['Luis Paredes Soto', '43380915', 'Apo-7Kq2'], ['Sofía Mendoza Ríos', '44906531', 'Apo-Xm84']].map(([n, u, p]) => `<tr><td><span class="first">${n}</span><span class="sub">DNI ${u}</span></td><td><span class="cred">${p}</span></td></tr>`).join('')}</tbody></table></div></div>` + `<div class="ov-f"><button class="btn btn-secondary" data-close>Cerrar</button><button class="btn btn-primary" data-confirm="Credenciales descargadas">${ic('download', 'icon icon-sm')}Crear 48 y descargar credenciales</button></div>`,
+  cambiarPuesto: () => head('Cambiar de puesto', 'Diego Ramos Torres · DNI 70315284') + `<div class="ov-b"><div class="mini-kpis" style="grid-template-columns:1fr auto 1fr;align-items:center"><div class="mini"><small>Puesto actual</small><b style="font-size:15px">Técnico electricista</b><small>Mantenimiento · Arequipa</small></div>${ic('arrow-r')}<div class="mini" style="background:var(--primary-subtle)"><small>Nuevo puesto</small><b style="font-size:15px">Supervisor de turno</b><small>Operaciones · Arequipa</small></div></div>${g2(sel('cp1', 'Nuevo puesto', ['Supervisor de turno · Operaciones', 'Técnico mecánico · Mantenimiento']), sel('cp2', 'Sede', ['Sede Arequipa', 'Sede Lima']))}
+    <div class="callout warn">${ic('alert', 'icon icon-sm')}<span>Las 2 capacitaciones <b>en curso</b> del puesto anterior dejarán de mostrarse. Las <b>aprobadas</b> se conservan como historial. El cambio es inmediato y avisaremos al trabajador.</span></div></div>` + foot('Cambiar puesto', 'Puesto actualizado y trabajador avisado'),
+  historial: () => head('Historial de puesto', 'Diego Ramos Torres') + `<div class="ov-b"><ul class="timeline-v">${[['Técnico electricista · Mantenimiento', 'Sede Arequipa · desde 03/03/2025 · por Lucía Campos'], ['Ayudante de operaciones · Operaciones', 'Sede Arequipa · 10/01/2024 – 02/03/2025'], ['Ayudante de operaciones · Operaciones', 'Sede Lima · 01/08/2023 – 09/01/2024']].map(([b, s]) => `<li><span class="dot"></span><div><b>${b}</b><small>${s}</small></div></li>`).join('')}</ul></div><div class="ov-f"><button class="btn btn-secondary" data-close>Cerrar</button></div>`,
+  sede: () => head('Nueva sede') + `<div class="ov-b">${fld('s1', 'Nombre', '', 'Ej. Sede Piura')}${fld('s2', 'Dirección', '')}${g2(fld('s3', 'Vigente desde', '', '', 'type="date"'), fld('s4', 'Vigente hasta', '', '', 'type="date"'))}<p class="help">Sin fecha de fin, la sede queda activa. Si la fecha de inicio es futura, queda programada.</p></div>` + foot('Crear sede', 'Sede creada'),
+  area: () => head('Nueva área') + `<div class="ov-b">${fld('a1', 'Nombre del área', '', 'Ej. Calidad')}</div>` + foot('Crear área', 'Área creada'),
+  puesto: () => head('Agregar puesto') + `<div class="ov-b">${fld('pu1', 'Nombre del puesto', '', 'Ej. Inspector de calidad')}${sel('pu2', 'Área', D.areas.filter((a) => a.e === 'Activa').map((a) => a.n))}</div>` + foot('Agregar puesto', 'Puesto agregado'),
+  empresa: () => head('Nueva empresa') + `<div class="ov-b">${fld('em1', 'Razón social', '')}${g2(fld('em2', 'RUC', ''), sel('em3', 'Plan', ['Básico · 50 usuarios · 10 GB', 'Estándar · 250 usuarios · 50 GB', 'Premium · 1000 usuarios · 200 GB']))}${fld('em4', 'Correo del administrador', '', 'admin@empresa.pe')}</div>` + foot('Crear empresa', 'Empresa creada e invitación enviada'),
+  eliminar: () => head('¿Eliminar la cápsula?') + `<div class="ov-b"><p class="muted">Se compacta el orden del recorrido. Si tiene preguntas ancladas, primero debes desanclarlas. Esta acción no se puede deshacer.</p></div>` + foot(ic('trash', 'icon icon-sm') + 'Eliminar', 'Cápsula eliminada', 'btn-danger'),
+}
+function empresaDrawer(e) {
+  return head(e.n, 'RUC ' + e.ruc) + `<div class="ov-b">
+    <div class="kpi featured"><div class="l">Plan ${e.plan}</div><div class="mini-kpis" style="margin-top:12px">${[['Usuarios', `${e.u[0]}/${e.u[1]}`], ['Almacén', `${e.s[0]}/${e.s[1]} GB`], ['Saldo IA', `S/ ${e.ia.toFixed(0)}`]].map(([l, v]) => `<div class="mini" style="background:rgb(255 255 255 / .08)"><small style="color:var(--strong-muted)">${l}</small><b style="font-size:16px;color:#fff">${v}</b></div>`).join('')}</div></div>
+    <div class="field"><span class="label">Plan y límites</span><div class="seg" data-seg>${['Básico', 'Estándar', 'Premium', 'Personalizado'].map((p) => `<button aria-pressed="${p === e.plan}">${p}</button>`).join('')}</div></div>
+    ${g2(fld('pl1', 'Máximo de usuarios', e.u[1], '', 'type="number"'), fld('pl2', 'Almacenamiento (GB)', e.s[1], '', 'type="number"'))}
+    ${fld('pl3', 'Máximo por material (MB)', '1000', '', 'type="number" max="1000"')}<p class="help" style="margin-top:-10px">No puede superar 1 GB (1000 MB).</p>
+    <div class="field"><span class="label">Tema de la empresa</span><div class="swatch-pick" data-swatch>${['#1a5fd0', '#0f766e', '#b45309', '#7c3aed', '#be123c', '#475569'].map((c) => `<button style="background:${c}" aria-pressed="${c === e.c}" aria-label="Color ${c}" data-c="${c}"></button>`).join('')}</div></div>
+    <div class="brand-preview" id="brandPrev"><div class="row"><span class="co-logo" style="background:${e.c}">${ini(e.n)}</span><b>${e.n}</b></div><div class="row"><button class="btn btn-sm" style="background:${e.c};color:#fff">Botón primario</button><span class="badge badge-success">${ic('check-c', 'icon icon-xs')}Contraste AA</span></div></div>
+  </div><div class="ov-f"><button class="btn btn-secondary" data-close>Cerrar</button><button class="btn btn-primary" data-confirm="Cambios de ${e.n} guardados">Guardar cambios</button></div>`
+}
+const ROWMENU = {
+  cap: [['Material', 'material', 'cloud'], ['Cápsulas', 'capsulas', 'layers'], ['Preguntas', 'preguntas', 'quiz'], ['Recorrido', 'recorrido', 'tree']],
+  u: [['Editar', 'toast:Editando usuario', 'pencil'], ['Cambiar puesto', 'modal:cambiarPuesto', 'swap'], ['Historial de puesto', 'modal:historial', 'history'], ['Restablecer contraseña', 'toast:Contraseña temporal generada', 'key'], ['Desactivar', 'toast:Usuario desactivado · deja de contar en el plan', 'power']],
+  cps: [['Editar', 'toast:Editando cápsula', 'pencil'], ['Ver diapositivas', 'toast:Abriendo visor de diapositivas', 'eye'], ['Eliminar', 'modal:eliminar', 'trash']],
+  q: [['Editar', 'modal:pregunta', 'pencil'], ['Duplicar', 'toast:Pregunta duplicada', 'copy'], ['Eliminar', 'toast:Pregunta eliminada', 'trash']],
+  def: [['Editar', 'toast:Editando…', 'pencil'], ['Desactivar', 'toast:Desactivado', 'power']],
+}
+
+/* ═══════════ MOTOR ═══════════ */
+let lastFocus = null
+function openLayer(html, kind = 'modal') { lastFocus = document.activeElement; $('#layer').innerHTML = `<div class="overlay" data-close></div><div class="${kind}" role="dialog" aria-modal="true" aria-labelledby="ovT">${html}</div>`; const f = $('#layer [role=dialog] input, #layer [role=dialog] button'); f && f.focus() }
+function closeLayer() { $('#layer').innerHTML = ''; lastFocus && lastFocus.focus() }
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `${ic('check-c')}<span class="grow">${msg}</span><button class="btn btn-sm">Deshacer</button>`; $('#toasts').append(t); setTimeout(() => t.remove(), 4000) }
+function closeMenus() { $$('.rowmenu').forEach((m) => m.remove()); $('#meMenu').classList.add('hidden') }
+function renderNav() {
+  const groups = NAV[role]
+  $('#nav').innerHTML = groups.map(([g, items]) => `<div class="nav-group overline">${g}</div>` + items.map(([id, l, i]) => `<button class="nav-item" data-go="${id}" title="${l}" ${id === view || (view === 'capdet' && id === 'capacitaciones') ? 'aria-current="page"' : ''}>${ic(i)}<span class="lbl">${l}</span>${id === 'usuarios' ? '<span class="count num">512</span>' : id === 'capacitaciones' ? `<span class="count num">${role === 'supervisor' ? 2 : 6}</span>` : ''}</button>`).join('')).join('')
+  const u = CUENTAS[role]
+  ;['#meAvatar', '#meAvatar2', '#accAvatar'].forEach((s) => ($(s).textContent = u.me))
+  $('#meName').textContent = u.name; $('#accName').textContent = u.name; $('#meMail').textContent = u.mail; $('#meRole').textContent = u.rol
+  $('#coName').textContent = u.co; $('#meCo').textContent = u.co; $('#accCo').textContent = u.co; $('#coLabel').textContent = u.coLabel
+  $('#coLogo').textContent = u.coLogo; $('#meCoLogo').textContent = u.coLogo
+  $('#promo').classList.toggle('hidden', role !== 'admin')
+}
+function go(v) {
+  view = v; closeMenus()
+  const r = V[v]()
+  $('#content').innerHTML = r.html
+  $('#crumbs').innerHTML = (r.crumbs || []).map((c) => `<a href="#" data-go="capacitaciones">${c}</a>${ic('chev-r', 'icon icon-xs')}`).join('')
+  $('#pageTitle').textContent = r.title
+  document.body.classList.remove('nav-open')
+  renderNav()
+}
+function rerender() { const y = scrollY; go(view); scrollTo(0, y) }
+function setRole(r) { role = r; $$('#roleSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.role === r)); showFull(null); go(HOME[r]) }
+function showFull(which) {
+  document.body.classList.toggle('on-login', which === 'login')
+  $('#cambio').classList.toggle('hidden', which !== 'cambio')
+  scrollTo(0, 0)
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target
+  if (t.closest('[data-close]')) { closeLayer(); return }
+  const conf = t.closest('[data-confirm]'); if (conf) { closeLayer(); toast(conf.dataset.confirm); return }
+  const full = t.closest('[data-full]'); if (full) { e.preventDefault(); closeMenus(); showFull(full.dataset.full); return }
+  const tst = t.closest('[data-toast]'); if (tst) { e.preventDefault(); toast(tst.dataset.toast); return }
+  const rm = t.closest('[data-rowmenu]')
+  if (rm) {
+    e.stopPropagation(); const open = rm.parentElement.querySelector('.rowmenu'); closeMenus(); if (open) return
+    const id = rm.dataset.rowmenu, key = id.match(/^[a-z]+/)[0]
+    const items = ROWMENU[key] || ROWMENU.def
+    const m = document.createElement('div'); m.className = 'popover rowmenu'; m.setAttribute('role', 'menu'); m.style.minWidth = '220px'
+    m.innerHTML = items.map(([l, a, i]) => `<button class="menu-item" role="menuitem" data-act="${a}" data-id="${id}" ${l === 'Eliminar' || l === 'Desactivar' ? 'style="color:var(--danger)"' : ''}>${ic(i, 'icon icon-sm')}${l}</button>`).join('')
+    rm.parentElement.style.position = 'relative'; rm.parentElement.append(m); return
+  }
+  const act = t.closest('[data-act]')
+  if (act) {
+    const a = act.dataset.act; closeMenus()
+    if (a.startsWith('toast:')) toast(a.slice(6))
+    else if (a.startsWith('modal:')) openLayer(M[a.slice(6)]())
+    else { st.capId = +act.dataset.id.slice(3); st.capTab = a; go('capdet') }
+    return
+  }
+  if (!t.closest('.rowmenu')) $$('.rowmenu').forEach((m) => m.remove())
+  if (t.closest('[data-stop]')) return
+  const g = t.closest('[data-go]'); if (g) { e.preventDefault(); showFull(null); go(g.dataset.go); return }
+  const cap = t.closest('[data-cap]'); if (cap) { st.capId = +cap.dataset.cap; st.capTab = 'material'; go('capdet'); return }
+  const ct = t.closest('[data-captab]'); if (ct) { st.capTab = ct.dataset.captab; rerender(); return }
+  const pt = t.closest('[data-ptab]'); if (pt) { st.perfilTab = pt.dataset.ptab; rerender(); return }
+  const grp = t.closest('[data-group] [data-val]'); if (grp) { st[grp.closest('[data-group]').dataset.group] = grp.dataset.val; rerender(); return }
+  const mv = t.closest('[data-mv]'); if (mv) { const i = +mv.dataset.mv, j = i + +mv.dataset.d; [D.capsulas[i], D.capsulas[j]] = [D.capsulas[j], D.capsulas[i]]; st.ordenSucio = true; rerender(); return }
+  const ord = t.closest('[data-orden]'); if (ord) { st.ordenSucio = false; if (ord.dataset.orden === 'guardar') toast('Orden guardado'); else { D.capsulas.sort((a, b) => a.n.localeCompare(b.n)); toast('Cambios descartados') } rerender(); return }
+  if (t.closest('[data-pause]')) { st.paused = !st.paused; rerender(); return }
+  const ar = t.closest('[data-area]'); if (ar) { st.areaSel = +ar.dataset.area; rerender(); return }
+  const md = t.closest('[data-modal]'); if (md) { openLayer(M[md.dataset.modal]()); return }
+  const emp = t.closest('[data-emp]'); if (emp) { openLayer(empresaDrawer(D.empresas[+emp.dataset.emp]), 'drawer'); return }
+  const sg = t.closest('[data-seg] button'); if (sg) { $$('button', sg.parentNode).forEach((b) => b.setAttribute('aria-pressed', b === sg)); return }
+  const cr = t.closest('[data-correct]'); if (cr) { $$('[data-correct]').forEach((b) => b.setAttribute('aria-checked', b === cr)); return }
+  const sw = t.closest('[data-swatch] button'); if (sw) { $$('button', sw.parentNode).forEach((b) => b.setAttribute('aria-pressed', b === sw)); $('#brandPrev .co-logo').style.background = sw.dataset.c; $('#brandPrev .btn').style.background = sw.dataset.c; return }
+  if (t.closest('[data-clearuf]')) { st.userFiltro = { q: '', e: '', sede: '', p: '' }; rerender(); return }
+  const fc = t.closest('.filter-chip:not([data-val])'); if (fc) { $$('.filter-chip', fc.parentNode).forEach((b) => b.setAttribute('aria-pressed', b === fc)); return }
+  const pl = t.closest('.pills:not([data-group]) .pill'); if (pl) { $$('.pill', pl.parentNode).forEach((b) => b.setAttribute('aria-pressed', b === pl)) }
+  const eye = t.closest('[data-eye]'); if (eye) { const p = $('#' + eye.dataset.eye), show = p.type === 'password'; p.type = show ? 'text' : 'password'; eye.innerHTML = ic(show ? 'eye-off' : 'eye', 'icon icon-sm') }
+  if (!t.closest('.me')) $('#meMenu').classList.add('hidden')
+})
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'uq') { st.userFiltro.q = e.target.value.toLowerCase(); const pos = e.target.selectionStart; rerender(); const i = $('#uq'); i.focus(); i.setSelectionRange(pos, pos) }
+  if (e.target.matches('input[data-uf]')) { st.userFiltro.p = e.target.value; const pos = e.target.selectionStart; rerender(); const i = $('input[data-uf]'); i.focus(); i.setSelectionRange(pos, pos) }
+  if (e.target.id === 'np1') { const v = e.target.value; $$('#req li').forEach((li) => li.classList.toggle('ok', { len: v.length >= 8, up: /[A-ZÁÉÍÓÚÑ]/.test(v), num: /\d/.test(v) }[li.dataset.r])) }
+})
+document.addEventListener('change', (e) => { if (e.target.matches('select[data-uf]')) { st.userFiltro[e.target.dataset.uf] = e.target.value; rerender() } })
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { if ($('#layer').innerHTML) closeLayer(); closeMenus() }
+  if (e.key === 'Enter' && e.target.matches('tr[data-cap]')) { st.capId = +e.target.dataset.cap; go('capdet') }
+  if (e.key === 'Enter' && e.target.matches('tr[data-emp]')) openLayer(empresaDrawer(D.empresas[+e.target.dataset.emp]), 'drawer')
+})
+$('#loginForm').addEventListener('submit', (e) => {
+  e.preventDefault()
+  const u = $('#lu').value.trim().toLowerCase()
+  $('#loginAlert').classList.toggle('hidden', u !== 'inactivo'); $('#lu').setAttribute('aria-invalid', u === 'inactivo')
+  if (u === 'inactivo') return
+  const btn = e.submitter; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Ingresando…'
+  setTimeout(() => { btn.disabled = false; btn.innerHTML = `Ingresar${ic('arrow-r')}`; if (u === 'nuevo') showFull('cambio'); else setRole(role) }, 600)
+})
+$('#cambioBtn').addEventListener('click', () => { toast('Contraseña creada. ¡Bienvenida!'); setRole(role) })
+$('#roleSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-role]'); if (b) setRole(b.dataset.role) })
+$('#collapseBtn').addEventListener('click', () => { const c = document.body.classList.toggle('side-collapsed'); $('#collapseBtn').setAttribute('aria-expanded', !c) })
+$('#meBtn').addEventListener('click', (e) => { e.stopPropagation(); $('#meMenu').classList.toggle('hidden') })
+$('#menuBtn').addEventListener('click', () => document.body.classList.toggle('nav-open'))
+$('#themeBtn').addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); $('#themeBtn').innerHTML = `${ic(d ? 'sun' : 'moon')}<span>${d ? 'Modo claro' : 'Modo oscuro'}</span>` })
+window.toast = toast
+go('inicio')
+</script>
+</body>
+</html>

@@ -109,7 +109,7 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.video': {
-    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
   'CapsulasController.recorrido': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
@@ -220,6 +220,8 @@ const matriz: Record<string, EntradaMatriz> = {
   'SedesController.reactivar': administrador,
   'UsuariosController.buscar': administradorOSupervisor,
   'UsuariosController.sugerir': administrador,
+  'UsuariosController.disponible': administrador,
+  'UsuariosController.homonimos': administrador,
   'UsuariosController.crear': administrador,
   'UsuariosController.editar': administrador,
   'UsuariosController.desactivar': administrador,

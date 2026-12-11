@@ -445,7 +445,7 @@ export function VisorDiapositivas({
       {d.total > 0 && (
         <div className="h-0.5 shrink-0 bg-white/10" aria-hidden>
           <div
-            className="h-full bg-[#18b8d8] transition-[width] duration-300"
+            className="h-full bg-accent-on-dark transition-[width] duration-300"
             style={{ width: `${(actual / d.total) * 100}%` }}
           />
         </div>
@@ -547,7 +547,7 @@ export function VisorDiapositivas({
               role="status"
               className="absolute inset-x-3 top-3 flex items-center gap-3 rounded-ds-card bg-black/70 px-3 py-2.5 text-sm backdrop-blur"
             >
-              <RotateCw className="size-5 shrink-0 text-[#18b8d8]" aria-hidden />
+              <RotateCw className="size-5 shrink-0 text-accent-on-dark" aria-hidden />
               <p className="flex-1">Gira el celular para ver la diapositiva más grande.</p>
               <button
                 type="button"
@@ -605,7 +605,7 @@ export function VisorDiapositivas({
             onChange={(e) => ir(Number(e.target.value))}
             aria-label="Ir a la diapositiva"
             aria-valuetext={`Diapositiva ${actual} de ${d.total}`}
-            className="h-1 min-w-0 flex-1 cursor-pointer accent-[#18b8d8]"
+            className="h-1 min-w-0 flex-1 cursor-pointer accent-accent-on-dark"
           />
           <span className="w-14 shrink-0 text-center text-sm tabular-nums text-white/80">
             {actual}/{d.total}
@@ -704,7 +704,7 @@ function Estado({
         </>
       ) : (
         <>
-          <LoaderCircle className="size-8 animate-spin text-[#18b8d8]" aria-hidden />
+          <LoaderCircle className="size-8 animate-spin text-accent-on-dark" aria-hidden />
           <p className="font-medium">
             {estado === 'PROCESANDO'
               ? 'Estamos preparando las diapositivas'
@@ -761,7 +761,7 @@ function Miniaturas({
               style={{ backgroundImage: `url(${lqips[n - 1]})` }}
               className={cn(
                 'relative block h-16 w-28 overflow-hidden rounded-md bg-white/10 bg-cover bg-center ring-2 transition sm:h-20 sm:w-36',
-                n === actual ? 'ring-[#18b8d8]' : 'ring-transparent hover:ring-white/40',
+                n === actual ? 'ring-accent-on-dark' : 'ring-transparent hover:ring-white/40',
               )}
             >
               <img

@@ -38,10 +38,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
   }
 
   return (
-    <form
-      onSubmit={guardar}
-      className="space-y-3 rounded-ds-card border border-ds-border bg-ds-surface p-4 sm:p-5"
-    >
+    <form onSubmit={guardar} className="space-y-3 rounded-ds-card bg-ds-surface p-4 sm:p-5">
       <h2 className="break-words font-semibold">{curso.titulo}</h2>
       {error && <Alerta>{error}</Alerta>}
       {exito && (

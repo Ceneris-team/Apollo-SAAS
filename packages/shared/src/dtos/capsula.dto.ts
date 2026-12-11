@@ -103,12 +103,15 @@ export interface DiapositivasDto {
   }>
 }
 
-/** HU-26: video de una cápsula con URL firmada; el reproductor se limita al fragmento. */
+/** HT-12: video HLS de una cápsula; el reproductor se limita al fragmento. */
 export interface VideoCapsulaDto {
   capsula: { id: string; titulo: string }
-  url: string
-  tipo: 'video/mp4' | 'video/quicktime'
+  estado: 'PROCESANDO' | 'LISTO' | 'ERROR'
+  motivo: string | null
+  url: string | null
+  thumbnailUrl: string | null
+  tipo: 'application/vnd.apple.mpegurl' | 'video/mp4' | 'video/quicktime'
   inicioSeg: number
   finSeg: number
-  expiraEn: string
+  expiraEn: string | null
 }

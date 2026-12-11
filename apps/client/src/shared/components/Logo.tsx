@@ -1,59 +1,41 @@
-const LOGO = '/apollo-logo.webp'
-
-/** Logo completo (planeta + "APOLLO"), para el login u otras portadas. */
-export function LogoCompleto({ className = '' }: { className?: string }) {
-  return (
-    <img
-      src={LOGO}
-      alt="Apollo"
-      className={'w-auto select-none dark:rounded-md dark:bg-white ' + className}
-      draggable={false}
-    />
-  )
-}
+import { ArrowUpRight } from 'lucide-react'
 
 /**
- * Solo el planeta, recortado del mismo archivo con CSS, para cabeceras y barras
- * laterales donde el logo completo quedaría demasiado pequeño.
+ * v2 (prototipo): marca de la interfaz. Cuadro marino con la flecha y el nombre «Apollo».
+ * `nombreClassName` permite ocultar el nombre en la barra plegada o en tableta.
  */
-// Zona del planeta con su anillo dentro del archivo (1536 × 1024 px).
-const ANCHO_ARCHIVO = 1536
-const RECORTE = { x: 425, y: 100, ancho: 745, alto: 520 }
-
-export function LogoIcono({ ancho = 46 }: { ancho?: number }) {
-  const escala = ancho / RECORTE.ancho
+export function MarcaApollo({
+  conNombre = true,
+  nombreClassName = '',
+  claro = false,
+}: {
+  conNombre?: boolean
+  nombreClassName?: string
+  /** Sobre fondo marino (login): cuadro translúcido. */
+  claro?: boolean
+}) {
   return (
-    <span
-      role="img"
-      aria-label="Apollo"
-      className="inline-block shrink-0"
-      style={{
-        width: ancho,
-        height: Math.round(RECORTE.alto * escala),
-        backgroundImage: `url(${LOGO})`,
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: `${ANCHO_ARCHIVO * escala}px auto`,
-        backgroundPosition: `${-RECORTE.x * escala}px ${-RECORTE.y * escala}px`,
-      }}
-    />
-  )
-}
-
-/** Planeta + nombre, como marca en cabeceras. */
-export function LogoMarca({ subtitulo }: { subtitulo?: string }) {
-  return (
-    <span className="flex items-center gap-2">
-      <LogoIcono />
-      <span className="flex flex-col leading-none">
-        <span className="font-headline-sm text-headline-sm font-bold tracking-[0.2em] text-on-surface">
-          APOLLO
-        </span>
-        {subtitulo && (
-          <span className="mt-1 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
-            {subtitulo}
-          </span>
-        )}
+    <span className="flex items-center gap-2.5">
+      <span
+        aria-hidden
+        className={
+          'grid size-9 shrink-0 place-items-center rounded-[11px] text-white ' +
+          (claro ? 'bg-white/10' : 'apollo-destacada')
+        }
+      >
+        <ArrowUpRight className="size-[18px]" strokeWidth={2.4} />
       </span>
+      {conNombre && (
+        <span
+          className={
+            'text-[20px] font-bold tracking-[-0.03em] ' +
+            (claro ? 'text-white ' : 'text-ds-text ') +
+            nombreClassName
+          }
+        >
+          Apollo
+        </span>
+      )}
     </span>
   )
 }

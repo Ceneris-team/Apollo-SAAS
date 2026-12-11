@@ -120,7 +120,7 @@ export function PerfilDatos({
   return (
     <div className="grid items-start gap-5 lg:grid-cols-12">
       <div className="grid gap-5 lg:col-span-4">
-        <section className="flex min-w-0 flex-col items-center gap-4 rounded-xl border border-border bg-card p-5 text-center shadow-xs">
+        <section className="flex min-w-0 flex-col items-center gap-4 rounded-ds-card bg-card p-6 text-center">
           <div className="relative">
             <div className="grid size-24 place-items-center overflow-hidden rounded-full bg-accent text-3xl font-semibold text-accent-strong">
               {fotoUrl && fotoFallida !== fotoUrl ? (
@@ -139,7 +139,7 @@ export function PerfilDatos({
               aria-label="Cambiar foto de perfil"
               disabled={!!operacion}
               onClick={() => archivo.current?.click()}
-              className="absolute right-0 bottom-0 grid size-8 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm enabled:hover:bg-primary-hover disabled:opacity-60 motion-safe:transition-[background-color,scale] motion-safe:duration-150 motion-safe:enabled:active:scale-95"
+              className="absolute right-0 bottom-0 grid size-8 place-items-center rounded-full bg-primary text-primary-foreground enabled:hover:bg-primary-hover disabled:opacity-60 motion-safe:transition-[background-color,scale] motion-safe:duration-150 motion-safe:enabled:active:scale-95"
             >
               <Camera aria-hidden className="size-4" />
             </button>
@@ -199,8 +199,8 @@ export function PerfilDatos({
           {errorFoto && <Alerta>{errorFoto}</Alerta>}
         </section>
         <PerfilIdentidad rol={perfil.rol} />
-        <div className="flex items-center gap-3 rounded-xl bg-accent p-4">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-card">
+        <div className="flex items-center gap-3 rounded-ds-control bg-accent p-4">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card">
             <History aria-hidden className="size-4" />
           </span>
           <div>

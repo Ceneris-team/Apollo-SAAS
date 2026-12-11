@@ -14,7 +14,12 @@ import {
   normalizar,
 } from './nombre-usuario';
 import {
+  catalogoEliminado,
   MSJ_AREA_NO_DISPONIBLE,
+  MSJ_AREA_NO_EXISTE,
+  MSJ_CATALOGO_NO_EXISTE,
+  MSJ_PUESTO_NO_EXISTE,
+  MSJ_SEDE_NO_EXISTE,
   MSJ_PUESTO_DE_OTRA_AREA,
   MSJ_PUESTO_NO_DISPONIBLE,
   MSJ_USUARIO_DUPLICADO,
@@ -161,6 +166,22 @@ describe('UsuariosService.crear', () => {
     expect(prisma.usuario.create).not.toHaveBeenCalled();
   });
 
+  it('DEF-31: si el puesto se elimina entre la validación y el alta, responde 400 (no 500)', async () => {
+    prisma.usuario.create.mockRejectedValueOnce(
+      new Prisma.PrismaClientKnownRequestError('x', {
+        code: 'P2003',
+        clientVersion: 'test',
+        meta: {
+          modelName: 'Usuario',
+          driverAdapterError: { cause: { constraint: { index: 'usuarios_puesto_id_fkey' } } },
+        },
+      }),
+    );
+    await expect(service.crear('emp1', { ...valido })).rejects.toThrow(
+      new BadRequestException(MSJ_PUESTO_NO_EXISTE),
+    );
+  });
+
   it('CA1: registra con contraseña temporal y ligado a la empresa de la sesión', async () => {
     const { passwordTemporal } = await service.crear('emp1', { ...valido });
     const data = prisma.usuario.create.mock.calls[0][0].data;
@@ -200,6 +221,32 @@ describe('UsuariosService.crear', () => {
       Promise.resolve(where.usuario ? { id: 'x' } : null),
     );
     await expect(service.crear('emp1', { ...valido })).rejects.toThrow(MSJ_USUARIO_DUPLICADO);
+  });
+
+  it('avisa si el nombre de usuario ya está en uso, solo dentro de la empresa', async () => {
+    prisma.usuario.findFirst.mockResolvedValueOnce({ id: 'x' });
+    await expect(service.usuarioDisponible('emp1', ' JPerez ')).resolves.toBe(false);
+    expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { empresaId: 'emp1', usuario: 'jperez' } }),
+    );
+    await expect(service.usuarioDisponible('emp1', 'libre')).resolves.toBe(true);
+  });
+
+  it('busca homónimos sin distinguir mayúsculas ni espacios de más, dentro de la empresa', async () => {
+    prisma.usuario.findMany = jest.fn().mockResolvedValue([]);
+    await service.homonimos('emp1', '  Juan   Carlos ', 'PÉREZ  rojas');
+    expect(prisma.usuario.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          empresaId: 'emp1',
+          nombres: { equals: 'Juan Carlos', mode: 'insensitive' },
+          apellidos: { equals: 'PÉREZ rojas', mode: 'insensitive' },
+        },
+      }),
+    );
+    prisma.usuario.findMany.mockClear();
+    await expect(service.homonimos('emp1', 'Juan', '  ')).resolves.toEqual([]);
+    expect(prisma.usuario.findMany).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -591,5 +638,36 @@ describe('HU-10: buscar y filtrar usuarios', () => {
     expect(d.documento).toBe('AB12');
     expect(d.nombre).toBeUndefined();
     expect(d).toMatchObject({ pagina: 1, tamano: 20 });
+  });
+});
+
+describe('DEF-31: catalogoEliminado', () => {
+  const fk = (index: string) =>
+    new Prisma.PrismaClientKnownRequestError('x', {
+      code: 'P2003',
+      clientVersion: 'test',
+      meta: { driverAdapterError: { cause: { constraint: { index } } } },
+    });
+
+  it('dice qué catálogo se eliminó, también desde el historial de cambios de puesto', () => {
+    expect(catalogoEliminado(fk('usuarios_sede_id_fkey'))?.message).toBe(MSJ_SEDE_NO_EXISTE);
+    expect(catalogoEliminado(fk('usuarios_area_id_fkey'))?.message).toBe(MSJ_AREA_NO_EXISTE);
+    expect(catalogoEliminado(fk('usuarios_puesto_id_fkey'))?.message).toBe(MSJ_PUESTO_NO_EXISTE);
+    expect(catalogoEliminado(fk('historial_puestos_area_nueva_id_fkey'))?.message).toBe(
+      MSJ_AREA_NO_EXISTE,
+    );
+    expect(catalogoEliminado(fk('historial_puestos_puesto_nuevo_id_fkey'))?.message).toBe(
+      MSJ_PUESTO_NO_EXISTE,
+    );
+    expect(catalogoEliminado(fk('otra'))?.message).toBe(MSJ_CATALOGO_NO_EXISTE);
+  });
+
+  it('otros errores siguen su camino', () => {
+    expect(catalogoEliminado(new Error('x'))).toBeNull();
+    expect(
+      catalogoEliminado(
+        new Prisma.PrismaClientKnownRequestError('x', { code: 'P2002', clientVersion: 'test' }),
+      ),
+    ).toBeNull();
   });
 });

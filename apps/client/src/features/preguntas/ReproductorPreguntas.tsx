@@ -6,6 +6,7 @@ import { LineaMarcas } from './LineaMarcas'
 import { TarjetaPregunta } from './TarjetaPregunta'
 import { tiempoCorto } from './preguntas'
 import { useVideoCapsula, useVideoConPreguntas } from './useVideoConPreguntas'
+import { useHlsPlayback } from './useHlsPlayback'
 
 /**
  * «Probar como trabajador»: reproduce la cápsula de video y se pausa en cada
@@ -25,6 +26,11 @@ export function ReproductorPreguntas({
 }) {
   const { video, error } = useVideoCapsula(cursoId, capsulaId)
   const ref = useRef<HTMLVideoElement>(null)
+  const errorReproduccion = useHlsPlayback(
+    ref,
+    video?.estado === 'LISTO' ? video.url : null,
+    video?.estado === 'LISTO' ? video.tipo : null,
+  )
   const ancladas = useMemo(
     () =>
       preguntas
@@ -56,23 +62,25 @@ export function ReproductorPreguntas({
   return (
     <div className="flex flex-col gap-3">
       <div className="relative overflow-hidden rounded-ds-card bg-black">
-        {video ? (
+        {video?.estado === 'LISTO' && video.url ? (
           <video
             ref={ref}
             key={video.url}
             controls={!pregunta}
             preload="metadata"
             playsInline
+            poster={video.thumbnailUrl ?? undefined}
             className="aspect-video w-full bg-black"
-          >
-            <source
-              src={video.url}
-              type={video.tipo === 'video/quicktime' ? 'video/mp4' : video.tipo}
-            />
-          </video>
+          />
+        ) : video?.estado === 'ERROR' ? (
+          <div className="flex aspect-video items-center justify-center px-6 text-center text-sm text-white/80">
+            {video.motivo || 'No se pudo procesar el video.'}
+          </div>
         ) : (
           <div className="flex aspect-video items-center justify-center text-sm text-white/70">
-            Cargando video…
+            {video?.estado === 'PROCESANDO'
+              ? 'Preparando video para reproducir…'
+              : 'Cargando video…'}
           </div>
         )}
         {/* Desde sm la pregunta va sobre el video; en teléfonos el video es bajo y se muestra debajo. */}
@@ -91,6 +99,11 @@ export function ReproductorPreguntas({
           </div>
         )}
       </div>
+      {errorReproduccion && (
+        <p role="alert" className="text-sm text-ds-danger">
+          {errorReproduccion}
+        </p>
+      )}
       {pregunta && (
         <TarjetaPregunta
           key={`${pregunta.id}-movil`}

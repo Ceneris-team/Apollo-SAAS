@@ -42,7 +42,7 @@ export function Clasificacion({
         </ul>
         <ul aria-label="Columnas" className="space-y-2">
           {juego.columnas.map(({ id, texto, icono }) => (
-            <li key={id} className="rounded-lg border border-ds-border p-2">
+            <li key={id} className="rounded-ds-control bg-ds-secondary p-2">
               <Destino id={id} etiqueta={texto}>
                 <EtiquetaJuego texto={texto} icono={icono} />
               </Destino>

@@ -43,7 +43,8 @@ import {
   CredentialDialog,
   type DatosCredencial,
 } from '../../../shared/components/ui/Dialogs'
-import { Alerta, Select } from '../../../shared/components/ui/Field'
+import { Alerta } from '../../../shared/components/ui/Field'
+import { Combobox, type OpcionCombobox } from '../../../shared/components/ui/Combobox'
 import {
   claseCelda,
   claseControl,
@@ -93,6 +94,10 @@ interface Filtros {
   documento: string
 }
 const FILTROS_VACIOS: Filtros = { texto: '', estado: '', sedeId: '', puestoId: '', documento: '' }
+const OPCIONES_ESTADO: OpcionCombobox[] = [
+  { valor: 'activo', etiqueta: 'Activos' },
+  { valor: 'inactivo', etiqueta: 'Inactivos' },
+]
 
 /**
  * Traduce la barra a los filtros del API (HU-10). El API exige al menos un
@@ -404,11 +409,12 @@ export function UsuariosPage() {
         </Alerta>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <StatCard etiqueta="Total usuarios" valor={total} icono={<Users />} />
+          <StatCard destacada etiqueta="Total usuarios" valor={total} icono={<Users />} />
           <StatCard
             etiqueta="Activos"
             valor={indicadores.valores?.activos ?? null}
-            icono={<CircleCheck className="text-ds-active" />}
+            icono={<CircleCheck />}
+            tono="exito"
           />
           <StatCard
             etiqueta="Inactivos"
@@ -434,7 +440,7 @@ export function UsuariosPage() {
               buscarCon(filtros)
             }}
           >
-            <div className="flex flex-col gap-3 lg:flex-row">
+            <div className="flex flex-col gap-3 xl:flex-row">
               <div className="relative min-w-0 flex-1">
                 <label htmlFor="buscar-usuarios" className="sr-only">
                   Buscar por nombre, usuario o DNI
@@ -455,20 +461,18 @@ export function UsuariosPage() {
                   onChange={(e) => actualizar({ texto: e.target.value })}
                 />
               </div>
-              <div className="flex gap-3">
-                <div className="min-w-0 flex-1 lg:w-48 lg:flex-none">
+              <div className="flex flex-wrap gap-3">
+                <div className="min-w-0 flex-1 xl:w-48 xl:flex-none">
                   <label htmlFor="filtro-estado" className="sr-only">
                     Estado
                   </label>
-                  <Select
+                  <Combobox
                     id="filtro-estado"
-                    value={filtros.estado}
-                    onChange={(e) => actualizar({ estado: e.target.value as Filtros['estado'] })}
-                  >
-                    <option value="">Todos los estados</option>
-                    <option value="activo">Activos</option>
-                    <option value="inactivo">Inactivos</option>
-                  </Select>
+                    valor={filtros.estado}
+                    textoTodos="Todos los estados"
+                    opciones={OPCIONES_ESTADO}
+                    onCambio={(estado) => actualizar({ estado: estado as Filtros['estado'] })}
+                  />
                 </div>
                 <Button
                   variante="outline"
@@ -505,41 +509,31 @@ export function UsuariosPage() {
             <div
               id={idPanel}
               hidden={!panelFiltros}
-              className="mt-3 grid grid-cols-1 gap-3 rounded-ds-card border border-ds-border bg-ds-bg p-3 sm:grid-cols-3"
+              className="mt-3 grid grid-cols-1 gap-3 rounded-ds-control bg-ds-secondary p-3 sm:grid-cols-3"
             >
               <div>
                 <label htmlFor="filtro-sede" className={claseLabel}>
                   Sede
                 </label>
-                <Select
+                <Combobox
                   id="filtro-sede"
-                  value={filtros.sedeId}
-                  onChange={(e) => actualizar({ sedeId: e.target.value })}
-                >
-                  <option value="">Todas las sedes</option>
-                  {catalogos.sedes.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.nombre}
-                    </option>
-                  ))}
-                </Select>
+                  valor={filtros.sedeId}
+                  textoTodos="Todas las sedes"
+                  opciones={catalogos.sedes.map((s) => ({ valor: s.id, etiqueta: s.nombre }))}
+                  onCambio={(sedeId) => actualizar({ sedeId })}
+                />
               </div>
               <div>
                 <label htmlFor="filtro-puesto" className={claseLabel}>
                   Puesto
                 </label>
-                <Select
+                <Combobox
                   id="filtro-puesto"
-                  value={filtros.puestoId}
-                  onChange={(e) => actualizar({ puestoId: e.target.value })}
-                >
-                  <option value="">Todos los puestos</option>
-                  {catalogos.puestos.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.nombre}
-                    </option>
-                  ))}
-                </Select>
+                  valor={filtros.puestoId}
+                  textoTodos="Todos los puestos"
+                  opciones={catalogos.puestos.map((p) => ({ valor: p.id, etiqueta: p.nombre }))}
+                  onCambio={(puestoId) => actualizar({ puestoId })}
+                />
               </div>
               <div>
                 <label htmlFor="filtro-documento" className={claseLabel}>

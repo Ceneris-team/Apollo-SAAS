@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   closestCenter,
   DndContext,
@@ -23,9 +24,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { restrictToParentElement, restrictToVerticalAxis } from '@dnd-kit/modifiers'
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowUp,
-  CircleHelp,
   Eye,
   FileUp,
   GripVertical,
@@ -56,6 +55,7 @@ import {
 } from './capsulas'
 import { CapsulaModal } from './CapsulaModal'
 import { OrdenPreguntas } from './OrdenPreguntas'
+import { CabeceraCapacitacion } from './CabeceraCapacitacion'
 
 const mensaje = (e: unknown, alterno: string) => (e instanceof Error ? e.message : alterno)
 
@@ -222,47 +222,13 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
       rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
       modulo="Recorrido de la capacitación"
     >
-      <a
-        href={sesion.role === 'SUPERVISOR' ? '/supervisor/capacitaciones' : '/admin/capacitaciones'}
-        className="flex w-fit items-center gap-2 text-sm text-ds-text-secondary hover:text-ds-text"
-      >
-        <ArrowLeft className="size-4" />
-        Volver a capacitaciones
-      </a>
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-ds-accent">
-            Recorrido del trabajador
-          </p>
-          <h1 className="mt-2 break-words text-2xl font-semibold text-ds-text">
-            {data?.capacitacion.titulo ?? 'Cápsulas'}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-ds-text-secondary">
-            Divide el contenido en cápsulas cortas y ordénalas arrastrándolas. El trabajador las
-            recorrerá de arriba hacia abajo.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Button variante="outline" asChild>
-            <a href={`${base}/materiales`}>
-              <FileUp />
-              Material
-            </a>
-          </Button>
-          <Button variante="outline" asChild>
-            <a href={`${base}/preguntas`}>
-              <CircleHelp />
-              Preguntas
-            </a>
-          </Button>
-          <Button variante="outline" asChild>
-            <a href={`${base}/vista-previa`}>
-              <Eye />
-              Vista del trabajador
-            </a>
-          </Button>
-        </div>
-      </header>
+      <CabeceraCapacitacion
+        rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
+        cursoId={cursoId}
+        actual="capsulas"
+        titulo={data?.capacitacion.titulo ?? 'Cápsulas'}
+        descripcion="Divide el contenido en cápsulas cortas y ordénalas arrastrándolas. El trabajador las recorrerá de arriba hacia abajo."
+      />
       {error && <Alerta>{error}</Alerta>}
       {!data ? (
         !error && (
@@ -279,10 +245,7 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
             </p>
           )}
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
-            <section
-              aria-labelledby="titulo-capsulas"
-              className="rounded-ds-card border border-ds-border bg-ds-surface"
-            >
+            <section aria-labelledby="titulo-capsulas" className="rounded-ds-card bg-ds-surface">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ds-border px-5 py-4">
                 <div>
                   <h2 id="titulo-capsulas" className="font-semibold text-ds-text">
@@ -389,13 +352,22 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                       ))}
                     </ol>
                   </SortableContext>
-                  <DragOverlay
-                    dropAnimation={{ duration: 180, easing: 'cubic-bezier(0.2, 0, 0, 1)' }}
-                  >
-                    {activa && (
-                      <TarjetaCapsula capsula={activa} numero={posicion(activa.id)} flotando />
-                    )}
-                  </DragOverlay>
+                  {/* DEF-41: la tarjeta flotante va en un portal en <body>. Es position:
+                      fixed, y un ancestro con backdrop-filter, filter o transform la
+                      desplazaba (130 px bajo el puntero) y rompía el orden al soltar. El
+                      envoltorio «contents» conserva la tipografía y los iconos de la app. */}
+                  {createPortal(
+                    <div className="ds-app contents">
+                      <DragOverlay
+                        dropAnimation={{ duration: 180, easing: 'cubic-bezier(0.2, 0, 0, 1)' }}
+                      >
+                        {activa && (
+                          <TarjetaCapsula capsula={activa} numero={posicion(activa.id)} flotando />
+                        )}
+                      </DragOverlay>
+                    </div>,
+                    document.body,
+                  )}
                 </DndContext>
               )}
             </section>
@@ -417,7 +389,7 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
             <div
               role="region"
               aria-label="Cambios de orden sin guardar"
-              className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-ds-card border border-ds-border bg-ds-surface px-5 py-3 shadow-ds-modal"
+              className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-ds-card bg-ds-surface px-5 py-3 shadow-ds-modal"
             >
               <p className="text-sm text-ds-text">
                 <span
@@ -675,7 +647,7 @@ function VistaGuardada({
   return (
     <aside
       aria-labelledby="titulo-vista"
-      className="rounded-ds-card border border-ds-border bg-ds-surface p-5 xl:sticky xl:top-4"
+      className="rounded-ds-card bg-ds-surface p-5 xl:sticky xl:top-4"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 id="titulo-vista" className="font-semibold text-ds-text">

@@ -130,11 +130,17 @@ export function SedesPage() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard etiqueta="Total sedes" valor={sedes?.length ?? null} icono={<MapPin />} />
+        <StatCard
+          destacada
+          etiqueta="Total sedes"
+          valor={sedes?.length ?? null}
+          icono={<MapPin />}
+        />
         <StatCard
           etiqueta="Admiten usuarios"
           valor={disponibles}
-          icono={<CircleCheck className="text-ds-active" />}
+          icono={<CircleCheck />}
+          tono="exito"
         />
         <StatCard
           etiqueta="Inactivas o fuera de vigencia"

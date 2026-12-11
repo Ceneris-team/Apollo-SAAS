@@ -1,13 +1,19 @@
 import 'dotenv/config';
+// HT-25: Sentry antes que cualquier otro módulo de la app.
+import './observabilidad/instrument';
 import './bigint-json';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { join } from 'node:path';
+import { Logger, LoggerErrorInterceptor } from 'nestjs-pino';
 import { AppModule } from './app.module';
 import { crearValidationPipe } from './validacion';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: true });
+  // HT-25: logs en JSON (nestjs-pino) y el error completo en el log de la respuesta.
+  app.useLogger(app.get(Logger));
+  app.useGlobalInterceptors(new LoggerErrorInterceptor());
   app.setGlobalPrefix('api');
   // OBS-24: mismas opciones de siempre, con los mensajes por defecto traducidos al español.
   app.useGlobalPipes(crearValidationPipe());

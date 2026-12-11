@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
+import { nombreCatalogoOcupado } from '../organizacion/clave-catalogo';
 import { PrismaService } from '../prisma/prisma.service';
 import { ActualizarSedeDto, GuardarSedeDto } from './sede.dto';
 
@@ -188,17 +189,11 @@ export class SedesService {
     return sede;
   }
 
-  /** HU-14 CA2: sin distinguir mayúsculas y contando también las sedes inactivas. */
+  /** HU-14 CA2 (DEF-29): sin distinguir mayúsculas ni tildes, contando también las inactivas. */
   private async exigirNombreLibre(empresaId: string, nombre: string, excepto?: string) {
-    const existente = await this.prisma.sede.findFirst({
-      where: {
-        empresaId,
-        nombre: { equals: escaparLike(nombre), mode: 'insensitive' },
-        ...(excepto && { id: { not: excepto } }),
-      },
-      select: { id: true },
-    });
-    if (existente) throw new ConflictException(MSJ_SEDE_DUPLICADA);
+    if (await nombreCatalogoOcupado(this.prisma, 'sedes', empresaId, nombre, excepto)) {
+      throw new ConflictException(MSJ_SEDE_DUPLICADA);
+    }
   }
 }
 
@@ -206,14 +201,6 @@ function validarVigencia(desde: Date | null, hasta: Date | null) {
   if (desde && hasta && hasta < desde) {
     throw new BadRequestException(MSJ_VIGENCIA_INVALIDA);
   }
-}
-
-/**
- * Prisma compara `equals` + `mode: 'insensitive'` con ILIKE: sin escapar, «_» y «%»
- * funcionarían como comodines («Ab_1» chocaría con «Abc1»).
- */
-export function escaparLike(texto: string) {
-  return texto.replace(/[\\%_]/g, (c) => '\\' + c);
 }
 
 const collator = new Intl.Collator('es', {

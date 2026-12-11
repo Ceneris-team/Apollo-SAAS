@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength, ValidateIf } from 'class-validator';
+import { IsNotEmpty, IsString, IsUUID, MaxLength, ValidateIf } from 'class-validator';
 
 const limpiar = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value;
@@ -31,7 +31,11 @@ export class ActualizarPuestoDto {
   @MaxLength(120, { message: MSJ_NOMBRE_LARGO })
   nombre?: string;
 
-  @IsOptional()
+  /**
+   * DEF-32: ausente se conserva; null u otro valor que no sea un UUID responde
+   * 400 (un puesto no puede quedarse sin área).
+   */
+  @ValidateIf((o: ActualizarPuestoDto) => o.areaId !== undefined)
   @IsUUID('4', { message: MSJ_AREA })
   areaId?: string;
 }

@@ -4,15 +4,13 @@ import type { CapacitacionDto } from '@apollo/shared/src/dtos/capacitacion.dto'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
+import {
+  EstadoCapacitacionBadge,
+  Mosaico,
+  StatCard,
+} from '../../../shared/components/ui/DataDisplay'
+import { TituloPagina } from '../../../shared/components/layout/TituloPagina'
 import { obtenerUsuarioSesion, apiFetch } from '../../../shared/lib/sesion'
-
-const ESTADOS: Record<CapacitacionDto['estado'], string> = {
-  DRAFT: 'Borrador',
-  IN_REVIEW: 'En revisión',
-  OBSERVED: 'Observada',
-  APPROVED: 'Aprobada',
-  PUBLISHED: 'Publicada',
-}
 
 export const AdminDashboard = () => {
   const sesion = obtenerUsuarioSesion()
@@ -66,15 +64,11 @@ export const AdminDashboard = () => {
 
   return (
     <AdminLayout rol={rol} modulo="Inicio">
+      <TituloPagina titulo="Inicio" />
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-[28px] font-semibold tracking-[-1px] text-ds-text">
-            Panel de formación
-          </h1>
-          <p className="mt-1 text-sm text-ds-text-secondary">
-            Resumen de {sesion?.empresa?.razonSocial ?? 'tu organización'}
-          </p>
-        </div>
+        <p className="text-[14px] text-ds-text-secondary">
+          Resumen de formación de {sesion?.empresa?.razonSocial ?? 'tu organización'}
+        </p>
         <Button asChild>
           <a href={ruta}>
             <Plus aria-hidden />
@@ -85,43 +79,33 @@ export const AdminDashboard = () => {
       {error && <Alerta>{error}</Alerta>}
       <section
         aria-label="Indicadores de formación"
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
       >
-        {resumen.map(({ etiqueta, valor, icono: Icono }) => (
-          <div
+        {resumen.map(({ etiqueta, valor, icono: Icono }, i) => (
+          <StatCard
             key={etiqueta}
-            className="apollo-metric flex items-center gap-4 rounded-ds-card px-5 py-5"
-          >
-            <span
-              aria-hidden
-              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
-            >
-              <Icono className="size-[19px]" />
-            </span>
-            <div>
-              <p className="text-sm text-ds-text-secondary">{etiqueta}</p>
-              <p className="text-[29px] font-semibold leading-tight tracking-[-1px] text-ds-text">
-                {cargando ? '—' : valor.toLocaleString('es-PE')}
-              </p>
-            </div>
-          </div>
+            destacada={i === 0}
+            etiqueta={etiqueta}
+            valor={cargando ? null : valor}
+            icono={<Icono />}
+          />
         ))}
       </section>
-      <div className="grid gap-3 xl:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <section
-          className="apollo-feature overflow-hidden rounded-ds-card p-6 text-ds-text"
+          className="overflow-hidden rounded-ds-card bg-ds-surface p-6 text-ds-text"
           aria-label="Pendientes de revisión"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.03em]">
+              <h2 className="text-[17px] font-semibold tracking-[-0.01em]">
                 Pendientes de revisión
               </h2>
               <p className="mt-1 text-sm text-ds-text-secondary">
                 Contenido que espera una decisión
               </p>
             </div>
-            <span className="rounded-full bg-ds-surface px-3 py-1 text-xs font-medium text-ds-accent">
+            <span className="rounded-full bg-ds-accent-subtle px-3 py-1 text-xs font-semibold text-ds-accent">
               {cargando ? '…' : `${enRevision.length} capacitaciones`}
             </span>
           </div>
@@ -131,7 +115,7 @@ export const AdminDashboard = () => {
                 <FileText aria-hidden className="size-5 shrink-0 text-ds-accent" />
                 <span className="min-w-0 flex-1 truncate font-medium">{item.titulo}</span>
                 <a
-                  className="shrink-0 rounded-full bg-ds-surface px-3 py-1.5 text-xs font-medium text-ds-text hover:bg-ds-secondary-hover"
+                  className="shrink-0 rounded-full bg-ds-secondary px-3 py-1.5 text-xs font-semibold text-ds-text hover:bg-ds-secondary-hover"
                   href={ruta}
                 >
                   Revisar <span aria-hidden>→</span>
@@ -150,11 +134,8 @@ export const AdminDashboard = () => {
             )}
           </div>
         </section>
-        <section
-          className="rounded-ds-card border border-ds-border bg-ds-surface p-6"
-          aria-label="Distribución por estado"
-        >
-          <h2 className="text-[18px] font-semibold tracking-[-0.03em] text-ds-text">
+        <section className="rounded-ds-card bg-ds-surface p-6" aria-label="Distribución por estado">
+          <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-ds-text">
             Estado de la formación
           </h2>
           <p className="mt-1 text-sm text-ds-text-secondary">
@@ -171,9 +152,9 @@ export const AdminDashboard = () => {
                   <span>{etiqueta}</span>
                   <strong>{cargando ? '—' : cantidad}</strong>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-ds-accent-subtle">
+                <div className="h-2.5 overflow-hidden rounded-full bg-ds-secondary-hover">
                   <div
-                    className="h-full rounded-full bg-ds-accent"
+                    className="h-full rounded-full bg-strong"
                     style={{
                       width:
                         !cargando && items.length
@@ -188,11 +169,11 @@ export const AdminDashboard = () => {
         </section>
       </div>
       <section
-        className="overflow-hidden rounded-ds-card border border-ds-border bg-ds-surface"
+        className="overflow-hidden rounded-ds-card bg-ds-surface"
         aria-label="Capacitaciones recientes"
       >
         <div className="flex items-center justify-between gap-3 p-5">
-          <h2 className="text-[18px] font-semibold tracking-[-0.03em]">Capacitaciones recientes</h2>
+          <h2 className="text-[17px] font-semibold tracking-[-0.01em]">Capacitaciones recientes</h2>
           <a
             href={ruta}
             className="inline-flex items-center gap-1 text-sm font-semibold text-ds-accent hover:underline"
@@ -209,20 +190,20 @@ export const AdminDashboard = () => {
             Aún no hay capacitaciones. Crea la primera desde el módulo de formación.
           </p>
         ) : (
-          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto rounded-[17px]">
+          <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
             <table className="apollo-table w-full min-w-[600px] border-collapse text-left text-sm">
               <thead>
                 <tr>
-                  <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold">
+                  <th scope="col" className="h-12 px-4 text-[13px]">
                     Capacitación
                   </th>
-                  <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold">
+                  <th scope="col" className="h-12 px-4 text-[13px]">
                     Categoría
                   </th>
-                  <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold">
+                  <th scope="col" className="h-12 px-4 text-[13px]">
                     Estado
                   </th>
-                  <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold">
+                  <th scope="col" className="h-12 px-4 text-[13px]">
                     Duración
                   </th>
                 </tr>
@@ -230,14 +211,19 @@ export const AdminDashboard = () => {
               <tbody>
                 {recientes.map((item) => (
                   <tr key={item.id}>
-                    <td className="px-5 py-4 font-semibold">{item.titulo}</td>
-                    <td className="px-5 py-4">{item.categoria}</td>
-                    <td className="px-5 py-4">
-                      <span className="inline-flex items-center rounded-full border border-ds-accent/15 bg-ds-accent-subtle px-2.5 py-1 text-[11px] font-medium text-ds-accent">
-                        {ESTADOS[item.estado]}
+                    <td className="px-4 py-3">
+                      <span className="flex items-center gap-3.5">
+                        <Mosaico>
+                          <FileText />
+                        </Mosaico>
+                        <span className="font-semibold">{item.titulo}</span>
                       </span>
                     </td>
-                    <td className="px-5 py-4">{item.duracionMinutos} min</td>
+                    <td className="px-4 py-3">{item.categoria}</td>
+                    <td className="px-4 py-3">
+                      <EstadoCapacitacionBadge estado={item.estado} />
+                    </td>
+                    <td className="px-4 py-3">{item.duracionMinutos} min</td>
                   </tr>
                 ))}
               </tbody>

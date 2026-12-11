@@ -13,6 +13,6 @@ export const TEMAS_DEMO: Record<string, { nombre: string; colores: TemaEmpresa |
   },
   naranja: {
     nombre: 'Empresa demo · naranja',
-    colores: { colorPrimario: '#9a3412', colorAcento: '#c2410c' },
+    colores: { colorPrimario: '#9a3412', colorAcento: '#b23c0a' },
   },
 }

@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 
-<Meta title='Fundamentos/Introducción' />
+<Meta title="Fundamentos/Introducción" />
 
 # Sistema de diseño Apollo
 
@@ -18,16 +18,64 @@ usuario y sobrescribe las variables CSS de la capa semántica.
 - Los colores de **estado** (activo, inactivo, peligro) son fijos: tienen significado de
   cumplimiento y no dependen de la empresa.
 - El superadmin los configura en **Empresas → ⋯ → Colores de la empresa**. La API rechaza
-  colores que no contrastan al menos 4.5:1 con el blanco.
+  colores que no contrastan al menos 4.5:1 donde se usan: el primario con el texto blanco del
+  botón (también al pasar el mouse); el acento sobre las tarjetas, sobre el fondo de la pantalla
+  y sobre su propio tinte (menú activo, etiquetas).
 
 ## Capas
 
-| Capa | Dónde | Para qué |
-| --- | --- | --- |
-| Tokens semánticos | `src/index.css` (`:root`) | `--primary`, `--background`, `--border`… Lo que cambia el tema. |
-| Utilidades Tailwind | `@theme inline` | `bg-primary`, `text-muted-foreground`, `border-input`… |
-| Primitivas shadcn/ui | `shared/components/ui/base/` | Radix + cva, en inglés. Se agregan con `pnpm ui:add <nombre>`. |
-| Componentes Apollo | `shared/components/ui/*.tsx` | API en español (`Button`, `Modal`, `ActionMenu`…). **Las pantallas usan estos.** |
+{/* DEF-38: el MDX de Storybook 9 no trae las tablas de GitHub (GFM): una tabla con «|»
+    se vería como texto. Las tablas se escriben en JSX. */}
+
+<table>
+  <thead>
+    <tr>
+      <th>Capa</th>
+      <th>Dónde</th>
+      <th>Para qué</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tokens semánticos</td>
+      <td>
+        <code>src/index.css</code> (<code>:root</code>)
+      </td>
+      <td>
+        <code>--primary</code>, <code>--background</code>, <code>--border</code>… Lo que cambia el
+        tema.
+      </td>
+    </tr>
+    <tr>
+      <td>Utilidades Tailwind</td>
+      <td>
+        <code>@theme inline</code>
+      </td>
+      <td>
+        <code>bg-primary</code>, <code>text-muted-foreground</code>, <code>border-input</code>…
+      </td>
+    </tr>
+    <tr>
+      <td>Primitivas shadcn/ui</td>
+      <td>
+        <code>shared/components/ui/base/</code>
+      </td>
+      <td>
+        Radix + cva, en inglés. Se agregan con <code>{'pnpm ui:add <nombre>'}</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>Componentes Apollo</td>
+      <td>
+        <code>shared/components/ui/*.tsx</code>
+      </td>
+      <td>
+        API en español (<code>Button</code>, <code>Modal</code>, <code>Combobox</code>…).{' '}
+        <strong>Las pantallas usan estos.</strong>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Reglas
 
@@ -37,6 +85,10 @@ usuario y sobrescribe las variables CSS de la capa semántica.
 3. Los nombres `ds-*` siguen funcionando (son alias de la capa semántica), pero no se usan en
    código nuevo.
 4. Combina clases con `cn()` (`shared/lib/cn.ts`): resuelve conflictos de Tailwind (la última gana).
+5. Un icono de **estado** (verde de activo, gris de inactivo) no va sobre el tinte de la marca:
+   usa su propio fondo (`StatCard` con `tono="exito"`), así se distingue con cualquier tema.
+6. Sobre superficies oscuras fijas (visor de diapositivas) usa `text-accent-on-dark` /
+   `bg-accent-on-dark`: el acento de la empresa aclarado para que contraste.
 
 ## Comandos
 

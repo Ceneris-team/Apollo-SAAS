@@ -37,9 +37,9 @@ export function ActionMenu({ etiqueta, acciones }: { etiqueta: string; acciones:
         aria-label={etiqueta}
         title={etiqueta}
         className={cn(
-          'inline-flex size-[34px] items-center justify-center rounded-ds-control border border-input bg-card',
-          'text-muted-foreground transition-colors duration-150 hover:bg-field hover:text-foreground',
-          'data-[state=open]:bg-field data-[state=open]:text-foreground',
+          'inline-flex size-9 items-center justify-center rounded-full bg-secondary',
+          'text-muted-foreground transition-colors duration-150 hover:bg-secondary-hover hover:text-foreground',
+          'data-[state=open]:bg-secondary-hover data-[state=open]:text-foreground',
         )}
       >
         <Ellipsis aria-hidden className="size-4" />
@@ -58,7 +58,7 @@ export function ActionMenu({ etiqueta, acciones }: { etiqueta: string; acciones:
             }
           }}
           className={cn(
-            'ds-modal z-[55] w-[232px] rounded-ds-card border border-border bg-popover p-1.5 font-sans shadow-ds-menu',
+            'ds-modal z-[55] w-[240px] rounded-ds-card bg-popover p-2 font-sans shadow-ds-menu',
             'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
           )}
         >
@@ -68,11 +68,11 @@ export function ActionMenu({ etiqueta, acciones }: { etiqueta: string; acciones:
               disabled={Boolean(a.deshabilitada)}
               onSelect={() => seleccionar(a)}
               className={cn(
-                'flex w-full cursor-default items-start gap-2.5 rounded-ds-control px-2.5 py-2 text-left text-[13px] outline-none transition-colors duration-150',
+                'flex w-full cursor-default items-start gap-2.5 rounded-[10px] px-3 py-2.5 text-left text-[14px] outline-none transition-colors duration-150',
                 'data-[disabled]:cursor-not-allowed data-[disabled]:text-muted-foreground/70',
                 a.destructiva
                   ? 'text-destructive data-[highlighted]:bg-destructive-subtle'
-                  : 'text-foreground data-[highlighted]:bg-field',
+                  : 'text-foreground data-[highlighted]:bg-secondary',
               )}
             >
               {a.icono && (
@@ -81,7 +81,7 @@ export function ActionMenu({ etiqueta, acciones }: { etiqueta: string; acciones:
                 </span>
               )}
               <span className="flex flex-col">
-                <span className="font-medium">{a.etiqueta}</span>
+                <span className="font-semibold">{a.etiqueta}</span>
                 {a.deshabilitada && <span className="text-[12px]">{a.deshabilitada}</span>}
               </span>
             </DropdownMenu.Item>

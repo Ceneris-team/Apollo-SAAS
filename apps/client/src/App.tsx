@@ -4,6 +4,7 @@ import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
 import { PreguntasPage } from './features/preguntas/PreguntasPage'
 import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
+import { CursoModulosPage } from './features/trabajador/CursoModulosPage'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
@@ -26,6 +27,7 @@ import { esRol, INICIO } from './shared/lib/espacios'
 import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 
 const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
+const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
 const CertificadoPage = lazy(() => import('./features/certificados/CertificadoPage'))
 const RevisionCursoPage = lazy(() => import('./features/admin/capacitaciones/RevisionCursoPage'))
 const PracticaInteraccionPage = import.meta.env.DEV
@@ -80,13 +82,25 @@ function RutaPrivada({ ruta }: { ruta: string }) {
     return <Redirigir destino="/trabajador/capacitaciones" />
   if (ruta !== inicio && !ruta.startsWith(`${inicio}/`)) return <Redirigir destino={inicio} />
 
+  const consulta = ruta.match(
+    /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+  )
+  if (consulta && new URLSearchParams(window.location.search).get('consulta') === '1')
+    return (
+      <Suspense fallback={<p role="status">Cargando diapositivas…</p>}>
+        <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
+      </Suspense>
+    )
+
   const cursoTrabajador = ruta.match(
     /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})(?:\/capsulas\/([0-9a-f-]{36})\/(?:juego|pantalla|diapositivas))?$/i,
   )
   if (cursoTrabajador)
     return (
-      <MisCapacitacionesPage
-        cursoInicial={{ id: cursoTrabajador[1], capsulaId: cursoTrabajador[2] }}
+      <CursoModulosPage
+        key={ruta}
+        cursoId={cursoTrabajador[1]}
+        capsulaInicial={cursoTrabajador[2]}
       />
     )
   const autorJuego = ruta.match(
