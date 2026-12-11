@@ -4,6 +4,7 @@ import type { PrismaService } from '../prisma/prisma.service';
 const curso: Parameters<typeof pendientesCurso>[0] = {
   id: 'curso',
   titulo: 'Inducción',
+  intentos: 2,
   estado: 'IN_REVIEW',
   creadoPorId: 'autor',
   permitirRetroceder: true,
@@ -64,6 +65,42 @@ test('exige contenido, destinatarios y las imágenes marcadas como requeridas', 
       capsulas: [{ ...pantalla, contenido: { texto: 'Preparar el equipo.' } }],
     }),
   ).toEqual([]);
+});
+
+test.each([
+  ['demo', 'DRAFT'],
+  ['revisarPublicada', 'IN_REVIEW'],
+] as const)('permite al administrador pasar una publicación a %s', async (accion, destino) => {
+  const publicadaEn = new Date('2026-12-11T18:00:00Z');
+  const resumen = { ...curso, estado: 'PUBLISHED', publicadaEn };
+  const actualizar = jest.fn().mockImplementation(async ({ data }) => Object.assign(resumen, data));
+  const tx = {
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+    capacitacion: { findFirst: jest.fn().mockResolvedValue(resumen), update: actualizar },
+    juegoRevision: { updateMany: jest.fn() },
+  };
+  const servicio = new RevisionCursoService({
+    ...tx,
+    $transaction: (fn: (db: typeof tx) => unknown) => fn(tx),
+  } as unknown as PrismaService);
+  const admin = {
+    id: 'admin',
+    empresaId: 'empresa',
+    rol: 'ADMINISTRADOR_EMPRESA' as const,
+    email: null,
+    usuario: 'admin',
+  };
+  await expect(
+    servicio.transicion({ ...admin, rol: 'SUPERVISOR' }, 'curso', accion),
+  ).rejects.toThrow();
+  await expect(servicio.transicion(admin, 'curso', accion)).resolves.toMatchObject({
+    curso: { estado: destino },
+    publicadaEn,
+  });
+  expect(actualizar).toHaveBeenCalledWith({
+    where: { id: 'curso' },
+    data: { estado: destino, observacionesRevision: null },
+  });
 });
 
 test('bloquea publicar diapositivas sin render y juegos sin configuración', () => {

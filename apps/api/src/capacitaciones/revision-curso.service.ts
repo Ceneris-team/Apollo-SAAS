@@ -141,7 +141,7 @@ export class RevisionCursoService {
   async transicion(
     s: UsuarioSesion,
     id: string,
-    accion: 'enviar' | 'devolver' | 'publicar',
+    accion: 'enviar' | 'devolver' | 'publicar' | 'demo' | 'revisarPublicada',
     observaciones?: string,
   ) {
     if (accion !== 'enviar' && s.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
@@ -155,7 +155,14 @@ export class RevisionCursoService {
       >`SELECT id FROM capacitaciones WHERE id = ${id}::uuid AND empresa_id = ${filtro.empresaId}::uuid FOR UPDATE`;
       if (!filas.length) throw new NotFoundException('No se encontró la capacitación.');
       const curso = await this.curso(tx, s, id);
-      const desde = accion === 'enviar' ? [...ESTADOS_EDITABLES] : ['IN_REVIEW'];
+      const desde =
+        accion === 'enviar'
+          ? [...ESTADOS_EDITABLES]
+          : accion === 'demo'
+            ? ['PUBLISHED', 'IN_REVIEW']
+            : accion === 'revisarPublicada'
+              ? ['PUBLISHED']
+              : ['IN_REVIEW'];
       if (!desde.includes(curso.estado))
         throw new ConflictException('La capacitación ya cambió de estado.');
       if (accion === 'publicar') {
@@ -174,9 +181,14 @@ export class RevisionCursoService {
         }
         await tx.capacitacion.update({
           where: { id },
-          data: { estado: 'PUBLISHED', publicadaEn: fecha, publicadaPorId: s.id },
+          data: {
+            estado: 'PUBLISHED',
+            publicadaEn: fecha,
+            publicadaPorId: s.id,
+            observacionesRevision: null,
+          },
         });
-      } else if (accion === 'devolver') {
+      } else if (accion === 'devolver' || accion === 'demo') {
         await tx.juegoRevision.updateMany({
           where: {
             empresaId: filtro.empresaId,
@@ -187,10 +199,13 @@ export class RevisionCursoService {
         });
         await tx.capacitacion.update({
           where: { id },
-          data: { estado: 'DRAFT', observacionesRevision: observaciones!.trim() },
+          data: { estado: 'DRAFT', observacionesRevision: observaciones?.trim() ?? null },
         });
       } else {
-        await tx.capacitacion.update({ where: { id }, data: { estado: 'IN_REVIEW' } });
+        await tx.capacitacion.update({
+          where: { id },
+          data: { estado: 'IN_REVIEW', observacionesRevision: null },
+        });
       }
     });
     return this.consultar(s, id);

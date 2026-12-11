@@ -9,7 +9,7 @@ import {
   Put,
   Query,
 } from '@nestjs/common';
-import { IsBoolean, IsString, MaxLength } from 'class-validator';
+import { IsBoolean, IsIn, IsString, MaxLength } from 'class-validator';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { RevisionCursoService } from './revision-curso.service';
 
@@ -20,6 +20,10 @@ class ObservacionesDto {
 class OpcionesReproductorDto {
   @IsBoolean() permitirRetroceder!: boolean;
   @IsBoolean() permitirRepetirJuegos!: boolean;
+}
+
+class ModoCursoDto {
+  @IsIn(['demo', 'revision']) modo!: 'demo' | 'revision';
 }
 
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
@@ -57,6 +61,15 @@ export class RevisionCursoController {
   @Post('publicar')
   publicar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) id: string) {
     return this.servicio.transicion(s, id, 'publicar');
+  }
+  @Roles('ADMINISTRADOR_EMPRESA')
+  @Post('modo')
+  cambiarModo(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) id: string,
+    @Body() dto: ModoCursoDto,
+  ) {
+    return this.servicio.transicion(s, id, dto.modo === 'demo' ? 'demo' : 'revisarPublicada');
   }
   @Roles('ADMINISTRADOR_EMPRESA')
   @Get('trabajadores')

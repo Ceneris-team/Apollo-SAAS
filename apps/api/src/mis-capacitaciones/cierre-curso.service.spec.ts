@@ -51,7 +51,11 @@ test('resume las evaluaciones de la empresa y pagina los resultados registrados'
   });
   expect(tx.capacitacion.findFirst).toHaveBeenCalledWith(
     expect.objectContaining({
-      where: { id: 'curso', empresaId: 'empresa', estado: 'PUBLISHED' },
+      where: {
+        id: 'curso',
+        empresaId: 'empresa',
+        OR: [{ estado: 'PUBLISHED' }, { publicadaEn: { not: null } }],
+      },
     }),
   );
   expect(findMany).toHaveBeenCalledWith(
@@ -104,6 +108,7 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
   };
   const tx = {
     $executeRaw: jest.fn(),
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
     usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
     capacitacion: { findFirst: jest.fn().mockResolvedValue({ intentos: 2, notaMinima: 14 }) },
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(anterior), upsert: jest.fn() },

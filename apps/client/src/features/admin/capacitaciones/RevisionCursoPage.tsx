@@ -15,13 +15,14 @@ import { ReactivarCursoModal } from './ReactivarCursoModal'
 import { Button } from '../../../shared/components/ui/Button'
 import { Avatar, StatusBadge } from '../../../shared/components/ui/DataDisplay'
 import { Alerta } from '../../../shared/components/ui/Field'
+import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 
 const boton = 'rounded-ds-control border border-ds-border px-3 py-2 disabled:opacity-50'
 const tarjeta =
   'grid content-start gap-4 rounded-ds-card border border-ds-border bg-ds-surface p-4 sm:p-5'
 const icono = 'size-9 rounded-ds-control bg-ds-accent-subtle p-2 text-ds-accent'
 const estados: Record<RevisionCursoDto['curso']['estado'], string> = {
-  DRAFT: 'Borrador',
+  DRAFT: 'Modo demo',
   IN_REVIEW: 'En revisión',
   OBSERVED: 'Observada',
   APPROVED: 'Aprobada',
@@ -44,23 +45,26 @@ export default function RevisionCursoPage({
   const [observaciones, setObservaciones] = useState('')
   const [puestos, setPuestos] = useState(false)
   const [reactivar, setReactivar] = useState(false)
+  const [modo, setModo] = useState<'demo' | 'revision' | null>(null)
 
   const cargar = () => {
     void refetch()
   }
 
-  async function accion(tipo: 'enviar' | 'devolver' | 'publicar') {
+  async function accion(tipo: 'enviar' | 'devolver' | 'publicar' | 'demo' | 'revision') {
     setError('')
     setOcupado(true)
     try {
+      const cambioModo = tipo === 'demo' || tipo === 'revision'
       const actualizado = await revisionCursoApi<RevisionCursoDto>(
         cursoId,
-        `revision/${tipo}`,
+        cambioModo ? 'revision/modo' : `revision/${tipo}`,
         'POST',
-        tipo === 'devolver' ? { observaciones } : undefined,
+        cambioModo ? { modo: tipo } : tipo === 'devolver' ? { observaciones } : undefined,
       )
       consultas.setQueryData(consulta.queryKey, actualizado)
       setObservaciones('')
+      setModo(null)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo cambiar el estado.')
     } finally {
@@ -85,7 +89,7 @@ export default function RevisionCursoPage({
         </div>
         {datos?.publicadaEn && (
           <p className="text-sm text-ds-text-secondary">
-            Publicada{' '}
+            {datos.curso.estado === 'PUBLISHED' ? 'Publicada' : 'Última publicación'}{' '}
             {datos.publicadaPor && (
               <>
                 por <strong>{datos.publicadaPor}</strong>{' '}
@@ -111,6 +115,79 @@ export default function RevisionCursoPage({
       )}
       {datos && (
         <>
+          <section className={tarjeta}>
+            <h2 className="text-lg font-semibold">Modo de la capacitación</h2>
+            <p className="text-sm text-ds-text-secondary">
+              {datos.curso.estado === 'PUBLISHED'
+                ? 'Los trabajadores asignados pueden abrir el curso y responder actividades.'
+                : editable
+                  ? 'Puedes editar las cápsulas, pantallas, preguntas y juegos. Las respuestas de trabajadores están deshabilitadas.'
+                  : 'El curso está pendiente de publicación y las respuestas de trabajadores están deshabilitadas.'}
+            </p>
+            {editable && (
+              <div className="grid justify-items-start gap-2">
+                <Button cargando={ocupado} onClick={() => void accion('enviar')}>
+                  {datos.publicadaEn
+                    ? 'Enviar a revisión para volver a publicar'
+                    : 'Enviar a revisión'}
+                </Button>
+                <p className="text-sm text-ds-text-secondary">
+                  En revisión, el administrador podrá aprobar y publicar el curso.
+                </p>
+              </div>
+            )}
+            {enRevision && administrador && (
+              <Button
+                className="w-fit"
+                cargando={ocupado}
+                disabled={!!datos.faltantes.length}
+                onClick={() => void accion('publicar')}
+              >
+                {datos.publicadaEn ? 'Aprobar y volver a publicar' : 'Aprobar y publicar'}
+              </Button>
+            )}
+            {datos.faltantes.length > 0 && (
+              <div>
+                <h3 className="font-semibold">Pendientes para publicar</h3>
+                <ul className="mt-1 list-disc pl-5 text-sm">
+                  {datos.faltantes.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {administrador && (datos.curso.estado === 'PUBLISHED' || enRevision) && (
+              <div className="flex flex-wrap gap-2">
+                <Button variante="outline" disabled={ocupado} onClick={() => setModo('demo')}>
+                  Pasar a modo demo
+                </Button>
+                {datos.curso.estado === 'PUBLISHED' && (
+                  <Button variante="outline" disabled={ocupado} onClick={() => setModo('revision')}>
+                    Volver a revisión
+                  </Button>
+                )}
+              </div>
+            )}
+            <ConfirmDialog
+              abierto={!!modo}
+              titulo={modo === 'demo' ? '¿Pasar a modo demo?' : '¿Volver a revisión?'}
+              textoConfirmar={modo === 'demo' ? 'Pasar a demo' : 'Volver a revisión'}
+              cargando={ocupado}
+              error={error || undefined}
+              onCerrar={() => {
+                setModo(null)
+                setError('')
+              }}
+              onConfirmar={() => {
+                if (modo) void accion(modo)
+              }}
+            >
+              <p>
+                El curso quedará fuera de publicación. Los trabajadores dejarán de tener acceso
+                hasta que lo publiques nuevamente. Se conservarán sus notas y certificados.
+              </p>
+            </ConfirmDialog>
+          </section>
           {datos.observaciones && (
             <aside className="rounded-ds-card border border-ds-border p-3">
               <h2 className="font-semibold">Observaciones de revisión</h2>
@@ -165,26 +242,6 @@ export default function RevisionCursoPage({
               </section>
             )}
           </div>
-          {datos.faltantes.length > 0 && (
-            <section className="space-y-2 rounded-ds-card border border-ds-border p-4">
-              <h2 className="font-semibold">Pendientes para publicar</h2>
-              <ul className="list-disc pl-5">
-                {datos.faltantes.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {editable && (
-            <button
-              type="button"
-              className={`${boton} w-fit`}
-              disabled={ocupado}
-              onClick={() => void accion('enviar')}
-            >
-              Enviar a revisión
-            </button>
-          )}
           {enRevision && administrador && (
             <section className="space-y-3 rounded-ds-card border border-ds-border p-4">
               <label className="grid gap-1">
@@ -205,14 +262,6 @@ export default function RevisionCursoPage({
                   onClick={() => void accion('devolver')}
                 >
                   Devolver a borrador
-                </button>
-                <button
-                  type="button"
-                  className={boton}
-                  disabled={ocupado || !!datos.faltantes.length}
-                  onClick={() => void accion('publicar')}
-                >
-                  Aprobar y publicar
                 </button>
               </div>
             </section>

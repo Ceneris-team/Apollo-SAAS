@@ -15,6 +15,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import type { UsuarioSesion } from '../auth/decoradores';
 import {
+  bloquearCursoPublicado,
   filtroCapacitacion,
   filtroCapacitacionTrabajador,
   puestosDelTrabajador,
@@ -306,6 +307,7 @@ export class JuegosService {
     const identidad = { usuarioId: s.id, revisionId, clave };
     return this.prisma.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, s.id, cursoId);
+      await bloquearCursoPublicado(tx, cursoId, capsula.empresaId);
       const avance = await tx.avanceCapacitacion.findUnique({
         where: { usuarioId_capacitacionId: { usuarioId: s.id, capacitacionId: cursoId } },
         select: { reiniciadoEn: true, completadoEn: true },

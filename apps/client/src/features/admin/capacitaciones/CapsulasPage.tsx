@@ -241,7 +241,9 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
           {!editable && (
             <p className="flex items-center gap-2 rounded-ds-control bg-ds-secondary px-4 py-3 text-sm text-ds-text-secondary">
               <Lock className="size-4 shrink-0" aria-hidden />
-              La capacitación está en revisión o aprobada: el recorrido se muestra en modo lectura.
+              {data.capacitacion.estado === 'PUBLISHED'
+                ? 'Pasa el curso a modo demo desde Configuración para editar las cápsulas.'
+                : 'El recorrido está en modo lectura. Pasa a modo demo para editarlo.'}
             </p>
           )}
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">

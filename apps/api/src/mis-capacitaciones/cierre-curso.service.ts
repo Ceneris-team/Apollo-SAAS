@@ -12,7 +12,11 @@ import {
 import { createHash, randomUUID } from 'node:crypto';
 import { normalizeEvaluationContent, z } from '@apollo/schemas';
 import { Publico, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
-import { asignacionesVigentes, puestosDelTrabajador } from '../capacitaciones/acceso';
+import {
+  asignacionesVigentes,
+  bloquearCursoPublicado,
+  puestosDelTrabajador,
+} from '../capacitaciones/acceso';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -146,7 +150,11 @@ export class CierreCursoService {
     const tamano = 30;
     return this.db.$transaction(async (tx) => {
       const curso = await tx.capacitacion.findFirst({
-        where: { id: cursoId, empresaId: empresa, estado: 'PUBLISHED' },
+        where: {
+          id: cursoId,
+          empresaId: empresa,
+          OR: [{ estado: 'PUBLISHED' }, { publicadaEn: { not: null } }],
+        },
         select: { notaMinima: true },
       });
       if (!curso) throw new NotFoundException('No se encontró el curso publicado.');
@@ -207,6 +215,7 @@ export class CierreCursoService {
   ) {
     return db.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, usuarioId, cursoId);
+      await bloquearCursoPublicado(tx, cursoId, empresaId);
       const usuario = await tx.usuario.findFirst({
         where: { id: usuarioId, empresaId, activo: true, rol: 'TRABAJADOR' },
         select: { puestoId: true },
@@ -272,6 +281,7 @@ export class CierreCursoService {
     if (!puestos) throw new ForbiddenException();
     return this.db.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, s.id, cursoId);
+      await bloquearCursoPublicado(tx, cursoId, s.empresaId!);
       const curso = await tx.capacitacion.findFirst({
         where: {
           id: cursoId,

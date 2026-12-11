@@ -52,8 +52,10 @@ export function GestionCursoPage({
         <>
           {error && <Alerta>{error.message}</Alerta>}
           {isPending && <CargaResultados />}
-          {curso?.estado === 'PUBLISHED' && <ResultadosCurso key={cursoId} cursoId={cursoId} />}
-          {curso && curso.estado !== 'PUBLISHED' && (
+          {curso && (curso.estado === 'PUBLISHED' || data?.publicadaEn) && (
+            <ResultadosCurso key={cursoId} cursoId={cursoId} />
+          )}
+          {curso && curso.estado !== 'PUBLISHED' && !data?.publicadaEn && (
             <p>Los resultados estarán disponibles cuando se publique el curso.</p>
           )}
         </>
