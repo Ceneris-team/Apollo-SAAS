@@ -9,11 +9,16 @@ WORKDIR /repo
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/client/package.json apps/client/package.json
 COPY packages/shared/package.json packages/shared/package.json
+COPY packages/schemas/package.json packages/schemas/package.json
+COPY packages/ui/package.json packages/ui/package.json
 RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
     pnpm --filter client... install --frozen-lockfile --store-dir /pnpm/store
 
 COPY apps/client/ apps/client/
 COPY packages/shared/ packages/shared/
+COPY packages/schemas/ packages/schemas/
+COPY packages/ui/ packages/ui/
+COPY apps/worker/fixtures/examen-seguridad.json apps/worker/fixtures/examen-seguridad.json
 ARG VITE_APOLLO_DEFAULT_TENANT=
 ENV VITE_APOLLO_DEFAULT_TENANT=$VITE_APOLLO_DEFAULT_TENANT
 RUN pnpm --filter client... run build
