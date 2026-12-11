@@ -21,11 +21,13 @@ import {
 } from '../capacitaciones/acceso';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service';
 
 const intentoSchema = z
   .object({
     clave: z.string().uuid(),
     revisionId: z.string().uuid(),
+    intento: z.string().datetime().optional(),
     answer: z.unknown(),
   })
   .strict();
@@ -48,7 +50,11 @@ export class JuegosService {
 
   private async capsulaAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {
     const capsula = await this.prisma.capsula.findFirst({
-      where: { id: capsulaId, tipo: 'JUEGO', capacitacion: filtroCapacitacion(s, cursoId) },
+      where: {
+        id: capsulaId,
+        tipo: 'JUEGO',
+        capacitacion: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
+      },
       select: { id: true, empresaId: true },
     });
     if (!capsula) throw new NotFoundException('No se encontró la cápsula de juego.');
@@ -70,32 +76,118 @@ export class JuegosService {
     );
   }
 
+  async vistaPreviaActual(s: UsuarioSesion, cursoId: string, capsulaId: string) {
+    const revision = await this.revisionAutor(s, cursoId, capsulaId);
+    if (!revision) throw new NotFoundException('La cápsula aún no tiene un juego para probar.');
+    return {
+      revisionId: revision.id,
+      payload: publicEvaluationContent(gameContractSchema.parse(revision.contenido)),
+    };
+  }
+
+  async vistaPrevia(s: UsuarioSesion, cursoId: string, capsulaId: string, revisionId: string) {
+    const contenido = await this.contenidoParaVistaPrevia(s, cursoId, capsulaId, revisionId);
+    return { payload: publicEvaluationContent(contenido) };
+  }
+
+  async corregirVistaPrevia(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    revisionId: string,
+    answer: unknown,
+  ) {
+    const contenido = await this.contenidoParaVistaPrevia(s, cursoId, capsulaId, revisionId);
+    return { resultado: entrada(() => evaluateGame(contenido, answer)) };
+  }
+
+  private async contenidoParaVistaPrevia(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    revisionId: string,
+  ) {
+    const { empresaId } = await this.capsulaAutor(s, cursoId, capsulaId);
+    const revision = await this.prisma.juegoRevision.findFirst({
+      where: {
+        id: revisionId,
+        capsulaId,
+        empresaId,
+        estado: { in: ['DRAFT', 'IN_REVIEW', 'PUBLISHED'] },
+      },
+      select: { contenido: true },
+    });
+    if (!revision)
+      throw new NotFoundException(
+        'La revisión de este juego ya no está disponible para vista previa.',
+      );
+    return gameContractSchema.parse(revision.contenido);
+  }
+
+  private editarJuego<T>(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    action: (tx: Prisma.TransactionClient, empresaId: string) => Promise<T>,
+  ) {
+    const empresaId = s.rol === 'SUPERADMIN' ? null : filtroCapacitacion(s, cursoId).empresaId;
+    return this.prisma.$transaction(async (tx) => {
+      const [curso] = await tx.$queryRaw<{ estado: string }[]>`
+        SELECT estado::text AS estado FROM capacitaciones WHERE id = ${cursoId}::uuid
+        AND (${empresaId}::uuid IS NULL OR empresa_id = ${empresaId}::uuid)
+        AND (${s.rol}::text <> 'SUPERVISOR' OR creado_por_id = ${s.id}::uuid) FOR UPDATE
+      `;
+      if (!curso) throw new NotFoundException('No se encontró la capacitación.');
+      if (curso.estado === 'IN_REVIEW')
+        throw new ConflictException('Devuelve la capacitación a borrador para modificar el juego.');
+      const capsula = await tx.capsula.findFirst({
+        where: { id: capsulaId, capacitacionId: cursoId, tipo: 'JUEGO' },
+        select: { id: true, empresaId: true },
+      });
+      if (!capsula) throw new NotFoundException('No se encontró la cápsula de juego.');
+      return action(tx, empresaId ?? capsula.empresaId);
+    });
+  }
+
   async guardar(s: UsuarioSesion, cursoId: string, capsulaId: string, input: unknown) {
-    const capsula = await this.capsulaAutor(s, cursoId, capsulaId);
     const contenido = entrada(() => normalizeEvaluationContent(input));
     if (contenido.templateId === 'drag_drop_blocks') {
       contenido.data.steps = contenido.data.steps.map((step) => ({ ...step, id: randomUUID() }));
+    } else if (contenido.templateId !== 'document_viewer') {
+      const ids = new Map(contenido.data.opciones.map(({ id }) => [id, randomUUID()]));
+      contenido.data.opciones = contenido.data.opciones.map((opcion) => ({
+        ...opcion,
+        id: ids.get(opcion.id)!,
+      }));
+      contenido.data.items = contenido.data.items.map((item) => ({
+        ...item,
+        id: randomUUID(),
+        correctaId: ids.get(item.correctaId)!,
+        opcionesIds: item.opcionesIds.map((id) => ids.get(id)!),
+      }));
     }
-    const where = { capsulaId, empresaId: capsula.empresaId };
-    const activa = await this.prisma.juegoRevision.findFirst({
-      where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
-    });
-    if (activa) {
-      const [actualizada] = await this.prisma.juegoRevision.updateManyAndReturn({
-        where: { ...where, id: activa.id, estado: 'DRAFT' },
-        data: { contenido },
+    return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const where = { capsulaId, empresaId };
+      const activa = await tx.juegoRevision.findFirst({
+        where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
       });
-      if (!actualizada)
-        throw new ConflictException('La revisión ya está en revisión o fue publicada.');
-      return actualizada;
-    }
-    try {
-      return await this.prisma.juegoRevision.create({ data: { ...where, contenido } });
-    } catch (error) {
-      if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002')
-        throw error;
-      throw new ConflictException('Ya hay un borrador para esta cápsula. Recarga el juego.');
-    }
+      if (activa) {
+        const [actualizada] = await tx.juegoRevision.updateManyAndReturn({
+          where: { ...where, id: activa.id, estado: 'DRAFT' },
+          data: { contenido },
+        });
+        if (!actualizada)
+          throw new ConflictException('La revisión ya está en revisión o fue publicada.');
+        return actualizada;
+      }
+      try {
+        return await tx.juegoRevision.create({ data: { ...where, contenido } });
+      } catch (error) {
+        if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002')
+          throw error;
+        throw new ConflictException('Ya hay un borrador para esta cápsula. Recarga el juego.');
+      }
+    });
   }
 
   async cambiarEstado(
@@ -106,21 +198,23 @@ export class JuegosService {
     accion: 'enviar' | 'publicar',
   ) {
     const publicar = accion === 'publicar';
-    if (publicar && s.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
-    const capsula = await this.capsulaAutor(s, cursoId, capsulaId);
-    const [revision] = await this.prisma.juegoRevision.updateManyAndReturn({
-      where: {
-        id: revisionId,
-        capsulaId,
-        empresaId: capsula.empresaId,
-        estado: publicar ? 'IN_REVIEW' : 'DRAFT',
-      },
-      data: publicar
-        ? { estado: 'PUBLISHED', publicadoEn: new Date(), publicadoPorId: s.id }
-        : { estado: 'IN_REVIEW' },
+    if (publicar && s.rol !== 'ADMINISTRADOR_EMPRESA' && s.rol !== 'SUPERADMIN')
+      throw new ForbiddenException();
+    return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const [revision] = await tx.juegoRevision.updateManyAndReturn({
+        where: {
+          id: revisionId,
+          capsulaId,
+          empresaId,
+          estado: publicar ? 'IN_REVIEW' : 'DRAFT',
+        },
+        data: publicar
+          ? { estado: 'PUBLISHED', publicadoEn: new Date(), publicadoPorId: s.id }
+          : { estado: 'IN_REVIEW' },
+      });
+      if (!revision) throw new ConflictException('La revisión ya cambió de estado.');
+      return revision;
     });
-    if (!revision) throw new ConflictException('La revisión ya cambió de estado.');
-    return revision;
   }
 
   private async capsulaTrabajador(s: UsuarioSesion, cursoId: string, capsulaId: string) {
@@ -132,7 +226,20 @@ export class JuegosService {
         tipo: 'JUEGO',
         capacitacion: filtroCapacitacionTrabajador(s, cursoId, puestos),
       },
-      select: { empresaId: true, titulo: true },
+      select: {
+        empresaId: true,
+        titulo: true,
+        capacitacion: {
+          select: {
+            permitirRepetirJuegos: true,
+            avances: {
+              where: { usuarioId: s.id },
+              select: { reiniciadoEn: true },
+              take: 1,
+            },
+          },
+        },
+      },
     });
     if (!capsula) throw new NotFoundException('Juego no disponible.');
     return capsula;
@@ -145,15 +252,49 @@ export class JuegosService {
       orderBy: [{ publicadoEn: 'desc' }, { id: 'desc' }],
     });
     if (!revision) throw new NotFoundException('La cápsula aún no tiene un juego publicado.');
+    const desde = capsula.capacitacion.avances?.[0]?.reiniciadoEn;
+    const anterior = await this.ultimoIntento(
+      this.prisma,
+      s.id,
+      capsula.empresaId,
+      capsulaId,
+      desde,
+    );
     return {
       titulo: capsula.titulo,
       revisionId: revision.id,
       payload: publicEvaluationContent(gameContractSchema.parse(revision.contenido)),
+      ...(desde ? { intento: desde.toISOString() } : {}),
+      ...(anterior ? { resultadoAnterior: anterior.resultado } : {}),
     };
   }
 
+  private ultimoIntento(
+    tx: Prisma.TransactionClient,
+    usuarioId: string,
+    empresaId: string,
+    capsulaId: string,
+    desde?: Date | null,
+  ) {
+    return tx.intentoJuego.findFirst({
+      where: {
+        usuarioId,
+        empresaId,
+        revision: { capsulaId, estado: 'PUBLISHED' },
+        ...(desde ? { completadoEn: { gte: desde } } : {}),
+      },
+      orderBy: [{ completadoEn: 'desc' }, { id: 'desc' }],
+      select: { id: true, revisionId: true, resultado: true },
+    });
+  }
+
   async terminar(s: UsuarioSesion, cursoId: string, capsulaId: string, input: unknown) {
-    const { clave, revisionId, answer } = entrada(() => intentoSchema.parse(input));
+    const {
+      clave,
+      revisionId,
+      answer,
+      intento: intentoCurso,
+    } = entrada(() => intentoSchema.parse(input));
     const capsula = await this.capsulaTrabajador(s, cursoId, capsulaId);
     const revision = await this.prisma.juegoRevision.findFirst({
       where: { id: revisionId, capsulaId, empresaId: capsula.empresaId, estado: 'PUBLISHED' },
@@ -164,6 +305,28 @@ export class JuegosService {
     );
     const identidad = { usuarioId: s.id, revisionId, clave };
     return this.prisma.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, s.id, cursoId);
+      const avance = await tx.avanceCapacitacion.findUnique({
+        where: { usuarioId_capacitacionId: { usuarioId: s.id, capacitacionId: cursoId } },
+        select: { reiniciadoEn: true, completadoEn: true },
+      });
+      if (avance?.reiniciadoEn?.toISOString() !== intentoCurso || avance?.completadoEn)
+        throw new ConflictException('Este intento ya se cerró o cambió. Vuelve a abrir el curso.');
+      if (!capsula.capacitacion.permitirRepetirJuegos) {
+        const anterior = await this.ultimoIntento(
+          tx,
+          s.id,
+          capsula.empresaId,
+          capsulaId,
+          avance?.reiniciadoEn,
+        );
+        if (anterior)
+          return {
+            intentoId: anterior.id,
+            revisionId: anterior.revisionId,
+            resultado: anterior.resultado,
+          };
+      }
       await tx.intentoJuego.createMany({
         data: {
           ...identidad,

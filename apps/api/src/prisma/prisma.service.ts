@@ -41,6 +41,7 @@ const DELEGATES = new Set([
   'notificacion',
   'cambioLimitesEmpresa',
   'asignacionCapacitacion',
+  'asignacionTrabajador',
   'avanceCapacitacion',
   'historialPuesto',
 ]);

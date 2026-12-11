@@ -61,7 +61,7 @@ export function filtroCapacitacionTrabajador(
     empresaId: s.empresaId,
     estado: 'PUBLISHED',
     OR: [
-      ...(puestos.actual ? [{ asignaciones: { some: { puestoId: puestos.actual } } }] : []),
+      ...asignacionesVigentes(s.empresaId, s.id, puestos.actual),
       ...(puestos.anteriores.length
         ? [
             {
@@ -72,6 +72,17 @@ export function filtroCapacitacionTrabajador(
         : []),
     ],
   };
+}
+
+export function asignacionesVigentes(
+  empresaId: string,
+  usuarioId: string,
+  puestoId: string | null,
+): Prisma.CapacitacionWhereInput[] {
+  return [
+    { asignacionesDirectas: { some: { empresaId, usuarioId } } },
+    ...(puestoId ? [{ asignaciones: { some: { puestoId } } }] : []),
+  ];
 }
 
 export function esEditable(estado: string) {

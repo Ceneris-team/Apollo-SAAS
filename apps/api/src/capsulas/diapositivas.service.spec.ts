@@ -70,6 +70,7 @@ describe('HU20: diapositivas de una cápsula', () => {
         empresaId: 'empresa',
         estado: 'PUBLISHED',
         OR: [
+          { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'trab' } } },
           { asignaciones: { some: { puestoId: 'puesto' } } },
           {
             asignaciones: { some: { puestoId: { in: ['antes'] } } },
@@ -83,7 +84,9 @@ describe('HU20: diapositivas de una cápsula', () => {
       db.usuario.findFirst.mockResolvedValue({ puestoId: null });
       db.historialPuesto.findMany.mockResolvedValue([]);
       await servicio.listar(trabajador, 'c', 'k').catch(() => undefined);
-      expect(db.capacitacion.findFirst.mock.calls[0][0].where.OR).toEqual([]);
+      expect(db.capacitacion.findFirst.mock.calls[0][0].where.OR).toEqual([
+        { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'trab' } } },
+      ]);
     });
 
     it('CP-225: de otra empresa o no asignada responde 404 sin firmar nada', async () => {

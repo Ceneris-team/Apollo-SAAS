@@ -23,6 +23,7 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
+  asignacionesDirectas AsignacionTrabajador[]
   revisionesJuego    JuegoRevision[]
   intentosJuego      IntentoJuego[]
   maxArchivoBytes           BigInt        @default(5000000000) @map("max_archivo_bytes")
@@ -228,6 +229,8 @@ model CambioLimitesEmpresa {
 }
 
 model Usuario {
+  cursosAsignados     AsignacionTrabajador[]
+  cursosPublicados    Capacitacion[] @relation("CursoPublicadoPor")
   juegosPublicados    JuegoRevision[]          @relation("JuegoPublicadoPor")
   intentosJuego       IntentoJuego[]
   materialesCreados   MaterialCapacitacion[]
@@ -481,11 +484,18 @@ enum EstadoCapacitacion {
 }
 
 model Capacitacion {
+  asignacionesDirectas AsignacionTrabajador[]
+  observacionesRevision String? @map("observaciones_revision") @db.VarChar(2000)
+  publicadaEn      DateTime? @map("publicada_en")
+  publicadaPorId   String? @map("publicada_por_id") @db.Uuid
+  publicadaPor     Usuario? @relation("CursoPublicadoPor", fields: [publicadaPorId], references: [id], onDelete: Restrict)
   materiales       MaterialCapacitacion[]
   capsulas         Capsula[]
   preguntas        Pregunta[]
   /// HU-19: control optimista del recorrido; sube en cada cambio de cápsulas.
   versionCapsulas  Int                      @default(0) @map("version_capsulas")
+  permitirRetroceder Boolean                 @default(true) @map("permitir_retroceder")
+  permitirRepetirJuegos Boolean               @default(false) @map("permitir_repetir_juegos")
   asignaciones     AsignacionCapacitacion[]
   avances          AvanceCapacitacion[]
   /// HU-26: control optimista del banco de preguntas.
@@ -506,6 +516,20 @@ model Capacitacion {
 
   @@index([empresaId, creadoPorId, creadoEn])
   @@map("capacitaciones")
+}
+
+model AsignacionTrabajador {
+  empresaId      String @map("empresa_id") @db.Uuid
+  capacitacionId String @map("capacitacion_id") @db.Uuid
+  usuarioId      String @map("usuario_id") @db.Uuid
+  creadoEn       DateTime @default(now()) @map("creado_en")
+  empresa        Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  capacitacion   Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Cascade)
+  usuario        Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  @@id([capacitacionId, usuarioId])
+  @@index([empresaId, usuarioId])
+  @@map("asignaciones_trabajador")
 }
 
 enum EstadoSubidaS3 {
@@ -780,6 +804,11 @@ model AvanceCapacitacion {
   intentosUsados      Int          @default(0) @map("intentos_usados")
   iniciadoEn          DateTime?    @map("iniciado_en")
   aprobadoEn          DateTime?    @map("aprobado_en")
+  completadoEn        DateTime?    @map("completado_en")
+  certificadoCodigo   String?      @unique @map("certificado_codigo") @db.Uuid
+  certificadoDatos    Json?        @map("certificado_datos")
+  firmaCierre         String?      @map("firma_cierre")
+  reiniciadoEn        DateTime?    @map("reiniciado_en")
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
   usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)

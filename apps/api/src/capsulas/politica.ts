@@ -24,10 +24,23 @@ export interface RangoEntrada {
   finSeg?: number;
   desde?: number;
   hasta?: number | null;
+  pantalla?: Pantalla;
 }
+export type Pantalla = { texto: string; imagenUrl?: string; imagenRequerida?: boolean };
+
+export function esPantalla(contenido: unknown): contenido is Pantalla {
+  return (
+    !!contenido &&
+    typeof contenido === 'object' &&
+    'texto' in contenido &&
+    typeof contenido.texto === 'string'
+  );
+}
+
 export type Contenido =
   | { inicioSeg: number; finSeg: number }
   | { desde: number; hasta: number | null }
+  | Pantalla
   | Record<string, never>;
 
 function numero(metadatos: unknown, clave: string): number | null {
@@ -58,6 +71,16 @@ export function contenidoCapsula(
   const conRango = [r.inicioSeg, r.finSeg, r.desde, r.hasta].some(
     (v) => v !== undefined && v !== null,
   );
+  if (r.pantalla) {
+    if (tipo !== 'DIAPOSITIVAS' || material || conRango)
+      throw new BadRequestException('Una pantalla propia no usa material ni rangos.');
+    const { texto, imagenUrl, imagenRequerida } = r.pantalla;
+    return {
+      texto,
+      ...(imagenUrl ? { imagenUrl } : {}),
+      ...(imagenRequerida ? { imagenRequerida } : {}),
+    };
+  }
   if (tipo === 'JUEGO') {
     if (material) throw new BadRequestException('Una cápsula de juego no usa material.');
     if (conRango) throw new BadRequestException('Una cápsula de juego no admite rango.');

@@ -1,0 +1,30 @@
+import { Controller, Get, Param, ParseUUIDPipe, Post, Query } from '@nestjs/common';
+import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { CierreCursoService } from './cierre-curso.service';
+
+@Roles('ADMINISTRADOR_EMPRESA', 'SUPERADMIN')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' })
+@Controller('capacitaciones/:cursoId/intentos')
+export class IntentosCursoController {
+  constructor(private readonly cierre: CierreCursoService) {}
+
+  @Get()
+  listar(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) cursoId: string,
+    @Query('empresa', new ParseUUIDPipe({ optional: true })) empresaId?: string,
+    @Query('q') q?: string,
+  ) {
+    return this.cierre.trabajadores(s, cursoId, typeof q === 'string' ? q : '', empresaId);
+  }
+
+  @Post(':usuarioId/reactivar')
+  reactivar(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) cursoId: string,
+    @Param('usuarioId', ParseUUIDPipe) usuarioId: string,
+    @Query('empresa', new ParseUUIDPipe({ optional: true })) empresaId?: string,
+  ) {
+    return this.cierre.reactivar(s, cursoId, usuarioId, empresaId);
+  }
+}

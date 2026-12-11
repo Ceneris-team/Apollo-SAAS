@@ -1,0 +1,421 @@
+import {
+  BadRequestException,
+  ConflictException,
+  Controller,
+  ForbiddenException,
+  Get,
+  Header,
+  Injectable,
+  NotFoundException,
+  Param,
+} from '@nestjs/common';
+import { createHash, randomUUID } from 'node:crypto';
+import { normalizeEvaluationContent, z } from '@apollo/schemas';
+import { Publico, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { asignacionesVigentes, puestosDelTrabajador } from '../capacitaciones/acceso';
+import type { Prisma } from '../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+
+const cierreSchema = z
+  .object({
+    version: z.string().regex(/^\d+:\d+$/),
+    intento: z.string().datetime().optional(),
+    secciones: z.array(z.string().uuid()).max(1500),
+    respuestas: z.record(z.string().uuid(), z.array(z.string().min(1).max(80)).min(1).max(24)),
+  })
+  .strict();
+const datosCertificado = z.object({ nombre: z.string(), curso: z.string(), fecha: z.string() });
+const notaCertificado = z.number().min(0).max(20);
+const documentoCertificado = datosCertificado.extend({
+  nota: notaCertificado.optional(),
+  firmas: z
+    .array(
+      z.object({
+        nombre: z.string().min(1),
+        cargo: z.string().min(1).optional(),
+        imagenUrl: z
+          .string()
+          .url()
+          .refine((url) => /^https?:\/\//i.test(url))
+          .optional(),
+      }),
+    )
+    .max(3)
+    .optional(),
+});
+const fallosSchema = z.object({ review: z.array(z.object({ itemId: z.string() })) });
+const opcionesSchema = z.array(z.object({ id: z.string(), correcta: z.boolean() }));
+
+export function notaSobreVeinte(preguntas: readonly (readonly boolean[])[]) {
+  if (!preguntas.length) return 20;
+  const base = Math.floor(2000 / preguntas.length);
+  const sobrantes = 2000 % preguntas.length;
+  const centimos = preguntas.reduce((suma, partes, i) => {
+    const peso = base + Number(i < sobrantes);
+    const pesoParte = Math.floor(peso / partes.length);
+    const residuo = peso % partes.length;
+    return partes.reduce(
+      (total, correcta, j) => total + (correcta ? pesoParte + Number(j < residuo) : 0),
+      suma,
+    );
+  }, 0);
+  return centimos / 100;
+}
+
+@Injectable()
+export class CierreCursoService {
+  constructor(private readonly db: PrismaService) {}
+
+  async reintentar(s: UsuarioSesion, cursoId: string) {
+    if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
+    return this.reiniciar(this.db, s.empresaId, cursoId, s.id, false);
+  }
+
+  private empresaGestionada(s: UsuarioSesion, empresaId?: string) {
+    const empresa = s.rol === 'SUPERADMIN' ? empresaId : s.empresaId;
+    if (!empresa || !['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'].includes(s.rol))
+      throw new ForbiddenException();
+    return empresa;
+  }
+
+  async reactivar(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
+    return this.reiniciar(this.db, this.empresaGestionada(s, empresaId), cursoId, usuarioId, true);
+  }
+
+  async trabajadores(s: UsuarioSesion, cursoId: string, texto: string, empresaId?: string) {
+    const empresa = this.empresaGestionada(s, empresaId);
+    const curso = await this.db.capacitacion.findFirst({
+      where: { id: cursoId, empresaId: empresa, estado: 'PUBLISHED' },
+      select: { intentos: true, asignaciones: { select: { puestoId: true } } },
+    });
+    if (!curso) throw new NotFoundException('No se encontró el curso publicado.');
+    const q = texto.trim().slice(0, 100);
+    const campos = ['nombres', 'apellidos', 'usuario'] as const;
+    const usuarios = await this.db.usuario.findMany({
+      where: {
+        empresaId: empresa,
+        activo: true,
+        rol: 'TRABAJADOR',
+        AND: q
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((palabra) => ({
+            OR: campos.map((campo) => ({ [campo]: { contains: palabra, mode: 'insensitive' } })),
+          })),
+        OR: [
+          { puestoId: { in: curso.asignaciones.map(({ puestoId }) => puestoId) } },
+          { cursosAsignados: { some: { empresaId: empresa, capacitacionId: cursoId } } },
+        ],
+      },
+      orderBy: [{ apellidos: 'asc' }, { nombres: 'asc' }, { id: 'asc' }],
+      take: 31,
+      select: {
+        id: true,
+        nombres: true,
+        apellidos: true,
+        usuario: true,
+        avances: {
+          where: { capacitacionId: cursoId },
+          select: { intentosUsados: true, completadoEn: true, aprobadoEn: true },
+          take: 1,
+        },
+      },
+    });
+    return {
+      masResultados: usuarios.length > 30,
+      trabajadores: usuarios.slice(0, 30).map(({ avances, ...usuario }) => {
+        const avance = avances[0];
+        return {
+          ...usuario,
+          intentosUsados: avance?.intentosUsados ?? 0,
+          intentosMaximos: curso.intentos,
+          estado: avance?.aprobadoEn
+            ? 'Aprobado'
+            : (avance?.intentosUsados ?? 0) >= curso.intentos
+              ? 'Sin intentos'
+              : avance?.completadoEn
+                ? 'Evaluado'
+                : 'Disponible',
+        };
+      }),
+    };
+  }
+
+  private async reiniciar(
+    db: PrismaService,
+    empresaId: string,
+    cursoId: string,
+    usuarioId: string,
+    administrado: boolean,
+  ) {
+    return db.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, usuarioId, cursoId);
+      const usuario = await tx.usuario.findFirst({
+        where: { id: usuarioId, empresaId, activo: true, rol: 'TRABAJADOR' },
+        select: { puestoId: true },
+      });
+      const curso =
+        usuario &&
+        (await tx.capacitacion.findFirst({
+          where: {
+            id: cursoId,
+            empresaId,
+            estado: 'PUBLISHED',
+            OR: asignacionesVigentes(empresaId, usuarioId, usuario.puestoId),
+          },
+          select: { intentos: true, notaMinima: true },
+        }));
+      if (!curso)
+        throw new NotFoundException('El trabajador no tiene asignado este curso publicado.');
+      const identidad = { usuarioId, capacitacionId: cursoId };
+      const where = { usuarioId_capacitacionId: identidad };
+      const anterior = await tx.avanceCapacitacion.findUnique({ where });
+      if (!administrado) {
+        if (!anterior?.completadoEn && anterior?.reiniciadoEn) return { disponible: true };
+        if (
+          !anterior?.completadoEn ||
+          (anterior.mejorNota ?? -1) >= curso.notaMinima ||
+          anterior.intentosUsados >= curso.intentos
+        )
+          throw new ConflictException('Este curso no tiene otro intento disponible.');
+      }
+      const ahora = new Date();
+      const certificado =
+        administrado && anterior?.certificadoCodigo
+          ? documentoCertificado.safeParse(anterior.certificadoDatos).data
+          : undefined;
+      const cambios = {
+        reiniciadoEn: ahora,
+        iniciadoEn: administrado ? null : ahora,
+        completadoEn: null,
+        firmaCierre: null,
+        capsulasCompletadas: 0,
+        ...(administrado ? { intentosUsados: 0, mejorNota: null, aprobadoEn: null } : {}),
+        ...(certificado &&
+        certificado.nota === undefined &&
+        anterior?.aprobadoEn &&
+        anterior.mejorNota !== null
+          ? { certificadoDatos: { ...certificado, nota: anterior.mejorNota } }
+          : {}),
+      };
+      await tx.avanceCapacitacion.upsert({
+        where,
+        update: cambios,
+        create: { ...identidad, ...cambios },
+      });
+      return { disponible: true };
+    });
+  }
+
+  async finalizar(s: UsuarioSesion, cursoId: string, cuerpo: unknown) {
+    const entrada = cierreSchema.safeParse(cuerpo);
+    if (!entrada.success) throw new BadRequestException('El avance enviado no es válido.');
+    if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
+    const puestos = await puestosDelTrabajador(this.db, s);
+    if (!puestos) throw new ForbiddenException();
+    return this.db.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, s.id, cursoId);
+      const curso = await tx.capacitacion.findFirst({
+        where: {
+          id: cursoId,
+          empresaId: s.empresaId!,
+          estado: 'PUBLISHED',
+          OR: asignacionesVigentes(s.empresaId!, s.id, puestos.actual),
+        },
+        select: {
+          titulo: true,
+          versionCapsulas: true,
+          versionPreguntas: true,
+          notaMinima: true,
+          intentos: true,
+          capsulas: {
+            orderBy: [{ orden: 'asc' }, { id: 'asc' }],
+            select: { id: true, tipo: true, contenido: true },
+          },
+          preguntas: {
+            orderBy: [{ orden: 'asc' }, { id: 'asc' }],
+            select: { id: true, capsulaId: true, tipo: true, opciones: true },
+          },
+        },
+      });
+      if (!curso) throw new NotFoundException('La capacitación no está disponible para finalizar.');
+      const identidad = { usuarioId: s.id, capacitacionId: cursoId };
+      const anterior = await tx.avanceCapacitacion.findUnique({
+        where: { usuarioId_capacitacionId: identidad },
+      });
+      if (anterior?.certificadoCodigo && anterior.aprobadoEn)
+        return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
+      if (anterior?.reiniciadoEn?.toISOString() !== entrada.data.intento)
+        throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
+      if (`${curso.versionCapsulas}:${curso.versionPreguntas}` !== entrada.data.version)
+        throw new ConflictException('El recorrido cambió. Abre nuevamente la capacitación.');
+      if (!curso.capsulas.length) throw new ConflictException('La capacitación no tiene cápsulas.');
+      const juegos = curso.capsulas.filter(({ tipo }) => tipo === 'JUEGO');
+      const intentos = juegos.length
+        ? await tx.intentoJuego.findMany({
+            where: {
+              usuarioId: s.id,
+              empresaId: s.empresaId!,
+              ...(anterior?.reiniciadoEn ? { completadoEn: { gte: anterior.reiniciadoEn } } : {}),
+              revision: { capsulaId: { in: juegos.map(({ id }) => id) }, estado: 'PUBLISHED' },
+            },
+            orderBy: [{ completadoEn: 'desc' }, { id: 'desc' }],
+            select: {
+              id: true,
+              resultado: true,
+              revision: { select: { capsulaId: true, contenido: true } },
+            },
+          })
+        : [];
+      const vistos = new Set(entrada.data.secciones);
+      const aciertos: boolean[][] = [];
+      const registro: unknown[] = [entrada.data.version];
+      for (const capsula of curso.capsulas) {
+        if (capsula.tipo !== 'JUEGO') {
+          if (!vistos.has(capsula.id))
+            throw new ConflictException('Aún faltan secciones por completar.');
+          continue;
+        }
+        const intento = intentos.find(({ revision }) => revision.capsulaId === capsula.id);
+        if (!intento) throw new ConflictException('Aún faltan minijuegos por completar.');
+        registro.push(intento.id);
+        const juego = normalizeEvaluationContent(intento.revision.contenido);
+        if (juego.templateId === 'document_viewer') continue;
+        const fallos = new Set(
+          fallosSchema.parse(intento.resultado).review.map(({ itemId }) => itemId),
+        );
+        const elementos = 'steps' in juego.data ? juego.data.steps : juego.data.items;
+        aciertos.push(elementos.map(({ id }) => !fallos.has(id)));
+      }
+      for (const pregunta of curso.preguntas) {
+        const ids = entrada.data.respuestas[pregunta.id];
+        const opciones = opcionesSchema.parse(pregunta.opciones);
+        if (
+          !ids ||
+          ids.length !== new Set(ids).size ||
+          (pregunta.tipo !== 'OPCION_MULTIPLE' && ids.length !== 1) ||
+          ids.some((id) => !opciones.some((opcion) => opcion.id === id))
+        )
+          throw new ConflictException('Responde todas las preguntas antes de finalizar.');
+        const correctas = opciones.filter(({ correcta }) => correcta);
+        aciertos.push([
+          correctas.length === ids.length && correctas.every(({ id }) => ids.includes(id)),
+        ]);
+        registro.push([pregunta.id, [...ids].sort()]);
+      }
+      const firmaCierre = createHash('sha256').update(JSON.stringify(registro)).digest('hex');
+      const nota = notaSobreVeinte(aciertos);
+      const mejorNota = Math.max(nota, anterior?.mejorNota ?? 0);
+      if (anterior?.firmaCierre === firmaCierre)
+        return { nota: mejorNota, aprobada: false, codigo: null };
+      if (anterior?.completadoEn || (anterior?.intentosUsados ?? 0) >= curso.intentos)
+        throw new ConflictException('Ya usaste los intentos de esta capacitación.');
+      const aprobada = mejorNota >= curso.notaMinima;
+      const ahora = new Date();
+      const codigo = aprobada ? (anterior?.certificadoCodigo ?? randomUUID()) : null;
+      const datos =
+        codigo && !anterior?.certificadoCodigo
+          ? await tx.usuario.findUniqueOrThrow({
+              where: { id: s.id },
+              select: { nombres: true, apellidos: true },
+            })
+          : null;
+      const cambios = {
+        capsulasCompletadas: curso.capsulas.length,
+        mejorNota,
+        firmaCierre,
+        completadoEn: ahora,
+        aprobadoEn: aprobada ? (anterior?.aprobadoEn ?? ahora) : null,
+        intentosUsados: anterior?.aprobadoEn
+          ? anterior.intentosUsados
+          : (anterior?.intentosUsados ?? 0) + 1,
+        ...(codigo &&
+          datos && {
+            certificadoCodigo: codigo,
+            certificadoDatos: {
+              nombre: `${datos.nombres} ${datos.apellidos}`.trim(),
+              curso: curso.titulo,
+              fecha: (anterior?.aprobadoEn ?? ahora).toISOString(),
+              nota: mejorNota,
+            },
+          }),
+      };
+      await tx.avanceCapacitacion.upsert({
+        where: { usuarioId_capacitacionId: identidad },
+        update: cambios,
+        create: { ...identidad, ...cambios, iniciadoEn: ahora },
+      });
+      return {
+        nota: mejorNota,
+        aprobada,
+        codigo,
+        ...(!aprobada && cambios.intentosUsados < curso.intentos ? { puedeReintentar: true } : {}),
+      };
+    });
+  }
+
+  async verificar(codigo: string) {
+    if (!z.string().uuid().safeParse(codigo).success)
+      throw new NotFoundException('Certificado no encontrado');
+    const certificado = await this.db.withTenantContext(null, true, () =>
+      this.db.avanceCapacitacion.findUnique({
+        where: { certificadoCodigo: codigo },
+        select: { certificadoDatos: true },
+      }),
+    );
+    const datos = datosCertificado.safeParse(certificado?.certificadoDatos);
+    if (!datos.success) throw new NotFoundException('Certificado no encontrado');
+    return { ...datos.data, estado: 'Vigente' as const };
+  }
+
+  async documento(s: UsuarioSesion, codigo: string) {
+    if (!z.string().uuid().safeParse(codigo).success)
+      throw new NotFoundException('Certificado no encontrado');
+    if (
+      s.rol !== 'SUPERADMIN' &&
+      (!s.empresaId || !['ADMINISTRADOR_EMPRESA', 'TRABAJADOR'].includes(s.rol))
+    )
+      throw new ForbiddenException();
+    const registro = await this.db.avanceCapacitacion.findFirst({
+      where: {
+        certificadoCodigo: codigo,
+        ...(s.rol !== 'SUPERADMIN' ? { capacitacion: { empresaId: s.empresaId! } } : {}),
+        ...(s.rol === 'TRABAJADOR' ? { usuarioId: s.id } : {}),
+      },
+      select: { certificadoDatos: true, mejorNota: true, aprobadoEn: true },
+    });
+    const datos = documentoCertificado.safeParse(registro?.certificadoDatos);
+    if (!datos.success) throw new NotFoundException('Certificado no encontrado');
+    return {
+      ...datos.data,
+      nota: datos.data.nota ?? (registro?.aprobadoEn ? registro.mejorNota : null),
+    };
+  }
+}
+
+export function bloquearIntentoCurso(
+  tx: Prisma.TransactionClient,
+  usuarioId: string,
+  cursoId: string,
+) {
+  const clave = `cierre-curso:${usuarioId}:${cursoId.toLowerCase()}`;
+  return tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${clave}, 0))`;
+}
+
+@Controller('certificados')
+export class CertificadosController {
+  constructor(private readonly cierre: CierreCursoService) {}
+
+  @Get(':codigo')
+  @Publico()
+  verificar(@Param('codigo') codigo: string) {
+    return this.cierre.verificar(codigo);
+  }
+
+  @Get(':codigo/documento')
+  @Roles('TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN')
+  @Header('Cache-Control', 'private, no-store')
+  documento(@UsuarioActual() s: UsuarioSesion, @Param('codigo') codigo: string) {
+    return this.cierre.documento(s, codigo);
+  }
+}
