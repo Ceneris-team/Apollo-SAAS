@@ -25,6 +25,8 @@ import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
 import { useVigilanteSesion } from './shared/hooks/useVigilanteSesion'
 import { esRol, INICIO } from './shared/lib/espacios'
 import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
+import { useRutaActual } from './shared/lib/navegacion'
+import { GestionCursoPage } from './features/admin/capacitaciones/ResultadosCurso'
 
 const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
@@ -130,14 +132,19 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       />
     )
   const curso = ruta.match(
-    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas|revision)$/i,
+    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas|revision|resultados)$/i,
   )
   if (curso) {
-    const [, id, seccion] = curso
+    const [, espacio, id, seccion] = curso
     if (seccion === 'materiales') return <MaterialesPage key={id} cursoId={id} />
     if (seccion === 'capsulas') return <CapsulasPage key={id} cursoId={id} />
     if (seccion === 'preguntas') return <PreguntasPage key={id} cursoId={id} />
-    if (seccion === 'revision') return <CapacitacionesPage key={id} cursoInicial={id} />
+    if (seccion === 'revision' || seccion === 'resultados') {
+      const rol = espacio === 'admin' ? 'ADMINISTRADOR_EMPRESA' : 'SUPERVISOR'
+      if (seccion === 'resultados' && rol !== 'ADMINISTRADOR_EMPRESA')
+        return <Redirigir destino={`/${espacio}/capacitaciones/${id}/recorrido`} />
+      return <GestionCursoPage key={id} cursoId={id} rol={rol} seccion={seccion} />
+    }
     return <RecorridoPage key={id} cursoId={id} />
   }
 
@@ -186,7 +193,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
 }
 
 export default function App() {
-  const ruta = window.location.pathname.replace(/\/+$/, '') || '/'
+  const ruta = useRutaActual()
   const certificado = ruta.match(/^\/certificados(?:\/([^/]+)(\/documento)?)?$/)
   if (certificado)
     return (

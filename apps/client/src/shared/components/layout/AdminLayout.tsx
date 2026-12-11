@@ -3,6 +3,7 @@ import { ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-rea
 import { enlaceActivo, NAVEGACION, type Rol } from '../../lib/espacios'
 import { NOMBRE_ROL, obtenerUsuarioSesion } from '../../lib/sesion'
 import { cn } from '../../lib/cn'
+import { abrirEnAplicacion } from '../../lib/navegacion'
 import { MarcaApollo } from '../Logo'
 import { EmpresaActual } from '../EmpresaActual'
 import { CampanaNotificaciones } from '../CampanaNotificaciones'
@@ -291,7 +292,11 @@ export function AdminLayout({
               >
                 {titulo.migas.map((m) => (
                   <span key={m.href} className="flex items-center gap-1.5">
-                    <a href={m.href} className="font-medium hover:text-ds-text hover:underline">
+                    <a
+                      href={m.href}
+                      onClick={m.interna ? abrirEnAplicacion : undefined}
+                      className="font-medium hover:text-ds-text hover:underline"
+                    >
                       {m.etiqueta}
                     </a>
                     <ChevronRight aria-hidden className="size-3.5" />

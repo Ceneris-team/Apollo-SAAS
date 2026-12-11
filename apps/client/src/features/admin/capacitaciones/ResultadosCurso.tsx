@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { RefreshCw } from 'lucide-react'
-import type { ResultadosCursoDto } from '@apollo/shared/src/dtos/revision-curso.dto'
+import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { StatusBadge } from '../../../shared/components/ui/DataDisplay'
 import { Alerta } from '../../../shared/components/ui/Field'
-import { revisionCursoApi } from './revisionCursoApi'
+import { CabeceraCapacitacion } from './CabeceraCapacitacion'
+import ConfiguracionCurso from './RevisionCursoPage'
+import { resultadosCursoConsulta, revisionCursoConsulta } from './revisionCursoConsultas'
 
 const nota = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 2 })
 const fecha = new Intl.DateTimeFormat('es-PE', {
@@ -13,36 +16,64 @@ const fecha = new Intl.DateTimeFormat('es-PE', {
   timeZone: 'America/Lima',
 })
 
+export function GestionCursoPage({
+  cursoId,
+  rol,
+  seccion,
+}: {
+  cursoId: string
+  rol: 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR'
+  seccion: 'resultados' | 'revision'
+}) {
+  const { data, error, isPending } = useQuery(revisionCursoConsulta(cursoId))
+  const curso = data?.curso
+  const esConfiguracion = seccion === 'revision'
+
+  return (
+    <AdminLayout rol={rol} modulo="Capacitaciones">
+      <CabeceraCapacitacion
+        rol={rol}
+        cursoId={cursoId}
+        actual={seccion}
+        titulo={curso?.titulo ?? 'Capacitación'}
+        descripcion={
+          esConfiguracion
+            ? 'Gestiona la publicación, el reproductor y las asignaciones.'
+            : 'Consulta las evaluaciones registradas y las mejores notas del curso.'
+        }
+      />
+      {esConfiguracion ? (
+        <ConfiguracionCurso
+          key={cursoId}
+          cursoId={cursoId}
+          administrador={rol === 'ADMINISTRADOR_EMPRESA'}
+        />
+      ) : (
+        <>
+          {error && <Alerta>{error.message}</Alerta>}
+          {isPending && <CargaResultados />}
+          {curso?.estado === 'PUBLISHED' && <ResultadosCurso key={cursoId} cursoId={cursoId} />}
+          {curso && curso.estado !== 'PUBLISHED' && (
+            <p>Los resultados estarán disponibles cuando se publique el curso.</p>
+          )}
+        </>
+      )}
+    </AdminLayout>
+  )
+}
+
 export function ResultadosCurso({ cursoId }: { cursoId: string }) {
-  const [datos, setDatos] = useState<ResultadosCursoDto>()
-  const [error, setError] = useState('')
-  const [cargando, setCargando] = useState(true)
   const [pagina, setPagina] = useState(1)
-  const [recarga, setRecarga] = useState(0)
-
-  useEffect(() => {
-    let vigente = true
-    void revisionCursoApi<ResultadosCursoDto>(cursoId, `intentos/resultados?pagina=${pagina}`)
-      .then((r) => {
-        if (vigente) setDatos(r)
-      })
-      .catch((e: Error) => {
-        if (vigente) setError(e.message)
-      })
-      .finally(() => {
-        if (vigente) setCargando(false)
-      })
-    return () => {
-      vigente = false
-    }
-  }, [cursoId, pagina, recarga])
-
-  function actualizar(nueva?: number) {
-    setCargando(true)
-    setError('')
-    if (nueva === undefined) setRecarga((n) => n + 1)
-    else setPagina(nueva)
-  }
+  const {
+    data: datos,
+    error,
+    isPending,
+    isFetching: cargando,
+    refetch,
+  } = useQuery({
+    ...resultadosCursoConsulta(cursoId, pagina),
+    placeholderData: keepPreviousData,
+  })
 
   return (
     <section
@@ -53,12 +84,12 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
         <h3 className="text-lg font-semibold" id="resultados-curso">
           Resultados de la evaluación
         </h3>
-        <Button variante="outline" cargando={cargando} onClick={() => actualizar()}>
+        <Button variante="outline" cargando={cargando} onClick={() => void refetch()}>
           <RefreshCw /> Actualizar
         </Button>
       </header>
-      {error && <Alerta>{error}</Alerta>}
-      {!datos && cargando && <p role="status">Cargando resultados…</p>}
+      {error && <Alerta>{error.message}</Alerta>}
+      {isPending && <CargaResultados />}
       {datos && (
         <>
           <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -129,7 +160,7 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
               <Button
                 variante="outline"
                 disabled={cargando || datos.pagina <= 1}
-                onClick={() => actualizar(datos.pagina - 1)}
+                onClick={() => setPagina(datos.pagina - 1)}
               >
                 Anterior
               </Button>
@@ -139,7 +170,7 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
               <Button
                 variante="outline"
                 disabled={cargando || datos.pagina >= datos.paginas}
-                onClick={() => actualizar(datos.pagina + 1)}
+                onClick={() => setPagina(datos.pagina + 1)}
               >
                 Siguiente
               </Button>
@@ -148,5 +179,19 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
         </>
       )}
     </section>
+  )
+}
+
+function CargaResultados() {
+  return (
+    <div
+      role="status"
+      aria-label="Cargando resultados"
+      className="grid grid-cols-2 gap-3 motion-safe:animate-pulse lg:grid-cols-4"
+    >
+      {['evaluados', 'aprobados', 'no-aprobados', 'promedio'].map((id) => (
+        <span key={id} aria-hidden className="h-20 rounded-ds-control bg-ds-secondary" />
+      ))}
+    </div>
   )
 }

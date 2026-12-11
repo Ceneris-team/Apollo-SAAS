@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { claveResultados } from './revisionCursoConsultas'
 import { RotateCcw, Search } from 'lucide-react'
 import type {
   IntentosDelCursoDto,
@@ -22,6 +24,7 @@ export function ReactivarCursoModal({
   onCerrar: () => void
 }) {
   const [texto, setTexto] = useState('')
+  const consultas = useQueryClient()
   const [busqueda, setBusqueda] = useState('')
   const [datos, setDatos] = useState<IntentosDelCursoDto>()
   const [seleccion, setSeleccion] = useState<IntentosTrabajadorDto>()
@@ -60,6 +63,7 @@ export function ReactivarCursoModal({
       )
       setSeleccion(undefined)
       notify.success('Curso reactivado', 'El trabajador puede volver a empezar.')
+      void consultas.invalidateQueries({ queryKey: claveResultados(curso.id) })
     } catch (fallo) {
       setError(fallo instanceof Error ? fallo.message : 'No se pudo reactivar el curso.')
       setSeleccion(undefined)

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { FormEvent } from 'react'
-import { ArrowLeft, RotateCcw, Search, Settings, SlidersHorizontal, Users } from 'lucide-react'
+import { RotateCcw, Search, SlidersHorizontal, Users } from 'lucide-react'
 import type {
   OpcionesReproductorDto,
   RevisionCursoDto,
@@ -9,8 +10,8 @@ import type {
 import { AsignarPuestosModal } from './AsignarPuestosModal'
 import { PantallasEdicion } from './PantallasEdicion'
 import { revisionCursoApi } from './revisionCursoApi'
+import { revisionCursoConsulta } from './revisionCursoConsultas'
 import { ReactivarCursoModal } from './ReactivarCursoModal'
-import { ResultadosCurso } from './ResultadosCurso'
 import { Button } from '../../../shared/components/ui/Button'
 import { Avatar, StatusBadge } from '../../../shared/components/ui/DataDisplay'
 import { Alerta } from '../../../shared/components/ui/Field'
@@ -30,37 +31,23 @@ const estados: Record<RevisionCursoDto['curso']['estado'], string> = {
 export default function RevisionCursoPage({
   cursoId,
   administrador,
-  vistaInicial,
-  onCerrar,
-  onEstado,
 }: {
   cursoId: string
   administrador: boolean
-  vistaInicial: 'configuracion' | 'resultados'
-  onCerrar: () => void
-  onEstado: (estado: RevisionCursoDto['curso']['estado']) => void
 }) {
   const base = `/${administrador ? 'admin' : 'supervisor'}/capacitaciones/${cursoId}`
-  const [datos, setDatos] = useState<RevisionCursoDto | null>(null)
+  const consulta = revisionCursoConsulta(cursoId)
+  const consultas = useQueryClient()
+  const { data: datos, error: errorConsulta, isPending, refetch } = useQuery(consulta)
   const [error, setError] = useState('')
   const [ocupado, setOcupado] = useState(false)
   const [observaciones, setObservaciones] = useState('')
   const [puestos, setPuestos] = useState(false)
   const [reactivar, setReactivar] = useState(false)
-  const [vista, setVista] = useState(vistaInicial)
-  const titulo = useRef<HTMLHeadingElement>(null)
 
-  const cargar = useCallback(() => {
-    void revisionCursoApi<RevisionCursoDto>(cursoId, 'revision')
-      .then(setDatos)
-      .catch((err: Error) => setError(err.message))
-  }, [cursoId])
-  useEffect(() => {
-    cargar()
-  }, [cargar])
-  useEffect(() => {
-    titulo.current?.focus()
-  }, [])
+  const cargar = () => {
+    void refetch()
+  }
 
   async function accion(tipo: 'enviar' | 'devolver' | 'publicar') {
     setError('')
@@ -72,8 +59,7 @@ export default function RevisionCursoPage({
         'POST',
         tipo === 'devolver' ? { observaciones } : undefined,
       )
-      setDatos(actualizado)
-      onEstado(actualizado.curso.estado)
+      consultas.setQueryData(consulta.queryKey, actualizado)
       setObservaciones('')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo cambiar el estado.')
@@ -90,17 +76,7 @@ export default function RevisionCursoPage({
       className="grid w-full content-start gap-5"
     >
       <header className="grid gap-3">
-        <Button onClick={onCerrar} variante="outline" className="w-fit">
-          <ArrowLeft /> Volver al listado
-        </Button>
         <div className="flex flex-wrap items-center gap-3">
-          <h2
-            ref={titulo}
-            tabIndex={-1}
-            className="break-words text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            {datos?.curso.titulo ?? 'Revisión de capacitación'}
-          </h2>
           {datos && (
             <StatusBadge activo={datos.curso.estado === 'PUBLISHED'}>
               {estados[datos.curso.estado]}
@@ -125,149 +101,131 @@ export default function RevisionCursoPage({
           </p>
         )}
       </header>
-      {error && <Alerta>{error}</Alerta>}
-      {!datos && !error && <p role="status">Cargando capacitación…</p>}
+      {(error || errorConsulta) && <Alerta>{error || errorConsulta?.message}</Alerta>}
+      {isPending && (
+        <div
+          role="status"
+          aria-label="Cargando configuración"
+          className="h-32 rounded-ds-card bg-ds-secondary motion-safe:animate-pulse"
+        />
+      )}
       {datos && (
         <>
-          {administrador && datos.curso.estado === 'PUBLISHED' && (
-            <div className="flex flex-wrap gap-2 border-b border-ds-border pb-3">
-              <Button
-                variante={vista === 'configuracion' ? 'primary' : 'ghost'}
-                aria-pressed={vista === 'configuracion'}
-                onClick={() => setVista('configuracion')}
-              >
-                <Settings /> Configuración y asignaciones
-              </Button>
-              <Button
-                variante={vista === 'resultados' ? 'primary' : 'ghost'}
-                aria-pressed={vista === 'resultados'}
-                onClick={() => setVista('resultados')}
-              >
-                Resultados de la evaluación
-              </Button>
-            </div>
+          {datos.observaciones && (
+            <aside className="rounded-ds-card border border-ds-border p-3">
+              <h2 className="font-semibold">Observaciones de revisión</h2>
+              <p className="whitespace-pre-wrap">{datos.observaciones}</p>
+            </aside>
           )}
-          {vista === 'resultados' && administrador && datos.curso.estado === 'PUBLISHED' ? (
-            <ResultadosCurso cursoId={cursoId} />
-          ) : (
-            <>
-              {datos.observaciones && (
-                <aside className="rounded-ds-card border border-ds-border p-3">
-                  <h2 className="font-semibold">Observaciones de revisión</h2>
-                  <p className="whitespace-pre-wrap">{datos.observaciones}</p>
-                </aside>
+          <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="grid gap-5">
+              {administrador && (
+                <OpcionesDelCurso
+                  key={cursoId}
+                  cursoId={cursoId}
+                  inicial={datos.opcionesReproductor}
+                  intentos={datos.intentos}
+                />
               )}
-              <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                <div className="grid gap-5">
-                  {administrador && (
-                    <OpcionesDelCurso
-                      key={cursoId}
-                      cursoId={cursoId}
-                      inicial={datos.opcionesReproductor}
-                      intentos={datos.intentos}
-                    />
-                  )}
-                  <PantallasEdicion
-                    cursoId={cursoId}
-                    base={base}
-                    editable={editable}
-                    onGuardar={cargar}
-                  />
-                </div>
-                {administrador && (
-                  <section className={tarjeta}>
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ds-border pb-4">
-                      <div className="grid gap-3">
-                        <h2 className="flex items-center gap-2 text-lg font-semibold">
-                          <Users className={icono} /> Asignaciones de la empresa
-                        </h2>
-                        <div className="flex flex-wrap gap-2 text-xs font-medium">
-                          <span className="rounded-ds-control bg-ds-secondary px-2.5 py-1.5">
-                            {datos.puestosAsignados} puestos
-                          </span>
-                          <span className="rounded-ds-control bg-ds-accent-subtle px-2.5 py-1.5 text-ds-accent">
-                            {datos.trabajadoresAsignados} trabajadores directos
-                          </span>
-                        </div>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        <Button variante="outline" onClick={() => setPuestos(true)}>
-                          Asignar a puestos
-                        </Button>
-                        {datos.curso.estado === 'PUBLISHED' && (
-                          <Button onClick={() => setReactivar(true)}>
-                            <RotateCcw /> Reactivar curso
-                          </Button>
-                        )}
-                      </div>
+              <PantallasEdicion
+                cursoId={cursoId}
+                base={base}
+                editable={editable}
+                onGuardar={cargar}
+              />
+            </div>
+            {administrador && (
+              <section className={tarjeta}>
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ds-border pb-4">
+                  <div className="grid gap-3">
+                    <h2 className="flex items-center gap-2 text-lg font-semibold">
+                      <Users className={icono} /> Asignaciones de la empresa
+                    </h2>
+                    <div className="flex flex-wrap gap-2 text-xs font-medium">
+                      <span className="rounded-ds-control bg-ds-secondary px-2.5 py-1.5">
+                        {datos.puestosAsignados} puestos
+                      </span>
+                      <span className="rounded-ds-control bg-ds-accent-subtle px-2.5 py-1.5 text-ds-accent">
+                        {datos.trabajadoresAsignados} trabajadores directos
+                      </span>
                     </div>
-                    <TrabajadoresCurso cursoId={cursoId} onCambio={cargar} />
-                  </section>
-                )}
-              </div>
-              {datos.faltantes.length > 0 && (
-                <section className="space-y-2 rounded-ds-card border border-ds-border p-4">
-                  <h2 className="font-semibold">Pendientes para publicar</h2>
-                  <ul className="list-disc pl-5">
-                    {datos.faltantes.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-              {editable && (
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button variante="outline" onClick={() => setPuestos(true)}>
+                      Asignar a puestos
+                    </Button>
+                    {datos.curso.estado === 'PUBLISHED' && (
+                      <Button onClick={() => setReactivar(true)}>
+                        <RotateCcw /> Reactivar curso
+                      </Button>
+                    )}
+                  </div>
+                </div>
+                <TrabajadoresCurso cursoId={cursoId} onCambio={cargar} />
+              </section>
+            )}
+          </div>
+          {datos.faltantes.length > 0 && (
+            <section className="space-y-2 rounded-ds-card border border-ds-border p-4">
+              <h2 className="font-semibold">Pendientes para publicar</h2>
+              <ul className="list-disc pl-5">
+                {datos.faltantes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {editable && (
+            <button
+              type="button"
+              className={`${boton} w-fit`}
+              disabled={ocupado}
+              onClick={() => void accion('enviar')}
+            >
+              Enviar a revisión
+            </button>
+          )}
+          {enRevision && administrador && (
+            <section className="space-y-3 rounded-ds-card border border-ds-border p-4">
+              <label className="grid gap-1">
+                Observaciones para devolver
+                <textarea
+                  className="rounded-ds-control border border-ds-border p-2"
+                  maxLength={2000}
+                  rows={3}
+                  value={observaciones}
+                  onChange={(e) => setObservaciones(e.target.value)}
+                />
+              </label>
+              <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
-                  className={`${boton} w-fit`}
-                  disabled={ocupado}
-                  onClick={() => void accion('enviar')}
+                  className={boton}
+                  disabled={ocupado || !observaciones.trim()}
+                  onClick={() => void accion('devolver')}
                 >
-                  Enviar a revisión
+                  Devolver a borrador
                 </button>
-              )}
-              {enRevision && administrador && (
-                <section className="space-y-3 rounded-ds-card border border-ds-border p-4">
-                  <label className="grid gap-1">
-                    Observaciones para devolver
-                    <textarea
-                      className="rounded-ds-control border border-ds-border p-2"
-                      maxLength={2000}
-                      rows={3}
-                      value={observaciones}
-                      onChange={(e) => setObservaciones(e.target.value)}
-                    />
-                  </label>
-                  <div className="flex flex-wrap gap-3">
-                    <button
-                      type="button"
-                      className={boton}
-                      disabled={ocupado || !observaciones.trim()}
-                      onClick={() => void accion('devolver')}
-                    >
-                      Devolver a borrador
-                    </button>
-                    <button
-                      type="button"
-                      className={boton}
-                      disabled={ocupado || !!datos.faltantes.length}
-                      onClick={() => void accion('publicar')}
-                    >
-                      Aprobar y publicar
-                    </button>
-                  </div>
-                </section>
-              )}
-              <AsignarPuestosModal
-                capacitacion={puestos ? datos.curso : null}
-                onCerrar={() => {
-                  setPuestos(false)
-                  cargar()
-                }}
-              />
-              {reactivar && (
-                <ReactivarCursoModal curso={datos.curso} onCerrar={() => setReactivar(false)} />
-              )}
-            </>
+                <button
+                  type="button"
+                  className={boton}
+                  disabled={ocupado || !!datos.faltantes.length}
+                  onClick={() => void accion('publicar')}
+                >
+                  Aprobar y publicar
+                </button>
+              </div>
+            </section>
+          )}
+          <AsignarPuestosModal
+            capacitacion={puestos ? datos.curso : null}
+            onCerrar={() => {
+              setPuestos(false)
+              cargar()
+            }}
+          />
+          {reactivar && (
+            <ReactivarCursoModal curso={datos.curso} onCerrar={() => setReactivar(false)} />
           )}
         </>
       )}
@@ -284,6 +242,7 @@ function OpcionesDelCurso({
   inicial?: OpcionesReproductorDto
   intentos: number
 }) {
+  const consultas = useQueryClient()
   const [opciones, setOpciones] = useState(
     inicial ?? {
       permitirRetroceder: true,
@@ -299,7 +258,17 @@ function OpcionesDelCurso({
     setError('')
     setGuardando(true)
     try {
-      setOpciones(await revisionCursoApi(cursoId, 'revision/reproductor', 'PUT', opciones))
+      const guardadas = await revisionCursoApi<OpcionesReproductorDto>(
+        cursoId,
+        'revision/reproductor',
+        'PUT',
+        opciones,
+      )
+      setOpciones(guardadas)
+      consultas.setQueryData(
+        revisionCursoConsulta(cursoId).queryKey,
+        (actual) => actual && { ...actual, opcionesReproductor: guardadas },
+      )
       setEstado('Opciones guardadas.')
     } catch (fallo) {
       setError(fallo instanceof Error ? fallo.message : 'No se pudieron guardar las opciones.')
