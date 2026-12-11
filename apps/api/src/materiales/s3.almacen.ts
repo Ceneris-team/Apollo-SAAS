@@ -98,8 +98,9 @@ export class S3Almacen extends AlmacenMaterial {
       }),
     );
   }
-  async existe(Key: string) {
-    const { Bucket, client } = this.config();
+  async existe(Key: string, bucket?: string) {
+    const { Bucket: bucketConfigurado, client } = this.config();
+    const Bucket = bucket ?? bucketConfigurado;
     try {
       return (await client.send(new HeadObjectCommand({ Bucket, Key }))).ContentLength ?? null;
     } catch (e) {
