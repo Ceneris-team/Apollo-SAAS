@@ -403,6 +403,9 @@ importers:
 
   apps/client:
     dependencies:
+      '@apollo/game-templates':
+        specifier: workspace:*
+        version: link:../../packages/game-templates
       '@apollo/schemas':
         specifier: workspace:*
         version: link:../../packages/schemas
@@ -454,6 +457,9 @@ importers:
       pdf-lib:
         specifier: 1.17.1
         version: 1.17.1
+      pdfjs-dist:
+        specifier: 4.10.38
+        version: 4.10.38
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
