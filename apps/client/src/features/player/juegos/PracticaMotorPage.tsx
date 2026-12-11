@@ -4,7 +4,6 @@ import { useState } from 'react'
 import fixtures from '../../../../../worker/fixtures/plantillas-juego.json'
 import { GameEngine } from './components/GameEngine'
 import { GameReview } from './components/GameReview'
-import guideUrl from './guia-bloqueo.pdf?url&no-inline'
 
 const examples = {
   orden: normalizeEvaluationContent({
@@ -26,7 +25,7 @@ const examples = {
   }),
   documento: normalizeEvaluationContent({
     ...fixtures.documento,
-    assets: { guia: guideUrl },
+    assets: { guia: '/guia-bloqueo.pdf' },
     data: { ...fixtures.documento.data, pages: 2 },
   }),
   parejas: normalizeEvaluationContent({
