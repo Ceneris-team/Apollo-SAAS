@@ -1,11 +1,13 @@
 import { z } from 'zod'
-import { ElementoSchema, IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
+import { IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
+import { ElementoJuegoSchema, IconoJuegoSchema } from './iconos.js'
 import { gameContractSchema, gameTemplateKey } from './gameContract.schema.js'
 import type { GameContract } from './gameContract.schema.js'
 import { scoreGame } from './score.js'
+import { seleccionGame, type RespuestaSeleccion } from './selectionGame.js'
 
 const steps = z
-  .array(ElementoSchema.extend({ explanation: TextoSchema }))
+  .array(ElementoJuegoSchema.extend({ explanation: TextoSchema }))
   .min(3)
   .max(10)
 export const ordenarContentSchema = z
@@ -17,7 +19,12 @@ export const ordenarContentSchema = z
         steps: z
           .array(
             z
-              .object({ id: IdSchema, text: TextoSchema.max(200), explanation: TextoSchema })
+              .object({
+                id: IdSchema,
+                text: TextoSchema.max(200),
+                explanation: TextoSchema,
+                icono: IconoJuegoSchema.optional(),
+              })
               .strict(),
           )
           .min(3)
@@ -37,7 +44,7 @@ const orderSchema = gameContractSchema.extend({
     .superRefine(({ steps }, ctx) => validarIdsUnicos(steps, 'steps', ctx)),
 })
 const orderPublicSchema = orderSchema.extend({
-  data: z.object({ steps: z.array(ElementoSchema).min(3).max(10) }).strict(),
+  data: z.object({ steps: z.array(ElementoJuegoSchema).min(3).max(10) }).strict(),
 })
 const orderAnswer = z
   .array(IdSchema)
@@ -81,7 +88,7 @@ export interface EvaluatedGame {
   score: number
   maxScore: number
   passed: boolean
-  answers: string[] | { lastPage: number }
+  answers: string[] | { lastPage: number } | RespuestaSeleccion
   review: GameReviewItem[]
 }
 
@@ -99,15 +106,20 @@ export const orderGame = {
   publicSchema: orderPublicSchema,
   toPublic(content: z.infer<typeof orderSchema>, random = Math.random) {
     const { templateId, version, config, data } = content
+    const ordenados = shuffle(
+      data.steps.map(({ id, texto, icono }) => ({ id, texto, ...(icono && { icono }) })),
+      random,
+    )
+    if (ordenados.every(({ id }, i) => id === data.steps[i].id)) {
+      const primero = ordenados.shift()
+      if (primero) ordenados.push(primero)
+    }
     return {
       templateId,
       version,
       config,
       data: {
-        steps: shuffle(
-          data.steps.map(({ id, texto }) => ({ id, texto })),
-          random,
-        ),
+        steps: ordenados,
       },
     }
   },
@@ -163,6 +175,10 @@ export const pdfGame = {
 export const evaluationTemplates = {
   'drag_drop_blocks:1.0': orderGame,
   'document_viewer:1.0': pdfGame,
+  'classify_blocks:1.0': seleccionGame,
+  'match_pairs:1.0': seleccionGame,
+  'true_false:1.0': seleccionGame,
+  'decision_scenario:1.0': seleccionGame,
 } as const
 
 export function getPublicGameSchema(reference: Pick<GameContract, 'templateId' | 'version'>) {
@@ -172,7 +188,11 @@ export function getPublicGameSchema(reference: Pick<GameContract, 'templateId' |
 export function getEvaluationSchema(
   reference: Pick<GameContract, 'templateId' | 'version'>,
 ): z.ZodType<GameContract> | undefined {
-  return getEvaluationTemplate(reference)?.schema
+  const schema: z.ZodType<GameContract> | undefined = getEvaluationTemplate(reference)?.schema
+  return schema?.refine((content) => content.templateId === reference.templateId, {
+    path: ['templateId'],
+    message: 'La plantilla no coincide con la actividad solicitada.',
+  })
 }
 
 function getEvaluationTemplate(reference: Pick<GameContract, 'templateId' | 'version'>) {
@@ -194,24 +214,26 @@ export function normalizeEvaluationContent(input: unknown) {
         requireCompletion: true,
       },
       data: {
-        steps: content.steps.map(({ id, text, explanation }) => ({
+        steps: content.steps.map(({ id, text, explanation, icono }) => ({
           id,
           texto: text,
           explanation,
+          ...(icono && { icono }),
         })),
       },
     })
   }
   const reference = gameContractSchema.parse(input)
-  return gameTemplateKey(reference) === 'drag_drop_blocks:1.0'
-    ? orderGame.schema.parse(input)
-    : pdfGame.schema.parse(input)
+  if (reference.templateId === 'drag_drop_blocks') return orderGame.schema.parse(input)
+  if (reference.templateId === 'document_viewer') return pdfGame.schema.parse(input)
+  return seleccionGame.schema.parse(input)
 }
 
 export function publicEvaluationContent(input: GameContract): GameContract {
-  return input.templateId === 'drag_drop_blocks'
-    ? orderGame.toPublic(orderGame.schema.parse(input))
-    : pdfGame.toPublic(pdfGame.schema.parse(input))
+  if (input.templateId === 'drag_drop_blocks')
+    return orderGame.toPublic(orderGame.schema.parse(input))
+  if (input.templateId === 'document_viewer') return pdfGame.toPublic(pdfGame.schema.parse(input))
+  return seleccionGame.toPublic(seleccionGame.schema.parse(input))
 }
 
 export function evaluateGame(input: GameContract, submitted: unknown): EvaluatedGame {
@@ -226,9 +248,20 @@ export function evaluateGame(input: GameContract, submitted: unknown): Evaluated
       orderGame.review(content, answer),
     )
   }
-  const content = pdfGame.schema.parse(input)
-  const answer = pdfGame.answerSchema(content).parse(submitted)
-  return outcome(content.config, pdfGame.score(content, answer), 1, answer, pdfGame.review())
+  if (input.templateId === 'document_viewer') {
+    const content = pdfGame.schema.parse(input)
+    const answer = pdfGame.answerSchema(content).parse(submitted)
+    return outcome(content.config, pdfGame.score(content, answer), 1, answer, pdfGame.review())
+  }
+  const content = seleccionGame.schema.parse(input)
+  const answer = seleccionGame.answerSchema(content).parse(submitted)
+  return outcome(
+    content.config,
+    seleccionGame.score(content, answer),
+    content.data.items.length,
+    answer,
+    seleccionGame.review(content, answer),
+  )
 }
 
 function outcome(

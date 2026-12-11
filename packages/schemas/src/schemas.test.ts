@@ -6,7 +6,45 @@ import {
   jobMessageSchema,
   normalizeEvaluationContent,
   orderGame,
+  publicEvaluationContent,
 } from './index.js'
+
+test('los juegos de selección solo envían opciones públicas y corrigen contra los IDs privados', () => {
+  for (const templateId of ['classify_blocks', 'match_pairs', 'true_false', 'decision_scenario']) {
+    const contenido = normalizeEvaluationContent({
+      templateId,
+      version: '1.0',
+      config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+      data: {
+        opciones: [
+          { id: 'x', texto: 'Correcta', icono: 'hard-hat' },
+          { id: 'y', texto: 'Incorrecta' },
+        ],
+        items: [
+          {
+            id: 'a',
+            texto: 'Texto del ejercicio',
+            icono: 'shield-check',
+            opcionesIds: ['x', 'y'],
+            correctaId: 'x',
+            explanation: 'Motivo de la respuesta',
+          },
+        ],
+      },
+    })
+    const publico = publicEvaluationContent(contenido)
+    assert.match(JSON.stringify(publico), /"icono":"hard-hat"/)
+    assert.match(JSON.stringify(publico), /"icono":"shield-check"/)
+    assert.equal(JSON.stringify(publico).includes('correctaId'), false)
+    assert.equal(JSON.stringify(publico).includes('Motivo de la respuesta'), false)
+    assert.equal(evaluateGame(contenido, [{ itemId: 'a', opcionId: 'x' }]).score, 1)
+    assert.equal(
+      evaluateGame(contenido, [{ itemId: 'a', opcionId: 'y' }]).review[0].explanation,
+      'Motivo de la respuesta',
+    )
+    assert.throws(() => evaluateGame(contenido, [{ itemId: 'a', opcionId: 'desconocida' }]))
+  }
+})
 
 const ordering = orderGame.schema.parse(
   normalizeEvaluationContent({
@@ -14,7 +52,7 @@ const ordering = orderGame.schema.parse(
     version: 1,
     content: {
       steps: [
-        { id: 'xk', text: 'Cortar', explanation: 'Evita descargas.' },
+        { id: 'xk', text: 'Cortar', explanation: 'Evita descargas.', icono: 'power' },
         { id: 'mp', text: 'Bloquear', explanation: 'Evita reconexiones.' },
         { id: 'zt', text: 'Verificar', explanation: 'Confirma el aislamiento.' },
       ],
@@ -54,14 +92,17 @@ test('rechaza respuestas incompletas o con identificadores ajenos o repetidos', 
   }
 })
 
-test('mezcla el orden público y solo transmite id y texto', () => {
+test('mezcla el orden público y conserva solo id, texto e ícono opcional', () => {
   const publico = orderGame.toPublic(ordering, () => 0)
   assert.deepEqual(
     publico.data.steps.map(({ id }) => id),
     ['mp', 'zt', 'xk'],
   )
-  for (const elemento of publico.data.steps)
-    assert.deepEqual(Object.keys(elemento).sort(), ['id', 'texto'])
+  assert.deepEqual(publico.data.steps, [
+    { id: 'mp', texto: 'Bloquear' },
+    { id: 'zt', texto: 'Verificar' },
+    { id: 'xk', texto: 'Cortar', icono: 'power' },
+  ])
   assert.equal(orderGame.publicSchema.safeParse(ordering).success, false)
   assert.equal(orderGame.schema.safeParse(publico).success, false)
 })

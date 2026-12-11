@@ -8,9 +8,10 @@ import type { TemplateProps } from '../engine/TemplateRegistry'
 interface GameEngineProps {
   payload: unknown
   onComplete: (answer: unknown) => void
+  permitirRetroceder?: boolean
 }
 
-export function GameEngine({ payload, onComplete }: GameEngineProps) {
+export function GameEngine({ payload, onComplete, permitirRetroceder }: GameEngineProps) {
   const envelope = gameContractSchema.safeParse(payload)
   if (!envelope.success) return <p role="alert">El JSON de la actividad no es válido.</p>
 
@@ -36,6 +37,7 @@ export function GameEngine({ payload, onComplete }: GameEngineProps) {
         activity={activity.data}
         Template={TemplateRegistry[key]}
         onComplete={onComplete}
+        permitirRetroceder={permitirRetroceder}
       />
     </Suspense>
   )
@@ -45,10 +47,12 @@ function GameSession({
   activity,
   Template,
   onComplete,
+  permitirRetroceder,
 }: {
   activity: GameContract
   Template: ComponentType<TemplateProps>
   onComplete: GameEngineProps['onComplete']
+  permitirRetroceder?: boolean
 }) {
   const submitted = useRef(false)
   return (
@@ -56,6 +60,7 @@ function GameSession({
       data={activity.data}
       assets={activity.assets}
       config={activity.config}
+      permitirRetroceder={permitirRetroceder}
       onSubmit={(answer) => {
         if (submitted.current) return
         submitted.current = true

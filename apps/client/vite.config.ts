@@ -5,13 +5,15 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  optimizeDeps: { include: ['@apollo/schemas'] },
-  build: {
-    commonjsOptions: { include: [/node_modules/, /packages[\\/]schemas[\\/]dist/] },
-  },
   resolve: {
-    // Alias `@/` → `src/` (lo usan los componentes de shadcn/ui y components.json).
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    alias: [
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      // Evita que Vite sirva una copia optimizada antigua después de recompilar el workspace.
+      {
+        find: /^@apollo\/schemas$/,
+        replacement: fileURLToPath(new URL('../../packages/schemas/src/index.ts', import.meta.url)),
+      },
+    ],
   },
   server: {
     proxy: {

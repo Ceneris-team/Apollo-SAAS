@@ -12,6 +12,8 @@ export { VerdaderoFalsoSchema } from './verdadero-falso.js'
 export { EscenarioSchema } from './escenario.js'
 export * from './gameContract.schema.js'
 export * from './evaluation.js'
+export * from './selectionGame.js'
+export * from './iconos.js'
 export * from './score.js'
 
 // Zod 3 requiere objetos sin efectos para construir la unión discriminada.

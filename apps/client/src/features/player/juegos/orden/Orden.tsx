@@ -1,11 +1,13 @@
 import { useState } from 'react'
+import type { ElementoJuego } from '@apollo/schemas'
+import { EtiquetaJuego } from '../components/EtiquetaJuego'
 import { Destino, Elemento, ZonaJuego, reordenar } from '../interaccion'
 
 export function Orden({
   juego,
   onVerify,
 }: {
-  juego: { pasos: { id: string; texto: string }[] }
+  juego: { pasos: ElementoJuego[] }
   onVerify?: (pasos: string[]) => void
 }) {
   const [pasos, setPasos] = useState(juego.pasos)
@@ -20,23 +22,30 @@ export function Orden({
           reordenar(
             actual,
             actual.findIndex(({ id }) => id === origen),
-            Number(destino),
+            actual.findIndex(({ id }) => id === destino),
           ),
         )
       }}
     >
       <ol aria-label="Pasos" className="space-y-2">
-        {pasos.map(({ id, texto }, indice) => (
-          <li key={id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
-            <Elemento id={id} etiqueta={texto} />
-            <Destino id={String(indice)} etiqueta={`Posición ${indice + 1}`} />
+        {pasos.map(({ id, texto, icono }, indice) => (
+          <li key={id}>
+            <Destino
+              id={id}
+              etiqueta={`Posición ${indice + 1}`}
+              contenidoFila={
+                <Elemento id={id} etiqueta={texto}>
+                  <EtiquetaJuego texto={texto} icono={icono} />
+                </Elemento>
+              }
+            />
           </li>
         ))}
       </ol>
       {onVerify && (
         <button
           type="button"
-          className="rounded-md border border-ds-border px-4 py-2 disabled:opacity-50"
+          className="curso-boton curso-boton-principal w-fit"
           disabled={verificado}
           onClick={() => {
             setVerificado(true)

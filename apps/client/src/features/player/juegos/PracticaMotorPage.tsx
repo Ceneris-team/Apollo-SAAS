@@ -15,6 +15,7 @@ const examples = {
         .map(({ id, texto }, index) => ({
           id,
           texto,
+          icono: ['power', 'lock', 'zap-off'][index],
           explanation: [
             'Primero detén el equipo para evitar que siga operando.',
             'El bloqueo impide que otra persona reactive la energía.',
@@ -27,6 +28,33 @@ const examples = {
     ...fixtures.documento,
     assets: { guia: guideUrl },
     data: { ...fixtures.documento.data, pages: 2 },
+  }),
+  parejas: normalizeEvaluationContent({
+    templateId: 'match_pairs',
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 2, requireCompletion: true },
+    data: {
+      opciones: [
+        { id: 'casco', texto: 'Casco de seguridad', icono: 'hard-hat' },
+        { id: 'gafas', texto: 'Gafas de seguridad', icono: 'glasses' },
+      ],
+      items: [
+        {
+          id: 'cabeza',
+          texto: 'Protección de la cabeza',
+          opcionesIds: ['casco', 'gafas'],
+          correctaId: 'casco',
+          explanation: 'El casco protege la cabeza.',
+        },
+        {
+          id: 'ocular',
+          texto: 'Protección ocular',
+          opcionesIds: ['casco', 'gafas'],
+          correctaId: 'gafas',
+          explanation: 'Las gafas protegen los ojos.',
+        },
+      ],
+    },
   }),
 }
 
@@ -44,7 +72,7 @@ export default function PracticaMotorPage() {
           value={example}
           className="rounded-md border border-ds-border px-3 py-2"
           onChange={(event) => {
-            const selected = event.target.value === 'documento' ? 'documento' : 'orden'
+            const selected = event.target.value as keyof typeof examples
             setExample(selected)
             setPayload(publicEvaluationContent(examples[selected]))
             setResult(null)
@@ -52,6 +80,7 @@ export default function PracticaMotorPage() {
         >
           <option value="orden">Ordenar bloques</option>
           <option value="documento">Visor de PDF</option>
+          <option value="parejas">Emparejar con íconos</option>
         </select>
       </label>
       <GameEngine

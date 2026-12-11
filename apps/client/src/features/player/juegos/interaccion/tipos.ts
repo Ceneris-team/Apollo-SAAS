@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-export type MoverElemento = (origenId: string, destinoId: string) => void
+export type MoverElemento = (origenId: string, destinoId: string) => void | false
 
 type ControlInteraccion = {
   seleccionado: string | null
