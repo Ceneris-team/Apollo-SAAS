@@ -75,6 +75,7 @@ export const totalDiapositivas = (m?: MaterialParaCapsulaDto | null) => {
 
 /** Resumen corto del contenido para tarjetas y vista previa. */
 export function resumen(c: Pick<CapsulaDto, 'tipo' | 'contenido'>) {
+  if (c.tipo === 'DIAPOSITIVAS' && 'texto' in c.contenido) return 'Pantalla propia'
   const k = c.contenido as Partial<{
     inicioSeg: number
     finSeg: number

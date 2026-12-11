@@ -58,22 +58,28 @@ const URGENCIA = {
   },
 } as const
 
-/**
- * DEF-16: mientras no exista la ejecución del curso (otra HU), el botón abre su
- * recorrido para ver las diapositivas.
- */
 const AbrirCapacitacion = createContext<(c: MiCapacitacionDto) => void>(() => undefined)
 
 /** HU-44: «Mis capacitaciones» del trabajador según su puesto. */
 type Vista = 'inicio' | 'cursos' | 'progreso'
 
-export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
+export function MisCapacitacionesPage({
+  vista = 'cursos',
+  cursoInicial,
+}: {
+  vista?: Vista
+  cursoInicial?: { id: string; capsulaId?: string }
+}) {
   const sesion = obtenerUsuarioSesion()
   const [data, setData] = useState<MisCapacitacionesDto | null>(null)
   const [error, setError] = useState('')
   const [verAprobadas, setVerAprobadas] = useState(vista === 'progreso')
   const [verConsulta, setVerConsulta] = useState(false)
-  const [abierta, setAbierta] = useState<MiCapacitacionDto | null>(null)
+  const [abierta, setAbierta] = useState<{
+    id: string
+    titulo?: string
+    capsulaId?: string
+  } | null>(cursoInicial ?? null)
 
   const cargar = useCallback(async () => {
     setError('')
@@ -127,7 +133,15 @@ export function MisCapacitacionesPage({ vista = 'cursos' }: { vista?: Vista }) {
           />
         </AbrirCapacitacion.Provider>
       )}
-      <CapsulasCapacitacionModal capacitacion={abierta} onCerrar={() => setAbierta(null)} />
+      <CapsulasCapacitacionModal
+        capacitacion={abierta}
+        onCerrar={() => {
+          setAbierta(null)
+          void cargar()
+          if (cursoInicial)
+            window.history.replaceState(window.history.state, '', '/trabajador/capacitaciones')
+        }}
+      />
     </TrabajadorLayout>
   )
 }
@@ -165,7 +179,7 @@ function Contenido({
         </h1>
         <p className="mt-1 text-sm text-ds-text-secondary">
           {vista === 'progreso'
-            ? 'Consulta tu avance y descarga constancias de muestra de tus cursos aprobados.'
+            ? 'Consulta tu avance y los certificados de tus cursos aprobados.'
             : data.trabajador.puesto
               ? `Capacitaciones para tu puesto: ${data.trabajador.puesto}`
               : 'Mis capacitaciones'}
@@ -417,24 +431,6 @@ function Continuar({ c }: { c: MiCapacitacionDto }) {
   )
 }
 
-function descargarConstancia(curso: MiCapacitacionDto) {
-  const persona = obtenerUsuarioSesion()?.username ?? 'Participante'
-  const lineas = [
-    'Constancia de muestra — sin validez oficial',
-    `Participante: ${persona}`,
-    `Capacitación: ${curso.titulo}`,
-  ]
-  if (curso.aprobadoEn) lineas.push(`Aprobación: ${fechaCorta(curso.aprobadoEn)}`)
-  const url = URL.createObjectURL(
-    new Blob([lineas.join('\r\n')], { type: 'text/plain;charset=utf-8' }),
-  )
-  const enlace = document.createElement('a')
-  enlace.href = url
-  enlace.download = `constancia-demo-${curso.id}.txt`
-  enlace.click()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-
 function Tarjeta({ c }: { c: MiCapacitacionDto }) {
   const abrir = useContext(AbrirCapacitacion)
   const u = c.urgencia ? URGENCIA[c.urgencia] : null
@@ -494,10 +490,10 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
             Solo consulta
           </span>
         )}
-        {aprobada && (
+        {(aprobada || c.completadoEn) && (
           <span className="flex shrink-0 items-center gap-1 rounded-full bg-ds-active-bg px-2 py-1 text-[12px] font-semibold text-ds-active">
             <CheckCircle2 className="size-3.5" aria-hidden />
-            Aprobada
+            {aprobada ? 'Aprobada' : 'Completada'}
           </span>
         )}
       </div>
@@ -553,9 +549,9 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           {aprobada && c.aprobadoEn && <> · aprobada el {fechaCortaEnLima(c.aprobadoEn)}</>}
           {!aprobada && c.fechaLimite && !u && <> · hasta el {fechaCorta(c.fechaLimite)}</>}
         </p>
-        {aprobada && (
-          <Button variante="outline" onClick={() => descargarConstancia(c)}>
-            Constancia de muestra
+        {c.certificadoCodigo && (
+          <Button variante="outline" asChild>
+            <a href={`/certificados/${c.certificadoCodigo}/documento`}>Ver certificado</a>
           </Button>
         )}
         {/* En el celular, objetivos táctiles de 44 px. */}

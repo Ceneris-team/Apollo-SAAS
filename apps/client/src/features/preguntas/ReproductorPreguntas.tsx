@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { RotateCcw } from 'lucide-react'
 import type { PreguntaDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { Button } from '../../shared/components/ui/Button'
@@ -16,10 +16,12 @@ export function ReproductorPreguntas({
   cursoId,
   capsulaId,
   preguntas,
+  alCompletar,
 }: {
   cursoId: string
   capsulaId: string
   preguntas: PreguntaDto[]
+  alCompletar?: () => void
 }) {
   const { video, error } = useVideoCapsula(cursoId, capsulaId)
   const ref = useRef<HTMLVideoElement>(null)
@@ -41,6 +43,9 @@ export function ReproductorPreguntas({
     fragmento,
   )
   const pregunta = activa ? ancladas.find((p) => p.id === activa.id) : null
+  useEffect(() => {
+    if (terminado && respondidas.size === ancladas.length) alCompletar?.()
+  }, [terminado, respondidas.size, ancladas.length, alCompletar])
 
   if (error)
     return (

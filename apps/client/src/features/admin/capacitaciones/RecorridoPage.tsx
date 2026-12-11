@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, CircleHelp, Clock, Flag, Layers, Play, Presentation } from 'lucide-react'
+import { ArrowLeft, CircleHelp, Clock, Flag, Layers, Play } from 'lucide-react'
 import type { RecorridoDto } from '@apollo/shared/src/dtos/capsula.dto'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
@@ -10,23 +10,25 @@ import { cn } from '../../../shared/lib/cn'
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { capsulasApi, duracionTexto, resumen, rutaBase, TIPOS } from './capsulas'
 import { preguntasApi } from '../../preguntas/preguntas'
-import { ReproductorPreguntas } from '../../preguntas/ReproductorPreguntas'
-
-const precargarVisor = () => {
-  void import('../../diapositivas/VisorDiapositivasPage')
-}
+import { CapsulasCapacitacionModal } from '../../trabajador/CapsulasCapacitacionModal'
 
 /**
  * Vista previa del recorrido con el orden guardado, tal como lo seguirá el trabajador.
  * Usa el mismo endpoint de lectura que consumirá la ejecución del curso.
  */
-export function RecorridoPage({ cursoId }: { cursoId: string }) {
+export function RecorridoPage({
+  cursoId,
+  vistaPreviaInicial,
+}: {
+  cursoId: string
+  vistaPreviaInicial?: { capsulaId?: string }
+}) {
   const sesion = obtenerUsuarioSesion()
   const permitido = sesion?.role === 'SUPERVISOR' || sesion?.role === 'ADMINISTRADOR_EMPRESA'
   const [data, setData] = useState<RecorridoDto | null>(null)
   const [error, setError] = useState('')
-  const [preguntas, setPreguntas] = useState<PreguntaDto[]>([])
-  const [probando, setProbando] = useState<string | null>(null)
+  const [preguntas, setPreguntas] = useState<PreguntaDto[]>()
+  const [previa, setPrevia] = useState(vistaPreviaInicial ?? null)
   useEffect(() => {
     if (!permitido) return
     capsulasApi<RecorridoDto>(cursoId, 'recorrido').then(setData, (e) =>
@@ -46,6 +48,7 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
       </main>
     )
   const base = rutaBase(sesion.role, cursoId)
+  const espacio = sesion.role === 'SUPERVISOR' ? 'supervisor' : 'admin'
   return (
     <AdminLayout
       rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
@@ -85,8 +88,13 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
               </span>
             )}
           </p>
+          {(data.pasos.length > 0 || !!data.preguntasSueltas) && (
+            <Button className="mt-4" onClick={() => setPrevia({})}>
+              <Play aria-hidden /> Abrir vista previa
+            </Button>
+          )}
 
-          {!data.pasos.length ? (
+          {!data.pasos.length && !data.preguntasSueltas ? (
             <div className="mt-6 rounded-ds-card border border-ds-border bg-ds-surface">
               <EmptyState
                 icono={<Layers />}
@@ -104,8 +112,11 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
               {data.pasos.map((p, i) => {
                 const tipo = TIPOS[p.tipo]
                 const Icono = tipo.icono
-                const enVideo =
-                  p.tipo === 'VIDEO' ? preguntas.filter((q) => q.capsulaId === p.id).length : 0
+                const pantalla = p.tipo === 'DIAPOSITIVAS' && 'texto' in p.contenido
+                const ancladas =
+                  p.tipo === 'VIDEO' || pantalla
+                    ? (preguntas?.filter((q) => q.capsulaId === p.id).length ?? 0)
+                    : 0
                 return (
                   <li key={p.id} className="relative flex gap-4 pb-6">
                     {/* Conector vertical entre pasos */}
@@ -139,10 +150,11 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
                           <p className="mt-0.5 text-xs text-ds-text-secondary">
                             {tipo.nombre} · {resumen(p)}
                           </p>
-                          {enVideo > 0 && (
+                          {ancladas > 0 && (
                             <p className="mt-1 flex items-center gap-1 text-xs text-ds-accent">
                               <CircleHelp className="size-3.5" aria-hidden />
-                              {enVideo} {enVideo === 1 ? 'pregunta' : 'preguntas'} dentro del video
+                              {ancladas} {ancladas === 1 ? 'pregunta' : 'preguntas'}{' '}
+                              {pantalla ? 'en la pantalla' : 'dentro del video'}
                             </p>
                           )}
                         </div>
@@ -157,38 +169,20 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
                           {p.descripcion}
                         </p>
                       )}
-                      {p.tipo === 'DIAPOSITIVAS' && (
-                        <Button variante="outline" className="mt-3 h-9" asChild>
-                          {/* Al pasar el cursor se descarga el visor por adelantado. */}
-                          <a
-                            href={`${base}/capsulas/${p.id}/diapositivas`}
-                            onPointerEnter={precargarVisor}
-                            onFocus={precargarVisor}
-                          >
-                            <Presentation />
-                            Ver diapositivas
-                          </a>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <Button
+                          variante="outline"
+                          className="h-9"
+                          onClick={() => setPrevia({ capsulaId: p.id })}
+                        >
+                          <Play aria-hidden /> Vista previa
                         </Button>
-                      )}
-                      {p.tipo === 'VIDEO' &&
-                        (probando === p.id ? (
-                          <div className="mt-3">
-                            <ReproductorPreguntas
-                              cursoId={cursoId}
-                              capsulaId={p.id}
-                              preguntas={preguntas}
-                            />
-                          </div>
-                        ) : (
-                          <Button
-                            variante="outline"
-                            className="mt-3 h-9"
-                            onClick={() => setProbando(p.id)}
-                          >
-                            <Play />
-                            Probar como trabajador
+                        {p.tipo === 'JUEGO' && (
+                          <Button variante="outline" className="h-9" asChild>
+                            <a href={`${base}/capsulas/${p.id}/juego`}>Abrir juego en el editor</a>
                           </Button>
-                        ))}
+                        )}
+                      </div>
                     </article>
                   </li>
                 )
@@ -208,6 +202,15 @@ export function RecorridoPage({ cursoId }: { cursoId: string }) {
           )}
         </div>
       )}
+      <CapsulasCapacitacionModal
+        capacitacion={previa ? { id: cursoId, titulo: data?.capacitacion.titulo, ...previa } : null}
+        espacio={espacio}
+        preguntas={preguntas}
+        onCerrar={() => {
+          if (vistaPreviaInicial) window.history.replaceState(null, '', `${base}/recorrido`)
+          setPrevia(null)
+        }}
+      />
     </AdminLayout>
   )
 }

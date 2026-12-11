@@ -374,6 +374,12 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
                       <div className="flex flex-col gap-1 whitespace-nowrap">
                         <a
                           className="font-medium text-ds-accent hover:underline"
+                          href={`/${sesion.role === 'SUPERVISOR' ? 'supervisor' : 'admin'}/capacitaciones/${item.id}/revision`}
+                        >
+                          Preparar y revisar
+                        </a>
+                        <a
+                          className="font-medium text-ds-accent hover:underline"
                           href={
                             (sesion.role === 'SUPERVISOR' ? '/supervisor' : '/admin') +
                             '/capacitaciones/' +

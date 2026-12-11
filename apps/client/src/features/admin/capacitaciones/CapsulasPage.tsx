@@ -55,6 +55,7 @@ import {
   TIPOS,
 } from './capsulas'
 import { CapsulaModal } from './CapsulaModal'
+import { OrdenPreguntas } from './OrdenPreguntas'
 
 const mensaje = (e: unknown, alterno: string) => (e instanceof Error ? e.message : alterno)
 
@@ -255,7 +256,7 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
             </a>
           </Button>
           <Button variante="outline" asChild>
-            <a href={`${base}/recorrido`}>
+            <a href={`${base}/vista-previa`}>
               <Eye />
               Vista del trabajador
             </a>
@@ -372,12 +373,16 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                           movida={c.id !== guardado[i]}
                           onSubir={() => mover(c.id, -1)}
                           onBajar={() => mover(c.id, 1)}
-                          onEditar={() => setModal({ capsula: c })}
+                          onEditar={() =>
+                            'texto' in c.contenido
+                              ? window.location.assign(`${base}/revision#pantallas`)
+                              : setModal({ capsula: c })
+                          }
                           onEliminar={() => setBorrar(c)}
                           bloqueo={bloqueoCambios}
                           onVer={() =>
                             window.location.assign(
-                              `${base}/capsulas/${c.id}/${c.tipo === 'JUEGO' ? 'juego' : 'diapositivas'}`,
+                              `${base}/capsulas/${c.id}/${c.tipo === 'JUEGO' ? 'juego' : 'texto' in c.contenido ? 'pantalla' : 'diapositivas'}`,
                             )
                           }
                         />
@@ -397,6 +402,16 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
 
             <VistaGuardada capsulas={data.capsulas} sinGuardar={sinGuardar} base={base} />
           </div>
+
+          <OrdenPreguntas
+            cursoId={cursoId}
+            capsulas={data.capsulas}
+            base={base}
+            editable={
+              editable ||
+              (sesion.role === 'ADMINISTRADOR_EMPRESA' && data.capacitacion.estado === 'PUBLISHED')
+            }
+          />
 
           {sinGuardar && (
             <div
@@ -616,7 +631,14 @@ function FilaCapsula({
                   deshabilitada: numero === total && 'Ya es la última',
                 },
                 ...(capsula.tipo === 'DIAPOSITIVAS'
-                  ? [{ etiqueta: 'Ver diapositivas', icono: <Eye />, onSeleccionar: onVer }]
+                  ? [
+                      {
+                        etiqueta:
+                          'texto' in capsula.contenido ? 'Ver pantalla' : 'Ver diapositivas',
+                        icono: <Eye />,
+                        onSeleccionar: onVer,
+                      },
+                    ]
                   : []),
                 {
                   etiqueta: 'Editar',
@@ -690,7 +712,7 @@ function VistaGuardada({
         </ol>
       )}
       <Button variante="secondary" bloque className="mt-5" asChild>
-        <a href={`${base}/recorrido`}>
+        <a href={`${base}/vista-previa`}>
           <Eye />
           Abrir vista previa
         </a>

@@ -1,4 +1,5 @@
 import type { EvaluatedGame } from '@apollo/schemas'
+import { orderGame } from '@apollo/schemas'
 import { useEffect, useState } from 'react'
 import { juegoFetch } from './juegosApi'
 import { GameEngine } from './components/GameEngine'
@@ -6,8 +7,10 @@ import { GameReview } from './components/GameReview'
 
 interface JuegoAbierto {
   revisionId: string
-  titulo: string
+  titulo?: string
   payload: unknown
+  resultadoAnterior?: EvaluatedGame
+  intento?: string
 }
 
 interface RespuestaPendiente {
@@ -18,28 +21,52 @@ interface RespuestaPendiente {
 export default function JuegoTrabajadorPage({
   cursoId,
   capsulaId,
+  vistaPrevia = false,
+  permitirRepetir = true,
+  permitirRetroceder = true,
+  resultadoInicial,
+  alCompletar,
 }: {
   cursoId: string
   capsulaId: string
+  vistaPrevia?: boolean
+  permitirRepetir?: boolean
+  permitirRetroceder?: boolean
+  resultadoInicial?: EvaluatedGame
+  alCompletar?: (resultado: EvaluatedGame) => void
 }) {
-  const endpoint = `/api/mis-capacitaciones/${cursoId}/capsulas/${capsulaId}/juego`
+  const espacio = vistaPrevia ? 'capacitaciones' : 'mis-capacitaciones'
+  const endpoint = `/api/${espacio}/${cursoId}/capsulas/${capsulaId}/juego`
   const [juego, setJuego] = useState<JuegoAbierto | null>(null)
-  const [resultado, setResultado] = useState<EvaluatedGame | null>(null)
+  const [resultado, setResultado] = useState<EvaluatedGame | null>(resultadoInicial ?? null)
   const [fallo, setFallo] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [pendiente, setPendiente] = useState<RespuestaPendiente | null>(null)
+  const [ronda, setRonda] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
-    void juegoFetch<JuegoAbierto>(endpoint, { signal: controller.signal })
+    void juegoFetch<JuegoAbierto>(vistaPrevia ? `${endpoint}/vista-previa` : endpoint, {
+      signal: controller.signal,
+    })
       .then((data) => {
-        if (!controller.signal.aborted) setJuego(data)
+        if (controller.signal.aborted) return
+        setJuego(data)
+        if (ronda === 0 && data.resultadoAnterior) setResultado(data.resultadoAnterior)
       })
       .catch((error: Error) => {
         if (!controller.signal.aborted) setFallo(error.message)
       })
     return () => controller.abort()
-  }, [endpoint])
+  }, [endpoint, ronda, vistaPrevia])
+
+  function reiniciar() {
+    setJuego(null)
+    setFallo('')
+    setResultado(null)
+    setPendiente(null)
+    setRonda((n) => n + 1)
+  }
 
   async function enviar(data: RespuestaPendiente) {
     if (!juego) return
@@ -47,48 +74,66 @@ export default function JuegoTrabajadorPage({
     setEnviando(true)
     setFallo('')
     try {
-      const { resultado } = await juegoFetch<{ resultado: EvaluatedGame }>(`${endpoint}/intentos`, {
+      const url = vistaPrevia
+        ? `${endpoint}/${juego.revisionId}/vista-previa`
+        : `${endpoint}/intentos`
+      const body = vistaPrevia
+        ? data.answer
+        : { revisionId: juego.revisionId, intento: juego.intento, ...data }
+      const { resultado } = await juegoFetch<{ resultado: EvaluatedGame }>(url, {
         method: 'POST',
-        body: JSON.stringify({ revisionId: juego.revisionId, ...data }),
+        body: JSON.stringify(body),
         headers: { 'Content-Type': 'application/json' },
       })
       setResultado(resultado)
+      alCompletar?.(resultado)
       setPendiente(null)
     } catch (error) {
-      setFallo(error instanceof Error ? error.message : 'No se pudo guardar el intento.')
+      setFallo(error instanceof Error ? error.message : 'No se pudo calificar la respuesta.')
     } finally {
       setEnviando(false)
     }
   }
 
   return (
-    <main className="ds-app mx-auto grid min-h-screen max-w-4xl content-start gap-5 p-5">
-      <a className="text-ds-accent underline" href="/trabajador/capacitaciones">
-        Volver a mis capacitaciones
-      </a>
-      <h1 className="text-2xl font-semibold">{juego?.titulo ?? 'Juego'}</h1>
+    <section
+      className="curso-panel grid gap-4"
+      aria-label={juego?.titulo ?? 'Actividad interactiva'}
+    >
       {fallo && <p role="alert">{fallo}</p>}
-      {enviando && <p role="status">Guardando intento…</p>}
+      {enviando && <p role="status">{vistaPrevia ? 'Calificando…' : 'Guardando intento…'}</p>}
       {pendiente && fallo && (
-        <button
-          type="button"
-          className="w-fit rounded-ds-control border px-4 py-2"
-          onClick={() => void enviar(pendiente)}
-        >
+        <button type="button" className="curso-boton w-fit" onClick={() => void enviar(pendiente)}>
           Reintentar envío
         </button>
       )}
       {!juego && !fallo && <p role="status">Cargando juego…</p>}
+      {!juego && fallo && (
+        <button type="button" className="curso-boton w-fit" onClick={reiniciar}>
+          Reintentar
+        </button>
+      )}
       {resultado ? (
-        <GameReview result={resultado} />
+        <>
+          <GameReview
+            result={resultado}
+            pasos={orderGame.publicSchema.safeParse(juego?.payload).data?.data.steps}
+          />
+          {permitirRepetir && (
+            <button type="button" className="curso-boton w-fit" onClick={reiniciar}>
+              Volver a jugar
+            </button>
+          )}
+        </>
       ) : (
         juego && (
           <GameEngine
             payload={juego.payload}
+            permitirRetroceder={permitirRetroceder}
             onComplete={(answer) => void enviar({ clave: crypto.randomUUID(), answer })}
           />
         )
       )}
-    </main>
+    </section>
   )
 }

@@ -1,5 +1,10 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { iconosJuego } from '@apollo/schemas'
 import { juegoFetch } from './juegosApi'
+import { CapsulasCapacitacionModal } from '../../trabajador/CapsulasCapacitacionModal'
+import { Modal } from '../../../shared/components/ui/Modal'
+
+const JuegoVistaPrevia = lazy(() => import('./JuegoTrabajadorPage'))
 
 type Revision = {
   id: string
@@ -13,10 +18,12 @@ export default function JuegoAutorPage({
   cursoId,
   capsulaId,
   puedePublicar,
+  plataforma = false,
 }: {
   cursoId: string
   capsulaId: string
   puedePublicar: boolean
+  plataforma?: boolean
 }) {
   const endpoint = `/api/capacitaciones/${cursoId}/capsulas/${capsulaId}/juego`
   const base = puedePublicar ? 'admin' : 'supervisor'
@@ -26,6 +33,7 @@ export default function JuegoAutorPage({
   const [ocupado, setOcupado] = useState(false)
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
+  const [previa, setPrevia] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -55,6 +63,7 @@ export default function JuegoAutorPage({
           })
         : juegoFetch<Revision>(`${endpoint}/${revision?.id}/${accion}`, { method: 'POST' }))
       setRevision(next)
+      setPrevia(false)
       setJson(JSON.stringify(next.contenido, null, 2))
       setMensaje(etiquetas[next.estado])
     } catch (err) {
@@ -75,8 +84,11 @@ export default function JuegoAutorPage({
   const boton = 'w-fit rounded-ds-control border border-ds-border px-4 py-2 disabled:opacity-50'
   return (
     <main className="ds-app mx-auto grid min-h-screen max-w-4xl content-start gap-5 p-5">
-      <a href={`/${base}/capacitaciones/${cursoId}/capsulas`} className="text-ds-accent underline">
-        Volver a las cápsulas
+      <a
+        href={plataforma ? '/superadmin' : `/${base}/capacitaciones/${cursoId}/capsulas`}
+        className="text-ds-accent underline"
+      >
+        {plataforma ? 'Volver al espacio de administración' : 'Volver a las cápsulas'}
       </a>
       <h1 className="text-2xl font-semibold">Configurar juego</h1>
       {error && <p role="alert">{error}</p>}
@@ -92,10 +104,31 @@ export default function JuegoAutorPage({
               spellCheck={false}
               readOnly={soloLectura || ocupado}
               value={json}
-              onChange={(event) => setJson(event.target.value)}
+              onChange={(event) => {
+                setJson(event.target.value)
+                setPrevia(false)
+              }}
             />
           </label>
+          <details className="text-sm">
+            <summary>Íconos para el JSON</summary>
+            <p className="mt-2">
+              Agrega <code>{'"icono": "hard-hat"'}</code> a un paso, una tarjeta, una pregunta o una
+              opción.
+            </p>
+            <p className="mt-2 break-words text-ds-text-secondary">{iconosJuego.join(', ')}</p>
+          </details>
           <div className="flex flex-wrap gap-3">
+            {revision && (
+              <button
+                type="button"
+                className={boton}
+                disabled={ocupado || sinGuardar}
+                onClick={() => setPrevia(true)}
+              >
+                Vista previa
+              </button>
+            )}
             {!soloLectura && (
               <button
                 type="button"
@@ -127,6 +160,24 @@ export default function JuegoAutorPage({
               </button>
             )}
           </div>
+          {plataforma && previa ? (
+            <Modal
+              abierto
+              titulo="Vista previa del juego"
+              ancho={1200}
+              onCerrar={() => setPrevia(false)}
+            >
+              <Suspense fallback={<p role="status">Cargando actividad…</p>}>
+                <JuegoVistaPrevia cursoId={cursoId} capsulaId={capsulaId} vistaPrevia />
+              </Suspense>
+            </Modal>
+          ) : (
+            <CapsulasCapacitacionModal
+              capacitacion={previa ? { id: cursoId, capsulaId } : null}
+              espacio={base}
+              onCerrar={() => setPrevia(false)}
+            />
+          )}
         </>
       )}
     </main>

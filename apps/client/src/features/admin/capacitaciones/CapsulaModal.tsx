@@ -510,7 +510,11 @@ export function CapsulaModal({
               <ul className="mt-1.5 list-disc pl-5 text-ds-text-secondary">
                 {ancladas.map((pregunta) => (
                   <li key={pregunta.id} className="break-words">
-                    <span className="tabular-nums">{tiempo(pregunta.segundo)}</span> ·{' '}
+                    {pregunta.segundo !== null && (
+                      <>
+                        <span className="tabular-nums">{tiempo(pregunta.segundo)}</span> ·{' '}
+                      </>
+                    )}
                     {pregunta.enunciado}
                   </li>
                 ))}

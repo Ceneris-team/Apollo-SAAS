@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, CircleCheck, CircleX, Pencil } from 'lucide-react'
+import { ArrowLeft, CircleCheck, CircleX, Pencil, RotateCcw } from 'lucide-react'
 import type { EmpresaListadoDto } from '@apollo/shared/src/dtos/empresa.dto'
 import type { UsuarioListadoDto } from '@apollo/shared/src/dtos/usuario.dto'
 import { EditarUsuarioModal } from '../../admin/usuarios/EditarUsuarioModal'
+import { ReactivarCursoModal } from '../../admin/capacitaciones/ReactivarCursoModal'
 import { ActionMenu } from '../../../shared/components/ui/ActionMenu'
 import { Button } from '../../../shared/components/ui/Button'
 import {
@@ -49,6 +50,7 @@ const COLUMNAS_CAPACITACIONES = [
   { titulo: 'Categoría' },
   { titulo: 'Duración' },
   { titulo: 'Estado' },
+  { titulo: 'Acciones', className: 'text-right' },
 ]
 
 type Seccion = 'usuarios' | 'capacitaciones'
@@ -69,6 +71,7 @@ export function PanelEmpresa({
   const [error, setError] = useState<string | null>(null)
   const [intento, setIntento] = useState(0)
   const [paraEditar, setParaEditar] = useState<UsuarioListadoDto | null>(null)
+  const [cursoParaReactivar, setCursoParaReactivar] = useState<{ id: string; titulo: string }>()
   const [paraCambiarEstado, setParaCambiarEstado] = useState<UsuarioListadoDto | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [errorAccion, setErrorAccion] = useState<string | null>(null)
@@ -263,10 +266,24 @@ export function PanelEmpresa({
                 <td className={claseCelda}>{curso.categoria}</td>
                 <td className={claseCelda}>{curso.duracionMinutos} min</td>
                 <td className={claseCelda}>{ESTADOS[curso.estado]}</td>
+                <td className={`${claseCelda} text-right`}>
+                  {curso.estado === 'PUBLISHED' && (
+                    <Button variante="outline" onClick={() => setCursoParaReactivar(curso)}>
+                      <RotateCcw /> Reactivar curso
+                    </Button>
+                  )}
+                </td>
               </tr>
             ))}
         </DataTable>
       </DataPanel>
+      {cursoParaReactivar && (
+        <ReactivarCursoModal
+          curso={cursoParaReactivar}
+          empresaId={empresa.id}
+          onCerrar={() => setCursoParaReactivar(undefined)}
+        />
+      )}
       {paraEditar && (
         <EditarUsuarioModal
           usuario={paraEditar}
