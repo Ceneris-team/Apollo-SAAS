@@ -1,18 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import {
-  ArrowLeft,
-  BookOpen,
-  CircleHelp,
-  Eye,
-  Gamepad2,
-  Route,
-  RotateCcw,
-  Search,
-  Settings,
-  SlidersHorizontal,
-  Users,
-} from 'lucide-react'
+import { ArrowLeft, RotateCcw, Search, Settings, SlidersHorizontal, Users } from 'lucide-react'
 import type {
   OpcionesReproductorDto,
   RevisionCursoDto,
@@ -22,7 +10,7 @@ import { AsignarPuestosModal } from './AsignarPuestosModal'
 import { PantallasEdicion } from './PantallasEdicion'
 import { revisionCursoApi } from './revisionCursoApi'
 import { ReactivarCursoModal } from './ReactivarCursoModal'
-import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
+import { ResultadosCurso } from './ResultadosCurso'
 import { Button } from '../../../shared/components/ui/Button'
 import { Avatar, StatusBadge } from '../../../shared/components/ui/DataDisplay'
 import { Alerta } from '../../../shared/components/ui/Field'
@@ -42,9 +30,15 @@ const estados: Record<RevisionCursoDto['curso']['estado'], string> = {
 export default function RevisionCursoPage({
   cursoId,
   administrador,
+  vistaInicial,
+  onCerrar,
+  onEstado,
 }: {
   cursoId: string
   administrador: boolean
+  vistaInicial: 'configuracion' | 'resultados'
+  onCerrar: () => void
+  onEstado: (estado: RevisionCursoDto['curso']['estado']) => void
 }) {
   const base = `/${administrador ? 'admin' : 'supervisor'}/capacitaciones/${cursoId}`
   const [datos, setDatos] = useState<RevisionCursoDto | null>(null)
@@ -53,6 +47,8 @@ export default function RevisionCursoPage({
   const [observaciones, setObservaciones] = useState('')
   const [puestos, setPuestos] = useState(false)
   const [reactivar, setReactivar] = useState(false)
+  const [vista, setVista] = useState(vistaInicial)
+  const titulo = useRef<HTMLHeadingElement>(null)
 
   const cargar = useCallback(() => {
     void revisionCursoApi<RevisionCursoDto>(cursoId, 'revision')
@@ -62,19 +58,22 @@ export default function RevisionCursoPage({
   useEffect(() => {
     cargar()
   }, [cargar])
+  useEffect(() => {
+    titulo.current?.focus()
+  }, [])
 
   async function accion(tipo: 'enviar' | 'devolver' | 'publicar') {
     setError('')
     setOcupado(true)
     try {
-      setDatos(
-        await revisionCursoApi(
-          cursoId,
-          `revision/${tipo}`,
-          'POST',
-          tipo === 'devolver' ? { observaciones } : undefined,
-        ),
+      const actualizado = await revisionCursoApi<RevisionCursoDto>(
+        cursoId,
+        `revision/${tipo}`,
+        'POST',
+        tipo === 'devolver' ? { observaciones } : undefined,
       )
+      setDatos(actualizado)
+      onEstado(actualizado.curso.estado)
       setObservaciones('')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'No se pudo cambiar el estado.')
@@ -86,192 +85,193 @@ export default function RevisionCursoPage({
   const editable = datos?.curso.estado === 'DRAFT' || datos?.curso.estado === 'OBSERVED'
   const enRevision = datos?.curso.estado === 'IN_REVIEW'
   return (
-    <AdminLayout
-      rol={administrador ? 'ADMINISTRADOR_EMPRESA' : 'SUPERVISOR'}
-      modulo="Configuración del curso"
+    <section
+      aria-label="Administración de la capacitación"
+      className="grid w-full content-start gap-5"
     >
-      <div className="mx-auto grid w-full max-w-7xl content-start gap-5">
-        <header className="grid gap-3">
-          <Button asChild variante="outline" className="w-fit">
-            <a href={`/${administrador ? 'admin' : 'supervisor'}/capacitaciones`}>
-              <ArrowLeft /> Volver a capacitaciones
-            </a>
-          </Button>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="break-words text-2xl font-semibold tracking-tight sm:text-3xl">
-              {datos?.curso.titulo ?? 'Revisión de capacitación'}
-            </h1>
-            {datos && (
-              <StatusBadge activo={datos.curso.estado === 'PUBLISHED'}>
-                {estados[datos.curso.estado]}
-              </StatusBadge>
-            )}
-          </div>
-          {datos?.publicadaEn && (
-            <p className="text-sm text-ds-text-secondary">
-              Publicada{' '}
-              {datos.publicadaPor && (
-                <>
-                  por <strong>{datos.publicadaPor}</strong>{' '}
-                </>
-              )}
-              el{' '}
-              <time dateTime={datos.publicadaEn}>
-                {new Date(datos.publicadaEn).toLocaleDateString('es-PE', {
-                  timeZone: 'America/Lima',
-                })}
-              </time>
-              .
-            </p>
+      <header className="grid gap-3">
+        <Button onClick={onCerrar} variante="outline" className="w-fit">
+          <ArrowLeft /> Volver al listado
+        </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <h2
+            ref={titulo}
+            tabIndex={-1}
+            className="break-words text-2xl font-semibold tracking-tight sm:text-3xl"
+          >
+            {datos?.curso.titulo ?? 'Revisión de capacitación'}
+          </h2>
+          {datos && (
+            <StatusBadge activo={datos.curso.estado === 'PUBLISHED'}>
+              {estados[datos.curso.estado]}
+            </StatusBadge>
           )}
-        </header>
-        {error && <Alerta>{error}</Alerta>}
-        {!datos && !error && <p role="status">Cargando capacitación…</p>}
-        {datos && (
-          <>
-            <nav
-              aria-label="Navegación del curso"
-              className="flex flex-wrap gap-1.5 border-b border-ds-border pb-3"
-            >
-              <Button asChild variante="secondary">
-                <a aria-current="page" href={`${base}/revision`}>
-                  <Settings /> Configuración y asignaciones
-                </a>
-              </Button>
-              {[
-                { ruta: 'materiales', texto: 'Materiales', Icono: BookOpen },
-                { ruta: 'capsulas', texto: 'Cápsulas y juegos', Icono: Gamepad2 },
-                { ruta: 'preguntas', texto: 'Banco de preguntas', Icono: CircleHelp },
-                { ruta: 'recorrido', texto: 'Vista del recorrido', Icono: Route },
-                { ruta: 'vista-previa', texto: 'Vista previa del curso', Icono: Eye },
-              ].map(({ ruta, texto, Icono }) => (
-                <Button key={ruta} asChild variante="ghost">
-                  <a href={`${base}/${ruta}`}>
-                    <Icono /> {texto}
-                  </a>
-                </Button>
-              ))}
-            </nav>
-            {datos.observaciones && (
-              <aside className="rounded-ds-card border border-ds-border p-3">
-                <h2 className="font-semibold">Observaciones de revisión</h2>
-                <p className="whitespace-pre-wrap">{datos.observaciones}</p>
-              </aside>
+        </div>
+        {datos?.publicadaEn && (
+          <p className="text-sm text-ds-text-secondary">
+            Publicada{' '}
+            {datos.publicadaPor && (
+              <>
+                por <strong>{datos.publicadaPor}</strong>{' '}
+              </>
             )}
-            <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-              <div className="grid gap-5">
-                {administrador && (
-                  <OpcionesDelCurso
-                    key={cursoId}
+            el{' '}
+            <time dateTime={datos.publicadaEn}>
+              {new Date(datos.publicadaEn).toLocaleDateString('es-PE', {
+                timeZone: 'America/Lima',
+              })}
+            </time>
+            .
+          </p>
+        )}
+      </header>
+      {error && <Alerta>{error}</Alerta>}
+      {!datos && !error && <p role="status">Cargando capacitación…</p>}
+      {datos && (
+        <>
+          {administrador && datos.curso.estado === 'PUBLISHED' && (
+            <div className="flex flex-wrap gap-2 border-b border-ds-border pb-3">
+              <Button
+                variante={vista === 'configuracion' ? 'primary' : 'ghost'}
+                aria-pressed={vista === 'configuracion'}
+                onClick={() => setVista('configuracion')}
+              >
+                <Settings /> Configuración y asignaciones
+              </Button>
+              <Button
+                variante={vista === 'resultados' ? 'primary' : 'ghost'}
+                aria-pressed={vista === 'resultados'}
+                onClick={() => setVista('resultados')}
+              >
+                Resultados de la evaluación
+              </Button>
+            </div>
+          )}
+          {vista === 'resultados' && administrador && datos.curso.estado === 'PUBLISHED' ? (
+            <ResultadosCurso cursoId={cursoId} />
+          ) : (
+            <>
+              {datos.observaciones && (
+                <aside className="rounded-ds-card border border-ds-border p-3">
+                  <h2 className="font-semibold">Observaciones de revisión</h2>
+                  <p className="whitespace-pre-wrap">{datos.observaciones}</p>
+                </aside>
+              )}
+              <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                <div className="grid gap-5">
+                  {administrador && (
+                    <OpcionesDelCurso
+                      key={cursoId}
+                      cursoId={cursoId}
+                      inicial={datos.opcionesReproductor}
+                      intentos={datos.intentos}
+                    />
+                  )}
+                  <PantallasEdicion
                     cursoId={cursoId}
-                    inicial={datos.opcionesReproductor}
-                    intentos={datos.intentos}
+                    base={base}
+                    editable={editable}
+                    onGuardar={cargar}
                   />
-                )}
-                <PantallasEdicion
-                  cursoId={cursoId}
-                  base={base}
-                  editable={editable}
-                  onGuardar={cargar}
-                />
-              </div>
-              {administrador && (
-                <section className={tarjeta}>
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ds-border pb-4">
-                    <div className="grid gap-3">
-                      <h2 className="flex items-center gap-2 text-lg font-semibold">
-                        <Users className={icono} /> Asignaciones de la empresa
-                      </h2>
-                      <div className="flex flex-wrap gap-2 text-xs font-medium">
-                        <span className="rounded-ds-control bg-ds-secondary px-2.5 py-1.5">
-                          {datos.puestosAsignados} puestos
-                        </span>
-                        <span className="rounded-ds-control bg-ds-accent-subtle px-2.5 py-1.5 text-ds-accent">
-                          {datos.trabajadoresAsignados} trabajadores directos
-                        </span>
+                </div>
+                {administrador && (
+                  <section className={tarjeta}>
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ds-border pb-4">
+                      <div className="grid gap-3">
+                        <h2 className="flex items-center gap-2 text-lg font-semibold">
+                          <Users className={icono} /> Asignaciones de la empresa
+                        </h2>
+                        <div className="flex flex-wrap gap-2 text-xs font-medium">
+                          <span className="rounded-ds-control bg-ds-secondary px-2.5 py-1.5">
+                            {datos.puestosAsignados} puestos
+                          </span>
+                          <span className="rounded-ds-control bg-ds-accent-subtle px-2.5 py-1.5 text-ds-accent">
+                            {datos.trabajadoresAsignados} trabajadores directos
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <Button variante="outline" onClick={() => setPuestos(true)}>
+                          Asignar a puestos
+                        </Button>
+                        {datos.curso.estado === 'PUBLISHED' && (
+                          <Button onClick={() => setReactivar(true)}>
+                            <RotateCcw /> Reactivar curso
+                          </Button>
+                        )}
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      <Button variante="outline" onClick={() => setPuestos(true)}>
-                        Asignar a puestos
-                      </Button>
-                      {datos.curso.estado === 'PUBLISHED' && (
-                        <Button onClick={() => setReactivar(true)}>
-                          <RotateCcw /> Reactivar curso
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                  <TrabajadoresCurso cursoId={cursoId} onCambio={cargar} />
+                    <TrabajadoresCurso cursoId={cursoId} onCambio={cargar} />
+                  </section>
+                )}
+              </div>
+              {datos.faltantes.length > 0 && (
+                <section className="space-y-2 rounded-ds-card border border-ds-border p-4">
+                  <h2 className="font-semibold">Pendientes para publicar</h2>
+                  <ul className="list-disc pl-5">
+                    {datos.faltantes.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </section>
               )}
-            </div>
-            {datos.faltantes.length > 0 && (
-              <section className="space-y-2 rounded-ds-card border border-ds-border p-4">
-                <h2 className="font-semibold">Pendientes para publicar</h2>
-                <ul className="list-disc pl-5">
-                  {datos.faltantes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            {editable && (
-              <button
-                type="button"
-                className={`${boton} w-fit`}
-                disabled={ocupado}
-                onClick={() => void accion('enviar')}
-              >
-                Enviar a revisión
-              </button>
-            )}
-            {enRevision && administrador && (
-              <section className="space-y-3 rounded-ds-card border border-ds-border p-4">
-                <label className="grid gap-1">
-                  Observaciones para devolver
-                  <textarea
-                    className="rounded-ds-control border border-ds-border p-2"
-                    maxLength={2000}
-                    rows={3}
-                    value={observaciones}
-                    onChange={(e) => setObservaciones(e.target.value)}
-                  />
-                </label>
-                <div className="flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    className={boton}
-                    disabled={ocupado || !observaciones.trim()}
-                    onClick={() => void accion('devolver')}
-                  >
-                    Devolver a borrador
-                  </button>
-                  <button
-                    type="button"
-                    className={boton}
-                    disabled={ocupado || !!datos.faltantes.length}
-                    onClick={() => void accion('publicar')}
-                  >
-                    Aprobar y publicar
-                  </button>
-                </div>
-              </section>
-            )}
-            <AsignarPuestosModal
-              capacitacion={puestos ? datos.curso : null}
-              onCerrar={() => {
-                setPuestos(false)
-                cargar()
-              }}
-            />
-            {reactivar && (
-              <ReactivarCursoModal curso={datos.curso} onCerrar={() => setReactivar(false)} />
-            )}
-          </>
-        )}
-      </div>
-    </AdminLayout>
+              {editable && (
+                <button
+                  type="button"
+                  className={`${boton} w-fit`}
+                  disabled={ocupado}
+                  onClick={() => void accion('enviar')}
+                >
+                  Enviar a revisión
+                </button>
+              )}
+              {enRevision && administrador && (
+                <section className="space-y-3 rounded-ds-card border border-ds-border p-4">
+                  <label className="grid gap-1">
+                    Observaciones para devolver
+                    <textarea
+                      className="rounded-ds-control border border-ds-border p-2"
+                      maxLength={2000}
+                      rows={3}
+                      value={observaciones}
+                      onChange={(e) => setObservaciones(e.target.value)}
+                    />
+                  </label>
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      className={boton}
+                      disabled={ocupado || !observaciones.trim()}
+                      onClick={() => void accion('devolver')}
+                    >
+                      Devolver a borrador
+                    </button>
+                    <button
+                      type="button"
+                      className={boton}
+                      disabled={ocupado || !!datos.faltantes.length}
+                      onClick={() => void accion('publicar')}
+                    >
+                      Aprobar y publicar
+                    </button>
+                  </div>
+                </section>
+              )}
+              <AsignarPuestosModal
+                capacitacion={puestos ? datos.curso : null}
+                onCerrar={() => {
+                  setPuestos(false)
+                  cargar()
+                }}
+              />
+              {reactivar && (
+                <ReactivarCursoModal curso={datos.curso} onCerrar={() => setReactivar(false)} />
+              )}
+            </>
+          )}
+        </>
+      )}
+    </section>
   )
 }
 

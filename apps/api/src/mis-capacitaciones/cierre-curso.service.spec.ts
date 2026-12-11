@@ -1,6 +1,70 @@
 import type { PrismaService } from '../prisma/prisma.service';
 import { CierreCursoService, notaSobreVeinte } from './cierre-curso.service';
 
+test('resume las evaluaciones de la empresa y pagina los resultados registrados', async () => {
+  const finalizacion = new Date('2026-12-11T18:00:00.000Z');
+  const agregado = jest
+    .fn()
+    .mockResolvedValue({ _count: { _all: 31, aprobadoEn: 20 }, _avg: { mejorNota: 14.5 } });
+  const findMany = jest.fn().mockResolvedValue([
+    {
+      usuario: { id: 'qa', nombres: 'QA', apellidos: 'Demo', usuario: 'qa' },
+      mejorNota: 16,
+      intentosUsados: 1,
+      completadoEn: finalizacion,
+      aprobadoEn: finalizacion,
+    },
+  ]);
+  const tx = {
+    capacitacion: { findFirst: jest.fn().mockResolvedValue({ notaMinima: 11 }) },
+    avanceCapacitacion: { aggregate: agregado, findMany },
+  };
+  const servicio = new CierreCursoService({
+    $transaction: (fn: (db: typeof tx) => unknown) => fn(tx),
+  } as unknown as PrismaService);
+  const admin = {
+    id: 'admin',
+    usuario: 'admin',
+    rol: 'ADMINISTRADOR_EMPRESA' as const,
+    empresaId: 'empresa',
+    email: null,
+  };
+  await expect(servicio.resultados(admin, 'curso', 3, 'otra')).resolves.toEqual({
+    total: 31,
+    aprobados: 20,
+    promedio: 14.5,
+    notaMinima: 11,
+    pagina: 2,
+    paginas: 2,
+    trabajadores: [
+      {
+        id: 'qa',
+        nombres: 'QA',
+        apellidos: 'Demo',
+        usuario: 'qa',
+        mejorNota: 16,
+        intentosUsados: 1,
+        completadoEn: finalizacion.toISOString(),
+        aprobado: true,
+      },
+    ],
+  });
+  expect(tx.capacitacion.findFirst).toHaveBeenCalledWith(
+    expect.objectContaining({
+      where: { id: 'curso', empresaId: 'empresa', estado: 'PUBLISHED' },
+    }),
+  );
+  expect(findMany).toHaveBeenCalledWith(
+    expect.objectContaining({
+      skip: 30,
+      take: 30,
+      where: expect.objectContaining({
+        usuario: { empresaId: 'empresa', rol: 'TRABAJADOR' },
+      }),
+    }),
+  );
+});
+
 test('reparte veinte puntos en céntimos sin perder el residuo al subdividir', () => {
   expect(notaSobreVeinte([[true], [true], [true]])).toBe(20);
   expect(notaSobreVeinte([[true], [false], [true]])).toBe(13.33);

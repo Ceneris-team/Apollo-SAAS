@@ -18,6 +18,17 @@ export class IntentosCursoController {
     return this.cierre.trabajadores(s, cursoId, typeof q === 'string' ? q : '', empresaId);
   }
 
+  @Get('resultados')
+  resultados(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) cursoId: string,
+    @Query('pagina') pagina?: string,
+    @Query('empresa', new ParseUUIDPipe({ optional: true })) empresaId?: string,
+  ) {
+    const numero = typeof pagina === 'string' ? Number(pagina) : 1;
+    return this.cierre.resultados(s, cursoId, Number.isSafeInteger(numero) ? numero : 1, empresaId);
+  }
+
   @Post(':usuarioId/reactivar')
   reactivar(
     @UsuarioActual() s: UsuarioSesion,

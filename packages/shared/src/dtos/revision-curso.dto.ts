@@ -39,3 +39,18 @@ export interface IntentosDelCursoDto {
   masResultados: boolean
   trabajadores: IntentosTrabajadorDto[]
 }
+
+export interface ResultadosCursoDto {
+  total: number
+  aprobados: number
+  promedio: number | null
+  notaMinima: number
+  pagina: number
+  paginas: number
+  trabajadores: (TrabajadorParaCursoDto & {
+    mejorNota: number | null
+    intentosUsados: number
+    aprobado: boolean
+    completadoEn: string | null
+  })[]
+}

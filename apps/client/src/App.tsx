@@ -29,7 +29,6 @@ import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
 const CertificadoPage = lazy(() => import('./features/certificados/CertificadoPage'))
-const RevisionCursoPage = lazy(() => import('./features/admin/capacitaciones/RevisionCursoPage'))
 const PracticaInteraccionPage = import.meta.env.DEV
   ? lazy(() => import('./features/player/juegos/PracticaInteraccionPage'))
   : null
@@ -138,16 +137,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
     if (seccion === 'materiales') return <MaterialesPage key={id} cursoId={id} />
     if (seccion === 'capsulas') return <CapsulasPage key={id} cursoId={id} />
     if (seccion === 'preguntas') return <PreguntasPage key={id} cursoId={id} />
-    if (seccion === 'revision')
-      return (
-        <Suspense fallback={<p role="status">Cargando revisión…</p>}>
-          <RevisionCursoPage
-            key={id}
-            cursoId={id}
-            administrador={usuario.role === 'ADMINISTRADOR_EMPRESA'}
-          />
-        </Suspense>
-      )
+    if (seccion === 'revision') return <CapacitacionesPage key={id} cursoInicial={id} />
     return <RecorridoPage key={id} cursoId={id} />
   }
 

@@ -141,6 +141,63 @@ export class CierreCursoService {
     };
   }
 
+  async resultados(s: UsuarioSesion, cursoId: string, pagina: number, empresaId?: string) {
+    const empresa = this.empresaGestionada(s, empresaId);
+    const tamano = 30;
+    return this.db.$transaction(async (tx) => {
+      const curso = await tx.capacitacion.findFirst({
+        where: { id: cursoId, empresaId: empresa, estado: 'PUBLISHED' },
+        select: { notaMinima: true },
+      });
+      if (!curso) throw new NotFoundException('No se encontró el curso publicado.');
+      const where: Prisma.AvanceCapacitacionWhereInput = {
+        capacitacionId: cursoId,
+        usuario: { empresaId: empresa, rol: 'TRABAJADOR' },
+        mejorNota: { not: null },
+        OR: [
+          { completadoEn: { not: null } },
+          { intentosUsados: { gt: 0 } },
+          { aprobadoEn: { not: null } },
+        ],
+      };
+      const resumen = await tx.avanceCapacitacion.aggregate({
+        where,
+        _count: { _all: true, aprobadoEn: true },
+        _avg: { mejorNota: true },
+      });
+      const total = resumen._count._all;
+      const paginas = Math.max(1, Math.ceil(total / tamano));
+      const actual = Math.min(paginas, Math.max(1, pagina));
+      const filas = await tx.avanceCapacitacion.findMany({
+        where,
+        orderBy: [{ completadoEn: { sort: 'desc', nulls: 'last' } }, { id: 'asc' }],
+        skip: (actual - 1) * tamano,
+        take: tamano,
+        select: {
+          usuario: { select: { id: true, nombres: true, apellidos: true, usuario: true } },
+          mejorNota: true,
+          intentosUsados: true,
+          completadoEn: true,
+          aprobadoEn: true,
+        },
+      });
+      return {
+        total,
+        aprobados: resumen._count.aprobadoEn,
+        promedio: resumen._avg.mejorNota,
+        notaMinima: curso.notaMinima,
+        pagina: actual,
+        paginas,
+        trabajadores: filas.map(({ usuario, completadoEn, aprobadoEn, ...resultado }) => ({
+          ...usuario,
+          ...resultado,
+          aprobado: !!aprobadoEn,
+          completadoEn: (completadoEn ?? aprobadoEn)?.toISOString() ?? null,
+        })),
+      };
+    });
+  }
+
   private async reiniciar(
     db: PrismaService,
     empresaId: string,
