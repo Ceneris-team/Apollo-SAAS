@@ -1,7 +1,13 @@
 import * as cdk from 'aws-cdk-lib'
 import * as path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ComputeStack, DataStack, NetworkStack, type DeploymentStage } from '../src/stacks.js'
+import {
+  ComputeStack,
+  DataStack,
+  NetworkStack,
+  type DeploymentStage,
+  type MediaHlsSigningProps,
+} from '../src/stacks.js'
 
 const app = new cdk.App()
 const stageValue: unknown = app.node.tryGetContext('stage') ?? 'dev'
@@ -30,6 +36,17 @@ const observability = {
   sentryRelease: textoOpcional(process.env.SENTRY_RELEASE) ?? textoOpcional(process.env.GITHUB_SHA),
   alertEmails,
 }
+const mediaPublicKey = textoOpcional(process.env.CLOUDFRONT_MEDIA_PUBLIC_KEY)
+const mediaPrivateKeySecretArn = textoOpcional(process.env.CLOUDFRONT_MEDIA_PRIVATE_KEY_SECRET_ARN)
+if (Boolean(mediaPublicKey) !== Boolean(mediaPrivateKeySecretArn)) {
+  throw new Error(
+    'Configure both CLOUDFRONT_MEDIA_PUBLIC_KEY and CLOUDFRONT_MEDIA_PRIVATE_KEY_SECRET_ARN to enable private HLS delivery.',
+  )
+}
+const mediaHls: MediaHlsSigningProps | undefined =
+  mediaPublicKey && mediaPrivateKeySecretArn
+    ? { publicKey: mediaPublicKey, privateKeySecretArn: mediaPrivateKeySecretArn }
+    : undefined
 
 const network = new NetworkStack(app, `Apollo-${stage}-Network`, { env, stage })
 const data = new DataStack(app, `Apollo-${stage}-Data`, {
@@ -43,6 +60,7 @@ new ComputeStack(app, `Apollo-${stage}-Compute`, {
   network,
   data,
   observability,
+  mediaHls,
   repoRoot: fileURLToPath(new URL('../../../../', import.meta.url)),
   clientAssetsPath: path.resolve(
     fileURLToPath(new URL('../../../../', import.meta.url)),

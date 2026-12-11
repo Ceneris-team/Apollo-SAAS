@@ -9,7 +9,7 @@ export abstract class AlmacenMaterial {
   abstract firmar(key: string, uploadId: string, numero: number, checksum: string): Promise<string>;
   abstract partes(key: string, uploadId: string): Promise<Parte[]>;
   abstract completar(key: string, uploadId: string, partes: Parte[]): Promise<void>;
-  abstract existe(key: string): Promise<number | null>;
+  abstract existe(key: string, bucket?: string): Promise<number | null>;
   abstract cancelar(key: string, uploadId: string): Promise<void>;
   abstract descargar(key: string, destino: string, limite: number): Promise<void>;
   /** HU-20: sube un archivo generado (imagen de diapositiva, texto) como objeto privado. */
