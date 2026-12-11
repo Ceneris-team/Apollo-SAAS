@@ -12,6 +12,7 @@
     "db:deploy": "node scripts/configure-rls-role.cjs && prisma migrate deploy && node scripts/configure-rls-role.cjs",
     "crear-superadmin": "tsc -p tsconfig.build.json && node dist/scripts/crear-superadmin.js",
     "seed:hu44": "tsc -p tsconfig.build.json && node dist/scripts/seed-hu44.js",
+    "seed:curso-demo": "pnpm --filter @apollo/schemas build && tsc -p tsconfig.build.json && node dist/scripts/seed-curso-demo.js",
     "start:worker": "node dist/worker.js",
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",

@@ -1,0 +1,309 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
+import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
+import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
+
+vi.mock('../../shared/lib/sesion', () => ({
+  apiFetch: vi.fn(),
+  obtenerUsuarioSesion: vi.fn(() => null),
+}))
+afterEach(() => {
+  cleanup()
+  vi.clearAllMocks()
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue(null)
+  localStorage.clear()
+})
+
+test.each([true, false])(
+  'recupera el avance al reabrir con retroceso y repetición configurados en %s',
+  async (permitido) => {
+    vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+      id: 'qa',
+      email: null,
+      username: 'qa',
+      role: 'TRABAJADOR',
+      tenantId: 'empresa',
+      companySubdomain: null,
+      debeCambiarPassword: false,
+    })
+    const opciones = { permitirRetroceder: permitido, permitirRepetirJuegos: permitido }
+    let resultadoAnterior:
+      | { passed: boolean; score: number; maxScore: number; review: []; answers: string[] }
+      | undefined
+    vi.mocked(apiFetch).mockImplementation(async (path) => {
+      if (path.endsWith('/capsulas'))
+        return Response.json({
+          id: 'curso',
+          titulo: 'Curso de reapertura',
+          versionRecorrido: '1:1',
+          opcionesReproductor: opciones,
+          juegosCompletados: resultadoAnterior ? ['orden'] : [],
+          capsulas: [
+            { id: 'intro', titulo: 'Introducción', tipo: 'DIAPOSITIVAS', pantalla: true },
+            { id: 'orden', titulo: 'Ordenar', tipo: 'JUEGO' },
+          ],
+        })
+      if (path.endsWith('/pantalla'))
+        return Response.json({
+          titulo: 'Introducción',
+          contenido: { texto: 'Introducción del curso.' },
+          preguntas: [],
+        })
+      if (path.endsWith('/juego'))
+        return Response.json({
+          revisionId: 'revision',
+          resultadoAnterior,
+          payload: {
+            templateId: 'drag_drop_blocks',
+            version: '1.0',
+            config: { pointsPerHit: 1, passingScore: 3, requireCompletion: true },
+            data: {
+              steps: [
+                { id: 'x', texto: 'Uno' },
+                { id: 'y', texto: 'Dos' },
+                { id: 'z', texto: 'Tres' },
+              ],
+            },
+          },
+        })
+      if (path.endsWith('/intentos')) {
+        resultadoAnterior = {
+          passed: true,
+          score: 3,
+          maxScore: 3,
+          review: [],
+          answers: ['x', 'y', 'z'],
+        }
+        return Response.json({ resultado: resultadoAnterior })
+      }
+      throw new Error(path)
+    })
+    const curso = { id: 'curso' }
+    const cerrar = vi.fn()
+    const { rerender } = render(
+      <CapsulasCapacitacionModal capacitacion={curso} onCerrar={cerrar} />,
+    )
+    expect(await screen.findByText('Introducción del curso.')).toBeTruthy()
+    await waitFor(() => expect(screen.getByRole('progressbar')).toHaveProperty('value', 1))
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Verificar orden' }))
+    await waitFor(() => expect(screen.getByRole('progressbar')).toHaveProperty('value', 2))
+    rerender(<CapsulasCapacitacionModal capacitacion={null} onCerrar={cerrar} />)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    rerender(<CapsulasCapacitacionModal capacitacion={curso} onCerrar={cerrar} />)
+    expect(await screen.findByText('Aprobado · 3 de 3 puntos')).toBeTruthy()
+    expect(screen.getByRole('progressbar')).toHaveProperty('value', 2)
+    const anterior = screen.queryByRole('button', { name: 'Anterior' })
+    const repetir = screen.queryByRole('button', { name: 'Volver a jugar' })
+    if (permitido) {
+      expect(anterior).toHaveProperty('disabled', false)
+      expect(repetir).toBeTruthy()
+      fireEvent.click(repetir!)
+      expect(await screen.findByRole('button', { name: 'Verificar orden' })).toBeTruthy()
+    } else {
+      expect(anterior).toBeNull()
+      expect(repetir).toBeNull()
+      expect(screen.getByRole('button', { name: /1. Introducción/ })).toHaveProperty(
+        'disabled',
+        true,
+      )
+    }
+  },
+)
+
+test('bloquea el enlace directo si una sección anterior está pendiente y habilita la práctica al calificar', async () => {
+  vi.mocked(apiFetch).mockImplementation(async (path) => {
+    if (path.endsWith('/capsulas'))
+      return Response.json({
+        id: 'demo',
+        titulo: 'Curso demo',
+        versionRecorrido: '1:1',
+        preguntasSueltas: 2,
+        capsulas: [
+          { id: 'intro', titulo: 'Antes de iniciar', tipo: 'DIAPOSITIVAS', pantalla: true },
+          { id: 'orden', titulo: 'Ordenar pasos', tipo: 'JUEGO' },
+        ],
+      })
+    if (path.endsWith('/intro/pantalla'))
+      return Response.json({
+        titulo: 'Antes de iniciar',
+        contenido: { texto: 'Lee la introducción.' },
+        preguntas: [],
+      })
+    if (path.endsWith('/juego'))
+      return Response.json({
+        revisionId: 'revision',
+        titulo: 'Ordenar pasos',
+        payload: {
+          templateId: 'drag_drop_blocks',
+          version: '1.0',
+          config: { pointsPerHit: 1, passingScore: 3, requireCompletion: true },
+          data: {
+            steps: [
+              { id: 'x', texto: 'Cortar' },
+              { id: 'y', texto: 'Bloquear' },
+              { id: 'z', texto: 'Verificar' },
+            ],
+          },
+        },
+      })
+    if (path.endsWith('/intentos'))
+      return Response.json({
+        resultado: { passed: true, score: 3, maxScore: 3, review: [], answers: ['x', 'y', 'z'] },
+      })
+    if (path.endsWith('/practica'))
+      return Response.json({
+        titulo: 'Práctica',
+        contenido: { texto: '' },
+        preguntas: [
+          {
+            id: 'libre',
+            enunciado: '¿Qué equipo protege la cabeza?',
+            tipo: 'OPCION_UNICA',
+            opciones: [
+              { id: 'x', texto: 'Casco' },
+              { id: 'y', texto: 'Guantes' },
+            ],
+          },
+          {
+            id: 'segunda',
+            enunciado: '¿Qué protege las manos?',
+            tipo: 'OPCION_UNICA',
+            opciones: [
+              { id: 'guantes', texto: 'Guantes' },
+              { id: 'lentes', texto: 'Lentes' },
+            ],
+          },
+        ],
+      })
+    if (path.endsWith('/preguntas/libre'))
+      return Response.json({
+        correcta: true,
+        respuestas: ['Casco'],
+        explicacion: 'Protege contra golpes.',
+      })
+    if (path.endsWith('/preguntas/segunda'))
+      return Response.json({
+        correcta: false,
+        respuestas: ['Guantes'],
+        opcionesCorrectas: ['guantes'],
+        explicacion: 'Usa guantes en las manos.',
+      })
+    if (path.endsWith('/finalizar'))
+      return Response.json({ nota: 18.33, aprobada: true, codigo: 'codigo-demo' })
+    throw new Error(path)
+  })
+  render(
+    <CapsulasCapacitacionModal
+      capacitacion={{ id: 'demo', capsulaId: 'orden' }}
+      onCerrar={vi.fn()}
+    />,
+  )
+  const modal = await screen.findByRole('dialog', { name: 'Curso demo' })
+  const dentro = within(modal)
+  expect(await dentro.findByText('Lee la introducción.')).toBeTruthy()
+  await waitFor(() => expect(dentro.getByRole('progressbar')).toHaveProperty('value', 1))
+  fireEvent.click(dentro.getByRole('button', { name: 'Expandir reproductor' }))
+  expect(modal.classList.contains('curso-flotante-expandido')).toBe(true)
+  fireEvent.click(dentro.getByRole('button', { name: 'Restaurar tamaño' }))
+  expect(modal.classList.contains('curso-flotante-expandido')).toBe(false)
+  fireEvent.click(dentro.getByRole('button', { name: 'Siguiente' }))
+  expect(within(modal).getByText('Paso 2 de 3')).toBeTruthy()
+  expect(dentro.getByRole('button', { name: 'Siguiente' })).toHaveProperty('disabled', true)
+  fireEvent.click(await dentro.findByRole('button', { name: 'Verificar orden' }))
+  expect(await dentro.findByText('Aprobado · 3 de 3 puntos')).toBeTruthy()
+  expect(dentro.queryByRole('button', { name: 'Volver a jugar' })).toBeNull()
+  expect(dentro.getByRole('progressbar')).toHaveProperty('value', 2)
+  fireEvent.click(within(modal).getByRole('button', { name: 'Siguiente' }))
+  fireEvent.click(await within(modal).findByRole('radio', { name: 'Casco' }))
+  expect(dentro.getByRole('button', { name: 'Siguiente pregunta' })).toHaveProperty(
+    'disabled',
+    true,
+  )
+  fireEvent.click(within(modal).getByRole('button', { name: 'Responder' }))
+  expect(await within(modal).findByText('Protege contra golpes.')).toBeTruthy()
+  expect(dentro.getByRole('progressbar')).toHaveProperty('value', 2)
+  fireEvent.click(dentro.getByRole('button', { name: 'Siguiente pregunta' }))
+  fireEvent.click(dentro.getByRole('radio', { name: 'Lentes' }))
+  fireEvent.click(dentro.getByRole('button', { name: 'Responder' }))
+  expect(await dentro.findByText('Usa guantes en las manos.')).toBeTruthy()
+  expect(dentro.getByRole('radio', { name: 'Guantes' }).closest('label')?.dataset.correcta).toBe(
+    'true',
+  )
+  expect(dentro.getByRole('radio', { name: 'Lentes' }).closest('label')?.dataset.correcta).toBe(
+    'false',
+  )
+  await waitFor(() => expect(dentro.getByRole('progressbar')).toHaveProperty('value', 3))
+  fireEvent.click(within(modal).getByRole('button', { name: 'Anterior' }))
+  expect(await dentro.findByText('Aprobado · 3 de 3 puntos')).toBeTruthy()
+  fireEvent.click(dentro.getByRole('button', { name: 'Siguiente' }))
+  fireEvent.click(dentro.getByRole('button', { name: 'Finalizar curso' }))
+  expect(await dentro.findByText('¡Felicitaciones!')).toBeTruthy()
+  expect(dentro.getByRole('link', { name: 'Ver certificado' }).getAttribute('href')).toBe(
+    '/certificados/codigo-demo/documento',
+  )
+  expect(apiFetch).toHaveBeenCalledWith(
+    '/api/mis-capacitaciones/demo/finalizar',
+    expect.objectContaining({
+      body: JSON.stringify({
+        version: '1:1',
+        secciones: ['intro', 'orden'],
+        respuestas: { libre: ['x'], segunda: ['lentes'] },
+      }),
+    }),
+  )
+})
+
+test('un intento nuevo no carga las respuestas ni los juegos de la evaluación anterior', async () => {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+    id: 'qa',
+    email: null,
+    username: 'qa',
+    role: 'TRABAJADOR',
+    tenantId: 'empresa',
+    companySubdomain: null,
+    debeCambiarPassword: false,
+  })
+  const anterior = 'apollo:curso:qa:curso:1:1'
+  localStorage.setItem(anterior, JSON.stringify({ completadas: ['juego'], respuestas: {} }))
+  let reiniciado = false
+  vi.mocked(apiFetch).mockImplementation(async (path) => {
+    if (path.endsWith('/reintentar')) {
+      reiniciado = true
+      return Response.json({ disponible: true })
+    }
+    if (path.endsWith('/capsulas'))
+      return Response.json({
+        titulo: 'Curso de prueba',
+        versionRecorrido: '1:1',
+        ...(reiniciado
+          ? { intento: '2026-12-11T18:00:00.000Z' }
+          : { juegosCompletados: ['juego'], puedeReintentar: true }),
+        capsulas: [{ id: 'juego', titulo: 'Ordenar', tipo: 'JUEGO' }],
+      })
+    if (path.endsWith('/juego'))
+      return Response.json({
+        revisionId: 'revision',
+        payload: {
+          templateId: 'drag_drop_blocks',
+          version: '1.0',
+          config: { pointsPerHit: 1, passingScore: 3, requireCompletion: true },
+          data: {
+            steps: [
+              { id: 'x', texto: 'Uno' },
+              { id: 'y', texto: 'Dos' },
+              { id: 'z', texto: 'Tres' },
+            ],
+          },
+        },
+      })
+    throw new Error(path)
+  })
+  render(<CapsulasCapacitacionModal capacitacion={{ id: 'curso' }} onCerrar={vi.fn()} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Empezar un nuevo intento' }))
+  expect(await screen.findByRole('button', { name: 'Verificar orden' })).toBeTruthy()
+  expect(screen.getByRole('progressbar')).toHaveProperty('value', 0)
+  expect(screen.getByRole('button', { name: 'Finalizar curso' })).toHaveProperty('disabled', true)
+  expect(localStorage.getItem(anterior)).toContain('juego')
+})

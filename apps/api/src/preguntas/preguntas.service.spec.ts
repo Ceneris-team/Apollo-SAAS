@@ -48,6 +48,7 @@ describe('HU26: servicio de preguntas', () => {
       create: jest.fn(),
       findFirst: jest.fn(),
       findMany: jest.fn(),
+      update: jest.fn(),
       updateMany: jest.fn(),
       delete: jest.fn(),
     },
@@ -94,17 +95,27 @@ describe('HU26: servicio de preguntas', () => {
       {
         id: 'cap',
         titulo: 'Intro',
+        tipo: 'VIDEO',
         orden: 1,
         contenido: { inicioSeg: 5, finSeg: 60 },
         material: { id: 'm', nombre: 'intro.mp4' },
+      },
+      {
+        id: 'pantalla',
+        titulo: 'Lectura',
+        tipo: 'DIAPOSITIVAS',
+        orden: 2,
+        contenido: { texto: 'Instrucciones' },
+        material: null,
       },
     ]);
     const r = await servicio.listar(sesion, 'curso');
     expect(arg(db.capsula.findMany).where).toEqual({
       capacitacionId: 'curso',
-      tipo: 'VIDEO',
+      OR: [{ tipo: 'VIDEO' }, { tipo: 'DIAPOSITIVAS', materialId: null }],
     });
     expect(r.version).toBe(4);
+    expect(r.capsulasPantalla).toEqual([{ id: 'pantalla', titulo: 'Lectura', orden: 2 }]);
     expect(r.capsulasVideo).toEqual([
       {
         id: 'cap',
@@ -157,6 +168,30 @@ describe('HU26: servicio de preguntas', () => {
     expect(arg(tx.pregunta.create).data.opciones).toEqual([
       { id: 'v', texto: 'Verdadero', correcta: false },
       { id: 'f', texto: 'Falso', correcta: true },
+    ]);
+  });
+
+  it('permite reordenar un curso publicado al administrador y rechaza IDs inválidos', async () => {
+    db.capacitacion.findFirst.mockResolvedValue({ ...curso, estado: 'PUBLISHED' });
+    tx.pregunta.findMany.mockResolvedValue([
+      { id: 'a', orden: 1 },
+      { id: 'b', orden: 2 },
+    ]);
+    const admin = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+    await expect(
+      servicio.ordenar(sesion, 'curso', { version: 4, ids: ['b', 'a'] }),
+    ).rejects.toThrow(ConflictException);
+    await expect(servicio.ordenar(admin, 'curso', { version: 4, ids: ['b', 'b'] })).rejects.toThrow(
+      ConflictException,
+    );
+    await expect(
+      servicio.ordenar(admin, 'curso', { version: 4, ids: ['b', 'otra'] }),
+    ).rejects.toThrow(ConflictException);
+    expect(tx.pregunta.update).not.toHaveBeenCalled();
+    await servicio.ordenar(admin, 'curso', { version: 4, ids: ['b', 'a'] });
+    expect(tx.pregunta.update.mock.calls).toEqual([
+      [{ where: { id: 'b' }, data: { orden: 1 } }],
+      [{ where: { id: 'a' }, data: { orden: 2 } }],
     ]);
   });
 

@@ -32,6 +32,8 @@ export interface MiCapacitacionDto {
   /** Solo para capacitaciones no aprobadas. */
   urgencia: UrgenciaMiCapacitacion | null
   aprobadoEn: string | null
+  certificadoCodigo?: string
+  completadoEn?: string
   /** De un puesto anterior (no asignada al actual): aprobada (historial) o solo consulta. */
   historial: boolean
   /** HU-16: asignada al puesto actual; solo estas cuentan como pendientes. */
@@ -67,7 +69,18 @@ export interface MisCapacitacionesDto {
 
 /** DEF-16: GET /mis-capacitaciones/:id/capsulas. */
 export interface CapsulasDeMiCapacitacionDto {
+  preguntasSueltas?: number
+  opcionesReproductor?: import('./revision-curso.dto.js').OpcionesReproductorDto
+  juegosCompletados?: string[]
+  versionRecorrido?: string
+  intento?: string
+  puedeReintentar?: boolean
   id: string
   titulo: string
-  capsulas: { id: string; titulo: string; tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO' }[]
+  capsulas: {
+    id: string
+    titulo: string
+    tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
+    pantalla?: boolean
+  }[]
 }

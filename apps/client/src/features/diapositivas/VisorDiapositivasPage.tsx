@@ -12,18 +12,23 @@ import { VisorDiapositivas } from './VisorDiapositivas'
 export function VisorDiapositivasPage({
   cursoId,
   capsulaId,
+  integrado,
+  alCompletar,
 }: {
   cursoId: string
   capsulaId: string
+  integrado?: boolean
+  alCompletar?: () => void
 }) {
   const sesion = obtenerUsuarioSesion()
   if (sesion?.role === 'TRABAJADOR')
     return (
-      // v2: vuelve al curso por módulos de donde se abrió.
       <VisorDiapositivas
         cursoId={cursoId}
         capsulaId={capsulaId}
         volverA={`/trabajador/capacitaciones/${cursoId}`}
+        integrado={integrado}
+        alCompletar={alCompletar}
       />
     )
   if (sesion?.role !== 'SUPERVISOR' && sesion?.role !== 'ADMINISTRADOR_EMPRESA') {
@@ -39,6 +44,8 @@ export function VisorDiapositivasPage({
       cursoId={cursoId}
       capsulaId={capsulaId}
       volverA={`${rutaBase(sesion.role, cursoId)}/recorrido`}
+      integrado={integrado}
+      alCompletar={alCompletar}
     />
   )
 }

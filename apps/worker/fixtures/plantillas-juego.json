@@ -1,0 +1,35 @@
+{
+  "orden": {
+    "templateId": "drag_drop_blocks",
+    "version": "1.0",
+    "config": {
+      "pointsPerHit": 2,
+      "passingScore": 4,
+      "requireCompletion": true
+    },
+    "data": {
+      "tipo": "orden",
+      "pasos": [
+        { "id": "verificar", "texto": "Verificar que el equipo esté desenergizado", "posicion": 3 },
+        { "id": "apagar", "texto": "Apagar el equipo", "posicion": 1 },
+        { "id": "bloquear", "texto": "Bloquear la fuente de energía", "posicion": 2 }
+      ]
+    }
+  },
+  "documento": {
+    "templateId": "document_viewer",
+    "version": "1.0",
+    "assets": {
+      "guia": "/guia-bloqueo.pdf"
+    },
+    "config": {
+      "pointsPerHit": 5,
+      "passingScore": 5,
+      "requireCompletion": true
+    },
+    "data": {
+      "title": "Guía de bloqueo de equipos",
+      "documentAsset": "guia"
+    }
+  }
+}

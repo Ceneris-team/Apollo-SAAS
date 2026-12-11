@@ -4,10 +4,47 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
 import { EscenarioPrueba } from './escenarioPrueba'
 import { simularGeometria } from './geometria'
+import { Orden } from '../../orden/Orden'
+import { Emparejar } from '../../emparejar/Emparejar'
 
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+})
+
+it('muestra la ficha asignada en el destino y permuta dos parejas al corregirlas', async () => {
+  const verificar = vi.fn()
+  render(
+    <Emparejar
+      juego={{
+        pares: [
+          { id: 'a', izquierda: { tipo: 'texto', texto: 'Cabeza' } },
+          { id: 'b', izquierda: { tipo: 'texto', texto: 'Ojos' } },
+        ],
+        opciones: [
+          { id: 'x', derecha: { tipo: 'texto', texto: 'Casco', icono: 'hard-hat' } },
+          { id: 'y', derecha: { tipo: 'texto', texto: 'Gafas', icono: 'glasses' } },
+        ],
+      }}
+      onVerify={verificar}
+    />,
+  )
+  const user = userEvent.setup()
+  const pieza = (name: string) => screen.getByRole('button', { name })
+  await user.click(pieza('Cabeza'))
+  await user.click(pieza('Gafas'))
+  await user.click(pieza('Ojos'))
+  await user.click(pieza('Casco'))
+  expect(pieza('Gafas').getAttribute('aria-description')).toBe('Emparejada con Cabeza')
+  await user.click(pieza('Cabeza'))
+  await user.click(pieza('Casco'))
+  expect(pieza('Casco').getAttribute('aria-description')).toBe('Emparejada con Cabeza')
+  expect(pieza('Gafas').getAttribute('aria-description')).toBe('Emparejada con Ojos')
+  await user.click(pieza('Comprobar parejas'))
+  expect(verificar).toHaveBeenCalledExactlyOnceWith([
+    { itemId: 'a', opcionId: 'x' },
+    { itemId: 'b', opcionId: 'y' },
+  ])
 })
 
 it('permite tocar una tarjeta y luego el destino', async () => {
@@ -54,6 +91,44 @@ it('suelta fuera de los destinos sin mover la tarjeta', async () => {
   expect(mover).not.toHaveBeenCalled()
 })
 
+it('reordena al soltar con el ratón sobre el texto de otra fila', async () => {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    const fila = this.closest('li')
+    const indice = fila?.parentElement ? Array.from(fila.parentElement.children).indexOf(fila) : 0
+    return new DOMRect(0, indice * 60, this.classList.contains('ht18-fila-destino') ? 400 : 180, 48)
+  })
+  render(
+    <Orden
+      juego={{
+        pasos: [
+          { id: 'a', texto: 'Uno' },
+          { id: 'b', texto: 'Dos' },
+        ],
+      }}
+    />,
+  )
+  const asa = screen.getByRole('button', { name: 'Arrastrar Uno' })
+  fireEvent.mouseDown(asa, { button: 0, clientX: 10, clientY: 10 })
+  fireEvent.mouseMove(document, { buttons: 1, clientX: 24, clientY: 20 })
+  fireEvent.mouseMove(document, { buttons: 1, clientX: 24, clientY: 80 })
+  await waitFor(() =>
+    expect(
+      screen
+        .getByRole('button', { name: 'Dos' })
+        .closest('.ht18-fila-destino')
+        ?.hasAttribute('data-sobre'),
+    ).toBe(true),
+  )
+  fireEvent.mouseUp(document, { clientX: 24, clientY: 80 })
+  const [primera, segunda] = within(screen.getByRole('list', { name: 'Pasos' })).getAllByRole(
+    'listitem',
+  )
+  expect(within(primera).getByRole('button', { name: 'Dos' })).toBeTruthy()
+  expect(within(segunda).getByRole('button', { name: 'Uno' })).toBeTruthy()
+})
+
 it('activa el arrastre táctil tras mantener el asa y coloca la pieza', async () => {
   simularGeometria()
   const mover = vi.fn()
@@ -71,4 +146,30 @@ it('activa el arrastre táctil tras mantener el asa y coloca la pieza', async ()
   )
   fireEvent.touchEnd(asa, { touches: [], changedTouches: [destino] })
   expect(mover).toHaveBeenCalledExactlyOnceWith('tarjeta', 'columna-b')
+})
+
+it('empareja al soltar con el ratón aunque el origen y el destino compartan ID del JSON', async () => {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return this.classList.contains('ht18-destino')
+      ? new DOMRect(200, 60, 160, 44)
+      : new DOMRect(0, 0, 140, 44)
+  })
+  render(
+    <Emparejar
+      juego={{
+        pares: [{ id: 'a', izquierda: { tipo: 'texto', texto: 'Cabeza' } }],
+        opciones: [{ id: 'a', derecha: { tipo: 'texto', texto: 'Casco' } }],
+      }}
+    />,
+  )
+  const asa = screen.getByRole('button', { name: 'Arrastrar Cabeza' })
+  const destino = screen.getByRole('button', { name: 'Casco' })
+  fireEvent.mouseDown(asa, { button: 0, clientX: 32, clientY: 20 })
+  fireEvent.mouseMove(document, { buttons: 1, clientX: 55, clientY: 24 })
+  fireEvent.mouseMove(document, { buttons: 1, clientX: 251, clientY: 85 })
+  await waitFor(() => expect(destino.hasAttribute('data-sobre')).toBe(true))
+  fireEvent.mouseUp(document, { clientX: 251, clientY: 85 })
+  expect(destino.getAttribute('aria-description')).toBe('Emparejada con Cabeza')
 })

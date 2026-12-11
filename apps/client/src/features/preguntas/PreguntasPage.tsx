@@ -40,7 +40,13 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
     if (permitido) void cargar()
   }, [permitido, cargar])
 
-  const capsulas = useMemo(() => new Map(data?.capsulasVideo.map((c) => [c.id, c]) ?? []), [data])
+  const capsulas = useMemo(
+    () =>
+      new Map(
+        [...(data?.capsulasVideo ?? []), ...(data?.capsulasPantalla ?? [])].map((c) => [c.id, c]),
+      ),
+    [data],
+  )
   const lista = (data?.preguntas ?? []).filter(
     (p) => filtro === 'todas' || (filtro === 'video') === !!p.capsulaId,
   )
@@ -255,7 +261,10 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
                             {capsula ? (
                               <span className="flex items-center gap-1 rounded-ds-control bg-ds-accent-subtle px-2 py-0.5 text-ds-accent">
                                 <Clapperboard className="size-3" aria-hidden />
-                                {capsula.titulo} · {tiempoCorto(p.segundo!)}
+                                {capsula.titulo}
+                                {p.segundo === null
+                                  ? ' · Pantalla'
+                                  : ` · ${tiempoCorto(p.segundo)}`}
                               </span>
                             ) : (
                               <span className="flex items-center gap-1 rounded-ds-control bg-ds-secondary px-2 py-0.5 text-ds-text-secondary">

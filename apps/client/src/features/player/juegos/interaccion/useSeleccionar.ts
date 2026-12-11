@@ -25,7 +25,7 @@ export function useSeleccionar(onMover: MoverElemento) {
     },
     colocar(id: string, etiqueta: string) {
       if (!seleccion) return
-      onMover(seleccion.id, id)
+      if (onMover(seleccion.id, id) === false) return
       setMensaje(colocada(seleccion.etiqueta, etiqueta))
       setSeleccion(null)
     },

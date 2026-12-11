@@ -10,7 +10,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
-import { GuardarPreguntaDto, VersionPreguntasDto } from './preguntas.dto';
+import { GuardarPreguntaDto, OrdenPreguntasDto, VersionPreguntasDto } from './preguntas.dto';
 import { PreguntasService } from './preguntas.service';
 
 /** HU-26: banco de preguntas manuales de la capacitación. */
@@ -29,6 +29,14 @@ export class PreguntasController {
     @Body() dto: GuardarPreguntaDto,
   ) {
     return this.servicio.crear(s, c, dto);
+  }
+  @Put('orden')
+  ordenar(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Body() dto: OrdenPreguntasDto,
+  ) {
+    return this.servicio.ordenar(s, c, dto);
   }
   @Put(':id')
   actualizar(

@@ -336,7 +336,7 @@ export function EditorPregunta({
             >
               {([false, true] as const).map((enVideo) => {
                 const I = enVideo ? Clapperboard : Archive
-                const activo = b.enVideo === enVideo
+                const activo = !b.enPantalla && b.enVideo === enVideo
                 const bloqueado = enVideo && sinVideo
                 return (
                   <button
@@ -351,11 +351,12 @@ export function EditorPregunta({
                         enVideo
                           ? {
                               enVideo,
+                              enPantalla: false,
                               capsulaId:
-                                b.capsulaId ||
+                                fragmento?.id ||
                                 (datos.capsulasVideo.length === 1 ? datos.capsulasVideo[0].id : ''),
                             }
-                          : { enVideo },
+                          : { enVideo, enPantalla: false, capsulaId: '', segundo: null },
                       )
                     }
                     className={cn(
@@ -387,9 +388,48 @@ export function EditorPregunta({
                   </button>
                 )
               })}
+              {!!datos.capsulasPantalla?.length && (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={!!b.enPantalla}
+                  className={cn(
+                    'rounded-ds-card border p-3 text-left text-sm',
+                    b.enPantalla ? 'border-ds-accent bg-ds-accent-subtle' : 'border-ds-border',
+                  )}
+                  onClick={() =>
+                    cambiar({
+                      enVideo: false,
+                      enPantalla: true,
+                      capsulaId: datos.capsulasPantalla?.[0]?.id ?? '',
+                      segundo: null,
+                    })
+                  }
+                >
+                  En una pantalla propia
+                </button>
+              )}
             </div>
           </fieldset>
 
+          {b.enPantalla && (
+            <label id="pregunta-momento" className="grid gap-2 text-sm">
+              Pantalla de la pregunta
+              <select
+                value={b.capsulaId}
+                onChange={(e) => cambiar({ capsulaId: e.target.value })}
+                className="rounded-ds-control border p-2"
+              >
+                <option value="">Selecciona una pantalla</option>
+                {datos.capsulasPantalla?.map(({ id, titulo }) => (
+                  <option key={id} value={id}>
+                    {titulo}
+                  </option>
+                ))}
+              </select>
+              {mostrar('momento') && <span role="alert">{mostrar('momento')}</span>}
+            </label>
+          )}
           {b.enVideo && (
             <div
               id="pregunta-momento"
@@ -437,7 +477,9 @@ export function EditorPregunta({
               ? `Aparecerá sobre el video «${fragmento.titulo}».`
               : b.enVideo
                 ? 'Elige el momento del video.'
-                : 'Las respuestas correctas se resaltan solo aquí.'}
+                : b.enPantalla
+                  ? 'Aparecerá en la pantalla seleccionada.'
+                  : 'Las respuestas correctas se resaltan solo aquí.'}
           </p>
         </aside>
       </div>

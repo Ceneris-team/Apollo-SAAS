@@ -103,6 +103,11 @@ export class AsignacionesService {
     }
 
     await this.db.$transaction(async (tx) => {
+      const filas = await tx.$queryRaw<
+        { id: string }[]
+      >`SELECT id FROM capacitaciones WHERE id = ${id}::uuid AND empresa_id = ${s.empresaId}::uuid FOR UPDATE`;
+      if (!filas.length)
+        throw new NotFoundException('La capacitación no existe o no tienes acceso.');
       await tx.asignacionCapacitacion.deleteMany({
         where: { capacitacionId: id, puestoId: { notIn: ids } },
       });

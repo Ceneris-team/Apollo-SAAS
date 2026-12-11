@@ -49,7 +49,6 @@ it('asocia la opción elegida y libera la pieza que la tenía antes', async () =
   await user.click(screen.getByRole('button', { name: 'Protección de la cabeza' }))
   await user.click(casco)
 
-  const piezas = within(screen.getByRole('list', { name: 'Piezas' })).getAllByRole('listitem')
-  expect(piezas[0].textContent).toContain('Pareja: Casco de seguridad')
-  expect(piezas[1].textContent).toContain('Sin emparejar')
+  expect(casco.getAttribute('aria-description')).toBe('Emparejada con Protección de la cabeza')
+  expect(screen.getByText(`1 de ${juego.pares.length} parejas asignadas`)).toBeTruthy()
 })

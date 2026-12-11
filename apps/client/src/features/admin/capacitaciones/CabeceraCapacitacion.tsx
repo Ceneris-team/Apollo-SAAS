@@ -1,15 +1,23 @@
 import type { ReactNode } from 'react'
-import { CircleHelp, Eye, FileUp, Layers } from 'lucide-react'
+import { useQueryClient } from '@tanstack/react-query'
+import { BarChart3, CircleHelp, Eye, FileUp, Layers, Settings } from 'lucide-react'
 import { TituloPagina } from '../../../shared/components/layout/TituloPagina'
 import { cn } from '../../../shared/lib/cn'
+import { abrirEnAplicacion } from '../../../shared/lib/navegacion'
+import { resultadosCursoConsulta, revisionCursoConsulta } from './revisionCursoConsultas'
 
-export type SeccionCapacitacion = 'materiales' | 'capsulas' | 'preguntas' | 'recorrido'
+export type SeccionCapacitacion =
+  'materiales' | 'capsulas' | 'preguntas' | 'recorrido' | 'resultados' | 'revision'
+const clasePestana =
+  'inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors'
 
 const SECCIONES: { id: SeccionCapacitacion; etiqueta: string; icono: typeof FileUp }[] = [
   { id: 'materiales', etiqueta: 'Material', icono: FileUp },
   { id: 'capsulas', etiqueta: 'Cápsulas', icono: Layers },
   { id: 'preguntas', etiqueta: 'Preguntas', icono: CircleHelp },
   { id: 'recorrido', etiqueta: 'Recorrido', icono: Eye },
+  { id: 'resultados', etiqueta: 'Resultados', icono: BarChart3 },
+  { id: 'revision', etiqueta: 'Configuración', icono: Settings },
 ]
 
 /**
@@ -33,30 +41,51 @@ export function CabeceraCapacitacion({
   acciones?: ReactNode
 }) {
   const listado = rol === 'SUPERVISOR' ? '/supervisor/capacitaciones' : '/admin/capacitaciones'
+  const administrador = rol === 'ADMINISTRADOR_EMPRESA'
+  const consultas = useQueryClient()
+
+  function anticipar(id: SeccionCapacitacion) {
+    if (id !== 'revision' && id !== 'resultados') return
+    void consultas
+      .fetchQuery(revisionCursoConsulta(cursoId))
+      .then(({ curso }) => {
+        if (id === 'resultados' && curso.estado === 'PUBLISHED')
+          return consultas.prefetchQuery(resultadosCursoConsulta(cursoId, 1))
+      })
+      .catch(() => undefined)
+  }
   return (
     <header className="flex flex-col gap-4">
-      <TituloPagina titulo={titulo} migas={[{ etiqueta: 'Capacitaciones', href: listado }]} />
+      <TituloPagina
+        titulo={titulo}
+        migas={[{ etiqueta: 'Capacitaciones', href: listado, interna: true }]}
+      />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav
           aria-label="Secciones de la capacitación"
           className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-ds-surface p-1 [scrollbar-width:none]"
         >
-          {SECCIONES.map(({ id, etiqueta, icono: Icono }) => (
-            <a
-              key={id}
-              href={`${listado}/${cursoId}/${id}`}
-              aria-current={actual === id ? 'page' : undefined}
-              className={cn(
-                'inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors',
-                actual === id
-                  ? 'bg-strong text-strong-foreground'
-                  : 'text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text',
-              )}
-            >
-              <Icono aria-hidden className="size-4" />
-              {etiqueta}
-            </a>
-          ))}
+          {SECCIONES.filter(({ id }) => id !== 'resultados' || administrador).map(
+            ({ id, etiqueta, icono: Icono }) => (
+              <a
+                key={id}
+                href={`${listado}/${cursoId}/${id}`}
+                onPointerEnter={() => anticipar(id)}
+                onFocus={() => anticipar(id)}
+                onClick={abrirEnAplicacion}
+                aria-current={actual === id ? 'page' : undefined}
+                className={cn(
+                  clasePestana,
+                  actual === id
+                    ? 'bg-strong text-strong-foreground'
+                    : 'text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text',
+                )}
+              >
+                <Icono aria-hidden className="size-4" />
+                {etiqueta}
+              </a>
+            ),
+          )}
         </nav>
         {acciones && <div className="flex flex-wrap items-center gap-2.5">{acciones}</div>}
       </div>

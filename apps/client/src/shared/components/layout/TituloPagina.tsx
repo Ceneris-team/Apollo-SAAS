@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, type ReactNode } from 'react'
 export interface Miga {
   etiqueta: string
   href: string
+  interna?: boolean
 }
 
 export interface Titulo {

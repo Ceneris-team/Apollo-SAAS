@@ -54,6 +54,7 @@ import {
   TIPOS,
 } from './capsulas'
 import { CapsulaModal } from './CapsulaModal'
+import { OrdenPreguntas } from './OrdenPreguntas'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
 
 const mensaje = (e: unknown, alterno: string) => (e instanceof Error ? e.message : alterno)
@@ -240,7 +241,9 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
           {!editable && (
             <p className="flex items-center gap-2 rounded-ds-control bg-ds-secondary px-4 py-3 text-sm text-ds-text-secondary">
               <Lock className="size-4 shrink-0" aria-hidden />
-              La capacitación está en revisión o aprobada: el recorrido se muestra en modo lectura.
+              {data.capacitacion.estado === 'PUBLISHED'
+                ? 'Pasa el curso a modo demo desde Configuración para editar las cápsulas.'
+                : 'El recorrido está en modo lectura. Pasa a modo demo para editarlo.'}
             </p>
           )}
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -335,11 +338,17 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                           movida={c.id !== guardado[i]}
                           onSubir={() => mover(c.id, -1)}
                           onBajar={() => mover(c.id, 1)}
-                          onEditar={() => setModal({ capsula: c })}
+                          onEditar={() =>
+                            'texto' in c.contenido
+                              ? window.location.assign(`${base}/revision#pantallas`)
+                              : setModal({ capsula: c })
+                          }
                           onEliminar={() => setBorrar(c)}
                           bloqueo={bloqueoCambios}
                           onVer={() =>
-                            window.location.assign(`${base}/capsulas/${c.id}/diapositivas`)
+                            window.location.assign(
+                              `${base}/capsulas/${c.id}/${c.tipo === 'JUEGO' ? 'juego' : 'texto' in c.contenido ? 'pantalla' : 'diapositivas'}`,
+                            )
                           }
                         />
                       ))}
@@ -367,6 +376,16 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
 
             <VistaGuardada capsulas={data.capsulas} sinGuardar={sinGuardar} base={base} />
           </div>
+
+          <OrdenPreguntas
+            cursoId={cursoId}
+            capsulas={data.capsulas}
+            base={base}
+            editable={
+              editable ||
+              (sesion.role === 'ADMINISTRADOR_EMPRESA' && data.capacitacion.estado === 'PUBLISHED')
+            }
+          />
 
           {sinGuardar && (
             <div
@@ -489,11 +508,6 @@ function TarjetaCapsula({
           {capsula.material ? ` · ${capsula.material.nombre}` : ''}
         </p>
       </div>
-      {capsula.tipo === 'JUEGO' && (
-        <span className="hidden rounded-ds-control bg-ds-secondary px-2 py-1 text-xs text-ds-text-secondary sm:inline">
-          Próximamente
-        </span>
-      )}
       {movida && !flotando && (
         <span className="hidden rounded-ds-control bg-ds-accent-subtle px-2 py-1 text-xs text-ds-accent sm:inline">
           Movida
@@ -549,18 +563,29 @@ function FilaCapsula({
         numero={numero}
         movida={movida}
         asa={
-          editable && (
-            <button
-              ref={setActivatorNodeRef}
-              type="button"
-              {...attributes}
-              {...listeners}
-              aria-label={`Mover «${capsula.titulo}», posición ${numero} de ${total}`}
-              className="flex h-10 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text focus-visible:outline-2 focus-visible:outline-ds-accent active:cursor-grabbing"
-            >
-              <GripVertical className="size-4" aria-hidden />
-            </button>
-          )
+          <>
+            {capsula.tipo === 'JUEGO' && (
+              <button
+                type="button"
+                className="shrink-0 px-2 py-2 text-sm text-ds-accent hover:underline"
+                onClick={onVer}
+              >
+                Configurar juego
+              </button>
+            )}
+            {editable && (
+              <button
+                ref={setActivatorNodeRef}
+                type="button"
+                {...attributes}
+                {...listeners}
+                aria-label={`Mover «${capsula.titulo}», posición ${numero} de ${total}`}
+                className="flex h-10 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded text-ds-text-secondary hover:bg-ds-secondary hover:text-ds-text focus-visible:outline-2 focus-visible:outline-ds-accent active:cursor-grabbing"
+              >
+                <GripVertical className="size-4" aria-hidden />
+              </button>
+            )}
+          </>
         }
         acciones={
           editable && (
@@ -580,7 +605,14 @@ function FilaCapsula({
                   deshabilitada: numero === total && 'Ya es la última',
                 },
                 ...(capsula.tipo === 'DIAPOSITIVAS'
-                  ? [{ etiqueta: 'Ver diapositivas', icono: <Eye />, onSeleccionar: onVer }]
+                  ? [
+                      {
+                        etiqueta:
+                          'texto' in capsula.contenido ? 'Ver pantalla' : 'Ver diapositivas',
+                        icono: <Eye />,
+                        onSeleccionar: onVer,
+                      },
+                    ]
                   : []),
                 {
                   etiqueta: 'Editar',
@@ -654,7 +686,7 @@ function VistaGuardada({
         </ol>
       )}
       <Button variante="secondary" bloque className="mt-5" asChild>
-        <a href={`${base}/recorrido`}>
+        <a href={`${base}/vista-previa`}>
           <Eye />
           Abrir vista previa
         </a>

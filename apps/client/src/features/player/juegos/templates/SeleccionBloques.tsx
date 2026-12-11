@@ -1,0 +1,46 @@
+import { seleccionPublicaSchema } from '@apollo/schemas'
+import type { TemplateProps } from '../engine/TemplateRegistry'
+import { Clasificacion } from '../clasificacion/Clasificacion'
+import { Emparejar } from '../emparejar/Emparejar'
+
+export function ClasificarBloques({ data, assets, config, onSubmit }: TemplateProps) {
+  const actividad = seleccionPublicaSchema.parse({
+    templateId: 'classify_blocks',
+    version: '1.0',
+    data,
+    assets,
+    config,
+  })
+  return (
+    <Clasificacion
+      juego={{ columnas: actividad.data.opciones, tarjetas: actividad.data.items }}
+      onVerify={onSubmit}
+    />
+  )
+}
+
+export function EmparejarBloques({ data, assets, config, onSubmit }: TemplateProps) {
+  const actividad = seleccionPublicaSchema.parse({
+    templateId: 'match_pairs',
+    version: '1.0',
+    data,
+    assets,
+    config,
+  })
+  return (
+    <Emparejar
+      juego={{
+        pares: actividad.data.items.map(({ id, texto, icono, opcionesIds }) => ({
+          id,
+          opcionesIds,
+          izquierda: { tipo: 'texto', texto, icono },
+        })),
+        opciones: actividad.data.opciones.map(({ id, texto, icono }) => ({
+          id,
+          derecha: { tipo: 'texto', texto, icono },
+        })),
+      }}
+      onVerify={onSubmit}
+    />
+  )
+}
