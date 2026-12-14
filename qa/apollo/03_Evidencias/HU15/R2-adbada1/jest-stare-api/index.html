@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">5 passed, 6 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">148 passed, 149 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU15\\R2-adbada1\\jest-stare-api&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-73 HU-15 R2 · Jest API (organización, usuarios, sedes) · adbada1&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-73 HU-15 R2 · Jest API (organización, usuarios, sedes) · adbada1&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 1,
+  &quot;numPassedTestSuites&quot;: 5,
+  &quot;numPassedTests&quot;: 148,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 6,
+  &quot;numTotalTests&quot;: 149,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797260037607,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\organizacion\\clave-catalogo.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos ignora tildes, ñ, mayúsculas y espacios de más&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ignora tildes, ñ, mayúsculas y espacios de más&quot;,
+          &quot;startAt&quot;: 1797260038640
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos trata igual la tilde precompuesta y la combinada (NFC y NFD)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trata igual la tilde precompuesta y la combinada (NFC y NFD)&quot;,
+          &quot;startAt&quot;: 1797260038645
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos distingue nombres que de verdad son distintos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;distingue nombres que de verdad son distintos&quot;,
+          &quot;startAt&quot;: 1797260038649
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos cada letra con tilde tiene su letra base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 151,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cada letra con tilde tiene su letra base&quot;,
+          &quot;startAt&quot;: 1797260038650
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos la carga Excel busca con la misma clave que el índice único&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la carga Excel busca con la misma clave que el índice único&quot;,
+          &quot;startAt&quot;: 1797260038654
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-29 &#x2F; DEF-30: clave de nombres de sedes, áreas y puestos la función SQL clave_catalogo() usa las mismas letras&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la función SQL clave_catalogo() usa las mismas letras&quot;,
+          &quot;startAt&quot;: 1797260038655
+        }
+      ],
+      &quot;numPassingTests&quot;: 6,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797260038339,
+        &quot;end&quot;: 1797260038657
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\sedes\\sedes.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;estadoSede&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;estadoSede sin vigencia y activa: admite usuarios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin vigencia y activa: admite usuarios&quot;,
+          &quot;startAt&quot;: 1797260039397
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;estadoSede&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;estadoSede desactivada a mano: INACTIVA aunque esté dentro de su vigencia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;desactivada a mano: INACTIVA aunque esté dentro de su vigencia&quot;,
+          &quot;startAt&quot;: 1797260039404
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;estadoSede&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;estadoSede los días de inicio y fin cuentan como vigentes&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;los días de inicio y fin cuentan como vigentes&quot;,
+          &quot;startAt&quot;: 1797260039405
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;estadoSede&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;estadoSede PROGRAMADA antes del inicio y VENCIDA después del fin&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PROGRAMADA antes del inicio y VENCIDA después del fin&quot;,
+          &quot;startAt&quot;: 1797260039406
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;estadoSede&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;estadoSede usa la fecha de Perú (UTC-5)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;usa la fecha de Perú (UTC-5)&quot;,
+          &quot;startAt&quot;: 1797260039406
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;GuardarSedeDto&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;GuardarSedeDto solo el nombre es obligatorio&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;solo el nombre es obligatorio&quot;,
+          &quot;startAt&quot;: 1797260039408
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;GuardarSedeDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;GuardarSedeDto acepta ubicación y fechas vacías como «sin dato»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta ubicación y fechas vacías como «sin dato»&quot;,
+          &quot;startAt&quot;: 1797260039415
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;GuardarSedeDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;GuardarSedeDto exige fechas AAAA-MM-DD&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige fechas AAAA-MM-DD&quot;,
+          &quot;startAt&quot;: 1797260039416
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService CA1: registra la sede en la empresa de la sesión y la devuelve para el listado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: registra la sede en la empresa de la sesión y la devuelve para el listado&quot;,
+          &quot;startAt&quot;: 1797260039418
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService CA1: la ubicación y la vigencia son opcionales&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: la ubicación y la vigencia son opcionales&quot;,
+          &quot;startAt&quot;: 1797260039421
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService CA2: no permite un nombre ya existente (sin distinguir mayúsculas, también inactivas)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: no permite un nombre ya existente (sin distinguir mayúsculas, también inactivas)&quot;,
+          &quot;startAt&quot;: 1797260039423
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService CA2: si dos altas simultáneas pasan el chequeo, el índice único responde 409&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: si dos altas simultáneas pasan el chequeo, el índice único responde 409&quot;,
+          &quot;startAt&quot;: 1797260039449
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService CA2: al editar, el nombre no puede chocar con otra sede (sí puede conservar el suyo)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: al editar, el nombre no puede chocar con otra sede (sí puede conservar el suyo)&quot;,
+          &quot;startAt&quot;: 1797260039451
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 9,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService la fecha de fin no puede ser anterior a la de inicio&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la fecha de fin no puede ser anterior a la de inicio&quot;,
+          &quot;startAt&quot;: 1797260039453
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService rechaza fechas que no existen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza fechas que no existen&quot;,
+          &quot;startAt&quot;: 1797260039463
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService desactiva de forma lógica: solo cambia activa, nunca borra&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;desactiva de forma lógica: solo cambia activa, nunca borra&quot;,
+          &quot;startAt&quot;: 1797260039464
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService 409 si ya estaba inactiva&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 si ya estaba inactiva&quot;,
+          &quot;startAt&quot;: 1797260039467
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService una sede inactiva no recibe cambios hasta reactivarla&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;una sede inactiva no recibe cambios hasta reactivarla&quot;,
+          &quot;startAt&quot;: 1797260039468
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService no permite actuar sobre una sede de otra empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no permite actuar sobre una sede de otra empresa&quot;,
+          &quot;startAt&quot;: 1797260039470
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: SedesService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: SedesService lista con el estado calculado y la cantidad de usuarios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lista con el estado calculado y la cantidad de usuarios&quot;,
+          &quot;startAt&quot;: 1797260039471
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: catálogo de sedes para el formulario de usuario&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: catálogo de sedes para el formulario de usuario marca qué sedes admiten usuarios nuevos y ya no permite crearlas desde ahí&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;marca qué sedes admiten usuarios nuevos y ya no permite crearlas desde ahí&quot;,
+          &quot;startAt&quot;: 1797260039473
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: correcciones de QA&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: correcciones de QA ordena en español: Ñ después de N, tildes y mayúsculas juntas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ordena en español: Ñ después de N, tildes y mayúsculas juntas&quot;,
+          &quot;startAt&quot;: 1797260039477
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: correcciones de QA&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: correcciones de QA rechaza años fuera de 1900–9999 (Postgres no acepta el año 0)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza años fuera de 1900–9999 (Postgres no acepta el año 0)&quot;,
+          &quot;startAt&quot;: 1797260039477
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: correcciones de QA&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: correcciones de QA la edición admite enviar solo algunos campos, pero no un nombre vacío o null&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la edición admite enviar solo algunos campos, pero no un nombre vacío o null&quot;,
+          &quot;startAt&quot;: 1797260039479
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: correcciones de QA&quot;,
+            &quot;edición parcial&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: correcciones de QA edición parcial solo actualiza los campos enviados&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;solo actualiza los campos enviados&quot;,
+          &quot;startAt&quot;: 1797260039481
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: correcciones de QA&quot;,
+            &quot;edición parcial&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: correcciones de QA edición parcial valida una fecha de fin contra el inicio ya guardado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;valida una fecha de fin contra el inicio ya guardado&quot;,
+          &quot;startAt&quot;: 1797260039482
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-14: correcciones de QA&quot;,
+            &quot;edición parcial&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-14: correcciones de QA edición parcial null deja vacíos la ubicación y la vigencia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;null deja vacíos la ubicación y la vigencia&quot;,
+          &quot;startAt&quot;: 1797260039483
+        }
+      ],
+      &quot;numPassingTests&quot;: 27,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797260038340,
+        &quot;end&quot;: 1797260039486
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\organizacion\\organizacion.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;GuardarPuestoDto&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;GuardarPuestoDto HU-15 CA1: exige nombre y área&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-15 CA1: exige nombre y área&quot;,
+          &quot;startAt&quot;: 1797260039394
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;ActualizarPuestoDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;ActualizarPuestoDto DEF-32: areaId null responde 400 en lugar de llegar a la BD&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-32: areaId null responde 400 en lugar de llegar a la BD&quot;,
+          &quot;startAt&quot;: 1797260039408
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;ActualizarPuestoDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;ActualizarPuestoDto el área ausente se conserva&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el área ausente se conserva&quot;,
+          &quot;startAt&quot;: 1797260039410
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService CA1: registra el puesto dentro del área elegida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: registra el puesto dentro del área elegida&quot;,
+          &quot;startAt&quot;: 1797260039411
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService CA1: el área debe existir en la empresa y estar activa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: el área debe existir en la empresa y estar activa&quot;,
+          &quot;startAt&quot;: 1797260039415
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService no repite el nombre en la empresa (también por carrera en la BD)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no repite el nombre en la empresa (también por carrera en la BD)&quot;,
+          &quot;startAt&quot;: 1797260039437
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService CA2: con trabajadores asignados no se elimina&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: con trabajadores asignados no se elimina&quot;,
+          &quot;startAt&quot;: 1797260039439
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService CA2: si alguien lo asigna mientras tanto, la llave foránea lo impide igual&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: si alguien lo asigna mientras tanto, la llave foránea lo impide igual&quot;,
+          &quot;startAt&quot;: 1797260039446
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService CA2: sin trabajadores sí se elimina&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: sin trabajadores sí se elimina&quot;,
+          &quot;startAt&quot;: 1797260039448
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService CA2: un puesto con trabajadores se puede desactivar y deja de admitir usuarios nuevos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: un puesto con trabajadores se puede desactivar y deja de admitir usuarios nuevos&quot;,
+          &quot;startAt&quot;: 1797260039449
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService no cambia de área un puesto con trabajadores&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no cambia de área un puesto con trabajadores&quot;,
+          &quot;startAt&quot;: 1797260039451
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService a un puesto anterior a HU-15 (sin área) sí se le asigna una aunque tenga trabajadores&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;a un puesto anterior a HU-15 (sin área) sí se le asigna una aunque tenga trabajadores&quot;,
+          &quot;startAt&quot;: 1797260039452
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService DEF-33: no recibe un área que dejaría a sus trabajadores con un puesto de otra área&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-33: no recibe un área que dejaría a sus trabajadores con un puesto de otra área&quot;,
+          &quot;startAt&quot;: 1797260039453
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService DEF-31: si el área se elimina entre la validación y el guardado, responde 400 (no 500)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-31: si el área se elimina entre la validación y el guardado, responde 400 (no 500)&quot;,
+          &quot;startAt&quot;: 1797260039454
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 10,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService DEF-31: si el puesto se elimina mientras se edita o se borra dos veces, responde 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-31: si el puesto se elimina mientras se edita o se borra dos veces, responde 404&quot;,
+          &quot;startAt&quot;: 1797260039455
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService un puesto de otra empresa responde 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un puesto de otra empresa responde 404&quot;,
+          &quot;startAt&quot;: 1797260039465
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: PuestosService&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: PuestosService un puesto sin área o en un área inactiva no está disponible&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un puesto sin área o en un área inactiva no está disponible&quot;,
+          &quot;startAt&quot;: 1797260039466
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: AreasService&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: AreasService crea el área y no repite nombres&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;crea el área y no repite nombres&quot;,
+          &quot;startAt&quot;: 1797260039467
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: AreasService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: AreasService DEF-31: un área eliminada mientras se edita o se borra responde 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-31: un área eliminada mientras se edita o se borra responde 404&quot;,
+          &quot;startAt&quot;: 1797260039472
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: AreasService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: AreasService un área inactiva no se edita hasta reactivarla&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un área inactiva no se edita hasta reactivarla&quot;,
+          &quot;startAt&quot;: 1797260039474
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: AreasService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: AreasService con puestos o trabajadores no se elimina: solo se desactiva&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con puestos o trabajadores no se elimina: solo se desactiva&quot;,
+          &quot;startAt&quot;: 1797260039475
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: AreasService&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: AreasService un área vacía sí se elimina&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un área vacía sí se elimina&quot;,
+          &quot;startAt&quot;: 1797260039476
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: catálogos para el alta de usuarios&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: catálogos para el alta de usuarios lista puestos con su área y si admiten usuarios nuevos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lista puestos con su área y si admiten usuarios nuevos&quot;,
+          &quot;startAt&quot;: 1797260039476
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-15: catálogos para el alta de usuarios&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-15: catálogos para el alta de usuarios el alta rápida de un puesto exige el área&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el alta rápida de un puesto exige el área&quot;,
+          &quot;startAt&quot;: 1797260039477
+        }
+      ],
+      &quot;numPassingTests&quot;: 24,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797260038339,
+        &quot;end&quot;: 1797260039487
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\usuarios\\cambio-puesto\\cambio-puesto.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 impacto del cambio de puesto&quot;
+          ],
+          &quot;duration&quot;: 8,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 impacto del cambio de puesto cuenta nuevas, las que continúan, las que quedan solo para consulta y las aprobadas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cuenta nuevas, las que continúan, las que quedan solo para consulta y las aprobadas&quot;,
+          &quot;startAt&quot;: 1797260039427
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 impacto del cambio de puesto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 impacto del cambio de puesto sin puesto anterior todo lo del nuevo puesto es nuevo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin puesto anterior todo lo del nuevo puesto es nuevo&quot;,
+          &quot;startAt&quot;: 1797260039435
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 impacto del cambio de puesto&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 impacto del cambio de puesto arma el aviso para el trabajador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;arma el aviso para el trabajador&quot;,
+          &quot;startAt&quot;: 1797260039436
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 impacto del cambio de puesto&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 impacto del cambio de puesto si solo cambia la sede o el área no habla de un nuevo puesto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si solo cambia la sede o el área no habla de un nuevo puesto&quot;,
+          &quot;startAt&quot;: 1797260039442
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambiarPuestoMasivoDto&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambiarPuestoMasivoDto exige entre 1 y 200 usuarios distintos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige entre 1 y 200 usuarios distintos&quot;,
+          &quot;startAt&quot;: 1797260039443
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambioPuestoService&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambioPuestoService CA1: cambia sede, área y puesto, deja historial y avisa al usuario&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: cambia sede, área y puesto, deja historial y avisa al usuario&quot;,
+          &quot;startAt&quot;: 1797260039456
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambioPuestoService&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambioPuestoService masivo: omite a quien ya está en ese puesto, no avisa a inactivos y agrupa en un lote&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;masivo: omite a quien ya está en ese puesto, no avisa a inactivos y agrupa en un lote&quot;,
+          &quot;startAt&quot;: 1797260039464
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambioPuestoService&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambioPuestoService rechaza cambiar al propio administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza cambiar al propio administrador&quot;,
+          &quot;startAt&quot;: 1797260039467
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambioPuestoService&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambioPuestoService todo o nada: si un usuario no es de la empresa no cambia ninguno&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;todo o nada: si un usuario no es de la empresa no cambia ninguno&quot;,
+          &quot;startAt&quot;: 1797260039499
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambioPuestoService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambioPuestoService sin cambios responde 409&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin cambios responde 409&quot;,
+          &quot;startAt&quot;: 1797260039502
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambioPuestoService&quot;
+          ],
+          &quot;duration&quot;: 11,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambioPuestoService si el destino no cumple las reglas de HU-14&#x2F;15 no se toca nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si el destino no cumple las reglas de HU-14&#x2F;15 no se toca nada&quot;,
+          &quot;startAt&quot;: 1797260039504
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambioPuestoService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambioPuestoService la vista previa suma el impacto sin cambiar nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la vista previa suma el impacto sin cambiar nada&quot;,
+          &quot;startAt&quot;: 1797260039515
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-16 CambioPuestoService&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-16 CambioPuestoService el historial es solo de usuarios de la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el historial es solo de usuarios de la empresa&quot;,
+          &quot;startAt&quot;: 1797260039517
+        }
+      ],
+      &quot;numPassingTests&quot;: 13,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797260038339,
+        &quot;end&quot;: 1797260039520
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\usuarios\\usuarios.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;nombre de usuario (APO-40)&quot;
+          ],
+          &quot;duration&quot;: 8,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;nombre de usuario (APO-40) normaliza tildes y ñ&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;normaliza tildes y ñ&quot;,
+          &quot;startAt&quot;: 1797260039300
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;nombre de usuario (APO-40)&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;nombre de usuario (APO-40) propone jperez, jperezr, juan.perez y luego números&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;propone jperez, jperezr, juan.perez y luego números&quot;,
+          &quot;startAt&quot;: 1797260039309
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;nombre de usuario (APO-40)&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;nombre de usuario (APO-40) CA3: sugiere uno libre en la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA3: sugiere uno libre en la empresa&quot;,
+          &quot;startAt&quot;: 1797260039311
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;nombre de usuario (APO-40)&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;nombre de usuario (APO-40) CA-03 (DEF-05): los apellidos compuestos no se cortan en la partícula&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA-03 (DEF-05): los apellidos compuestos no se cortan en la partícula&quot;,
+          &quot;startAt&quot;: 1797260039312
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;nombre de usuario (APO-40)&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;nombre de usuario (APO-40) siempre devuelve al menos 3 caracteres&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;siempre devuelve al menos 3 caracteres&quot;,
+          &quot;startAt&quot;: 1797260039314
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto acepta datos válidos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta datos válidos&quot;,
+          &quot;startAt&quot;: 1797260039315
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto exige DNI para las altas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige DNI para las altas&quot;,
+          &quot;startAt&quot;: 1797260039321
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA&quot;,
+          &quot;startAt&quot;: 1797260039324
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto rechaza el usuario \&quot;Jperez\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el usuario \&quot;Jperez\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039325
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto rechaza el usuario \&quot;j\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el usuario \&quot;j\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039326
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto rechaza el usuario \&quot;juan perez\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el usuario \&quot;juan perez\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039327
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto rechaza el usuario \&quot;.juan\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el usuario \&quot;.juan\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039327
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto rechaza el usuario \&quot;juan-\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el usuario \&quot;juan-\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039328
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearUsuarioDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearUsuarioDto exige sede, área y puesto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige sede, área y puesto&quot;,
+          &quot;startAt&quot;: 1797260039329
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 109,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear HU-03: no crea el usuario si la empresa alcanzó su límite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-03: no crea el usuario si la empresa alcanzó su límite&quot;,
+          &quot;startAt&quot;: 1797260039330
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 60,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear DEF-31: si el puesto se elimina entre la validación y el alta, responde 400 (no 500)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-31: si el puesto se elimina entre la validación y el alta, responde 400 (no 500)&quot;,
+          &quot;startAt&quot;: 1797260039439
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 52,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear CA1: registra con contraseña temporal y ligado a la empresa de la sesión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: registra con contraseña temporal y ligado a la empresa de la sesión&quot;,
+          &quot;startAt&quot;: 1797260039499
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear CA2: no permite un DNI ya registrado en la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: no permite un DNI ya registrado en la empresa&quot;,
+          &quot;startAt&quot;: 1797260039551
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 47,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear busca el DNI solo dentro de la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;busca el DNI solo dentro de la empresa&quot;,
+          &quot;startAt&quot;: 1797260039553
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear no permite un usuario ya existente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no permite un usuario ya existente&quot;,
+          &quot;startAt&quot;: 1797260039601
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear avisa si el nombre de usuario ya está en uso, solo dentro de la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;avisa si el nombre de usuario ya está en uso, solo dentro de la empresa&quot;,
+          &quot;startAt&quot;: 1797260039602
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear busca homónimos sin distinguir mayúsculas ni espacios de más, dentro de la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;busca homónimos sin distinguir mayúsculas ni espacios de más, dentro de la empresa&quot;,
+          &quot;startAt&quot;: 1797260039603
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear rechaza DNI con número 1234567&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza DNI con número 1234567&quot;,
+          &quot;startAt&quot;: 1797260039604
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear rechaza DNI con número 1234567A&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza DNI con número 1234567A&quot;,
+          &quot;startAt&quot;: 1797260039605
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear rechaza CE con número 12345678&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza CE con número 12345678&quot;,
+          &quot;startAt&quot;: 1797260039606
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear rechaza altas con carné de extranjería&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza altas con carné de extranjería&quot;,
+          &quot;startAt&quot;: 1797260039607
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear rechaza una sede de otra empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza una sede de otra empresa&quot;,
+          &quot;startAt&quot;: 1797260039608
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear HU-14 CA3: no asigna usuarios nuevos a una sede inactiva&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-14 CA3: no asigna usuarios nuevos a una sede inactiva&quot;,
+          &quot;startAt&quot;: 1797260039609
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear HU-14 CA3: tampoco a una sede con la vigencia terminada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-14 CA3: tampoco a una sede con la vigencia terminada&quot;,
+          &quot;startAt&quot;: 1797260039610
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear HU-15: no asigna usuarios nuevos a un área o un puesto inactivos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-15: no asigna usuarios nuevos a un área o un puesto inactivos&quot;,
+          &quot;startAt&quot;: 1797260039611
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;UsuariosService.crear&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;UsuariosService.crear HU-15: el puesto debe pertenecer al área elegida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-15: el puesto debe pertenecer al área elegida&quot;,
+          &quot;startAt&quot;: 1797260039613
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI rechaza el DNI inválido \&quot;\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el DNI inválido \&quot;\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039614
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI rechaza el DNI inválido \&quot;1234567\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el DNI inválido \&quot;1234567\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039615
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI rechaza el DNI inválido \&quot;123456789\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el DNI inválido \&quot;123456789\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039615
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI rechaza el DNI inválido \&quot;1234567A\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el DNI inválido \&quot;1234567A\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039615
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI rechaza el DNI inválido 12345678&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el DNI inválido 12345678&quot;,
+          &quot;startAt&quot;: 1797260039616
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI rechaza el DNI inválido null&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza el DNI inválido null&quot;,
+          &quot;startAt&quot;: 1797260039616
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI CP-293: muestra el nuevo DNI en el perfil si antes tenía \&quot;12345678\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-293: muestra el nuevo DNI en el perfil si antes tenía \&quot;12345678\&quot;&quot;,
+          &quot;startAt&quot;: 1797260039616
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI CP-293: muestra el nuevo DNI en el perfil si antes tenía null&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-293: muestra el nuevo DNI en el perfil si antes tenía null&quot;,
+          &quot;startAt&quot;: 1797260039619
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI traduce la restricción única de la empresa a un error claro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;traduce la restricción única de la empresa a un error claro&quot;,
+          &quot;startAt&quot;: 1797260039619
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI rechaza usuarios de otra empresa y confirmaciones sobre un valor desactualizado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza usuarios de otra empresa y confirmaciones sobre un valor desactualizado&quot;,
+          &quot;startAt&quot;: 1797260039620
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña HU-03: reactivar ocupa cupo del plan; desactivar no&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-03: reactivar ocupa cupo del plan; desactivar no&quot;,
+          &quot;startAt&quot;: 1797260039622
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña HU-03: reactivar a alguien ya activo responde «ya activo» sin pasar por el límite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-03: reactivar a alguien ya activo responde «ya activo» sin pasar por el límite&quot;,
+          &quot;startAt&quot;: 1797260039623
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña CA1: desactiva de forma lógica (solo cambia activo, no borra)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: desactiva de forma lógica (solo cambia activo, no borra)&quot;,
+          &quot;startAt&quot;: 1797260039624
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña reactiva a un usuario desactivado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reactiva a un usuario desactivado&quot;,
+          &quot;startAt&quot;: 1797260039624
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña 409 si ya estaba desactivado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 si ya estaba desactivado&quot;,
+          &quot;startAt&quot;: 1797260039625
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 43,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña CA2: genera una nueva contraseña temporal y obliga a cambiarla&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: genera una nueva contraseña temporal y obliga a cambiarla&quot;,
+          &quot;startAt&quot;: 1797260039626
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 42,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña no restablece la contraseña de un usuario desactivado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no restablece la contraseña de un usuario desactivado&quot;,
+          &quot;startAt&quot;: 1797260039670
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña no permite actuar sobre un usuario de otra empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no permite actuar sobre un usuario de otra empresa&quot;,
+          &quot;startAt&quot;: 1797260039712
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-11: desactivar y restablecer contraseña&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-11: desactivar y restablecer contraseña el administrador no puede desactivarse ni restablecerse a sí mismo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el administrador no puede desactivarse ni restablecerse a sí mismo&quot;,
+          &quot;startAt&quot;: 1797260039713
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-10: buscar y filtrar usuarios&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-10: buscar y filtrar usuarios detalle 1: exige al menos un filtro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;detalle 1: exige al menos un filtro&quot;,
+          &quot;startAt&quot;: 1797260039714
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-10: buscar y filtrar usuarios&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-10: buscar y filtrar usuarios DEF-06: un nombre que queda vacío al normalizarse no cuenta como filtro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-06: un nombre que queda vacío al normalizarse no cuenta como filtro&quot;,
+          &quot;startAt&quot;: 1797260039716
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-10: buscar y filtrar usuarios&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-10: buscar y filtrar usuarios CA1: combina todos los filtros con Y y siempre dentro de la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: combina todos los filtros con Y y siempre dentro de la empresa&quot;,
+          &quot;startAt&quot;: 1797260039719
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-10: buscar y filtrar usuarios&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-10: buscar y filtrar usuarios CA1: pagina los resultados y ordena por apellidos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: pagina los resultados y ordena por apellidos&quot;,
+          &quot;startAt&quot;: 1797260039720
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-10: buscar y filtrar usuarios&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-10: buscar y filtrar usuarios limita la búsqueda del supervisor a los trabajadores de su sede y área&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limita la búsqueda del supervisor a los trabajadores de su sede y área&quot;,
+          &quot;startAt&quot;: 1797260039721
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-10: buscar y filtrar usuarios&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-10: buscar y filtrar usuarios deniega al supervisor filtrar por otra sedeId&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;deniega al supervisor filtrar por otra sedeId&quot;,
+          &quot;startAt&quot;: 1797260039722
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-10: buscar y filtrar usuarios&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-10: buscar y filtrar usuarios deniega al supervisor filtrar por otra areaId&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;deniega al supervisor filtrar por otra areaId&quot;,
+          &quot;startAt&quot;: 1797260039723
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-10: buscar y filtrar usuarios&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-10: buscar y filtrar usuarios valida los filtros&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;valida los filtros&quot;,
+          &quot;startAt&quot;: 1797260039723
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-31: catalogoEliminado&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-31: catalogoEliminado dice qué catálogo se eliminó, también desde el historial de cambios de puesto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dice qué catálogo se eliminó, también desde el historial de cambios de puesto&quot;,
+          &quot;startAt&quot;: 1797260039725
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-31: catalogoEliminado&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-31: catalogoEliminado otros errores siguen su camino&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otros errores siguen su camino&quot;,
+          &quot;startAt&quot;: 1797260039726
+        }
+      ],
+      &quot;numPassingTests&quot;: 60,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797260038339,
+        &quot;end&quot;: 1797260039729
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\usuarios\\carga\\carga-usuarios.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: validarFilas&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: validarFilas CA2: separa las filas válidas de las inválidas e indica el error de cada una&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: separa las filas válidas de las inválidas e indica el error de cada una&quot;,
+          &quot;startAt&quot;: 1797260040066
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: validarFilas&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: validarFilas omite los documentos ya registrados o repetidos en el archivo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;omite los documentos ya registrados o repetidos en el archivo&quot;,
+          &quot;startAt&quot;: 1797260040073
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: validarFilas&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: validarFilas aplica las reglas de HU-14 y HU-15: sede, área y puesto disponibles y puesto del área&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aplica las reglas de HU-14 y HU-15: sede, área y puesto disponibles y puesto del área&quot;,
+          &quot;startAt&quot;: 1797260040074
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: validarFilas&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: validarFilas compara sede, área y puesto sin tildes ni mayúsculas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;compara sede, área y puesto sin tildes ni mayúsculas&quot;,
+          &quot;startAt&quot;: 1797260040074
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: validarFilas&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: validarFilas genera usuarios únicos y respeta los escritos en el archivo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;genera usuarios únicos y respeta los escritos en el archivo&quot;,
+          &quot;startAt&quot;: 1797260040075
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: validarFilas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: validarFilas valida el correo y que no se repita&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;valida el correo y que no se repita&quot;,
+          &quot;startAt&quot;: 1797260040075
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: validarFilas&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: validarFilas quita espacios y pasa a mayúsculas el documento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;quita espacios y pasa a mayúsculas el documento&quot;,
+          &quot;startAt&quot;: 1797260040077
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: leerFilas&quot;
+          ],
+          &quot;duration&quot;: 53,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: leerFilas lee las filas por el título de sus columnas e ignora vacías y la de ejemplo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lee las filas por el título de sus columnas e ignora vacías y la de ejemplo&quot;,
+          &quot;startAt&quot;: 1797260040078
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: leerFilas&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: leerFilas recupera los ceros de un DNI que Excel guardó como número, pero no de uno escrito como texto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;recupera los ceros de un DNI que Excel guardó como número, pero no de uno escrito como texto&quot;,
+          &quot;startAt&quot;: 1797260040131
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: leerFilas&quot;
+          ],
+          &quot;duration&quot;: 848,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: leerFilas CA3: rechaza más de 5,000 filas indicando el límite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA3: rechaza más de 5,000 filas indicando el límite&quot;,
+          &quot;startAt&quot;: 1797260040143
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: leerFilas&quot;
+          ],
+          &quot;duration&quot;: 1380,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: leerFilas acepta exactamente 5,000 filas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta exactamente 5,000 filas&quot;,
+          &quot;startAt&quot;: 1797260040991
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: leerFilas&quot;
+          ],
+          &quot;duration&quot;: 51,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: leerFilas exige las columnas obligatorias y un .xlsx&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige las columnas obligatorias y un .xlsx&quot;,
+          &quot;startAt&quot;: 1797260042372
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: CargaUsuariosService&quot;
+          ],
+          &quot;duration&quot;: 87,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: CargaUsuariosService CA1: la plantilla trae las columnas requeridas y una fila de ejemplo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: la plantilla trae las columnas requeridas y una fila de ejemplo&quot;,
+          &quot;startAt&quot;: 1797260042423
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: CargaUsuariosService&quot;
+          ],
+          &quot;duration&quot;: 2777,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: CargaUsuariosService CA2 y CA4: crea solo las válidas y resume creados, omitidos y con error&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2 y CA4: crea solo las válidas y resume creados, omitidos y con error&quot;,
+          &quot;startAt&quot;: 1797260042511
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: CargaUsuariosService&quot;
+          ],
+          &quot;duration&quot;: 6153,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {}
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: thrown: \&quot;Exceeded timeout of 5000 ms for a test.\nAdd a timeout value to this test to increase the timeout, if this is a long-running test. See https:&#x2F;&#x2F;jestjs.io&#x2F;docs&#x2F;api#testname-fn-timeout.\&quot;\n    at _getError (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1985:12)\n    at Array.map (&lt;anonymous&gt;)\n    at makeSingleTestResult (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1915:38)\n    at makeTestResults (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1945:26)\n    at makeRunResult (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1876:18)\n    at run (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:797:35)\n    at runAndTransformResultsToJestFormat (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:2300:21)\n    at jestAdapter (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\runner.js:111:19)\n    at runTestInternal (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\testWorker.js:247:16)\n    at runTest (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\testWorker.js:315:7)\n    at Object.worker (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\testWorker.js:479:12)\n\n[cause]: Error: thrown: \&quot;Exceeded timeout of 5000 ms for a test.\nAdd a timeout value to this test to increase the timeout, if this is a long-running test. See https:&#x2F;&#x2F;jestjs.io&#x2F;docs&#x2F;api#testname-fn-timeout.\&quot;\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\usuarios\\carga\\carga-usuarios.spec.ts:330:3\n    at _dispatchDescribe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:626:26)\n    at describe (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:594:44)\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\usuarios\\carga\\carga-usuarios.spec.ts:234:1)\n    at ModuleExecutor.exec (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:3055:26)\n    at CjsLoader.loadModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:440:36)\n    at CjsLoader.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:335:12)\n    at Runtime.requireModule (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runtime@30.5.2_supports-color@8.1.1\\node_modules\\jest-runtime\\build\\index.js:4981:27)\n    at jestAdapter (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\runner.js:96:13)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)\n    at runTestInternal (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\testWorker.js:247:16)\n    at runTest (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\testWorker.js:315:7)\n    at Object.worker (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\testWorker.js:479:12)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HU-09: CargaUsuariosService entrega las contraseñas en un Excel cifrado que solo abre con la clave&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;entrega las contraseñas en un Excel cifrado que solo abre con la clave&quot;,
+          &quot;startAt&quot;: 1797260045289
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: CargaUsuariosService&quot;
+          ],
+          &quot;duration&quot;: 2991,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: CargaUsuariosService si otra persona registra un dato igual mientras tanto, solo esa fila queda con error&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si otra persona registra un dato igual mientras tanto, solo esa fila queda con error&quot;,
+          &quot;startAt&quot;: 1797260051449
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: CargaUsuariosService&quot;
+          ],
+          &quot;duration&quot;: 2462,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: CargaUsuariosService DEF-31: si eliminan el puesto mientras se procesa, esa fila queda con error (no 500)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-31: si eliminan el puesto mientras se procesa, esa fila queda con error (no 500)&quot;,
+          &quot;startAt&quot;: 1797260054441
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: CargaUsuariosService&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: CargaUsuariosService HU-03: si el lote no cabe en el plan se rechaza entero, sin crear a nadie&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;HU-03: si el lote no cabe en el plan se rechaza entero, sin crear a nadie&quot;,
+          &quot;startAt&quot;: 1797260056904
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-09: CargaUsuariosService&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-09: CargaUsuariosService sin archivo responde 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin archivo responde 400&quot;,
+          &quot;startAt&quot;: 1797260056923
+        }
+      ],
+      &quot;numPassingTests&quot;: 18,
+      &quot;numFailingTests&quot;: 1,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● HU-09: CargaUsuariosService › entrega las contraseñas en un Excel cifrado que solo abre con la clave\n\n    thrown: \&quot;Exceeded timeout of 5000 ms for a test.\n    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https:&#x2F;&#x2F;jestjs.io&#x2F;docs&#x2F;api#testname-fn-timeout.\&quot;\n\n      at _getError (..&#x2F;..&#x2F;..&#x2F;node_modules&#x2F;.pnpm&#x2F;jest-circus@30.5.2_supports-color@8.1.1&#x2F;node_modules&#x2F;jest-circus&#x2F;build&#x2F;jestAdapterInit.js:1985:12)\n          at Array.map (&lt;anonymous&gt;)\n\n    Cause:\n        thrown: \&quot;Exceeded timeout of 5000 ms for a test.\n        Add a timeout value to this test to increase the timeout, if this is a long-running test. See https:&#x2F;&#x2F;jestjs.io&#x2F;docs&#x2F;api#testname-fn-timeout.\&quot;\n\n        \u001b[0m \u001b[90m 328 |\u001b[39m   })\u001b[33m;\u001b[39m\n         \u001b[90m 329 |\u001b[39m\n        \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 330 |\u001b[39m   it(\u001b[32m&#39;entrega las contraseñas en un Excel cifrado que solo abre con la clave&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n         \u001b[90m     |\u001b[39m   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n         \u001b[90m 331 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m subir([fila()])\u001b[33m;\u001b[39m\n         \u001b[90m 332 |\u001b[39m     \u001b[36mconst\u001b[39m cifrado \u001b[33m&#x3D;\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39m\u001b[36mfrom\u001b[39m(r\u001b[33m.\u001b[39mcontrasenas\u001b[33m!\u001b[39m\u001b[33m.\u001b[39marchivo\u001b[33m,\u001b[39m \u001b[32m&#39;base64&#39;\u001b[39m)\u001b[33m;\u001b[39m\n         \u001b[90m 333 |\u001b[39m     expect(officeCrypto\u001b[33m.\u001b[39misEncrypted(cifrado))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m\n\n          at usuarios&#x2F;carga&#x2F;carga-usuarios.spec.ts:330:3\n          at Object.&lt;anonymous&gt; (usuarios&#x2F;carga&#x2F;carga-usuarios.spec.ts:234:1)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797260038339,
+        &quot;end&quot;: 1797260056953
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

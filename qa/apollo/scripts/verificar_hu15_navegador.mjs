@@ -11,7 +11,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? 'playwright');
 const salida = resolve(process.argv[2] ?? 'qa/apollo/03_Evidencias/HU15/R1');
 mkdirSync(salida, { recursive: true });
 const PASS = readFileSync('.env.qa.ui', 'utf8').match(/^QA_UI_PASSWORD=(.*)$/m)[1].replace(/^"|"\r?$|\r$/g, '');
-const web = 'http://localhost:4173';
+const web = process.env.QA_WEB ?? 'http://localhost:4173';
 
 const resultados = [];
 function check(cp, nombre, esperado, obtenido, ok, evidencia = '') {
