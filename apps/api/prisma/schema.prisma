@@ -828,6 +828,10 @@ model AvanceCapacitacion {
   certificadoDatos    Json?        @map("certificado_datos")
   firmaCierre         String?      @map("firma_cierre")
   reiniciadoEn        DateTime?    @map("reiniciado_en")
+  /// HU-47: último punto del recorrido (sección, posición en video/diapositivas,
+  /// minijuego en curso y respuestas) para retomar desde cualquier dispositivo.
+  puntoGuardado       Json?        @map("punto_guardado")
+  puntoGuardadoEn     DateTime?    @map("punto_guardado_en")
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
   usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)

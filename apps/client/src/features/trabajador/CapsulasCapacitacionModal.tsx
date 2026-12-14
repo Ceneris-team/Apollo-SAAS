@@ -15,16 +15,27 @@ import {
   Sun,
   Video,
 } from 'lucide-react'
-import type { CapsulasDeMiCapacitacionDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
+import type {
+  CapsulasDeMiCapacitacionDto,
+  PosicionSeccionDto,
+  PuntoGuardadoDto,
+} from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
+import { unirPuntos, type Progreso, type ProgresoLocal } from './puntoGuardado'
 import type { RecorridoDto } from '@apollo/shared/src/dtos/capsula.dto'
 import type { OpcionesReproductorDto } from '@apollo/shared/src/dtos/revision-curso.dto'
 import type { EvaluatedGame } from '@apollo/schemas'
+import type { BorradorJuego } from '../player/juegos/JuegoTrabajadorPage'
 import type { RespuestasPantalla } from '../admin/capacitaciones/PantallaCursoPage'
 import { Modal } from '../../shared/components/ui/Modal'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { preguntasApi } from '../preguntas/preguntas'
 import './curso-flotante.css'
+
+/** HU-47 CA1: cada cuánto se guarda el avance mientras el trabajador avanza. */
+export const INTERVALO_GUARDADO_MS = 10_000
+/** Límite del navegador para enviar con `keepalive` al cerrar la página. */
+const MAX_KEEPALIVE = 60_000
 
 const Juego = lazy(() => import('../player/juegos/JuegoTrabajadorPage'))
 const Pantalla = lazy(() => import('../admin/capacitaciones/PantallaCursoPage'))
@@ -52,7 +63,6 @@ type Recorrido = {
   intento?: string
   puedeReintentar?: boolean
 }
-type Progreso = { completadas: string[]; respuestas: Record<string, RespuestasPantalla> }
 const sinProgreso: Progreso = { completadas: [], respuestas: {} }
 const opcionesIniciales = { permitirRetroceder: true, permitirRepetirJuegos: false }
 
@@ -69,16 +79,17 @@ function pasosDe(recorrido: Recorrido): Paso[] {
   ]
 }
 
-function leerProgreso(clave: string | undefined): Progreso {
+function leerProgreso(clave: string | undefined): ProgresoLocal {
   if (!clave) return sinProgreso
   try {
-    const datos = JSON.parse(localStorage.getItem(clave) ?? 'null') as Progreso | null
+    const datos = JSON.parse(localStorage.getItem(clave) ?? 'null') as ProgresoLocal | null
     if (datos && Array.isArray(datos.completadas) && datos.respuestas) return datos
   } catch {
     // El navegador puede impedir el acceso al almacenamiento.
   }
   return sinProgreso
 }
+
 const iconos = { VIDEO: Video, DIAPOSITIVAS: Presentation, JUEGO: Gamepad2, PREGUNTAS: CircleHelp }
 const nombres = {
   VIDEO: 'Video',
@@ -117,7 +128,8 @@ export function CapsulasCapacitacionModal({
   preguntas,
 }: {
   capacitacion: CursoSeleccionado | null
-  onCerrar: () => void
+  /** `guardado` se resuelve cuando el servidor ya tiene el último punto (HU-47). */
+  onCerrar: (guardado?: Promise<void>) => void
   espacio?: Espacio
   preguntas?: PreguntaDto[]
 }) {
@@ -141,7 +153,8 @@ function Reproductor({
   curso: CursoSeleccionado
   espacio: Espacio
   preguntas?: PreguntaDto[]
-  onCerrar: () => void
+  /** `guardado` se resuelve cuando el servidor ya tiene el último punto (HU-47). */
+  onCerrar: (guardado?: Promise<void>) => void
 }) {
   const [recorrido, setRecorrido] = useState<Recorrido | null>(null)
   const [seleccion, setSeleccion] = useState(curso.capsulaId)
@@ -164,6 +177,13 @@ function Reproductor({
   const [errorCierre, setErrorCierre] = useState('')
   const tituloPaso = useRef<HTMLHeadingElement>(null)
   const cuerpoPaso = useRef<HTMLDivElement>(null)
+  /** HU-47: posición dentro de cada sección (cambia seguido: no re-renderiza). */
+  const posiciones = useRef<Record<string, PosicionSeccionDto>>({})
+  /** HU-47: hay cambios sin enviar al servidor. */
+  const sucio = useRef(false)
+  const enviando = useRef(false)
+  /** El intento terminó o cambió: ya no se guarda nada. */
+  const sinGuardar = useRef(false)
   const cursoId = curso.id
   const vistaPrevia = espacio !== 'trabajador'
   const usuarioId = vistaPrevia ? undefined : obtenerUsuarioSesion()?.id
@@ -199,7 +219,13 @@ function Reproductor({
           })
         } else {
           const trabajador = body as CapsulasDeMiCapacitacionDto
-          const anterior = leerProgreso(claveBase && claveProgreso(claveBase, trabajador))
+          const anterior = unirPuntos(
+            leerProgreso(claveBase && claveProgreso(claveBase, trabajador)),
+            trabajador.puntoGuardado,
+          )
+          posiciones.current = anterior.posiciones
+          sucio.current = false
+          sinGuardar.current = !!trabajador.puedeReintentar
           const pasos = pasosDe(trabajador)
           const juegos = new Set(trabajador.juegosCompletados)
           const completadas = pasos
@@ -209,20 +235,23 @@ function Reproductor({
             .map(({ id }) => id)
           const pendiente = pasos.findIndex(({ id }) => !completadas.includes(id))
           const disponible = pendiente === -1 ? pasos.length - 1 : pendiente
-          const solicitado = pasos.findIndex(({ id }) => id === curso.capsulaId)
+          const pedido = pasos.findIndex(({ id }) => id === curso.capsulaId)
+          // HU-47 CA2: sin una sección pedida, se continúa donde quedó (en cualquier dispositivo).
+          const solicitado =
+            pedido !== -1 ? pedido : pasos.findIndex(({ id }) => id === anterior.seccionId)
           const permiteVolver = trabajador.opcionesReproductor?.permitirRetroceder ?? true
           const abrirSolicitado =
             solicitado !== -1 &&
             solicitado <= disponible &&
             (permiteVolver || solicitado === disponible)
-          if (solicitado !== -1 && !abrirSolicitado) {
+          if (pedido !== -1 && !abrirSolicitado) {
             setAviso(
               permiteVolver
                 ? 'Continúa desde la primera sección pendiente.'
                 : 'El curso se abre en la sección donde puedes continuar.',
             )
           }
-          setProgreso({ ...anterior, completadas })
+          setProgreso({ completadas, respuestas: anterior.respuestas })
           setSeleccion(pasos[abrirSolicitado ? solicitado : disponible]?.id)
           setRecorrido(trabajador)
         }
@@ -233,14 +262,105 @@ function Reproductor({
     return () => controller.abort()
   }, [cursoId, curso.capsulaId, claveBase, recarga, vistaPrevia])
 
-  useEffect(() => {
+  // Últimos valores para guardar desde temporizadores y eventos de salida.
+  const actual = useRef({ recorrido, seleccion, progreso })
+  actual.current = { recorrido, seleccion, progreso }
+
+  const guardarCopiaLocal = useCallback(() => {
+    const { recorrido, seleccion, progreso } = actual.current
     if (!recorrido || !claveBase) return
     try {
-      localStorage.setItem(claveProgreso(claveBase, recorrido), JSON.stringify(progreso))
+      const copia: ProgresoLocal = {
+        ...progreso,
+        seccionId: seleccion,
+        posiciones: posiciones.current,
+      }
+      localStorage.setItem(claveProgreso(claveBase, recorrido), JSON.stringify(copia))
     } catch {
       // El progreso sigue disponible mientras el reproductor está abierto.
     }
-  }, [claveBase, progreso, recorrido])
+  }, [claveBase])
+
+  /** HU-47 CA1: envía el punto actual al servidor si hubo cambios. */
+  const guardarAvance = useCallback(
+    (alSalir = false): Promise<void> => {
+      const { recorrido, seleccion, progreso } = actual.current
+      const nada = Promise.resolve()
+      if (vistaPrevia || !recorrido?.versionRecorrido || sinGuardar.current) return nada
+      if (!sucio.current || (enviando.current && !alSalir)) return nada
+      guardarCopiaLocal()
+      const punto: PuntoGuardadoDto = {
+        version: recorrido.versionRecorrido,
+        ...(recorrido.intento ? { intento: recorrido.intento } : {}),
+        ...(seleccion ? { seccionId: seleccion } : {}),
+        completadas: progreso.completadas,
+        respuestas: progreso.respuestas,
+        posiciones: posiciones.current,
+      }
+      const cuerpo = JSON.stringify(punto)
+      sucio.current = false
+      enviando.current = true
+      return apiFetch(`/api/mis-capacitaciones/${cursoId}/avance`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: cuerpo,
+        // Al cerrar la pestaña el navegador termina el envío aunque la página se vaya.
+        keepalive: alSalir && cuerpo.length < MAX_KEEPALIVE,
+      })
+        .then((respuesta) => {
+          // 409: cambió el intento o el recorrido; 403: ya no puede avanzar. No se reintenta.
+          if (respuesta.status === 409 || respuesta.status === 403) sinGuardar.current = true
+          else if (!respuesta.ok) sucio.current = true
+        })
+        .catch(() => {
+          sucio.current = true
+        })
+        .finally(() => {
+          enviando.current = false
+        })
+    },
+    [cursoId, vistaPrevia, guardarCopiaLocal],
+  )
+
+  /** CA1: al salir de la capacitación se guarda antes de que el curso recargue su avance. */
+  const cerrar = () => onCerrar(guardarAvance(true))
+
+  // Cada cambio de sección, completado o respuesta queda pendiente de guardar.
+  useEffect(() => {
+    if (!recorrido) return
+    sucio.current = true
+    guardarCopiaLocal()
+  }, [recorrido, seleccion, progreso, guardarCopiaLocal])
+
+  useEffect(() => {
+    if (vistaPrevia) return
+    const reloj = setInterval(() => guardarAvance(), INTERVALO_GUARDADO_MS)
+    const alOcultar = () => {
+      if (document.visibilityState === 'hidden') guardarAvance(true)
+    }
+    const alSalir = () => guardarAvance(true)
+    document.addEventListener('visibilitychange', alOcultar)
+    window.addEventListener('pagehide', alSalir)
+    return () => {
+      clearInterval(reloj)
+      document.removeEventListener('visibilitychange', alOcultar)
+      window.removeEventListener('pagehide', alSalir)
+      // CA1: al salir de la capacitación (cerrar el reproductor) también se guarda.
+      guardarAvance(true)
+    }
+  }, [guardarAvance, vistaPrevia])
+
+  const posicionar = useCallback((id: string, cambio: PosicionSeccionDto | null) => {
+    const previa = posiciones.current[id]
+    const nueva = { ...previa, ...cambio }
+    if (cambio === null) {
+      if (!previa?.juego) return
+      delete nueva.juego
+    }
+    if (JSON.stringify(nueva) === JSON.stringify(previa)) return
+    posiciones.current = { ...posiciones.current, [id]: nueva }
+    sucio.current = true
+  }, [])
 
   const pasos = recorrido ? pasosDe(recorrido) : []
   const indice = seleccion ? pasos.findIndex(({ id }) => id === seleccion) : 0
@@ -280,7 +400,7 @@ function Reproductor({
 
   async function finalizar() {
     if (vistaPrevia) {
-      onCerrar()
+      cerrar()
       return
     }
     if (guardandoCierre || totalCompletadas !== pasos.length) return
@@ -303,6 +423,8 @@ function Reproductor({
       })
       const datos = await respuesta.json().catch(() => null)
       if (!respuesta.ok) throw new Error(datos?.message ?? 'No se pudo guardar la finalización.')
+      // HU-47: el intento terminó; el punto guardado ya no se usa.
+      sinGuardar.current = true
       setCierre(datos)
     } catch (fallo) {
       setErrorCierre(fallo instanceof Error ? fallo.message : 'No se pudo guardar la finalización.')
@@ -348,7 +470,7 @@ function Reproductor({
   return (
     <Modal
       abierto
-      onCerrar={onCerrar}
+      onCerrar={cerrar}
       ancho={1440}
       titulo={recorrido?.titulo ?? curso.titulo ?? 'Capacitación'}
       subtitulo={vistaPrevia ? 'Vista previa del curso' : 'Recorrido de la capacitación'}
@@ -444,7 +566,7 @@ function Reproductor({
                 Ver certificado
               </a>
             )}
-            <button type="button" className="curso-boton" onClick={onCerrar}>
+            <button type="button" className="curso-boton" onClick={cerrar}>
               Volver a mis capacitaciones
             </button>
           </div>
@@ -635,6 +757,8 @@ function Reproductor({
                       }}
                       alCompletar={completar}
                       completado={completadas.has(paso.id)}
+                      posicion={posiciones.current[paso.id]}
+                      alPosicionar={posicionar}
                     />
                   </div>
                 </Suspense>
@@ -663,6 +787,8 @@ function ContenidoPaso({
   alCalificar,
   alCompletar,
   completado,
+  posicion,
+  alPosicionar,
 }: {
   cursoId: string
   paso: Paso
@@ -675,7 +801,23 @@ function ContenidoPaso({
   alCalificar: (resultado: EvaluatedGame) => void
   alCompletar: () => void
   completado: boolean
+  /** HU-47: dónde quedó en esta sección. */
+  posicion?: PosicionSeccionDto
+  alPosicionar: (id: string, cambio: PosicionSeccionDto | null) => void
 }) {
+  const id = paso.id
+  const alCambiarDiapositiva = useCallback(
+    (diapositiva: number) => alPosicionar(id, { diapositiva }),
+    [id, alPosicionar],
+  )
+  const alCambiarJuego = useCallback(
+    (juego: BorradorJuego | null) => alPosicionar(id, juego && { juego }),
+    [id, alPosicionar],
+  )
+  const alAvanzarVideo = useCallback(
+    (video: { segundo: number; respondidas: string[] }) => alPosicionar(id, video),
+    [id, alPosicionar],
+  )
   if (paso.tipo === 'PREGUNTAS' || (paso.tipo === 'DIAPOSITIVAS' && paso.pantalla)) {
     return (
       <Pantalla
@@ -700,11 +842,20 @@ function ContenidoPaso({
         permitirRepetir={opciones.permitirRepetirJuegos}
         resultadoInicial={resultado}
         alCompletar={alCalificar}
+        borrador={posicion?.juego}
+        alCambiarBorrador={alCambiarJuego}
       />
     )
   if (paso.tipo === 'DIAPOSITIVAS')
     return (
-      <Diapositivas cursoId={cursoId} capsulaId={paso.id} integrado alCompletar={alCompletar} />
+      <Diapositivas
+        cursoId={cursoId}
+        capsulaId={paso.id}
+        integrado
+        alCompletar={alCompletar}
+        diapositivaInicial={posicion?.diapositiva}
+        alCambiarDiapositiva={alCambiarDiapositiva}
+      />
     )
   if (espacio !== 'trabajador')
     return (
@@ -713,6 +864,8 @@ function ContenidoPaso({
         capsulaId={paso.id}
         preguntas={preguntas}
         alCompletar={alCompletar}
+        posicion={posicion}
+        alAvanzar={alAvanzarVideo}
       />
     )
   return (
@@ -732,11 +885,15 @@ function VideoCurso({
   capsulaId,
   preguntas,
   alCompletar,
+  posicion,
+  alAvanzar,
 }: {
   cursoId: string
   capsulaId: string
   preguntas?: PreguntaDto[]
   alCompletar: () => void
+  posicion?: PosicionSeccionDto
+  alAvanzar?: (video: { segundo: number; respondidas: string[] }) => void
 }) {
   const [banco, setBanco] = useState<PreguntaDto[]>()
   const [error, setError] = useState('')
@@ -776,6 +933,8 @@ function VideoCurso({
       capsulaId={capsulaId}
       preguntas={disponibles}
       alCompletar={alCompletar}
+      posicionInicial={posicion}
+      alAvanzar={alAvanzar}
     />
   )
 }

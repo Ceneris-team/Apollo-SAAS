@@ -20,6 +20,8 @@ function SeleccionPasos({
   config,
   onSubmit,
   permitirRetroceder,
+  borrador,
+  alCambiarBorrador,
 }: TemplateProps & { templateId: SeleccionPublica['templateId'] }) {
   const actividad = seleccionPublicaSchema.parse({
     templateId,
@@ -28,10 +30,15 @@ function SeleccionPasos({
     assets,
     config,
   })
-  const [respuestas, setRespuestas] = useState<RespuestaSeleccion>([])
-  const [indice, setIndice] = useState(0)
-  const [enviado, setEnviado] = useState(false)
   const { items, opciones, segundos } = actividad.data
+  // HU-47: retoma las respuestas confirmadas y la pregunta donde quedó.
+  const [inicial] = useState(() => seleccionGuardada(borrador, items))
+  const [respuestas, setRespuestas] = useState<RespuestaSeleccion>(inicial.respuestas)
+  const [indice, setIndice] = useState(inicial.indice)
+  const [enviado, setEnviado] = useState(false)
+  useEffect(() => {
+    if (!enviado) alCambiarBorrador?.({ respuestas, indice })
+  }, [respuestas, indice, enviado, alCambiarBorrador])
   const item = items[indice]
   if (enviado) return <p role="status">Enviando respuestas…</p>
   const anterior = respuestas[indice]
@@ -138,4 +145,31 @@ function Decision({
       </button>
     </fieldset>
   )
+}
+
+/** HU-47: valida el borrador contra las preguntas y opciones vigentes del juego. */
+function seleccionGuardada(
+  borrador: unknown,
+  items: SeleccionPublica['data']['items'],
+): { respuestas: RespuestaSeleccion; indice: number } {
+  const vacio = { respuestas: [], indice: 0 }
+  if (!borrador || typeof borrador !== 'object') return vacio
+  const { respuestas, indice } = borrador as { respuestas?: unknown; indice?: unknown }
+  if (!Array.isArray(respuestas)) return vacio
+  const validas: RespuestaSeleccion = []
+  for (const [i, item] of items.entries()) {
+    const r = respuestas[i] as { itemId?: unknown; opcionId?: unknown } | undefined
+    if (
+      !r ||
+      r.itemId !== item.id ||
+      (r.opcionId !== null &&
+        (typeof r.opcionId !== 'string' || !item.opcionesIds.includes(r.opcionId)))
+    )
+      break
+    validas.push({ itemId: item.id, opcionId: r.opcionId as string | null })
+  }
+  // Nunca se salta una pregunta sin responder ni se pasa de la última.
+  const tope = Math.min(validas.length, items.length - 1)
+  const elegido = typeof indice === 'number' && Number.isInteger(indice) ? indice : tope
+  return { respuestas: validas, indice: Math.max(0, Math.min(elegido, tope)) }
 }

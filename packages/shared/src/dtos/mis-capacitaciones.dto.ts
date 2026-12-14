@@ -67,8 +67,49 @@ export interface MisCapacitacionesDto {
   capacitaciones: MiCapacitacionDto[]
 }
 
+/** HU-47: dónde quedó el trabajador dentro de una sección. */
+export interface PosicionSeccionDto {
+  /** Video: segundo donde quedó. */
+  segundo?: number
+  /** Video: preguntas ancladas ya respondidas. */
+  respondidas?: string[]
+  /** Diapositivas: número de la diapositiva abierta (desde 1). */
+  diapositiva?: number
+  /** Minijuego a medio jugar (atado a la revisión publicada). */
+  juego?: { revisionId: string; estado: unknown }
+}
+
+/**
+ * HU-47: último punto guardado del recorrido (PUT /mis-capacitaciones/:id/avance).
+ * Solo vale para la misma `version` del recorrido y el mismo `intento`.
+ */
+export interface PuntoGuardadoDto {
+  version: string
+  intento?: string
+  /** Sección abierta al guardar. */
+  seccionId?: string
+  completadas: string[]
+  /** Respuestas de las pantallas de preguntas, por sección. */
+  respuestas: Record<
+    string,
+    Record<
+      string,
+      {
+        ids: string[]
+        correcta: boolean
+        respuestas: string[]
+        opcionesCorrectas?: string[]
+        explicacion: string
+      }
+    >
+  >
+  posiciones: Record<string, PosicionSeccionDto>
+}
+
 /** DEF-16: GET /mis-capacitaciones/:id/capsulas. */
 export interface CapsulasDeMiCapacitacionDto {
+  /** HU-47: último punto guardado desde cualquier dispositivo. */
+  puntoGuardado?: PuntoGuardadoDto
   preguntasSueltas?: number
   opcionesReproductor?: import('./revision-curso.dto.js').OpcionesReproductorDto
   juegosCompletados?: string[]

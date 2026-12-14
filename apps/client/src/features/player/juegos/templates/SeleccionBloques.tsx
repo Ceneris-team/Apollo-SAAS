@@ -3,7 +3,14 @@ import type { TemplateProps } from '../engine/TemplateRegistry'
 import { Clasificacion } from '../clasificacion/Clasificacion'
 import { Emparejar } from '../emparejar/Emparejar'
 
-export function ClasificarBloques({ data, assets, config, onSubmit }: TemplateProps) {
+export function ClasificarBloques({
+  data,
+  assets,
+  config,
+  onSubmit,
+  borrador,
+  alCambiarBorrador,
+}: TemplateProps) {
   const actividad = seleccionPublicaSchema.parse({
     templateId: 'classify_blocks',
     version: '1.0',
@@ -15,11 +22,20 @@ export function ClasificarBloques({ data, assets, config, onSubmit }: TemplatePr
     <Clasificacion
       juego={{ columnas: actividad.data.opciones, tarjetas: actividad.data.items }}
       onVerify={onSubmit}
+      borrador={borrador}
+      alCambiar={alCambiarBorrador}
     />
   )
 }
 
-export function EmparejarBloques({ data, assets, config, onSubmit }: TemplateProps) {
+export function EmparejarBloques({
+  data,
+  assets,
+  config,
+  onSubmit,
+  borrador,
+  alCambiarBorrador,
+}: TemplateProps) {
   const actividad = seleccionPublicaSchema.parse({
     templateId: 'match_pairs',
     version: '1.0',
@@ -41,6 +57,8 @@ export function EmparejarBloques({ data, assets, config, onSubmit }: TemplatePro
         })),
       }}
       onVerify={onSubmit}
+      borrador={borrador}
+      alCambiar={alCambiarBorrador}
     />
   )
 }
