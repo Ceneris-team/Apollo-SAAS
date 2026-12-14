@@ -14,6 +14,16 @@ export const TOLERANCIA_BUSQUEDA = 0.5
 export const HOLGURA_NATURAL = 0.75
 /** Cada cuánto se informa el avance al servidor mientras reproduce (milisegundos). */
 export const INTERVALO_REPORTE_MS = 10_000
+/**
+ * Lo máximo que se deja avanzar sin que el servidor haya guardado el avance.
+ * El servidor reconoce hasta ~35 s por reporte (TOPE_INTERVALO_SEG en la API):
+ * si se acumulara más sin conexión, lo rechazaría y el trabajador perdería lo visto.
+ */
+export const MAXIMO_SIN_GUARDAR_SEG = 20
+/** Tiempo máximo de espera de un reporte antes de darlo por perdido (milisegundos). */
+export const ESPERA_REPORTE_MS = 15_000
+/** Cada cuánto se reintenta guardar mientras el video está en pausa por falta de conexión. */
+export const REINTENTO_GUARDADO_MS = 4_000
 
 const acotar = (t: number, f: Fragmento) => Math.min(f.finSeg, Math.max(f.inicioSeg, t))
 
@@ -54,6 +64,14 @@ export function maximoTrasLectura(
     anterior.t <= maximo + TOLERANCIA_BUSQUEDA
   if (!natural || actual.t <= maximo) return maximo
   return Math.min(f.finSeg, actual.t)
+}
+
+/**
+ * true si lo visto en el reproductor supera lo guardado en el servidor en más de
+ * lo que el servidor aceptaría de una vez: hay que pausar hasta poder guardarlo.
+ */
+export function excedeSinGuardar(maximo: number, guardado: number) {
+  return maximo - guardado > MAXIMO_SIN_GUARDAR_SEG
 }
 
 /** Lo visto dentro del fragmento, de 0 a 1, para la barra de avance. */

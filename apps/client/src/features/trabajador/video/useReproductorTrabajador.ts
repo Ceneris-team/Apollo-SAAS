@@ -3,9 +3,12 @@ import type { AvanceVideoActualDto } from '@apollo/shared/src/dtos/mis-capacitac
 import { apiFetch } from '../../../shared/lib/sesion'
 import {
   destinoBusqueda,
+  ESPERA_REPORTE_MS,
+  excedeSinGuardar,
   INTERVALO_REPORTE_MS,
   maximoTrasLectura,
   posicionInicial,
+  REINTENTO_GUARDADO_MS,
   TOLERANCIA_BUSQUEDA,
   type Fragmento,
   type Lectura,
@@ -40,6 +43,10 @@ export function useReproductorTrabajador({
   const [registra, setRegistra] = useState(true)
   const [mensajeRegistro, setMensajeRegistro] = useState('')
   const [aviso, setAviso] = useState<Aviso>(null)
+  /** Pausado porque hay demasiado avance sin guardar (sin conexión o servidor caído). */
+  const [esperandoGuardado, setEsperandoGuardado] = useState(false)
+  /** Un reporte falló por red o servidor y queda avance por guardar: se reintenta solo. */
+  const [reintentando, setReintentando] = useState(false)
 
   // Estado que leen los manejadores de eventos sin volver a suscribirse.
   const maximoRef = useRef(0)
@@ -53,6 +60,8 @@ export function useReproductorTrabajador({
   /** Cargas del archivo: al renovar la fuente (firma nueva) se retoma donde iba. */
   const cargasRef = useRef(0)
   const iniciadoRef = useRef(false)
+  /** El video lo pausó el reproductor por falta de guardado (se reanuda al guardar). */
+  const pausadoPorGuardadoRef = useRef(false)
 
   const fijarMaximo = useCallback((valor: number) => {
     maximoRef.current = valor
@@ -72,11 +81,28 @@ export function useReproductorTrabajador({
     setRegistra(inicial.registra)
   }, [inicial, fragmento, fijarMaximo])
 
+  /** Hay más avance sin guardar del que el servidor aceptaría de una vez. */
+  const debeEsperar = useCallback(
+    () =>
+      registraRef.current &&
+      !completadaRef.current &&
+      excedeSinGuardar(maximoRef.current, enviadoRef.current),
+    [],
+  )
+
   const enviar = useCallback(
     async (salida = false) => {
-      if (!registraRef.current || completadaRef.current || !fragmento) return
+      if (!registraRef.current || completadaRef.current || !fragmento) {
+        pausadoPorGuardadoRef.current = false
+        setEsperandoGuardado(false)
+        setReintentando(false)
+        return
+      }
       const segundo = redondear(Math.min(maximoRef.current, fragmento.finSeg))
-      if (segundo <= enviadoRef.current) return
+      if (segundo <= enviadoRef.current) {
+        setReintentando(false)
+        return
+      }
       // Al salir de la página se envía igual: después ya no habrá otra oportunidad.
       if (enVueloRef.current && !salida) {
         pendienteRef.current = true
@@ -84,12 +110,17 @@ export function useReproductorTrabajador({
       }
       enVueloRef.current = true
       ultimoEnvioRef.current = performance.now()
+      // Un reporte colgado no puede retener el avance: se corta y se reintenta.
+      const corte = new AbortController()
+      const espera = salida ? undefined : setTimeout(() => corte.abort(), ESPERA_REPORTE_MS)
+      let fallo = false
       try {
         const r = await apiFetch(rutaAvance, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ segundo }),
           keepalive: salida,
+          signal: salida ? undefined : corte.signal,
         })
         const cuerpo = await r.json().catch(() => null)
         if (r.ok && cuerpo) {
@@ -112,20 +143,46 @@ export function useReproductorTrabajador({
           registraRef.current = false
           setRegistra(false)
           setMensajeRegistro(cuerpo?.message || 'Tu avance en este video ya no se registra.')
+        } else if (!r.ok && r.status !== 400) {
+          // 5xx, 429, sesión renovándose…: se reintenta solo.
+          fallo = true
         }
-        // Otros errores (red, 5xx): se reintenta en el siguiente reporte.
       } catch {
-        // Sin conexión: el siguiente reporte lo vuelve a intentar.
+        // Sin conexión o reporte colgado: se reintenta solo.
+        fallo = true
       } finally {
+        clearTimeout(espera)
         enVueloRef.current = false
+        const esperar = debeEsperar()
+        setEsperandoGuardado(esperar)
+        // Aunque el video siga (o ya haya terminado), lo no guardado se reintenta:
+        // si no, un fallo justo al final dejaría la sección sin completar.
+        setReintentando(fallo && registraRef.current && !completadaRef.current)
+        if (!esperar && pausadoPorGuardadoRef.current) {
+          pausadoPorGuardadoRef.current = false
+          void ref.current?.play().catch(() => undefined)
+        }
         if (pendienteRef.current && !salida) {
           pendienteRef.current = false
           void enviar()
         }
       }
     },
-    [fragmento, rutaAvance, ref, fijarMaximo],
+    [fragmento, rutaAvance, ref, fijarMaximo, debeEsperar],
   )
+
+  // Mientras haya avance sin guardar por un fallo, reintenta: con el video en pausa
+  // o terminado ya no hay `timeupdate` que dispare los reportes.
+  useEffect(() => {
+    if (!esperandoGuardado && !reintentando) return
+    const reintentar = () => void enviar()
+    const intervalo = setInterval(reintentar, REINTENTO_GUARDADO_MS)
+    window.addEventListener('online', reintentar)
+    return () => {
+      clearInterval(intervalo)
+      window.removeEventListener('online', reintentar)
+    }
+  }, [esperandoGuardado, reintentando, enviar])
 
   useEffect(() => {
     const v = ref.current
@@ -161,6 +218,14 @@ export function useReproductorTrabajador({
       const nuevo = maximoTrasLectura(lecturaRef.current, actual, maximoRef.current, fragmento)
       lecturaRef.current = actual
       if (nuevo > maximoRef.current) fijarMaximo(nuevo)
+      if (debeEsperar()) {
+        // Sin guardar no se sigue avanzando: el servidor no reconocería tanto de golpe.
+        pausadoPorGuardadoRef.current = true
+        v.pause()
+        setEsperandoGuardado(true)
+        void enviar()
+        return
+      }
       if (actual.t < fragmento.inicioSeg - 0.05) {
         v.currentTime = fragmento.inicioSeg
         return
@@ -188,6 +253,13 @@ export function useReproductorTrabajador({
       if (v.defaultPlaybackRate !== 1) v.defaultPlaybackRate = 1
     }
     const alReproducir = () => {
+      if (debeEsperar()) {
+        pausadoPorGuardadoRef.current = true
+        v.pause()
+        setEsperandoGuardado(true)
+        void enviar()
+        return
+      }
       lecturaRef.current = leer()
       if (v.currentTime >= fragmento.finSeg - 0.05) v.currentTime = fragmento.inicioSeg
     }
@@ -220,7 +292,7 @@ export function useReproductorTrabajador({
       window.removeEventListener('pagehide', alSalir)
       document.removeEventListener('visibilitychange', alOcultar)
     }
-  }, [ref, activo, fragmento, inicial, enviar, fijarMaximo])
+  }, [ref, activo, fragmento, inicial, enviar, fijarMaximo, debeEsperar])
 
   return {
     maximo,
@@ -228,6 +300,7 @@ export function useReproductorTrabajador({
     registra,
     mensajeRegistro,
     aviso,
+    esperandoGuardado,
     cerrarAviso: useCallback(() => setAviso(null), []),
   }
 }

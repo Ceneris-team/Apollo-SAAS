@@ -230,6 +230,15 @@ export class CapsulasService {
           (seg) => seg !== null && (!mismoMaterial || !dentroDelFragmento(seg, nuevo)),
           dto.desanclarPreguntas,
         );
+        // HU-45: lo visto era de otro archivo u otro tramo; el avance validado ya no
+        // corresponde al video nuevo y hay que volver a verlo.
+        const previo = actual.contenido as Partial<Fragmento>;
+        if (
+          !mismoMaterial ||
+          previo.inicioSeg !== nuevo.inicioSeg ||
+          previo.finSeg !== nuevo.finSeg
+        )
+          await tx.avanceCapsula.deleteMany({ where: { capsulaId: id } });
       }
     });
   }

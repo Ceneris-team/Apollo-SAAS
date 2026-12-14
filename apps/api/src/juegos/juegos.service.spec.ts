@@ -60,7 +60,12 @@ function servicio() {
     intentoJuego,
     $executeRaw: ejecutarSql,
     $transaction: async (
-      run: (tx: typeof delegates & { intentoJuego: typeof intentoJuego }) => unknown,
+      run: (
+        tx: typeof delegates & {
+          intentoJuego: typeof intentoJuego;
+          $executeRaw: typeof ejecutarSql;
+        },
+      ) => unknown,
     ) => run({ ...delegates, intentoJuego, $executeRaw: ejecutarSql }),
   };
   return { servicio: new JuegosService(db as unknown as PrismaService), db, intentoJuego };

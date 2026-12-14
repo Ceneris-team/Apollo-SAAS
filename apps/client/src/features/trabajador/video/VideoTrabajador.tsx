@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Info, X } from 'lucide-react'
+import { Info, WifiOff, X } from 'lucide-react'
 import type { AvanceVideoActualDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
 import { useHlsPlayback } from '../../preguntas/useHlsPlayback'
@@ -62,7 +62,7 @@ export function VideoTrabajador({
     () => (inicioSeg !== undefined && finSeg !== undefined ? { inicioSeg, finSeg } : null),
     [inicioSeg, finSeg],
   )
-  const { maximo, completada, registra, mensajeRegistro, aviso, cerrarAviso } =
+  const { maximo, completada, registra, mensajeRegistro, aviso, esperandoGuardado, cerrarAviso } =
     useReproductorTrabajador({
       ref,
       activo: listo,
@@ -115,7 +115,19 @@ export function VideoTrabajador({
             {video?.estado === 'PROCESANDO' ? 'Preparando el video…' : 'Cargando video…'}
           </div>
         )}
-        {aviso && (
+        {esperandoGuardado && (
+          <div
+            role="alert"
+            className="absolute inset-x-3 bottom-14 flex items-start gap-2 rounded-ds-control bg-black/85 px-3 py-2 text-[13px] text-white sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2"
+          >
+            <WifiOff aria-hidden className="mt-0.5 size-4 shrink-0" />
+            <span>
+              Pausamos el video porque no se pudo guardar tu avance. Revisa tu conexión: se reanuda
+              cuando se guarde.
+            </span>
+          </div>
+        )}
+        {aviso && !esperandoGuardado && (
           <div
             role="status"
             className="absolute inset-x-3 top-3 flex items-start gap-2 rounded-ds-control bg-black/80 px-3 py-2 text-[13px] text-white sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2"

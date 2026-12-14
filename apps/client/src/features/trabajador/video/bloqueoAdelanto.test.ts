@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   destinoBusqueda,
+  excedeSinGuardar,
   fraccionVista,
+  MAXIMO_SIN_GUARDAR_SEG,
   maximoTrasLectura,
   posicionInicial,
 } from './bloqueoAdelanto'
@@ -69,5 +71,24 @@ describe('HU-45: retomar y barra de avance', () => {
     expect(fraccionVista(10, f)).toBe(0)
     expect(fraccionVista(310, f)).toBe(0.5)
     expect(fraccionVista(610, f)).toBe(1)
+  })
+})
+
+describe('HU-45: avance sin guardar (sin conexión)', () => {
+  it('deja seguir mientras lo no guardado entra en un solo reporte', () => {
+    expect(excedeSinGuardar(130, 120)).toBe(false)
+    expect(excedeSinGuardar(120 + MAXIMO_SIN_GUARDAR_SEG, 120)).toBe(false)
+  })
+
+  it('pide pausar cuando lo no guardado ya no entraría en un reporte', () => {
+    expect(excedeSinGuardar(120 + MAXIMO_SIN_GUARDAR_SEG + 0.1, 120)).toBe(true)
+  })
+
+  it('el límite queda por debajo de lo que el servidor reconoce de una vez', () => {
+    // Servidor: min(transcurrido, 30) × 1,1 + 2. Sin conexión, el reloj real avanza
+    // al menos lo mismo que el video, así que el reporte al reconectar se acepta.
+    const permitido = (seg: number) => Math.min(seg, 30) * 1.1 + 2
+    const peorCaso = MAXIMO_SIN_GUARDAR_SEG + 0.3 // un timeupdate de margen
+    expect(peorCaso).toBeLessThan(permitido(peorCaso))
   })
 })
