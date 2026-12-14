@@ -76,7 +76,8 @@ export interface RecorridoDto {
 }
 
 /** HU-20: tamaños disponibles de cada diapositiva (px de ancho). */
-export type AnchoDiapositiva = 480 | 1280 | 2560
+/** DEF-42: 5120 para ampliar en pantallas densas (no existe en renders anteriores). */
+export type AnchoDiapositiva = 480 | 1280 | 2560 | 5120
 
 /** HU-20: diapositivas de una cápsula listas para mostrar. */
 export interface DiapositivasDto {
@@ -99,7 +100,8 @@ export interface DiapositivasDto {
     /** Vista previa diminuta (data URL) para mostrar al instante. */
     lqip: string
     /** Solo en el tramo pedido con `desde` y `cantidad`. */
-    urls?: Record<AnchoDiapositiva, string>
+    /** Solo los anchos que tiene el render (ver `anchos`). */
+    urls?: Partial<Record<AnchoDiapositiva, string>>
   }>
 }
 

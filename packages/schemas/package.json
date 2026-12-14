@@ -10,7 +10,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.js"
-    }
+    },
+    "./job-message.schema.json": "./job-message.schema.json"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.7",
+    "ajv": "^8.20.0",
     "typescript": "^5.7.3"
   }
 }

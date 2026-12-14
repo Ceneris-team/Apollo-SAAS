@@ -59,13 +59,13 @@ describe('HU20: worker de diapositivas', () => {
       manifiesto: {
         version: 1,
         paginas: 2,
-        anchos: [480, 1280, 2560],
+        anchos: [480, 1280, 2560, 5120],
         hojas: [hoja, hoja],
       },
     });
     await worker.tick();
-    // 2 páginas x 3 anchos + texto.json
-    expect(almacen.subir).toHaveBeenCalledTimes(7);
+    // 2 páginas x 4 anchos (con 5120, DEF-42) + texto.json
+    expect(almacen.subir).toHaveBeenCalledTimes(9);
     expect(
       almacen.subir.mock.calls.every(([clave]) =>
         String(clave).startsWith('empresas/e/capacitaciones/c/render/m1/'),

@@ -416,3 +416,50 @@ test('HT-25: passes the Sentry DSN and environment to the API and worker only wh
     .flatMap((container: { Environment?: { Name: string }[] }) => container.Environment ?? [])
   assert.ok(!environments.some((variable) => variable.Name === 'SENTRY_DSN'))
 })
+
+test('HT-10 (DEF-56): support can read and redrive the dead-letter queue', () => {
+  const { data } = createStacks('qa')
+  const template = Template.fromStack(data)
+
+  template.hasResourceProperties('AWS::IAM::Group', {
+    GroupName: 'apollo-qa-soporte',
+    ManagedPolicyArns: Match.anyValue(),
+  })
+  const policies = Object.values(template.findResources('AWS::IAM::ManagedPolicy'))
+  const policy = policies.find(
+    (p) => p.Properties.ManagedPolicyName === 'apollo-qa-soporte-cola-errores',
+  )
+  assert.ok(policy, 'the support policy must exist')
+  const actions = policy.Properties.PolicyDocument.Statement.flatMap(
+    (s: { Action: string | string[] }) => (Array.isArray(s.Action) ? s.Action : [s.Action]),
+  )
+  for (const action of [
+    'sqs:ReceiveMessage',
+    'sqs:GetQueueAttributes',
+    'sqs:StartMessageMoveTask',
+  ]) {
+    assert.ok(actions.includes(action), `support needs ${action}`)
+  }
+  assert.ok(!actions.includes('sqs:DeleteMessage'), 'support must not delete failed jobs')
+})
+
+test('HT-10 (DEF-56/57): alerts on the dead-letter queue and lets the worker reconcile it', () => {
+  const { compute } = createStacks('prod')
+  const template = Template.fromStack(compute)
+
+  template.hasResourceProperties('AWS::CloudWatch::Alarm', {
+    AlarmName: 'apollo-prod-cola-errores',
+    MetricName: 'ApproximateNumberOfMessagesVisible',
+    Namespace: 'AWS/SQS',
+    Threshold: 0,
+    ComparisonOperator: 'GreaterThanThreshold',
+  })
+  template.hasResourceProperties('AWS::ECS::TaskDefinition', {
+    ContainerDefinitions: Match.arrayWith([
+      Match.objectLike({
+        Name: 'WorkerContainer',
+        Environment: Match.arrayWith([Match.objectLike({ Name: 'SQS_DLQ_URL' })]),
+      }),
+    ]),
+  })
+})

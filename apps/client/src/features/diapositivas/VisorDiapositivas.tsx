@@ -27,6 +27,7 @@ import {
   acotar,
   ajustar,
   alternarZoom,
+  anchosDisponibles,
   direccionDeslizar,
   elegirAncho,
   VISTA_INICIAL,
@@ -53,7 +54,8 @@ const CLAVE_AVISO_GIRO = 'apollo:aviso-girar-visto'
 /**
  * HU-20 (APO-98): visor de diapositivas para celular y PC.
  * - Muestra al instante una vista previa borrosa y luego la imagen del tamaño justo.
- * - Al ampliar carga la versión de 2560 px y no amplía más de lo que esta muestra nítido.
+ * - Al ampliar carga la versión de 2560 o 5120 px (pantallas densas, DEF-42) y no amplía
+ *   más de lo que la mayor muestra nítido.
  * - Celular: deslizar para avanzar, pellizcar para ampliar, arrastrar para desplazar y doble toque.
  * - PC: flechas, +/−, Ctrl + rueda, doble clic, F para pantalla completa.
  */
@@ -88,11 +90,15 @@ export function VisorDiapositivas({
   const hoja = d.diapositivas[actual - 1]
   const dpr = typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1
   const ajustada = hoja ? ajustar(tam, hoja) : { ancho: 0, alto: 0 }
-  // DEF-17: no se amplía más allá de lo que la imagen de 2560 px muestra nítido.
-  const zoomMax = hoja ? zoomMaximo(ajustada.ancho, dpr, hoja.ancho) : ZOOM_MIN
-  const base: Base = { ...ajustada, zoomMax }
-  const deseado = elegirAncho(base.ancho, dpr, vista.escala, redLenta())
   const urlsActual = d.urls.get(actual)
+  // DEF-42: en pantallas densas se amplía con la imagen de 5120 px (si el render la tiene).
+  const disponibles = hoja ? anchosDisponibles(urlsActual, hoja.ancho) : []
+  // DEF-17: no se amplía más allá de lo que la imagen más grande muestra nítido.
+  const zoomMax = hoja
+    ? zoomMaximo(ajustada.ancho, dpr, hoja.ancho, disponibles[disponibles.length - 1])
+    : ZOOM_MIN
+  const base: Base = { ...ajustada, zoomMax }
+  const deseado = elegirAncho(base.ancho, dpr, vista.escala, redLenta(), disponibles)
   const mostrado = cargadas[actual]
   useEffect(() => {
     if (mostrado && actual === d.total) alCompletar?.()
@@ -135,7 +141,7 @@ export function VisorDiapositivas({
 
   const precargar = useCallback(
     (n: number, urls: Urls | undefined, ancho: Ancho, prioridad: 'high' | 'low') => {
-      if (!urls) return () => {}
+      if (!urls?.[ancho]) return () => {}
       const img = new Image()
       img.decoding = 'async'
       img.fetchPriority = prioridad
@@ -166,10 +172,18 @@ export function VisorDiapositivas({
   // Siguientes dos diapositivas en segundo plano: avanzar se siente instantáneo.
   useEffect(() => {
     if (!base.ancho) return
-    const ancho = elegirAncho(base.ancho, dpr, 1, redLenta())
-    const cancelar = [actual + 1, actual + 2].map((n) =>
-      (cargadas[n] ?? 0) >= ancho ? () => {} : precargar(n, d.urls.get(n), ancho, 'low'),
-    )
+    const cancelar = [actual + 1, actual + 2].map((n) => {
+      const urls = d.urls.get(n)
+      const hojaN = d.diapositivas[n - 1]
+      const ancho = elegirAncho(
+        base.ancho,
+        dpr,
+        1,
+        redLenta(),
+        hojaN ? anchosDisponibles(urls, hojaN.ancho) : undefined,
+      )
+      return (cargadas[n] ?? 0) >= ancho ? () => {} : precargar(n, urls, ancho, 'low')
+    })
     return () => cancelar.forEach((c) => c())
   }, [actual, d.urls, base.ancho]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -630,8 +644,18 @@ export function VisorDiapositivas({
           >
             <ZoomOut />
           </button>
-          <span className="hidden w-12 text-center text-xs tabular-nums text-white/70 sm:block">
+          {/* OBS-58: el tope del zoom también se ve en el celular, no solo en el tooltip. */}
+          <span
+            className={cn(
+              'min-w-12 text-center text-xs tabular-nums text-white/70',
+              vista.escala > 1.01 ? 'block' : 'hidden sm:block',
+            )}
+            aria-live="polite"
+          >
             {porcentaje}%
+            {vista.escala >= zoomMax - 0.01 && vista.escala > 1.01 && (
+              <span className="ml-1 text-white/50">· máx.</span>
+            )}
           </span>
           <button
             type="button"

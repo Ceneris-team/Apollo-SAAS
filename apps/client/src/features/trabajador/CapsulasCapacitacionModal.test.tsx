@@ -1,8 +1,19 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import {
+  cleanup,
+  configure,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
+
+// Con toda la suite en paralelo el juego tarda más en montarse: se espera hasta 5 s.
+configure({ asyncUtilTimeout: 5000 })
 
 vi.mock('../../shared/lib/sesion', () => ({
   apiFetch: vi.fn(),
