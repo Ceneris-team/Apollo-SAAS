@@ -13,11 +13,14 @@ import { claseControl } from '../../../shared/components/ui/estilos'
 import { cn } from '../../../shared/lib/cn'
 import {
   capsulasApi,
+  DURACION_MAX_CAPSULA_IA_SEG,
+  DURACION_MIN_CAPSULA_IA_SEG,
   duracionTexto,
   duracionVideo,
   ErrorApi,
   leerTiempo,
   tiempo,
+  tiempoPreciso,
   TIPOS,
   totalDiapositivas,
 } from './capsulas'
@@ -43,8 +46,14 @@ function rangoDe(c: CapsulaDto): Rango {
     hasta: number | null
   }>
   return {
-    inicio: k.inicioSeg !== undefined ? tiempo(k.inicioSeg) : '',
-    fin: k.finSeg !== undefined ? tiempo(k.finSeg) : '',
+    inicio:
+      k.inicioSeg !== undefined
+        ? c.generadaPorIa
+          ? tiempoPreciso(k.inicioSeg)
+          : tiempo(k.inicioSeg)
+        : '',
+    fin:
+      k.finSeg !== undefined ? (c.generadaPorIa ? tiempoPreciso(k.finSeg) : tiempo(k.finSeg)) : '',
     desde: k.desde ? String(k.desde) : '',
     hasta: k.hasta ? String(k.hasta) : '',
   }
@@ -87,6 +96,10 @@ export function CapsulaModal({
   const material = disponibles.find((m) => m.id === materialId)
   const duracion = duracionVideo(material)
   const total = totalDiapositivas(material)
+  const minimoFragmento = capsula?.generadaPorIa
+    ? DURACION_MIN_CAPSULA_IA_SEG
+    : Math.min(MIN_FRAGMENTO, duracion ?? MIN_FRAGMENTO)
+  const maximoFragmento = capsula?.generadaPorIa ? DURACION_MAX_CAPSULA_IA_SEG : Infinity
 
   function elegirTipo(t: TipoCapsula) {
     setAncladas(null)
@@ -130,10 +143,13 @@ export function CapsulaModal({
             ? `El video dura ${tiempo(duracion)}.`
             : inicioSeg !== null && inicioSeg >= finSeg
               ? 'El inicio debe ser menor que el fin.'
-              : inicioSeg !== null &&
-                  finSeg - inicioSeg < Math.min(MIN_FRAGMENTO, duracion ?? MIN_FRAGMENTO)
-                ? `Debe terminar al menos ${MIN_FRAGMENTO} s después del inicio.`
-                : ''
+              : inicioSeg !== null && finSeg - inicioSeg < minimoFragmento
+                ? capsula?.generadaPorIa
+                  ? 'La cápsula generada debe durar al menos 3 minutos.'
+                  : `Debe terminar al menos ${MIN_FRAGMENTO} s después del inicio.`
+                : inicioSeg !== null && finSeg - inicioSeg > maximoFragmento
+                  ? 'La cápsula generada no puede durar más de 5 minutos.'
+                  : ''
         : '',
     desde:
       tipo === 'DIAPOSITIVAS' && material
@@ -369,6 +385,7 @@ export function CapsulaModal({
                   id="capsula-material"
                   value={materialId}
                   onChange={(e) => elegirMaterial(e.target.value)}
+                  disabled={capsula?.generadaPorIa}
                 >
                   <option value="">Selecciona un archivo…</option>
                   {disponibles.map((m) => (

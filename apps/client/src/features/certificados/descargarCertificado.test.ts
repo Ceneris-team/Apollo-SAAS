@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, expect, test, vi } from 'vitest'
 import { Blob as BlobNode } from 'node:buffer'
-import { PDFDocument } from 'pdf-lib'
 import { toBlob } from 'html-to-image'
+import { apiFetch } from '../../shared/lib/sesion'
 import { descargarCertificado } from './descargarCertificado'
 
 vi.mock('html-to-image', () => ({ toBlob: vi.fn() }))
+vi.mock('../../shared/lib/sesion', () => ({ apiFetch: vi.fn() }))
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -13,7 +14,7 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-test('descarga el certificado en PNG y genera una página PDF horizontal con la misma imagen', async () => {
+test('descarga la imagen PNG desde la vista previa y el PDF oficial desde la API', async () => {
   const png = Buffer.from(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aAfkAAAAASUVORK5CYII=',
     'base64',
@@ -21,6 +22,12 @@ test('descarga el certificado en PNG y genera una página PDF horizontal con la 
   const imagen = new BlobNode([png], { type: 'image/png' })
   vi.stubGlobal('Blob', BlobNode)
   vi.mocked(toBlob).mockResolvedValue(imagen as unknown as Blob)
+  vi.mocked(apiFetch).mockResolvedValue(
+    new Response('%PDF oficial', {
+      status: 200,
+      headers: { 'Content-Type': 'application/pdf' },
+    }),
+  )
   Object.defineProperty(document, 'fonts', {
     configurable: true,
     value: { ready: Promise.resolve() },
@@ -45,10 +52,8 @@ test('descarga el certificado en PNG y genera una página PDF horizontal con la 
   expect(nombres).toEqual(['certificado-prueba.png', 'certificado-prueba.pdf'])
   expect(archivos.map(({ type }) => type)).toEqual(['image/png', 'application/pdf'])
   expect(Buffer.from(await archivos[0].arrayBuffer())).toEqual(png)
-  const pdf = await PDFDocument.load(new Uint8Array(await archivos[1].arrayBuffer()))
-  const pagina = pdf.getPage(0)
-  expect(pagina.getWidth()).toBeGreaterThan(pagina.getHeight())
-  expect(pdf.getPageCount()).toBe(1)
+  expect(Buffer.from(await archivos[1].arrayBuffer())).toEqual(Buffer.from('%PDF oficial'))
+  expect(apiFetch).toHaveBeenCalledWith('/api/certificados/prueba/pdf')
   await vi.runAllTimersAsync()
   expect(URL.revokeObjectURL).toHaveBeenCalledTimes(2)
 })

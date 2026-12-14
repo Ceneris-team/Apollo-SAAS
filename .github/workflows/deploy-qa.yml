@@ -25,6 +25,15 @@ jobs:
     env:
       AWS_REGION: ${{ vars.AWS_REGION }}
       CDK_DEFAULT_REGION: ${{ vars.AWS_REGION }}
+      AI_GATEWAY_PROVIDER: ${{ vars.AI_GATEWAY_PROVIDER }}
+      AI_GATEWAY_MODEL_ID: ${{ vars.AI_GATEWAY_MODEL_ID }}
+      AI_GATEWAY_PROMPT_CACHING: ${{ vars.AI_GATEWAY_PROMPT_CACHING }}
+      AI_GATEWAY_INPUT_USD_PER_MILLION: ${{ vars.AI_GATEWAY_INPUT_USD_PER_MILLION }}
+      AI_GATEWAY_OUTPUT_USD_PER_MILLION: ${{ vars.AI_GATEWAY_OUTPUT_USD_PER_MILLION }}
+      AI_GATEWAY_CACHE_READ_USD_PER_MILLION: ${{ vars.AI_GATEWAY_CACHE_READ_USD_PER_MILLION }}
+      AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION: ${{ vars.AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION }}
+      CLOUDFRONT_MEDIA_PUBLIC_KEY: ${{ secrets.CLOUDFRONT_MEDIA_PUBLIC_KEY }}
+      CLOUDFRONT_MEDIA_PRIVATE_KEY_SECRET_ARN: ${{ vars.CLOUDFRONT_MEDIA_PRIVATE_KEY_SECRET_ARN }}
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/apollo?schema=public
       APP_DB_USER: apollo_runtime
       APP_DB_PASSWORD: apollo-runtime-ci-password
@@ -68,6 +77,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium for PDF generation tests
+        run: pnpm --filter api exec playwright install --with-deps chromium
 
       - name: Apply database migrations and prepare the restricted role
         run: pnpm --filter api db:deploy

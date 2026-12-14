@@ -16,6 +16,7 @@ RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
     pnpm --filter client... install --frozen-lockfile --store-dir /pnpm/store
 
 COPY apps/client/ apps/client/
+COPY apps/api/src/empresas/tema.ts apps/api/src/empresas/tema.ts
 COPY apps/worker/fixtures/ apps/worker/fixtures/
 COPY packages/game-templates/ packages/game-templates/
 COPY packages/schemas/ packages/schemas/

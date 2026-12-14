@@ -75,6 +75,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.estado': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'MaterialesController.guardarTranscripcion': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'MaterialesController.firmar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
@@ -90,6 +93,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.reintentarRender': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'MaterialesController.reintentarTranscripcion': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'CapsulasController.diapositivas': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
@@ -97,6 +103,9 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.generarDesdeTranscripcion': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.reordenar': {
@@ -151,6 +160,9 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'CertificadosController.verificar': publico,
   'CertificadosController.documento': {
+    roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+  },
+  'CertificadosController.pdf': {
     roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
   },
   'LimiteMaterialController.leer': superadmin,
@@ -209,6 +221,7 @@ const matriz: Record<string, EntradaMatriz> = {
     alcances: { SUPERVISOR: 'SEDE_AREA' },
   },
   'EspaciosController.reportes': administradorOSupervisor,
+  'EspaciosController.reportePdf': administradorOSupervisor,
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,

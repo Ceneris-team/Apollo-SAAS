@@ -1,4 +1,8 @@
-import { rendicionesParaFuente } from './video-hls.worker';
+import {
+  claveAudioTranscripcion,
+  grupoAudioTranscripcion,
+  rendicionesParaFuente,
+} from './video-hls.worker';
 
 describe('HT-12: rendiciones HLS', () => {
   it('genera tres perfiles adaptativos y limita el tamaño al video original', () => {
@@ -23,5 +27,21 @@ describe('HT-12: rendiciones HLS', () => {
 
   it('rechaza metadatos de dimensiones inválidas', () => {
     expect(() => rendicionesParaFuente(0, 1080)).toThrow('El video no tiene dimensiones válidas.');
+  });
+
+  it('prepara un WAV mono de 16 kHz para transcribir videos MOV', () => {
+    const grupo = grupoAudioTranscripcion('salidas-privadas', 'media/empresa/material/v1/');
+    const salida = grupo.Outputs[0];
+
+    expect(claveAudioTranscripcion('media/empresa/material/v1/')).toBe(
+      'media/empresa/material/v1/audio_transcripcion.wav',
+    );
+    expect(grupo.OutputGroupSettings.FileGroupSettings.Destination).toBe(
+      's3://salidas-privadas/media/empresa/material/v1/audio',
+    );
+    expect(salida.AudioDescriptions[0].CodecSettings).toEqual({
+      Codec: 'WAV',
+      WavSettings: { Format: 'RIFF', BitDepth: 16, Channels: 1, SampleRate: 16_000 },
+    });
   });
 });

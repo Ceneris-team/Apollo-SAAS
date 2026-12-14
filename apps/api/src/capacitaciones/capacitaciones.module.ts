@@ -16,6 +16,7 @@ import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/deco
 import { CapacitacionesService } from './capacitaciones.service';
 import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
 import { ContenidoIaService } from './contenido-ia.service';
+import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
 import { LimitesModule } from '../limites/limites.module';
 import { AsignacionesController } from './asignaciones/asignaciones.controller';
 import { AsignacionesService } from './asignaciones/asignaciones.service';
@@ -76,7 +77,7 @@ export class CapacitacionesController {
   }
 }
 @Module({
-  imports: [LimitesModule],
+  imports: [AiGatewayModule, LimitesModule],
   controllers: [CapacitacionesController, AsignacionesController, RevisionCursoController],
   providers: [CapacitacionesService, ContenidoIaService, AsignacionesService, RevisionCursoService],
 })

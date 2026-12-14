@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Building2, FileText, Users } from 'lucide-react'
+import { Building2, Download, FileText, Users } from 'lucide-react'
 import type { CatalogoItemDto } from '@apollo/shared/src/dtos/usuario.dto'
 import { AdminLayout } from '../../shared/components/layout/AdminLayout'
 import { Button } from '../../shared/components/ui/Button'
@@ -223,12 +223,41 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
   const [errorCatalogo, setErrorCatalogo] = useState(false)
   const [sedeId, setSede] = useState('')
   const [areaId, setArea] = useState('')
+  const [descargando, setDescargando] = useState(false)
+  const [errorDescarga, setErrorDescarga] = useState(false)
   const filtros = new URLSearchParams({
     ...(sedeId && { sedeId }),
     ...(areaId && { areaId }),
   }).toString()
   const listado = usePagina<Pagina<Avance>>('reportes', filtros ? `&${filtros}` : '')
   const administrador = rol === 'ADMINISTRADOR_EMPRESA'
+
+  async function descargarReporte() {
+    setDescargando(true)
+    setErrorDescarga(false)
+    try {
+      const consulta = new URLSearchParams({
+        pagina: String(listado.datos?.pagina ?? 1),
+        ...(sedeId && { sedeId }),
+        ...(areaId && { areaId }),
+      })
+      const respuesta = await apiFetch(`/api/espacios/reportes/pdf?${consulta}`)
+      if (!respuesta.ok) throw new Error('No se pudo generar el reporte.')
+      const archivo = await respuesta.blob()
+      const url = URL.createObjectURL(archivo)
+      const enlace = document.createElement('a')
+      enlace.href = url
+      enlace.download = `reporte-formacion-pagina-${listado.datos?.pagina ?? 1}.pdf`
+      document.body.append(enlace)
+      enlace.click()
+      enlace.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch {
+      setErrorDescarga(true)
+    } finally {
+      setDescargando(false)
+    }
+  }
 
   useEffect(() => {
     if (!administrador) return
@@ -256,7 +285,18 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
             ? 'Avance y notas por capacitación dentro de tu empresa.'
             : 'Avance y notas de los trabajadores de tu sede y área.'
         }
+        accion={
+          <Button
+            variante="outline"
+            disabled={!listado.datos || descargando}
+            onClick={() => void descargarReporte()}
+          >
+            <Download size={17} aria-hidden />
+            {descargando ? 'Preparando…' : 'Descargar PDF'}
+          </Button>
+        }
       />
+      {errorDescarga && <Alerta>No se pudo generar el PDF del reporte. Inténtalo de nuevo.</Alerta>}
       {administrador &&
         (errorCatalogo ? (
           <Alerta>No se pudieron cargar los filtros de sede y área.</Alerta>
@@ -328,8 +368,8 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
         )}
       />
       <p className="text-sm text-ds-text-secondary">
-        El sistema registra notas por capacitación. El desglose por juego y la emisión oficial de
-        constancias están pendientes.
+        Puedes descargar el reporte de esta página en PDF. Los certificados oficiales se emiten en
+        PDF con un QR de verificación.
       </p>
     </AdminLayout>
   )

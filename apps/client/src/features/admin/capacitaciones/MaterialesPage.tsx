@@ -172,7 +172,10 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
       }
     }
   }
-  async function accion(m: MaterialDto, accion: 'cancelar' | 'reintentar' | 'reintentar-render') {
+  async function accion(
+    m: MaterialDto,
+    accion: 'cancelar' | 'reintentar' | 'reintentar-render' | 'reintentar-transcripcion',
+  ) {
     setError('')
     try {
       await materialApi(`${base}/${m.id}/${accion}`, 'POST')
@@ -387,6 +390,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                       </p>
                       {m.motivo && <p className="mt-2 text-sm text-ds-danger">{m.motivo}</p>}
                       <EstadoRender m={m} />
+                      <EstadoTranscripcion m={m} />
                       {m.renderEstado === 'ERROR' && !ocupado && (
                         <Button
                           variante="outline"
@@ -397,6 +401,19 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                           Reintentar diapositivas
                         </Button>
                       )}
+                      {m.transcripcionEstado === 'ERROR' &&
+                        m.transcripcionReintentable &&
+                        editable &&
+                        !ocupado && (
+                          <Button
+                            variante="outline"
+                            className="mt-2 h-8 px-3 text-[13px]"
+                            onClick={() => void accion(m, 'reintentar-transcripcion')}
+                          >
+                            <RefreshCw />
+                            Reintentar transcripción
+                          </Button>
+                        )}
                     </div>
                     <span
                       className={`rounded-ds-control px-2 py-1 text-xs ${m.estado === 'ERROR' ? 'bg-ds-danger-bg text-ds-danger' : 'bg-ds-accent-subtle text-ds-accent'}`}
@@ -460,6 +477,35 @@ function EstadoRender({ m }: { m: MaterialDto }) {
     <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ds-text-secondary">
       <LoaderCircle className="size-3.5 animate-spin" aria-hidden />
       Preparando las diapositivas para celular y PC…
+    </p>
+  )
+}
+
+/** HT-13: estado de la transcripción automática por Amazon Transcribe. */
+function EstadoTranscripcion({ m }: { m: MaterialDto }) {
+  if (
+    m.estado !== 'LISTO' ||
+    !['mp4', 'mov'].includes(m.extension.toLowerCase()) ||
+    m.transcripcionEstado === 'NO_APLICA'
+  )
+    return null
+  if (m.transcripcionEstado === 'LISTO')
+    return (
+      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ds-active">
+        <CheckCircle2 className="size-3.5" aria-hidden />
+        Transcripción lista para generar cápsulas
+      </p>
+    )
+  if (m.transcripcionEstado === 'ERROR')
+    return (
+      <p className="mt-1.5 text-xs text-ds-danger">
+        No se pudo transcribir el video: {m.transcripcionMotivo}
+      </p>
+    )
+  return (
+    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ds-text-secondary">
+      <LoaderCircle className="size-3.5 animate-spin" aria-hidden />
+      Transcribiendo el video en español…
     </p>
   )
 }

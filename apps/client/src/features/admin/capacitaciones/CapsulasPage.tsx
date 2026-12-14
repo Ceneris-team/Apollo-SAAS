@@ -32,6 +32,7 @@ import {
   Lock,
   Pencil,
   Plus,
+  Sparkles,
   Trash2,
 } from 'lucide-react'
 import type { CapsulaDto, CapsulasDto } from '@apollo/shared/src/dtos/capsula.dto'
@@ -66,6 +67,8 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   const [orden, setOrden] = useState<string[]>([])
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
+  const [generarMaterialId, setGenerarMaterialId] = useState('')
+  const [generando, setGenerando] = useState(false)
   const [arrastrando, setArrastrando] = useState<string | null>(null)
   const [modal, setModal] = useState<{ capsula: CapsulaDto | null } | null>(null)
   const [borrar, setBorrar] = useState<CapsulaDto | null>(null)
@@ -215,7 +218,42 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   const activa = arrastrando ? porId.get(arrastrando) : null
   const sinMateriales = !!data && !data.materiales.length
   const lleno = !!data && data.capsulas.length >= data.maxCapsulas
+  const videosConTranscripcion =
+    data?.materiales.filter(
+      (m) => ['mp4', 'mov'].includes(m.extension) && m.transcripcionDisponible,
+    ) ?? []
+  const hayVideos = data?.materiales.some((m) => ['mp4', 'mov'].includes(m.extension)) ?? false
   const bloqueoCambios = sinGuardar ? 'Guarda o descarta el nuevo orden primero.' : false
+
+  const materialSeleccionado = videosConTranscripcion.some((m) => m.id === generarMaterialId)
+    ? generarMaterialId
+    : (videosConTranscripcion[0]?.id ?? '')
+  const yaGenerado = !!data?.capsulas.some(
+    (c) => c.generadaPorIa && c.material?.id === materialSeleccionado,
+  )
+
+  async function generarCapsulas() {
+    if (!data || !materialSeleccionado) return
+    setGenerando(true)
+    setError('')
+    try {
+      const resultado = await capsulasApi<CapsulasDto>(
+        cursoId,
+        'capsulas/generar-desde-transcripcion',
+        'POST',
+        { materialId: materialSeleccionado, version: data.version },
+      )
+      aplicar(resultado)
+      notify.success(
+        'Cápsulas generadas',
+        'Revisa los cortes, resúmenes y preguntas antes de publicar la capacitación.',
+      )
+    } catch (e) {
+      await conflicto(e, 'No se pudieron generar las cápsulas.')
+    } finally {
+      setGenerando(false)
+    }
+  }
 
   return (
     <AdminLayout
@@ -268,16 +306,68 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                   )}
                 </div>
                 {editable && (
-                  <Button
-                    onClick={() => setModal({ capsula: null })}
-                    disabled={sinMateriales || lleno || sinGuardar}
-                    title={
-                      bloqueoCambios || (lleno ? `Máximo ${data.maxCapsulas} cápsulas` : undefined)
-                    }
-                  >
-                    <Plus />
-                    Nueva cápsula
-                  </Button>
+                  <div className="flex flex-wrap items-end gap-2">
+                    {videosConTranscripcion.length > 0 ? (
+                      <>
+                        <label className="grid gap-1 text-xs text-ds-text-secondary">
+                          Video con transcripción
+                          <select
+                            className="rounded-ds-control border border-ds-border bg-ds-bg p-2 text-sm text-ds-text"
+                            value={materialSeleccionado}
+                            onChange={(e) => setGenerarMaterialId(e.target.value)}
+                            disabled={generando || sinGuardar}
+                          >
+                            {videosConTranscripcion.map((m) => (
+                              <option key={m.id} value={m.id}>
+                                {m.nombre}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <div className="grid gap-1">
+                          <Button
+                            variante="outline"
+                            onClick={() => void generarCapsulas()}
+                            cargando={generando}
+                            disabled={sinGuardar || lleno || yaGenerado}
+                            title={
+                              bloqueoCambios ||
+                              (lleno
+                                ? `Máximo ${data.maxCapsulas} cápsulas`
+                                : yaGenerado
+                                  ? 'Elimina las cápsulas generadas de este video para crear otra propuesta.'
+                                  : undefined)
+                            }
+                          >
+                            <Sparkles />
+                            Generar con IA
+                          </Button>
+                          {yaGenerado && (
+                            <p className="max-w-56 text-xs text-ds-text-secondary">
+                              Ya hay una propuesta para este video.
+                            </p>
+                          )}
+                        </div>
+                      </>
+                    ) : (
+                      hayVideos && (
+                        <p className="max-w-64 text-xs text-ds-text-secondary">
+                          Envía primero la transcripción del video con sus marcas de tiempo.
+                        </p>
+                      )
+                    )}
+                    <Button
+                      onClick={() => setModal({ capsula: null })}
+                      disabled={sinMateriales || lleno || sinGuardar}
+                      title={
+                        bloqueoCambios ||
+                        (lleno ? `Máximo ${data.maxCapsulas} cápsulas` : undefined)
+                      }
+                    >
+                      <Plus />
+                      Nueva cápsula
+                    </Button>
+                  </div>
                 )}
               </div>
 

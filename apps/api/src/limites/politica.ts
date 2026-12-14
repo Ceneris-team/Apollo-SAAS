@@ -1,6 +1,6 @@
 import { ConflictException } from '@nestjs/common';
 import type { PeriodoCreditosIa, RecursoLimite } from '../generated/prisma/client';
-import { hoyEnPeru } from '../sedes/sedes.service';
+import { hoyEnPeru } from '../fecha-peru';
 
 /** HU-03: reglas puras de límites (sin base de datos), para poder probarlas aisladas. */
 

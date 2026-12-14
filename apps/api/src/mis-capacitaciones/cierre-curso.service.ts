@@ -8,6 +8,7 @@ import {
   Injectable,
   NotFoundException,
   Param,
+  StreamableFile,
 } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import { normalizeEvaluationContent, z } from '@apollo/schemas';
@@ -19,6 +20,7 @@ import {
 } from '../capacitaciones/acceso';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { DocumentosPdfService } from '../documentos-pdf/documentos-pdf.service';
 
 const cierreSchema = z
   .object({
@@ -477,7 +479,10 @@ export function bloquearIntentoCurso(
 
 @Controller('certificados')
 export class CertificadosController {
-  constructor(private readonly cierre: CierreCursoService) {}
+  constructor(
+    private readonly cierre: CierreCursoService,
+    private readonly documentosPdf: DocumentosPdfService,
+  ) {}
 
   @Get(':codigo')
   @Publico()
@@ -490,5 +495,17 @@ export class CertificadosController {
   @Header('Cache-Control', 'private, no-store')
   documento(@UsuarioActual() s: UsuarioSesion, @Param('codigo') codigo: string) {
     return this.cierre.documento(s, codigo);
+  }
+
+  @Get(':codigo/pdf')
+  @Roles('TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN')
+  @Header('Cache-Control', 'private, no-store')
+  async pdf(@UsuarioActual() s: UsuarioSesion, @Param('codigo') codigo: string) {
+    const datos = await this.cierre.documento(s, codigo);
+    const pdf = await this.documentosPdf.certificado(codigo, datos);
+    return new StreamableFile(pdf, {
+      type: 'application/pdf',
+      disposition: `attachment; filename="certificado-${codigo}.pdf"`,
+    });
   }
 }

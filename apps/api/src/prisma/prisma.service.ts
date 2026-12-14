@@ -39,6 +39,7 @@ const DELEGATES = new Set([
   'configuracionIa',
   'costoOperacionIa',
   'movimientoCreditosIa',
+  'usoIaModelo',
   'avisoLimite',
   'notificacion',
   'cambioLimitesEmpresa',

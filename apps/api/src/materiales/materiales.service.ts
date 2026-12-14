@@ -13,12 +13,35 @@ import { AlmacenMaterial } from './almacen';
 import { IniciarMaterialDto } from './materiales.dto';
 import { PARTE_BYTES, validarArchivo, validarPartes } from './politica';
 import type { MaterialCapacitacion } from '../generated/prisma/client';
+import { Prisma } from '../generated/prisma/client';
+import { MAX_CARACTERES_TRANSCRIPCION, type GuardarTranscripcionDto } from './transcripcion.dto';
 
-export function publico(m: MaterialCapacitacion) {
+type MaterialPublicable = Pick<
+  MaterialCapacitacion,
+  | 'id'
+  | 'clienteId'
+  | 'nombre'
+  | 'extension'
+  | 'bytes'
+  | 'estado'
+  | 'motivo'
+  | 'metadatos'
+  | 'hashes'
+  | 'creadoEn'
+  | 'renderEstado'
+  | 'renderMotivo'
+  | 'transcripcionDisponible'
+  | 'transcripcionEstado'
+  | 'transcripcionMotivo'
+  | 'transcripcionAudioKey'
+>;
+
+export function publico(m: MaterialPublicable) {
   return {
     id: m.id,
     clienteId: m.clienteId,
     nombre: m.nombre,
+    extension: m.extension,
     // BIGINT en la base (DEF-09); hasta 5 GB cabe sin pérdida en un número.
     bytes: Number(m.bytes),
     estado: m.estado,
@@ -28,6 +51,10 @@ export function publico(m: MaterialCapacitacion) {
     creadoEn: m.creadoEn,
     renderEstado: m.renderEstado,
     renderMotivo: m.renderMotivo,
+    transcripcionDisponible: m.transcripcionDisponible,
+    transcripcionEstado: m.transcripcionEstado,
+    transcripcionMotivo: m.transcripcionMotivo,
+    transcripcionReintentable: m.extension !== 'mov' || m.transcripcionAudioKey !== null,
   };
 }
 @Injectable()
@@ -56,6 +83,24 @@ export class MaterialesService {
     const materiales = await this.db.materialCapacitacion.findMany({
       where: { capacitacionId: id },
       orderBy: { creadoEn: 'desc' },
+      select: {
+        id: true,
+        clienteId: true,
+        nombre: true,
+        extension: true,
+        bytes: true,
+        estado: true,
+        motivo: true,
+        metadatos: true,
+        hashes: true,
+        creadoEn: true,
+        renderEstado: true,
+        renderMotivo: true,
+        transcripcionDisponible: true,
+        transcripcionEstado: true,
+        transcripcionMotivo: true,
+        transcripcionAudioKey: true,
+      },
     });
     return {
       capacitacion: {
@@ -67,6 +112,82 @@ export class MaterialesService {
       parteBytes: PARTE_BYTES,
       materiales: materiales.map(publico),
     };
+  }
+  async guardarTranscripcion(
+    s: UsuarioSesion,
+    cursoId: string,
+    id: string,
+    dto: GuardarTranscripcionDto,
+  ) {
+    const curso = await this.curso(s, cursoId, true);
+    const material = await this.db.materialCapacitacion.findFirst({
+      where: { id, capacitacionId: cursoId, empresaId: curso.empresaId },
+      select: { id: true, extension: true, estado: true, metadatos: true },
+    });
+    if (!material) throw new NotFoundException('Material no encontrado.');
+    if (!['mp4', 'mov'].includes(material.extension) || material.estado !== 'LISTO')
+      throw new ConflictException('Solo se puede transcribir un video listo.');
+    const duracion = Number(
+      (material.metadatos as Record<string, unknown> | null)?.duracionSegundos,
+    );
+    if (!Number.isFinite(duracion) || duracion <= 0)
+      throw new ConflictException('No se conoce la duración del video.');
+    const caracteres = dto.segmentos.reduce((total, segmento) => total + segmento.texto.length, 0);
+    if (caracteres > MAX_CARACTERES_TRANSCRIPCION)
+      throw new BadRequestException(
+        `La transcripción no puede superar ${MAX_CARACTERES_TRANSCRIPCION.toLocaleString('es-PE')} caracteres.`,
+      );
+    let anterior = -1;
+    for (const [indice, segmento] of dto.segmentos.entries()) {
+      if (
+        !segmento.texto.trim() ||
+        segmento.inicioSeg >= segmento.finSeg ||
+        segmento.finSeg > duracion ||
+        segmento.inicioSeg < anterior
+      )
+        throw new BadRequestException(
+          `El segmento ${indice + 1} de la transcripción tiene tiempos o texto inválidos.`,
+        );
+      anterior = segmento.inicioSeg;
+    }
+    await this.db.materialCapacitacion.update({
+      where: { id },
+      data: {
+        transcripcion: dto.segmentos as unknown as Prisma.InputJsonValue,
+        transcripcionDisponible: true,
+        transcripcionEstado: 'LISTO',
+        transcripcionMotivo: null,
+        transcripcionJobName: null,
+        transcripcionLeaseHasta: null,
+        transcripcionLeaseToken: null,
+      },
+    });
+    return { materialId: id, segmentos: dto.segmentos.length, disponible: true };
+  }
+  async reintentarTranscripcion(s: UsuarioSesion, cursoId: string, id: string) {
+    const material = await this.material(s, cursoId, id, true);
+    if (material.transcripcionEstado !== 'ERROR') {
+      throw new ConflictException('La transcripción de este material no está en error.');
+    }
+    if (material.extension === 'mov' && !material.transcripcionAudioKey) {
+      throw new ConflictException(
+        'No se pudo preparar el audio. Reintenta el procesamiento del video.',
+      );
+    }
+    await this.db.materialCapacitacion.updateMany({
+      where: { id, transcripcionEstado: 'ERROR' },
+      data: {
+        transcripcionEstado: 'PENDIENTE',
+        transcripcionMotivo: null,
+        transcripcionJobName: null,
+        transcripcionIntentos: 0,
+        transcripcionLeaseHasta: null,
+        transcripcionLeaseToken: null,
+        transcripcionDisponible: false,
+        transcripcion: Prisma.DbNull,
+      },
+    });
+    return publico(await this.db.materialCapacitacion.findUniqueOrThrow({ where: { id } }));
   }
   async iniciar(s: UsuarioSesion, id: string, dto: IniciarMaterialDto) {
     const curso = await this.curso(s, id, true);
