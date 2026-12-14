@@ -1,0 +1,16 @@
+OK   CP-281 · La columna «Plan y uso» muestra plan, «personalizado» y uso de cada recurso → QA HU03 Usuarios SAC 20303000001 qa-hu03-a Admin A QA HU03 @hu03.admin.a Estándar· personalizado Usuarios 91 % Usuarios activos: 11 de 12 Almac. 0 % Almacenamie
+OK   CP-281 · El filtro «Cerca del límite» deja solo las empresas con algún recurso ≥ 80 % → QA HU03 Almacenamiento SAC · QA HU03 Usuarios SAC · QA HU03 Carga y concurrencia SAC
+OK   CP-280 · Vista previa: bajar a 10 con 11 activos advierte el bloqueo antes de guardar → campo=12 · «Con este límite la empresa queda al 110 % y no podrá crear ni reactivar usuarios hasta liberar espacio o ampliar el plan.»
+OK   CP-280 · Un límite de 0 usuarios se rechaza en el formulario y no se guarda → «Ingresa un número entero mayor que cero.» · BD=12
+OK   CP-280 · Guardar 13 se aplica y el historial lista los cambios con autor → BD=13 · 2 entradas · Plan Estándar: límites editados 14/12/26, 12:25 p. m. · Superadministrador Apollo | Plan Estándar: límites editados 14/12/26, 12:25 p. m. · Superadministrador Apollo
+OBS  CP-280 · El historial en pantalla muestra qué valores cambiaron → Solo «límites editados», fecha y autor; los valores anterior/nuevo están en la API pero no se muestran
+OK   CP-282 · La campana muestra 3 avisos sin leer (80 %, acción bloqueada y 100 % de almacenamiento) con su texto → Notificaciones: 3 sin leer · Notificaciones Marcar todas como leídas Tu empresa alcanzó su límite de almacenamiento Van 100 MB de 100 MB del plan Estándar. Las nuevas acciones que lo superen se bloquean. Libera espacio o solicita ampliar el plan. Hace 1 min · sin leer Se bloqueó una acció
+OK   CP-282 · El aviso «alcanzó su límite» solo se emite cuando el uso llega al 100 % → «alcanzó su límite de almacenamiento» con 100 MB de 100 MB (se emitió al rechazar un archivo de 30 MB)
+OK   CP-282 · «Marcar todas como leídas» deja el contador en cero → Notificaciones
+OK   CP-283 · Al subir un PDF de 1 MB sin espacio, el mensaje del límite aparece de inmediato → a los 5 s: «El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar.» · 1 intento(s) de iniciar (409 LIMITE_ALCANZADO)
+OK   CP-283 · Tiempo y texto final del bloqueo de material → a los 5 s, tras 1 intentos: «El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar.»
+OK   CP-283 · Crear usuario con 7 de 7 muestra el mensaje del límite en el formulario → Tu empresa alcanzó el límite de 7 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.
+OK   CP-283 · Cargar un Excel con el límite lleno muestra el mensaje del límite → Tu empresa alcanzó el límite de 7 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.
+OK   CP-283 · Ningún intento desde la pantalla crea usuarios por encima del límite → activos=7
+
+14 verificaciones · 0 fallidas · 1 observaciones

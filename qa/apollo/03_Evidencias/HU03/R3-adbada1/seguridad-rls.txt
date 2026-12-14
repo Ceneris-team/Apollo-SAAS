@@ -1,0 +1,15 @@
+-- Seguridad funcional · rol apollo_runtime (sin superusuario ni bypass de RLS) · base apo12-r3-db
+apollo superusuario=true bypassrls=true
+apollo_runtime superusuario=false bypassrls=false
+--- contexto de la empresa 1 (app.empresa_id), plataforma=false
+BEGIN
+usuarios visibles: 12 · de otra empresa: 0
+notificaciones sin filtro: 21 · con autor visible (usuario join): 8 · con autor nulo: 13
+cambios de límites con autor visible: 0 de 2
+COMMIT
+--- contexto de la empresa 2 (app.empresa_id), plataforma=false
+BEGIN
+usuarios visibles: 3 · de otra empresa: 0
+notificaciones sin filtro: 21 · con autor visible (usuario join): 1 · con autor nulo: 20
+cambios de límites con autor visible: 0 de 2
+COMMIT

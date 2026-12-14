@@ -1,0 +1,11 @@
+
+Running 1 test using 1 worker
+
+OK   CP-283 · Al subir un PDF de 1 MB sin espacio, el mensaje del límite aparece de inmediato → a los 5 s: «El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar.» · 1 intento(s) de iniciar (409 LIMITE_ALCANZADO)
+OK   CP-283 · Tiempo y texto final del bloqueo de material → a los 5 s, tras 1 intentos: «El archivo no cabe en el almacenamiento de tu empresa: quedan 0 MB libres de 100 MB del plan Estándar.»
+
+2 verificaciones · 0 fallidas · 0 observaciones
+
+  ok 1 hu03-r2.spec.cjs:6:1 › HU-03 · CA-02 · mensaje de bloqueo de almacenamiento en Edge (7.7s)
+
+  1 passed (8.1s)

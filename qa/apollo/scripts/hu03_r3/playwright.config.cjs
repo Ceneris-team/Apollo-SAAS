@@ -1,0 +1,1 @@
+module.exports = {testDir: '.', testMatch: 'hu03-r2.spec.cjs', timeout: 240000, workers: 1, reporter: [['list'], ['html',{open:'never',outputFolder:process.env.QA_EV+'/playwright-html'}]], outputDir: process.env.QA_EV+'/playwright-result'};

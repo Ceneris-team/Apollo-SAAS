@@ -1,0 +1,523 @@
+{
+  "fecha": "2026-12-14T17:25:19.467Z",
+  "base": "http://127.0.0.1:3122",
+  "resultados": [
+    {
+      "cp": "CP-265",
+      "nombre": "Planes Básico, Estándar y Premium con los valores acordados",
+      "esperado": "{\"BASICO\":\"Básico 50/10 GB/750\",\"ESTANDAR\":\"Estándar 250/50 GB/3750\",\"PREMIUM\":\"Premium 1000/200 GB/15000\"}",
+      "obtenido": "{\"BASICO\":\"Básico 50/10 GB/750\",\"ESTANDAR\":\"Estándar 250/50 GB/3750\",\"PREMIUM\":\"Premium 1000/200 GB/15000\"}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-265",
+      "nombre": "Costos de IA y valor del crédito",
+      "esperado": "GENERAR_CAPACITACION=100, GENERAR_PREGUNTAS=10, GENERAR_IMAGEN=5 · 10 céntimos · MENSUAL",
+      "obtenido": "GENERAR_CAPACITACION=100, GENERAR_PREGUNTAS=10, GENERAR_IMAGEN=5 · 10 céntimos · MENSUAL",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-265",
+      "nombre": "Empresas previas a la migración quedan en Estándar sin excepciones",
+      "esperado": "ESTANDAR · excepciones=0",
+      "obtenido": "ESTANDAR · 1 empresas · excepciones=0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-278",
+      "nombre": "Admin, supervisor y trabajador reciben 403 (sin sesión 401) en las 4 rutas de límites",
+      "esperado": "16 respuestas 403/401 y la empresa A sigue ESTANDAR/10",
+      "obtenido": "16 de 16 correctas · empresa A ESTANDAR/10",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-268",
+      "nombre": "Datos inválidos se rechazan con 400 y no tocan la empresa",
+      "esperado": "8 × 400 · 404 · créditos 0 = 200 · sin historial en A",
+      "obtenido": "plan inexistente: 400 · usuarios 0: 400 · usuarios negativo: 400 · usuarios decimal: 400 · almacenamiento 0: 400 · créditos negativos: 400 · campo omitido: 400 · usuarios como texto: 400 · empresa inexistente: 404 · créditos 0 (permitido): 200 · historial A=0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-275",
+      "nombre": "Al llegar a 8 de 10 (80 %) se avisa a administrador y supervisor, no al trabajador",
+      "esperado": "hu03.admin.a, hu03.sup.a",
+      "obtenido": "alta 201 · hu03.admin.a, hu03.sup.a",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-275",
+      "nombre": "Texto del aviso al 80 %",
+      "esperado": "Indica recurso, uso, límite y plan",
+      "obtenido": "Tu empresa usa el 80 % de su límite de usuarios activos | Van 8 de 10 del plan Estándar. Al llegar al 100 % se bloquearán nuevas acciones.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-275",
+      "nombre": "El aviso del 80 % se emite una sola vez por ciclo",
+      "esperado": "9 de 10: sigue 1 aviso de 80 %",
+      "obtenido": "alta 201 · avisos 80 %=1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-269",
+      "nombre": "Con 10 de 10 activos, crear un usuario se bloquea con 409 LIMITE_ALCANZADO y mensaje claro",
+      "esperado": "409 · LIMITE_ALCANZADO · 10 activos",
+      "obtenido": "alta 10: 201 · alta 11: 409 · LIMITE_ALCANZADO · «Tu empresa alcanzó el límite de 10 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.» · activos=10",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-274",
+      "nombre": "Al alcanzar el límite se avisa a administrador y supervisor (una vez por ciclo)",
+      "esperado": "hu03.admin.a, hu03.sup.a · 1 aviso de 100 %",
+      "obtenido": "hu03.admin.a, hu03.sup.a · avisos 100 %=1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-270",
+      "nombre": "Reactivar se bloquea con el límite lleno; desactivar libera cupo; reactivar un activo no consume cupo",
+      "esperado": "reactivar 409 LIMITE · desactivar 200 · reactivar 200 · ya activo 409 (no LIMITE)",
+      "obtenido": "409 LIMITE_ALCANZADO · 200 · 200 · 409 «El usuario ya está activo» · activos=10",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-279",
+      "nombre": "Admin B no ve ni puede marcar avisos de la empresa A; el trabajador no recibe avisos de límites",
+      "esperado": "A: 2 avisos · B: 0 · trabajador: 0 · marcar ajena 404",
+      "obtenido": "A=2 (no leídas 2) · B=0 · trabajador=0 · marcar ajena 404 · sigue sin leer=t",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-279",
+      "nombre": "Marcar una y todas como leídas afecta solo al usuario",
+      "esperado": "no leídas 2 → 1 → 0; supervisor sigue con 2",
+      "obtenido": "2 → 1 → 0 · supervisor=2",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-266",
+      "nombre": "Con 10/10 se bloquea; el superadmin sube a 12 y la siguiente alta pasa sin reiniciar la API",
+      "esperado": "antes 409 · PATCH 200 · después 201 · 11 activos",
+      "obtenido": "409 · 200 · 201 · activos=11",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-275",
+      "nombre": "Cambiar el límite rearma los avisos (nuevo ciclo)",
+      "esperado": "aviso 80 % del ciclo 12 emitido al guardar (10 de 12 = 83 %)",
+      "obtenido": "avisos 80 %=2 · ciclos=80:10, 100:10, 80:12",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-267",
+      "nombre": "El historial guarda antes/después y autor; guardar sin cambios no crea registro; no se puede editar",
+      "esperado": "anterior 10 → nuevo 12 · autor superadmin · 1 registro · UPDATE rechazado",
+      "obtenido": "10 → 12 · Superadministrador Apollo · registros=1 (tras guardar igual: 200) · inmutable=sí",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-276",
+      "nombre": "Al fijar 2 con 2 activos se avisa al instante y se bloquean altas; volver al plan (50) las permite",
+      "esperado": "PATCH 200 · aviso «alcanzó» · 409 · PATCH 200 · 201 · uso 3/50",
+      "obtenido": "200 · LIMITE_ALCANZADO · 409 · 200 · 201 · uso 3/50",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-271",
+      "nombre": "Una carga de 4 con 3 cupos se rechaza entera (0 creados) con mensaje del límite",
+      "esperado": "409 · LIMITE_ALCANZADO · 2 activos",
+      "obtenido": "409 · LIMITE_ALCANZADO · «Esta carga crearía 4 usuarios, pero tu plan Estándar solo admite 3 más (2 de 5 usuarios activos).» · activos=2",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-277",
+      "nombre": "10 altas simultáneas con 3 cupos: pasan exactamente 3 y nunca se supera el límite",
+      "esperado": "3 × 201 · 7 × 409 · 5 activos · 1 aviso de 100 %",
+      "obtenido": "3 × 201 · 7 × 409 · otros=ninguno · activos=5 · avisos 100 %=1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-271",
+      "nombre": "Tras ampliar a 7, una carga de 2 que cabe se crea completa",
+      "esperado": "200 · 2 creados · 7 activos",
+      "obtenido": "200 · creados=2 · activos=7",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-272",
+      "nombre": "Subir 6 MB (81 %) avisa; subir 30 MB que no caben se bloquea con mensaje de espacio libre",
+      "esperado": "iniciar 6 MB 2xx · aviso 80 % admin y sup · 30 MB 409 LIMITE_ALCANZADO",
+      "obtenido": "201 SUBIENDO · avisos 80 %: hu03.admin.c, hu03.sup.c · 409 LIMITE_ALCANZADO «El archivo no cabe en el almacenamiento de tu empresa: quedan 19 MB libres de 100 MB del plan Estándar.»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-272",
+      "nombre": "Cancelar la subida libera su espacio y un archivo que completa exactamente el 100 % se permite",
+      "esperado": "cancelar 2xx · uso 75 MB · 25 MB 2xx · uso 100 MB",
+      "obtenido": "201 CANCELADO · uso 75000000 · 201 · uso 100000000 · avisos 100 %=1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-272",
+      "nombre": "Subidas iniciadas y no completadas siguen reservando espacio (no hay vencimiento ni borrado de materiales)",
+      "esperado": "Revisión: se libera solo al cancelar",
+      "obtenido": "1 subida(s) en curso reservan espacio; la API no expone borrar materiales",
+      "resultado": "Observación"
+    },
+    {
+      "cp": "CP-281",
+      "nombre": "GET /empresas/uso refleja el uso real por empresa",
+      "esperado": "A 11/12 · C 100 MB/100 MB · E 7/7",
+      "obtenido": "A: USUARIOS=11/12 ALMACENAMIENTO=0/50000000000 CREDITOS_IA=0/3750 · C: USUARIOS=3/250 ALMACENAMIENTO=100000000/100000000 CREDITOS_IA=0/3750 · E: USUARIOS=7/7 ALMACENAMIENTO=0/50000000000 CREDITOS_IA=0/3750",
+      "resultado": "Aprobado"
+    }
+  ],
+  "trazas": [
+    {
+      "cp": "CP-265",
+      "paso": "GET /planes",
+      "status": 200,
+      "body": [
+        {
+          "id": "BASICO",
+          "nombre": "Básico",
+          "orden": 1,
+          "maxUsuarios": 50,
+          "maxAlmacenamientoBytes": 10000000000,
+          "creditosIaMensuales": 750
+        },
+        {
+          "id": "ESTANDAR",
+          "nombre": "Estándar",
+          "orden": 2,
+          "maxUsuarios": 250,
+          "maxAlmacenamientoBytes": 50000000000,
+          "creditosIaMensuales": 3750
+        },
+        {
+          "id": "PREMIUM",
+          "nombre": "Premium",
+          "orden": 3,
+          "maxUsuarios": 1000,
+          "maxAlmacenamientoBytes": 200000000000,
+          "creditosIaMensuales": 15000
+        }
+      ]
+    },
+    {
+      "cp": "CP-268",
+      "paso": "plan inexistente",
+      "status": 400,
+      "body": {
+        "message": "El plan seleccionado no existe",
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    {
+      "cp": "CP-268",
+      "paso": "usuarios 0",
+      "status": 400,
+      "body": {
+        "message": [
+          "El límite de usuarios debe ser mayor que cero"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    {
+      "cp": "CP-268",
+      "paso": "usuarios negativo",
+      "status": 400,
+      "body": {
+        "message": [
+          "El límite de usuarios debe ser mayor que cero"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    {
+      "cp": "CP-268",
+      "paso": "usuarios decimal",
+      "status": 400,
+      "body": {
+        "message": [
+          "El límite de usuarios debe ser un número entero"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    {
+      "cp": "CP-268",
+      "paso": "almacenamiento 0",
+      "status": 400,
+      "body": {
+        "message": [
+          "El almacenamiento debe ser mayor que cero"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    {
+      "cp": "CP-268",
+      "paso": "créditos negativos",
+      "status": 400,
+      "body": {
+        "message": [
+          "Los créditos de IA no pueden ser negativos"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    {
+      "cp": "CP-268",
+      "paso": "campo omitido",
+      "status": 400,
+      "body": {
+        "message": [
+          "«limiteCreditosIa» no puede ser mayor que 100000000.",
+          "Los créditos de IA no pueden ser negativos",
+          "Los créditos de IA deben ser un número entero"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    {
+      "cp": "CP-268",
+      "paso": "usuarios como texto",
+      "status": 400,
+      "body": {
+        "message": [
+          "«limiteUsuarios» no puede ser mayor que 1000000.",
+          "El límite de usuarios debe ser mayor que cero",
+          "El límite de usuarios debe ser un número entero"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    {
+      "cp": "CP-275",
+      "paso": "alta 8 de 10",
+      "status": 201,
+      "body": {
+        "usuario": {
+          "id": "7fe4d754-b1eb-436a-9865-43b4b2a3119b",
+          "nombres": "Nuevo 8",
+          "apellidos": "QA HU03",
+          "usuario": "hu03.n8.1.70300001",
+          "email": null,
+          "tipoDocumento": "DNI",
+          "numeroDocumento": "70300001",
+          "rol": "TRABAJADOR",
+          "activo": true,
+          "debeCambiarPassword": true,
+          "creadoEn": "2026-12-14T17:25:11.812Z",
+          "sede": {
+            "id": "03030000-0000-4000-8000-000000000011",
+            "nombre": "Sede Lima"
+          },
+          "area": {
+            "id": "03030000-0000-4000-8000-000000000021",
+            "nombre": "Operaciones"
+          },
+          "puesto": {
+            "id": "03030000-0000-4000-8000-000000000031",
+            "nombre": "Operario"
+          }
+        },
+        "passwordTemporal": "njS4WzVAD3Fd"
+      }
+    },
+    {
+      "cp": "CP-269",
+      "paso": "alta 11 de 10",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "Tu empresa alcanzó el límite de 10 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.",
+        "recurso": "USUARIOS",
+        "uso": 10,
+        "limite": 10
+      }
+    },
+    {
+      "cp": "CP-270",
+      "paso": "reactivar con 10/10",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "Tu empresa alcanzó el límite de 10 usuarios activos del plan Estándar. Desactiva usuarios o solicita ampliar el plan.",
+        "recurso": "USUARIOS",
+        "uso": 10,
+        "limite": 10
+      }
+    },
+    {
+      "cp": "CP-270",
+      "paso": "reactivar ya activo",
+      "status": 409,
+      "body": {
+        "message": "El usuario ya está activo",
+        "error": "Conflict",
+        "statusCode": 409
+      }
+    },
+    {
+      "cp": "CP-266",
+      "paso": "PATCH A 12",
+      "status": 200,
+      "body": {
+        "empresaId": "03030000-0000-4000-8000-000000000001",
+        "planId": "ESTANDAR",
+        "excepciones": {
+          "limiteUsuarios": 12,
+          "limiteAlmacenamientoBytes": null,
+          "limiteCreditosIa": null
+        },
+        "uso": {
+          "usuarios": 10,
+          "almacenamientoBytes": 0,
+          "creditosIa": 0
+        },
+        "periodoCreditos": {
+          "tipo": "MENSUAL",
+          "periodo": "2026-12"
+        },
+        "planes": [
+          {
+            "id": "BASICO",
+            "nombre": "Básico",
+            "orden": 1,
+            "maxUsuarios": 50,
+            "maxAlmacenamientoBytes": 10000000000,
+            "creditosIaMensuales": 750
+          },
+          {
+            "id": "ESTANDAR",
+            "nombre": "Estándar",
+            "orden": 2,
+            "maxUsuarios": 250,
+            "maxAlmacenamientoBytes": 50000000000,
+            "creditosIaMensuales": 3750
+          },
+          {
+            "id": "PREMIUM",
+            "nombre": "Premium",
+            "orden": 3,
+            "maxUsuarios": 1000,
+            "maxAlmacenamientoBytes": 200000000000,
+            "creditosIaMensuales": 15000
+          }
+        ],
+        "historial": [
+          {
+            "id": "66dea83c-8191-4b40-a255-59fbe7dcb437",
+            "planAnteriorId": "ESTANDAR",
+            "planNuevoId": "ESTANDAR",
+            "anterior": {
+              "limiteUsuarios": 10,
+              "limiteCreditosIa": null,
+              "limiteAlmacenamientoBytes": null
+            },
+            "nuevo": {
+              "limiteUsuarios": 12,
+              "limiteCreditosIa": null,
+              "limiteAlmacenamientoBytes": null
+            },
+            "realizadoPor": "Superadministrador Apollo",
+            "realizadoEn": "2026-12-14T17:25:14.557Z"
+          }
+        ]
+      }
+    },
+    {
+      "cp": "CP-276",
+      "paso": "alta B con 2/2",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "Tu empresa alcanzó el límite de 2 usuarios activos del plan Básico. Desactiva usuarios o solicita ampliar el plan.",
+        "recurso": "USUARIOS",
+        "uso": 2,
+        "limite": 2
+      }
+    },
+    {
+      "cp": "CP-271",
+      "paso": "carga 4 filas con 2/5",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "Esta carga crearía 4 usuarios, pero tu plan Estándar solo admite 3 más (2 de 5 usuarios activos).",
+        "recurso": "USUARIOS",
+        "uso": 2,
+        "limite": 5
+      }
+    },
+    {
+      "cp": "CP-271",
+      "paso": "carga 2 filas con 5/7",
+      "status": 200,
+      "body": {
+        "totalFilas": 2,
+        "creados": 2,
+        "omitidos": 0,
+        "conError": 0,
+        "noCreadas": [],
+        "reporte": null,
+        "contrasenas": {
+          "archivo": "0M8R4KGxGuEAAAAAAAAAAAAAAAAAAAAAPgADAP7/CQAGAAAAAAAAAAAAAAABAAAAAgAAAAAAAAAAEAAAAQAAAAEAAAD+////AAAAAAAAAAD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9/////v////7///8EAAAABQAAAAYAAAAHAAAACAAAAAkAAAAKAAAACwAAAAwAAAANAAAADgAAAA8AAAAQAAAA/v///xIAAAATAAAA/v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7///8CAAAAAwAAAAQAAAAFAAAABgAAAAcAAAAIAAAACQAAAAoAAAALAAAADAAAAA0AAAAOAAAADwAAABAAAAARAAAAEgAAABMAAAAUAAAAFQAAAP7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+/////v////7////+////UgBvAG8AdAAgAEUAbgB0AHIAeQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYABQH//////////wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARAAAAgAUAAAAAAAABAFMAaAAzADMAdABKADUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgACAf////8CAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAEUAbgBjAHIAeQBwAHQAaQBvAG4ASQBuAGYAbwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAIB/////wMAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAACYFAAAAAAAARQBuAGMAcgB5AHAAdABlAGQAUABhAGMAawBhAGcAZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIAAgH///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAA2BoAAAAAAADLGgAAAAAAAACVFDDm4yqM/X/yScut68zSsHGMkYNGaAvV3lq0saEBy/2RlinZ7AQQhcCPDQ4R5VfAYB+KW5riUfhmilViYDHHLapMq7KM8UfizDwIS0y4j4OHD4nFFyTu+emFsXN2u/O+efYJNYT9XauxHzsgEUtHM/XO9PGlTqAG4rRQn15HeA0fd//baAN9MiqV4wMGCYca+5E6hiQpl3BZC2Uow6qnylY/KXlA8pamk46UG2PX4J0bE+mqklpPoCelZBBeR4yS4dzLhthKVpIQmKgiyZqN/sYcBWKQvFipndbVQyKTyllvWV4ulkC4oJv+PMLeemsfziZ9jCTnw4x1h1TcZInVQY5ZTgj/WmYMOGDekdTo519nkw5vdoeUYFQJ2Agn4SnMjEl/bCWF3NYlMpNQMADY7xnVZAbxzZ7OGYjTnovQP6Kzg0rAKq+AH6MnaZwe7bOy/CCn4F9wNRabM4n4ZTxgbIrJLgpzA00Jom5qKlzJKk4aqpJmnEhjGQZvdPLVK+rRIQIn9RrqB2U+sDPn1PhaSdNhXhKuOLeYA0mU5RUDBAdE0ShJMbVSzypvXnowD92YNbazkdVxz8hSCTFi1wBfXS2Xi3nhMcYn2njJKoHz7KsJetI8cR3p2GB3DBoBQ/RSGExnp1hbRAJNZykz2HIRpYUkBNQWd6T+VgTvvKm5kE1EmJn2Je4+aZsjo/k1It/zTVsD5mmGnpO2Qsb3tyD2MaOp8vGTlCMrlCCipQepOjHvwBHQbmeVMFUPFkS91hczz0tSJQfzWAzVBdnMi2dcuYW78hrh4jXESUwEi4ax9kRuWhYefzAFOLZT8bIGMysfmHi5TZDiywVJGOix2CW9wyfz7I5Gu+g+Cxd2ZMG75uNvDXNSiSwNvroZn77ivxSrrj19TzOX1pVV5FYFODls8NM2TEdivj7omZBbYpod3W0FZyQfALXoPPjusMHRyp/nyL/Ev7vL4P5GBqVGNO40/8qxDXKxDaW4myBFY47lBwfdB7+UCHjauyKArc6r23pi0qiP/0Q2ITxURvkCxen735S8y11IAygYVMDFZDQT6/f7yd403fb5Jjj5D0wJ56TvAT9Tw9SMwUs4NLS7F9IjOU+lYQrDED9IyJU389AjXXGsuVkba6QJZj0ntDGz+AxOWU1cNcG9B/gNMRqstVyBOwk7BUPkcBsJ5r/yDwmEjP5FbZYuKqZQsx1S+E4B6vRXnMYoXiX/XGh8yOptuMSn4z7dm0Sd9S1gpLk0zAWYkbbzRD+9WDdNkl8R2XEzPh47DiI9wFnQr0x96R3o49FVKoULQOh3bybppirkTvBuflV5cQbSQeqoIXwNutosbSazn3U4gOafcEkMbmU1VHaqy+056/cLd85WEhmlYR9KOQN4vmH/7HlH5aybU8dLkAdTFdtyb11NKOkkYCL0SXCM1PBPpwBWJUfNwgulrBtn94/BQDAaLFEWO8nfabgfblMrnXV+uxr8qQbLyose2n20CM43uJhPreWzaSlCWmRibWiugmLjyTRIF/T/PosN+kkLQkkT6lV6Qpd7XrtijaWpxFAgyVYO831ZjhPrY+FuW/TbzDS6VV8n24T7RndbrXuCb49/nHQaPDuTRz46c1ShZhWspfnjrETThGMAxfE9BAJBrB2BrFVyVRopU++oNc4aenwIEXnBxh6Fg54Bdw1U2IlhlY/7AvUvLLhyrGEnhzu4xQWsXlvlMV1XCiL+yr9BsCOT33qbev1E6pZSxmed/KinXRlt8PUzhoAGKb3UonRdUucAhsjFGW4uFvhD7uXV5pQvurE5qROgZy4eSmjH5oW50JMh/2cjrWbeeO+4Lm64WntdxbbRx9ruaIt+ETR1Fjo9MArYVafZeEIxNn91pUOltfZpe6MbDqrABzenuvbGRllAgyhs1RYltpr1JTBmSOo0tEffqinFPN2y9+Diw6L7qq5Uxh4fCJg2KCQvj0oIAyaynzafpe4Fy3f8LdyFvPVxlYmsdjHFUnWOBHsGzWLECyIQxhwWpJwxMN79RpktwNJav0fTn0rtCjBz0kL/5ez2nB3RRgE6mVfKHRhHjKLaOYugWIeKLu/NMfdgbH4y/ZIsPBIWA1Yf+xSf3u6TNaYxnWixGUhxuUhQABDlAPPfOkI7VZW53aZjL5/Xh7KiqGgo7M9gBwEWWoh6gaoKxB2xmJ/e515GknNU/X1it0VGgNpFKoQhHiajRO7MStwWB2iNhqklNrFhQjn3fFGaFY0CDKblBaaKInLAdaKKHUHQlXwN4IHkOoUfEEMJd4D/1cqDZg+PB71Unk/M9Xs9frMSSYKnqvmt1XqEIjQg174yeCXwj100aUKbcXABw+wv1Rj32ZpzX/B6HoD0PZ/l7Hzm93kL9tR02xvDZiGud6OPfbPqIApb9xzIUC3cZ/0H2GKjvtZ52fwpBGO9Z8ynB9ac4ogToHYBiz72obGo5qWgU3tDt0trD7ss4GPK8GssgFD9ybBZkAqcd3ujYKaSmTubGRdKqOTmvfDH/hCEi3pZLaQZt6xSV1yHyp2bB7FWNjBIl/W9E79xFZeeiAEATfK5gvQDEp3siTcxnmVCRBZDRF/TBz37spSSfi+2cNUjQGe3wmlQmYWVs+ElQqxoEmp1sgw7KZMy2r9TmVgb62jL2mlVn50GRpkllhbVbow8kYXvfehBMbXQ14jgtYaT9Yso9IB/lV9q2rUK8f9iYw9xmcsicfLunN4Xk3KUtA/x93S+ZNP/bsm4QYX+3e308WOi7sBhQfknNilfj89Vv/P0MP7slWCj7Vty/4QlIazItela9KMfEm8WwAfF1yALnYalX0PUDsRq1Hs13pEPY27ZRO2VO6PM7MC3It3O/a0lkOaZvj56L+JUciOn39J7L54A7CFeV1EEGwFDht652LpJo39AH8e4wnTKCEP01RHbqlEDw5DR0eIwQvTF+0YOfyr+cCIwVpEvfB04sIfgSmyA321Ts+2sdQrVQsbDtAfBSGnKzKnz1YkbqMhQimbFK0227LMATS/KRLqGieymh0jPP3ISo+O/udlI84ZlxxL9bKL1LLtTUecRENgFabVs1+JRajryhrD5/1fcYArGRg0OiDvK6Ngj/guDvGqtqlVuQa+15uxJ63iRerU7u3g0e6geu1OWjQ0D9Fibhq5BwqUuAJ1UxASChzx4Il+TbZPS1dPI61ZKFYSL67x0+MJeKNQXcJkpooSFaefxlHarNyJMysuA3MBXddK3PeO6XKjUu2iUfY84cmDKFMjZwK5eADsuVI+R+bGGaTaFl0WdT/Y+r/v3QP0GKUdb9dyDXMFOoztwotJRYVn7gRIq/lDykTd4RkCvZRtGTZAV26ctYeLabtoAbv3ToZn/5GpAnGdmF6OG72VSEy9I1L3oMZBragWVx4Qo7o1O68EMR9zt0rbo7hycdVzaWw0rvqVy8UFjh2g+Bq0GqloZ3rKwawmDC8lDYQhM7oq2von64Wr2HufPjkqQg+eTQNiRYJfO5/XUxp+Y64CFHjavL3I9cG/A8K0an5z2qviVWaT9NQW0KwSe53xfkXxgHnhWCKs6+5fYyXJp9mGt1LyqdMlZtTBqBa0v7tMbq9SrCAKVx3cCBM5HutGSi9lEBL0t2oj7bDbZ7qCjGOv2haH09WkcgpLBq+1s0E5jaJ1u0MjUNNbhrah/1088Zh0r4B5SZr+mMz/lwIsy8FW+JgaCYE2lpGj1P71LucNOLvj3dcWjho+pQALPVrcRHYWC/OJ1nMyPHwHexPCvLyGy80S0fVRtaYc57GmjSCTPUXf6javpwrmYLwbWP36xHELvC4jAkFdn29BSUbhofaAYcc7btgolvOK2XM199lRRFoOaeb7tXJ1WuwkMG2YAJcx4SZ9hUYe+vKaCytrs1r8FFm2XwlxulBb7yTmYsOJOscFXDJpvRn6CYI6GhnG3/W38YnEejC6DZDyfYkusq+MtnGeqPkvp2/lg/Ow3xRWjYQq+FD8peO6E6LaZ3fW3G5sOdMLmA1ArsgFf+sue8QqyY5aw8xoQKbEeR6jPs1uI1mIInXKw5rRQLRyFBvmfqFtcXpltV/y8QYBEnH0oM8A/SxjPVsS67yA7FtucBqksVQS5wfsphXolPAaiOK4pyseNNHec9nTEoFme9kj+iWQ2kArEJLK6IAnhnGRtPVuOm9Y1epq2VWe0Tq3TZMpW66Og90jSpyI6AXYVnuMGRNTAcFY/Vgb8+Yynt2ul3lanYnOiLx7T6xhYZ6+4/7g4uGoi0zmSpJhsaz3OvEnbhVu/FLDxPe6q+hRQ5R2mGDMlIXUZ98kVdOPlGrNdEb9ekQkD88bHmkwRHcFnOCRXE4GHuokgWbahci+DtP3iuzGH3Pch2/T77d+Aumk98JK3wEE1SftwTO62YrZTw3AkZ+jyLw2VKZe+80X1/DFr1OeHFAMNvXK0eMcZIjN4JUmy2FJipX8y6+qYr7nhqRxgJwaScDomDpKi7cecHl3c0RuQhtQ9nD0uT2y0qVKPwrHsQ2r4+Bao6odjyumkgGZrzpfPYuwWNtkdryUJGTnaWN/ILH7+BwMCDFP/V8xJALvxELNQXQYopvP9zVOcyFMjCY7vMZ9gULgE8bldDJeCnU4mwCtl/HThx6IGMX5pL/jD8DQWIIQmQH2cgutoEtB1+dZ/+IcDxRqwgkHuckst03GOa2mm1/hjt42C7kBrsdPhYtdweVa3PDZhzlG0Lk9TBrVsqK2m+dNfZDEGhaG/a5UpXz7yuvke6hu+Xr0BElI2Tx3hRbypPo9J6vrurO11DTkYaK8Xx4YLDZb0Ky268i2N+l5p5NSpyQAPQ44dao6CxLPOUkXAGUGlhPVSu51sP/wkj3GgZFIqYSpOChwIxqmGQSnRDS+Gk5GxjvVFZDfJKLqnVWv0U4veApnMXJQhDG4qub+gSkYUZmfMFMHlXxSyaag94fb3n0qUgMPK+UweB6v5zHeH1UebQQA7dMTsugcoSREoVLbycW5NdtOl+qC94ptJedMuzZSEpIg4XIUTRL/K2w4daGkRrXFM4YHVs4D9dRzWSOmL7cqactWKZrLNiqacQecoNThU6ePUomk2F10BvaXBGLFx2XNgZnVtiIBW6//IzwE/BUeU/gSy7MzbipjyqbeKQXQCWgO2KMrRdChZdw93iW8ihnvtpIFTqoDYyJTLikLJS9yLI1hEK+mREivTL6aD3mSgAmiArMM3411ABDnsYSJgonWdSy3AFfmGLJud07HdsrSiohujfVx9iwHq5W8h/+t4QzHIXnTjhfUMYsuXtr4fIpSu+6bnUVG1gCI/95bQZ6Mp4J9w4kzEZFJf0DD2CdpIUuWiEuDxcCyU4WIoYV+3fX+Rdtzk60QKCoYYbzn8mhd78VjHOEwUlkguniJKBB7J6P9g/OzkyASdly3uxHOGCr1SLUePoe7wXxFVLA4ooiRQQiTD4wiplELZk+T0QEyDwt5yzYzwp9KaI1+8toD6/id5El7JhnjSn9HEF2sc2pVojKMRw6rEPXFz8PbCYSiPZp5oi/YtnPd4pkrb3oMsL6WCHfngwU/V+9mRpvAgZK2ul2WypTL2ESV5BhRFzo1wQ1G2eCy6ovajYv3ZpaLJqZWA0THbwGw7I/nBlkZb1kxaaA/QzU44+cS/D4mifFEYAGnew/p1j/dZCiIFDRROHsb4c5EVxLA0LmC86ACQQc9qKkUXzaTjH1yvaX3QxOdltcI14i8ham3cUqc7Rc4hQHrGMX+ekTpE8/wiSEAdvLe1LW3YMDXe3SaJkq3AxTOGXhBgMmKOTWhYQ4/M2FiYFwWhrK1C2QGeo7EC1NN/8p3Ks5Fua+l9U9K89Kh0io1ibKIHHjcIB9u5v2sFBlDztTCgUWDthhzVxCPLEVo0B8F7AD4Jd2CPR/z/R1cLh1xznE4mUw/ivLTjg6mhiRz1OAEzxAzbRxStLFITx6auQFtMVSk7UMVTG6d5of2ZIYYit8AmaFnzbJcxiOkwcbh+jvpif9m/V7xVpJwDyshpo32UBsl0Whu7KbuOrjUu5lETerRELYJwpDQXHrN93xjSIrHp0+qsOqjI3OCZX3I3WF3FaX1Xjll9ioDQ41Hi3LvMTVEpcx9OiE1YKxRtj2q1roxl1EjFWPXcIpzE6Q7fOfREpok/LWv0McJ1eCTq8dSE63dvSLepIhQNwcubTgzVLF54wXydANHxSiAfmBZqocTunH8TTnhdSuy6ZXSqeKiUNYGmscgoa/my+ZlJtLB5I2L/TmX4Ts/s7ePMGw55pNvefOrIM54y+dOJ8zBk1PtaoicdGcqRNGRCj96autEaHFAwyQ1OwOet6OLGeYDBTcy18jhThXUFAxZvBEBVCMV1gw295o9+Z2mH2GjortSNY3wZTfY0umdX2ro19EqYCLsuXH9AXRRieh3hHa9i7Oq2oDl5EMolgiToZ2LEMkyKMMtkD26N1Lk7bObjzJkKZdIKwYrScp6s9pJrBlAt1nvjHNzGSoP/vd8gaX45ujKIbIxqy3rX/yw7BStsqlwk0wPVVmb0lqGZfodjN90PPlvqfkx7pvM/ekkAc3DfJYEY/E/osLesha7/lhB9fxsqsTYmBJX3Vnv4E0zDPxWUpDRCT7Wq3sSDdHXK5cuLSpxPGkpXU2Flm2/p0tPx9yhWiPTtdgcaeuWEIgHFsq13/nBb+AWKz8NxLrhs65PGB/iDd6rKRszrEdVl9yuWdDII5kCM7VXq1e2NtKbvXMfo2Akhx4XsVgzto9n30LvY+qDg9lReffuCD1jEXjReRwgbnCrwzRp2em/BrxnlkGszr3q5dTQikronEmTLhBM1GZKEoSqeQnjSEvmb3iExCJdVUKwyLy7r7cKKA5XkJw5XxDqUpVha7gFSVe6Kq236Oi+XHjr28aX60FCPJT1bQsK/45mAUPSuY8vPzlxqYRdHYhgFp60M2wOSbKIPvsBrXSGi9TFxQh0ff3Xmdvxf/lOxQiKojeoYOlVaY0NyK9sCUVddKDYncMDsjJ5mW19QZN1ajSr3YED4nu9O02xy9nxfMh+qE3ucQmy9TiMUcJxM8JaT13afPoVIvyuoYan2fGwCeFqolzZyUauATCJT3vEXcMB3GcdYVUBpzOU6mlLlInLnbpG3n0dNIPyxKH4UY9dLuWm6osBqPT840nQCX48MOjAs1MuN1a1a3mZYFxedIISPqecNpow5WeE+snHHhsKq2TZuuZnPcMtDb9iDQh6X8MAJBKQsGPR0fs8StbZQvlZJyu8rMl5DI+H02Un2o7fy71Qo3gFsYqnzcX5OfMZV4BvQUbrum+qtDTqLQSvL5/gscMu7Iz9NJ7V8TXCk2zQmrRSKXe5vncDOR28QkJmpSc/PY+fKQsiFoAFLHro+WjF1748elBtIlURx4A+Nk2usLyVu3b6ogWwbZSZdWVcaNrD8t6ORS4esaZqBDNddo4gzjOJ+/6vbqZRzsNt2FUmlQ51Gtmyl75K5Rnme8La0dWSx3HuENyRQuciqvlM8uooISomwcWzoIicBCwTBRuWmyKrVepCWYYpqfs40aMBH3WP0TVEGl/lC8WcN+G2+b0bmhbdyfx/QgQEQgIPfJTXukhbdpUjcnX5PM6dDJXPQ1TQERLU6xeMDmXXVP0YhNfTBtt2pgdr1kHyYRWBD+SDlW1WHnWj6eZjf9qeOsV6HEupFHpDeqtQiKFGm3G16+y2UbwUFzVXZaj7HKyyL2eeE51GexEawpuwQQfYdPLbbc5DVF7kTy+XgX6ZH1x9hClyRLspkJSNdlA976nC2ejodcKUbZv8bHRg6aFQV3ehefU32yxn1pEI/vanRNG0OiTYsvBnmmVqoOZ9TfL6303zOje2/Iqtvhco54kfLyJTfelDGwqk310SXwOW41L1pOJy8t8JObCYzSf0eVvu02qPhqV8dinzkpvLy6ipw4FBEmQ6OE09bA4s2dHKttYeaXxrGRDuDkhbVxp16lbe6QiKEs+5rYiMMzIpYH8tIMMy3oZqtrVPxm0uOVITmHOPQG9QPDXsBdsESfG87DRyNzpjB9EtFB7bvS2srzeyFPSQwzo1P5Jn5Ymq2yaPM12kjbuo6HdRNXkxQdY77xYGKXaptvqy/UN3D43oju7ULXUBrjHnP3IVp/M1oKAXkcL+q3dh3mBlV8oY17jUgB3N3WcOMI9llV3hGjd40qk9jnduGrZwqQqFj+M6SoyElamfKJU/u+0++QUE3vlbgSffAAfkpWpkali2ZiwjbAJHS2x0CW9Ruhng1fdfsZC2RELpfnM4rrjlYImq7Rm09aGc8qfnsHq6Yon39VSc+yXeJchmo/sEdzwRAsJ/W6z+GGxhZocM+6iXuA6+Ald3PzJ5mATMf2p7VO6tpf96Rk82pdv1TjLg0D+LjdxQ4lOUWRJbVPCThOytpa3xvIp9tvm6aZ4tCPEHe+31OI/PoG3nv/ufJ23My6LNIJ8UjnGMFhMGLxzfwyFmP4aQuto/3lAfP/0uauD29a6y7WQeOcsCNMJgV1YGPPK+MNsrULz5wX+gVuiz8A9F4s9kJ2/Kv0WMz0IkIuNscyS7DOHrQOW4qaXkOv41z4mzImglj1MNWVven2jNlHE/GVPjlXoq+nVxYGDh78buNE95hTTybx55moIGqOEKPcwmrSQ9KhKhy01eZX6jRNAomU6+QSnKIakGliWDlb7FZ175P9S19GwTMwvBYuQCzI59zHPlEE8/t0CMW04UOfoJJQnnokUOR++fPYu78OHlNccgC9RKvfCCA04rmZw/QnfWeH8uQxhrRSINy5FwkGwUz05RUGb7NROcx8sJJlPR1wwDq/I5OZcn4WnhcxZ1I5XS3Ukef8/llvk22yQpwADsYQIqpi5/zPEJ2MvjU3urMzgyjgejUB7JtKv3vjIrbvfk8f3zgPG9IyKQsnwNcH2zEDHovUPPCnmBy6PxHF6lQeZDYEEOPdxxCUou03WsqfW75TBah2tali7uy8bVNeEV3M9sxpSzE3Jncy2zk43rGV90BbxtY7lc+AuItHVWcVwrqnxznwQNsaagNTA2pb11zOlLOi3u8CrTJqfAYyDNArwWiV4W+p4/e/4R2g8onJaW2KamlJwbIATtvQVlfyxqk2PLYZofmUTTQNHfGWD1kzBsgFJifqNTSNou1qAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANzI2MgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQABABAAAAAPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pgo8ZW5jcnlwdGlvbiB4bWxucz0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2UvMjAwNi9lbmNyeXB0aW9uIiB4bWxuczpwPSJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL29mZmljZS8yMDA2L2tleUVuY3J5cHRvci9wYXNzd29yZCIgeG1sbnM6Yz0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2UvMjAwNi9rZXlFbmNyeXB0b3IvY2VydGlmaWNhdGUiPgogIDxrZXlEYXRhIHNhbHRTaXplPSIxNiIgYmxvY2tTaXplPSIxNiIga2V5Qml0cz0iMjU2IiBoYXNoU2l6ZT0iNjQiIGNpcGhlckFsZ29yaXRobT0iQUVTIiBjaXBoZXJDaGFpbmluZz0iQ2hhaW5pbmdNb2RlQ0JDIiBoYXNoQWxnb3JpdGhtPSJTSEE1MTIiIHNhbHRWYWx1ZT0idHI5RXMwcXlqMzFQb2lTY1dKb1VWUT09Ii8+CiAgPGRhdGFJbnRlZ3JpdHkgZW5jcnlwdGVkSG1hY0tleT0iVUtvR01ZaGJLWHpBNG1zdWFwZVEvOU51cnlUajZXdjlmZVAyOHY3QW9DeHRGYlJMRUY3T2huZTFXTDd3WUZxRmtsbHRtbUVQWStvMnRERndwM21COEE9PSIgZW5jcnlwdGVkSG1hY1ZhbHVlPSJKam5JZ2ZDOHpBZStteFk5OGRsSzg2K0RXNW5GVjNrM2VxV0tSenFKWmFqVzFLY1JVTGZVY1BMczZkWnQvU2puRmdXVUE4QkhwZVA0bFB3ZU9BcHlvUT09Ii8+CiAgPGtleUVuY3J5cHRvcnM+CiAgICA8a2V5RW5jcnlwdG9yIHVyaT0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2UvMjAwNi9rZXlFbmNyeXB0b3IvcGFzc3dvcmQiPgogICAgICA8cDplbmNyeXB0ZWRLZXkgc3BpbkNvdW50PSIxMDAwMDAiIHNhbHRTaXplPSIxNiIgYmxvY2tTaXplPSIxNiIga2V5Qml0cz0iMjU2IiBoYXNoU2l6ZT0iNjQiIGNpcGhlckFsZ29yaXRobT0iQUVTIiBjaXBoZXJDaGFpbmluZz0iQ2hhaW5pbmdNb2RlQ0JDIiBoYXNoQWxnb3JpdGhtPSJTSEE1MTIiIHNhbHRWYWx1ZT0iOHR0VUptNTM3VTVGT1pXVHMxaXBsQT09IiBlbmNyeXB0ZWRWZXJpZmllckhhc2hJbnB1dD0idjdvVlViUC9rWkx2Ry9IcDRjRHFwZz09IiBlbmNyeXB0ZWRWZXJpZmllckhhc2hWYWx1ZT0ibUlESXFVbEl2VHVrRDZ1azFKalZicDl3b2NadDk2NWdjTW1SME1KOTNIcGVETHhFUDFXOWxGNG5RM0VVay9HV296c0ptSE5SUnRYQjd2ai9ZclE3K1E9PSIgZW5jcnlwdGVkS2V5VmFsdWU9IlZwZWlDbkRpMkF5Zkd0b29oUDBUR1pRMzFTV1h0a1o4R1dlYlY2OW01NGM9Ii8+CiAgICA8L2tleUVuY3J5cHRvcj4KICA8L2tleUVuY3J5cHRvcnM+CjwvZW5jcnlwdGlvbj4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "clave": "SL6YmwbR67a2"
+        }
+      }
+    },
+    {
+      "cp": "CP-272",
+      "paso": "iniciar 6 MB",
+      "status": 201,
+      "body": {
+        "id": "6993bb71-d19d-4acb-9f0d-18841ab2f447",
+        "clienteId": "26c2a2a0-6959-4ee2-85cd-67a260129d87",
+        "nombre": "anexo.pdf",
+        "bytes": 6000000,
+        "estado": "SUBIENDO",
+        "motivo": null,
+        "metadatos": null,
+        "hashes": [
+          "ogjqrMr/+OWpFquqMCnnn6zxnQ/q54G9ug/Cz0iPC4I="
+        ],
+        "creadoEn": "2026-12-14T17:25:18.687Z",
+        "renderEstado": "NO_APLICA",
+        "renderMotivo": null
+      }
+    },
+    {
+      "cp": "CP-272",
+      "paso": "iniciar 30 MB con 81/100",
+      "status": 409,
+      "body": {
+        "statusCode": 409,
+        "error": "Conflict",
+        "codigo": "LIMITE_ALCANZADO",
+        "message": "El archivo no cabe en el almacenamiento de tu empresa: quedan 19 MB libres de 100 MB del plan Estándar.",
+        "recurso": "ALMACENAMIENTO",
+        "uso": 81000000,
+        "limite": 100000000
+      }
+    }
+  ]
+}
