@@ -14,11 +14,15 @@ export function VisorDiapositivasPage({
   capsulaId,
   integrado,
   alCompletar,
+  diapositivaInicial,
+  alCambiarDiapositiva,
 }: {
   cursoId: string
   capsulaId: string
   integrado?: boolean
   alCompletar?: () => void
+  diapositivaInicial?: number
+  alCambiarDiapositiva?: (numero: number) => void
 }) {
   const sesion = obtenerUsuarioSesion()
   if (sesion?.role === 'TRABAJADOR')
@@ -29,6 +33,8 @@ export function VisorDiapositivasPage({
         volverA={`/trabajador/capacitaciones/${cursoId}`}
         integrado={integrado}
         alCompletar={alCompletar}
+        diapositivaInicial={diapositivaInicial}
+        alCambiarDiapositiva={alCambiarDiapositiva}
       />
     )
   if (sesion?.role !== 'SUPERVISOR' && sesion?.role !== 'ADMINISTRADOR_EMPRESA') {

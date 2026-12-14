@@ -1,6 +1,7 @@
 import type { IconoJuego, Juego } from '@apollo/schemas'
 import { Link2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { asignacionesGuardadas } from '../interaccion/asignaciones'
 import { EtiquetaJuego } from '../components/EtiquetaJuego'
 import { Destino, Elemento, ZonaJuego } from '../interaccion'
 
@@ -43,6 +44,8 @@ function MarcaPareja({ indice }: { indice: number }) {
 export function Emparejar({
   juego,
   onVerify,
+  borrador,
+  alCambiar,
 }: {
   juego:
     | Extract<Juego, { tipo: 'emparejar' }>
@@ -51,12 +54,30 @@ export function Emparejar({
         opciones: { id: string; derecha: Pieza }[]
       }
   onVerify?: (answers: { itemId: string; opcionId: string }[]) => void
+  /** HU-47: parejas que llevaba (origen → destino). */
+  borrador?: unknown
+  alCambiar?: (parejas: Partial<Record<string, string>>) => void
 }) {
-  const [parejas, setParejas] = useState<Partial<Record<string, string>>>({})
-  const [aviso, setAviso] = useState('')
   const origenes: Origen[] = juego.pares
   const opciones =
     'opciones' in juego ? juego.opciones : [...juego.pares.slice(1), ...juego.pares.slice(0, 1)]
+  const [parejas, setParejas] = useState<Partial<Record<string, string>>>(() => {
+    const usados = new Set<string>()
+    // Cada destino recibe una sola pieza.
+    return Object.fromEntries(
+      Object.entries(
+        asignacionesGuardadas(
+          borrador,
+          origenes,
+          opciones.map(({ id }) => id),
+        ),
+      ).filter(([, destino]) => !usados.has(destino!) && usados.add(destino!)),
+    )
+  })
+  const [aviso, setAviso] = useState('')
+  useEffect(() => {
+    alCambiar?.(parejas)
+  }, [parejas, alCambiar])
   const asignadas = new Map(Object.entries(parejas).map(([origen, destino]) => [destino, origen]))
 
   function emparejar(id: string, destinoInteraccion: string): false | void {

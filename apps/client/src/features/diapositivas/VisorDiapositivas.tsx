@@ -65,15 +65,21 @@ export function VisorDiapositivas({
   volverA,
   integrado,
   alCompletar,
+  diapositivaInicial = 1,
+  alCambiarDiapositiva,
 }: {
   cursoId: string
   capsulaId: string
   volverA: string
   integrado?: boolean
   alCompletar?: () => void
+  /** HU-47: diapositiva donde quedó el trabajador. */
+  diapositivaInicial?: number
+  /** HU-47: avisa la diapositiva abierta para guardar el avance. */
+  alCambiarDiapositiva?: (numero: number) => void
 }) {
   const d = useDiapositivas(cursoId, capsulaId)
-  const [actual, setActual] = useState(1)
+  const [actual, setActual] = useState(() => Math.max(1, Math.floor(diapositivaInicial)))
   const [vista, setVista] = useState<Vista>(VISTA_INICIAL)
   const [gesto, setGesto] = useState(false)
   const [arrastre, setArrastre] = useState(0)
@@ -103,6 +109,13 @@ export function VisorDiapositivas({
   useEffect(() => {
     if (mostrado && actual === d.total) alCompletar?.()
   }, [actual, d.total, mostrado, alCompletar])
+  // HU-47: si el material ahora tiene menos diapositivas, se retoma en la última.
+  useEffect(() => {
+    if (d.total && actual > d.total) setActual(d.total)
+  }, [actual, d.total])
+  useEffect(() => {
+    if (d.total && actual <= d.total) alCambiarDiapositiva?.(actual)
+  }, [actual, d.total, alCambiarDiapositiva])
 
   // Últimos valores para los manejadores nativos (rueda, teclado) sin re-suscribirse.
   const ultimo = useRef({ vista, tam, base, actual, total: d.total })
