@@ -8,14 +8,18 @@ import {
   Param,
   ParseUUIDPipe,
   Patch,
+  Post,
   Put,
   StreamableFile,
   UploadedFile,
+  UploadedFiles,
   UseInterceptors,
 } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
+import { FileFieldsInterceptor, FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service';
 import { CambiarClavePerfilDto } from './cambiar-password.dto';
+import { ConsentimientoIdentidadInterceptor } from './consentimiento-identidad.interceptor';
+import { FOTOS_IDENTIDAD, MAX_FOTO_IDENTIDAD, type FotosIdentidad } from './fotos-identidad';
 import { FamiliaSesionActual, Roles, UsuarioActual, type UsuarioSesion } from './decoradores';
 import { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
 import { MAX_FOTO_PERFIL, PerfilService } from './perfil.service';
@@ -39,6 +43,23 @@ export class PerfilController {
   @Header('Cache-Control', 'no-store')
   aceptarConsentimiento(@UsuarioActual() usuario: UsuarioSesion, @Body() cuerpo: unknown) {
     return this.perfil.aceptarConsentimiento(usuario, cuerpo);
+  }
+
+  @Post('identidad')
+  @Roles('TRABAJADOR')
+  @Header('Cache-Control', 'no-store')
+  @UseInterceptors(
+    ConsentimientoIdentidadInterceptor,
+    FileFieldsInterceptor(
+      FOTOS_IDENTIDAD.map((name) => ({ name, maxCount: 1 })),
+      { limits: { files: 3, fields: 0, fileSize: MAX_FOTO_IDENTIDAD } },
+    ),
+  )
+  enviarIdentidad(
+    @UsuarioActual() usuario: UsuarioSesion,
+    @UploadedFiles() fotos?: FotosIdentidad,
+  ) {
+    return this.perfil.enviarIdentidad(usuario, fotos);
   }
 
   @Get()

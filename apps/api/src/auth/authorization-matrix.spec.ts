@@ -163,6 +163,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'PerfilController.obtener': autenticado,
   'PerfilController.consentimiento': { roles: ['TRABAJADOR'] },
   'PerfilController.aceptarConsentimiento': { roles: ['TRABAJADOR'] },
+  'PerfilController.enviarIdentidad': { roles: ['TRABAJADOR'] },
   'PerfilController.actualizar': autenticado,
   'PerfilController.foto': autenticado,
   'PerfilController.guardarFoto': autenticado,

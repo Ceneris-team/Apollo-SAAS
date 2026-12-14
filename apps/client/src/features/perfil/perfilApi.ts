@@ -71,13 +71,23 @@ export interface Consentimiento {
   texto: string
   version: string
   aceptadoEn: string | null
+  envio: { estado: 'PENDIENTE' | 'APROBADA' | 'RECHAZADA'; enviadoEn: string } | null
 }
+
+export type FotosIdentidad = Record<'anverso' | 'reverso' | 'selfie', File>
 
 export const perfilApi = {
   consentimiento: (signal: AbortSignal) =>
     consultar<Consentimiento>('/consentimiento-biometrico', { signal }),
   aceptarConsentimiento: (version: string) =>
     consultar<Consentimiento>('/consentimiento-biometrico', json('PUT', { acepto: true, version })),
+  enviarIdentidad: ({ anverso, reverso, selfie }: FotosIdentidad) => {
+    const body = new FormData()
+    body.append('anverso', anverso)
+    body.append('reverso', reverso)
+    body.append('selfie', selfie)
+    return consultar<Consentimiento>('/identidad', { method: 'POST', body })
+  },
   obtener: (signal?: AbortSignal) => consultar<Perfil>('', { signal }),
   actualizar: (datos: Partial<DatosPerfil> & { passwordActual?: string }) =>
     consultar<Perfil>('', json('PATCH', datos)),

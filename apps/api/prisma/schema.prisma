@@ -299,6 +299,7 @@ model Usuario {
 }
 
 model ConsentimientoBiometrico {
+  envio      EnvioIdentidad?
   usuarioId  String   @map("usuario_id") @db.Uuid
   empresaId  String   @map("empresa_id") @db.Uuid
   version    String
@@ -308,6 +309,27 @@ model ConsentimientoBiometrico {
 
   @@id([empresaId, usuarioId, version])
   @@map("consentimientos_biometricos")
+}
+
+enum EstadoIdentidad {
+  PENDIENTE
+  APROBADA
+  RECHAZADA
+}
+
+model EnvioIdentidad {
+  empresaId      String                   @map("empresa_id") @db.Uuid
+  usuarioId      String                   @map("usuario_id") @db.Uuid
+  version        String
+  consentimiento ConsentimientoBiometrico @relation(fields: [empresaId, usuarioId, version], references: [empresaId, usuarioId, version], onDelete: Cascade)
+  anverso        Bytes
+  reverso        Bytes
+  selfie         Bytes
+  enviadoEn      DateTime                 @default(now()) @map("enviado_en") @db.Timestamptz(3)
+  estado         EstadoIdentidad          @default(PENDIENTE)
+
+  @@id([empresaId, usuarioId, version])
+  @@map("envios_identidad")
 }
 
 enum RegionPerfil {

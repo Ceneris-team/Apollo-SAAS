@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from './decoradores';
+import { prepararFotos, type FotosIdentidad } from './fotos-identidad';
 import { verifyPassword } from './password';
 import type { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
 import { bloquearSesionesUsuario } from './sesiones-lock';
@@ -82,9 +83,26 @@ export class PerfilService {
   async consentimiento(usuario: UsuarioSesion) {
     const registro = await this.prisma.consentimientoBiometrico.findUnique({
       where: { empresaId_usuarioId_version: claveConsentimiento(usuario) },
-      select: { aceptadoEn: true },
+      select: { aceptadoEn: true, envio: { select: { estado: true, enviadoEn: true } } },
     });
-    return { texto, version, aceptadoEn: registro?.aceptadoEn ?? null };
+    return {
+      texto,
+      version,
+      aceptadoEn: registro?.aceptadoEn ?? null,
+      envio: registro?.envio ?? null,
+    };
+  }
+
+  async enviarIdentidad(usuario: UsuarioSesion, archivos?: FotosIdentidad) {
+    const clave = claveConsentimiento(usuario);
+    const fotos = await prepararFotos(archivos);
+    // La FK exige la aceptación vigente. La clave única evita sobrescribir un envío simultáneo.
+    const { count } = await this.prisma.envioIdentidad.createMany({
+      data: [{ ...clave, ...fotos }],
+      skipDuplicates: true,
+    });
+    if (!count) throw new ConflictException('Ya recibimos tus fotos. Actualiza la página.');
+    return this.consentimiento(usuario);
   }
 
   async aceptarConsentimiento(usuario: UsuarioSesion, cuerpo: unknown) {

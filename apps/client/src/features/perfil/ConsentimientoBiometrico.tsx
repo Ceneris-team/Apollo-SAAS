@@ -2,6 +2,7 @@ import { ScanFace } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
+import { CargaIdentidad } from './CargaIdentidad'
 import { PerfilPanel } from './PerfilPanel'
 import { mensajePerfil, perfilApi, type Consentimiento } from './perfilApi'
 
@@ -41,7 +42,11 @@ export function ConsentimientoBiometrico() {
     <PerfilPanel
       titulo="Verificar identidad"
       icono={ScanFace}
-      descripcion="Consentimiento para el uso de datos biométricos"
+      descripcion={
+        aviso?.aceptadoEn
+          ? 'Documento de identidad y selfie'
+          : 'Consentimiento para el uso de datos biométricos'
+      }
     >
       <div className="grid justify-items-start gap-4 text-sm">
         {error ? (
@@ -62,11 +67,25 @@ export function ConsentimientoBiometrico() {
           <p role="status">Consultando consentimiento…</p>
         ) : aviso.aceptadoEn ? (
           <>
-            <p>{aviso.texto}</p>
-            <p role="status">
-              Consentimiento registrado el{' '}
-              <time dateTime={aviso.aceptadoEn}>{new Date(aviso.aceptadoEn).toLocaleString()}</time>
-            </p>
+            <details className="text-muted-foreground">
+              <summary className="cursor-pointer">
+                Consentimiento registrado el{' '}
+                <time dateTime={aviso.aceptadoEn}>
+                  {new Date(aviso.aceptadoEn).toLocaleString()}
+                </time>
+              </summary>
+              <p className="mt-2">{aviso.texto}</p>
+            </details>
+            {aviso.envio ? (
+              <div role="status" className="w-full rounded-ds-control bg-accent p-4">
+                <p className="font-semibold">Fotos recibidas</p>
+                {aviso.envio.estado === 'PENDIENTE' && (
+                  <p className="mt-1">Tu verificación de identidad está pendiente de revisión.</p>
+                )}
+              </div>
+            ) : (
+              <CargaIdentidad alEnviar={setAviso} />
+            )}
           </>
         ) : (
           <>
