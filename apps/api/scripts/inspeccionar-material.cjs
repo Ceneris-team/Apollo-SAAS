@@ -37,6 +37,15 @@ function xmlSeguro(xml) {
   }).parse(xml)
 }
 
+/** El archivo ya leído, con la misma interfaz que el lector por partes. */
+function lectorEnMemoria(datos) {
+  return {
+    tamano: datos.length,
+    leer: async (posicion, largo) => datos.subarray(posicion, posicion + largo),
+    cerrar: async () => {},
+  }
+}
+
 async function inspeccionar(ruta, extension) {
   if (extension === 'mp4' || extension === 'mov') {
     const probe = process.env.FFPROBE_PATH || 'ffprobe'
@@ -113,10 +122,18 @@ async function inspeccionar(ruta, extension) {
     } catch {
       throw new Error('El PPTX está dañado o protegido con contraseña.')
     }
-    const archivos = Object.values(zip.files).filter((a) => !a.dir)
+    // DEF-63: JSZip lee el tamaño descomprimido como entero de 32 bits con signo
+    // (un PPTX que declara 5 GB sumaba un número negativo). Los tamaños salen del
+    // directorio central con la misma lectura que el camino por partes (incluye ZIP64).
+    let tamanos
+    try {
+      ;({ tamanos } = await pptxPorPartes(lectorEnMemoria(datos)))
+    } catch {
+      throw new Error('El PPTX está dañado o protegido con contraseña.')
+    }
     return validarPptx(
       {
-        tamanos: new Map(archivos.map((a) => [a.name, a._data?.uncompressedSize || 0])),
+        tamanos,
         leerTexto: (nombre) => zip.file(nombre).async('string'),
       },
       size,

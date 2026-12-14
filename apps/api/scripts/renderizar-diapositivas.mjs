@@ -16,13 +16,25 @@ import { promisify } from 'node:util'
 
 const require = createRequire(import.meta.url)
 
+/** Anchos generados: miniatura / redes lentas, vista normal y zoom o pantallas retina. */
+export const ANCHOS_BASE = [480, 1280, 2560]
 /**
- * Anchos generados: miniatura / redes lentas, vista normal, zoom o pantallas
- * retina y, desde DEF-42, zoom en pantallas de alta densidad (laptop ×2, monitor ×1,5).
+ * DEF-42: versión para ampliar en pantallas de alta densidad (laptop ×2, monitor
+ * ×1,5). Sale de una pasada aparte para que los anchos de siempre no cambien de
+ * calidad ni de costo, y se codifica rápido: es la más pesada y solo se descarga
+ * al ampliar en esas pantallas.
  */
-export const ANCHOS = [480, 1280, 2560, 5120]
-const CALIDAD = { 480: 72, 1280: 80, 2560: 82, 5120: 78 }
-const MAX_LADO = 5120
+export const ANCHO_DENSO = 5120
+/**
+ * Con más páginas no se genera la versión densa: el render debe terminar dentro
+ * de su tiempo (15 min) en el worker (0,5 vCPU). El visor amplía entonces con la
+ * de 2560, como con los renders anteriores a DEF-42.
+ */
+export const MAX_PAGINAS_DENSAS = 100
+export const ANCHOS = [...ANCHOS_BASE, ANCHO_DENSO]
+const CALIDAD = { 480: 72, 1280: 80, 2560: 82 }
+const CALIDAD_DENSA = 78
+const MAX_LADO = 2560
 const MAX_PAGINAS = 500
 const MAX_TEXTO = 4000
 const TIEMPO_CONVERSION = 300_000
@@ -101,11 +113,11 @@ export async function renderizar(archivo, extension, salida) {
   await mkdir(carpeta, { recursive: true })
   const hojas = []
   const textos = []
-  for (let n = 1; n <= total; n++) {
-    const pagina = await documento.getPage(n)
+  const conDensa = total <= MAX_PAGINAS_DENSAS
+  /** Rasteriza la página con el lado mayor en `lado` px, sobre fondo blanco. */
+  const rasterizar = async (pagina, lado) => {
     const base1 = pagina.getViewport({ scale: 1 })
-    // El lado mayor queda en 5120 px: nítido al 200 % en pantallas densas (DEF-42).
-    const escala = Math.min(MAX_LADO / base1.width, MAX_LADO / base1.height, 10)
+    const escala = Math.min(lado / base1.width, lado / base1.height, 20)
     const vista = pagina.getViewport({ scale: escala })
     const ancho = Math.max(1, Math.round(vista.width)),
       alto = Math.max(1, Math.round(vista.height))
@@ -118,8 +130,13 @@ export async function renderizar(archivo, extension, salida) {
     const imagen = sharp(Buffer.from(pixeles.buffer, pixeles.byteOffset, pixeles.byteLength), {
       raw: { width: ancho, height: alto, channels: 4 },
     })
-
-    for (const objetivo of ANCHOS) {
+    return { imagen, ancho, alto }
+  }
+  for (let n = 1; n <= total; n++) {
+    const pagina = await documento.getPage(n)
+    // El lado mayor queda en 2560 px: nítido al ampliar sin generar imágenes gigantes.
+    const { imagen, ancho, alto } = await rasterizar(pagina, MAX_LADO)
+    for (const objetivo of ANCHOS_BASE) {
       await imagen
         .clone()
         .resize({ width: Math.min(objetivo, ancho), withoutEnlargement: true })
@@ -128,9 +145,18 @@ export async function renderizar(archivo, extension, salida) {
     }
     // LQIP: versión diminuta que se muestra al instante mientras llega la buena.
     const lqip = await imagen.clone().resize({ width: 24 }).webp({ quality: 40 }).toBuffer()
+    let hoja = { ancho, alto }
+    if (conDensa) {
+      // DEF-42: lado mayor en 5120 px. Codificación rápida (effort 1, sin smartSubsample):
+      // con los ajustes de las demás tardaba ~4 veces más por página.
+      const densa = await rasterizar(pagina, ANCHO_DENSO)
+      await densa.imagen
+        .webp({ quality: CALIDAD_DENSA, effort: 1 })
+        .toFile(join(carpeta, `${n}-${ANCHO_DENSO}.webp`))
+      hoja = { ancho: densa.ancho, alto: densa.alto }
+    }
     hojas.push({
-      ancho,
-      alto,
+      ...hoja,
       lqip: `data:image/webp;base64,${lqip.toString('base64')}`,
     })
 
@@ -147,7 +173,7 @@ export async function renderizar(archivo, extension, salida) {
   }
   await documento.destroy()
   await writeFile(join(salida, 'texto.json'), JSON.stringify({ version: 1, paginas: textos }))
-  return { version: 1, paginas: total, anchos: ANCHOS, hojas }
+  return { version: 1, paginas: total, anchos: conDensa ? ANCHOS : ANCHOS_BASE, hojas }
 }
 
 if (process.argv[1] && basename(process.argv[1]) === 'renderizar-diapositivas.mjs') {

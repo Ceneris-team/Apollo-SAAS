@@ -133,8 +133,11 @@ export function elegirAncho(
   const lista = disponibles.length ? disponibles : ANCHOS
   if (redLenta && escala <= 1) return lista[0]
   const necesario = anchoPantalla * Math.max(1, dpr) * escala
-  // 10 % de tolerancia: una imagen apenas menor se ve igual y pesa mucho menos.
-  return lista.find((a) => a >= necesario * TOLERANCIA_NITIDEZ) ?? lista[lista.length - 1]
+  // Sin zoom, 10 % de tolerancia: una imagen apenas menor se ve igual y pesa mucho
+  // menos. Ampliada no (DEF-17/DEF-42): si hay una imagen mayor, se usa la que da
+  // al menos un píxel por píxel físico, para no mostrar la anterior estirada.
+  const tolerancia = escala > 1 ? 1 : TOLERANCIA_NITIDEZ
+  return lista.find((a) => a >= necesario * tolerancia) ?? lista[lista.length - 1]
 }
 
 /** Gesto de deslizar para cambiar de diapositiva: -1 anterior, 1 siguiente, 0 nada. */
