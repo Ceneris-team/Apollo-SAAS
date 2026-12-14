@@ -61,6 +61,15 @@ test('elige la imagen más liviana que se ve nítida', () => {
   assert.equal(z.elegirAncho(1400, 2, 2, false, [480, 1280, 2560]), 2560)
 })
 
+test('DEF-42: ampliada no usa la tolerancia: con 5120 disponible no muestra la de 2560 estirada', () => {
+  // Visor de ~455 px CSS a ×1,25 y 500 %: hacen falta 2845 px; 2560 daría relación 0,9.
+  assert.equal(z.elegirAncho(455, 1.25, 5), 5120)
+  // Sin zoom la tolerancia del 10 % sigue: 1180 px necesarios → 1280.
+  assert.equal(z.elegirAncho(1300, 1, 1), 1280)
+  // Render anterior (hasta 2560): se usa la mayor que haya.
+  assert.equal(z.elegirAncho(455, 1.25, 5, false, [480, 1280, 2560]), 2560)
+})
+
 test('DEF-42: en pantallas de alta densidad se puede ampliar al menos al 200 %', () => {
   // Laptop 1440×900 ×2 a pantalla completa: diapositiva de ~1422 px CSS.
   assert.ok(z.zoomMaximo(1422, 2, 5120) >= 2)

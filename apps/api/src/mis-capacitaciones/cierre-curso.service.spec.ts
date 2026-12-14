@@ -1,6 +1,6 @@
 import type { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../generated/prisma/client';
-import { CierreCursoService, notaSobreVeinte } from './cierre-curso.service';
+import { CierreCursoService, MSJ_VIDEOS_PENDIENTES, notaSobreVeinte } from './cierre-curso.service';
 
 test('resume las evaluaciones de la empresa y pagina los resultados registrados', async () => {
   const finalizacion = new Date('2026-12-11T18:00:00.000Z');
@@ -121,6 +121,7 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
     usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
     capacitacion: { findFirst: jest.fn().mockResolvedValue({ intentos: 2, notaMinima: 14 }) },
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(anterior), upsert: jest.fn() },
+    avanceCapsula: { deleteMany: jest.fn() },
   };
   const servicio = new CierreCursoService({
     $transaction: (fn: (db: typeof tx) => unknown) => fn(tx),
@@ -142,6 +143,10 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
     // HU-47: el intento nuevo no retoma el punto del anterior.
     puntoGuardado: Prisma.DbNull,
     puntoGuardadoEn: null,
+  });
+  // HU-45: el intento nuevo pide volver a ver los videos completos.
+  expect(tx.avanceCapsula.deleteMany).toHaveBeenCalledWith({
+    where: { usuarioId: 'trabajador', capacitacionId: 'curso' },
   });
   tx.avanceCapacitacion.findUnique.mockResolvedValue({ ...anterior, intentosUsados: 2 });
   await expect(servicio.reintentar(trabajador, 'curso')).rejects.toThrow('otro intento');
@@ -342,4 +347,79 @@ describe('finalizar y el certificado', () => {
       'certificadoCodigo',
     );
   });
+});
+
+test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo', async () => {
+  const VIDEO = '6f1c2a3b-4d5e-4f60-8a71-829304a5b6c7';
+  const avancesVideo = jest.fn().mockResolvedValue([]);
+  const upsert = jest.fn();
+  const tx = {
+    $executeRaw: jest.fn(),
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+    capacitacion: {
+      findFirst: jest.fn().mockResolvedValue({
+        titulo: 'Uso de EPP',
+        versionCapsulas: 1,
+        versionPreguntas: 1,
+        notaMinima: 11,
+        intentos: 3,
+        capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
+        preguntas: [],
+      }),
+    },
+    avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null), upsert },
+    avanceCapsula: { findMany: avancesVideo },
+    usuario: {
+      findUniqueOrThrow: jest.fn().mockResolvedValue({
+        nombres: 'Juan',
+        apellidos: 'Pérez',
+        tipoDocumento: 'DNI',
+        numeroDocumento: '45678912',
+        empresa: {
+          id: 'empresa',
+          razonSocial: 'Empresa Demo SAC',
+          logoUrl: null,
+          colorPrimario: null,
+          colorAcento: null,
+          firmantesCertificado: [],
+        },
+      }),
+    },
+    // HU-57: al aprobar se emite el certificado.
+    certificado: { create: jest.fn().mockResolvedValue({ codigo: 'nuevo-codigo' }) },
+  };
+  const db = {
+    usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
+    historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
+    $transaction: (fn: (t: typeof tx) => unknown) => fn(tx),
+  } as unknown as PrismaService;
+  const servicio = new CierreCursoService(db);
+  const trabajador = {
+    id: 'trabajador',
+    rol: 'TRABAJADOR' as const,
+    empresaId: 'empresa',
+    email: null,
+    usuario: 'qa',
+  };
+  // Manipulación: el video viene en «secciones» sin que el servidor validara el avance.
+  const cuerpo = { version: '1:1', secciones: [VIDEO], respuestas: {} };
+  await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).rejects.toThrow(
+    MSJ_VIDEOS_PENDIENTES,
+  );
+  expect(upsert).not.toHaveBeenCalled();
+  expect(avancesVideo).toHaveBeenCalledWith({
+    where: {
+      usuarioId: 'trabajador',
+      capacitacionId: 'curso',
+      capsulaId: { in: [VIDEO] },
+      completadaEn: { not: null },
+    },
+    select: { capsulaId: true },
+  });
+
+  avancesVideo.mockResolvedValue([{ capsulaId: VIDEO }]);
+  await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).resolves.toEqual(
+    expect.objectContaining({ aprobada: true }),
+  );
+  expect(upsert).toHaveBeenCalled();
 });

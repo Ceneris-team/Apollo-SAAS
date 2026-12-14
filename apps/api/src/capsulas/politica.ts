@@ -127,7 +127,9 @@ export function contenidoCapsula(
   const desde = r.desde ?? 1;
   const hasta = r.hasta ?? total;
   if (total !== null && Number.isInteger(desde) && desde > total)
-    throw new BadRequestException(`El material solo tiene ${total} diapositivas.`);
+    throw new BadRequestException(
+      `El material solo tiene ${total} ${total === 1 ? 'diapositiva' : 'diapositivas'}.`,
+    );
   if (
     !Number.isInteger(desde) ||
     desde < 1 ||
@@ -140,7 +142,9 @@ export function contenidoCapsula(
   if (total === null && (desde !== 1 || hasta !== null))
     throw new BadRequestException(MSJ_PPT_SIN_TOTAL);
   if (total !== null && (desde > total || (hasta !== null && hasta > total)))
-    throw new BadRequestException(`El material solo tiene ${total} diapositivas.`);
+    throw new BadRequestException(
+      `El material solo tiene ${total} ${total === 1 ? 'diapositiva' : 'diapositivas'}.`,
+    );
   if (desde > MAX_DIAPOSITIVA || (hasta !== null && hasta > MAX_DIAPOSITIVA))
     throw new BadRequestException('El rango de diapositivas no es válido.');
   return { desde, hasta };

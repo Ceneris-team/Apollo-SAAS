@@ -132,6 +132,9 @@ export function CambiarPuestoModal({
       return nuevo
     })
     setErrores((e) => ({ ...e, [campo]: undefined }))
+    // DEF-68: el aviso del intento anterior («ya está en esa sede…») deja de valer
+    // en cuanto se elige otro destino.
+    setError('')
   }
 
   async function guardar(e: FormEvent) {

@@ -19,6 +19,10 @@ vi.mock('../../shared/lib/sesion', () => ({
   apiFetch: vi.fn(),
   obtenerUsuarioSesion: vi.fn(() => null),
 }))
+// Las secciones se cargan con lazy(): con la suite completa en paralelo, el primer
+// import puede tardar más que el segundo de espera por defecto de Testing Library.
+configure({ asyncUtilTimeout: 5000 })
+vi.setConfig({ testTimeout: 20_000 })
 afterEach(() => {
   cleanup()
   vi.clearAllMocks()

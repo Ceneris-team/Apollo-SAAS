@@ -61,6 +61,7 @@ export async function puestosDelTrabajador(
  * DEF-16 (HU-20) y DEF-22 (HU-44): capacitaciones que el trabajador puede
  * consultar. Solo publicadas de su empresa y asignadas a su puesto actual, o a
  * un puesto que tuvo antes si ya tiene avance en ellas (historial de HU-16).
+ * Lo que ya aprobó siempre queda para consulta (DEF-67, HU-16 CA2).
  * Nunca borradores, capacitaciones de otra empresa ni de puestos que no tuvo.
  */
 export function filtroCapacitacionTrabajador(
@@ -75,6 +76,9 @@ export function filtroCapacitacionTrabajador(
     estado: 'PUBLISHED',
     OR: [
       ...asignacionesVigentes(s.empresaId, s.id, puestos.actual),
+      // DEF-67 (HU-16 CA2): la que aprobó sigue abierta para consulta aunque se
+      // haya quitado de los puestos que tuvo.
+      { avances: { some: { usuarioId: s.id, aprobadoEn: { not: null } } } },
       ...(puestos.anteriores.length
         ? [
             {

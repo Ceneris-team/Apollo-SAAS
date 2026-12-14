@@ -45,7 +45,10 @@ export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'>
     (x.paginas ?? 0) > 0 &&
     Array.isArray(x.hojas) &&
     x.hojas.length === x.paginas &&
-    JSON.stringify(x.anchos) === JSON.stringify(ANCHOS_RENDER) &&
+    // DEF-42: los documentos largos no traen la versión de 5120 px.
+    [ANCHOS_RENDER, ANCHOS_RENDER_ANTERIOR].some(
+      (lista) => JSON.stringify(x.anchos) === JSON.stringify(lista),
+    ) &&
     x.hojas.every(
       (h) =>
         Number.isInteger(h?.ancho) &&
@@ -60,7 +63,7 @@ export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'>
   return {
     version: 1,
     paginas: x.paginas!,
-    anchos: [...ANCHOS_RENDER],
+    anchos: [...x.anchos!],
     hojas: x.hojas!,
   };
 }
