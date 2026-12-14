@@ -4,6 +4,7 @@ import { MaterialesModule } from './materiales/materiales.module';
 import { CapsulasModule } from './capsulas/capsulas.module';
 import { PreguntasModule } from './preguntas/preguntas.module';
 import { MisCapacitacionesModule } from './mis-capacitaciones/mis-capacitaciones.module';
+import { CertificadosModule } from './certificados/certificados.module';
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
@@ -34,6 +35,7 @@ import { opcionesLogger } from './observabilidad/logger';
     CapsulasModule,
     PreguntasModule,
     MisCapacitacionesModule,
+    CertificadosModule,
     PrismaModule,
     AuthModule,
     EmpresasModule,

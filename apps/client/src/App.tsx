@@ -20,6 +20,7 @@ import { PerfilPage } from './features/perfil/PerfilPage'
 import { UploadsPage } from './features/uploads/UploadsPage'
 import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
 import { SedesPage } from './features/admin/sedes/SedesPage'
+import { CertificadoConfigPage } from './features/admin/certificado/CertificadoConfigPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
 import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
 import { useVigilanteSesion } from './shared/hooks/useVigilanteSesion'
@@ -167,6 +168,8 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       return <AreasPuestosPage />
     case '/admin/archivos':
       return <UploadsPage />
+    case '/admin/certificado':
+      return <CertificadoConfigPage />
     case '/supervisor':
       return <EquipoPage inicio />
     case '/supervisor/equipo':

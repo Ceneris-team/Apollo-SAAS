@@ -22,6 +22,8 @@ CREATE TABLE "certificados" (
     "aprobado_en" TIMESTAMPTZ(6) NOT NULL,
     "empresa_razon_social" VARCHAR(200) NOT NULL,
     "empresa_logo_url" VARCHAR(500),
+    "empresa_color_primario" CHAR(7),
+    "empresa_color_acento" CHAR(7),
     "firmas" JSONB NOT NULL DEFAULT '[]',
     "plantilla_version" INTEGER NOT NULL DEFAULT 1,
     "emitido_en" TIMESTAMPTZ(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -64,7 +66,8 @@ ALTER TABLE "certificados" ADD CONSTRAINT "certificados_capacitacion_id_fkey"
 INSERT INTO "certificados" (
     "id", "codigo", "empresa_id", "usuario_id", "capacitacion_id",
     "nombre_completo", "tipo_documento", "numero_documento", "capacitacion_titulo",
-    "nota", "aprobado_en", "empresa_razon_social", "empresa_logo_url", "firmas", "emitido_en"
+    "nota", "aprobado_en", "empresa_razon_social", "empresa_logo_url",
+    "empresa_color_primario", "empresa_color_acento", "firmas", "emitido_en"
 )
 SELECT
     gen_random_uuid(),
@@ -91,6 +94,8 @@ SELECT
     ),
     e."razon_social",
     e."logo_url",
+    e."color_primario",
+    e."color_acento",
     CASE WHEN jsonb_typeof(a."certificado_datos" -> 'firmas') = 'array'
          THEN a."certificado_datos" -> 'firmas' ELSE '[]'::JSONB END,
     COALESCE(a."aprobado_en", a."completado_en", CURRENT_TIMESTAMP)
@@ -137,12 +142,12 @@ BEGIN
     IF (NEW."id", NEW."codigo", NEW."empresa_id", NEW."usuario_id", NEW."capacitacion_id",
         NEW."nombre_completo", NEW."tipo_documento", NEW."numero_documento",
         NEW."capacitacion_titulo", NEW."nota", NEW."aprobado_en", NEW."empresa_razon_social",
-        NEW."empresa_logo_url", NEW."firmas", NEW."plantilla_version", NEW."emitido_en")
+        NEW."empresa_logo_url", NEW."empresa_color_primario", NEW."empresa_color_acento", NEW."firmas", NEW."plantilla_version", NEW."emitido_en")
        IS DISTINCT FROM
        (OLD."id", OLD."codigo", OLD."empresa_id", OLD."usuario_id", OLD."capacitacion_id",
         OLD."nombre_completo", OLD."tipo_documento", OLD."numero_documento",
         OLD."capacitacion_titulo", OLD."nota", OLD."aprobado_en", OLD."empresa_razon_social",
-        OLD."empresa_logo_url", OLD."firmas", OLD."plantilla_version", OLD."emitido_en") THEN
+        OLD."empresa_logo_url", OLD."empresa_color_primario", OLD."empresa_color_acento", OLD."firmas", OLD."plantilla_version", OLD."emitido_en") THEN
         RAISE EXCEPTION 'El certificado emitido no se puede modificar'
             USING ERRCODE = 'P0001', HINT = 'certificado_inmutable';
     END IF;

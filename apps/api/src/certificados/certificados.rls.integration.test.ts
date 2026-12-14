@@ -223,6 +223,50 @@ describe('certificados inmutables (PostgreSQL)', () => {
     });
   });
 
+  it('las imágenes de firma no cambian ni se borran, y los firmantes sí se editan', async () => {
+    await enTransaccionDeshecha(async (tx) => {
+      const { empresa, usuario } = await sembrar(tx, 'E');
+      const sha = 'c'.repeat(64);
+      await tx.imagenFirma.create({
+        data: {
+          empresaId: empresa.id,
+          sha256: sha,
+          png: new Uint8Array([1, 2, 3]),
+          ancho: 1,
+          alto: 1,
+        },
+      });
+      await tx.firmanteCertificado.create({
+        data: {
+          empresaId: empresa.id,
+          orden: 1,
+          nombre: 'Firmante',
+          imagenSha256: sha,
+          actualizadoPorId: usuario.id,
+        },
+      });
+      expect(
+        await intentar(tx, `UPDATE imagenes_firma SET ancho = 2 WHERE sha256 = '${sha}'`),
+      ).toContain('imagen de firma no se puede modificar');
+      expect(await intentar(tx, `DELETE FROM imagenes_firma WHERE sha256 = '${sha}'`)).toContain(
+        'imagen de firma no se puede modificar',
+      );
+      expect(
+        await intentar(
+          tx,
+          `UPDATE firmantes_certificado SET nombre = 'Otro', imagen_sha256 = NULL WHERE empresa_id = '${empresa.id}'`,
+        ),
+      ).toBeNull();
+      expect(
+        await intentar(
+          tx,
+          `INSERT INTO firmantes_certificado (id, empresa_id, orden, nombre, actualizado_por_id)
+           VALUES (gen_random_uuid(), '${empresa.id}', 4, 'Cuarto', '${usuario.id}')`,
+        ),
+      ).toContain('firmantes_certificado_orden_check');
+    });
+  });
+
   it('corre con un rol sin BYPASSRLS y la tabla con RLS forzado', async () => {
     const controles = await prisma!.$queryRaw<
       { rolbypassrls: boolean; relrowsecurity: boolean; relforcerowsecurity: boolean }[]

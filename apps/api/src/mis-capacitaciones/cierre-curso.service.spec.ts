@@ -251,7 +251,17 @@ describe('finalizar y el certificado', () => {
           apellidos: 'Núñez Pérez',
           tipoDocumento: 'DNI',
           numeroDocumento: '45678912',
-          empresa: { id: 'empresa', razonSocial: 'Empresa Demo SAC', logoUrl: '/logo.png' },
+          empresa: {
+            id: 'empresa',
+            razonSocial: 'Empresa Demo SAC',
+            logoUrl: '/logo.png',
+            colorPrimario: '#0f766e',
+            colorAcento: null,
+            firmantesCertificado: [
+              { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagenSha256: 'a'.repeat(64) },
+              { nombre: 'Firmante Dos', cargo: null, imagenSha256: null },
+            ],
+          },
         }),
       },
       certificado: { create: jest.fn().mockResolvedValue({ codigo: 'nuevo-codigo' }) },
@@ -285,7 +295,12 @@ describe('finalizar y el certificado', () => {
       aprobadoEn: expect.any(Date),
       empresaRazonSocial: 'Empresa Demo SAC',
       empresaLogoUrl: '/logo.png',
-      firmas: [],
+      empresaColorPrimario: '#0f766e',
+      empresaColorAcento: null,
+      firmas: [
+        { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagenSha256: 'a'.repeat(64) },
+        { nombre: 'Firmante Dos', cargo: null, imagenSha256: null },
+      ],
       plantillaVersion: 1,
     });
     const { update } = tx.avanceCapacitacion.upsert.mock.calls[0][0];

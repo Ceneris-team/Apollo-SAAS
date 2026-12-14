@@ -24,6 +24,8 @@ enum Rol {
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
   certificados       Certificado[]
+  firmantesCertificado FirmanteCertificado[]
+  imagenesFirma      ImagenFirma[]
   asignacionesDirectas AsignacionTrabajador[]
   revisionesJuego    JuegoRevision[]
   intentosJuego      IntentoJuego[]
@@ -231,6 +233,7 @@ model CambioLimitesEmpresa {
 
 model Usuario {
   certificados        Certificado[]
+  firmantesEditados   FirmanteCertificado[]
   cursosAsignados     AsignacionTrabajador[]
   cursosPublicados    Capacitacion[] @relation("CursoPublicadoPor")
   juegosPublicados    JuegoRevision[]          @relation("JuegoPublicadoPor")
@@ -866,7 +869,9 @@ model Certificado {
   aprobadoEn          DateTime             @map("aprobado_en") @db.Timestamptz(6)
   empresaRazonSocial  String               @map("empresa_razon_social") @db.VarChar(200)
   empresaLogoUrl      String?              @map("empresa_logo_url") @db.VarChar(500)
-  /// [{ nombre, cargo?, imagenUrl? }], hasta 3.
+  empresaColorPrimario String?             @map("empresa_color_primario") @db.Char(7)
+  empresaColorAcento  String?              @map("empresa_color_acento") @db.Char(7)
+  /// [{ nombre, cargo?, imagenSha256? }], hasta 3 (copia de FirmanteCertificado).
   firmas              Json                 @default("[]")
   plantillaVersion    Int                  @default(1) @map("plantilla_version")
   emitidoEn           DateTime             @default(now()) @map("emitido_en") @db.Timestamptz(6)
@@ -919,4 +924,41 @@ model HistorialPuesto {
   @@index([usuarioId, realizadoEn])
   @@index([empresaId, realizadoEn])
   @@map("historial_puestos")
+}
+
+/// HU-57 (APO-262): imagen PNG de una firma, guardada por su hash. Solo inserción
+/// (trigger): los certificados emitidos copian el hash y deben poder leerla siempre.
+model ImagenFirma {
+  empresaId  String   @map("empresa_id") @db.Uuid
+  sha256     String   @db.Char(64)
+  png        Bytes
+  ancho      Int
+  alto       Int
+  creadaEn   DateTime @default(now()) @map("creada_en") @db.Timestamptz(6)
+
+  empresa   Empresa               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  firmantes FirmanteCertificado[]
+
+  @@id([empresaId, sha256])
+  @@map("imagenes_firma")
+}
+
+/// HU-57 (APO-262): quienes firman los certificados de la empresa (orden 1 a 3).
+/// Se copian en cada certificado al emitirlo.
+model FirmanteCertificado {
+  id               String   @id @default(uuid()) @db.Uuid
+  empresaId        String   @map("empresa_id") @db.Uuid
+  orden            Int      @db.SmallInt
+  nombre           String   @db.VarChar(120)
+  cargo            String?  @db.VarChar(120)
+  imagenSha256     String?  @map("imagen_sha256") @db.Char(64)
+  actualizadoPorId String   @map("actualizado_por_id") @db.Uuid
+  actualizadoEn    DateTime @default(now()) @map("actualizado_en") @db.Timestamptz(6)
+
+  empresa        Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  imagen         ImagenFirma? @relation(fields: [empresaId, imagenSha256], references: [empresaId, sha256], onDelete: Restrict, onUpdate: Restrict)
+  actualizadoPor Usuario      @relation(fields: [actualizadoPorId], references: [id], onDelete: Restrict)
+
+  @@unique([empresaId, orden])
+  @@map("firmantes_certificado")
 }

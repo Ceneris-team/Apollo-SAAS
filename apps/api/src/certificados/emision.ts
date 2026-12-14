@@ -2,17 +2,19 @@ import { randomUUID } from 'node:crypto';
 import { z } from '@apollo/schemas';
 import type { Prisma } from '../generated/prisma/client';
 
-/** Firmas que se imprimen en el certificado (CA3). Se copian al emitir. */
+/**
+ * Firmas que se imprimen en el certificado (CA3). Se copian de los firmantes
+ * de la empresa al emitir; la imagen va por su hash (imagenes_firma no cambia).
+ */
 export const firmasCertificado = z
   .array(
     z.object({
       nombre: z.string().min(1),
-      cargo: z.string().min(1).optional(),
-      imagenUrl: z
+      cargo: z.string().min(1).nullish(),
+      imagenSha256: z
         .string()
-        .url()
-        .refine((url) => /^https?:\/\//i.test(url))
-        .optional(),
+        .regex(/^[0-9a-f]{64}$/)
+        .nullish(),
     }),
   )
   .max(3);
@@ -45,7 +47,20 @@ export async function emitirCertificado(
       apellidos: true,
       tipoDocumento: true,
       numeroDocumento: true,
-      empresa: { select: { id: true, razonSocial: true, logoUrl: true } },
+      empresa: {
+        select: {
+          id: true,
+          razonSocial: true,
+          logoUrl: true,
+          colorPrimario: true,
+          colorAcento: true,
+          firmantesCertificado: {
+            orderBy: { orden: 'asc' },
+            take: 3,
+            select: { nombre: true, cargo: true, imagenSha256: true },
+          },
+        },
+      },
     },
   });
   if (!usuario.empresa)
@@ -64,7 +79,13 @@ export async function emitirCertificado(
       aprobadoEn: entrada.aprobadoEn,
       empresaRazonSocial: usuario.empresa.razonSocial,
       empresaLogoUrl: usuario.empresa.logoUrl,
-      firmas: [],
+      empresaColorPrimario: usuario.empresa.colorPrimario,
+      empresaColorAcento: usuario.empresa.colorAcento,
+      firmas: usuario.empresa.firmantesCertificado.map(({ nombre, cargo, imagenSha256 }) => ({
+        nombre,
+        cargo,
+        imagenSha256,
+      })),
       plantillaVersion: PLANTILLA_CERTIFICADO_VERSION,
     },
     select: { codigo: true },
