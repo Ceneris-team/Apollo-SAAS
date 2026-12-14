@@ -129,6 +129,8 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.capsulas': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.video': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.avance': { roles: ['TRABAJADOR'] },
   'LimiteMaterialController.leer': superadmin,
   'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,

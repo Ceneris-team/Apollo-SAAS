@@ -27,6 +27,7 @@ import { esRol, INICIO } from './shared/lib/espacios'
 import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
+const VideoModuloPage = lazy(() => import('./features/trabajador/video/VideoModuloPage'))
 const PracticaInteraccionPage = import.meta.env.DEV
   ? lazy(() => import('./features/player/juegos/PracticaInteraccionPage'))
   : null
@@ -84,6 +85,20 @@ function RutaPrivada({ ruta }: { ruta: string }) {
     return (
       <Suspense fallback={<div className="fixed inset-0 bg-[#0b1220]" />}>
         <VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} />
+      </Suspense>
+    )
+  // HU-45: módulo de video del trabajador (solo deja retroceder).
+  const videoTrabajador = ruta.match(
+    /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/video$/i,
+  )
+  if (videoTrabajador)
+    return (
+      <Suspense fallback={null}>
+        <VideoModuloPage
+          key={videoTrabajador[2]}
+          cursoId={videoTrabajador[1]}
+          capsulaId={videoTrabajador[2]}
+        />
       </Suspense>
     )
   // v2: curso del trabajador por módulos (cápsula = módulo).

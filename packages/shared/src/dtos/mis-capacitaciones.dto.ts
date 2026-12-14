@@ -69,5 +69,32 @@ export interface MisCapacitacionesDto {
 export interface CapsulasDeMiCapacitacionDto {
   id: string
   titulo: string
-  capsulas: { id: string; titulo: string; tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO' }[]
+  capsulas: {
+    id: string
+    titulo: string
+    tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
+    /** HU-45: el servidor registró la cápsula como completada. */
+    completada: boolean
+  }[]
+}
+
+/** HU-45: avance del trabajador en una cápsula de video, validado por el servidor. */
+export interface AvanceVideoDto {
+  /** Segundo absoluto del material hasta donde puede llegar (lo ya visto). */
+  segundoMaximo: number
+  completada: boolean
+}
+
+/** HU-45: GET /mis-capacitaciones/:id/capsulas/:capsulaId/video. */
+export interface VideoMiCapsulaDto {
+  capsula: { id: string; titulo: string }
+  url: string
+  tipo: 'video/mp4' | 'video/quicktime'
+  inicioSeg: number
+  finSeg: number
+  expiraEn: string
+  avance: AvanceVideoDto & {
+    /** false si la capacitación ya no admite avance (aprobada, sin intentos o de un puesto anterior). */
+    registra: boolean
+  }
 }

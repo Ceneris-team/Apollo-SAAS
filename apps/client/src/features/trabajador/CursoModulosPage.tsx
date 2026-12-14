@@ -19,10 +19,14 @@ import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
 import { cn } from '../../shared/lib/cn'
 import { apiFetch } from '../../shared/lib/sesion'
-import { cargarMisCapacitaciones, fechaCorta, nota } from './misCapacitaciones'
+import { cargarMisCapacitaciones, fechaCorta, modulosHechos, nota } from './misCapacitaciones'
 
 export const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
   `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas`
+
+/** HU-45: módulo de video del trabajador. */
+export const rutaVideoTrabajador = (cursoId: string, capsulaId: string) =>
+  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/video`
 
 export const rutaCursoTrabajador = (cursoId: string) => `/trabajador/capacitaciones/${cursoId}`
 
@@ -40,9 +44,9 @@ type Paso = { tipo: 'modulo'; indice: number } | { tipo: 'final' }
 /**
  * Vista del curso por módulos (decisión de diseño: cápsula = módulo). El índice lateral
  * muestra cada cápsula del recorrido como «Módulo n» en el orden guardado y cierra con la
- * evaluación final. El avance sale de `avance.completadas` (HU-44): los primeros n módulos
- * están hechos y el siguiente es el actual. Mientras no exista la ejecución completa del
- * curso (otra HU), solo se abren las cápsulas de diapositivas (DEF-16).
+ * evaluación final. El avance sale de las cápsulas completadas que registra el servidor
+ * (HU-45) o, para avances anteriores, de `avance.completadas` (HU-44). Se abren las
+ * cápsulas de diapositivas (DEF-16) y de video (HU-45).
  */
 export function CursoModulosPage({ cursoId }: { cursoId: string }) {
   const [curso, setCurso] = useState<MiCapacitacionDto | null>(null)
@@ -66,12 +70,12 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
         const encontrado = mias.capacitaciones.find((c) => c.id === cursoId) ?? null
         setRecorrido(datos)
         setCurso(encontrado)
-        const hechos = encontrado?.avance.completadas ?? 0
-        setPaso(
-          datos.capsulas.length && hechos < datos.capsulas.length
-            ? { tipo: 'modulo', indice: hechos }
-            : { tipo: 'final' },
-        )
+        const pendiente = modulosHechos(
+          datos.capsulas,
+          encontrado?.avance.completadas ?? 0,
+          encontrado?.estado === 'APROBADA',
+        ).indexOf(false)
+        setPaso(pendiente >= 0 ? { tipo: 'modulo', indice: pendiente } : { tipo: 'final' })
       } catch (e) {
         if (activo) setError(e instanceof Error ? e.message : 'No se pudo abrir la capacitación.')
       }
@@ -102,8 +106,10 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
 
   const capsulas = recorrido.capsulas
   const total = capsulas.length
-  const hechos = Math.min(curso?.avance.completadas ?? 0, total)
   const aprobada = curso?.estado === 'APROBADA'
+  const hecho = modulosHechos(capsulas, curso?.avance.completadas ?? 0, aprobada)
+  const hechos = hecho.filter(Boolean).length
+  const actual = aprobada ? -1 : hecho.indexOf(false)
   const pasos: Paso[] = [
     ...capsulas.map((_, indice) => ({ tipo: 'modulo' as const, indice })),
     { tipo: 'final' },
@@ -204,9 +210,7 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
                   <ItemModulo
                     capsula={k}
                     indice={i}
-                    estado={
-                      i < hechos ? 'hecho' : i === hechos && !aprobada ? 'actual' : 'pendiente'
-                    }
+                    estado={hecho[i] ? 'hecho' : i === actual ? 'actual' : 'pendiente'}
                     seleccionado={paso.tipo === 'modulo' && paso.indice === i}
                     onSeleccionar={() => ir({ tipo: 'modulo', indice: i })}
                   />
@@ -262,7 +266,7 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
                   cursoId={recorrido.id}
                   capsula={capsulas[paso.indice]}
                   indice={paso.indice}
-                  hecho={paso.indice < hechos}
+                  hecho={hecho[paso.indice]}
                 />
               ) : (
                 <DetalleFinal curso={curso} faltan={total - hechos} />
@@ -401,7 +405,7 @@ function DetalleModulo({
             {capsula.tipo === 'DIAPOSITIVAS'
               ? 'Revisa las diapositivas a tu ritmo. Puedes acercar la imagen para leer los detalles.'
               : capsula.tipo === 'VIDEO'
-                ? 'Mira el video completo. Se detendrá en algunos momentos para hacerte preguntas.'
+                ? 'Mira el video completo. Puedes retroceder, pero no adelantar más allá de lo que ya viste.'
                 : 'Pon en práctica lo aprendido con una actividad interactiva.'}
           </p>
           {hecho && (
@@ -416,6 +420,13 @@ function DetalleModulo({
             <a href={rutaVisorTrabajador(cursoId, capsula.id)}>
               <Presentation aria-hidden />
               {hecho ? 'Repasar' : 'Abrir módulo'}
+            </a>
+          </Button>
+        ) : capsula.tipo === 'VIDEO' ? (
+          <Button asChild className="h-12 px-6">
+            <a href={rutaVideoTrabajador(cursoId, capsula.id)}>
+              <Video aria-hidden />
+              {hecho ? 'Repasar' : 'Ver video'}
             </a>
           </Button>
         ) : (

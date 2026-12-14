@@ -225,11 +225,31 @@ export class MisCapacitacionesService {
       select: {
         id: true,
         titulo: true,
-        capsulas: { orderBy: { orden: 'asc' }, select: { id: true, titulo: true, tipo: true } },
+        capsulas: {
+          orderBy: { orden: 'asc' },
+          select: {
+            id: true,
+            titulo: true,
+            tipo: true,
+            // HU-45: lo que el servidor validó como completado por este trabajador.
+            avances: {
+              where: { usuarioId: s.id, completadaEn: { not: null } },
+              select: { id: true },
+              take: 1,
+            },
+          },
+        },
       },
     });
     if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
-    return curso;
+    return {
+      id: curso.id,
+      titulo: curso.titulo,
+      capsulas: curso.capsulas.map(({ avances, ...k }) => ({
+        ...k,
+        completada: avances.length > 0,
+      })),
+    };
   }
 
   /**

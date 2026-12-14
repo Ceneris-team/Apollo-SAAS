@@ -312,13 +312,26 @@ describe('HU44: servicio Mis capacitaciones', () => {
 
   describe('DEF-16: cápsulas para abrir las diapositivas', () => {
     it('lista las cápsulas en orden con el filtro del trabajador', async () => {
-      const curso = {
+      db.capacitacion.findFirst.mockResolvedValue({
         id: 'epp',
         titulo: 'EPP',
-        capsulas: [{ id: 'k', titulo: 'A', tipo: 'DIAPOSITIVAS' }],
-      };
-      db.capacitacion.findFirst.mockResolvedValue(curso);
-      await expect(servicio.capsulas(sesion, 'epp')).resolves.toEqual(curso);
+        capsulas: [
+          { id: 'k', titulo: 'A', tipo: 'DIAPOSITIVAS', avances: [] },
+          { id: 'v', titulo: 'B', tipo: 'VIDEO', avances: [{ id: 'a' }] },
+        ],
+      });
+      // HU-45: cada cápsula dice si el servidor la registró como completada.
+      await expect(servicio.capsulas(sesion, 'epp')).resolves.toEqual({
+        id: 'epp',
+        titulo: 'EPP',
+        capsulas: [
+          { id: 'k', titulo: 'A', tipo: 'DIAPOSITIVAS', completada: false },
+          { id: 'v', titulo: 'B', tipo: 'VIDEO', completada: true },
+        ],
+      });
+      expect(
+        db.capacitacion.findFirst.mock.calls[0][0].select.capsulas.select.avances.where,
+      ).toEqual({ usuarioId: 'juan', completadaEn: { not: null } });
       expect(db.capacitacion.findFirst.mock.calls[0][0].where).toEqual({
         id: 'epp',
         empresaId: 'empresa',

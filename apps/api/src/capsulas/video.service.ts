@@ -10,6 +10,27 @@ import { ventanaFirma } from '../materiales/render';
  * pregunta y para la vista previa con pausas. Se firma el archivo completo y el
  * reproductor se limita al fragmento [inicioSeg, finSeg].
  */
+/**
+ * URL firmada y fragmento de una cápsula de video ya validada (tipo VIDEO y
+ * material LISTO). La usan la vista previa (HU-26) y el reproductor del trabajador (HU-45).
+ */
+export async function firmarVideoCapsula(
+  almacen: AlmacenMaterial,
+  capsula: { id: string; titulo: string; contenido: unknown },
+  material: { claveS3: string; extension: string },
+) {
+  const { inicioSeg, finSeg } = capsula.contenido as { inicioSeg: number; finSeg: number };
+  const { firmadoEn, segundos, expiraEn } = ventanaFirma();
+  return {
+    capsula: { id: capsula.id, titulo: capsula.titulo },
+    url: await almacen.firmarLectura(material.claveS3, firmadoEn, segundos),
+    tipo: material.extension === 'mov' ? ('video/quicktime' as const) : ('video/mp4' as const),
+    inicioSeg,
+    finSeg,
+    expiraEn: expiraEn.toISOString(),
+  };
+}
+
 @Injectable()
 export class VideoCapsulaService {
   constructor(
@@ -34,18 +55,6 @@ export class VideoCapsulaService {
       throw new BadRequestException('Esta cápsula no es de video.');
     if (capsula.material.estado !== 'LISTO')
       throw new BadRequestException('El video todavía no está listo.');
-    const { inicioSeg, finSeg } = capsula.contenido as {
-      inicioSeg: number;
-      finSeg: number;
-    };
-    const { firmadoEn, segundos, expiraEn } = ventanaFirma();
-    return {
-      capsula: { id: capsula.id, titulo: capsula.titulo },
-      url: await this.almacen.firmarLectura(capsula.material.claveS3, firmadoEn, segundos),
-      tipo: capsula.material.extension === 'mov' ? 'video/quicktime' : 'video/mp4',
-      inicioSeg,
-      finSeg,
-      expiraEn: expiraEn.toISOString(),
-    };
+    return firmarVideoCapsula(this.almacen, capsula, capsula.material);
   }
 }

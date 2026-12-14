@@ -1,4 +1,5 @@
 import type {
+  CapsulasDeMiCapacitacionDto,
   MiCapacitacionDto,
   MisCapacitacionesDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
@@ -49,3 +50,18 @@ export function duracion(min: number) {
 }
 
 export const nota = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1))
+
+/**
+ * Módulos hechos. HU-45: si el servidor ya registra cápsulas completadas, manda ese
+ * registro; si no (avance anterior a HU-45), los primeros `completadas` están hechos.
+ * Una capacitación aprobada tiene todo hecho.
+ */
+export function modulosHechos(
+  capsulas: CapsulasDeMiCapacitacionDto['capsulas'],
+  completadas: number,
+  aprobada: boolean,
+) {
+  if (aprobada) return capsulas.map(() => true)
+  if (capsulas.some((k) => k.completada)) return capsulas.map((k) => k.completada)
+  return capsulas.map((_, i) => i < completadas)
+}
