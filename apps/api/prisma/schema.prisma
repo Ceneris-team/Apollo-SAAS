@@ -45,6 +45,7 @@ model Empresa {
   limiteUsuarios            Int?          @map("limite_usuarios")
   limiteAlmacenamientoBytes BigInt?       @map("limite_almacenamiento_bytes")
   limiteCreditosIa          Int?          @map("limite_creditos_ia")
+  limiteSedes               Int?          @map("limite_sedes")
 
   plan                Plan                   @relation(fields: [planId], references: [id], onDelete: Restrict)
   capacitaciones     Capacitacion[]
@@ -84,6 +85,8 @@ model Plan {
   maxAlmacenamientoBytes BigInt    @map("max_almacenamiento_bytes")
   /// Créditos de IA por mes. Si el periodo global es semanal o diario, se prorratean.
   creditosIaMensuales    Int       @map("creditos_ia_mensuales")
+  /// HU-14 (DEF-59): sedes activas de la empresa.
+  maxSedes               Int       @default(10) @map("max_sedes")
   actualizadoEn          DateTime  @updatedAt @map("actualizado_en")
   empresas               Empresa[]
 
@@ -154,6 +157,8 @@ enum RecursoLimite {
   USUARIOS
   ALMACENAMIENTO
   CREDITOS_IA
+  /// HU-14 (DEF-59): sedes activas de la empresa, «sin número fijo, sujeto a su plan».
+  SEDES
 }
 
 /// HU-03: aviso emitido al cruzar un umbral (80 o 100 %). La clave única garantiza
@@ -589,6 +594,9 @@ model TrabajoAsync {
   actualizadoEn DateTime           @updatedAt @map("actualizado_en") @db.Timestamptz(6)
   iniciadoEn    DateTime?          @map("iniciado_en") @db.Timestamptz(6)
   finalizadoEn  DateTime?          @map("finalizado_en") @db.Timestamptz(6)
+  /// HT-10 (DEF-58): hasta cuándo es del worker que lo procesa. El latido lo
+  /// renueva; otro worker solo puede retomar un PROCESANDO con el plazo vencido.
+  bloqueoHasta  DateTime?          @map("bloqueo_hasta") @db.Timestamptz(6)
 
   @@index([estado, actualizadoEn], map: "trabajos_async_estado_actualizado_idx")
   @@map("trabajos_async")

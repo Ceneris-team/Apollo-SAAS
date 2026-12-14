@@ -29,16 +29,18 @@ const BLOQUEO: Record<RecursoLimite, string> = {
   USUARIOS: 'no podrá crear ni reactivar usuarios',
   ALMACENAMIENTO: 'no podrá subir nuevos materiales',
   CREDITOS_IA: 'no podrá usar funciones de IA',
+  SEDES: 'no podrá crear ni reactivar sedes',
 }
 
 /** Valores del formulario como texto: '' = usar el valor del plan. */
-type Campos = { usuarios: string; gb: string; creditos: string }
+type Campos = { usuarios: string; gb: string; creditos: string; sedes: string }
 
 const aCampos = (e: ExcepcionesLimitesDto): Campos => ({
   usuarios: e.limiteUsuarios?.toString() ?? '',
   gb:
     e.limiteAlmacenamientoBytes === null ? '' : String(e.limiteAlmacenamientoBytes / BYTES_POR_GB),
   creditos: e.limiteCreditosIa?.toString() ?? '',
+  sedes: e.limiteSedes?.toString() ?? '',
 })
 
 const fechaHora = (iso: string) =>
@@ -60,6 +62,7 @@ function leerCampos(c: Campos): { valor?: ExcepcionesLimitesDto; errores: Partia
     'Ingresa un número entero mayor que cero.',
   )
   const limiteCreditosIa = entero(c.creditos, 0, 'creditos', 'Ingresa un número entero de 0 o más.')
+  const limiteSedes = entero(c.sedes, 1, 'sedes', 'Ingresa un número entero mayor que cero.')
   let limiteAlmacenamientoBytes: number | null = null
   if (c.gb.trim()) {
     const gb = Number(c.gb)
@@ -69,7 +72,10 @@ function leerCampos(c: Campos): { valor?: ExcepcionesLimitesDto; errores: Partia
   }
   return Object.keys(errores).length
     ? { errores }
-    : { valor: { limiteUsuarios, limiteAlmacenamientoBytes, limiteCreditosIa }, errores }
+    : {
+        valor: { limiteUsuarios, limiteAlmacenamientoBytes, limiteCreditosIa, limiteSedes },
+        errores,
+      }
 }
 
 function TarjetaPlan({
@@ -109,6 +115,7 @@ function TarjetaPlan({
       <span className="text-ds-text-secondary">
         {plan.creditosIaMensuales.toLocaleString('es-PE')} créditos/mes
       </span>
+      <span className="text-ds-text-secondary">{plan.maxSedes.toLocaleString('es-PE')} sedes</span>
     </label>
   )
 }
@@ -217,7 +224,12 @@ export function PlanLimitesModal({
 }) {
   const [datos, setDatos] = useState<LimitesEmpresaDto | null>(null)
   const [planId, setPlanId] = useState('')
-  const [campos, setCampos] = useState<Campos>({ usuarios: '', gb: '', creditos: '' })
+  const [campos, setCampos] = useState<Campos>({
+    usuarios: '',
+    gb: '',
+    creditos: '',
+    sedes: '',
+  })
   const [errores, setErrores] = useState<Partial<Campos>>({})
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
@@ -252,6 +264,7 @@ export function PlanLimitesModal({
     if (recurso === 'USUARIOS') return leido ? (leido.limiteUsuarios ?? plan.maxUsuarios) : null
     if (recurso === 'ALMACENAMIENTO')
       return leido ? (leido.limiteAlmacenamientoBytes ?? plan.maxAlmacenamientoBytes) : null
+    if (recurso === 'SEDES') return leido ? (leido.limiteSedes ?? plan.maxSedes) : null
     return leido
       ? creditosDelPeriodo(leido.limiteCreditosIa ?? plan.creditosIaMensuales, tipoPeriodo)
       : null
@@ -376,6 +389,19 @@ export function PlanLimitesModal({
                   ? `Consumo del periodo ${datos.periodoCreditos.periodo}.`
                   : `Periodo ${NOMBRE_PERIODO[tipoPeriodo]} ${datos.periodoCreditos.periodo}: los créditos del mes se prorratean.`
               }
+            />
+            <CampoLimite
+              id="limite-sedes"
+              recurso="SEDES"
+              label="Sedes activas"
+              unidad="sedes"
+              valor={campos.sedes}
+              valorPlan={plan?.maxSedes.toString() ?? ''}
+              error={errores.sedes}
+              disabled={bloqueado}
+              onCambiar={cambiar('sedes')}
+              uso={datos.uso.sedes}
+              limitePreview={preview('SEDES')}
             />
 
             {datos.historial.length > 0 && (

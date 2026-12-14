@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
+import { LimitesService } from '../limites/limites.service';
 import { nombreCatalogoOcupado } from '../organizacion/clave-catalogo';
 import { PrismaService } from '../prisma/prisma.service';
 import { ActualizarSedeDto, GuardarSedeDto } from './sede.dto';
@@ -90,7 +91,10 @@ function aFecha(texto: string | null | undefined) {
 
 @Injectable()
 export class SedesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly limites: LimitesService,
+  ) {}
 
   async listar(empresaId: string) {
     const sedes = await this.prisma.sede.findMany({
@@ -101,23 +105,25 @@ export class SedesService {
     return ordenarPorNombre(sedes).map((s) => aRespuesta(s, hoy));
   }
 
-  /** HU-14 CA1. */
+  /** HU-14 CA1. DEF-59: la sede nueva ocupa un cupo de sedes activas del plan. */
   async crear(empresaId: string, dto: GuardarSedeDto) {
     const vigenciaDesde = aFecha(dto.vigenciaDesde);
     const vigenciaHasta = aFecha(dto.vigenciaHasta);
     validarVigencia(vigenciaDesde, vigenciaHasta);
     await this.exigirNombreLibre(empresaId, dto.nombre);
     try {
-      const sede = await this.prisma.sede.create({
-        data: {
-          empresaId,
-          nombre: dto.nombre,
-          ubicacion: dto.ubicacion || null,
-          vigenciaDesde,
-          vigenciaHasta,
-        },
-        select: SELECCION,
-      });
+      const sede = await this.limites.conLimite(empresaId, 'SEDES', 1, (tx) =>
+        tx.sede.create({
+          data: {
+            empresaId,
+            nombre: dto.nombre,
+            ubicacion: dto.ubicacion || null,
+            vigenciaDesde,
+            vigenciaHasta,
+          },
+          select: SELECCION,
+        }),
+      );
       return aRespuesta(sede);
     } catch (error) {
       throw traducirDuplicado(error);
@@ -159,11 +165,19 @@ export class SedesService {
 
   /** Desactivación lógica: las sedes nunca se eliminan y sus usuarios siguen asignados. */
   async cambiarActiva(empresaId: string, sedeId: string, activa: boolean) {
-    await this.buscar(empresaId, sedeId);
-    const { count } = await this.prisma.sede.updateMany({
-      where: { id: sedeId, empresaId, activa: !activa },
-      data: { activa },
-    });
+    const actual = await this.buscar(empresaId, sedeId);
+    if (actual.activa === activa) {
+      throw new ConflictException(activa ? MSJ_SEDE_YA_ACTIVA : MSJ_SEDE_YA_INACTIVA);
+    }
+    const cambiar = (db: Prisma.TransactionClient | PrismaService) =>
+      db.sede.updateMany({
+        where: { id: sedeId, empresaId, activa: !activa },
+        data: { activa },
+      });
+    // DEF-59: reactivar vuelve a ocupar un cupo de sedes activas; desactivar lo libera.
+    const { count } = activa
+      ? await this.limites.conLimite(empresaId, 'SEDES', 1, (tx) => cambiar(tx))
+      : await cambiar(this.prisma);
     if (count === 0)
       throw new ConflictException(activa ? MSJ_SEDE_YA_ACTIVA : MSJ_SEDE_YA_INACTIVA);
     return aRespuesta(

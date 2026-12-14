@@ -77,6 +77,8 @@ export function mensajeBloqueo(e: EstadoLimite, cantidad: bigint): string {
         : `Tu empresa alcanzó el límite de ${numero(e.limite)} usuarios activos del plan ${e.plan}. Desactiva usuarios o solicita ampliar el plan.`;
     case 'ALMACENAMIENTO':
       return `El archivo no cabe en el almacenamiento de tu empresa: quedan ${formatoBytes(libre)} libres de ${formatoBytes(e.limite)} del plan ${e.plan}.`;
+    case 'SEDES':
+      return `Tu empresa alcanzó el límite de ${numero(e.limite)} sedes activas del plan ${e.plan}. Desactiva una sede o solicita ampliar el plan.`;
     case 'CREDITOS_IA':
       return `Tu empresa no tiene créditos de IA suficientes: quedan ${numero(libre)} de ${numero(e.limite)} en este periodo y la operación cuesta ${numero(cantidad)}.`;
   }
@@ -86,6 +88,7 @@ const NOMBRE_RECURSO: Record<RecursoLimite, string> = {
   USUARIOS: 'usuarios activos',
   ALMACENAMIENTO: 'almacenamiento',
   CREDITOS_IA: 'créditos de IA',
+  SEDES: 'sedes activas',
 };
 
 /** Qué puede hacer la empresa cuando una acción no cabe (DEF-24). */
@@ -93,6 +96,7 @@ const SALIDA_BLOQUEO: Record<RecursoLimite, string> = {
   USUARIOS: 'Desactiva usuarios o solicita ampliar el plan.',
   ALMACENAMIENTO: 'Libera espacio o solicita ampliar el plan.',
   CREDITOS_IA: 'Espera el siguiente periodo o solicita ampliar el plan.',
+  SEDES: 'Desactiva una sede o solicita ampliar el plan.',
 };
 
 const detalleUso = (e: EstadoLimite) =>

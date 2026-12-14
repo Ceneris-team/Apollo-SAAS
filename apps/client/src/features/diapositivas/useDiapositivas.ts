@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AnchoDiapositiva, DiapositivasDto } from '@apollo/shared/src/dtos/capsula.dto'
 import { capsulasApi } from '../admin/capacitaciones/capsulas'
 
-export type Urls = Record<AnchoDiapositiva, string>
+/** DEF-42: los renders anteriores no tienen la versión de 5120 px. */
+export type Urls = Partial<Record<AnchoDiapositiva, string>>
 export type Diapositiva = Omit<DiapositivasDto['diapositivas'][number], 'urls'>
 export interface EstadoDiapositivas {
   estado: 'CARGANDO' | DiapositivasDto['estado']
