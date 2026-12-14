@@ -159,17 +159,23 @@ export class MisCapacitacionesService {
     }
     // HU-16: lo que tiene avance pero ya no es del puesto actual (cambió de puesto).
     const consulta: typeof items = [];
-    // DEF-22: el historial necesita un antecedente válido: la capacitación tuvo
-    // que estar asignada a un puesto que el trabajador ocupó antes (HU-16).
+    // DEF-22: lo que sigue en curso necesita un antecedente válido: la capacitación
+    // tuvo que estar asignada a un puesto que el trabajador ocupó antes (HU-16).
     const deAntes = await this.dePuestosAnteriores(
       s,
       avances.map((a) => a.capacitacionId).filter((id) => !asignadas.has(id)),
     );
     for (const a of avances) {
-      if (asignadas.has(a.capacitacionId) || !deAntes.has(a.capacitacionId)) continue;
+      if (asignadas.has(a.capacitacionId)) continue;
       const item = armar(a.capacitacion, null, true);
-      // CA2: lo aprobado se conserva como historial, con su nota y fecha.
-      if (item.estado === 'APROBADA') items.push(item);
+      // CA2 (DEF-67): lo aprobado se conserva siempre como historial, con su nota,
+      // fecha y certificado, aunque el curso ya no esté asignado a ningún puesto
+      // que tuvo: aprobarlo es prueba de que le correspondió.
+      if (item.estado === 'APROBADA') {
+        items.push(item);
+        continue;
+      }
+      if (!deAntes.has(a.capacitacionId)) continue;
       // Lo que estaba en curso sigue visible, pero solo para consulta: ya no se puede terminar.
       else if (item.estado === 'EN_CURSO' || item.estado === 'SIN_INTENTOS')
         consulta.push({ ...item, soloConsulta: true });
