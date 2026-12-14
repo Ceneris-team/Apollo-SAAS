@@ -106,7 +106,7 @@ const leerVars = () => page.evaluate(() => ({
   primary: getComputedStyle(document.documentElement).getPropertyValue('--primary').trim(),
   boton: getComputedStyle([...document.querySelectorAll('#storybook-root button')].find((b) => b.textContent.trim() === 'Primario') ?? document.body).backgroundColor,
 }));
-for (const [tema, hex, rgb] of [['apollo', '#173e5c', 'rgb(23, 62, 92)'], ['vino', '#7a1f5c', 'rgb(122, 31, 92)'], ['verde', '#14532d', 'rgb(20, 83, 45)'], ['naranja', '#9a3412', 'rgb(154, 52, 18)']]) {
+for (const [tema, hex, rgb] of [['apollo', '#1a5fd0', 'rgb(26, 95, 208)'], ['vino', '#7a1f5c', 'rgb(122, 31, 92)'], ['verde', '#14532d', 'rgb(20, 83, 45)'], ['naranja', '#9a3412', 'rgb(154, 52, 18)']]) {
   await abrir(variante, `tema:${tema}`);
   const v = await leerVars();
   check('CP-344', `Tema de empresa «${tema}» cambia el Button`, `${hex} · ${rgb}`, `${v.primary} · ${v.boton}`, v.primary === hex && v.boton === rgb, await foto(page, `EV-CP-344_tema_${tema}`));
@@ -120,7 +120,25 @@ check('CP-344', 'Apariencia oscura con tema de empresa', 'clase dark', oscuro ? 
 // CP-342 · el componente DataTable del catálogo con tema de empresa
 await abrir(indice.find((e) => e.id === 'componentes-datos--listado'), 'tema:naranja');
 const celda = await page.evaluate(() => { const e = document.querySelector('.apollo-table tbody td:first-child'); return e && getComputedStyle(e).color; });
-check('CP-342', 'Catálogo · DataTable con tema naranja: primera columna', 'no queda en el azul Apollo', celda, celda !== 'rgb(23, 62, 92)', await foto(page, 'EV-CP-342_catalogo_datatable_naranja'));
+check('CP-342', 'Catálogo · DataTable con tema naranja: primera columna', 'no queda en el azul Apollo', celda, Boolean(celda) && celda !== 'rgb(23, 62, 92)', await foto(page, 'EV-CP-342_catalogo_datatable_naranja'));
+
+// R2 · DEF-38: la tabla «Capas» de la Introducción se ve como tabla (no texto con barras)
+const intro = indice.find((e) => e.type === 'docs' && /introducci/i.test(e.title));
+await abrir(intro);
+const capas = await page.evaluate(() => { const r = document.querySelector('#storybook-docs'); const t = [...r.querySelectorAll('table')].find((x) => /Capa/.test(x.querySelector('th')?.textContent ?? '')); const barras = /\|\s*-{3}/.test(r.innerText); if (t) t.scrollIntoView({ block: 'center' }); return { tabla: Boolean(t), encabezados: t ? [...t.querySelectorAll('th')].map((x) => x.textContent.trim()) : [], filas: t ? t.querySelectorAll('tbody tr').length : 0, barras }; });
+check('CP-343', 'Introducción: tabla «Capas»', 'tabla con encabezados y filas, sin «|---»', `${capas.tabla ? 'tabla' : 'sin tabla'} · [${capas.encabezados.join(', ')}] · ${capas.filas} filas · ${capas.barras ? 'con barras' : 'sin barras'}`, capas.tabla && capas.filas > 0 && !capas.barras, await foto(page, 'EV-CP-343_tabla_Capas'));
+
+// R2 · historias nuevas (DEF-37): cada una abre y muestra sus ejemplos
+for (const nombre of ['Combobox', 'UsoLimite', 'Toaster']) {
+  const historias = indice.filter((e) => e.type === 'story' && e.title.split('/').pop() === nombre);
+  for (const e of historias) { const r = await abrir(e); check('CP-343', `${nombre} › ${e.name} carga`, 'renderiza sin errores', r.hijos > 0 && !r.error && !errores.length ? 'renderiza' : `hijos ${r.hijos} · ${r.error || errores.join(' | ').slice(0, 200)}`, r.hijos > 0 && !r.error && !errores.length, await foto(page, `EV-CP-343_${nombre}_${e.name.replace(/[^A-Za-z0-9]/g, '')}`)); }
+  if (!historias.length) check('CP-343', `${nombre}: historias`, '≥ 1', '0', false);
+}
+
+// R2 · StatCard destacada del catálogo con tema verde (superficie del rediseño Soft Blue)
+await abrir(indice.find((e) => e.id === 'componentes-datos--indicadores-de-estado'), 'tema:verde');
+const dest = await page.evaluate(() => { const e = document.querySelector('#storybook-root .apollo-destacada'); return e && getComputedStyle(e).backgroundImage; });
+check('CP-342', 'Catálogo · StatCard destacada con tema verde', 'no queda en el azul marino fijo (#17325f → #0b1b3a)', dest ?? 'no encontrada', Boolean(dest) && !/rgb\(23, 50, 95\)/.test(dest), await foto(page, 'EV-CP-342_catalogo_statcard_verde'));
 
 writeFileSync(`${salida}/ht08-storybook.json`, JSON.stringify({ fecha: new Date().toISOString(), entradas: indice.length, docs, cobertura, resultados }, null, 2));
 console.log(`\n${resultados.filter((r) => r.resultado === 'Aprobado').length}/${resultados.length} aprobadas`);

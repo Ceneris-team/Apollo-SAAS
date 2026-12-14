@@ -13,7 +13,7 @@ mkdirSync(salida, { recursive: true });
 const env = readFileSync('.env.qa.ui', 'utf8');
 const leer = (k) => env.match(new RegExp(`^${k}=(.*)$`, 'm'))[1].replace(/^"|"\r?$|\r$/g, '');
 const PASS = leer('QA_UI_PASSWORD');
-const web = 'http://localhost:4173';
+const web = process.env.HT08_WEB ?? 'http://localhost:4173';
 const A = '35135100-0000-4000-8000-000000000001';
 
 const resultados = [];
@@ -97,10 +97,10 @@ const guardar = dlg.getByRole('button', { name: 'Guardar colores' });
 const previa = dlg.getByRole('region', { name: 'Vista previa' });
 const botonPrevia = previa.getByRole('button', { name: 'Botón principal' });
 const fondoBoton = async () => (await medir(botonPrevia))?.fondo;
-check('CP-336', 'Sin tema: campos vacíos, Guardar deshabilitado y vista previa Apollo', "'' · '' · deshabilitado · #173e5c", `'${await primario.inputValue()}' · '${await acento.inputValue()}' · ${(await guardar.isDisabled()) ? 'deshabilitado' : 'habilitado'} · ${await fondoBoton()}`, (await primario.inputValue()) === '' && (await guardar.isDisabled()) && (await fondoBoton()) === '#173e5c');
+check('CP-336', 'Sin tema: campos vacíos, Guardar deshabilitado y vista previa Apollo', "'' · '' · deshabilitado · #1a5fd0", `'${await primario.inputValue()}' · '${await acento.inputValue()}' · ${(await guardar.isDisabled()) ? 'deshabilitado' : 'habilitado'} · ${await fondoBoton()}`, (await primario.inputValue()) === '' && (await guardar.isDisabled()) && (await fondoBoton()) === '#1a5fd0');
 await primario.fill('#FFE066');
 let t = (await dlg.innerText()).replace(/\s+/g, ' ');
-check('CP-336', 'Color sin contraste: avisa y bloquea Guardar', 'aviso 4.5:1 · deshabilitado · previa sin cambiar', `${t.match(/Muy claro[^)]*\)/)?.[0]} · ${(await guardar.isDisabled()) ? 'deshabilitado' : 'habilitado'} · ${await fondoBoton()}`, /Muy claro/.test(t) && (await guardar.isDisabled()) && (await fondoBoton()) === '#173e5c', await foto(su, 'EV-CP-336_sin_contraste'));
+check('CP-336', 'Color sin contraste: avisa y bloquea Guardar', 'aviso 4.5:1 · deshabilitado · previa sin cambiar', `${t.match(/Contraste insuficiente[^)]*\)/)?.[0]} · ${(await guardar.isDisabled()) ? 'deshabilitado' : 'habilitado'} · ${await fondoBoton()}`, /Contraste insuficiente/.test(t) && (await guardar.isDisabled()) && (await fondoBoton()) === '#1a5fd0', await foto(su, 'EV-CP-336_sin_contraste'));
 await primario.fill('#ff');
 t = await dlg.innerText();
 check('CP-336', 'Formato incompleto: avisa y bloquea', 'Usa el formato #RRGGBB', t.includes('Usa el formato #RRGGBB') ? 'Usa el formato #RRGGBB' : 'sin aviso', t.includes('Usa el formato #RRGGBB') && (await guardar.isDisabled()));
@@ -108,7 +108,7 @@ await primario.fill('#14532D');
 await acento.fill('#9D174D');
 const enlacePrevia = await medir(previa.getByText('Enlace', { exact: true }));
 check('CP-336', 'Vista previa usa los colores escritos', 'botón #14532d · enlace #9d174d', `${await fondoBoton()} · ${enlacePrevia?.texto}`, (await fondoBoton()) === '#14532d' && enlacePrevia?.texto === '#9d174d', await foto(su, 'EV-CP-336_vista_previa'));
-check('CP-336', 'La vista previa no tiñe la página del superadmin', 'primary #173e5c', (await variables(su)).primary, (await variables(su)).primary === '#173e5c');
+check('CP-336', 'La vista previa no tiñe la página del superadmin', 'primary #1a5fd0', (await variables(su)).primary, (await variables(su)).primary === '#1a5fd0');
 await dlg.getByRole('button', { name: 'Color primario: volver al color de Apollo' }).click();
 check('CP-336', 'Restablecer deja el campo vacío', "''", `'${await primario.inputValue()}'`, (await primario.inputValue()) === '');
 await primario.fill('#14532d');
@@ -156,13 +156,20 @@ const primeraCelda = await admin.evaluate(() => { const td = [...document.queryS
 // Iconos de los indicadores (círculo con el color primario): el icono debe distinguirse (≥ 3:1)
 const iconos = await admin.evaluate(() => [...document.querySelectorAll('main svg')]
   .map((svg) => ({ svg, caja: svg.parentElement }))
-  .filter(({ caja }) => caja.offsetWidth >= 36 && caja.offsetWidth <= 48 && caja.offsetWidth === caja.offsetHeight && parseFloat(getComputedStyle(caja).borderRadius) >= 18)
+  .filter(({ caja }) => !caja.closest('.apollo-destacada') && caja.offsetWidth >= 36 && caja.offsetWidth <= 48 && caja.offsetWidth === caja.offsetHeight && parseFloat(getComputedStyle(caja).borderRadius) >= 18)
   .map(({ svg, caja }) => ({ tarjeta: caja.parentElement.innerText.split(String.fromCharCode(10))[0], ...__qa.medir(svg) })));
 medidas.iconos = iconos;
 medidas.fijos = { nombreEmpresa, iniciales, primeraCelda };
-check('CP-342', 'Nombre de la empresa en la cabecera sigue el tema', 'distinto del azul Apollo #173e5c', m(nombreEmpresa), nombreEmpresa && nombreEmpresa.texto !== '#173e5c', await foto(admin, 'EV-CP-342_cabecera_y_tabla'));
-check('CP-342', 'Recuadro de iniciales de la empresa sigue el tema', 'distinto del azul fijo #327aa4', m(iniciales), iniciales && iniciales.fondo !== '#327aa4');
-check('CP-342', 'Primera columna de la tabla sigue el tema o un token', 'distinto del azul Apollo #173e5c', m(primeraCelda), Boolean(primeraCelda) && primeraCelda.texto !== '#173e5c', await foto(admin, 'EV-CP-342_tabla_con_tema'));
+// R2 (DEF-34): cada elemento debe tomar el color del tema o un token neutro; nunca un azul fijo de Apollo.
+const tokens = await admin.evaluate(() => ({ fg: __qa.variable('--foreground'), primary: __qa.variable('--primary'), accent: __qa.variable('--accent-strong') }));
+const deTema = (x) => x && [tokens.fg, tokens.primary, tokens.accent].includes(x);
+check('CP-342', 'Nombre de la empresa en la cabecera sigue el tema o un token', `texto en ${tokens.fg} / ${tokens.primary} / ${tokens.accent}`, m(nombreEmpresa), deTema(nombreEmpresa?.texto), await foto(admin, 'EV-CP-342_cabecera_y_tabla'));
+check('CP-342', 'Recuadro de iniciales de la empresa usa el primario del tema', 'fondo #14532d', m(iniciales), iniciales?.fondo === '#14532d');
+check('CP-342', 'Primera columna de la tabla sigue el tema o un token', `texto en ${tokens.fg} / ${tokens.primary} / ${tokens.accent}`, m(primeraCelda), deTema(primeraCelda?.texto), await foto(admin, 'EV-CP-342_tabla_con_tema'));
+// R2: superficies «destacada» del rediseño Soft Blue (StatCard destacada, cabeceras): ¿siguen el tema?
+const destacadas = await admin.evaluate(() => [...document.querySelectorAll('.apollo-destacada')].map((e) => ({ texto: e.innerText.split(String.fromCharCode(10))[0].slice(0, 40), fondo: getComputedStyle(e).backgroundImage, variable: getComputedStyle(document.documentElement).getPropertyValue('--strong-fill').trim() })));
+medidas.destacadas = destacadas;
+for (const d of destacadas.slice(0, 3)) check('CP-342', `Superficie destacada «${d.texto}» sigue el tema`, 'no queda en el azul marino fijo de Apollo (#17325f → #0b1b3a)', d.fondo, !/rgb\(23, 50, 95\)|rgb\(11, 27, 58\)/.test(d.fondo), await foto(admin, 'EV-CP-342_destacada_con_tema'));
 for (const i of iconos) check('CP-341', `Icono del indicador «${i.tarjeta}» con tema de empresa`, '≥ 3:1', m(i), i.contraste >= 3, await foto(admin, 'EV-CP-341_iconos_indicadores'));
 await admin.locator('.apollo-company').screenshot({ path: `${salida}/EV-CP-342_empresa_actual.png` });
 
@@ -182,7 +189,7 @@ await api(su, 'PATCH', `/empresas/${A}/tema`, { colorPrimario: null, colorAcento
 await admin.reload();
 await admin.waitForLoadState('networkidle');
 v = await variables(admin);
-check('CP-338', 'Quitar el tema devuelve Apollo', '#173e5c · #23658c · sin variables en <html>', `${v.primary} · ${v.accent} · «${v.marca}»`, v.primary === '#173e5c' && v.accent === '#23658c' && !v.marca.includes('--marca'));
+check('CP-338', 'Quitar el tema devuelve Apollo', '#1a5fd0 · #1a5fd0 · sin variables en <html>', `${v.primary} · ${v.accent} · «${v.marca}»`, v.primary === '#1a5fd0' && v.accent === '#1a5fd0' && !v.marca.includes('--marca'));
 await api(su, 'PATCH', `/empresas/${A}/tema`, { colorPrimario: '#14532d', colorAcento: '#9d174d' });
 
 // ───── CP-339 · aislamiento
@@ -190,25 +197,27 @@ const adminB = await sesion('ht08.admin.b', 'qa-ht08-b');
 await adminB.goto(`${web}/admin/usuarios`);
 await adminB.waitForLoadState('networkidle');
 v = await variables(adminB);
-check('CP-339', 'La empresa B ve el tema Apollo', '#173e5c · #23658c', `${v.primary} · ${v.accent}`, v.primary === '#173e5c' && v.accent === '#23658c', await foto(adminB, 'EV-CP-339_empresa_B'));
+check('CP-339', 'La empresa B ve el tema Apollo', '#1a5fd0 · #1a5fd0', `${v.primary} · ${v.accent}`, v.primary === '#1a5fd0' && v.accent === '#1a5fd0', await foto(adminB, 'EV-CP-339_empresa_B'));
 await su.reload();
 await su.waitForLoadState('networkidle');
 v = await variables(su);
-check('CP-339', 'El superadmin ve el tema Apollo', '#173e5c · #23658c', `${v.primary} · ${v.accent}`, v.primary === '#173e5c' && v.accent === '#23658c');
+check('CP-339', 'El superadmin ve el tema Apollo', '#1a5fd0 · #1a5fd0', `${v.primary} · ${v.accent}`, v.primary === '#1a5fd0' && v.accent === '#1a5fd0');
 
 // ───── CP-340 · cierre de sesión en la misma pestaña
 await admin.reload();
 await admin.waitForLoadState('networkidle');
-await admin.getByRole('button', { name: 'Cerrar sesión' }).first().click();
+await admin.getByRole('button', { name: /Menú de perfil/ }).click();
+await admin.getByRole('menuitem', { name: 'Cerrar sesión' }).click();
 await admin.waitForURL(/\/login/);
 await admin.waitForLoadState('networkidle');
 v = await variables(admin);
-check('CP-340', 'Tras cerrar sesión el login no conserva el tema', '#173e5c · sin variables', `${v.primary} · «${v.marca}»`, v.primary === '#173e5c' && !v.marca.includes('--marca'), await foto(admin, 'EV-CP-340_login_sin_tema'));
+check('CP-340', 'Tras cerrar sesión el login no conserva el tema', '#1a5fd0 · sin variables', `${v.primary} · «${v.marca}»`, v.primary === '#1a5fd0' && !v.marca.includes('--marca'), await foto(admin, 'EV-CP-340_login_sin_tema'));
 await entrar(admin, 'ht08.admin.b', 'qa-ht08-b');
 v = await variables(admin);
-check('CP-340', 'El siguiente usuario de otra empresa no hereda el tema', '#173e5c · #23658c', `${v.primary} · ${v.accent}`, v.primary === '#173e5c' && v.accent === '#23658c');
+check('CP-340', 'El siguiente usuario de otra empresa no hereda el tema', '#1a5fd0 · #1a5fd0', `${v.primary} · ${v.accent}`, v.primary === '#1a5fd0' && v.accent === '#1a5fd0');
 // Sesión que muere por el servidor (cookie borrada)
-await admin.getByRole('button', { name: 'Cerrar sesión' }).first().click();
+await admin.getByRole('button', { name: /Menú de perfil/ }).click();
+await admin.getByRole('menuitem', { name: 'Cerrar sesión' }).click();
 await admin.waitForURL(/\/login/);
 await entrar(admin, 'ht08.admin.a', 'qa-ht08-a');
 await admin.context().clearCookies();
@@ -216,10 +225,10 @@ await admin.reload();
 await admin.waitForURL(/\/login/);
 await admin.waitForLoadState('networkidle');
 v = await variables(admin);
-check('CP-340', 'Sesión perdida: el login no conserva el tema', '#173e5c · sin variables', `${v.primary} · «${v.marca}»`, v.primary === '#173e5c' && !v.marca.includes('--marca'));
+check('CP-340', 'Sesión perdida: el login no conserva el tema', '#1a5fd0 · sin variables', `${v.primary} · «${v.marca}»`, v.primary === '#1a5fd0' && !v.marca.includes('--marca'));
 
-// ───── CP-341 · claro, oscuro y sistema; contraste, incluido el límite que la API acepta
-const temas = { empresa: ['#14532d', '#9d174d'], limite: ['#767676', '#767676'] };
+// ───── CP-341 · claro, oscuro y sistema; contraste, incluido el límite que la API acepta (R2: primario #767676, acento #6e6e6e)
+const temas = { empresa: ['#14532d', '#9d174d'], limite: ['#767676', '#6e6e6e'] };
 for (const [nombre, [p, a]] of Object.entries(temas)) {
   await api(su, 'PATCH', `/empresas/${A}/tema`, { colorPrimario: p, colorAcento: a });
   for (const esquema of ['light', 'dark']) {
@@ -243,7 +252,7 @@ for (const [nombre, [p, a]] of Object.entries(temas)) {
 await api(su, 'PATCH', `/empresas/${A}/tema`, { colorPrimario: '#14532d', colorAcento: '#9d174d' });
 const manual = await sesion('ht08.admin.a', 'qa-ht08-a', 'light');
 const apariencia = async (opcion) => {
-  await manual.getByRole('button', { name: /Cambiar tema \(actual/ }).click();
+  await manual.getByRole('button', { name: /Menú de perfil/ }).click();
   await manual.getByRole('menuitemradio', { name: opcion }).click();
   await manual.waitForTimeout(600);
   return { oscuro: await manual.evaluate(() => document.documentElement.classList.contains('dark')), ...(await variables(manual)) };

@@ -8,7 +8,7 @@ const env = readFileSync('.env.qa.ui', 'utf8');
 const leer = (k) => env.match(new RegExp(`^${k}=(.*)$`, 'm'))[1].replace(/^"|"\r?$|\r$/g, '');
 const PASS = leer('QA_UI_PASSWORD');
 const A = '35135100-0000-4000-8000-000000000001';
-const sql = (q) => execFileSync('docker', ['exec', 'apollo-qa-db', 'psql', '-U', 'apollo', '-d', 'apo351_ht08', '-At', '-c', q], { encoding: 'utf8' }).trim();
+const sql = (q) => execFileSync('docker', ['exec', 'apollo-qa-db', 'psql', '-U', 'apollo', '-d', process.env.HT08_DB ?? 'apo351_ht08', '-At', '-c', q], { encoding: 'utf8' }).trim();
 const colores = (id) => sql(`SELECT coalesce(color_primario,'null')||' / '||coalesce(color_acento,'null') FROM empresas WHERE id='${id}'`);
 
 async function login(usuario, subdominio) {
@@ -55,8 +55,8 @@ for (const v of ['#fff', 'red', '#GGGGGG', '6d28d9', '#6d28d9ff', 'rgb(0,0,0)', 
 }
 check('CP-332', 'Los rechazos no cambian lo guardado', antes, colores(A), colores(A) === antes);
 
-// Contraste con blanco: #767676 = 4.54:1 (pasa), #777777 = 4.48:1 (no pasa)
-for (const [campo, v, esperado] of [['colorPrimario', '#ffe066', 400], ['colorAcento', '#ffe066', 400], ['colorPrimario', '#777777', 400], ['colorAcento', '#777777', 400], ['colorPrimario', '#ffffff', 400], ['colorPrimario', '#767676', 200], ['colorAcento', '#767676', 200], ['colorPrimario', '#000000', 200]]) {
+// R2 (DEF-36): el acento se mide también sobre el lienzo #eef1f6 y su tinte. #767676 ya no pasa como acento (4.0:1 sobre el lienzo); #6e6e6e es el gris límite que sí pasa. El primario #767676 sigue pasando (texto blanco 4.54:1).
+for (const [campo, v, esperado] of [['colorPrimario', '#ffe066', 400], ['colorAcento', '#ffe066', 400], ['colorPrimario', '#777777', 400], ['colorAcento', '#777777', 400], ['colorPrimario', '#ffffff', 400], ['colorPrimario', '#767676', 200], ['colorAcento', '#767676', 400], ['colorAcento', '#6e6e6e', 200], ['colorAcento', '#c2410c', 400], ['colorPrimario', '#c2410c', 200], ['colorPrimario', '#000000', 200]]) {
   r = await tema(su, A, { [campo]: v });
   check('CP-333', `${campo} ${v}`, esperado, msj(r), r.status === esperado);
 }
