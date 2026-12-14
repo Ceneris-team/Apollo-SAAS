@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowRightLeft, Bell, CircleAlert, TriangleAlert } from 'lucide-react'
+import { ArrowRightLeft, Bell, CircleAlert, IdCard, TriangleAlert } from 'lucide-react'
 import type { NotificacionesDto, TipoNotificacion } from '@apollo/shared/src/dtos/limites.dto'
 import { apiFetch } from '../lib/sesion'
 import { cn } from '../lib/cn'
@@ -12,12 +12,13 @@ import {
   DropdownMenuTrigger,
 } from './ui/base/dropdown-menu'
 
-/** Icono y color por tipo de aviso (HU-03 límites, HU-16 cambio de puesto). */
+/** Icono y color por tipo de aviso (HU-03 límites, HU-16 cambio de puesto, HU-57 certificado). */
 const ICONO: Record<TipoNotificacion, { Icono: typeof Bell; color: string }> = {
   LIMITE_CERCANO: { Icono: TriangleAlert, color: 'text-ds-warning' },
   LIMITE_ALCANZADO: { Icono: CircleAlert, color: 'text-ds-danger' },
   LIMITE_BLOQUEO: { Icono: CircleAlert, color: 'text-ds-danger' },
   CAMBIO_PUESTO: { Icono: ArrowRightLeft, color: 'text-ds-accent' },
+  CERTIFICADO_SIN_DOCUMENTO: { Icono: IdCard, color: 'text-ds-warning' },
 }
 
 /** Cada cuánto se revisan avisos nuevos mientras la pestaña está visible. */

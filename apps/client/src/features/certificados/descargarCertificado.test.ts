@@ -1,54 +1,63 @@
 // @vitest-environment jsdom
-import { afterEach, expect, test, vi } from 'vitest'
-import { Blob as BlobNode } from 'node:buffer'
-import { PDFDocument } from 'pdf-lib'
-import { toBlob } from 'html-to-image'
-import { descargarCertificado } from './descargarCertificado'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { apiFetch } from '../../shared/lib/sesion'
+import { CertificadoEnPreparacion, descargarCertificado } from './descargarCertificado'
 
-vi.mock('html-to-image', () => ({ toBlob: vi.fn() }))
+vi.mock('../../shared/lib/sesion', () => ({ apiFetch: vi.fn() }))
 
-afterEach(() => {
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-  vi.useRealTimers()
-})
-
-test('descarga el certificado en PNG y genera una página PDF horizontal con la misma imagen', async () => {
-  const png = Buffer.from(
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aAfkAAAAASUVORK5CYII=',
-    'base64',
-  )
-  const imagen = new BlobNode([png], { type: 'image/png' })
-  vi.stubGlobal('Blob', BlobNode)
-  vi.mocked(toBlob).mockResolvedValue(imagen as unknown as Blob)
-  Object.defineProperty(document, 'fonts', {
-    configurable: true,
-    value: { ready: Promise.resolve() },
+const nombres: string[] = []
+const pdf = () =>
+  new Response(new Blob(['%PDF-1.7'], { type: 'application/pdf' }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/pdf' },
   })
-  const archivos: BlobNode[] = []
-  const nombres: string[] = []
-  globalThis.URL.createObjectURL = vi.fn((archivo: BlobNode) => {
-    archivos.push(archivo)
-    return 'blob:certificado'
-  }) as typeof URL.createObjectURL
+const pendiente = (estado = 'PENDIENTE') =>
+  new Response(JSON.stringify({ estado }), {
+    status: 202,
+    headers: { 'Content-Type': 'application/json' },
+  })
+
+beforeEach(() => {
+  nombres.length = 0
+  globalThis.URL.createObjectURL = vi.fn(() => 'blob:certificado') as typeof URL.createObjectURL
   globalThis.URL.revokeObjectURL = vi.fn()
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
     this: HTMLAnchorElement,
   ) {
     nombres.push(this.download)
   })
-  vi.useFakeTimers()
+})
 
-  const documento = document.createElement('article')
-  await descargarCertificado(documento, 'prueba', 'PNG')
-  await descargarCertificado(documento, 'prueba', 'PDF')
-  expect(nombres).toEqual(['certificado-prueba.png', 'certificado-prueba.pdf'])
-  expect(archivos.map(({ type }) => type)).toEqual(['image/png', 'application/pdf'])
-  expect(Buffer.from(await archivos[0].arrayBuffer())).toEqual(png)
-  const pdf = await PDFDocument.load(new Uint8Array(await archivos[1].arrayBuffer()))
-  const pagina = pdf.getPage(0)
-  expect(pagina.getWidth()).toBeGreaterThan(pagina.getHeight())
-  expect(pdf.getPageCount()).toBe(1)
-  await vi.runAllTimersAsync()
-  expect(URL.revokeObjectURL).toHaveBeenCalledTimes(2)
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.mocked(apiFetch).mockReset()
+})
+
+test('descarga el PDF que genera el servidor', async () => {
+  vi.mocked(apiFetch).mockResolvedValue(pdf())
+  await descargarCertificado('abc')
+  expect(apiFetch).toHaveBeenCalledWith('/api/certificados/abc/pdf')
+  expect(nombres).toEqual(['certificado-abc.pdf'])
+})
+
+test('espera mientras el servidor lo genera y luego lo descarga', async () => {
+  vi.mocked(apiFetch)
+    .mockResolvedValueOnce(pendiente())
+    .mockResolvedValueOnce(pendiente())
+    .mockResolvedValueOnce(pdf())
+  await descargarCertificado('abc', { esperaMs: 1 })
+  expect(apiFetch).toHaveBeenCalledTimes(3)
+  expect(nombres).toEqual(['certificado-abc.pdf'])
+})
+
+test('avisa si sigue pendiente tras los intentos o si la generación falló', async () => {
+  vi.mocked(apiFetch).mockImplementation(async () => pendiente())
+  await expect(descargarCertificado('abc', { intentos: 2, esperaMs: 1 })).rejects.toThrow(
+    'aún se está generando',
+  )
+  vi.mocked(apiFetch).mockImplementation(async () => pendiente('ERROR'))
+  await expect(descargarCertificado('abc', { esperaMs: 1 })).rejects.toBeInstanceOf(
+    CertificadoEnPreparacion,
+  )
+  expect(nombres).toEqual([])
 })

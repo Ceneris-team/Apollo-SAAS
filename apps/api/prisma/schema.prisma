@@ -188,6 +188,8 @@ enum TipoNotificacion {
   LIMITE_BLOQUEO
   /// HU-16: se avisa al trabajador de su nuevo puesto y capacitaciones.
   CAMBIO_PUESTO
+  /// HU-57 (D3): un certificado salió sin documento; se avisa a los administradores.
+  CERTIFICADO_SIN_DOCUMENTO
 }
 
 /// HU-03: notificación dentro del sistema. Se crea una por destinatario
@@ -880,6 +882,10 @@ model Certificado {
   pdfSha256           String?              @map("pdf_sha256") @db.Char(64)
   pdfGeneradoEn       DateTime?            @map("pdf_generado_en") @db.Timestamptz(6)
   pdfError            String?              @map("pdf_error") @db.VarChar(500)
+  /// APO-261: la fila es la cola del worker (concesión temporal, como el render de HU-20).
+  pdfIntentos         Int                  @default(0) @map("pdf_intentos")
+  pdfLeaseToken       String?              @map("pdf_lease_token") @db.Uuid
+  pdfLeaseHasta       DateTime?            @map("pdf_lease_hasta") @db.Timestamptz(6)
 
   empresa      Empresa             @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   usuario      Usuario             @relation(fields: [usuarioId], references: [id], onDelete: Restrict)

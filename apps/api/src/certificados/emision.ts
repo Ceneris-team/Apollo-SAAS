@@ -25,6 +25,21 @@ export type FirmaCertificado = z.infer<typeof firmasCertificado>[number];
 export const PLANTILLA_CERTIFICADO_VERSION = 1;
 
 /**
+ * HU-57 (D1): CA1 exige identidad verificada antes de emitir. La verificación
+ * por selfie es otra HU y aún no existe, así que por ahora siempre aprueba.
+ * Cuando exista, esta función consultará su resultado y `finalizar()` dejará de
+ * emitir mientras no esté verificada.
+ */
+export function identidadVerificada(
+  tx: Prisma.TransactionClient,
+  usuarioId: string,
+): Promise<boolean> {
+  void tx;
+  void usuarioId;
+  return Promise.resolve(true);
+}
+
+/**
  * HU-57: emite el certificado del trabajador para una capacitación aprobada.
  * Copia los datos del momento (nombre, documento, curso, nota, empresa) en
  * `certificados`, que la BD no deja modificar ni borrar (APO-263). Debe
@@ -90,5 +105,28 @@ export async function emitirCertificado(
     },
     select: { codigo: true },
   });
+  // D3: sin documento el certificado sale con «—» y no se puede corregir después
+  // (CA2). Se avisa a los administradores para que lo registren a tiempo para los siguientes.
+  if (!usuario.numeroDocumento) {
+    const administradores = await tx.usuario.findMany({
+      where: { empresaId: usuario.empresa.id, rol: 'ADMINISTRADOR_EMPRESA', activo: true },
+      select: { id: true },
+    });
+    const nombre = `${usuario.nombres} ${usuario.apellidos}`.trim();
+    if (administradores.length)
+      await tx.notificacion.createMany({
+        data: administradores.map(({ id }) => ({
+          empresaId: usuario.empresa!.id,
+          usuarioId: id,
+          tipo: 'CERTIFICADO_SIN_DOCUMENTO' as const,
+          titulo: 'Certificado emitido sin documento',
+          mensaje:
+            `${nombre} aprobó «${entrada.capacitacionTitulo}» y su certificado salió sin DNI. Registra su documento para los próximos certificados.`.slice(
+              0,
+              500,
+            ),
+        })),
+      });
+  }
   return certificado.codigo;
 }

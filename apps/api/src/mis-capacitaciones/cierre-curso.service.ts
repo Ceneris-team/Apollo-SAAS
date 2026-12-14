@@ -17,7 +17,7 @@ import {
   bloquearCursoPublicado,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
-import { emitirCertificado, firmasCertificado } from '../certificados/emision';
+import { emitirCertificado, firmasCertificado, identidadVerificada } from '../certificados/emision';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -356,16 +356,17 @@ export class CierreCursoService {
       const aprobadoEn = aprobada ? (anterior?.aprobadoEn ?? ahora) : null;
       // HU-57: un certificado por trabajador y capacitación. Si ya tenía uno
       // (aprobó antes de una reactivación), se conserva tal cual (D4).
-      const codigo = aprobadoEn
-        ? (anterior?.certificadoCodigo ??
-          (await emitirCertificado(tx, {
-            usuarioId: s.id,
-            capacitacionId: cursoId,
-            capacitacionTitulo: curso.titulo,
-            nota: mejorNota,
-            aprobadoEn,
-          })))
-        : null;
+      const codigo =
+        aprobadoEn && (anterior?.certificadoCodigo || (await identidadVerificada(tx, s.id)))
+          ? (anterior?.certificadoCodigo ??
+            (await emitirCertificado(tx, {
+              usuarioId: s.id,
+              capacitacionId: cursoId,
+              capacitacionTitulo: curso.titulo,
+              nota: mejorNota,
+              aprobadoEn,
+            })))
+          : null;
       const cambios = {
         capsulasCompletadas: curso.capsulas.length,
         mejorNota,

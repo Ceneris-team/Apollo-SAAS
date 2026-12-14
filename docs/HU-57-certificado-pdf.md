@@ -62,3 +62,15 @@ La PR #39 (HT-17/HU-42, commits `db3ca25` y `5e5dc4b`) ya trae una primera versi
 - `cierre-curso.service.ts` y `CertificadoPage.tsx` son de la PR #39: avisar a su autor.
 - `packages/shared/src/dtos/certificate.dto.ts` no se usa: reutilizarlo o borrarlo, no mantener dos contratos.
 - Los PDF de certificados no cuentan para el límite de almacenamiento (HU-03).
+
+## Estado de la implementación (2026-12-14)
+
+| Subtarea | Commit | Qué quedó |
+|---|---|---|
+| APO-263 | `5e9a5d8` | Tabla `certificados` con RLS, trigger que impide modificar o borrar, traslado de los certificados de la PR #39 con el mismo código. |
+| APO-262 | `7226bb8` | Plantilla PDF v1 (`src/certificados/plantilla.ts`), firmantes por empresa con imágenes inmutables, pantalla `/admin/certificado` con vista previa. |
+| APO-261 | este commit | Worker que genera el PDF (la fila es la cola, cada 5 s), S3 en `empresas/<empresa>/certificados/<código>.pdf` con escritura condicional, descarga `GET /certificados/:codigo/pdf` que comprueba el hash, aviso D3 y punto de control de identidad D1. |
+
+Medido en local: 1,5 s desde la emisión hasta el PDF guardado. Sobrescribir en S3 responde 412 y modificar en la BD lo rechaza el trigger.
+
+Pendiente fuera de esta HU: la verificación de identidad por selfie (D1) y mostrar el documento enmascarado en la verificación pública.

@@ -35,6 +35,7 @@ import { MisCapacitacionesController } from '../mis-capacitaciones/mis-capacitac
 import { IntentosCursoController } from '../mis-capacitaciones/intentos-curso.controller';
 import { CertificadosController } from '../mis-capacitaciones/cierre-curso.service';
 import { ConfiguracionCertificadoController } from '../certificados/configuracion.controller';
+import { PdfCertificadoController } from '../certificados/pdf.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -153,6 +154,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'CertificadosController.documento': {
     roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
   },
+  'PdfCertificadoController.descargar': {
+    roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+  },
   'ConfiguracionCertificadoController.firmantes': administrador,
   'ConfiguracionCertificadoController.guardarFirmantes': administrador,
   'ConfiguracionCertificadoController.subirFirma': administrador,
@@ -267,6 +271,7 @@ const controladores = [
   IntentosCursoController,
   CertificadosController,
   ConfiguracionCertificadoController,
+  PdfCertificadoController,
   CapacitacionesController,
   EspaciosController,
   AppController,
