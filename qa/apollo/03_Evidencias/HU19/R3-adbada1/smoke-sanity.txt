@@ -1,0 +1,11 @@
+OK   Smoke · inicio de sesión superadmin → login 200 · /auth/me 200 · rol SUPERADMIN
+OK   Smoke · inicio de sesión administrador → login 200 · /auth/me 200 · rol ADMINISTRADOR_EMPRESA
+OK   Smoke · inicio de sesión supervisor → login 200 · /auth/me 200 · rol SUPERVISOR
+OK   Smoke · inicio de sesión trabajador → login 200 · /auth/me 200 · rol TRABAJADOR
+OK   Smoke · editor: lista las cápsulas del curso UI → 200 · Bienvenida|Reglamento|Uso de EPP · versión 0
+OK   Smoke · recorrido del curso UI → 200 · {"capacitacion":{"id":"19190000-0000-4000-8000-000000000208","titulo":"Inducción en seguridad (QA HU19)"},"duracionVideo
+OK   Sanity · POST de cápsula válida (video 10–70 s) → 201
+OK   Sanity · título vacío → 400 en español (OBS-26) → 400 · ["«titulo» es obligatorio."]
+OK   Sanity · PPT sin contar, presentación completa (OBS-27) → 201
+OK   Sanity · PPT sin contar con «desde» 999 → 400 (OBS-27) → 400 · {"message":"Todavía no se conoce cuántas diapositivas tiene este PPT: usa la presentación completa o espera a que termine de prepararse para
+{"fallos":0}

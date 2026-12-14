@@ -1,0 +1,10 @@
+A) 375 ratón: Uso de EPP|Bienvenida|Reglamento
+B) destino=Bienvenida espera=260 handle origen=(53,602) destino y=454 scrollY=0
+   durante: Bienvenida|Reglamento|Uso de EPP scrollY= 0
+   al soltar: Uso de EPP|Bienvenida|Reglamento scrollY= 0
+B) destino=Bienvenida espera=600 handle origen=(53,602) destino y=454 scrollY=0
+   durante: Bienvenida|Reglamento|Uso de EPP scrollY= 0
+   al soltar: Uso de EPP|Bienvenida|Reglamento scrollY= 0
+B) destino=Reglamento espera=600 handle origen=(53,602) destino y=528 scrollY=0
+   durante: Bienvenida|Reglamento|Uso de EPP scrollY= 0
+   al soltar: Bienvenida|Uso de EPP|Reglamento scrollY= 0

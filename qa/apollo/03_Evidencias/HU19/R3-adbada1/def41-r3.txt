@@ -1,0 +1,18 @@
+OK   CP-167 · Estado inicial del curso → Bienvenida|Reglamento|Uso de EPP
+OK   CP-167 · Durante el arrastre la tarjeta flotante sigue al puntero (en R2 iba 130 px por debajo) → desfase 0.5 px · tarjeta en <body>=true
+OK   CP-167 · «Uso de EPP» soltada sobre «Bienvenida» queda 1.ª (en R2 seguía 3.ª) → Uso de EPP|Bienvenida|Reglamento
+OK   CP-167 · Aparece la barra «Guardar orden / Descartar» y la vista aún muestra el orden guardado → barra=true · vista: Bienvenida|Reglamento|Uso de EPP
+OK   CP-167 · Negativa: soltar fuera de la lista no cambia el orden ni muestra la barra → Bienvenida|Reglamento|Uso de EPP · barra=false
+OK   CP-167 · Ratón: «Bienvenida» soltada sobre «Uso de EPP» → Reglamento|Uso de EPP|Bienvenida (antes: Bienvenida|Reglamento|Uso de EPP)
+OK   CP-167 · Ratón: «Reglamento» soltada sobre «Bienvenida» → Reglamento|Bienvenida|Uso de EPP (antes: Bienvenida|Reglamento|Uso de EPP)
+OK   CP-167 · Guardar y recargar: el orden persiste en la lista y en la vista del editor → Reglamento|Bienvenida|Uso de EPP · vista: Reglamento|Bienvenida|Uso de EPP
+OK   CP-167 · Vista previa /recorrido en el orden guardado → 270 < 360 < 416
+OK   CP-168 · Teclado: Espacio, ↑, ↑, Espacio sobre «Uso de EPP» (3.ª) la deja 1.ª (en R2 la dejaba 3.ª) → Uso de EPP|Reglamento|Bienvenida · ««Uso de EPP» quedó en la posición 1. Recuerda guardar el orden.»
+OK   CP-168 · Teclado: los anuncios intermedios coinciden con la posición real → 3 → 2 → 1
+OK   CP-168 · Negativa: Escape cancela el arrastre con teclado → Reglamento|Bienvenida|Uso de EPP · barra=false
+OK   CP-167T · Táctil (1440 px): «Uso de EPP» (3.ª) mantenida 260 ms y soltada sobre «Reglamento» → Uso de EPP|Reglamento|Bienvenida · tarjeta desfase 0.5 px
+OK   CP-167T · Táctil (1440 px): un deslizamiento sin pulsación larga no reordena (queda el desplazamiento de la página) → Reglamento|Bienvenida|Uso de EPP
+OK   CP-167T · Táctil (375 px): «Uso de EPP» (3.ª) mantenida 260 ms y soltada sobre «Reglamento» → Uso de EPP|Reglamento|Bienvenida · tarjeta desfase 0.5 px
+OK   CP-167T · Táctil (375 px): un deslizamiento sin pulsación larga no reordena (queda el desplazamiento de la página) → Reglamento|Bienvenida|Uso de EPP
+OK   CP-167 · Vista del trabajador (API real mis-capacitaciones/:id/capsulas) respeta el orden guardado → 200 · Reglamento|Bienvenida|Uso de EPP
+{"aprobados":17,"fallidos":0,"total":17}

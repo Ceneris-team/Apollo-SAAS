@@ -1,0 +1,11 @@
+OK   CP-167 · El trabajador ve el curso asignado en «Mis capacitaciones» → visible=true · url=/trabajador/capacitaciones
+url tras click: http://qa-hu19-a.app.localhost:5173/trabajador/capacitaciones/19190000-0000-4000-8000-000000000208 · botones: [
+  'HU',
+  '1Módulo 1: ReglamentoDiapositivas · En curso',
+  '2Módulo 2: BienvenidaVideo · Sin empezar',
+  '3Módulo 3: Uso de EPPDiapositivas · Sin empezar',
+  'Evaluación finalSe desbloquea al completar los 3 módulos',
+  'Abrir módulo',
+  'SiguienteMódulo 2: Bienvenida'
+]
+OK   CP-167 · La pantalla del trabajador muestra los pasos en el orden guardado → 221 < 268 < 311

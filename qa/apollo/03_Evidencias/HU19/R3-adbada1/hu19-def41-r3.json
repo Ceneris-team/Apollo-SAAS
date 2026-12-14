@@ -1,0 +1,147 @@
+{
+  "web": "http://qa-hu19-a.app.localhost:5173",
+  "fecha": "2026-12-14T16:44:49.830Z",
+  "resumen": {
+    "aprobados": 17,
+    "fallidos": 0,
+    "total": 17
+  },
+  "resultados": [
+    {
+      "cp": "CP-167",
+      "nombre": "Estado inicial del curso",
+      "esperado": "Bienvenida|Reglamento|Uso de EPP",
+      "obtenido": "Bienvenida|Reglamento|Uso de EPP",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Durante el arrastre la tarjeta flotante sigue al puntero (en R2 iba 130 px por debajo)",
+      "esperado": "≤ 40 px de desfase vertical",
+      "obtenido": "desfase 0.5 px · tarjeta en <body>=true",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-A_raton-durante-arrastre.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "«Uso de EPP» soltada sobre «Bienvenida» queda 1.ª (en R2 seguía 3.ª)",
+      "esperado": "Uso de EPP | Bienvenida | Reglamento",
+      "obtenido": "Uso de EPP|Bienvenida|Reglamento",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-B_raton-al-soltar.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Aparece la barra «Guardar orden / Descartar» y la vista aún muestra el orden guardado",
+      "esperado": "barra visible · vista sin cambios",
+      "obtenido": "barra=true · vista: Bienvenida|Reglamento|Uso de EPP",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Negativa: soltar fuera de la lista no cambia el orden ni muestra la barra",
+      "esperado": "Bienvenida|Reglamento|Uso de EPP",
+      "obtenido": "Bienvenida|Reglamento|Uso de EPP · barra=false",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Ratón: «Bienvenida» soltada sobre «Uso de EPP»",
+      "esperado": "Reglamento|Uso de EPP|Bienvenida",
+      "obtenido": "Reglamento|Uso de EPP|Bienvenida (antes: Bienvenida|Reglamento|Uso de EPP)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-C_raton-hacia-abajo.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Ratón: «Reglamento» soltada sobre «Bienvenida»",
+      "esperado": "Reglamento|Bienvenida|Uso de EPP",
+      "obtenido": "Reglamento|Bienvenida|Uso de EPP (antes: Bienvenida|Reglamento|Uso de EPP)",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-D_raton-segunda-a-primera.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Guardar y recargar: el orden persiste en la lista y en la vista del editor",
+      "esperado": "Reglamento | Bienvenida | Uso de EPP",
+      "obtenido": "Reglamento|Bienvenida|Uso de EPP · vista: Reglamento|Bienvenida|Uso de EPP",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-E_guardado-y-recargado.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Vista previa /recorrido en el orden guardado",
+      "esperado": "Reglamento → Bienvenida → Uso de EPP",
+      "obtenido": "270 < 360 < 416",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-F_vista-previa-recorrido.png"
+    },
+    {
+      "cp": "CP-168",
+      "nombre": "Teclado: Espacio, ↑, ↑, Espacio sobre «Uso de EPP» (3.ª) la deja 1.ª (en R2 la dejaba 3.ª)",
+      "esperado": "Uso de EPP primera · anuncio «quedó en la posición 1»",
+      "obtenido": "Uso de EPP|Reglamento|Bienvenida · ««Uso de EPP» quedó en la posición 1. Recuerda guardar el orden.»",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-H_teclado-al-soltar.png"
+    },
+    {
+      "cp": "CP-168",
+      "nombre": "Teclado: los anuncios intermedios coinciden con la posición real",
+      "esperado": "pasaría a la posición 3 → 2 → 1",
+      "obtenido": "3 → 2 → 1",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-168",
+      "nombre": "Negativa: Escape cancela el arrastre con teclado",
+      "esperado": "Orden sin cambios · sin barra",
+      "obtenido": "Reglamento|Bienvenida|Uso de EPP · barra=false",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-167T",
+      "nombre": "Táctil (1440 px): «Uso de EPP» (3.ª) mantenida 260 ms y soltada sobre «Reglamento»",
+      "esperado": "Uso de EPP queda 1.ª · tarjeta ≤ 40 px del dedo",
+      "obtenido": "Uso de EPP|Reglamento|Bienvenida · tarjeta desfase 0.5 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-J_tactil-1440-al-soltar.png"
+    },
+    {
+      "cp": "CP-167T",
+      "nombre": "Táctil (1440 px): un deslizamiento sin pulsación larga no reordena (queda el desplazamiento de la página)",
+      "esperado": "orden sin cambios",
+      "obtenido": "Reglamento|Bienvenida|Uso de EPP",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-167T",
+      "nombre": "Táctil (375 px): «Uso de EPP» (3.ª) mantenida 260 ms y soltada sobre «Reglamento»",
+      "esperado": "Uso de EPP queda 1.ª · tarjeta ≤ 40 px del dedo",
+      "obtenido": "Uso de EPP|Reglamento|Bienvenida · tarjeta desfase 0.5 px",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-J_tactil-375-al-soltar.png"
+    },
+    {
+      "cp": "CP-167T",
+      "nombre": "Táctil (375 px): un deslizamiento sin pulsación larga no reordena (queda el desplazamiento de la página)",
+      "esperado": "orden sin cambios",
+      "obtenido": "Reglamento|Bienvenida|Uso de EPP",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "Vista del trabajador (API real mis-capacitaciones/:id/capsulas) respeta el orden guardado",
+      "esperado": "Reglamento | Bienvenida | Uso de EPP",
+      "obtenido": "200 · Reglamento|Bienvenida|Uso de EPP",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    }
+  ]
+}

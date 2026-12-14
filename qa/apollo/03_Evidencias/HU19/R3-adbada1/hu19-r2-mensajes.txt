@@ -1,0 +1,12 @@
+OK   Auth · POST /auth/login sin contraseña → 400 · El usuario no es válido | «password» admite hasta 1024 caracteres. | La contraseña es obligatoria | «password» debe ser un texto.
+OK   Auth · POST /auth/login con campo extra → 400 · El campo «hack» no está permitido. | El usuario no es válido
+OK   Usuarios · POST /usuarios vacío → 400 · «nombres» admite hasta 120 caracteres. | Los nombres son obligatorios | «nombres» debe ser un texto. | «apellidos» admite hasta 120 caracteres. | Los apellidos son obligatorios | «apellidos» debe ser un texto. | El DNI e
+OK   Usuarios · POST /usuarios con email inválido y campo extra → 400 · El campo «extra» no está permitido. | El DNI es obligatorio para usuarios nuevos | El DNI debe tener 8 dígitos numéricos | El usuario debe tener de 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo | El r
+OK   Usuarios · GET /usuarios?pagina=abc → 400 · «pagina» no puede ser menor que 1. | «pagina» debe ser un número entero.
+OK   Sedes · POST /sedes vacío → 400 · El nombre admite hasta 120 caracteres | El nombre es obligatorio | «nombre» debe ser un texto.
+OK   Empresas · POST /empresas vacío (superadmin) → 400 · La razón social admite hasta 200 caracteres | La razón social es obligatoria | «razonSocial» debe ser un texto. | El RUC debe tener 11 dígitos | «ruc» debe ser un texto. | El subdominio solo admite letras minúsculas, núm
+OK   Empresas · PATCH /empresas/:id/tema con color inválido → 400 · El color debe tener el formato #RRGGBB
+OK   Materiales · PATCH límite de material con texto → 400 · El límite máximo por archivo es 5 GB (5000 MB). | El límite debe ser mayor que cero. | El límite debe expresarse en bytes enteros.
+OK   Materiales · POST material vacío → 400 · «clienteId» no es un identificador válido. | «nombre» admite hasta 240 caracteres. | «nombre» es obligatorio. | «nombre» debe ser un texto. | «bytes» no puede ser menor que 1. | «bytes» debe ser un número entero. | Cada 
+OK   Preguntas · POST pregunta vacía → 400 · «tipo» debe ser uno de estos valores: OPCION_UNICA, OPCION_MULTIPLE, VERDADERO_FALSO. | «enunciado» admite hasta 500 caracteres. | «enunciado» es obligatorio. | «enunciado» debe ser un texto. | «explicacion» admite hasta
+{"aprobados":11,"fallidos":0,"total":11}

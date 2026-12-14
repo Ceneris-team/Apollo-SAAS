@@ -1,0 +1,7 @@
+$ tsc -b
+exit=0
+$ pnpm --filter client lint
+$ oxlint . && eslint . --config ../../eslint.config.mjs
+Found 0 warnings and 0 errors.
+Finished in 37ms on 178 files with 72 rules using 16 threads.
+exit=0

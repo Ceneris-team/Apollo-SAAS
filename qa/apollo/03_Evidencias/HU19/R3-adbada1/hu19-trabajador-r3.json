@@ -1,0 +1,20 @@
+{
+  "resultados": [
+    {
+      "cp": "CP-167",
+      "nombre": "El trabajador ve el curso asignado en «Mis capacitaciones»",
+      "esperado": "Curso visible",
+      "obtenido": "visible=true · url=/trabajador/capacitaciones",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-K_trabajador-mis-capacitaciones.png"
+    },
+    {
+      "cp": "CP-167",
+      "nombre": "La pantalla del trabajador muestra los pasos en el orden guardado",
+      "esperado": "Reglamento → Bienvenida → Uso de EPP",
+      "obtenido": "221 < 268 < 311",
+      "resultado": "Aprobado",
+      "evidencia": "EV-DEF-41-R3-L_trabajador-recorrido.png"
+    }
+  ]
+}

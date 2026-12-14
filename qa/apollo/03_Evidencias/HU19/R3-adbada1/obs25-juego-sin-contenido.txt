@@ -1,0 +1,5 @@
+JUEGO sin contenido → 409 {"message":"Solo puedes modificar las cápsulas de un borrador o una capacitación observada.","error":"Conflict","statusCode":409}
+JUEGO con contenido {} → 400 {"message":["El campo «contenido» no está permitido."],"error":"Bad Request","statusCode":400}
+GET revision → 200 pendientes: ["Selecciona al menos un puesto o trabajador para la capacitación.","«Juego QA R3»: configura el juego.","«Juego QA R3»: configura el juego."]
+POST enviar → 409 {"message":"La capacitación ya cambió de estado.","error":"Conflict","statusCode":409}
+POST publicar (admin) → 400 {"message":["Selecciona al menos un puesto o trabajador para la capacitación.","«Juego QA R3»: configura el juego.","«Juego QA R3»: configura el juego."],"error":"Bad Request","statusCode":400}
