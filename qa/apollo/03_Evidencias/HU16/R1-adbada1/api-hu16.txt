@@ -1,0 +1,181 @@
+PASA  CP-418 · Vista previa Rosa Operario→Electricista
+      esperado: {"usuarios":1,"mismoPuesto":0,"nuevas":3,"continuan":1,"soloConsulta":2,"aprobadas":3}
+      observado: 200 {"usuarios":1,"mismoPuesto":0,"nuevas":3,"continuan":1,"soloConsulta":2,"aprobadas":3}
+PASA  CP-417 · Cambio individual responde 200 y resume
+      esperado: 200 con cambiados=1, nuevas=3, soloConsulta=2
+      observado: 200 {"cambiados":1,"sinCambios":0,"destino":{"sede":"Sede Lima","area":"Mantenimiento","puesto":"Electricista"},"nuevas":3,"continuan":1,"soloConsulta":2,"aprobadas":3}
+PASA  CP-417 · El puesto del usuario cambió en la BD
+      esperado: 16160000-0000-4000-8000-000000000022
+      observado: 16160000-0000-4000-8000-000000000022
+PASA  CP-417 · El trabajador ve al instante las 3 capacitaciones nuevas del puesto
+      esperado: 3 nuevas, obligatorias, estado PENDIENTE
+      observado: HU16 Nueva Electricista vencida:PENDIENTE:true | HU16 Nueva Electricista sin fecha:PENDIENTE:true | HU16 Nueva Electricista en 10 días:PENDIENTE:true
+PASA  CP-417 · El borrador del puesto nuevo NO se asigna
+      esperado: no aparece
+      observado: false
+PASA  CP-419 · Capacitación común conserva su avance y toma la fecha del puesto nuevo (+12 d)
+      esperado: estado EN_CURSO, 1/4, diasRestantes=12
+      observado: EN_CURSO 1/4 dias=12
+PASA  CP-420 · Fecha límite ya pasada del puesto nuevo: aparece vencida (sin plazo de gracia)
+      esperado: urgencia VENCIDA, diasRestantes=-5
+      observado: VENCIDA -5
+PASA  CP-425 · Aprobada conservada con nota y fecha: Solo Operario aprobada
+      esperado: APROBADA con nota y aprobadoEn
+      observado: APROBADA nota=17 fecha=2026-12-04
+PASA  CP-425 · Aprobada conservada con nota y fecha: Común aprobada
+      esperado: APROBADA con nota y aprobadoEn
+      observado: APROBADA nota=15 fecha=2026-12-04
+PASA  CP-427 · En curso del puesto anterior: visible, solo consulta, no obligatoria
+      esperado: soloConsulta=true, obligatoria=false
+      observado: EN_CURSO soloConsulta=true obligatoria=false
+PASA  CP-427 · Sin intentos del puesto anterior: visible, solo consulta
+      esperado: soloConsulta=true
+      observado: SIN_INTENTOS soloConsulta=true
+PASA  CP-429 · La que nunca empezó del puesto anterior desaparece
+      esperado: no aparece
+      observado: false
+PASA  CP-427 · El resumen separa las de solo consulta
+      esperado: resumen.soloConsulta=2
+      observado: 2
+PASA  CP-428 · Finalizar una capacitación de solo consulta por API
+      esperado: 403/404 y avance sin cambios
+      observado: 404 avance 0/- → 0/-
+PASA  CP-428 · Reintentar una de solo consulta por API
+      esperado: 403/404
+      observado: 404 {"message":"El trabajador no tiene asignado este curso publicado.","error":"Not Found","statusCode":404}
+PASA  CP-427 · Las cápsulas de solo consulta se pueden ver (consulta)
+      esperado: 200
+      observado: 200
+PASA  CP-433 · Aviso en la campana del trabajador
+      esperado: tipo CAMBIO_PUESTO, «Tu puesto cambió a Electricista», 3 nuevas, 2 solo consulta
+      observado: Tu puesto cambió a Electricista · Ahora estás en Mantenimiento · Sede Lima. Tienes 3 capacitaciones nuevas por completar. 2 capacitaciones en curso de tu puesto anterior quedan solo para consulta.
+PASA  CP-433 · Nadie más recibe aviso
+      esperado: 0
+      observado: 0
+PASA  CP-432 · Historial del usuario movido
+      esperado: 1 fila: Operario de planta → Electricista, individual, por Admin A
+      observado: {"id":"9894d2e1-5156-45eb-ae7c-933121cf7c03","realizadoEn":"2026-12-14T17:43:11.008Z","masivo":false,"anterior":{"sede":"Sede Lima","area":"Operaciones","puesto":"Operario de planta"},"nuevo":{"sede":"Sede Lima","area":"Mantenimiento","puesto":"Electricista"},"realizadoPor":"Admin A QA HU16"}
+PASA  CP-432 · Usuario sin cambios: lista vacía
+      esperado: 200 []
+      observado: 200 []
+PASA  CP-431 · El historial no se puede editar ni borrar (trigger de solo inserción)
+      esperado: ERROR en UPDATE y DELETE
+      observado: ERROR: ERROR:  historial_puestos es de solo inserción
+CONTEXT:  PL/pgSQL functio | ERROR: ERROR:  historial_puestos es de solo inserción
+CONTEXT:  PL/pgSQL functio
+PASA  CP-430 · Vuelve a Operario: lo que estaba en solo consulta vuelve a ser obligatorio
+      esperado: soloConsulta=false, obligatoria=true, EN_CURSO
+      observado: 200 EN_CURSO soloConsulta=false obligatoria=true
+PASA  CP-430 · Las nuevas del Electricista desaparecen (sin avance)
+      esperado: no aparecen
+      observado: false
+PASA  CP-432 · Historial ordenado del más reciente al más antiguo
+      esperado: 2 filas; la primera va a Operario
+      observado: 2 filas; primera → Operario de planta
+FALLA CP-426 · Aprobada conservada aunque el curso se desasigne luego del puesto anterior (CA2: «se conservan en su historial»)
+      esperado: sigue visible como APROBADA con su nota
+      observado: NO aparece: la aprobada y su certificado desaparecieron
+PASA  CP-426b · Control: la otra aprobada (común) sigue visible
+      esperado: APROBADA
+      observado: APROBADA
+PASA  CP-423 · Mismo destino → 409
+      esperado: 409 «El usuario ya está en esa sede, área y puesto»
+      observado: 409 "El usuario ya está en esa sede, área y puesto"
+PASA  CP-423 · Solo cambia la sede: 200, aviso «Tu ubicación cambió», capacitaciones intactas
+      esperado: 200 y aviso sin hablar de capacitaciones nuevas
+      observado: 200 Tu ubicación cambió · Ahora estás en Operaciones · Sede Cusco, como Operario de planta. Tus capacitaciones no cambian.
+PASA  CP-418 · Vista previa con quien ya está en ese puesto
+      esperado: mismoPuesto=1, todo 0
+      observado: {"usuarios":1,"mismoPuesto":1,"nuevas":0,"continuan":0,"soloConsulta":0,"aprobadas":0}
+PASA  CP-424 · Destino inválido: sede de otra empresa
+      esperado: 400 con mensaje claro, sin cambios
+      observado: 400 "La sede seleccionada no existe en tu empresa"
+PASA  CP-424 · Destino inválido: puesto que no pertenece al área elegida
+      esperado: 400 con mensaje claro, sin cambios
+      observado: 400 "El puesto seleccionado no pertenece al área elegida"
+PASA  CP-424 · Destino inválido: puesto inexistente
+      esperado: 400 con mensaje claro, sin cambios
+      observado: 400 "El puesto seleccionado no existe en tu empresa"
+PASA  CP-424 · Destino inválido: uuid inválido
+      esperado: 400 con mensaje claro, sin cambios
+      observado: 400 ["Selecciona un puesto"]
+PASA  CP-424 · Destino inválido: sin sede
+      esperado: 400 con mensaje claro, sin cambios
+      observado: 400 ["Selecciona una sede"]
+PASA  CP-424 · Destino inválido: cuerpo vacío
+      esperado: 400 con mensaje claro, sin cambios
+      observado: 400 ["Selecciona una sede","Selecciona un área","Selecciona un puesto"]
+PASA  CP-424 · Ninguno de los intentos inválidos cambió al usuario
+      esperado: 16160000-0000-4000-8000-000000000021
+      observado: 16160000-0000-4000-8000-000000000021
+PASA  CP-424 · Id de usuario inválido en la URL
+      esperado: 400
+      observado: 400
+PASA  CP-424 · El administrador no puede cambiarse a sí mismo
+      esperado: 400
+      observado: 400 "No puedes realizar esta acción sobre tu propio usuario"
+PASA  CP-421 · Masivo con lista vacía
+      esperado: 400 «Selecciona al menos un usuario»
+      observado: 400 ["Selecciona al menos un usuario"]
+PASA  CP-421 · Masivo con 201 usuarios (uno más que el máximo)
+      esperado: 400 «hasta 200»
+      observado: 400 ["Puedes cambiar hasta 200 usuarios a la vez"]
+PASA  CP-421 · Masivo con ids duplicados
+      esperado: 400
+      observado: 400 ["«usuarioIds» no puede tener elementos repetidos."]
+PASA  CP-421 · Vista previa de 200 usuarios
+      esperado: 200 y usuarios=200
+      observado: 200 34 ms {"usuarios":200,"mismoPuesto":0,"nuevas":1000,"continuan":0,"soloConsulta":0,"aprobadas":0}
+PASA  CP-422 · Lote con un usuario de otra empresa: 404 y no cambia ninguno
+      esperado: 404 y 0 movidos
+      observado: 404 "Uno o más usuarios seleccionados no existen en tu empresa" movidos=0
+PASA  CP-422 · Lote que incluye al propio administrador: 400 y no cambia ninguno
+      esperado: 400 y 0 movidos
+      observado: 400 movidos=0
+PASA  CP-421 · Masivo de exactamente 200 usuarios
+      esperado: 200 con cambiados=200, un solo lote en el historial
+      observado: 200 154 ms cambiados=200 movidos=200 historial(filas/lotes)=200/1
+PASA  CP-433 · Aviso a cada usuario movido en el masivo
+      esperado: ≥200 avisos de Electricista
+      observado: 202
+PASA  CP-423 · Masivo repetido al mismo destino → 409 (nada que cambiar)
+      esperado: 409
+      observado: 409 "Los usuarios seleccionados ya están en esa sede, área y puesto"
+PASA  CP-433 · Usuario inactivo: se mueve y queda en el historial, sin aviso
+      esperado: 200, historial=1, avisos=0
+      observado: 200 historial=1 avisos=0
+PASA  CP-434 · Supervisor: los 4 endpoints de HU-16
+      esperado: todos 403
+      observado: 403, 403, 403, 403
+PASA  CP-434 · Trabajador: los 4 endpoints de HU-16
+      esperado: todos 403
+      observado: 403, 403, 403, 403
+PASA  CP-434 · Sin sesión: los 4 endpoints de HU-16
+      esperado: todos 401
+      observado: 401, 401, 401, 401
+PASA  CP-434 · Los intentos sin permiso no cambiaron nada
+      esperado: 16160000-0000-4000-8000-000000000021
+      observado: 16160000-0000-4000-8000-000000000021
+PASA  CP-435 · Admin B: impacto con usuario de A
+      esperado: 404 sin revelar datos
+      observado: 404 "El usuario no existe en tu empresa"
+PASA  CP-435 · Admin B: cambio individual de usuario de A
+      esperado: 404 sin revelar datos
+      observado: 404 "El usuario no existe en tu empresa"
+PASA  CP-435 · Admin B: cambio masivo con usuario de A
+      esperado: 404 sin revelar datos
+      observado: 404 "El usuario no existe en tu empresa"
+PASA  CP-435 · Admin B: historial de usuario de A
+      esperado: 404 sin revelar datos
+      observado: 404 "El usuario no existe en tu empresa"
+PASA  CP-435 · Admin A con catálogos de la empresa B
+      esperado: 400/404 y sin cambios
+      observado: 400 "La sede seleccionada no existe en tu empresa"
+PASA  CP-435 · Las respuestas no filtran hash de contraseña ni campos internos
+      esperado: sin password/hash
+      observado: sin campos sensibles
+PASA  CP-436 · Dos cambios simultáneos sobre el mismo usuario
+      esperado: ambos 200 y la cadena del historial es coherente (cada «anterior» = «nuevo» previo)
+      observado: 200/200 · Operario de planta→Operario de planta | Operario de planta→Almacenero | Almacenero→Electricista
+
+TOTAL 59 · pasan 58 · fallan 1

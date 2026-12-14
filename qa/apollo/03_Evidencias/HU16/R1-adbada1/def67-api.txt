@@ -1,0 +1,4 @@
+FALLA CP-426 · Aprobada conservada aunque el curso se desasigne luego del puesto anterior (CA2: «se conservan en su historial»)
+      esperado: sigue visible como APROBADA con su nota
+      observado: NO aparece: la aprobada y su certificado desaparecieron
+PASA  CP-426b · Control: la otra aprobada (común) sigue visible

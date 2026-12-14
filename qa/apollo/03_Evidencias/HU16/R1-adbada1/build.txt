@@ -1,0 +1,15 @@
+﻿# pnpm build (turbo) · dev @ adbada1
+client:build: dist/assets/index-aNEfe8Za.js                                        1,013.81 kB │ gzip: 307.75 kB
+client:build: 
+client:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+client:build: - Using dynamic import() to code-split the application
+client:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+client:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+client:build: ✓ built in 10.07s
+api:build: cache hit, replaying logs 584efcdc2a4cd8a9
+api:build: $ nest build
+
+ Tasks:    8 successful, 8 total
+Cached:    8 cached, 8 total
+  Time:    661ms >>> FULL TURBO
+

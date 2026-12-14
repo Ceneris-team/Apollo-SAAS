@@ -1,0 +1,7 @@
+SET
+ current_user | usuarios_visibles_sin_contexto | historial_visible_sin_contexto | empresas_en_historial | notificaciones_visibles 
+--------------+--------------------------------+--------------------------------+-----------------------+-------------------------
+ qa_rls_tmp   |                              0 |                              4 |                     1 |                       4
+(1 row)
+
+RESET

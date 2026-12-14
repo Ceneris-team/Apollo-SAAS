@@ -1,0 +1,415 @@
+[
+  {
+    "cp": "CP-418",
+    "caso": "Vista previa Rosa Operario→Electricista",
+    "esperado": "{\"usuarios\":1,\"mismoPuesto\":0,\"nuevas\":3,\"continuan\":1,\"soloConsulta\":2,\"aprobadas\":3}",
+    "observado": "200 {\"usuarios\":1,\"mismoPuesto\":0,\"nuevas\":3,\"continuan\":1,\"soloConsulta\":2,\"aprobadas\":3}",
+    "ok": true
+  },
+  {
+    "cp": "CP-417",
+    "caso": "Cambio individual responde 200 y resume",
+    "esperado": "200 con cambiados=1, nuevas=3, soloConsulta=2",
+    "observado": "200 {\"cambiados\":1,\"sinCambios\":0,\"destino\":{\"sede\":\"Sede Lima\",\"area\":\"Mantenimiento\",\"puesto\":\"Electricista\"},\"nuevas\":3,\"continuan\":1,\"soloConsulta\":2,\"aprobadas\":3}",
+    "ok": true
+  },
+  {
+    "cp": "CP-417",
+    "caso": "El puesto del usuario cambió en la BD",
+    "esperado": "16160000-0000-4000-8000-000000000022",
+    "observado": "16160000-0000-4000-8000-000000000022",
+    "ok": true
+  },
+  {
+    "cp": "CP-417",
+    "caso": "El trabajador ve al instante las 3 capacitaciones nuevas del puesto",
+    "esperado": "3 nuevas, obligatorias, estado PENDIENTE",
+    "observado": "HU16 Nueva Electricista vencida:PENDIENTE:true | HU16 Nueva Electricista sin fecha:PENDIENTE:true | HU16 Nueva Electricista en 10 días:PENDIENTE:true",
+    "ok": true
+  },
+  {
+    "cp": "CP-417",
+    "caso": "El borrador del puesto nuevo NO se asigna",
+    "esperado": "no aparece",
+    "observado": "false",
+    "ok": true
+  },
+  {
+    "cp": "CP-419",
+    "caso": "Capacitación común conserva su avance y toma la fecha del puesto nuevo (+12 d)",
+    "esperado": "estado EN_CURSO, 1/4, diasRestantes=12",
+    "observado": "EN_CURSO 1/4 dias=12",
+    "ok": true
+  },
+  {
+    "cp": "CP-420",
+    "caso": "Fecha límite ya pasada del puesto nuevo: aparece vencida (sin plazo de gracia)",
+    "esperado": "urgencia VENCIDA, diasRestantes=-5",
+    "observado": "VENCIDA -5",
+    "ok": true
+  },
+  {
+    "cp": "CP-425",
+    "caso": "Aprobada conservada con nota y fecha: Solo Operario aprobada",
+    "esperado": "APROBADA con nota y aprobadoEn",
+    "observado": "APROBADA nota=17 fecha=2026-12-04",
+    "ok": true
+  },
+  {
+    "cp": "CP-425",
+    "caso": "Aprobada conservada con nota y fecha: Común aprobada",
+    "esperado": "APROBADA con nota y aprobadoEn",
+    "observado": "APROBADA nota=15 fecha=2026-12-04",
+    "ok": true
+  },
+  {
+    "cp": "CP-427",
+    "caso": "En curso del puesto anterior: visible, solo consulta, no obligatoria",
+    "esperado": "soloConsulta=true, obligatoria=false",
+    "observado": "EN_CURSO soloConsulta=true obligatoria=false",
+    "ok": true
+  },
+  {
+    "cp": "CP-427",
+    "caso": "Sin intentos del puesto anterior: visible, solo consulta",
+    "esperado": "soloConsulta=true",
+    "observado": "SIN_INTENTOS soloConsulta=true",
+    "ok": true
+  },
+  {
+    "cp": "CP-429",
+    "caso": "La que nunca empezó del puesto anterior desaparece",
+    "esperado": "no aparece",
+    "observado": "false",
+    "ok": true
+  },
+  {
+    "cp": "CP-427",
+    "caso": "El resumen separa las de solo consulta",
+    "esperado": "resumen.soloConsulta=2",
+    "observado": "2",
+    "ok": true
+  },
+  {
+    "cp": "CP-428",
+    "caso": "Finalizar una capacitación de solo consulta por API",
+    "esperado": "403/404 y avance sin cambios",
+    "observado": "404 avance 0/- → 0/-",
+    "ok": true
+  },
+  {
+    "cp": "CP-428",
+    "caso": "Reintentar una de solo consulta por API",
+    "esperado": "403/404",
+    "observado": "404 {\"message\":\"El trabajador no tiene asignado este curso publicado.\",\"error\":\"Not Found\",\"statusCode\":404}",
+    "ok": true
+  },
+  {
+    "cp": "CP-427",
+    "caso": "Las cápsulas de solo consulta se pueden ver (consulta)",
+    "esperado": "200",
+    "observado": "200",
+    "ok": true
+  },
+  {
+    "cp": "CP-433",
+    "caso": "Aviso en la campana del trabajador",
+    "esperado": "tipo CAMBIO_PUESTO, «Tu puesto cambió a Electricista», 3 nuevas, 2 solo consulta",
+    "observado": "Tu puesto cambió a Electricista · Ahora estás en Mantenimiento · Sede Lima. Tienes 3 capacitaciones nuevas por completar. 2 capacitaciones en curso de tu puesto anterior quedan solo para consulta.",
+    "ok": true
+  },
+  {
+    "cp": "CP-433",
+    "caso": "Nadie más recibe aviso",
+    "esperado": "0",
+    "observado": "0",
+    "ok": true
+  },
+  {
+    "cp": "CP-432",
+    "caso": "Historial del usuario movido",
+    "esperado": "1 fila: Operario de planta → Electricista, individual, por Admin A",
+    "observado": "{\"id\":\"9894d2e1-5156-45eb-ae7c-933121cf7c03\",\"realizadoEn\":\"2026-12-14T17:43:11.008Z\",\"masivo\":false,\"anterior\":{\"sede\":\"Sede Lima\",\"area\":\"Operaciones\",\"puesto\":\"Operario de planta\"},\"nuevo\":{\"sede\":\"Sede Lima\",\"area\":\"Mantenimiento\",\"puesto\":\"Electricista\"},\"realizadoPor\":\"Admin A QA HU16\"}",
+    "ok": true
+  },
+  {
+    "cp": "CP-432",
+    "caso": "Usuario sin cambios: lista vacía",
+    "esperado": "200 []",
+    "observado": "200 []",
+    "ok": true
+  },
+  {
+    "cp": "CP-431",
+    "caso": "El historial no se puede editar ni borrar (trigger de solo inserción)",
+    "esperado": "ERROR en UPDATE y DELETE",
+    "observado": "ERROR: ERROR:  historial_puestos es de solo inserción\nCONTEXT:  PL/pgSQL functio | ERROR: ERROR:  historial_puestos es de solo inserción\nCONTEXT:  PL/pgSQL functio",
+    "ok": true
+  },
+  {
+    "cp": "CP-430",
+    "caso": "Vuelve a Operario: lo que estaba en solo consulta vuelve a ser obligatorio",
+    "esperado": "soloConsulta=false, obligatoria=true, EN_CURSO",
+    "observado": "200 EN_CURSO soloConsulta=false obligatoria=true",
+    "ok": true
+  },
+  {
+    "cp": "CP-430",
+    "caso": "Las nuevas del Electricista desaparecen (sin avance)",
+    "esperado": "no aparecen",
+    "observado": "false",
+    "ok": true
+  },
+  {
+    "cp": "CP-432",
+    "caso": "Historial ordenado del más reciente al más antiguo",
+    "esperado": "2 filas; la primera va a Operario",
+    "observado": "2 filas; primera → Operario de planta",
+    "ok": true
+  },
+  {
+    "cp": "CP-426",
+    "caso": "Aprobada conservada aunque el curso se desasigne luego del puesto anterior (CA2: «se conservan en su historial»)",
+    "esperado": "sigue visible como APROBADA con su nota",
+    "observado": "NO aparece: la aprobada y su certificado desaparecieron",
+    "ok": false
+  },
+  {
+    "cp": "CP-426b",
+    "caso": "Control: la otra aprobada (común) sigue visible",
+    "esperado": "APROBADA",
+    "observado": "APROBADA",
+    "ok": true
+  },
+  {
+    "cp": "CP-423",
+    "caso": "Mismo destino → 409",
+    "esperado": "409 «El usuario ya está en esa sede, área y puesto»",
+    "observado": "409 \"El usuario ya está en esa sede, área y puesto\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-423",
+    "caso": "Solo cambia la sede: 200, aviso «Tu ubicación cambió», capacitaciones intactas",
+    "esperado": "200 y aviso sin hablar de capacitaciones nuevas",
+    "observado": "200 Tu ubicación cambió · Ahora estás en Operaciones · Sede Cusco, como Operario de planta. Tus capacitaciones no cambian.",
+    "ok": true
+  },
+  {
+    "cp": "CP-418",
+    "caso": "Vista previa con quien ya está en ese puesto",
+    "esperado": "mismoPuesto=1, todo 0",
+    "observado": "{\"usuarios\":1,\"mismoPuesto\":1,\"nuevas\":0,\"continuan\":0,\"soloConsulta\":0,\"aprobadas\":0}",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "Destino inválido: sede de otra empresa",
+    "esperado": "400 con mensaje claro, sin cambios",
+    "observado": "400 \"La sede seleccionada no existe en tu empresa\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "Destino inválido: puesto que no pertenece al área elegida",
+    "esperado": "400 con mensaje claro, sin cambios",
+    "observado": "400 \"El puesto seleccionado no pertenece al área elegida\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "Destino inválido: puesto inexistente",
+    "esperado": "400 con mensaje claro, sin cambios",
+    "observado": "400 \"El puesto seleccionado no existe en tu empresa\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "Destino inválido: uuid inválido",
+    "esperado": "400 con mensaje claro, sin cambios",
+    "observado": "400 [\"Selecciona un puesto\"]",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "Destino inválido: sin sede",
+    "esperado": "400 con mensaje claro, sin cambios",
+    "observado": "400 [\"Selecciona una sede\"]",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "Destino inválido: cuerpo vacío",
+    "esperado": "400 con mensaje claro, sin cambios",
+    "observado": "400 [\"Selecciona una sede\",\"Selecciona un área\",\"Selecciona un puesto\"]",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "Ninguno de los intentos inválidos cambió al usuario",
+    "esperado": "16160000-0000-4000-8000-000000000021",
+    "observado": "16160000-0000-4000-8000-000000000021",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "Id de usuario inválido en la URL",
+    "esperado": "400",
+    "observado": "400",
+    "ok": true
+  },
+  {
+    "cp": "CP-424",
+    "caso": "El administrador no puede cambiarse a sí mismo",
+    "esperado": "400",
+    "observado": "400 \"No puedes realizar esta acción sobre tu propio usuario\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-421",
+    "caso": "Masivo con lista vacía",
+    "esperado": "400 «Selecciona al menos un usuario»",
+    "observado": "400 [\"Selecciona al menos un usuario\"]",
+    "ok": true
+  },
+  {
+    "cp": "CP-421",
+    "caso": "Masivo con 201 usuarios (uno más que el máximo)",
+    "esperado": "400 «hasta 200»",
+    "observado": "400 [\"Puedes cambiar hasta 200 usuarios a la vez\"]",
+    "ok": true
+  },
+  {
+    "cp": "CP-421",
+    "caso": "Masivo con ids duplicados",
+    "esperado": "400",
+    "observado": "400 [\"«usuarioIds» no puede tener elementos repetidos.\"]",
+    "ok": true
+  },
+  {
+    "cp": "CP-421",
+    "caso": "Vista previa de 200 usuarios",
+    "esperado": "200 y usuarios=200",
+    "observado": "200 34 ms {\"usuarios\":200,\"mismoPuesto\":0,\"nuevas\":1000,\"continuan\":0,\"soloConsulta\":0,\"aprobadas\":0}",
+    "ok": true
+  },
+  {
+    "cp": "CP-422",
+    "caso": "Lote con un usuario de otra empresa: 404 y no cambia ninguno",
+    "esperado": "404 y 0 movidos",
+    "observado": "404 \"Uno o más usuarios seleccionados no existen en tu empresa\" movidos=0",
+    "ok": true
+  },
+  {
+    "cp": "CP-422",
+    "caso": "Lote que incluye al propio administrador: 400 y no cambia ninguno",
+    "esperado": "400 y 0 movidos",
+    "observado": "400 movidos=0",
+    "ok": true
+  },
+  {
+    "cp": "CP-421",
+    "caso": "Masivo de exactamente 200 usuarios",
+    "esperado": "200 con cambiados=200, un solo lote en el historial",
+    "observado": "200 154 ms cambiados=200 movidos=200 historial(filas/lotes)=200/1",
+    "ok": true
+  },
+  {
+    "cp": "CP-433",
+    "caso": "Aviso a cada usuario movido en el masivo",
+    "esperado": "≥200 avisos de Electricista",
+    "observado": "202",
+    "ok": true
+  },
+  {
+    "cp": "CP-423",
+    "caso": "Masivo repetido al mismo destino → 409 (nada que cambiar)",
+    "esperado": "409",
+    "observado": "409 \"Los usuarios seleccionados ya están en esa sede, área y puesto\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-433",
+    "caso": "Usuario inactivo: se mueve y queda en el historial, sin aviso",
+    "esperado": "200, historial=1, avisos=0",
+    "observado": "200 historial=1 avisos=0",
+    "ok": true
+  },
+  {
+    "cp": "CP-434",
+    "caso": "Supervisor: los 4 endpoints de HU-16",
+    "esperado": "todos 403",
+    "observado": "403, 403, 403, 403",
+    "ok": true
+  },
+  {
+    "cp": "CP-434",
+    "caso": "Trabajador: los 4 endpoints de HU-16",
+    "esperado": "todos 403",
+    "observado": "403, 403, 403, 403",
+    "ok": true
+  },
+  {
+    "cp": "CP-434",
+    "caso": "Sin sesión: los 4 endpoints de HU-16",
+    "esperado": "todos 401",
+    "observado": "401, 401, 401, 401",
+    "ok": true
+  },
+  {
+    "cp": "CP-434",
+    "caso": "Los intentos sin permiso no cambiaron nada",
+    "esperado": "16160000-0000-4000-8000-000000000021",
+    "observado": "16160000-0000-4000-8000-000000000021",
+    "ok": true
+  },
+  {
+    "cp": "CP-435",
+    "caso": "Admin B: impacto con usuario de A",
+    "esperado": "404 sin revelar datos",
+    "observado": "404 \"El usuario no existe en tu empresa\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-435",
+    "caso": "Admin B: cambio individual de usuario de A",
+    "esperado": "404 sin revelar datos",
+    "observado": "404 \"El usuario no existe en tu empresa\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-435",
+    "caso": "Admin B: cambio masivo con usuario de A",
+    "esperado": "404 sin revelar datos",
+    "observado": "404 \"El usuario no existe en tu empresa\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-435",
+    "caso": "Admin B: historial de usuario de A",
+    "esperado": "404 sin revelar datos",
+    "observado": "404 \"El usuario no existe en tu empresa\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-435",
+    "caso": "Admin A con catálogos de la empresa B",
+    "esperado": "400/404 y sin cambios",
+    "observado": "400 \"La sede seleccionada no existe en tu empresa\"",
+    "ok": true
+  },
+  {
+    "cp": "CP-435",
+    "caso": "Las respuestas no filtran hash de contraseña ni campos internos",
+    "esperado": "sin password/hash",
+    "observado": "sin campos sensibles",
+    "ok": true
+  },
+  {
+    "cp": "CP-436",
+    "caso": "Dos cambios simultáneos sobre el mismo usuario",
+    "esperado": "ambos 200 y la cadena del historial es coherente (cada «anterior» = «nuevo» previo)",
+    "observado": "200/200 · Operario de planta→Operario de planta | Operario de planta→Almacenero | Almacenero→Electricista",
+    "ok": true
+  }
+]

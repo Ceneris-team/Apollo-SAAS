@@ -1,0 +1,19 @@
+﻿# pnpm lint · dev @ adbada1
+@apollo/game-templates:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/worker:lint: $ eslint src --config ../../eslint.config.mjs
+client:lint: cache hit, replaying logs ecc917f0c081c4fd
+api:lint: cache hit, replaying logs 6aff5c3b52e82abd
+client:lint: $ oxlint . && eslint . --config ../../eslint.config.mjs
+client:lint: Found 0 warnings and 0 errors.
+client:lint: Finished in 33ms on 178 files with 72 rules using 16 threads.
+api:lint: $ eslint src test --config ../../eslint.config.mjs
+
+ Tasks:    8 successful, 8 total
+Cached:    8 cached, 8 total
+  Time:    138ms >>> FULL TURBO
+
+$ prettier --check "apps/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}" 
+"packages/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}" "*.{json,md,yaml,yml,mjs,cjs}"
+Checking formatting...
+All matched files use Prettier code style!
+exit lint: 0

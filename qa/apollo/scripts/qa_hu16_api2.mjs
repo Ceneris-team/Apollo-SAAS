@@ -1,0 +1,21 @@
+// QA HU-16 · CP-424 (continuación): catálogos inactivos o vencidos como destino.
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+const S = process.env.QA_DIR, BASE = 'http://127.0.0.1:3160/api';
+const sql = (q) => spawnSync('docker', ['exec', 'apollo-qa-db', 'psql', '-U', 'apollo', '-d', 'apollo_hu16', '-tAc', q], { encoding: 'utf8' }).stdout.trim();
+spawnSync('docker', ['exec', '-i', 'apollo-qa-db', 'psql', '-U', 'apollo', '-d', 'apollo_hu16', '-q'], { input: readFileSync(`${S}/preparar_hu16_fixture.sql`) });
+const r0 = await fetch(`${BASE}/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ usuario: 'hu16.admin.a', password: 'QaHu16!2026', subdominio: 'qa-hu16-a' }) });
+const cookie = r0.headers.getSetCookie().map((c) => c.split(';')[0]).filter((c) => !c.endsWith('=')).join('; ');
+const P = (n) => `16160000-0000-4000-8000-0000000000${n}`;
+const patch = async (d) => { const r = await fetch(`${BASE}/usuarios/${P(0).slice(0,-2)}103/puesto`.replace('00000000000103','000000000103'), { method: 'PATCH', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify(d) }); return [r.status, (await r.json()).message]; };
+const out = [];
+const base = { sedeId: P(31), areaId: P(12), puestoId: P(22) };
+const caso = async (n, prep, undo, d) => { sql(prep); const [s, m] = await patch(d); sql(undo); const ok = s === 400 && !/stack|prisma|SQL/i.test(JSON.stringify(m)); out.push({ cp: 'CP-424', caso: n, esperado: '400 con mensaje claro', observado: `${s} ${JSON.stringify(m)}`, ok }); console.log(ok ? 'PASA ' : 'FALLA', n, s, JSON.stringify(m)); };
+await caso('Sede inactiva como destino', `update sedes set activa=false where id='${P(31)}'`, `update sedes set activa=true where id='${P(31)}'`, base);
+await caso('Sede con vigencia vencida', `update sedes set vigencia_hasta=current_date-1 where id='${P(32)}'`, `update sedes set vigencia_hasta=null where id='${P(32)}'`, { ...base, sedeId: P(32) });
+await caso('Área inactiva como destino', `update areas set activa=false where id='${P(12)}'`, `update areas set activa=true where id='${P(12)}'`, base);
+await caso('Puesto inactivo como destino', `update puestos set activo=false where id='${P(22)}'`, `update puestos set activo=true where id='${P(22)}'`, base);
+const quedo = sql(`select puesto_id from usuarios where id='${P(0).slice(0,-2)}103'`.replace('00000000000103','000000000103'));
+out.push({ cp: 'CP-424', caso: 'Ningún destino inválido cambió al usuario', esperado: P(21), observado: quedo, ok: quedo === P(21) });
+console.log(quedo === P(21) ? 'PASA ' : 'FALLA', 'sin cambios', quedo);
+writeFileSync(`${S}/resultados_api2.json`, JSON.stringify(out, null, 2));

@@ -1,0 +1,16 @@
+﻿# pnpm --filter api test:rls · dev @ adbada1 · rol sin bypass (NOBYPASSRLS)
+node.exe : $ node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand 
+--testRegex=rls.integration.test.ts
+En C:\Users\Elliot\AppData\Local\Temp\claude\s\124865533164\scratchpad\shims\pnpm.ps1: 24 Carácter: 5
++     & "node$exe"  "$basedir/../../../../../../SIGMA-local/node-v24.22 ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ node --experi...gration.test.ts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(node:22608) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        1.352 s
+Ran all test suites.

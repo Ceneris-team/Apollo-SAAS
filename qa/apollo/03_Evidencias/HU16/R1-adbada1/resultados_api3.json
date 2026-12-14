@@ -1,0 +1,23 @@
+[
+  {
+    "cp": "CP-425",
+    "caso": "Tras el cambio, la aprobada del puesto anterior conserva su certificado en el listado",
+    "esperado": "APROBADA con certificadoCodigo 16160000-0000-4000-8000-0000000000c1",
+    "observado": "APROBADA 16160000-0000-4000-8000-0000000000c1",
+    "ok": true
+  },
+  {
+    "cp": "CP-425",
+    "caso": "El trabajador descarga el documento del certificado después del cambio de puesto",
+    "esperado": "200",
+    "observado": "200",
+    "ok": true
+  },
+  {
+    "cp": "CP-425",
+    "caso": "La verificación pública del certificado sigue válida",
+    "esperado": "200",
+    "observado": "200",
+    "ok": true
+  }
+]
