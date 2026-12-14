@@ -32,6 +32,8 @@ describe('HU44: servicio Mis capacitaciones', () => {
     asignacionTrabajador: { findMany: jest.fn() },
     avanceCapacitacion: { findMany: jest.fn() },
     historialPuesto: { findMany: jest.fn() },
+    avanceCapsula: { findMany: jest.fn() },
+    intentoJuego: { findMany: jest.fn() },
   };
   /** Asignaciones del puesto actual (lista) y de los puestos anteriores (antecedentes). */
   let actuales: object[];
@@ -351,6 +353,41 @@ describe('HU44: servicio Mis capacitaciones', () => {
             avances: { some: { usuarioId: 'juan' } },
           },
         ],
+      });
+    });
+
+    it('HU-45: informa los videos que el servidor validó como vistos completos', async () => {
+      db.capacitacion.findFirst.mockResolvedValue({
+        id: 'epp',
+        titulo: 'EPP',
+        capsulas: [
+          { id: 'v1', titulo: 'A', tipo: 'VIDEO' },
+          { id: 'v2', titulo: 'B', tipo: 'VIDEO' },
+        ],
+      });
+      db.avanceCapsula.findMany.mockResolvedValue([{ capsulaId: 'v1' }]);
+      const r = await servicio.capsulas(sesion, 'epp');
+      expect(r.videosCompletados).toEqual(['v1']);
+      expect(db.avanceCapsula.findMany).toHaveBeenCalledWith({
+        where: { usuarioId: 'juan', capacitacionId: 'epp', completadaEn: { not: null } },
+        select: { capsulaId: true },
+      });
+    });
+
+    it('HU-45: en un intento nuevo solo cuentan los videos vistos desde que empezó', async () => {
+      const intento = new Date('2026-12-10T12:00:00Z');
+      db.capacitacion.findFirst.mockResolvedValue({
+        id: 'epp',
+        titulo: 'EPP',
+        avances: [{ reiniciadoEn: intento, completadoEn: null, mejorNota: 8, intentosUsados: 1 }],
+        capsulas: [{ id: 'v1', titulo: 'A', tipo: 'VIDEO' }],
+      });
+      db.intentoJuego.findMany.mockResolvedValue([]);
+      db.avanceCapsula.findMany.mockResolvedValue([]);
+      const r = await servicio.capsulas(sesion, 'epp');
+      expect(r).not.toHaveProperty('videosCompletados');
+      expect(db.avanceCapsula.findMany.mock.calls[0][0].where.completadaEn).toEqual({
+        gte: intento,
       });
     });
 

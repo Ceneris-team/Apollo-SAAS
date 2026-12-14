@@ -116,6 +116,8 @@ export interface CapsulasDeMiCapacitacionDto {
   preguntasSueltas?: number
   opcionesReproductor?: import('./revision-curso.dto.js').OpcionesReproductorDto
   juegosCompletados?: string[]
+  /** HU-45: videos que el servidor validó como vistos completos en el intento actual. */
+  videosCompletados?: string[]
   versionRecorrido?: string
   intento?: string
   puedeReintentar?: boolean
@@ -127,4 +129,16 @@ export interface CapsulasDeMiCapacitacionDto {
     tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
     pantalla?: boolean
   }[]
+}
+
+/** HU-45: GET/POST /mis-capacitaciones/:id/capsulas/:capsulaId/avance. */
+export interface AvanceVideoDto {
+  /** Segundo absoluto del material hasta donde puede llegar (lo ya visto). */
+  segundoMaximo: number
+  completada: boolean
+}
+
+/** HU-45: avance al abrir el video; `registra` es false si ya no admite avance. */
+export interface AvanceVideoActualDto extends AvanceVideoDto {
+  registra: boolean
 }

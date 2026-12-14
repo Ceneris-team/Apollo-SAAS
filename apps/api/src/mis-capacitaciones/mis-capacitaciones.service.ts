@@ -309,6 +309,19 @@ export class MisCapacitacionesService {
     const puntoGuardado = avance?.completadoEn
       ? null
       : puntoVigente(avance?.puntoGuardado, versionRecorrido, intento?.toISOString());
+    // HU-45: videos que el servidor validó como vistos completos en este intento.
+    const videosCompletados = curso.capsulas.some(({ tipo }) => tipo === 'VIDEO')
+      ? (
+          await this.db.avanceCapsula.findMany({
+            where: {
+              usuarioId: s.id,
+              capacitacionId,
+              completadaEn: intento ? { gte: intento } : { not: null },
+            },
+            select: { capsulaId: true },
+          })
+        ).map(({ capsulaId }) => capsulaId)
+      : [];
     return {
       id: curso.id,
       titulo: curso.titulo,
@@ -330,6 +343,7 @@ export class MisCapacitacionesService {
         : {}),
       ...(juegosCompletados.length ? { juegosCompletados } : {}),
       ...(puntoGuardado ? { puntoGuardado } : {}),
+      ...(videosCompletados.length ? { videosCompletados } : {}),
       capsulas: curso.capsulas.map(({ id, titulo, tipo, contenido }) => ({
         id,
         titulo,
