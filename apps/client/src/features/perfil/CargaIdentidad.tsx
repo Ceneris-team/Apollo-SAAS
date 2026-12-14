@@ -137,7 +137,13 @@ function CampoFoto({
   )
 }
 
-export function CargaIdentidad({ alEnviar }: { alEnviar: (aviso: Consentimiento) => void }) {
+export function CargaIdentidad({
+  alEnviar,
+  reenvio,
+}: {
+  alEnviar: (aviso: Consentimiento) => void
+  reenvio: boolean
+}) {
   const [fotos, setFotos] = useState<Partial<FotosIdentidad>>({})
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState('')
@@ -180,7 +186,7 @@ export function CargaIdentidad({ alEnviar }: { alEnviar: (aviso: Consentimiento)
           {total} de 3 fotos seleccionadas
         </p>
         <Button type="submit" cargando={enviando} disabled={total !== 3 || enviando}>
-          {enviando ? 'Enviando…' : 'Enviar fotos'}
+          {enviando ? 'Enviando…' : reenvio ? 'Reenviar fotos' : 'Enviar fotos'}
         </Button>
       </div>
     </form>

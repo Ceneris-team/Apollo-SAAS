@@ -64,7 +64,10 @@ describe('Consentimiento biométrico', () => {
     });
     expect(tabla.findUnique).toHaveBeenLastCalledWith({
       where: { empresaId_usuarioId_version: clave },
-      select: { aceptadoEn: true, envio: { select: { estado: true, enviadoEn: true } } },
+      select: {
+        aceptadoEn: true,
+        envio: { select: { estado: true, enviadoEn: true, motivoRechazo: true } },
+      },
     });
     expect(respuesta.aceptadoEn).toEqual(fecha);
   });

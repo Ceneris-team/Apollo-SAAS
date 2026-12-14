@@ -67,11 +67,17 @@ function json(method: 'PATCH' | 'PUT', body: object): RequestInit {
   return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
 }
 
+export interface EnvioIdentidad {
+  estado: 'PENDIENTE' | 'APROBADA' | 'RECHAZADA'
+  enviadoEn: string
+  motivoRechazo: string | null
+}
+
 export interface Consentimiento {
   texto: string
   version: string
   aceptadoEn: string | null
-  envio: { estado: 'PENDIENTE' | 'APROBADA' | 'RECHAZADA'; enviadoEn: string } | null
+  envio: EnvioIdentidad | null
 }
 
 export type FotosIdentidad = Record<'anverso' | 'reverso' | 'selfie', File>
