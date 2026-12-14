@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
+import { esPantalla } from '../capsulas/politica';
 import {
   ESTADOS_EDITABLES,
   esEditable,
@@ -70,12 +71,15 @@ export class PreguntasService {
     cursoId: string,
     version: number,
     cambio: (tx: Tx) => Promise<void>,
+    permitirPublicado = false,
   ) {
     await this.db.$transaction(async (tx) => {
       const r = await tx.capacitacion.updateMany({
         where: {
           id: cursoId,
-          estado: { in: [...ESTADOS_EDITABLES] },
+          estado: {
+            in: permitirPublicado ? [...ESTADOS_EDITABLES, 'PUBLISHED'] : [...ESTADOS_EDITABLES],
+          },
           // DEF-20: siempre condicionado a la versión que vio el cliente.
           versionPreguntas: version,
         },
@@ -91,7 +95,7 @@ export class PreguntasService {
   private async anclaje(tx: Tx, cursoId: string, dto: GuardarPreguntaDto, excluir?: string) {
     const conCapsula = dto.capsulaId !== undefined && dto.capsulaId !== null;
     const conSegundo = dto.segundo !== undefined && dto.segundo !== null;
-    if (conCapsula !== conSegundo)
+    if (!conCapsula && conSegundo)
       throw new BadRequestException(
         'Para que la pregunta aparezca en el video elige la cápsula y el momento.',
       );
@@ -100,8 +104,22 @@ export class PreguntasService {
       where: { id: dto.capsulaId!, capacitacionId: cursoId },
     });
     if (!capsula) throw new NotFoundException('La cápsula no pertenece a esta capacitación.');
+    if (capsula.tipo === 'DIAPOSITIVAS' && !capsula.materialId && esPantalla(capsula.contenido)) {
+      if (conSegundo)
+        throw new BadRequestException('Una pantalla propia no usa un momento de video.');
+      const cantidad = await tx.pregunta.count({
+        where: { capsulaId: capsula.id, ...(excluir ? { id: { not: excluir } } : {}) },
+      });
+      if (cantidad >= MAX_POR_CAPSULA)
+        throw new BadRequestException(`Esta pantalla admite hasta ${MAX_POR_CAPSULA} preguntas.`);
+      return { capsulaId: capsula.id, segundo: null };
+    }
     if (capsula.tipo !== 'VIDEO')
-      throw new BadRequestException('Solo se pueden anclar preguntas a una cápsula de video.');
+      throw new BadRequestException('Selecciona una cápsula de video o una pantalla propia.');
+    if (!conSegundo)
+      throw new BadRequestException(
+        'Para que la pregunta aparezca en el video elige la cápsula y el momento.',
+      );
     const otras = await tx.pregunta.findMany({
       where: {
         capsulaId: capsula.id,
@@ -125,7 +143,10 @@ export class PreguntasService {
         orderBy: { orden: 'asc' },
       }),
       this.db.capsula.findMany({
-        where: { capacitacionId: cursoId, tipo: 'VIDEO' },
+        where: {
+          capacitacionId: cursoId,
+          OR: [{ tipo: 'VIDEO' }, { tipo: 'DIAPOSITIVAS', materialId: null }],
+        },
         orderBy: { orden: 'asc' },
         include: { material: { select: { id: true, nombre: true } } },
       }),
@@ -146,17 +167,22 @@ export class PreguntasService {
         maxOpciones: MAX_OPCIONES,
       },
       preguntas: preguntas.map(publica),
-      capsulasVideo: capsulas.map((c) => {
-        const f = c.contenido as unknown as Fragmento;
-        return {
-          id: c.id,
-          titulo: c.titulo,
-          orden: c.orden,
-          inicioSeg: f.inicioSeg,
-          finSeg: f.finSeg,
-          material: c.material!,
-        };
-      }),
+      capsulasPantalla: capsulas
+        .filter((c) => c.tipo === 'DIAPOSITIVAS' && esPantalla(c.contenido))
+        .map(({ id, titulo, orden }) => ({ id, titulo, orden })),
+      capsulasVideo: capsulas
+        .filter((c) => c.tipo === 'VIDEO')
+        .map((c) => {
+          const f = c.contenido as unknown as Fragmento;
+          return {
+            id: c.id,
+            titulo: c.titulo,
+            orden: c.orden,
+            inicioSeg: f.inicioSeg,
+            finSeg: f.finSeg,
+            material: c.material!,
+          };
+        }),
     };
   }
 
@@ -188,6 +214,37 @@ export class PreguntasService {
   }
 
   /** Reemplaza la pregunta completa; conserva su origen y su posición. */
+  async ordenar(s: UsuarioSesion, cursoId: string, dto: { version: number; ids: string[] }) {
+    const curso = await this.curso(s, cursoId);
+    const permitirPublicado = s.rol === 'ADMINISTRADOR_EMPRESA' && curso.estado === 'PUBLISHED';
+    if (!permitirPublicado) exigirEditable(curso.estado, NO_EDITABLE);
+    return this.mutar(
+      s,
+      cursoId,
+      dto.version,
+      async (tx) => {
+        const preguntas = await tx.pregunta.findMany({
+          where: { capacitacionId: cursoId },
+          select: { id: true, orden: true },
+        });
+        const posiciones = new Map(preguntas.map(({ id, orden }) => [id, orden]));
+        if (
+          new Set(dto.ids).size !== preguntas.length ||
+          dto.ids.length !== preguntas.length ||
+          dto.ids.some((id) => !posiciones.has(id))
+        )
+          throw new ConflictException(
+            'El orden debe incluir cada pregunta del curso una sola vez.',
+          );
+        for (const [i, id] of dto.ids.entries()) {
+          if (posiciones.get(id) !== i + 1)
+            await tx.pregunta.update({ where: { id }, data: { orden: i + 1 } });
+        }
+      },
+      permitirPublicado,
+    );
+  }
+
   async actualizar(s: UsuarioSesion, cursoId: string, id: string, dto: GuardarPreguntaDto) {
     await this.curso(s, cursoId, true);
     const opciones = opcionesPregunta(dto);

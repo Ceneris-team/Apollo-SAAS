@@ -1,4 +1,4 @@
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   ArrayUnique,
@@ -10,11 +10,13 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  IsUrl,
   IsUUID,
   Max,
   MaxLength,
   Min,
   ValidateIf,
+  ValidateNested,
 } from 'class-validator';
 import { TipoCapsula } from '../generated/prisma/enums';
 import { MAX_CAPSULAS } from './politica';
@@ -23,7 +25,18 @@ const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? val
 const vacioANulo = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() || null : value;
 
+class PantallaDto {
+  @Transform(trim) @IsString() @MaxLength(5000) texto!: string;
+  @IsOptional()
+  @Transform(vacioANulo)
+  @MaxLength(2048)
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true, require_tld: false })
+  imagenUrl?: string;
+  @IsOptional() @IsBoolean() imagenRequerida?: boolean;
+}
+
 class RangoCapsulaDto {
+  @IsOptional() @ValidateNested() @Type(() => PantallaDto) pantalla?: PantallaDto;
   @IsOptional()
   @IsNumber({ allowNaN: false, allowInfinity: false, maxDecimalPlaces: 3 })
   @Min(0)

@@ -83,6 +83,7 @@ async function inspeccionar(ruta, extension) {
       ancho: video.width ?? 0,
       alto: video.height ?? 0,
       codec: video.codec_name,
+      tieneAudio: data.streams.some((stream) => stream.codec_type === 'audio'),
     }
   }
   if (!['pdf', 'pptx', 'ppt'].includes(extension)) throw new Error('Formato no permitido.')

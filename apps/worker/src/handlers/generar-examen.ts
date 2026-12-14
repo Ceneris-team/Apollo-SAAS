@@ -3,20 +3,33 @@ import {
   IdSchema,
   JuegoSchema,
   TextoSchema,
+  gameTemplateKey,
+  gameTemplateReferenceSchema,
   generarValidado,
+  getEvaluationSchema,
+  getGameContractSchema,
   z,
+  type GameContract,
   type Juego,
 } from '@apollo/schemas'
 import type { JobHandler } from '../index.js'
 
 export const GENERAR_EXAMEN = 'GENERAR_EXAMEN'
 
-const bloqueSchema = z
+const bloqueJuegoSchema = z
   .object({
     id: IdSchema,
     tipo: z.enum(['clasificacion', 'orden', 'emparejar', 'verdadero_falso', 'escenario']),
   })
   .strict()
+
+const bloquePlantillaSchema = gameTemplateReferenceSchema
+  .extend({
+    id: IdSchema,
+    revisionContent: z.literal(true).optional(),
+  })
+  .strict()
+const bloqueSchema = z.union([bloqueJuegoSchema, bloquePlantillaSchema])
 
 const planSchema = z
   .object({ titulo: TextoSchema.max(200), bloques: z.array(bloqueSchema).nonempty() })
@@ -36,9 +49,10 @@ const planSchema = z
   })
 
 export type BloqueExamen = z.infer<typeof bloqueSchema>
+type BloqueGenerado = { id: string } & ({ juego: Juego } | { plantilla: GameContract })
 
 export type ResultadoExamen =
-  | { estado: 'COMPLETO'; titulo: string; bloques: { id: string; juego: Juego }[] }
+  | { estado: 'COMPLETO'; titulo: string; bloques: BloqueGenerado[] }
   | { estado: 'FALLIDO'; bloqueId: string; detalle: string; intentos: number }
 
 interface Dependencias {
@@ -52,19 +66,37 @@ export function crearHandlerGenerarExamen({
 }: Dependencias): JobHandler {
   return async (job) => {
     const plan = planSchema.parse(job.payload)
-    const bloques: { id: string; juego: Juego }[] = []
+    const bloques: BloqueGenerado[] = []
 
     for (const bloque of plan.bloques) {
-      const esquema = JuegoSchema.refine((juego) => juego.tipo === bloque.tipo, {
-        path: ['tipo'],
-        message: `El bloque requiere un juego de tipo ${bloque.tipo}.`,
-      })
-
       try {
-        const juego = await generarValidado(esquema, (correcciones) =>
-          generarBloque(bloque, correcciones),
-        )
-        bloques.push({ id: bloque.id, juego })
+        if ('tipo' in bloque) {
+          const esquema = JuegoSchema.refine((juego) => juego.tipo === bloque.tipo, {
+            path: ['tipo'],
+            message: `El bloque requiere un juego de tipo ${bloque.tipo}.`,
+          })
+          const juego = await generarValidado(esquema, (correcciones) =>
+            generarBloque(bloque, correcciones),
+          )
+          bloques.push({ id: bloque.id, juego })
+        } else {
+          const esquema = bloque.revisionContent
+            ? getEvaluationSchema(bloque)
+            : getGameContractSchema(bloque)
+          if (!esquema) {
+            await guardarResultado(job.jobId, {
+              estado: 'FALLIDO',
+              bloqueId: bloque.id,
+              detalle: `La plantilla o versión ${gameTemplateKey(bloque)} no está disponible.`,
+              intentos: 0,
+            })
+            return
+          }
+          const plantilla = await generarValidado(esquema, (correcciones) =>
+            generarBloque(bloque, correcciones),
+          )
+          bloques.push({ id: bloque.id, plantilla })
+        }
       } catch (error) {
         if (!(error instanceof ErrorGeneracionInvalida)) throw error
         await guardarResultado(job.jobId, {

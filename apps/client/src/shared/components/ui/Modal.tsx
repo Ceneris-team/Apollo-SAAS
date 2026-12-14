@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn'
 import { IconButton } from './Button'
 
 /** Anchos aprobados (§3.2): alta de usuario 520, empresa 480, confirmación/credenciales 440. */
-export type AnchoModal = 440 | 480 | 520
+export type AnchoModal = 440 | 480 | 520 | 960 | 1200 | 1440
 
 const FOCUSABLES =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -32,6 +32,7 @@ export interface ModalProps {
   rol?: 'dialog' | 'alertdialog'
   /** Encabezado centrado con icono (credenciales); por defecto alineado a la izquierda. */
   icono?: ReactNode
+  className?: string
 }
 
 /**
@@ -55,6 +56,7 @@ export function Modal({
   focoInicial,
   rol = 'dialog',
   icono,
+  className,
 }: ModalProps) {
   const dialogo = useRef<HTMLDivElement>(null)
 
@@ -172,6 +174,7 @@ export function Modal({
             className={cn(
               'ds-dialog-anim flex max-h-[calc(100dvh-32px)] max-w-[calc(100vw-32px)] flex-col overflow-hidden',
               'rounded-ds-modal bg-card text-[14px] leading-normal shadow-ds-modal focus:outline-none',
+              className,
             )}
           >
             {encabezado}

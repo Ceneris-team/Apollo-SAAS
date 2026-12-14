@@ -24,7 +24,10 @@ describe('APO-43: asignar una capacitación a puestos', () => {
   };
   // 2 de diciembre de 2026 en Lima.
   const ahora = new Date('2026-12-02T15:00:00Z');
-  const tx = { asignacionCapacitacion: { deleteMany: jest.fn(), upsert: jest.fn() } };
+  const tx = {
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+    asignacionCapacitacion: { deleteMany: jest.fn(), upsert: jest.fn() },
+  };
   const db = {
     capacitacion: { findFirst: jest.fn() },
     puesto: { findMany: jest.fn() },

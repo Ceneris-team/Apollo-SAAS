@@ -1,5 +1,8 @@
 import { gameTemplateSchema } from '@apollo/schemas'
 
+export { scoreGame } from '@apollo/schemas'
+export type { EvaluatedGame, GameResult, GameSubmission } from '@apollo/schemas'
+
 export const multipleChoiceTemplate = gameTemplateSchema.parse({
   id: 'multiple-choice',
   name: 'Opción múltiple',

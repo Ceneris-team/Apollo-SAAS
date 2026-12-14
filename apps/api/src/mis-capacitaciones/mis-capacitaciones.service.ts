@@ -3,6 +3,7 @@ import { filtroCapacitacionTrabajador, puestosDelTrabajador } from '../capacitac
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { hoyEnPeru } from '../sedes/sedes.service';
+import { esPantalla } from '../capsulas/politica';
 import {
   comparar,
   diasEntre,
@@ -66,7 +67,7 @@ export class MisCapacitacionesService {
     const hoy = hoyEnPeru(ahora);
 
     const puestoId = usuario.puestoId;
-    const [asignaciones, avances] = await Promise.all([
+    const [asignaciones, avances, directas] = await Promise.all([
       puestoId
         ? this.db.asignacionCapacitacion.findMany({
             where: {
@@ -89,9 +90,19 @@ export class MisCapacitacionesService {
           intentosUsados: true,
           iniciadoEn: true,
           aprobadoEn: true,
+          certificadoCodigo: true,
+          completadoEn: true,
           actualizadoEn: true,
           capacitacion: { select: capacitacionVisible },
         },
+      }),
+      this.db.asignacionTrabajador.findMany({
+        where: {
+          empresaId: s.empresaId,
+          usuarioId: s.id,
+          capacitacion: { empresaId: s.empresaId, estado: 'PUBLISHED' },
+        },
+        select: { capacitacion: { select: capacitacionVisible } },
       }),
     ]);
     const avancePor = new Map(avances.map((a) => [a.capacitacionId, a]));
@@ -129,6 +140,8 @@ export class MisCapacitacionesService {
         diasRestantes,
         urgencia: urgenciaDe(estado, diasRestantes),
         aprobadoEn: avance?.aprobadoEn?.toISOString() ?? null,
+        ...(avance?.certificadoCodigo ? { certificadoCodigo: avance.certificadoCodigo } : {}),
+        ...(avance?.completadoEn ? { completadoEn: avance.completadoEn.toISOString() } : {}),
         historial,
         // HU-16: solo cuentan como obligatorias las del puesto actual.
         obligatoria: !historial,
@@ -139,6 +152,11 @@ export class MisCapacitacionesService {
 
     const items = asignaciones.map((a) => armar(a.capacitacion, a.fechaLimite, false));
     const asignadas = new Set(items.map((i) => i.id));
+    for (const { capacitacion } of directas) {
+      if (asignadas.has(capacitacion.id)) continue;
+      items.push(armar(capacitacion, null, false));
+      asignadas.add(capacitacion.id);
+    }
     // HU-16: lo que tiene avance pero ya no es del puesto actual (cambió de puesto).
     const consulta: typeof items = [];
     // DEF-22: el historial necesita un antecedente válido: la capacitación tuvo
@@ -174,7 +192,7 @@ export class MisCapacitacionesService {
         puesto: usuario.puesto?.nombre ?? null,
       },
       hoy,
-      sinPuesto: !usuario.puestoId,
+      sinPuesto: !usuario.puestoId && directas.length === 0,
       resumen: {
         total: items.length,
         pendientes: cuenta('PENDIENTE'),
@@ -225,11 +243,78 @@ export class MisCapacitacionesService {
       select: {
         id: true,
         titulo: true,
-        capsulas: { orderBy: { orden: 'asc' }, select: { id: true, titulo: true, tipo: true } },
+        _count: { select: { preguntas: { where: { capsulaId: null } } } },
+        permitirRetroceder: true,
+        permitirRepetirJuegos: true,
+        versionCapsulas: true,
+        versionPreguntas: true,
+        notaMinima: true,
+        intentos: true,
+        avances: {
+          where: { usuarioId: s.id },
+          select: { reiniciadoEn: true, completadoEn: true, mejorNota: true, intentosUsados: true },
+          take: 1,
+        },
+        capsulas: {
+          orderBy: { orden: 'asc' },
+          select: {
+            id: true,
+            titulo: true,
+            tipo: true,
+            contenido: true,
+            revisionesJuego: {
+              where: { estado: 'PUBLISHED', intentos: { some: { usuarioId: s.id } } },
+              select: { id: true },
+              take: 1,
+            },
+          },
+        },
       },
     });
     if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
-    return curso;
+    const avance = curso.avances?.[0];
+    const intento = avance?.reiniciadoEn;
+    const activos = intento
+      ? await this.db.intentoJuego.findMany({
+          where: {
+            empresaId: s.empresaId,
+            usuarioId: s.id,
+            completadoEn: { gte: intento },
+            revision: { capsula: { capacitacionId }, estado: 'PUBLISHED' },
+          },
+          select: { revision: { select: { capsulaId: true } } },
+        })
+      : undefined;
+    const juegosCompletados = activos
+      ? [...new Set(activos.map(({ revision }) => revision.capsulaId))]
+      : curso.capsulas.filter(({ revisionesJuego }) => revisionesJuego?.length).map(({ id }) => id);
+    return {
+      id: curso.id,
+      titulo: curso.titulo,
+      ...(curso._count?.preguntas ? { preguntasSueltas: curso._count.preguntas } : {}),
+      ...(curso.permitirRetroceder === undefined
+        ? {}
+        : {
+            versionRecorrido: `${curso.versionCapsulas}:${curso.versionPreguntas}`,
+            opcionesReproductor: {
+              permitirRetroceder: curso.permitirRetroceder,
+              permitirRepetirJuegos: curso.permitirRepetirJuegos,
+            },
+          }),
+      ...(intento ? { intento: intento.toISOString() } : {}),
+      ...(avance?.completadoEn &&
+      (avance.mejorNota ?? -1) < curso.notaMinima &&
+      avance.intentosUsados < curso.intentos
+        ? { puedeReintentar: true }
+        : {}),
+      ...(juegosCompletados.length ? { juegosCompletados } : {}),
+      capsulas: curso.capsulas.map(({ id, titulo, tipo, contenido }) => ({
+        id,
+        titulo,
+        tipo,
+        ...(tipo === 'DIAPOSITIVAS' && esPantalla(contenido) ? { pantalla: true } : {}),
+      })),
+    };
   }
 
   /**

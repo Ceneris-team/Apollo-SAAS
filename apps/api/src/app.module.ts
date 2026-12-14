@@ -18,6 +18,7 @@ import { SedesModule } from './sedes/sedes.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { JobsModule } from './jobs/jobs.module';
+import { JuegosModule } from './juegos/juegos.module';
 import { TenantRlsInterceptor } from './prisma/tenant-rls.interceptor';
 import { ContextoObservabilidadInterceptor } from './observabilidad/contexto.interceptor';
 import { opcionesLogger } from './observabilidad/logger';
@@ -41,6 +42,7 @@ import { opcionesLogger } from './observabilidad/logger';
     OrganizacionModule,
     UploadsModule,
     JobsModule,
+    JuegosModule,
   ],
   controllers: [AppController],
   providers: [

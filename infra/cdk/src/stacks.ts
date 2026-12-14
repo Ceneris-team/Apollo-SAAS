@@ -7,6 +7,7 @@ import * as ec2 from 'aws-cdk-lib/aws-ec2'
 import * as ecs from 'aws-cdk-lib/aws-ecs'
 import * as ecrAssets from 'aws-cdk-lib/aws-ecr-assets'
 import * as elbv2 from 'aws-cdk-lib/aws-elasticloadbalancingv2'
+import * as iam from 'aws-cdk-lib/aws-iam'
 import * as logs from 'aws-cdk-lib/aws-logs'
 import * as rds from 'aws-cdk-lib/aws-rds'
 import * as s3 from 'aws-cdk-lib/aws-s3'
@@ -213,8 +214,15 @@ export interface ComputeStackProps extends ApolloStackProps {
   data: DataStack
   repoRoot: string
   clientAssetsPath: string
+  mediaHls?: MediaHlsSigningProps
   /** HT-25: Sentry y destinatarios de las alertas. Todo es opcional. */
   observability?: ObservabilityProps
+}
+
+export interface MediaHlsSigningProps {
+  /** PEM público asociado con la clave privada guardada en Secrets Manager. */
+  publicKey: string
+  privateKeySecretArn: string
 }
 
 export interface ObservabilityProps {
@@ -245,6 +253,13 @@ export class ComputeStack extends Stack {
       autoDeleteObjects: !isProduction,
       removalPolicy: isProduction ? RemovalPolicy.RETAIN : RemovalPolicy.DESTROY,
     })
+    const videoOutputsBucket = new s3.Bucket(this, 'VideoOutputsBucket', {
+      encryption: s3.BucketEncryption.S3_MANAGED,
+      enforceSSL: true,
+      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      versioned: false,
+      removalPolicy: RemovalPolicy.RETAIN,
+    })
     const cluster = new ecs.Cluster(this, 'Cluster', {
       vpc: props.network.vpc,
       clusterName: `apollo-${props.stage}`,
@@ -272,6 +287,31 @@ export class ComputeStack extends Stack {
         excludePunctuation: true,
       },
     })
+    const mediaConvertRole = new iam.Role(this, 'MediaConvertRole', {
+      assumedBy: new iam.ServicePrincipal('mediaconvert.amazonaws.com'),
+      description: 'Reads uploaded videos and writes private HLS renditions and thumbnails.',
+    })
+    props.data.materialsBucket.grantRead(mediaConvertRole)
+    videoOutputsBucket.grantWrite(mediaConvertRole)
+
+    let mediaKeyGroup: cloudfront.IKeyGroup | undefined
+    let mediaKeyPairId: string | undefined
+    let mediaPrivateKeySecret: secretsmanager.ISecret | undefined
+    if (props.mediaHls) {
+      const mediaPublicKey = new cloudfront.PublicKey(this, 'MediaSigningPublicKey', {
+        encodedKey: props.mediaHls.publicKey,
+      })
+      mediaKeyPairId = mediaPublicKey.publicKeyId
+      mediaKeyGroup = new cloudfront.KeyGroup(this, 'MediaSigningKeyGroup', {
+        items: [mediaPublicKey],
+      })
+      mediaPrivateKeySecret = secretsmanager.Secret.fromSecretCompleteArn(
+        this,
+        'MediaSigningPrivateKeySecret',
+        props.mediaHls.privateKeySecretArn,
+      )
+    }
+
     const image = new ecrAssets.DockerImageAsset(this, 'ApiImage', {
       directory: props.repoRoot,
       file: 'apps/api/Dockerfile',
@@ -289,8 +329,10 @@ export class ComputeStack extends Stack {
       DB_SSLMODE: 'require',
       S3_BUCKET: props.data.uploadsBucket.bucketName,
       S3_MATERIALES_BUCKET: props.data.materialsBucket.bucketName,
+      S3_VIDEO_OUTPUT_BUCKET: videoOutputsBucket.bucketName,
       S3_REGION: Stack.of(this).region,
       SQS_QUEUE_URL: props.data.jobsQueue.queueUrl,
+      MEDIACONVERT_ROLE_ARN: mediaConvertRole.roleArn,
       // HT-25: entorno de los logs y de Sentry. Sin SENTRY_DSN el SDK no envía nada.
       SENTRY_ENVIRONMENT: props.stage,
       LOG_LEVEL: 'info',
@@ -343,6 +385,7 @@ export class ComputeStack extends Stack {
         SQS_WORKER_ENABLED: 'false',
         MATERIALES_WORKER: 'false',
         RENDER_WORKER: 'false',
+        VIDEO_HLS_WORKER: 'false',
       },
       logging: apiLogDriver,
       healthCheck: {
@@ -427,6 +470,7 @@ export class ComputeStack extends Stack {
         SQS_WORKER_ENABLED: 'true',
         MATERIALES_WORKER: 'true',
         RENDER_WORKER: 'true',
+        VIDEO_HLS_WORKER: mediaKeyGroup ? 'true' : 'false',
       },
       logging: workerLogDriver,
     })
@@ -445,7 +489,24 @@ export class ComputeStack extends Stack {
     workerContainer.addSecret('JWT_ACCESS_SECRET', ecs.Secret.fromSecretsManager(jwtSecret))
     props.data.uploadsBucket.grantReadWrite(workerTask.taskRole)
     props.data.materialsBucket.grantReadWrite(workerTask.taskRole)
+    videoOutputsBucket.grantRead(workerTask.taskRole)
     props.data.jobsQueue.grantConsumeMessages(workerTask.taskRole)
+    workerTask.addToTaskRolePolicy(
+      new iam.PolicyStatement({
+        actions: [
+          'mediaconvert:CreateJob',
+          'mediaconvert:DescribeEndpoints',
+          'mediaconvert:GetJob',
+        ],
+        resources: ['*'],
+      }),
+    )
+    workerTask.addToTaskRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['iam:PassRole'],
+        resources: [mediaConvertRole.roleArn],
+      }),
+    )
 
     new ecs.FargateService(this, 'WorkerService', {
       cluster,
@@ -520,8 +581,30 @@ function handler(event) {
       additionalBehaviors: {
         api: apiBehavior,
         'api/*': apiBehavior,
+        ...(mediaKeyGroup
+          ? {
+              'media/*': {
+                origin: origins.S3BucketOrigin.withOriginAccessControl(videoOutputsBucket),
+                viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+                allowedMethods: cloudfront.AllowedMethods.ALLOW_GET_HEAD,
+                cachedMethods: cloudfront.CachedMethods.CACHE_GET_HEAD,
+                cachePolicy: cloudfront.CachePolicy.CACHING_OPTIMIZED,
+                trustedKeyGroups: [mediaKeyGroup],
+              } satisfies cloudfront.BehaviorOptions,
+            }
+          : {}),
       },
     })
+
+    if (mediaKeyGroup && mediaKeyPairId && mediaPrivateKeySecret) {
+      apiContainer.addEnvironment('CLOUDFRONT_DOMAIN', distribution.distributionDomainName)
+      apiContainer.addEnvironment('CLOUDFRONT_MEDIA_KEY_PAIR_ID', mediaKeyPairId)
+      apiContainer.addSecret(
+        'CLOUDFRONT_MEDIA_PRIVATE_KEY',
+        ecs.Secret.fromSecretsManager(mediaPrivateKeySecret),
+      )
+      mediaPrivateKeySecret.grantRead(apiTask.taskRole)
+    }
 
     new s3deploy.BucketDeployment(this, 'DeployClientAssets', {
       sources: [s3deploy.Source.asset(props.clientAssetsPath)],
@@ -540,6 +623,7 @@ function handler(event) {
     new CfnOutput(this, 'ClientAssetsBucketName', {
       value: clientBucket.bucketName,
     })
+    new CfnOutput(this, 'VideoOutputsBucketName', { value: videoOutputsBucket.bucketName })
   }
 
   /** HT-25 (APO-435): alarmas de CloudWatch que avisan al equipo por SNS. */

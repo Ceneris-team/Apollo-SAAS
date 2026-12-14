@@ -20,9 +20,10 @@ import { Alerta } from '../../shared/components/ui/Field'
 import { cn } from '../../shared/lib/cn'
 import { apiFetch } from '../../shared/lib/sesion'
 import { cargarMisCapacitaciones, fechaCorta, nota } from './misCapacitaciones'
+import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 
 export const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
-  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas`
+  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas?consulta=1`
 
 export const rutaCursoTrabajador = (cursoId: string) => `/trabajador/capacitaciones/${cursoId}`
 
@@ -40,16 +41,24 @@ type Paso = { tipo: 'modulo'; indice: number } | { tipo: 'final' }
 /**
  * Vista del curso por módulos (decisión de diseño: cápsula = módulo). El índice lateral
  * muestra cada cápsula del recorrido como «Módulo n» en el orden guardado y cierra con la
- * evaluación final. El avance sale de `avance.completadas` (HU-44): los primeros n módulos
- * están hechos y el siguiente es el actual. Mientras no exista la ejecución completa del
- * curso (otra HU), solo se abren las cápsulas de diapositivas (DEF-16).
+ * evaluación final. El reproductor aplica las reglas de avance y registra la evaluación.
  */
-export function CursoModulosPage({ cursoId }: { cursoId: string }) {
+export function CursoModulosPage({
+  cursoId,
+  capsulaInicial,
+}: {
+  cursoId: string
+  capsulaInicial?: string
+}) {
   const [curso, setCurso] = useState<MiCapacitacionDto | null>(null)
   const [recorrido, setRecorrido] = useState<CapsulasDeMiCapacitacionDto | null>(null)
   const [error, setError] = useState('')
   const [paso, setPaso] = useState<Paso | null>(null)
   const [indiceAbierto, setIndiceAbierto] = useState(false)
+  const [reproductor, setReproductor] = useState<{ capsulaId?: string } | null>(
+    capsulaInicial ? { capsulaId: capsulaInicial } : null,
+  )
+  const [recarga, setRecarga] = useState(0)
 
   useEffect(() => {
     let activo = true
@@ -79,7 +88,7 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
     return () => {
       activo = false
     }
-  }, [cursoId])
+  }, [cursoId, recarga])
 
   if (error)
     return (
@@ -104,6 +113,8 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
   const total = capsulas.length
   const hechos = Math.min(curso?.avance.completadas ?? 0, total)
   const aprobada = curso?.estado === 'APROBADA'
+  const puedeAvanzar =
+    !!curso && !curso.soloConsulta && (curso.estado === 'PENDIENTE' || curso.estado === 'EN_CURSO')
   const pasos: Paso[] = [
     ...capsulas.map((_, indice) => ({ tipo: 'modulo' as const, indice })),
     { tipo: 'final' },
@@ -263,9 +274,18 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
                   capsula={capsulas[paso.indice]}
                   indice={paso.indice}
                   hecho={paso.indice < hechos}
+                  abrir={
+                    puedeAvanzar
+                      ? () => setReproductor({ capsulaId: capsulas[paso.indice].id })
+                      : undefined
+                  }
                 />
               ) : (
-                <DetalleFinal curso={curso} faltan={total - hechos} />
+                <DetalleFinal
+                  curso={curso}
+                  faltan={total - hechos}
+                  abrir={puedeAvanzar ? () => setReproductor({}) : undefined}
+                />
               )}
             </div>
             <div className="flex flex-wrap gap-3 border-t border-ds-border px-5 py-4 sm:px-8">
@@ -299,6 +319,19 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
           </article>
         </div>
       </div>
+      {puedeAvanzar && (
+        <CapsulasCapacitacionModal
+          capacitacion={
+            reproductor ? { id: cursoId, titulo: recorrido.titulo, ...reproductor } : null
+          }
+          onCerrar={() => {
+            setReproductor(null)
+            setRecarga((n) => n + 1)
+            if (capsulaInicial)
+              window.history.replaceState(window.history.state, '', rutaCursoTrabajador(cursoId))
+          }}
+        />
+      )}
     </TrabajadorLayout>
   )
 }
@@ -372,11 +405,13 @@ function DetalleModulo({
   capsula,
   indice,
   hecho,
+  abrir,
 }: {
   cursoId: string
   capsula: Capsula
   indice: number
   hecho: boolean
+  abrir?: () => void
 }) {
   const tipo = TIPO[capsula.tipo]
   const Icono = tipo.icono
@@ -411,24 +446,33 @@ function DetalleModulo({
             </p>
           )}
         </div>
-        {capsula.tipo === 'DIAPOSITIVAS' ? (
+        {abrir ? (
+          <Button onClick={abrir} className="h-12 px-6">
+            <Icono aria-hidden />
+            {hecho ? 'Repasar' : 'Abrir módulo'}
+          </Button>
+        ) : capsula.tipo === 'DIAPOSITIVAS' && !capsula.pantalla ? (
           <Button asChild className="h-12 px-6">
             <a href={rutaVisorTrabajador(cursoId, capsula.id)}>
               <Presentation aria-hidden />
               {hecho ? 'Repasar' : 'Abrir módulo'}
             </a>
           </Button>
-        ) : (
-          <Button disabled className="h-12 px-6">
-            Disponible pronto
-          </Button>
-        )}
+        ) : null}
       </div>
     </>
   )
 }
 
-function DetalleFinal({ curso, faltan }: { curso: MiCapacitacionDto | null; faltan: number }) {
+function DetalleFinal({
+  curso,
+  faltan,
+  abrir,
+}: {
+  curso: MiCapacitacionDto | null
+  faltan: number
+  abrir?: () => void
+}) {
   const aprobada = curso?.estado === 'APROBADA'
   const reglas = curso
     ? [
@@ -466,12 +510,22 @@ function DetalleFinal({ curso, faltan }: { curso: MiCapacitacionDto | null; falt
               ? 'Aprobaste esta capacitación'
               : faltan > 0
                 ? `Te ${faltan === 1 ? 'falta 1 módulo' : `faltan ${faltan} módulos`} para desbloquearla`
-                : 'La evaluación estará disponible pronto'}
+                : curso?.estado === 'SIN_INTENTOS'
+                  ? 'Agotaste los intentos'
+                  : 'Evaluación disponible'}
           </p>
           <p className="text-[13px] text-ds-text-secondary">
             Tu mejor nota es la que cuenta para aprobar.
           </p>
         </div>
+        {curso?.certificadoCodigo && (
+          <Button asChild variante="outline">
+            <a href={`/certificados/${curso.certificadoCodigo}/documento`}>Ver certificado</a>
+          </Button>
+        )}
+        {abrir && (
+          <Button onClick={abrir}>{curso?.completadoEn ? 'Reintentar' : 'Continuar curso'}</Button>
+        )}
       </div>
     </>
   )

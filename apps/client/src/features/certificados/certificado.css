@@ -1,0 +1,310 @@
+.cert-app {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: #edf5fa;
+  color: #13243a;
+  font-family: system-ui, sans-serif;
+}
+
+.cert-cabecera,
+.cert-verificacion,
+.cert-documento,
+.cert-acciones {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+}
+
+.cert-cabecera {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  font-weight: 650;
+}
+.cert-verificacion {
+  margin-top: 2rem;
+  padding: clamp(1rem, 5vw, 2.5rem);
+  border: 1px solid #c4d5df;
+  border-radius: 1rem;
+  background: #fff;
+}
+.cert-verificacion h1 {
+  margin-block: 0.65rem;
+  font-size: clamp(1.6rem, 5vw, 2.35rem);
+  font-weight: 750;
+}
+.cert-alerta {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  color: #8b2436;
+  background: #fce9ee;
+  padding: 0.65rem;
+  border-radius: 0.5rem;
+}
+.cert-form {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+}
+.cert-form > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.cert-form input {
+  flex: 1;
+  min-width: min(100%, 17rem);
+  border: 1px solid #8298ab;
+  border-radius: 0.55rem;
+  padding: 0.65rem;
+}
+.cert-app button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #006c91;
+  color: #fff;
+  border-radius: 0.55rem;
+  padding: 0.65rem 1rem;
+  font-weight: 650;
+}
+.cert-datos {
+  display: grid;
+  gap: 0.8rem;
+  margin-block: 1.25rem;
+}
+.cert-datos dt {
+  color: #4a6278;
+  font-size: 0.9rem;
+}
+.cert-datos dd {
+  font-weight: 650;
+}
+.cert-vigente {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #146542;
+}
+.cert-documento {
+  width: min(100%, 62rem);
+  border: 1px solid #b1d6e3;
+  border-top: 0.35rem solid #0091b3;
+  background: #fff linear-gradient(150deg, #edf8fc, #fff 32%, #fff 74%, #edf8fc);
+  padding: clamp(1rem, 4vw, 2.75rem);
+  box-shadow: 0 1rem 2.5rem #152d4524;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.cert-documento .cert-marca {
+  font-weight: 800;
+  color: #07587d;
+}
+.cert-sello {
+  margin: 0.65rem auto;
+  color: #0088a6;
+}
+.cert-documento h1 {
+  color: #007491;
+  font-size: clamp(1.7rem, 5vw, 2.8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.cert-documento h2 {
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 750;
+  margin-block: 0.75rem;
+}
+.cert-documento h3 {
+  font-size: 1.2rem;
+  font-weight: 750;
+  margin-block: 0.6rem;
+}
+.cert-documento footer {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.65fr) minmax(0, 2fr);
+  align-items: end;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  margin-top: 1.5rem;
+  border-top: 1px solid #c4d5df;
+  padding-top: 1.1rem;
+  font-size: 0.83rem;
+}
+.cert-nota {
+  width: fit-content;
+  margin: 0.8rem auto;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: #e5f4fa;
+  color: #164e65;
+}
+.cert-nota strong {
+  margin-inline-start: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.cert-codigo img {
+  display: block;
+  margin: 0 auto 0.35rem;
+}
+.cert-codigo code {
+  color: #375269;
+  font-size: 0.68rem;
+}
+.cert-firmas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.cert-firmas li {
+  display: grid;
+  gap: 0.15rem;
+  width: min(100%, 14rem);
+  margin-inline: auto;
+}
+.cert-firmas span {
+  color: #375269;
+}
+.cert-firma-marca {
+  display: flex;
+  height: 3.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-bottom: 1px solid #8298ab;
+  color: #07587d;
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+.cert-firma-marca img {
+  max-width: 100%;
+  height: 2.75rem;
+  object-fit: contain;
+}
+.cert-app a {
+  color: #07587d;
+  text-decoration: underline;
+}
+.cert-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.6rem;
+}
+.cert-descargas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 1.6rem;
+  background: #162438;
+  padding: 0.35rem;
+  box-shadow: 0 0.3rem 1rem #17263925;
+}
+.cert-descargas button {
+  min-height: 2.6rem;
+  border-radius: 1.35rem;
+  background: #047994;
+}
+.cert-descargas button:hover:not(:disabled) {
+  background: #086882;
+}
+.cert-app button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+.cert-formatos {
+  display: flex;
+  padding-inline-end: 0.2rem;
+}
+.cert-formatos label {
+  position: relative;
+}
+.cert-formatos input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+.cert-formatos span {
+  display: block;
+  border-radius: 1rem;
+  padding: 0.42rem 0.68rem;
+  color: #cbdfeb;
+  font-size: 0.84rem;
+}
+.cert-formatos input:checked + span {
+  background: #3a5266;
+  color: #fff;
+  font-weight: 700;
+}
+.cert-formatos input:focus-visible + span,
+.cert-acciones :is(button, a):focus-visible {
+  outline: 2px solid #1686a3;
+  outline-offset: 2px;
+}
+.cert-acciones .cert-enlace-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  background: transparent;
+  color: #07587d;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.cert-enlace-accion:hover {
+  background: #dcecf4;
+}
+.cert-descarga-error {
+  flex-basis: 100%;
+  justify-content: center;
+}
+.cert-confeti {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media screen and (max-width: 35rem) {
+  .cert-documento footer {
+    grid-template-columns: 1fr;
+  }
+  .cert-codigo {
+    order: 1;
+  }
+}
+@page certificado {
+  size: A4 landscape;
+  margin: 10mm;
+}
+@media print {
+  .cert-app {
+    background: #fff;
+    padding: 0;
+    min-height: 0;
+  }
+  .cert-documento {
+    page: certificado;
+    break-inside: avoid;
+    width: 100%;
+    box-shadow: none;
+    print-color-adjust: exact;
+  }
+  .cert-acciones,
+  .cert-confeti {
+    display: none;
+  }
+}

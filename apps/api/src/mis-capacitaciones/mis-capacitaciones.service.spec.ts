@@ -29,6 +29,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
     usuario: { findFirst: jest.fn() },
     capacitacion: { findFirst: jest.fn() },
     asignacionCapacitacion: { findMany: jest.fn() },
+    asignacionTrabajador: { findMany: jest.fn() },
     avanceCapacitacion: { findMany: jest.fn() },
     historialPuesto: { findMany: jest.fn() },
   };
@@ -38,6 +39,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
   let servicio: MisCapacitacionesService;
   beforeEach(() => {
     jest.clearAllMocks();
+    db.asignacionTrabajador.findMany.mockResolvedValue([]);
     db.usuario.findFirst.mockResolvedValue({
       nombres: 'Juan',
       puestoId: 'operario',
@@ -324,6 +326,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
         empresaId: 'empresa',
         estado: 'PUBLISHED',
         OR: [
+          { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'juan' } } },
           { asignaciones: { some: { puestoId: 'operario' } } },
           {
             asignaciones: { some: { puestoId: { in: ['soldador'] } } },

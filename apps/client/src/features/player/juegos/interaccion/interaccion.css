@@ -56,6 +56,71 @@
   border-style: dashed;
 }
 
+.ht18-etiqueta,
+.ht18-pareja {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-inline-size: 0;
+}
+
+.ht18-etiqueta svg {
+  color: var(--accent-strong, currentColor);
+  flex: none;
+}
+
+.ht18-pareja-destino {
+  justify-content: space-between;
+}
+
+.ht18-pareja-destino > svg {
+  flex: none;
+  color: var(--muted-foreground, currentColor);
+}
+
+.ht18-marca-pareja {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  color: var(--curso-acento, var(--accent-strong, currentColor));
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--curso-activo, var(--card, Canvas));
+}
+
+.ht18-marca-pareja[data-color='1'] {
+  color: var(--curso-marca-ambar, var(--accent-strong, currentColor));
+}
+
+.ht18-marca-pareja[data-color='2'] {
+  color: var(--curso-correcta, var(--accent-strong, currentColor));
+}
+
+.ht18-opcion-pareja[data-asignada] .ht18-destino {
+  background: var(--curso-activo, var(--card, Canvas));
+  border-style: solid;
+}
+
+.ht18-fila-destino {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  border-radius: 0.55rem;
+}
+
+.ht18-fila-destino[data-sobre] {
+  outline: 2px solid var(--accent-strong, Highlight);
+  outline-offset: 2px;
+}
+
+.ht18-fila-destino[data-sobre] .ht18-destino {
+  background: var(--curso-activo, var(--card, Canvas));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ht18-zona {
     scroll-behavior: auto;

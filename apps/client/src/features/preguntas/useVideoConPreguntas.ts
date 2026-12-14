@@ -27,34 +27,37 @@ export function pausaPendiente(
   return elegida
 }
 
-/** URL firmada del video de una cápsula (se renueva sola antes de vencer). */
+/** Playlist HLS de una cápsula (espera el procesamiento y renueva las cookies firmadas). */
 export function useVideoCapsula(cursoId: string, capsulaId: string | null) {
   const [video, setVideo] = useState<VideoCapsulaDto | null>(null)
   const [error, setError] = useState('')
   useEffect(() => {
     if (!capsulaId) {
       setVideo(null)
+      setError('')
       return
     }
     let vivo = true
     let renovar: ReturnType<typeof setTimeout> | undefined
-    const cargar = () =>
-      materialApi<VideoCapsulaDto>(
-        `/api/capacitaciones/${cursoId}/capsulas/${capsulaId}/video`,
-      ).then(
-        (v) => {
-          if (!vivo) return
-          setVideo(v)
-          setError('')
-          renovar = setTimeout(
-            cargar,
-            Math.max(60_000, new Date(v.expiraEn).getTime() - Date.now() - 5 * 60_000),
-          )
-        },
-        (e) => {
-          if (vivo) setError(e instanceof Error ? e.message : 'No se pudo cargar el video.')
-        },
-      )
+    const cargar = async () => {
+      try {
+        const v = await materialApi<VideoCapsulaDto>(
+          `/api/capacitaciones/${cursoId}/capsulas/${capsulaId}/video`,
+        )
+        if (!vivo) return
+        setVideo(v)
+        setError('')
+        const espera =
+          v.estado === 'PROCESANDO'
+            ? 5000
+            : v.expiraEn
+              ? Math.max(60_000, new Date(v.expiraEn).getTime() - Date.now() - 5 * 60_000)
+              : 0
+        if (espera) renovar = setTimeout(() => void cargar(), espera)
+      } catch (e) {
+        if (vivo) setError(e instanceof Error ? e.message : 'No se pudo cargar el video.')
+      }
+    }
     setVideo(null)
     void cargar()
     return () => {

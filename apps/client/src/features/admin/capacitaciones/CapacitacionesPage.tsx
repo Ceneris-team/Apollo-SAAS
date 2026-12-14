@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { BookOpen, CircleHelp, Eye, FileUp, Layers, Plus, Users } from 'lucide-react'
+import {
+  BarChart3,
+  BookOpen,
+  CircleHelp,
+  Eye,
+  FileUp,
+  Layers,
+  Play,
+  Plus,
+  Settings,
+} from 'lucide-react'
 import type {
   CapacitacionDto,
   CrearCapacitacionRequestDto,
@@ -19,7 +29,7 @@ import { TituloPagina } from '../../../shared/components/layout/TituloPagina'
 import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { apiFetch, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
-import { AsignarPuestosModal } from './AsignarPuestosModal'
+import { abrirEnAplicacion, navegarEnAplicacion } from '../../../shared/lib/navegacion'
 
 const inicial = {
   titulo: '',
@@ -63,7 +73,6 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
   const [generando, setGenerando] = useState(false)
   const [errorIa, setErrorIa] = useState('')
   const solicitandoIa = useRef(false)
-  const [asignando, setAsignando] = useState<CapacitacionDto | null>(null)
   const [filtro, setFiltro] = useState<'TODAS' | EstadoCapacitacion>('TODAS')
   const visibles = filtro === 'TODAS' ? items : items.filter((i) => i.estado === filtro)
   const enviando = useRef(false)
@@ -387,7 +396,11 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
                   return (
                     <tr key={item.id} className="text-ds-text">
                       <td className="px-4 py-3">
-                        <a href={`${base}/capsulas`} className="flex items-center gap-3.5">
+                        <a
+                          href={`${base}/capsulas`}
+                          onClick={abrirEnAplicacion}
+                          className="flex items-center gap-3.5"
+                        >
                           <Mosaico>
                             <BookOpen />
                           </Mosaico>
@@ -414,31 +427,42 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
                           etiqueta={`Acciones de ${item.titulo}`}
                           acciones={[
                             {
+                              etiqueta: 'Configuración',
+                              icono: <Settings />,
+                              onSeleccionar: () => navegarEnAplicacion(`${base}/revision`),
+                            },
+                            {
                               etiqueta: 'Material',
                               icono: <FileUp />,
-                              onSeleccionar: () => window.location.assign(`${base}/materiales`),
+                              onSeleccionar: () => navegarEnAplicacion(`${base}/materiales`),
                             },
                             {
                               etiqueta: 'Cápsulas',
                               icono: <Layers />,
-                              onSeleccionar: () => window.location.assign(`${base}/capsulas`),
+                              onSeleccionar: () => navegarEnAplicacion(`${base}/capsulas`),
                             },
                             {
                               etiqueta: 'Preguntas',
                               icono: <CircleHelp />,
-                              onSeleccionar: () => window.location.assign(`${base}/preguntas`),
+                              onSeleccionar: () => navegarEnAplicacion(`${base}/preguntas`),
                             },
                             {
                               etiqueta: 'Recorrido',
                               icono: <Eye />,
-                              onSeleccionar: () => window.location.assign(`${base}/recorrido`),
+                              onSeleccionar: () => navegarEnAplicacion(`${base}/recorrido`),
                             },
-                            ...(sesion.role === 'ADMINISTRADOR_EMPRESA'
+                            {
+                              etiqueta: 'Vista previa del curso',
+                              icono: <Play />,
+                              onSeleccionar: () => navegarEnAplicacion(`${base}/vista-previa`),
+                            },
+                            ...(sesion.role === 'ADMINISTRADOR_EMPRESA' &&
+                            item.estado === 'PUBLISHED'
                               ? [
                                   {
-                                    etiqueta: 'Asignar a puestos',
-                                    icono: <Users />,
-                                    onSeleccionar: () => setAsignando(item),
+                                    etiqueta: 'Resultados',
+                                    icono: <BarChart3 />,
+                                    onSeleccionar: () => navegarEnAplicacion(`${base}/resultados`),
                                   },
                                 ]
                               : []),
@@ -453,7 +477,6 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
           </div>
         )}
       </section>
-      <AsignarPuestosModal capacitacion={asignando} onCerrar={() => setAsignando(null)} />
     </AdminLayout>
   )
 }

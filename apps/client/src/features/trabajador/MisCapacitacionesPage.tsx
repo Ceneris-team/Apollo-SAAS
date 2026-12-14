@@ -62,10 +62,6 @@ const URGENCIA = {
   },
 } as const
 
-/**
- * v2 (cápsula = módulo): el botón abre la vista del curso por módulos. Mientras no exista
- * la ejecución completa (otra HU), desde ahí se abren las diapositivas (DEF-16).
- */
 const abrirCurso = (c: MiCapacitacionDto) => window.location.assign(rutaCursoTrabajador(c.id))
 const AbrirCapacitacion = createContext<(c: MiCapacitacionDto) => void>(abrirCurso)
 
@@ -164,7 +160,7 @@ function Contenido({
         </h1>
         <p className="mt-1 text-[15px] text-ds-text-secondary">
           {vista === 'progreso'
-            ? 'Tus notas, intentos y constancias de las capacitaciones aprobadas.'
+            ? 'Consulta tu avance y los certificados de tus cursos aprobados.'
             : data.trabajador.puesto
               ? `Asignadas a tu puesto: ${data.trabajador.puesto}. Primero las que vencen antes.`
               : 'Tus capacitaciones'}
@@ -400,14 +396,16 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                       {c.aprobadoEn ? fechaCortaEnLima(c.aprobadoEn) : '—'}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <Button
-                        variante="secondary"
-                        className="h-9 px-4 text-[13px]"
-                        onClick={() => descargarConstancia(c)}
-                      >
-                        <Download aria-hidden />
-                        Constancia de muestra
-                      </Button>
+                      {c.certificadoCodigo ? (
+                        <Button variante="secondary" className="h-9 px-4 text-[13px]" asChild>
+                          <a href={`/certificados/${c.certificadoCodigo}/documento`}>
+                            <Download aria-hidden />
+                            Ver certificado
+                          </a>
+                        </Button>
+                      ) : (
+                        '—'
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -613,24 +611,6 @@ function Continuar({ c }: { c: MiCapacitacionDto }) {
   )
 }
 
-function descargarConstancia(curso: MiCapacitacionDto) {
-  const persona = obtenerUsuarioSesion()?.username ?? 'Participante'
-  const lineas = [
-    'Constancia de muestra — sin validez oficial',
-    `Participante: ${persona}`,
-    `Capacitación: ${curso.titulo}`,
-  ]
-  if (curso.aprobadoEn) lineas.push(`Aprobación: ${fechaCorta(curso.aprobadoEn)}`)
-  const url = URL.createObjectURL(
-    new Blob([lineas.join('\r\n')], { type: 'text/plain;charset=utf-8' }),
-  )
-  const enlace = document.createElement('a')
-  enlace.href = url
-  enlace.download = `constancia-demo-${curso.id}.txt`
-  enlace.click()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-
 function Tarjeta({ c }: { c: MiCapacitacionDto }) {
   const abrir = useContext(AbrirCapacitacion)
   const u = c.urgencia ? URGENCIA[c.urgencia] : null
@@ -731,6 +711,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
             {c.nota.mejor === null
               ? 'Sin nota aún'
               : `Nota ${nota(c.nota.mejor)} · mínima ${nota(c.nota.minima)}`}
+            {c.completadoEn && ' · Completada'}
           </span>
         )}
         <span className="font-bold tabular-nums text-ds-text">{c.avance.porcentaje}%</span>
@@ -747,12 +728,14 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           Consulta con tu supervisor para habilitar un nuevo intento.
         </p>
       )}
-      {(aprobada || accion) && (
+      {(c.certificadoCodigo || accion) && (
         <div className="flex flex-wrap gap-2">
-          {aprobada && (
-            <Button variante="secondary" className="h-10" onClick={() => descargarConstancia(c)}>
-              <Download aria-hidden />
-              Constancia de muestra
+          {c.certificadoCodigo && (
+            <Button variante="secondary" className="h-10" asChild>
+              <a href={`/certificados/${c.certificadoCodigo}/documento`}>
+                <Download aria-hidden />
+                Ver certificado
+              </a>
             </Button>
           )}
           {accion && (

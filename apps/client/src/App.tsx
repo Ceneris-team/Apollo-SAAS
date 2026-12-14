@@ -25,10 +25,17 @@ import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
 import { useVigilanteSesion } from './shared/hooks/useVigilanteSesion'
 import { esRol, INICIO } from './shared/lib/espacios'
 import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
+import { useRutaActual } from './shared/lib/navegacion'
+import { GestionCursoPage } from './features/admin/capacitaciones/ResultadosCurso'
 
+const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
+const CertificadoPage = lazy(() => import('./features/certificados/CertificadoPage'))
 const PracticaInteraccionPage = import.meta.env.DEV
   ? lazy(() => import('./features/player/juegos/PracticaInteraccionPage'))
+  : null
+const PracticaMotorPage = import.meta.env.DEV
+  ? lazy(() => import('./features/player/juegos/PracticaMotorPage'))
   : null
 
 function Redirigir({ destino }: { destino: string }) {
@@ -76,28 +83,68 @@ function RutaPrivada({ ruta }: { ruta: string }) {
     return <Redirigir destino="/trabajador/capacitaciones" />
   if (ruta !== inicio && !ruta.startsWith(`${inicio}/`)) return <Redirigir destino={inicio} />
 
-  // DEF-16: el trabajador abre el visor desde «Mis capacitaciones» (/trabajador/…).
-  const visor = ruta.match(
-    /^\/(?:admin|supervisor|trabajador)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+  const consulta = ruta.match(
+    /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
   )
-  if (visor)
+  if (consulta && new URLSearchParams(window.location.search).get('consulta') === '1')
     return (
-      <Suspense fallback={<div className="fixed inset-0 bg-[#0b1220]" />}>
-        <VisorDiapositivasPage key={visor[2]} cursoId={visor[1]} capsulaId={visor[2]} />
+      <Suspense fallback={<p role="status">Cargando diapositivas…</p>}>
+        <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
       </Suspense>
     )
-  // v2: curso del trabajador por módulos (cápsula = módulo).
-  const cursoTrabajador = ruta.match(/^\/trabajador\/capacitaciones\/([0-9a-f-]{36})$/i)
+
+  const cursoTrabajador = ruta.match(
+    /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})(?:\/capsulas\/([0-9a-f-]{36})\/(?:juego|pantalla|diapositivas))?$/i,
+  )
   if (cursoTrabajador)
-    return <CursoModulosPage key={cursoTrabajador[1]} cursoId={cursoTrabajador[1]} />
+    return (
+      <CursoModulosPage
+        key={ruta}
+        cursoId={cursoTrabajador[1]}
+        capsulaInicial={cursoTrabajador[2]}
+      />
+    )
+  const autorJuego = ruta.match(
+    /^\/(?:admin|supervisor|superadmin)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/juego$/i,
+  )
+  if (autorJuego)
+    return (
+      <Suspense fallback={<p role="status">Cargando revisión…</p>}>
+        <JuegoAutorPage
+          key={autorJuego[2]}
+          cursoId={autorJuego[1]}
+          capsulaId={autorJuego[2]}
+          puedePublicar={usuario.role === 'ADMINISTRADOR_EMPRESA' || usuario.role === 'SUPERADMIN'}
+          plataforma={usuario.role === 'SUPERADMIN'}
+        />
+      </Suspense>
+    )
+
+  const vistaPrevia = ruta.match(
+    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})(?:\/vista-previa|\/capsulas\/([0-9a-f-]{36})\/(?:pantalla|diapositivas|juego\/vista-previa))$/i,
+  )
+  if (vistaPrevia)
+    return (
+      <RecorridoPage
+        key={ruta}
+        cursoId={vistaPrevia[1]}
+        vistaPreviaInicial={{ capsulaId: vistaPrevia[2] }}
+      />
+    )
   const curso = ruta.match(
-    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas)$/i,
+    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas|revision|resultados)$/i,
   )
   if (curso) {
-    const [, id, seccion] = curso
+    const [, espacio, id, seccion] = curso
     if (seccion === 'materiales') return <MaterialesPage key={id} cursoId={id} />
     if (seccion === 'capsulas') return <CapsulasPage key={id} cursoId={id} />
     if (seccion === 'preguntas') return <PreguntasPage key={id} cursoId={id} />
+    if (seccion === 'revision' || seccion === 'resultados') {
+      const rol = espacio === 'admin' ? 'ADMINISTRADOR_EMPRESA' : 'SUPERVISOR'
+      if (seccion === 'resultados' && rol !== 'ADMINISTRADOR_EMPRESA')
+        return <Redirigir destino={`/${espacio}/capacitaciones/${id}/recorrido`} />
+      return <GestionCursoPage key={id} cursoId={id} rol={rol} seccion={seccion} />
+    }
     return <RecorridoPage key={id} cursoId={id} />
   }
 
@@ -125,7 +172,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
     case '/supervisor/equipo':
       return <EquipoPage />
     case '/supervisor/capacitaciones':
-      return <ReportesPage rol="SUPERVISOR" capacitaciones />
+      return <CapacitacionesPage />
     case '/supervisor/reportes':
       return <ReportesPage rol="SUPERVISOR" />
     case '/supervisor/archivos':
@@ -146,7 +193,27 @@ function RutaPrivada({ ruta }: { ruta: string }) {
 }
 
 export default function App() {
-  const ruta = window.location.pathname.replace(/\/+$/, '') || '/'
+  const ruta = useRutaActual()
+  const certificado = ruta.match(/^\/certificados(?:\/([^/]+)(\/documento)?)?$/)
+  if (certificado)
+    return (
+      <Suspense fallback={<p role="status">Cargando certificado…</p>}>
+        <CertificadoPage
+          codigo={
+            certificado[1] ??
+            new URLSearchParams(window.location.search).get('codigo')?.trim() ??
+            ''
+          }
+          documento={!!certificado[2]}
+        />
+      </Suspense>
+    )
+  if (PracticaMotorPage && ruta === '/dev/ht-17')
+    return (
+      <Suspense fallback={<p role="status">Cargando la práctica…</p>}>
+        <PracticaMotorPage />
+      </Suspense>
+    )
   if (PracticaInteraccionPage && ruta === '/dev/ht-18')
     return (
       <Suspense fallback={<p role="status">Cargando la práctica…</p>}>

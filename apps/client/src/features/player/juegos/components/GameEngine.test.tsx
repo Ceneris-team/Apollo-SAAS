@@ -1,0 +1,93 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, expect, test, vi } from 'vitest'
+import fixtures from '../../../../../../worker/fixtures/plantillas-juego.json'
+import { GameEngine } from './GameEngine'
+import { GameReview } from './GameReview'
+import { evaluateGame, normalizeEvaluationContent } from '@apollo/schemas'
+
+const ordenPublico = {
+  ...fixtures.orden,
+  data: { steps: fixtures.orden.data.pasos.map(({ id, texto }) => ({ id, texto })) },
+}
+const documento = { ...fixtures.documento, data: { ...fixtures.documento.data, pages: 2 } }
+
+const pdf = vi.hoisted(() => ({
+  numPages: 2,
+  getPage: vi.fn(async () => ({
+    getViewport: () => ({ width: 600, height: 340 }),
+    render: () => ({ promise: Promise.resolve(), cancel: vi.fn() }),
+  })),
+}))
+
+vi.mock('pdfjs-dist', () => ({
+  GlobalWorkerOptions: {},
+  getDocument: () => ({ promise: Promise.resolve(pdf), destroy: async () => {} }),
+}))
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
+
+test('muestra errores de contrato, versión o contenido sin montar una actividad', () => {
+  const onComplete = vi.fn()
+  const view = render(<GameEngine payload={null} onComplete={onComplete} />)
+  expect(screen.getByRole('alert').textContent).toMatch(/JSON/)
+
+  view.rerender(
+    <GameEngine payload={{ ...ordenPublico, version: '2.0' }} onComplete={onComplete} />,
+  )
+  expect(screen.getByRole('alert').textContent).toMatch(/drag_drop_blocks:2.0/)
+
+  view.rerender(<GameEngine payload={{ ...documento, assets: {} }} onComplete={onComplete} />)
+  expect(screen.getByRole('alert').textContent).toMatch(/data\.documentAsset/)
+  expect(onComplete).not.toHaveBeenCalled()
+})
+
+test('permite mover un bloque y envía solo el orden elegido una vez', () => {
+  const onComplete = vi.fn()
+  render(<GameEngine payload={ordenPublico} onComplete={onComplete} />)
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Verificar que el equipo esté desenergizado' }),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Posición 3' }))
+  const verify = screen.getByRole('button', { name: 'Verificar orden' })
+  fireEvent.click(verify)
+  fireEvent.click(verify)
+
+  expect(onComplete).toHaveBeenCalledExactlyOnceWith(['apagar', 'bloquear', 'verificar'])
+})
+
+test('envía la finalización después de renderizar la última página del PDF', async () => {
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+    {} as CanvasRenderingContext2D,
+  )
+  const onComplete = vi.fn()
+  render(<GameEngine payload={documento} onComplete={onComplete} />)
+
+  await screen.findByRole('img', { name: 'Página 1 del PDF' })
+  expect(onComplete).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
+  await screen.findByRole('img', { name: 'Página 2 del PDF' })
+  expect(onComplete).toHaveBeenCalledExactlyOnceWith({ lastPage: 2 })
+})
+
+test('muestra solo los errores devueltos con su respuesta y explicación', () => {
+  const privado = normalizeEvaluationContent({
+    type: 'ordenar',
+    version: 1,
+    content: {
+      steps: [
+        { id: 'a', text: 'Cortar', explanation: 'Evita descargas' },
+        { id: 'b', text: 'Bloquear', explanation: 'Evita reconexiones' },
+        { id: 'c', text: 'Verificar', explanation: 'Confirma el corte' },
+      ],
+    },
+  })
+  render(<GameReview result={evaluateGame(privado, ['a', 'c', 'b'])} />)
+  expect(screen.getAllByRole('listitem')).toHaveLength(2)
+  expect(screen.queryByText('Evita descargas')).toBeNull()
+  expect(screen.getByText('Evita reconexiones')).toBeTruthy()
+  expect(screen.getAllByText('Respuesta correcta')).toHaveLength(2)
+})

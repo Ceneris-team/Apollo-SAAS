@@ -14,7 +14,13 @@ import {
 } from '../capacitaciones/acceso';
 import type { Prisma } from '../generated/prisma/client';
 import { ActualizarCapsulaDto, CrearCapsulaDto, ReordenarCapsulasDto } from './capsulas.dto';
-import { contenidoCapsula, MAX_CAPSULAS, validarOrden, type RangoEntrada } from './politica';
+import {
+  contenidoCapsula,
+  esPantalla,
+  MAX_CAPSULAS,
+  validarOrden,
+  type RangoEntrada,
+} from './politica';
 import { dentroDelFragmento, type Fragmento } from '../preguntas/politica';
 
 const NO_EDITABLE =
@@ -39,9 +45,11 @@ function publica(c: CapsulaConMaterial) {
   };
 }
 function rango(dto: RangoEntrada): RangoEntrada {
-  const { inicioSeg, finSeg, desde, hasta } = dto;
+  const { inicioSeg, finSeg, desde, hasta, pantalla } = dto;
   return Object.fromEntries(
-    Object.entries({ inicioSeg, finSeg, desde, hasta }).filter(([, v]) => v !== undefined),
+    Object.entries({ inicioSeg, finSeg, desde, hasta, pantalla }).filter(
+      ([, v]) => v !== undefined,
+    ),
   );
 }
 
@@ -54,7 +62,7 @@ async function resguardarPreguntas(
   tx: Tx,
   capsulaId: string,
   cursoId: string,
-  fueraDe: (segundo: number) => boolean,
+  fueraDe: (segundo: number | null) => boolean,
   desanclar = false,
 ) {
   const ancladas = await tx.pregunta.findMany({
@@ -62,7 +70,7 @@ async function resguardarPreguntas(
     orderBy: { segundo: 'asc' },
     select: { id: true, enunciado: true, segundo: true },
   });
-  const afectadas = ancladas.filter((p) => fueraDe(p.segundo!));
+  const afectadas = ancladas.filter((p) => fueraDe(p.segundo));
   if (!afectadas.length) return;
   if (!desanclar) {
     throw new ConflictException({
@@ -70,9 +78,9 @@ async function resguardarPreguntas(
       codigo: 'PREGUNTAS_ANCLADAS',
       message:
         afectadas.length === 1
-          ? 'Una pregunta del video quedaría fuera de la cápsula. Desánclala para continuar.'
-          : `${afectadas.length} preguntas del video quedarían fuera de la cápsula. Desánclalas para continuar.`,
-      preguntas: afectadas.map((p) => ({ id: p.id, enunciado: p.enunciado, segundo: p.segundo! })),
+          ? 'Una pregunta quedaría fuera de la cápsula. Desánclala para continuar.'
+          : `${afectadas.length} preguntas quedarían fuera de la cápsula. Desánclalas para continuar.`,
+      preguntas: afectadas,
     });
   }
   await tx.pregunta.updateMany({
@@ -192,7 +200,11 @@ export class CapsulasService {
     if (!actual) throw new NotFoundException('Cápsula no encontrada.');
     const materialId = dto.materialId ?? actual.materialId;
     // Al cambiar de material el rango anterior deja de tener sentido: se parte del archivo completo.
-    const base = materialId === actual.materialId ? (actual.contenido as RangoEntrada) : {};
+    const base = esPantalla(actual.contenido)
+      ? { pantalla: actual.contenido }
+      : materialId === actual.materialId
+        ? (actual.contenido as RangoEntrada)
+        : {};
     const contenido = contenidoCapsula(actual.tipo, await this.material(cursoId, materialId), {
       ...base,
       ...rango(dto),
@@ -215,7 +227,7 @@ export class CapsulasService {
           tx,
           id,
           cursoId,
-          (seg) => !mismoMaterial || !dentroDelFragmento(seg, nuevo),
+          (seg) => seg !== null && (!mismoMaterial || !dentroDelFragmento(seg, nuevo)),
           dto.desanclarPreguntas,
         );
       }
@@ -265,11 +277,14 @@ export class CapsulasService {
   /** Recorrido en el orden guardado, como lo verá el trabajador. */
   async recorrido(s: UsuarioSesion, cursoId: string) {
     const curso = await this.curso(s, cursoId);
-    const capsulas = await this.db.capsula.findMany({
-      where: { capacitacionId: cursoId },
-      orderBy: { orden: 'asc' },
-      include: conMaterial,
-    });
+    const [capsulas, preguntasSueltas] = await Promise.all([
+      this.db.capsula.findMany({
+        where: { capacitacionId: cursoId },
+        orderBy: { orden: 'asc' },
+        include: conMaterial,
+      }),
+      this.db.pregunta.count({ where: { capacitacionId: cursoId, capsulaId: null } }),
+    ]);
     const duracionVideoSeg = capsulas.reduce((total, c) => {
       const v = c.contenido as { inicioSeg?: number; finSeg?: number };
       return c.tipo === 'VIDEO' && v.finSeg !== undefined && v.inicioSeg !== undefined
@@ -279,6 +294,11 @@ export class CapsulasService {
     return {
       capacitacion: { id: curso.id, titulo: curso.titulo },
       duracionVideoSeg: Math.round(duracionVideoSeg * 1000) / 1000,
+      ...(preguntasSueltas ? { preguntasSueltas } : {}),
+      opcionesReproductor: {
+        permitirRetroceder: curso.permitirRetroceder,
+        permitirRepetirJuegos: curso.permitirRepetirJuegos,
+      },
       pasos: capsulas.map((c) => {
         const { actualizadoEn: _, ...paso } = publica(c);
         return paso;
