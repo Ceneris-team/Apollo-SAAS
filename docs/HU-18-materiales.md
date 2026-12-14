@@ -11,6 +11,7 @@ Estado: implementación local con pruebas automatizadas aprobadas al 01/12/2026.
 - Al perder conexión se reintenta y se conservan partes confirmadas. Una parte interrumpida se transmite de nuevo. Después de cerrar la página hay que seleccionar el mismo archivo; se comprueban nombre, tamaño y hashes.
 - Estados persistentes: INICIANDO, SUBIENDO, COMPLETANDO, PROCESANDO, LISTO, ERROR, CANCELADO. La fila de base de datos es la cola durable; un worker con concesión temporal recupera trabajos tras un reinicio. No requiere SQS.
 - El procesador corre en un proceso separado y valida estructura básica: páginas PDF, diapositivas PPTX, contenedor PPT, pista y duración de video mediante ffprobe. No convierte formatos ni analiza contenido con IA. «Listo» no aprueba la capacitación.
+- HT-12 añade una fase de transcodificación de video independiente del estado base del material. Ver [HT-12-video-hls.md](./HT-12-video-hls.md) para el flujo HLS, permisos y configuración segura de CloudFront.
 
 ## Preparación local
 
@@ -63,12 +64,12 @@ Correcciones realizadas: separar verificación local del avance de transferencia
 
 Alcance de la evidencia: estas pruebas no certifican una transferencia real de 1 GB ni un corte de red físico desde el navegador. No se ha completado una prueba de aceptación de los cinco formatos de extremo a extremo. La regla S3 para abortar cargas incompletas a los 7 días está documentada, pero su aplicación no ha sido comprobada.
 
-| Criterio | Prueba real antes del merge |
-| --- | --- |
-| CA1 | Subir un archivo válido de cada formato; comprobar progreso y porcentaje de bytes transmitidos. |
-| CA2 | Subir un video mayor de 32 MiB, cortar red tras la primera parte, recuperar red; verificar que no se retransmite la parte confirmada. Repetir cerrando y abriendo la página y seleccionando el original. |
-| CA3 | Configurar límite menor por empresa y probar un byte por encima, el valor exacto y una empresa distinta; repetir el rechazo llamando directamente a la API. Probar 1 GB real para rendimiento. |
-| CA4 | Comprobar Procesando → Listo con material válido y Procesando → Error con archivo corrupto/renombrado; verificar motivo. Reiniciar API durante procesamiento y comprobar recuperación. |
-| Permisos | Probar trabajador, supervisor ajeno, otra empresa y curso en revisión. Deben denegarse en API. |
+| Criterio | Prueba real antes del merge                                                                                                                                                                              |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CA1      | Subir un archivo válido de cada formato; comprobar progreso y porcentaje de bytes transmitidos.                                                                                                          |
+| CA2      | Subir un video mayor de 32 MiB, cortar red tras la primera parte, recuperar red; verificar que no se retransmite la parte confirmada. Repetir cerrando y abriendo la página y seleccionando el original. |
+| CA3      | Configurar límite menor por empresa y probar un byte por encima, el valor exacto y una empresa distinta; repetir el rechazo llamando directamente a la API. Probar 1 GB real para rendimiento.           |
+| CA4      | Comprobar Procesando → Listo con material válido y Procesando → Error con archivo corrupto/renombrado; verificar motivo. Reiniciar API durante procesamiento y comprobar recuperación.                   |
+| Permisos | Probar trabajador, supervisor ajeno, otra empresa y curso en revisión. Deben denegarse en API.                                                                                                           |
 
 Las pruebas aprobadas no garantizan ausencia absoluta de bugs. Los pendientes anteriores deben registrarse al revisar el merge. No versionar .env ni credenciales AWS.

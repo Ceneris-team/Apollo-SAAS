@@ -1,10 +1,23 @@
-import { ConflictException, ForbiddenException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import type { UsuarioSesion } from '../auth/decoradores';
 import type { Prisma } from '../generated/prisma/client';
 import type { PrismaService } from '../prisma/prisma.service';
 
 /** Estados en los que el creador puede modificar material y recorrido. */
 export const ESTADOS_EDITABLES = ['DRAFT', 'OBSERVED'] as const;
+
+export async function bloquearCursoPublicado(
+  tx: Prisma.TransactionClient,
+  cursoId: string,
+  empresaId: string,
+) {
+  const publicado = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM capacitaciones
+    WHERE id = ${cursoId}::uuid AND empresa_id = ${empresaId}::uuid AND estado = 'PUBLISHED'
+    FOR SHARE
+  `;
+  if (!publicado.length) throw new NotFoundException('La capacitación ya no está publicada.');
+}
 
 /** Administrador: capacitaciones de su empresa. Supervisor: solo las que creó. */
 export function filtroCapacitacion(s: UsuarioSesion, id: string) {
@@ -61,7 +74,7 @@ export function filtroCapacitacionTrabajador(
     empresaId: s.empresaId,
     estado: 'PUBLISHED',
     OR: [
-      ...(puestos.actual ? [{ asignaciones: { some: { puestoId: puestos.actual } } }] : []),
+      ...asignacionesVigentes(s.empresaId, s.id, puestos.actual),
       ...(puestos.anteriores.length
         ? [
             {
@@ -72,6 +85,17 @@ export function filtroCapacitacionTrabajador(
         : []),
     ],
   };
+}
+
+export function asignacionesVigentes(
+  empresaId: string,
+  usuarioId: string,
+  puestoId: string | null,
+): Prisma.CapacitacionWhereInput[] {
+  return [
+    { asignacionesDirectas: { some: { empresaId, usuarioId } } },
+    ...(puestoId ? [{ asignaciones: { some: { puestoId } } }] : []),
+  ];
 }
 
 export function esEditable(estado: string) {

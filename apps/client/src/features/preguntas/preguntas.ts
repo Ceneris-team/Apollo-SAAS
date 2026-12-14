@@ -54,6 +54,7 @@ export interface Borrador {
   esVerdadera: boolean | null
   explicacion: string
   enVideo: boolean
+  enPantalla?: boolean
   capsulaId: string
   segundo: number | null
 }
@@ -88,7 +89,8 @@ export function borradorDe(p: PreguntaDto): Borrador {
       : p.opciones.map((o) => nuevaOpcion(o.texto, o.correcta)),
     esVerdadera: vf ? (p.opciones.find((o) => o.id === 'v')?.correcta ?? null) : null,
     explicacion: p.explicacion,
-    enVideo: !!p.capsulaId,
+    enVideo: !!p.capsulaId && p.segundo !== null,
+    enPantalla: !!p.capsulaId && p.segundo === null,
     capsulaId: p.capsulaId ?? '',
     segundo: p.segundo,
   }
@@ -155,6 +157,7 @@ export function validar(
         e.momento = `Muy cerca de otra pregunta (en ${tiempoCorto(cercana)}). Deja al menos ${REGLAS.separacionSeg} segundos.`
     }
   }
+  if (b.enPantalla && !b.capsulaId) e.momento = 'Elige la pantalla.'
   return e
 }
 
@@ -167,7 +170,7 @@ export function cuerpo(b: Borrador, version: number): GuardarPreguntaDto {
       ? { esVerdadera: !!b.esVerdadera }
       : { opciones: b.opciones.map((o) => ({ texto: o.texto.trim(), correcta: o.correcta })) }),
     explicacion: b.explicacion.trim(),
-    capsulaId: b.enVideo ? b.capsulaId : null,
+    capsulaId: b.enVideo || b.enPantalla ? b.capsulaId : null,
     segundo: b.enVideo ? b.segundo : null,
     version,
   }

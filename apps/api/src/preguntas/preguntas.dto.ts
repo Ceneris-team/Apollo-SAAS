@@ -63,3 +63,13 @@ export class VersionPreguntasDto {
   @Min(0, { message: MSJ_VERSION_PREGUNTAS })
   version!: number;
 }
+
+export class OrdenPreguntasDto {
+  @IsInt()
+  @Min(0)
+  version!: number;
+
+  @IsArray()
+  @IsUUID('all', { each: true })
+  ids!: string[];
+}

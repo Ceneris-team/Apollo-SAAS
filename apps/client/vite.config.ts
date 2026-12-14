@@ -25,10 +25,15 @@ export default defineConfig({
       }),
   ],
   build: { sourcemap: subirSourceMaps ? 'hidden' : false },
-  optimizeDeps: { include: ['@apollo/schemas'] },
   resolve: {
-    // Alias `@/` → `src/` (lo usan los componentes de shadcn/ui y components.json).
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    alias: [
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      // Evita que Vite sirva una copia optimizada antigua después de recompilar el workspace.
+      {
+        find: /^@apollo\/schemas$/,
+        replacement: fileURLToPath(new URL('../../packages/schemas/src/index.ts', import.meta.url)),
+      },
+    ],
   },
   server: {
     proxy: {

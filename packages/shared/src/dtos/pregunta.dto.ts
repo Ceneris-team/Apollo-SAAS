@@ -16,7 +16,7 @@ export interface PreguntaDto {
   enunciado: string
   opciones: OpcionPreguntaDto[]
   explicacion: string
-  /** Cápsula de VIDEO donde se pausa el video; null si la pregunta está suelta en el banco. */
+  /** Cápsula de video o pantalla propia; null si la pregunta está suelta en el banco. */
   capsulaId: string | null
   /** Segundo absoluto del material de video (dentro del fragmento de la cápsula). */
   segundo: number | null
@@ -50,6 +50,7 @@ export interface PreguntasDto {
   limites: LimitesPreguntasDto
   preguntas: PreguntaDto[]
   capsulasVideo: CapsulaVideoParaPreguntaDto[]
+  capsulasPantalla?: { id: string; titulo: string; orden: number }[]
 }
 
 /**
@@ -74,5 +75,5 @@ export interface ConflictoPreguntasAncladasDto {
   statusCode: 409
   codigo: 'PREGUNTAS_ANCLADAS'
   message: string
-  preguntas: Array<{ id: string; enunciado: string; segundo: number }>
+  preguntas: Array<{ id: string; enunciado: string; segundo: number | null }>
 }

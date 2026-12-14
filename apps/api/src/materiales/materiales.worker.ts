@@ -125,6 +125,8 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
                 ? 'PENDIENTE'
                 : 'NO_APLICA',
               renderIntentos: 0,
+              videoEstado: ['mp4', 'mov'].includes(m.extension) ? 'PENDIENTE' : 'NO_APLICA',
+              videoIntentos: 0,
             },
           }),
         );

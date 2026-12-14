@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import type { AvanceVideoDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
+import type { AvanceVideoActualDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
 import {
   destinoBusqueda,
@@ -10,10 +10,6 @@ import {
   type Fragmento,
   type Lectura,
 } from './bloqueoAdelanto'
-
-export interface AvanceInicial extends AvanceVideoDto {
-  registra: boolean
-}
 
 export type Aviso = 'adelanto' | 'resincronizado' | null
 
@@ -27,15 +23,16 @@ const redondear = (s: number) => Math.round(s * 1000) / 1000
  */
 export function useReproductorTrabajador({
   ref,
-  url,
+  activo,
   fragmento,
   inicial,
   rutaAvance,
 }: {
   ref: RefObject<HTMLVideoElement | null>
-  url: string | null
+  /** El elemento <video> está montado con su fuente. */
+  activo: boolean
   fragmento: Fragmento | null
-  inicial: AvanceInicial | null
+  inicial: AvanceVideoActualDto | null
   rutaAvance: string
 }) {
   const [maximo, setMaximo] = useState(0)
@@ -53,7 +50,8 @@ export function useReproductorTrabajador({
   const ultimoEnvioRef = useRef(0)
   const enVueloRef = useRef(false)
   const pendienteRef = useRef(false)
-  const restaurarRef = useRef<{ t: number; reproducir: boolean } | null>(null)
+  /** Cargas del archivo: al renovar la fuente (firma nueva) se retoma donde iba. */
+  const cargasRef = useRef(0)
   const iniciadoRef = useRef(false)
 
   const fijarMaximo = useCallback((valor: number) => {
@@ -129,17 +127,9 @@ export function useReproductorTrabajador({
     [fragmento, rutaAvance, ref, fijarMaximo],
   )
 
-  // Fuente del video: se cambia a mano para conservar la posición al renovar la firma.
   useEffect(() => {
     const v = ref.current
-    if (!v || !url) return
-    if (v.currentSrc) restaurarRef.current = { t: v.currentTime, reproducir: !v.paused }
-    v.src = url
-  }, [ref, url])
-
-  useEffect(() => {
-    const v = ref.current
-    if (!v || !fragmento) return
+    if (!activo || !v || !fragmento || !inicial) return
     v.disablePictureInPicture = true
     v.disableRemotePlayback = true
     v.setAttribute('controlslist', 'nodownload noplaybackrate noremoteplayback')
@@ -147,14 +137,12 @@ export function useReproductorTrabajador({
     const leer = () => ({ t: v.currentTime, reloj: performance.now() })
 
     const alCargar = () => {
-      const restaurar = restaurarRef.current
-      restaurarRef.current = null
-      const destino = restaurar
-        ? Math.min(restaurar.t, maximoRef.current)
+      const recarga = cargasRef.current++ > 0
+      const destino = recarga
+        ? Math.min(Math.max(lecturaRef.current.t, fragmento.inicioSeg), maximoRef.current)
         : posicionInicial(maximoRef.current, completadaRef.current, fragmento)
       v.currentTime = destino
       lecturaRef.current = { t: destino, reloj: performance.now() }
-      if (restaurar?.reproducir) void v.play().catch(() => undefined)
     }
 
     const alBuscar = () => {
@@ -167,7 +155,8 @@ export function useReproductorTrabajador({
     }
 
     const alAvanzar = () => {
-      if (v.seeking) return
+      // Sin metadatos (la fuente se está renovando) el reloj marca 0: no es una lectura real.
+      if (v.seeking || v.readyState < 1) return
       const actual = leer()
       const nuevo = maximoTrasLectura(lecturaRef.current, actual, maximoRef.current, fragmento)
       lecturaRef.current = actual
@@ -209,6 +198,7 @@ export function useReproductorTrabajador({
     }
 
     v.addEventListener('loadedmetadata', alCargar)
+    if (v.readyState >= 1) alCargar()
     v.addEventListener('seeking', alBuscar)
     v.addEventListener('timeupdate', alAvanzar)
     v.addEventListener('ended', alTerminar)
@@ -230,7 +220,7 @@ export function useReproductorTrabajador({
       window.removeEventListener('pagehide', alSalir)
       document.removeEventListener('visibilitychange', alOcultar)
     }
-  }, [ref, fragmento, enviar, fijarMaximo])
+  }, [ref, activo, fragmento, inicial, enviar, fijarMaximo])
 
   return {
     maximo,

@@ -23,17 +23,25 @@ export class CapacitacionesService {
         throw new ForbiddenException('No tienes permiso para consultar capacitaciones');
       }
       return this.prisma.capacitacion.findMany({
+        omit: { observacionesRevision: true, publicadaPorId: true, publicadaEn: true },
         where: {
           empresaId: sesion.empresaId,
           estado: 'PUBLISHED',
-          asignaciones: {
-            some: {
-              puesto: {
-                empresaId: sesion.empresaId,
-                usuarios: { some: { id: sesion.id, empresaId: sesion.empresaId } },
+          OR: [
+            {
+              asignacionesDirectas: { some: { empresaId: sesion.empresaId, usuarioId: sesion.id } },
+            },
+            {
+              asignaciones: {
+                some: {
+                  puesto: {
+                    empresaId: sesion.empresaId,
+                    usuarios: { some: { id: sesion.id, empresaId: sesion.empresaId } },
+                  },
+                },
               },
             },
-          },
+          ],
         },
         orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
       });

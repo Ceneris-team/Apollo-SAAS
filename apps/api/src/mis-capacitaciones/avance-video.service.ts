@@ -7,14 +7,15 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import type { UsuarioSesion } from '../auth/decoradores';
-import { filtroCapacitacionTrabajador, puestosDelTrabajador } from '../capacitaciones/acceso';
-import { firmarVideoCapsula } from '../capsulas/video.service';
+import {
+  asignacionesVigentes,
+  filtroCapacitacionTrabajador,
+  puestosDelTrabajador,
+} from '../capacitaciones/acceso';
 import type { Prisma } from '../generated/prisma/client';
-import { AlmacenMaterial } from '../materiales/almacen';
 import { PrismaService } from '../prisma/prisma.service';
 import { validarAvance, type EstadoAvance, type Fragmento } from './avance-video';
 import { MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
-import { estadoDe, puedeContinuar } from './politica';
 
 export const MSJ_AVANCE_RECHAZADO =
   'El avance no coincide con el tiempo de reproducción: solo cuenta lo que realmente viste.';
@@ -27,69 +28,68 @@ type FilaAvance = {
 };
 
 /**
- * HU-45: reproductor de video del trabajador. El servidor es el único que decide
- * cuánto vio: el cliente solo informa su posición y se acepta si cabe en el
- * tiempo real transcurrido. No existe un «marcar como visto».
+ * HU-45: avance del trabajador en las cápsulas de video. El servidor es el único
+ * que decide cuánto vio: el reproductor solo informa su posición y se acepta si
+ * cabe en el tiempo real transcurrido. No existe un «marcar como visto»: el
+ * cierre del curso exige este registro (CierreCursoService.finalizar).
  */
 @Injectable()
 export class AvanceVideoService {
   private readonly log = new Logger(AvanceVideoService.name);
 
-  constructor(
-    private readonly db: PrismaService,
-    private readonly almacen: AlmacenMaterial,
-  ) {}
+  constructor(private readonly db: PrismaService) {}
 
-  /** Capacitación visible para el trabajador y cápsula de video lista. */
+  /** Capacitación visible para el trabajador, cápsula de video y si aún puede avanzar. */
   private async contexto(s: UsuarioSesion, cursoId: string, capsulaId: string) {
     if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
     const puestos = await puestosDelTrabajador(this.db, s);
     if (!puestos) throw new ForbiddenException();
     const curso = await this.db.capacitacion.findFirst({
       where: filtroCapacitacionTrabajador(s, cursoId, puestos),
-      select: {
-        id: true,
-        empresaId: true,
-        notaMinima: true,
-        intentos: true,
-        asignaciones: { select: { puestoId: true } },
-      },
+      select: { id: true, empresaId: true, intentos: true },
     });
     if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
     const capsula = await this.db.capsula.findFirst({
       where: { id: capsulaId, capacitacionId: cursoId },
-      include: { material: { select: { claveS3: true, estado: true, extension: true } } },
+      select: { tipo: true, contenido: true, material: { select: { estado: true } } },
     });
     if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
     if (capsula.tipo !== 'VIDEO' || !capsula.material)
       throw new BadRequestException('Esta cápsula no es de video.');
     if (capsula.material.estado !== 'LISTO')
       throw new BadRequestException('El video todavía no está listo.');
-    const avanceCurso = await this.db.avanceCapacitacion.findFirst({
-      where: { usuarioId: s.id, capacitacionId: cursoId },
-      select: {
-        capsulasCompletadas: true,
-        mejorNota: true,
-        intentosUsados: true,
-        iniciadoEn: true,
-      },
-    });
-    const estado = estadoDe(avanceCurso, curso.notaMinima, curso.intentos);
-    const delPuestoActual =
-      puestos.actual !== null && curso.asignaciones.some((a) => a.puestoId === puestos.actual);
+    const [vigente, avanceCurso] = await Promise.all([
+      // HU-16: solo se avanza en lo asignado hoy (puesto actual o asignación directa).
+      this.db.capacitacion.findFirst({
+        where: {
+          id: cursoId,
+          empresaId: s.empresaId,
+          estado: 'PUBLISHED',
+          OR: asignacionesVigentes(s.empresaId, s.id, puestos.actual),
+        },
+        select: { id: true },
+      }),
+      this.db.avanceCapacitacion.findFirst({
+        where: { usuarioId: s.id, capacitacionId: cursoId },
+        select: { aprobadoEn: true, completadoEn: true, intentosUsados: true },
+      }),
+    ]);
+    const aprobada = !!avanceCurso?.aprobadoEn;
+    const enCurso =
+      !aprobada &&
+      !avanceCurso?.completadoEn &&
+      (avanceCurso?.intentosUsados ?? 0) < curso.intentos;
     const { inicioSeg, finSeg } = capsula.contenido as unknown as Fragmento;
     return {
       curso,
-      capsula,
-      material: capsula.material,
       fragmento: { inicioSeg, finSeg },
-      estado,
-      delPuestoActual,
-      registra: puedeContinuar(delPuestoActual, estado),
+      aprobada,
+      delPuestoActual: !!vigente,
+      registra: !!vigente && enCurso,
     };
   }
 
-  /** URL firmada del video y lo que ya vio, para retomar y limitar el adelanto (CA1). */
+  /** Lo que ya vio, para retomar y limitar el adelanto (CA1). */
   async obtener(s: UsuarioSesion, cursoId: string, capsulaId: string) {
     const c = await this.contexto(s, cursoId, capsulaId);
     const fila = await this.db.avanceCapsula.findUnique({
@@ -97,15 +97,12 @@ export class AvanceVideoService {
       select: { segundoMaximo: true, completadaEn: true },
     });
     // Aprobada: ya vio todo el curso, el repaso es libre.
-    const completada = fila?.completadaEn != null || c.estado === 'APROBADA';
+    const completada = fila?.completadaEn != null || c.aprobada;
     const { inicioSeg, finSeg } = c.fragmento;
     const segundoMaximo = completada
       ? finSeg
       : Math.min(finSeg, Math.max(inicioSeg, fila?.segundoMaximo ?? inicioSeg));
-    return {
-      ...(await firmarVideoCapsula(this.almacen, c.capsula, c.material)),
-      avance: { segundoMaximo, completada, registra: c.registra },
-    };
+    return { segundoMaximo, completada, registra: c.registra };
   }
 
   /**
@@ -166,52 +163,33 @@ export class AvanceVideoService {
       }
       if (estado.completadaEn) return { segundoMaximo: r.segundoMaximo, completada: true };
 
-      const primerReporte = estado.ultimoReporteEn === null;
-      const recienCompletada = r.completada;
       await tx.avanceCapsula.update({
         where: { usuarioId_capsulaId: { usuarioId: s.id, capsulaId } },
         data: {
           ultimoReporteEn: ahora,
           ...(r.cambio ? { segundoMaximo: r.segundoMaximo } : {}),
-          ...(recienCompletada ? { completadaEn: ahora } : {}),
+          ...(r.completada ? { completadaEn: ahora } : {}),
         },
       });
-      if (primerReporte || recienCompletada)
-        await this.actualizarAvanceCurso(tx, s.id, cursoId, ahora, recienCompletada);
+      if (estado.ultimoReporteEn === null) await this.marcarIniciado(tx, s.id, cursoId, ahora);
       return { segundoMaximo: r.segundoMaximo, completada: r.completada };
     });
   }
 
-  /** Marca el curso como iniciado y recalcula las cápsulas completadas (HU-44). */
-  private async actualizarAvanceCurso(
+  /** HU-44: ver el primer video cuenta como capacitación iniciada («En curso»). */
+  private async marcarIniciado(
     tx: Prisma.TransactionClient,
     usuarioId: string,
     capacitacionId: string,
     ahora: Date,
-    recontar: boolean,
   ) {
     await tx.avanceCapacitacion.createMany({
       data: [{ usuarioId, capacitacionId, iniciadoEn: ahora }],
       skipDuplicates: true,
     });
-    // Serializa el conteo: dos cápsulas completadas a la vez no se pisan el total.
-    await tx.$queryRaw`
-      SELECT id FROM avances_capacitacion
-      WHERE usuario_id = ${usuarioId}::uuid AND capacitacion_id = ${capacitacionId}::uuid
-      FOR UPDATE`;
-    const completadas = recontar
-      ? await tx.avanceCapsula.count({
-          where: { usuarioId, capacitacionId, completadaEn: { not: null } },
-        })
-      : undefined;
     await tx.avanceCapacitacion.updateMany({
       where: { usuarioId, capacitacionId, iniciadoEn: null },
       data: { iniciadoEn: ahora },
     });
-    if (completadas !== undefined)
-      await tx.avanceCapacitacion.updateMany({
-        where: { usuarioId, capacitacionId },
-        data: { capsulasCompletadas: completadas },
-      });
   }
 }

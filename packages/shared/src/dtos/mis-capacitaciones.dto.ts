@@ -32,6 +32,8 @@ export interface MiCapacitacionDto {
   /** Solo para capacitaciones no aprobadas. */
   urgencia: UrgenciaMiCapacitacion | null
   aprobadoEn: string | null
+  certificadoCodigo?: string
+  completadoEn?: string
   /** De un puesto anterior (no asignada al actual): aprobada (historial) o solo consulta. */
   historial: boolean
   /** HU-16: asignada al puesto actual; solo estas cuentan como pendientes. */
@@ -67,34 +69,32 @@ export interface MisCapacitacionesDto {
 
 /** DEF-16: GET /mis-capacitaciones/:id/capsulas. */
 export interface CapsulasDeMiCapacitacionDto {
+  preguntasSueltas?: number
+  opcionesReproductor?: import('./revision-curso.dto.js').OpcionesReproductorDto
+  juegosCompletados?: string[]
+  /** HU-45: videos que el servidor validó como vistos completos en el intento actual. */
+  videosCompletados?: string[]
+  versionRecorrido?: string
+  intento?: string
+  puedeReintentar?: boolean
   id: string
   titulo: string
   capsulas: {
     id: string
     titulo: string
     tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
-    /** HU-45: el servidor registró la cápsula como completada. */
-    completada: boolean
+    pantalla?: boolean
   }[]
 }
 
-/** HU-45: avance del trabajador en una cápsula de video, validado por el servidor. */
+/** HU-45: GET/POST /mis-capacitaciones/:id/capsulas/:capsulaId/avance. */
 export interface AvanceVideoDto {
   /** Segundo absoluto del material hasta donde puede llegar (lo ya visto). */
   segundoMaximo: number
   completada: boolean
 }
 
-/** HU-45: GET /mis-capacitaciones/:id/capsulas/:capsulaId/video. */
-export interface VideoMiCapsulaDto {
-  capsula: { id: string; titulo: string }
-  url: string
-  tipo: 'video/mp4' | 'video/quicktime'
-  inicioSeg: number
-  finSeg: number
-  expiraEn: string
-  avance: AvanceVideoDto & {
-    /** false si la capacitación ya no admite avance (aprobada, sin intentos o de un puesto anterior). */
-    registra: boolean
-  }
+/** HU-45: avance al abrir el video; `registra` es false si ya no admite avance. */
+export interface AvanceVideoActualDto extends AvanceVideoDto {
+  registra: boolean
 }

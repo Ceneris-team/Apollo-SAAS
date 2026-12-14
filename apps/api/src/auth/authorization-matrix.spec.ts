@@ -32,6 +32,8 @@ import { PreguntasController } from '../preguntas/preguntas.controller';
 import { LimitesController, NotificacionesController } from '../limites/limites.controller';
 import { AsignacionesController } from '../capacitaciones/asignaciones/asignaciones.controller';
 import { MisCapacitacionesController } from '../mis-capacitaciones/mis-capacitaciones.controller';
+import { IntentosCursoController } from '../mis-capacitaciones/intentos-curso.controller';
+import { CertificadosController } from '../mis-capacitaciones/cierre-curso.service';
 
 type EntradaMatriz = {
   publico?: true;
@@ -107,7 +109,7 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.video': {
-    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
   'CapsulasController.recorrido': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
@@ -116,6 +118,9 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'PreguntasController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.ordenar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'PreguntasController.actualizar': {
@@ -129,7 +134,25 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.capsulas': { roles: ['TRABAJADOR'] },
-  'MisCapacitacionesController.video': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.finalizar': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.reintentar': { roles: ['TRABAJADOR'] },
+  'IntentosCursoController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
+  'IntentosCursoController.reactivar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
+  'IntentosCursoController.resultados': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
+  'CertificadosController.verificar': publico,
+  'CertificadosController.documento': {
+    roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+  },
+  'MisCapacitacionesController.avanceVideoActual': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.avance': { roles: ['TRABAJADOR'] },
   'LimiteMaterialController.leer': superadmin,
   'LimiteMaterialController.guardar': superadmin,
@@ -237,6 +260,8 @@ const controladores = [
   CapsulasController,
   PreguntasController,
   MisCapacitacionesController,
+  IntentosCursoController,
+  CertificadosController,
   CapacitacionesController,
   EspaciosController,
   AppController,

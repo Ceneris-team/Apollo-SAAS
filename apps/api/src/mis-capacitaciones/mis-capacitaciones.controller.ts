@@ -3,6 +3,7 @@ import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { RegistrarAvanceVideoDto } from './avance-video.dto';
 import { AvanceVideoService } from './avance-video.service';
 import { MisCapacitacionesService } from './mis-capacitaciones.service';
+import { CierreCursoService } from './cierre-curso.service';
 
 /** HU-44: capacitaciones del trabajador según su puesto. */
 @Roles('TRABAJADOR')
@@ -10,6 +11,7 @@ import { MisCapacitacionesService } from './mis-capacitaciones.service';
 export class MisCapacitacionesController {
   constructor(
     private readonly servicio: MisCapacitacionesService,
+    private readonly cierre: CierreCursoService,
     private readonly avanceVideo: AvanceVideoService,
   ) {}
   @Get()
@@ -21,15 +23,31 @@ export class MisCapacitacionesController {
   capsulas(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.servicio.capsulas(s, id);
   }
-  /** HU-45: video de una cápsula con lo que ya vio (no puede adelantar más allá). */
-  @Get(':id/capsulas/:capsulaId/video')
-  video(
+
+  @Post(':id/finalizar')
+  finalizar(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() cuerpo: unknown,
+  ) {
+    return this.cierre.finalizar(s, id, cuerpo);
+  }
+
+  @Post(':id/reintentar')
+  reintentar(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
+    return this.cierre.reintentar(s, id);
+  }
+
+  /** HU-45: lo que ya vio de un video; no puede adelantar más allá (CA1). */
+  @Get(':id/capsulas/:capsulaId/avance')
+  avanceVideoActual(
     @UsuarioActual() s: UsuarioSesion,
     @Param('id', ParseUUIDPipe) id: string,
     @Param('capsulaId', ParseUUIDPipe) capsulaId: string,
   ) {
     return this.avanceVideo.obtener(s, id, capsulaId);
   }
+
   /** HU-45 (CA2): el servidor valida cada avance contra el tiempo real transcurrido. */
   @Post(':id/capsulas/:capsulaId/avance')
   @HttpCode(200)

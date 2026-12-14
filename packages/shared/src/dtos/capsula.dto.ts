@@ -1,10 +1,17 @@
 /** HU-19: cápsulas que forman el recorrido de una capacitación. */
 export type TipoCapsula = 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
 
+export interface PantallaCapsulaDto {
+  texto: string
+  imagenUrl?: string
+  imagenRequerida?: boolean
+}
+
 /** VIDEO: fragmento en segundos · DIAPOSITIVAS: páginas (hasta=null: hasta el final, PPT sin conteo) · JUEGO: vacío. */
 export type ContenidoCapsula =
   | { inicioSeg: number; finSeg: number }
   | { desde: number; hasta: number | null }
+  | PantallaCapsulaDto
   | Record<string, never>
 
 export interface CapsulaDto {
@@ -40,6 +47,7 @@ export interface CrearCapsulaDto {
   titulo: string
   descripcion?: string
   materialId?: string
+  pantalla?: PantallaCapsulaDto
   inicioSeg?: number
   finSeg?: number
   desde?: number
@@ -62,6 +70,8 @@ export interface ReordenarCapsulasDto {
 export interface RecorridoDto {
   capacitacion: { id: string; titulo: string }
   duracionVideoSeg: number
+  preguntasSueltas?: number
+  opcionesReproductor?: import('./revision-curso.dto.js').OpcionesReproductorDto
   pasos: Array<Omit<CapsulaDto, 'actualizadoEn'>>
 }
 
@@ -93,12 +103,15 @@ export interface DiapositivasDto {
   }>
 }
 
-/** HU-26: video de una cápsula con URL firmada; el reproductor se limita al fragmento. */
+/** HT-12: video HLS de una cápsula; el reproductor se limita al fragmento. */
 export interface VideoCapsulaDto {
   capsula: { id: string; titulo: string }
-  url: string
-  tipo: 'video/mp4' | 'video/quicktime'
+  estado: 'PROCESANDO' | 'LISTO' | 'ERROR'
+  motivo: string | null
+  url: string | null
+  thumbnailUrl: string | null
+  tipo: 'application/vnd.apple.mpegurl' | 'video/mp4' | 'video/quicktime'
   inicioSeg: number
   finSeg: number
-  expiraEn: string
+  expiraEn: string | null
 }

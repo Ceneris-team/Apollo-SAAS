@@ -8,8 +8,10 @@ import {
   Patch,
   Post,
   Put,
+  Res,
   Query,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import {
   ActualizarCapsulaDto,
@@ -83,13 +85,26 @@ export class CapsulasController {
     return this.diapositivasServicio.listar(s, c, id, q.desde, q.cantidad);
   }
   /** HU-26: URL firmada del video para elegir el momento de una pregunta y para la vista previa. */
+  @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
   @Get('capsulas/:id/video')
-  video(
+  async video(
     @UsuarioActual() s: UsuarioSesion,
     @Param('cursoId', ParseUUIDPipe) c: string,
     @Param('id', ParseUUIDPipe) id: string,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    return this.videoServicio.obtener(s, c, id);
+    const resultado = await this.videoServicio.obtener(s, c, id);
+    if ('cookies' in resultado && resultado.cookies) {
+      for (const [nombre, valor] of Object.entries(resultado.cookies)) {
+        response.append(
+          'Set-Cookie',
+          `${nombre}=${valor}; Path=${resultado.cookiePath}; Max-Age=3600; Secure; HttpOnly; SameSite=Lax`,
+        );
+      }
+      const { cookies: _cookies, cookiePath: _cookiePath, ...dto } = resultado;
+      return dto;
+    }
+    return resultado;
   }
   @Get('recorrido')
   recorrido(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string) {

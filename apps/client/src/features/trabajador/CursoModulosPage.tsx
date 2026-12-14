@@ -19,14 +19,11 @@ import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
 import { cn } from '../../shared/lib/cn'
 import { apiFetch } from '../../shared/lib/sesion'
-import { cargarMisCapacitaciones, fechaCorta, modulosHechos, nota } from './misCapacitaciones'
+import { cargarMisCapacitaciones, fechaCorta, nota } from './misCapacitaciones'
+import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 
 export const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
-  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas`
-
-/** HU-45: módulo de video del trabajador. */
-export const rutaVideoTrabajador = (cursoId: string, capsulaId: string) =>
-  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/video`
+  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas?consulta=1`
 
 export const rutaCursoTrabajador = (cursoId: string) => `/trabajador/capacitaciones/${cursoId}`
 
@@ -44,16 +41,24 @@ type Paso = { tipo: 'modulo'; indice: number } | { tipo: 'final' }
 /**
  * Vista del curso por módulos (decisión de diseño: cápsula = módulo). El índice lateral
  * muestra cada cápsula del recorrido como «Módulo n» en el orden guardado y cierra con la
- * evaluación final. El avance sale de las cápsulas completadas que registra el servidor
- * (HU-45) o, para avances anteriores, de `avance.completadas` (HU-44). Se abren las
- * cápsulas de diapositivas (DEF-16) y de video (HU-45).
+ * evaluación final. El reproductor aplica las reglas de avance y registra la evaluación.
  */
-export function CursoModulosPage({ cursoId }: { cursoId: string }) {
+export function CursoModulosPage({
+  cursoId,
+  capsulaInicial,
+}: {
+  cursoId: string
+  capsulaInicial?: string
+}) {
   const [curso, setCurso] = useState<MiCapacitacionDto | null>(null)
   const [recorrido, setRecorrido] = useState<CapsulasDeMiCapacitacionDto | null>(null)
   const [error, setError] = useState('')
   const [paso, setPaso] = useState<Paso | null>(null)
   const [indiceAbierto, setIndiceAbierto] = useState(false)
+  const [reproductor, setReproductor] = useState<{ capsulaId?: string } | null>(
+    capsulaInicial ? { capsulaId: capsulaInicial } : null,
+  )
+  const [recarga, setRecarga] = useState(0)
 
   useEffect(() => {
     let activo = true
@@ -70,12 +75,12 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
         const encontrado = mias.capacitaciones.find((c) => c.id === cursoId) ?? null
         setRecorrido(datos)
         setCurso(encontrado)
-        const pendiente = modulosHechos(
-          datos.capsulas,
-          encontrado?.avance.completadas ?? 0,
-          encontrado?.estado === 'APROBADA',
-        ).indexOf(false)
-        setPaso(pendiente >= 0 ? { tipo: 'modulo', indice: pendiente } : { tipo: 'final' })
+        const hechos = encontrado?.avance.completadas ?? 0
+        setPaso(
+          datos.capsulas.length && hechos < datos.capsulas.length
+            ? { tipo: 'modulo', indice: hechos }
+            : { tipo: 'final' },
+        )
       } catch (e) {
         if (activo) setError(e instanceof Error ? e.message : 'No se pudo abrir la capacitación.')
       }
@@ -83,7 +88,7 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
     return () => {
       activo = false
     }
-  }, [cursoId])
+  }, [cursoId, recarga])
 
   if (error)
     return (
@@ -106,10 +111,10 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
 
   const capsulas = recorrido.capsulas
   const total = capsulas.length
+  const hechos = Math.min(curso?.avance.completadas ?? 0, total)
   const aprobada = curso?.estado === 'APROBADA'
-  const hecho = modulosHechos(capsulas, curso?.avance.completadas ?? 0, aprobada)
-  const hechos = hecho.filter(Boolean).length
-  const actual = aprobada ? -1 : hecho.indexOf(false)
+  const puedeAvanzar =
+    !!curso && !curso.soloConsulta && (curso.estado === 'PENDIENTE' || curso.estado === 'EN_CURSO')
   const pasos: Paso[] = [
     ...capsulas.map((_, indice) => ({ tipo: 'modulo' as const, indice })),
     { tipo: 'final' },
@@ -210,7 +215,9 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
                   <ItemModulo
                     capsula={k}
                     indice={i}
-                    estado={hecho[i] ? 'hecho' : i === actual ? 'actual' : 'pendiente'}
+                    estado={
+                      i < hechos ? 'hecho' : i === hechos && !aprobada ? 'actual' : 'pendiente'
+                    }
                     seleccionado={paso.tipo === 'modulo' && paso.indice === i}
                     onSeleccionar={() => ir({ tipo: 'modulo', indice: i })}
                   />
@@ -266,10 +273,19 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
                   cursoId={recorrido.id}
                   capsula={capsulas[paso.indice]}
                   indice={paso.indice}
-                  hecho={hecho[paso.indice]}
+                  hecho={paso.indice < hechos}
+                  abrir={
+                    puedeAvanzar
+                      ? () => setReproductor({ capsulaId: capsulas[paso.indice].id })
+                      : undefined
+                  }
                 />
               ) : (
-                <DetalleFinal curso={curso} faltan={total - hechos} />
+                <DetalleFinal
+                  curso={curso}
+                  faltan={total - hechos}
+                  abrir={puedeAvanzar ? () => setReproductor({}) : undefined}
+                />
               )}
             </div>
             <div className="flex flex-wrap gap-3 border-t border-ds-border px-5 py-4 sm:px-8">
@@ -303,6 +319,19 @@ export function CursoModulosPage({ cursoId }: { cursoId: string }) {
           </article>
         </div>
       </div>
+      {puedeAvanzar && (
+        <CapsulasCapacitacionModal
+          capacitacion={
+            reproductor ? { id: cursoId, titulo: recorrido.titulo, ...reproductor } : null
+          }
+          onCerrar={() => {
+            setReproductor(null)
+            setRecarga((n) => n + 1)
+            if (capsulaInicial)
+              window.history.replaceState(window.history.state, '', rutaCursoTrabajador(cursoId))
+          }}
+        />
+      )}
     </TrabajadorLayout>
   )
 }
@@ -376,11 +405,13 @@ function DetalleModulo({
   capsula,
   indice,
   hecho,
+  abrir,
 }: {
   cursoId: string
   capsula: Capsula
   indice: number
   hecho: boolean
+  abrir?: () => void
 }) {
   const tipo = TIPO[capsula.tipo]
   const Icono = tipo.icono
@@ -405,7 +436,7 @@ function DetalleModulo({
             {capsula.tipo === 'DIAPOSITIVAS'
               ? 'Revisa las diapositivas a tu ritmo. Puedes acercar la imagen para leer los detalles.'
               : capsula.tipo === 'VIDEO'
-                ? 'Mira el video completo. Puedes retroceder, pero no adelantar más allá de lo que ya viste.'
+                ? 'Mira el video completo. Se detendrá en algunos momentos para hacerte preguntas.'
                 : 'Pon en práctica lo aprendido con una actividad interactiva.'}
           </p>
           {hecho && (
@@ -415,31 +446,33 @@ function DetalleModulo({
             </p>
           )}
         </div>
-        {capsula.tipo === 'DIAPOSITIVAS' ? (
+        {abrir ? (
+          <Button onClick={abrir} className="h-12 px-6">
+            <Icono aria-hidden />
+            {hecho ? 'Repasar' : 'Abrir módulo'}
+          </Button>
+        ) : capsula.tipo === 'DIAPOSITIVAS' && !capsula.pantalla ? (
           <Button asChild className="h-12 px-6">
             <a href={rutaVisorTrabajador(cursoId, capsula.id)}>
               <Presentation aria-hidden />
               {hecho ? 'Repasar' : 'Abrir módulo'}
             </a>
           </Button>
-        ) : capsula.tipo === 'VIDEO' ? (
-          <Button asChild className="h-12 px-6">
-            <a href={rutaVideoTrabajador(cursoId, capsula.id)}>
-              <Video aria-hidden />
-              {hecho ? 'Repasar' : 'Ver video'}
-            </a>
-          </Button>
-        ) : (
-          <Button disabled className="h-12 px-6">
-            Disponible pronto
-          </Button>
-        )}
+        ) : null}
       </div>
     </>
   )
 }
 
-function DetalleFinal({ curso, faltan }: { curso: MiCapacitacionDto | null; faltan: number }) {
+function DetalleFinal({
+  curso,
+  faltan,
+  abrir,
+}: {
+  curso: MiCapacitacionDto | null
+  faltan: number
+  abrir?: () => void
+}) {
   const aprobada = curso?.estado === 'APROBADA'
   const reglas = curso
     ? [
@@ -477,12 +510,22 @@ function DetalleFinal({ curso, faltan }: { curso: MiCapacitacionDto | null; falt
               ? 'Aprobaste esta capacitación'
               : faltan > 0
                 ? `Te ${faltan === 1 ? 'falta 1 módulo' : `faltan ${faltan} módulos`} para desbloquearla`
-                : 'La evaluación estará disponible pronto'}
+                : curso?.estado === 'SIN_INTENTOS'
+                  ? 'Agotaste los intentos'
+                  : 'Evaluación disponible'}
           </p>
           <p className="text-[13px] text-ds-text-secondary">
             Tu mejor nota es la que cuenta para aprobar.
           </p>
         </div>
+        {curso?.certificadoCodigo && (
+          <Button asChild variante="outline">
+            <a href={`/certificados/${curso.certificadoCodigo}/documento`}>Ver certificado</a>
+          </Button>
+        )}
+        {abrir && (
+          <Button onClick={abrir}>{curso?.completadoEn ? 'Reintentar' : 'Continuar curso'}</Button>
+        )}
       </div>
     </>
   )

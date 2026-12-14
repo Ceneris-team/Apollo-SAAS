@@ -29,8 +29,11 @@ describe('HU44: servicio Mis capacitaciones', () => {
     usuario: { findFirst: jest.fn() },
     capacitacion: { findFirst: jest.fn() },
     asignacionCapacitacion: { findMany: jest.fn() },
+    asignacionTrabajador: { findMany: jest.fn() },
     avanceCapacitacion: { findMany: jest.fn() },
     historialPuesto: { findMany: jest.fn() },
+    avanceCapsula: { findMany: jest.fn() },
+    intentoJuego: { findMany: jest.fn() },
   };
   /** Asignaciones del puesto actual (lista) y de los puestos anteriores (antecedentes). */
   let actuales: object[];
@@ -38,6 +41,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
   let servicio: MisCapacitacionesService;
   beforeEach(() => {
     jest.clearAllMocks();
+    db.asignacionTrabajador.findMany.mockResolvedValue([]);
     db.usuario.findFirst.mockResolvedValue({
       nombres: 'Juan',
       puestoId: 'operario',
@@ -312,37 +316,60 @@ describe('HU44: servicio Mis capacitaciones', () => {
 
   describe('DEF-16: cápsulas para abrir las diapositivas', () => {
     it('lista las cápsulas en orden con el filtro del trabajador', async () => {
-      db.capacitacion.findFirst.mockResolvedValue({
+      const curso = {
         id: 'epp',
         titulo: 'EPP',
-        capsulas: [
-          { id: 'k', titulo: 'A', tipo: 'DIAPOSITIVAS', avances: [] },
-          { id: 'v', titulo: 'B', tipo: 'VIDEO', avances: [{ id: 'a' }] },
-        ],
-      });
-      // HU-45: cada cápsula dice si el servidor la registró como completada.
-      await expect(servicio.capsulas(sesion, 'epp')).resolves.toEqual({
-        id: 'epp',
-        titulo: 'EPP',
-        capsulas: [
-          { id: 'k', titulo: 'A', tipo: 'DIAPOSITIVAS', completada: false },
-          { id: 'v', titulo: 'B', tipo: 'VIDEO', completada: true },
-        ],
-      });
-      expect(
-        db.capacitacion.findFirst.mock.calls[0][0].select.capsulas.select.avances.where,
-      ).toEqual({ usuarioId: 'juan', completadaEn: { not: null } });
+        capsulas: [{ id: 'k', titulo: 'A', tipo: 'DIAPOSITIVAS' }],
+      };
+      db.capacitacion.findFirst.mockResolvedValue(curso);
+      await expect(servicio.capsulas(sesion, 'epp')).resolves.toEqual(curso);
       expect(db.capacitacion.findFirst.mock.calls[0][0].where).toEqual({
         id: 'epp',
         empresaId: 'empresa',
         estado: 'PUBLISHED',
         OR: [
+          { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'juan' } } },
           { asignaciones: { some: { puestoId: 'operario' } } },
           {
             asignaciones: { some: { puestoId: { in: ['soldador'] } } },
             avances: { some: { usuarioId: 'juan' } },
           },
         ],
+      });
+    });
+
+    it('HU-45: informa los videos que el servidor validó como vistos completos', async () => {
+      db.capacitacion.findFirst.mockResolvedValue({
+        id: 'epp',
+        titulo: 'EPP',
+        capsulas: [
+          { id: 'v1', titulo: 'A', tipo: 'VIDEO' },
+          { id: 'v2', titulo: 'B', tipo: 'VIDEO' },
+        ],
+      });
+      db.avanceCapsula.findMany.mockResolvedValue([{ capsulaId: 'v1' }]);
+      const r = await servicio.capsulas(sesion, 'epp');
+      expect(r.videosCompletados).toEqual(['v1']);
+      expect(db.avanceCapsula.findMany).toHaveBeenCalledWith({
+        where: { usuarioId: 'juan', capacitacionId: 'epp', completadaEn: { not: null } },
+        select: { capsulaId: true },
+      });
+    });
+
+    it('HU-45: en un intento nuevo solo cuentan los videos vistos desde que empezó', async () => {
+      const intento = new Date('2026-12-10T12:00:00Z');
+      db.capacitacion.findFirst.mockResolvedValue({
+        id: 'epp',
+        titulo: 'EPP',
+        avances: [{ reiniciadoEn: intento, completadoEn: null, mejorNota: 8, intentosUsados: 1 }],
+        capsulas: [{ id: 'v1', titulo: 'A', tipo: 'VIDEO' }],
+      });
+      db.intentoJuego.findMany.mockResolvedValue([]);
+      db.avanceCapsula.findMany.mockResolvedValue([]);
+      const r = await servicio.capsulas(sesion, 'epp');
+      expect(r).not.toHaveProperty('videosCompletados');
+      expect(db.avanceCapsula.findMany.mock.calls[0][0].where.completadaEn).toEqual({
+        gte: intento,
       });
     });
 

@@ -34,6 +34,7 @@ describe('HU19: servicio de cápsulas', () => {
   };
   const db = {
     capacitacion: { findFirst: jest.fn() },
+    pregunta: { count: jest.fn().mockResolvedValue(3) },
     materialCapacitacion: { findFirst: jest.fn(), findMany: jest.fn() },
     capsula: { findMany: jest.fn(), findFirst: jest.fn() },
     $transaction: jest.fn((fn: (t: typeof tx) => Promise<unknown>) => fn(tx)),
@@ -193,6 +194,7 @@ describe('HU19: servicio de cápsulas', () => {
     const r = await servicio.recorrido(sesion, 'curso');
     expect(db.capsula.findMany.mock.calls[0][0].orderBy).toEqual({ orden: 'asc' });
     expect(r.duracionVideoSeg).toBe(30);
+    expect(r.preguntasSueltas).toBe(3);
     expect(r.pasos.map((p) => p.id)).toEqual(['a', 'b']);
   });
 

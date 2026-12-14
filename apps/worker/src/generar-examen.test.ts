@@ -84,7 +84,7 @@ function invalidar(juego: Juego) {
   }
 }
 
-function entorno(responder: (id: string, correcciones?: string) => string) {
+function entorno(responder: (id: string, correcciones?: string) => string, trabajo = mensaje) {
   const resultados = new Map<string, ResultadoExamen>()
   const confirmados: string[] = []
   const control = new AbortController()
@@ -97,7 +97,7 @@ function entorno(responder: (id: string, correcciones?: string) => string) {
     async receive() {
       assert.equal(entregado, false)
       entregado = true
-      return mensaje
+      return trabajo
     },
     async acknowledge(job) {
       assert.ok(resultados.has(job.jobId), 'El resultado debe guardarse antes de confirmar')
@@ -213,4 +213,74 @@ test('propaga una falla de proveedor sin guardar resultado ni confirmar el mensa
   assert.equal(prueba.generarBloque.mock.callCount(), 1)
   assert.equal(prueba.resultados.size, 0)
   assert.deepEqual(prueba.confirmados, [])
+})
+
+test('reintenta un contrato de plantilla inválido y entrega el mismo JSON que consume el cliente', async () => {
+  const { orden } = JSON.parse(
+    readFileSync(new URL('../fixtures/plantillas-juego.json', import.meta.url), 'utf8'),
+  )
+  const trabajo = {
+    ...mensaje,
+    payload: {
+      titulo: fixture.titulo,
+      bloques: [{ id: 'orden', templateId: 'drag_drop_blocks', version: '1.0' }],
+    },
+  }
+  const prueba = entorno(
+    (_id, correcciones) => JSON.stringify(correcciones ? orden : { ...orden, version: '2.0' }),
+    trabajo,
+  )
+  await prueba.ejecutar()
+
+  assert.equal(prueba.generarBloque.mock.callCount(), 2)
+  assert.match(prueba.generarBloque.mock.calls[1].arguments[1] ?? '', /version/)
+  assert.deepEqual(prueba.resultados.get(trabajo.jobId), {
+    estado: 'COMPLETO',
+    titulo: fixture.titulo,
+    bloques: [{ id: 'orden', plantilla: orden }],
+  })
+})
+
+test('exige explicaciones cuando se pide contenido para publicar y corregir', async () => {
+  const contenido = {
+    templateId: 'drag_drop_blocks',
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 3, requireCompletion: true },
+    data: {
+      steps: [
+        { id: 'a', texto: 'Cortar', explanation: 'Evita descargas.' },
+        { id: 'b', texto: 'Bloquear', explanation: 'Evita reconexiones.' },
+        { id: 'c', texto: 'Verificar', explanation: 'Confirma el corte.' },
+      ],
+    },
+  }
+  const trabajo = {
+    ...mensaje,
+    payload: {
+      titulo: fixture.titulo,
+      bloques: [
+        { id: 'orden', templateId: 'drag_drop_blocks', version: '1.0', revisionContent: true },
+      ],
+    },
+  }
+  const prueba = entorno(
+    (_id, correcciones) =>
+      JSON.stringify(
+        correcciones
+          ? contenido
+          : {
+              ...contenido,
+              data: { steps: contenido.data.steps.map(({ id, texto }) => ({ id, texto })) },
+            },
+      ),
+    trabajo,
+  )
+  await prueba.ejecutar()
+  assert.equal(prueba.generarBloque.mock.callCount(), 2)
+  assert.match(prueba.generarBloque.mock.calls[1].arguments[1] ?? '', /explanation/)
+  assert.deepEqual(prueba.resultados.get(trabajo.jobId), {
+    estado: 'COMPLETO',
+    titulo: fixture.titulo,
+    bloques: [{ id: 'orden', plantilla: contenido }],
+  })
 })

@@ -61,10 +61,14 @@ export function VisorDiapositivas({
   cursoId,
   capsulaId,
   volverA,
+  integrado,
+  alCompletar,
 }: {
   cursoId: string
   capsulaId: string
   volverA: string
+  integrado?: boolean
+  alCompletar?: () => void
 }) {
   const d = useDiapositivas(cursoId, capsulaId)
   const [actual, setActual] = useState(1)
@@ -90,6 +94,9 @@ export function VisorDiapositivas({
   const deseado = elegirAncho(base.ancho, dpr, vista.escala, redLenta())
   const urlsActual = d.urls.get(actual)
   const mostrado = cargadas[actual]
+  useEffect(() => {
+    if (mostrado && actual === d.total) alCompletar?.()
+  }, [actual, d.total, mostrado, alCompletar])
 
   // Últimos valores para los manejadores nativos (rueda, teclado) sin re-suscribirse.
   const ultimo = useRef({ vista, tam, base, actual, total: d.total })
@@ -389,13 +396,20 @@ export function VisorDiapositivas({
   return (
     <div
       ref={raiz}
-      className="fixed inset-0 z-40 flex h-dvh flex-col bg-[#0b1220] font-sans text-white"
+      className={cn(
+        'flex flex-col bg-[#0b1220] font-sans text-white',
+        integrado
+          ? 'relative h-[clamp(14rem,42dvh,29rem)] overflow-hidden rounded-xl'
+          : 'fixed inset-0 z-40 h-dvh',
+      )}
     >
       {/* Barra superior */}
       <header className="flex h-14 shrink-0 items-center gap-2 border-b border-white/10 px-2 sm:px-4">
-        <a href={volverA} className={boton} aria-label="Volver">
-          <ArrowLeft />
-        </a>
+        {!integrado && (
+          <a href={volverA} className={boton} aria-label="Volver">
+            <ArrowLeft />
+          </a>
+        )}
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium">{d.titulo || 'Diapositivas'}</p>
           {d.total > 0 && (

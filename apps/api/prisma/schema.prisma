@@ -23,6 +23,9 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
+  asignacionesDirectas AsignacionTrabajador[]
+  revisionesJuego    JuegoRevision[]
+  intentosJuego      IntentoJuego[]
   maxArchivoBytes           BigInt        @default(5000000000) @map("max_archivo_bytes")
   id                        String        @id @default(uuid()) @db.Uuid
   razonSocial               String        @map("razon_social") @db.VarChar(200)
@@ -227,6 +230,10 @@ model CambioLimitesEmpresa {
 }
 
 model Usuario {
+  cursosAsignados     AsignacionTrabajador[]
+  cursosPublicados    Capacitacion[] @relation("CursoPublicadoPor")
+  juegosPublicados    JuegoRevision[]          @relation("JuegoPublicadoPor")
+  intentosJuego       IntentoJuego[]
   materialesCreados   MaterialCapacitacion[]
   capsulasCreadas     Capsula[]
   preguntasCreadas    Pregunta[]
@@ -479,11 +486,18 @@ enum EstadoCapacitacion {
 }
 
 model Capacitacion {
+  asignacionesDirectas AsignacionTrabajador[]
+  observacionesRevision String? @map("observaciones_revision") @db.VarChar(2000)
+  publicadaEn      DateTime? @map("publicada_en")
+  publicadaPorId   String? @map("publicada_por_id") @db.Uuid
+  publicadaPor     Usuario? @relation("CursoPublicadoPor", fields: [publicadaPorId], references: [id], onDelete: Restrict)
   materiales       MaterialCapacitacion[]
   capsulas         Capsula[]
   preguntas        Pregunta[]
   /// HU-19: control optimista del recorrido; sube en cada cambio de cápsulas.
   versionCapsulas  Int                      @default(0) @map("version_capsulas")
+  permitirRetroceder Boolean                 @default(true) @map("permitir_retroceder")
+  permitirRepetirJuegos Boolean               @default(false) @map("permitir_repetir_juegos")
   asignaciones     AsignacionCapacitacion[]
   avances          AvanceCapacitacion[]
   avancesCapsula   AvanceCapsula[]
@@ -505,6 +519,20 @@ model Capacitacion {
 
   @@index([empresaId, creadoPorId, creadoEn])
   @@map("capacitaciones")
+}
+
+model AsignacionTrabajador {
+  empresaId      String @map("empresa_id") @db.Uuid
+  capacitacionId String @map("capacitacion_id") @db.Uuid
+  usuarioId      String @map("usuario_id") @db.Uuid
+  creadoEn       DateTime @default(now()) @map("creado_en")
+  empresa        Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  capacitacion   Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Cascade)
+  usuario        Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  @@id([capacitacionId, usuarioId])
+  @@index([empresaId, usuarioId])
+  @@map("asignaciones_trabajador")
 }
 
 enum EstadoSubidaS3 {
@@ -589,6 +617,15 @@ enum EstadoRender {
   ERROR
 }
 
+/// HT-12: transcodificación de video a HLS adaptativo.
+enum EstadoVideo {
+  NO_APLICA
+  PENDIENTE
+  PROCESANDO
+  LISTO
+  ERROR
+}
+
 model MaterialCapacitacion {
   id               String         @id @default(uuid()) @db.Uuid
   empresaId        String         @map("empresa_id") @db.Uuid
@@ -621,10 +658,20 @@ model MaterialCapacitacion {
   renderIntentos   Int            @default(0) @map("render_intentos")
   renderLeaseHasta DateTime?      @map("render_lease_hasta")
   renderLeaseToken String?        @map("render_lease_token") @db.Uuid
+  /// HT-12: estado y salidas del trabajo MediaConvert.
+  videoEstado       EstadoVideo   @default(NO_APLICA) @map("video_estado")
+  videoMotivo       String?       @map("video_motivo") @db.VarChar(500)
+  videoJobId        String?       @map("video_job_id")
+  videoManifestKey  String?       @map("video_manifest_key")
+  videoThumbnailKey String?       @map("video_thumbnail_key")
+  videoIntentos     Int           @default(0) @map("video_intentos")
+  videoLeaseHasta   DateTime?     @map("video_lease_hasta")
+  videoLeaseToken   String?       @map("video_lease_token") @db.Uuid
 
   @@unique([capacitacionId, clienteId])
   @@index([empresaId])
   @@index([renderEstado, renderLeaseHasta])
+  @@index([videoEstado, videoLeaseHasta])
   @@index([estado, leaseHasta])
   @@map("materiales_capacitacion")
 }
@@ -637,6 +684,7 @@ enum TipoCapsula {
 }
 
 model Capsula {
+  revisionesJuego JuegoRevision[]
   id             String                @id @default(uuid()) @db.Uuid
   empresaId      String                @map("empresa_id") @db.Uuid
   capacitacionId String                @map("capacitacion_id") @db.Uuid
@@ -665,6 +713,47 @@ model Capsula {
 }
 
 /// HU-26: tipos de pregunta del banco de la capacitación.
+enum EstadoJuegoRevision {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+}
+
+model JuegoRevision {
+  id             String              @id @default(uuid()) @db.Uuid
+  empresaId      String              @map("empresa_id") @db.Uuid
+  capsulaId      String              @map("capsula_id") @db.Uuid
+  estado         EstadoJuegoRevision @default(DRAFT)
+  contenido      Json
+  creadoEn       DateTime            @default(now()) @map("creado_en")
+  publicadoEn    DateTime?           @map("publicado_en")
+  publicadoPorId String?             @map("publicado_por_id") @db.Uuid
+  empresa        Empresa             @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  capsula        Capsula             @relation(fields: [capsulaId], references: [id], onDelete: Cascade)
+  publicadoPor   Usuario?            @relation("JuegoPublicadoPor", fields: [publicadoPorId], references: [id], onDelete: Restrict)
+  intentos       IntentoJuego[]
+
+  @@index([empresaId, capsulaId, publicadoEn])
+  @@map("juegos_revisiones")
+}
+
+model IntentoJuego {
+  id           String        @id @default(uuid()) @db.Uuid
+  empresaId    String        @map("empresa_id") @db.Uuid
+  usuarioId    String        @map("usuario_id") @db.Uuid
+  revisionId   String        @map("revision_id") @db.Uuid
+  clave        String        @db.Uuid
+  resultado    Json
+  completadoEn DateTime      @default(now()) @map("completado_en")
+  empresa      Empresa       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario      Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  revision     JuegoRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+
+  @@unique([usuarioId, revisionId, clave])
+  @@index([empresaId, usuarioId, completadoEn])
+  @@map("intentos_juego")
+}
+
 enum TipoPregunta {
   OPCION_UNICA
   OPCION_MULTIPLE
@@ -738,6 +827,11 @@ model AvanceCapacitacion {
   intentosUsados      Int          @default(0) @map("intentos_usados")
   iniciadoEn          DateTime?    @map("iniciado_en")
   aprobadoEn          DateTime?    @map("aprobado_en")
+  completadoEn        DateTime?    @map("completado_en")
+  certificadoCodigo   String?      @unique @map("certificado_codigo") @db.Uuid
+  certificadoDatos    Json?        @map("certificado_datos")
+  firmaCierre         String?      @map("firma_cierre")
+  reiniciadoEn        DateTime?    @map("reiniciado_en")
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
   usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)

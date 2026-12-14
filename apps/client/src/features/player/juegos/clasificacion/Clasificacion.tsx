@@ -1,22 +1,38 @@
-import type { Juego } from '@apollo/schemas'
 import { useState } from 'react'
+import type { ElementoJuego } from '@apollo/schemas'
+import { EtiquetaJuego } from '../components/EtiquetaJuego'
 import { Destino, Elemento, ZonaJuego } from '../interaccion'
 
-export function Clasificacion({ juego }: { juego: Extract<Juego, { tipo: 'clasificacion' }> }) {
+export function Clasificacion({
+  juego,
+  onVerify,
+}: {
+  juego: { columnas: ElementoJuego[]; tarjetas: (ElementoJuego & { opcionesIds?: string[] })[] }
+  onVerify?: (answers: { itemId: string; opcionId: string }[]) => void
+}) {
   const [ubicaciones, setUbicaciones] = useState<Partial<Record<string, string>>>({})
+  const [aviso, setAviso] = useState('')
 
   return (
     <ZonaJuego
       etiqueta="Clasificación"
-      onMover={(tarjeta, columna) =>
+      onMover={(tarjeta, columna) => {
+        const opciones = juego.tarjetas.find(({ id }) => id === tarjeta)?.opcionesIds
+        if (opciones && !opciones.includes(columna)) {
+          setAviso('Esta tarjeta no se puede colocar en esa columna. Elige otra opción.')
+          return false
+        }
+        setAviso('')
         setUbicaciones((previo) => ({ ...previo, [tarjeta]: columna }))
-      }
+      }}
     >
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="curso-columnas grid gap-4 md:grid-cols-2">
         <ul aria-label="Tarjetas" className="space-y-2">
-          {juego.tarjetas.map(({ id, texto }) => (
+          {juego.tarjetas.map(({ id, texto, icono }) => (
             <li key={id}>
-              <Elemento id={id} etiqueta={texto} />
+              <Elemento id={id} etiqueta={texto}>
+                <EtiquetaJuego texto={texto} icono={icono} />
+              </Elemento>
               <p className="px-2 text-sm text-ds-text-secondary">
                 {juego.columnas.find((columna) => columna.id === ubicaciones[id])?.texto ??
                   'Sin clasificar'}
@@ -25,9 +41,11 @@ export function Clasificacion({ juego }: { juego: Extract<Juego, { tipo: 'clasif
           ))}
         </ul>
         <ul aria-label="Columnas" className="space-y-2">
-          {juego.columnas.map(({ id, texto }) => (
+          {juego.columnas.map(({ id, texto, icono }) => (
             <li key={id} className="rounded-ds-control bg-ds-secondary p-2">
-              <Destino id={id} etiqueta={texto} />
+              <Destino id={id} etiqueta={texto}>
+                <EtiquetaJuego texto={texto} icono={icono} />
+              </Destino>
               <ul aria-label={`Tarjetas en ${texto}`} className="space-y-1 px-2">
                 {juego.tarjetas
                   .filter((tarjeta) => ubicaciones[tarjeta.id] === id)
@@ -39,6 +57,23 @@ export function Clasificacion({ juego }: { juego: Extract<Juego, { tipo: 'clasif
           ))}
         </ul>
       </div>
+      {aviso && (
+        <p role="status" className="text-sm">
+          {aviso}
+        </p>
+      )}
+      {onVerify && (
+        <button
+          className="curso-boton curso-boton-principal w-fit"
+          type="button"
+          disabled={juego.tarjetas.some(({ id }) => !ubicaciones[id])}
+          onClick={() =>
+            onVerify(juego.tarjetas.map(({ id }) => ({ itemId: id, opcionId: ubicaciones[id]! })))
+          }
+        >
+          Comprobar clasificación
+        </button>
+      )}
     </ZonaJuego>
   )
 }

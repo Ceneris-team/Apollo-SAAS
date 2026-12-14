@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
+import { generateKeyPairSync } from 'node:crypto'
 import * as cdk from 'aws-cdk-lib'
 import { Match, Template } from 'aws-cdk-lib/assertions'
 import * as path from 'node:path'
@@ -10,6 +11,7 @@ import {
   DataStack,
   NetworkStack,
   type DeploymentStage,
+  type MediaHlsSigningProps,
   type ObservabilityProps,
 } from '../src/stacks.js'
 
@@ -19,6 +21,7 @@ function createStacks(
   stage: DeploymentStage = 'dev',
   app = new cdk.App(),
   observability?: ObservabilityProps,
+  mediaHls?: MediaHlsSigningProps,
 ) {
   const prefix = `Test${stage}`
   const network = new NetworkStack(app, `${prefix}Network`, { env, stage })
@@ -32,6 +35,7 @@ function createStacks(
     repoRoot,
     clientAssetsPath: path.resolve(import.meta.dirname, '../../test/fixtures/web'),
     observability,
+    mediaHls,
   })
 
   return { network, data, compute }
@@ -112,6 +116,7 @@ test('runs API and worker tasks privately behind CloudFront and a public load ba
           { Name: 'S3_MATERIALES_BUCKET', Value: Match.anyValue() },
           { Name: 'MATERIALES_WORKER', Value: 'false' },
           { Name: 'RENDER_WORKER', Value: 'false' },
+          { Name: 'VIDEO_HLS_WORKER', Value: 'false' },
         ]),
       }),
     ]),
@@ -125,6 +130,7 @@ test('runs API and worker tasks privately behind CloudFront and a public load ba
           { Name: 'S3_MATERIALES_BUCKET', Value: Match.anyValue() },
           { Name: 'MATERIALES_WORKER', Value: 'true' },
           { Name: 'RENDER_WORKER', Value: 'true' },
+          { Name: 'VIDEO_HLS_WORKER', Value: 'false' },
         ]),
       }),
     ]),
@@ -211,6 +217,55 @@ test('rewrites SPA routes without changing API error responses', () => {
   assert.equal(pathAfterRewrite('/form', 'POST'), '/form')
 })
 
+test('HT-12 protects the media origin with CloudFront signed cookies', () => {
+  const { publicKey } = generateKeyPairSync('rsa', {
+    modulusLength: 2048,
+    privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    publicKeyEncoding: { type: 'spki', format: 'pem' },
+  })
+  const mediaHls: MediaHlsSigningProps = {
+    publicKey,
+    privateKeySecretArn: 'arn:aws:secretsmanager:us-east-1:111111111111:secret:media-key-abcdef',
+  }
+  const { compute } = createStacks('qa', new cdk.App(), undefined, mediaHls)
+  const template = Template.fromStack(compute)
+  const distribution = Object.values(template.findResources('AWS::CloudFront::Distribution'))[0]
+    .Properties.DistributionConfig
+  const media = distribution.CacheBehaviors.find(
+    (behavior: { PathPattern: string }) => behavior.PathPattern === 'media/*',
+  )
+
+  assert.ok(media, 'the media origin must be configured')
+  assert.ok(Array.isArray(media.TrustedKeyGroups) && media.TrustedKeyGroups.length > 0)
+  template.resourceCountIs('AWS::CloudFront::PublicKey', 1)
+  template.resourceCountIs('AWS::CloudFront::KeyGroup', 1)
+  template.hasResourceProperties('AWS::ECS::TaskDefinition', {
+    ContainerDefinitions: Match.arrayWith([
+      Match.objectLike({
+        Name: 'ApiContainer',
+        Environment: Match.arrayWith([
+          { Name: 'CLOUDFRONT_DOMAIN', Value: Match.anyValue() },
+          { Name: 'CLOUDFRONT_MEDIA_KEY_PAIR_ID', Value: Match.anyValue() },
+        ]),
+        Secrets: Match.arrayWith([
+          Match.objectLike({
+            Name: 'CLOUDFRONT_MEDIA_PRIVATE_KEY',
+            ValueFrom: Match.anyValue(),
+          }),
+        ]),
+      }),
+    ]),
+  })
+  template.hasResourceProperties('AWS::ECS::TaskDefinition', {
+    ContainerDefinitions: Match.arrayWith([
+      Match.objectLike({
+        Name: 'WorkerContainer',
+        Environment: Match.arrayWith([{ Name: 'VIDEO_HLS_WORKER', Value: 'true' }]),
+      }),
+    ]),
+  })
+})
+
 test('isolates dev, qa, and prod resources and enables production backups', () => {
   const app = new cdk.App()
   const stages: DeploymentStage[] = ['dev', 'qa', 'prod']
@@ -233,7 +288,7 @@ test('isolates dev, qa, and prod resources and enables production backups', () =
     const computeTemplate = Template.fromStack(compute)
     dataTemplate.resourceCountIs('AWS::RDS::DBInstance', 1)
     dataTemplate.resourceCountIs('AWS::S3::Bucket', 2)
-    computeTemplate.resourceCountIs('AWS::S3::Bucket', 1)
+    computeTemplate.resourceCountIs('AWS::S3::Bucket', 2)
     const database = Object.values(dataTemplate.findResources('AWS::RDS::DBInstance'))[0]
     const dataBuckets = Object.values(dataTemplate.findResources('AWS::S3::Bucket'))
     const clientBucket = Object.values(computeTemplate.findResources('AWS::S3::Bucket'))[0]
