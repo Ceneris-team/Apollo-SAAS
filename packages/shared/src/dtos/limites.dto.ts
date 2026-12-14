@@ -1,6 +1,6 @@
 // HU-03: límites de uso por empresa (planes, uso y notificaciones dentro del sistema)
 
-export type RecursoLimite = 'USUARIOS' | 'ALMACENAMIENTO' | 'CREDITOS_IA'
+export type RecursoLimite = 'USUARIOS' | 'ALMACENAMIENTO' | 'CREDITOS_IA' | 'SEDES'
 export type PeriodoCreditosIa = 'DIARIO' | 'SEMANAL' | 'MENSUAL'
 
 /** 1 GB = 1 000 000 000 bytes (igual que el límite por archivo). */
@@ -20,6 +20,8 @@ export interface PlanDto {
   maxUsuarios: number
   maxAlmacenamientoBytes: number
   creditosIaMensuales: number
+  /** HU-14 (DEF-59): sedes activas. */
+  maxSedes: number
 }
 
 /** Uso de un recurso frente a su límite efectivo (excepción ?? plan). */
@@ -43,6 +45,7 @@ export interface ExcepcionesLimitesDto {
   limiteUsuarios: number | null
   limiteAlmacenamientoBytes: number | null
   limiteCreditosIa: number | null
+  limiteSedes: number | null
 }
 
 export interface CambioLimitesDto {
@@ -65,6 +68,8 @@ export interface LimitesEmpresaDto {
     almacenamientoBytes: number
     /** Créditos consumidos en el periodo actual. */
     creditosIa: number
+    /** Sedes activas. */
+    sedes: number
   }
   periodoCreditos: { tipo: PeriodoCreditosIa; periodo: string }
   planes: PlanDto[]

@@ -18,11 +18,17 @@ export function ReproductorPreguntas({
   capsulaId,
   preguntas,
   alCompletar,
+  posicionInicial,
+  alAvanzar,
 }: {
   cursoId: string
   capsulaId: string
   preguntas: PreguntaDto[]
   alCompletar?: () => void
+  /** HU-47: dónde quedó el trabajador en este video. */
+  posicionInicial?: { segundo?: number; respondidas?: string[] }
+  /** HU-47: avisa el segundo actual y las preguntas respondidas para guardar el avance. */
+  alAvanzar?: (posicion: { segundo: number; respondidas: string[] }) => void
 }) {
   const { video, error } = useVideoCapsula(cursoId, capsulaId)
   const ref = useRef<HTMLVideoElement>(null)
@@ -47,7 +53,12 @@ export function ReproductorPreguntas({
     ref,
     marcas,
     fragmento,
+    posicionInicial,
   )
+  const segundo = Math.floor(tiempo)
+  useEffect(() => {
+    if (segundo > 0) alAvanzar?.({ segundo, respondidas: [...respondidas] })
+  }, [segundo, respondidas, alAvanzar])
   const pregunta = activa ? ancladas.find((p) => p.id === activa.id) : null
   useEffect(() => {
     if (terminado && respondidas.size === ancladas.length) alCompletar?.()

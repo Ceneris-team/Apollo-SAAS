@@ -1,0 +1,114 @@
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { asignacionesVigentes, puestosDelTrabajador } from '../capacitaciones/acceso';
+import type { UsuarioSesion } from '../auth/decoradores';
+import type { Prisma } from '../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
+import { bloquearIntentoCurso } from './cierre-curso.service';
+import {
+  esEnvioViejo,
+  MAX_BYTES_PUNTO,
+  puntoSchema,
+  puntoVigente,
+  unirConGuardado,
+} from './punto-guardado';
+
+@Injectable()
+export class AvanceCursoService {
+  constructor(private readonly db: PrismaService) {}
+
+  /**
+   * HU-47 CA1: guarda dónde quedó el trabajador (cada 10 s y al salir). Solo en
+   * cursos que todavía puede avanzar (HU-16) y en el intento en curso.
+   */
+  async guardar(s: UsuarioSesion, cursoId: string, cuerpo: unknown, ahora = new Date()) {
+    if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
+    if (JSON.stringify(cuerpo ?? null).length > MAX_BYTES_PUNTO)
+      throw new BadRequestException('El avance enviado es demasiado grande.');
+    const entrada = puntoSchema.safeParse(cuerpo);
+    if (!entrada.success) throw new BadRequestException('El avance enviado no es válido.');
+    const punto = entrada.data;
+    const puestos = await puestosDelTrabajador(this.db, s);
+    if (!puestos) throw new ForbiddenException();
+    const empresaId = s.empresaId;
+
+    const curso = await this.db.capacitacion.findFirst({
+      where: {
+        id: cursoId,
+        empresaId,
+        estado: 'PUBLISHED',
+        OR: asignacionesVigentes(empresaId, s.id, puestos.actual),
+      },
+      select: {
+        versionCapsulas: true,
+        versionPreguntas: true,
+        notaMinima: true,
+        intentos: true,
+        capsulas: { select: { id: true } },
+      },
+    });
+    if (!curso) {
+      // De un puesto anterior: visible, pero ya no se puede avanzar (HU-16).
+      const deAntes = await this.db.avanceCapacitacion.findFirst({
+        where: { usuarioId: s.id, capacitacionId: cursoId, capacitacion: { empresaId } },
+        select: { id: true },
+      });
+      if (deAntes) throw new ForbiddenException(MSJ_SOLO_CONSULTA);
+      throw new NotFoundException('La capacitación no existe o no tienes acceso.');
+    }
+    if (`${curso.versionCapsulas}:${curso.versionPreguntas}` !== punto.version)
+      throw new ConflictException('El recorrido cambió. Abre nuevamente la capacitación.');
+
+    const identidad = { usuarioId: s.id, capacitacionId: cursoId };
+    const capsulas = new Set(curso.capsulas.map(({ id }) => id));
+    // Mismo candado que finalizar y reintentar: los guardados de varias pestañas o
+    // dispositivos y el cierre del intento no se pisan entre sí.
+    const guardado = await this.db.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, s.id, cursoId);
+      const anterior = await tx.avanceCapacitacion.findUnique({
+        where: { usuarioId_capacitacionId: identidad },
+        select: {
+          reiniciadoEn: true,
+          completadoEn: true,
+          mejorNota: true,
+          intentosUsados: true,
+          iniciadoEn: true,
+          puntoGuardado: true,
+        },
+      });
+      if (anterior?.reiniciadoEn?.toISOString() !== punto.intento)
+        throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
+      // Ya terminó este intento (o aprobó / agotó intentos): no hay nada que retomar.
+      if (
+        anterior?.completadoEn ||
+        (anterior?.mejorNota ?? -1) >= curso.notaMinima ||
+        (anterior?.intentosUsados ?? 0) >= curso.intentos
+      )
+        return false;
+      const previo = puntoVigente(anterior?.puntoGuardado, punto.version, punto.intento);
+      if (esEnvioViejo(punto, previo)) return false;
+      const unido = unirConGuardado(punto, previo);
+      const cambios = {
+        puntoGuardado: unido as Prisma.InputJsonValue,
+        puntoGuardadoEn: ahora,
+        // «Mis capacitaciones» muestra el porcentaje con este contador (HU-44).
+        capsulasCompletadas: unido.completadas.filter((id) => capsulas.has(id)).length,
+        iniciadoEn: anterior?.iniciadoEn ?? ahora,
+      };
+      await tx.avanceCapacitacion.upsert({
+        where: { usuarioId_capacitacionId: identidad },
+        update: cambios,
+        create: { ...identidad, ...cambios },
+      });
+      return true;
+    });
+    if (!guardado) return { guardado: false };
+    return { guardado: true, guardadoEn: ahora.toISOString() };
+  }
+}

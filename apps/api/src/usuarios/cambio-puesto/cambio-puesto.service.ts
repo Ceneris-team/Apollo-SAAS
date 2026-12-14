@@ -7,7 +7,14 @@ import {
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import { catalogoEliminado, MSJ_NO_A_SI_MISMO, UsuariosService } from '../usuarios.service';
+import {
+  catalogoEliminado,
+  MSJ_AREA_NO_EXISTE,
+  MSJ_NO_A_SI_MISMO,
+  MSJ_PUESTO_NO_EXISTE,
+  MSJ_SEDE_NO_EXISTE,
+  UsuariosService,
+} from '../usuarios.service';
 import type { CambiarPuestoDto } from './cambio-puesto.dto';
 import {
   calcularImpacto,
@@ -139,12 +146,16 @@ export class CambioPuestoService {
     if (ids.includes(actorId)) throw new BadRequestException(MSJ_NO_A_SI_MISMO);
     // Mismas reglas que al crear: sede vigente (HU-14), área y puesto activos y relacionados (HU-15).
     await this.usuarios.validarCatalogos(empresaId, dto);
-    const destino = await this.nombresDestino(empresaId, dto);
     const loteId = masivo ? randomUUID() : null;
 
-    return this.prisma
-      .$transaction(
+    // DEF-31: la sede, el área o el puesto destino puede eliminarse en cualquier
+    // momento entre la validación y el guardado. Todo el tramo queda dentro del
+    // catch para responder siempre 400 con el motivo y nunca 500.
+    try {
+      return await this.prisma.$transaction(
         async (tx) => {
+          // Los nombres se leen dentro de la transacción: si el destino ya no existe, 400.
+          const destino = await this.nombresDestino(tx, empresaId, dto);
           // Bloquea las filas: otro cambio simultáneo no puede dejar un historial con datos viejos.
           await tx.$queryRaw`SELECT id FROM usuarios WHERE id = ANY(${ids}::uuid[]) FOR UPDATE`;
           const usuarios = await this.cargarUsuarios(tx, empresaId, ids);
@@ -198,11 +209,10 @@ export class CambioPuestoService {
           };
         },
         { timeout: 30_000 },
-      )
-      .catch((error: unknown) => {
-        // DEF-31: la sede, el área o el puesto destino se eliminó mientras tanto.
-        throw catalogoEliminado(error) ?? error;
-      });
+      );
+    } catch (error) {
+      throw catalogoEliminado(error) ?? error;
+    }
   }
 
   /** HU-16: cambios de sede, área y puesto del usuario, del más reciente al más antiguo. */
@@ -257,21 +267,16 @@ export class CambioPuestoService {
     return usuarios;
   }
 
-  private async nombresDestino(empresaId: string, dto: CambiarPuestoDto) {
+  /** DEF-31: sin findFirstOrThrow (P2025 → 500); un destino eliminado es un 400 con su motivo. */
+  private async nombresDestino(db: Db, empresaId: string, dto: CambiarPuestoDto) {
     const [sede, area, puesto] = await Promise.all([
-      this.prisma.sede.findFirstOrThrow({
-        where: { id: dto.sedeId, empresaId },
-        select: { nombre: true },
-      }),
-      this.prisma.area.findFirstOrThrow({
-        where: { id: dto.areaId, empresaId },
-        select: { nombre: true },
-      }),
-      this.prisma.puesto.findFirstOrThrow({
-        where: { id: dto.puestoId, empresaId },
-        select: { nombre: true },
-      }),
+      db.sede.findFirst({ where: { id: dto.sedeId, empresaId }, select: { nombre: true } }),
+      db.area.findFirst({ where: { id: dto.areaId, empresaId }, select: { nombre: true } }),
+      db.puesto.findFirst({ where: { id: dto.puestoId, empresaId }, select: { nombre: true } }),
     ]);
+    if (!sede) throw new BadRequestException(MSJ_SEDE_NO_EXISTE);
+    if (!area) throw new BadRequestException(MSJ_AREA_NO_EXISTE);
+    if (!puesto) throw new BadRequestException(MSJ_PUESTO_NO_EXISTE);
     return { sede: sede.nombre, area: area.nombre, puesto: puesto.nombre };
   }
 }

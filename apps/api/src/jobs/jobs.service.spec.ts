@@ -82,6 +82,19 @@ describe('JobsService', () => {
     });
   });
 
+  it('OBS-70: records a reason even when the SDK error has no message', async () => {
+    const { servicio, update, send } = crearServicio();
+    send.mockRejectedValueOnce(
+      new AggregateError([new Error('connect ECONNREFUSED 127.0.0.1:9324')], ''),
+    );
+
+    await expect(servicio.encolar('GENERAR_REPORTE', { reporteId: 'reporte-01' })).rejects.toThrow(
+      ServiceUnavailableException,
+    );
+    const data = (update.mock.calls[0]?.[0] as { data: { ultimoError: string } }).data;
+    expect(data.ultimoError).toContain('ECONNREFUSED');
+  });
+
   it('lists terminal jobs for support without exposing their payloads', async () => {
     const { servicio, findMany } = crearServicio();
 

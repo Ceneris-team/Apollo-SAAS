@@ -48,6 +48,7 @@ model Empresa {
   limiteUsuarios            Int?          @map("limite_usuarios")
   limiteAlmacenamientoBytes BigInt?       @map("limite_almacenamiento_bytes")
   limiteCreditosIa          Int?          @map("limite_creditos_ia")
+  limiteSedes               Int?          @map("limite_sedes")
 
   plan                Plan                   @relation(fields: [planId], references: [id], onDelete: Restrict)
   capacitaciones     Capacitacion[]
@@ -87,6 +88,8 @@ model Plan {
   maxAlmacenamientoBytes BigInt    @map("max_almacenamiento_bytes")
   /// Créditos de IA por mes. Si el periodo global es semanal o diario, se prorratean.
   creditosIaMensuales    Int       @map("creditos_ia_mensuales")
+  /// HU-14 (DEF-59): sedes activas de la empresa.
+  maxSedes               Int       @default(10) @map("max_sedes")
   actualizadoEn          DateTime  @updatedAt @map("actualizado_en")
   empresas               Empresa[]
 
@@ -157,6 +160,8 @@ enum RecursoLimite {
   USUARIOS
   ALMACENAMIENTO
   CREDITOS_IA
+  /// HU-14 (DEF-59): sedes activas de la empresa, «sin número fijo, sujeto a su plan».
+  SEDES
 }
 
 /// HU-03: aviso emitido al cruzar un umbral (80 o 100 %). La clave única garantiza
@@ -236,6 +241,7 @@ model CambioLimitesEmpresa {
 model Usuario {
   certificados        Certificado[]
   firmantesEditados   FirmanteCertificado[]
+  consentimientosBiometricos ConsentimientoBiometrico[]
   cursosAsignados     AsignacionTrabajador[]
   cursosPublicados    Capacitacion[] @relation("CursoPublicadoPor")
   juegosPublicados    JuegoRevision[]          @relation("JuegoPublicadoPor")
@@ -302,6 +308,41 @@ model Usuario {
   @@index([empresaId, puestoId], map: "usuarios_empresa_puesto_idx")
   @@index([empresaId, apellidos, nombres], map: "usuarios_empresa_orden_idx")
   @@map("usuarios")
+}
+
+model ConsentimientoBiometrico {
+  envio      EnvioIdentidad?
+  usuarioId  String   @map("usuario_id") @db.Uuid
+  empresaId  String   @map("empresa_id") @db.Uuid
+  version    String
+  texto      String
+  aceptadoEn DateTime @default(now()) @map("aceptado_en") @db.Timestamptz(3)
+  usuario    Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@id([empresaId, usuarioId, version])
+  @@map("consentimientos_biometricos")
+}
+
+enum EstadoIdentidad {
+  PENDIENTE
+  APROBADA
+  RECHAZADA
+}
+
+model EnvioIdentidad {
+  empresaId      String                   @map("empresa_id") @db.Uuid
+  usuarioId      String                   @map("usuario_id") @db.Uuid
+  version        String
+  consentimiento ConsentimientoBiometrico @relation(fields: [empresaId, usuarioId, version], references: [empresaId, usuarioId, version], onDelete: Cascade)
+  anverso        Bytes
+  reverso        Bytes
+  selfie         Bytes
+  enviadoEn      DateTime                 @default(now()) @map("enviado_en") @db.Timestamptz(3)
+  estado         EstadoIdentidad          @default(PENDIENTE)
+  motivoRechazo  String?                  @map("motivo_rechazo")
+
+  @@id([empresaId, usuarioId, version])
+  @@map("envios_identidad")
 }
 
 enum RegionPerfil {
@@ -597,6 +638,9 @@ model TrabajoAsync {
   actualizadoEn DateTime           @updatedAt @map("actualizado_en") @db.Timestamptz(6)
   iniciadoEn    DateTime?          @map("iniciado_en") @db.Timestamptz(6)
   finalizadoEn  DateTime?          @map("finalizado_en") @db.Timestamptz(6)
+  /// HT-10 (DEF-58): hasta cuándo es del worker que lo procesa. El latido lo
+  /// renueva; otro worker solo puede retomar un PROCESANDO con el plazo vencido.
+  bloqueoHasta  DateTime?          @map("bloqueo_hasta") @db.Timestamptz(6)
 
   @@index([estado, actualizadoEn], map: "trabajos_async_estado_actualizado_idx")
   @@map("trabajos_async")
@@ -836,6 +880,10 @@ model AvanceCapacitacion {
   certificadoCodigo   String?      @unique @map("certificado_codigo") @db.Uuid
   firmaCierre         String?      @map("firma_cierre")
   reiniciadoEn        DateTime?    @map("reiniciado_en")
+  /// HU-47: último punto del recorrido (sección, posición en video/diapositivas,
+  /// minijuego en curso y respuestas) para retomar desde cualquier dispositivo.
+  puntoGuardado       Json?        @map("punto_guardado")
+  puntoGuardadoEn     DateTime?    @map("punto_guardado_en")
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
   usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)

@@ -76,10 +76,14 @@ export function CursoModulosPage({
         setRecorrido(datos)
         setCurso(encontrado)
         const hechos = encontrado?.avance.completadas ?? 0
+        // HU-47 CA2: abre el módulo donde quedó, aunque haya sido en otro dispositivo.
+        const guardado = datos.capsulas.findIndex(({ id }) => id === datos.puntoGuardado?.seccionId)
         setPaso(
-          datos.capsulas.length && hechos < datos.capsulas.length
-            ? { tipo: 'modulo', indice: hechos }
-            : { tipo: 'final' },
+          guardado !== -1
+            ? { tipo: 'modulo', indice: guardado }
+            : datos.capsulas.length && hechos < datos.capsulas.length
+              ? { tipo: 'modulo', indice: hechos }
+              : { tipo: 'final' },
         )
       } catch (e) {
         if (activo) setError(e instanceof Error ? e.message : 'No se pudo abrir la capacitación.')
@@ -324,9 +328,10 @@ export function CursoModulosPage({
           capacitacion={
             reproductor ? { id: cursoId, titulo: recorrido.titulo, ...reproductor } : null
           }
-          onCerrar={() => {
+          onCerrar={(guardado) => {
             setReproductor(null)
-            setRecarga((n) => n + 1)
+            // HU-47: recarga el avance cuando el servidor ya guardó el último punto.
+            void Promise.resolve(guardado).finally(() => setRecarga((n) => n + 1))
             if (capsulaInicial)
               window.history.replaceState(window.history.state, '', rutaCursoTrabajador(cursoId))
           }}

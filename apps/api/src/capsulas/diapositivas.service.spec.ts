@@ -1,5 +1,5 @@
 import { ForbiddenException } from '@nestjs/common';
-import { DiapositivasService, paginasCapsula } from './diapositivas.service';
+import { anchosDelRender, DiapositivasService, paginasCapsula } from './diapositivas.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenMaterial } from '../materiales/almacen';
 import type { UsuarioSesion } from '../auth/decoradores';
@@ -127,6 +127,12 @@ describe('HU20: diapositivas de una cápsula', () => {
     expect(r.diapositivas.every((d) => d.lqip && d.ancho && d.alto)).toBe(true);
   });
 
+  it('DEF-42: un render anterior no recibe URLs de 5120 px que no existen', async () => {
+    const r = await servicio.listar(sesion, 'c', 'k', 1, 1);
+    expect(r.anchos).toEqual([480, 1280, 2560]);
+    expect(Object.keys(r.diapositivas[0].urls ?? {})).toEqual(['480', '1280', '2560']);
+  });
+
   it('usa la misma fecha de firma para todas las URLs (caché del navegador)', async () => {
     await servicio.listar(sesion, 'c', 'k');
     const fechas = new Set(almacen.firmarLectura.mock.calls.map((c) => c[1].getTime()));
@@ -195,5 +201,14 @@ describe('HU20: diapositivas de una cápsula', () => {
       desde: 5,
       hasta: 7,
     });
+  });
+});
+
+describe('DEF-42: anchosDelRender', () => {
+  it('un render nuevo firma también la versión de 5120 px', () => {
+    expect(anchosDelRender({ anchos: [480, 1280, 2560, 5120] })).toEqual([480, 1280, 2560, 5120]);
+  });
+  it('un manifiesto sin anchos se trata como render anterior', () => {
+    expect(anchosDelRender({ anchos: [] })).toEqual([480, 1280, 2560]);
   });
 });

@@ -18,7 +18,7 @@ import {
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
 import { emitirCertificado, firmasCertificado, identidadVerificada } from '../certificados/emision';
-import type { Prisma } from '../generated/prisma/client';
+import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
 const cierreSchema = z
@@ -236,6 +236,9 @@ export class CierreCursoService {
         completadoEn: null,
         firmaCierre: null,
         capsulasCompletadas: 0,
+        // HU-47: el intento nuevo arranca desde el inicio.
+        puntoGuardado: Prisma.DbNull,
+        puntoGuardadoEn: null,
         ...(administrado ? { intentosUsados: 0, mejorNota: null, aprobadoEn: null } : {}),
       };
       await tx.avanceCapacitacion.upsert({
@@ -372,6 +375,9 @@ export class CierreCursoService {
         mejorNota,
         firmaCierre,
         completadoEn: ahora,
+        // HU-47: el intento terminó; ya no hay punto que retomar.
+        puntoGuardado: Prisma.DbNull,
+        puntoGuardadoEn: null,
         aprobadoEn,
         intentosUsados: anterior?.aprobadoEn
           ? anterior.intentosUsados
