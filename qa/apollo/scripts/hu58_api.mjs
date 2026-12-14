@@ -36,13 +36,13 @@ async function login(sub) {
 
 // CA-01 · datos visibles
 let ruta = `/certificados/${A}`, r = await pedir('GET', ruta)
-caso('CP-473', 'Código válido: nombre, capacitación, fecha y estado', r.status === 200 && r.json.nombre === 'Ana María Quispe Huamán' && r.json.curso && r.json.fecha && r.json.estado === 'Vigente', r, ruta)
+caso('CP-488', 'Código válido: nombre, capacitación, fecha y estado', r.status === 200 && r.json.nombre === 'Ana María Quispe Huamán' && r.json.curso && r.json.fecha && r.json.estado === 'Vigente', r, ruta)
 // Det. 1 · lista blanca de campos
 const permitidos = ['nombre', 'curso', 'fecha', 'estado']
-caso('CP-478', 'Respuesta pública solo con nombre, curso, fecha y estado (sin DNI, nota ni IDs)', r.status === 200 && Object.keys(r.json).sort().join() === [...permitidos].sort().join() && !/45815801|17[.,]5|nota|dni|documento/i.test(r.texto), r, ruta)
+caso('CP-493', 'Respuesta pública solo con nombre, curso, fecha y estado (sin DNI, nota ni IDs)', r.status === 200 && Object.keys(r.json).sort().join() === [...permitidos].sort().join() && !/45815801|17[.,]5|nota|dni|documento/i.test(r.texto), r, ruta)
 // CA-02 · inexistente
 ruta = `/certificados/3fe3b588-9ca6-4b09-a379-876fc103eab8`; r = await pedir('GET', ruta)
-caso('CP-476', 'UUID inexistente: 404 «Certificado no encontrado» sin otros datos', r.status === 404 && r.json.message === 'Certificado no encontrado' && Object.keys(r.json).every((k) => ['message', 'error', 'statusCode'].includes(k)), r, ruta)
+caso('CP-491', 'UUID inexistente: 404 «Certificado no encontrado» sin otros datos', r.status === 404 && r.json.message === 'Certificado no encontrado' && Object.keys(r.json).every((k) => ['message', 'error', 'statusCode'].includes(k)), r, ruta)
 // CA-02 · bordes
 const bordes = [
   ['no-es-uuid', 'texto que no es UUID'],
@@ -55,22 +55,22 @@ const bordes = [
 for (const [cod, nombre] of bordes) {
   ruta = `/certificados/${encodeURIComponent(cod)}`; r = await pedir('GET', ruta)
   const esperado = nombre.includes('mayúsculas') ? r.status === 200 || r.status === 404 : r.status === 404
-  caso('CP-477', `Borde: ${nombre} → ${nombre.includes('mayúsculas') ? '200 o 404 controlado' : '404 sin datos'}`, esperado && !/stack|prisma|sql|at \w+ \(/i.test(r.texto), r, ruta)
+  caso('CP-492', `Borde: ${nombre} → ${nombre.includes('mayúsculas') ? '200 o 404 controlado' : '404 sin datos'}`, esperado && !/stack|prisma|sql|at \w+ \(/i.test(r.texto), r, ruta)
 }
-// CP-480 · mismo 404 para mal formado e inexistente
+// CP-495 · mismo 404 para mal formado e inexistente
 const m1 = await pedir('GET', '/certificados/abc'), m2 = await pedir('GET', '/certificados/00000000-0000-4000-8000-000000000000')
-caso('CP-480', '404 idéntico para código mal formado e inexistente (no permite enumerar)', m1.status === m2.status && m1.texto === m2.texto, m2, '/certificados/{mal formado | inexistente}')
-// CP-479 · documento
+caso('CP-495', '404 idéntico para código mal formado e inexistente (no permite enumerar)', m1.status === m2.status && m1.texto === m2.texto, m2, '/certificados/{mal formado | inexistente}')
+// CP-494 · documento
 ruta = `/certificados/${A}/documento`; r = await pedir('GET', ruta)
-caso('CP-479', '/documento sin sesión → 401', r.status === 401, r, ruta)
+caso('CP-494', '/documento sin sesión → 401', r.status === 401, r, ruta)
 const tA = await login('andina58'), tB = await login('otra58')
 r = await pedir('GET', ruta, { token: tA })
-caso('CP-479', '/documento con sesión del titular → 200 con nota (solo con sesión)', r.status === 200 && r.json.nota === 17.5, r, ruta + ' [titular]')
+caso('CP-494', '/documento con sesión del titular → 200 con nota (solo con sesión)', r.status === 200 && r.json.nota === 17.5, r, ruta + ' [titular]')
 r = await pedir('GET', ruta, { token: tB })
-caso('CP-479', '/documento con sesión de otra empresa → 404 (aislamiento)', r.status === 404, r, ruta + ' [otra empresa]')
+caso('CP-494', '/documento con sesión de otra empresa → 404 (aislamiento)', r.status === 404, r, ruta + ' [otra empresa]')
 // Público no depende de la sesión: el certificado de la otra empresa también se verifica
 ruta = `/certificados/${B}`; r = await pedir('GET', ruta, { token: tA })
-caso('CP-473', 'Verificación pública de un certificado de otra empresa con sesión ajena → 200 con los 4 campos', r.status === 200 && Object.keys(r.json).length === 4, r, ruta)
+caso('CP-488', 'Verificación pública de un certificado de otra empresa con sesión ajena → 200 con los 4 campos', r.status === 200 && Object.keys(r.json).length === 4, r, ruta)
 
 console.log(`\nResultado: ${ok} pasan, ${ko} fallan, ${ok + ko} en total`)
 process.exitCode = ko ? 1 : 0

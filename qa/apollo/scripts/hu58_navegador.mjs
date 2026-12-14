@@ -6,7 +6,8 @@ const require = createRequire(import.meta.url)
 // PLAYWRIGHT_PATH: carpeta de playwright-core (se usa el Edge del sistema).
 const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? 'playwright-core')
 const WEB = 'http://localhost:5258'
-const EV = 'qa/apollo/03_Evidencias/HU58/R1-adbada1'
+// EV_DIR: carpeta de salida (por defecto, la de la ronda 1).
+const EV = process.env.EV_DIR ?? 'qa/apollo/03_Evidencias/HU58/R1-adbada1'
 mkdirSync(EV, { recursive: true })
 const [jsqrPath, axePath] = process.argv.slice(2)
 const sec = JSON.parse(readFileSync('qa/apollo/_local/hu58/secrets.json', 'utf8').replace(/^\uFEFF/, ''))
@@ -31,51 +32,51 @@ async function contexto(viewport = { width: 1366, height: 768 }, extra = {}) {
 }
 const texto = (page) => page.locator('main').innerText()
 
-// CP-473 · código en la URL
+// CP-488 · código en la URL
 {
   const { ctx, page, errores } = await contexto()
   await page.goto(`${WEB}/certificados/${A}`)
   await page.getByText('Vigente').waitFor()
   const t = await texto(page)
-  await page.screenshot({ path: `${EV}/cp473-verificacion-pc.png`, fullPage: true })
-  caso('CP-473', 'Página pública con nombre, capacitación, fecha y estado', /Ana María Quispe Huamán/.test(t) && /Bloqueo y aislamiento/.test(t) && /10 de diciembre de 2026/.test(t) && /Vigente/.test(t), t.replace(/\s+/g, ' ').slice(0, 220))
-  caso('CP-478', 'La página pública no muestra DNI ni nota', !sensibles.test(t))
-  caso('CP-473', 'Sin errores de consola', errores.length === 0, errores.join(' | '))
+  await page.screenshot({ path: `${EV}/cp488-verificacion-pc.png`, fullPage: true })
+  caso('CP-488', 'Página pública con nombre, capacitación, fecha y estado', /Ana María Quispe Huamán/.test(t) && /Bloqueo y aislamiento/.test(t) && /10 de diciembre de 2026/.test(t) && /Vigente/.test(t), t.replace(/\s+/g, ' ').slice(0, 220))
+  caso('CP-493', 'La página pública no muestra DNI ni nota', !sensibles.test(t))
+  caso('CP-488', 'Sin errores de consola', errores.length === 0, errores.join(' | '))
   await ctx.close()
 }
 
-// CP-475 · formulario (?codigo=) con espacios alrededor
+// CP-490 · formulario (?codigo=) con espacios alrededor
 {
   const { ctx, page } = await contexto()
   await page.goto(`${WEB}/certificados`)
-  await page.screenshot({ path: `${EV}/cp475-formulario-vacio.png` })
+  await page.screenshot({ path: `${EV}/cp490-formulario-vacio.png` })
   await page.getByLabel('Código del certificado').fill(`  ${A}  `)
   await page.getByRole('button', { name: 'Verificar' }).click()
   await page.waitForURL(/codigo=/)
   await page.getByText('Vigente').waitFor({ timeout: 10000 }).catch(() => {})
   const t = await texto(page)
-  await page.screenshot({ path: `${EV}/cp475-formulario-resultado.png`, fullPage: true })
-  caso('CP-475', 'Código escrito en el formulario (con espacios) muestra el mismo resultado', /Ana María Quispe Huamán/.test(t) && /Vigente/.test(t), new URL(page.url()).search.replace(A, '{codigoA}'))
+  await page.screenshot({ path: `${EV}/cp490-formulario-resultado.png`, fullPage: true })
+  caso('CP-490', 'Código escrito en el formulario (con espacios) muestra el mismo resultado', /Ana María Quispe Huamán/.test(t) && /Vigente/.test(t), new URL(page.url()).search.replace(A, '{codigoA}'))
   await ctx.close()
 }
 
-// CP-476 · inexistente
+// CP-491 · inexistente
 {
   const { ctx, page } = await contexto()
   await page.goto(`${WEB}/certificados/${INEXISTENTE}`)
   await page.getByText('Certificado no encontrado', { exact: false }).waitFor()
   const t = await texto(page)
-  await page.screenshot({ path: `${EV}/cp476-no-encontrado.png`, fullPage: true })
+  await page.screenshot({ path: `${EV}/cp491-no-encontrado.png`, fullPage: true })
   const h1 = await page.locator('h1').innerText()
-  caso('CP-476', 'Código inexistente muestra «Certificado no encontrado» sin otros datos', /Certificado no encontrado/.test(t) && !/Vigente|Nombre|Capacitación|Fecha/.test(t), `h1="${h1}"`)
+  caso('CP-491', 'Código inexistente muestra «Certificado no encontrado» sin otros datos', /Certificado no encontrado/.test(t) && !/Vigente|Nombre|Capacitación|Fecha/.test(t), `h1="${h1}"`)
   await ctx.close()
 }
 
-// CP-477 · bordes en la pantalla
+// CP-492 · bordes en la pantalla
 for (const [cod, nombre, archivo] of [
-  ['no-es-uuid', 'texto que no es UUID', 'cp477-no-uuid'],
-  ['<img src=x onerror=alert(1)>', 'HTML/script en el código', 'cp477-xss'],
-  ['x'.repeat(300), '300 caracteres en el formulario', 'cp477-largo'],
+  ['no-es-uuid', 'texto que no es UUID', 'cp492-no-uuid'],
+  ['<img src=x onerror=alert(1)>', 'HTML/script en el código', 'cp492-xss'],
+  ['x'.repeat(300), '300 caracteres en el formulario', 'cp492-largo'],
 ]) {
   const { ctx, page, errores } = await contexto()
   let alerta = false
@@ -88,11 +89,11 @@ for (const [cod, nombre, archivo] of [
   await page.getByText('Certificado no encontrado', { exact: false }).waitFor({ timeout: 10000 }).catch(() => {})
   const t = await texto(page)
   await page.screenshot({ path: `${EV}/${archivo}.png`, fullPage: true })
-  caso('CP-477', `Borde en pantalla: ${nombre}`, /Certificado no encontrado/.test(t) && !alerta && errores.filter((e) => !/404/.test(e)).length === 0, `largo aceptado=${valor.length}`)
+  caso('CP-492', `Borde en pantalla: ${nombre}`, /Certificado no encontrado/.test(t) && !alerta && errores.filter((e) => !/404/.test(e)).length === 0, `largo aceptado=${valor.length}`)
   await ctx.close()
 }
 
-// CP-474 · QR real: documento con sesión → decodificar QR → abrir sin sesión
+// CP-489 · QR real: documento con sesión → decodificar QR → abrir sin sesión
 let urlQr = ''
 {
   const { ctx, page } = await contexto()
@@ -105,7 +106,7 @@ let urlQr = ''
   await page.goto(`${WEB}/certificados/${A}/documento`)
   const img = page.getByAltText('QR de verificación del certificado')
   await img.waitFor({ timeout: 15000 })
-  await page.screenshot({ path: `${EV}/cp474-documento-con-qr.png`, fullPage: true })
+  await page.screenshot({ path: `${EV}/cp489-documento-con-qr.png`, fullPage: true })
   await page.addScriptTag({ content: readFileSync(jsqrPath, 'utf8') })
   urlQr = await page.evaluate(async () => {
     const im = document.querySelector('img[alt="QR de verificación del certificado"]')
@@ -115,7 +116,7 @@ let urlQr = ''
     const d = g.getImageData(0, 0, c.width, c.height)
     return window.jsQR(d.data, c.width, c.height)?.data ?? ''
   })
-  caso('CP-474', 'El QR del certificado se decodifica y apunta a /certificados/{código}', urlQr === `${WEB}/certificados/${A}`, urlQr.replace(A, '{codigoA}'))
+  caso('CP-489', 'El QR del certificado se decodifica y apunta a /certificados/{código}', urlQr === `${WEB}/certificados/${A}`, urlQr.replace(A, '{codigoA}'))
   await ctx.close()
 }
 {
@@ -123,45 +124,45 @@ let urlQr = ''
   await page.goto(urlQr || `${WEB}/certificados/${A}`)
   await page.getByText('Vigente').waitFor()
   const t = await texto(page)
-  await page.screenshot({ path: `${EV}/cp474-qr-abierto-movil-sin-sesion.png`, fullPage: true })
-  caso('CP-474', 'URL del QR abierta en celular sin sesión muestra los 4 datos y no la nota', /Ana María Quispe Huamán/.test(t) && /Vigente/.test(t) && !sensibles.test(t))
+  await page.screenshot({ path: `${EV}/cp489-qr-abierto-movil-sin-sesion.png`, fullPage: true })
+  caso('CP-489', 'URL del QR abierta en celular sin sesión muestra los 4 datos y no la nota', /Ana María Quispe Huamán/.test(t) && /Vigente/.test(t) && !sensibles.test(t))
   await ctx.close()
 }
 
-// CP-479 · documento sin sesión
+// CP-494 · documento sin sesión
 {
   const { ctx, page } = await contexto()
   await page.goto(`${WEB}/certificados/${A}/documento`)
   await page.getByRole('heading', { name: /Inicia sesión/ }).waitFor({ timeout: 10000 }).catch(() => {})
   const t = await texto(page)
-  await page.screenshot({ path: `${EV}/cp479-documento-sin-sesion.png`, fullPage: true })
-  caso('CP-479', '/documento sin sesión pide iniciar sesión y no muestra la nota', /Inicia sesión/.test(t) && !/17[,.]5/.test(t))
+  await page.screenshot({ path: `${EV}/cp494-documento-sin-sesion.png`, fullPage: true })
+  caso('CP-494', '/documento sin sesión pide iniciar sesión y no muestra la nota', /Inicia sesión/.test(t) && !/17[,.]5/.test(t))
   await ctx.close()
 }
 
-// CP-481 · móvil 360 px, carga y accesibilidad
+// CP-496 · móvil 360 px, carga y accesibilidad
 {
   const { ctx, page } = await contexto({ width: 360, height: 740 }, { isMobile: true, hasTouch: true })
   await page.route('**/api/certificados/**', async (r) => { await new Promise((s) => setTimeout(s, 1500)); await r.continue() })
   await page.goto(`${WEB}/certificados/${A}`)
   const cargando = await page.getByRole('status').innerText().catch(() => '')
-  await page.screenshot({ path: `${EV}/cp481-cargando-movil.png` })
+  await page.screenshot({ path: `${EV}/cp496-cargando-movil.png` })
   await page.getByText('Vigente').waitFor()
-  await page.screenshot({ path: `${EV}/cp481-verificacion-movil-360.png`, fullPage: true })
+  await page.screenshot({ path: `${EV}/cp496-verificacion-movil-360.png`, fullPage: true })
   const desborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   // Puede verse el fallback de Suspense (chunk diferido) o el de la consulta: ambos son estado de carga.
-  caso('CP-481', 'Estado de carga visible mientras consulta', /Consultando|Cargando certificado/.test(cargando), cargando)
-  caso('CP-481', 'Sin desborde horizontal en 360 px', desborde <= 0, `desborde=${desborde}px`)
+  caso('CP-496', 'Estado de carga visible mientras consulta', /Consultando|Cargando certificado/.test(cargando), cargando)
+  caso('CP-496', 'Sin desborde horizontal en 360 px', desborde <= 0, `desborde=${desborde}px`)
   await page.addScriptTag({ content: readFileSync(axePath, 'utf8') })
   const axe = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((v) => `${v.id}(${v.impact}):${v.nodes.length}`))
-  caso('CP-481', 'Accesibilidad axe WCAG 2 A/AA sin violaciones (verificación)', axe.length === 0, axe.join(', '))
+  caso('CP-496', 'Accesibilidad axe WCAG 2 A/AA sin violaciones (verificación)', axe.length === 0, axe.join(', '))
   await page.unroute('**/api/certificados/**')
   await page.goto(`${WEB}/certificados/${INEXISTENTE}`)
   await page.getByText('Certificado no encontrado', { exact: false }).waitFor()
   await page.addScriptTag({ content: readFileSync(axePath, 'utf8') })
   const axe2 = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((v) => `${v.id}(${v.impact}):${v.nodes.length}`))
-  await page.screenshot({ path: `${EV}/cp481-no-encontrado-movil.png`, fullPage: true })
-  caso('CP-481', 'Accesibilidad axe WCAG 2 A/AA sin violaciones (no encontrado)', axe2.length === 0, axe2.join(', '))
+  await page.screenshot({ path: `${EV}/cp496-no-encontrado-movil.png`, fullPage: true })
+  caso('CP-496', 'Accesibilidad axe WCAG 2 A/AA sin violaciones (no encontrado)', axe2.length === 0, axe2.join(', '))
   await ctx.close()
 }
 
