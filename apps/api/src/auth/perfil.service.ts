@@ -1,15 +1,27 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from './decoradores';
+import { prepararFotos, type FotosIdentidad } from './fotos-identidad';
 import { verifyPassword } from './password';
 import type { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
 import { bloquearSesionesUsuario } from './sesiones-lock';
+
+const texto =
+  'Autorizo a Apollo a tratar las imágenes de ambas caras de mi documento de identidad, mi selfie y los datos biométricos de mi rostro únicamente para verificar mi identidad en la plataforma.';
+const version = createHash('sha256').update(texto).digest('hex');
+
+function claveConsentimiento(usuario: UsuarioSesion) {
+  if (usuario.rol !== 'TRABAJADOR' || !usuario.empresaId) throw new ForbiddenException();
+  return { empresaId: usuario.empresaId, usuarioId: usuario.id, version };
+}
 
 const datosPerfil = {
   id: true,
@@ -67,6 +79,63 @@ function tipoFoto(buffer: Buffer) {
 @Injectable()
 export class PerfilService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async consentimiento(usuario: UsuarioSesion) {
+    const registro = await this.prisma.consentimientoBiometrico.findUnique({
+      where: { empresaId_usuarioId_version: claveConsentimiento(usuario) },
+      select: {
+        aceptadoEn: true,
+        envio: { select: { estado: true, enviadoEn: true, motivoRechazo: true } },
+      },
+    });
+    return {
+      texto,
+      version,
+      aceptadoEn: registro?.aceptadoEn ?? null,
+      envio: registro?.envio ?? null,
+    };
+  }
+
+  async enviarIdentidad(usuario: UsuarioSesion, archivos?: FotosIdentidad) {
+    const clave = claveConsentimiento(usuario);
+    const anterior = await this.prisma.envioIdentidad.findUnique({
+      where: { empresaId_usuarioId_version: clave },
+      select: { estado: true, enviadoEn: true },
+    });
+    if (anterior && anterior.estado !== 'RECHAZADA') {
+      throw new ConflictException('Ya recibimos tus fotos. Actualiza la página para ver el envío.');
+    }
+    const fotos = await prepararFotos(archivos);
+    // Si otra pestaña ya reenvió las fotos, no reemplazar el nuevo envío.
+    const { count } = anterior
+      ? await this.prisma.envioIdentidad.updateMany({
+          where: { ...clave, estado: 'RECHAZADA', enviadoEn: anterior.enviadoEn },
+          data: { ...fotos, estado: 'PENDIENTE', motivoRechazo: null, enviadoEn: new Date() },
+        })
+      : await this.prisma.envioIdentidad.createMany({
+          data: [{ ...clave, ...fotos }],
+          skipDuplicates: true,
+        });
+    if (!count)
+      throw new ConflictException('El estado de tu solicitud cambió. Actualiza la página.');
+    return this.consentimiento(usuario);
+  }
+
+  async aceptarConsentimiento(usuario: UsuarioSesion, cuerpo: unknown) {
+    const clave = claveConsentimiento(usuario);
+    if (!cuerpo || typeof cuerpo !== 'object' || !('acepto' in cuerpo) || cuerpo.acepto !== true) {
+      throw new BadRequestException('Se requiere tu consentimiento explícito.');
+    }
+    if (!('version' in cuerpo) || cuerpo.version !== version) {
+      throw new ConflictException('El consentimiento cambió. Recarga la página y revisa el texto.');
+    }
+    // Conservar la fecha original incluso ante dos solicitudes simultáneas.
+    await this.prisma.consentimientoBiometrico.createMany({
+      data: [{ ...clave, texto }],
+      skipDuplicates: true,
+    });
+    return this.consentimiento(usuario);
+  }
 
   private presentar(datos: Prisma.UsuarioGetPayload<{ select: typeof datosPerfil }>) {
     const { fotoPerfil, sesionesDesde, ...perfil } = datos;
