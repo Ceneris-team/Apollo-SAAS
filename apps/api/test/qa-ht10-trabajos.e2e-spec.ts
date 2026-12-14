@@ -80,7 +80,11 @@ describe('APO-360 · HT-10 · consulta de trabajos fallidos para soporte', () =>
       );
       expect(propios.map((t) => t.estado).sort()).toEqual(['COLA_ERRORES', 'ERROR_ENVIO']);
       const cola = propios.find((t) => t.estado === 'COLA_ERRORES')!;
-      expect(cola).toMatchObject({ intentos: 4, ultimoError: 'QA HT-10: fallo simulado', tipo: 'QA_HT10' });
+      expect(cola).toMatchObject({
+        intentos: 4,
+        ultimoError: 'QA HT-10: fallo simulado',
+        tipo: 'QA_HT10',
+      });
       expect(cola).not.toHaveProperty('payload');
     });
 
@@ -93,8 +97,14 @@ describe('APO-360 · HT-10 · consulta de trabajos fallidos para soporte', () =>
   describe('CP-393 · los demás roles y alcances no acceden', () => {
     it.each([
       ['ADMINISTRADOR_EMPRESA', { tenantId: '36000000-0000-4000-8000-0000000000e1' }],
-      ['SUPERVISOR', { tenantId: '36000000-0000-4000-8000-0000000000e1', sedeId: 's', areaId: 'a' }],
-      ['TRABAJADOR', { tenantId: '36000000-0000-4000-8000-0000000000e1', sedeId: 's', areaId: 'a' }],
+      [
+        'SUPERVISOR',
+        { tenantId: '36000000-0000-4000-8000-0000000000e1', sedeId: 's', areaId: 'a' },
+      ],
+      [
+        'TRABAJADOR',
+        { tenantId: '36000000-0000-4000-8000-0000000000e1', sedeId: 's', areaId: 'a' },
+      ],
       ['SUPERADMIN', { tenantId: '36000000-0000-4000-8000-0000000000e1' }],
     ])('%s %o → 403', async (rol, extra) => {
       await como(rol, extra).expect(403);
