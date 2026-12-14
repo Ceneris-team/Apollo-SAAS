@@ -74,7 +74,8 @@ for (const [caso, body] of [
 }
 r = await crear({ nombre: 'x'.repeat(120), ubicacion: 'y'.repeat(250) });
 check('CP-299', 'Acepta los límites exactos 120 y 250', '201', r.status, r.status === 201);
-r = await crear({ nombre: 'Un solo día', vigenciaDesde: '2026-12-07', vigenciaHasta: '2026-12-07' });
+const hoyLima = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date()); // R2: antes fecha fija 2026-12-07 (vencía al día siguiente)
+r = await crear({ nombre: 'Un solo día', vigenciaDesde: hoyLima, vigenciaHasta: hoyLima });
 check('CP-299', 'Acepta inicio igual a fin', '201 · ACTIVA', `${r.status} · ${r.body.estado}`, r.status === 201 && r.body.estado === 'ACTIVA');
 
 // CP-300 · CA2 mayúsculas y espacios
