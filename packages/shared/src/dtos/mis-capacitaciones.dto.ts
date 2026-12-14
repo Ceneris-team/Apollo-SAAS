@@ -86,6 +86,9 @@ export interface PosicionSeccionDto {
 export interface PuntoGuardadoDto {
   version: string
   intento?: string
+  /** Pestaña que guardó y orden de sus envíos (el servidor descarta uno que llega tarde). */
+  origen?: string
+  secuencia?: number
   /** Sección abierta al guardar. */
   seccionId?: string
   completadas: string[]

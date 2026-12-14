@@ -36,6 +36,20 @@ import './curso-flotante.css'
 export const INTERVALO_GUARDADO_MS = 10_000
 /** Límite del navegador para enviar con `keepalive` al cerrar la página. */
 const MAX_KEEPALIVE = 60_000
+/** Debajo del máximo que acepta la API (96 KB). */
+const MAX_PUNTO = 90_000
+/** Errores que se arreglan solos al reintentar (sesión, espera, saturación). */
+const REINTENTABLES = new Set([401, 408, 429])
+
+/** UUID v4 de la pestaña. `crypto.randomUUID` solo existe en HTTPS o localhost. */
+function idPestana() {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  const b = crypto.getRandomValues(new Uint8Array(16))
+  b[6] = (b[6] & 0x0f) | 0x40
+  b[8] = (b[8] & 0x3f) | 0x80
+  const h = [...b].map((n) => n.toString(16).padStart(2, '0')).join('')
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
+}
 
 const Juego = lazy(() => import('../player/juegos/JuegoTrabajadorPage'))
 const Pantalla = lazy(() => import('../admin/capacitaciones/PantallaCursoPage'))
@@ -167,6 +181,7 @@ function Reproductor({
   const [progreso, setProgreso] = useState<Progreso>(sinProgreso)
   const [resultados, setResultados] = useState<Record<string, EvaluatedGame>>({})
   const [aviso, setAviso] = useState('')
+  const [sinGuardarAviso, setSinGuardarAviso] = useState('')
   const [cierre, setCierre] = useState<{
     nota: number
     aprobada: boolean
@@ -184,6 +199,9 @@ function Reproductor({
   const enviando = useRef(false)
   /** El intento terminó o cambió: ya no se guarda nada. */
   const sinGuardar = useRef(false)
+  /** Identifica esta pestaña y ordena sus envíos: el servidor descarta uno que llegue tarde. */
+  const origen = useRef(idPestana())
+  const secuencia = useRef(0)
   const cursoId = curso.id
   const vistaPrevia = espacio !== 'trabajador'
   const usuarioId = vistaPrevia ? undefined : obtenerUsuarioSesion()?.id
@@ -226,6 +244,7 @@ function Reproductor({
           posiciones.current = anterior.posiciones
           sucio.current = false
           sinGuardar.current = !!trabajador.puedeReintentar
+          setSinGuardarAviso('')
           const pasos = pasosDe(trabajador)
           const juegos = new Set(trabajador.juegosCompletados)
           const completadas = pasos
@@ -291,13 +310,31 @@ function Reproductor({
       guardarCopiaLocal()
       const punto: PuntoGuardadoDto = {
         version: recorrido.versionRecorrido,
+        origen: origen.current,
+        secuencia: ++secuencia.current,
         ...(recorrido.intento ? { intento: recorrido.intento } : {}),
         ...(seleccion ? { seccionId: seleccion } : {}),
         completadas: progreso.completadas,
         respuestas: progreso.respuestas,
         posiciones: posiciones.current,
       }
-      const cuerpo = JSON.stringify(punto)
+      let cuerpo = JSON.stringify(punto)
+      // Muchas preguntas con explicaciones largas: se guardan solo las elecciones (sin textos).
+      if (cuerpo.length > MAX_PUNTO)
+        cuerpo = JSON.stringify({
+          ...punto,
+          respuestas: Object.fromEntries(
+            Object.entries(punto.respuestas).map(([seccion, porPregunta]) => [
+              seccion,
+              Object.fromEntries(
+                Object.entries(porPregunta).map(([id, { ids, correcta }]) => [
+                  id,
+                  { ids, correcta, respuestas: [], explicacion: '' },
+                ]),
+              ),
+            ]),
+          ),
+        })
       sucio.current = false
       enviando.current = true
       return apiFetch(`/api/mis-capacitaciones/${cursoId}/avance`, {
@@ -307,10 +344,23 @@ function Reproductor({
         // Al cerrar la pestaña el navegador termina el envío aunque la página se vaya.
         keepalive: alSalir && cuerpo.length < MAX_KEEPALIVE,
       })
-        .then((respuesta) => {
-          // 409: cambió el intento o el recorrido; 403: ya no puede avanzar. No se reintenta.
-          if (respuesta.status === 409 || respuesta.status === 403) sinGuardar.current = true
-          else if (!respuesta.ok) sucio.current = true
+        .then(async (respuesta) => {
+          if (respuesta.ok) return
+          if (respuesta.status >= 500 || REINTENTABLES.has(respuesta.status)) {
+            sucio.current = true
+            return
+          }
+          // 409 (cambió el intento o el recorrido), 403 (ya no puede avanzar) u otro
+          // rechazo: reintentar no lo arregla. Se deja de guardar y se avisa.
+          sinGuardar.current = true
+          const datos = await respuesta.json().catch(() => null)
+          const motivo =
+            respuesta.status === 413
+              ? 'El avance es demasiado grande para guardarlo.'
+              : typeof datos?.message === 'string'
+                ? datos.message
+                : ''
+          setSinGuardarAviso(`Tu avance ya no se está guardando. ${motivo}`.trim())
         })
         .catch(() => {
           sucio.current = true
@@ -703,6 +753,11 @@ function Reproductor({
             {aviso && (
               <p role="status" className="curso-etiqueta">
                 {aviso}
+              </p>
+            )}
+            {sinGuardarAviso && (
+              <p role="alert" className="curso-feedback" data-correcta="false">
+                {sinGuardarAviso}
               </p>
             )}
             {paso && (

@@ -391,3 +391,56 @@ test('HU-47: en otro dispositivo retoma desde el punto del servidor y guarda cad
     vi.useRealTimers()
   }
 })
+
+test('HU-47: si el servidor rechaza el avance deja de guardar y lo avisa', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  try {
+    vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+      id: 'qa',
+      email: null,
+      username: 'qa',
+      role: 'TRABAJADOR',
+      tenantId: 'empresa',
+      companySubdomain: null,
+      debeCambiarPassword: false,
+    })
+    vi.mocked(apiFetch).mockImplementation(async (path) => {
+      if (path.endsWith('/capsulas'))
+        return Response.json({
+          id: 'curso',
+          titulo: 'Curso republicado',
+          versionRecorrido: '1:1',
+          opcionesReproductor: { permitirRetroceder: true, permitirRepetirJuegos: false },
+          capsulas: [{ id: 'a', titulo: 'Primera', tipo: 'DIAPOSITIVAS', pantalla: true }],
+        })
+      if (path.endsWith('/pantalla'))
+        return Response.json({ titulo: 'Pantalla', contenido: { texto: 'Hola' }, preguntas: [] })
+      if (path.endsWith('/avance'))
+        return Response.json(
+          { message: 'El recorrido cambió. Abre nuevamente la capacitación.' },
+          { status: 409 },
+        )
+      throw new Error(path)
+    })
+    render(<CapsulasCapacitacionModal capacitacion={{ id: 'curso' }} onCerrar={vi.fn()} />)
+    await waitFor(() =>
+      expect(localStorage.getItem('apollo:curso:qa:curso:1:1')).toContain('"completadas":["a"]'),
+    )
+    const guardados = () =>
+      vi.mocked(apiFetch).mock.calls.filter(([path]) => path.endsWith('/avance'))
+    vi.advanceTimersByTime(10_000)
+    expect(
+      await screen.findByText(
+        'Tu avance ya no se está guardando. El recorrido cambió. Abre nuevamente la capacitación.',
+      ),
+    ).toBeTruthy()
+    const cuerpo = JSON.parse(String(guardados()[0][1]!.body))
+    expect(cuerpo).toMatchObject({ secuencia: 1, origen: expect.any(String) })
+    // No insiste: el rechazo no se arregla reintentando.
+    vi.advanceTimersByTime(30_000)
+    await Promise.resolve()
+    expect(guardados()).toHaveLength(1)
+  } finally {
+    vi.useRealTimers()
+  }
+})

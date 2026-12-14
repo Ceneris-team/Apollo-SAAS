@@ -10,7 +10,14 @@ import type { UsuarioSesion } from '../auth/decoradores';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
-import { MAX_BYTES_PUNTO, puntoSchema } from './punto-guardado';
+import { bloquearIntentoCurso } from './cierre-curso.service';
+import {
+  esEnvioViejo,
+  MAX_BYTES_PUNTO,
+  puntoSchema,
+  puntoVigente,
+  unirConGuardado,
+} from './punto-guardado';
 
 @Injectable()
 export class AvanceCursoService {
@@ -59,54 +66,49 @@ export class AvanceCursoService {
       throw new ConflictException('El recorrido cambió. Abre nuevamente la capacitación.');
 
     const identidad = { usuarioId: s.id, capacitacionId: cursoId };
-    const anterior = await this.db.avanceCapacitacion.findUnique({
-      where: { usuarioId_capacitacionId: identidad },
-      select: {
-        reiniciadoEn: true,
-        completadoEn: true,
-        mejorNota: true,
-        intentosUsados: true,
-        iniciadoEn: true,
-      },
-    });
-    if (anterior?.reiniciadoEn?.toISOString() !== punto.intento)
-      throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
-    // Ya terminó este intento (o aprobó / agotó intentos): no hay nada que retomar.
-    if (
-      anterior?.completadoEn ||
-      (anterior?.mejorNota ?? -1) >= curso.notaMinima ||
-      (anterior?.intentosUsados ?? 0) >= curso.intentos
-    )
-      return { guardado: false };
-
     const capsulas = new Set(curso.capsulas.map(({ id }) => id));
-    const completadas = new Set(punto.completadas.filter((id) => capsulas.has(id)));
-    const cambios = {
-      puntoGuardado: punto as Prisma.InputJsonValue,
-      puntoGuardadoEn: ahora,
-      // «Mis capacitaciones» muestra el porcentaje con este contador (HU-44).
-      capsulasCompletadas: completadas.size,
-      iniciadoEn: anterior?.iniciadoEn ?? ahora,
-    };
-    // Condición en el update: si otro dispositivo finalizó o reinició entre la
-    // lectura y la escritura, no se pisa el cierre con un punto viejo.
-    const { count } = await this.db.avanceCapacitacion.updateMany({
-      where: {
-        ...identidad,
-        completadoEn: null,
-        reiniciadoEn: anterior?.reiniciadoEn ?? null,
-      },
-      data: cambios,
+    // Mismo candado que finalizar y reintentar: los guardados de varias pestañas o
+    // dispositivos y el cierre del intento no se pisan entre sí.
+    const guardado = await this.db.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, s.id, cursoId);
+      const anterior = await tx.avanceCapacitacion.findUnique({
+        where: { usuarioId_capacitacionId: identidad },
+        select: {
+          reiniciadoEn: true,
+          completadoEn: true,
+          mejorNota: true,
+          intentosUsados: true,
+          iniciadoEn: true,
+          puntoGuardado: true,
+        },
+      });
+      if (anterior?.reiniciadoEn?.toISOString() !== punto.intento)
+        throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
+      // Ya terminó este intento (o aprobó / agotó intentos): no hay nada que retomar.
+      if (
+        anterior?.completadoEn ||
+        (anterior?.mejorNota ?? -1) >= curso.notaMinima ||
+        (anterior?.intentosUsados ?? 0) >= curso.intentos
+      )
+        return false;
+      const previo = puntoVigente(anterior?.puntoGuardado, punto.version, punto.intento);
+      if (esEnvioViejo(punto, previo)) return false;
+      const unido = unirConGuardado(punto, previo);
+      const cambios = {
+        puntoGuardado: unido as Prisma.InputJsonValue,
+        puntoGuardadoEn: ahora,
+        // «Mis capacitaciones» muestra el porcentaje con este contador (HU-44).
+        capsulasCompletadas: unido.completadas.filter((id) => capsulas.has(id)).length,
+        iniciadoEn: anterior?.iniciadoEn ?? ahora,
+      };
+      await tx.avanceCapacitacion.upsert({
+        where: { usuarioId_capacitacionId: identidad },
+        update: cambios,
+        create: { ...identidad, ...cambios },
+      });
+      return true;
     });
-    if (!count) {
-      if (anterior) return { guardado: false };
-      const creado = await this.db.avanceCapacitacion
-        .create({ data: { ...identidad, ...cambios } })
-        .then(() => true)
-        // Otro dispositivo lo creó a la vez: el próximo guardado entra.
-        .catch(() => false);
-      if (!creado) return { guardado: false };
-    }
+    if (!guardado) return { guardado: false };
     return { guardado: true, guardadoEn: ahora.toISOString() };
   }
 }

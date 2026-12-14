@@ -29,17 +29,26 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       [j]: { juego: { revisionId: revision, estado: { indice: 2 } } },
     },
   };
+  const tx = {
+    $executeRaw: jest.fn(),
+    avanceCapacitacion: { findUnique: jest.fn(), upsert: jest.fn() },
+  };
   const db = {
     usuario: { findFirst: jest.fn() },
     historialPuesto: { findMany: jest.fn() },
     capacitacion: { findFirst: jest.fn() },
-    avanceCapacitacion: {
-      findFirst: jest.fn(),
-      findUnique: jest.fn(),
-      updateMany: jest.fn(),
-      create: jest.fn(),
-    },
+    avanceCapacitacion: { findFirst: jest.fn() },
+    $transaction: jest.fn((fn: (t: typeof tx) => unknown) => fn(tx)),
   };
+  const enCurso = (extra: object = {}) => ({
+    reiniciadoEn: null,
+    completadoEn: null,
+    mejorNota: null,
+    intentosUsados: 0,
+    iniciadoEn: new Date('2026-12-10T10:00:00Z'),
+    puntoGuardado: null,
+    ...extra,
+  });
   let servicio: AvanceCursoService;
   beforeEach(() => {
     jest.clearAllMocks();
@@ -52,9 +61,8 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       intentos: 3,
       capsulas: [{ id: v }, { id: d }, { id: j }],
     });
-    db.avanceCapacitacion.findUnique.mockResolvedValue(null);
-    db.avanceCapacitacion.updateMany.mockResolvedValue({ count: 0 });
-    db.avanceCapacitacion.create.mockResolvedValue({});
+    tx.avanceCapacitacion.findUnique.mockResolvedValue(null);
+    tx.avanceCapacitacion.upsert.mockResolvedValue({});
     servicio = new AvanceCursoService(db as unknown as PrismaService);
   });
 
@@ -63,94 +71,108 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       guardado: true,
       guardadoEn: ahora.toISOString(),
     });
-    expect(db.avanceCapacitacion.create).toHaveBeenCalledWith({
-      data: {
-        usuarioId: 'juan',
-        capacitacionId: 'epp',
-        puntoGuardado: punto,
-        puntoGuardadoEn: ahora,
-        // Solo cuentan las cápsulas del curso (no «preguntas» ni ids ajenos).
-        capsulasCompletadas: 1,
-        iniciadoEn: ahora,
+    // Mismo candado que finalizar: no se cruza con el cierre del intento.
+    expect(tx.$executeRaw).toHaveBeenCalled();
+    const cambios = {
+      puntoGuardado: punto,
+      puntoGuardadoEn: ahora,
+      // Solo cuentan las cápsulas del curso (no «preguntas» ni ids ajenos).
+      capsulasCompletadas: 1,
+      iniciadoEn: ahora,
+    };
+    expect(tx.avanceCapacitacion.upsert).toHaveBeenCalledWith({
+      where: { usuarioId_capacitacionId: { usuarioId: 'juan', capacitacionId: 'epp' } },
+      update: cambios,
+      create: { usuarioId: 'juan', capacitacionId: 'epp', ...cambios },
+    });
+  });
+
+  it('otro dispositivo abierto desde antes no borra lo completado ni lo respondido', async () => {
+    const respuesta = {
+      ids: ['a'],
+      correcta: true,
+      respuestas: ['A'],
+      explicacion: '',
+    };
+    const q1 = '00000000-0000-4000-8000-0000000000e1';
+    const q2 = '00000000-0000-4000-8000-0000000000e2';
+    tx.avanceCapacitacion.findUnique.mockResolvedValue(
+      enCurso({
+        puntoGuardado: {
+          ...punto,
+          seccionId: j,
+          completadas: [v, d],
+          respuestas: { preguntas: { [q1]: respuesta } },
+          posiciones: { [d]: { diapositiva: 9 } },
+        },
+      }),
+    );
+    await servicio.guardar(
+      sesion,
+      'epp',
+      {
+        version: '3:2',
+        seccionId: v,
+        completadas: [v],
+        respuestas: { preguntas: { [q2]: respuesta } },
+        posiciones: { [v]: { segundo: 5 } },
       },
+      ahora,
+    );
+    const { update } = tx.avanceCapacitacion.upsert.mock.calls[0][0];
+    expect(update.capsulasCompletadas).toBe(2);
+    expect(update.puntoGuardado).toMatchObject({
+      seccionId: v,
+      respuestas: { preguntas: { [q1]: respuesta, [q2]: respuesta } },
+      posiciones: { [d]: { diapositiva: 9 }, [v]: { segundo: 5 } },
     });
+    expect(update.puntoGuardado.completadas.sort()).toEqual([v, d].sort());
+    // Conserva la fecha de inicio que ya tenía.
+    expect(update.iniciadoEn).toEqual(new Date('2026-12-10T10:00:00Z'));
   });
 
-  it('CA1: los siguientes guardados actualizan solo el intento en curso, sin pisar un cierre', async () => {
-    const iniciado = new Date('2026-12-10T10:00:00Z');
-    db.avanceCapacitacion.findUnique.mockResolvedValue({
-      reiniciadoEn: null,
-      completadoEn: null,
-      mejorNota: null,
-      intentosUsados: 0,
-      iniciadoEn: iniciado,
-    });
-    db.avanceCapacitacion.updateMany.mockResolvedValue({ count: 1 });
-    await expect(servicio.guardar(sesion, 'epp', punto, ahora)).resolves.toMatchObject({
-      guardado: true,
-    });
-    expect(db.avanceCapacitacion.updateMany).toHaveBeenCalledWith({
-      where: { usuarioId: 'juan', capacitacionId: 'epp', completadoEn: null, reiniciadoEn: null },
-      data: expect.objectContaining({ iniciadoEn: iniciado, puntoGuardado: punto }),
-    });
-    expect(db.avanceCapacitacion.create).not.toHaveBeenCalled();
+  it('un envío de la misma pestaña que llega tarde no pisa uno más nuevo', async () => {
+    const origen = '00000000-0000-4000-8000-0000000000c0';
+    tx.avanceCapacitacion.findUnique.mockResolvedValue(
+      enCurso({ puntoGuardado: { ...punto, origen, secuencia: 5 } }),
+    );
+    await expect(
+      servicio.guardar(sesion, 'epp', { ...punto, origen, secuencia: 4 }, ahora),
+    ).resolves.toEqual({ guardado: false });
+    expect(tx.avanceCapacitacion.upsert).not.toHaveBeenCalled();
+    await expect(
+      servicio.guardar(sesion, 'epp', { ...punto, origen, secuencia: 6 }, ahora),
+    ).resolves.toMatchObject({ guardado: true });
   });
 
-  it('si otro dispositivo cerró el intento entre la lectura y la escritura, no guarda', async () => {
-    db.avanceCapacitacion.findUnique.mockResolvedValue({
-      reiniciadoEn: null,
-      completadoEn: null,
-      mejorNota: null,
-      intentosUsados: 0,
-      iniciadoEn: ahora,
-    });
-    await expect(servicio.guardar(sesion, 'epp', punto, ahora)).resolves.toEqual({
-      guardado: false,
-    });
-    expect(db.avanceCapacitacion.create).not.toHaveBeenCalled();
-  });
-
-  it('un intento ya finalizado o aprobado no se vuelve a abrir con un punto viejo', async () => {
-    db.avanceCapacitacion.findUnique.mockResolvedValue({
-      reiniciadoEn: null,
-      completadoEn: ahora,
-      mejorNota: 9,
-      intentosUsados: 1,
-      iniciadoEn: ahora,
-    });
-    await expect(servicio.guardar(sesion, 'epp', punto, ahora)).resolves.toEqual({
-      guardado: false,
-    });
-    expect(db.avanceCapacitacion.updateMany).not.toHaveBeenCalled();
+  it('un intento ya finalizado, aprobado o sin intentos no se vuelve a abrir con un punto viejo', async () => {
+    for (const extra of [{ completadoEn: ahora }, { mejorNota: 15 }, { intentosUsados: 3 }]) {
+      tx.avanceCapacitacion.findUnique.mockResolvedValue(enCurso(extra));
+      await expect(servicio.guardar(sesion, 'epp', punto, ahora)).resolves.toEqual({
+        guardado: false,
+      });
+    }
+    expect(tx.avanceCapacitacion.upsert).not.toHaveBeenCalled();
   });
 
   it('rechaza un punto de otra versión del recorrido o de otro intento', async () => {
     await expect(
       servicio.guardar(sesion, 'epp', { ...punto, version: '2:2' }, ahora),
     ).rejects.toThrow(ConflictException);
-    db.avanceCapacitacion.findUnique.mockResolvedValue({
-      reiniciadoEn: new Date('2026-12-12T00:00:00Z'),
-      completadoEn: null,
-      mejorNota: 8,
-      intentosUsados: 1,
-      iniciadoEn: ahora,
-    });
+    tx.avanceCapacitacion.findUnique.mockResolvedValue(
+      enCurso({ reiniciadoEn: new Date('2026-12-12T00:00:00Z') }),
+    );
     await expect(servicio.guardar(sesion, 'epp', punto, ahora)).rejects.toThrow(
       'El intento cambió',
     );
   });
 
   it('valida la forma y el tamaño del punto', async () => {
+    await expect(servicio.guardar(sesion, 'epp', { ...punto, extra: true }, ahora)).rejects.toThrow(
+      BadRequestException,
+    );
     await expect(
-      servicio.guardar(sesion, 'epp', { ...punto, extra: true }, ahora),
-    ).rejects.toThrow(BadRequestException);
-    await expect(
-      servicio.guardar(
-        sesion,
-        'epp',
-        { ...punto, posiciones: { [v]: { segundo: -1 } } },
-        ahora,
-      ),
+      servicio.guardar(sesion, 'epp', { ...punto, posiciones: { [v]: { segundo: -1 } } }, ahora),
     ).rejects.toThrow(BadRequestException);
     const enorme = {
       ...punto,
@@ -164,9 +186,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
   it('HU-16: un curso de un puesto anterior queda solo para consulta', async () => {
     db.capacitacion.findFirst.mockResolvedValue(null);
     db.avanceCapacitacion.findFirst.mockResolvedValue({ id: 'a' });
-    await expect(servicio.guardar(sesion, 'epp', punto, ahora)).rejects.toThrow(
-      MSJ_SOLO_CONSULTA,
-    );
+    await expect(servicio.guardar(sesion, 'epp', punto, ahora)).rejects.toThrow(MSJ_SOLO_CONSULTA);
     await expect(
       servicio.guardar({ ...sesion, rol: 'SUPERVISOR' }, 'epp', punto, ahora),
     ).rejects.toThrow(ForbiddenException);

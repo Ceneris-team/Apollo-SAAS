@@ -2,7 +2,8 @@
 import { z } from '@apollo/schemas';
 
 /** Tamaño máximo del punto guardado (JSON) de un trabajador en un curso. */
-export const MAX_BYTES_PUNTO = 256 * 1024;
+// Por debajo del límite de 100 KB del body parser de Nest: así se responde 400, no 413.
+export const MAX_BYTES_PUNTO = 96 * 1024;
 
 const seccionId = z.union([z.string().uuid(), z.literal('preguntas')]);
 const texto = z.string().max(4000);
@@ -39,6 +40,9 @@ export const puntoSchema = z
   .object({
     version: z.string().regex(/^\d+:\d+$/),
     intento: z.string().datetime().optional(),
+    /** Pestaña que guardó y orden de sus envíos: descarta un envío viejo que llega tarde. */
+    origen: z.string().uuid().optional(),
+    secuencia: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).optional(),
     seccionId: seccionId.optional(),
     completadas: z.array(seccionId).max(1500),
     respuestas: z.record(seccionId, z.record(z.string().uuid(), respuestaSchema)),
@@ -58,4 +62,32 @@ export function puntoVigente(
   if (!punto.success || !version) return null;
   if (punto.data.version !== version || punto.data.intento !== intento) return null;
   return punto.data;
+}
+
+/**
+ * HU-47: une el punto que llega con el guardado (mismo intento y versión). Lo
+ * completado y lo respondido nunca se pierde aunque otro dispositivo abierto
+ * desde antes guarde después; la sección y las posiciones son las más recientes.
+ */
+export function unirConGuardado(nuevo: PuntoGuardado, guardado: PuntoGuardado | null) {
+  if (!guardado) return nuevo;
+  const respuestas = { ...guardado.respuestas };
+  for (const [seccion, porPregunta] of Object.entries(nuevo.respuestas))
+    respuestas[seccion] = { ...respuestas[seccion], ...porPregunta };
+  return {
+    ...nuevo,
+    completadas: [...new Set([...guardado.completadas, ...nuevo.completadas])],
+    respuestas,
+    posiciones: { ...guardado.posiciones, ...nuevo.posiciones },
+  };
+}
+
+/** Un envío de la misma pestaña con una secuencia menor o igual a la guardada llegó tarde. */
+export function esEnvioViejo(nuevo: PuntoGuardado, guardado: PuntoGuardado | null) {
+  return (
+    !!guardado &&
+    nuevo.origen !== undefined &&
+    nuevo.origen === guardado.origen &&
+    (nuevo.secuencia ?? 0) <= (guardado.secuencia ?? 0)
+  );
 }
