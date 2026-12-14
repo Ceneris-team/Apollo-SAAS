@@ -332,6 +332,7 @@ model EnvioIdentidad {
   selfie         Bytes
   enviadoEn      DateTime                 @default(now()) @map("enviado_en") @db.Timestamptz(3)
   estado         EstadoIdentidad          @default(PENDIENTE)
+  motivoRechazo  String?                  @map("motivo_rechazo")
 
   @@id([empresaId, usuarioId, version])
   @@map("envios_identidad")

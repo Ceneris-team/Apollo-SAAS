@@ -83,7 +83,10 @@ export class PerfilService {
   async consentimiento(usuario: UsuarioSesion) {
     const registro = await this.prisma.consentimientoBiometrico.findUnique({
       where: { empresaId_usuarioId_version: claveConsentimiento(usuario) },
-      select: { aceptadoEn: true, envio: { select: { estado: true, enviadoEn: true } } },
+      select: {
+        aceptadoEn: true,
+        envio: { select: { estado: true, enviadoEn: true, motivoRechazo: true } },
+      },
     });
     return {
       texto,
@@ -95,13 +98,26 @@ export class PerfilService {
 
   async enviarIdentidad(usuario: UsuarioSesion, archivos?: FotosIdentidad) {
     const clave = claveConsentimiento(usuario);
-    const fotos = await prepararFotos(archivos);
-    // La FK exige la aceptación vigente. La clave única evita sobrescribir un envío simultáneo.
-    const { count } = await this.prisma.envioIdentidad.createMany({
-      data: [{ ...clave, ...fotos }],
-      skipDuplicates: true,
+    const anterior = await this.prisma.envioIdentidad.findUnique({
+      where: { empresaId_usuarioId_version: clave },
+      select: { estado: true, enviadoEn: true },
     });
-    if (!count) throw new ConflictException('Ya recibimos tus fotos. Actualiza la página.');
+    if (anterior && anterior.estado !== 'RECHAZADA') {
+      throw new ConflictException('Ya recibimos tus fotos. Actualiza la página para ver el envío.');
+    }
+    const fotos = await prepararFotos(archivos);
+    // Si otra pestaña ya reenvió las fotos, no reemplazar el nuevo envío.
+    const { count } = anterior
+      ? await this.prisma.envioIdentidad.updateMany({
+          where: { ...clave, estado: 'RECHAZADA', enviadoEn: anterior.enviadoEn },
+          data: { ...fotos, estado: 'PENDIENTE', motivoRechazo: null, enviadoEn: new Date() },
+        })
+      : await this.prisma.envioIdentidad.createMany({
+          data: [{ ...clave, ...fotos }],
+          skipDuplicates: true,
+        });
+    if (!count)
+      throw new ConflictException('El estado de tu solicitud cambió. Actualiza la página.');
     return this.consentimiento(usuario);
   }
 

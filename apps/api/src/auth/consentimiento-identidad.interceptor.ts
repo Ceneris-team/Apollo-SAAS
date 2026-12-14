@@ -20,7 +20,7 @@ export class ConsentimientoIdentidadInterceptor implements NestInterceptor {
     if (!aviso.aceptadoEn) {
       throw new ForbiddenException('Acepta el consentimiento vigente antes de enviar tus fotos.');
     }
-    if (aviso.envio) {
+    if (aviso.envio && aviso.envio.estado !== 'RECHAZADA') {
       throw new ConflictException('Ya recibimos tus fotos. Actualiza la página para ver el envío.');
     }
     return siguiente.handle();
