@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 C:/Proyectos/APOLO/apollo-qa-ia/apps/client
+
+ ✓ src/shared/lib/tamano.test.ts (1 test) 55ms
+ ✓ src/shared/lib/tema.test.ts (17 tests) 28ms
+ ✓ src/features/certificados/descargarCertificado.test.ts (1 test) 210ms
+ ✓ src/features/certificados/useCelebrarCertificado.test.ts (1 test) 185ms
+ ✓ src/features/player/juegos/interaccion/__tests__/teclado.test.tsx (4 tests) 2697ms
+   ✓ selecciona con Espacio, navega con Tab y coloca con Intro 1149ms
+   ✓ cancela con Escape y conserva el foco 478ms
+   ✓ arrastra con el sensor de teclado y suelta en el segundo destino 840ms
+ ✓ src/features/player/juegos/components/GameEngine.test.tsx (4 tests) 2305ms
+   ✓ muestra errores de contrato, versión o contenido sin montar una actividad 743ms
+   ✓ permite mover un bloque y envía solo el orden elegido una vez 997ms
+   ✓ envía la finalización después de renderizar la última página del PDF 452ms
+ ✓ src/features/player/juegos/juegos.test.tsx (3 tests) 2798ms
+   ✓ muestra la tarjeta en la columna que eligió el trabajador 1958ms
+   ✓ asocia la opción elegida y libera la pieza que la tenía antes 549ms
+ ✓ src/features/player/juegos/interaccion/__tests__/tactil.test.tsx (7 tests) 3914ms
+   ✓ muestra la ficha asignada en el destino y permuta dos parejas al corregirlas 2434ms
+   ✓ reordena al soltar con el ratón sobre el texto de otra fila 319ms
+   ✓ activa el arrastre táctil tras mantener el asa y coloca la pieza 389ms
+ ✓ src/features/auth/pages/LoginPage.test.tsx (2 tests) 1403ms
+   ✓ envía la empresa elegida ( Nueva-Empresa ) al iniciar sesión desde la URL compartida 1177ms
+ ✓ src/features/player/juegos/interaccion/__tests__/accesibilidad.test.tsx (1 test) 1560ms
+   ✓ expone controles con nombre y no presenta violaciones detectables por axe 1553ms
+ ✓ src/features/admin/capacitaciones/CabeceraCapacitacion.test.tsx (2 tests) 603ms
+   ✓ abre Configuración como pestaña interna de la capacitación 457ms
+ ✓ src/features/player/juegos/JuegoVistaPrevia.test.tsx (2 tests) 3012ms
+   ✓ abre la pantalla y corrige el juego dentro de la vista previa de admin 2643ms
+   ✓ abre la pantalla y corrige el juego dentro de la vista previa de supervisor 366ms
+ ✓ src/features/trabajador/CapsulasCapacitacionModal.test.tsx (4 tests) 3934ms
+   ✓ recupera el avance al reabrir con retroceso y repetición configurados en true 2960ms
+   ✓ bloquea el enlace directo si una sección anterior está pendiente y habilita la práctica al calificar 554ms
+
+ Test Files  13 passed (13)
+      Tests  49 passed (49)
+   Start at  16:37:23
+   Duration  20.12s (environment 39%, import 36%, tests 13%, transform 11%)
+
+JSON report written to C:/Proyectos/APOLO/apollo-qa-ia/qa/apollo/03_Evidencias/HU58/R1-adbada1/regresion-client-vitest.json

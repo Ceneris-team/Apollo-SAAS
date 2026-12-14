@@ -1,0 +1,17 @@
+﻿[PASA] CP-473 · Página pública con nombre, capacitación, fecha y estado — Apollo · Verificación de certificados Verificación de certificados Estado Vigente Nombre Ana María Quispe Huamán Capacitación [Demo] Bloqueo y aislamiento de equipos Fecha 10 de diciembre de 2026 Código del certificado V
+[PASA] CP-478 · La página pública no muestra DNI ni nota
+[PASA] CP-473 · Sin errores de consola
+[PASA] CP-475 · Código escrito en el formulario (con espacios) muestra el mismo resultado — ?codigo=++{codigoA}++
+[PASA] CP-476 · Código inexistente muestra «Certificado no encontrado» sin otros datos — h1="Certificado no disponible"
+[PASA] CP-477 · Borde en pantalla: texto que no es UUID — largo aceptado=10
+[PASA] CP-477 · Borde en pantalla: HTML/script en el código — largo aceptado=28
+[PASA] CP-477 · Borde en pantalla: 300 caracteres en el formulario — largo aceptado=100
+[PASA] CP-474 · El QR del certificado se decodifica y apunta a /certificados/{código} — http://localhost:5258/certificados/{codigoA}
+[PASA] CP-474 · URL del QR abierta en celular sin sesión muestra los 4 datos y no la nota
+[PASA] CP-479 · /documento sin sesión pide iniciar sesión y no muestra la nota
+[PASA] CP-481 · Estado de carga visible mientras consulta — Cargando certificado…
+[PASA] CP-481 · Sin desborde horizontal en 360 px — desborde=0px
+[PASA] CP-481 · Accesibilidad axe WCAG 2 A/AA sin violaciones (verificación)
+[PASA] CP-481 · Accesibilidad axe WCAG 2 A/AA sin violaciones (no encontrado)
+
+Resultado: 15 pasan, 0 fallan, 15 en total

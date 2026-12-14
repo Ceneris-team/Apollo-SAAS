@@ -1,0 +1,51 @@
+﻿[Nest] 23888  - 14/12/2026, 4:30:04 p. m.     LOG [NestFactory] Starting Nest application...
+[Nest] 23888  - 14/12/2026, 4:30:04 p. m.     LOG [InjectorLogger] Nest encountered an undefined dependency. This may be due to a circular import or a missing dependency declaration.
+node : [Nest] 23888  - 14/12/2026, 4:30:04 p. m.   ERROR [ExceptionHandler] UndefinedDependencyException [Error]: Nest 
+can't resolve dependencies of the SedesService (PrismaService, ?). Please make sure that the argument at index [1] is 
+available in the current module.
+En línea: 1 Carácter: 302
++ ... tch {} } }; node qa/apollo/_local/hu58/api.cjs *> qa/apollo/_local/hu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([Nest] 23888  -...current module.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Potential solutions:
+- The dependency at index [1] appears to be undefined at runtime
+- This commonly occurs when using 'import type' instead of 'import' for injectable classes
+- Check your imports and change:
+  ❌ import type { SomeService } from './some.service';
+  ✅ import { SomeService } from './some.service';
+- Ensure the imported class is decorated with @Injectable() or is a valid provider
+- If using dynamic imports, ensure the class is available at runtime, not just for type checking
+
+For more common dependency resolution issues, see: https://docs.nestjs.com/faq/common-errors
+    at Injector.resolveSingleParam (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c538
+7f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\injector\injector.js:296:19)
+    at resolveParam (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364
+423a2c81c3993\node_modules\@nestjs\core\injector\injector.js:198:49)
+    at Array.map (<anonymous>)
+    at Injector.resolveConstructorParams (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nest
+j_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\injector\injector.js:232:36)
+    at Injector.loadInstance (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8
+574084364423a2c81c3993\node_modules\@nestjs\core\injector\injector.js:107:24)
+    at Injector.loadProvider (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8
+574084364423a2c81c3993\node_modules\@nestjs\core\injector\injector.js:146:20)
+    at C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\
+node_modules\@nestjs\core\injector\instance-loader.js:56:33
+    at Array.map (<anonymous>)
+    at InstanceLoader.createInstancesOfProviders (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.
+11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\injector\instance-loader.js:55:36)
+    at C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\
+node_modules\@nestjs\core\injector\instance-loader.js:40:24
+    at Array.map (<anonymous>)
+    at InstanceLoader.createInstances (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c
+5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\injector\instance-loader.js:39:49)
+    at InstanceLoader.createInstancesOfDependencies (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11
+.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\injector\instance-loader.js:22:24)
+    at C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5387f7ce8574084364423a2c81c3993\
+node_modules\@nestjs\core\nest-factory.js:147:30
+    at async ExceptionsZone.asyncRun (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nestj_c5
+387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\errors\exceptions-zone.js:22:13)
+    at async NestFactoryStatic.initialize (C:\Proyectos\APOLO\apollo-qa-ia\node_modules\.pnpm\@nestjs+core@11.2.11_@nes
+tj_c5387f7ce8574084364423a2c81c3993\node_modules\@nestjs\core\nest-factory.js:145:7)

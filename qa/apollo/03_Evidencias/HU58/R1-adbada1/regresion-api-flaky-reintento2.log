@@ -1,0 +1,14 @@
+﻿node.exe : 
+En C:\Users\Elliot\AppData\Local\Temp\claude\80f60574a0337d62\aa5cbdec-4f32-5f00-903b-8495fb6d9964\scratchpad\shims\pnp
+m.ps1: 24 Carácter: 5
++     & "node$exe"  "$basedir/../../../../../../SIGMA-local/node-v24.22 ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Test Suites: 2 passed, 2 total
+Tests:       43 passed, 43 total
+Snapshots:   0 total
+Time:        18.555 s, estimated 21 s
+Ran all test suites matching src/auth/auth.spec.ts|src/usuarios/carga/carga-usuarios.spec.ts.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU58\R1-adbada1\regresion-api-flaky-reintento2.json

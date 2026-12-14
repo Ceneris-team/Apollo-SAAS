@@ -1,0 +1,40 @@
+﻿node.exe : FAIL src/usuarios/carga/carga-usuarios.spec.ts (20.627 s)
+En C:\Users\Elliot\AppData\Local\Temp\claude\80f60574a0337d62\aa5cbdec-4f32-5f00-903b-8495fb6d9964\scratchpad\shims\pnp
+m.ps1: 24 Carácter: 5
++     & "node$exe"  "$basedir/../../../../../../SIGMA-local/node-v24.22 ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL src/usuari...c.ts (20.627 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ● HU-09: CargaUsuariosService › entrega las contraseñas en un Excel cifrado que solo abre con la clave
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../../node_modules/.pnpm/jest-circus@30.5.2_supports-color@8.1.1/node_modules/jest-circus/build/
+jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+          328 |   });
+          329 |
+        > 330 |   it('entrega las contraseñas en un Excel cifrado que solo abre con la clave', async () => {
+              |   ^
+          331 |     const r = await subir([fila()]);
+          332 |     const cifrado = Buffer.from(r.contrasenas!.archivo, 'base64');
+          333 |     expect(officeCrypto.isEncrypted(cifrado)).toBe(true);
+
+          at usuarios/carga/carga-usuarios.spec.ts:330:3
+          at Object.<anonymous> (usuarios/carga/carga-usuarios.spec.ts:234:1)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 42 passed, 43 total
+Snapshots:   0 total
+Time:        21.784 s, estimated 77 s
+Ran all test suites matching src/auth/auth.spec.ts|src/usuarios/carga/carga-usuarios.spec.ts.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU58\R1-adbada1\regresion-api-flaky-reintento1.json

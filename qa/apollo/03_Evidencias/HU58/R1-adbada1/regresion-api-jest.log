@@ -1,0 +1,131 @@
+﻿node.exe : [Nest] 12212  - 14/12/2026, 4:36:52 p. m.   ERROR [JobsService] Could not enqueue job 
+ad776991-1c79-44b1-a7b7-53a24a37ec46: Access denied
+En C:\Users\Elliot\AppData\Local\Temp\claude\80f60574a0337d62\aa5cbdec-4f32-5f00-903b-8495fb6d9964\scratchpad\shims\pnp
+m.ps1: 24 Carácter: 5
++     & "node$exe"  "$basedir/../../../../../../SIGMA-local/node-v24.22 ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([Nest] 12212  -...: Access denied:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[Nest] 21444  - 14/12/2026, 4:36:54 p. m.   ERROR [JobsWorker] Job 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on 
+attempt 4/4: Processor failed
+[Nest] 21444  - 14/12/2026, 4:36:54 p. m.   ERROR [JobsWorker] Job 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on 
+attempt 1/4: Temporary processor failure
+FAIL src/auth/auth.spec.ts (57.167 s)
+  ● HU-06 login y sesión › permite usar de inmediato la temporal del superadmin tras bloquear al administrador
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../../node_modules/.pnpm/jest-circus@30.5.2_supports-color@8.1.1/node_modules/jest-circus/build/
+jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+          198 |   afterEach(() => jest.useRealTimers());
+          199 |
+        > 200 |   it('permite usar de inmediato la temporal del superadmin tras bloquear al administrador', async () 
+=> {
+              |   ^
+          201 |     const acceso = { usuario: 'ana.demo', subdominio: 'demo' };
+          202 |     const anterior = await auth.login({ ...acceso, password: 'Correcta-123' });
+          203 |     for (let intento = 0; intento < 4; intento++) {
+
+          at auth/auth.spec.ts:200:3
+          at Object.<anonymous> (auth/auth.spec.ts:185:1)
+
+FAIL src/usuarios/carga/carga-usuarios.spec.ts (76.766 s)
+  ● HU-09: CargaUsuariosService › entrega las contraseñas en un Excel cifrado que solo abre con la clave
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../../node_modules/.pnpm/jest-circus@30.5.2_supports-color@8.1.1/node_modules/jest-circus/build/
+jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+          328 |   });
+          329 |
+        > 330 |   it('entrega las contraseñas en un Excel cifrado que solo abre con la clave', async () => {
+              |   ^
+          331 |     const r = await subir([fila()]);
+          332 |     const cifrado = Buffer.from(r.contrasenas!.archivo, 'base64');
+          333 |     expect(officeCrypto.isEncrypted(cifrado)).toBe(true);
+
+          at usuarios/carga/carga-usuarios.spec.ts:330:3
+          at Object.<anonymous> (usuarios/carga/carga-usuarios.spec.ts:234:1)
+
+Summary of all failing tests
+FAIL auth/auth.spec.ts (57.167 s)
+  ● HU-06 login y sesión › permite usar de inmediato la temporal del superadmin tras bloquear al administrador
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../../node_modules/.pnpm/jest-circus@30.5.2_supports-color@8.1.1/node_modules/jest-circus/build/
+jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+          198 |   afterEach(() => jest.useRealTimers());
+          199 |
+        > 200 |   it('permite usar de inmediato la temporal del superadmin tras bloquear al administrador', async () 
+=> {
+              |   ^
+          201 |     const acceso = { usuario: 'ana.demo', subdominio: 'demo' };
+          202 |     const anterior = await auth.login({ ...acceso, password: 'Correcta-123' });
+          203 |     for (let intento = 0; intento < 4; intento++) {
+
+          at auth/auth.spec.ts:200:3
+          at Object.<anonymous> (auth/auth.spec.ts:185:1)
+
+FAIL usuarios/carga/carga-usuarios.spec.ts (76.766 s)
+  ● HU-09: CargaUsuariosService › entrega las contraseñas en un Excel cifrado que solo abre con la clave
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+      at _getError (../../../node_modules/.pnpm/jest-circus@30.5.2_supports-color@8.1.1/node_modules/jest-circus/build/
+jestAdapterInit.js:1985:12)
+          at Array.map (<anonymous>)
+
+    Cause:
+        thrown: "Exceeded timeout of 5000 ms for a test.
+        Add a timeout value to this test to increase the timeout, if this is a long-running test. See 
+https://jestjs.io/docs/api#testname-fn-timeout."
+
+          328 |   });
+          329 |
+        > 330 |   it('entrega las contraseñas en un Excel cifrado que solo abre con la clave', async () => {
+              |   ^
+          331 |     const r = await subir([fila()]);
+          332 |     const cifrado = Buffer.from(r.contrasenas!.archivo, 'base64');
+          333 |     expect(officeCrypto.isEncrypted(cifrado)).toBe(true);
+
+          at usuarios/carga/carga-usuarios.spec.ts:330:3
+          at Object.<anonymous> (usuarios/carga/carga-usuarios.spec.ts:234:1)
+
+
+Test Suites: 2 failed, 41 passed, 43 total
+Tests:       2 failed, 1026 passed, 1028 total
+Snapshots:   0 total
+Time:        79.972 s
+Ran all test suites.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU58\R1-adbada1\regresion-api-jest.json
