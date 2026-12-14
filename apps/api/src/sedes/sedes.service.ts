@@ -8,6 +8,7 @@ import { Prisma } from '../generated/prisma/client';
 import { LimitesService } from '../limites/limites.service';
 import { nombreCatalogoOcupado } from '../organizacion/clave-catalogo';
 import { PrismaService } from '../prisma/prisma.service';
+import { hoyEnPeru } from './hoy-en-peru';
 import { ActualizarSedeDto, GuardarSedeDto } from './sede.dto';
 
 export const MSJ_SEDE_DUPLICADA = 'Ya existe una sede con ese nombre en tu empresa';
@@ -25,10 +26,7 @@ export const MSJ_EDITAR_INACTIVA = 'La sede está inactiva: reactívala antes de
  */
 export type EstadoSede = 'ACTIVA' | 'INACTIVA' | 'PROGRAMADA' | 'VENCIDA';
 
-/** Fecha de hoy (AAAA-MM-DD) en Perú, para comparar con la vigencia sin hora. */
-export function hoyEnPeru(ahora = new Date()) {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(ahora);
-}
+export { hoyEnPeru };
 
 const aTexto = (fecha: Date | null) => (fecha ? fecha.toISOString().slice(0, 10) : null);
 
