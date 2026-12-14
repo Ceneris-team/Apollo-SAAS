@@ -1,6 +1,6 @@
 import type { EvaluatedGame } from '@apollo/schemas'
 import { orderGame } from '@apollo/schemas'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { juegoFetch } from './juegosApi'
 import { GameEngine } from './components/GameEngine'
 import { GameReview } from './components/GameReview'
@@ -11,6 +11,12 @@ interface JuegoAbierto {
   payload: unknown
   resultadoAnterior?: EvaluatedGame
   intento?: string
+}
+
+/** HU-47: juego a medio jugar, atado a la revisión publicada. */
+export interface BorradorJuego {
+  revisionId: string
+  estado: unknown
 }
 
 interface RespuestaPendiente {
@@ -26,6 +32,8 @@ export default function JuegoTrabajadorPage({
   permitirRetroceder = true,
   resultadoInicial,
   alCompletar,
+  borrador,
+  alCambiarBorrador,
 }: {
   cursoId: string
   capsulaId: string
@@ -34,6 +42,9 @@ export default function JuegoTrabajadorPage({
   permitirRetroceder?: boolean
   resultadoInicial?: EvaluatedGame
   alCompletar?: (resultado: EvaluatedGame) => void
+  borrador?: BorradorJuego
+  /** null: el juego ya se calificó y no queda nada en curso. */
+  alCambiarBorrador?: (borrador: BorradorJuego | null) => void
 }) {
   const espacio = vistaPrevia ? 'capacitaciones' : 'mis-capacitaciones'
   const endpoint = `/api/${espacio}/${cursoId}/capsulas/${capsulaId}/juego`
@@ -59,6 +70,17 @@ export default function JuegoTrabajadorPage({
       })
     return () => controller.abort()
   }, [endpoint, ronda, vistaPrevia])
+
+  const revisionId = juego?.revisionId
+  const cambiarBorrador = useCallback(
+    (estado: unknown) => {
+      if (revisionId) alCambiarBorrador?.({ revisionId, estado })
+    },
+    [revisionId, alCambiarBorrador],
+  )
+  // Solo se retoma en la primera ronda y si el juego publicado sigue siendo el mismo.
+  const borradorVigente =
+    ronda === 0 && borrador && borrador.revisionId === revisionId ? borrador.estado : undefined
 
   function reiniciar() {
     setJuego(null)
@@ -86,6 +108,7 @@ export default function JuegoTrabajadorPage({
         headers: { 'Content-Type': 'application/json' },
       })
       setResultado(resultado)
+      alCambiarBorrador?.(null)
       alCompletar?.(resultado)
       setPendiente(null)
     } catch (error) {
@@ -130,6 +153,8 @@ export default function JuegoTrabajadorPage({
           <GameEngine
             payload={juego.payload}
             permitirRetroceder={permitirRetroceder}
+            borrador={borradorVigente}
+            alCambiarBorrador={vistaPrevia ? undefined : cambiarBorrador}
             onComplete={(answer) => void enviar({ clave: crypto.randomUUID(), answer })}
           />
         )

@@ -1,4 +1,5 @@
 import type { PrismaService } from '../prisma/prisma.service';
+import { Prisma } from '../generated/prisma/client';
 import { CierreCursoService, notaSobreVeinte } from './cierre-curso.service';
 
 test('resume las evaluaciones de la empresa y pagina los resultados registrados', async () => {
@@ -130,6 +131,9 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
     completadoEn: null,
     firmaCierre: null,
     capsulasCompletadas: 0,
+    // HU-47: el intento nuevo no retoma el punto del anterior.
+    puntoGuardado: Prisma.DbNull,
+    puntoGuardadoEn: null,
   });
   tx.avanceCapacitacion.findUnique.mockResolvedValue({ ...anterior, intentosUsados: 2 });
   await expect(servicio.reintentar(trabajador, 'curso')).rejects.toThrow('otro intento');
@@ -150,6 +154,8 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
     completadoEn: null,
     firmaCierre: null,
     capsulasCompletadas: 0,
+    puntoGuardado: Prisma.DbNull,
+    puntoGuardadoEn: null,
     intentosUsados: 0,
     mejorNota: null,
     aprobadoEn: null,

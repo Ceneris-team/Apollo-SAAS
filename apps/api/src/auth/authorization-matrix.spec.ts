@@ -134,6 +134,7 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.capsulas': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.guardarAvance': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.finalizar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.reintentar': { roles: ['TRABAJADOR'] },
   'IntentosCursoController.listar': {
