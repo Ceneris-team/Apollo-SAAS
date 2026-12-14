@@ -44,12 +44,14 @@ export class LimitesService {
         limiteUsuarios: true,
         limiteAlmacenamientoBytes: true,
         limiteCreditosIa: true,
+        limiteSedes: true,
         plan: {
           select: {
             nombre: true,
             maxUsuarios: true,
             maxAlmacenamientoBytes: true,
             creditosIaMensuales: true,
+            maxSedes: true,
           },
         },
       },
@@ -60,6 +62,13 @@ export class LimitesService {
       const limite = BigInt(empresa.limiteUsuarios ?? plan.maxUsuarios);
       // Cuentan los usuarios activos de todos los roles de la empresa.
       const uso = await db.usuario.count({ where: { empresaId, activo: true } });
+      return { recurso, uso: BigInt(uso), limite, ciclo: String(limite), plan: plan.nombre };
+    }
+
+    if (recurso === 'SEDES') {
+      const limite = BigInt(empresa.limiteSedes ?? plan.maxSedes);
+      // DEF-59: cuentan las sedes activas; las inactivas no ocupan cupo.
+      const uso = await db.sede.count({ where: { empresaId, activa: true } });
       return { recurso, uso: BigInt(uso), limite, ciclo: String(limite), plan: plan.nombre };
     }
 

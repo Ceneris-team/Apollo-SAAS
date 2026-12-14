@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { Ajv2020 } from 'ajv/dist/2020.js'
 import test from 'node:test'
 import {
   crearCapacitacionSchema,
   evaluateGame,
+  jobMessageJsonSchema,
   jobMessageSchema,
   normalizeEvaluationContent,
   orderGame,
@@ -151,4 +155,50 @@ test('training input trims required text and defaults the minimum grade', () => 
   assert.equal(result.notaMinima, 11)
   assert.equal(crearCapacitacionSchema.safeParse({ ...result, notaMinima: 21 }).success, false)
   assert.equal(crearCapacitacionSchema.safeParse({ ...result, notaMinima: 11.111 }).success, false)
+})
+
+test('HT-10 (DEF-55): el JSON Schema del mensaje acepta y rechaza lo mismo que Zod', () => {
+  const ajv = new Ajv2020({ allErrors: true, strict: true, validateFormats: false })
+  const validar = ajv.compile(jobMessageJsonSchema)
+  const valido = {
+    schemaVersion: 1,
+    jobId: '69af8e4b-ed35-4f44-8711-7723767a0e95',
+    type: 'GENERAR_REPORTE',
+    payload: { reporteId: 'reporte-01' },
+    createdAt: '2026-12-01T10:00:00.000Z',
+  }
+  const casos: [string, unknown][] = [
+    ['válido', valido],
+    ['con correlationId', { ...valido, correlationId: 'req-1' }],
+    ['sin milisegundos', { ...valido, createdAt: '2026-12-01T10:00:00Z' }],
+    ['otra versión', { ...valido, schemaVersion: 2 }],
+    ['campo desconocido', { ...valido, extra: true }],
+    ['sin payload', { ...valido, payload: undefined }],
+    ['payload no objeto', { ...valido, payload: 'x' }],
+    ['jobId no UUID', { ...valido, jobId: '123' }],
+    ['tipo en minúsculas', { ...valido, type: 'generar' }],
+    ['tipo vacío', { ...valido, type: '' }],
+    ['tipo largo', { ...valido, type: 'A'.repeat(101) }],
+    ['fecha con zona', { ...valido, createdAt: '2026-12-01T10:00:00-05:00' }],
+    ['fecha inválida', { ...valido, createdAt: 'ayer' }],
+    ['correlationId vacío', { ...valido, correlationId: '' }],
+    ['correlationId largo', { ...valido, correlationId: 'x'.repeat(129) }],
+    ['no es objeto', 'hola'],
+  ]
+  for (const [nombre, mensaje] of casos) {
+    const limpio = JSON.parse(JSON.stringify(mensaje ?? null))
+    assert.equal(
+      validar(limpio),
+      jobMessageSchema.safeParse(limpio).success,
+      `JSON Schema y Zod difieren en «${nombre}»`,
+    )
+  }
+  assert.equal(validar(valido), true)
+})
+
+test('HT-10 (DEF-55): job-message.schema.json es la misma definición publicada', () => {
+  const archivo = JSON.parse(
+    readFileSync(join(__dirname, '..', 'job-message.schema.json'), 'utf8'),
+  ) as unknown
+  assert.deepEqual(archivo, jobMessageJsonSchema)
 })

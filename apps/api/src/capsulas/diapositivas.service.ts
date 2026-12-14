@@ -14,11 +14,24 @@ import {
 import { AlmacenMaterial } from '../materiales/almacen';
 import {
   ANCHOS_RENDER,
+  ANCHOS_RENDER_ANTERIOR,
   claveImagen,
   ventanaFirma,
   type AnchoRender,
   type ManifiestoRender,
 } from '../materiales/render';
+
+/**
+ * DEF-42: anchos que generó un render. Los manifiestos anteriores a la versión
+ * de 5120 px traen [480, 1280, 2560]; se firman solo esos para no dar URLs rotas.
+ */
+export function anchosDelRender(render: Pick<ManifiestoRender, 'anchos'> | null): AnchoRender[] {
+  const validos = (render?.anchos ?? []).filter((a): a is AnchoRender =>
+    (ANCHOS_RENDER as readonly number[]).includes(a),
+  );
+  if (validos.length) return validos;
+  return render ? [...ANCHOS_RENDER_ANTERIOR] : [...ANCHOS_RENDER];
+}
 
 /** Diapositivas con URL firmada por petición: las primeras se piden de inmediato y el resto al avanzar. */
 export const CANTIDAD_POR_DEFECTO = 6;
@@ -30,7 +43,7 @@ export interface DiapositivaListada {
   ancho: number;
   alto: number;
   lqip: string;
-  urls?: Record<AnchoRender, string>;
+  urls?: Partial<Record<AnchoRender, string>>;
 }
 
 /** Páginas del archivo que muestra la cápsula, acotadas al render real. */
@@ -85,12 +98,14 @@ export class DiapositivasService {
     if (capsula.tipo !== 'DIAPOSITIVAS' || !capsula.material)
       throw new BadRequestException('Esta cápsula no es de diapositivas.');
 
-    const base = {
-      capsula: { id: capsula.id, titulo: capsula.titulo },
-      anchos: [...ANCHOS_RENDER],
-    };
     const { renderEstado, renderMotivo } = capsula.material;
     const render = capsula.material.render as ManifiestoRender | null;
+    // DEF-42: solo se firman los anchos que el render generó (los anteriores no tienen 5120).
+    const anchos = anchosDelRender(render);
+    const base = {
+      capsula: { id: capsula.id, titulo: capsula.titulo },
+      anchos: [...anchos],
+    };
     if (renderEstado === 'ERROR')
       return {
         ...base,
@@ -125,7 +140,7 @@ export class DiapositivasService {
         const urls = conUrl
           ? (Object.fromEntries(
               await Promise.all(
-                ANCHOS_RENDER.map(
+                anchos.map(
                   async (a) =>
                     [
                       a,
@@ -137,7 +152,7 @@ export class DiapositivasService {
                     ] as const,
                 ),
               ),
-            ) as Record<AnchoRender, string>)
+            ) as Partial<Record<AnchoRender, string>>)
           : undefined;
         return {
           numero,

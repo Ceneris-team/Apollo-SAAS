@@ -77,9 +77,15 @@ export function useVideoConPreguntas(
   ref: RefObject<HTMLVideoElement | null>,
   marcas: Marca[],
   fragmento: { inicioSeg: number; finSeg: number } | null,
+  /** HU-47: segundo donde quedó y preguntas que ya respondió. */
+  inicial?: { segundo?: number; respondidas?: string[] },
 ) {
   const [activa, setActiva] = useState<Marca | null>(null)
-  const [respondidas, setRespondidas] = useState<ReadonlySet<string>>(new Set())
+  const [respondidas, setRespondidas] = useState<ReadonlySet<string>>(
+    () => new Set(inicial?.respondidas),
+  )
+  // Se retoma una sola vez, al cargar el video.
+  const retomar = useRef(inicial?.segundo)
   const [terminado, setTerminado] = useState(false)
   const [tiempo, setTiempo] = useState(0)
   // Copia que lee el bucle de reproducción sin volver a suscribirse (se actualiza junto con el estado).
@@ -131,7 +137,11 @@ export function useVideoConPreguntas(
       cuadro = requestAnimationFrame(bucle)
     }
     const alCargar = () => {
-      if (v.currentTime < fragmento.inicioSeg) v.currentTime = fragmento.inicioSeg
+      const guardado = retomar.current
+      retomar.current = undefined
+      if (guardado !== undefined && guardado > fragmento.inicioSeg)
+        v.currentTime = Math.min(guardado, fragmento.finSeg)
+      else if (v.currentTime < fragmento.inicioSeg) v.currentTime = fragmento.inicioSeg
       setTiempo(v.currentTime)
     }
     v.addEventListener('play', alReproducir)

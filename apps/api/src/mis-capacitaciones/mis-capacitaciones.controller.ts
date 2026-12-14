@@ -1,9 +1,10 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put } from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { RegistrarAvanceVideoDto } from './avance-video.dto';
 import { AvanceVideoService } from './avance-video.service';
 import { MisCapacitacionesService } from './mis-capacitaciones.service';
 import { CierreCursoService } from './cierre-curso.service';
+import { AvanceCursoService } from './avance-curso.service';
 
 /** HU-44: capacitaciones del trabajador según su puesto. */
 @Roles('TRABAJADOR')
@@ -12,6 +13,7 @@ export class MisCapacitacionesController {
   constructor(
     private readonly servicio: MisCapacitacionesService,
     private readonly cierre: CierreCursoService,
+    private readonly avance: AvanceCursoService,
     private readonly avanceVideo: AvanceVideoService,
   ) {}
   @Get()
@@ -22,6 +24,17 @@ export class MisCapacitacionesController {
   @Get(':id/capsulas')
   capsulas(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.servicio.capsulas(s, id);
+  }
+
+  /** HU-47: guarda el último punto del recorrido (cada 10 s y al salir). */
+  @Put(':id/avance')
+  @HttpCode(200)
+  guardarAvance(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() cuerpo: unknown,
+  ) {
+    return this.avance.guardar(s, id, cuerpo);
   }
 
   @Post(':id/finalizar')
@@ -51,7 +64,7 @@ export class MisCapacitacionesController {
   /** HU-45 (CA2): el servidor valida cada avance contra el tiempo real transcurrido. */
   @Post(':id/capsulas/:capsulaId/avance')
   @HttpCode(200)
-  avance(
+  registrarAvanceVideo(
     @UsuarioActual() s: UsuarioSesion,
     @Param('id', ParseUUIDPipe) id: string,
     @Param('capsulaId', ParseUUIDPipe) capsulaId: string,

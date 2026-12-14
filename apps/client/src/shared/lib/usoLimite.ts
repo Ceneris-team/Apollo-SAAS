@@ -7,12 +7,14 @@ export const NOMBRE_RECURSO: Record<RecursoLimite, string> = {
   USUARIOS: 'Usuarios activos',
   ALMACENAMIENTO: 'Almacenamiento',
   CREDITOS_IA: 'Créditos de IA',
+  SEDES: 'Sedes activas',
 }
 
 export const NOMBRE_CORTO: Record<RecursoLimite, string> = {
   USUARIOS: 'Usuarios',
   ALMACENAMIENTO: 'Almac.',
   CREDITOS_IA: 'IA',
+  SEDES: 'Sedes',
 }
 
 export function porcentajeUso(uso: number, limite: number) {

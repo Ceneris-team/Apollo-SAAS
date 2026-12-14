@@ -5,8 +5,16 @@
  * (contain) y se transforma con `translate(x, y) scale(escala)` y origen en su
  * centro. Todas las coordenadas de punto son relativas al centro del escenario.
  */
-export const ANCHOS = [480, 1280, 2560] as const
+/**
+ * DEF-42: 5120 px es para ampliar en pantallas de alta densidad (retina ×2,
+ * monitores ×1,5). Los renders anteriores a DEF-42 solo tienen hasta 2560.
+ */
+export const ANCHOS = [480, 1280, 2560, 5120] as const
 export type Ancho = (typeof ANCHOS)[number]
+/** Zoom que se garantiza si la imagen lo da con la tolerancia de nitidez (DEF-42). */
+export const ZOOM_GARANTIZADO = 2
+/** Una imagen hasta 10 % menor que los píxeles físicos se ve igual (como en `elegirAncho`). */
+export const TOLERANCIA_NITIDEZ = 0.9
 export const ZOOM_MIN = 1
 /** Tope absoluto; el real de cada diapositiva lo da `zoomMaximo` (DEF-17). */
 export const ZOOM_MAX = 5
@@ -42,14 +50,43 @@ export function ajustar(escenario: Tamano, imagen: Tamano): Tamano {
 }
 
 /**
- * DEF-17: escala a la que la imagen más grande (2560 px) aún da un píxel por
+ * DEF-17: escala a la que la imagen más grande disponible aún da un píxel por
  * píxel físico de pantalla. Más allá la imagen se estira y el texto se ve borroso,
  * así que el visor no amplía por encima de este valor.
+ *
+ * DEF-42: con la imagen de 5120 px las pantallas densas ya pueden ampliar. Si el
+ * máximo nítido queda apenas por debajo del 200 % (dentro de la tolerancia del
+ * 10 %), se permite el 200 %: la diferencia no se nota y el visor siempre amplía.
  */
-export function zoomMaximo(anchoBase: number, dpr: number, anchoImagen: number): number {
+export function zoomMaximo(
+  anchoBase: number,
+  dpr: number,
+  anchoImagen: number,
+  anchoMayor: number = ANCHOS[ANCHOS.length - 1],
+): number {
   if (!anchoBase || !anchoImagen) return ZOOM_MIN
-  const pixeles = Math.min(anchoImagen, ANCHOS[ANCHOS.length - 1])
-  return limitar(pixeles / (anchoBase * Math.max(1, dpr)), ZOOM_MIN, ZOOM_MAX)
+  const pixeles = Math.min(anchoImagen, anchoMayor)
+  const nitido = pixeles / (anchoBase * Math.max(1, dpr))
+  const conTolerancia =
+    nitido < ZOOM_GARANTIZADO && nitido / TOLERANCIA_NITIDEZ >= ZOOM_GARANTIZADO
+      ? ZOOM_GARANTIZADO
+      : nitido
+  return limitar(conTolerancia, ZOOM_MIN, ZOOM_MAX)
+}
+
+/**
+ * DEF-42: anchos que tiene la diapositiva. Con sus URLs, los firmados; sin ellas,
+ * se deduce del tamaño de la hoja (los renders anteriores llegan hasta 2560 px).
+ */
+export function anchosDisponibles(
+  urls: Partial<Record<Ancho, string>> | undefined,
+  anchoHoja: number,
+): Ancho[] {
+  if (urls) {
+    const firmados = ANCHOS.filter((a) => !!urls[a])
+    if (firmados.length) return firmados
+  }
+  return anchoHoja > 2560 ? [...ANCHOS] : ANCHOS.filter((a) => a <= 2560)
 }
 
 /** Impide desplazar la diapositiva ampliada más allá de sus bordes (sin franjas vacías). */
@@ -91,11 +128,13 @@ export function elegirAncho(
   dpr: number,
   escala: number,
   redLenta = false,
+  disponibles: readonly Ancho[] = ANCHOS,
 ): Ancho {
-  if (redLenta && escala <= 1) return 480
+  const lista = disponibles.length ? disponibles : ANCHOS
+  if (redLenta && escala <= 1) return lista[0]
   const necesario = anchoPantalla * Math.max(1, dpr) * escala
   // 10 % de tolerancia: una imagen apenas menor se ve igual y pesa mucho menos.
-  return ANCHOS.find((a) => a >= necesario * 0.9) ?? 2560
+  return lista.find((a) => a >= necesario * TOLERANCIA_NITIDEZ) ?? lista[lista.length - 1]
 }
 
 /** Gesto de deslizar para cambiar de diapositiva: -1 anterior, 1 siguiente, 0 nada. */

@@ -61,10 +61,7 @@ function servicio() {
     $executeRaw: ejecutarSql,
     $transaction: async (
       run: (
-        tx: typeof delegates & {
-          intentoJuego: typeof intentoJuego;
-          $executeRaw: typeof ejecutarSql;
-        },
+        tx: typeof delegates & { intentoJuego: typeof intentoJuego; $executeRaw: jest.Mock },
       ) => unknown,
     ) => run({ ...delegates, intentoJuego, $executeRaw: ejecutarSql }),
   };

@@ -19,38 +19,47 @@ $$;
 -- el más antiguo conserva su nombre y los demás reciben « (duplicado N)» para
 -- que el administrador los revise. No se fusiona nada: cada sede, área o puesto
 -- conserva sus trabajadores, asignaciones e historial.
-WITH repetidos AS (
-  SELECT "id", row_number() OVER (
-    PARTITION BY "empresa_id", clave_catalogo("nombre") ORDER BY "creado_en", "id"
-  ) AS n
-  FROM "sedes"
-)
-UPDATE "sedes" s
-SET "nombre" = left(s."nombre", 120 - length(' (duplicado ' || r.n || ')')) || ' (duplicado ' || r.n || ')'
-FROM repetidos r
-WHERE s."id" = r."id" AND r.n > 1;
-
-WITH repetidos AS (
-  SELECT "id", row_number() OVER (
-    PARTITION BY "empresa_id", clave_catalogo("nombre") ORDER BY "creado_en", "id"
-  ) AS n
-  FROM "areas"
-)
-UPDATE "areas" a
-SET "nombre" = left(a."nombre", 120 - length(' (duplicado ' || r.n || ')')) || ' (duplicado ' || r.n || ')'
-FROM repetidos r
-WHERE a."id" = r."id" AND r.n > 1;
-
-WITH repetidos AS (
-  SELECT "id", row_number() OVER (
-    PARTITION BY "empresa_id", clave_catalogo("nombre") ORDER BY "creado_en", "id"
-  ) AS n
-  FROM "puestos"
-)
-UPDATE "puestos" p
-SET "nombre" = left(p."nombre", 120 - length(' (duplicado ' || r.n || ')')) || ' (duplicado ' || r.n || ')'
-FROM repetidos r
-WHERE p."id" = r."id" AND r.n > 1;
+--
+-- DEF-60 (HU-14) y DEF-61 (HU-15): N es el primer número libre en la empresa.
+-- Si ya existe «Planta Lurin (duplicado 2)», el repetido pasa a «(duplicado 3)»
+-- en vez de chocar con él y detener el despliegue.
+DO $$
+DECLARE
+  tabla TEXT;
+  r RECORD;
+  k INT;
+  sufijo TEXT;
+  candidato TEXT;
+  ocupado BOOLEAN;
+BEGIN
+  FOREACH tabla IN ARRAY ARRAY['sedes', 'areas', 'puestos'] LOOP
+    FOR r IN EXECUTE format(
+      'SELECT "id", "empresa_id", "nombre" FROM (
+         SELECT "id", "empresa_id", "nombre", row_number() OVER (
+           PARTITION BY "empresa_id", clave_catalogo("nombre") ORDER BY "creado_en", "id"
+         ) AS n
+         FROM %I
+       ) t WHERE n > 1 ORDER BY "empresa_id", clave_catalogo("nombre"), n',
+      tabla
+    ) LOOP
+      k := 1;
+      LOOP
+        k := k + 1;
+        sufijo := ' (duplicado ' || k || ')';
+        candidato := left(r.nombre, 120 - length(sufijo)) || sufijo;
+        EXECUTE format(
+          'SELECT EXISTS (SELECT 1 FROM %I WHERE "empresa_id" = $1 AND "id" <> $2
+             AND clave_catalogo("nombre") = clave_catalogo($3))',
+          tabla
+        ) INTO ocupado USING r.empresa_id, r.id, candidato;
+        EXIT WHEN NOT ocupado;
+      END LOOP;
+      EXECUTE format('UPDATE %I SET "nombre" = $1 WHERE "id" = $2', tabla)
+        USING candidato, r.id;
+    END LOOP;
+  END LOOP;
+END
+$$;
 
 DROP INDEX "sedes_empresa_id_nombre_key";
 DROP INDEX "areas_empresa_id_nombre_key";

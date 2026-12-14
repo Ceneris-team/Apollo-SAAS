@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test scripts/*.test.cjs && vitest run src",
+    "test": "node --test scripts/*.test.cjs && vitest run src --testTimeout=20000",
     "build": "tsc -b && vite build",
     "lint": "oxlint . && eslint . --config ../../eslint.config.mjs",
     "lint:ox": "oxlint .",

@@ -11,6 +11,10 @@ export interface TemplateProps {
   config: GameContract['config']
   permitirRetroceder?: boolean
   onSubmit: (answer: unknown) => void
+  /** HU-47: lo que el trabajador llevaba armado (llega del servidor: validarlo). */
+  borrador?: unknown
+  /** HU-47: avisa cada cambio para guardar el juego en curso. */
+  alCambiarBorrador?: (estado: unknown) => void
 }
 
 const DocumentViewer = lazy(() => import('../templates/DocumentViewer'))

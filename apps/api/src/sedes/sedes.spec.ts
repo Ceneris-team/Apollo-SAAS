@@ -17,6 +17,13 @@ import {
 } from './sedes.service';
 
 const SEDE_ID = '11111111-1111-4111-8111-111111111111';
+
+/** LimitesService con cupo: ejecuta la acción con el mismo cliente (DEF-59). */
+const limitesConCupo = (prisma: any) => ({
+  conLimite: jest.fn((_e: string, _r: string, _n: number, accion: (tx: any) => unknown) =>
+    accion(prisma),
+  ),
+});
 const fecha = (texto: string) => new Date(`${texto}T00:00:00Z`);
 
 /** Consulta de nombre ocupado (DEF-29): texto SQL y parámetros de la última llamada a $queryRaw. */
@@ -113,7 +120,7 @@ describe('HU-14: SedesService', () => {
       },
       $queryRaw: jest.fn().mockResolvedValue([]),
     };
-    service = new SedesService(prisma);
+    service = new SedesService(prisma, limitesConCupo(prisma) as any);
   });
 
   it('CA1: registra la sede en la empresa de la sesión y la devuelve para el listado', async () => {
@@ -233,6 +240,36 @@ describe('HU-14: SedesService', () => {
     );
   });
 
+  it('DEF-59: crear ocupa un cupo de sedes activas del plan', async () => {
+    const limites = limitesConCupo(prisma);
+    service = new SedesService(prisma, limites as any);
+    await service.crear('emp1', { nombre: 'Planta Lurín' });
+    expect(limites.conLimite).toHaveBeenCalledWith('emp1', 'SEDES', 1, expect.any(Function));
+    expect(prisma.sede.create).toHaveBeenCalled();
+  });
+
+  it('DEF-59: sin cupo no crea la sede (409 del límite)', async () => {
+    const limites = {
+      conLimite: jest.fn().mockRejectedValue(new ConflictException('límite de sedes')),
+    };
+    service = new SedesService(prisma, limites as any);
+    await expect(service.crear('emp1', { nombre: 'Planta Lurín' })).rejects.toThrow(
+      'límite de sedes',
+    );
+    expect(prisma.sede.create).not.toHaveBeenCalled();
+  });
+
+  it('DEF-59: reactivar pasa por el límite; desactivar no', async () => {
+    const limites = limitesConCupo(prisma);
+    service = new SedesService(prisma, limites as any);
+    prisma.sede.findFirst.mockResolvedValue({ id: SEDE_ID, activa: true });
+    await service.cambiarActiva('emp1', SEDE_ID, false);
+    expect(limites.conLimite).not.toHaveBeenCalled();
+    prisma.sede.findFirst.mockResolvedValue({ id: SEDE_ID, activa: false });
+    await service.cambiarActiva('emp1', SEDE_ID, true);
+    expect(limites.conLimite).toHaveBeenCalledWith('emp1', 'SEDES', 1, expect.any(Function));
+  });
+
   it('lista con el estado calculado y la cantidad de usuarios', async () => {
     prisma.sede.findMany.mockResolvedValue([
       enBD({ _count: { usuarios: 4 } }),
@@ -330,7 +367,7 @@ describe('HU-14: correcciones de QA', () => {
           update: jest.fn().mockImplementation(({ data }) => Promise.resolve(enBD(data))),
         },
       };
-      service = new SedesService(prisma);
+      service = new SedesService(prisma, limitesConCupo(prisma) as any);
     });
 
     it('solo actualiza los campos enviados', async () => {
