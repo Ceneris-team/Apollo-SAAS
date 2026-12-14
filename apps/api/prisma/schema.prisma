@@ -229,6 +229,7 @@ model CambioLimitesEmpresa {
 }
 
 model Usuario {
+  consentimientosBiometricos ConsentimientoBiometrico[]
   cursosAsignados     AsignacionTrabajador[]
   cursosPublicados    Capacitacion[] @relation("CursoPublicadoPor")
   juegosPublicados    JuegoRevision[]          @relation("JuegoPublicadoPor")
@@ -295,6 +296,18 @@ model Usuario {
   @@index([empresaId, puestoId], map: "usuarios_empresa_puesto_idx")
   @@index([empresaId, apellidos, nombres], map: "usuarios_empresa_orden_idx")
   @@map("usuarios")
+}
+
+model ConsentimientoBiometrico {
+  usuarioId  String   @map("usuario_id") @db.Uuid
+  empresaId  String   @map("empresa_id") @db.Uuid
+  version    String
+  texto      String
+  aceptadoEn DateTime @default(now()) @map("aceptado_en") @db.Timestamptz(3)
+  usuario    Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@id([empresaId, usuarioId, version])
+  @@map("consentimientos_biometricos")
 }
 
 enum RegionPerfil {

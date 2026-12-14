@@ -1,15 +1,26 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from './decoradores';
 import { verifyPassword } from './password';
 import type { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
 import { bloquearSesionesUsuario } from './sesiones-lock';
+
+const texto =
+  'Autorizo a Apollo a tratar las imágenes de ambas caras de mi documento de identidad, mi selfie y los datos biométricos de mi rostro únicamente para verificar mi identidad en la plataforma.';
+const version = createHash('sha256').update(texto).digest('hex');
+
+function claveConsentimiento(usuario: UsuarioSesion) {
+  if (usuario.rol !== 'TRABAJADOR' || !usuario.empresaId) throw new ForbiddenException();
+  return { empresaId: usuario.empresaId, usuarioId: usuario.id, version };
+}
 
 const datosPerfil = {
   id: true,
@@ -67,6 +78,30 @@ function tipoFoto(buffer: Buffer) {
 @Injectable()
 export class PerfilService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async consentimiento(usuario: UsuarioSesion) {
+    const registro = await this.prisma.consentimientoBiometrico.findUnique({
+      where: { empresaId_usuarioId_version: claveConsentimiento(usuario) },
+      select: { aceptadoEn: true },
+    });
+    return { texto, version, aceptadoEn: registro?.aceptadoEn ?? null };
+  }
+
+  async aceptarConsentimiento(usuario: UsuarioSesion, cuerpo: unknown) {
+    const clave = claveConsentimiento(usuario);
+    if (!cuerpo || typeof cuerpo !== 'object' || !('acepto' in cuerpo) || cuerpo.acepto !== true) {
+      throw new BadRequestException('Se requiere tu consentimiento explícito.');
+    }
+    if (!('version' in cuerpo) || cuerpo.version !== version) {
+      throw new ConflictException('El consentimiento cambió. Recarga la página y revisa el texto.');
+    }
+    // Conservar la fecha original incluso ante dos solicitudes simultáneas.
+    await this.prisma.consentimientoBiometrico.createMany({
+      data: [{ ...clave, texto }],
+      skipDuplicates: true,
+    });
+    return this.consentimiento(usuario);
+  }
 
   private presentar(datos: Prisma.UsuarioGetPayload<{ select: typeof datosPerfil }>) {
     const { fotoPerfil, sesionesDesde, ...perfil } = datos;

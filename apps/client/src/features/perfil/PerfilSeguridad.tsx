@@ -6,6 +6,7 @@ import { claseControl } from '../../shared/components/ui/estilos'
 import { cn } from '../../shared/lib/cn'
 import { PASSWORD_MAX, REGLAS_PASSWORD } from '../../shared/lib/reglasPassword'
 import { notify } from '../../shared/lib/toast'
+import { ConsentimientoBiometrico } from './ConsentimientoBiometrico'
 import { PerfilAcciones, PerfilAviso, PerfilIdentidad, PerfilPanel } from './PerfilPanel'
 import { PerfilSesiones } from './PerfilSesiones'
 import { fechaPerfil, mensajePerfil, perfilApi, type Perfil } from './perfilApi'
@@ -200,6 +201,7 @@ export function PerfilSeguridad({
             Apollo aún no admite aplicaciones de autenticación ni códigos de respaldo.
           </p>
         </PerfilPanel>
+        {perfil.rol === 'TRABAJADOR' && <ConsentimientoBiometrico />}
         <PerfilSesiones region={perfil.regionPerfil} version={perfil.passwordCambiadoEn} />
       </div>
     </div>

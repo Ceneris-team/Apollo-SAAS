@@ -67,7 +67,17 @@ function json(method: 'PATCH' | 'PUT', body: object): RequestInit {
   return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
 }
 
+export interface Consentimiento {
+  texto: string
+  version: string
+  aceptadoEn: string | null
+}
+
 export const perfilApi = {
+  consentimiento: (signal: AbortSignal) =>
+    consultar<Consentimiento>('/consentimiento-biometrico', { signal }),
+  aceptarConsentimiento: (version: string) =>
+    consultar<Consentimiento>('/consentimiento-biometrico', json('PUT', { acepto: true, version })),
   obtener: (signal?: AbortSignal) => consultar<Perfil>('', { signal }),
   actualizar: (datos: Partial<DatosPerfil> & { passwordActual?: string }) =>
     consultar<Perfil>('', json('PATCH', datos)),

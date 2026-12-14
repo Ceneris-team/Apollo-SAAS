@@ -16,7 +16,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service';
 import { CambiarClavePerfilDto } from './cambiar-password.dto';
-import { FamiliaSesionActual, UsuarioActual, type UsuarioSesion } from './decoradores';
+import { FamiliaSesionActual, Roles, UsuarioActual, type UsuarioSesion } from './decoradores';
 import { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
 import { MAX_FOTO_PERFIL, PerfilService } from './perfil.service';
 
@@ -26,6 +26,20 @@ export class PerfilController {
     private readonly perfil: PerfilService,
     private readonly auth: AuthService,
   ) {}
+
+  @Roles('TRABAJADOR')
+  @Get('consentimiento-biometrico')
+  @Header('Cache-Control', 'no-store')
+  consentimiento(@UsuarioActual() usuario: UsuarioSesion) {
+    return this.perfil.consentimiento(usuario);
+  }
+
+  @Roles('TRABAJADOR')
+  @Put('consentimiento-biometrico')
+  @Header('Cache-Control', 'no-store')
+  aceptarConsentimiento(@UsuarioActual() usuario: UsuarioSesion, @Body() cuerpo: unknown) {
+    return this.perfil.aceptarConsentimiento(usuario, cuerpo);
+  }
 
   @Get()
   @Header('Cache-Control', 'no-store')
