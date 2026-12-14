@@ -1,0 +1,22 @@
+✔ PDF con flujo XRef (objetos comprimidos): mismas páginas por partes (496.2773ms)
+✔ PDF con tabla xref clásica: mismas páginas por partes (11.5077ms)
+✔ PDF truncado o con startxref roto se rechaza sin leerlo entero (16.8842ms)
+✔ PPTX comprimido y sin comprimir: mismas diapositivas por partes (41.1223ms)
+✔ PPTX en ZIP64 (archivos de más de 4 GB) (13.2771ms)
+✔ PPTX con diapositivas faltantes o datos alterados se rechaza (19.5943ms)
+✔ un video grande dentro del PPTX no lo hace pasar por bomba ZIP (58.9485ms)
+✔ PPT con flujo pequeño (mini FAT) y grande (FAT): igual que en memoria (20.6552ms)
+✔ PPT cifrado, truncado o que no es PPT se rechaza por partes (18.2767ms)
+✔ extrae páginas de un PDF real (39.5471ms)
+✔ rechaza texto renombrado a PDF (4.7949ms)
+✔ rechaza un PDF truncado aunque conserve su cabecera (6.2023ms)
+✔ rechaza texto renombrado a PPT (4.219ms)
+✔ rechaza un ZIP que no es una presentación PPTX (10.8595ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1124.6249

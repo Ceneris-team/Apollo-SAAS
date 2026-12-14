@@ -1,0 +1,33 @@
+{
+  "fecha": "2026-12-14T16:19:52.858Z",
+  "resultados": [
+    {
+      "cp": "CP-415",
+      "descripcion": "PPTX de 5 MB que declara 5 GB descomprimidos (bomba ZIP): Error",
+      "ok": false,
+      "obtenido": {
+        "estado": "LISTO",
+        "motivo": "",
+        "metadatos": "{\"formato\": \"PPTX\", \"diapositivas\": 2}",
+        "bytes": 5220443,
+        "estados": [
+          "COMPLETANDO",
+          "PROCESANDO",
+          "LISTO"
+        ]
+      },
+      "resultado": "Fallido"
+    },
+    {
+      "cp": "CP-416",
+      "descripcion": "Conteo en singular: «1 página» y «1 diapositiva»",
+      "ok": false,
+      "obtenido": {
+        "pdf": "0.3 MB · 1 páginas",
+        "pptx": "0 MB · 1 diapositivas",
+        "bytesPptx": 1731
+      },
+      "resultado": "Fallido"
+    }
+  ]
+}

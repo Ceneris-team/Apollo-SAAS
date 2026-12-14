@@ -1,0 +1,15 @@
+client:build: [2mdist/[22m[36massets/DocumentViewer-DSlqk6bG.js                               [39m[1m[2m  366.80 kB[22m[1m[22m[2m │ gzip: 108.53 kB[22m
+client:build: [2mdist/[22m[36massets/es-HksucR-L.js                                           [39m[1m[2m  438.01 kB[22m[1m[22m[2m │ gzip: 181.27 kB[22m
+client:build: [2mdist/[22m[36massets/hls-C9EIuWUG.js                                          [39m[1m[33m  599.92 kB[39m[22m[2m │ gzip: 187.37 kB[22m
+client:build: [2mdist/[22m[36massets/index-aNEfe8Za.js                                        [39m[1m[33m1,013.81 kB[39m[22m[2m │ gzip: 307.75 kB[22m
+client:build: [33m
+client:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+client:build: - Using dynamic import() to code-split the application
+client:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+client:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+client:build: [32m✓ built in 13.01s[39m
+
+ Tasks:    6 successful, 6 total
+Cached:    6 cached, 6 total
+  Time:    240ms >>> FULL TURBO
+

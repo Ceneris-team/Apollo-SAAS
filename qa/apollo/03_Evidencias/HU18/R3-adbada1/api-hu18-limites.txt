@@ -1,0 +1,7 @@
+PASA  CP-347 a · Configurar exactamente 5 GB → 200 {"maxArchivoBytes":5000000000}
+PASA  CP-347 b · Configurar 5 GB + 1 byte → 400 {"message":["El límite máximo por archivo es 5 GB (5000 MB)."],"error":"Bad Request","statusCode":400}
+PASA  CP-347 c · Archivo de 5 GB exactos → 503 {"code":"ALMACEN_NO_CONFIGURADO","message":"La carga de materiales aún no está configurada. Contacta al administrador."}
+PASA  CP-347 d · Archivo de 5 GB + 1 byte → 413 {"message":"El tamaño máximo por archivo de tu empresa es 5 GB.","error":"Payload Too Large","statusCode":413}
+PASA  CP-347 e · Archivo de 2,2 GB (supera el antiguo INTEGER) → 503 {"code":"ALMACEN_NO_CONFIGURADO","message":"La carga de materiales aún no está configurada. Contacta al administrador."}
+PASA  CP-347 f · Límite 750 MB y archivo de 800 MB → 413 {"message":"El tamaño máximo por archivo de tu empresa es 750 MB.","error":"Payload Too Large","statusCode":413}
+PASA  CP-347 g · Límite 0 → 400 {"message":["El límite debe ser mayor que cero."],"error":"Bad Request","statusCode":400}

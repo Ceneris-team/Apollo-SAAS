@@ -1,0 +1,367 @@
+{
+  "fecha": "2026-12-14T16:16:43.197Z",
+  "resultados": [
+    {
+      "cp": "CP-145",
+      "descripcion": "PDF: barra y porcentaje",
+      "ok": true,
+      "obtenido": {
+        "porcentajes": [
+          0,
+          2,
+          6,
+          12,
+          15,
+          21,
+          28,
+          31,
+          38,
+          41,
+          47,
+          50,
+          56,
+          60,
+          65,
+          69,
+          75,
+          77,
+          84,
+          87,
+          94,
+          97
+        ],
+        "estados": [
+          "COMPLETANDO",
+          "PROCESANDO",
+          "LISTO"
+        ],
+        "metadatos": "{\"formato\": \"PDF\", \"paginas\": 1}"
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-146",
+      "descripcion": "PPT, PPTX, MP4 y MOV con progreso",
+      "ok": true,
+      "obtenido": {
+        "clase.ppt": {
+          "porcentajes": [
+            0,
+            25,
+            51,
+            71,
+            97
+          ],
+          "muestras": 13,
+          "final": "LISTO",
+          "motivo": "",
+          "metadatos": "{\"formato\": \"PPT\", \"estructuraValidada\": true}"
+        },
+        "clase.pptx": {
+          "porcentajes": [
+            0,
+            99,
+            100
+          ],
+          "muestras": 3,
+          "final": "LISTO",
+          "motivo": "",
+          "metadatos": "{\"formato\": \"PPTX\", \"diapositivas\": 2}"
+        },
+        "clase.mp4": {
+          "porcentajes": [
+            0,
+            13,
+            33,
+            61,
+            81,
+            99
+          ],
+          "muestras": 11,
+          "final": "LISTO",
+          "motivo": "",
+          "metadatos": "{\"alto\": 720, \"ancho\": 1280, \"codec\": \"h264\", \"formato\": \"MP4\", \"tieneAudio\": false, \"duracionSegundos\": 8}"
+        },
+        "clase.mov": {
+          "porcentajes": [
+            0,
+            13,
+            39,
+            58,
+            78,
+            99
+          ],
+          "muestras": 11,
+          "final": "LISTO",
+          "motivo": "",
+          "metadatos": "{\"alto\": 720, \"ancho\": 1280, \"codec\": \"h264\", \"formato\": \"MOV\", \"tieneAudio\": false, \"duracionSegundos\": 8}"
+        }
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-148",
+      "descripcion": "Corte de red tras la 1.ª parte y recuperación",
+      "ok": true,
+      "obtenido": {
+        "antes": {
+          "pct": 36,
+          "texto": "Subiendo material"
+        },
+        "conexionesCortadas": 3,
+        "durante": {
+          "pct": 36,
+          "texto": "Sin conexión. Las partes confirmadas se conservan."
+        },
+        "a16s": 36,
+        "minimoTrasRecuperar": 36,
+        "partesTrasRecuperar": [
+          2,
+          3
+        ],
+        "final": "LISTO"
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-149",
+      "descripcion": "Pausar y reanudar",
+      "ok": true,
+      "obtenido": {
+        "alPausar": 36,
+        "alReanudar": 36,
+        "partesTrasReanudar": [
+          2,
+          3
+        ],
+        "final": "LISTO"
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-150",
+      "descripcion": "Cerrar la página, reabrir y elegir el original",
+      "ok": true,
+      "obtenido": {
+        "alCerrar": 45,
+        "alReanudar": 36,
+        "partesTrasReanudar": [
+          2,
+          3
+        ],
+        "archivoDistinto": "rechazado",
+        "registros": 1,
+        "final": "LISTO"
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-154",
+      "descripcion": "Procesando → Listo con metadatos",
+      "ok": true,
+      "obtenido": {
+        "estadosEnBD": [
+          "COMPLETANDO",
+          "PROCESANDO",
+          "LISTO"
+        ],
+        "procesandoEnPantalla": true,
+        "metadatos": "{\"alto\": 720, \"ancho\": 1280, \"codec\": \"h264\", \"formato\": \"MP4\", \"tieneAudio\": false, \"duracionSegundos\": 22}"
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-155",
+      "descripcion": "Archivo renombrado → Error con motivo y reintento",
+      "ok": true,
+      "obtenido": {
+        "estado": "ERROR",
+        "motivo": "El contenido no corresponde a un PDF.",
+        "trasReintentar": "COMPLETANDO",
+        "finalTrasReintento": "ERROR"
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-156",
+      "descripcion": "Reinicio de la API durante el procesamiento",
+      "ok": true,
+      "obtenido": {
+        "estadoAlCaer": "COMPLETANDO",
+        "finalTrasReinicio": "LISTO",
+        "reservaVencida": "recuperada → LISTO"
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-157",
+      "descripcion": "Los bytes van del navegador a S3, no a la API",
+      "ok": true,
+      "obtenido": {
+        "PUT": 23,
+        "hostsPUT": [
+          "<bucket>.s3.localhost.localstack.cloud:4567"
+        ],
+        "mayorCuerpoHaciaLaApiBytes": 245,
+        "objetos": 11,
+        "tamanosCoinciden": true,
+        "cifrado": [
+          "AES256"
+        ]
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-349",
+      "descripcion": "Modal del superadmin: 5000 MB se guarda, 5001 se rechaza",
+      "ok": true,
+      "obtenido": {
+        "valorInicialMB": "5000",
+        "avisoCon5001": "El valor debe ser menor o igual que 5000.",
+        "bytesTras5001": 5000000000,
+        "bytesTras750": 750000000,
+        "bytesTras5000": 5000000000
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-159",
+      "descripcion": "URL firmada, integridad y acceso al objeto",
+      "ok": true,
+      "obtenido": {
+        "expiraSegundos": 300,
+        "checksumFirmado": true,
+        "secretoEnUrl": false,
+        "parametros": [
+          "X-Amz-Algorithm",
+          "X-Amz-Content-Sha256",
+          "X-Amz-Credential",
+          "X-Amz-Date",
+          "X-Amz-Expires",
+          "X-Amz-Signature",
+          "X-Amz-SignedHeaders",
+          "partNumber",
+          "uploadId",
+          "x-id"
+        ],
+        "putFirmaAlterada": 403,
+        "putContenidoAlterado": 400,
+        "putCorrecto": 200,
+        "lecturaAnonima": 403
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-350",
+      "descripcion": "Video de 2,2 GB: sube y queda Listo",
+      "ok": true,
+      "obtenido": {
+        "estado": "LISTO",
+        "motivo": "",
+        "metadatos": "{\"alto\": 720, \"ancho\": 1280, \"codec\": \"h264\", \"formato\": \"MP4\", \"tieneAudio\": false, \"duracionSegundos\": 1056}",
+        "bytes": 2204185647,
+        "partes": 132,
+        "estados": [
+          "COMPLETANDO",
+          "PROCESANDO",
+          "LISTO"
+        ],
+        "segundosSubida": 57
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-351",
+      "descripcion": "PDF válido de 2,2 GB: sube y queda Listo",
+      "ok": true,
+      "obtenido": {
+        "estado": "LISTO",
+        "motivo": "",
+        "metadatos": "{\"formato\": \"PDF\", \"paginas\": 1}",
+        "bytes": 2200000414,
+        "partes": 132,
+        "estados": [
+          "COMPLETANDO",
+          "PROCESANDO",
+          "LISTO"
+        ],
+        "segundosSubida": 53
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-412",
+      "descripcion": "PPTX de 2,2 GB con video: sube y queda Listo",
+      "ok": true,
+      "obtenido": {
+        "estado": "LISTO",
+        "motivo": "",
+        "metadatos": "{\"formato\": \"PPTX\", \"diapositivas\": 2}",
+        "bytes": 2200002388,
+        "partes": 132,
+        "estados": [
+          "COMPLETANDO",
+          "PROCESANDO",
+          "LISTO"
+        ],
+        "segundosSubida": 58
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-413",
+      "descripcion": "PPT de 2,2 GB: sube y queda Listo",
+      "ok": true,
+      "obtenido": {
+        "estado": "LISTO",
+        "motivo": "",
+        "metadatos": "{\"formato\": \"PPT\", \"estructuraValidada\": true}",
+        "bytes": 2202173440,
+        "partes": 132,
+        "estados": [
+          "COMPLETANDO",
+          "PROCESANDO",
+          "LISTO"
+        ],
+        "segundosSubida": 56
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-414",
+      "descripcion": "PDF dañado de 300 MB: Error con motivo en español",
+      "ok": true,
+      "obtenido": {
+        "estado": "ERROR",
+        "motivo": "El PDF está dañado o incompleto.",
+        "metadatos": "",
+        "bytes": 299999992,
+        "partes": 18,
+        "estados": [
+          "COMPLETANDO",
+          "PROCESANDO",
+          "ERROR"
+        ],
+        "segundosSubida": 8
+      },
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-352",
+      "descripcion": "Tamaño redondeado en la lista, la selección y el progreso",
+      "ok": true,
+      "obtenido": {
+        "lista": {
+          "video-2gb.mp4": "2.2 GB",
+          "manual-2gb.pdf": "2.2 GB",
+          "presentacion-2gb.pptx": "2.2 GB",
+          "presentacion-2gb.ppt": "2.2 GB",
+          "clase.pdf": "5 MB"
+        },
+        "seleccion": "2.2 GB",
+        "progreso": "6.7 MB de 2.2 GB"
+      },
+      "resultado": "Aprobado"
+    }
+  ]
+}
