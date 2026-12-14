@@ -1,0 +1,239 @@
+import { randomUUID } from 'node:crypto';
+import { PrismaService } from '../prisma/prisma.service';
+import type { Prisma } from '../generated/prisma/client';
+
+/**
+ * HU-57 (APO-263): el certificado emitido no se puede modificar ni borrar, y
+ * cada empresa solo ve los suyos. Corre con el rol de la API (sin BYPASSRLS).
+ *
+ * Como los certificados no se pueden borrar, todo ocurre dentro de una
+ * transacción que se deshace al final; cada intento prohibido va en su propio
+ * SAVEPOINT para que el error no invalide la transacción.
+ */
+describe('certificados inmutables (PostgreSQL)', () => {
+  // Cada prueba crea empresa, usuario, curso y certificado en una transacción.
+  jest.setTimeout(60_000);
+
+  let prisma: PrismaService | undefined;
+  let databaseUrlAnterior: string | undefined;
+
+  beforeAll(() => {
+    const databaseUrl = process.env.RLS_TEST_DATABASE_URL;
+    if (!databaseUrl)
+      throw new Error('RLS_TEST_DATABASE_URL is required for this integration test.');
+    databaseUrlAnterior = process.env.DATABASE_URL;
+    process.env.DATABASE_URL = databaseUrl;
+    prisma = new PrismaService();
+  });
+
+  afterAll(async () => {
+    await prisma?.$disconnect();
+    if (databaseUrlAnterior === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = databaseUrlAnterior;
+  });
+
+  class Deshacer extends Error {}
+
+  /** Corre `prueba` como plataforma y deshace todo lo que haya escrito. */
+  async function enTransaccionDeshecha(prueba: (tx: Prisma.TransactionClient) => Promise<void>) {
+    try {
+      await prisma!.withTenantContext(null, true, () =>
+        prisma!.$transaction(
+          async (tx) => {
+            await prueba(tx);
+            throw new Deshacer();
+          },
+          { timeout: 30_000 },
+        ),
+      );
+    } catch (error) {
+      // Deshacer es el final esperado; cualquier otro error es el fallo real.
+      if (!(error instanceof Deshacer)) throw error;
+      return;
+    }
+    throw new Error('La transacción de prueba no se deshizo.');
+  }
+
+  /** Ejecuta `sql` y devuelve el mensaje de error de PostgreSQL, o null si pasó. */
+  async function intentar(tx: Prisma.TransactionClient, sql: string) {
+    await tx.$executeRaw`SAVEPOINT intento`;
+    try {
+      await tx.$executeRawUnsafe(sql);
+      await tx.$executeRaw`RELEASE SAVEPOINT intento`;
+      return null;
+    } catch (error) {
+      await tx.$executeRaw`ROLLBACK TO SAVEPOINT intento`;
+      return String(error);
+    }
+  }
+
+  async function sembrar(tx: Prisma.TransactionClient, letra: string) {
+    const empresa = await tx.empresa.create({
+      data: {
+        razonSocial: `Certificados ${letra}`,
+        ruc: `2${randomUUID().replace(/\D/g, '').padEnd(10, '0').slice(0, 10)}`,
+        subdominio: `cert-${randomUUID().slice(0, 8)}`,
+      },
+    });
+    const usuario = await tx.usuario.create({
+      data: {
+        empresaId: empresa.id,
+        nombres: 'Ana',
+        apellidos: `Prueba ${letra}`,
+        usuario: `cert-${randomUUID().slice(0, 8)}`,
+        tipoDocumento: 'DNI',
+        numeroDocumento: '45678912',
+        passwordHash: 'no-se-utiliza',
+        rol: 'TRABAJADOR',
+      },
+    });
+    const curso = await tx.capacitacion.create({
+      data: {
+        empresaId: empresa.id,
+        creadoPorId: usuario.id,
+        titulo: `Bloqueo ${letra}`,
+        descripcion: 'Certificado de prueba',
+        categoria: 'Integración',
+        duracionMinutos: 1,
+        intentos: 1,
+      },
+    });
+    const certificado = await tx.certificado.create({
+      data: {
+        codigo: randomUUID(),
+        empresaId: empresa.id,
+        usuarioId: usuario.id,
+        capacitacionId: curso.id,
+        nombreCompleto: `Ana Prueba ${letra}`,
+        tipoDocumento: 'DNI',
+        numeroDocumento: '45678912',
+        capacitacionTitulo: curso.titulo,
+        nota: 17,
+        aprobadoEn: new Date(),
+        empresaRazonSocial: empresa.razonSocial,
+      },
+    });
+    await tx.avanceCapacitacion.create({
+      data: {
+        usuarioId: usuario.id,
+        capacitacionId: curso.id,
+        mejorNota: 17,
+        aprobadoEn: certificado.aprobadoEn,
+        certificadoCodigo: certificado.codigo,
+      },
+    });
+    return { empresa, usuario, curso, certificado };
+  }
+
+  it('rechaza cambiar los datos copiados, borrar o vaciar la tabla', async () => {
+    await enTransaccionDeshecha(async (tx) => {
+      const { certificado, usuario, curso } = await sembrar(tx, 'A');
+      const id = certificado.id;
+      const intentos = [
+        `UPDATE certificados SET nota = 20 WHERE id = '${id}'`,
+        `UPDATE certificados SET nombre_completo = 'Otro' WHERE id = '${id}'`,
+        `UPDATE certificados SET numero_documento = '00000000' WHERE id = '${id}'`,
+        `UPDATE certificados SET aprobado_en = now() - interval '1 year' WHERE id = '${id}'`,
+        `UPDATE certificados SET firmas = '[{"nombre":"Falsa"}]' WHERE id = '${id}'`,
+        `UPDATE certificados SET codigo = gen_random_uuid() WHERE id = '${id}'`,
+        `DELETE FROM certificados WHERE id = '${id}'`,
+      ];
+      for (const sql of intentos) {
+        const error = await intentar(tx, sql);
+        expect([sql, error]).toEqual([sql, expect.stringContaining('certificado emitido no se')]);
+      }
+
+      // El rol de la API no tiene permiso de TRUNCATE; si lo tuviera (dueño de
+      // la tabla), lo frena el trigger certificados_sin_truncar.
+      expect(await intentar(tx, 'TRUNCATE certificados')).toMatch(
+        /permission denied|certificado emitido no se puede eliminar/,
+      );
+
+      // El avance no puede soltar ni cambiar su certificado.
+      const soltar = await intentar(
+        tx,
+        `UPDATE avances_capacitacion SET certificado_codigo = NULL
+         WHERE usuario_id = '${usuario.id}' AND capacitacion_id = '${curso.id}'`,
+      );
+      expect(soltar).toContain('certificado emitido no se puede modificar');
+
+      // Cambiar el origen no altera la copia emitida.
+      await tx.usuario.update({
+        where: { id: usuario.id },
+        data: { nombres: 'Renombrada', numeroDocumento: '11111111' },
+      });
+      await tx.capacitacion.update({ where: { id: curso.id }, data: { titulo: 'Otro título' } });
+      const copia = await tx.certificado.findUniqueOrThrow({ where: { id } });
+      expect(copia).toMatchObject({
+        nombreCompleto: 'Ana Prueba A',
+        numeroDocumento: '45678912',
+        capacitacionTitulo: 'Bloqueo A',
+        nota: 17,
+      });
+    });
+  });
+
+  it('deja registrar el PDF una sola vez y luego congela el certificado', async () => {
+    await enTransaccionDeshecha(async (tx) => {
+      const { certificado } = await sembrar(tx, 'B');
+      const id = certificado.id;
+
+      // Sin clave ni hash no puede quedar GENERADO.
+      const incompleto = await intentar(
+        tx,
+        `UPDATE certificados SET estado_pdf = 'GENERADO' WHERE id = '${id}'`,
+      );
+      expect(incompleto).toContain('certificados_pdf_generado_check');
+
+      // Mientras está pendiente puede pasar por ERROR y reintentarse.
+      await tx.certificado.update({
+        where: { id },
+        data: { estadoPdf: 'ERROR', pdfError: 'S3 no respondió' },
+      });
+      await tx.certificado.update({
+        where: { id },
+        data: {
+          estadoPdf: 'GENERADO',
+          pdfClave: `certificados/${certificado.codigo}.pdf`,
+          pdfSha256: 'a'.repeat(64),
+          pdfGeneradoEn: new Date(),
+          pdfError: null,
+        },
+      });
+
+      const despues = await intentar(
+        tx,
+        `UPDATE certificados SET pdf_sha256 = '${'b'.repeat(64)}' WHERE id = '${id}'`,
+      );
+      expect(despues).toContain('certificado emitido no se puede modificar');
+    });
+  });
+
+  it('cada empresa solo ve sus certificados', async () => {
+    await enTransaccionDeshecha(async (tx) => {
+      const a = await sembrar(tx, 'C');
+      const b = await sembrar(tx, 'D');
+      await tx.$executeRaw`SELECT set_config('app.is_platform', 'false', true)`;
+      await tx.$executeRaw`SELECT set_config('app.empresa_id', ${a.empresa.id}, true)`;
+      const visibles = await tx.$queryRaw<{ codigo: string }[]>`
+        SELECT codigo::text FROM certificados
+        WHERE codigo IN (${a.certificado.codigo}::uuid, ${b.certificado.codigo}::uuid)
+      `;
+      expect(visibles).toEqual([{ codigo: a.certificado.codigo }]);
+    });
+  });
+
+  it('corre con un rol sin BYPASSRLS y la tabla con RLS forzado', async () => {
+    const controles = await prisma!.$queryRaw<
+      { rolbypassrls: boolean; relrowsecurity: boolean; relforcerowsecurity: boolean }[]
+    >`
+      SELECT r.rolbypassrls, c.relrowsecurity, c.relforcerowsecurity
+      FROM pg_roles AS r
+      JOIN pg_class AS c ON c.oid = 'certificados'::regclass
+      WHERE r.rolname = current_user
+    `;
+    expect(controles).toEqual([
+      { rolbypassrls: false, relrowsecurity: true, relforcerowsecurity: true },
+    ]);
+  });
+});

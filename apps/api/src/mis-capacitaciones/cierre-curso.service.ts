@@ -9,7 +9,7 @@ import {
   NotFoundException,
   Param,
 } from '@nestjs/common';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { normalizeEvaluationContent, z } from '@apollo/schemas';
 import { Publico, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import {
@@ -17,6 +17,7 @@ import {
   bloquearCursoPublicado,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
+import { emitirCertificado, firmasCertificado } from '../certificados/emision';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -28,25 +29,6 @@ const cierreSchema = z
     respuestas: z.record(z.string().uuid(), z.array(z.string().min(1).max(80)).min(1).max(24)),
   })
   .strict();
-const datosCertificado = z.object({ nombre: z.string(), curso: z.string(), fecha: z.string() });
-const notaCertificado = z.number().min(0).max(20);
-const documentoCertificado = datosCertificado.extend({
-  nota: notaCertificado.optional(),
-  firmas: z
-    .array(
-      z.object({
-        nombre: z.string().min(1),
-        cargo: z.string().min(1).optional(),
-        imagenUrl: z
-          .string()
-          .url()
-          .refine((url) => /^https?:\/\//i.test(url))
-          .optional(),
-      }),
-    )
-    .max(3)
-    .optional(),
-});
 const fallosSchema = z.object({ review: z.array(z.object({ itemId: z.string() })) });
 const opcionesSchema = z.array(z.object({ id: z.string(), correcta: z.boolean() }));
 
@@ -246,10 +228,8 @@ export class CierreCursoService {
           throw new ConflictException('Este curso no tiene otro intento disponible.');
       }
       const ahora = new Date();
-      const certificado =
-        administrado && anterior?.certificadoCodigo
-          ? documentoCertificado.safeParse(anterior.certificadoDatos).data
-          : undefined;
+      // HU-57: el certificado ya emitido no se toca; la reactivación solo
+      // devuelve los intentos.
       const cambios = {
         reiniciadoEn: ahora,
         iniciadoEn: administrado ? null : ahora,
@@ -257,12 +237,6 @@ export class CierreCursoService {
         firmaCierre: null,
         capsulasCompletadas: 0,
         ...(administrado ? { intentosUsados: 0, mejorNota: null, aprobadoEn: null } : {}),
-        ...(certificado &&
-        certificado.nota === undefined &&
-        anterior?.aprobadoEn &&
-        anterior.mejorNota !== null
-          ? { certificadoDatos: { ...certificado, nota: anterior.mejorNota } }
-          : {}),
       };
       await tx.avanceCapacitacion.upsert({
         where,
@@ -379,33 +353,29 @@ export class CierreCursoService {
         throw new ConflictException('Ya usaste los intentos de esta capacitación.');
       const aprobada = mejorNota >= curso.notaMinima;
       const ahora = new Date();
-      const codigo = aprobada ? (anterior?.certificadoCodigo ?? randomUUID()) : null;
-      const datos =
-        codigo && !anterior?.certificadoCodigo
-          ? await tx.usuario.findUniqueOrThrow({
-              where: { id: s.id },
-              select: { nombres: true, apellidos: true },
-            })
-          : null;
+      const aprobadoEn = aprobada ? (anterior?.aprobadoEn ?? ahora) : null;
+      // HU-57: un certificado por trabajador y capacitación. Si ya tenía uno
+      // (aprobó antes de una reactivación), se conserva tal cual (D4).
+      const codigo = aprobadoEn
+        ? (anterior?.certificadoCodigo ??
+          (await emitirCertificado(tx, {
+            usuarioId: s.id,
+            capacitacionId: cursoId,
+            capacitacionTitulo: curso.titulo,
+            nota: mejorNota,
+            aprobadoEn,
+          })))
+        : null;
       const cambios = {
         capsulasCompletadas: curso.capsulas.length,
         mejorNota,
         firmaCierre,
         completadoEn: ahora,
-        aprobadoEn: aprobada ? (anterior?.aprobadoEn ?? ahora) : null,
+        aprobadoEn,
         intentosUsados: anterior?.aprobadoEn
           ? anterior.intentosUsados
           : (anterior?.intentosUsados ?? 0) + 1,
-        ...(codigo &&
-          datos && {
-            certificadoCodigo: codigo,
-            certificadoDatos: {
-              nombre: `${datos.nombres} ${datos.apellidos}`.trim(),
-              curso: curso.titulo,
-              fecha: (anterior?.aprobadoEn ?? ahora).toISOString(),
-              nota: mejorNota,
-            },
-          }),
+        ...(codigo && !anterior?.certificadoCodigo ? { certificadoCodigo: codigo } : {}),
       };
       await tx.avanceCapacitacion.upsert({
         where: { usuarioId_capacitacionId: identidad },
@@ -425,14 +395,18 @@ export class CierreCursoService {
     if (!z.string().uuid().safeParse(codigo).success)
       throw new NotFoundException('Certificado no encontrado');
     const certificado = await this.db.withTenantContext(null, true, () =>
-      this.db.avanceCapacitacion.findUnique({
-        where: { certificadoCodigo: codigo },
-        select: { certificadoDatos: true },
+      this.db.certificado.findUnique({
+        where: { codigo },
+        select: { nombreCompleto: true, capacitacionTitulo: true, aprobadoEn: true },
       }),
     );
-    const datos = datosCertificado.safeParse(certificado?.certificadoDatos);
-    if (!datos.success) throw new NotFoundException('Certificado no encontrado');
-    return { ...datos.data, estado: 'Vigente' as const };
+    if (!certificado) throw new NotFoundException('Certificado no encontrado');
+    return {
+      nombre: certificado.nombreCompleto,
+      curso: certificado.capacitacionTitulo,
+      fecha: certificado.aprobadoEn.toISOString(),
+      estado: 'Vigente' as const,
+    };
   }
 
   async documento(s: UsuarioSesion, codigo: string) {
@@ -443,19 +417,34 @@ export class CierreCursoService {
       (!s.empresaId || !['ADMINISTRADOR_EMPRESA', 'TRABAJADOR'].includes(s.rol))
     )
       throw new ForbiddenException();
-    const registro = await this.db.avanceCapacitacion.findFirst({
+    const certificado = await this.db.certificado.findFirst({
       where: {
-        certificadoCodigo: codigo,
-        ...(s.rol !== 'SUPERADMIN' ? { capacitacion: { empresaId: s.empresaId! } } : {}),
+        codigo,
+        ...(s.rol !== 'SUPERADMIN' ? { empresaId: s.empresaId! } : {}),
         ...(s.rol === 'TRABAJADOR' ? { usuarioId: s.id } : {}),
       },
-      select: { certificadoDatos: true, mejorNota: true, aprobadoEn: true },
+      select: {
+        nombreCompleto: true,
+        tipoDocumento: true,
+        numeroDocumento: true,
+        capacitacionTitulo: true,
+        nota: true,
+        aprobadoEn: true,
+        empresaRazonSocial: true,
+        firmas: true,
+      },
     });
-    const datos = documentoCertificado.safeParse(registro?.certificadoDatos);
-    if (!datos.success) throw new NotFoundException('Certificado no encontrado');
+    if (!certificado) throw new NotFoundException('Certificado no encontrado');
+    const firmas = firmasCertificado.safeParse(certificado.firmas);
     return {
-      ...datos.data,
-      nota: datos.data.nota ?? (registro?.aprobadoEn ? registro.mejorNota : null),
+      nombre: certificado.nombreCompleto,
+      tipoDocumento: certificado.tipoDocumento,
+      numeroDocumento: certificado.numeroDocumento,
+      curso: certificado.capacitacionTitulo,
+      fecha: certificado.aprobadoEn.toISOString(),
+      nota: certificado.nota,
+      empresa: certificado.empresaRazonSocial,
+      firmas: firmas.success ? firmas.data : [],
     };
   }
 }
