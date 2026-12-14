@@ -1,6 +1,6 @@
 import { seleccionPublicaSchema } from '@apollo/schemas'
 import type { RespuestaSeleccion, SeleccionPublica } from '@apollo/schemas'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TemplateProps } from '../engine/TemplateRegistry'
 import { EtiquetaJuego } from '../components/EtiquetaJuego'
 import type { IconoJuego } from '@apollo/schemas'
@@ -20,6 +20,8 @@ function SeleccionPasos({
   config,
   onSubmit,
   permitirRetroceder,
+  borrador,
+  alCambiarBorrador,
 }: TemplateProps & { templateId: SeleccionPublica['templateId'] }) {
   const actividad = seleccionPublicaSchema.parse({
     templateId,
@@ -28,10 +30,22 @@ function SeleccionPasos({
     assets,
     config,
   })
-  const [respuestas, setRespuestas] = useState<RespuestaSeleccion>([])
-  const [indice, setIndice] = useState(0)
-  const [enviado, setEnviado] = useState(false)
   const { items, opciones, segundos } = actividad.data
+  // HU-47: retoma las respuestas confirmadas y la pregunta donde quedó.
+  const [inicial] = useState(() => seleccionGuardada(borrador, items))
+  const [respuestas, setRespuestas] = useState<RespuestaSeleccion>(inicial.respuestas)
+  const [indice, setIndice] = useState(inicial.indice)
+  const [enviado, setEnviado] = useState(false)
+  // Segundos que le quedaban a cada pregunta con tiempo: salir y volver no reinicia el reloj.
+  const restantes = useRef<Record<string, number>>(inicial.restantes)
+  const reportar = useCallback(
+    (actuales: RespuestaSeleccion, actual: number) =>
+      alCambiarBorrador?.({ respuestas: actuales, indice: actual, restantes: restantes.current }),
+    [alCambiarBorrador],
+  )
+  useEffect(() => {
+    if (!enviado) reportar(respuestas, indice)
+  }, [respuestas, indice, enviado, reportar])
   const item = items[indice]
   if (enviado) return <p role="status">Enviando respuestas…</p>
   const anterior = respuestas[indice]
@@ -46,7 +60,15 @@ function SeleccionPasos({
         texto={item.texto}
         icono={item.icono}
         opciones={candidatas}
-        segundos={templateId === 'true_false' && !anterior ? segundos : undefined}
+        segundos={
+          templateId === 'true_false' && !anterior
+            ? (restantes.current[item.id] ?? segundos)
+            : undefined
+        }
+        alCambiarRestan={(restan) => {
+          restantes.current = { ...restantes.current, [item.id]: restan }
+          reportar(respuestas, indice)
+        }}
         seleccionInicial={anterior?.opcionId ?? ''}
         alResponder={(opcionId) => {
           const siguientes = [...respuestas]
@@ -76,6 +98,7 @@ function Decision({
   segundos,
   seleccionInicial,
   alResponder,
+  alCambiarRestan,
 }: {
   texto: string
   icono?: IconoJuego
@@ -83,19 +106,27 @@ function Decision({
   segundos?: number
   seleccionInicial: string
   alResponder: (id: string | null) => void
+  alCambiarRestan?: (segundos: number) => void
 }) {
   const [seleccion, setSeleccion] = useState(seleccionInicial)
-  const [restan, setRestan] = useState(segundos)
+  // El límite se fija al mostrar la pregunta; cambios posteriores del prop no reinician el reloj.
+  const [limite] = useState(segundos)
+  const [restan, setRestan] = useState(limite)
   const enviada = useRef(false)
   useEffect(() => {
-    if (segundos === undefined) return
-    const fin = Date.now() + segundos * 1000
+    if (limite === undefined) return
+    const fin = Date.now() + limite * 1000
     const reloj = window.setInterval(
       () => setRestan(Math.max(0, Math.ceil((fin - Date.now()) / 1000))),
       250,
     )
     return () => window.clearInterval(reloj)
-  }, [segundos])
+  }, [limite])
+  const avisarRestan = useRef(alCambiarRestan)
+  avisarRestan.current = alCambiarRestan
+  useEffect(() => {
+    if (restan !== undefined) avisarRestan.current?.(restan)
+  }, [restan])
   useEffect(() => {
     if (restan === 0 && !enviada.current) {
       enviada.current = true
@@ -138,4 +169,45 @@ function Decision({
       </button>
     </fieldset>
   )
+}
+
+/** HU-47: valida el borrador contra las preguntas y opciones vigentes del juego. */
+function seleccionGuardada(
+  borrador: unknown,
+  items: SeleccionPublica['data']['items'],
+): { respuestas: RespuestaSeleccion; indice: number; restantes: Record<string, number> } {
+  const vacio = { respuestas: [], indice: 0, restantes: {} }
+  if (!borrador || typeof borrador !== 'object') return vacio
+  const { respuestas, indice, restantes } = borrador as {
+    respuestas?: unknown
+    indice?: unknown
+    restantes?: unknown
+  }
+  if (!Array.isArray(respuestas)) return vacio
+  const validas: RespuestaSeleccion = []
+  for (const [i, item] of items.entries()) {
+    const r = respuestas[i] as { itemId?: unknown; opcionId?: unknown } | undefined
+    if (
+      !r ||
+      r.itemId !== item.id ||
+      (r.opcionId !== null &&
+        (typeof r.opcionId !== 'string' || !item.opcionesIds.includes(r.opcionId)))
+    )
+      break
+    validas.push({ itemId: item.id, opcionId: r.opcionId as string | null })
+  }
+  // Nunca se salta una pregunta sin responder ni se pasa de la última.
+  const tope = Math.min(validas.length, items.length - 1)
+  const elegido = typeof indice === 'number' && Number.isInteger(indice) ? indice : tope
+  const segundos: Record<string, number> = {}
+  if (restantes && typeof restantes === 'object')
+    for (const { id } of items) {
+      const n = (restantes as Record<string, unknown>)[id]
+      if (typeof n === 'number' && Number.isFinite(n) && n >= 0) segundos[id] = Math.floor(n)
+    }
+  return {
+    respuestas: validas,
+    indice: Math.max(0, Math.min(elegido, tope)),
+    restantes: segundos,
+  }
 }

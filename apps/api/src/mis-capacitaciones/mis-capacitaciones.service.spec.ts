@@ -354,6 +354,47 @@ describe('HU44: servicio Mis capacitaciones', () => {
       });
     });
 
+    it('HU47 CA2: devuelve el punto guardado del intento y la versión vigentes', async () => {
+      const punto = {
+        version: '3:1',
+        seccionId: '00000000-0000-4000-8000-00000000000a',
+        completadas: [],
+        respuestas: {},
+        posiciones: { '00000000-0000-4000-8000-00000000000a': { diapositiva: 4 } },
+      };
+      const curso = (guardado: object, extra: object = {}) => ({
+        id: 'epp',
+        titulo: 'EPP',
+        permitirRetroceder: true,
+        permitirRepetirJuegos: false,
+        versionCapsulas: 3,
+        versionPreguntas: 1,
+        notaMinima: 11,
+        intentos: 3,
+        avances: [
+          {
+            reiniciadoEn: null,
+            completadoEn: null,
+            mejorNota: null,
+            intentosUsados: 0,
+            puntoGuardado: guardado,
+            ...extra,
+          },
+        ],
+        capsulas: [],
+      });
+      db.capacitacion.findFirst.mockResolvedValue(curso(punto));
+      await expect(servicio.capsulas(sesion, 'epp')).resolves.toMatchObject({
+        puntoGuardado: punto,
+      });
+      // Republicado: el punto de la versión anterior ya no sirve.
+      db.capacitacion.findFirst.mockResolvedValue(curso({ ...punto, version: '2:1' }));
+      expect(await servicio.capsulas(sesion, 'epp')).not.toHaveProperty('puntoGuardado');
+      // Intento finalizado: nada que retomar.
+      db.capacitacion.findFirst.mockResolvedValue(curso(punto, { completadoEn: new Date() }));
+      expect(await servicio.capsulas(sesion, 'epp')).not.toHaveProperty('puntoGuardado');
+    });
+
     it('lo que no le toca responde 404 y otros roles 403', async () => {
       db.capacitacion.findFirst.mockResolvedValue(null);
       await expect(servicio.capsulas(sesion, 'otra')).rejects.toThrow('no tienes acceso');

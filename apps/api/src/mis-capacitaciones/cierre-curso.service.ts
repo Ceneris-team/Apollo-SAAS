@@ -17,7 +17,7 @@ import {
   bloquearCursoPublicado,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
-import type { Prisma } from '../generated/prisma/client';
+import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
 const cierreSchema = z
@@ -256,6 +256,9 @@ export class CierreCursoService {
         completadoEn: null,
         firmaCierre: null,
         capsulasCompletadas: 0,
+        // HU-47: el intento nuevo arranca desde el inicio.
+        puntoGuardado: Prisma.DbNull,
+        puntoGuardadoEn: null,
         ...(administrado ? { intentosUsados: 0, mejorNota: null, aprobadoEn: null } : {}),
         ...(certificado &&
         certificado.nota === undefined &&
@@ -392,6 +395,9 @@ export class CierreCursoService {
         mejorNota,
         firmaCierre,
         completadoEn: ahora,
+        // HU-47: el intento terminó; ya no hay punto que retomar.
+        puntoGuardado: Prisma.DbNull,
+        puntoGuardadoEn: null,
         aprobadoEn: aprobada ? (anterior?.aprobadoEn ?? ahora) : null,
         intentosUsados: anterior?.aprobadoEn
           ? anterior.intentosUsados

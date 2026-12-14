@@ -134,6 +134,7 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.capsulas': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.guardarAvance': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.finalizar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.reintentar': { roles: ['TRABAJADOR'] },
   'IntentosCursoController.listar': {
@@ -161,6 +162,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'AuthController.cambiarPassword': autenticado,
   'AuthController.logout': publico,
   'PerfilController.obtener': autenticado,
+  'PerfilController.consentimiento': { roles: ['TRABAJADOR'] },
+  'PerfilController.aceptarConsentimiento': { roles: ['TRABAJADOR'] },
+  'PerfilController.enviarIdentidad': { roles: ['TRABAJADOR'] },
   'PerfilController.actualizar': autenticado,
   'PerfilController.foto': autenticado,
   'PerfilController.guardarFoto': autenticado,

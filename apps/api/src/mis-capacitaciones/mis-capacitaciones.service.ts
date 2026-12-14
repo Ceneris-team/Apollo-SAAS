@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { hoyEnPeru } from '../sedes/sedes.service';
 import { esPantalla } from '../capsulas/politica';
+import { puntoVigente } from './punto-guardado';
 import {
   comparar,
   diasEntre,
@@ -258,7 +259,13 @@ export class MisCapacitacionesService {
         intentos: true,
         avances: {
           where: { usuarioId: s.id },
-          select: { reiniciadoEn: true, completadoEn: true, mejorNota: true, intentosUsados: true },
+          select: {
+            reiniciadoEn: true,
+            completadoEn: true,
+            mejorNota: true,
+            intentosUsados: true,
+            puntoGuardado: true,
+          },
           take: 1,
         },
         capsulas: {
@@ -294,6 +301,14 @@ export class MisCapacitacionesService {
     const juegosCompletados = activos
       ? [...new Set(activos.map(({ revision }) => revision.capsulaId))]
       : curso.capsulas.filter(({ revisionesJuego }) => revisionesJuego?.length).map(({ id }) => id);
+    const versionRecorrido =
+      curso.permitirRetroceder === undefined
+        ? undefined
+        : `${curso.versionCapsulas}:${curso.versionPreguntas}`;
+    // HU-47 CA2: el último punto guardado, desde el dispositivo que sea.
+    const puntoGuardado = avance?.completadoEn
+      ? null
+      : puntoVigente(avance?.puntoGuardado, versionRecorrido, intento?.toISOString());
     return {
       id: curso.id,
       titulo: curso.titulo,
@@ -301,7 +316,7 @@ export class MisCapacitacionesService {
       ...(curso.permitirRetroceder === undefined
         ? {}
         : {
-            versionRecorrido: `${curso.versionCapsulas}:${curso.versionPreguntas}`,
+            versionRecorrido,
             opcionesReproductor: {
               permitirRetroceder: curso.permitirRetroceder,
               permitirRepetirJuegos: curso.permitirRepetirJuegos,
@@ -314,6 +329,7 @@ export class MisCapacitacionesService {
         ? { puedeReintentar: true }
         : {}),
       ...(juegosCompletados.length ? { juegosCompletados } : {}),
+      ...(puntoGuardado ? { puntoGuardado } : {}),
       capsulas: curso.capsulas.map(({ id, titulo, tipo, contenido }) => ({
         id,
         titulo,
