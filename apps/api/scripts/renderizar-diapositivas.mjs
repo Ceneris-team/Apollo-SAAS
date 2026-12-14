@@ -16,10 +16,13 @@ import { promisify } from 'node:util'
 
 const require = createRequire(import.meta.url)
 
-/** Anchos generados: miniatura / redes lentas, vista normal y zoom o pantallas retina. */
-export const ANCHOS = [480, 1280, 2560]
-const CALIDAD = { 480: 72, 1280: 80, 2560: 82 }
-const MAX_LADO = 2560
+/**
+ * Anchos generados: miniatura / redes lentas, vista normal, zoom o pantallas
+ * retina y, desde DEF-42, zoom en pantallas de alta densidad (laptop ×2, monitor ×1,5).
+ */
+export const ANCHOS = [480, 1280, 2560, 5120]
+const CALIDAD = { 480: 72, 1280: 80, 2560: 82, 5120: 78 }
+const MAX_LADO = 5120
 const MAX_PAGINAS = 500
 const MAX_TEXTO = 4000
 const TIEMPO_CONVERSION = 300_000
@@ -101,7 +104,7 @@ export async function renderizar(archivo, extension, salida) {
   for (let n = 1; n <= total; n++) {
     const pagina = await documento.getPage(n)
     const base1 = pagina.getViewport({ scale: 1 })
-    // El lado mayor queda en 2560 px: nítido al ampliar sin generar imágenes gigantes.
+    // El lado mayor queda en 5120 px: nítido al 200 % en pantallas densas (DEF-42).
     const escala = Math.min(MAX_LADO / base1.width, MAX_LADO / base1.height, 10)
     const vista = pagina.getViewport({ scale: escala })
     const ancho = Math.max(1, Math.round(vista.width)),

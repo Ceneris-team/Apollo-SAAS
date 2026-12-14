@@ -2,7 +2,13 @@ import { BadRequestException, ConflictException, NotFoundException } from '@nest
 import { plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
 import type { PrismaService } from '../../prisma/prisma.service';
-import { MSJ_NO_A_SI_MISMO, type UsuariosService } from '../usuarios.service';
+import { Prisma } from '../../generated/prisma/client';
+import {
+  MSJ_NO_A_SI_MISMO,
+  MSJ_PUESTO_NO_EXISTE,
+  MSJ_SEDE_NO_EXISTE,
+  type UsuariosService,
+} from '../usuarios.service';
 import { CambiarPuestoMasivoDto, MAX_USUARIOS_CAMBIO } from './cambio-puesto.dto';
 import {
   CambioPuestoService,
@@ -114,11 +120,10 @@ function crear() {
       updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
     puesto: {
-      findFirst: jest.fn().mockResolvedValue({ id: PUESTO }),
-      findFirstOrThrow: jest.fn().mockResolvedValue({ nombre: 'Operador de planta' }),
+      findFirst: jest.fn().mockResolvedValue({ id: PUESTO, nombre: 'Operador de planta' }),
     },
-    sede: { findFirstOrThrow: jest.fn().mockResolvedValue({ nombre: 'Lima' }) },
-    area: { findFirstOrThrow: jest.fn().mockResolvedValue({ nombre: 'Operaciones' }) },
+    sede: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Lima' }) },
+    area: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Operaciones' }) },
     asignacionCapacitacion: {
       findMany: jest.fn().mockResolvedValue([
         { puestoId: 'p0', capacitacionId: 'vieja' },
@@ -231,6 +236,34 @@ describe('HU-16 CambioPuestoService', () => {
     usuariosService.validarCatalogos.mockRejectedValue(new BadRequestException('Puesto inactivo'));
     await expect(servicio.cambiar(EMP, ADMIN, 'u1', destino)).rejects.toThrow('Puesto inactivo');
     expect(db.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('DEF-31: destino eliminado tras validar → 400 con el motivo, nunca 500', async () => {
+    const { db, servicio } = crear();
+    db.puesto.findFirst.mockResolvedValue(null);
+    await expect(servicio.cambiar(EMP, ADMIN, 'u1', destino)).rejects.toThrow(
+      new BadRequestException(MSJ_PUESTO_NO_EXISTE),
+    );
+    db.puesto.findFirst.mockResolvedValue({ id: PUESTO, nombre: 'Operador de planta' });
+    db.sede.findFirst.mockResolvedValue(null);
+    await expect(servicio.cambiarVarios(EMP, ADMIN, ['u1', 'u2'], destino)).rejects.toThrow(
+      new BadRequestException(MSJ_SEDE_NO_EXISTE),
+    );
+    expect(db.usuario.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('DEF-31: el destino se elimina al guardar (FK) → 400 con el motivo', async () => {
+    const { db, servicio } = crear();
+    db.usuario.updateMany.mockRejectedValue(
+      new Prisma.PrismaClientKnownRequestError('fk', {
+        code: 'P2003',
+        clientVersion: 'x',
+        meta: { constraint: 'usuarios_puesto_id_fkey' },
+      }),
+    );
+    await expect(servicio.cambiar(EMP, ADMIN, 'u1', destino)).rejects.toThrow(
+      new BadRequestException(MSJ_PUESTO_NO_EXISTE),
+    );
   });
 
   it('la vista previa suma el impacto sin cambiar nada', async () => {
