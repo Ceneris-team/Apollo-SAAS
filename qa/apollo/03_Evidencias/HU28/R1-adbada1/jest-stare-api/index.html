@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">17 passed, 20 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:&#x2F;Proyectos&#x2F;APOLO&#x2F;Apollo-SAAS&#x2F;qa&#x2F;apollo&#x2F;03_Evidencias&#x2F;HU28&#x2F;R1-adbada1&#x2F;jest-stare-api&#x2F;&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 3,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 17,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 20,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797279483469,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;assertionResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA1 · Aprobar y publicar&quot;
+          ],
+          &quot;duration&quot;: 396,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA1 · Aprobar y publicar CP-440 En revisión → Publicada; la ve el trabajador del puesto asignado y no el de otro puesto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-440 En revisión → Publicada; la ve el trabajador del puesto asignado y no el de otro puesto&quot;,
+          &quot;startAt&quot;: 1797279484493
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA1 · Aprobar y publicar&quot;
+          ],
+          &quot;duration&quot;: 197,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA1 · Aprobar y publicar CP-441 queda registrado quién aprobó y cuándo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-441 queda registrado quién aprobó y cuándo&quot;,
+          &quot;startAt&quot;: 1797279484890
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA1 · Aprobar y publicar&quot;
+          ],
+          &quot;duration&quot;: 674,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA1 · Aprobar y publicar CP-442 solo se publica desde En revisión y solo el administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-442 solo se publica desde En revisión y solo el administrador&quot;,
+          &quot;startAt&quot;: 1797279485088
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA1 · Aprobar y publicar&quot;
+          ],
+          &quot;duration&quot;: 276,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA1 · Aprobar y publicar CP-443 los juegos del curso quedan publicados junto con el curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-443 los juegos del curso quedan publicados junto con el curso&quot;,
+          &quot;startAt&quot;: 1797279485762
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA2 · Devolver con observaciones&quot;
+          ],
+          &quot;duration&quot;: 215,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA2 · Devolver con observaciones CP-444 vuelve a Borrador y el creador ve las observaciones&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-444 vuelve a Borrador y el creador ve las observaciones&quot;,
+          &quot;startAt&quot;: 1797279486039
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA2 · Devolver con observaciones&quot;
+          ],
+          &quot;duration&quot;: 283,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA2 · Devolver con observaciones CP-445 valida las observaciones: vacías, espacios, tipo, 2000 y 2001&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 11,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-445 valida las observaciones: vacías, espacios, tipo, 2000 y 2001&quot;,
+          &quot;startAt&quot;: 1797279486254
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA2 · Devolver con observaciones&quot;
+          ],
+          &quot;duration&quot;: 220,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA2 · Devolver con observaciones CP-447 al reenviar a revisión se limpian las observaciones&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-447 al reenviar a revisión se limpian las observaciones&quot;,
+          &quot;startAt&quot;: 1797279486538
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA2 · Devolver con observaciones&quot;
+          ],
+          &quot;duration&quot;: 245,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA2 · Devolver con observaciones CP-455 En revisión el contenido no se puede editar; devuelto, sí&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-455 En revisión el contenido no se puede editar; devuelto, sí&quot;,
+          &quot;startAt&quot;: 1797279486758
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 102,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-448a sin cápsulas y sin destinatarios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-448a sin cápsulas y sin destinatarios&quot;,
+          &quot;startAt&quot;: 1797279487004
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 159,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-448b juego sin configurar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-448b juego sin configurar&quot;,
+          &quot;startAt&quot;: 1797279487106
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 200,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-448c pantalla sin texto ni imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-448c pantalla sin texto ni imagen&quot;,
+          &quot;startAt&quot;: 1797279487265
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 190,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-449 imagen marcada como requerida y vacía&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-449 imagen marcada como requerida y vacía&quot;,
+          &quot;startAt&quot;: 1797279487465
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 146,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-448d video sin procesar y diapositivas sin render&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-448d video sin procesar y diapositivas sin render&quot;,
+          &quot;startAt&quot;: 1797279487655
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 134,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;status&quot;: 201,
+                  &quot;estado&quot;: &quot;PUBLISHED&quot;
+                },
+                &quot;expected&quot;: {
+                  &quot;status&quot;: 400,
+                  &quot;estado&quot;: &quot;IN_REVIEW&quot;
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n-   \&quot;status\&quot;: 400,\n+   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n+   \&quot;status\&quot;: 201,\n  }&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n-   \&quot;status\&quot;: 400,\n+   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n+   \&quot;status\&quot;: 201,\n  }\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\qa-hu28-revision.e2e-spec.ts:306:68\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-456 video con la transcodificación en PENDIENTE no se publica&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-456 video con la transcodificación en PENDIENTE no se publica&quot;,
+          &quot;startAt&quot;: 1797279487801
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 121,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;status&quot;: 201,
+                  &quot;estado&quot;: &quot;PUBLISHED&quot;
+                },
+                &quot;expected&quot;: {
+                  &quot;status&quot;: 400,
+                  &quot;estado&quot;: &quot;IN_REVIEW&quot;
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n-   \&quot;status\&quot;: 400,\n+   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n+   \&quot;status\&quot;: 201,\n  }&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n-   \&quot;status\&quot;: 400,\n+   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n+   \&quot;status\&quot;: 201,\n  }\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\qa-hu28-revision.e2e-spec.ts:306:68\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-456 video con la transcodificación en PROCESANDO no se publica&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-456 video con la transcodificación en PROCESANDO no se publica&quot;,
+          &quot;startAt&quot;: 1797279487944
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;status&quot;: 201,
+                  &quot;estado&quot;: &quot;PUBLISHED&quot;
+                },
+                &quot;expected&quot;: {
+                  &quot;status&quot;: 400,
+                  &quot;estado&quot;: &quot;IN_REVIEW&quot;
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n-   \&quot;status\&quot;: 400,\n+   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n+   \&quot;status\&quot;: 201,\n  }&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n-   \&quot;status\&quot;: 400,\n+   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n+   \&quot;status\&quot;: 201,\n  }\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\qa-hu28-revision.e2e-spec.ts:306:68\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-456 video con la transcodificación en ERROR no se publica&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-456 video con la transcodificación en ERROR no se publica&quot;,
+          &quot;startAt&quot;: 1797279488065
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA3 · No publicar con pendientes&quot;
+          ],
+          &quot;duration&quot;: 283,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA3 · No publicar con pendientes CP-450 al completar lo pendiente se puede publicar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-450 al completar lo pendiente se puede publicar&quot;,
+          &quot;startAt&quot;: 1797279488182
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Seguridad y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 281,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Seguridad y aislamiento CP-451 otra empresa y otro supervisor no ven ni cambian el curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 14,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-451 otra empresa y otro supervisor no ven ni cambian el curso&quot;,
+          &quot;startAt&quot;: 1797279488465
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Seguridad y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 656,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Seguridad y aislamiento CP-452 en revisión y en demo el trabajador no accede; al republicar vuelve y conserva su nota&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 17,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-452 en revisión y en demo el trabajador no accede; al republicar vuelve y conserva su nota&quot;,
+          &quot;startAt&quot;: 1797279488746
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Concurrencia&quot;
+          ],
+          &quot;duration&quot;: 300,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Concurrencia CP-453 dos decisiones simultáneas: una entra y la otra recibe 409&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-453 dos decisiones simultáneas: una entra y la otra recibe 409&quot;,
+          &quot;startAt&quot;: 1797279489403
+        }
+      ],
+      &quot;endTime&quot;: 1797279489732,
+      &quot;message&quot;: &quot;  ● CA3 · No publicar con pendientes › CP-456 video con la transcodificación en PENDIENTE no se publica\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n    -   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n    -   \&quot;status\&quot;: 400,\n    +   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n    +   \&quot;status\&quot;: 201,\n      }\n\n    \u001b[0m \u001b[90m 304 |\u001b[39m       \u001b[36mawait\u001b[39m sup(\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m rev(c\u001b[33m,\u001b[39m \u001b[32m&#39;&#x2F;enviar&#39;\u001b[39m))\u001b[33m;\u001b[39m\n     \u001b[90m 305 |\u001b[39m       \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m admin(\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m rev(c\u001b[33m,\u001b[39m \u001b[32m&#39;&#x2F;publicar&#39;\u001b[39m))\u001b[33m;\u001b[39m\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m       expect({ status\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m fila(c))\u001b[33m.\u001b[39mestado })\u001b[33m.\u001b[39mtoEqual({\n     \u001b[90m     |\u001b[39m                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 307 |\u001b[39m         status\u001b[33m:\u001b[39m \u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\n     \u001b[90m 308 |\u001b[39m         estado\u001b[33m:\u001b[39m \u001b[32m&#39;IN_REVIEW&#39;\u001b[39m\u001b[33m,\u001b[39m\n     \u001b[90m 309 |\u001b[39m       })\u001b[33m;\u001b[39m\u001b[0m\n\n      at qa-hu28-revision.e2e-spec.ts:306:68\n\n  ● CA3 · No publicar con pendientes › CP-456 video con la transcodificación en PROCESANDO no se publica\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n    -   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n    -   \&quot;status\&quot;: 400,\n    +   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n    +   \&quot;status\&quot;: 201,\n      }\n\n    \u001b[0m \u001b[90m 304 |\u001b[39m       \u001b[36mawait\u001b[39m sup(\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m rev(c\u001b[33m,\u001b[39m \u001b[32m&#39;&#x2F;enviar&#39;\u001b[39m))\u001b[33m;\u001b[39m\n     \u001b[90m 305 |\u001b[39m       \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m admin(\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m rev(c\u001b[33m,\u001b[39m \u001b[32m&#39;&#x2F;publicar&#39;\u001b[39m))\u001b[33m;\u001b[39m\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m       expect({ status\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m fila(c))\u001b[33m.\u001b[39mestado })\u001b[33m.\u001b[39mtoEqual({\n     \u001b[90m     |\u001b[39m                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 307 |\u001b[39m         status\u001b[33m:\u001b[39m \u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\n     \u001b[90m 308 |\u001b[39m         estado\u001b[33m:\u001b[39m \u001b[32m&#39;IN_REVIEW&#39;\u001b[39m\u001b[33m,\u001b[39m\n     \u001b[90m 309 |\u001b[39m       })\u001b[33m;\u001b[39m\u001b[0m\n\n      at qa-hu28-revision.e2e-spec.ts:306:68\n\n  ● CA3 · No publicar con pendientes › CP-456 video con la transcodificación en ERROR no se publica\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n    -   \&quot;estado\&quot;: \&quot;IN_REVIEW\&quot;,\n    -   \&quot;status\&quot;: 400,\n    +   \&quot;estado\&quot;: \&quot;PUBLISHED\&quot;,\n    +   \&quot;status\&quot;: 201,\n      }\n\n    \u001b[0m \u001b[90m 304 |\u001b[39m       \u001b[36mawait\u001b[39m sup(\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m rev(c\u001b[33m,\u001b[39m \u001b[32m&#39;&#x2F;enviar&#39;\u001b[39m))\u001b[33m;\u001b[39m\n     \u001b[90m 305 |\u001b[39m       \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m admin(\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m rev(c\u001b[33m,\u001b[39m \u001b[32m&#39;&#x2F;publicar&#39;\u001b[39m))\u001b[33m;\u001b[39m\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m       expect({ status\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m estado\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m fila(c))\u001b[33m.\u001b[39mestado })\u001b[33m.\u001b[39mtoEqual({\n     \u001b[90m     |\u001b[39m                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 307 |\u001b[39m         status\u001b[33m:\u001b[39m \u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\n     \u001b[90m 308 |\u001b[39m         estado\u001b[33m:\u001b[39m \u001b[32m&#39;IN_REVIEW&#39;\u001b[39m\u001b[33m,\u001b[39m\n     \u001b[90m 309 |\u001b[39m       })\u001b[33m;\u001b[39m\u001b[0m\n\n      at qa-hu28-revision.e2e-spec.ts:306:68\n&quot;,
+      &quot;name&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\qa-hu28-revision.e2e-spec.ts&quot;,
+      &quot;startTime&quot;: 1797279483766,
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;summary&quot;: &quot;&quot;
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
