@@ -10,6 +10,7 @@ import { crearValidationPipe } from '../src/validacion';
 import { CapacitacionesController } from '../src/capacitaciones/capacitaciones.module';
 import { CapacitacionesService } from '../src/capacitaciones/capacitaciones.service';
 import { ContenidoIaService } from '../src/capacitaciones/contenido-ia.service';
+import { PaqueteIaService } from '../src/capacitaciones/paquete-ia.service';
 
 // HTTP, ValidationPipe y guard reales; autenticación y persistencia simuladas.
 // No sustituye la prueba integrada contra PostgreSQL.
@@ -32,6 +33,7 @@ describe('HU-17 HTTP y autorización', () => {
       providers: [
         CapacitacionesService,
         { provide: ContenidoIaService, useValue: { sugerir } },
+        { provide: PaqueteIaService, useValue: {} },
         {
           provide: PrismaService,
           useValue: { capacitacion: { create, findMany } },

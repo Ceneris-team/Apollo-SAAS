@@ -18,6 +18,7 @@ import {
   puntoVigente,
   unirConGuardado,
 } from './punto-guardado';
+import { videosConPreguntasPendientes } from './preguntas-video';
 
 @Injectable()
 export class AvanceCursoService {
@@ -50,7 +51,7 @@ export class AvanceCursoService {
         versionPreguntas: true,
         notaMinima: true,
         intentos: true,
-        capsulas: { select: { id: true } },
+        capsulas: { select: { id: true, tipo: true } },
       },
     });
     if (!curso) {
@@ -94,11 +95,34 @@ export class AvanceCursoService {
       const previo = puntoVigente(anterior?.puntoGuardado, punto.version, punto.intento);
       if (esEnvioViejo(punto, previo)) return false;
       const unido = unirConGuardado(punto, previo);
+      // HU-45/HU-46: un video cuenta solo si el servidor lo validó completo y sin
+      // preguntas pendientes; lo que diga el navegador no basta.
+      const videos = curso.capsulas.filter(({ tipo }) => tipo === 'VIDEO').map(({ id }) => id);
+      const videosOk = new Set<string>();
+      if (videos.length) {
+        const desde = anterior?.reiniciadoEn;
+        const [vistos, conPendientes] = await Promise.all([
+          tx.avanceCapsula.findMany({
+            where: {
+              ...identidad,
+              capsulaId: { in: videos },
+              completadaEn: desde ? { gte: desde } : { not: null },
+            },
+            select: { capsulaId: true },
+          }),
+          videosConPreguntasPendientes(tx, s.id, cursoId, desde),
+        ]);
+        for (const { capsulaId } of vistos)
+          if (!conPendientes.has(capsulaId)) videosOk.add(capsulaId);
+      }
+      const esVideo = new Set(videos);
       const cambios = {
         puntoGuardado: unido as Prisma.InputJsonValue,
         puntoGuardadoEn: ahora,
         // «Mis capacitaciones» muestra el porcentaje con este contador (HU-44).
-        capsulasCompletadas: unido.completadas.filter((id) => capsulas.has(id)).length,
+        capsulasCompletadas: unido.completadas.filter(
+          (id) => capsulas.has(id) && (!esVideo.has(id) || videosOk.has(id)),
+        ).length,
         iniciadoEn: anterior?.iniciadoEn ?? ahora,
       };
       await tx.avanceCapacitacion.upsert({

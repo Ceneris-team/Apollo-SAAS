@@ -65,6 +65,7 @@ model Empresa {
   capsulas              Capsula[]
   preguntas             Pregunta[]
   avancesCapsula        AvanceCapsula[]
+  eventosAprendizaje    EventoAprendizaje[]
   movimientosIa         MovimientoCreditosIa[]
   usosIaModelo          UsoIaModelo[]
   generacionesPaqueteIa GeneracionPaqueteIa[]
@@ -198,27 +199,37 @@ enum TipoNotificacion {
   CAMBIO_PUESTO
   /// HU-57 (D3): un certificado salió sin documento; se avisa a los administradores.
   CERTIFICADO_SIN_DOCUMENTO
+  /// HU-12: un supervisor envió una capacitación; se avisa a los administradores.
+  CAPACITACION_EN_REVISION
+  /// HU-12: el administrador devolvió con observaciones; se avisa al creador.
+  CAPACITACION_OBSERVADA
+  /// HU-12: el administrador aprobó y publicó; se avisa al creador si es supervisor.
+  CAPACITACION_PUBLICADA
 }
 
 /// HU-03: notificación dentro del sistema. Se crea una por destinatario
 /// (administradores y supervisores activos de la empresa).
 model Notificacion {
-  id        String           @id @default(uuid()) @db.Uuid
-  empresaId String           @map("empresa_id") @db.Uuid
-  usuarioId String           @map("usuario_id") @db.Uuid
-  tipo      TipoNotificacion
-  titulo    String           @db.VarChar(200)
-  mensaje   String           @db.VarChar(500)
-  avisoId   String?          @map("aviso_id") @db.Uuid
-  leidaEn   DateTime?        @map("leida_en") @db.Timestamptz(6)
-  creadaEn  DateTime         @default(now()) @map("creada_en") @db.Timestamptz(6)
+  id             String           @id @default(uuid()) @db.Uuid
+  empresaId      String           @map("empresa_id") @db.Uuid
+  usuarioId      String           @map("usuario_id") @db.Uuid
+  tipo           TipoNotificacion
+  titulo         String           @db.VarChar(200)
+  mensaje        String           @db.VarChar(500)
+  avisoId        String?          @map("aviso_id") @db.Uuid
+  /// HU-12: capacitación a la que se refiere el aviso de revisión.
+  capacitacionId String?          @map("capacitacion_id") @db.Uuid
+  leidaEn        DateTime?        @map("leida_en") @db.Timestamptz(6)
+  creadaEn       DateTime         @default(now()) @map("creada_en") @db.Timestamptz(6)
 
-  empresa Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  usuario Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
-  aviso   AvisoLimite? @relation(fields: [avisoId], references: [id], onDelete: Restrict)
+  empresa      Empresa       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario      Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  aviso        AvisoLimite?  @relation(fields: [avisoId], references: [id], onDelete: Restrict)
+  capacitacion Capacitacion? @relation(fields: [capacitacionId], references: [id], onDelete: Cascade)
 
   @@unique([usuarioId, avisoId])
   @@index([usuarioId, leidaEn, creadaEn])
+  @@index([capacitacionId])
   @@map("notificaciones")
 }
 
@@ -256,6 +267,7 @@ model Usuario {
   asignacionesCreadas        AsignacionCapacitacion[]   @relation("AsignadoPor")
   avances                    AvanceCapacitacion[]
   avancesCapsula             AvanceCapsula[]
+  eventosAprendizaje         EventoAprendizaje[]
   id                         String                     @id @default(uuid()) @db.Uuid
   /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
   empresaId                  String?                    @map("empresa_id") @db.Uuid
@@ -571,6 +583,9 @@ model Capacitacion {
   certificados          Certificado[]
   asignacionesDirectas  AsignacionTrabajador[]
   observacionesRevision String?                  @map("observaciones_revision") @db.VarChar(2000)
+  /// HU-12: última vez que se envió a revisión (se limpia al publicar o devolver).
+  enviadaRevisionEn     DateTime?                @map("enviada_revision_en")
+  notificaciones        Notificacion[]
   publicadaEn           DateTime?                @map("publicada_en")
   publicadaPorId        String?                  @map("publicada_por_id") @db.Uuid
   publicadaPor          Usuario?                 @relation("CursoPublicadoPor", fields: [publicadaPorId], references: [id], onDelete: Restrict)
@@ -586,6 +601,7 @@ model Capacitacion {
   asignaciones          AsignacionCapacitacion[]
   avances               AvanceCapacitacion[]
   avancesCapsula        AvanceCapsula[]
+  eventosAprendizaje    EventoAprendizaje[]
   /// HU-26: control optimista del banco de preguntas.
   versionPreguntas      Int                      @default(0) @map("version_preguntas")
   id                    String                   @id @default(uuid()) @db.Uuid
@@ -860,6 +876,7 @@ model Capsula {
   creadoPor       Usuario               @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   preguntas       Pregunta[]
   avances         AvanceCapsula[]
+  eventosAprendizaje EventoAprendizaje[]
 
   @@index([empresaId])
   @@index([capacitacionId, orden])
@@ -944,6 +961,7 @@ model Pregunta {
   capacitacion   Capacitacion   @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   capsula        Capsula?       @relation(fields: [capsulaId], references: [id], onDelete: Restrict)
   creadoPor      Usuario        @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
+  eventosAprendizaje EventoAprendizaje[]
 
   @@index([empresaId])
   @@index([capacitacionId, orden])
@@ -1149,4 +1167,46 @@ model FirmanteCertificado {
 
   @@unique([empresaId, orden])
   @@map("firmantes_certificado")
+}
+
+/// HU-46: tipos de hecho de aprendizaje que se registran.
+enum TipoEventoAprendizaje {
+  /// El trabajador respondió una pregunta dentro del video (cada envío, también los reintentos).
+  RESPUESTA_PREGUNTA_VIDEO
+}
+
+/// HU-46 (CA3): hechos del aprendizaje del trabajador. Solo se insertan filas:
+/// el servicio nunca las actualiza ni las borra. Si se borra la pregunta o la
+/// cápsula, el evento queda con su copia del enunciado.
+model EventoAprendizaje {
+  id               String                @id @default(uuid()) @db.Uuid
+  empresaId        String                @map("empresa_id") @db.Uuid
+  usuarioId        String                @map("usuario_id") @db.Uuid
+  capacitacionId   String                @map("capacitacion_id") @db.Uuid
+  capsulaId        String?               @map("capsula_id") @db.Uuid
+  preguntaId       String?               @map("pregunta_id") @db.Uuid
+  tipo             TipoEventoAprendizaje
+  /// La genera el cliente: un mismo envío reintentado por la red no duplica el evento.
+  clave            String                @db.Uuid
+  opcionesElegidas String[]              @map("opciones_elegidas")
+  correcta         Boolean
+  /// 1 = primer intento del trabajador en esta pregunta dentro del intento del curso (cuenta para la nota).
+  numeroIntento    Int                   @map("numero_intento")
+  /// Segundo absoluto del material donde está anclada la pregunta.
+  segundoVideo     Float?                @map("segundo_video")
+  versionPreguntas Int                   @map("version_preguntas")
+  enunciado        String                @db.VarChar(500)
+  ocurridoEn       DateTime              @default(now()) @map("ocurrido_en") @db.Timestamptz(6)
+  empresa          Empresa               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario          Usuario               @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  capacitacion     Capacitacion          @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  capsula          Capsula?              @relation(fields: [capsulaId], references: [id], onDelete: SetNull)
+  pregunta         Pregunta?             @relation(fields: [preguntaId], references: [id], onDelete: SetNull)
+
+  @@unique([usuarioId, clave])
+  @@index([empresaId])
+  @@index([usuarioId, capacitacionId, ocurridoEn])
+  @@index([preguntaId])
+  @@index([capsulaId])
+  @@map("eventos_aprendizaje")
 }

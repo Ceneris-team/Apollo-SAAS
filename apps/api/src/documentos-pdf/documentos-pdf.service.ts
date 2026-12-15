@@ -11,6 +11,7 @@ import { performance } from 'node:perf_hooks';
 import {
   plantillaCertificado,
   plantillaReporte,
+  type AlcanceReportePdf,
   urlVerificacionCertificado,
   type CertificadoPdfDatos,
   type FilaReportePdf,
@@ -38,9 +39,9 @@ export class DocumentosPdfService implements OnModuleInit, OnModuleDestroy {
     return this.generar(plantillaCertificado(datos, codigo, qr, url), inicio);
   }
 
-  reporte(filas: FilaReportePdf[], pagina: number) {
+  reporte(filas: FilaReportePdf[], pagina: number, alcance: AlcanceReportePdf | null = null) {
     const inicio = performance.now();
-    return this.generar(plantillaReporte(filas, pagina, new Date()), inicio);
+    return this.generar(plantillaReporte(filas, pagina, new Date(), alcance), inicio);
   }
 
   async onModuleDestroy() {

@@ -53,6 +53,8 @@ export class CapacitacionesService {
         empresaId,
         ...(sesion.rol === 'SUPERVISOR' ? { creadoPorId: sesion.id } : {}),
       },
+      // HU-12: el administrador distingue lo que le envían sus supervisores.
+      include: { creadoPor: { select: { nombres: true, apellidos: true, rol: true } } },
       orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
     });
   }

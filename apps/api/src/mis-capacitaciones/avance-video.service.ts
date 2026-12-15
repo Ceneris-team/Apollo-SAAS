@@ -15,6 +15,11 @@ import {
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { validarAvance, type EstadoAvance, type Fragmento } from './avance-video';
+import {
+  limitarPorPregunta,
+  MARGEN_PREGUNTA_SEG,
+  segundoPrimeraPendiente,
+} from './preguntas-video';
 import { MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
 
 export const MSJ_AVANCE_RECHAZADO =
@@ -28,6 +33,64 @@ type FilaAvance = {
 };
 
 /**
+ * Capacitación visible para el trabajador, cápsula de video lista y si aún puede
+ * avanzar. La comparten el avance del video (HU-45) y sus preguntas (HU-46).
+ */
+export async function contextoVideoTrabajador(
+  db: PrismaService,
+  s: UsuarioSesion,
+  cursoId: string,
+  capsulaId: string,
+) {
+  if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
+  const puestos = await puestosDelTrabajador(db, s);
+  if (!puestos) throw new ForbiddenException();
+  const curso = await db.capacitacion.findFirst({
+    where: filtroCapacitacionTrabajador(s, cursoId, puestos),
+    select: { id: true, empresaId: true, intentos: true, versionPreguntas: true },
+  });
+  if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
+  const capsula = await db.capsula.findFirst({
+    where: { id: capsulaId, capacitacionId: cursoId },
+    select: { tipo: true, contenido: true, material: { select: { estado: true } } },
+  });
+  if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
+  if (capsula.tipo !== 'VIDEO' || !capsula.material)
+    throw new BadRequestException('Esta cápsula no es de video.');
+  if (capsula.material.estado !== 'LISTO')
+    throw new BadRequestException('El video todavía no está listo.');
+  const [vigente, avanceCurso] = await Promise.all([
+    // HU-16: solo se avanza en lo asignado hoy (puesto actual o asignación directa).
+    db.capacitacion.findFirst({
+      where: {
+        id: cursoId,
+        empresaId: s.empresaId,
+        estado: 'PUBLISHED',
+        OR: asignacionesVigentes(s.empresaId, s.id, puestos.actual),
+      },
+      select: { id: true },
+    }),
+    db.avanceCapacitacion.findFirst({
+      where: { usuarioId: s.id, capacitacionId: cursoId },
+      select: { aprobadoEn: true, completadoEn: true, intentosUsados: true, reiniciadoEn: true },
+    }),
+  ]);
+  const aprobada = !!avanceCurso?.aprobadoEn;
+  const enCurso =
+    !aprobada && !avanceCurso?.completadoEn && (avanceCurso?.intentosUsados ?? 0) < curso.intentos;
+  const { inicioSeg, finSeg } = capsula.contenido as unknown as Fragmento;
+  return {
+    curso,
+    fragmento: { inicioSeg, finSeg },
+    aprobada,
+    delPuestoActual: !!vigente,
+    registra: !!vigente && enCurso,
+    /** HU-42: inicio del intento vigente; lo anterior no cuenta. */
+    intentoDesde: avanceCurso?.reiniciadoEn ?? null,
+  };
+}
+
+/**
  * HU-45: avance del trabajador en las cápsulas de video. El servidor es el único
  * que decide cuánto vio: el reproductor solo informa su posición y se acepta si
  * cabe en el tiempo real transcurrido. No existe un «marcar como visto»: el
@@ -39,54 +102,8 @@ export class AvanceVideoService {
 
   constructor(private readonly db: PrismaService) {}
 
-  /** Capacitación visible para el trabajador, cápsula de video y si aún puede avanzar. */
-  private async contexto(s: UsuarioSesion, cursoId: string, capsulaId: string) {
-    if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
-    const puestos = await puestosDelTrabajador(this.db, s);
-    if (!puestos) throw new ForbiddenException();
-    const curso = await this.db.capacitacion.findFirst({
-      where: filtroCapacitacionTrabajador(s, cursoId, puestos),
-      select: { id: true, empresaId: true, intentos: true },
-    });
-    if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
-    const capsula = await this.db.capsula.findFirst({
-      where: { id: capsulaId, capacitacionId: cursoId },
-      select: { tipo: true, contenido: true, material: { select: { estado: true } } },
-    });
-    if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
-    if (capsula.tipo !== 'VIDEO' || !capsula.material)
-      throw new BadRequestException('Esta cápsula no es de video.');
-    if (capsula.material.estado !== 'LISTO')
-      throw new BadRequestException('El video todavía no está listo.');
-    const [vigente, avanceCurso] = await Promise.all([
-      // HU-16: solo se avanza en lo asignado hoy (puesto actual o asignación directa).
-      this.db.capacitacion.findFirst({
-        where: {
-          id: cursoId,
-          empresaId: s.empresaId,
-          estado: 'PUBLISHED',
-          OR: asignacionesVigentes(s.empresaId, s.id, puestos.actual),
-        },
-        select: { id: true },
-      }),
-      this.db.avanceCapacitacion.findFirst({
-        where: { usuarioId: s.id, capacitacionId: cursoId },
-        select: { aprobadoEn: true, completadoEn: true, intentosUsados: true },
-      }),
-    ]);
-    const aprobada = !!avanceCurso?.aprobadoEn;
-    const enCurso =
-      !aprobada &&
-      !avanceCurso?.completadoEn &&
-      (avanceCurso?.intentosUsados ?? 0) < curso.intentos;
-    const { inicioSeg, finSeg } = capsula.contenido as unknown as Fragmento;
-    return {
-      curso,
-      fragmento: { inicioSeg, finSeg },
-      aprobada,
-      delPuestoActual: !!vigente,
-      registra: !!vigente && enCurso,
-    };
+  private contexto(s: UsuarioSesion, cursoId: string, capsulaId: string) {
+    return contextoVideoTrabajador(this.db, s, cursoId, capsulaId);
   }
 
   /** Lo que ya vio, para retomar y limitar el adelanto (CA1). */
@@ -96,12 +113,20 @@ export class AvanceVideoService {
       where: { usuarioId_capsulaId: { usuarioId: s.id, capsulaId } },
       select: { segundoMaximo: true, completadaEn: true },
     });
-    // Aprobada: ya vio todo el curso, el repaso es libre.
-    const completada = fila?.completadaEn != null || c.aprobada;
     const { inicioSeg, finSeg } = c.fragmento;
-    const segundoMaximo = completada
+    // Aprobada: ya vio todo el curso, el repaso es libre.
+    if (c.aprobada) return { segundoMaximo: finSeg, completada: true, registra: c.registra };
+    // HU-46: con preguntas sin responder (p. ej. agregadas al republicar), el video
+    // no cuenta como completo y se retoma en la primera pendiente.
+    const pendiente = c.registra
+      ? await segundoPrimeraPendiente(this.db, s.id, capsulaId, c.intentoDesde)
+      : null;
+    const completada = fila?.completadaEn != null && pendiente === null;
+    let segundoMaximo = completada
       ? finSeg
       : Math.min(finSeg, Math.max(inicioSeg, fila?.segundoMaximo ?? inicioSeg));
+    if (pendiente !== null)
+      segundoMaximo = Math.max(inicioSeg, Math.min(segundoMaximo, pendiente + MARGEN_PREGUNTA_SEG));
     return { segundoMaximo, completada, registra: c.registra };
   }
 
@@ -146,7 +171,15 @@ export class AvanceVideoService {
         ultimoReporteEn: fila.ultimo_reporte_en,
         completadaEn: fila.completada_en,
       };
-      const r = validarAvance(estado, fragmento, segundo, ahora);
+      // HU-46: sin responder sus preguntas, un video ya completo deja de contar como tal.
+      const pendiente = await segundoPrimeraPendiente(tx, s.id, capsulaId, c.intentoDesde);
+      const vigente = estado.completadaEn !== null && pendiente === null;
+      const r = validarAvance(
+        vigente ? estado : { ...estado, completadaEn: null },
+        fragmento,
+        segundo,
+        ahora,
+      );
       if (r.tipo === 'fuera_de_rango')
         throw new BadRequestException('La posición del video no es válida.');
       if (r.tipo === 'rechazado') {
@@ -161,18 +194,20 @@ export class AvanceVideoService {
           segundoMaximo: r.segundoMaximo,
         });
       }
-      if (estado.completadaEn) return { segundoMaximo: r.segundoMaximo, completada: true };
+      if (vigente) return { segundoMaximo: r.segundoMaximo, completada: true };
+      // HU-46 (CA1): sin responder la pregunta, el avance no pasa de ella ni completa el video.
+      const a = limitarPorPregunta(r, estado.segundoMaximo, pendiente);
 
       await tx.avanceCapsula.update({
         where: { usuarioId_capsulaId: { usuarioId: s.id, capsulaId } },
         data: {
           ultimoReporteEn: ahora,
-          ...(r.cambio ? { segundoMaximo: r.segundoMaximo } : {}),
-          ...(r.completada ? { completadaEn: ahora } : {}),
+          ...(a.cambio ? { segundoMaximo: a.segundoMaximo } : {}),
+          ...(a.completada ? { completadaEn: ahora } : {}),
         },
       });
       if (estado.ultimoReporteEn === null) await this.marcarIniciado(tx, s.id, cursoId, ahora);
-      return { segundoMaximo: r.segundoMaximo, completada: r.completada };
+      return { segundoMaximo: a.segundoMaximo, completada: a.completada };
     });
   }
 

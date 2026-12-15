@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Info, WifiOff, X } from 'lucide-react'
+import { Info, RotateCcw, WifiOff, X } from 'lucide-react'
 import type { AvanceVideoActualDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
 import { useHlsPlayback } from '../../preguntas/useHlsPlayback'
 import { useVideoCapsula } from '../../preguntas/useVideoConPreguntas'
 import { fraccionVista } from './bloqueoAdelanto'
+import { TarjetaPreguntaVideo } from './TarjetaPreguntaVideo'
+import { usePreguntasVideo } from './usePreguntasVideo'
 import { useReproductorTrabajador } from './useReproductorTrabajador'
 
 const reloj = (seg: number) => {
@@ -41,6 +43,7 @@ function useAvanceVideo(cursoId: string, capsulaId: string) {
  * HU-45: video de una cápsula dentro del curso del trabajador. Solo deja
  * retroceder (CA1) y el servidor valida cada avance (CA2); la sección se completa
  * cuando el servidor confirma que vio el video hasta el final.
+ * HU-46: se pausa en cada pregunta y no continúa hasta responderla bien.
  */
 export function VideoTrabajador({
   cursoId,
@@ -54,7 +57,21 @@ export function VideoTrabajador({
   const { video, error } = useVideoCapsula(cursoId, capsulaId)
   const { avance, error: errorAvance } = useAvanceVideo(cursoId, capsulaId)
   const ref = useRef<HTMLVideoElement>(null)
-  const listo = video?.estado === 'LISTO' && !!video.url && !!avance
+  const preguntasVideo = usePreguntasVideo({
+    ref,
+    activo: video?.estado === 'LISTO' && !!video.url && !!avance,
+    cursoId,
+    capsulaId,
+    inicioSeg: video?.inicioSeg,
+  })
+  // Sin las preguntas cargadas no se reproduce: no se sabría dónde pausar.
+  const listo =
+    video?.estado === 'LISTO' &&
+    !!video.url &&
+    !!avance &&
+    !preguntasVideo.cargando &&
+    !preguntasVideo.error
+  const { activa } = preguntasVideo
   const errorReproduccion = useHlsPlayback(ref, listo ? video.url : null, listo ? video.tipo : null)
   const inicioSeg = video?.inicioSeg
   const finSeg = video?.finSeg
@@ -88,64 +105,93 @@ export function VideoTrabajador({
         {fallo}
       </p>
     )
+  if (preguntasVideo.error)
+    return (
+      <div role="alert" className="curso-panel space-y-3">
+        <p>{preguntasVideo.error}</p>
+        <button type="button" className="curso-boton" onClick={preguntasVideo.reintentarCarga}>
+          <RotateCcw aria-hidden className="mr-1.5 inline size-4" />
+          Reintentar
+        </button>
+      </div>
+    )
 
   const visto = fragmento ? fraccionVista(maximo, fragmento) : 0
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative overflow-hidden rounded-ds-card bg-black">
-        {listo ? (
-          <video
-            ref={ref}
-            controls
-            preload="metadata"
-            playsInline
-            poster={video.thumbnailUrl ?? undefined}
-            aria-label={`Video: ${video.capsula.titulo}`}
-            className="aspect-video w-full bg-black"
-          />
-        ) : video?.estado === 'ERROR' ? (
-          <div className="flex aspect-video items-center justify-center px-6 text-center text-sm text-white/80">
-            {video.motivo || 'No se pudo procesar el video.'} Avísale al responsable del curso.
-          </div>
-        ) : (
-          <div
-            role="status"
-            className="flex aspect-video items-center justify-center text-sm text-white/70"
-          >
-            {video?.estado === 'PROCESANDO' ? 'Preparando el video…' : 'Cargando video…'}
-          </div>
-        )}
-        {esperandoGuardado && (
-          <div
-            role="alert"
-            className="absolute inset-x-3 bottom-14 flex items-start gap-2 rounded-ds-control bg-black/85 px-3 py-2 text-[13px] text-white sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2"
-          >
-            <WifiOff aria-hidden className="mt-0.5 size-4 shrink-0" />
-            <span>
-              Pausamos el video porque no se pudo guardar tu avance. Revisa tu conexión: se reanuda
-              cuando se guarde.
-            </span>
-          </div>
-        )}
-        {aviso && !esperandoGuardado && (
-          <div
-            role="status"
-            className="absolute inset-x-3 top-3 flex items-start gap-2 rounded-ds-control bg-black/80 px-3 py-2 text-[13px] text-white sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2"
-          >
-            <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
-            <span>
-              {aviso === 'adelanto'
-                ? 'Solo puedes retroceder a lo que ya viste. Sigue mirando para avanzar.'
-                : 'Retomamos desde lo último que se registró de tu avance.'}
-            </span>
-            <button
-              type="button"
-              onClick={cerrarAviso}
-              aria-label="Cerrar aviso"
-              className="ml-1 rounded p-0.5 hover:bg-white/15"
+      {/* La pregunta va sobre el video si el reproductor es ancho (56rem); si es angosto
+          (teléfono o el modal del curso) va debajo, para que no quede recortada. */}
+      <div className="@container/video relative flex flex-col gap-3">
+        <div className="relative overflow-hidden rounded-ds-card bg-black">
+          {listo ? (
+            <video
+              ref={ref}
+              controls={!activa}
+              preload="metadata"
+              playsInline
+              poster={video.thumbnailUrl ?? undefined}
+              aria-label={`Video: ${video.capsula.titulo}`}
+              className="aspect-video w-full bg-black"
+            />
+          ) : video?.estado === 'ERROR' ? (
+            <div className="flex aspect-video items-center justify-center px-6 text-center text-sm text-white/80">
+              {video.motivo || 'No se pudo procesar el video.'} Avísale al responsable del curso.
+            </div>
+          ) : (
+            <div
+              role="status"
+              className="flex aspect-video items-center justify-center text-sm text-white/70"
             >
-              <X aria-hidden className="size-3.5" />
-            </button>
+              {video?.estado === 'PROCESANDO' ? 'Preparando el video…' : 'Cargando video…'}
+            </div>
+          )}
+          {esperandoGuardado && (
+            <div
+              role="alert"
+              className="absolute inset-x-3 bottom-14 flex items-start gap-2 rounded-ds-control bg-black/85 px-3 py-2 text-[13px] text-white sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2"
+            >
+              <WifiOff aria-hidden className="mt-0.5 size-4 shrink-0" />
+              <span>
+                Pausamos el video porque no se pudo guardar tu avance. Revisa tu conexión: se
+                reanuda cuando se guarde.
+              </span>
+            </div>
+          )}
+          {aviso && !esperandoGuardado && (
+            <div
+              role="status"
+              className="absolute inset-x-3 top-3 flex items-start gap-2 rounded-ds-control bg-black/80 px-3 py-2 text-[13px] text-white sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2"
+            >
+              <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
+              <span>
+                {aviso === 'adelanto'
+                  ? 'Solo puedes retroceder a lo que ya viste. Sigue mirando para avanzar.'
+                  : 'Retomamos desde lo último que se registró de tu avance.'}
+              </span>
+              <button
+                type="button"
+                onClick={cerrarAviso}
+                aria-label="Cerrar aviso"
+                className="ml-1 rounded p-0.5 hover:bg-white/15"
+              >
+                <X aria-hidden className="size-3.5" />
+              </button>
+            </div>
+          )}
+        </div>
+        {activa && (
+          <div className="@4xl/video:absolute @4xl/video:inset-x-0 @4xl/video:top-0 @4xl/video:flex @4xl/video:aspect-video @4xl/video:justify-center @4xl/video:overflow-y-auto @4xl/video:rounded-ds-card @4xl/video:bg-black/60 @4xl/video:p-6 @4xl/video:backdrop-blur-[2px] @4xl/video:[align-items:safe_center]">
+            <p className="mb-2 text-center text-sm font-medium @4xl/video:hidden">
+              Responde la pregunta para continuar el video.
+            </p>
+            <TarjetaPreguntaVideo
+              key={activa.id}
+              pregunta={activa}
+              rutaRespuesta={`/api/mis-capacitaciones/${cursoId}/capsulas/${capsulaId}/preguntas/${activa.id}/respuesta`}
+              alAcertar={preguntasVideo.continuar}
+              alRepasar={preguntasVideo.repasar}
+              className="w-full border border-ds-border @4xl/video:max-w-[28rem] @4xl/video:border-0 @4xl/video:shadow-ds-modal"
+            />
           </div>
         )}
       </div>
@@ -174,6 +220,16 @@ export function VideoTrabajador({
             />
           </div>
         </div>
+      )}
+
+      {preguntasVideo.preguntas.length > 0 && (
+        <p role="status" className="text-[13px] opacity-80">
+          {activa
+            ? 'Responde la pregunta para continuar el video.'
+            : `Este video tiene ${preguntasVideo.preguntas.length} ${
+                preguntasVideo.preguntas.length === 1 ? 'pregunta' : 'preguntas'
+              } · respondidas ${preguntasVideo.resueltas.size}.`}
+        </p>
       )}
 
       {!completada &&

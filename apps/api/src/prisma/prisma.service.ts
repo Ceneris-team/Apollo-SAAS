@@ -55,6 +55,7 @@ export const DELEGATES = new Set([
   'asignacionTrabajador',
   'avanceCapacitacion',
   'avanceCapsula',
+  'eventoAprendizaje',
   'historialPuesto',
   // HU-57: certificados, firmantes e imágenes de firma (RLS por empresa).
   'certificado',
