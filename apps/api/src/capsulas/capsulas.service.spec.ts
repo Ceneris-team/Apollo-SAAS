@@ -1,4 +1,4 @@
-import { ConflictException, ForbiddenException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { CapsulasService } from './capsulas.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
@@ -167,6 +167,62 @@ describe('HU19: servicio de cápsulas', () => {
       where: { id: 'a', capacitacionId: 'curso' },
       data: { materialId: 'video', contenido: { inicioSeg: 10, finSeg: 30 } },
     });
+  });
+
+  it('HU-24: no permite guardar un corte generado fuera de 3 a 5 minutos', async () => {
+    db.materialCapacitacion.findFirst.mockResolvedValue({
+      ...video,
+      metadatos: { duracionSegundos: 600 },
+    });
+    db.capsula.findFirst.mockResolvedValue({
+      id: 'a',
+      tipo: 'VIDEO',
+      materialId: 'video',
+      generadaPorIa: true,
+      contenido: { inicioSeg: 0, finSeg: 300 },
+    });
+    await expect(
+      servicio.actualizar(sesion, 'curso', 'a', { finSeg: 179, version: 3 }),
+    ).rejects.toThrow(BadRequestException);
+    expect(db.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('HU-24: guarda un nuevo corte generado dentro del rango permitido', async () => {
+    db.materialCapacitacion.findFirst.mockResolvedValue({
+      ...video,
+      metadatos: { duracionSegundos: 600 },
+    });
+    db.capsula.findFirst.mockResolvedValue({
+      id: 'a',
+      tipo: 'VIDEO',
+      materialId: 'video',
+      generadaPorIa: true,
+      contenido: { inicioSeg: 0, finSeg: 300 },
+    });
+    tx.capsula.updateMany.mockResolvedValue({ count: 1 });
+    await servicio.actualizar(sesion, 'curso', 'a', {
+      inicioSeg: 10,
+      finSeg: 310,
+      version: 3,
+    });
+    expect(tx.capsula.updateMany).toHaveBeenCalledWith({
+      where: { id: 'a', capacitacionId: 'curso' },
+      data: { materialId: 'video', contenido: { inicioSeg: 10, finSeg: 310 } },
+    });
+  });
+
+  it('HU-24: no permite cambiar el video de origen de una cápsula generada', async () => {
+    db.capsula.findFirst.mockResolvedValue({
+      id: 'a',
+      tipo: 'VIDEO',
+      materialId: 'video',
+      generadaPorIa: true,
+      contenido: { inicioSeg: 0, finSeg: 300 },
+    });
+    await expect(
+      servicio.actualizar(sesion, 'curso', 'a', { materialId: 'otro', version: 3 }),
+    ).rejects.toThrow('conservar su video de origen');
+    expect(db.materialCapacitacion.findFirst).not.toHaveBeenCalled();
   });
 
   describe('HU-45: avance de los trabajadores al editar el video', () => {

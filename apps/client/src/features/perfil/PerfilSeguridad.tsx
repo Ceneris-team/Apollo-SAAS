@@ -201,7 +201,7 @@ export function PerfilSeguridad({
             Apollo aún no admite aplicaciones de autenticación ni códigos de respaldo.
           </p>
         </PerfilPanel>
-        {perfil.rol === 'TRABAJADOR' && <ConsentimientoBiometrico />}
+        {perfil.rol === 'TRABAJADOR' && <ConsentimientoBiometrico region={perfil.regionPerfil} />}
         <PerfilSesiones region={perfil.regionPerfil} version={perfil.passwordCambiadoEn} />
       </div>
     </div>

@@ -117,6 +117,8 @@ test('runs API and worker tasks privately behind CloudFront and a public load ba
           { Name: 'MATERIALES_WORKER', Value: 'false' },
           { Name: 'RENDER_WORKER', Value: 'false' },
           { Name: 'VIDEO_HLS_WORKER', Value: 'false' },
+          { Name: 'TRANSCRIBE_WORKER', Value: 'false' },
+          { Name: 'PUBLIC_APP_URL', Value: Match.anyValue() },
         ]),
       }),
     ]),
@@ -131,6 +133,7 @@ test('runs API and worker tasks privately behind CloudFront and a public load ba
           { Name: 'MATERIALES_WORKER', Value: 'true' },
           { Name: 'RENDER_WORKER', Value: 'true' },
           { Name: 'VIDEO_HLS_WORKER', Value: 'false' },
+          { Name: 'TRANSCRIBE_WORKER', Value: 'false' },
         ]),
       }),
     ]),
@@ -174,7 +177,52 @@ test('runs API and worker tasks privately behind CloudFront and a public load ba
       ),
       `${containerName} task role must be able to write to its materials bucket`,
     )
+    if (containerName === 'ApiContainer') {
+      assert.ok(
+        rolePolicies.some((policy) =>
+          policy.Properties.PolicyDocument.Statement.some(
+            (statement: { Action: string | string[]; Resource: unknown }) => {
+              const actions = Array.isArray(statement.Action)
+                ? statement.Action
+                : [statement.Action]
+              return (
+                actions.includes('bedrock:InvokeModel') &&
+                JSON.stringify(statement.Resource).includes('foundation-model')
+              )
+            },
+          ),
+        ),
+        'API task role must be able to invoke configured Bedrock foundation models',
+      )
+    } else {
+      assert.ok(
+        rolePolicies.some((policy) =>
+          policy.Properties.PolicyDocument.Statement.some(
+            (statement: { Action: string | string[] }) => {
+              const actions = Array.isArray(statement.Action)
+                ? statement.Action
+                : [statement.Action]
+              return (
+                actions.includes('transcribe:StartTranscriptionJob') &&
+                actions.includes('transcribe:GetTranscriptionJob')
+              )
+            },
+          ),
+        ),
+        'worker task role must be able to start and query Transcribe jobs',
+      )
+    }
   }
+
+  template.hasResourceProperties('AWS::IAM::Role', {
+    AssumeRolePolicyDocument: Match.objectLike({
+      Statement: Match.arrayWith([
+        Match.objectLike({
+          Principal: Match.objectLike({ Service: 'transcribe.amazonaws.com' }),
+        }),
+      ]),
+    }),
+  })
 })
 
 test('rewrites SPA routes without changing API error responses', () => {
@@ -261,6 +309,17 @@ test('HT-12 protects the media origin with CloudFront signed cookies', () => {
       Match.objectLike({
         Name: 'WorkerContainer',
         Environment: Match.arrayWith([{ Name: 'VIDEO_HLS_WORKER', Value: 'true' }]),
+      }),
+    ]),
+  })
+  template.hasResourceProperties('AWS::ECS::TaskDefinition', {
+    ContainerDefinitions: Match.arrayWith([
+      Match.objectLike({
+        Name: 'WorkerContainer',
+        Environment: Match.arrayWith([
+          { Name: 'TRANSCRIBE_DATA_ACCESS_ROLE_ARN', Value: Match.anyValue() },
+          { Name: 'TRANSCRIBE_WORKER', Value: 'true' },
+        ]),
       }),
     ]),
   })

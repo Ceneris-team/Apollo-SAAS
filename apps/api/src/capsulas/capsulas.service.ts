@@ -22,6 +22,7 @@ import {
   type RangoEntrada,
 } from './politica';
 import { dentroDelFragmento, type Fragmento } from '../preguntas/politica';
+import { duracionCapsulaIaValida } from './capsulas-ia.politica';
 
 const NO_EDITABLE =
   'Solo puedes modificar las cápsulas de un borrador o una capacitación observada.';
@@ -36,6 +37,7 @@ function publica(c: CapsulaConMaterial) {
   return {
     id: c.id,
     tipo: c.tipo,
+    generadaPorIa: c.generadaPorIa,
     titulo: c.titulo,
     descripcion: c.descripcion,
     orden: c.orden,
@@ -150,7 +152,13 @@ export class CapsulasService {
       this.db.materialCapacitacion.findMany({
         where: { capacitacionId: cursoId, estado: 'LISTO' },
         orderBy: { creadoEn: 'desc' },
-        select: { id: true, nombre: true, extension: true, metadatos: true },
+        select: {
+          id: true,
+          nombre: true,
+          extension: true,
+          metadatos: true,
+          transcripcionDisponible: true,
+        },
       }),
     ]);
     return {
@@ -163,7 +171,13 @@ export class CapsulasService {
       version: curso.versionCapsulas,
       maxCapsulas: MAX_CAPSULAS,
       capsulas: capsulas.map(publica),
-      materiales,
+      materiales: materiales.map((m) => ({
+        id: m.id,
+        nombre: m.nombre,
+        extension: m.extension,
+        metadatos: m.metadatos,
+        transcripcionDisponible: m.transcripcionDisponible,
+      })),
     };
   }
 
@@ -199,6 +213,8 @@ export class CapsulasService {
     const actual = await this.db.capsula.findFirst({ where: { id, capacitacionId: cursoId } });
     if (!actual) throw new NotFoundException('Cápsula no encontrada.');
     const materialId = dto.materialId ?? actual.materialId;
+    if (actual.generadaPorIa && materialId !== actual.materialId)
+      throw new BadRequestException('Una cápsula generada debe conservar su video de origen.');
     // Al cambiar de material el rango anterior deja de tener sentido: se parte del archivo completo.
     const base = esPantalla(actual.contenido)
       ? { pantalla: actual.contenido }
@@ -209,6 +225,12 @@ export class CapsulasService {
       ...base,
       ...rango(dto),
     });
+    if (
+      actual.generadaPorIa &&
+      actual.tipo === 'VIDEO' &&
+      !duracionCapsulaIaValida((contenido as Fragmento).inicioSeg, (contenido as Fragmento).finSeg)
+    )
+      throw new BadRequestException('Una cápsula generada debe durar entre 3 y 5 minutos.');
     return this.mutar(s, cursoId, dto.version, async (tx) => {
       const r = await tx.capsula.updateMany({
         where: { id, capacitacionId: cursoId },

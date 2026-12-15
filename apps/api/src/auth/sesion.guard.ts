@@ -70,6 +70,7 @@ export class SesionGuard implements CanActivate {
       const tieneAlcance =
         (alcance === 'PLATAFORMA' && request.usuario.empresaId === null) ||
         (alcance === 'EMPRESA' && request.usuario.empresaId !== null) ||
+        (alcance === 'SEDE' && Boolean(request.usuario.empresaId && request.usuario.sedeId)) ||
         (alcance === 'SEDE_AREA' &&
           request.usuario.empresaId !== null &&
           Boolean(request.usuario.sedeId) &&

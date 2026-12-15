@@ -1,22 +1,22 @@
 import { ContenidoIaService } from './contenido-ia.service';
 import type { CreditosIaService } from '../limites/creditos-ia.service';
+import type { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 
 describe('Generación de fichas y créditos de IA', () => {
   const creditos = {
     consumir: jest.fn().mockResolvedValue({ id: 'consumo' }),
     devolver: jest.fn().mockResolvedValue(null),
   };
-  const servicio = new ContenidoIaService(creditos as unknown as CreditosIaService);
+  const ai = { completar: jest.fn() };
+  const servicio = new ContenidoIaService(
+    creditos as unknown as CreditosIaService,
+    ai as unknown as AiGatewayService,
+  );
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.replaceProperty(process, 'env', {
-      ...process.env,
-      CAPACITACION_IA_URL: 'https://ia.example/v1/chat/completions',
-      CAPACITACION_IA_MODELO: 'modelo',
-    });
+    ai.completar.mockReset();
   });
-  afterEach(() => jest.restoreAllMocks());
 
   it('valida la ficha y descuenta créditos de la empresa de la sesión', async () => {
     const ficha = {
@@ -25,8 +25,7 @@ describe('Generación de fichas y créditos de IA', () => {
       categoria: 'SST',
       duracionMinutos: 30,
     };
-    const respuesta = Response.json({ choices: [{ message: { content: JSON.stringify(ficha) } }] });
-    jest.spyOn(global, 'fetch').mockResolvedValue(respuesta);
+    ai.completar.mockResolvedValue(JSON.stringify(ficha));
     await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).resolves.toEqual({
       ...ficha,
       titulo: 'Inducción',
@@ -36,17 +35,23 @@ describe('Generación de fichas y créditos de IA', () => {
     expect(creditos.consumir).toHaveBeenCalledWith('empresa', 'GENERAR_CAPACITACION', {
       usuarioId: 'administrador',
     });
+    expect(ai.completar).toHaveBeenCalledWith(
+      expect.objectContaining({
+        empresaId: 'empresa',
+        usuarioId: 'administrador',
+        operacion: 'GENERAR_CAPACITACION',
+        maxTokens: 800,
+      }),
+    );
     expect(creditos.devolver).not.toHaveBeenCalled();
   });
 
   it('devuelve el consumo si la propuesta no pasa la validación tras reintentar', async () => {
-    const fetchSpy = jest
-      .spyOn(global, 'fetch')
-      .mockImplementation(async () => Response.json({ choices: [{ message: { content: '{}' } }] }));
+    ai.completar.mockResolvedValue('{}');
     await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).rejects.toMatchObject({
       status: 502,
     });
-    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(ai.completar).toHaveBeenCalledTimes(2);
     expect(creditos.devolver).toHaveBeenCalledWith('consumo');
   });
 
@@ -57,24 +62,9 @@ describe('Generación de fichas y créditos de IA', () => {
       categoria: 'SST',
       duracionMinutos: 45,
     };
-    const fetchSpy = jest
-      .spyOn(global, 'fetch')
-      .mockResolvedValueOnce(
-        Response.json({
-          choices: [
-            {
-              message: {
-                content: JSON.stringify({ ...fichaValida, duracionMinutos: 0 }),
-              },
-            },
-          ],
-        }),
-      )
-      .mockResolvedValueOnce(
-        Response.json({
-          choices: [{ message: { content: JSON.stringify(fichaValida) } }],
-        }),
-      );
+    ai.completar
+      .mockResolvedValueOnce(JSON.stringify({ ...fichaValida, duracionMinutos: 0 }))
+      .mockResolvedValueOnce(JSON.stringify(fichaValida));
 
     await expect(
       servicio.sugerir('empresa', 'administrador', 'Seguridad eléctrica'),
@@ -83,22 +73,17 @@ describe('Generación de fichas y créditos de IA', () => {
       notaMinima: 11,
       intentos: 1,
     });
-    expect(fetchSpy).toHaveBeenCalledTimes(2);
-    const segundoCuerpo = JSON.parse((fetchSpy.mock.calls[1][1] as RequestInit).body as string) as {
-      messages: { role: string; content: string }[];
-    };
-    expect(segundoCuerpo.messages.at(-1)?.content).toContain('duracionMinutos:');
+    expect(ai.completar).toHaveBeenCalledTimes(2);
+    expect(ai.completar.mock.calls[1][0].messages.at(-1)?.content).toContain('duracionMinutos:');
     expect(creditos.devolver).not.toHaveBeenCalled();
   });
 
   it('no reintenta si el proveedor falla y devuelve el consumo', async () => {
-    const fetchSpy = jest
-      .spyOn(global, 'fetch')
-      .mockResolvedValue(new Response(null, { status: 503 }));
+    ai.completar.mockRejectedValue(new Error('provider failure'));
     await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).rejects.toMatchObject({
       status: 502,
     });
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(ai.completar).toHaveBeenCalledTimes(1);
     expect(creditos.devolver).toHaveBeenCalledWith('consumo');
   });
 });

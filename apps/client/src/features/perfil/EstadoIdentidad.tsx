@@ -1,6 +1,6 @@
 import { CircleAlert, CircleCheck, Clock3 } from 'lucide-react'
 import { cn } from '../../shared/lib/cn'
-import type { EnvioIdentidad } from './perfilApi'
+import { fechaPerfil, type EnvioIdentidad, type RegionPerfil } from './perfilApi'
 
 const estados = {
   PENDIENTE: {
@@ -20,7 +20,13 @@ const estados = {
   },
 }
 
-export function EstadoIdentidad({ envio }: { envio: EnvioIdentidad }) {
+export function EstadoIdentidad({
+  envio,
+  region,
+}: {
+  envio: EnvioIdentidad
+  region: RegionPerfil
+}) {
   const { titulo, icono: Icono, estilo } = estados[envio.estado]
   return (
     <div role="status" className="grid w-full min-w-0 gap-2">
@@ -31,8 +37,7 @@ export function EstadoIdentidad({ envio }: { envio: EnvioIdentidad }) {
         {titulo}
       </div>
       <p className="text-muted-foreground">
-        Último envío:{' '}
-        <time dateTime={envio.enviadoEn}>{new Date(envio.enviadoEn).toLocaleString()}</time>
+        Último envío: <time dateTime={envio.enviadoEn}>{fechaPerfil(envio.enviadoEn, region)}</time>
       </p>
       {envio.estado === 'RECHAZADA' && (
         <>
