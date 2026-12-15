@@ -10,14 +10,18 @@ type Pregunta = {
   opciones: { id: string; texto: string }[]
 }
 type Pantalla = { titulo: string; contenido: PantallaCapsulaDto; preguntas: Pregunta[] }
+/**
+ * Respuestas por pregunta. Las pantallas guardan la corrección que devuelve el
+ * servidor; la evaluación final (HU-53) solo guarda las opciones elegidas.
+ */
 export type RespuestasPantalla = Record<
   string,
   {
     ids: string[]
-    correcta: boolean
-    respuestas: string[]
+    correcta?: boolean
+    respuestas?: string[]
     opcionesCorrectas?: string[]
-    explicacion: string
+    explicacion?: string
   }
 >
 
@@ -199,7 +203,7 @@ function PreguntaDePantalla({
         {pregunta.opciones.map(({ id, texto }) => {
           const marcada = (resultado?.ids ?? ids).includes(id)
           const correcta =
-            resultado?.opcionesCorrectas?.includes(id) ?? resultado?.respuestas.includes(texto)
+            resultado?.opcionesCorrectas?.includes(id) ?? resultado?.respuestas?.includes(texto)
           return (
             <label
               key={id}
@@ -241,7 +245,7 @@ function PreguntaDePantalla({
           <p className="font-medium">
             {resultado.correcta
               ? 'Correcto'
-              : `Respuesta correcta: ${resultado.respuestas.join(', ')}`}
+              : `Respuesta correcta: ${(resultado.respuestas ?? []).join(', ')}`}
           </p>
           <p>{resultado.explicacion}</p>
         </div>
