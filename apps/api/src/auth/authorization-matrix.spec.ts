@@ -153,6 +153,15 @@ const matriz: Record<string, EntradaMatriz> = {
   'PreguntasController.duplicar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'PreguntasController.fuente': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.regenerar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.revisar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.capsulas': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.guardarAvance': { roles: ['TRABAJADOR'] },

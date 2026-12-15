@@ -5,12 +5,19 @@ import {
   Get,
   Param,
   ParseUUIDPipe,
+  Patch,
   Post,
   Put,
   Query,
 } from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
-import { GuardarPreguntaDto, OrdenPreguntasDto, VersionPreguntasDto } from './preguntas.dto';
+import {
+  GuardarPreguntaDto,
+  MarcarRevisadaDto,
+  OrdenPreguntasDto,
+  RegenerarPreguntaDto,
+  VersionPreguntasDto,
+} from './preguntas.dto';
 import { PreguntasService } from './preguntas.service';
 
 /** HU-26: banco de preguntas manuales de la capacitación. */
@@ -64,5 +71,31 @@ export class PreguntasController {
     @Query() q: VersionPreguntasDto,
   ) {
     return this.servicio.duplicar(s, c, id, q.version);
+  }
+  @Get(':id/fuente')
+  fuente(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.servicio.fuente(s, c, id);
+  }
+  @Post(':id/regenerar')
+  regenerar(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: RegenerarPreguntaDto,
+  ) {
+    return this.servicio.regenerar(s, c, id, dto);
+  }
+  @Patch(':id/revisar')
+  revisar(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: MarcarRevisadaDto,
+  ) {
+    return this.servicio.revisar(s, c, id, dto.revisada);
   }
 }

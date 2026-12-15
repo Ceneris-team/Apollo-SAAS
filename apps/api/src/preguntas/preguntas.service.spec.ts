@@ -112,7 +112,7 @@ describe('HU26: servicio de preguntas', () => {
     const r = await servicio.listar(sesion, 'curso');
     expect(arg(db.capsula.findMany).where).toEqual({
       capacitacionId: 'curso',
-      OR: [{ tipo: 'VIDEO' }, { tipo: 'DIAPOSITIVAS', materialId: null }],
+      OR: [{ tipo: 'VIDEO' }, { tipo: 'DIAPOSITIVAS' }],
     });
     expect(r.version).toBe(4);
     expect(r.capsulasPantalla).toEqual([{ id: 'pantalla', titulo: 'Lectura', orden: 2 }]);

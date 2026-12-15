@@ -3,6 +3,21 @@ import { agregarError, IdSchema, TextoSchema, validarIdsUnicos } from './comun.j
 
 const SegundoSchema = z.number().finite().nonnegative()
 
+export const ReferenciaFuenteSchema = z
+  .object({
+    slideNumber: z.number().int().positive().optional(),
+    videoTimestampStart: SegundoSchema.optional(),
+    videoTimestampEnd: SegundoSchema.optional(),
+  })
+  .strict()
+  .refine(
+    ({ videoTimestampStart, videoTimestampEnd }) =>
+      videoTimestampStart === undefined ||
+      videoTimestampEnd === undefined ||
+      videoTimestampEnd > videoTimestampStart,
+    { path: ['videoTimestampEnd'], message: 'El fin del fragmento debe ser posterior al inicio.' },
+  )
+
 // Usa los nombres del contrato AICapsuleGenerationOutput del paquete shared.
 export const PreguntaSchema = z
   .object({
@@ -16,6 +31,7 @@ export const PreguntaSchema = z
     correctOptionIds: z.array(IdSchema).min(1).max(5),
     explanation: TextoSchema.max(1000),
     videoSecond: SegundoSchema.optional(),
+    sourceReference: ReferenciaFuenteSchema.optional(),
   })
   .strict()
   .superRefine((pregunta, ctx) => {
@@ -52,21 +68,6 @@ export const EscenarioBaseSchema = z
       .min(2),
   })
   .strict()
-
-const ReferenciaFuenteSchema = z
-  .object({
-    slideNumber: z.number().int().positive().optional(),
-    videoTimestampStart: SegundoSchema.optional(),
-    videoTimestampEnd: SegundoSchema.optional(),
-  })
-  .strict()
-  .refine(
-    ({ videoTimestampStart, videoTimestampEnd }) =>
-      videoTimestampStart === undefined ||
-      videoTimestampEnd === undefined ||
-      videoTimestampEnd > videoTimestampStart,
-    { path: ['videoTimestampEnd'], message: 'El fin del fragmento debe ser posterior al inicio.' },
-  )
 
 export const CapsulaTeoriaSchema = z
   .object({
