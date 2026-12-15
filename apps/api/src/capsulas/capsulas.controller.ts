@@ -27,6 +27,8 @@ import { DiapositivasService } from './diapositivas.service';
 import { EscenariosService } from './escenarios.service';
 import { CapsulasService } from './capsulas.service';
 import { VideoCapsulaService } from './video.service';
+import { CapsulasIaService } from './capsulas-ia.service';
+import { GenerarCapsulasIaDto } from './capsulas-ia.dto';
 
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
 @Controller('capacitaciones/:cursoId')
@@ -35,6 +37,7 @@ export class CapsulasController {
     private readonly servicio: CapsulasService,
     private readonly diapositivasServicio: DiapositivasService,
     private readonly videoServicio: VideoCapsulaService,
+    private readonly iaServicio: CapsulasIaService,
     private readonly escenariosServicio: EscenariosService,
   ) {}
   @Get('capsulas')
@@ -48,6 +51,14 @@ export class CapsulasController {
     @Body() dto: CrearCapsulaDto,
   ) {
     return this.servicio.crear(s, c, dto);
+  }
+  @Post('capsulas/generar-desde-transcripcion')
+  generarDesdeTranscripcion(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Body() dto: GenerarCapsulasIaDto,
+  ) {
+    return this.iaServicio.generar(s, c, dto);
   }
   @Put('capsulas/orden')
   reordenar(

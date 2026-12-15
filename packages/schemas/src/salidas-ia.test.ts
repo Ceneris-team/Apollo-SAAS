@@ -10,6 +10,7 @@ import {
   erroresEscenario,
   JuegoSchema,
   OrdenSchema,
+  PaqueteCapacitacionIaSchema,
   PreguntaSchema,
   PuntajeSchema,
   VerdaderoFalsoSchema,
@@ -357,5 +358,48 @@ test('generarValidado valida esquemas de capacitación y cápsula con Zod y limp
     assert.match(error.detalle, /sourceReference:/)
     return true
   })
+
   assert.equal(capsulaInvalida.mock.callCount(), 2)
+})
+
+test('el paquete HU-23 solo admite preguntas de opción única', () => {
+  const paquete = {
+    resumen: 'Resumen del material.',
+    capsulas: [
+      {
+        materialId: '8be0b8d5-b013-40d0-9721-3a65b055db90',
+        titulo: 'Prevención',
+        resumen: 'Pasos principales.',
+        diapositivas: { desde: 1, hasta: 2 },
+        preguntas: [
+          {
+            id: 'pregunta-1',
+            type: 'OPCION_UNICA',
+            questionText: '¿Qué debe hacerse primero?',
+            options: [
+              { id: 'a', text: 'Revisar el área' },
+              { id: 'b', text: 'Iniciar la tarea' },
+            ],
+            correctOptionIds: ['a'],
+            explanation: 'La revisión identifica riesgos.',
+          },
+        ],
+      },
+    ],
+    escenarios: [],
+    juegos: [],
+  }
+  assert.equal(PaqueteCapacitacionIaSchema.safeParse(paquete).success, true)
+  assert.equal(
+    PaqueteCapacitacionIaSchema.safeParse({
+      ...paquete,
+      capsulas: [
+        {
+          ...paquete.capsulas[0],
+          preguntas: [{ ...paquete.capsulas[0].preguntas[0], type: 'OPCION_MULTIPLE' }],
+        },
+      ],
+    }).success,
+    false,
+  )
 })

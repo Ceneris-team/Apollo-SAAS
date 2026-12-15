@@ -28,11 +28,17 @@ RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
 COPY apps/api/ apps/api/
 COPY packages/shared/ packages/shared/
 COPY packages/schemas/ packages/schemas/
-RUN pnpm --filter api... run build
+RUN DATABASE_URL=postgresql://build:build@localhost:5432/build \
+    pnpm --filter api exec prisma generate \
+    && pnpm --filter api... run build
 
 FROM build AS migrate
 WORKDIR /repo/apps/api
 CMD ["pnpm", "db:deploy"]
+
+FROM build AS pdf-browser
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN pnpm --filter api exec playwright install chromium
 
 FROM manifests AS production-dependencies
 RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
@@ -41,6 +47,7 @@ RUN --mount=type=cache,id=apollo-pnpm,target=/pnpm/store,sharing=locked \
 FROM base AS runtime
 ENV NODE_ENV=production
 ENV SOFFICE_PATH=/usr/bin/soffice
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 RUN apt-get -o Acquire::Retries=3 update \
     && apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
       libreoffice-impress \
@@ -50,8 +57,11 @@ RUN apt-get -o Acquire::Retries=3 update \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=production-dependencies /repo/node_modules /repo/node_modules
 COPY --from=production-dependencies /repo/apps/api/node_modules /repo/apps/api/node_modules
+COPY --from=pdf-browser /ms-playwright /ms-playwright
 COPY --from=build /repo/packages/shared /repo/packages/shared
 COPY --from=build /repo/packages/schemas /repo/packages/schemas
+RUN node /repo/apps/api/node_modules/playwright/cli.js install-deps chromium \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /repo/apps/api
 COPY --from=build /repo/apps/api/package.json ./
 COPY --from=build /repo/apps/api/dist ./dist

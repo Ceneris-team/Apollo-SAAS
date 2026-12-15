@@ -17,13 +17,13 @@ Detalle de la conversación: el certificado usa la plantilla y el logo de la emp
 
 La PR #39 (HT-17/HU-42, commits `db3ca25` y `5e5dc4b`) ya trae una primera versión:
 
-| Requisito | Hoy en `dev` | Falta |
-|---|---|---|
-| CA1 PDF al aprobar, < 1 min | `cierre-curso.service.ts` guarda `certificadoCodigo` y `certificadoDatos {nombre, curso, fecha, nota}` en `avances_capacitacion`. El PDF se arma en el navegador (`html-to-image` → PNG → `pdf-lib`) en cada descarga. | PDF vectorial generado en servidor al aprobar, guardado en S3 y medido (< 60 s). |
-| CA1 identidad verificada | Solo la interfaz `packages/shared/src/dtos/identity.dto.ts` (selfie). Sin código. | Depende de otra HU (ver D1). |
-| CA2 inmutable | Los datos están en una fila mutable; `reiniciar()` administrado reescribe `certificadoDatos`. `avances_capacitacion` no tiene `empresa_id` ni RLS. | Tabla propia con trigger que bloquea UPDATE/DELETE, PDF no sobrescribible en S3 y hash guardado. |
-| CA3 campos | Nombre, curso, nota, fecha y QR. Sin DNI. Firmas aceptadas pero nunca cargadas ("Firma institucional Apollo"). | DNI en la copia de datos y origen de las firmas (D2). |
-| Plantilla y logo | "Apollo" fijo. | `Empresa.logoUrl` + colores HT-08. Los logos están en disco (`uploads/logos`), PNG o SVG: el SVG se rasteriza con `sharp`. |
+| Requisito                   | Hoy en `dev`                                                                                                                                                                                                           | Falta                                                                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| CA1 PDF al aprobar, < 1 min | `cierre-curso.service.ts` guarda `certificadoCodigo` y `certificadoDatos {nombre, curso, fecha, nota}` en `avances_capacitacion`. El PDF se arma en el navegador (`html-to-image` → PNG → `pdf-lib`) en cada descarga. | PDF vectorial generado en servidor al aprobar, guardado en S3 y medido (< 60 s).                                           |
+| CA1 identidad verificada    | Solo la interfaz `packages/shared/src/dtos/identity.dto.ts` (selfie). Sin código.                                                                                                                                      | Depende de otra HU (ver D1).                                                                                               |
+| CA2 inmutable               | Los datos están en una fila mutable; `reiniciar()` administrado reescribe `certificadoDatos`. `avances_capacitacion` no tiene `empresa_id` ni RLS.                                                                     | Tabla propia con trigger que bloquea UPDATE/DELETE, PDF no sobrescribible en S3 y hash guardado.                           |
+| CA3 campos                  | Nombre, curso, nota, fecha y QR. Sin DNI. Firmas aceptadas pero nunca cargadas ("Firma institucional Apollo").                                                                                                         | DNI en la copia de datos y origen de las firmas (D2).                                                                      |
+| Plantilla y logo            | "Apollo" fijo.                                                                                                                                                                                                         | `Empresa.logoUrl` + colores HT-08. Los logos están en disco (`uploads/logos`), PNG o SVG: el SVG se rasteriza con `sharp`. |
 
 ## Diseño
 
@@ -32,8 +32,8 @@ La PR #39 (HT-17/HU-42, commits `db3ca25` y `5e5dc4b`) ya trae una primera versi
   - Migración: los certificados existentes en `avances_capacitacion` pasan a la tabla conservando el mismo código (los QR ya emitidos siguen valiendo).
 - **Al aprobar**: en la transacción de `finalizar()` (ya tiene bloqueo consultivo) se inserta el certificado y se encola `certificado.generar` (HT-10).
 - **Generación**: procesador en `JobProcessorRegistry` con `pdf-lib`, `qrcode` y fuente TTF embebida (ñ, tildes). Sube a S3 con `IfNoneMatch: '*'` y guarda el hash. Idempotente.
-- **Endpoints**: se mantienen `GET /certificados/:codigo` (público) y `GET /certificados/:codigo/documento`. Nuevo `GET /certificados/:codigo/pdf` → URL firmada (trabajador dueño, admin de su empresa, superadmin). Sin PUT/PATCH/DELETE. La verificación pública muestra el DNI enmascarado (Ley 29733) y debe tener límite de peticiones.
-- **Cliente**: "Descargar" baja el PDF del servidor (enlace a la URL firmada, no `fetch`, por el CORS de S3); mientras está PENDIENTE muestra "Generando…".
+- **Endpoints**: se mantienen `GET /certificados/:codigo` (público) y `GET /certificados/:codigo/documento`. Nuevo `GET /certificados/:codigo/pdf` → PDF (`200`) o `{ estado }` (`202`) mientras se genera (trabajador dueño, admin de su empresa, superadmin). Sin PUT/PATCH/DELETE. La verificación pública muestra el DNI enmascarado (Ley 29733) y debe tener límite de peticiones.
+- **Cliente**: "Descargar" consulta el endpoint del servidor y descarga el PDF; mientras está PENDIENTE reintenta hasta completar o mostrar el estado de preparación.
 
 ## Orden de trabajo
 
@@ -65,11 +65,11 @@ La PR #39 (HT-17/HU-42, commits `db3ca25` y `5e5dc4b`) ya trae una primera versi
 
 ## Estado de la implementación (2026-12-14)
 
-| Subtarea | Commit | Qué quedó |
-|---|---|---|
-| APO-263 | `5e9a5d8` | Tabla `certificados` con RLS, trigger que impide modificar o borrar, traslado de los certificados de la PR #39 con el mismo código. |
-| APO-262 | `7226bb8` | Plantilla PDF v1 (`src/certificados/plantilla.ts`), firmantes por empresa con imágenes inmutables, pantalla `/admin/certificado` con vista previa. |
-| APO-261 | este commit | Worker que genera el PDF (la fila es la cola, cada 5 s), S3 en `empresas/<empresa>/certificados/<código>.pdf` con escritura condicional, descarga `GET /certificados/:codigo/pdf` que comprueba el hash, aviso D3 y punto de control de identidad D1. |
+| Subtarea | Commit      | Qué quedó                                                                                                                                                                                                                                             |
+| -------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| APO-263  | `5e9a5d8`   | Tabla `certificados` con RLS, trigger que impide modificar o borrar, traslado de los certificados de la PR #39 con el mismo código.                                                                                                                   |
+| APO-262  | `7226bb8`   | Plantilla PDF v1 (`src/certificados/plantilla.ts`), firmantes por empresa con imágenes inmutables, pantalla `/admin/certificado` con vista previa.                                                                                                    |
+| APO-261  | este commit | Worker que genera el PDF (la fila es la cola, cada 5 s), S3 en `empresas/<empresa>/certificados/<código>.pdf` con escritura condicional, descarga `GET /certificados/:codigo/pdf` que comprueba el hash, aviso D3 y punto de control de identidad D1. |
 
 Medido en local: 1,5 s desde la emisión hasta el PDF guardado. Sobrescribir en S3 responde 412 y modificar en la BD lo rechaza el trigger.
 

@@ -7,6 +7,9 @@ import type {
 } from '@apollo/shared/src/dtos/capsula.dto'
 import { materialApi } from './subidaMaterial'
 
+export const DURACION_MIN_CAPSULA_IA_SEG = 180
+export const DURACION_MAX_CAPSULA_IA_SEG = 300
+
 export { ErrorApi } from './subidaMaterial'
 
 export const capsulasApi = <T>(cursoId: string, ruta = '', method = 'GET', body?: unknown) =>
@@ -48,6 +51,17 @@ export function tiempo(segundos: number) {
     r = s % 60
   const dos = (n: number) => String(n).padStart(2, '0')
   return h ? `${h}:${dos(m)}:${dos(r)}` : `${m}:${dos(r)}`
+}
+export function tiempoPreciso(segundos: number) {
+  const totalMs = Math.round(segundos * 1000)
+  const h = Math.floor(totalMs / 3_600_000)
+  const m = Math.floor((totalMs % 3_600_000) / 60_000)
+  const sMs = totalMs % 60_000
+  const s = Math.floor(sMs / 1000)
+  const ms = sMs % 1000
+  const dos = (n: number) => String(n).padStart(2, '0')
+  const marca = `${dos(s)}.${String(ms).padStart(3, '0')}`
+  return h ? `${h}:${dos(m)}:${marca}` : `${m}:${marca}`
 }
 /** Acepta "1:15", "01:02:05" o "75"; null si no es válido. */
 export function leerTiempo(texto: string): number | null {

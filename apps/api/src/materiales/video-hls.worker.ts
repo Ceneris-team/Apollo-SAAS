@@ -46,6 +46,40 @@ export function rendicionesParaFuente(anchoFuente: number, altoFuente: number) {
   }));
 }
 
+export function claveAudioTranscripcion(prefijo: string) {
+  return `${prefijo}audio_transcripcion.wav`;
+}
+
+export function grupoAudioTranscripcion(outputBucket: string, prefijo: string) {
+  return {
+    Name: 'Audio para transcripción',
+    OutputGroupSettings: {
+      Type: 'FILE_GROUP_SETTINGS' as const,
+      FileGroupSettings: { Destination: `s3://${outputBucket}/${prefijo}audio` },
+    },
+    Outputs: [
+      {
+        NameModifier: '_transcripcion',
+        ContainerSettings: { Container: 'RAW' as const },
+        AudioDescriptions: [
+          {
+            AudioSourceName: 'Audio Selector 1',
+            CodecSettings: {
+              Codec: 'WAV' as const,
+              WavSettings: {
+                Format: 'RIFF' as const,
+                BitDepth: 16,
+                Channels: 1,
+                SampleRate: 16_000,
+              },
+            },
+          },
+        ],
+      },
+    ],
+  };
+}
+
 function claveSalida(empresaId: string, materialId: string, intento: number) {
   return `media/${empresaId}/${materialId}/v${intento}/`;
 }
@@ -146,6 +180,8 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
             empresaId: m.empresaId,
             videoJobId: m.videoJobId,
             videoIntentos: m.videoIntentos,
+            extension: m.extension,
+            tieneAudio: (m.metadatos as { tieneAudio?: boolean } | null)?.tieneAudio !== false,
           },
           mio,
         );
@@ -185,6 +221,13 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
                   : null,
               videoLeaseToken: null,
               videoIntentos: intentos,
+              ...(m.extension === 'mov' && intentos >= MAX_INTENTOS
+                ? {
+                    transcripcionEstado: 'ERROR' as const,
+                    transcripcionMotivo:
+                      'No se pudo preparar el audio del video para transcribirlo.',
+                  }
+                : {}),
             },
           }),
         );
@@ -262,6 +305,10 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
           : {}),
       };
     });
+    const grupoTranscripcion =
+      material.extension === 'mov' && audioHabilitado
+        ? grupoAudioTranscripcion(outputBucket, prefijo)
+        : null;
 
     const settings: CreateJobRequest['Settings'] = {
       TimecodeConfig: { Source: 'ZEROBASED' },
@@ -317,6 +364,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
             },
           ],
         },
+        ...(grupoTranscripcion ? [grupoTranscripcion] : []),
       ],
     };
 
@@ -348,7 +396,14 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
   }
 
   private async consultarTrabajo(
-    material: { id: string; empresaId: string; videoJobId: string; videoIntentos: number },
+    material: {
+      id: string;
+      empresaId: string;
+      videoJobId: string;
+      videoIntentos: number;
+      extension: string;
+      tieneAudio: boolean;
+    },
     mio: { id: string; videoLeaseToken: string },
   ) {
     let resultado;
@@ -380,6 +435,16 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
             videoThumbnailKey: thumbnailKey,
             videoLeaseHasta: null,
             videoLeaseToken: null,
+            transcripcionAudioKey:
+              material.extension === 'mov' && material.tieneAudio
+                ? claveAudioTranscripcion(prefijo)
+                : null,
+            ...(material.tieneAudio
+              ? {}
+              : {
+                  transcripcionEstado: 'NO_APLICA' as const,
+                  transcripcionMotivo: null,
+                }),
           },
         }),
       );
@@ -398,6 +463,12 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
             videoJobId: null,
             videoLeaseHasta: agotados ? null : new Date(Date.now() + REINTENTO_MS),
             videoLeaseToken: null,
+            ...(agotados && material.extension === 'mov'
+              ? {
+                  transcripcionEstado: 'ERROR' as const,
+                  transcripcionMotivo: 'No se pudo preparar el audio del video para transcribirlo.',
+                }
+              : {}),
           },
         }),
       );

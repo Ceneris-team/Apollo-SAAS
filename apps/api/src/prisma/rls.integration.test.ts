@@ -87,6 +87,21 @@ describe('PostgreSQL tenant RLS integration', () => {
           },
         }),
       );
+      await prisma.withTenantContext(empresaId, false, () =>
+        prisma!.usoIaModelo.create({
+          data: {
+            empresaId,
+            capacitacionId,
+            usuarioId,
+            proveedor: 'bedrock',
+            modelo: 'test-model',
+            operacion: 'TEST',
+            tokensEntrada: 10,
+            tokensSalida: 5,
+            costoUsd: '0.000001',
+          },
+        }),
+      );
     }
   });
 
@@ -94,6 +109,9 @@ describe('PostgreSQL tenant RLS integration', () => {
     const db = prisma;
     if (db) {
       await db.withTenantContext(null, true, async () => {
+        await db.usoIaModelo.deleteMany({
+          where: { empresaId: { in: [ids.empresaA, ids.empresaB] } },
+        });
         await db.pregunta.deleteMany({
           where: { empresaId: { in: [ids.empresaA, ids.empresaB] } },
         });
@@ -117,6 +135,12 @@ describe('PostgreSQL tenant RLS integration', () => {
     await prisma!.withTenantContext(ids.empresaA, false, async () => {
       const visibles = await prisma!.capacitacion.findMany({ select: { id: true } });
       expect(visibles.map(({ id }) => id)).toEqual([ids.capacitacionA]);
+      const usosVisibles = await prisma!.usoIaModelo.findMany({
+        select: { empresaId: true, capacitacionId: true },
+      });
+      expect(usosVisibles).toEqual([
+        { empresaId: ids.empresaA, capacitacionId: ids.capacitacionA },
+      ]);
 
       const directos = await prisma!.$queryRaw<{ id: string }[]>`
         SELECT "id" FROM "capacitaciones" WHERE "id" = ${ids.capacitacionB}::uuid
@@ -268,6 +292,20 @@ describe('PostgreSQL tenant RLS integration', () => {
     ]);
   });
 
+  it('forces tenant RLS on the AI usage ledger', async () => {
+    const controles = await prisma!.$queryRaw<
+      { rolbypassrls: boolean; relrowsecurity: boolean; relforcerowsecurity: boolean }[]
+    >`
+      SELECT r.rolbypassrls, c.relrowsecurity, c.relforcerowsecurity
+      FROM pg_roles AS r
+      JOIN pg_class AS c ON c.oid = 'usos_ia_modelo'::regclass
+      WHERE r.rolname = current_user
+    `;
+    expect(controles).toEqual([
+      { rolbypassrls: false, relrowsecurity: true, relforcerowsecurity: true },
+    ]);
+  });
+
   it('rejects writes that try to assign another tenant id', async () => {
     await expect(
       prisma!.withTenantContext(ids.empresaA, false, () =>
@@ -280,6 +318,23 @@ describe('PostgreSQL tenant RLS integration', () => {
             categoria: 'Integración',
             duracionMinutos: 1,
             intentos: 1,
+          },
+        }),
+      ),
+    ).rejects.toThrow();
+    await expect(
+      prisma!.withTenantContext(ids.empresaA, false, () =>
+        prisma!.usoIaModelo.create({
+          data: {
+            empresaId: ids.empresaB,
+            capacitacionId: ids.capacitacionB,
+            usuarioId: ids.usuarioB,
+            proveedor: 'bedrock',
+            modelo: 'test-model',
+            operacion: 'TEST',
+            tokensEntrada: 1,
+            tokensSalida: 1,
+            costoUsd: '0.000001',
           },
         }),
       ),
