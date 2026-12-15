@@ -1,3 +1,5 @@
+import { Logger, ServiceUnavailableException } from '@nestjs/common';
+import { chromium } from 'playwright';
 import { PDFDocument } from 'pdf-lib';
 import { DocumentosPdfService } from './documentos-pdf.service';
 import { plantillaCertificado, plantillaReporte, urlVerificacionCertificado } from './plantillas';
@@ -52,6 +54,33 @@ describe('plantillas de documentos oficiales', () => {
     expect(html).toContain('17 / 20');
     expect(html).toContain('Aprobada');
     expect(html).toContain('100%');
+  });
+});
+
+describe('DocumentosPdfService al arrancar sin Chromium', () => {
+  const entornoAnterior = process.env.NODE_ENV;
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    process.env.NODE_ENV = entornoAnterior;
+  });
+
+  it('fuera de producción deja arrancar la API y avisa en el log', async () => {
+    process.env.NODE_ENV = 'development';
+    jest.spyOn(chromium, 'launch').mockRejectedValueOnce(new Error("Executable doesn't exist"));
+    const aviso = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+
+    await expect(new DocumentosPdfService().onModuleInit()).resolves.toBeUndefined();
+    expect(aviso).toHaveBeenCalledWith(expect.stringContaining('playwright install chromium'));
+  });
+
+  it('en producción mantiene el fallo para que el despliegue no quede sin PDF', async () => {
+    process.env.NODE_ENV = 'production';
+    jest.spyOn(chromium, 'launch').mockRejectedValueOnce(new Error("Executable doesn't exist"));
+
+    await expect(new DocumentosPdfService().onModuleInit()).rejects.toBeInstanceOf(
+      ServiceUnavailableException,
+    );
   });
 });
 

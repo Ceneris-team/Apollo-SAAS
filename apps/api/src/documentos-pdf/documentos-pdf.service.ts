@@ -1,6 +1,7 @@
 import {
   GatewayTimeoutException,
   Injectable,
+  Logger,
   OnModuleDestroy,
   OnModuleInit,
   ServiceUnavailableException,
@@ -20,10 +21,23 @@ const LIMITE_GENERACION_MS = 8_500;
 
 @Injectable()
 export class DocumentosPdfService implements OnModuleInit, OnModuleDestroy {
+  private readonly logger = new Logger(DocumentosPdfService.name);
   private navegador: Promise<Browser> | null = null;
 
+  /**
+   * Calienta Chromium al arrancar. En producción, si no se puede iniciar, la API no levanta
+   * (mejor fallar el despliegue). Fuera de producción solo avisa: la API arranca igual y los
+   * PDF responden 503 hasta instalar el navegador (`pnpm --filter api exec playwright install chromium`).
+   */
   async onModuleInit() {
-    await this.obtenerNavegador(30_000);
+    try {
+      await this.obtenerNavegador(30_000);
+    } catch (error) {
+      if (process.env.NODE_ENV === 'production') throw error;
+      this.logger.warn(
+        'Chromium no está disponible: los PDF fallarán hasta ejecutar `pnpm --filter api exec playwright install chromium`.',
+      );
+    }
   }
 
   async certificado(codigo: string, datos: CertificadoPdfDatos) {
