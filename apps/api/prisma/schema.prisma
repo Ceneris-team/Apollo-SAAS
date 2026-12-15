@@ -63,6 +63,7 @@ model Empresa {
   preguntas          Pregunta[]
   movimientosIa      MovimientoCreditosIa[]
   usosIaModelo       UsoIaModelo[]
+  generacionesPaqueteIa GeneracionPaqueteIa[]
   avisosLimite       AvisoLimite[]
   notificaciones     Notificacion[]
   cambiosLimites     CambioLimitesEmpresa[]
@@ -287,6 +288,7 @@ model Usuario {
   notificaciones     Notificacion[]
   movimientosIa      MovimientoCreditosIa[]
   usosIaModelo       UsoIaModelo[]
+  generacionesPaqueteIa GeneracionPaqueteIa[]
   cambiosLimites     CambioLimitesEmpresa[]
   historialPuestos   HistorialPuesto[]      @relation("HistorialDelUsuario")
   cambiosDePuesto    HistorialPuesto[]      @relation("CambioPuestoPor")
@@ -525,6 +527,16 @@ enum EstadoCapacitacion {
   PUBLISHED
 }
 
+enum EstadoGeneracionPaqueteIa {
+  PENDIENTE
+  PROCESANDO
+  COMPLETADO
+  REVISION_MANUAL
+  ERROR
+
+  @@map("estado_generacion_paquete_ia")
+}
+
 model Capacitacion {
   asignacionesDirectas  AsignacionTrabajador[]
   observacionesRevision String?                  @map("observaciones_revision") @db.VarChar(2000)
@@ -535,6 +547,7 @@ model Capacitacion {
   capsulas              Capsula[]
   preguntas             Pregunta[]
   usosIaModelo          UsoIaModelo[]
+  generacionesPaqueteIa GeneracionPaqueteIa[]
   /// HU-19: control optimista del recorrido; sube en cada cambio de cápsulas.
   versionCapsulas       Int                      @default(0) @map("version_capsulas")
   permitirRetroceder    Boolean                  @default(true) @map("permitir_retroceder")
@@ -559,6 +572,26 @@ model Capacitacion {
 
   @@index([empresaId, creadoPorId, creadoEn])
   @@map("capacitaciones")
+}
+
+/// HU-23: paquete de contenido generado para revisión en borrador.
+model GeneracionPaqueteIa {
+  id              String                    @id @default(uuid()) @db.Uuid
+  empresaId       String                    @map("empresa_id") @db.Uuid
+  capacitacionId  String                    @map("capacitacion_id") @db.Uuid
+  usuarioId       String                    @map("usuario_id") @db.Uuid
+  trabajoId       String?                   @unique @map("trabajo_id") @db.Uuid
+  estado          EstadoGeneracionPaqueteIa @default(PENDIENTE)
+  resultado       Json?
+  motivo          String?                   @db.VarChar(1000)
+  creadoEn        DateTime                  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn   DateTime                  @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresa         Empresa                   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  capacitacion    Capacitacion              @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  usuario         Usuario                   @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  @@index([capacitacionId, creadoEn])
+  @@map("generaciones_paquete_ia")
 }
 
 /// HT-14: uso y costo estimado de cada llamada completada a un proveedor de IA.

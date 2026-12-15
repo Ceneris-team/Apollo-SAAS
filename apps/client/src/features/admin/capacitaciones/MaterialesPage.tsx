@@ -9,6 +9,7 @@ import {
   UploadCloud,
 } from 'lucide-react'
 import type { MaterialDto, MaterialesDto } from '@apollo/shared/src/dtos/material.dto'
+import type { PaqueteCapacitacionIa } from '@apollo/schemas'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
@@ -26,14 +27,22 @@ const nombres = {
   ERROR: 'Error',
   CANCELADO: 'Cancelado',
 }
+type EstadoPaqueteIa = {
+  id?: string
+  estado: 'NO_INICIADA' | 'PENDIENTE' | 'PROCESANDO' | 'COMPLETADO' | 'REVISION_MANUAL' | 'ERROR'
+  motivo?: string | null
+  resultado?: PaqueteCapacitacionIa
+}
 export function MaterialesPage({ cursoId }: { cursoId: string }) {
   const sesion = obtenerUsuarioSesion()
   const permitido = sesion?.role === 'SUPERVISOR' || sesion?.role === 'ADMINISTRADOR_EMPRESA'
   const base = `/api/capacitaciones/${cursoId}/materiales`
   const [data, setData] = useState<MaterialesDto | null>(null)
+  const [paqueteIa, setPaqueteIa] = useState<EstadoPaqueteIa>({ estado: 'NO_INICIADA' })
   const [error, setError] = useState('')
   const [aviso, setAviso] = useState('')
   const [ocupado, setOcupado] = useState(false)
+  const [iniciandoPaquete, setIniciandoPaquete] = useState(false)
   const [seleccionado, setSeleccionado] = useState<File | null>(null)
   const [reanudar, setReanudar] = useState<MaterialDto | null>(null)
   const [progreso, setProgreso] = useState({ porcentaje: 0, texto: '', bytes: 0 })
@@ -43,13 +52,19 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
   const clienteId = useRef<string>(crypto.randomUUID())
   const refrescar = useCallback(async () => {
     try {
-      const r = await materialApi<MaterialesDto>(base)
-      if (montado.current) setData(r)
+      const [r, paquete] = await Promise.all([
+        materialApi<MaterialesDto>(base),
+        materialApi<EstadoPaqueteIa>(`/api/capacitaciones/${cursoId}/paquete-ia`),
+      ])
+      if (montado.current) {
+        setData(r)
+        setPaqueteIa(paquete)
+      }
     } catch (e) {
       if (montado.current)
         setError(e instanceof Error ? e.message : 'No se pudo consultar el material.')
     }
-  }, [base])
+  }, [base, cursoId])
   useEffect(() => {
     montado.current = true
     if (!permitido) return
@@ -73,6 +88,33 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
     return () => window.removeEventListener('beforeunload', avisar)
   }, [ocupado])
   const editable = data && ['DRAFT', 'OBSERVED'].includes(data.capacitacion.estado)
+  const materialesListos =
+    !!data?.materiales.length &&
+    data.materiales.every(
+      (m) =>
+        m.estado === 'LISTO' &&
+        (['pdf', 'ppt', 'pptx'].includes(m.extension.toLowerCase())
+          ? m.renderEstado === 'LISTO'
+          : m.transcripcionEstado === 'LISTO'),
+    )
+  const generacionActiva = ['PENDIENTE', 'PROCESANDO'].includes(paqueteIa.estado)
+
+  async function generarPaquete() {
+    if (iniciandoPaquete || generacionActiva) return
+    setError('')
+    setIniciandoPaquete(true)
+    try {
+      const estado = await materialApi<EstadoPaqueteIa>(
+        `/api/capacitaciones/${cursoId}/paquete-ia`,
+        'POST',
+      )
+      setPaqueteIa(estado)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo iniciar la generación.')
+    } finally {
+      setIniciandoPaquete(false)
+    }
+  }
 
   function elegir(file: File | undefined) {
     if (!file || !data || ocupado) return
@@ -449,6 +491,189 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                   </li>
                 ))}
               </ul>
+            )}
+          </section>
+          <section
+            className="rounded-ds-card border border-ds-border bg-ds-surface p-6"
+            aria-labelledby="paquete-ia-heading"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 id="paquete-ia-heading" className="text-lg font-semibold text-ds-text">
+                  Paquete de capacitación con IA
+                </h2>
+                <p className="mt-1 text-sm text-ds-text-secondary">
+                  Genera un borrador con resumen, cápsulas, preguntas, escenarios y juegos sugeridos
+                  a partir del texto de tus materiales.
+                </p>
+              </div>
+              {editable &&
+                paqueteIa.estado !== 'COMPLETADO' &&
+                paqueteIa.estado !== 'REVISION_MANUAL' && (
+                  <Button
+                    disabled={!materialesListos || ocupado || generacionActiva || iniciandoPaquete}
+                    onClick={() => void generarPaquete()}
+                  >
+                    {generacionActiva || iniciandoPaquete ? (
+                      <>
+                        <LoaderCircle className="animate-spin" />
+                        Generando…
+                      </>
+                    ) : (
+                      'Generar con IA'
+                    )}
+                  </Button>
+                )}
+            </div>
+            {paqueteIa.estado === 'NO_INICIADA' && (
+              <p className="mt-4 text-sm text-ds-text-secondary">
+                {materialesListos
+                  ? 'El material está listo. Puedes iniciar la generación.'
+                  : 'Completa el procesamiento de todos los archivos antes de generar.'}
+              </p>
+            )}
+            {paqueteIa.estado === 'PENDIENTE' && (
+              <p role="status" className="mt-4 text-sm text-ds-text-secondary">
+                Generación en cola. El contenido aparecerá aquí cuando esté listo.
+              </p>
+            )}
+            {paqueteIa.estado === 'PROCESANDO' && (
+              <p
+                role="status"
+                className="mt-4 flex items-center gap-2 text-sm text-ds-text-secondary"
+              >
+                <LoaderCircle className="size-4 animate-spin" aria-hidden />
+                Generando el borrador en segundo plano…
+              </p>
+            )}
+            {paqueteIa.estado === 'ERROR' && (
+              <div className="mt-4">
+                <Alerta>
+                  {paqueteIa.motivo ?? 'La generación falló. Puedes volver a intentarlo.'}
+                </Alerta>
+                {editable && (
+                  <Button
+                    className="mt-3"
+                    variante="outline"
+                    disabled={!materialesListos || ocupado}
+                    onClick={() => void generarPaquete()}
+                  >
+                    <RefreshCw />
+                    Reintentar generación
+                  </Button>
+                )}
+              </div>
+            )}
+            {paqueteIa.estado === 'REVISION_MANUAL' && (
+              <Alerta>
+                La IA devolvió un formato inválido después de un reintento. Se requiere revisión
+                manual. {paqueteIa.motivo}
+              </Alerta>
+            )}
+            {paqueteIa.estado === 'COMPLETADO' && paqueteIa.resultado && (
+              <div className="mt-5 space-y-4">
+                <p
+                  role="status"
+                  className="rounded-ds-control bg-ds-accent-subtle p-3 text-sm text-ds-accent"
+                >
+                  Borrador listo para revisión; todavía no está publicado.
+                </p>
+                <p className="text-sm text-ds-text">{paqueteIa.resultado.resumen}</p>
+                <section>
+                  <h3 className="font-semibold text-ds-text">
+                    Cápsulas y preguntas ({paqueteIa.resultado.capsulas.length})
+                  </h3>
+                  <div className="mt-3 space-y-3">
+                    {paqueteIa.resultado.capsulas.map((capsula) => (
+                      <article
+                        key={`${capsula.materialId}-${capsula.titulo}`}
+                        className="rounded-ds-control border border-ds-border p-4"
+                      >
+                        <h4 className="font-medium text-ds-text">{capsula.titulo}</h4>
+                        <p className="mt-1 text-sm text-ds-text-secondary">{capsula.resumen}</p>
+                        <p className="mt-1 text-xs text-ds-text-secondary">
+                          Material:{' '}
+                          {data.materiales.find((m) => m.id === capsula.materialId)?.nombre ??
+                            capsula.materialId}
+                          {capsula.video &&
+                            ` · Video ${capsula.video.inicioSeg}s–${capsula.video.finSeg}s`}
+                          {capsula.diapositivas &&
+                            ` · Diapositivas ${capsula.diapositivas.desde}–${capsula.diapositivas.hasta}`}
+                        </p>
+                        <ul className="mt-3 space-y-3">
+                          {capsula.preguntas.map((pregunta) => (
+                            <li key={pregunta.id} className="text-sm text-ds-text">
+                              <p className="font-medium">
+                                {pregunta.questionText}
+                                {pregunta.videoSecond !== undefined &&
+                                  ` (${pregunta.videoSecond}s)`}
+                              </p>
+                              <ul className="mt-1 list-inside list-disc text-ds-text-secondary">
+                                {pregunta.options.map((opcion) => (
+                                  <li key={opcion.id}>
+                                    {opcion.text}
+                                    {pregunta.correctOptionIds.includes(opcion.id) &&
+                                      ' (respuesta correcta)'}
+                                  </li>
+                                ))}
+                              </ul>
+                              <p className="mt-1 text-ds-text-secondary">
+                                Explicación: {pregunta.explanation}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+                <section>
+                  <h3 className="font-semibold text-ds-text">
+                    Escenarios ({paqueteIa.resultado.escenarios.length})
+                  </h3>
+                  <div className="mt-3 grid gap-3 md:grid-cols-2">
+                    {paqueteIa.resultado.escenarios.map((escenario, index) => (
+                      <article
+                        key={`${index}-${escenario.situacion}`}
+                        className="rounded-ds-control border border-ds-border p-4"
+                      >
+                        <h4 className="font-medium text-ds-text">{escenario.situacion}</h4>
+                        <ul className="mt-2 space-y-2 text-sm text-ds-text-secondary">
+                          {escenario.opciones.map((opcion, opcionIndex) => (
+                            <li key={`${opcionIndex}-${opcion.eleccion}`}>
+                              <strong className="text-ds-text">{opcion.eleccion}</strong>
+                              <span> — {opcion.consecuencia}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+                <section>
+                  <h3 className="font-semibold text-ds-text">
+                    Juegos sugeridos ({paqueteIa.resultado.juegos.length})
+                  </h3>
+                  <div className="mt-3 grid gap-3 md:grid-cols-2">
+                    {paqueteIa.resultado.juegos.map((juego, index) => (
+                      <article
+                        key={`${index}-${juego.titulo}`}
+                        className="rounded-ds-control border border-ds-border p-4"
+                      >
+                        <h4 className="font-medium text-ds-text">{juego.titulo}</h4>
+                        <p className="mt-1 text-sm text-ds-text-secondary">{juego.descripcion}</p>
+                        <ol className="mt-2 list-inside list-decimal space-y-1 text-sm text-ds-text-secondary">
+                          {juego.pasos.map((paso, pasoIndex) => (
+                            <li key={`${pasoIndex}-${paso.texto}`}>
+                              {paso.texto} — {paso.explicacion}
+                            </li>
+                          ))}
+                        </ol>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              </div>
             )}
           </section>
         </>

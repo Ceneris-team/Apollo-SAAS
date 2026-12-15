@@ -210,6 +210,8 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'CapacitacionesController.evaluar': administrador,
   'CapacitacionesController.sugerir': administrador,
+  'CapacitacionesController.generarPaquete': administradorOSupervisor,
+  'CapacitacionesController.estadoPaquete': administradorOSupervisor,
   'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
   'EspaciosController.capacitaciones': {
     roles: ['SUPERVISOR'],
