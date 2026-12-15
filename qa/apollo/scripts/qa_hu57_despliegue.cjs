@@ -1,0 +1,5 @@
+// CP-570: se emite con las variables que deja docker-compose / CDK sin video HLS y se lee el QR del PDF. CP-572: el contenedor no tiene el logo en su disco
+const {id,sql,fin,sesion,pedir,finalizar,esperarPdf,ok,fs,resumen}=require('./qa_hu57_lib.cjs'),{spawn}=require('child_process'),leer=require('./qa_hu57_leer_qr.cjs')
+;(async()=>{const api=spawn('node',[__dirname+'/qa_hu57_api.cjs'],{stdio:'ignore',env:{...process.env,HU57_ENV:JSON.stringify({CERTIFICADOS_URL_BASE:'',PUBLIC_APP_URL:'https://apollo.qa.test'})}});try{for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,500));try{if((await fetch('http://127.0.0.1:3159/api/')).ok)break}catch{}}
+ const k=await sesion('trab14'),r=await finalizar(k,1,10);await esperarPdf(r.j.codigo);const d=await pedir(k,'GET',`/certificados/${r.j.codigo}/pdf`),f=__dirname+'/despliegue.pdf';fs.writeFileSync(f,d.b);const q=await leer(f)
+ ok(570,'con PUBLIC_APP_URL=https://apollo.qa.test el QR del PDF apunta a esa dirección',q.texto.startsWith('https://apollo.qa.test/'),'QR leído: '+q.texto);resumen()}finally{api.kill('SIGKILL');await fin()}})().catch(e=>{console.error(e);process.exit(1)})
