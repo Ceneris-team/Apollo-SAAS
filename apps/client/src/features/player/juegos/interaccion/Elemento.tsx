@@ -1,17 +1,19 @@
 import { useDraggable } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
 import { GripVertical } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 import { useInteraccion } from './tipos'
 
 export function Elemento({
   id,
   etiqueta,
   children,
+  refSeleccion,
 }: {
   id: string
   etiqueta: string
   children?: ReactNode
+  refSeleccion?: Ref<HTMLButtonElement>
 }) {
   const { seleccionado, seleccionar } = useInteraccion()
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, isDragging } =
@@ -25,6 +27,7 @@ export function Elemento({
       style={{ transform: CSS.Translate.toString(transform) }}
     >
       <button
+        ref={refSeleccion}
         type="button"
         className="ht18-control ht18-seleccionar"
         aria-label={etiqueta}

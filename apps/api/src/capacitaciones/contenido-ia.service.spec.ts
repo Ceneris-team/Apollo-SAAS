@@ -16,7 +16,14 @@ describe('Generación de fichas y créditos de IA', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     ai.completar.mockReset();
+    jest.replaceProperty(process, 'env', {
+      ...process.env,
+      CAPACITACION_IA_URL: undefined,
+      CAPACITACION_IA_MODELO: undefined,
+    });
   });
+
+  afterEach(() => jest.restoreAllMocks());
 
   it('valida la ficha y descuenta créditos de la empresa de la sesión', async () => {
     const ficha = {
@@ -85,5 +92,28 @@ describe('Generación de fichas y créditos de IA', () => {
     });
     expect(ai.completar).toHaveBeenCalledTimes(1);
     expect(creditos.devolver).toHaveBeenCalledWith('consumo');
+  });
+
+  it('guarda y devuelve la salida original de la IA para que el worker la valide después', async () => {
+    const crudo = '{ "ficha": {}, salida incompleta';
+    ai.completar.mockResolvedValue(crudo);
+    const guardar = jest.fn(async (json: string) => ({ id: 'previa', json }));
+    await expect(
+      servicio.previsualizarPropuesta('empresa', 'administrador', 'Trabajo en altura', guardar),
+    ).resolves.toEqual({ id: 'previa', json: crudo });
+    expect(ai.completar).toHaveBeenCalledTimes(1);
+    expect(guardar).toHaveBeenCalledWith(crudo);
+    expect(creditos.devolver).not.toHaveBeenCalled();
+  });
+
+  it('envía al proveedor el JSON original y los errores de Zod cuando el worker pide la corrección', async () => {
+    ai.completar.mockResolvedValue('{"corregido":true}');
+    await expect(
+      servicio.corregirPropuesta('empresa', 'administrador', 'Altura', '{}', 'ficha: obligatoria'),
+    ).resolves.toBe('{"corregido":true}');
+    const { messages } = ai.completar.mock.calls[0][0];
+    expect(messages).toContainEqual({ role: 'assistant', content: '{}' });
+    expect(messages.at(-1)?.content).toContain('ficha: obligatoria');
+    expect(creditos.consumir).not.toHaveBeenCalled();
   });
 });

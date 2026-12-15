@@ -3,6 +3,7 @@ import { iconosJuego } from '@apollo/schemas'
 import { juegoFetch } from './juegosApi'
 import { CapsulasCapacitacionModal } from '../../trabajador/CapsulasCapacitacionModal'
 import { Modal } from '../../../shared/components/ui/Modal'
+import { CargaContenido } from '../../../shared/components/ui/Carga'
 
 const JuegoVistaPrevia = lazy(() => import('./JuegoTrabajadorPage'))
 
@@ -92,7 +93,7 @@ export default function JuegoAutorPage({
       </a>
       <h1 className="text-2xl font-semibold">Configurar juego</h1>
       {error && <p role="alert">{error}</p>}
-      {!cargado && !error && <p role="status">Cargando revisión…</p>}
+      {!cargado && !error && <CargaContenido mensaje="Cargando revisión…" />}
       {cargado && (
         <>
           {mensaje && <p role="status">{mensaje}</p>}
@@ -167,7 +168,7 @@ export default function JuegoAutorPage({
               ancho={1200}
               onCerrar={() => setPrevia(false)}
             >
-              <Suspense fallback={<p role="status">Cargando actividad…</p>}>
+              <Suspense fallback={<CargaContenido mensaje="Cargando actividad…" />}>
                 <JuegoVistaPrevia cursoId={cursoId} capsulaId={capsulaId} vistaPrevia />
               </Suspense>
             </Modal>

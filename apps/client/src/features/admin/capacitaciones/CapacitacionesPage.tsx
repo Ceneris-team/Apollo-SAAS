@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import type { TrabajoPropuestaIaDto } from '@apollo/shared/src/dtos/propuesta-ia.dto'
 import {
   BarChart3,
   BookOpen,
@@ -30,6 +32,7 @@ import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { apiFetch, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { abrirEnAplicacion, navegarEnAplicacion } from '../../../shared/lib/navegacion'
+import { SeguimientoPropuestaIa } from './SeguimientoPropuestaIa'
 
 const inicial = {
   titulo: '',
@@ -70,9 +73,32 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
   const [guardando, setGuardando] = useState(false)
   const [exito, setExito] = useState('')
   const [tema, setTema] = useState('')
-  const [generando, setGenerando] = useState(false)
-  const [errorIa, setErrorIa] = useState('')
-  const solicitandoIa = useRef(false)
+  const [propuesta, setPropuesta] = useState<{ id: string; json: string; ejemplo: boolean }>()
+  const [generandoPrevia, setGenerandoPrevia] = useState<'ia' | 'ejemplo' | null>(null)
+  const claveTrabajo = `apollo-propuesta-ia:${sesion?.tenantId}:${sesion?.id}`
+  const [trabajoId, setTrabajoId] = useState(() => sessionStorage.getItem(claveTrabajo))
+  const seguimiento = useQuery({
+    queryKey: ['propuesta-ia', claveTrabajo, trabajoId],
+    enabled: asistida && Boolean(trabajoId) && sesion?.role === 'ADMINISTRADOR_EMPRESA',
+    queryFn: ({ signal }) =>
+      apiFetch(`/api/capacitaciones/propuestas-ia/${trabajoId}`, {
+        cache: 'no-store',
+        signal,
+      }).then(leer<TrabajoPropuestaIaDto>),
+    refetchInterval: ({ state }) => {
+      const paso = state.data?.paso
+      return paso === 'COMPLETO' || paso === 'FALLIDO' || state.error ? false : 1000
+    },
+    retry: false,
+  })
+  const generando = Boolean(
+    asistida &&
+    trabajoId &&
+    !seguimiento.error &&
+    seguimiento.data?.paso !== 'COMPLETO' &&
+    seguimiento.data?.paso !== 'FALLIDO',
+  )
+  const cursoCreado = asistida ? seguimiento.data?.cursoId : undefined
   // HU-12: el inicio del administrador enlaza aquí con ?estado=IN_REVIEW.
   const [filtro, setFiltro] = useState<'TODAS' | EstadoCapacitacion>(() => {
     const estado = new URLSearchParams(window.location.search).get('estado')
@@ -100,41 +126,68 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
     return () => {
       vigente = false
     }
-  }, [permitido])
+  }, [permitido, cursoCreado])
   useEffect(() => {
     if (abierto) formulario.current?.querySelector('input')?.focus()
   }, [abierto])
 
-  async function sugerir(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (solicitandoIa.current || !tema.trim()) return
-    solicitandoIa.current = true
-    setGenerando(true)
-    setErrorIa('')
+  async function cargarPrevia(ejemplo: boolean) {
+    if (generando || generandoPrevia || (!ejemplo && !tema.trim())) return
     setExito('')
+    setError('')
+    setGenerandoPrevia(ejemplo ? 'ejemplo' : 'ia')
     try {
-      const propuesta = await leer<CrearCapacitacionRequestDto>(
-        await apiFetch('/api/capacitaciones/sugerir-con-ia', {
+      const previa = await leer<{ id: string; json: string }>(
+        await apiFetch('/api/capacitaciones/propuestas-ia/vista-previa', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ tema: tema.trim() }),
+          body: JSON.stringify(ejemplo ? { ejemplo: true } : { tema: tema.trim() }),
         }),
       )
-      setDatos({
-        titulo: propuesta.titulo,
-        descripcion: propuesta.descripcion,
-        categoria: propuesta.categoria,
-        duracionMinutos: String(propuesta.duracionMinutos),
-        notaMinima: String(propuesta.notaMinima ?? 11),
-        intentos: String(propuesta.intentos),
-      })
-      setErrores({})
-      setAbierto(true)
+      if (!previa?.id || typeof previa.json !== 'string') {
+        throw new Error('El servidor no devolvió una vista previa de la propuesta.')
+      }
+      setPropuesta({ ...previa, ejemplo })
     } catch (fallo) {
-      setErrorIa(fallo instanceof Error ? fallo.message : 'No se pudo generar la propuesta.')
+      setError(
+        fallo instanceof TypeError
+          ? 'No se pudo conectar con el servicio de generación.'
+          : fallo instanceof Error
+            ? fallo.message
+            : 'No se pudo generar la propuesta.',
+      )
     } finally {
-      setGenerando(false)
-      solicitandoIa.current = false
+      setGenerandoPrevia(null)
+    }
+  }
+
+  async function validarPropuesta() {
+    if (!propuesta || enviando.current) return
+    enviando.current = true
+    setGuardando(true)
+    setError('')
+    try {
+      const { id } = await leer<{ id: string }>(
+        await apiFetch('/api/capacitaciones/propuestas-ia', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ vistaPreviaId: propuesta.id }),
+        }),
+      )
+      setTrabajoId(id)
+      sessionStorage.setItem(claveTrabajo, id)
+      setPropuesta(undefined)
+    } catch (fallo) {
+      setError(
+        fallo instanceof TypeError
+          ? 'No se pudo conectar con el servicio de validación.'
+          : fallo instanceof Error
+            ? fallo.message
+            : 'No se pudo enviar la propuesta a validación.',
+      )
+    } finally {
+      setGuardando(false)
+      enviando.current = false
     }
   }
 
@@ -220,11 +273,12 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
                 : 'Gestiona las capacitaciones de tu empresa.'}
           </p>
         </div>
-        {!abierto && (
+        {!abierto && !propuesta && (
           <Button
-            disabled={cargando || generando}
+            disabled={cargando || Boolean(generandoPrevia)}
             onClick={() => {
               setAbierto(true)
+              setPropuesta(undefined)
               setExito('')
               setErrores({})
             }}
@@ -235,28 +289,90 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
         )}
       </div>
       {error && <Alerta>{error}</Alerta>}
-      {asistida && !abierto && (
-        <form onSubmit={sugerir} className="space-y-4 rounded-ds-card bg-ds-surface p-6">
-          {errorIa && <Alerta>{errorIa}</Alerta>}
+      {asistida && trabajoId && (
+        <SeguimientoPropuestaIa
+          trabajo={seguimiento.data}
+          fallo={seguimiento.error?.message}
+          consultando={seguimiento.isFetching}
+          recuperar={() => void seguimiento.refetch()}
+        />
+      )}
+      {asistida && !abierto && !propuesta && (
+        <form
+          onSubmit={(evento) => {
+            evento.preventDefault()
+            void cargarPrevia(false)
+          }}
+          className="space-y-4 rounded-ds-card bg-ds-surface p-6"
+        >
           <Field
             id="tema-ia"
             label="Tema de la capacitación"
-            ayuda="Describe el objetivo y a quién va dirigida."
+            ayuda="Incluye el tema, el objetivo y a quién va dirigida la capacitación."
           >
             <textarea
               id="tema-ia"
               required
               maxLength={1000}
-              disabled={generando}
+              disabled={generando || Boolean(generandoPrevia)}
               value={tema}
               onChange={(e) => setTema(e.target.value)}
               className={claseControl + ' h-28 py-3'}
             />
           </Field>
-          <Button type="submit" cargando={generando} disabled={!tema.trim()}>
-            Generar propuesta
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              type="submit"
+              cargando={generandoPrevia === 'ia'}
+              disabled={generando || Boolean(generandoPrevia) || !tema.trim()}
+            >
+              Generar propuesta
+            </Button>
+            <Button
+              type="button"
+              variante="outline"
+              cargando={generandoPrevia === 'ejemplo'}
+              disabled={generando || Boolean(generandoPrevia)}
+              onClick={() => void cargarPrevia(true)}
+            >
+              Cargar examen de prueba
+            </Button>
+          </div>
         </form>
+      )}
+      {propuesta && (
+        <section
+          className="min-w-0 space-y-4 rounded-ds-card bg-ds-surface p-6"
+          aria-label="Vista previa de la propuesta"
+        >
+          <div>
+            <h2 className="text-lg font-semibold">
+              {propuesta.ejemplo
+                ? 'Vista previa del examen de prueba'
+                : 'Vista previa del JSON generado'}
+            </h2>
+            <p className="text-sm text-ds-text-secondary">
+              {propuesta.ejemplo
+                ? 'Este ejemplo se valida sin llamar a un proveedor de IA.'
+                : 'Revisa la salida de la IA antes de enviarla al worker.'}
+            </p>
+          </div>
+          <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-ds-control bg-ds-secondary p-4 text-sm">
+            {propuesta.json}
+          </pre>
+          <div className="flex flex-wrap justify-end gap-3">
+            <Button
+              variante="secondary"
+              disabled={guardando}
+              onClick={() => setPropuesta(undefined)}
+            >
+              Volver
+            </Button>
+            <Button cargando={guardando} onClick={() => void validarPropuesta()}>
+              Validar y crear borrador
+            </Button>
+          </div>
+        </section>
       )}
       {exito && (
         <p role="status" className="rounded-ds-control bg-ds-accent-subtle p-4 text-ds-accent">
@@ -323,6 +439,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
               disabled={guardando}
               onClick={() => {
                 setAbierto(false)
+                setPropuesta(undefined)
                 setDatos(inicial)
                 setErrores({})
               }}

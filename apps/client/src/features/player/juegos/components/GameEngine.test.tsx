@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test, vi } from 'vitest'
 import fixtures from '../../../../../../worker/fixtures/plantillas-juego.json'
 import { GameEngine } from './GameEngine'
@@ -70,7 +71,43 @@ test('envía la finalización después de renderizar la última página del PDF'
   expect(onComplete).not.toHaveBeenCalled()
   fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
   await screen.findByRole('img', { name: 'Página 2 del PDF' })
-  expect(onComplete).toHaveBeenCalledExactlyOnceWith({ lastPage: 2 })
+  await waitFor(() => expect(onComplete).toHaveBeenCalledExactlyOnceWith({ lastPage: 2 }))
+})
+
+test.each([
+  ['true_false', 'La salida debe estar libre.', 'Verdadero', 'Falso'],
+  ['decision_scenario', 'Hay materiales en la salida. ¿Qué haces?', 'Avisar', 'Ignorar'],
+])('completa %s con teclado', async (templateId, enunciado, primera, segunda) => {
+  const user = userEvent.setup()
+  const onComplete = vi.fn()
+  render(
+    <GameEngine
+      onComplete={onComplete}
+      payload={{
+        templateId,
+        version: '1.0',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'a', texto: primera },
+            { id: 'b', texto: segunda },
+          ],
+          items: [{ id: 'paso', texto: enunciado, opcionesIds: ['a', 'b'] }],
+        },
+      }}
+    />,
+  )
+
+  const confirmar = screen.getByRole<HTMLButtonElement>('button', { name: 'Confirmar respuesta' })
+  expect(confirmar.disabled).toBe(true)
+  await user.tab()
+  await user.keyboard('[ArrowRight]')
+  expect(screen.getByRole<HTMLInputElement>('radio', { name: segunda }).checked).toBe(true)
+  expect(onComplete).not.toHaveBeenCalled()
+  await user.tab()
+  expect(document.activeElement).toBe(confirmar)
+  await user.keyboard('[Enter]')
+  expect(onComplete).toHaveBeenCalledExactlyOnceWith([{ itemId: 'paso', opcionId: 'b' }])
 })
 
 test('muestra solo los errores devueltos con su respuesta y explicación', () => {

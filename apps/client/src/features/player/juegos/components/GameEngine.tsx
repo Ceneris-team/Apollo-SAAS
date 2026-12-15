@@ -2,6 +2,7 @@ import { gameContractSchema, gameTemplateKey, getPublicGameSchema } from '@apoll
 import type { GameContract } from '@apollo/schemas'
 import { Suspense, useRef } from 'react'
 import type { ComponentType } from 'react'
+import { CargaContenido } from '../../../../shared/components/ui/Carga'
 import { TemplateRegistry } from '../engine/TemplateRegistry'
 import type { TemplateProps } from '../engine/TemplateRegistry'
 
@@ -39,7 +40,7 @@ export function GameEngine({
   }
 
   return (
-    <Suspense fallback={<p role="status">Cargando actividad…</p>}>
+    <Suspense fallback={<CargaContenido mensaje="Cargando actividad…" />}>
       <GameSession
         key={JSON.stringify(activity.data)}
         activity={activity.data}

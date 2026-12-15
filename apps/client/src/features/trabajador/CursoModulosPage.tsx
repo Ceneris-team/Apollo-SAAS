@@ -17,15 +17,15 @@ import type {
 import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
 import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
+import { CargaContenido } from '../../shared/components/ui/Carga'
 import { cn } from '../../shared/lib/cn'
 import { apiFetch, RUTA_PERFIL } from '../../shared/lib/sesion'
-import { cargarMisCapacitaciones, fechaCorta, nota } from './misCapacitaciones'
+import { cargarMisCapacitaciones, nota, rutaCursoTrabajador } from './misCapacitaciones'
+import { PlazoCurso } from './PlazoCurso'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 
-export const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
+const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
   `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas?consulta=1`
-
-export const rutaCursoTrabajador = (cursoId: string) => `/trabajador/capacitaciones/${cursoId}`
 
 type Capsula = CapsulasDeMiCapacitacionDto['capsulas'][number]
 
@@ -107,9 +107,7 @@ export function CursoModulosPage({
   if (!recorrido || !paso)
     return (
       <TrabajadorLayout>
-        <p role="status" className="py-10 text-center text-sm text-ds-text-secondary">
-          Cargando la capacitación…
-        </p>
+        <CargaContenido mensaje="Cargando la capacitación…" />
       </TrabajadorLayout>
     )
 
@@ -142,13 +140,15 @@ export function CursoModulosPage({
       <div className="flex flex-col gap-5">
         <header className="apollo-destacada flex flex-wrap items-center gap-x-6 gap-y-4 rounded-ds-card px-6 py-5">
           <div className="min-w-0 flex-1">
-            <p className="text-[13px] text-strong-muted">
-              Capacitación
-              {curso?.fechaLimite && !aprobada && ` · vence el ${fechaCorta(curso.fechaLimite)}`}
-            </p>
+            <p className="text-[13px] text-strong-muted">Capacitación</p>
             <h1 className="mt-0.5 break-words text-[20px] font-bold leading-7 tracking-[-0.015em]">
               {recorrido.titulo}
             </h1>
+            {curso?.fechaLimite && !aprobada && !curso.soloConsulta && (
+              <div className="mt-2 text-[13px]">
+                <PlazoCurso fecha={curso.fechaLimite} destacado />
+              </div>
+            )}
           </div>
           <div className="flex w-full items-center gap-3 sm:w-64">
             <span className="whitespace-nowrap text-[13px] text-strong-muted">

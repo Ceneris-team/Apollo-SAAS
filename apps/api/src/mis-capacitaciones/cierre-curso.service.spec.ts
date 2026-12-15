@@ -1,4 +1,5 @@
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
+import type { UsuarioSesion } from '../auth/decoradores';
 import type { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../generated/prisma/client';
 import {
@@ -94,6 +95,7 @@ test('solo devuelve el nombre, curso, fecha y estado en la consulta pública', a
   const db = {
     withTenantContext: (_empresa: null, _plataforma: boolean, action: () => unknown) => action(),
     certificado: { findUnique },
+    certificadoAnterior: { findUnique: jest.fn().mockResolvedValue(null) },
   } as unknown as PrismaService;
   const servicio = new CierreCursoService(db);
   await expect(servicio.verificar('3fe3b588-9ca6-4b09-a379-876fc103eab8')).resolves.toEqual({
@@ -107,6 +109,7 @@ test('solo devuelve el nombre, curso, fecha y estado en la consulta pública', a
     nombreCompleto: true,
     capacitacionTitulo: true,
     aprobadoEn: true,
+    reemplazadoPor: { select: { codigo: true } },
   });
   findUnique.mockResolvedValue(null);
   await expect(servicio.verificar('3fe3b588-9ca6-4b09-a379-876fc103eab8')).rejects.toThrow(
@@ -193,7 +196,10 @@ test('entrega la copia emitida con documento, nota y firmas solo al titular o su
     empresaRazonSocial: 'Empresa Demo SAC',
     firmas,
   });
-  const db = { certificado: { findFirst } } as unknown as PrismaService;
+  const db = {
+    certificado: { findFirst },
+    certificadoAnterior: { findFirst: jest.fn().mockResolvedValue(null) },
+  } as unknown as PrismaService;
   const servicio = new CierreCursoService(db);
   const trabajador = {
     id: 'titular',
@@ -266,6 +272,7 @@ describe('finalizar y el certificado', () => {
       envioIdentidad: {
         findFirst: jest.fn().mockResolvedValue(verificada ? { usuarioId: trabajador.id } : null),
       },
+      firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
       usuario: {
         findUniqueOrThrow: jest.fn().mockResolvedValue({
           nombres: 'Ana María',
@@ -460,6 +467,7 @@ test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo
     envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
     pregunta: { findMany: jest.fn().mockResolvedValue([]) },
     eventoAprendizaje: { findMany: jest.fn().mockResolvedValue([]) },
+    firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     usuario: {
       findUniqueOrThrow: jest.fn().mockResolvedValue({
         nombres: 'Juan',
@@ -549,6 +557,7 @@ test('HU-46 D1: las preguntas del video se califican con el primer intento regis
     pregunta: { findMany: jest.fn().mockResolvedValue([{ id: PREGUNTA, capsulaId: VIDEO }]) },
     eventoAprendizaje: { findMany: eventos },
     envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
+    firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     usuario: {
       findUniqueOrThrow: jest.fn().mockResolvedValue({
         nombres: 'Juan',
@@ -679,4 +688,81 @@ test('HU-46 D1: en un intento nuevo solo cuentan los eventos desde que empezó',
     }),
   ).rejects.toThrow(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
   expect(eventos.mock.calls[0][0].where.ocurridoEn).toEqual({ gte: reiniciadoEn });
+});
+
+test('reemite solo con firmas distintas y enlaza el certificado anterior', async () => {
+  const anterior = {
+    codigo: 'anterior',
+    empresaId: 'empresa',
+    usuarioId: 'trabajador',
+    capacitacionId: 'curso',
+    nombreCompleto: 'Trabajador Demo',
+    capacitacionTitulo: 'Bloqueo',
+    aprobadoEn: new Date('2026-12-11T18:00:00.000Z'),
+    nota: 18,
+    empresaRazonSocial: 'Empresa Demo',
+    plantillaVersion: 1,
+    firmas: [{ nombre: 'Firmante', imagenUrl: 'data:image/png;base64,AQID' }],
+  };
+  const findMany = jest
+    .fn()
+    .mockResolvedValueOnce([
+      { firma: { nombre: 'Firmante', cargo: '', imagen: Buffer.from([1, 2, 3]) } },
+    ])
+    .mockResolvedValue([
+      { firma: { nombre: 'Firmante nuevo', cargo: '', imagen: Buffer.from([4]) } },
+    ]);
+  const create = jest.fn().mockResolvedValue({ codigo: 'nuevo' });
+  const update = jest.fn();
+  const tx = {
+    $executeRaw: jest.fn(),
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+    capacitacion: { findFirst: jest.fn().mockResolvedValue({ id: 'curso' }) },
+    avanceCapacitacion: {
+      findFirst: jest.fn().mockResolvedValue({ id: 'avance', certificado: anterior }),
+      update,
+    },
+    firmaCapacitacion: { findMany },
+    envioIdentidad: {
+      findFirst: jest
+        .fn()
+        .mockResolvedValueOnce(null)
+        .mockResolvedValue({ usuarioId: 'trabajador' }),
+    },
+    certificado: { create },
+  };
+  const db = {
+    $transaction: (fn: (client: typeof tx) => unknown) => fn(tx),
+  } as unknown as PrismaService;
+  const servicio = new CierreCursoService(db);
+  const admin = {
+    id: 'admin',
+    empresaId: 'empresa',
+    rol: 'ADMINISTRADOR_EMPRESA',
+  } as UsuarioSesion;
+  await expect(servicio.reemitir(admin, 'curso', 'trabajador')).resolves.toEqual({
+    codigo: 'anterior',
+    reemitido: false,
+  });
+  await expect(servicio.reemitir(admin, 'curso', 'trabajador')).rejects.toThrow(
+    'Verifica la identidad del trabajador antes de reemitir el certificado.',
+  );
+  expect(create).not.toHaveBeenCalled();
+  await expect(servicio.reemitir(admin, 'curso', 'trabajador')).resolves.toEqual({
+    codigo: 'nuevo',
+    reemitido: true,
+  });
+  expect(create).toHaveBeenCalledWith(
+    expect.objectContaining({
+      data: expect.objectContaining({
+        reemplazaCodigo: 'anterior',
+        nota: 18,
+        firmas: [{ nombre: 'Firmante nuevo', imagenUrl: 'data:image/png;base64,BA==' }],
+      }),
+    }),
+  );
+  expect(update).toHaveBeenCalledWith({
+    where: { id: 'avance' },
+    data: { certificadoCodigo: 'nuevo' },
+  });
 });

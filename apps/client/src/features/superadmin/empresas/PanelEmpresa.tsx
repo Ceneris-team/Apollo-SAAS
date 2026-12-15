@@ -4,6 +4,8 @@ import type { EmpresaListadoDto } from '@apollo/shared/src/dtos/empresa.dto'
 import type { UsuarioListadoDto } from '@apollo/shared/src/dtos/usuario.dto'
 import { EditarUsuarioModal } from '../../admin/usuarios/EditarUsuarioModal'
 import { ReactivarCursoModal } from '../../admin/capacitaciones/ReactivarCursoModal'
+import { ConfiguracionCertificado } from '../../firmas/ConfiguracionCertificado'
+import { Modal } from '../../../shared/components/ui/Modal'
 import { ActionMenu } from '../../../shared/components/ui/ActionMenu'
 import { Button } from '../../../shared/components/ui/Button'
 import {
@@ -72,6 +74,7 @@ export function PanelEmpresa({
   const [intento, setIntento] = useState(0)
   const [paraEditar, setParaEditar] = useState<UsuarioListadoDto | null>(null)
   const [cursoParaReactivar, setCursoParaReactivar] = useState<{ id: string; titulo: string }>()
+  const [cursoParaConfigurar, setCursoParaConfigurar] = useState<{ id: string; titulo: string }>()
   const [paraCambiarEstado, setParaCambiarEstado] = useState<UsuarioListadoDto | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [errorAccion, setErrorAccion] = useState<string | null>(null)
@@ -268,6 +271,9 @@ export function PanelEmpresa({
                 <td className={claseCelda}>{curso.duracionMinutos} min</td>
                 <td className={claseCelda}>{ESTADOS[curso.estado]}</td>
                 <td className={`${claseCelda} text-right`}>
+                  <Button variante="outline" onClick={() => setCursoParaConfigurar(curso)}>
+                    Configuración
+                  </Button>
                   {curso.estado === 'PUBLISHED' && (
                     <Button variante="outline" onClick={() => setCursoParaReactivar(curso)}>
                       <RotateCcw /> Reactivar curso
@@ -278,6 +284,17 @@ export function PanelEmpresa({
             ))}
         </DataTable>
       </DataPanel>
+      {cursoParaConfigurar && (
+        <Modal
+          abierto
+          titulo="Configuración del curso"
+          subtitulo={cursoParaConfigurar.titulo}
+          ancho={520}
+          onCerrar={() => setCursoParaConfigurar(undefined)}
+        >
+          <ConfiguracionCertificado cursoId={cursoParaConfigurar.id} empresaId={empresa.id} />
+        </Modal>
+      )}
       {cursoParaReactivar && (
         <ReactivarCursoModal
           curso={cursoParaReactivar}

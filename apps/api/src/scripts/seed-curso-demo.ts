@@ -15,9 +15,6 @@ interface OpcionesSeed {
 }
 
 export async function sembrarCursoDemo(db: PrismaService, opciones: OpcionesSeed) {
-  const capsulas = new CapsulasService(db);
-  const juegos = new JuegosService(db);
-  const preguntas = new PreguntasService(db);
   const revision = new RevisionCursoService(db);
 
   return db.withTenantContext(null, true, () =>
@@ -66,50 +63,7 @@ export async function sembrarCursoDemo(db: PrismaService, opciones: OpcionesSeed
           data: { ...demo.curso, empresaId: empresa.id, creadoPorId: autor.id },
         }));
 
-      if (!existente) {
-        let versionCapsulas = curso.versionCapsulas;
-        const capsulasCreadas = new Map<number, string>();
-        for (const [indice, plantilla] of demo.capsulas.entries()) {
-          const recorrido = await capsulas.crear(autor, curso.id, {
-            titulo: plantilla.titulo,
-            tipo: plantilla.tipo,
-            version: versionCapsulas,
-            ...(plantilla.descripcion ? { descripcion: plantilla.descripcion } : {}),
-            ...(plantilla.tipo === 'DIAPOSITIVAS' ? { pantalla: plantilla.contenido } : {}),
-          });
-          versionCapsulas = recorrido.version;
-          const capsula = recorrido.capsulas.at(-1)!;
-          capsulasCreadas.set(indice + 1, capsula.id);
-          if ('juego' in plantilla)
-            await juegos.guardar(autor, curso.id, capsula.id, plantilla.juego);
-        }
-
-        let versionPreguntas = curso.versionPreguntas;
-        for (const plantilla of demo.preguntas) {
-          const capsulaId =
-            plantilla.capsula === null ? null : capsulasCreadas.get(plantilla.capsula);
-          if (capsulaId === undefined)
-            throw new Error('La pregunta apunta a una cápsula inexistente.');
-          const banco = await preguntas.crear(autor, curso.id, {
-            tipo: plantilla.tipo,
-            enunciado: plantilla.enunciado,
-            explicacion: plantilla.explicacion,
-            capsulaId,
-            segundo: plantilla.segundo,
-            version: versionPreguntas,
-            ...(plantilla.tipo === 'VERDADERO_FALSO'
-              ? {
-                  esVerdadera: plantilla.opciones.some(
-                    (opcion) => opcion.id === 'v' && opcion.correcta,
-                  ),
-                }
-              : {
-                  opciones: plantilla.opciones.map(({ texto, correcta }) => ({ texto, correcta })),
-                }),
-          });
-          versionPreguntas = banco.version;
-        }
-      }
+      if (!existente) await crearRecorridoDemo(db, autor, curso);
 
       if (trabajador) await revision.asignar(autor, curso.id, trabajador.id, true);
 
@@ -123,6 +77,57 @@ export async function sembrarCursoDemo(db: PrismaService, opciones: OpcionesSeed
       return { id: curso.id, estado, creado: !existente, trabajador: trabajador?.usuario };
     }),
   );
+}
+
+export async function crearRecorridoDemo(
+  db: PrismaService,
+  autor: UsuarioSesion,
+  curso: { id: string; versionCapsulas: number; versionPreguntas: number },
+  plantillaCurso: {
+    capsulas: readonly (typeof demo.capsulas)[number][];
+    preguntas: readonly (typeof demo.preguntas)[number][];
+  } = demo,
+) {
+  const capsulas = new CapsulasService(db);
+  const juegos = new JuegosService(db);
+  const preguntas = new PreguntasService(db);
+  let versionCapsulas = curso.versionCapsulas;
+  const capsulasCreadas = new Map<number, string>();
+  for (const [indice, plantilla] of plantillaCurso.capsulas.entries()) {
+    const recorrido = await capsulas.crear(autor, curso.id, {
+      titulo: plantilla.titulo,
+      tipo: plantilla.tipo,
+      version: versionCapsulas,
+      ...(plantilla.descripcion ? { descripcion: plantilla.descripcion } : {}),
+      ...(plantilla.tipo === 'DIAPOSITIVAS' ? { pantalla: plantilla.contenido } : {}),
+    });
+    versionCapsulas = recorrido.version;
+    const capsula = recorrido.capsulas.at(-1)!;
+    capsulasCreadas.set(indice + 1, capsula.id);
+    if ('juego' in plantilla) await juegos.guardar(autor, curso.id, capsula.id, plantilla.juego);
+  }
+
+  let versionPreguntas = curso.versionPreguntas;
+  for (const plantilla of plantillaCurso.preguntas) {
+    const capsulaId = plantilla.capsula === null ? null : capsulasCreadas.get(plantilla.capsula);
+    if (capsulaId === undefined) throw new Error('La pregunta apunta a una cápsula inexistente.');
+    const banco = await preguntas.crear(autor, curso.id, {
+      tipo: plantilla.tipo,
+      enunciado: plantilla.enunciado,
+      explicacion: plantilla.explicacion,
+      capsulaId,
+      segundo: plantilla.segundo,
+      version: versionPreguntas,
+      ...(plantilla.tipo === 'VERDADERO_FALSO'
+        ? {
+            esVerdadera: plantilla.opciones.some((opcion) => opcion.id === 'v' && opcion.correcta),
+          }
+        : {
+            opciones: plantilla.opciones.map(({ texto, correcta }) => ({ texto, correcta })),
+          }),
+    });
+    versionPreguntas = banco.version;
+  }
 }
 
 async function ejecutar() {

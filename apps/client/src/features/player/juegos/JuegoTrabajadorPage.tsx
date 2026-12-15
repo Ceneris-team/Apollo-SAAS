@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { juegoFetch } from './juegosApi'
 import { GameEngine } from './components/GameEngine'
 import { GameReview } from './components/GameReview'
+import { CargaContenido } from '../../../shared/components/ui/Carga'
 
 interface JuegoAbierto {
   revisionId: string
@@ -130,7 +131,7 @@ export default function JuegoTrabajadorPage({
           Reintentar envío
         </button>
       )}
-      {!juego && !fallo && <p role="status">Cargando juego…</p>}
+      {!juego && !fallo && <CargaContenido mensaje="Cargando juego…" />}
       {!juego && fallo && (
         <button type="button" className="curso-boton w-fit" onClick={reiniciar}>
           Reintentar

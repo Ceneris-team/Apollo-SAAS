@@ -394,6 +394,19 @@ describe('certificados inmutables (PostgreSQL)', () => {
             intentos: 1,
           },
         });
+        if (nota === 19) {
+          const firma = await tx.firmaCertificado.create({
+            data: {
+              empresaId,
+              nombre: 'Firmante',
+              cargo: 'Instructor',
+              imagen: new Uint8Array([1, 2, 3]),
+            },
+          });
+          await tx.firmaCapacitacion.create({
+            data: { empresaId, capacitacionId: curso.id, firmaId: firma.id, orden: 1 },
+          });
+        }
         await tx.avanceCapacitacion.create({
           data: {
             usuarioId,
@@ -417,7 +430,13 @@ describe('certificados inmutables (PostgreSQL)', () => {
         select: {
           mejorNota: true,
           certificado: {
-            select: { codigo: true, nota: true, aprobadoEn: true, capacitacionTitulo: true },
+            select: {
+              codigo: true,
+              nota: true,
+              aprobadoEn: true,
+              capacitacionTitulo: true,
+              firmas: true,
+            },
           },
         },
       });
@@ -428,6 +447,16 @@ describe('certificados inmutables (PostgreSQL)', () => {
           nota,
           aprobadoEn,
           capacitacionTitulo: 'Curso ' + nota,
+          firmas:
+            nota === 19
+              ? [
+                  {
+                    nombre: 'Firmante',
+                    cargo: 'Instructor',
+                    imagenUrl: 'data:image/png;base64,AQID',
+                  },
+                ]
+              : [],
         });
       }
       expect(await tx.certificado.count({ where: { usuarioId } })).toBe(3);
