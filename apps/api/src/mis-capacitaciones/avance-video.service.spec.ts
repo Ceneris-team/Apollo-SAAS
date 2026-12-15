@@ -32,6 +32,9 @@ describe('HU45: avance del video del trabajador', () => {
   const tx = {
     avanceCapsula: { createMany: jest.fn(), update: jest.fn() },
     avanceCapacitacion: { createMany: jest.fn(), updateMany: jest.fn() },
+    // HU-46: preguntas del video y respuestas correctas del intento.
+    pregunta: { findMany: jest.fn() },
+    eventoAprendizaje: { findMany: jest.fn() },
     $queryRaw: jest.fn(),
   };
   const db = {
@@ -41,20 +44,24 @@ describe('HU45: avance del video del trabajador', () => {
     capsula: { findFirst: jest.fn() },
     avanceCapacitacion: { findFirst: jest.fn() },
     avanceCapsula: { findUnique: jest.fn() },
+    pregunta: { findMany: jest.fn() },
+    eventoAprendizaje: { findMany: jest.fn() },
     $transaction: jest.fn((fn: (t: typeof tx) => unknown) => fn(tx)),
   };
   let servicio: AvanceVideoService;
+  /** Primera consulta: la capacitación visible; segunda: si está asignada hoy. */
+  const armar = () =>
+    db.capacitacion.findFirst
+      .mockReset()
+      .mockResolvedValueOnce({ id: CURSO, empresaId: 'empresa', intentos: 3 })
+      .mockImplementationOnce(() => Promise.resolve(vigente));
 
   beforeEach(() => {
     jest.clearAllMocks();
     db.usuario.findFirst.mockResolvedValue({ puestoId: 'operario' });
     db.historialPuesto.findMany.mockResolvedValue([]);
     vigente = { id: CURSO };
-    // Primera consulta: la capacitación visible; segunda: si está asignada hoy.
-    db.capacitacion.findFirst
-      .mockReset()
-      .mockResolvedValueOnce({ id: CURSO, empresaId: 'empresa', intentos: 3 })
-      .mockImplementationOnce(() => Promise.resolve(vigente));
+    armar();
     db.capsula.findFirst.mockResolvedValue({
       tipo: 'VIDEO',
       contenido: { inicioSeg: 10, finSeg: 610 },
@@ -62,8 +69,12 @@ describe('HU45: avance del video del trabajador', () => {
     });
     db.avanceCapacitacion.findFirst.mockResolvedValue(null);
     db.avanceCapsula.findUnique.mockResolvedValue(null);
+    db.pregunta.findMany.mockResolvedValue([]);
+    db.eventoAprendizaje.findMany.mockResolvedValue([]);
     fila = { segundo_maximo: 100, ultimo_reporte_en: t0, completada_en: null };
     tx.$queryRaw.mockImplementation(() => Promise.resolve(fila ? [fila] : []));
+    tx.pregunta.findMany.mockResolvedValue([]);
+    tx.eventoAprendizaje.findMany.mockResolvedValue([]);
     servicio = new AvanceVideoService(db as unknown as PrismaService);
   });
 
@@ -241,6 +252,92 @@ describe('HU45: avance del video del trabajador', () => {
         MSJ_SIN_AVANCE,
       );
       expect(db.$transaction).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('HU-46: preguntas pendientes en el video', () => {
+    it('el avance no pasa de la primera pregunta sin responder', async () => {
+      tx.pregunta.findMany.mockResolvedValue([
+        { id: 'p1', segundo: 110 },
+        { id: 'p2', segundo: 200 },
+      ]);
+      await expect(servicio.registrar(sesion, CURSO, CAPSULA, 125, mas(25))).resolves.toEqual({
+        segundoMaximo: 110.5,
+        completada: false,
+      });
+      expect(tx.avanceCapsula.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ segundoMaximo: 110.5 }),
+        }),
+      );
+    });
+
+    it('una pregunta respondida bien ya no frena el avance', async () => {
+      tx.pregunta.findMany.mockResolvedValue([
+        { id: 'p1', segundo: 110 },
+        { id: 'p2', segundo: 200 },
+      ]);
+      tx.eventoAprendizaje.findMany.mockResolvedValue([{ preguntaId: 'p1' }]);
+      await expect(servicio.registrar(sesion, CURSO, CAPSULA, 125, mas(25))).resolves.toEqual({
+        segundoMaximo: 125,
+        completada: false,
+      });
+      expect(tx.eventoAprendizaje.findMany).toHaveBeenCalledWith({
+        where: {
+          usuarioId: sesion.id,
+          capsulaId: CAPSULA,
+          tipo: 'RESPUESTA_PREGUNTA_VIDEO',
+          correcta: true,
+        },
+        select: { preguntaId: true },
+      });
+    });
+
+    it('con una pregunta pendiente al final, el video no se completa', async () => {
+      fila = { segundo_maximo: 600, ultimo_reporte_en: t0, completada_en: null };
+      tx.pregunta.findMany.mockResolvedValue([{ id: 'p9', segundo: 609 }]);
+      await expect(servicio.registrar(sesion, CURSO, CAPSULA, 610, mas(15))).resolves.toEqual({
+        segundoMaximo: 609.5,
+        completada: false,
+      });
+      expect(tx.avanceCapsula.update.mock.calls[0][0].data).not.toHaveProperty('completadaEn');
+    });
+
+    it('un video completo con una pregunta agregada después no cuenta y retoma en ella', async () => {
+      db.avanceCapsula.findUnique.mockResolvedValue({ segundoMaximo: 610, completadaEn: t0 });
+      db.pregunta.findMany.mockResolvedValue([{ id: 'nueva', segundo: 300 }]);
+      await expect(servicio.obtener(sesion, CURSO, CAPSULA)).resolves.toEqual({
+        segundoMaximo: 300.5,
+        completada: false,
+        registra: true,
+      });
+    });
+
+    it('con la pregunta respondida, un video completo sigue siéndolo', async () => {
+      db.avanceCapsula.findUnique.mockResolvedValue({ segundoMaximo: 610, completadaEn: t0 });
+      db.pregunta.findMany.mockResolvedValue([{ id: 'nueva', segundo: 300 }]);
+      db.eventoAprendizaje.findMany.mockResolvedValue([{ preguntaId: 'nueva' }]);
+      await expect(servicio.obtener(sesion, CURSO, CAPSULA)).resolves.toEqual({
+        segundoMaximo: 610,
+        completada: true,
+        registra: true,
+      });
+    });
+
+    it('al registrar, un video ya completo con una pregunta pendiente no se da por completo', async () => {
+      fila = { segundo_maximo: 610, ultimo_reporte_en: t0, completada_en: t0 };
+      tx.pregunta.findMany.mockResolvedValue([{ id: 'nueva', segundo: 300 }]);
+      await expect(servicio.registrar(sesion, CURSO, CAPSULA, 305, mas(10))).resolves.toEqual({
+        segundoMaximo: 610,
+        completada: false,
+      });
+      // Respondida: vuelve a contar como completo.
+      tx.eventoAprendizaje.findMany.mockResolvedValue([{ preguntaId: 'nueva' }]);
+      armar();
+      await expect(servicio.registrar(sesion, CURSO, CAPSULA, 320, mas(30))).resolves.toEqual({
+        segundoMaximo: 610,
+        completada: true,
+      });
     });
   });
 });
