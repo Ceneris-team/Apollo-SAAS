@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises';
 import type { JobProcessor, JobProcessorRegistry } from '../jobs/job-processor.registry';
 import type { PrismaService } from '../prisma/prisma.service';
 import type { AlmacenMaterial } from '../materiales/almacen';
@@ -12,10 +13,18 @@ const CURSO_ID = 'e4722386-659e-4524-8fd3-a01a3dab6cf6';
 const USUARIO_ID = '8af6a45e-93f6-4bdb-af13-9606543463e3';
 const GENERACION_ID = '79529f41-ef58-437d-aef4-e853f3c1dc34';
 const MATERIAL_ID = 'f960ace8-2c60-43ea-b779-a6ef09f110da';
+const supervisor = {
+  id: USUARIO_ID,
+  email: null,
+  usuario: 'supervisor',
+  empresaId: EMPRESA_ID,
+  rol: 'SUPERVISOR',
+} satisfies UsuarioSesion;
 
 function crearServicio() {
   const curso = { id: CURSO_ID, empresaId: EMPRESA_ID, estado: 'DRAFT' };
   const tx = {
+    $queryRaw: jest.fn().mockResolvedValue([curso]),
     capacitacion: {
       findFirst: jest
         .fn()
@@ -37,7 +46,11 @@ function crearServicio() {
       create: jest.fn().mockResolvedValue({ id: 'pregunta-id' }),
     },
     juegoRevision: { create: jest.fn().mockResolvedValue({ id: 'juego-id' }) },
-    generacionPaqueteIa: { update: jest.fn().mockResolvedValue({}) },
+    generacionPaqueteIa: {
+      findFirst: jest.fn().mockResolvedValue(null),
+      create: jest.fn().mockResolvedValue({ id: GENERACION_ID }),
+      update: jest.fn().mockResolvedValue({}),
+    },
   };
   const db = {
     capacitacion: { findFirst: jest.fn().mockResolvedValue(curso) },
@@ -80,25 +93,17 @@ function crearServicio() {
     creditos as unknown as CreditosIaService,
     almacen as unknown as AlmacenMaterial,
   );
-  return { servicio, db, tx, jobs, processors, ai, creditos };
+  return { servicio, db, tx, jobs, processors, ai, creditos, almacen };
 }
 
 describe('PaqueteIaService', () => {
   it('encola la generación después de verificar materiales procesados', async () => {
     const { servicio, db, jobs } = crearServicio();
 
-    await expect(
-      servicio.iniciar(
-        {
-          id: USUARIO_ID,
-          email: null,
-          usuario: 'supervisor',
-          empresaId: EMPRESA_ID,
-          rol: 'SUPERVISOR',
-        } satisfies UsuarioSesion,
-        CURSO_ID,
-      ),
-    ).resolves.toEqual({ id: GENERACION_ID, estado: 'PENDIENTE' });
+    await expect(servicio.iniciar(supervisor, CURSO_ID)).resolves.toEqual({
+      id: GENERACION_ID,
+      estado: 'PENDIENTE',
+    });
 
     expect(db.materialCapacitacion.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ where: { capacitacionId: CURSO_ID, empresaId: EMPRESA_ID } }),
@@ -107,6 +112,60 @@ describe('PaqueteIaService', () => {
       'GENERAR_PAQUETE_CAPACITACION',
       expect.objectContaining({ capacitacionId: CURSO_ID, empresaId: EMPRESA_ID }),
     );
+  });
+
+  it.each(['PENDIENTE', 'PROCESANDO', 'COMPLETADO'])(
+    'bloquea otra generación si el curso tiene un paquete en estado %s',
+    async (estado) => {
+      const { servicio, tx, jobs } = crearServicio();
+      tx.generacionPaqueteIa.findFirst.mockResolvedValue({ estado });
+
+      await expect(servicio.iniciar(supervisor, CURSO_ID)).rejects.toMatchObject({ status: 409 });
+      expect(tx.generacionPaqueteIa.findFirst).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({ capacitacionId: CURSO_ID, empresaId: EMPRESA_ID }),
+        }),
+      );
+      expect(tx.generacionPaqueteIa.create).not.toHaveBeenCalled();
+      expect(jobs.encolar).not.toHaveBeenCalled();
+    },
+  );
+
+  it('rechaza el documento sin texto antes de consumir créditos o llamar a la IA', async () => {
+    const { servicio, db, processors, ai, creditos, almacen } = crearServicio();
+    db.materialCapacitacion.findMany.mockResolvedValue([
+      {
+        id: MATERIAL_ID,
+        nombre: 'escaneado.pdf',
+        estado: 'LISTO',
+        extension: 'pdf',
+        renderEstado: 'LISTO',
+        render: { prefijo: 'documentos/demo/' },
+      },
+    ]);
+    almacen.existe.mockResolvedValue(100);
+    almacen.descargar.mockImplementation((_clave: string, ruta: string) =>
+      writeFile(ruta, JSON.stringify({ paginas: ['', '   ', null] })),
+    );
+    servicio.onModuleInit();
+    const [, procesar] = processors.register.mock.calls[0] as [string, JobProcessor];
+
+    await procesar(
+      {
+        generacionId: GENERACION_ID,
+        capacitacionId: CURSO_ID,
+        empresaId: EMPRESA_ID,
+        usuarioId: USUARIO_ID,
+      },
+      { jobId: GENERACION_ID, attempt: 1 },
+    );
+
+    expect(creditos.consumir).not.toHaveBeenCalled();
+    expect(ai.completar).not.toHaveBeenCalled();
+    expect(db.generacionPaqueteIa.update).toHaveBeenLastCalledWith({
+      where: { id: GENERACION_ID },
+      data: { estado: 'ERROR', motivo: 'No se pudo extraer texto del material "escaneado.pdf".' },
+    });
   });
 
   it('intenta una vez más ante salida inválida y deja la generación para revisión manual', async () => {

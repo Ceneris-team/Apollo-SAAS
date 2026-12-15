@@ -3,10 +3,11 @@ import { randomUUID } from 'node:crypto';
 import { reportarError } from '../observabilidad/reportar';
 import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenCertificados, clavePdf, hashPdf } from './almacen';
-import { ConfiguracionCertificadoService, urlVerificacion } from './configuracion.service';
+import { ConfiguracionCertificadoService } from './configuracion.service';
 import { firmasCertificado } from './emision';
 import { cargarLogoPng } from './imagenes';
 import { renderCertificadoPdf } from './plantilla';
+import { origenVerificacionCertificados, urlVerificacion } from './url-verificacion';
 
 /** CA1: el PDF debe estar listo antes de 1 minuto desde la aprobación. */
 export const META_GENERACION_MS = 60_000;
@@ -41,6 +42,10 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
 
   onModuleInit() {
     if (!this.almacen.disponible() || process.env.CERTIFICADOS_WORKER === 'false') return;
+    if (!origenVerificacionCertificados()) {
+      this.logger.warn('Configura una URL pública de certificados. Los PDF quedarán pendientes.');
+      return;
+    }
     this.timer = setInterval(() => {
       void this.tick().catch((e) => {
         reportarError(e, { etapa: 'certificados_cola' });
@@ -60,7 +65,7 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
 
   /** Procesa hasta POR_VUELTA certificados pendientes. Devuelve cuántos tomó. */
   async tick() {
-    if (this.ocupado) return 0;
+    if (this.ocupado || !origenVerificacionCertificados()) return 0;
     this.ocupado = true;
     let tomados = 0;
     try {

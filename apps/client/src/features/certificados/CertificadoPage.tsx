@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   BadgeCheck,
   Download,
-  FileQuestion,
   Printer,
   ScanLine,
   Search,
@@ -26,6 +25,7 @@ type Certificado = { nombre: string; curso: string; fecha: string }
 type Verificacion = Certificado & { estado: string }
 type Documento = Certificado & {
   pdfServidor?: boolean
+  urlVerificacion?: string
   nota: number | null
   estado?: 'Reemplazado'
   firmas?: Firma[]
@@ -106,7 +106,6 @@ export default function CertificadoPage({
   const [errorDescarga, setErrorDescarga] = useState('')
   const tarjeta = useRef<HTMLElement>(null)
   const base = `/certificados/${encodeURIComponent(codigo)}`
-  const url = new URL(base, window.location.origin).href
   const volver = obtenerUsuarioSesion()?.role === 'TRABAJADOR' && (
     <nav aria-label="Navegación del trabajador" className="cert-acciones cert-volver">
       <a className="cert-enlace-accion" href="/trabajador/capacitaciones">
@@ -137,11 +136,14 @@ export default function CertificadoPage({
 
   const valido = consulta && 'resultado' in consulta ? consulta.resultado : undefined
   const certificado = documento && valido && 'nota' in valido ? valido : undefined
+  const urlQr = certificado?.urlVerificacion
+  const exportacionLocal = certificado?.pdfServidor === false
   useCelebrarCertificado(certificado ? codigo : undefined)
   useEffect(() => {
-    if (!certificado) return
+    setQr('')
+    if (!urlQr) return
     let vigente = true
-    void toDataURL(url, { width: 240, margin: 2 })
+    void toDataURL(urlQr, { width: 240, margin: 2 })
       .then((imagen) => {
         if (vigente) setQr(imagen)
       })
@@ -152,7 +154,7 @@ export default function CertificadoPage({
     return () => {
       vigente = false
     }
-  }, [certificado, url])
+  }, [urlQr])
 
   async function preparar(accion: 'descargar' | 'imprimir') {
     if (!tarjeta.current || descargando) return
@@ -160,8 +162,7 @@ export default function CertificadoPage({
     setErrorDescarga('')
     try {
       if (accion === 'imprimir') await imprimirCertificado(tarjeta.current)
-      else if (certificado && 'pdfServidor' in certificado && certificado.pdfServidor === false)
-        await descargarCertificadoLocal(tarjeta.current, codigo, 'PDF')
+      else if (exportacionLocal) await descargarCertificadoLocal(tarjeta.current, codigo, 'PDF')
       else await descargarCertificado(codigo)
     } catch (error) {
       setErrorDescarga(
@@ -226,7 +227,7 @@ export default function CertificadoPage({
           <div className="cert-descargas">
             <button
               type="button"
-              disabled={!qr || descargando}
+              disabled={(exportacionLocal && !qr) || descargando}
               onClick={() => void preparar('descargar')}
             >
               <Download size={17} aria-hidden />{' '}
@@ -244,6 +245,11 @@ export default function CertificadoPage({
           >
             <Printer size={17} aria-hidden /> Imprimir
           </button>
+          {!urlQr && (
+            <p className="cert-alerta" role="status">
+              El QR requiere una dirección pública de verificación. Comunícate con el administrador.
+            </p>
+          )}
           {errorDescarga && (
             <p className="cert-alerta cert-descarga-error" role="alert">
               {errorDescarga}
@@ -271,13 +277,7 @@ export default function CertificadoPage({
             </p>
           </>
         ) : error === 'no-encontrado' ? (
-          <>
-            <p className="cert-alerta">
-              <FileQuestion size={20} aria-hidden /> Este certificado no pudo verificarse.
-            </p>
-            <h1>Certificado no disponible</h1>
-            <p>Certificado no encontrado. Revisa el código o vuelve a escanear el QR.</p>
-          </>
+          <h1>Certificado no encontrado</h1>
         ) : (
           <>
             <h1>Verificación de certificados</h1>

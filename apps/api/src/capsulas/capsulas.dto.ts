@@ -48,7 +48,7 @@ class RangoCapsulaDto {
   @IsOptional() @IsInt() @Min(1) desde?: number;
   @IsOptional() @IsInt() @Min(1) hasta?: number;
   /** Versión del recorrido que vio el cliente; si no coincide, 409. */
-  @IsOptional() @IsInt() @Min(0) version?: number;
+  @ValidateIf((_, v) => v !== undefined) @IsInt() @Min(0) version?: number;
 }
 
 export class CrearCapsulaDto extends RangoCapsulaDto {
@@ -63,7 +63,7 @@ export class CrearCapsulaDto extends RangoCapsulaDto {
 }
 
 export class ActualizarCapsulaDto extends RangoCapsulaDto {
-  @IsOptional()
+  @ValidateIf((_, v) => v !== undefined)
   @Transform(trim)
   @IsString()
   @IsNotEmpty()
@@ -90,8 +90,8 @@ export class ReordenarCapsulasDto {
 }
 
 export class VersionDto {
-  @IsOptional()
-  @Transform(({ value }) => (value === undefined ? undefined : Number(value)))
+  @ValidateIf((_, v) => v !== undefined)
+  @Transform(({ value }) => (typeof value === 'string' && value.trim() ? Number(value) : value))
   @IsInt()
   @Min(0)
   version?: number;

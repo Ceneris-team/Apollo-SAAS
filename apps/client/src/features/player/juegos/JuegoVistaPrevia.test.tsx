@@ -3,6 +3,7 @@ import { cleanup, configure, fireEvent, render, screen, within } from '@testing-
 import { afterEach, expect, test, vi } from 'vitest'
 import { CapsulasCapacitacionModal } from '../../trabajador/CapsulasCapacitacionModal'
 import { apiFetch } from '../../../shared/lib/sesion'
+import JuegoTrabajadorPage from './JuegoTrabajadorPage'
 import { juegoFetch } from './juegosApi'
 
 // Con toda la suite en paralelo el juego tarda más en montarse: se espera hasta 5 s.
@@ -91,3 +92,45 @@ test.each(['admin', 'supervisor'] as const)(
     )
   },
 )
+
+test('usa los textos de la revisión calificada al abrir un intento anterior', async () => {
+  vi.mocked(juegoFetch).mockResolvedValueOnce({
+    revisionId: 'nueva',
+    payload: {
+      templateId: 'drag_drop_blocks',
+      version: '1.0',
+      config: { pointsPerHit: 1, passingScore: 3, requireCompletion: true },
+      data: { steps: [{ id: 'd', texto: 'Nuevo' }] },
+    },
+    resultadoAnterior: {
+      score: 1,
+      maxScore: 3,
+      passed: false,
+      answers: ['a', 'c', 'b'],
+      review: [
+        {
+          itemId: 'c',
+          item: 'Verificar',
+          userAnswer: 'Posición 2',
+          correctAnswer: 'Posición 3',
+          explanation: 'Motivo',
+        },
+      ],
+      pasos: [
+        { id: 'a', texto: 'Cortar' },
+        { id: 'b', texto: 'Bloquear' },
+        { id: 'c', texto: 'Verificar' },
+      ],
+    },
+  })
+  render(<JuegoTrabajadorPage cursoId="curso" capsulaId="capsula" />)
+  const lista = await screen.findByRole('list', { name: 'Posiciones verificadas' })
+  const textos = within(lista)
+    .getAllByRole('listitem')
+    .map((elemento) => elemento.textContent)
+  expect(textos).toEqual([
+    'Posición 1 · Cortar · Correcta',
+    'Posición 2 · Verificar · Incorrecta',
+    'Posición 3 · Bloquear · Correcta',
+  ])
+})

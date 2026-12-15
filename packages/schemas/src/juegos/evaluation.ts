@@ -90,6 +90,7 @@ export interface EvaluatedGame {
   passed: boolean
   answers: string[] | { lastPage: number } | RespuestaSeleccion
   review: GameReviewItem[]
+  pasos?: { id: string; texto: string }[]
 }
 
 function shuffle<T>(items: readonly T[], random: () => number): T[] {

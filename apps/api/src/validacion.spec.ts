@@ -1,5 +1,10 @@
 import { BadRequestException } from '@nestjs/common';
-import { CrearCapsulaDto, ReordenarCapsulasDto } from './capsulas/capsulas.dto';
+import {
+  ActualizarCapsulaDto,
+  CrearCapsulaDto,
+  ReordenarCapsulasDto,
+  VersionDto,
+} from './capsulas/capsulas.dto';
 import { LimiteMaterialDto } from './materiales/materiales.dto';
 import { crearValidationPipe, traducirMensaje } from './validacion';
 
@@ -13,6 +18,25 @@ async function mensajes(dto: new () => object, cuerpo: unknown): Promise<string[
   }
   throw new Error('Se esperaba un 400');
 }
+
+it.each([
+  [CrearCapsulaDto, { tipo: 'JUEGO', titulo: 'Actividad', version: null }, 'version'],
+  [ActualizarCapsulaDto, { version: null }, 'version'],
+  [ActualizarCapsulaDto, { titulo: null }, 'titulo'],
+  [VersionDto, { version: null }, 'version'],
+] as const)('APO-93: devuelve un 400 en %p con %p', async (dto, cuerpo, campo) => {
+  expect(await mensajes(dto, cuerpo)).toEqual([`«${campo}» es obligatorio.`]);
+});
+
+it('APO-93: permite omitir campos y limpiar una descripción nullable', async () => {
+  const dto = await crearValidationPipe().transform(
+    { descripcion: null },
+    { type: 'body', metatype: ActualizarCapsulaDto },
+  );
+  expect(dto.descripcion).toBeNull();
+  expect(dto.version).toBeUndefined();
+  expect(dto.titulo).toBeUndefined();
+});
 
 describe('OBS-24: mensajes de validación en español', () => {
   it.each([

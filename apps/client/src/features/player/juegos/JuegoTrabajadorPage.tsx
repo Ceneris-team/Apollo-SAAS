@@ -1,5 +1,4 @@
 import type { EvaluatedGame } from '@apollo/schemas'
-import { orderGame } from '@apollo/schemas'
 import { useCallback, useEffect, useState } from 'react'
 import { juegoFetch } from './juegosApi'
 import { GameEngine } from './components/GameEngine'
@@ -139,10 +138,7 @@ export default function JuegoTrabajadorPage({
       )}
       {resultado ? (
         <>
-          <GameReview
-            result={resultado}
-            pasos={orderGame.publicSchema.safeParse(juego?.payload).data?.data.steps}
-          />
+          <GameReview result={resultado} pasos={resultado.pasos} />
           {permitirRepetir && (
             <button type="button" className="curso-boton w-fit" onClick={reiniciar}>
               Volver a jugar

@@ -25,6 +25,7 @@ import {
   firmasDelCurso,
   identidadVerificada,
 } from '../certificados/emision';
+import { origenVerificacionCertificados, urlVerificacion } from '../certificados/url-verificacion';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { videosConPreguntasPendientes } from './preguntas-video';
@@ -618,6 +619,8 @@ export class CierreCursoService {
       (!s.empresaId || !['ADMINISTRADOR_EMPRESA', 'TRABAJADOR'].includes(s.rol))
     )
       throw new ForbiddenException();
+    const origen = origenVerificacionCertificados();
+    const verificacion = origen ? { urlVerificacion: urlVerificacion(codigo, origen) } : {};
     const certificado = await this.db.certificado.findFirst({
       where: {
         codigo,
@@ -653,6 +656,7 @@ export class CierreCursoService {
         nota: datos.data.nota ?? null,
         estado: 'Reemplazado' as const,
         pdfServidor: false,
+        ...verificacion,
       };
     }
     const firmas = firmasCertificado.safeParse(certificado.firmas);
@@ -664,6 +668,7 @@ export class CierreCursoService {
       fecha: certificado.aprobadoEn.toISOString(),
       nota: certificado.nota,
       empresa: certificado.empresaRazonSocial,
+      ...verificacion,
       firmas: firmas.success ? firmas.data : [],
       ...(certificado.reemplazadoPor && { estado: 'Reemplazado' as const }),
     };
