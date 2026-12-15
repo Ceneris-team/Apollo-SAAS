@@ -1,0 +1,146 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "fecha": "2026-12-15T15:42:10.781Z",
+  "resultados": [
+    {
+      "cp": "CP-301",
+      "nombre": "Crear «Planta Lurín»",
+      "esperado": "201",
+      "obtenido": "201",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-301",
+      "nombre": "Duplicado «Planta Lurin»",
+      "esperado": "409 con mensaje",
+      "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-301",
+      "nombre": "Duplicado «PLANTA LURIN»",
+      "esperado": "409 con mensaje",
+      "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-301",
+      "nombre": "Duplicado «planta  lurín »",
+      "esperado": "409 con mensaje",
+      "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-301",
+      "nombre": "Duplicado «Planta Lurín»",
+      "esperado": "409 con mensaje",
+      "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-301",
+      "nombre": "En la base queda una sola sede «planta lurin»",
+      "esperado": "1",
+      "obtenido": "1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-301",
+      "nombre": "Carga Excel «planta lurin» → asigna a «Planta Lurín»",
+      "esperado": "Planta Lurín",
+      "obtenido": "Planta Lurín",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-301",
+      "nombre": "Carga Excel «PLANTA LURÍN» → asigna a «Planta Lurín»",
+      "esperado": "Planta Lurín",
+      "obtenido": "Planta Lurín",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-301",
+      "nombre": "Carga Excel «Almacen Inactivo» (sin tilde, inactiva) → fila rechazada",
+      "esperado": "(no creado)",
+      "obtenido": "(no creado)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-407",
+      "nombre": "Editar la sede conservando su propio nombre",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-407",
+      "nombre": "Renombrar la sede a su propia variante (mayúsculas/sin tilde)",
+      "esperado": "200",
+      "obtenido": "200 «PLANTA LURIN»",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-407",
+      "nombre": "Renombrar otra sede («Sede Central») a «planta lurin»",
+      "esperado": "409",
+      "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-407",
+      "nombre": "«%» ya no es comodín: «Sede 100%» y «Sede 1000» conviven",
+      "esperado": "201 · 201",
+      "obtenido": "201 · 201",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-407",
+      "nombre": "«_» ya no es comodín: «Ab_1» y «Abc1» conviven",
+      "esperado": "201 · 201",
+      "obtenido": "201 · 201",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-407",
+      "nombre": "La ñ se compara como n: «Nana» tras «Ñaña»",
+      "esperado": "201 · 409",
+      "obtenido": "201 · 409 Ya existe una sede con ese nombre en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-407",
+      "nombre": "8 altas simultáneas con variantes del mismo nombre",
+      "esperado": "1×201 · 7×409 · 0×500",
+      "obtenido": "201,409,409,409,409,409,409,409",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-407",
+      "nombre": "En la base queda una sola «sede paralela»",
+      "esperado": "1",
+      "obtenido": "1",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-310",
+      "nombre": "Empresa B puede usar «Planta Lurin» aunque A tenga «Planta Lurín»",
+      "esperado": "201",
+      "obtenido": "201",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-310",
+      "nombre": "Empresa B: su propio duplicado sí se rechaza",
+      "esperado": "409",
+      "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "REG-HU15",
+      "nombre": "Áreas: «Produccion» tras «Producción»",
+      "esperado": "201 · 409",
+      "obtenido": "201 · 409 Ya existe un área con ese nombre",
+      "resultado": "Aprobado"
+    }
+  ]
+}

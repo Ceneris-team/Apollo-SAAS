@@ -1,0 +1,22 @@
+// QA HU-14 R3 · CP-521: una sede vencida o programada ocupa cupo; ¿se puede liberar? Requiere fixture HU-14 y API :3120.
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+const PASS = readFileSync('.env.qa.ui', 'utf8').match(/^QA_UI_PASSWORD=(.*)$/m)[1].replace(/^"|"\r?$|\r$/g, '');
+const base = 'http://127.0.0.1:3120';
+const sql = (q) => execFileSync('docker', ['exec', '-i', 'apollo-qa-db', 'psql', '-U', 'apollo', '-d', 'apo68_hu14_r3', '-At', '-c', q], { encoding: 'utf8' }).trim();
+const A = '68680000-0000-4000-8000-000000000001';
+sql(`UPDATE empresas SET plan_id='BASICO', limite_sedes=NULL WHERE id='${A}'; UPDATE sedes SET activa=false WHERE empresa_id='${A}' AND nombre='Sede Solo Hoy'`);
+const r0 = await fetch(`${base}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usuario: 'hu14.admin.a', password: PASS, subdominio: 'qa-hu14-a' }) });
+const cookie = r0.headers.getSetCookie().map((c) => c.split(';')[0]).filter((c) => c.startsWith('apollo_')).join('; ');
+const api = async (m, p, b) => { const r = await fetch(`${base}/api${p}`, { method: m, headers: { Cookie: cookie, ...(b && { 'Content-Type': 'application/json' }) }, body: b && JSON.stringify(b) }); const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; } return { s: r.status, j }; };
+const lista = async () => (await api('GET', '/sedes')).j.map((s) => `${s.nombre}=${s.estado}`).join(' · ');
+console.log('Empresa A en plan Básico (3). Listado:', await lista());
+console.log('Sedes con activa=true en BD:', sql(`SELECT count(*) FROM sedes WHERE empresa_id='${A}' AND activa`));
+let r = await api('POST', '/sedes', { nombre: 'Cuarta sede' });
+console.log('Crear «Cuarta sede» →', r.s, r.j.message);
+const vencida = (await api('GET', '/sedes')).j.find((s) => s.estado === 'VENCIDA');
+r = await api('PATCH', `/sedes/${vencida.id}/desactivar`);
+console.log(`Desactivar la sede VENCIDA «${vencida.nombre}» →`, r.s, r.j.estado ?? r.j.message);
+r = await api('POST', '/sedes', { nombre: 'Cuarta sede' });
+console.log('Crear «Cuarta sede» después de desactivar la vencida →', r.s, r.j.estado ?? r.j.message);
+console.log('Listado final:', await lista());

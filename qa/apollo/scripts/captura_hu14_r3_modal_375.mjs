@@ -1,0 +1,24 @@
+// QA HU-14 R3 · usabilidad del campo «Sedes activas» en «Plan y límites» a 375 px (superadmin). Requiere API :3120 y cliente :4173 con el fixture.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? 'playwright');
+const salida = process.argv[2];
+const PASS = readFileSync('.env.qa.ui', 'utf8').match(/^QA_UI_PASSWORD=(.*)$/m)[1].replace(/^"|"\r?$|\r$/g, '');
+const b = await chromium.launch({ channel: 'msedge' });
+const ctx = await b.newContext({ viewport: { width: 375, height: 812 }, locale: 'es-PE' });
+const p = await ctx.newPage();
+await p.goto('http://localhost:4173/login');
+await p.getByLabel('Usuario', { exact: true }).fill('qa.superadmin');
+await p.getByLabel('Contraseña', { exact: true }).fill(PASS);
+await p.getByRole('button', { name: /ingresar|iniciar/i }).click();
+await p.waitForURL((u) => !u.pathname.startsWith('/login'));
+await p.goto('http://localhost:4173/superadmin/empresas');
+await p.getByRole('search', { name: 'Buscar empresas' }).locator('input').first().fill('QA HU14 Empresa A');
+const bt = p.getByRole('button', { name: /de QA HU14 Empresa A SAC/ }).first();
+await bt.waitFor({ timeout: 15000 }); await bt.click();
+const campo = p.locator('#limite-sedes'); await campo.waitFor(); await campo.scrollIntoViewIfNeeded();
+const desborde = await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+const tam = await campo.boundingBox();
+await p.screenshot({ path: `${salida}/EV-CP-522_plan_limites_sedes_375.png` });
+console.log(`375 px · desborde horizontal: ${desborde} · alto del campo: ${Math.round(tam.height)} px · etiqueta: ${await p.getByText('Sedes activas', { exact: true }).first().isVisible()}`);
+await b.close();

@@ -1,0 +1,240 @@
+[
+  {
+    "cp": "CP-312",
+    "nombre": "Plan Básico: 3 sedes entran",
+    "esperado": "3 × 201",
+    "obtenido": "201,201,201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "La 4.ª sede se rechaza con el mensaje del límite",
+    "esperado": "409 «Tu empresa alcanzó el límite de 3 sedes activas del plan Básico…»",
+    "obtenido": "409 Tu empresa alcanzó el límite de 3 sedes activas del plan Básico. Desactiva una sede o solicita ampliar el plan.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "La sede rechazada no queda guardada",
+    "esperado": "3 sedes en la empresa",
+    "obtenido": "3 (BD: 3 activas)",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "Desactivar una sede",
+    "esperado": "200 · INACTIVA",
+    "obtenido": "200 INACTIVA",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "Con una sede desactivada ya se puede crear otra",
+    "esperado": "201",
+    "obtenido": "201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "Reactivar con el cupo lleno se rechaza",
+    "esperado": "409 «Tu empresa alcanzó el límite de 3 sedes activas del plan…»",
+    "obtenido": "409 Tu empresa alcanzó el límite de 3 sedes activas del plan Básico. Desactiva una sede o solicita ampliar el plan.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "La sede sigue inactiva y se conserva",
+    "esperado": "inactiva, 3 activas",
+    "obtenido": "3 activas · activa=f",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "Editar una sede con el cupo lleno no se bloquea",
+    "esperado": "200",
+    "obtenido": "200",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "Un nombre duplicado con el cupo lleno sigue dando el duplicado",
+    "esperado": "409 «Ya existe una sede…»",
+    "obtenido": "409 Ya existe una sede con ese nombre en tu empresa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "Al desactivar otra, la reactivación pasa",
+    "esperado": "200 · ACTIVA",
+    "obtenido": "200 ACTIVA",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "Reactivar una sede ya activa conserva su mensaje",
+    "esperado": "409 «La sede ya está activa»",
+    "obtenido": "409 La sede ya está activa",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-520",
+    "nombre": "6 altas simultáneas con 1 cupo libre",
+    "esperado": "1×201, 5×409, 3 activas",
+    "obtenido": "1×201 · 5×409 · 3 activas",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-520",
+    "nombre": "3 reactivaciones simultáneas con 2 cupos libres",
+    "esperado": "2×200, 1×409, 3 activas",
+    "obtenido": "2×200 · 1×409 · 3 activas",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-521",
+    "nombre": "La pantalla muestra una Vencida y una Programada",
+    "esperado": "estados VENCIDA y PROGRAMADA",
+    "obtenido": "PROGRAMADA,VENCIDA",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-521",
+    "nombre": "Vencida y programada ocupan cupo: la 4.ª se rechaza aunque solo 1 esté «Activa»",
+    "esperado": "409 (cuentan por el campo activa)",
+    "obtenido": "409 Tu empresa alcanzó el límite de 3 sedes activas del plan Básico. Desactiva una sede o solicita ampliar el plan. · estados: ACTIVA,PROGRAMADA,VENCIDA",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "El superadmin ve el uso de sedes",
+    "esperado": "SEDES 3 de 3, plan con maxSedes",
+    "obtenido": "200 uso.sedes=3 · [\"BASICO:3\",\"ESTANDAR:10\",\"PREMIUM:50\"]",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Excepción de 5 sedes para la empresa",
+    "esperado": "200",
+    "obtenido": "200",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Con la excepción de 5 entran 2 más y la 3.ª se rechaza",
+    "esperado": "201, 201, 409 «5 sedes activas»",
+    "obtenido": "201,201,409 Tu empresa alcanzó el límite de 5 sedes activas del plan Básico. Desactiva una sede o solicita ampliar el plan.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Un PATCH sin limiteSedes conserva la excepción (clientes anteriores)",
+    "esperado": "200 y límite sigue en 5",
+    "obtenido": "200 · sedes límite={\"limiteUsuarios\":null,\"limiteAlmacenamientoBytes\":null,\"limiteCreditosIa\":null,\"limiteSedes\":5}",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "limiteSedes null vuelve al valor del plan (3): 5 activas existentes no se desactivan, no crece",
+    "esperado": "200 · crear 409 · 5 activas",
+    "obtenido": "200 · crear 409 · 5 activas",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Cambiar a Premium con excepción de 8: crece",
+    "esperado": "200 y 201",
+    "obtenido": "200 · 201",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Rechaza un límite de sedes 0",
+    "esperado": "400",
+    "obtenido": "400 El límite de sedes debe ser mayor que cero",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Rechaza un límite de sedes negativo",
+    "esperado": "400",
+    "obtenido": "400 El límite de sedes debe ser mayor que cero",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Rechaza un límite de sedes decimal",
+    "esperado": "400",
+    "obtenido": "400 El límite de sedes debe ser un número entero",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Rechaza un límite de sedes texto",
+    "esperado": "400",
+    "obtenido": "400 El límite de sedes debe ser un número entero",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Rechaza un límite de sedes mayor al tope de cordura",
+    "esperado": "400",
+    "obtenido": "400 «limiteSedes» no puede ser mayor que 100000.",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "El administrador de empresa no puede cambiar límites",
+    "esperado": "403",
+    "obtenido": "403",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "GET /planes incluye maxSedes 3/10/50",
+    "esperado": "BASICO 3, ESTANDAR 10, PREMIUM 50",
+    "obtenido": "[\"BASICO:3\",\"ESTANDAR:10\",\"PREMIUM:50\"]",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "GET /empresas/uso lista el recurso SEDES de cada empresa",
+    "esperado": "SEDES en todas",
+    "obtenido": "200 7/7",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "El tope de la empresa C no afecta a la B",
+    "esperado": "201 y B sin sedes de C",
+    "obtenido": "201 · 2 sedes en B",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "Admin de B no puede reactivar una sede de C",
+    "esperado": "404",
+    "obtenido": "404",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-310",
+    "nombre": "Admin de A no puede reactivar una sede de C",
+    "esperado": "404",
+    "obtenido": "404",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-523",
+    "nombre": "Aviso al 80 % (8 de 10) y al 100 % (10 de 10) en Estándar",
+    "esperado": "80 → 80,100; 11.ª: 409 «10 sedes»",
+    "obtenido": "tras 8: [80] · tras 10: [80,100] · 11.ª 409 · notificaciones 2",
+    "resultado": "Aprobado"
+  },
+  {
+    "cp": "CP-524",
+    "nombre": "Sin sesión no se crea ni se reactiva",
+    "esperado": "401",
+    "obtenido": "401",
+    "resultado": "Aprobado"
+  }
+]

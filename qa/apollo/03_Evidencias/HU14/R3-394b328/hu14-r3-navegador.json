@@ -1,0 +1,114 @@
+[
+  {
+    "cp": "CP-312",
+    "nombre": "[1440] Con cupo la sede se crea y aparece en el listado (3 de 3)",
+    "esperado": "Planta Cupo en el listado",
+    "obtenido": "visible",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[1440] La 4.ª sede muestra el mensaje del plan y el diálogo sigue abierto",
+    "esperado": "«Tu empresa alcanzó el límite de 3 sedes activas del plan Básico…» sin cerrar",
+    "obtenido": "abierto · Tu empresa alcanzó el límite de 3 sedes activas del plan Básico.",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-312_limite_crear_1440.png"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[1440] La sede rechazada no aparece en el listado",
+    "esperado": "0",
+    "obtenido": "0",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[1440] Reactivar con el cupo lleno muestra el mensaje y la sede sigue inactiva",
+    "esperado": "«Tu empresa alcanzó el límite de 3 sedes activas del plan Básico…» y fila Inactiva",
+    "obtenido": "mensaje visible · Almacén Inactivo Callao Sin vencimiento 1 Inactiva No admite",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-312_limite_reactivar_1440.png"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[1440] Al desactivar otra, la reactivación pasa",
+    "esperado": "Almacén Inactivo Activa",
+    "obtenido": "Almacén Inactivo Callao Sin vencimiento 1 Activa",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-312_liberar_1440.png"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[375] Con cupo la sede se crea y aparece en el listado (3 de 3)",
+    "esperado": "Planta Cupo en el listado",
+    "obtenido": "visible",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[375] La 4.ª sede muestra el mensaje del plan y el diálogo sigue abierto",
+    "esperado": "«Tu empresa alcanzó el límite de 3 sedes activas del plan Básico…» sin cerrar",
+    "obtenido": "abierto · Tu empresa alcanzó el límite de 3 sedes activas del plan Básico.",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-312_limite_crear_375.png"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[375] La sede rechazada no aparece en el listado",
+    "esperado": "0",
+    "obtenido": "0",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[375] Reactivar con el cupo lleno muestra el mensaje y la sede sigue inactiva",
+    "esperado": "«Tu empresa alcanzó el límite de 3 sedes activas del plan Básico…» y fila Inactiva",
+    "obtenido": "mensaje visible · Almacén Inactivo Callao Sin vencimiento 1 Inactiva No admite",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-312_limite_reactivar_375.png"
+  },
+  {
+    "cp": "CP-312",
+    "nombre": "[375] Al desactivar otra, la reactivación pasa",
+    "esperado": "Almacén Inactivo Activa",
+    "obtenido": "Almacén Inactivo Callao Sin vencimiento 1 Activa",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-312_liberar_375.png"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "El modal muestra «Sedes activas» con el uso y cada plan con sus sedes",
+    "esperado": "«Sedes activas», «3 sedes», «10 sedes», «50 sedes»",
+    "obtenido": "true · 3 sedes, 10 sedes, 50 sedes",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-522_plan_limites_sedes.png"
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Un límite de sedes en 0 se rechaza con mensaje",
+    "esperado": "«Ingresa un número entero mayor que cero.»",
+    "obtenido": "true",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-522",
+    "nombre": "Guardar una excepción de 4 sedes",
+    "esperado": "limite_sedes = 4",
+    "obtenido": "4",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-311",
+    "nombre": "Sin errores de consola ni de página",
+    "esperado": "0",
+    "obtenido": "0",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  }
+]
