@@ -85,8 +85,26 @@ export class PantallasService {
       throw new BadRequestException('Selecciona opciones válidas para esta pregunta.');
     }
     const correctas = opciones.filter(({ correcta }) => correcta);
+    const correcta =
+      ids.length === correctas.length && correctas.every(({ id }) => elegidas.has(id));
+    if (s.rol === 'TRABAJADOR' && s.empresaId) {
+      await this.db.eventoAprendizaje.create({
+        data: {
+          empresaId: s.empresaId,
+          usuarioId: s.id,
+          capacitacionId: curso,
+          capsulaId: id,
+          preguntaId,
+          tipo: 'RESPUESTA_PREGUNTA',
+          enunciado: pregunta.enunciado,
+          opcionesElegidas: [...ids].sort(),
+          correcta,
+          datos: { tipoPregunta: pregunta.tipo },
+        },
+      });
+    }
     return {
-      correcta: ids.length === correctas.length && correctas.every(({ id }) => elegidas.has(id)),
+      correcta,
       respuestas: correctas.map(({ texto }) => texto),
       opcionesCorrectas: correctas.map(({ id }) => id),
       explicacion: pregunta.explicacion,

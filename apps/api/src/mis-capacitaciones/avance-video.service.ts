@@ -21,6 +21,7 @@ import {
   segundoPrimeraPendiente,
 } from './preguntas-video';
 import { MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
+import { bloquearIntentoCurso } from './cierre-curso.service';
 
 export const MSJ_AVANCE_RECHAZADO =
   'El avance no coincide con el tiempo de reproducción: solo cuenta lo que realmente viste.';
@@ -37,7 +38,10 @@ type FilaAvance = {
  * avanzar. La comparten el avance del video (HU-45) y sus preguntas (HU-46).
  */
 export async function contextoVideoTrabajador(
-  db: PrismaService,
+  db: Pick<
+    Prisma.TransactionClient,
+    'usuario' | 'historialPuesto' | 'capacitacion' | 'capsula' | 'avanceCapacitacion'
+  >,
   s: UsuarioSesion,
   cursoId: string,
   capsulaId: string,
@@ -141,12 +145,13 @@ export class AvanceVideoService {
     segundo: number,
     ahora = new Date(),
   ) {
-    const c = await this.contexto(s, cursoId, capsulaId);
-    if (!c.registra)
-      throw new ForbiddenException(c.delPuestoActual ? MSJ_SIN_AVANCE : MSJ_SOLO_CONSULTA);
-    const { fragmento } = c;
-
+    if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
     return this.db.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, s.id, cursoId);
+      const c = await contextoVideoTrabajador(tx, s, cursoId, capsulaId);
+      if (!c.registra)
+        throw new ForbiddenException(c.delPuestoActual ? MSJ_SIN_AVANCE : MSJ_SOLO_CONSULTA);
+      const { fragmento } = c;
       await tx.avanceCapsula.createMany({
         data: [
           {
@@ -206,6 +211,24 @@ export class AvanceVideoService {
           ...(a.completada ? { completadaEn: ahora } : {}),
         },
       });
+      if (a.cambio || a.completada) {
+        await tx.eventoAprendizaje.create({
+          data: {
+            empresaId: c.curso.empresaId,
+            usuarioId: s.id,
+            capacitacionId: cursoId,
+            capsulaId,
+            tipo: 'VIDEO_VISTO',
+            ocurridoEn: ahora,
+            datos: {
+              desde: estado.segundoMaximo,
+              hasta: a.segundoMaximo,
+              completada: a.completada,
+              intento: c.intentoDesde?.toISOString() ?? null,
+            },
+          },
+        });
+      }
       if (estado.ultimoReporteEn === null) await this.marcarIniciado(tx, s.id, cursoId, ahora);
       return { segundoMaximo: a.segundoMaximo, completada: a.completada };
     });

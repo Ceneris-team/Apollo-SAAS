@@ -329,17 +329,39 @@ export class JuegosService {
             resultado: anterior.resultado,
           };
       }
-      await tx.intentoJuego.createMany({
+      const datosResultado = {
+        ...resultado,
+        review: resultado.review.map((item) => ({ ...item })),
+      };
+      const insercion = await tx.intentoJuego.createMany({
         data: {
           ...identidad,
           empresaId: capsula.empresaId,
-          resultado: { ...resultado, review: resultado.review.map((item) => ({ ...item })) },
+          resultado: datosResultado,
         },
         skipDuplicates: true,
       });
       const intento = await tx.intentoJuego.findUniqueOrThrow({
         where: { usuarioId_revisionId_clave: identidad },
       });
+      if (insercion.count) {
+        await tx.eventoAprendizaje.create({
+          data: {
+            empresaId: capsula.empresaId,
+            usuarioId: s.id,
+            capacitacionId: cursoId,
+            capsulaId,
+            tipo: 'JUEGO_TERMINADO',
+            ocurridoEn: intento.completadoEn,
+            datos: {
+              intentoJuegoId: intento.id,
+              revisionId,
+              intento: intentoCurso ?? null,
+              resultado: datosResultado,
+            },
+          },
+        });
+      }
       return { intentoId: intento.id, revisionId, resultado: intento.resultado };
     });
   }
