@@ -4,6 +4,7 @@ import type { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../generated/prisma/client';
 import {
   CierreCursoService,
+  MSJ_EXAMEN_PENDIENTE,
   MSJ_PREGUNTAS_VIDEO_PENDIENTES,
   MSJ_VIDEOS_PENDIENTES,
   notaSobreVeinte,
@@ -152,6 +153,8 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
     // HU-47: el intento nuevo no retoma el punto del anterior.
     puntoGuardado: Prisma.DbNull,
     puntoGuardadoEn: null,
+    // HU-53: el intento nuevo sortea su propia evaluación final.
+    examen: Prisma.DbNull,
   });
   // HU-45: el intento nuevo pide volver a ver los videos completos.
   expect(tx.avanceCapsula.deleteMany).toHaveBeenCalledWith({
@@ -178,6 +181,7 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
     capsulasCompletadas: 0,
     puntoGuardado: Prisma.DbNull,
     puntoGuardadoEn: null,
+    examen: Prisma.DbNull,
     intentosUsados: 0,
     mejorNota: null,
     aprobadoEn: null,
@@ -733,7 +737,20 @@ describe('HU-52: la nota usa los pesos de cada actividad', () => {
           ...curso,
         }),
       },
-      avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null), upsert: jest.fn() },
+      avanceCapacitacion: {
+        // HU-53: las dos sueltas salieron en la evaluación final sorteada.
+        findUnique: jest.fn().mockResolvedValue({
+          examen: {
+            intento: null,
+            version: 1,
+            preguntas: [
+              { id: SUELTA_1, opciones: ['a', 'b'] },
+              { id: SUELTA_2, opciones: ['b', 'a'] },
+            ],
+          },
+        }),
+        upsert: jest.fn(),
+      },
       avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
       pregunta: { findMany: jest.fn().mockResolvedValue([{ id: DEL_VIDEO, capsulaId: VIDEO }]) },
       eventoAprendizaje: {
@@ -872,5 +889,204 @@ test('reemite solo con firmas distintas y enlaza el certificado anterior', async
   expect(update).toHaveBeenCalledWith({
     where: { id: 'avance' },
     data: { certificadoCodigo: 'nuevo' },
+  });
+});
+
+describe('HU-53: evaluación final con preguntas al azar', () => {
+  const trabajador = {
+    id: 'trabajador',
+    rol: 'TRABAJADOR' as const,
+    empresaId: 'empresa',
+    email: null,
+    usuario: 'qa',
+  };
+  const VIDEO = '6f1c2a3b-4d5e-4f60-8a71-829304a5b6c7';
+  const intento = new Date('2026-12-15T10:00:00.000Z');
+  const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+  const banco = Array.from({ length: 6 }, (_, i) => ({
+    id: id(i + 1),
+    capsulaId: null as string | null,
+    enunciado: `Pregunta ${i + 1}`,
+    tipo: 'OPCION_UNICA',
+    opciones: [
+      { id: 'si', texto: 'Sí', correcta: true },
+      { id: 'no', texto: 'No', correcta: false },
+    ],
+  }));
+
+  function preparar(avance: Record<string, unknown> | null, videosVistos = [VIDEO]) {
+    const upsert = jest.fn();
+    const tx = {
+      $executeRaw: jest.fn(),
+      $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+      capacitacion: {
+        findFirst: jest.fn().mockResolvedValue({
+          titulo: 'Trabajo en altura',
+          versionCapsulas: 2,
+          versionPreguntas: 7,
+          notaMinima: 11,
+          intentos: 3,
+          preguntasEvaluacion: 3,
+          capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
+          preguntas: banco,
+        }),
+      },
+      avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(avance), upsert },
+      avanceCapsula: {
+        findMany: jest.fn().mockResolvedValue(videosVistos.map((capsulaId) => ({ capsulaId }))),
+      },
+      intentoJuego: { findMany: jest.fn().mockResolvedValue([]) },
+      pregunta: { findMany: jest.fn().mockResolvedValue([]) },
+      eventoAprendizaje: { findMany: jest.fn().mockResolvedValue([]) },
+    };
+    const db = {
+      usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
+      historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
+      $transaction: (fn: (t: typeof tx) => unknown) => fn(tx),
+    } as unknown as PrismaService;
+    return { tx, upsert, servicio: new CierreCursoService(db) };
+  }
+
+  test('CA1: no se abre hasta completar todas las cápsulas', async () => {
+    const { servicio, upsert } = preparar({ reiniciadoEn: intento, intentosUsados: 0 }, []);
+    await expect(servicio.abrirExamen(trabajador, 'curso')).rejects.toThrow(MSJ_VIDEOS_PENDIENTES);
+    expect(upsert).not.toHaveBeenCalled();
+  });
+
+  test('CA1: sortea del banco publicado, lo guarda y no envía las respuestas correctas', async () => {
+    const { servicio, tx, upsert } = preparar({ reiniciadoEn: intento, intentosUsados: 0 });
+    const { preguntas } = await servicio.abrirExamen(trabajador, 'curso');
+    expect(preguntas).toHaveLength(3);
+    expect(JSON.stringify(preguntas)).not.toContain('correcta');
+    expect(preguntas[0]).toEqual({
+      id: expect.any(String),
+      enunciado: expect.stringMatching(/^Pregunta \d$/),
+      tipo: 'OPCION_UNICA',
+      opciones: expect.arrayContaining([
+        { id: 'si', texto: 'Sí' },
+        { id: 'no', texto: 'No' },
+      ]),
+    });
+    // Solo el banco del curso publicado y asignado; solo preguntas sueltas.
+    expect(tx.capacitacion.findFirst.mock.calls[0][0].where).toMatchObject({
+      id: 'curso',
+      empresaId: 'empresa',
+      estado: 'PUBLISHED',
+    });
+    expect(tx.capacitacion.findFirst.mock.calls[0][0].select.preguntas.where).toEqual({
+      capsulaId: null,
+    });
+    const { update } = upsert.mock.calls[0][0];
+    expect(update.examen).toEqual({
+      intento: intento.toISOString(),
+      version: 7,
+      preguntas: preguntas.map((p) => ({ id: p.id, opciones: p.opciones.map((o) => o.id) })),
+    });
+  });
+
+  test('al volver a abrirla en el mismo intento entrega las mismas preguntas', async () => {
+    const examen = {
+      intento: intento.toISOString(),
+      version: 7,
+      preguntas: [
+        { id: id(5), opciones: ['no', 'si'] },
+        { id: id(2), opciones: ['si', 'no'] },
+      ],
+    };
+    const { servicio, upsert } = preparar({ reiniciadoEn: intento, intentosUsados: 0, examen });
+    const { preguntas } = await servicio.abrirExamen(trabajador, 'curso');
+    expect(preguntas.map((p) => [p.id, p.opciones.map((o) => o.id)])).toEqual([
+      [id(5), ['no', 'si']],
+      [id(2), ['si', 'no']],
+    ]);
+    expect(upsert).not.toHaveBeenCalled();
+  });
+
+  test('CA2: el intento nuevo evita las preguntas del intento anterior', async () => {
+    const examenAnterior = [id(1), id(2), id(3)];
+    const { servicio, upsert } = preparar({
+      reiniciadoEn: intento,
+      intentosUsados: 1,
+      examenAnterior,
+    });
+    const { preguntas } = await servicio.abrirExamen(trabajador, 'curso');
+    expect(preguntas.map((p) => p.id).sort()).toEqual([id(4), id(5), id(6)]);
+    expect(upsert).toHaveBeenCalled();
+  });
+
+  test('no se abre si el intento ya terminó o no quedan intentos', async () => {
+    let { servicio } = preparar({
+      reiniciadoEn: intento,
+      intentosUsados: 1,
+      completadoEn: new Date(),
+    });
+    await expect(servicio.abrirExamen(trabajador, 'curso')).rejects.toThrow('Ya rendiste');
+    ({ servicio } = preparar({ reiniciadoEn: intento, intentosUsados: 3 }));
+    await expect(servicio.abrirExamen(trabajador, 'curso')).rejects.toThrow('intentos');
+  });
+
+  test('finalizar corrige solo las preguntas sorteadas y exige haber abierto la evaluación', async () => {
+    const examen = {
+      intento: intento.toISOString(),
+      version: 7,
+      preguntas: [
+        { id: id(4), opciones: ['si', 'no'] },
+        { id: id(1), opciones: ['no', 'si'] },
+      ],
+    };
+    const cuerpo = (respuestas: Record<string, string[]>) => ({
+      version: '2:7',
+      intento: intento.toISOString(),
+      secciones: [VIDEO],
+      respuestas,
+    });
+    let { servicio, upsert } = preparar({ reiniciadoEn: intento, intentosUsados: 0 });
+    await expect(
+      servicio.finalizar(trabajador, 'curso', cuerpo({ [id(4)]: ['si'] })),
+    ).rejects.toThrow(MSJ_EXAMEN_PENDIENTE);
+    ({ servicio, upsert } = preparar({ reiniciadoEn: intento, intentosUsados: 0, examen }));
+    // Las preguntas que no salieron no se piden; una de dos correcta: 10 de 20.
+    await expect(
+      servicio.finalizar(trabajador, 'curso', cuerpo({ [id(4)]: ['si'], [id(1)]: ['no'] })),
+    ).resolves.toMatchObject({ nota: 10, aprobada: false });
+    expect(upsert).toHaveBeenCalled();
+    await expect(
+      servicio.finalizar(trabajador, 'curso', cuerpo({ [id(4)]: ['si'] })),
+    ).rejects.toThrow('Responde todas las preguntas');
+  });
+
+  test('al reintentar, las preguntas del examen pasan a ser las del intento anterior', async () => {
+    const upsert = jest.fn();
+    const tx = {
+      $executeRaw: jest.fn(),
+      $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+      usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
+      capacitacion: { findFirst: jest.fn().mockResolvedValue({ intentos: 3, notaMinima: 14 }) },
+      avanceCapacitacion: {
+        findUnique: jest.fn().mockResolvedValue({
+          intentosUsados: 1,
+          mejorNota: 8,
+          completadoEn: new Date(),
+          examen: {
+            intento: null,
+            version: 7,
+            preguntas: [
+              { id: id(2), opciones: ['si', 'no'] },
+              { id: id(6), opciones: ['no', 'si'] },
+            ],
+          },
+        }),
+        upsert,
+      },
+      avanceCapsula: { deleteMany: jest.fn() },
+    };
+    const servicio = new CierreCursoService({
+      $transaction: (fn: (db: typeof tx) => unknown) => fn(tx),
+    } as unknown as PrismaService);
+    await servicio.reintentar(trabajador, 'curso');
+    expect(upsert.mock.calls[0][0].update).toMatchObject({
+      examen: Prisma.DbNull,
+      examenAnterior: [id(2), id(6)],
+    });
   });
 });
