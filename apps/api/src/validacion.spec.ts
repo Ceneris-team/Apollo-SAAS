@@ -116,4 +116,61 @@ describe('OBS-24: mensajes de validación en español', () => {
       '«version» no puede ser menor que 0.',
     ]);
   });
+
+  it('DEF-98: un null en un campo opcional responde 400, no 500', async () => {
+    expect(await mensajes(CrearCapsulaDto, { titulo: 'Ok', tipo: 'JUEGO', version: null })).toEqual(
+      ['«version» es obligatorio.'],
+    );
+    expect(await mensajes(ActualizarCapsulaDto, { version: null })).toEqual([
+      '«version» es obligatorio.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { titulo: null })).toEqual([
+      '«titulo» es obligatorio.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { materialId: null })).toEqual([
+      '«materialId» es obligatorio.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { inicioSeg: null })).toEqual([
+      '«inicioSeg» es obligatorio.',
+    ]);
+  });
+
+  it('DEF-98: un campo opcional ausente o con valor sigue pasando', async () => {
+    await expect(
+      crearValidationPipe().transform(
+        { titulo: 'Ok', tipo: 'JUEGO' },
+        { type: 'body', metatype: CrearCapsulaDto },
+      ),
+    ).resolves.toMatchObject({ titulo: 'Ok' });
+    // `hasta: null` es «hasta el final» del material: se admite a propósito.
+    await expect(
+      crearValidationPipe().transform(
+        { desde: 1, hasta: null, version: 0 },
+        { type: 'body', metatype: ActualizarCapsulaDto },
+      ),
+    ).resolves.toMatchObject({ desde: 1, hasta: null });
+    // `descripcion: null` borra la descripción: también se admite.
+    await expect(
+      crearValidationPipe().transform(
+        { descripcion: null },
+        { type: 'body', metatype: ActualizarCapsulaDto },
+      ),
+    ).resolves.toMatchObject({ descripcion: null });
+  });
+
+  it('DEF-99: un opcional vacío no dice «es obligatorio»', async () => {
+    expect(await mensajes(ActualizarCapsulaDto, { materialId: '' })).toEqual([
+      '«materialId» no es un identificador válido.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { inicioSeg: '' })).toEqual([
+      '«inicioSeg» debe ser un número.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { desde: '' })).toEqual([
+      '«desde» debe ser un número entero.',
+    ]);
+    // Un campo que el DTO sí marcó como obligatorio conserva su mensaje (DEF-66).
+    expect(await mensajes(ActualizarCapsulaDto, { titulo: '' })).toEqual([
+      '«titulo» es obligatorio.',
+    ]);
+  });
 });
