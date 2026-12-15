@@ -11,7 +11,13 @@ type TenantScope = {
   tx?: Prisma.TransactionClient;
 };
 
-const DELEGATES = new Set([
+/**
+ * Modelos cuyas consultas corren dentro del contexto de la empresa (RLS). Toda
+ * tabla con RLS debe estar aquí: si falta, con el rol restringido de la API sus
+ * consultas fuera de una transacción no ven ninguna fila. Lo comprueba
+ * delegados-rls.spec.ts.
+ */
+export const DELEGATES = new Set([
   'empresa',
   'usuario',
   'consentimientoBiometrico',
@@ -48,6 +54,10 @@ const DELEGATES = new Set([
   'avanceCapacitacion',
   'avanceCapsula',
   'historialPuesto',
+  // HU-57: certificados, firmantes e imágenes de firma (RLS por empresa).
+  'certificado',
+  'firmanteCertificado',
+  'imagenFirma',
 ]);
 
 const QUERY_OPERATIONS = new Set([

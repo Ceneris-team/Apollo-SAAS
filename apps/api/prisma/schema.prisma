@@ -23,6 +23,9 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
+  certificados       Certificado[]
+  firmantesCertificado FirmanteCertificado[]
+  imagenesFirma      ImagenFirma[]
   asignacionesDirectas AsignacionTrabajador[]
   revisionesJuego    JuegoRevision[]
   intentosJuego      IntentoJuego[]
@@ -191,6 +194,8 @@ enum TipoNotificacion {
   LIMITE_BLOQUEO
   /// HU-16: se avisa al trabajador de su nuevo puesto y capacitaciones.
   CAMBIO_PUESTO
+  /// HU-57 (D3): un certificado salió sin documento; se avisa a los administradores.
+  CERTIFICADO_SIN_DOCUMENTO
 }
 
 /// HU-03: notificación dentro del sistema. Se crea una por destinatario
@@ -235,6 +240,8 @@ model CambioLimitesEmpresa {
 }
 
 model Usuario {
+  certificados        Certificado[]
+  firmantesEditados   FirmanteCertificado[]
   verificacionesRealizadas VerificacionIdentidad[]
   consentimientosBiometricos ConsentimientoBiometrico[]
   cursosAsignados     AsignacionTrabajador[]
@@ -547,6 +554,7 @@ enum EstadoCapacitacion {
 }
 
 model Capacitacion {
+  certificados     Certificado[]
   asignacionesDirectas AsignacionTrabajador[]
   observacionesRevision String? @map("observaciones_revision") @db.VarChar(2000)
   publicadaEn      DateTime? @map("publicada_en")
@@ -892,8 +900,8 @@ model AvanceCapacitacion {
   iniciadoEn          DateTime?    @map("iniciado_en")
   aprobadoEn          DateTime?    @map("aprobado_en")
   completadoEn        DateTime?    @map("completado_en")
+  /// HU-57: apunta al certificado emitido; una vez puesto no cambia (trigger).
   certificadoCodigo   String?      @unique @map("certificado_codigo") @db.Uuid
-  certificadoDatos    Json?        @map("certificado_datos")
   firmaCierre         String?      @map("firma_cierre")
   reiniciadoEn        DateTime?    @map("reiniciado_en")
   /// HU-47: último punto del recorrido (sección, posición en video/diapositivas,
@@ -903,10 +911,63 @@ model AvanceCapacitacion {
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
   usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  certificado         Certificado? @relation(fields: [certificadoCodigo], references: [codigo], onDelete: Restrict, onUpdate: Restrict)
 
   @@unique([usuarioId, capacitacionId])
   @@index([capacitacionId])
   @@map("avances_capacitacion")
+}
+
+enum EstadoCertificadoPdf {
+  PENDIENTE
+  GENERADO
+  ERROR
+}
+
+/// HU-57: certificado emitido al aprobar. Guarda una copia de los datos del
+/// momento de la aprobación. Un trigger de la BD impide borrarlo y modificar esa
+/// copia; solo las columnas del PDF avanzan, y una vez GENERADO queda congelado
+/// (migración hu57_certificados).
+model Certificado {
+  id                  String               @id @default(uuid()) @db.Uuid
+  codigo              String               @unique @db.Uuid
+  empresaId           String               @map("empresa_id") @db.Uuid
+  usuarioId           String               @map("usuario_id") @db.Uuid
+  capacitacionId      String               @map("capacitacion_id") @db.Uuid
+  nombreCompleto      String               @map("nombre_completo") @db.VarChar(250)
+  tipoDocumento       TipoDocumento?       @map("tipo_documento")
+  numeroDocumento     String?              @map("numero_documento") @db.VarChar(12)
+  capacitacionTitulo  String               @map("capacitacion_titulo") @db.VarChar(200)
+  /// Nota sobre 20 con la que aprobó.
+  nota                Float
+  aprobadoEn          DateTime             @map("aprobado_en") @db.Timestamptz(6)
+  empresaRazonSocial  String               @map("empresa_razon_social") @db.VarChar(200)
+  empresaLogoUrl      String?              @map("empresa_logo_url") @db.VarChar(500)
+  empresaColorPrimario String?             @map("empresa_color_primario") @db.Char(7)
+  empresaColorAcento  String?              @map("empresa_color_acento") @db.Char(7)
+  /// [{ nombre, cargo?, imagenSha256? }], hasta 3 (copia de FirmanteCertificado).
+  firmas              Json                 @default("[]")
+  plantillaVersion    Int                  @default(1) @map("plantilla_version")
+  emitidoEn           DateTime             @default(now()) @map("emitido_en") @db.Timestamptz(6)
+  estadoPdf           EstadoCertificadoPdf @default(PENDIENTE) @map("estado_pdf")
+  pdfClave            String?              @map("pdf_clave") @db.VarChar(512)
+  pdfSha256           String?              @map("pdf_sha256") @db.Char(64)
+  pdfGeneradoEn       DateTime?            @map("pdf_generado_en") @db.Timestamptz(6)
+  pdfError            String?              @map("pdf_error") @db.VarChar(500)
+  /// APO-261: la fila es la cola del worker (concesión temporal, como el render de HU-20).
+  pdfIntentos         Int                  @default(0) @map("pdf_intentos")
+  pdfLeaseToken       String?              @map("pdf_lease_token") @db.Uuid
+  pdfLeaseHasta       DateTime?            @map("pdf_lease_hasta") @db.Timestamptz(6)
+
+  empresa      Empresa             @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario      Usuario             @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  capacitacion Capacitacion        @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  avance       AvanceCapacitacion?
+
+  @@unique([usuarioId, capacitacionId])
+  @@index([empresaId, emitidoEn])
+  @@index([capacitacionId])
+  @@map("certificados")
 }
 
 /// HU-45: avance validado por el servidor en una cápsula de video. Solo cuenta
@@ -968,4 +1029,41 @@ model HistorialPuesto {
   @@index([usuarioId, realizadoEn])
   @@index([empresaId, realizadoEn])
   @@map("historial_puestos")
+}
+
+/// HU-57 (APO-262): imagen PNG de una firma, guardada por su hash. Solo inserción
+/// (trigger): los certificados emitidos copian el hash y deben poder leerla siempre.
+model ImagenFirma {
+  empresaId  String   @map("empresa_id") @db.Uuid
+  sha256     String   @db.Char(64)
+  png        Bytes
+  ancho      Int
+  alto       Int
+  creadaEn   DateTime @default(now()) @map("creada_en") @db.Timestamptz(6)
+
+  empresa   Empresa               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  firmantes FirmanteCertificado[]
+
+  @@id([empresaId, sha256])
+  @@map("imagenes_firma")
+}
+
+/// HU-57 (APO-262): quienes firman los certificados de la empresa (orden 1 a 3).
+/// Se copian en cada certificado al emitirlo.
+model FirmanteCertificado {
+  id               String   @id @default(uuid()) @db.Uuid
+  empresaId        String   @map("empresa_id") @db.Uuid
+  orden            Int      @db.SmallInt
+  nombre           String   @db.VarChar(120)
+  cargo            String?  @db.VarChar(120)
+  imagenSha256     String?  @map("imagen_sha256") @db.Char(64)
+  actualizadoPorId String   @map("actualizado_por_id") @db.Uuid
+  actualizadoEn    DateTime @default(now()) @map("actualizado_en") @db.Timestamptz(6)
+
+  empresa        Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  imagen         ImagenFirma? @relation(fields: [empresaId, imagenSha256], references: [empresaId, sha256], onDelete: Restrict, onUpdate: Restrict)
+  actualizadoPor Usuario      @relation(fields: [actualizadoPorId], references: [id], onDelete: Restrict)
+
+  @@unique([empresaId, orden])
+  @@map("firmantes_certificado")
 }
