@@ -1,4 +1,16 @@
 import { BadRequestException, ValidationPipe, type ValidationError } from '@nestjs/common';
+import { ValidateIf } from 'class-validator';
+
+/**
+ * DEF-98 (HU-19): campo que puede omitirse, pero que no admite `null`.
+ * `@IsOptional()` salta la validación tanto con `undefined` como con `null`, de
+ * modo que un `null` explícito llegaba al servicio y Prisma lo rechazaba con un
+ * 500. Con esta condición el campo solo se salta si viene ausente; un `null`
+ * se valida y responde 400 con el mensaje del criterio de DEF-66.
+ * Para los pocos campos donde `null` significa algo (p. ej. «hasta el final»)
+ * se sigue usando `@IsOptional()`.
+ */
+export const Opcional = () => ValidateIf((_objeto, valor) => valor !== undefined);
 
 /**
  * OBS-24 / OBS-26: los DTO que no traen mensaje propio responden con el texto
@@ -112,6 +124,8 @@ const vacio = (v: unknown) => v === undefined || v === null || (typeof v === 'st
  * vacío, «… es obligatorio» (o el mensaje propio de esa regla), no todas sus
  * reglas («no puede ser menor que 0», «debe ser un número entero»…). Si trae un
  * valor, la regla más básica que incumple (primero el tipo, luego el rango).
+ * DEF-99: un texto vacío en un campo que el DTO no marcó como obligatorio
+ * responde la regla que incumple, para no contradecir que es opcional.
  */
 function mensajeDelCampo(e: ValidationError, ruta: string, anidado: boolean): string | null {
   const reglas = Object.entries(e.constraints ?? {});
@@ -122,7 +136,13 @@ function mensajeDelCampo(e: ValidationError, ruta: string, anidado: boolean): st
     if (obligatorio) return traducirMensaje(obligatorio[1], campo);
     // Un mensaje propio del DTO (ya en español) se respeta: el DTO lo eligió a propósito.
     const propio = reglas.find(([, m]) => traducirMensaje(m) === m);
-    return propio ? propio[1] : `«${ruta}» es obligatorio.`;
+    if (propio) return propio[1];
+    // DEF-99 (HU-19): el DTO no declaró el campo como obligatorio (no hay
+    // @IsNotEmpty ni mensaje propio). Si lo que llegó es un texto vacío puede
+    // tratarse de un campo opcional, y «… es obligatorio» lo contradiría: se
+    // informa la regla que incumple («… no es un identificador válido»). Un
+    // campo ausente o nulo sí se informa como obligatorio.
+    if (typeof e.value !== 'string') return `«${ruta}» es obligatorio.`;
   }
   const [, mensaje] = [...reglas].sort(([a], [b]) => prioridad(a) - prioridad(b))[0];
   return traducirMensaje(mensaje, campo);
