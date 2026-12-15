@@ -29,9 +29,15 @@ export async function descargarCertificado(
   for (let intento = 1; ; intento++) {
     const respuesta = await apiFetch(url)
     if (respuesta.status === 202) {
-      const { estado } = (await respuesta.json().catch(() => ({}))) as {
-        estado?: 'PENDIENTE' | 'ERROR'
-      }
+      const cuerpo: unknown = await respuesta.json()
+      if (
+        typeof cuerpo !== 'object' ||
+        cuerpo === null ||
+        !('estado' in cuerpo) ||
+        (cuerpo.estado !== 'PENDIENTE' && cuerpo.estado !== 'ERROR')
+      )
+        throw new Error('El servidor devolvió un estado inválido al preparar el certificado.')
+      const estado = cuerpo.estado
       if (estado === 'ERROR' || intento >= intentos)
         throw new CertificadoEnPreparacion(estado === 'ERROR' ? 'ERROR' : 'PENDIENTE')
       await esperar(esperaMs)

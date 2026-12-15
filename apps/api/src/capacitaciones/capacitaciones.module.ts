@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   HttpCode,
+  HttpStatus,
   Module,
   Param,
   ParseUUIDPipe,
@@ -16,11 +17,15 @@ import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/deco
 import { CapacitacionesService } from './capacitaciones.service';
 import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
 import { ContenidoIaService } from './contenido-ia.service';
+import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
 import { LimitesModule } from '../limites/limites.module';
 import { AsignacionesController } from './asignaciones/asignaciones.controller';
 import { AsignacionesService } from './asignaciones/asignaciones.service';
 import { RevisionCursoController } from './revision-curso.controller';
 import { RevisionCursoService } from './revision-curso.service';
+import { PaqueteIaService } from './paquete-ia.service';
+import { JobsModule } from '../jobs/jobs.module';
+import { MaterialesModule } from '../materiales/materiales.module';
 
 class EvaluarDto {
   @IsNumber({ maxDecimalPlaces: 2 })
@@ -42,6 +47,7 @@ export class CapacitacionesController {
   constructor(
     private readonly capacitaciones: CapacitacionesService,
     private readonly ia: ContenidoIaService,
+    private readonly paqueteIa: PaqueteIaService,
   ) {}
   @Get()
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
@@ -74,10 +80,29 @@ export class CapacitacionesController {
   sugerir(@UsuarioActual() sesion: UsuarioSesion, @Body() dto: TemaIaDto) {
     return this.ia.sugerir(sesion.empresaId!, sesion.id, dto.tema);
   }
+
+  @Post(':id/paquete-ia')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @HttpCode(HttpStatus.ACCEPTED)
+  generarPaquete(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
+    return this.paqueteIa.iniciar(sesion, id);
+  }
+
+  @Get(':id/paquete-ia')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  estadoPaquete(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
+    return this.paqueteIa.estado(sesion, id);
+  }
 }
 @Module({
-  imports: [LimitesModule],
+  imports: [AiGatewayModule, JobsModule, LimitesModule, MaterialesModule],
   controllers: [CapacitacionesController, AsignacionesController, RevisionCursoController],
-  providers: [CapacitacionesService, ContenidoIaService, AsignacionesService, RevisionCursoService],
+  providers: [
+    CapacitacionesService,
+    ContenidoIaService,
+    PaqueteIaService,
+    AsignacionesService,
+    RevisionCursoService,
+  ],
 })
 export class CapacitacionesModule {}

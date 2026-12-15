@@ -87,6 +87,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.estado': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'MaterialesController.guardarTranscripcion': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'MaterialesController.firmar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
@@ -102,6 +105,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.reintentarRender': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'MaterialesController.reintentarTranscripcion': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'CapsulasController.diapositivas': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
@@ -109,6 +115,9 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.generarDesdeTranscripcion': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.reordenar': {
@@ -220,6 +229,8 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'CapacitacionesController.evaluar': administrador,
   'CapacitacionesController.sugerir': administrador,
+  'CapacitacionesController.generarPaquete': administradorOSupervisor,
+  'CapacitacionesController.estadoPaquete': administradorOSupervisor,
   'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
   'EspaciosController.capacitaciones': {
     roles: ['SUPERVISOR'],
@@ -231,6 +242,7 @@ const matriz: Record<string, EntradaMatriz> = {
     alcances: { SUPERVISOR: 'SEDE_AREA' },
   },
   'EspaciosController.reportes': administradorOSupervisor,
+  'EspaciosController.reportePdf': administradorOSupervisor,
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,

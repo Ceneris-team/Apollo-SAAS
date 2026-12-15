@@ -61,3 +61,13 @@ test('avisa si sigue pendiente tras los intentos o si la generación falló', as
   )
   expect(nombres).toEqual([])
 })
+
+test('rechaza una respuesta 202 con un estado inválido', async () => {
+  vi.mocked(apiFetch).mockResolvedValue(
+    new Response(JSON.stringify({ estado: 'DESCONOCIDO' }), {
+      status: 202,
+      headers: { 'Content-Type': 'application/json' },
+    }),
+  )
+  await expect(descargarCertificado('abc')).rejects.toThrow('estado inválido')
+})

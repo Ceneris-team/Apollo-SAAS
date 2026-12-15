@@ -1,7 +1,9 @@
+import { StreamableFile } from '@nestjs/common';
 import { EspaciosController } from './espacios.module';
 import type { PrismaService } from '../prisma/prisma.service';
 import type { AlmacenMaterial } from '../materiales/almacen';
 import type { UsuarioSesion } from '../auth/decoradores';
+import type { DocumentosPdfService } from '../documentos-pdf/documentos-pdf.service';
 
 describe('Alcance de los espacios por rol', () => {
   const sesion: UsuarioSesion = {
@@ -26,12 +28,17 @@ describe('Alcance de los espacios por rol', () => {
   const almacen = {
     firmarLectura: jest.fn().mockResolvedValue('https://archivos.example/archivo'),
   };
+  const documentosPdf = { reporte: jest.fn().mockResolvedValue(Buffer.from('%PDF')) };
   const controller = new EspaciosController(
     prisma as unknown as PrismaService,
     almacen as unknown as AlmacenMaterial,
+    documentosPdf as unknown as DocumentosPdfService,
   );
 
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    documentosPdf.reporte.mockResolvedValue(Buffer.from('%PDF'));
+  });
 
   it('mantiene el tamaño de archivo como número después de migrar a BIGINT', async () => {
     prisma.materialCapacitacion.findMany.mockResolvedValueOnce([
@@ -83,6 +90,15 @@ describe('Alcance de los espacios por rol', () => {
         where: { usuario: equipo, capacitacion: { empresaId: 'empresa', estado: 'PUBLISHED' } },
       }),
     );
+  });
+
+  it('genera el PDF solo para el alcance autorizado del reporte', async () => {
+    const pdf = await controller.reportePdf(sesion, { pagina: 2 });
+    expect(pdf).toBeInstanceOf(StreamableFile);
+    expect(documentosPdf.reporte).toHaveBeenCalledWith([], 2);
+    await expect(
+      controller.reportePdf(sesion, { pagina: 1, sedeId: 'otra' }),
+    ).rejects.toMatchObject({ status: 403 });
   });
 
   it('solo firma un archivo listo de una capacitación asignada al equipo', async () => {
