@@ -85,21 +85,39 @@ export class PaqueteIaService implements OnModuleInit {
       throw new ConflictException('Solo puedes generar contenido en un borrador.');
 
     await this.validarMaterialesListos(curso.id, curso.empresaId);
-    const previa = await this.db.generacionPaqueteIa.findFirst({
-      where: { capacitacionId, estado: { in: ['PENDIENTE', 'PROCESANDO'] } },
-      select: { id: true },
-    });
-    if (previa) throw new ConflictException('Ya hay una generación en curso.');
 
     let generacion: { id: string };
     try {
-      generacion = await this.db.generacionPaqueteIa.create({
-        data: {
-          empresaId: curso.empresaId,
-          capacitacionId: curso.id,
-          usuarioId: sesion.id,
-        },
-        select: { id: true },
+      generacion = await this.db.$transaction(async (tx) => {
+        const [actual] = await tx.$queryRaw<{ estado: string }[]>`
+          SELECT estado::text AS estado FROM capacitaciones
+          WHERE id = ${curso.id}::uuid AND empresa_id = ${curso.empresaId}::uuid
+          AND (${sesion.rol}::text <> 'SUPERVISOR' OR creado_por_id = ${sesion.id}::uuid)
+          FOR UPDATE`;
+        if (!actual) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
+        if (!(ESTADOS_EDITABLES as readonly string[]).includes(actual.estado))
+          throw new ConflictException('Solo puedes generar contenido en un borrador.');
+
+        const previa = await tx.generacionPaqueteIa.findFirst({
+          where: {
+            empresaId: curso.empresaId,
+            capacitacionId: curso.id,
+            estado: { in: ['PENDIENTE', 'PROCESANDO', 'COMPLETADO'] },
+          },
+          orderBy: { actualizadoEn: 'desc' },
+          select: { estado: true },
+        });
+        if (previa)
+          throw new ConflictException(
+            previa.estado === 'COMPLETADO'
+              ? 'Esta capacitación ya tiene un paquete generado. Puedes editar el contenido del borrador.'
+              : 'Ya hay una generación en curso.',
+          );
+
+        return tx.generacionPaqueteIa.create({
+          data: { empresaId: curso.empresaId, capacitacionId: curso.id, usuarioId: sesion.id },
+          select: { id: true },
+        });
       });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002')
@@ -258,7 +276,7 @@ export class PaqueteIaService implements OnModuleInit {
         if (material.transcripcionEstado !== 'LISTO' || !Array.isArray(material.transcripcion))
           throw new ConflictException(`El video "${material.nombre}" aún no tiene transcripción.`);
         texto = material.transcripcion
-          .map((segmento) => {
+          .flatMap((segmento) => {
             const dato = jsonObjeto(segmento as Prisma.JsonValue);
             if (
               !dato ||
@@ -271,7 +289,8 @@ export class PaqueteIaService implements OnModuleInit {
               throw new ConflictException(
                 `La transcripción del video "${material.nombre}" tiene frases sin marcas de tiempo válidas.`,
               );
-            return `[${dato.inicioSeg}-${dato.finSeg}s] ${dato.texto}`;
+            const frase = dato.texto.trim();
+            return frase ? [`[${dato.inicioSeg}-${dato.finSeg}s] ${frase}`] : [];
           })
           .join('\n');
       } else {
@@ -318,7 +337,10 @@ export class PaqueteIaService implements OnModuleInit {
       if (!dato || typeof dato !== 'object' || !('paginas' in dato) || !Array.isArray(dato.paginas))
         throw new ConflictException('El texto extraído del documento tiene un formato inválido.');
       return dato.paginas
-        .map((pagina, indice) => `Diapositiva ${indice + 1}: ${String(pagina ?? '')}`)
+        .flatMap((pagina, indice) => {
+          const texto = typeof pagina === 'string' ? pagina.trim() : '';
+          return texto ? [`Diapositiva ${indice + 1}: ${texto}`] : [];
+        })
         .join('\n');
     } finally {
       await rm(carpeta, { recursive: true, force: true });
