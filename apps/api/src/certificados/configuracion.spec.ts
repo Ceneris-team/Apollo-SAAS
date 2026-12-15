@@ -3,11 +3,8 @@ import sharp from 'sharp';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { LOGOS_DIR } from '../empresas/empresas.service';
 import type { PrismaService } from '../prisma/prisma.service';
-import {
-  ConfiguracionCertificadoService,
-  MSJ_FIRMA_NO_ENCONTRADA,
-  urlVerificacion,
-} from './configuracion.service';
+import { ConfiguracionCertificadoService, MSJ_FIRMA_NO_ENCONTRADA } from './configuracion.service';
+import { origenVerificacionCertificados, urlVerificacion } from './url-verificacion';
 import { MSJ_FIRMA_FORMATO, MSJ_FIRMA_MUY_GRANDE, normalizarFirma, rutaLogo } from './imagenes';
 
 const admin: UsuarioSesion = {
@@ -76,13 +73,23 @@ describe('HU-57 imágenes del certificado (APO-262)', () => {
   });
 
   it('arma la URL de verificación con la base configurada', () => {
-    const antes = { ...process.env };
-    process.env.CERTIFICADOS_URL_BASE = 'https://app.apollo.test/';
-    expect(urlVerificacion('abc')).toBe('https://app.apollo.test/certificados/abc');
-    delete process.env.CERTIFICADOS_URL_BASE;
-    process.env.CLOUDFRONT_DOMAIN = 'd123.cloudfront.net';
-    expect(urlVerificacion('abc')).toBe('https://d123.cloudfront.net/certificados/abc');
-    process.env = antes;
+    const entorno = jest.replaceProperty(process, 'env', {
+      CERTIFICADOS_URL_BASE: 'https://certificados.apollo.test/',
+      PUBLIC_APP_URL: 'https://app.apollo.test',
+      CLOUDFRONT_DOMAIN: 'd123.cloudfront.net',
+    });
+    try {
+      expect(urlVerificacion('abc')).toBe('https://certificados.apollo.test/certificados/abc');
+      delete process.env.CERTIFICADOS_URL_BASE;
+      expect(urlVerificacion('abc')).toBe('https://app.apollo.test/certificados/abc');
+      process.env.PUBLIC_APP_URL = 'http://localhost:5173';
+      expect(urlVerificacion('abc')).toBe('https://d123.cloudfront.net/certificados/abc');
+      delete process.env.CLOUDFRONT_DOMAIN;
+      expect(origenVerificacionCertificados()).toBeUndefined();
+      expect(() => urlVerificacion('abc')).toThrow('Configura una URL pública');
+    } finally {
+      entorno.restore();
+    }
   });
 });
 
