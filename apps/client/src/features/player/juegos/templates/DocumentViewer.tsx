@@ -3,6 +3,7 @@ import { GlobalWorkerOptions, getDocument } from 'pdfjs-dist'
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { useEffect, useRef, useState } from 'react'
+import { Esqueleto, EstadoCarga } from '../../../../shared/components/ui/Carga'
 import type { TemplateProps } from '../engine/TemplateRegistry'
 
 GlobalWorkerOptions.workerSrc = workerUrl
@@ -90,7 +91,7 @@ function PdfActivity({
   return (
     <section className="space-y-4" aria-label={title}>
       <h2 className="text-lg font-semibold">{title}</h2>
-      {documentStatus === null && <p role="status">Cargando PDF…</p>}
+      {documentStatus === null && <CargaDocumento mensaje="Cargando PDF…" />}
       {documentStatus && 'error' in documentStatus && (
         <p role="alert">No se pudo abrir el PDF. Verifica que el archivo siga disponible.</p>
       )}
@@ -170,7 +171,7 @@ function PdfPage({
 
   return (
     <>
-      {status === 'loading' && <p role="status">Cargando página {page}…</p>}
+      {status === 'loading' && <CargaDocumento mensaje={`Cargando página ${page}…`} />}
       {status === 'error' && <p role="alert">No se pudo mostrar la página {page}.</p>}
       <canvas
         ref={canvasRef}
@@ -180,5 +181,14 @@ function PdfPage({
         className="h-auto max-w-full rounded-md border border-ds-border bg-white"
       />
     </>
+  )
+}
+
+function CargaDocumento({ mensaje }: { mensaje: string }) {
+  return (
+    <div className="space-y-3">
+      <EstadoCarga mensaje={mensaje} />
+      <Esqueleto className="aspect-[16/10] max-h-96 w-full" />
+    </div>
   )
 }

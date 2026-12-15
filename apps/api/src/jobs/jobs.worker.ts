@@ -182,6 +182,7 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
         where: {
           id: jobMessage.jobId,
           estado: EstadoTrabajoAsync.PROCESANDO,
+          intentos: attempt,
         },
         data: {
           estado: finalAttempt ? EstadoTrabajoAsync.COLA_ERRORES : EstadoTrabajoAsync.REINTENTANDO,
@@ -207,8 +208,8 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
       clearInterval(heartbeat);
     }
 
-    await this.prisma.trabajoAsync.update({
-      where: { id: jobMessage.jobId },
+    const completado = await this.prisma.trabajoAsync.updateMany({
+      where: { id: jobMessage.jobId, estado: EstadoTrabajoAsync.PROCESANDO, intentos: attempt },
       data: {
         estado: EstadoTrabajoAsync.COMPLETADO,
         intentos: attempt,
@@ -217,6 +218,14 @@ export class JobsWorker implements OnModuleInit, OnModuleDestroy {
         bloqueoHasta: null,
       },
     });
+    if (!completado.count) {
+      // Algunos procesadores guardan el resultado y completan el trabajo en su transacción.
+      const vigente = await this.prisma.trabajoAsync.findUnique({
+        where: { id: jobMessage.jobId },
+        select: { estado: true },
+      });
+      if (vigente?.estado !== EstadoTrabajoAsync.COMPLETADO) return;
+    }
     await this.deleteMessage(receiptHandle);
   }
 

@@ -5,9 +5,11 @@ import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { StatusBadge } from '../../../shared/components/ui/DataDisplay'
 import { Alerta } from '../../../shared/components/ui/Field'
+import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
 import ConfiguracionCurso from './RevisionCursoPage'
 import { resultadosCursoConsulta, revisionCursoConsulta } from './revisionCursoConsultas'
+import { revisionCursoApi } from './revisionCursoApi'
 
 const nota = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 2 })
 const fecha = new Intl.DateTimeFormat('es-PE', {
@@ -40,7 +42,7 @@ export function GestionCursoPage({
           esConfiguracion
             ? rol === 'SUPERVISOR'
               ? 'Envía la capacitación a revisión y sigue su estado.'
-              : 'Gestiona la publicación, el reproductor y las asignaciones.'
+              : 'Gestiona la publicación, el reproductor, las firmas y las asignaciones.'
             : 'Consulta las evaluaciones registradas y las mejores notas del curso.'
         }
       />
@@ -55,7 +57,11 @@ export function GestionCursoPage({
           {error && <Alerta>{error.message}</Alerta>}
           {isPending && <CargaResultados />}
           {curso && (curso.estado === 'PUBLISHED' || data?.publicadaEn) && (
-            <ResultadosCurso key={cursoId} cursoId={cursoId} />
+            <ResultadosCurso
+              key={cursoId}
+              cursoId={cursoId}
+              administrador={rol === 'ADMINISTRADOR_EMPRESA'}
+            />
           )}
           {curso && curso.estado !== 'PUBLISHED' && !data?.publicadaEn && (
             <p>Los resultados estarán disponibles cuando se publique el curso.</p>
@@ -66,8 +72,18 @@ export function GestionCursoPage({
   )
 }
 
-export function ResultadosCurso({ cursoId }: { cursoId: string }) {
+export function ResultadosCurso({
+  cursoId,
+  administrador = false,
+}: {
+  cursoId: string
+  administrador?: boolean
+}) {
   const [pagina, setPagina] = useState(1)
+  const [paraReemitir, setParaReemitir] = useState<{ id: string; nombre: string }>()
+  const [reemitiendo, setReemitiendo] = useState(false)
+  const [errorReemision, setErrorReemision] = useState('')
+  const [emision, setEmision] = useState<{ codigo: string; reemitido: boolean }>()
   const {
     data: datos,
     error,
@@ -78,6 +94,28 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
     ...resultadosCursoConsulta(cursoId, pagina),
     placeholderData: keepPreviousData,
   })
+
+  async function reemitir() {
+    if (!paraReemitir || reemitiendo) return
+    setErrorReemision('')
+    setReemitiendo(true)
+    try {
+      const resultado = await revisionCursoApi<{ codigo: string; reemitido: boolean }>(
+        cursoId,
+        `intentos/${paraReemitir.id}/reemitir-certificado`,
+        'POST',
+      )
+      setEmision(resultado)
+      setParaReemitir(undefined)
+      void refetch()
+    } catch (fallo) {
+      setErrorReemision(
+        fallo instanceof Error ? fallo.message : 'No se pudo reemitir el certificado.',
+      )
+    } finally {
+      setReemitiendo(false)
+    }
+  }
 
   return (
     <section
@@ -93,6 +131,16 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
         </Button>
       </header>
       {error && <Alerta>{error.message}</Alerta>}
+      {emision && (
+        <p role="status" className="text-sm">
+          {emision.reemitido
+            ? 'Certificado reemitido con las firmas del curso.'
+            : 'El certificado ya tiene las firmas vigentes.'}{' '}
+          <a className="underline" href={`/certificados/${emision.codigo}/documento`}>
+            Ver certificado
+          </a>
+        </p>
+      )}
       {isPending && <CargaResultados />}
       {datos && (
         <>
@@ -132,6 +180,11 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
                         </th>
                       ),
                     )}
+                    {administrador && (
+                      <th scope="col" className="p-3">
+                        Certificado
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
@@ -153,6 +206,23 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
                       <td className="whitespace-nowrap p-3">
                         {p.completadoEn ? fecha.format(new Date(p.completadoEn)) : '—'}
                       </td>
+                      {administrador && (
+                        <td className="p-3">
+                          {p.aprobado && p.certificadoCodigo ? (
+                            <Button
+                              variante="outline"
+                              onClick={() => {
+                                setErrorReemision('')
+                                setParaReemitir({ id: p.id, nombre: `${p.nombres} ${p.apellidos}` })
+                              }}
+                            >
+                              Reemitir certificado
+                            </Button>
+                          ) : (
+                            '—'
+                          )}
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -182,6 +252,20 @@ export function ResultadosCurso({ cursoId }: { cursoId: string }) {
           )}
         </>
       )}
+      <ConfirmDialog
+        abierto={!!paraReemitir}
+        titulo="Reemitir certificado"
+        textoConfirmar="Reemitir"
+        cargando={reemitiendo}
+        error={errorReemision}
+        onConfirmar={() => void reemitir()}
+        onCerrar={() => setParaReemitir(undefined)}
+      >
+        <p>
+          Se emitirá un certificado para {paraReemitir?.nombre} con las firmas actuales y un nuevo
+          código de verificación. El anterior quedará disponible como reemplazado.
+        </p>
+      </ConfirmDialog>
     </section>
   )
 }

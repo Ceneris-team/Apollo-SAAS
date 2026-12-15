@@ -9,6 +9,9 @@ import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { Modal } from '../../../shared/components/ui/Modal'
 import { claseControl } from '../../../shared/components/ui/estilos'
+import { cn } from '../../../shared/lib/cn'
+
+const controlEditable = cn(claseControl, 'min-h-11 text-base lg:text-sm')
 
 export function EditarUsuarioModal({
   usuario,
@@ -85,22 +88,32 @@ export function EditarUsuarioModal({
         subtitulo={`@${usuario.usuario}`}
         cierreLigero={!guardando}
         footer={
-          <>
-            <Button variante="secondary" bloque onClick={onCerrar} disabled={guardando}>
+          <div className="grid w-full gap-2 sm:grid-cols-2 sm:gap-3">
+            <Button
+              variante="secondary"
+              bloque
+              className="min-h-11"
+              onClick={onCerrar}
+              disabled={guardando}
+            >
               Cancelar
             </Button>
-            <Button type="submit" form={id} bloque cargando={guardando}>
+            <Button type="submit" form={id} bloque className="min-h-11" cargando={guardando}>
               Guardar cambios
             </Button>
-          </>
+          </div>
         }
       >
-        <form id={id} onSubmit={enviar} className="flex flex-col gap-3.5">
-          {error && <Alerta>{error}</Alerta>}
+        <form id={id} onSubmit={enviar} className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          {error && (
+            <div className="col-span-full">
+              <Alerta>{error}</Alerta>
+            </div>
+          )}
           <Field id={`${id}-nombres`} label="Nombres">
             <input
               id={`${id}-nombres`}
-              className={claseControl}
+              className={controlEditable}
               value={nombres}
               maxLength={120}
               required
@@ -110,7 +123,7 @@ export function EditarUsuarioModal({
           <Field id={`${id}-apellidos`} label="Apellidos">
             <input
               id={`${id}-apellidos`}
-              className={claseControl}
+              className={controlEditable}
               value={apellidos}
               maxLength={120}
               required
@@ -120,7 +133,7 @@ export function EditarUsuarioModal({
           <Field id={`${id}-email`} label="Correo electrónico">
             <input
               id={`${id}-email`}
-              className={claseControl}
+              className={controlEditable}
               type="email"
               value={email}
               maxLength={254}
@@ -130,7 +143,7 @@ export function EditarUsuarioModal({
           <Field id={`${id}-dni`} label="DNI" ayuda="8 dígitos" error={errorDni ?? undefined}>
             <input
               id={`${id}-dni`}
-              className={claseControl}
+              className={controlEditable}
               value={dni}
               inputMode="numeric"
               autoComplete="off"

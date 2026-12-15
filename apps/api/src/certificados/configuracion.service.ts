@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { z } from '@apollo/schemas';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
+import type { FirmaCertificado } from './emision';
 import { cargarLogoPng, normalizarFirma } from './imagenes';
 import { renderCertificadoPdf, type FirmaPlantilla } from './plantilla';
 
@@ -123,7 +124,7 @@ export class ConfiguracionCertificadoService {
   /** Imágenes de las firmas de una empresa, por hash, para armar el PDF. */
   async firmasConImagen(
     empresaId: string,
-    firmas: readonly { nombre: string; cargo?: string | null; imagenSha256?: string | null }[],
+    firmas: readonly FirmaCertificado[],
   ): Promise<FirmaPlantilla[]> {
     const hashes = firmas.flatMap(({ imagenSha256 }) => (imagenSha256 ? [imagenSha256] : []));
     const imagenes = hashes.length
@@ -133,10 +134,14 @@ export class ConfiguracionCertificadoService {
         })
       : [];
     const porHash = new Map(imagenes.map(({ sha256, png }) => [sha256, new Uint8Array(png)]));
-    return firmas.map(({ nombre, cargo, imagenSha256 }) => ({
+    return firmas.map(({ nombre, cargo, imagenSha256, imagenUrl }) => ({
       nombre,
       cargo: cargo ?? null,
-      imagenPng: imagenSha256 ? (porHash.get(imagenSha256) ?? null) : null,
+      imagenPng: imagenUrl
+        ? Buffer.from(imagenUrl.slice('data:image/png;base64,'.length), 'base64')
+        : imagenSha256
+          ? (porHash.get(imagenSha256) ?? null)
+          : null,
     }));
   }
 

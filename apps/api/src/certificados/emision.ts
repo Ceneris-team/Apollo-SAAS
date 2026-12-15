@@ -11,6 +11,10 @@ export const firmasCertificado = z
     z.object({
       nombre: z.string().min(1),
       cargo: z.string().min(1).nullish(),
+      imagenUrl: z
+        .string()
+        .regex(/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/)
+        .optional(),
       imagenSha256: z
         .string()
         .regex(/^[0-9a-f]{64}$/)
@@ -53,6 +57,7 @@ export async function emitirCertificado(
     capacitacionTitulo: string;
     nota: number;
     aprobadoEn: Date;
+    firmasCurso?: FirmaCertificado[];
   },
 ) {
   const usuario = await tx.usuario.findUniqueOrThrow({
@@ -96,11 +101,13 @@ export async function emitirCertificado(
       empresaLogoUrl: usuario.empresa.logoUrl,
       empresaColorPrimario: usuario.empresa.colorPrimario,
       empresaColorAcento: usuario.empresa.colorAcento,
-      firmas: usuario.empresa.firmantesCertificado.map(({ nombre, cargo, imagenSha256 }) => ({
-        nombre,
-        cargo,
-        imagenSha256,
-      })),
+      firmas: entrada.firmasCurso?.length
+        ? entrada.firmasCurso
+        : usuario.empresa.firmantesCertificado.map(({ nombre, cargo, imagenSha256 }) => ({
+            nombre,
+            cargo,
+            imagenSha256,
+          })),
       plantillaVersion: PLANTILLA_CERTIFICADO_VERSION,
     },
     select: { codigo: true },

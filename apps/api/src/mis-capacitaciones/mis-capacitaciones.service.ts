@@ -26,6 +26,7 @@ type AsignacionVisible = {
     duracionMinutos: number;
     notaMinima: number;
     intentos: number;
+    fechaLimite: Date | null;
     _count: { capsulas: number };
   };
 };
@@ -43,6 +44,7 @@ const capacitacionVisible = {
   duracionMinutos: true,
   notaMinima: true,
   intentos: true,
+  fechaLimite: true,
   _count: { select: { capsulas: true } },
 } as const;
 
@@ -152,11 +154,13 @@ export class MisCapacitacionesService {
       };
     };
 
-    const items = asignaciones.map((a) => armar(a.capacitacion, a.fechaLimite, false));
+    const items = asignaciones.map((a) =>
+      armar(a.capacitacion, a.fechaLimite ?? a.capacitacion.fechaLimite, false),
+    );
     const asignadas = new Set(items.map((i) => i.id));
     for (const { capacitacion } of directas) {
       if (asignadas.has(capacitacion.id)) continue;
-      items.push(armar(capacitacion, null, false));
+      items.push(armar(capacitacion, capacitacion.fechaLimite, false));
       asignadas.add(capacitacion.id);
     }
     // HU-16: lo que tiene avance pero ya no es del puesto actual (cambió de puesto).
