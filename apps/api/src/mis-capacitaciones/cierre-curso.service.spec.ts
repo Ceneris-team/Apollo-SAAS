@@ -1,5 +1,7 @@
+import { recalcularNotaDesdeEvento } from './nota-eventos';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import type { UsuarioSesion } from '../auth/decoradores';
+
 import type { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../generated/prisma/client';
 import {
@@ -257,6 +259,7 @@ describe('finalizar y el certificado', () => {
           titulo: 'Bloqueo y etiquetado',
           versionCapsulas: 3,
           versionPreguntas: 4,
+          redondeoNota: 'DOS_DECIMALES',
           notaMinima,
           intentos: 2,
           capsulas: [{ id: capsula, tipo: 'DIAPOSITIVAS', contenido: {} }],
@@ -268,6 +271,7 @@ describe('finalizar y el certificado', () => {
         upsert: jest.fn(),
         update: jest.fn(),
       },
+      eventoAprendizaje: { create: jest.fn() },
       intentoJuego: { findMany: jest.fn().mockResolvedValue([]) },
       envioIdentidad: {
         findFirst: jest.fn().mockResolvedValue(verificada ? { usuarioId: trabajador.id } : null),
@@ -456,6 +460,7 @@ test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo
         titulo: 'Uso de EPP',
         versionCapsulas: 1,
         versionPreguntas: 1,
+        redondeoNota: 'DOS_DECIMALES',
         notaMinima: 11,
         intentos: 3,
         capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
@@ -466,8 +471,9 @@ test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo
     avanceCapsula: { findMany: avancesVideo },
     envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
     pregunta: { findMany: jest.fn().mockResolvedValue([]) },
-    eventoAprendizaje: { findMany: jest.fn().mockResolvedValue([]) },
+    eventoAprendizaje: { create: jest.fn(), findMany: jest.fn().mockResolvedValue([]) },
     firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
+
     usuario: {
       findUniqueOrThrow: jest.fn().mockResolvedValue({
         nombres: 'Juan',
@@ -536,6 +542,7 @@ test('HU-46 D1: las preguntas del video se califican con el primer intento regis
         titulo: 'Uso de EPP',
         versionCapsulas: 1,
         versionPreguntas: 1,
+        redondeoNota: 'DOS_DECIMALES',
         notaMinima: 11,
         intentos: 3,
         capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
@@ -555,9 +562,10 @@ test('HU-46 D1: las preguntas del video se califican con el primer intento regis
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null), upsert },
     avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
     pregunta: { findMany: jest.fn().mockResolvedValue([{ id: PREGUNTA, capsulaId: VIDEO }]) },
-    eventoAprendizaje: { findMany: eventos },
+    eventoAprendizaje: { create: jest.fn(), findMany: eventos },
     envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
     firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
+
     usuario: {
       findUniqueOrThrow: jest.fn().mockResolvedValue({
         nombres: 'Juan',
@@ -618,6 +626,15 @@ test('HU-46 D1: las preguntas del video se califican con el primer intento regis
     select: { preguntaId: true, opcionesElegidas: true },
   });
 
+  const cierre = tx.eventoAprendizaje.create.mock.calls[0][0].data;
+  expect(cierre).toMatchObject({
+    tipo: 'CURSO_CALIFICADO',
+    datos: {
+      aportes: [{ preguntaId: PREGUNTA, opcionesElegidas: ['b'], aciertos: [false] }],
+    },
+  });
+  expect(recalcularNotaDesdeEvento(cierre.datos)).toBe(0);
+
   // Acertó al primer intento: 20/20.
   upsert.mockClear();
   eventos.mockResolvedValue([{ preguntaId: PREGUNTA, opcionesElegidas: ['a'] }]);
@@ -639,6 +656,7 @@ test('HU-46 D1: en un intento nuevo solo cuentan los eventos desde que empezó',
         titulo: 'Uso de EPP',
         versionCapsulas: 1,
         versionPreguntas: 1,
+        redondeoNota: 'DOS_DECIMALES',
         notaMinima: 11,
         intentos: 3,
         capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
@@ -663,7 +681,7 @@ test('HU-46 D1: en un intento nuevo solo cuentan los eventos desde que empezó',
     },
     avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
     pregunta: { findMany: jest.fn().mockResolvedValue([{ id: PREGUNTA, capsulaId: VIDEO }]) },
-    eventoAprendizaje: { findMany: eventos },
+    eventoAprendizaje: { create: jest.fn(), findMany: eventos },
     usuario: { findUniqueOrThrow: jest.fn() },
   };
   const db = {
@@ -722,6 +740,7 @@ describe('HU-52: la nota usa los pesos de cada actividad', () => {
           titulo: 'Uso de EPP',
           versionCapsulas: 1,
           versionPreguntas: 1,
+          redondeoNota: 'DOS_DECIMALES',
           notaMinima: 11,
           intentos: 3,
           capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
@@ -737,6 +756,7 @@ describe('HU-52: la nota usa los pesos de cada actividad', () => {
       avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
       pregunta: { findMany: jest.fn().mockResolvedValue([{ id: DEL_VIDEO, capsulaId: VIDEO }]) },
       eventoAprendizaje: {
+        create: jest.fn(),
         findMany: jest.fn().mockResolvedValue([{ preguntaId: DEL_VIDEO, opcionesElegidas: ['b'] }]),
       },
       usuario: {

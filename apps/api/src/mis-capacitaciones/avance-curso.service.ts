@@ -130,6 +130,21 @@ export class AvanceCursoService {
         update: cambios,
         create: { ...identidad, ...cambios },
       });
+      const datosComunes = { intento: punto.intento ?? null, version: punto.version };
+      const evento = { ...identidad, empresaId, ocurridoEn: ahora };
+      const eventos: Prisma.EventoAprendizajeCreateManyInput[] = [];
+      for (const { id, tipo } of curso.capsulas) {
+        if (tipo !== 'DIAPOSITIVAS') continue;
+        const diapositiva = punto.posiciones[id]?.diapositiva;
+        if (diapositiva !== undefined && diapositiva !== previo?.posiciones[id]?.diapositiva)
+          eventos.push({
+            ...evento,
+            capsulaId: id,
+            tipo: 'DIAPOSITIVA_VISTA',
+            datos: { ...datosComunes, diapositiva },
+          });
+      }
+      if (eventos.length) await tx.eventoAprendizaje.createMany({ data: eventos });
       return true;
     });
     if (!guardado) return { guardado: false };

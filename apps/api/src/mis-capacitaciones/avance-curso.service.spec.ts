@@ -34,7 +34,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
     avanceCapacitacion: { findUnique: jest.fn(), upsert: jest.fn() },
     avanceCapsula: { findMany: jest.fn() },
     pregunta: { findMany: jest.fn() },
-    eventoAprendizaje: { findMany: jest.fn() },
+    eventoAprendizaje: { findMany: jest.fn(), createMany: jest.fn() },
   };
   const db = {
     usuario: { findFirst: jest.fn() },
@@ -62,7 +62,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       versionPreguntas: 2,
       notaMinima: 11,
       intentos: 3,
-      capsulas: [{ id: v }, { id: d }, { id: j }],
+      capsulas: [{ id: v }, { id: d, tipo: 'DIAPOSITIVAS' }, { id: j }],
     });
     tx.avanceCapacitacion.findUnique.mockResolvedValue(null);
     tx.avanceCapacitacion.upsert.mockResolvedValue({});
@@ -90,6 +90,24 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       where: { usuarioId_capacitacionId: { usuarioId: 'juan', capacitacionId: 'epp' } },
       update: cambios,
       create: { usuarioId: 'juan', capacitacionId: 'epp', ...cambios },
+    });
+  });
+
+  it('registra la diapositiva vista y evita duplicarla al guardar la misma posición', async () => {
+    await servicio.guardar(sesion, 'epp', punto, ahora);
+    tx.avanceCapacitacion.findUnique.mockResolvedValue(enCurso({ puntoGuardado: punto }));
+    await servicio.guardar(sesion, 'epp', punto, ahora);
+
+    expect(tx.eventoAprendizaje.createMany).toHaveBeenCalledTimes(1);
+    expect(tx.eventoAprendizaje.createMany).toHaveBeenCalledWith({
+      data: [
+        expect.objectContaining({
+          capsulaId: d,
+          tipo: 'DIAPOSITIVA_VISTA',
+          ocurridoEn: ahora,
+          datos: { intento: null, version: '3:2', diapositiva: 7 },
+        }),
+      ],
     });
   });
 

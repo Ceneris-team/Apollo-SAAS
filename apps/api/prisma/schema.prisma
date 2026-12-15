@@ -919,7 +919,6 @@ model Capsula {
   creadoPor       Usuario               @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   preguntas       Pregunta[]
   avances         AvanceCapsula[]
-  eventosAprendizaje EventoAprendizaje[]
 
   @@index([empresaId])
   @@index([capacitacionId, orden])
@@ -1009,7 +1008,6 @@ model Pregunta {
   capacitacion   Capacitacion   @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   capsula        Capsula?       @relation(fields: [capsulaId], references: [id], onDelete: Restrict)
   creadoPor      Usuario        @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
-  eventosAprendizaje EventoAprendizaje[]
 
   @@index([empresaId])
   @@index([capacitacionId, orden])
@@ -1235,11 +1233,14 @@ model FirmanteCertificado {
 enum TipoEventoAprendizaje {
   /// El trabajador respondió una pregunta dentro del video (cada envío, también los reintentos).
   RESPUESTA_PREGUNTA_VIDEO
+  VIDEO_VISTO
+  DIAPOSITIVA_VISTA
+  RESPUESTA_PREGUNTA
+  JUEGO_TERMINADO
+  CURSO_CALIFICADO
 }
 
-/// HU-46 (CA3): hechos del aprendizaje del trabajador. Solo se insertan filas:
-/// el servicio nunca las actualiza ni las borra. Si se borra la pregunta o la
-/// cápsula, el evento queda con su copia del enunciado.
+/// Registro inmutable con identificadores históricos del contenido.
 model EventoAprendizaje {
   id               String                @id @default(uuid()) @db.Uuid
   empresaId        String                @map("empresa_id") @db.Uuid
@@ -1248,22 +1249,21 @@ model EventoAprendizaje {
   capsulaId        String?               @map("capsula_id") @db.Uuid
   preguntaId       String?               @map("pregunta_id") @db.Uuid
   tipo             TipoEventoAprendizaje
-  /// La genera el cliente: un mismo envío reintentado por la red no duplica el evento.
-  clave            String                @db.Uuid
-  opcionesElegidas String[]              @map("opciones_elegidas")
-  correcta         Boolean
+  /// Las respuestas de video usan una clave de idempotencia del cliente.
+  clave            String                @default(uuid()) @db.Uuid
+  datos            Json?
+  opcionesElegidas String[]              @default([]) @map("opciones_elegidas")
+  correcta         Boolean               @default(false)
   /// 1 = primer intento del trabajador en esta pregunta dentro del intento del curso (cuenta para la nota).
-  numeroIntento    Int                   @map("numero_intento")
+  numeroIntento    Int                   @default(1) @map("numero_intento")
   /// Segundo absoluto del material donde está anclada la pregunta.
   segundoVideo     Float?                @map("segundo_video")
-  versionPreguntas Int                   @map("version_preguntas")
-  enunciado        String                @db.VarChar(500)
+  versionPreguntas Int                   @default(0) @map("version_preguntas")
+  enunciado        String                @default("") @db.VarChar(500)
   ocurridoEn       DateTime              @default(now()) @map("ocurrido_en") @db.Timestamptz(6)
   empresa          Empresa               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   usuario          Usuario               @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion     Capacitacion          @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
-  capsula          Capsula?              @relation(fields: [capsulaId], references: [id], onDelete: SetNull)
-  pregunta         Pregunta?             @relation(fields: [preguntaId], references: [id], onDelete: SetNull)
 
   @@unique([usuarioId, clave])
   @@index([empresaId])
