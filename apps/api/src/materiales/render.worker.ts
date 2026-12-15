@@ -11,7 +11,6 @@ import { AlmacenMaterial } from './almacen';
 import { motivoSeguro } from './errores';
 import { esFalloInesperado, reportarError } from '../observabilidad/reportar';
 import {
-  ANCHOS_RENDER,
   CACHE_IMAGEN,
   claveImagen,
   MAX_INTENTOS_RENDER,
@@ -142,7 +141,7 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
         const prefijo = prefijoRender(m.claveS3, m.id, token.slice(0, 8));
         const subidas: (() => Promise<void>)[] = [];
         for (let n = 1; n <= base.paginas; n++) {
-          for (const ancho of ANCHOS_RENDER) {
+          for (const ancho of base.anchos) {
             subidas.push(() =>
               this.almacen.subir(
                 claveImagen(prefijo, n, ancho),

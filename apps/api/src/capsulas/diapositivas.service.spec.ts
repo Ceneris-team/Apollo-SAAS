@@ -72,6 +72,7 @@ describe('HU20: diapositivas de una cápsula', () => {
         OR: [
           { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'trab' } } },
           { asignaciones: { some: { puestoId: 'puesto' } } },
+          { avances: { some: { usuarioId: 'trab', aprobadoEn: { not: null } } } },
           {
             asignaciones: { some: { puestoId: { in: ['antes'] } } },
             avances: { some: { usuarioId: 'trab' } },
@@ -86,6 +87,8 @@ describe('HU20: diapositivas de una cápsula', () => {
       await servicio.listar(trabajador, 'c', 'k').catch(() => undefined);
       expect(db.capacitacion.findFirst.mock.calls[0][0].where.OR).toEqual([
         { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'trab' } } },
+        // DEF-67: solo lo que ya aprobó, para consulta.
+        { avances: { some: { usuarioId: 'trab', aprobadoEn: { not: null } } } },
       ]);
     });
 

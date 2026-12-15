@@ -153,6 +153,8 @@ const matriz: Record<string, EntradaMatriz> = {
   'CertificadosController.documento': {
     roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
   },
+  'MisCapacitacionesController.avanceVideoActual': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.registrarAvanceVideo': { roles: ['TRABAJADOR'] },
   'LimiteMaterialController.leer': superadmin,
   'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,

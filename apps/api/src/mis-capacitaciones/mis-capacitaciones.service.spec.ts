@@ -32,6 +32,8 @@ describe('HU44: servicio Mis capacitaciones', () => {
     asignacionTrabajador: { findMany: jest.fn() },
     avanceCapacitacion: { findMany: jest.fn() },
     historialPuesto: { findMany: jest.fn() },
+    avanceCapsula: { findMany: jest.fn() },
+    intentoJuego: { findMany: jest.fn() },
   };
   /** Asignaciones del puesto actual (lista) y de los puestos anteriores (antecedentes). */
   let actuales: object[];
@@ -272,44 +274,61 @@ describe('HU44: servicio Mis capacitaciones', () => {
     expect(r.capacitaciones).toEqual([]);
   });
 
-  it('DEF-22: no muestra como historial lo que no tiene antecedente válido', async () => {
+  it('DEF-67: una aprobada se conserva aunque el curso se quite del puesto anterior', async () => {
+    // El curso «anterior» ya no está asignado a Soldador (se quitó de sus asignaciones).
+    deAntes = deAntes.filter((a) => a.capacitacionId !== 'anterior');
+    const r = await servicio.listar(sesion, ahora);
+    const anterior = r.capacitaciones.find((c) => c.id === 'anterior');
+    expect(anterior).toMatchObject({
+      estado: 'APROBADA',
+      historial: true,
+      obligatoria: false,
+      soloConsulta: false,
+      nota: { mejor: 18 },
+      aprobadoEn: '2026-06-01T10:00:00.000Z',
+    });
+    expect(r.resumen.aprobadas).toBe(2);
+  });
+
+  it('DEF-22: lo que sigue en curso necesita antecedente válido para mostrarse', async () => {
     db.avanceCapacitacion.findMany.mockResolvedValue([
-      // Aprobada en un curso exclusivo de Electricista: Juan nunca fue Electricista.
+      // En curso en un curso exclusivo de Electricista: Juan nunca fue Electricista.
       {
         capacitacionId: 'electricista',
-        capsulasCompletadas: 4,
-        mejorNota: 17,
-        intentosUsados: 1,
+        capsulasCompletadas: 1,
+        mejorNota: null,
+        intentosUsados: 0,
         iniciadoEn: new Date(),
-        aprobadoEn: new Date('2026-10-01T10:00:00Z'),
+        aprobadoEn: null,
         actualizadoEn: new Date(),
         capacitacion: cap('electricista'),
       },
       {
-        capacitacionId: 'anterior',
-        capsulasCompletadas: 4,
-        mejorNota: 18,
-        intentosUsados: 1,
+        capacitacionId: 'abandonada',
+        capsulasCompletadas: 1,
+        mejorNota: null,
+        intentosUsados: 0,
         iniciadoEn: new Date(),
-        aprobadoEn: new Date('2026-06-01T10:00:00Z'),
+        aprobadoEn: null,
         actualizadoEn: new Date(),
-        capacitacion: cap('anterior'),
+        capacitacion: cap('abandonada'),
       },
     ]);
     deAntes.push({ capacitacionId: 'electricista', puestoId: 'electricista' });
     const r = await servicio.listar(sesion, ahora);
     const historial = r.capacitaciones.filter((c) => c.historial).map((c) => c.id);
-    expect(historial).toEqual(['anterior']);
+    expect(historial).toEqual(['abandonada']);
     // Los borradores ni siquiera se leen como avance.
     expect((db.avanceCapacitacion.findMany.mock.calls[0] as [{ where: unknown }])[0].where).toEqual(
       { usuarioId: 'juan', capacitacion: { empresaId: 'empresa', estado: 'PUBLISHED' } },
     );
   });
 
-  it('DEF-22: sin puestos anteriores no hay historial aunque haya avances', async () => {
+  it('DEF-22: sin puestos anteriores no queda nada en curso de otro puesto; lo aprobado sí', async () => {
     db.historialPuesto.findMany.mockResolvedValue([]);
     const r = await servicio.listar(sesion, ahora);
-    expect(r.capacitaciones.some((c) => c.historial)).toBe(false);
+    expect(r.capacitaciones.filter((c) => c.historial).map((c) => c.id)).toEqual(['anterior']);
+    expect(r.capacitaciones.some((c) => c.soloConsulta)).toBe(false);
   });
 
   describe('DEF-16: cápsulas para abrir las diapositivas', () => {
@@ -328,11 +347,47 @@ describe('HU44: servicio Mis capacitaciones', () => {
         OR: [
           { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'juan' } } },
           { asignaciones: { some: { puestoId: 'operario' } } },
+          { avances: { some: { usuarioId: 'juan', aprobadoEn: { not: null } } } },
           {
             asignaciones: { some: { puestoId: { in: ['soldador'] } } },
             avances: { some: { usuarioId: 'juan' } },
           },
         ],
+      });
+    });
+
+    it('HU-45: informa los videos que el servidor validó como vistos completos', async () => {
+      db.capacitacion.findFirst.mockResolvedValue({
+        id: 'epp',
+        titulo: 'EPP',
+        capsulas: [
+          { id: 'v1', titulo: 'A', tipo: 'VIDEO' },
+          { id: 'v2', titulo: 'B', tipo: 'VIDEO' },
+        ],
+      });
+      db.avanceCapsula.findMany.mockResolvedValue([{ capsulaId: 'v1' }]);
+      const r = await servicio.capsulas(sesion, 'epp');
+      expect(r.videosCompletados).toEqual(['v1']);
+      expect(db.avanceCapsula.findMany).toHaveBeenCalledWith({
+        where: { usuarioId: 'juan', capacitacionId: 'epp', completadaEn: { not: null } },
+        select: { capsulaId: true },
+      });
+    });
+
+    it('HU-45: en un intento nuevo solo cuentan los videos vistos desde que empezó', async () => {
+      const intento = new Date('2026-12-10T12:00:00Z');
+      db.capacitacion.findFirst.mockResolvedValue({
+        id: 'epp',
+        titulo: 'EPP',
+        avances: [{ reiniciadoEn: intento, completadoEn: null, mejorNota: 8, intentosUsados: 1 }],
+        capsulas: [{ id: 'v1', titulo: 'A', tipo: 'VIDEO' }],
+      });
+      db.intentoJuego.findMany.mockResolvedValue([]);
+      db.avanceCapsula.findMany.mockResolvedValue([]);
+      const r = await servicio.capsulas(sesion, 'epp');
+      expect(r).not.toHaveProperty('videosCompletados');
+      expect(db.avanceCapsula.findMany.mock.calls[0][0].where.completadaEn).toEqual({
+        gte: intento,
       });
     });
 

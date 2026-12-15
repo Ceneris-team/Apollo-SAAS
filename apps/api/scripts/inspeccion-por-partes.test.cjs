@@ -196,6 +196,24 @@ test('un video grande dentro del PPTX no lo hace pasar por bomba ZIP', async () 
   assert.deepEqual(r.porPartes, { ok: { formato: 'PPTX', diapositivas: 1 } })
 })
 
+test('DEF-63: un PPTX pequeño que declara más de 2 GiB descomprimidos se rechaza en los dos caminos', async () => {
+  const datos = await pptx(archivosPptx(1), 'STORE')
+  // Bomba ZIP (CP-415): el «video» declara ~4,2 GB descomprimidos en el directorio
+  // central. Un tamaño ≥ 2^31 es el que JSZip leía como negativo.
+  const bomba = Buffer.from(datos)
+  const nombre = Buffer.from('ppt/media/video1.mp4')
+  let i = bomba.length - 22
+  while (bomba.readUInt32LE(i) !== 0x06054b50) i--
+  let c = bomba.readUInt32LE(i + 16)
+  while (!bomba.subarray(c + 46, c + 46 + nombre.length).equals(nombre)) {
+    c += 46 + bomba.readUInt16LE(c + 28) + bomba.readUInt16LE(c + 30) + bomba.readUInt16LE(c + 32)
+  }
+  bomba.writeUInt32LE(0xfa000000, c + 24) // ~4,2 GB descomprimidos
+  const r = await ambos(bomba, 'pptx')
+  assert.match(r.enMemoria.error ?? '', /descomprimido seguro/)
+  assert.match(r.porPartes.error ?? '', /descomprimido seguro/)
+})
+
 /** PPT mínimo: «Current User» y un registro Document (tipo 1000) de `largo` bytes. */
 function ppt(largo, { cifrado = false } = {}) {
   const usuario = Buffer.alloc(20)

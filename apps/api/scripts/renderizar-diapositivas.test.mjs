@@ -45,7 +45,7 @@ async function pdf(paginas) {
   return doc.save()
 }
 
-test('genera tres anchos WebP, vista previa y texto por página', async () => {
+test('genera cuatro anchos WebP (con 5120, DEF-42), vista previa y texto por página', async () => {
   await conCarpeta(async (dir) => {
     const archivo = join(dir, 'original.pdf')
     await writeFile(
@@ -57,11 +57,11 @@ test('genera tres anchos WebP, vista previa y texto por página', async () => {
     )
     const m = await renderizar(archivo, 'pdf', join(dir, 'salida'))
     assert.equal(m.paginas, 2)
-    assert.deepEqual(m.anchos, [480, 1280, 2560])
-    // Horizontal: el lado mayor a 2560. Vertical: el alto a 2560 y el ancho proporcional.
-    assert.deepEqual([m.hojas[0].ancho, m.hojas[0].alto], [2560, 1440])
-    assert.equal(m.hojas[1].alto, 2560)
-    assert.ok(m.hojas[1].ancho < 2560)
+    assert.deepEqual(m.anchos, [480, 1280, 2560, 5120])
+    // La hoja informa la versión mayor (5120). Vertical: el alto a 5120 y el ancho proporcional.
+    assert.deepEqual([m.hojas[0].ancho, m.hojas[0].alto], [5120, 2880])
+    assert.equal(m.hojas[1].alto, 5120)
+    assert.ok(m.hojas[1].ancho < 5120)
     assert.ok(
       m.hojas.every((h) => h.lqip.startsWith('data:image/webp;base64,') && h.lqip.length < 1000),
     )
@@ -71,10 +71,21 @@ test('genera tres anchos WebP, vista previa y texto por página', async () => {
       '1-1280.webp',
       '1-2560.webp',
       '1-480.webp',
+      '1-5120.webp',
       '2-1280.webp',
       '2-2560.webp',
       '2-480.webp',
+      '2-5120.webp',
     ])
+    // La de 2560 sigue igual que antes de DEF-42 (misma rasterización y calidad).
+    const zoom = await sharp(
+      await readFile(join(dir, 'salida', 'paginas', '1-2560.webp')),
+    ).metadata()
+    assert.deepEqual([zoom.width, zoom.height], [2560, 1440])
+    const densa = await sharp(
+      await readFile(join(dir, 'salida', 'paginas', '1-5120.webp')),
+    ).metadata()
+    assert.deepEqual([densa.width, densa.height], [5120, 2880])
     const imagen = await readFile(join(dir, 'salida', 'paginas', '1-1280.webp'))
     const info = await sharp(imagen).metadata()
     assert.equal(info.format, 'webp')

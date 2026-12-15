@@ -22,6 +22,7 @@ describe('HU19: servicio de cápsulas', () => {
   const tx = {
     capacitacion: { updateMany: jest.fn(), update: jest.fn() },
     pregunta: { findMany: jest.fn(), updateMany: jest.fn() },
+    avanceCapsula: { deleteMany: jest.fn() },
     capsula: {
       count: jest.fn(),
       create: jest.fn(),
@@ -165,6 +166,34 @@ describe('HU19: servicio de cápsulas', () => {
     expect(tx.capsula.updateMany).toHaveBeenCalledWith({
       where: { id: 'a', capacitacionId: 'curso' },
       data: { materialId: 'video', contenido: { inicioSeg: 10, finSeg: 30 } },
+    });
+  });
+
+  describe('HU-45: avance de los trabajadores al editar el video', () => {
+    beforeEach(() => {
+      db.capsula.findFirst.mockResolvedValue({
+        id: 'a',
+        tipo: 'VIDEO',
+        materialId: 'video',
+        contenido: { inicioSeg: 10, finSeg: 50 },
+      });
+      tx.capsula.updateMany.mockResolvedValue({ count: 1 });
+      tx.pregunta.findMany.mockResolvedValue([]);
+    });
+
+    it('al cambiar el tramo borra el avance: hay que volver a verlo', async () => {
+      await servicio.actualizar(sesion, 'curso', 'a', { finSeg: 55 });
+      expect(tx.avanceCapsula.deleteMany).toHaveBeenCalledWith({ where: { capsulaId: 'a' } });
+    });
+
+    it('al cambiar el inicio también lo borra', async () => {
+      await servicio.actualizar(sesion, 'curso', 'a', { inicioSeg: 5 });
+      expect(tx.avanceCapsula.deleteMany).toHaveBeenCalledWith({ where: { capsulaId: 'a' } });
+    });
+
+    it('al cambiar solo el título conserva el avance', async () => {
+      await servicio.actualizar(sesion, 'curso', 'a', { titulo: 'Nuevo' });
+      expect(tx.avanceCapsula.deleteMany).not.toHaveBeenCalled();
     });
   });
 

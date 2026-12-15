@@ -28,6 +28,7 @@ const cierreSchema = z
     respuestas: z.record(z.string().uuid(), z.array(z.string().min(1).max(80)).min(1).max(24)),
   })
   .strict();
+export const MSJ_VIDEOS_PENDIENTES = 'Aún faltan videos por ver completos.';
 const datosCertificado = z.object({ nombre: z.string(), curso: z.string(), fecha: z.string() });
 const notaCertificado = z.number().min(0).max(20);
 const documentoCertificado = datosCertificado.extend({
@@ -272,6 +273,8 @@ export class CierreCursoService {
         update: cambios,
         create: { ...identidad, ...cambios },
       });
+      // HU-45: un intento nuevo pide ver los videos completos otra vez, como los minijuegos.
+      await tx.avanceCapsula.deleteMany({ where: identidad });
       return { disponible: true };
     });
   }
@@ -337,6 +340,27 @@ export class CierreCursoService {
             },
           })
         : [];
+      // HU-45 (CA2): un video cuenta solo si el servidor validó que se vio completo;
+      // incluirlo en `secciones` no basta.
+      const videos = curso.capsulas.filter(({ tipo }) => tipo === 'VIDEO');
+      const videosVistos = videos.length
+        ? new Set(
+            (
+              await tx.avanceCapsula.findMany({
+                where: {
+                  ...identidad,
+                  capsulaId: { in: videos.map(({ id }) => id) },
+                  completadaEn: anterior?.reiniciadoEn
+                    ? { gte: anterior.reiniciadoEn }
+                    : { not: null },
+                },
+                select: { capsulaId: true },
+              })
+            ).map(({ capsulaId }) => capsulaId),
+          )
+        : new Set<string>();
+      if (videos.some(({ id }) => !videosVistos.has(id)))
+        throw new ConflictException(MSJ_VIDEOS_PENDIENTES);
       const vistos = new Set(entrada.data.secciones);
       const aciertos: boolean[][] = [];
       const registro: unknown[] = [entrada.data.version];
