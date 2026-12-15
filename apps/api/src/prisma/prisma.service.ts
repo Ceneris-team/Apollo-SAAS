@@ -47,6 +47,7 @@ export const DELEGATES = new Set([
   'costoOperacionIa',
   'movimientoCreditosIa',
   'usoIaModelo',
+  'generacionPaqueteIa',
   'avisoLimite',
   'notificacion',
   'cambioLimitesEmpresa',
