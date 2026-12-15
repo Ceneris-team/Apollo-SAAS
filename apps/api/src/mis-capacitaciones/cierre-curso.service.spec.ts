@@ -1,6 +1,11 @@
 import type { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../generated/prisma/client';
-import { CierreCursoService, MSJ_VIDEOS_PENDIENTES, notaSobreVeinte } from './cierre-curso.service';
+import {
+  CierreCursoService,
+  MSJ_PREGUNTAS_VIDEO_PENDIENTES,
+  MSJ_VIDEOS_PENDIENTES,
+  notaSobreVeinte,
+} from './cierre-curso.service';
 
 test('resume las evaluaciones de la empresa y pagina los resultados registrados', async () => {
   const finalizacion = new Date('2026-12-11T18:00:00.000Z');
@@ -442,6 +447,8 @@ test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null), upsert },
     avanceCapsula: { findMany: avancesVideo },
     envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
+    pregunta: { findMany: jest.fn().mockResolvedValue([]) },
+    eventoAprendizaje: { findMany: jest.fn().mockResolvedValue([]) },
     usuario: {
       findUniqueOrThrow: jest.fn().mockResolvedValue({
         nombres: 'Juan',
@@ -495,4 +502,169 @@ test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo
     expect.objectContaining({ aprobada: true }),
   );
   expect(upsert).toHaveBeenCalled();
+});
+
+test('HU-46 D1: las preguntas del video se califican con el primer intento registrado en el servidor', async () => {
+  const VIDEO = '6f1c2a3b-4d5e-4f60-8a71-829304a5b6c7';
+  const PREGUNTA = '7a2b3c4d-5e6f-4a70-8b81-92a3b4c5d6e7';
+  const eventos = jest.fn().mockResolvedValue([]);
+  const upsert = jest.fn();
+  const tx = {
+    $executeRaw: jest.fn(),
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+    capacitacion: {
+      findFirst: jest.fn().mockResolvedValue({
+        titulo: 'Uso de EPP',
+        versionCapsulas: 1,
+        versionPreguntas: 1,
+        notaMinima: 11,
+        intentos: 3,
+        capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
+        preguntas: [
+          {
+            id: PREGUNTA,
+            capsulaId: VIDEO,
+            tipo: 'OPCION_UNICA',
+            opciones: [
+              { id: 'a', texto: 'Casco', correcta: true },
+              { id: 'b', texto: 'Gorra', correcta: false },
+            ],
+          },
+        ],
+      }),
+    },
+    avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null), upsert },
+    avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
+    pregunta: { findMany: jest.fn().mockResolvedValue([{ id: PREGUNTA, capsulaId: VIDEO }]) },
+    eventoAprendizaje: { findMany: eventos },
+    usuario: {
+      findUniqueOrThrow: jest.fn().mockResolvedValue({
+        nombres: 'Juan',
+        apellidos: 'Pérez',
+        tipoDocumento: 'DNI',
+        numeroDocumento: '45678912',
+        empresa: {
+          id: 'empresa',
+          razonSocial: 'Empresa Demo SAC',
+          logoUrl: null,
+          colorPrimario: null,
+          colorAcento: null,
+          firmantesCertificado: [],
+        },
+      }),
+    },
+    // HU-57: al aprobar se emite el certificado.
+    certificado: { create: jest.fn().mockResolvedValue({ codigo: 'nuevo-codigo' }) },
+  };
+  const db = {
+    usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
+    historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
+    $transaction: (fn: (t: typeof tx) => unknown) => fn(tx),
+  } as unknown as PrismaService;
+  const servicio = new CierreCursoService(db);
+  const trabajador = {
+    id: 'trabajador',
+    rol: 'TRABAJADOR' as const,
+    empresaId: 'empresa',
+    email: null,
+    usuario: 'qa',
+  };
+  // El navegador manda la correcta, pero eso no cuenta: manda el servidor.
+  const cuerpo = { version: '1:1', secciones: [VIDEO], respuestas: { [PREGUNTA]: ['a'] } };
+
+  // Sin respuesta correcta registrada: el video tiene preguntas pendientes.
+  await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).rejects.toThrow(
+    MSJ_PREGUNTAS_VIDEO_PENDIENTES,
+  );
+  expect(upsert).not.toHaveBeenCalled();
+
+  // Falló al primer intento y acertó al reintentar: cuenta el primero (0/20).
+  eventos.mockResolvedValue([
+    { preguntaId: PREGUNTA, opcionesElegidas: ['b'] },
+    { preguntaId: PREGUNTA, opcionesElegidas: ['a'] },
+  ]);
+  await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).resolves.toEqual(
+    expect.objectContaining({ nota: 0, aprobada: false }),
+  );
+  expect(eventos).toHaveBeenCalledWith({
+    where: {
+      usuarioId: 'trabajador',
+      capacitacionId: 'curso',
+      tipo: 'RESPUESTA_PREGUNTA_VIDEO',
+      preguntaId: { in: [PREGUNTA] },
+    },
+    orderBy: [{ ocurridoEn: 'asc' }, { numeroIntento: 'asc' }],
+    select: { preguntaId: true, opcionesElegidas: true },
+  });
+
+  // Acertó al primer intento: 20/20.
+  upsert.mockClear();
+  eventos.mockResolvedValue([{ preguntaId: PREGUNTA, opcionesElegidas: ['a'] }]);
+  await expect(
+    servicio.finalizar(trabajador, 'curso', { ...cuerpo, respuestas: {} }),
+  ).resolves.toEqual(expect.objectContaining({ nota: 20, aprobada: true }));
+});
+
+test('HU-46 D1: en un intento nuevo solo cuentan los eventos desde que empezó', async () => {
+  const VIDEO = '6f1c2a3b-4d5e-4f60-8a71-829304a5b6c7';
+  const PREGUNTA = '7a2b3c4d-5e6f-4a70-8b81-92a3b4c5d6e7';
+  const reiniciadoEn = new Date('2026-12-14T10:00:00Z');
+  const eventos = jest.fn().mockResolvedValue([]);
+  const tx = {
+    $executeRaw: jest.fn(),
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+    capacitacion: {
+      findFirst: jest.fn().mockResolvedValue({
+        titulo: 'Uso de EPP',
+        versionCapsulas: 1,
+        versionPreguntas: 1,
+        notaMinima: 11,
+        intentos: 3,
+        capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
+        preguntas: [
+          {
+            id: PREGUNTA,
+            capsulaId: VIDEO,
+            tipo: 'VERDADERO_FALSO',
+            opciones: [
+              { id: 'v', texto: 'Verdadero', correcta: true },
+              { id: 'f', texto: 'Falso', correcta: false },
+            ],
+          },
+        ],
+      }),
+    },
+    avanceCapacitacion: {
+      findUnique: jest
+        .fn()
+        .mockResolvedValue({ reiniciadoEn, intentosUsados: 1, mejorNota: 0, completadoEn: null }),
+      upsert: jest.fn(),
+    },
+    avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
+    pregunta: { findMany: jest.fn().mockResolvedValue([{ id: PREGUNTA, capsulaId: VIDEO }]) },
+    eventoAprendizaje: { findMany: eventos },
+    usuario: { findUniqueOrThrow: jest.fn() },
+  };
+  const db = {
+    usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
+    historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
+    $transaction: (fn: (t: typeof tx) => unknown) => fn(tx),
+  } as unknown as PrismaService;
+  const servicio = new CierreCursoService(db);
+  const trabajador = {
+    id: 'trabajador',
+    rol: 'TRABAJADOR' as const,
+    empresaId: 'empresa',
+    email: null,
+    usuario: 'qa',
+  };
+  await expect(
+    servicio.finalizar(trabajador, 'curso', {
+      version: '1:1',
+      intento: reiniciadoEn.toISOString(),
+      secciones: [VIDEO],
+      respuestas: {},
+    }),
+  ).rejects.toThrow(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
+  expect(eventos.mock.calls[0][0].where.ocurridoEn).toEqual({ gte: reiniciadoEn });
 });

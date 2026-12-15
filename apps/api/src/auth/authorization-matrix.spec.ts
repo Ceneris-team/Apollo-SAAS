@@ -184,6 +184,8 @@ const matriz: Record<string, EntradaMatriz> = {
   'ConfiguracionCertificadoController.vistaPrevia': administrador,
   'MisCapacitacionesController.avanceVideoActual': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.registrarAvanceVideo': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.preguntasDelVideo': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.responderPreguntaDelVideo': { roles: ['TRABAJADOR'] },
   'LimiteMaterialController.leer': superadmin,
   'LimiteMaterialController.guardar': superadmin,
   'AppController.getHello': publico,
@@ -241,8 +243,15 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['SUPERVISOR'],
     alcances: { SUPERVISOR: 'SEDE_AREA' },
   },
-  'EspaciosController.reportes': administradorOSupervisor,
-  'EspaciosController.reportePdf': administradorOSupervisor,
+  // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).
+  'EspaciosController.reportes': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' },
+  },
+  'EspaciosController.reportePdf': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' },
+  },
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,

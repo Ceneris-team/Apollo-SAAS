@@ -144,3 +144,36 @@ export interface AvanceVideoDto {
 export interface AvanceVideoActualDto extends AvanceVideoDto {
   registra: boolean
 }
+
+/** HU-46: pregunta que pausa el video, tal como la recibe el trabajador (sin la correcta). */
+export interface PreguntaVideoTrabajadorDto {
+  id: string
+  tipo: import('./pregunta.dto.js').TipoPregunta
+  enunciado: string
+  /** Segundo absoluto del material donde se pausa el video. */
+  segundo: number
+  opciones: { id: string; texto: string }[]
+  /** Ya la respondió bien en el intento vigente: no vuelve a pausar. */
+  resuelta: boolean
+}
+
+/** HU-46: GET /mis-capacitaciones/:id/capsulas/:capsulaId/preguntas. */
+export interface PreguntasVideoTrabajadorDto {
+  /** false si el curso ya no admite avance (aprobado o solo consulta): no se pausa. */
+  registra: boolean
+  preguntas: PreguntaVideoTrabajadorDto[]
+}
+
+/** HU-46: POST .../preguntas/:preguntaId/respuesta. */
+export interface ResponderPreguntaVideoDto {
+  /** UUID por envío: un reintento de red con la misma clave no duplica el evento. */
+  clave: string
+  opciones: string[]
+}
+
+/** HU-46: resultado de responder. Nunca incluye cuál era la correcta. */
+export interface ResultadoPreguntaVideoDto {
+  correcta: boolean
+  explicacion: string
+  numeroIntento: number
+}
