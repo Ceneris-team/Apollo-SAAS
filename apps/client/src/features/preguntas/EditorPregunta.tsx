@@ -31,6 +31,7 @@ export function EditorPregunta({
   cursoId,
   datos,
   pregunta,
+  compacto = false,
   onCancelar,
   onGuardado,
   onConflicto,
@@ -38,6 +39,7 @@ export function EditorPregunta({
   cursoId: string
   datos: PreguntasDto
   pregunta: PreguntaDto | null
+  compacto?: boolean
   onCancelar: () => void
   onGuardado: (r: PreguntasDto) => void
   onConflicto: (e: unknown) => void
@@ -56,6 +58,24 @@ export function EditorPregunta({
     [datos.preguntas, pregunta?.id, b.capsulaId],
   )
   const fragmento = datos.capsulasVideo.find((c) => c.id === b.capsulaId)
+  /**
+   * HU-25: una pregunta puede estar anclada a una pantalla propia o a una cápsula
+   * de diapositivas del material (ahí la ancla la IA). Las dos van sin momento de
+   * video, así que comparten el selector.
+   */
+  const pantallas = useMemo(
+    () => [
+      ...(datos.capsulasDiapositivas ?? []).map(({ id, titulo, desde, hasta }) => ({
+        id,
+        titulo: `${titulo} · ${hasta ? `diapositivas ${desde}–${hasta}` : `desde la diapositiva ${desde}`}`,
+      })),
+      ...(datos.capsulasPantalla ?? []).map(({ id, titulo }) => ({ id, titulo })),
+    ],
+    [datos.capsulasDiapositivas, datos.capsulasPantalla],
+  )
+  const etiquetaPantallas = datos.capsulasDiapositivas?.length
+    ? 'En una diapositiva o pantalla'
+    : 'En una pantalla propia'
   const errores = validar(
     b,
     otras.map((o) => o.segundo),
@@ -102,26 +122,36 @@ export function EditorPregunta({
   }
 
   return (
-    <section aria-labelledby="titulo-editor" className="rounded-ds-card bg-ds-surface">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ds-border px-5 py-4">
-        <div>
-          <h2 id="titulo-editor" className="font-semibold text-ds-text">
-            {pregunta ? `Editar pregunta ${pregunta.orden}` : 'Agregar pregunta'}
-          </h2>
-          <p className="mt-0.5 text-xs text-ds-text-secondary">
-            {pregunta
-              ? 'Los cambios se aplican al guardar.'
-              : 'Se guardará al final del banco de la capacitación.'}
-          </p>
+    <section
+      aria-labelledby="titulo-editor"
+      className={cn(!compacto && 'rounded-ds-card bg-ds-surface')}
+    >
+      {!compacto && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ds-border px-5 py-4">
+          <div>
+            <h2 id="titulo-editor" className="font-semibold text-ds-text">
+              {pregunta ? `Editar pregunta ${pregunta.orden}` : 'Agregar pregunta'}
+            </h2>
+            <p className="mt-0.5 text-xs text-ds-text-secondary">
+              {pregunta
+                ? 'Los cambios se aplican al guardar.'
+                : 'Se guardará al final del banco de la capacitación.'}
+            </p>
+          </div>
+          {pregunta?.origen === 'IA' && (
+            <span className="rounded-ds-control bg-ds-accent-subtle px-2.5 py-1 text-xs font-medium text-ds-accent">
+              Generada por IA
+            </span>
+          )}
         </div>
-        {pregunta?.origen === 'IA' && (
-          <span className="rounded-ds-control bg-ds-accent-subtle px-2 py-1 text-xs text-ds-accent">
-            Generada por IA
-          </span>
-        )}
-      </div>
+      )}
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div
+        className={cn(
+          'grid grid-cols-[minmax(0,1fr)] gap-6',
+          compacto ? 'p-0' : 'p-5 lg:grid-cols-[minmax(0,1fr)_340px]',
+        )}
+      >
         <form
           className="flex min-w-0 flex-col gap-5"
           noValidate
@@ -388,7 +418,7 @@ export function EditorPregunta({
                   </button>
                 )
               })}
-              {!!datos.capsulasPantalla?.length && (
+              {!!pantallas.length && (
                 <button
                   type="button"
                   role="radio"
@@ -401,12 +431,12 @@ export function EditorPregunta({
                     cambiar({
                       enVideo: false,
                       enPantalla: true,
-                      capsulaId: datos.capsulasPantalla?.[0]?.id ?? '',
+                      capsulaId: b.capsulaId || pantallas[0].id,
                       segundo: null,
                     })
                   }
                 >
-                  En una pantalla propia
+                  {etiquetaPantallas}
                 </button>
               )}
             </div>
@@ -414,14 +444,14 @@ export function EditorPregunta({
 
           {b.enPantalla && (
             <label id="pregunta-momento" className="grid gap-2 text-sm">
-              Pantalla de la pregunta
+              {etiquetaPantallas}
               <select
                 value={b.capsulaId}
                 onChange={(e) => cambiar({ capsulaId: e.target.value })}
                 className="rounded-ds-control border p-2"
               >
-                <option value="">Selecciona una pantalla</option>
-                {datos.capsulasPantalla?.map(({ id, titulo }) => (
+                <option value="">Selecciona una opción</option>
+                {pantallas.map(({ id, titulo }) => (
                   <option key={id} value={id}>
                     {titulo}
                   </option>
@@ -459,29 +489,31 @@ export function EditorPregunta({
           </div>
         </form>
 
-        <aside aria-label="Vista previa" className="lg:sticky lg:top-4 lg:self-start">
-          <p className="mb-2 text-[13px] font-medium text-ds-text">Así la verá el trabajador</p>
-          <div className="rounded-ds-control bg-ds-secondary p-3">
-            <TarjetaPregunta
-              modo="vista"
-              pregunta={{
-                tipo: b.tipo,
-                enunciado: b.enunciado,
-                opciones: opcionesVisibles(b),
-                explicacion: b.explicacion,
-              }}
-            />
-          </div>
-          <p className="mt-2 text-[12px] text-ds-text-secondary">
-            {b.enVideo && b.segundo !== null && fragmento
-              ? `Aparecerá sobre el video «${fragmento.titulo}».`
-              : b.enVideo
-                ? 'Elige el momento del video.'
-                : b.enPantalla
-                  ? 'Aparecerá en la pantalla seleccionada.'
-                  : 'Las respuestas correctas se resaltan solo aquí.'}
-          </p>
-        </aside>
+        {!compacto && (
+          <aside aria-label="Vista previa" className="lg:sticky lg:top-4 lg:self-start">
+            <p className="mb-2 text-[13px] font-medium text-ds-text">Así la verá el trabajador</p>
+            <div className="rounded-ds-control bg-ds-secondary p-3">
+              <TarjetaPregunta
+                modo="vista"
+                pregunta={{
+                  tipo: b.tipo,
+                  enunciado: b.enunciado,
+                  opciones: opcionesVisibles(b),
+                  explicacion: b.explicacion,
+                }}
+              />
+            </div>
+            <p className="mt-2 text-[12px] text-ds-text-secondary">
+              {b.enVideo && b.segundo !== null && fragmento
+                ? `Aparecerá sobre el video «${fragmento.titulo}».`
+                : b.enVideo
+                  ? 'Elige el momento del video.'
+                  : b.enPantalla
+                    ? 'Aparecerá en la pantalla seleccionada.'
+                    : 'Las respuestas correctas se resaltan solo aquí.'}
+            </p>
+          </aside>
+        )}
       </div>
     </section>
   )

@@ -998,6 +998,11 @@ model Pregunta {
   segundo        Float?
   /// Posición 1..n dentro del banco.
   orden          Int
+  /// HU-25: origen exacto de la pregunta IA ({ tipo:'VIDEO', inicioSeg, finSeg, texto? } | { tipo:'DIAPOSITIVA', materialId, numero?, desde?, hasta? }).
+  fuente         Json?
+  regeneraciones Int            @default(0)
+  editadaPorHumano Boolean      @default(false) @map("editada_por_humano")
+  revisada       Boolean        @default(false)
   creadoEn       DateTime       @default(now()) @map("creado_en")
   actualizadoEn  DateTime       @updatedAt @map("actualizado_en")
   empresa        Empresa        @relation(fields: [empresaId], references: [id], onDelete: Restrict)

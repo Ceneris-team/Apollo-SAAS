@@ -235,6 +235,7 @@ describe('PaqueteIaService', () => {
                 correctOptionIds: ['opcion-a'],
                 explanation: 'La revisión permite detectar peligros.',
                 videoSecond: 60,
+                sourceReference: { videoTimestampStart: 0, videoTimestampEnd: 120 },
               },
             ],
           },
