@@ -19,15 +19,13 @@ import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
 import { CargaContenido } from '../../shared/components/ui/Carga'
 import { cn } from '../../shared/lib/cn'
-import { apiFetch } from '../../shared/lib/sesion'
-import { cargarMisCapacitaciones, nota } from './misCapacitaciones'
+import { apiFetch, RUTA_PERFIL } from '../../shared/lib/sesion'
+import { cargarMisCapacitaciones, nota, rutaCursoTrabajador } from './misCapacitaciones'
 import { PlazoCurso } from './PlazoCurso'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 
-export const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
+const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
   `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas?consulta=1`
-
-export const rutaCursoTrabajador = (cursoId: string) => `/trabajador/capacitaciones/${cursoId}`
 
 type Capsula = CapsulasDeMiCapacitacionDto['capsulas'][number]
 
@@ -522,14 +520,20 @@ function DetalleFinal({
                   : 'Evaluación disponible'}
           </p>
           <p className="text-[13px] text-ds-text-secondary">
-            Tu mejor nota es la que cuenta para aprobar.
+            {aprobada && !curso?.certificadoCodigo
+              ? 'Tu certificado queda retenido hasta que se verifique tu identidad.'
+              : 'Tu mejor nota es la que cuenta para aprobar.'}
           </p>
         </div>
-        {curso?.certificadoCodigo && (
+        {curso?.certificadoCodigo ? (
           <Button asChild variante="outline">
             <a href={`/certificados/${curso.certificadoCodigo}/documento`}>Ver certificado</a>
           </Button>
-        )}
+        ) : aprobada ? (
+          <Button asChild variante="outline">
+            <a href={`${RUTA_PERFIL}#seguridad`}>Verificar identidad</a>
+          </Button>
+        ) : null}
         {abrir && (
           <Button onClick={abrir}>{curso?.completadoEn ? 'Reintentar' : 'Continuar curso'}</Button>
         )}

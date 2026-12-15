@@ -23,12 +23,17 @@ import type {
   MisCapacitacionesDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
-import { rutaCursoTrabajador } from './CursoModulosPage'
 import { Button } from '../../shared/components/ui/Button'
 import { Mosaico, Pastilla, StatCard } from '../../shared/components/ui/DataDisplay'
 import { cn } from '../../shared/lib/cn'
-import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
-import { cargarMisCapacitaciones, duracion, fechaCortaEnLima, nota } from './misCapacitaciones'
+import { obtenerUsuarioSesion, RUTA_PERFIL } from '../../shared/lib/sesion'
+import {
+  cargarMisCapacitaciones,
+  duracion,
+  fechaCortaEnLima,
+  nota,
+  rutaCursoTrabajador,
+} from './misCapacitaciones'
 import { PlazoCurso } from './PlazoCurso'
 
 const GRUPOS: { estado: EstadoMiCapacitacion; titulo: string; vacio?: string }[] = [
@@ -221,6 +226,9 @@ function Inicio({
   const conFecha = data.capacitaciones
     .filter((c) => c.estado !== 'APROBADA' && !c.soloConsulta && c.fechaLimite)
     .sort((a, b) => (a.diasRestantes ?? 0) - (b.diasRestantes ?? 0))
+  const retenidos = data.capacitaciones.filter(
+    (c) => c.estado === 'APROBADA' && !c.soloConsulta && !c.certificadoCodigo,
+  ).length
   return (
     <>
       {continuar && <Continuar c={continuar} />}
@@ -244,7 +252,7 @@ function Inicio({
           etiqueta="Aprobadas"
           valor={resumen.aprobadas}
           icono={<CheckCircle2 />}
-          nota="con constancia"
+          nota={retenidos > 0 ? `${retenidos} con certificado retenido` : 'con constancia'}
         />
       </section>
       {conFecha.length > 0 && (
@@ -373,7 +381,14 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                           </a>
                         </Button>
                       ) : (
-                        '—'
+                        <a
+                          href={`${RUTA_PERFIL}#seguridad`}
+                          className="inline-flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        >
+                          <Pastilla tono="aviso" icono={<Clock aria-hidden />}>
+                            Certificado retenido
+                          </Pastilla>
+                        </a>
                       )}
                     </td>
                   </tr>
@@ -689,6 +704,15 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
       {sinIntentos && !c.soloConsulta && (
         <p className="rounded-ds-control bg-ds-secondary px-3 py-2 text-[12px] text-ds-text-secondary">
           Consulta con tu supervisor para habilitar un nuevo intento.
+        </p>
+      )}
+      {aprobada && !c.certificadoCodigo && (
+        <p className="rounded-ds-control bg-ds-secondary px-3 py-2 text-[12px] text-ds-text-secondary">
+          Certificado retenido hasta que se verifique tu identidad en{' '}
+          <a href={`${RUTA_PERFIL}#seguridad`} className="font-semibold text-ds-accent underline">
+            Mi perfil
+          </a>
+          .
         </p>
       )}
       {sinIntentos && fechaLimite && (
