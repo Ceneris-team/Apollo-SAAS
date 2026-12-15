@@ -6,7 +6,7 @@ export const ROLES = 'roles';
 export const ALCANCES = 'alcances';
 export const PERMITE_CLAVE_TEMPORAL = 'permiteClaveTemporal';
 
-export type AlcanceAutorizacion = 'PLATAFORMA' | 'EMPRESA' | 'SEDE_AREA';
+export type AlcanceAutorizacion = 'PLATAFORMA' | 'EMPRESA' | 'SEDE' | 'SEDE_AREA';
 export type PoliticaAlcance = Partial<Record<Rol, AlcanceAutorizacion>>;
 
 /** Ruta accesible sin sesión (p. ej. el login). */
