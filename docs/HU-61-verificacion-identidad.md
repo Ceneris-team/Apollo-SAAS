@@ -1,6 +1,15 @@
-# HU-61 · API de verificación de identidad
+# HU-61 · Verificación de identidad
 
 Las rutas usan la sesión de Apollo. El administrador ve los envíos de su empresa y el supervisor los de su sede, incluidas las demás áreas. La empresa, la sede y el verificador se obtienen de la sesión.
+
+## Recorrido de la bandeja
+
+1. Preparar envíos de prueba desde **Mi perfil → Seguridad → Verificar identidad** con trabajadores de dos sedes. Usar imágenes ficticias.
+2. Abrir **Verificar identidad** desde el menú del administrador (`/admin/verificaciones-identidad`) o del supervisor (`/supervisor/verificaciones-identidad`). Comprobar el alcance de cada cuenta.
+3. Buscar por nombre o DNI con **Buscar** o **Enter**. Combinar la búsqueda con el filtro de estado. Cada fila muestra trabajador, tipo y número de documento, sede, fecha de carga y estado. La bandeja muestra hasta diez envíos por página.
+4. Elegir **Revisar** en una solicitud pendiente. Abrir las imágenes del anverso, reverso y selfie para ampliarlas. Si alguna falla, usar **Reintentar** antes de decidir.
+5. Elegir **Rechazar** y comprobar que la confirmación sigue deshabilitada con un motivo vacío o compuesto solo por espacios. Escribir el motivo y confirmar. Verificar que el trabajador lo puede leer en su perfil y enviar fotos nuevas.
+6. Abrir el nuevo envío y confirmar la aprobación. En **Ver detalle**, comprobar el estado, el nombre del verificador y la fecha de la decisión. Los envíos ya revisados son de solo lectura.
 
 ## Consultar la bandeja
 
@@ -53,5 +62,7 @@ Para aprobar, usar `APROBADA` y omitir `motivoRechazo`. Un rechazo exige un moti
 | 409 | El envío ya fue revisado o el trabajador reemplazó las fotografías. Volver a abrir el envío antes de tomar otra decisión. |
 
 ## Pruebas
+
+Desde la raíz, ejecutar `pnpm --filter client exec vitest run src/features/verificaciones` para probar la bandeja con respuestas simuladas.
 
 Con las migraciones aplicadas en una base de pruebas y `RLS_TEST_DATABASE_URL` configurada con el rol de ejecución, ejecutar `pnpm --filter api test:rls`. La suite usa sesiones de prueba, fotografías sintéticas y dos sedes. Prueba la búsqueda, los permisos y el recorrido de rechazo, reenvío y aprobación.

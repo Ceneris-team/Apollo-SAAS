@@ -7,6 +7,7 @@ import {
   House,
   Layers,
   MapPin,
+  ScanFace,
   Sparkles,
   Users,
   type LucideIcon,
@@ -47,6 +48,11 @@ export const NAVEGACION: Record<Rol, Seccion[]> = {
       seccion: 'Organización',
       items: [
         { etiqueta: 'Usuarios', href: '/admin/usuarios', Icono: Users },
+        {
+          etiqueta: 'Verificar identidad',
+          href: '/admin/verificaciones-identidad',
+          Icono: ScanFace,
+        },
         { etiqueta: 'Sedes', href: '/admin/sedes', Icono: MapPin },
         { etiqueta: 'Áreas y puestos', href: '/admin/areas-puestos', Icono: Layers },
         { etiqueta: 'Archivos', href: '/admin/archivos', Icono: CloudUpload },
@@ -63,6 +69,11 @@ export const NAVEGACION: Record<Rol, Seccion[]> = {
       items: [
         { etiqueta: 'Inicio', href: INICIO.SUPERVISOR, Icono: House, exacto: true },
         { etiqueta: 'Mi equipo', href: '/supervisor/equipo', Icono: Users },
+        {
+          etiqueta: 'Verificar identidad',
+          href: '/supervisor/verificaciones-identidad',
+          Icono: ScanFace,
+        },
         { etiqueta: 'Capacitaciones', href: '/supervisor/capacitaciones', Icono: BookOpen },
         { etiqueta: 'Reportes', href: '/supervisor/reportes', Icono: BarChart3 },
         { etiqueta: 'Archivos', href: '/supervisor/archivos', Icono: CloudUpload },
