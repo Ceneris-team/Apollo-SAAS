@@ -8,6 +8,7 @@ import type {
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
 import { EmptyState } from '../../../shared/components/ui/DataDisplay'
+import { Modal } from '../../../shared/components/ui/Modal'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { cn } from '../../../shared/lib/cn'
@@ -16,10 +17,15 @@ import { notify } from '../../../shared/lib/toast'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
 import {
   centesimas,
-  diferenciaPesos,
+  completarA100,
   decimal,
+  diferenciaPesos,
+  normalizarPesos,
+  notaSimulada,
   pesosProporcionales,
+  puntosDePeso,
   REDONDEOS,
+  repartoIgual,
   valido,
 } from './pesosNota'
 import { materialApi } from './subidaMaterial'
@@ -29,6 +35,134 @@ const TIPOS: Record<ActividadCalificableDto['tipo'], { nombre: string; icono: Lu
   PANTALLA: { nombre: 'Preguntas de la pantalla', icono: FileText },
   JUEGO: { nombre: 'Minijuego', icono: Gamepad2 },
   EVALUACION: { nombre: 'Preguntas del banco', icono: ListChecks },
+}
+
+/** Vista previa de la nota con los pesos que se van a guardar; no guarda nada. */
+function SimuladorNota({
+  actividades,
+  valores,
+  aciertos,
+  onAciertos,
+  simulada,
+  notaMinima,
+}: {
+  actividades: ActividadCalificableDto[]
+  valores: Record<string, string>
+  aciertos: Record<string, number>
+  onAciertos: (aciertos: Record<string, number>) => void
+  simulada: number | null
+  notaMinima: number
+}) {
+  if (simulada === null) return null
+  const aprueba = simulada >= notaMinima
+  const todos = (correcto: boolean) =>
+    onAciertos(
+      Object.fromEntries(actividades.map(({ id, elementos }) => [id, correcto ? elementos : 0])),
+    )
+  return (
+    <div className="grid gap-4">
+      {/* Resultado fijo arriba: se ve siempre mientras se mueven los controles. */}
+      <section
+        aria-label="Resultado"
+        className="sticky top-0 z-10 -mx-1 grid gap-3 rounded-ds-card border border-ds-border bg-ds-surface p-4"
+      >
+        <div role="status" className="flex flex-wrap items-center justify-between gap-3">
+          <p className="flex items-baseline gap-1">
+            <span className="sr-only">Nota:</span>
+            <span className="text-[32px] font-semibold leading-none tabular-nums">
+              {decimal(simulada)}
+            </span>
+            <span className="text-ds-text-secondary">/ 20</span>
+          </p>
+          <span
+            className={cn(
+              'rounded-full px-3 py-1 text-sm font-medium',
+              aprueba ? 'bg-ds-accent-subtle text-ds-active' : 'bg-ds-danger-bg text-ds-danger',
+            )}
+          >
+            {aprueba ? 'Aprobaría' : 'No aprobaría'}
+          </span>
+        </div>
+        <div aria-hidden className="grid gap-1">
+          <div className="relative h-2 rounded-full bg-ds-secondary">
+            <span
+              className={cn(
+                'absolute inset-y-0 left-0 rounded-full transition-[width]',
+                aprueba ? 'bg-ds-accent' : 'bg-ds-danger',
+              )}
+              style={{ width: `${(simulada / 20) * 100}%` }}
+            />
+            <span
+              className="absolute -inset-y-1 w-0.5 rounded-full bg-ds-text"
+              style={{ left: `${(notaMinima / 20) * 100}%` }}
+            />
+          </div>
+          <div className="relative h-4 text-xs text-ds-text-secondary">
+            <span className="absolute left-0">0</span>
+            <span
+              className="absolute -translate-x-1/2 whitespace-nowrap"
+              style={{ left: `${(notaMinima / 20) * 100}%` }}
+            >
+              Mínima {decimal(notaMinima)}
+            </span>
+            <span className="absolute right-0">20</span>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variante="outline" onClick={() => todos(true)}>
+            Todo correcto
+          </Button>
+          <Button type="button" variante="outline" onClick={() => todos(false)}>
+            Todo incorrecto
+          </Button>
+        </div>
+      </section>
+
+      <ul className="grid gap-2">
+        {actividades.map((actividad) => {
+          const { icono: Icono } = TIPOS[actividad.tipo]
+          const acertadas = aciertos[actividad.id] ?? actividad.elementos
+          const peso = valores[actividad.id] ?? '0'
+          const maximo = (centesimas(peso) * 20) / 10000
+          const suma = (maximo * acertadas) / actividad.elementos
+          return (
+            <li
+              key={actividad.id}
+              className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 rounded-ds-control border border-ds-border px-3 py-2.5 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
+            >
+              <Icono aria-hidden className="size-5 text-ds-accent" />
+              <div className="min-w-0">
+                <p className="truncate font-medium" title={actividad.titulo}>
+                  {actividad.titulo}
+                </p>
+                <p className="text-xs text-ds-text-secondary">
+                  {centesimas(peso)
+                    ? `Peso ${decimal(centesimas(peso) / 100)} % · suma ${decimal(suma)} de ${decimal(maximo)} pts`
+                    : 'Peso 0 % · no suma a la nota'}
+                </p>
+              </div>
+              <span className="col-span-2 flex items-center gap-2 sm:col-span-1">
+                <input
+                  type="range"
+                  aria-label={`Aciertos en «${actividad.titulo}»`}
+                  min={0}
+                  max={actividad.elementos}
+                  value={acertadas}
+                  onChange={(e) =>
+                    onAciertos({ ...aciertos, [actividad.id]: Number(e.target.value) })
+                  }
+                  className="w-full accent-[var(--color-ds-accent)] sm:w-28"
+                />
+                <span className="w-10 text-right text-sm tabular-nums">
+                  {acertadas}/{actividad.elementos}
+                </span>
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
 }
 
 /** HU-52: cuánto pesa cada actividad de la capacitación en la nota y cómo se redondea. */
@@ -41,15 +175,22 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
   const [valores, setValores] = useState<Record<string, string>>({})
   const [redondeo, setRedondeo] = useState<RedondeoNota>('DOS_DECIMALES')
   const [guardando, setGuardando] = useState(false)
+  const [previa, setPrevia] = useState(false)
+  // Lo último guardado (o propuesto al abrir): para saber si hay cambios sin guardar.
+  const [base, setBase] = useState<{ valores: Record<string, string>; redondeo: RedondeoNota }>()
+  // Simulador: cuántos elementos acierta cada actividad (por defecto, todos).
+  const [aciertos, setAciertos] = useState<Record<string, number>>({})
 
   const aplicar = useCallback((datos: PesosNotaDto) => {
-    setData(datos)
-    setRedondeo(datos.redondeo)
-    setValores(
+    const inicial =
       datos.pesos && !datos.error
         ? Object.fromEntries(datos.actividades.map(({ id }) => [id, String(datos.pesos![id])]))
-        : pesosProporcionales(datos.actividades),
-    )
+        : pesosProporcionales(datos.actividades)
+    setData(datos)
+    setRedondeo(datos.redondeo)
+    setValores(inicial)
+    setBase({ valores: inicial, redondeo: datos.redondeo })
+    setAciertos(Object.fromEntries(datos.actividades.map(({ id, elementos }) => [id, elementos])))
   }, [])
   const ruta = `/api/capacitaciones/${cursoId}/pesos-nota`
   useEffect(() => {
@@ -65,6 +206,21 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
 
   const diferencia = useMemo(() => diferenciaPesos(valores), [valores])
   const editable = !!data?.capacitacion.editable
+  const sinGuardar =
+    !!base &&
+    (redondeo !== base.redondeo || normalizarPesos(valores) !== normalizarPesos(base.valores))
+  const simulada = useMemo(
+    () => (data ? notaSimulada(data.actividades, valores, aciertos, redondeo) : null),
+    [data, valores, aciertos, redondeo],
+  )
+
+  // Avisa al cerrar o recargar la pestaña con cambios sin guardar.
+  useEffect(() => {
+    if (!sinGuardar || !editable) return
+    const avisar = (evento: BeforeUnloadEvent) => evento.preventDefault()
+    window.addEventListener('beforeunload', avisar)
+    return () => window.removeEventListener('beforeunload', avisar)
+  }, [sinGuardar, editable])
 
   async function guardar(pesos: Record<string, number> | null) {
     setGuardando(true)
@@ -85,11 +241,15 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
   function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (!editable || guardando || diferencia !== 0) return
-    void guardar(
+    setPrevia(true)
+  }
+  async function confirmar() {
+    await guardar(
       Object.fromEntries(
         Object.entries(valores).map(([id, texto]) => [id, centesimas(texto) / 100]),
       ),
     )
+    setPrevia(false)
   }
 
   if (rol !== 'SUPERVISOR' && rol !== 'ADMINISTRADOR_EMPRESA')
@@ -106,7 +266,7 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
         cursoId={cursoId}
         actual="nota"
         titulo={data?.capacitacion.titulo ?? 'Nota'}
-        descripcion="Define cuánto pesa cada actividad en la nota de 0 a 20. Los pesos deben sumar 100 %; el trabajador aprueba si su nota alcanza la mínima."
+        descripcion=""
       />
       {error && <Alerta>{error}</Alerta>}
       {!data ? (
@@ -137,12 +297,61 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
               </p>
             )}
             {data.error && <Alerta>{data.error} Te proponemos un reparto nuevo.</Alerta>}
-            {!data.pesos && (
+            <p
+              role="status"
+              className={cn(
+                'w-fit rounded-full px-3 py-1 text-sm font-medium',
+                sinGuardar ? 'bg-ds-warning-bg text-ds-warning' : 'bg-ds-secondary',
+              )}
+            >
+              {sinGuardar
+                ? 'Cambios sin guardar'
+                : data.pesos && !data.error
+                  ? 'Guardado'
+                  : 'Sin guardar: hoy todas las preguntas pesan igual'}
+            </p>
+            {!data.pesos && !sinGuardar && (
               <p className="text-sm text-ds-text-secondary">
-                Aún no hay pesos guardados: hoy todas las preguntas y elementos de los juegos pesan
-                igual. Abajo te proponemos ese mismo reparto.
+                Los valores de abajo son el reparto actual, donde cada pregunta y cada elemento de
+                un juego pesa lo mismo. Cámbialos y guarda para que cuenten.
               </p>
             )}
+            {editable && (
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variante="outline"
+                  disabled={guardando}
+                  onClick={() => setValores(repartoIgual(data.actividades))}
+                >
+                  Repartir en partes iguales
+                </Button>
+                <Button
+                  type="button"
+                  variante="outline"
+                  disabled={guardando}
+                  onClick={() => setValores(pesosProporcionales(data.actividades))}
+                >
+                  Una pregunta, un mismo peso
+                </Button>
+              </div>
+            )}
+            <div
+              aria-hidden
+              className="flex h-3 overflow-hidden rounded-full bg-ds-secondary"
+              title="Distribución de los pesos"
+            >
+              {data.actividades.map(({ id }, i) => {
+                const ancho = valido(valores[id] ?? '') ? centesimas(valores[id]) / 100 : 0
+                return (
+                  <span
+                    key={id}
+                    className="h-full bg-ds-accent"
+                    style={{ width: `${ancho}%`, opacity: 1 - (i % 3) * 0.28 }}
+                  />
+                )
+              })}
+            </div>
             <ul className="grid gap-2">
               {data.actividades.map((actividad) => {
                 const { nombre, icono: Icono } = TIPOS[actividad.tipo]
@@ -165,6 +374,28 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
                         {actividad.tipo === 'JUEGO' ? 'elementos' : 'preguntas'}
                       </span>
                     </div>
+                    {valido(texto) && (
+                      <span className="text-sm text-ds-text-secondary">
+                        vale hasta {puntosDePeso(texto)} pts
+                      </span>
+                    )}
+                    {editable && completarA100(valores, actividad.id) !== null && (
+                      <button
+                        type="button"
+                        aria-label={`Poner el resto en ${actividad.titulo}`}
+                        title="Ajusta este peso para que todo sume 100 %"
+                        disabled={guardando}
+                        onClick={() =>
+                          setValores({
+                            ...valores,
+                            [actividad.id]: completarA100(valores, actividad.id)!,
+                          })
+                        }
+                        className="text-sm font-medium text-ds-accent underline-offset-4 hover:underline"
+                      >
+                        Completar a 100 %
+                      </button>
+                    )}
                     <span className="flex items-center gap-1">
                       <input
                         id={`peso-${actividad.id}`}
@@ -231,6 +462,19 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
                 <Button type="submit" cargando={guardando} disabled={diferencia !== 0}>
                   Guardar pesos
                 </Button>
+                {sinGuardar && base && (
+                  <Button
+                    type="button"
+                    variante="ghost"
+                    disabled={guardando}
+                    onClick={() => {
+                      setValores(base.valores)
+                      setRedondeo(base.redondeo)
+                    }}
+                  >
+                    Descartar cambios
+                  </Button>
+                )}
                 {data.pesos && (
                   <Button
                     type="button"
@@ -244,6 +488,41 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
               </div>
             )}
           </aside>
+          <Modal
+            abierto={previa}
+            onCerrar={() => {
+              if (!guardando) setPrevia(false)
+            }}
+            titulo="Así quedaría la nota"
+            subtitulo="Prueba distintos resultados con estos pesos antes de guardarlos. Esta prueba no se guarda."
+            ancho={520}
+            cierreLigero={!guardando}
+            footer={
+              <>
+                <Button
+                  type="button"
+                  variante="secondary"
+                  bloque
+                  disabled={guardando}
+                  onClick={() => setPrevia(false)}
+                >
+                  Cancelar
+                </Button>
+                <Button type="button" bloque cargando={guardando} onClick={() => void confirmar()}>
+                  Confirmar y guardar
+                </Button>
+              </>
+            }
+          >
+            <SimuladorNota
+              actividades={data.actividades}
+              valores={valores}
+              aciertos={aciertos}
+              onAciertos={setAciertos}
+              simulada={simulada}
+              notaMinima={data.notaMinima}
+            />
+          </Modal>
         </form>
       )}
     </AdminLayout>
