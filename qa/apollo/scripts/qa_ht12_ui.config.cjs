@@ -1,0 +1,4 @@
+// Playwright HT-12. PW_TEST = playwright/test.js; HT12_SALIDA = carpeta de evidencias.
+const {defineConfig,devices}=require(process.env.PW_TEST),s=process.env.HT12_SALIDA,c={locale:'es-PE',timezoneId:'America/Lima',ignoreHTTPSErrors:true,baseURL:'https://localhost:8612'},o={args:['--autoplay-policy=no-user-gesture-required']}
+module.exports=defineConfig({testDir:__dirname,testMatch:'qa_ht12_ui.spec.cjs',workers:1,timeout:200000,expect:{timeout:15000},outputDir:process.env.HT12_TMP,reporter:[['list'],['html',{outputFolder:s+'/playwright-html',open:'never'}],['json',{outputFile:s+'/playwright-resultados.json'}]],
+ projects:[{name:'Laptop · Edge',use:{...c,channel:'msedge',viewport:{width:1366,height:768},launchOptions:o}},{name:'Pixel 7 · Edge',use:{...devices['Pixel 7'],...c,channel:'msedge',launchOptions:o}},{name:'iPhone 15 · WebKit',use:{...devices['iPhone 15'],...c,launchOptions:process.env.HT12_WEBKIT?{executablePath:process.env.HT12_WEBKIT}:{}}}]})
