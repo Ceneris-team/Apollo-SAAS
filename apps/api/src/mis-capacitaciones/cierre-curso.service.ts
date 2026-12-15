@@ -19,6 +19,7 @@ import {
 } from '../capacitaciones/acceso';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { videosConPreguntasPendientes } from './preguntas-video';
 
 const cierreSchema = z
   .object({
@@ -29,6 +30,7 @@ const cierreSchema = z
   })
   .strict();
 export const MSJ_VIDEOS_PENDIENTES = 'Aún faltan videos por ver completos.';
+export const MSJ_PREGUNTAS_VIDEO_PENDIENTES = 'Aún faltan preguntas del video por responder.';
 const datosCertificado = z.object({ nombre: z.string(), curso: z.string(), fecha: z.string() });
 const notaCertificado = z.number().min(0).max(20);
 const documentoCertificado = datosCertificado.extend({
@@ -359,8 +361,14 @@ export class CierreCursoService {
             ).map(({ capsulaId }) => capsulaId),
           )
         : new Set<string>();
+      // HU-46: un video con preguntas sin responder bien en este intento no cuenta como visto.
+      const conPendientes = videos.length
+        ? await videosConPreguntasPendientes(tx, s.id, cursoId, anterior?.reiniciadoEn)
+        : new Set<string>();
       if (videos.some(({ id }) => !videosVistos.has(id)))
         throw new ConflictException(MSJ_VIDEOS_PENDIENTES);
+      if (videos.some(({ id }) => conPendientes.has(id)))
+        throw new ConflictException(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
       const vistos = new Set(entrada.data.secciones);
       const aciertos: boolean[][] = [];
       const registro: unknown[] = [entrada.data.version];
@@ -381,8 +389,30 @@ export class CierreCursoService {
         const elementos = 'steps' in juego.data ? juego.data.steps : juego.data.items;
         aciertos.push(elementos.map(({ id }) => !fallos.has(id)));
       }
+      // HU-46 (D1): las preguntas del video se califican con el primer intento que
+      // registró el servidor en este intento del curso; lo que envíe el navegador no cuenta.
+      const idsVideos = new Set(videos.map(({ id }) => id));
+      const delVideo = curso.preguntas.filter(
+        ({ capsulaId }) => capsulaId !== null && idsVideos.has(capsulaId),
+      );
+      const primeros = new Map<string, string[]>();
+      if (delVideo.length)
+        for (const evento of await tx.eventoAprendizaje.findMany({
+          where: {
+            ...identidad,
+            tipo: 'RESPUESTA_PREGUNTA_VIDEO',
+            preguntaId: { in: delVideo.map(({ id }) => id) },
+            ...(anterior?.reiniciadoEn ? { ocurridoEn: { gte: anterior.reiniciadoEn } } : {}),
+          },
+          orderBy: [{ ocurridoEn: 'asc' }, { numeroIntento: 'asc' }],
+          select: { preguntaId: true, opcionesElegidas: true },
+        }))
+          if (evento.preguntaId && !primeros.has(evento.preguntaId))
+            primeros.set(evento.preguntaId, evento.opcionesElegidas);
+      if (delVideo.some(({ id }) => !primeros.has(id)))
+        throw new ConflictException(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
       for (const pregunta of curso.preguntas) {
-        const ids = entrada.data.respuestas[pregunta.id];
+        const ids = primeros.get(pregunta.id) ?? entrada.data.respuestas[pregunta.id];
         const opciones = opcionesSchema.parse(pregunta.opciones);
         if (
           !ids ||
