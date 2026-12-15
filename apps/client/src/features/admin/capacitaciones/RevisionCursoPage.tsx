@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { ConfiguracionCertificado } from '../../firmas/ConfiguracionCertificado'
 import type { FormEvent } from 'react'
 import { RotateCcw, Search, SlidersHorizontal, Users } from 'lucide-react'
 import type {
@@ -196,6 +197,7 @@ export default function RevisionCursoPage({
           )}
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="grid gap-5">
+              {administrador && <ConfiguracionCertificado key={cursoId} cursoId={cursoId} />}
               {administrador && (
                 <OpcionesDelCurso
                   key={cursoId}

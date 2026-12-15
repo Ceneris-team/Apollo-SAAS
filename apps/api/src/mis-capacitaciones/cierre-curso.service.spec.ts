@@ -81,12 +81,16 @@ test('reparte veinte puntos en céntimos sin perder el residuo al subdividir', (
 test('solo devuelve el nombre, curso, fecha y estado en la consulta pública', async () => {
   const datos = { nombre: 'Trabajador Demo', curso: 'Bloqueo', fecha: '2026-12-11T16:00:00Z' };
   const findUnique = jest.fn().mockResolvedValue({
-    certificadoDatos: { ...datos, nota: 20, dni: 'privado' },
+    certificadoDatos: { ...datos, nota: 20, dni: 'privado', firmas: [{ nombre: 'Privado' }] },
     aprobadoEn: null,
   });
+  const historico = jest.fn().mockResolvedValue({
+    datos: { ...datos, nota: 20, firmas: [{ nombre: 'Privado' }] },
+  });
+  const tx = { avanceCapacitacion: { findUnique }, certificadoAnterior: { findUnique: historico } };
   const db = {
     withTenantContext: (_empresa: null, _plataforma: boolean, action: () => unknown) => action(),
-    avanceCapacitacion: { findUnique },
+    $transaction: (action: (db: typeof tx) => unknown) => action(tx),
   } as unknown as PrismaService;
   const servicio = new CierreCursoService(db);
   await expect(servicio.verificar('3fe3b588-9ca6-4b09-a379-876fc103eab8')).resolves.toEqual({
@@ -94,9 +98,184 @@ test('solo devuelve el nombre, curso, fecha y estado en la consulta pública', a
     estado: 'Vigente',
   });
   findUnique.mockResolvedValue(null);
+  await expect(servicio.verificar('3fe3b588-9ca6-4b09-a379-876fc103eab8')).resolves.toEqual({
+    ...datos,
+    estado: 'Reemplazado',
+  });
+  historico.mockResolvedValue(null);
   await expect(servicio.verificar('3fe3b588-9ca6-4b09-a379-876fc103eab8')).rejects.toThrow(
     'Certificado no encontrado',
   );
+});
+
+test.each([false, true])(
+  'copia las dos firmas al emitir (reaprobación: %s)',
+  async (reaprobacion) => {
+    const capsulaId = 'b0df27ff-db51-4527-9bb9-a6d276dbd264';
+    const codigoPrevio = '3fe3b588-9ca6-4b09-a379-876fc103eab8';
+    const certificadoPrevio = {
+      nombre: 'Ana Demo',
+      curso: 'Bloqueo',
+      fecha: '2026-12-11T16:00:00Z',
+    };
+    const upsert = jest.fn();
+    const create = jest.fn();
+    const tx = {
+      $executeRaw: jest.fn(),
+      $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+      capacitacion: {
+        findFirst: jest.fn().mockResolvedValue({
+          titulo: 'Bloqueo',
+          versionCapsulas: 0,
+          versionPreguntas: 0,
+          notaMinima: 11,
+          intentos: 1,
+          capsulas: [{ id: capsulaId, tipo: 'PANTALLA' }],
+          preguntas: [],
+        }),
+      },
+      usuario: {
+        findUniqueOrThrow: jest.fn().mockResolvedValue({ nombres: 'Ana', apellidos: 'Pérez' }),
+      },
+      avanceCapacitacion: {
+        findUnique: jest.fn().mockResolvedValue(
+          reaprobacion
+            ? {
+                id: 'avance',
+                aprobadoEn: null,
+                certificadoCodigo: codigoPrevio,
+                certificadoDatos: certificadoPrevio,
+              }
+            : null,
+        ),
+        upsert,
+      },
+      certificadoAnterior: { create },
+      firmaCapacitacion: {
+        findMany: jest.fn().mockResolvedValue([
+          {
+            firma: {
+              nombre: 'Rosa Flores',
+              cargo: 'Instructora',
+              imagen: Uint8Array.from([1, 2, 3]),
+            },
+          },
+          {
+            firma: {
+              nombre: 'Óscar Demo',
+              cargo: 'Supervisor',
+              imagen: Uint8Array.from([4, 5, 6]),
+            },
+          },
+        ]),
+      },
+    };
+    const servicio = new CierreCursoService({
+      usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
+      historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
+      $transaction: (fn: (db: typeof tx) => unknown) => fn(tx),
+    } as unknown as PrismaService);
+    const resultado = await servicio.finalizar(
+      { id: 'ana', usuario: 'ana', rol: 'TRABAJADOR', empresaId: 'empresa', email: null },
+      'curso',
+      { version: '0:0', secciones: [capsulaId], respuestas: {} },
+    );
+    expect(resultado.codigo).toEqual(expect.any(String));
+    expect(resultado.codigo).not.toBe(codigoPrevio);
+    if (reaprobacion) {
+      expect(create).toHaveBeenCalledWith({
+        data: { avanceId: 'avance', codigo: codigoPrevio, datos: certificadoPrevio },
+      });
+    } else {
+      expect(create).not.toHaveBeenCalled();
+    }
+    expect(tx.firmaCapacitacion.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { empresaId: 'empresa', capacitacionId: 'curso' },
+        orderBy: { orden: 'asc' },
+      }),
+    );
+    expect(upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({
+          certificadoDatos: expect.objectContaining({
+            firmas: [
+              {
+                nombre: 'Rosa Flores',
+                cargo: 'Instructora',
+                imagenUrl: 'data:image/png;base64,AQID',
+              },
+              {
+                nombre: 'Óscar Demo',
+                cargo: 'Supervisor',
+                imagenUrl: 'data:image/png;base64,BAUG',
+              },
+            ],
+          }),
+        }),
+      }),
+    );
+  },
+);
+
+test('reemite con las firmas actuales y conserva una sola copia si se solicita nuevamente', async () => {
+  const anterior = {
+    id: 'avance',
+    certificadoCodigo: '3fe3b588-9ca6-4b09-a379-876fc103eab8',
+    certificadoDatos: {
+      nombre: 'Ana Demo',
+      curso: 'Bloqueo',
+      fecha: '2026-12-11T16:00:00Z',
+      nota: 16,
+    },
+  };
+  const update = jest.fn();
+  const historico = jest.fn();
+  const buscar = jest.fn().mockResolvedValue(anterior);
+  const tx = {
+    $executeRaw: jest.fn(),
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+    avanceCapacitacion: { findFirst: buscar, update },
+    certificadoAnterior: { create: historico },
+    firmaCapacitacion: {
+      findMany: jest
+        .fn()
+        .mockResolvedValue([
+          { firma: { nombre: 'Rosa Demo', cargo: '', imagen: Uint8Array.from([1, 2, 3]) } },
+        ]),
+    },
+  };
+  const servicio = new CierreCursoService({
+    $transaction: (action: (db: typeof tx) => unknown) => action(tx),
+  } as unknown as PrismaService);
+  const admin = {
+    id: 'admin',
+    usuario: 'admin',
+    rol: 'ADMINISTRADOR_EMPRESA' as const,
+    empresaId: 'empresa',
+    email: null,
+  };
+  const resultado = await servicio.reemitir(admin, 'curso', 'ana');
+  expect(resultado).toEqual({ codigo: expect.any(String), reemitido: true });
+  expect(resultado.codigo).not.toBe(anterior.certificadoCodigo);
+  expect(historico).toHaveBeenCalledWith({
+    data: {
+      avanceId: anterior.id,
+      codigo: anterior.certificadoCodigo,
+      datos: anterior.certificadoDatos,
+    },
+  });
+  const actual = update.mock.calls[0][0].data;
+  expect(actual.certificadoDatos).toMatchObject({
+    nota: 16,
+    firmas: [{ nombre: 'Rosa Demo', imagenUrl: 'data:image/png;base64,AQID' }],
+  });
+  buscar.mockResolvedValue({ ...anterior, ...actual });
+  await expect(servicio.reemitir(admin, 'curso', 'ana')).resolves.toEqual({
+    codigo: resultado.codigo,
+    reemitido: false,
+  });
+  expect(update).toHaveBeenCalledTimes(1);
 });
 
 test('el reintento conserva el límite usado y la reactivación restaura el cupo sin borrar el certificado', async () => {
@@ -163,14 +342,20 @@ test('entrega la nota emitida y las firmas solo desde el documento autorizado', 
     curso: 'Bloqueo',
     fecha,
     nota: 16.75,
-    firmas: [{ nombre: 'Firmante Demo', cargo: 'Responsable' }],
+    firmas: [
+      { nombre: 'Firmante Demo', cargo: 'Responsable', imagenUrl: 'data:image/png;base64,AQID' },
+    ],
   };
   const findFirst = jest.fn().mockResolvedValue({
     certificadoDatos: datos,
     mejorNota: 20,
     aprobadoEn: new Date(),
   });
-  const db = { avanceCapacitacion: { findFirst } } as unknown as PrismaService;
+  const buscarAnterior = jest.fn().mockResolvedValue(null);
+  const db = {
+    avanceCapacitacion: { findFirst },
+    certificadoAnterior: { findFirst: buscarAnterior },
+  } as unknown as PrismaService;
   const servicio = new CierreCursoService(db);
   const trabajador = {
     id: 'titular',
@@ -198,6 +383,16 @@ test('entrega la nota emitida y las firmas solo desde el documento autorizado', 
     }),
   );
   findFirst.mockResolvedValue(null);
+  buscarAnterior.mockResolvedValueOnce({ datos });
+  await expect(servicio.documento(trabajador, codigo)).resolves.toEqual({
+    ...datos,
+    estado: 'Reemplazado',
+  });
+  expect(buscarAnterior).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      where: { codigo, avance: { capacitacion: { empresaId: 'empresa' }, usuarioId: 'titular' } },
+    }),
+  );
   await expect(servicio.documento({ ...trabajador, id: 'otro' }, codigo)).rejects.toThrow(
     'no encontrado',
   );

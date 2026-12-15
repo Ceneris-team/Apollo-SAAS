@@ -23,6 +23,7 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
+  firmas              FirmaCertificado[]
   asignacionesDirectas AsignacionTrabajador[]
   revisionesJuego    JuegoRevision[]
   intentosJuego      IntentoJuego[]
@@ -484,6 +485,8 @@ enum EstadoCapacitacion {
 }
 
 model Capacitacion {
+  fechaLimite        DateTime? @map("fecha_limite") @db.Date
+  firmasCertificado  FirmaCapacitacion[]
   asignacionesDirectas AsignacionTrabajador[]
   observacionesRevision String? @map("observaciones_revision") @db.VarChar(2000)
   publicadaEn      DateTime? @map("publicada_en")
@@ -515,7 +518,35 @@ model Capacitacion {
   creadoPor        Usuario                  @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
 
   @@index([empresaId, creadoPorId, creadoEn])
+  @@unique([empresaId, id])
   @@map("capacitaciones")
+}
+
+model FirmaCertificado {
+  id         String @id @default(uuid()) @db.Uuid
+  empresaId  String @map("empresa_id") @db.Uuid
+  nombre     String @db.VarChar(150)
+  cargo      String @db.VarChar(150)
+  imagen     Bytes
+  empresa    Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  cursos     FirmaCapacitacion[]
+
+  @@unique([empresaId, id])
+  @@map("firmas_certificado")
+}
+
+model FirmaCapacitacion {
+  empresaId      String @map("empresa_id") @db.Uuid
+  capacitacionId String @map("capacitacion_id") @db.Uuid
+  firmaId        String @map("firma_id") @db.Uuid
+  orden          Int
+  capacitacion   Capacitacion @relation(fields: [empresaId, capacitacionId], references: [empresaId, id], onDelete: Cascade)
+  firma          FirmaCertificado @relation(fields: [empresaId, firmaId], references: [empresaId, id], onDelete: Restrict)
+
+  @@id([capacitacionId, firmaId])
+  @@unique([capacitacionId, orden])
+  @@index([empresaId, firmaId])
+  @@map("firmas_capacitacion")
 }
 
 model AsignacionTrabajador {
@@ -827,6 +858,7 @@ model AvanceCapacitacion {
   completadoEn        DateTime?    @map("completado_en")
   certificadoCodigo   String?      @unique @map("certificado_codigo") @db.Uuid
   certificadoDatos    Json?        @map("certificado_datos")
+  certificadosAnteriores CertificadoAnterior[]
   firmaCierre         String?      @map("firma_cierre")
   reiniciadoEn        DateTime?    @map("reiniciado_en")
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
@@ -836,6 +868,16 @@ model AvanceCapacitacion {
   @@unique([usuarioId, capacitacionId])
   @@index([capacitacionId])
   @@map("avances_capacitacion")
+}
+
+model CertificadoAnterior {
+  codigo   String               @id @db.Uuid
+  avanceId String               @map("avance_id") @db.Uuid
+  datos    Json
+  avance   AvanceCapacitacion   @relation(fields: [avanceId], references: [id], onDelete: Cascade)
+
+  @@index([avanceId])
+  @@map("certificados_anteriores")
 }
 
 /// HU-16: cambios de sede, área y puesto de un usuario. Solo se insertan filas.

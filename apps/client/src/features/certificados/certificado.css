@@ -87,7 +87,9 @@
   gap: 0.4rem;
   color: #146542;
 }
-.cert-documento {
+.cert-documento,
+.cert-documento-cargando {
+  margin-inline: auto;
   width: min(100%, 62rem);
   border: 1px solid #b1d6e3;
   border-top: 0.35rem solid #0091b3;
@@ -96,6 +98,72 @@
   box-shadow: 0 1rem 2.5rem #152d4524;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+.cert-documento {
+  container-type: inline-size;
+}
+
+.cert-esqueleto,
+.cert-esqueleto-verificacion {
+  display: grid;
+  gap: 0.85rem;
+  margin-block-start: 1.5rem;
+}
+
+.cert-esqueleto {
+  justify-items: center;
+}
+
+.cert-esqueleto
+  :is(
+    .cert-esqueleto-sello,
+    .cert-esqueleto-titulo,
+    .cert-esqueleto-linea,
+    .cert-esqueleto-nombre,
+    .cert-esqueleto-qr,
+    .cert-esqueleto-firma
+  ),
+.cert-esqueleto-verificacion > div {
+  border-radius: 0.55rem;
+  background: #dbeaf3;
+}
+
+.cert-esqueleto-sello {
+  width: 3rem;
+  height: 3rem;
+}
+.cert-esqueleto-titulo {
+  width: min(78%, 27rem);
+  height: 2.1rem;
+}
+.cert-esqueleto-linea {
+  width: min(65%, 20rem);
+  height: 0.85rem;
+}
+.cert-esqueleto-nombre {
+  width: min(85%, 24rem);
+  height: 1.65rem;
+}
+.cert-esqueleto-qr {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.cert-esqueleto-firma {
+  width: min(100%, 16rem);
+  height: 3rem;
+}
+
+.cert-esqueleto-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-block-start: 0.65rem;
+  padding-block-start: 1rem;
+  border-top: 1px solid #c4d5df;
 }
 .cert-documento .cert-marca {
   font-weight: 800;
@@ -195,6 +263,10 @@
   gap: 0.55rem;
   margin-top: 1.6rem;
 }
+
+.cert-volver {
+  margin-block: 0 0.8rem;
+}
 .cert-descargas {
   display: flex;
   align-items: center;
@@ -278,7 +350,7 @@
   height: 100%;
   pointer-events: none;
 }
-@media screen and (max-width: 35rem) {
+@container (max-width: 30rem) {
   .cert-documento footer {
     grid-template-columns: 1fr;
   }
@@ -291,6 +363,11 @@
   margin: 10mm;
 }
 @media print {
+  body:has(#root .cert-documento) > :not(#root),
+  #root:has(> .cert-app .cert-documento) > :not(.cert-app) {
+    display: none;
+  }
+
   .cert-app {
     background: #fff;
     padding: 0;
@@ -301,10 +378,13 @@
     break-inside: avoid;
     width: 100%;
     box-shadow: none;
+    padding: 9mm;
     print-color-adjust: exact;
   }
   .cert-acciones,
-  .cert-confeti {
+  .cert-confeti,
+  .cert-captura,
+  .cert-app:has(.cert-documento) > :not(.cert-documento) {
     display: none;
   }
 }

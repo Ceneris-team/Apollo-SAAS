@@ -21,6 +21,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
     duracionMinutos: 20,
     notaMinima: 11,
     intentos: 3,
+    fechaLimite: null,
     _count: { capsulas: 4 },
     ...extra,
   });
@@ -119,6 +120,29 @@ describe('HU44: servicio Mis capacitaciones', () => {
       },
     ]);
     servicio = new MisCapacitacionesService(db as unknown as PrismaService);
+  });
+
+  it('aplica el plazo del curso a asignaciones directas y a puestos sin fecha propia', async () => {
+    const fechaLimite = dia('2026-12-08');
+    actuales = [
+      { fechaLimite: null, capacitacion: cap('por-puesto', { fechaLimite }) },
+      { fechaLimite: dia('2026-12-01'), capacitacion: cap('con-excepcion', { fechaLimite }) },
+    ];
+    db.asignacionTrabajador.findMany.mockResolvedValue([
+      { capacitacion: cap('directa', { fechaLimite }) },
+    ]);
+    const resultado = await servicio.listar(sesion, ahora);
+    expect(resultado.capacitaciones).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: 'por-puesto', fechaLimite: '2026-12-08', diasRestantes: 7 }),
+        expect.objectContaining({
+          id: 'con-excepcion',
+          fechaLimite: '2026-12-01',
+          urgencia: 'HOY',
+        }),
+        expect.objectContaining({ id: 'directa', fechaLimite: '2026-12-08', diasRestantes: 7 }),
+      ]),
+    );
   });
 
   it('solo atiende a trabajadores', async () => {

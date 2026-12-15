@@ -21,6 +21,8 @@ import { AsignacionesController } from './asignaciones/asignaciones.controller';
 import { AsignacionesService } from './asignaciones/asignaciones.service';
 import { RevisionCursoController } from './revision-curso.controller';
 import { RevisionCursoService } from './revision-curso.service';
+import { CertificadosConfiguracionController } from './certificados-configuracion.controller';
+import { CertificadosConfiguracionService } from './certificados-configuracion.service';
 import { PropuestaIaModule } from './propuesta-ia.module';
 
 class EvaluarDto {
@@ -78,7 +80,17 @@ export class CapacitacionesController {
 }
 @Module({
   imports: [LimitesModule, PropuestaIaModule],
-  controllers: [CapacitacionesController, AsignacionesController, RevisionCursoController],
-  providers: [CapacitacionesService, AsignacionesService, RevisionCursoService],
+  controllers: [
+    CapacitacionesController,
+    AsignacionesController,
+    RevisionCursoController,
+    CertificadosConfiguracionController,
+  ],
+  providers: [
+    CapacitacionesService,
+    AsignacionesService,
+    RevisionCursoService,
+    CertificadosConfiguracionService,
+  ],
 })
 export class CapacitacionesModule {}

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { Body, Controller, Get, Header, Param, ParseUUIDPipe, Post } from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { MisCapacitacionesService } from './mis-capacitaciones.service';
 import { CierreCursoService } from './cierre-curso.service';
@@ -12,6 +12,7 @@ export class MisCapacitacionesController {
     private readonly cierre: CierreCursoService,
   ) {}
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   listar(@UsuarioActual() s: UsuarioSesion) {
     return this.servicio.listar(s);
   }

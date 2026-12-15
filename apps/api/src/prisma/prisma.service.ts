@@ -23,6 +23,8 @@ const DELEGATES = new Set([
   'intentoLogin',
   'sesion',
   'capacitacion',
+  'firmaCertificado',
+  'firmaCapacitacion',
   'subidaS3',
   'trabajoAsync',
   'materialCapacitacion',
@@ -43,6 +45,7 @@ const DELEGATES = new Set([
   'asignacionCapacitacion',
   'asignacionTrabajador',
   'avanceCapacitacion',
+  'certificadoAnterior',
   'historialPuesto',
 ]);
 

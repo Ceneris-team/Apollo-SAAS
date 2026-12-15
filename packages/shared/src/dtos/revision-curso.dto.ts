@@ -52,5 +52,6 @@ export interface ResultadosCursoDto {
     intentosUsados: number
     aprobado: boolean
     completadoEn: string | null
+    certificadoCodigo: string | null
   })[]
 }

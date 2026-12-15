@@ -7,6 +7,7 @@ import {
   House,
   Layers,
   MapPin,
+  Signature,
   Sparkles,
   Users,
   type LucideIcon,
@@ -30,6 +31,7 @@ export const NAVEGACION: Record<Rol, Seccion[]> = {
       items: [
         { etiqueta: 'Inicio', href: INICIO.SUPERADMIN, Icono: House, exacto: true },
         { etiqueta: 'Empresas', href: '/superadmin/empresas', Icono: Building2 },
+        { etiqueta: 'Firmas', href: '/superadmin/firmas', Icono: Signature },
       ],
     },
   ],
@@ -39,6 +41,7 @@ export const NAVEGACION: Record<Rol, Seccion[]> = {
       items: [
         { etiqueta: 'Inicio', href: INICIO.ADMINISTRADOR_EMPRESA, Icono: House, exacto: true },
         { etiqueta: 'Capacitaciones', href: '/admin/capacitaciones', Icono: BookOpen },
+        { etiqueta: 'Firmas', href: '/admin/firmas', Icono: Signature },
         { etiqueta: 'Contenido IA', href: '/admin/contenido-ia', Icono: Sparkles },
         { etiqueta: 'Evaluación', href: '/admin/evaluacion', Icono: GraduationCap },
       ],

@@ -38,4 +38,14 @@ export class IntentosCursoController {
   ) {
     return this.cierre.reactivar(s, cursoId, usuarioId, empresaId);
   }
+
+  @Post(':usuarioId/reemitir-certificado')
+  reemitir(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) cursoId: string,
+    @Param('usuarioId', ParseUUIDPipe) usuarioId: string,
+    @Query('empresa', new ParseUUIDPipe({ optional: true })) empresaId?: string,
+  ) {
+    return this.cierre.reemitir(s, cursoId, usuarioId, empresaId);
+  }
 }

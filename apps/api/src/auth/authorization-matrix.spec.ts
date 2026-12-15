@@ -4,6 +4,7 @@ import { Reflector } from '@nestjs/core';
 import { AppController } from '../app.controller';
 import { CapacitacionesController } from '../capacitaciones/capacitaciones.module';
 import { PropuestaIaController } from '../capacitaciones/propuesta-ia.module';
+import { CertificadosConfiguracionController } from '../capacitaciones/certificados-configuracion.controller';
 import { EspaciosController } from '../espacios/espacios.module';
 import { EmpresasController } from '../empresas/empresas.controller';
 import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
@@ -52,6 +53,10 @@ const administrador: EntradaMatriz = {
   roles: ['ADMINISTRADOR_EMPRESA'],
   alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA' },
 };
+const gestoresFirmas: EntradaMatriz = {
+  roles: ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA'],
+  alcances: { SUPERADMIN: 'PLATAFORMA', ADMINISTRADOR_EMPRESA: 'EMPRESA' },
+};
 const administradorOSupervisor: EntradaMatriz = {
   roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   alcances: {
@@ -67,6 +72,13 @@ const usuarioDeEmpresa: EntradaMatriz = {
 };
 
 const matriz: Record<string, EntradaMatriz> = {
+  'CertificadosConfiguracionController.listar': gestoresFirmas,
+  'CertificadosConfiguracionController.crear': gestoresFirmas,
+  'CertificadosConfiguracionController.editar': gestoresFirmas,
+  'CertificadosConfiguracionController.imagen': gestoresFirmas,
+  'CertificadosConfiguracionController.eliminar': gestoresFirmas,
+  'CertificadosConfiguracionController.configuracion': gestoresFirmas,
+  'CertificadosConfiguracionController.guardarConfiguracion': gestoresFirmas,
   'MaterialesController.listar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
@@ -142,6 +154,10 @@ const matriz: Record<string, EntradaMatriz> = {
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
   'IntentosCursoController.reactivar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
+  'IntentosCursoController.reemitir': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
@@ -266,6 +282,7 @@ const controladores = [
   CertificadosController,
   CapacitacionesController,
   PropuestaIaController,
+  CertificadosConfiguracionController,
   EspaciosController,
   AppController,
   AuthController,
