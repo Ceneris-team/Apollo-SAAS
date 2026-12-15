@@ -14,6 +14,7 @@ import {
   urgenciaDe,
   type Estado,
 } from './politica';
+import { videosConPreguntasPendientes } from './preguntas-video';
 
 type AsignacionVisible = {
   fechaLimite: Date | null;
@@ -314,18 +315,24 @@ export class MisCapacitacionesService {
       ? null
       : puntoVigente(avance?.puntoGuardado, versionRecorrido, intento?.toISOString());
     // HU-45: videos que el servidor validó como vistos completos en este intento.
-    const videosCompletados = curso.capsulas.some(({ tipo }) => tipo === 'VIDEO')
-      ? (
-          await this.db.avanceCapsula.findMany({
+    // HU-46: si les queda una pregunta sin responder bien, todavía no cuentan.
+    const hayVideos = curso.capsulas.some(({ tipo }) => tipo === 'VIDEO');
+    const [vistos, conPendientes] = hayVideos
+      ? await Promise.all([
+          this.db.avanceCapsula.findMany({
             where: {
               usuarioId: s.id,
               capacitacionId,
               completadaEn: intento ? { gte: intento } : { not: null },
             },
             select: { capsulaId: true },
-          })
-        ).map(({ capsulaId }) => capsulaId)
-      : [];
+          }),
+          videosConPreguntasPendientes(this.db, s.id, capacitacionId, intento),
+        ])
+      : [[], new Set<string>()];
+    const videosCompletados = vistos
+      .map(({ capsulaId }) => capsulaId)
+      .filter((id) => !conPendientes.has(id));
     return {
       id: curso.id,
       titulo: curso.titulo,

@@ -10,7 +10,7 @@ import { AlmacenMaterial } from './almacen';
 import { tiempoTransferenciaMs, validarPartes } from './politica';
 import { motivoSeguro } from './errores';
 import { esFalloInesperado, reportarError } from '../observabilidad/reportar';
-import type { Prisma } from '../generated/prisma/client';
+import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
 export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
@@ -127,6 +127,19 @@ export class MaterialesWorker implements OnModuleInit, OnModuleDestroy {
               renderIntentos: 0,
               videoEstado: ['mp4', 'mov'].includes(m.extension) ? 'PENDIENTE' : 'NO_APLICA',
               videoIntentos: 0,
+              transcripcionEstado:
+                ['mp4', 'mov'].includes(m.extension) &&
+                (resultado.metadatos as { tieneAudio?: boolean }).tieneAudio !== false
+                  ? 'PENDIENTE'
+                  : 'NO_APLICA',
+              transcripcionMotivo: null,
+              transcripcionJobName: null,
+              transcripcionIntentos: 0,
+              transcripcionLeaseHasta: null,
+              transcripcionLeaseToken: null,
+              transcripcionAudioKey: null,
+              transcripcionDisponible: false,
+              transcripcion: Prisma.DbNull,
             },
           }),
         );

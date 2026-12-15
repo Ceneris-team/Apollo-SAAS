@@ -9,6 +9,8 @@ export interface CapacitacionDto extends CrearCapacitacionRequestDto {
   notaMinima: number
   estado: 'DRAFT' | 'IN_REVIEW' | 'OBSERVED' | 'APPROVED' | 'PUBLISHED'
   creadoEn: string
+  /** HU-12: solo en el listado del administrador y del supervisor. */
+  creadoPor?: { nombres: string; apellidos: string; rol: string }
 }
 
 /** APO-43: GET/PUT /capacitaciones/:id/asignaciones (solo administrador). */

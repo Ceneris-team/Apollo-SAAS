@@ -17,6 +17,7 @@ La clave privada nunca se incluye en el repositorio ni en el template de CloudFo
 
 - Crear una pareja RSA para CloudFront y guardar el PEM privado como valor de un secreto en AWS Secrets Manager.
 - Proporcionar el PEM público en `CLOUDFRONT_MEDIA_PUBLIC_KEY` y el ARN completo del secreto en `CLOUDFRONT_MEDIA_PRIVATE_KEY_SECRET_ARN` durante `cdk synth/deploy`.
+- Para los despliegues GitHub Actions, configurar en cada ambiente (`qa` y `production`) el secret `CLOUDFRONT_MEDIA_PUBLIC_KEY` con el PEM público y la variable `CLOUDFRONT_MEDIA_PRIVATE_KEY_SECRET_ARN` con el ARN de Secrets Manager. Los workflows de despliegue pasan esos valores al CDK. El PEM privado no debe guardarse en GitHub.
 - CDK crea la clave pública y el trusted key group, habilita `/media/*` con esa restricción y permite que solo la API lea el secreto privado.
 - Si no se proporcionan ambos valores, la distribución no publica el comportamiento `media/*`; la API no entrega HLS y responde que la entrega segura no está configurada.
 - En ese caso CDK también deja apagado `VideoHlsWorker`, por lo que las nuevas cargas no lanzan trabajos facturables hasta completar la configuración.

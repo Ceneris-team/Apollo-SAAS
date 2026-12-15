@@ -15,6 +15,8 @@ import { AvanceVideoService } from './avance-video.service';
 import { MisCapacitacionesService } from './mis-capacitaciones.service';
 import { CierreCursoService } from './cierre-curso.service';
 import { AvanceCursoService } from './avance-curso.service';
+import { ResponderPreguntaVideoDto } from './preguntas-video.dto';
+import { PreguntasVideoService } from './preguntas-video.service';
 
 /** HU-44: capacitaciones del trabajador según su puesto. */
 @Roles('TRABAJADOR')
@@ -25,6 +27,7 @@ export class MisCapacitacionesController {
     private readonly cierre: CierreCursoService,
     private readonly avance: AvanceCursoService,
     private readonly avanceVideo: AvanceVideoService,
+    private readonly preguntasVideo: PreguntasVideoService,
   ) {}
   @Get()
   @Header('Cache-Control', 'private, no-store')
@@ -82,5 +85,28 @@ export class MisCapacitacionesController {
     @Body() dto: RegistrarAvanceVideoDto,
   ) {
     return this.avanceVideo.registrar(s, id, capsulaId, dto.segundo);
+  }
+
+  /** HU-46 (CA1): preguntas que pausan el video, sin las respuestas correctas. */
+  @Get(':id/capsulas/:capsulaId/preguntas')
+  preguntasDelVideo(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('capsulaId', ParseUUIDPipe) capsulaId: string,
+  ) {
+    return this.preguntasVideo.listar(s, id, capsulaId);
+  }
+
+  /** HU-46 (CA2 y CA3): corrige, devuelve la explicación y registra el evento de aprendizaje. */
+  @Post(':id/capsulas/:capsulaId/preguntas/:preguntaId/respuesta')
+  @HttpCode(200)
+  responderPreguntaDelVideo(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('capsulaId', ParseUUIDPipe) capsulaId: string,
+    @Param('preguntaId', ParseUUIDPipe) preguntaId: string,
+    @Body() dto: ResponderPreguntaVideoDto,
+  ) {
+    return this.preguntasVideo.responder(s, id, capsulaId, preguntaId, dto);
   }
 }

@@ -1,7 +1,9 @@
+import { StreamableFile } from '@nestjs/common';
 import { EspaciosController } from './espacios.module';
 import type { PrismaService } from '../prisma/prisma.service';
 import type { AlmacenMaterial } from '../materiales/almacen';
 import type { UsuarioSesion } from '../auth/decoradores';
+import type { DocumentosPdfService } from '../documentos-pdf/documentos-pdf.service';
 
 describe('Alcance de los espacios por rol', () => {
   const sesion: UsuarioSesion = {
@@ -18,6 +20,8 @@ describe('Alcance de los espacios por rol', () => {
     $transaction: jest.fn((ejecutar: (tx: unknown) => unknown) => ejecutar(prisma)),
     usuario: { findMany: jest.fn().mockResolvedValue([]), count: jest.fn().mockResolvedValue(0) },
     avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
+    sede: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Lima' }) },
+    area: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Operaciones' }) },
     materialCapacitacion: {
       findFirst: jest.fn().mockResolvedValue(null),
       findMany: jest.fn().mockResolvedValue([]),
@@ -26,12 +30,17 @@ describe('Alcance de los espacios por rol', () => {
   const almacen = {
     firmarLectura: jest.fn().mockResolvedValue('https://archivos.example/archivo'),
   };
+  const documentosPdf = { reporte: jest.fn().mockResolvedValue(Buffer.from('%PDF')) };
   const controller = new EspaciosController(
     prisma as unknown as PrismaService,
     almacen as unknown as AlmacenMaterial,
+    documentosPdf as unknown as DocumentosPdfService,
   );
 
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    documentosPdf.reporte.mockResolvedValue(Buffer.from('%PDF'));
+  });
 
   it('mantiene el tamaño de archivo como número después de migrar a BIGINT', async () => {
     prisma.materialCapacitacion.findMany.mockResolvedValueOnce([
@@ -83,6 +92,57 @@ describe('Alcance de los espacios por rol', () => {
         where: { usuario: equipo, capacitacion: { empresaId: 'empresa', estado: 'PUBLISHED' } },
       }),
     );
+  });
+
+  it('HU-12: devuelve el alcance del supervisor con los nombres de su sede y área', async () => {
+    const r = await controller.reportes(sesion, { pagina: 1 });
+    expect(r.alcance).toEqual({ sede: 'Lima', area: 'Operaciones' });
+    const admin = await controller.reportes(
+      { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' },
+      { pagina: 1 },
+    );
+    expect(admin.alcance).toBeNull();
+  });
+
+  it.each([
+    ['solo sede', { sedeId: 'sede', areaId: null }, { sedeId: 'sede' }],
+    ['solo área', { sedeId: null, areaId: 'area' }, { areaId: 'area' }],
+  ])('HU-12: un supervisor con %s ve solo a ese grupo', async (_, asignado, filtro) => {
+    await controller.reportes({ ...sesion, ...asignado }, { pagina: 1 });
+    expect(prisma.avanceCapacitacion.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          usuario: { empresaId: 'empresa', ...filtro, rol: 'TRABAJADOR' },
+          capacitacion: { empresaId: 'empresa', estado: 'PUBLISHED' },
+        },
+      }),
+    );
+  });
+
+  it('HU-12: sin sede ni área el supervisor no ve a nadie ni lee avances', async () => {
+    const sinAlcance = { ...sesion, sedeId: null, areaId: null };
+    await expect(controller.reportes(sinAlcance, { pagina: 1 })).resolves.toEqual({
+      items: [],
+      pagina: 1,
+      siguiente: false,
+      alcance: { sede: null, area: null },
+    });
+    await expect(controller.reportePdf(sinAlcance, { pagina: 1 })).rejects.toMatchObject({
+      status: 403,
+    });
+    expect(prisma.avanceCapacitacion.findMany).not.toHaveBeenCalled();
+  });
+
+  it('genera el PDF solo para el alcance autorizado del reporte', async () => {
+    const pdf = await controller.reportePdf(sesion, { pagina: 2 });
+    expect(pdf).toBeInstanceOf(StreamableFile);
+    expect(documentosPdf.reporte).toHaveBeenCalledWith([], 2, {
+      sede: 'Lima',
+      area: 'Operaciones',
+    });
+    await expect(
+      controller.reportePdf(sesion, { pagina: 1, sedeId: 'otra' }),
+    ).rejects.toMatchObject({ status: 403 });
   });
 
   it('solo firma un archivo listo de una capacitación asignada al equipo', async () => {

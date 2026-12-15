@@ -162,7 +162,7 @@ export async function sembrarDemo(db: PrismaService) {
         });
         const scope = { capacitacionId: id, empresaId };
         await tx.intentoJuego.deleteMany({ where: { empresaId, revision: { capsula: scope } } });
-        await tx.avanceCapacitacion.deleteMany({ where: { capacitacionId: id } });
+        await tx.avanceCapacitacion.deleteMany({ where: { capacitacionId: id, certificadoCodigo: null } });
         await tx.asignacionTrabajador.deleteMany({ where: scope });
         await tx.asignacionCapacitacion.deleteMany({ where: { capacitacionId: id } });
         await tx.pregunta.deleteMany({ where: scope });

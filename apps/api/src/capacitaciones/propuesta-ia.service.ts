@@ -313,7 +313,7 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
           if (!(await paso({ paso: 'REINTENTANDO', informe })).count)
             throw new Error('Otro intento tomó el trabajo de validación.');
           try {
-            return await this.ia.corregirPropuesta(tema, json, correcciones);
+            return await this.ia.corregirPropuesta(empresaId, usuarioId, tema, json, correcciones);
           } catch {
             throw new ErrorCorreccionIa();
           }

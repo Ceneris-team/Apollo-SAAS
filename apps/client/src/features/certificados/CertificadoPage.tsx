@@ -12,33 +12,47 @@ import {
 import { toDataURL } from 'qrcode'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import {
+  CertificadoEnPreparacion,
   descargarCertificado,
+  descargarCertificadoLocal,
   ImagenCertificadoNoDisponible,
   imprimirCertificado,
-  type FormatoCertificado,
 } from './descargarCertificado'
 import { useCelebrarCertificado } from './useCelebrarCertificado'
 import { CargaCertificado } from './CargaCertificado'
 
-type Firma = { nombre: string; cargo?: string; imagenUrl?: string }
+type Firma = { nombre: string; cargo?: string | null; imagenUrl?: string }
 type Certificado = { nombre: string; curso: string; fecha: string }
 type Verificacion = Certificado & { estado: string }
-type Documento = Certificado & { nota: number | null; firmas?: Firma[]; estado?: 'Reemplazado' }
+type Documento = Certificado & {
+  pdfServidor?: boolean
+  nota: number | null
+  estado?: 'Reemplazado'
+  firmas?: Firma[]
+  tipoDocumento?: 'DNI' | 'CE' | null
+  numeroDocumento?: string | null
+  empresa?: string
+}
 type Consulta =
   | { resultado: Verificacion | Documento }
   | {
       error: 'no-encontrado' | 'conexion' | 'sesion'
     }
-const formatos: FormatoCertificado[] = ['PDF', 'PNG']
 const notaLocal = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 2 })
 
-function FirmasCertificado({ firmas }: { firmas: Firma[] }) {
+/** D3: sin documento registrado se muestra «—», igual que en el PDF. */
+function textoDocumento({ tipoDocumento, numeroDocumento }: Documento) {
+  if (!numeroDocumento) return 'Documento: —'
+  return `${tipoDocumento === 'CE' ? 'Carné de extranjería' : 'DNI'} ${numeroDocumento}`
+}
+
+function FirmasCertificado({ firmas, empresa }: { firmas: Firma[]; empresa?: string }) {
   return (
     <ul className="cert-firmas" aria-label="Firmas del certificado">
       {firmas.length === 0 ? (
         <li>
           <div className="cert-firma-marca">
-            <ShieldCheck size={25} aria-hidden /> Apollo
+            <ShieldCheck size={25} aria-hidden /> {empresa ?? 'Apollo'}
           </div>
           <span>Firma institucional</span>
         </li>
@@ -88,7 +102,6 @@ export default function CertificadoPage({
   const [consulta, setConsulta] = useState<Consulta>()
   const [reintento, setReintento] = useState(0)
   const [qr, setQr] = useState('')
-  const [formato, setFormato] = useState<FormatoCertificado>('PDF')
   const [descargando, setDescargando] = useState(false)
   const [errorDescarga, setErrorDescarga] = useState('')
   const tarjeta = useRef<HTMLElement>(null)
@@ -147,10 +160,12 @@ export default function CertificadoPage({
     setErrorDescarga('')
     try {
       if (accion === 'imprimir') await imprimirCertificado(tarjeta.current)
-      else await descargarCertificado(tarjeta.current, codigo, formato)
+      else if (certificado && 'pdfServidor' in certificado && certificado.pdfServidor === false)
+        await descargarCertificadoLocal(tarjeta.current, codigo, 'PDF')
+      else await descargarCertificado(codigo)
     } catch (error) {
       setErrorDescarga(
-        error instanceof ImagenCertificadoNoDisponible
+        error instanceof ImagenCertificadoNoDisponible || error instanceof CertificadoEnPreparacion
           ? error.message
           : accion === 'imprimir'
             ? 'No se pudo abrir la impresión. Descarga el PDF para imprimirlo.'
@@ -179,11 +194,12 @@ export default function CertificadoPage({
           </p>
         )}
         <article ref={tarjeta} className="cert-documento">
-          <p className="cert-marca">Apollo</p>
+          <p className="cert-marca">{certificado.empresa ?? 'Apollo'}</p>
           <BadgeCheck className="cert-sello" size={44} aria-hidden />
           <h1>Certificado de aprobación</h1>
           <p>Se otorga el presente certificado a</p>
           <h2>{certificado.nombre}</h2>
+          <p>{textoDocumento(certificado)}</p>
           <p>por haber completado y aprobado la capacitación</p>
           <h3>{certificado.curso}</h3>
           <p className="cert-nota">
@@ -203,7 +219,7 @@ export default function CertificadoPage({
               <p>Código de verificación</p>
               <code>{codigo}</code>
             </div>
-            <FirmasCertificado firmas={certificado.firmas ?? []} />
+            <FirmasCertificado firmas={certificado.firmas ?? []} empresa={certificado.empresa} />
           </footer>
         </article>
         <div className="cert-acciones">
@@ -216,21 +232,6 @@ export default function CertificadoPage({
               <Download size={17} aria-hidden />{' '}
               {descargando ? 'Preparando…' : 'Descargar certificado'}
             </button>
-            <fieldset className="cert-formatos" disabled={descargando}>
-              <legend className="sr-only">Formato de descarga</legend>
-              {formatos.map((opcion) => (
-                <label key={opcion}>
-                  <input
-                    type="radio"
-                    name="formato-certificado"
-                    value={opcion}
-                    checked={formato === opcion}
-                    onChange={() => setFormato(opcion)}
-                  />
-                  <span>{opcion}</span>
-                </label>
-              ))}
-            </fieldset>
           </div>
           <a className="cert-enlace-accion" href={base}>
             <ScanLine size={17} aria-hidden /> Verificar

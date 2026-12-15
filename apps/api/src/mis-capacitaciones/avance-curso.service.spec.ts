@@ -32,6 +32,9 @@ describe('HU47: guardar y retomar el avance del curso', () => {
   const tx = {
     $executeRaw: jest.fn(),
     avanceCapacitacion: { findUnique: jest.fn(), upsert: jest.fn() },
+    avanceCapsula: { findMany: jest.fn() },
+    pregunta: { findMany: jest.fn() },
+    eventoAprendizaje: { findMany: jest.fn() },
   };
   const db = {
     usuario: { findFirst: jest.fn() },
@@ -63,6 +66,9 @@ describe('HU47: guardar y retomar el avance del curso', () => {
     });
     tx.avanceCapacitacion.findUnique.mockResolvedValue(null);
     tx.avanceCapacitacion.upsert.mockResolvedValue({});
+    tx.avanceCapsula.findMany.mockResolvedValue([]);
+    tx.pregunta.findMany.mockResolvedValue([]);
+    tx.eventoAprendizaje.findMany.mockResolvedValue([]);
     servicio = new AvanceCursoService(db as unknown as PrismaService);
   });
 
@@ -190,6 +196,38 @@ describe('HU47: guardar y retomar el avance del curso', () => {
     await expect(
       servicio.guardar({ ...sesion, rol: 'SUPERVISOR' }, 'epp', punto, ahora),
     ).rejects.toThrow(ForbiddenException);
+  });
+
+  it('HU-45/46: un video cuenta solo si el servidor lo validó completo y sin preguntas pendientes', async () => {
+    db.capacitacion.findFirst.mockResolvedValue({
+      versionCapsulas: 3,
+      versionPreguntas: 2,
+      notaMinima: 11,
+      intentos: 3,
+      capsulas: [
+        { id: v, tipo: 'VIDEO' },
+        { id: d, tipo: 'DIAPOSITIVAS' },
+        { id: j, tipo: 'JUEGO' },
+      ],
+    });
+    const completadas = { ...punto, completadas: [v, d] };
+    const contador = () =>
+      tx.avanceCapacitacion.upsert.mock.calls.at(-1)[0].update.capsulasCompletadas;
+
+    // El navegador dice que vio el video, pero el servidor no lo validó.
+    await servicio.guardar(sesion, 'epp', completadas, ahora);
+    expect(contador()).toBe(1);
+
+    // Validado, pero con una pregunta del video sin responder bien.
+    tx.avanceCapsula.findMany.mockResolvedValue([{ capsulaId: v }]);
+    tx.pregunta.findMany.mockResolvedValue([{ id: 'p1', capsulaId: v }]);
+    await servicio.guardar(sesion, 'epp', completadas, new Date(ahora.getTime() + 1000));
+    expect(contador()).toBe(1);
+
+    // Pregunta respondida bien: ahora sí cuenta.
+    tx.eventoAprendizaje.findMany.mockResolvedValue([{ preguntaId: 'p1' }]);
+    await servicio.guardar(sesion, 'epp', completadas, new Date(ahora.getTime() + 2000));
+    expect(contador()).toBe(2);
   });
 
   it('CA2: el punto solo se retoma en la misma versión e intento', () => {

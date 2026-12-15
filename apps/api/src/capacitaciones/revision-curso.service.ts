@@ -13,6 +13,14 @@ import { palabrasNombre } from '../usuarios/dto/buscar-usuarios.dto';
 import { ESTADOS_EDITABLES, filtroCapacitacion } from './acceso';
 
 const persona = { id: true, nombres: true, apellidos: true, usuario: true } as const;
+
+/** Faltante que solo resuelve el administrador (las asignaciones son suyas, APO-43). */
+export const FALTA_DESTINATARIOS =
+  'Selecciona al menos un puesto o trabajador para la capacitación.';
+
+/** HU-12 (CA2): el supervisor no publica; su intento se convierte en un envío a revisión. */
+export const MSJ_SOLO_ADMIN_PUBLICA =
+  'Solo el administrador de la empresa puede aprobar y publicar. Envía la capacitación a revisión.';
 const opcionesReproductor = { permitirRetroceder: true, permitirRepetirJuegos: true } as const;
 const datosRevision = {
   ...opcionesReproductor,
@@ -22,8 +30,10 @@ const datosRevision = {
   estado: true,
   creadoPorId: true,
   observacionesRevision: true,
+  enviadaRevisionEn: true,
   publicadaEn: true,
   publicadaPor: { select: persona },
+  creadoPor: { select: { ...persona, rol: true } },
   _count: { select: { asignaciones: true, asignacionesDirectas: true } },
   capsulas: {
     orderBy: { orden: 'asc' },
@@ -47,7 +57,7 @@ export function pendientesCurso(curso: CursoRevision): string[] {
   const faltantes: string[] = [];
   if (!curso.capsulas.length) faltantes.push('Agrega al menos una cápsula al recorrido.');
   if (curso._count.asignaciones + curso._count.asignacionesDirectas === 0) {
-    faltantes.push('Selecciona al menos un puesto o trabajador para la capacitación.');
+    faltantes.push(FALTA_DESTINATARIOS);
   }
   for (const capsula of curso.capsulas) {
     const nombre = `«${capsula.titulo}»`;
@@ -86,6 +96,10 @@ export function pendientesCurso(curso: CursoRevision): string[] {
   return faltantes;
 }
 
+function recortar(texto: string, max: number) {
+  return texto.length > max ? `${texto.slice(0, max - 1)}…` : texto;
+}
+
 @Injectable()
 export class RevisionCursoService {
   constructor(private readonly db: PrismaService) {}
@@ -101,7 +115,10 @@ export class RevisionCursoService {
 
   async consultar(s: UsuarioSesion, id: string) {
     const curso = await this.curso(this.db, s, id);
-    const { publicadaPor } = curso;
+    const { publicadaPor, creadoPor } = curso;
+    const pendientes = curso.estado === 'PUBLISHED' ? [] : pendientesCurso(curso);
+    // HU-12: el supervisor no asigna puestos ni trabajadores; ese pendiente es del administrador.
+    const supervisor = s.rol === 'SUPERVISOR';
     return {
       curso: {
         id: curso.id,
@@ -109,10 +126,16 @@ export class RevisionCursoService {
         estado: curso.estado,
         creadoPorId: curso.creadoPorId,
       },
+      creadoPor: {
+        nombre: `${creadoPor.nombres} ${creadoPor.apellidos}`,
+        rol: creadoPor.rol,
+      },
       observaciones: curso.observacionesRevision,
+      enviadaRevisionEn: curso.enviadaRevisionEn,
       publicadaEn: curso.publicadaEn,
       publicadaPor: publicadaPor ? `${publicadaPor.nombres} ${publicadaPor.apellidos}` : null,
-      faltantes: curso.estado === 'PUBLISHED' ? [] : pendientesCurso(curso),
+      faltantes: supervisor ? pendientes.filter((f) => f !== FALTA_DESTINATARIOS) : pendientes,
+      destinatariosPendientes: pendientes.includes(FALTA_DESTINATARIOS),
       puestosAsignados: curso._count.asignaciones,
       trabajadoresAsignados: curso._count.asignacionesDirectas,
       intentos: curso.intentos,
@@ -144,7 +167,16 @@ export class RevisionCursoService {
     accion: 'enviar' | 'devolver' | 'publicar' | 'demo' | 'revisarPublicada',
     observaciones?: string,
   ) {
-    if (accion !== 'enviar' && s.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
+    if (accion === 'publicar' && s.rol === 'SUPERVISOR') {
+      // HU-12 (CA2): no se publica; si aún se puede editar, queda enviada a revisión.
+      const { curso } = await this.consultar(s, id);
+      if (curso.estado === 'IN_REVIEW')
+        throw new ConflictException('La capacitación ya está en revisión del administrador.');
+      if (curso.estado === 'PUBLISHED') throw new ForbiddenException(MSJ_SOLO_ADMIN_PUBLICA);
+      return this.transicion(s, id, 'enviar');
+    }
+    if (accion !== 'enviar' && s.rol !== 'ADMINISTRADOR_EMPRESA')
+      throw new ForbiddenException(MSJ_SOLO_ADMIN_PUBLICA);
     if (accion === 'devolver' && !observaciones?.trim()) {
       throw new BadRequestException('Escribe las observaciones para devolver la capacitación.');
     }
@@ -186,8 +218,10 @@ export class RevisionCursoService {
             publicadaEn: fecha,
             publicadaPorId: s.id,
             observacionesRevision: null,
+            enviadaRevisionEn: null,
           },
         });
+        await this.avisarAlCreador(tx, s, curso, 'CAPACITACION_PUBLICADA');
       } else if (accion === 'devolver' || accion === 'demo') {
         await tx.juegoRevision.updateMany({
           where: {
@@ -197,18 +231,81 @@ export class RevisionCursoService {
           },
           data: { estado: 'DRAFT' },
         });
+        // HU-12: la devuelta queda «Observada» (sigue editable) y el modo demo, en borrador.
         await tx.capacitacion.update({
           where: { id },
-          data: { estado: 'DRAFT', observacionesRevision: observaciones?.trim() ?? null },
+          data: {
+            estado: accion === 'devolver' ? 'OBSERVED' : 'DRAFT',
+            observacionesRevision: observaciones?.trim() ?? null,
+            enviadaRevisionEn: null,
+          },
         });
+        if (accion === 'devolver')
+          await this.avisarAlCreador(tx, s, curso, 'CAPACITACION_OBSERVADA', observaciones);
       } else {
         await tx.capacitacion.update({
           where: { id },
-          data: { estado: 'IN_REVIEW', observacionesRevision: null },
+          data: { estado: 'IN_REVIEW', observacionesRevision: null, enviadaRevisionEn: new Date() },
         });
+        if (s.rol === 'SUPERVISOR') await this.avisarAdministradores(tx, s, curso);
       }
     });
     return this.consultar(s, id);
+  }
+
+  /** HU-12: aviso dentro del sistema a los administradores activos de la empresa. */
+  private async avisarAdministradores(
+    tx: Prisma.TransactionClient,
+    s: UsuarioSesion,
+    curso: CursoRevision,
+  ) {
+    const empresaId = s.empresaId!;
+    const admins = await tx.usuario.findMany({
+      where: { empresaId, rol: 'ADMINISTRADOR_EMPRESA', activo: true },
+      select: { id: true },
+    });
+    if (!admins.length) return;
+    const autor = `${curso.creadoPor.nombres} ${curso.creadoPor.apellidos}`;
+    await tx.notificacion.createMany({
+      data: admins.map(({ id }) => ({
+        empresaId,
+        usuarioId: id,
+        capacitacionId: curso.id,
+        tipo: 'CAPACITACION_EN_REVISION' as const,
+        titulo: recortar(`Capacitación para revisar: ${curso.titulo}`, 200),
+        mensaje: `${autor} la envió a revisión. Revísala para publicarla o devolverla con observaciones.`,
+      })),
+    });
+  }
+
+  /** HU-12: al supervisor que la creó, cuando el administrador la publica o la devuelve. */
+  private async avisarAlCreador(
+    tx: Prisma.TransactionClient,
+    s: UsuarioSesion,
+    curso: CursoRevision,
+    tipo: 'CAPACITACION_PUBLICADA' | 'CAPACITACION_OBSERVADA',
+    observaciones?: string,
+  ) {
+    if (curso.creadoPorId === s.id || curso.creadoPor.rol !== 'SUPERVISOR') return;
+    const publicada = tipo === 'CAPACITACION_PUBLICADA';
+    await tx.notificacion.create({
+      data: {
+        empresaId: s.empresaId!,
+        usuarioId: curso.creadoPorId,
+        capacitacionId: curso.id,
+        tipo,
+        titulo: recortar(
+          `${publicada ? 'Capacitación publicada' : 'Capacitación observada'}: ${curso.titulo}`,
+          200,
+        ),
+        mensaje: publicada
+          ? 'El administrador la aprobó y ya está disponible para los trabajadores asignados.'
+          : recortar(
+              `Corrige y vuelve a enviarla. Observaciones: ${observaciones?.trim() ?? ''}`,
+              500,
+            ),
+      },
+    });
   }
 
   async trabajadores(s: UsuarioSesion, id: string, texto = '') {

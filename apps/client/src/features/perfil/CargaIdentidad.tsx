@@ -40,8 +40,13 @@ function CampoFoto({
   const { id, titulo, ayuda, Icono } = campo
   const entrada = useRef<HTMLInputElement>(null)
   const imagen = useRef<HTMLImageElement>(null)
-  const [camara, setCamara] = useState(false)
+  const [origenCamara, setOrigenCamara] = useState<HTMLButtonElement | null>(null)
   const [error, setError] = useState('')
+
+  // Solo devolver el foco si esta cámara llegó a abrirse.
+  useEffect(() => {
+    if (origenCamara) return () => origenCamara.focus()
+  }, [origenCamara])
 
   useEffect(() => {
     if (!foto || !imagen.current) return
@@ -51,7 +56,7 @@ function CampoFoto({
   }, [foto])
 
   function seleccionar(archivo?: File) {
-    setCamara(false)
+    setOrigenCamara(null)
     let aviso = ''
     if (archivo && archivo.size > limite)
       aviso = 'La foto supera los 10 MB. Elige otra de menor tamaño.'
@@ -104,7 +109,11 @@ function CampoFoto({
             if (archivo) seleccionar(archivo)
           }}
         />
-        <Button variante="outline" className="px-3" onClick={() => setCamara(true)}>
+        <Button
+          variante="outline"
+          className="px-3"
+          onClick={(event) => setOrigenCamara(event.currentTarget)}
+        >
           <Camera aria-hidden />
           {foto ? 'Repetir foto' : 'Usar cámara'}
         </Button>
@@ -125,12 +134,12 @@ function CampoFoto({
         )}
       </div>
       {error && <Alerta>{error}</Alerta>}
-      {camara && (
+      {origenCamara && (
         <CamaraIdentidad
           titulo={titulo}
           frontal={id === 'selfie'}
           alCapturar={seleccionar}
-          cerrar={() => setCamara(false)}
+          cerrar={() => setOrigenCamara(null)}
         />
       )}
     </div>

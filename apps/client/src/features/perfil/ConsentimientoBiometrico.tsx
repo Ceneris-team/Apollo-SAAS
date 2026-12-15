@@ -5,9 +5,15 @@ import { Alerta } from '../../shared/components/ui/Field'
 import { CargaIdentidad } from './CargaIdentidad'
 import { EstadoIdentidad } from './EstadoIdentidad'
 import { PerfilPanel } from './PerfilPanel'
-import { mensajePerfil, perfilApi, type Consentimiento } from './perfilApi'
+import {
+  fechaPerfil,
+  mensajePerfil,
+  perfilApi,
+  type Consentimiento,
+  type RegionPerfil,
+} from './perfilApi'
 
-export function ConsentimientoBiometrico() {
+export function ConsentimientoBiometrico({ region }: { region: RegionPerfil }) {
   const [aviso, setAviso] = useState<Consentimiento | null>(null)
   const [acepto, setAcepto] = useState(false)
   const [guardando, setGuardando] = useState(false)
@@ -71,13 +77,11 @@ export function ConsentimientoBiometrico() {
             <details className="text-muted-foreground">
               <summary className="cursor-pointer">
                 Consentimiento registrado el{' '}
-                <time dateTime={aviso.aceptadoEn}>
-                  {new Date(aviso.aceptadoEn).toLocaleString()}
-                </time>
+                <time dateTime={aviso.aceptadoEn}>{fechaPerfil(aviso.aceptadoEn, region)}</time>
               </summary>
               <p className="mt-2">{aviso.texto}</p>
             </details>
-            {aviso.envio && <EstadoIdentidad envio={aviso.envio} />}
+            {aviso.envio && <EstadoIdentidad envio={aviso.envio} region={region} />}
             {(!aviso.envio || aviso.envio.estado === 'RECHAZADA') && (
               <CargaIdentidad alEnviar={setAviso} reenvio={aviso.envio?.estado === 'RECHAZADA'} />
             )}

@@ -99,7 +99,12 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
     seguimiento.data?.paso !== 'FALLIDO',
   )
   const cursoCreado = asistida ? seguimiento.data?.cursoId : undefined
-  const [filtro, setFiltro] = useState<'TODAS' | EstadoCapacitacion>('TODAS')
+  // HU-12: el inicio del administrador enlaza aquí con ?estado=IN_REVIEW.
+  const [filtro, setFiltro] = useState<'TODAS' | EstadoCapacitacion>(() => {
+    const estado = new URLSearchParams(window.location.search).get('estado')
+    return estado && estado in ESTADO_CAPACITACION ? (estado as EstadoCapacitacion) : 'TODAS'
+  })
+  const administrador = sesion?.role === 'ADMINISTRADOR_EMPRESA'
   const visibles = filtro === 'TODAS' ? items : items.filter((i) => i.estado === filtro)
   const enviando = useRef(false)
   const formulario = useRef<HTMLFormElement>(null)
@@ -264,7 +269,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
             {asistida
               ? 'Genera una ficha de capacitación, revísala y guárdala como borrador.'
               : sesion.role === 'SUPERVISOR'
-                ? 'Crea y consulta tus capacitaciones.'
+                ? 'Crea tus capacitaciones y envíalas a revisión del administrador para publicarlas.'
                 : 'Gestiona las capacitaciones de tu empresa.'}
           </p>
         </div>
@@ -491,10 +496,19 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
           />
         ) : (
           <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
-            <table className="apollo-table w-full min-w-[820px] border-collapse text-left text-sm">
+            <table
+              className={`apollo-table w-full ${administrador ? 'min-w-[960px]' : 'min-w-[820px]'} border-collapse text-left text-sm`}
+            >
               <thead>
                 <tr>
-                  {['Capacitación', 'Duración', 'Nota mínima', 'Intentos', 'Estado'].map((t) => (
+                  {[
+                    'Capacitación',
+                    ...(administrador ? ['Creada por'] : []),
+                    'Duración',
+                    'Nota mínima',
+                    'Intentos',
+                    'Estado',
+                  ].map((t) => (
                     <th key={t} scope="col" className="h-12 px-4 text-[13px]">
                       {t}
                     </th>
@@ -531,6 +545,24 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
                           </span>
                         </a>
                       </td>
+                      {administrador && (
+                        <td className="px-4 py-3">
+                          {item.creadoPor ? (
+                            <>
+                              <span className="block whitespace-nowrap">
+                                {item.creadoPor.nombres} {item.creadoPor.apellidos}
+                              </span>
+                              <span className="block text-[12px] text-ds-text-secondary">
+                                {item.creadoPor.rol === 'SUPERVISOR'
+                                  ? 'Supervisor'
+                                  : 'Administrador'}
+                              </span>
+                            </>
+                          ) : (
+                            '—'
+                          )}
+                        </td>
+                      )}
                       <td className="whitespace-nowrap px-4 py-3">{item.duracionMinutos} min</td>
                       <td className="whitespace-nowrap px-4 py-3 font-semibold">
                         {item.notaMinima} / 20

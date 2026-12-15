@@ -35,6 +35,9 @@ describe('HU44: servicio Mis capacitaciones', () => {
     historialPuesto: { findMany: jest.fn() },
     avanceCapsula: { findMany: jest.fn() },
     intentoJuego: { findMany: jest.fn() },
+    // HU-46: preguntas de los videos y aciertos del intento.
+    pregunta: { findMany: jest.fn() },
+    eventoAprendizaje: { findMany: jest.fn() },
   };
   /** Asignaciones del puesto actual (lista) y de los puestos anteriores (antecedentes). */
   let actuales: object[];
@@ -43,6 +46,8 @@ describe('HU44: servicio Mis capacitaciones', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     db.asignacionTrabajador.findMany.mockResolvedValue([]);
+    db.pregunta.findMany.mockResolvedValue([]);
+    db.eventoAprendizaje.findMany.mockResolvedValue([]);
     db.usuario.findFirst.mockResolvedValue({
       nombres: 'Juan',
       puestoId: 'operario',
@@ -395,6 +400,34 @@ describe('HU44: servicio Mis capacitaciones', () => {
       expect(db.avanceCapsula.findMany).toHaveBeenCalledWith({
         where: { usuarioId: 'juan', capacitacionId: 'epp', completadaEn: { not: null } },
         select: { capsulaId: true },
+      });
+    });
+
+    it('HU-46: un video visto con una pregunta sin responder bien todavía no cuenta', async () => {
+      db.capacitacion.findFirst.mockResolvedValue({
+        id: 'epp',
+        titulo: 'EPP',
+        capsulas: [
+          { id: 'v1', titulo: 'A', tipo: 'VIDEO' },
+          { id: 'v2', titulo: 'B', tipo: 'VIDEO' },
+        ],
+      });
+      db.avanceCapsula.findMany.mockResolvedValue([{ capsulaId: 'v1' }, { capsulaId: 'v2' }]);
+      db.pregunta.findMany.mockResolvedValue([
+        { id: 'p1', capsulaId: 'v1' },
+        { id: 'p2', capsulaId: 'v2' },
+      ]);
+      db.eventoAprendizaje.findMany.mockResolvedValue([{ preguntaId: 'p1' }]);
+      const r = await servicio.capsulas(sesion, 'epp');
+      expect(r.videosCompletados).toEqual(['v1']);
+      expect(db.eventoAprendizaje.findMany).toHaveBeenCalledWith({
+        where: {
+          usuarioId: 'juan',
+          capacitacionId: 'epp',
+          tipo: 'RESPUESTA_PREGUNTA_VIDEO',
+          correcta: true,
+        },
+        select: { preguntaId: true },
       });
     });
 

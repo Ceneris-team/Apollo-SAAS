@@ -1,7 +1,17 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowRightLeft, Bell, CircleAlert, TriangleAlert } from 'lucide-react'
+import {
+  ArrowRightLeft,
+  Bell,
+  CheckCircle2,
+  CircleAlert,
+  ClipboardCheck,
+  IdCard,
+  MessageSquareWarning,
+  TriangleAlert,
+} from 'lucide-react'
 import type { NotificacionesDto, TipoNotificacion } from '@apollo/shared/src/dtos/limites.dto'
-import { apiFetch } from '../lib/sesion'
+import { apiFetch, obtenerUsuarioSesion } from '../lib/sesion'
+import { navegarEnAplicacion } from '../lib/navegacion'
 import { cn } from '../lib/cn'
 import {
   DropdownMenu,
@@ -12,12 +22,25 @@ import {
   DropdownMenuTrigger,
 } from './ui/base/dropdown-menu'
 
-/** Icono y color por tipo de aviso (HU-03 límites, HU-16 cambio de puesto). */
+/** Icono y color por tipo de aviso (HU-03 límites, HU-16 cambio de puesto, HU-57 certificado). */
 const ICONO: Record<TipoNotificacion, { Icono: typeof Bell; color: string }> = {
   LIMITE_CERCANO: { Icono: TriangleAlert, color: 'text-ds-warning' },
   LIMITE_ALCANZADO: { Icono: CircleAlert, color: 'text-ds-danger' },
   LIMITE_BLOQUEO: { Icono: CircleAlert, color: 'text-ds-danger' },
   CAMBIO_PUESTO: { Icono: ArrowRightLeft, color: 'text-ds-accent' },
+  CERTIFICADO_SIN_DOCUMENTO: { Icono: IdCard, color: 'text-ds-warning' },
+  CAPACITACION_EN_REVISION: { Icono: ClipboardCheck, color: 'text-ds-warning' },
+  CAPACITACION_OBSERVADA: { Icono: MessageSquareWarning, color: 'text-ds-warning' },
+  CAPACITACION_PUBLICADA: { Icono: CheckCircle2, color: 'text-ds-active' },
+}
+
+/** HU-12: los avisos de revisión llevan a la configuración de la capacitación. */
+function destino(capacitacionId?: string | null) {
+  if (!capacitacionId) return null
+  const rol = obtenerUsuarioSesion()?.role
+  const espacio =
+    rol === 'ADMINISTRADOR_EMPRESA' ? 'admin' : rol === 'SUPERVISOR' ? 'supervisor' : null
+  return espacio ? `/${espacio}/capacitaciones/${capacitacionId}/revision` : null
 }
 
 /** Cada cuánto se revisan avisos nuevos mientras la pestaña está visible. */
@@ -135,6 +158,13 @@ export function CampanaNotificaciones({ tactil = false }: { tactil?: boolean }) 
                   )}
                   // Mantiene el panel abierto para seguir leyendo.
                   onSelect={(e) => {
+                    const ir = destino(n.capacitacionId)
+                    if (ir) {
+                      if (!n.leida)
+                        void apiFetch(`/api/notificaciones/${n.id}/leida`, { method: 'PATCH' })
+                      navegarEnAplicacion(ir)
+                      return
+                    }
                     e.preventDefault()
                     if (!n.leida) void marcar(`/api/notificaciones/${n.id}/leida`)
                   }}

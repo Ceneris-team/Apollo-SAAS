@@ -44,7 +44,7 @@ pnpm --filter api seed:demo
 
 Inicia sesión en la empresa `minera-demo` con los accesos que imprime el script. La empresa incluye dos sedes, un administrador, dos trabajadores, dos cursos publicados con juegos y dos firmas de muestra. Con `operario.demo`, abre **Mis capacitaciones** y aprueba **Práctica rápida de bloqueo** para descargar el certificado con ambos firmantes.
 
-Al repetir el comando, se restauran los cursos y las cuentas iniciales, se borran sus avances y certificados de demostración y se generan nuevas contraseñas. Los datos son ficticios.
+Al repetir el comando, se restauran los cursos y las cuentas iniciales, se reinician los avances de demostración sin certificado y se conservan los certificados emitidos y se generan nuevas contraseñas. Los datos son ficticios.
 
 ## Docker Compose
 

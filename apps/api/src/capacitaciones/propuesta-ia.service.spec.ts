@@ -83,6 +83,8 @@ test('el worker guarda cápsula, pregunta y revisión de juego cuando la correcc
   expect(tx.pregunta.createMany).toHaveBeenCalledTimes(1);
   expect(corregirPropuesta).toHaveBeenCalledTimes(1);
   expect(corregirPropuesta).toHaveBeenCalledWith(
+    'c56e98ad-a2ce-4aed-bdd3-8ac7dab00002',
+    'c56e98ad-a2ce-4aed-bdd3-8ac7dab00001',
     'Control de riesgos',
     json,
     expect.stringContaining('capsulas.0.questions.0.correctOptionIds.0'),

@@ -6,6 +6,7 @@ import { MaterialesService } from './materiales.service';
 import { MaterialesWorker } from './materiales.worker';
 import { RenderWorker } from './render.worker';
 import { VideoHlsWorker } from './video-hls.worker';
+import { TranscripcionWorker } from './transcripcion.worker';
 import { MaterialesController, LimiteMaterialController } from './materiales.controller';
 @Module({
   imports: [LimitesModule],
@@ -15,6 +16,7 @@ import { MaterialesController, LimiteMaterialController } from './materiales.con
     MaterialesWorker,
     RenderWorker,
     VideoHlsWorker,
+    TranscripcionWorker,
     { provide: AlmacenMaterial, useClass: S3Almacen },
   ],
   exports: [AlmacenMaterial],

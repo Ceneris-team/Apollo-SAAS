@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { z } from '@apollo/schemas';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
 import { JobsModule } from '../jobs/jobs.module';
 import { PrismaModule } from '../prisma/prisma.module';
 import { LimitesModule } from '../limites/limites.module';
@@ -59,7 +60,7 @@ export class PropuestaIaController {
 }
 
 @Module({
-  imports: [JobsModule, PrismaModule, LimitesModule],
+  imports: [AiGatewayModule, JobsModule, PrismaModule, LimitesModule],
   controllers: [PropuestaIaController],
   providers: [PropuestaIaService, ContenidoIaService],
   exports: [ContenidoIaService],
