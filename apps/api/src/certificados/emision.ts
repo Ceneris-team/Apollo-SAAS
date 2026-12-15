@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { z } from '@apollo/schemas';
+import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import type { Prisma } from '../generated/prisma/client';
 
 /**
@@ -49,7 +50,7 @@ export async function identidadVerificada(
 ): Promise<boolean> {
   await bloquearEmisionCertificados(tx, empresaId, usuarioId);
   const envio = await tx.envioIdentidad.findFirst({
-    where: { empresaId, usuarioId, estado: 'APROBADA' },
+    where: { empresaId, usuarioId, version: versionConsentimiento, estado: 'APROBADA' },
     select: { usuarioId: true },
   });
   return envio !== null;

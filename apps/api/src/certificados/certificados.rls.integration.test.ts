@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
 import { identidadVerificada } from './emision';
@@ -268,7 +269,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
     });
   });
 
-  it('HU-62 CA1: solo considera verificada la identidad cuando el envío de esa empresa está APROBADA', async () => {
+  it('HU-62 CA1: exige la aprobación vigente aunque exista una aprobación anterior', async () => {
     await enTransaccionDeshecha(async (tx) => {
       const a = await sembrar(tx, 'F');
       const b = await sembrar(tx, 'G');
@@ -277,11 +278,26 @@ describe('certificados inmutables (PostgreSQL)', () => {
 
       expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
 
+      const anterior = { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: 'anterior' };
+      await tx.consentimientoBiometrico.create({
+        data: { ...anterior, texto: 'Versión anterior' },
+      });
+      await tx.envioIdentidad.create({
+        data: {
+          ...anterior,
+          estado: 'APROBADA',
+          anverso: new Uint8Array([1]),
+          reverso: new Uint8Array([2]),
+          selfie: new Uint8Array([3]),
+        },
+      });
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
       await tx.consentimientoBiometrico.create({
         data: {
           empresaId: a.empresa.id,
           usuarioId: a.usuario.id,
-          version: 'v1',
+          version: versionConsentimiento,
           texto: 'Consentimiento de prueba',
         },
       });
@@ -289,7 +305,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
         data: {
           empresaId: a.empresa.id,
           usuarioId: a.usuario.id,
-          version: 'v1',
+          version: versionConsentimiento,
           anverso: new Uint8Array([1]),
           reverso: new Uint8Array([2]),
           selfie: new Uint8Array([3]),
@@ -299,7 +315,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
       expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
 
       await tx.envioIdentidad.updateMany({
-        where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: 'v1' },
+        where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: versionConsentimiento },
         data: { estado: 'RECHAZADA', motivoRechazo: 'Borrosa' },
       });
       expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
@@ -310,7 +326,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
         data: {
           empresaId: b.empresa.id,
           usuarioId: b.usuario.id,
-          version: 'v1',
+          version: versionConsentimiento,
           texto: 'Consentimiento de prueba',
         },
       });
@@ -318,7 +334,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
         data: {
           empresaId: b.empresa.id,
           usuarioId: b.usuario.id,
-          version: 'v1',
+          version: versionConsentimiento,
           anverso: new Uint8Array([1]),
           reverso: new Uint8Array([2]),
           selfie: new Uint8Array([3]),
@@ -329,7 +345,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
       expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
 
       await tx.envioIdentidad.updateMany({
-        where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: 'v1' },
+        where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: versionConsentimiento },
         data: { estado: 'APROBADA', motivoRechazo: null },
       });
       expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(true);

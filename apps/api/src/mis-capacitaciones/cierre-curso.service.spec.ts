@@ -1,3 +1,4 @@
+import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import type { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../generated/prisma/client';
 import {
@@ -302,7 +303,12 @@ describe('finalizar y el certificado', () => {
       codigo: 'nuevo-codigo',
     });
     expect(tx.envioIdentidad.findFirst).toHaveBeenCalledWith({
-      where: { empresaId: 'empresa', usuarioId: 'trabajador', estado: 'APROBADA' },
+      where: {
+        empresaId: 'empresa',
+        usuarioId: 'trabajador',
+        version: versionConsentimiento,
+        estado: 'APROBADA',
+      },
       select: { usuarioId: true },
     });
     const { data } = tx.certificado.create.mock.calls[0][0];
@@ -378,7 +384,12 @@ describe('finalizar y el certificado', () => {
         certificadoRetenido: true,
       });
       expect(tx.envioIdentidad.findFirst).toHaveBeenCalledWith({
-        where: { empresaId, usuarioId: 'trabajador', estado: 'APROBADA' },
+        where: {
+          empresaId,
+          usuarioId: 'trabajador',
+          version: versionConsentimiento,
+          estado: 'APROBADA',
+        },
         select: { usuarioId: true },
       });
       expect(tx.certificado.create).not.toHaveBeenCalled();
@@ -537,6 +548,7 @@ test('HU-46 D1: las preguntas del video se califican con el primer intento regis
     avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
     pregunta: { findMany: jest.fn().mockResolvedValue([{ id: PREGUNTA, capsulaId: VIDEO }]) },
     eventoAprendizaje: { findMany: eventos },
+    envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
     usuario: {
       findUniqueOrThrow: jest.fn().mockResolvedValue({
         nombres: 'Juan',
