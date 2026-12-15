@@ -235,6 +235,7 @@ model CambioLimitesEmpresa {
 }
 
 model Usuario {
+  verificacionesRealizadas VerificacionIdentidad[]
   consentimientosBiometricos ConsentimientoBiometrico[]
   cursosAsignados     AsignacionTrabajador[]
   cursosPublicados    Capacitacion[] @relation("CursoPublicadoPor")
@@ -325,6 +326,7 @@ enum EstadoIdentidad {
 }
 
 model EnvioIdentidad {
+  verificaciones VerificacionIdentidad[]
   empresaId      String                   @map("empresa_id") @db.Uuid
   usuarioId      String                   @map("usuario_id") @db.Uuid
   version        String
@@ -338,6 +340,24 @@ model EnvioIdentidad {
 
   @@id([empresaId, usuarioId, version])
   @@map("envios_identidad")
+}
+
+/// Una decisión por intento. HU-60 sustituye las fotos del envío al reenviar.
+model VerificacionIdentidad {
+  empresaId       String          @map("empresa_id") @db.Uuid
+  usuarioId       String          @map("usuario_id") @db.Uuid
+  version         String
+  enviadoEn       DateTime        @map("enviado_en") @db.Timestamptz(3)
+  estado          EstadoIdentidad
+  motivoRechazo   String?         @map("motivo_rechazo")
+  verificadoPorId String          @map("verificado_por_id") @db.Uuid
+  verificadoEn    DateTime        @default(now()) @map("verificado_en") @db.Timestamptz(3)
+  envio           EnvioIdentidad  @relation(fields: [empresaId, usuarioId, version], references: [empresaId, usuarioId, version], onDelete: Cascade, map: "verificaciones_identidad_envio_fk")
+  verificadoPor   Usuario         @relation(fields: [verificadoPorId], references: [id], onDelete: Restrict)
+
+  @@id([empresaId, usuarioId, version, enviadoEn])
+  @@index([verificadoPorId])
+  @@map("verificaciones_identidad")
 }
 
 enum RegionPerfil {
