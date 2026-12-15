@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
+import { identidadVerificada } from './emision';
 
 /**
  * HU-57 (APO-263): el certificado emitido no se puede modificar ni borrar, y
@@ -264,6 +265,74 @@ describe('certificados inmutables (PostgreSQL)', () => {
            VALUES (gen_random_uuid(), '${empresa.id}', 4, 'Cuarto', '${usuario.id}')`,
         ),
       ).toContain('firmantes_certificado_orden_check');
+    });
+  });
+
+  it('HU-62 CA1: solo considera verificada la identidad cuando el envío de esa empresa está APROBADA', async () => {
+    await enTransaccionDeshecha(async (tx) => {
+      const a = await sembrar(tx, 'F');
+      const b = await sembrar(tx, 'G');
+      await tx.$executeRaw`SELECT set_config('app.is_platform', 'false', true)`;
+      await tx.$executeRaw`SELECT set_config('app.empresa_id', ${a.empresa.id}, true)`;
+
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      await tx.consentimientoBiometrico.create({
+        data: {
+          empresaId: a.empresa.id,
+          usuarioId: a.usuario.id,
+          version: 'v1',
+          texto: 'Consentimiento de prueba',
+        },
+      });
+      await tx.envioIdentidad.create({
+        data: {
+          empresaId: a.empresa.id,
+          usuarioId: a.usuario.id,
+          version: 'v1',
+          anverso: new Uint8Array([1]),
+          reverso: new Uint8Array([2]),
+          selfie: new Uint8Array([3]),
+          estado: 'PENDIENTE',
+        },
+      });
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      await tx.envioIdentidad.updateMany({
+        where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: 'v1' },
+        data: { estado: 'RECHAZADA', motivoRechazo: 'Borrosa' },
+      });
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      // Un envío aprobado en otra empresa no habilita la emisión en la empresa A.
+      await tx.$executeRaw`SELECT set_config('app.empresa_id', ${b.empresa.id}, true)`;
+      await tx.consentimientoBiometrico.create({
+        data: {
+          empresaId: b.empresa.id,
+          usuarioId: b.usuario.id,
+          version: 'v1',
+          texto: 'Consentimiento de prueba',
+        },
+      });
+      await tx.envioIdentidad.create({
+        data: {
+          empresaId: b.empresa.id,
+          usuarioId: b.usuario.id,
+          version: 'v1',
+          anverso: new Uint8Array([1]),
+          reverso: new Uint8Array([2]),
+          selfie: new Uint8Array([3]),
+          estado: 'APROBADA',
+        },
+      });
+      await tx.$executeRaw`SELECT set_config('app.empresa_id', ${a.empresa.id}, true)`;
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      await tx.envioIdentidad.updateMany({
+        where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: 'v1' },
+        data: { estado: 'APROBADA', motivoRechazo: null },
+      });
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(true);
     });
   });
 

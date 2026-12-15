@@ -236,7 +236,7 @@ describe('finalizar y el certificado', () => {
   const intento = '2026-12-14T15:00:00.000Z';
   const cuerpo = { version: '3:4', intento, secciones: [capsula], respuestas: {} };
 
-  function preparar(anterior: Record<string, unknown> | null, notaMinima = 11) {
+  function preparar(anterior: Record<string, unknown> | null, notaMinima = 11, verificada = true) {
     const tx = {
       $executeRaw: jest.fn(),
       $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
@@ -254,8 +254,12 @@ describe('finalizar y el certificado', () => {
       avanceCapacitacion: {
         findUnique: jest.fn().mockResolvedValue(anterior),
         upsert: jest.fn(),
+        update: jest.fn(),
       },
       intentoJuego: { findMany: jest.fn().mockResolvedValue([]) },
+      envioIdentidad: {
+        findFirst: jest.fn().mockResolvedValue(verificada ? { usuarioId: trabajador.id } : null),
+      },
       usuario: {
         findUniqueOrThrow: jest.fn().mockResolvedValue({
           nombres: 'Ana María',
@@ -291,6 +295,10 @@ describe('finalizar y el certificado', () => {
       nota: 20,
       aprobada: true,
       codigo: 'nuevo-codigo',
+    });
+    expect(tx.envioIdentidad.findFirst).toHaveBeenCalledWith({
+      where: { empresaId: 'empresa', usuarioId: 'trabajador', estado: 'APROBADA' },
+      select: { usuarioId: true },
     });
     const { data } = tx.certificado.create.mock.calls[0][0];
     expect(data).toEqual({
@@ -347,6 +355,70 @@ describe('finalizar y el certificado', () => {
       'certificadoCodigo',
     );
   });
+
+  test.each(['empresa-a', 'empresa-b'])(
+    'HU-62 CA1 (%s): si aprueba sin identidad verificada retiene el certificado en cualquier empresa',
+    async (empresaId) => {
+      const { tx, servicio } = preparar(
+        { reiniciadoEn: new Date(intento), intentosUsados: 0 },
+        11,
+        false,
+      );
+      await expect(
+        servicio.finalizar({ ...trabajador, empresaId }, 'curso', cuerpo),
+      ).resolves.toEqual({
+        nota: 20,
+        aprobada: true,
+        codigo: null,
+        certificadoRetenido: true,
+      });
+      expect(tx.envioIdentidad.findFirst).toHaveBeenCalledWith({
+        where: { empresaId, usuarioId: 'trabajador', estado: 'APROBADA' },
+        select: { usuarioId: true },
+      });
+      expect(tx.certificado.create).not.toHaveBeenCalled();
+      const { update } = tx.avanceCapacitacion.upsert.mock.calls[0][0];
+      expect(update).toMatchObject({
+        mejorNota: 20,
+        aprobadoEn: expect.any(Date),
+      });
+      expect(update).not.toHaveProperty('certificadoCodigo');
+    },
+  );
+
+  test('HU-62 CA1: reintentar finalizar con curso aprobado y certificado retenido es idempotente y emite si ya se verificó', async () => {
+    const aprobadoEn = new Date('2026-12-14T16:00:00.000Z');
+    const anterior = {
+      reiniciadoEn: new Date(intento),
+      intentosUsados: 1,
+      mejorNota: 18,
+      completadoEn: aprobadoEn,
+      aprobadoEn,
+      certificadoCodigo: null,
+      firmaCierre: 'firma-previa',
+    };
+    const retenido = preparar(anterior, 11, false);
+    await expect(retenido.servicio.finalizar(trabajador, 'curso', cuerpo)).resolves.toEqual({
+      nota: 18,
+      aprobada: true,
+      codigo: null,
+      certificadoRetenido: true,
+    });
+    expect(retenido.tx.certificado.create).not.toHaveBeenCalled();
+    expect(retenido.tx.avanceCapacitacion.upsert).not.toHaveBeenCalled();
+
+    const verificado = preparar(anterior, 11, true);
+    await expect(verificado.servicio.finalizar(trabajador, 'curso', cuerpo)).resolves.toEqual({
+      nota: 18,
+      aprobada: true,
+      codigo: 'nuevo-codigo',
+    });
+    expect(verificado.tx.certificado.create).toHaveBeenCalledTimes(1);
+    expect(verificado.tx.avanceCapacitacion.update).toHaveBeenCalledWith({
+      where: { usuarioId_capacitacionId: { usuarioId: 'trabajador', capacitacionId: 'curso' } },
+      data: { certificadoCodigo: 'nuevo-codigo' },
+    });
+  });
 });
 
 test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo', async () => {
@@ -369,6 +441,7 @@ test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo
     },
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null), upsert },
     avanceCapsula: { findMany: avancesVideo },
+    envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
     usuario: {
       findUniqueOrThrow: jest.fn().mockResolvedValue({
         nombres: 'Juan',

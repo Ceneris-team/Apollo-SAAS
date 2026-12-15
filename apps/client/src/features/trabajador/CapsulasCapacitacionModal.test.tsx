@@ -18,6 +18,7 @@ configure({ asyncUtilTimeout: 5000 })
 vi.mock('../../shared/lib/sesion', () => ({
   apiFetch: vi.fn(),
   obtenerUsuarioSesion: vi.fn(() => null),
+  RUTA_PERFIL: '/perfil',
 }))
 // Las secciones se cargan con lazy(): con la suite completa en paralelo, el primer
 // import puede tardar más que el segundo de espera por defecto de Testing Library.
@@ -458,4 +459,46 @@ test('HU-47: si el servidor rechaza el avance deja de guardar y lo avisa', async
   } finally {
     vi.useRealTimers()
   }
+})
+
+test('HU-62 CA1: si aprueba sin identidad verificada informa el certificado retenido y enlaza al perfil', async () => {
+  vi.mocked(apiFetch).mockImplementation(async (path) => {
+    if (path.endsWith('/capsulas'))
+      return Response.json({
+        id: 'demo',
+        titulo: 'Curso seguridad',
+        versionRecorrido: '1:1',
+        capsulas: [{ id: 'intro', titulo: 'Introducción', tipo: 'DIAPOSITIVAS', pantalla: true }],
+      })
+    if (path.endsWith('/intro/pantalla'))
+      return Response.json({
+        titulo: 'Introducción',
+        contenido: { texto: 'Contenido breve.' },
+        preguntas: [],
+      })
+    if (path.endsWith('/finalizar'))
+      return Response.json({
+        nota: 18,
+        aprobada: true,
+        codigo: null,
+        certificadoRetenido: true,
+      })
+    throw new Error(path)
+  })
+  render(<CapsulasCapacitacionModal capacitacion={{ id: 'demo' }} onCerrar={vi.fn()} />)
+  const modal = await screen.findByRole('dialog', { name: 'Curso seguridad' })
+  const dentro = within(modal)
+  expect(await dentro.findByText('Contenido breve.')).toBeTruthy()
+  await waitFor(() => expect(dentro.getByRole('progressbar')).toHaveProperty('value', 1))
+  fireEvent.click(dentro.getByRole('button', { name: 'Finalizar curso' }))
+  expect(await dentro.findByText('¡Felicitaciones!')).toBeTruthy()
+  expect(
+    dentro.getByText(
+      'Aprobaste la capacitación. Tu certificado queda retenido hasta que se verifique tu identidad.',
+    ),
+  ).toBeTruthy()
+  expect(dentro.getByRole('link', { name: 'Verificar identidad' }).getAttribute('href')).toBe(
+    '/perfil#seguridad',
+  )
+  expect(dentro.queryByRole('link', { name: 'Ver certificado' })).toBeNull()
 })

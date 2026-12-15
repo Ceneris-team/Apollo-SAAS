@@ -33,6 +33,8 @@ export interface MiCapacitacionDto {
   urgencia: UrgenciaMiCapacitacion | null
   aprobadoEn: string | null
   certificadoCodigo?: string
+  /** HU-62: aprobada sin identidad verificada; el certificado queda retenido hasta aprobarla. */
+  certificadoRetenido?: boolean
   completadoEn?: string
   /** De un puesto anterior (no asignada al actual): aprobada (historial) o solo consulta. */
   historial: boolean

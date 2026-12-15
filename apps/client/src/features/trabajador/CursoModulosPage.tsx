@@ -18,7 +18,7 @@ import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayou
 import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
 import { cn } from '../../shared/lib/cn'
-import { apiFetch } from '../../shared/lib/sesion'
+import { apiFetch, RUTA_PERFIL } from '../../shared/lib/sesion'
 import { cargarMisCapacitaciones, fechaCorta, nota } from './misCapacitaciones'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 
@@ -520,14 +520,20 @@ function DetalleFinal({
                   : 'Evaluación disponible'}
           </p>
           <p className="text-[13px] text-ds-text-secondary">
-            Tu mejor nota es la que cuenta para aprobar.
+            {aprobada && !curso?.certificadoCodigo
+              ? 'Tu certificado queda retenido hasta que se verifique tu identidad.'
+              : 'Tu mejor nota es la que cuenta para aprobar.'}
           </p>
         </div>
-        {curso?.certificadoCodigo && (
+        {curso?.certificadoCodigo ? (
           <Button asChild variante="outline">
             <a href={`/certificados/${curso.certificadoCodigo}/documento`}>Ver certificado</a>
           </Button>
-        )}
+        ) : aprobada ? (
+          <Button asChild variante="outline">
+            <a href={`${RUTA_PERFIL}#seguridad`}>Verificar identidad</a>
+          </Button>
+        ) : null}
         {abrir && (
           <Button onClick={abrir}>{curso?.completadoEn ? 'Reintentar' : 'Continuar curso'}</Button>
         )}

@@ -290,8 +290,31 @@ export class CierreCursoService {
       const anterior = await tx.avanceCapacitacion.findUnique({
         where: { usuarioId_capacitacionId: identidad },
       });
-      if (anterior?.certificadoCodigo && anterior.aprobadoEn)
-        return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
+      if (anterior?.aprobadoEn) {
+        if (anterior.certificadoCodigo) {
+          return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
+        }
+        if (await identidadVerificada(tx, s.empresaId!, s.id)) {
+          const codigo = await emitirCertificado(tx, {
+            usuarioId: s.id,
+            capacitacionId: cursoId,
+            capacitacionTitulo: curso.titulo,
+            nota: anterior.mejorNota!,
+            aprobadoEn: anterior.aprobadoEn,
+          });
+          await tx.avanceCapacitacion.update({
+            where: { usuarioId_capacitacionId: identidad },
+            data: { certificadoCodigo: codigo },
+          });
+          return { nota: anterior.mejorNota!, aprobada: true, codigo };
+        }
+        return {
+          nota: anterior.mejorNota!,
+          aprobada: true,
+          codigo: null,
+          certificadoRetenido: true,
+        };
+      }
       if (anterior?.reiniciadoEn?.toISOString() !== entrada.data.intento)
         throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
       if (`${curso.versionCapsulas}:${curso.versionPreguntas}` !== entrada.data.version)
@@ -384,7 +407,8 @@ export class CierreCursoService {
       // HU-57: un certificado por trabajador y capacitación. Si ya tenía uno
       // (aprobó antes de una reactivación), se conserva tal cual (D4).
       const codigo =
-        aprobadoEn && (anterior?.certificadoCodigo || (await identidadVerificada(tx, s.id)))
+        aprobadoEn &&
+        (anterior?.certificadoCodigo || (await identidadVerificada(tx, s.empresaId!, s.id)))
           ? (anterior?.certificadoCodigo ??
             (await emitirCertificado(tx, {
               usuarioId: s.id,
@@ -417,6 +441,7 @@ export class CierreCursoService {
         nota: mejorNota,
         aprobada,
         codigo,
+        ...(aprobada && !codigo ? { certificadoRetenido: true } : {}),
         ...(!aprobada && cambios.intentosUsados < curso.intentos ? { puedeReintentar: true } : {}),
       };
     });

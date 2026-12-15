@@ -25,18 +25,34 @@ export type FirmaCertificado = z.infer<typeof firmasCertificado>[number];
 export const PLANTILLA_CERTIFICADO_VERSION = 1;
 
 /**
- * HU-57 (D1): CA1 exige identidad verificada antes de emitir. La verificación
- * por selfie es otra HU y aún no existe, así que por ahora siempre aprueba.
- * Cuando exista, esta función consultará su resultado y `finalizar()` dejará de
- * emitir mientras no esté verificada.
+ * HU-62: serializa el cierre de cursos y la aprobación de identidad del mismo
+ * trabajador para evitar que un certificado quede retenido si ambos ocurren a la vez.
  */
-export function identidadVerificada(
+export function bloquearEmisionCertificados(
   tx: Prisma.TransactionClient,
+  empresaId: string,
+  usuarioId: string,
+) {
+  const clave = `certificados-identidad:${empresaId}:${usuarioId}`;
+  return tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${clave}, 0))`;
+}
+
+/**
+ * HU-62 (CA1): regla obligatoria para todas las empresas. Solo permite emitir
+ * el certificado si el trabajador tiene un envío de identidad aprobado en su
+ * empresa; sin envío, pendiente o rechazado, el certificado queda retenido.
+ */
+export async function identidadVerificada(
+  tx: Prisma.TransactionClient,
+  empresaId: string,
   usuarioId: string,
 ): Promise<boolean> {
-  void tx;
-  void usuarioId;
-  return Promise.resolve(true);
+  await bloquearEmisionCertificados(tx, empresaId, usuarioId);
+  const envio = await tx.envioIdentidad.findFirst({
+    where: { empresaId, usuarioId, estado: 'APROBADA' },
+    select: { usuarioId: true },
+  });
+  return envio !== null;
 }
 
 /**
