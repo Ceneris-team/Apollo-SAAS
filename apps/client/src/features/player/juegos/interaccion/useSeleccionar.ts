@@ -14,6 +14,7 @@ export function useSeleccionar(onMover: MoverElemento) {
   return {
     seleccionado: seleccion?.id ?? null,
     mensaje,
+    anunciar: setMensaje,
     cancelar,
     seleccionar(id: string, etiqueta: string) {
       if (seleccion?.id === id) {

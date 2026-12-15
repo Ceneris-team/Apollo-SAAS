@@ -13,8 +13,58 @@
           modo === 'dark' ||
           (modo !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.classList.add(oscuro ? 'dark' : 'light')
+        if (/^\/certificados(?:\/|$)/.test(window.location.pathname)) {
+          document.documentElement.dataset.arranque = 'certificado'
+        }
       }
     </script>
+    <style>
+      .apollo-arranque {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 1.25rem;
+        background: #eef1f6;
+        color: #0e1a2b;
+        font:
+          500 0.9rem system-ui,
+          sans-serif;
+      }
+      .apollo-arranque > p {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        gap: 0.75rem;
+        padding: 1rem 1.35rem;
+        border-radius: 0.85rem;
+        background: #fff;
+      }
+      .dark:not([data-arranque='certificado']) .apollo-arranque {
+        background: #0b1220;
+        color: #e8edf5;
+      }
+      .dark:not([data-arranque='certificado']) .apollo-arranque > p {
+        background: #182236;
+      }
+      .apollo-arranque span {
+        width: 1.1rem;
+        height: 1.1rem;
+        border: 2px solid #8eb4f0;
+        border-inline-end-color: currentColor;
+        border-radius: 50%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .apollo-arranque span {
+          animation: apollo-arranque-giro 0.8s linear infinite;
+        }
+        @keyframes apollo-arranque-giro {
+          to {
+            transform: rotate(1turn);
+          }
+        }
+      }
+    </style>
     <link rel="icon" type="image/webp" href="/apollo-logo.webp" />
     <link
       rel="stylesheet"
@@ -23,7 +73,11 @@
     <title>Apollo Compliance OS</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="apollo-arranque" role="status">
+        <p><span aria-hidden="true"></span>Cargando Apollo…</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

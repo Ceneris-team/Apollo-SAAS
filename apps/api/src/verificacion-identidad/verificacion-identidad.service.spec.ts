@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { UsuarioSesion } from '../auth/decoradores';
+import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import type { PrismaService } from '../prisma/prisma.service';
 import { VerificacionIdentidadService } from './verificacion-identidad.service';
 
@@ -15,11 +16,13 @@ const admin: UsuarioSesion = {
   rol: 'ADMINISTRADOR_EMPRESA',
   empresaId: 'empresa',
 };
-const envio = { usuarioId: 'trabajador', version: 'v1', enviadoEn: new Date() };
+const envio = { usuarioId: 'trabajador', version: versionConsentimiento, enviadoEn: new Date() };
 const aprobacion = { estado: 'APROBADA' } as const;
 
 describe('HU-61: registrar una verificación de identidad', () => {
   const tx = {
+    $executeRaw: jest.fn(),
+    avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     envioIdentidad: { updateMany: jest.fn(), findFirst: jest.fn() },
     verificacionIdentidad: { create: jest.fn() },
   };
@@ -36,6 +39,16 @@ describe('HU-61: registrar una verificación de identidad', () => {
   it('toma el autor de la sesión y deja la hora a PostgreSQL', async () => {
     const decision = { ...aprobacion, verificadoPorId: 'otro', verificadoEn: new Date(0) };
     await servicio.registrar(admin, envio, decision);
+    expect(tx.avanceCapacitacion.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          usuarioId: envio.usuarioId,
+          capacitacion: { empresaId: admin.empresaId },
+          aprobadoEn: { not: null },
+          certificadoCodigo: null,
+        },
+      }),
+    );
     expect(tx.verificacionIdentidad.create).toHaveBeenCalledWith({
       data: {
         ...envio,
@@ -46,6 +59,11 @@ describe('HU-61: registrar una verificación de identidad', () => {
       },
       select: { estado: true, motivoRechazo: true, verificadoPorId: true, verificadoEn: true },
     });
+  });
+
+  it('HU-62: una aprobación anterior al consentimiento vigente no libera certificados', async () => {
+    await servicio.registrar(admin, { ...envio, version: 'anterior' }, aprobacion);
+    expect(tx.avanceCapacitacion.findMany).not.toHaveBeenCalled();
   });
 
   it.each(['', '   ', '\t\n'])(
@@ -76,6 +94,7 @@ describe('HU-61: registrar una verificación de identidad', () => {
       estado: 'RECHAZADA',
       motivoRechazo: '  Foto borrosa.  ',
     });
+    expect(tx.avanceCapacitacion.findMany).not.toHaveBeenCalled();
     expect(tx.envioIdentidad.updateMany).toHaveBeenCalledWith({
       where: {
         ...envio,
@@ -93,5 +112,6 @@ describe('HU-61: registrar una verificación de identidad', () => {
     await expect(servicio.registrar(admin, envio, aprobacion)).rejects.toThrow(NotFoundException);
     await expect(servicio.registrar(admin, envio, aprobacion)).rejects.toThrow(ConflictException);
     expect(tx.verificacionIdentidad.create).not.toHaveBeenCalled();
+    expect(tx.avanceCapacitacion.findMany).not.toHaveBeenCalled();
   });
 });

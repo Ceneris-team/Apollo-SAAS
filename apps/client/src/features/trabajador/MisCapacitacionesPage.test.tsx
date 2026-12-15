@@ -1,0 +1,127 @@
+// @vitest-environment jsdom
+import type { ReactNode } from 'react'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import type { MisCapacitacionesDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
+import { MisCapacitacionesPage } from './MisCapacitacionesPage'
+import { cargarMisCapacitaciones } from './misCapacitaciones'
+import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
+
+vi.mock('../../shared/components/layout/TrabajadorLayout', () => ({
+  TrabajadorLayout: ({ children }: { children: ReactNode }) => children,
+}))
+
+vi.mock('./misCapacitaciones', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./misCapacitaciones')>()
+  return { ...actual, cargarMisCapacitaciones: vi.fn() }
+})
+
+vi.mock('../../shared/lib/sesion', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../shared/lib/sesion')>()
+  return {
+    ...actual,
+    obtenerUsuarioSesion: vi.fn(() => ({
+      id: 'ana',
+      email: null,
+      username: 'ana',
+      role: 'TRABAJADOR',
+      tenantId: 'empresa',
+      companySubdomain: 'demo',
+      debeCambiarPassword: false,
+    })),
+  }
+})
+
+const datos: MisCapacitacionesDto = {
+  trabajador: { nombres: 'Ana', puesto: 'Operaria' },
+  hoy: '2026-12-15',
+  sinPuesto: false,
+  resumen: {
+    total: 2,
+    pendientes: 0,
+    enCurso: 0,
+    sinIntentos: 0,
+    aprobadas: 2,
+    soloConsulta: 0,
+    proximoVencimiento: null,
+  },
+  continuarId: null,
+  capacitaciones: [
+    {
+      id: 'curso-retenido',
+      titulo: 'Bloqueo y etiquetado',
+      descripcion: 'Curso',
+      categoria: 'SST',
+      duracionMinutos: 20,
+      estado: 'APROBADA',
+      avance: { porcentaje: 100, completadas: 2, total: 2 },
+      nota: { mejor: 18, minima: 11, intentosUsados: 1, intentosMaximos: 3, intentosRestantes: 2 },
+      fechaLimite: null,
+      diasRestantes: null,
+      urgencia: null,
+      aprobadoEn: '2026-12-15T15:00:00.000Z',
+      certificadoRetenido: true,
+      historial: false,
+      obligatoria: true,
+      soloConsulta: false,
+    },
+    {
+      id: 'curso-emitido',
+      titulo: 'Uso de EPP',
+      descripcion: 'Curso',
+      categoria: 'SST',
+      duracionMinutos: 15,
+      estado: 'APROBADA',
+      avance: { porcentaje: 100, completadas: 1, total: 1 },
+      nota: { mejor: 19, minima: 11, intentosUsados: 1, intentosMaximos: 3, intentosRestantes: 2 },
+      fechaLimite: null,
+      diasRestantes: null,
+      urgencia: null,
+      aprobadoEn: '2026-12-14T15:00:00.000Z',
+      certificadoCodigo: '3fe3b588-9ca6-4b09-a379-876fc103eab8',
+      historial: false,
+      obligatoria: true,
+      soloConsulta: false,
+    },
+  ],
+}
+
+beforeEach(() => {
+  vi.mocked(cargarMisCapacitaciones).mockResolvedValue(datos)
+})
+
+afterEach(() => {
+  cleanup()
+  vi.clearAllMocks()
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+    id: 'ana',
+    email: null,
+    username: 'ana',
+    role: 'TRABAJADOR',
+    tenantId: 'empresa',
+    companySubdomain: 'demo',
+    debeCambiarPassword: false,
+  })
+})
+
+test('HU-62 CA1: muestra el certificado retenido con enlace a perfil en cursos, progreso e inicio', async () => {
+  const { rerender } = render(<MisCapacitacionesPage vista="progreso" />)
+  const enlaceRetenido = await screen.findByRole('link', { name: 'Certificado retenido' })
+  expect(enlaceRetenido.getAttribute('href')).toBe('/perfil#seguridad')
+  const enlaceEmitido = screen.getByRole('link', { name: 'Ver certificado' })
+  expect(enlaceEmitido.getAttribute('href')).toBe(
+    '/certificados/3fe3b588-9ca6-4b09-a379-876fc103eab8/documento',
+  )
+
+  rerender(<MisCapacitacionesPage vista="cursos" />)
+  expect(
+    await screen.findByText(/Certificado retenido hasta que se verifique tu identidad en/),
+  ).toBeTruthy()
+  expect(screen.getAllByRole('link', { name: 'Mi perfil' })[0].getAttribute('href')).toBe(
+    '/perfil#seguridad',
+  )
+  expect(screen.getAllByRole('link', { name: 'Ver certificado' })).toHaveLength(1)
+
+  rerender(<MisCapacitacionesPage vista="inicio" />)
+  expect(await screen.findByText('1 con certificado retenido')).toBeTruthy()
+})

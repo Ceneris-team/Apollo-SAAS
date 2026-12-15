@@ -34,6 +34,18 @@ Ejecuta `pnpm --filter api start:dev` en otra terminal para iniciar NestJS. Vite
 
 Ejecuta `pnpm build` para compilar el cliente y el servidor.
 
+### Datos de demostración (HT-28)
+
+Con las migraciones aplicadas y la conexión a PostgreSQL configurada en `apps/api/.env`, ejecuta desde la raíz:
+
+```sh
+pnpm --filter api seed:demo
+```
+
+Inicia sesión en la empresa `minera-demo` con los accesos que imprime el script. La empresa incluye dos sedes, un administrador, dos trabajadores, dos cursos publicados con juegos y dos firmas de muestra. Con `operario.demo`, abre **Mis capacitaciones** y aprueba **Práctica rápida de bloqueo** para descargar el certificado con ambos firmantes.
+
+Al repetir el comando, se restauran los cursos y las cuentas iniciales, se reinician los avances de demostración sin certificado y se conservan los certificados emitidos y se generan nuevas contraseñas. Los datos son ficticios.
+
 ## Docker Compose
 
 ### Inicio rápido

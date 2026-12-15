@@ -34,6 +34,9 @@ import { AsignacionesController } from './asignaciones/asignaciones.controller';
 import { AsignacionesService } from './asignaciones/asignaciones.service';
 import { RevisionCursoController } from './revision-curso.controller';
 import { RevisionCursoService } from './revision-curso.service';
+import { CertificadosConfiguracionController } from './certificados-configuracion.controller';
+import { CertificadosConfiguracionService } from './certificados-configuracion.service';
+import { PropuestaIaModule } from './propuesta-ia.module';
 import { PaqueteIaService } from './paquete-ia.service';
 import { JobsModule } from '../jobs/jobs.module';
 import { MaterialesModule } from '../materiales/materiales.module';
@@ -138,15 +141,20 @@ export class CapacitacionesController {
   }
 }
 @Module({
-  imports: [AiGatewayModule, JobsModule, LimitesModule, MaterialesModule],
-  controllers: [CapacitacionesController, AsignacionesController, RevisionCursoController],
+  imports: [AiGatewayModule, JobsModule, LimitesModule, MaterialesModule, PropuestaIaModule],
+  controllers: [
+    CapacitacionesController,
+    AsignacionesController,
+    RevisionCursoController,
+    CertificadosConfiguracionController,
+  ],
   providers: [
     CapacitacionesService,
-    ContenidoIaService,
     PaqueteIaService,
     PesosNotaService,
     AsignacionesService,
     RevisionCursoService,
+    CertificadosConfiguracionService,
   ],
 })
 export class CapacitacionesModule {}

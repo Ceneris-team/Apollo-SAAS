@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
+import { Clasificacion } from '../../clasificacion/Clasificacion'
 import { EscenarioPrueba } from './escenarioPrueba'
 import { simularGeometria } from './geometria'
 
@@ -81,4 +82,41 @@ it('arrastra y suelta con el sensor de mouse', async () => {
   )
   fireEvent.mouseUp(document, { clientX: 200, clientY: 95 })
   expect(mover).toHaveBeenCalledExactlyOnceWith('tarjeta', 'columna-b')
+})
+
+it('mueve una tarjeta de clasificación con flechas, conserva su foco y verifica con teclado', async () => {
+  simularGeometria()
+  const user = userEvent.setup()
+  const verificar = vi.fn()
+  render(
+    <Clasificacion
+      juego={{
+        tarjetas: [{ id: 'a', texto: 'Tarjeta A' }],
+        columnas: [
+          { id: 'a', texto: 'Columna A' },
+          { id: 'b', texto: 'Columna B' },
+        ],
+      }}
+      onVerify={verificar}
+    />,
+  )
+
+  await user.tab()
+  await user.tab()
+  await user.keyboard('[Space][ArrowDown]')
+  const destino = screen.getByRole('button', { name: 'Columna A' })
+  await waitFor(() => expect(destino.hasAttribute('data-sobre')).toBe(true))
+  await user.keyboard('[Enter]')
+  const columna = screen.getByRole('list', { name: 'Tarjetas en Columna A' })
+  const tarjeta = within(columna).getByRole('button', { name: 'Tarjeta A' })
+  // La restauración de foco de la biblioteca de arrastre se ejecuta en el siguiente cuadro.
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+  expect(document.activeElement).toBe(tarjeta)
+  expect(screen.getByText('Tarjeta A colocada en Columna A.')).toBeTruthy()
+
+  const comprobar = screen.getByRole('button', { name: 'Comprobar clasificación' })
+  for (let paso = 0; paso < 3 && document.activeElement !== comprobar; paso++) await user.tab()
+  expect(document.activeElement).toBe(comprobar)
+  await user.keyboard('[Enter]')
+  expect(verificar).toHaveBeenCalledExactlyOnceWith([{ itemId: 'a', opcionId: 'a' }])
 })

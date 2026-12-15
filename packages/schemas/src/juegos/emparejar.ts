@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
+import { agregarError, IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
 
 const PiezaSchema = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('texto'), texto: TextoSchema.max(200) }).strict(),
@@ -29,6 +29,16 @@ export const EmparejarObjeto = z
 
 export function validarEmparejar({ pares }: z.infer<typeof EmparejarObjeto>, ctx: z.RefinementCtx) {
   validarIdsUnicos(pares, 'pares', ctx)
+  const vistos = new Set<string>()
+  const clave = (pieza: z.infer<typeof PiezaSchema>) =>
+    pieza.tipo === 'texto'
+      ? ['texto', pieza.texto.toLowerCase().replace(/\s+/g, ' ')]
+      : ['imagen', pieza.url]
+  pares.forEach(({ izquierda, derecha }, indice) => {
+    const par = JSON.stringify([clave(izquierda), clave(derecha)])
+    if (vistos.has(par)) agregarError(ctx, ['pares', indice], 'Este par ya existe.')
+    vistos.add(par)
+  })
 }
 
 export const EmparejarSchema = EmparejarObjeto.superRefine(validarEmparejar)

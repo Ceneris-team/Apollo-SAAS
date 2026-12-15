@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto';
+import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
+import { VerificacionIdentidadService } from '../verificacion-identidad/verificacion-identidad.service';
+import { identidadVerificada } from './emision';
 
 /**
  * HU-57 (APO-263): el certificado emitido no se puede modificar ni borrar, y
@@ -264,6 +267,199 @@ describe('certificados inmutables (PostgreSQL)', () => {
            VALUES (gen_random_uuid(), '${empresa.id}', 4, 'Cuarto', '${usuario.id}')`,
         ),
       ).toContain('firmantes_certificado_orden_check');
+    });
+  });
+
+  it('HU-62 CA1: exige la aprobación vigente aunque exista una aprobación anterior', async () => {
+    await enTransaccionDeshecha(async (tx) => {
+      const a = await sembrar(tx, 'F');
+      const b = await sembrar(tx, 'G');
+      await tx.$executeRaw`SELECT set_config('app.is_platform', 'false', true)`;
+      await tx.$executeRaw`SELECT set_config('app.empresa_id', ${a.empresa.id}, true)`;
+
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      const anterior = { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: 'anterior' };
+      await tx.consentimientoBiometrico.create({
+        data: { ...anterior, texto: 'Versión anterior' },
+      });
+      await tx.envioIdentidad.create({
+        data: {
+          ...anterior,
+          estado: 'APROBADA',
+          anverso: new Uint8Array([1]),
+          reverso: new Uint8Array([2]),
+          selfie: new Uint8Array([3]),
+        },
+      });
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      await tx.consentimientoBiometrico.create({
+        data: {
+          empresaId: a.empresa.id,
+          usuarioId: a.usuario.id,
+          version: versionConsentimiento,
+          texto: 'Consentimiento de prueba',
+        },
+      });
+      await tx.envioIdentidad.create({
+        data: {
+          empresaId: a.empresa.id,
+          usuarioId: a.usuario.id,
+          version: versionConsentimiento,
+          anverso: new Uint8Array([1]),
+          reverso: new Uint8Array([2]),
+          selfie: new Uint8Array([3]),
+          estado: 'PENDIENTE',
+        },
+      });
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      await tx.envioIdentidad.updateMany({
+        where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: versionConsentimiento },
+        data: { estado: 'RECHAZADA', motivoRechazo: 'Borrosa' },
+      });
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      // Un envío aprobado en otra empresa no habilita la emisión en la empresa A.
+      await tx.$executeRaw`SELECT set_config('app.empresa_id', ${b.empresa.id}, true)`;
+      await tx.consentimientoBiometrico.create({
+        data: {
+          empresaId: b.empresa.id,
+          usuarioId: b.usuario.id,
+          version: versionConsentimiento,
+          texto: 'Consentimiento de prueba',
+        },
+      });
+      await tx.envioIdentidad.create({
+        data: {
+          empresaId: b.empresa.id,
+          usuarioId: b.usuario.id,
+          version: versionConsentimiento,
+          anverso: new Uint8Array([1]),
+          reverso: new Uint8Array([2]),
+          selfie: new Uint8Array([3]),
+          estado: 'APROBADA',
+        },
+      });
+      await tx.$executeRaw`SELECT set_config('app.empresa_id', ${a.empresa.id}, true)`;
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+
+      await tx.envioIdentidad.updateMany({
+        where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: versionConsentimiento },
+        data: { estado: 'APROBADA', motivoRechazo: null },
+      });
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(true);
+    });
+  });
+
+  it('HU-62 CA2: al aprobar emite una sola vez todos los retenidos con su nota y fecha originales', async () => {
+    await enTransaccionDeshecha(async (tx) => {
+      const { empresa, usuario, certificado } = await sembrar(tx, 'H');
+      const empresaId = empresa.id;
+      const usuarioId = usuario.id;
+      await tx.$executeRaw`SELECT set_config('app.is_platform', 'false', true)`;
+      await tx.$executeRaw`SELECT set_config('app.empresa_id', ${empresaId}, true)`;
+      const admin = await tx.usuario.create({
+        data: {
+          empresaId,
+          usuario: randomUUID(),
+          nombres: 'Revisor',
+          apellidos: 'Prueba',
+          passwordHash: 'no-se-utiliza',
+          rol: 'ADMINISTRADOR_EMPRESA',
+        },
+      });
+      const clave = { empresaId, usuarioId, version: versionConsentimiento };
+      await tx.consentimientoBiometrico.create({ data: { ...clave, texto: 'Prueba' } });
+      const { enviadoEn } = await tx.envioIdentidad.create({
+        data: {
+          ...clave,
+          estado: 'PENDIENTE',
+          anverso: new Uint8Array([1]),
+          reverso: new Uint8Array([2]),
+          selfie: new Uint8Array([3]),
+        },
+      });
+      const aprobadoEn = new Date('2026-01-01T12:00:00Z');
+      for (const nota of [15, 19, 5]) {
+        const curso = await tx.capacitacion.create({
+          data: {
+            empresaId,
+            creadoPorId: admin.id,
+            titulo: 'Curso ' + nota,
+            descripcion: 'Prueba',
+            categoria: 'Integración',
+            duracionMinutos: 1,
+            intentos: 1,
+          },
+        });
+        if (nota === 19) {
+          const firma = await tx.firmaCertificado.create({
+            data: {
+              empresaId,
+              nombre: 'Firmante',
+              cargo: 'Instructor',
+              imagen: new Uint8Array([1, 2, 3]),
+            },
+          });
+          await tx.firmaCapacitacion.create({
+            data: { empresaId, capacitacionId: curso.id, firmaId: firma.id, orden: 1 },
+          });
+        }
+        await tx.avanceCapacitacion.create({
+          data: {
+            usuarioId,
+            capacitacionId: curso.id,
+            mejorNota: nota,
+            aprobadoEn: nota === 5 ? null : aprobadoEn,
+          },
+        });
+      }
+      const servicio = new VerificacionIdentidadService(prisma!);
+      const aprobar = () =>
+        servicio.registrar(
+          admin,
+          { usuarioId, version: clave.version, enviadoEn },
+          { estado: 'APROBADA' },
+        );
+      await aprobar();
+      await expect(aprobar()).rejects.toMatchObject({ status: 409 });
+      const avances = await tx.avanceCapacitacion.findMany({
+        where: { usuarioId },
+        select: {
+          mejorNota: true,
+          certificado: {
+            select: {
+              codigo: true,
+              nota: true,
+              aprobadoEn: true,
+              capacitacionTitulo: true,
+              firmas: true,
+            },
+          },
+        },
+      });
+      expect(avances.find((a) => a.mejorNota === 5)?.certificado).toBeNull();
+      expect(avances.find((a) => a.mejorNota === 17)?.certificado?.codigo).toBe(certificado.codigo);
+      for (const nota of [15, 19]) {
+        expect(avances.find((a) => a.mejorNota === nota)?.certificado).toMatchObject({
+          nota,
+          aprobadoEn,
+          capacitacionTitulo: 'Curso ' + nota,
+          firmas:
+            nota === 19
+              ? [
+                  {
+                    nombre: 'Firmante',
+                    cargo: 'Instructor',
+                    imagenUrl: 'data:image/png;base64,AQID',
+                  },
+                ]
+              : [],
+        });
+      }
+      expect(await tx.certificado.count({ where: { usuarioId } })).toBe(3);
     });
   });
 
