@@ -9,6 +9,7 @@ import {
   ParseUUIDPipe,
   Query,
   Redirect,
+  StreamableFile,
 } from '@nestjs/common';
 import { Type } from 'class-transformer';
 import { IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
@@ -17,6 +18,8 @@ import { PrismaService } from '../prisma/prisma.service';
 import { porcentaje } from '../mis-capacitaciones/politica';
 import { AlmacenMaterial } from '../materiales/almacen';
 import { MaterialesModule } from '../materiales/materiales.module';
+import { DocumentosPdfModule } from '../documentos-pdf/documentos-pdf.module';
+import { DocumentosPdfService } from '../documentos-pdf/documentos-pdf.service';
 
 class PaginaDto {
   @Type(() => Number)
@@ -86,6 +89,7 @@ export class EspaciosController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly almacen: AlmacenMaterial,
+    private readonly documentosPdf: DocumentosPdfService,
   ) {}
 
   @Get('equipo')
@@ -171,6 +175,23 @@ export class EspaciosController {
   @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
   @Get('reportes')
   async reportes(@UsuarioActual() sesion: UsuarioSesion, @Query() consulta: ReporteDto) {
+    return this.obtenerReportes(sesion, consulta);
+  }
+
+  @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Get('reportes/pdf')
+  @Header('Cache-Control', 'private, no-store')
+  async reportePdf(@UsuarioActual() sesion: UsuarioSesion, @Query() consulta: ReporteDto) {
+    const reporte = await this.obtenerReportes(sesion, consulta);
+    const pdf = await this.documentosPdf.reporte(reporte.items, reporte.pagina);
+    return new StreamableFile(pdf, {
+      type: 'application/pdf',
+      disposition: `attachment; filename="reporte-formacion-pagina-${reporte.pagina}.pdf"`,
+    });
+  }
+
+  private async obtenerReportes(sesion: UsuarioSesion, consulta: ReporteDto) {
     const usuario = alcance(sesion, consulta);
     const filas = await this.prisma.avanceCapacitacion.findMany({
       where: { usuario, capacitacion: { empresaId: usuario.empresaId, estado: 'PUBLISHED' } },
@@ -215,5 +236,8 @@ export class EspaciosController {
   }
 }
 
-@Module({ imports: [MaterialesModule], controllers: [EspaciosController] })
+@Module({
+  imports: [DocumentosPdfModule, MaterialesModule],
+  controllers: [EspaciosController],
+})
 export class EspaciosModule {}

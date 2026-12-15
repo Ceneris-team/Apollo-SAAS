@@ -5,11 +5,15 @@ import {
   ForbiddenException,
   PayloadTooLargeException,
 } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
 import sharp from 'sharp';
+import request from 'supertest';
 import type { PrismaService } from '../prisma/prisma.service';
+import { AuthService } from './auth.service';
 import { ConsentimientoIdentidadInterceptor } from './consentimiento-identidad.interceptor';
 import type { UsuarioSesion } from './decoradores';
 import { MAX_FOTO_IDENTIDAD, prepararFotos } from './fotos-identidad';
+import { PerfilController } from './perfil.controller';
 import { PerfilService } from './perfil.service';
 
 const trabajador: UsuarioSesion = {
@@ -140,6 +144,62 @@ describe('Fotos de identidad del trabajador', () => {
       ).rejects.toThrow(BadRequestException);
     }
     expect(createMany).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [12000, 9000, 108],
+    [16000, 12500, 200],
+  ])('DEF-80: reduce un JPG de %i × %i (%i MP) antes de guardarlo', async (width, height) => {
+    const jpg = await sharp({ create: { width, height, channels: 3, background: 'gray' } })
+      .jpeg()
+      .toBuffer();
+    expect(jpg.length).toBeLessThanOrEqual(MAX_FOTO_IDENTIDAD);
+    const resultado = await prepararFotos({
+      anverso: [archivo(jpg)],
+      reverso: [foto],
+      selfie: [foto],
+    });
+    expect(await sharp(resultado.anverso).metadata()).toMatchObject({
+      format: 'jpeg',
+      width: 4096,
+      height: Math.round((4096 * height) / width),
+    });
+  });
+
+  it('DEF-83: Multer admite exactamente 10 MB y responde 413 en español si se exceden', async () => {
+    const enviarIdentidad = jest.fn().mockResolvedValue({ envio: { estado: 'PENDIENTE' } });
+    const modulo = await Test.createTestingModule({
+      controllers: [PerfilController],
+      providers: [
+        { provide: AuthService, useValue: {} },
+        {
+          provide: PerfilService,
+          useValue: {
+            consentimiento: async () => ({ aceptadoEn: new Date(), envio: null }),
+            enviarIdentidad,
+          },
+        },
+      ],
+    }).compile();
+    const app = modulo.createNestApplication();
+    try {
+      await app.init();
+      const subir = (bytes: number) =>
+        request(app.getHttpServer())
+          .post('/perfil/identidad')
+          .attach('anverso', foto.buffer, 'anverso.png')
+          .attach('reverso', foto.buffer, 'reverso.png')
+          .attach('selfie', Buffer.alloc(bytes), 'selfie.jpg');
+      await subir(MAX_FOTO_IDENTIDAD).expect(201);
+      const respuesta = await subir(MAX_FOTO_IDENTIDAD + 1).expect(413);
+      expect(respuesta.body).toMatchObject({
+        statusCode: 413,
+        message: 'Cada foto debe pesar como máximo 10 MB.',
+      });
+      expect(enviarIdentidad).toHaveBeenCalledTimes(1);
+    } finally {
+      await app.close();
+    }
   });
 
   it('aplica el límite de tamaño a cada archivo y admite exactamente 10 MB', async () => {

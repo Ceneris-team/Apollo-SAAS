@@ -13,6 +13,7 @@ import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/deco
 import { PrismaService } from '../prisma/prisma.service';
 import { MaterialesService } from './materiales.service';
 import { IniciarMaterialDto, LimiteMaterialDto } from './materiales.dto';
+import { GuardarTranscripcionDto } from './transcripcion.dto';
 
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
 @Controller('capacitaciones/:cursoId/materiales')
@@ -37,6 +38,15 @@ export class MaterialesController {
     @Param('id', ParseUUIDPipe) id: string,
   ) {
     return this.servicio.estado(s, c, id);
+  }
+  @Post(':id/transcripcion')
+  guardarTranscripcion(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: GuardarTranscripcionDto,
+  ) {
+    return this.servicio.guardarTranscripcion(s, c, id, dto);
   }
   @Post(':id/partes/:numero')
   firmar(
@@ -78,6 +88,14 @@ export class MaterialesController {
     @Param('id', ParseUUIDPipe) id: string,
   ) {
     return this.servicio.reintentarRender(s, c, id);
+  }
+  @Post(':id/reintentar-transcripcion')
+  reintentarTranscripcion(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.servicio.reintentarTranscripcion(s, c, id);
   }
 }
 

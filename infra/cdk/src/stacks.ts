@@ -343,6 +343,20 @@ export class ComputeStack extends Stack {
     })
     props.data.materialsBucket.grantRead(mediaConvertRole)
     videoOutputsBucket.grantWrite(mediaConvertRole)
+    const transcribeDataAccessRole = new iam.Role(this, 'TranscribeDataAccessRole', {
+      assumedBy: new iam.ServicePrincipal('transcribe.amazonaws.com', {
+        conditions: {
+          StringEquals: { 'aws:SourceAccount': Stack.of(this).account },
+          ArnLike: {
+            'aws:SourceArn': `arn:${Stack.of(this).partition}:transcribe:${Stack.of(this).region}:${Stack.of(this).account}:*`,
+          },
+        },
+      }),
+      description: 'Allows Amazon Transcribe to read private video audio and write transcripts.',
+    })
+    props.data.materialsBucket.grantRead(transcribeDataAccessRole)
+    props.data.materialsBucket.grantWrite(transcribeDataAccessRole, 'transcripciones/*')
+    videoOutputsBucket.grantRead(transcribeDataAccessRole, 'media/*')
 
     let mediaKeyGroup: cloudfront.IKeyGroup | undefined
     let mediaKeyPairId: string | undefined
@@ -385,6 +399,7 @@ export class ComputeStack extends Stack {
       // DEF-57: el worker concilia la cola de errores con trabajos_async.
       SQS_DLQ_URL: props.data.deadLetterQueue.queueUrl,
       MEDIACONVERT_ROLE_ARN: mediaConvertRole.roleArn,
+      TRANSCRIBE_DATA_ACCESS_ROLE_ARN: transcribeDataAccessRole.roleArn,
       // HT-25: entorno de los logs y de Sentry. Sin SENTRY_DSN el SDK no envía nada.
       SENTRY_ENVIRONMENT: props.stage,
       LOG_LEVEL: 'info',
@@ -433,11 +448,21 @@ export class ComputeStack extends Stack {
       workingDirectory: '/repo/apps/api',
       environment: {
         ...baseEnvironment,
+        AI_GATEWAY_PROVIDER: process.env.AI_GATEWAY_PROVIDER || 'bedrock',
+        AI_GATEWAY_MODEL_ID: process.env.AI_GATEWAY_MODEL_ID ?? '',
+        AI_GATEWAY_PROMPT_CACHING: process.env.AI_GATEWAY_PROMPT_CACHING || 'true',
+        AI_GATEWAY_INPUT_USD_PER_MILLION: process.env.AI_GATEWAY_INPUT_USD_PER_MILLION ?? '',
+        AI_GATEWAY_OUTPUT_USD_PER_MILLION: process.env.AI_GATEWAY_OUTPUT_USD_PER_MILLION ?? '',
+        AI_GATEWAY_CACHE_READ_USD_PER_MILLION:
+          process.env.AI_GATEWAY_CACHE_READ_USD_PER_MILLION ?? '',
+        AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION:
+          process.env.AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION ?? '',
         PORT: '3000',
         SQS_WORKER_ENABLED: 'false',
         MATERIALES_WORKER: 'false',
         RENDER_WORKER: 'false',
         VIDEO_HLS_WORKER: 'false',
+        TRANSCRIBE_WORKER: 'false',
       },
       logging: apiLogDriver,
       healthCheck: {
@@ -468,6 +493,14 @@ export class ComputeStack extends Stack {
     props.data.uploadsBucket.grantReadWrite(apiTask.taskRole)
     props.data.materialsBucket.grantReadWrite(apiTask.taskRole)
     props.data.jobsQueue.grantSendMessages(apiTask.taskRole)
+    apiTask.taskRole.addToPrincipalPolicy(
+      new iam.PolicyStatement({
+        actions: ['bedrock:InvokeModel'],
+        resources: [
+          `arn:${Stack.of(this).partition}:bedrock:${Stack.of(this).region}::foundation-model/*`,
+        ],
+      }),
+    )
 
     const apiService = new ecs.FargateService(this, 'ApiService', {
       cluster,
@@ -573,6 +606,15 @@ export class ComputeStack extends Stack {
         resources: [mediaConvertRole.roleArn],
       }),
     )
+    workerTask.addToTaskRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['transcribe:StartTranscriptionJob', 'transcribe:GetTranscriptionJob'],
+        resources: [
+          `arn:${Stack.of(this).partition}:transcribe:${Stack.of(this).region}:${Stack.of(this).account}:transcription-job/*`,
+        ],
+      }),
+    )
+    workerContainer.addEnvironment('TRANSCRIBE_WORKER', mediaKeyGroup ? 'true' : 'false')
 
     new ecs.FargateService(this, 'WorkerService', {
       cluster,
@@ -661,6 +703,8 @@ function handler(event) {
           : {}),
       },
     })
+
+    apiContainer.addEnvironment('PUBLIC_APP_URL', `https://${distribution.distributionDomainName}`)
 
     if (mediaKeyGroup && mediaKeyPairId && mediaPrivateKeySecret) {
       apiContainer.addEnvironment('CLOUDFRONT_DOMAIN', distribution.distributionDomainName)

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   BadgeCheck,
   Download,
@@ -10,38 +10,47 @@ import {
 } from 'lucide-react'
 import { toDataURL } from 'qrcode'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
-import { descargarCertificado, type FormatoCertificado } from './descargarCertificado'
+import { CertificadoEnPreparacion, descargarCertificado } from './descargarCertificado'
 import { useCelebrarCertificado } from './useCelebrarCertificado'
 import './certificado.css'
 
-type Firma = { nombre: string; cargo?: string; imagenUrl?: string }
+type Firma = { nombre: string; cargo?: string | null }
 type Certificado = { nombre: string; curso: string; fecha: string }
 type Verificacion = Certificado & { estado: string }
-type Documento = Certificado & { nota: number | null; firmas?: Firma[] }
+type Documento = Certificado & {
+  nota: number | null
+  firmas?: Firma[]
+  tipoDocumento?: 'DNI' | 'CE' | null
+  numeroDocumento?: string | null
+  empresa?: string
+}
 type Consulta =
   | { resultado: Verificacion | Documento }
   | {
       error: 'no-encontrado' | 'conexion' | 'sesion'
     }
-const formatos: FormatoCertificado[] = ['PDF', 'PNG']
 const notaLocal = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 2 })
 
-function FirmasCertificado({ firmas }: { firmas: Firma[] }) {
+/** D3: sin documento registrado se muestra «—», igual que en el PDF. */
+function textoDocumento({ tipoDocumento, numeroDocumento }: Documento) {
+  if (!numeroDocumento) return 'Documento: —'
+  return `${tipoDocumento === 'CE' ? 'Carné de extranjería' : 'DNI'} ${numeroDocumento}`
+}
+
+function FirmasCertificado({ firmas, empresa }: { firmas: Firma[]; empresa?: string }) {
   return (
     <ul className="cert-firmas" aria-label="Firmas del certificado">
       {firmas.length === 0 ? (
         <li>
           <div className="cert-firma-marca">
-            <ShieldCheck size={25} aria-hidden /> Apollo
+            <ShieldCheck size={25} aria-hidden /> {empresa ?? 'Apollo'}
           </div>
           <span>Firma institucional</span>
         </li>
       ) : (
         firmas.map((firma, indice) => (
           <li key={`${firma.nombre}-${indice}`}>
-            <div className="cert-firma-marca">
-              {firma.imagenUrl && <img src={firma.imagenUrl} alt={`Firma de ${firma.nombre}`} />}
-            </div>
+            <div className="cert-firma-marca" />
             <strong>{firma.nombre}</strong>
             {firma.cargo && <span>{firma.cargo}</span>}
           </li>
@@ -81,10 +90,8 @@ export default function CertificadoPage({
 }) {
   const [consulta, setConsulta] = useState<Consulta>()
   const [qr, setQr] = useState('')
-  const [formato, setFormato] = useState<FormatoCertificado>('PDF')
   const [descargando, setDescargando] = useState(false)
   const [errorDescarga, setErrorDescarga] = useState('')
-  const tarjeta = useRef<HTMLElement>(null)
   const base = `/certificados/${encodeURIComponent(codigo)}`
   const url = new URL(base, window.location.origin).href
 
@@ -128,13 +135,17 @@ export default function CertificadoPage({
   }, [certificado, url])
 
   async function descargar() {
-    if (!tarjeta.current || descargando) return
+    if (descargando) return
     setDescargando(true)
     setErrorDescarga('')
     try {
-      await descargarCertificado(tarjeta.current, codigo, formato)
-    } catch {
-      setErrorDescarga('No se pudo descargar el certificado. Inténtalo de nuevo o usa Imprimir.')
+      await descargarCertificado(codigo)
+    } catch (e) {
+      setErrorDescarga(
+        e instanceof CertificadoEnPreparacion
+          ? e.message
+          : 'No se pudo descargar el certificado. Inténtalo de nuevo o usa Imprimir.',
+      )
     } finally {
       setDescargando(false)
     }
@@ -148,12 +159,13 @@ export default function CertificadoPage({
   if (certificado) {
     return (
       <main className="cert-app">
-        <article ref={tarjeta} className="cert-documento">
-          <p className="cert-marca">Apollo</p>
+        <article className="cert-documento">
+          <p className="cert-marca">{certificado.empresa ?? 'Apollo'}</p>
           <BadgeCheck className="cert-sello" size={44} aria-hidden />
           <h1>Certificado de aprobación</h1>
           <p>Se otorga el presente certificado a</p>
           <h2>{certificado.nombre}</h2>
+          <p>{textoDocumento(certificado)}</p>
           <p>por haber completado y aprobado la capacitación</p>
           <h3>{certificado.curso}</h3>
           <p className="cert-nota">
@@ -173,30 +185,14 @@ export default function CertificadoPage({
               <p>Código de verificación</p>
               <code>{codigo}</code>
             </div>
-            <FirmasCertificado firmas={certificado.firmas ?? []} />
+            <FirmasCertificado firmas={certificado.firmas ?? []} empresa={certificado.empresa} />
           </footer>
         </article>
         <div className="cert-acciones">
           <div className="cert-descargas">
-            <button type="button" disabled={!qr || descargando} onClick={() => void descargar()}>
-              <Download size={17} aria-hidden />{' '}
-              {descargando ? 'Preparando…' : 'Descargar certificado'}
+            <button type="button" disabled={descargando} onClick={() => void descargar()}>
+              <Download size={17} aria-hidden /> {descargando ? 'Preparando…' : 'Descargar PDF'}
             </button>
-            <fieldset className="cert-formatos" disabled={descargando}>
-              <legend className="sr-only">Formato de descarga</legend>
-              {formatos.map((opcion) => (
-                <label key={opcion}>
-                  <input
-                    type="radio"
-                    name="formato-certificado"
-                    value={opcion}
-                    checked={formato === opcion}
-                    onChange={() => setFormato(opcion)}
-                  />
-                  <span>{opcion}</span>
-                </label>
-              ))}
-            </fieldset>
           </div>
           <a className="cert-enlace-accion" href={base}>
             <ScanLine size={17} aria-hidden /> Verificar

@@ -13,12 +13,14 @@ import {
   StreamableFile,
   UploadedFile,
   UploadedFiles,
+  UseFilters,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileFieldsInterceptor, FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service';
 import { CambiarClavePerfilDto } from './cambiar-password.dto';
 import { ConsentimientoIdentidadInterceptor } from './consentimiento-identidad.interceptor';
+import { FotoIdentidadTamanoFilter } from './foto-identidad-tamano.filter';
 import { FOTOS_IDENTIDAD, MAX_FOTO_IDENTIDAD, type FotosIdentidad } from './fotos-identidad';
 import { FamiliaSesionActual, Roles, UsuarioActual, type UsuarioSesion } from './decoradores';
 import { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
@@ -48,6 +50,7 @@ export class PerfilController {
   @Post('identidad')
   @Roles('TRABAJADOR')
   @Header('Cache-Control', 'no-store')
+  @UseFilters(FotoIdentidadTamanoFilter)
   @UseInterceptors(
     ConsentimientoIdentidadInterceptor,
     FileFieldsInterceptor(

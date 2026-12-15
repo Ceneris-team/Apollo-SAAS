@@ -4,6 +4,7 @@ import { MaterialesModule } from './materiales/materiales.module';
 import { CapsulasModule } from './capsulas/capsulas.module';
 import { PreguntasModule } from './preguntas/preguntas.module';
 import { MisCapacitacionesModule } from './mis-capacitaciones/mis-capacitaciones.module';
+import { CertificadosModule } from './certificados/certificados.module';
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
@@ -17,6 +18,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { SedesModule } from './sedes/sedes.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
+import { VerificacionIdentidadModule } from './verificacion-identidad/verificacion-identidad.module';
 import { JobsModule } from './jobs/jobs.module';
 import { JuegosModule } from './juegos/juegos.module';
 import { TenantRlsInterceptor } from './prisma/tenant-rls.interceptor';
@@ -34,10 +36,12 @@ import { opcionesLogger } from './observabilidad/logger';
     CapsulasModule,
     PreguntasModule,
     MisCapacitacionesModule,
+    CertificadosModule,
     PrismaModule,
     AuthModule,
     EmpresasModule,
     UsuariosModule,
+    VerificacionIdentidadModule,
     SedesModule,
     OrganizacionModule,
     UploadsModule,

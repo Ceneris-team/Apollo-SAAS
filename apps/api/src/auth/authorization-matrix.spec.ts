@@ -22,6 +22,7 @@ import {
 } from './decoradores';
 import { SesionGuard } from './sesion.guard';
 import { PerfilController } from './perfil.controller';
+import { VerificacionIdentidadController } from '../verificacion-identidad/verificacion-identidad.controller';
 import { Rol } from '../generated/prisma/enums';
 import {
   MaterialesController,
@@ -34,6 +35,8 @@ import { AsignacionesController } from '../capacitaciones/asignaciones/asignacio
 import { MisCapacitacionesController } from '../mis-capacitaciones/mis-capacitaciones.controller';
 import { IntentosCursoController } from '../mis-capacitaciones/intentos-curso.controller';
 import { CertificadosController } from '../mis-capacitaciones/cierre-curso.service';
+import { ConfiguracionCertificadoController } from '../certificados/configuracion.controller';
+import { PdfCertificadoController } from '../certificados/pdf.controller';
 
 type EntradaMatriz = {
   publico?: true;
@@ -65,7 +68,16 @@ const usuarioDeEmpresa: EntradaMatriz = {
   alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA', TRABAJADOR: 'EMPRESA' },
 };
 
+const verificador: EntradaMatriz = {
+  roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE' },
+};
+
 const matriz: Record<string, EntradaMatriz> = {
+  'VerificacionIdentidadController.listar': verificador,
+  'VerificacionIdentidadController.detalle': verificador,
+  'VerificacionIdentidadController.foto': verificador,
+  'VerificacionIdentidadController.decidir': verificador,
   'MaterialesController.listar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
@@ -73,6 +85,9 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'MaterialesController.estado': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'MaterialesController.guardarTranscripcion': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'MaterialesController.firmar': {
@@ -90,6 +105,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.reintentarRender': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'MaterialesController.reintentarTranscripcion': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'CapsulasController.diapositivas': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
@@ -97,6 +115,9 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.generarDesdeTranscripcion': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapsulasController.reordenar': {
@@ -153,6 +174,14 @@ const matriz: Record<string, EntradaMatriz> = {
   'CertificadosController.documento': {
     roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
   },
+  'PdfCertificadoController.descargar': {
+    roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+  },
+  'ConfiguracionCertificadoController.firmantes': administrador,
+  'ConfiguracionCertificadoController.guardarFirmantes': administrador,
+  'ConfiguracionCertificadoController.subirFirma': administrador,
+  'ConfiguracionCertificadoController.firma': administrador,
+  'ConfiguracionCertificadoController.vistaPrevia': administrador,
   'MisCapacitacionesController.avanceVideoActual': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.registrarAvanceVideo': { roles: ['TRABAJADOR'] },
   'LimiteMaterialController.leer': superadmin,
@@ -200,6 +229,8 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'CapacitacionesController.evaluar': administrador,
   'CapacitacionesController.sugerir': administrador,
+  'CapacitacionesController.generarPaquete': administradorOSupervisor,
+  'CapacitacionesController.estadoPaquete': administradorOSupervisor,
   'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
   'EspaciosController.capacitaciones': {
     roles: ['SUPERVISOR'],
@@ -211,6 +242,7 @@ const matriz: Record<string, EntradaMatriz> = {
     alcances: { SUPERVISOR: 'SEDE_AREA' },
   },
   'EspaciosController.reportes': administradorOSupervisor,
+  'EspaciosController.reportePdf': administradorOSupervisor,
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,
@@ -266,11 +298,14 @@ const controladores = [
   MisCapacitacionesController,
   IntentosCursoController,
   CertificadosController,
+  ConfiguracionCertificadoController,
+  PdfCertificadoController,
   CapacitacionesController,
   EspaciosController,
   AppController,
   AuthController,
   PerfilController,
+  VerificacionIdentidadController,
   EmpresasController,
   AreasController,
   PuestosController,
@@ -372,6 +407,21 @@ describe('Matriz automática de autorización por rol y alcance', () => {
       });
     }
   }
+
+  it('en la bandeja de identidad el supervisor necesita sede, pero no área', async () => {
+    const ruta = rutas.find(({ clave }) => clave === 'VerificacionIdentidadController.listar')!;
+    for (const sedeId of [null, 'sede-id']) {
+      const { executionContext } = contexto(ruta.handler, ruta.controlador);
+      const auth = {
+        resolverSesion: jest.fn().mockResolvedValue({
+          usuario: { ...usuarioParaRol('SUPERVISOR'), sedeId, areaId: null },
+        }),
+      } as unknown as AuthService;
+      const acceso = new SesionGuard(new Reflector(), auth).canActivate(executionContext);
+      if (sedeId) await expect(acceso).resolves.toBe(true);
+      else await expect(acceso).rejects.toMatchObject({ status: 403 });
+    }
+  });
 
   it('deniega el alcance de supervisor si falta su sede o área asignada', async () => {
     const ruta = rutas.find(({ clave }) => clave === 'UsuariosController.buscar')!;

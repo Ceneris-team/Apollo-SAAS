@@ -1,5 +1,6 @@
 import { LimiteAlcanzadoException } from '../limites/politica';
 import { MaterialesService } from './materiales.service';
+import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenMaterial } from './almacen';
 import type { UsuarioSesion } from '../auth/decoradores';
@@ -40,6 +41,7 @@ describe('HU18: autorización y reanudación', () => {
       findUnique: jest.fn(),
       findUniqueOrThrow: jest.fn(),
       create: jest.fn(),
+      update: jest.fn(),
       updateMany: jest.fn(),
     },
   };
@@ -102,6 +104,87 @@ describe('HU18: autorización y reanudación', () => {
     });
     expect(db.materialCapacitacion.create).not.toHaveBeenCalled();
     expect(almacen.iniciar).not.toHaveBeenCalled();
+  });
+  it('HU-24: guarda segmentos temporizados de un video listo', async () => {
+    db.capacitacion.findFirst.mockResolvedValue({
+      id: 'curso',
+      empresaId: 'empresa',
+      estado: 'DRAFT',
+      empresa: { maxArchivoBytes: 100 },
+    });
+    db.materialCapacitacion.findFirst.mockResolvedValue({
+      id: 'material',
+      extension: 'mp4',
+      estado: 'LISTO',
+      metadatos: { duracionSegundos: 600 },
+    });
+    const segmentos = [
+      { inicioSeg: 0, finSeg: 5.2, texto: 'Introducción' },
+      { inicioSeg: 5.2, finSeg: 10, texto: 'Seguridad laboral' },
+    ];
+    await servicio.guardarTranscripcion(sesion, 'curso', 'material', { segmentos });
+    expect(db.materialCapacitacion.update).toHaveBeenCalledWith({
+      where: { id: 'material' },
+      data: {
+        transcripcion: segmentos,
+        transcripcionDisponible: true,
+        transcripcionEstado: 'LISTO',
+        transcripcionMotivo: null,
+        transcripcionJobName: null,
+        transcripcionLeaseHasta: null,
+        transcripcionLeaseToken: null,
+      },
+    });
+  });
+  it('HU-24: rechaza segmentos fuera de orden antes de guardarlos', async () => {
+    db.capacitacion.findFirst.mockResolvedValue({
+      id: 'curso',
+      empresaId: 'empresa',
+      estado: 'DRAFT',
+      empresa: { maxArchivoBytes: 100 },
+    });
+    db.materialCapacitacion.findFirst.mockResolvedValue({
+      id: 'material',
+      extension: 'mp4',
+      estado: 'LISTO',
+      metadatos: { duracionSegundos: 600 },
+    });
+    await expect(
+      servicio.guardarTranscripcion(sesion, 'curso', 'material', {
+        segmentos: [
+          { inicioSeg: 5, finSeg: 8, texto: 'Segundo' },
+          { inicioSeg: 4, finSeg: 7, texto: 'Primero' },
+        ],
+      }),
+    ).rejects.toThrow('tiempos o texto inválidos');
+    expect(db.materialCapacitacion.update).not.toHaveBeenCalled();
+  });
+  it('HT-13: permite reintentar una transcripción marcada en error', async () => {
+    db.capacitacion.findFirst.mockResolvedValueOnce({
+      id: 'curso',
+      empresaId: 'empresa',
+      estado: 'DRAFT',
+      empresa: { maxArchivoBytes: 100 },
+    });
+    db.materialCapacitacion.findFirst.mockResolvedValueOnce({
+      id: 'material',
+      extension: 'mp4',
+      estado: 'LISTO',
+      transcripcionEstado: 'ERROR',
+      transcripcionAudioKey: null,
+    });
+
+    await servicio.reintentarTranscripcion(sesion, 'curso', 'material');
+
+    expect(db.materialCapacitacion.updateMany).toHaveBeenCalledWith({
+      where: { id: 'material', transcripcionEstado: 'ERROR' },
+      data: expect.objectContaining({
+        transcripcionEstado: 'PENDIENTE',
+        transcripcionIntentos: 0,
+        transcripcionDisponible: false,
+        transcripcion: Prisma.DbNull,
+      }),
+    });
   });
   it('HU-03: un archivo nuevo que no cabe en el almacenamiento no se registra', async () => {
     db.capacitacion.findFirst.mockResolvedValue({

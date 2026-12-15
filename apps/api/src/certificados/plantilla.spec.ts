@@ -1,0 +1,104 @@
+import { PDFDocument, StandardFonts } from 'pdf-lib';
+import sharp from 'sharp';
+import {
+  documentoCertificado,
+  fechaCertificado,
+  lineas,
+  notaCertificado,
+  renderCertificadoPdf,
+  textoImprimible,
+  type DatosPlantilla,
+} from './plantilla';
+
+const base: DatosPlantilla = {
+  codigo: '3fe3b588-9ca6-4b09-a379-876fc103eab8',
+  urlVerificacion: 'https://apollo.test/certificados/3fe3b588-9ca6-4b09-a379-876fc103eab8',
+  nombreCompleto: 'María José Núñez Peña',
+  tipoDocumento: 'DNI',
+  numeroDocumento: '45678912',
+  capacitacionTitulo: 'Bloqueo y etiquetado',
+  nota: 17.5,
+  aprobadoEn: new Date('2026-12-11T23:30:00Z'),
+  empresaRazonSocial: 'Minera Sur S.A.C.',
+  firmas: [],
+};
+
+const png = (ancho: number, alto: number) =>
+  sharp({ create: { width: ancho, height: alto, channels: 4, background: '#0f766e' } })
+    .png()
+    .toBuffer();
+
+describe('HU-57 plantilla del certificado (APO-262)', () => {
+  it('genera un PDF A4 horizontal de una página con los metadatos del certificado', async () => {
+    const pdf = await PDFDocument.load(await renderCertificadoPdf(base));
+    expect(pdf.getPageCount()).toBe(1);
+    const { width, height } = pdf.getPage(0).getSize();
+    expect([Math.round(width), Math.round(height)]).toEqual([842, 595]);
+    expect(pdf.getTitle()).toBe(`Certificado ${base.codigo}`);
+    expect(pdf.getAuthor()).toBe('Minera Sur S.A.C.');
+    expect(pdf.getKeywords()).toBe(base.codigo);
+    expect(pdf.getCreationDate()?.toISOString()).toBe('2026-12-11T23:30:00.000Z');
+  });
+
+  it('acepta logo, tres firmas (con y sin imagen) y vista previa', async () => {
+    const bytes = await renderCertificadoPdf({
+      ...base,
+      logoPng: await png(400, 120),
+      colorPrimario: '#0f766e',
+      colorAcento: '#b45309',
+      firmas: [
+        { nombre: 'Carlos Rojas', cargo: 'Gerente SSOMA', imagenPng: await png(300, 100) },
+        { nombre: 'Lucía Fernández', cargo: null, imagenPng: null },
+        { nombre: 'Pedro Quispe', cargo: 'Supervisor', imagenPng: await png(900, 300) },
+        { nombre: 'Cuarta firma', cargo: 'Se ignora', imagenPng: null },
+      ],
+      vistaPrevia: true,
+    });
+    const pdf = await PDFDocument.load(bytes);
+    expect(pdf.getPageCount()).toBe(1);
+  });
+
+  it('no falla con textos largos, sin documento, colores no válidos ni caracteres fuera de WinAnsi', async () => {
+    await expect(
+      renderCertificadoPdf({
+        ...base,
+        nombreCompleto: `Maximiliano Bartolomé de los Santos Villanueva-Huamaní Đorđević 李 ${'X'.repeat(80)}`,
+        tipoDocumento: null,
+        numeroDocumento: null,
+        capacitacionTitulo: 'Trabajo seguro en altura, espacios confinados e izaje '.repeat(8),
+        colorPrimario: 'rojo',
+        colorAcento: '#12',
+        empresaRazonSocial: 'Empresa “Comillas” — Guion ✓',
+      }),
+    ).resolves.toBeInstanceOf(Uint8Array);
+  });
+
+  it('formatea nota, fecha en hora de Lima y documento (D3)', () => {
+    expect(notaCertificado(17.5)).toMatch(/^17[.,]5 \/ 20$/);
+    expect(notaCertificado(20)).toBe('20 / 20');
+    expect(notaCertificado(13.333)).toMatch(/^13[.,]33 \/ 20$/);
+    // 03:00 UTC del 12 es aún el 11 en Lima (UTC-5).
+    expect(fechaCertificado(new Date('2026-12-12T03:00:00Z'))).toBe('11 de diciembre de 2026');
+    expect(documentoCertificado('DNI', '45678912')).toBe('DNI 45678912');
+    expect(documentoCertificado('CE', '001234567')).toBe('Carné de extranjería 001234567');
+    expect(documentoCertificado(null, null)).toBe('Documento: —');
+  });
+
+  it('conserva el español y reemplaza lo que la fuente no puede dibujar', async () => {
+    const font = await (await PDFDocument.create()).embedFont(StandardFonts.Helvetica);
+    expect(textoImprimible(font, 'Ñandú pingüino ¿sí? ¡ya!')).toBe('Ñandú pingüino ¿sí? ¡ya!');
+    expect(textoImprimible(font, 'Đorđević Łukasz')).toBe('Dordevic Lukasz');
+    expect(textoImprimible(font, 'Wang 李')).toBe('Wang ?');
+    expect(textoImprimible(font, 'dos\nlíneas')).toBe('dos líneas');
+  });
+
+  it('corta el título en dos líneas como máximo y marca lo que no cabe', async () => {
+    const font = await (await PDFDocument.create()).embedFont(StandardFonts.HelveticaBold);
+    const resultado = lineas(font, 'palabra '.repeat(60), 18, 300, 2);
+    expect(resultado).toHaveLength(2);
+    expect(resultado[1].endsWith('…')).toBe(true);
+    for (const linea of resultado)
+      expect(font.widthOfTextAtSize(linea, 18)).toBeLessThanOrEqual(300);
+    expect(lineas(font, 'Corto', 18, 300, 2)).toEqual(['Corto']);
+  });
+});

@@ -1,0 +1,436 @@
+import {
+  PDFDocument,
+  StandardFonts,
+  degrees,
+  rgb,
+  type PDFFont,
+  type PDFImage,
+  type PDFPage,
+  type RGB,
+} from 'pdf-lib';
+import { create as crearQr } from 'qrcode';
+
+/**
+ * HU-57 (APO-262): plantilla del certificado, versión 1.
+ *
+ * A4 horizontal con el logo, los colores y la razón social de la empresa;
+ * nombre, documento, capacitación, nota y fecha (CA3); hasta tres firmas y un
+ * QR vectorial que lleva a la verificación pública con el código único.
+ *
+ * Es una función pura: recibe los datos ya copiados en el certificado y las
+ * imágenes en PNG, y devuelve los bytes del PDF. No lee la BD ni archivos.
+ */
+
+/** Tema Apollo por defecto (TEMA_APOLLO en @apollo/shared). */
+const PRIMARIO_APOLLO = '#1a5fd0';
+
+export interface FirmaPlantilla {
+  nombre: string;
+  cargo?: string | null;
+  /** PNG de la firma ya normalizado; null = solo la línea con nombre y cargo. */
+  imagenPng?: Uint8Array | null;
+}
+
+export interface DatosPlantilla {
+  codigo: string;
+  /** URL pública de verificación que va en el QR. */
+  urlVerificacion: string;
+  nombreCompleto: string;
+  tipoDocumento: 'DNI' | 'CE' | null;
+  numeroDocumento: string | null;
+  capacitacionTitulo: string;
+  /** Nota sobre 20. */
+  nota: number;
+  aprobadoEn: Date;
+  empresaRazonSocial: string;
+  logoPng?: Uint8Array | null;
+  colorPrimario?: string | null;
+  colorAcento?: string | null;
+  firmas: FirmaPlantilla[];
+  /** Marca de agua «VISTA PREVIA» para la pantalla de configuración. */
+  vistaPrevia?: boolean;
+}
+
+const ANCHO = 841.89;
+const ALTO = 595.28;
+const MARGEN = 28;
+const TINTA = rgb(0.13, 0.15, 0.2);
+const GRIS = rgb(0.42, 0.45, 0.5);
+const GRIS_CLARO = rgb(0.85, 0.87, 0.9);
+
+const formatoNota = new Intl.NumberFormat('es-PE', {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+const formatoFecha = new Intl.DateTimeFormat('es-PE', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'America/Lima',
+});
+
+export function notaCertificado(nota: number) {
+  return `${formatoNota.format(nota)} / 20`;
+}
+
+export function fechaCertificado(fecha: Date) {
+  return formatoFecha.format(fecha);
+}
+
+/** D3: sin documento registrado se imprime «—». */
+export function documentoCertificado(tipo: 'DNI' | 'CE' | null, numero: string | null) {
+  if (!numero) return 'Documento: —';
+  return `${tipo === 'CE' ? 'Carné de extranjería' : 'DNI'} ${numero}`;
+}
+
+function color(hex: string | null | undefined, porDefecto: string): RGB {
+  const valor = hex && /^#[0-9a-f]{6}$/i.test(hex) ? hex : porDefecto;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(valor.slice(i, i + 2), 16) / 255);
+  return rgb(r, g, b);
+}
+
+/** Mezcla un color con blanco (peso 0 = color, 1 = blanco). */
+function aclarar(c: RGB, peso: number): RGB {
+  return rgb(
+    c.red + (1 - c.red) * peso,
+    c.green + (1 - c.green) * peso,
+    c.blue + (1 - c.blue) * peso,
+  );
+}
+
+/**
+ * Las fuentes estándar del PDF solo traen el juego WinAnsi (español completo:
+ * tildes, ñ, ü, ¿, ¡). Lo que no esté se quita la tilde o se reemplaza, para que
+ * un carácter raro en un nombre no impida emitir el certificado.
+ */
+/** Letras que NFD no separa en letra base más tilde. */
+const EQUIVALENCIAS: Record<string, string> = {
+  Đ: 'D',
+  đ: 'd',
+  Ł: 'L',
+  ł: 'l',
+  Ħ: 'H',
+  ħ: 'h',
+  ı: 'i',
+};
+const TILDES = new RegExp('[\\u0300-\\u036f]', 'g');
+
+export function textoImprimible(font: PDFFont, texto: string) {
+  const disponibles = new Set(font.getCharacterSet());
+  return Array.from(texto.replace(/[\r\n\t]+/g, ' '))
+    .map((caracter) => {
+      if (disponibles.has(caracter.codePointAt(0)!)) return caracter;
+      const base = (EQUIVALENCIAS[caracter] ?? caracter).normalize('NFD').replace(TILDES, '');
+      return Array.from(base).every((c) => disponibles.has(c.codePointAt(0)!)) ? base : '?';
+    })
+    .join('');
+}
+
+function centrado(
+  page: PDFPage,
+  texto: string,
+  y: number,
+  font: PDFFont,
+  size: number,
+  tinta: RGB,
+  centroX = ANCHO / 2,
+) {
+  const limpio = textoImprimible(font, texto);
+  page.drawText(limpio, {
+    x: centroX - font.widthOfTextAtSize(limpio, size) / 2,
+    y,
+    size,
+    font,
+    color: tinta,
+  });
+}
+
+/** Tamaño de letra que hace caber `texto` en `ancho`, sin bajar de `minimo`. */
+function tamanoQueCabe(
+  font: PDFFont,
+  texto: string,
+  maximo: number,
+  minimo: number,
+  ancho: number,
+) {
+  let size = maximo;
+  while (size > minimo && font.widthOfTextAtSize(texto, size) > ancho) size -= 0.5;
+  return size;
+}
+
+/** Corta `texto` en líneas que caben en `ancho`; la última lleva «…» si sobra. */
+export function lineas(font: PDFFont, texto: string, size: number, ancho: number, maximo: number) {
+  const palabras = textoImprimible(font, texto).split(/\s+/).filter(Boolean);
+  const resultado: string[] = [];
+  let actual = '';
+  for (const palabra of palabras) {
+    const prueba = actual ? `${actual} ${palabra}` : palabra;
+    if (font.widthOfTextAtSize(prueba, size) <= ancho || !actual) actual = prueba;
+    else {
+      resultado.push(actual);
+      actual = palabra;
+    }
+  }
+  if (actual) resultado.push(actual);
+  if (resultado.length <= maximo) return resultado;
+  const visibles = resultado.slice(0, maximo);
+  let ultima = `${visibles[maximo - 1]}…`;
+  while (font.widthOfTextAtSize(ultima, size) > ancho && ultima.length > 1)
+    ultima = `${ultima.slice(0, -2).trimEnd()}…`;
+  visibles[maximo - 1] = ultima;
+  return visibles;
+}
+
+function encajar(imagen: PDFImage, anchoMax: number, altoMax: number) {
+  const escala = Math.min(anchoMax / imagen.width, altoMax / imagen.height, 1);
+  return { width: imagen.width * escala, height: imagen.height * escala };
+}
+
+function dibujarQr(page: PDFPage, contenido: string, x: number, y: number, lado: number) {
+  const qr = crearQr(contenido, { errorCorrectionLevel: 'M' });
+  const modulos = qr.modules.size;
+  const celda = lado / modulos;
+  page.drawRectangle({
+    x: x - 4,
+    y: y - 4,
+    width: lado + 8,
+    height: lado + 8,
+    color: rgb(1, 1, 1),
+  });
+  for (let fila = 0; fila < modulos; fila++)
+    for (let col = 0; col < modulos; col++)
+      if (qr.modules.get(fila, col))
+        page.drawRectangle({
+          x: x + col * celda,
+          // El QR crece hacia abajo; el PDF, hacia arriba.
+          y: y + lado - (fila + 1) * celda,
+          width: celda + 0.02,
+          height: celda + 0.02,
+          color: rgb(0, 0, 0),
+        });
+}
+
+export async function renderCertificadoPdf(datos: DatosPlantilla): Promise<Uint8Array> {
+  const pdf = await PDFDocument.create();
+  pdf.setTitle(`Certificado ${datos.codigo}`);
+  pdf.setAuthor(datos.empresaRazonSocial);
+  pdf.setSubject(`Certificado de aprobación: ${datos.capacitacionTitulo}`);
+  pdf.setKeywords([datos.codigo]);
+  pdf.setCreator('Apollo');
+  pdf.setProducer('Apollo');
+  pdf.setLanguage('es-PE');
+  pdf.setCreationDate(datos.aprobadoEn);
+  pdf.setModificationDate(datos.aprobadoEn);
+
+  const page = pdf.addPage([ANCHO, ALTO]);
+  const [sans, negrita, serif] = await Promise.all([
+    pdf.embedFont(StandardFonts.Helvetica),
+    pdf.embedFont(StandardFonts.HelveticaBold),
+    pdf.embedFont(StandardFonts.TimesRomanBold),
+  ]);
+  const primario = color(datos.colorPrimario, PRIMARIO_APOLLO);
+  const acento = color(datos.colorAcento ?? datos.colorPrimario, PRIMARIO_APOLLO);
+
+  // Marco: banda de color a la izquierda y doble filete.
+  page.drawRectangle({ x: 0, y: 0, width: ANCHO, height: ALTO, color: rgb(1, 1, 1) });
+  page.drawRectangle({ x: 0, y: 0, width: 14, height: ALTO, color: primario });
+  page.drawRectangle({ x: 14, y: 0, width: 4, height: ALTO, color: aclarar(acento, 0.45) });
+  page.drawRectangle({
+    x: MARGEN,
+    y: MARGEN - 8,
+    width: ANCHO - MARGEN - 20,
+    height: ALTO - 2 * MARGEN + 16,
+    borderColor: primario,
+    borderWidth: 1.6,
+  });
+  page.drawRectangle({
+    x: MARGEN + 6,
+    y: MARGEN - 2,
+    width: ANCHO - MARGEN - 32,
+    height: ALTO - 2 * MARGEN + 4,
+    borderColor: aclarar(acento, 0.55),
+    borderWidth: 0.6,
+  });
+
+  const centro = (MARGEN + 6 + (ANCHO - 26)) / 2;
+  const anchoUtil = ANCHO - 2 * MARGEN - 120;
+
+  // Encabezado: logo de la empresa (o su razón social si no tiene logo).
+  const techo = ALTO - MARGEN - 14;
+  if (datos.logoPng) {
+    const logo = await pdf.embedPng(datos.logoPng);
+    const medida = encajar(logo, 190, 62);
+    page.drawImage(logo, { ...medida, x: centro - medida.width / 2, y: techo - medida.height });
+  } else {
+    const nombre = textoImprimible(negrita, datos.empresaRazonSocial.toUpperCase());
+    centrado(
+      page,
+      nombre,
+      techo - 26,
+      negrita,
+      tamanoQueCabe(negrita, nombre, 16, 9, 420),
+      primario,
+      centro,
+    );
+  }
+
+  // Título.
+  centrado(page, 'CERTIFICADO', 432, negrita, 38, primario, centro);
+  const sub = 'D E   A P R O B A C I Ó N';
+  centrado(page, sub, 410, sans, 11, acento, centro);
+  page.drawLine({
+    start: { x: centro - 60, y: 398 },
+    end: { x: centro + 60, y: 398 },
+    thickness: 1,
+    color: aclarar(acento, 0.3),
+  });
+
+  // Persona (CA3: nombre y DNI).
+  centrado(
+    page,
+    `${datos.empresaRazonSocial} otorga el presente certificado a`,
+    374,
+    sans,
+    11.5,
+    GRIS,
+    centro,
+  );
+  const nombre = textoImprimible(serif, datos.nombreCompleto);
+  centrado(
+    page,
+    nombre,
+    340,
+    serif,
+    tamanoQueCabe(serif, nombre, 30, 16, anchoUtil),
+    TINTA,
+    centro,
+  );
+  centrado(
+    page,
+    documentoCertificado(datos.tipoDocumento, datos.numeroDocumento),
+    320,
+    sans,
+    11,
+    GRIS,
+    centro,
+  );
+
+  // Capacitación (CA3), hasta dos líneas.
+  centrado(page, 'por haber completado y aprobado la capacitación', 294, sans, 11.5, GRIS, centro);
+  const sizeCurso = tamanoQueCabe(negrita, datos.capacitacionTitulo, 18, 13, anchoUtil * 2);
+  const titulo = lineas(negrita, datos.capacitacionTitulo, sizeCurso, anchoUtil, 2);
+  titulo.forEach((linea, i) =>
+    centrado(page, linea, 268 - i * (sizeCurso + 4), negrita, sizeCurso, primario, centro),
+  );
+
+  // Nota y fecha (CA3).
+  const filaDatos = 268 - titulo.length * (sizeCurso + 4) - 14;
+  const nota = `Nota final: ${notaCertificado(datos.nota)}`;
+  const fecha = `Fecha de aprobación: ${fechaCertificado(datos.aprobadoEn)}`;
+  const separador = '   ·   ';
+  const filaCompleta = `${nota}${separador}${fecha}`;
+  const inicioFila = centro - sans.widthOfTextAtSize(textoImprimible(sans, filaCompleta), 11) / 2;
+  page.drawText(textoImprimible(negrita, nota), {
+    x: inicioFila,
+    y: filaDatos,
+    size: 11,
+    font: negrita,
+    color: TINTA,
+  });
+  page.drawText(textoImprimible(sans, `${separador}${fecha}`), {
+    x: inicioFila + negrita.widthOfTextAtSize(textoImprimible(negrita, nota), 11),
+    y: filaDatos,
+    size: 11,
+    font: sans,
+    color: TINTA,
+  });
+
+  // Firmas (CA3), centradas en el espacio que deja el QR.
+  const firmas = datos.firmas.length
+    ? datos.firmas.slice(0, 3)
+    : [{ nombre: datos.empresaRazonSocial, cargo: 'Firma institucional', imagenPng: null }];
+  const ladoQr = 74;
+  const zonaFirmas = { desde: MARGEN + 30, hasta: ANCHO - MARGEN - 30 - ladoQr - 40 };
+  const anchoFirma = Math.min(190, (zonaFirmas.hasta - zonaFirmas.desde) / firmas.length - 20);
+  const paso = (zonaFirmas.hasta - zonaFirmas.desde) / firmas.length;
+  const lineaFirma = 92;
+  for (const [i, firma] of firmas.entries()) {
+    const cx = zonaFirmas.desde + paso * i + paso / 2;
+    if (firma.imagenPng) {
+      const imagen = await pdf.embedPng(firma.imagenPng);
+      const medida = encajar(imagen, anchoFirma, 50);
+      page.drawImage(imagen, { ...medida, x: cx - medida.width / 2, y: lineaFirma + 3 });
+    }
+    page.drawLine({
+      start: { x: cx - anchoFirma / 2, y: lineaFirma },
+      end: { x: cx + anchoFirma / 2, y: lineaFirma },
+      thickness: 0.8,
+      color: TINTA,
+    });
+    const nombreFirma = textoImprimible(negrita, firma.nombre);
+    centrado(
+      page,
+      nombreFirma,
+      lineaFirma - 14,
+      negrita,
+      tamanoQueCabe(negrita, nombreFirma, 10, 7, anchoFirma + 10),
+      TINTA,
+      cx,
+    );
+    if (firma.cargo) {
+      const cargo = textoImprimible(sans, firma.cargo);
+      centrado(
+        page,
+        cargo,
+        lineaFirma - 26,
+        sans,
+        tamanoQueCabe(sans, cargo, 8.5, 6.5, anchoFirma + 10),
+        GRIS,
+        cx,
+      );
+    }
+  }
+
+  // QR y código único para verificar.
+  const xQr = ANCHO - MARGEN - 30 - ladoQr;
+  const yQr = MARGEN + 30;
+  dibujarQr(page, datos.urlVerificacion, xQr, yQr, ladoQr);
+  const etiqueta = 'Verifica este certificado';
+  centrado(page, etiqueta, yQr - 12, sans, 6.5, GRIS, xQr + ladoQr / 2);
+  page.drawText(`Código: ${datos.codigo}`, {
+    x: MARGEN + 30,
+    y: MARGEN + 4,
+    size: 7,
+    font: sans,
+    color: GRIS,
+  });
+  const url = textoImprimible(sans, datos.urlVerificacion);
+  page.drawText(url, {
+    x: ANCHO - MARGEN - 30 - sans.widthOfTextAtSize(url, 6.5),
+    y: MARGEN + 4,
+    size: 6.5,
+    font: sans,
+    color: GRIS,
+  });
+  page.drawLine({
+    start: { x: MARGEN + 30, y: MARGEN + 16 },
+    end: { x: ANCHO - MARGEN - 30, y: MARGEN + 16 },
+    thickness: 0.4,
+    color: GRIS_CLARO,
+  });
+
+  if (datos.vistaPrevia) {
+    const marca = 'VISTA PREVIA';
+    page.drawText(marca, {
+      x: ANCHO / 2 - negrita.widthOfTextAtSize(marca, 90) / 2 + 60,
+      y: ALTO / 2 - 140,
+      size: 90,
+      font: negrita,
+      color: rgb(0.85, 0.1, 0.1),
+      opacity: 0.12,
+      rotate: degrees(20),
+    });
+  }
+
+  return pdf.save();
+}

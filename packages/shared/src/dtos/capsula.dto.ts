@@ -17,6 +17,7 @@ export type ContenidoCapsula =
 export interface CapsulaDto {
   id: string
   tipo: TipoCapsula
+  generadaPorIa: boolean
   titulo: string
   descripcion: string | null
   orden: number
@@ -30,6 +31,7 @@ export interface MaterialParaCapsulaDto {
   nombre: string
   extension: string
   metadatos: Record<string, string | number | boolean> | null
+  transcripcionDisponible: boolean
 }
 
 export interface CapsulasDto {
