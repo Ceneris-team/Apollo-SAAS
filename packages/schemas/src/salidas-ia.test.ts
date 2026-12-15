@@ -23,7 +23,10 @@ const elementos = (total: number) => Array.from({ length: total }, (_, i) => ele
 const clasificacion = {
   tipo: 'clasificacion',
   columnas: elementos(2),
-  tarjetas: elementos(4).map((tarjeta) => ({ ...tarjeta, columnaId: 'item-1' })),
+  tarjetas: elementos(4).map((tarjeta, i) => ({
+    ...tarjeta,
+    columnaId: i % 2 === 0 ? 'item-1' : 'item-2',
+  })),
 } satisfies Juego
 
 const orden = {
@@ -132,7 +135,10 @@ test('clasificación exige de 2 a 4 columnas y de 4 a 12 tarjetas', () => {
     )
   }
   for (const total of [3, 12, 15]) {
-    const tarjetas = elementos(total).map((tarjeta) => ({ ...tarjeta, columnaId: 'item-1' }))
+    const tarjetas = elementos(total).map((tarjeta, i) => ({
+      ...tarjeta,
+      columnaId: i % 2 === 0 ? 'item-1' : 'item-2',
+    }))
     assert.equal(
       ClasificacionSchema.safeParse({ ...clasificacion, tarjetas }).success,
       total === 12,
@@ -164,7 +170,11 @@ test('orden admite pasos desordenados y exige posiciones únicas y correlativas'
 
 test('emparejar discrimina texto e imagen y comprueba el número de pares', () => {
   for (const total of [2, 8, 9]) {
-    const pares = elementos(total).map(({ id }) => ({ ...emparejar.pares[0], id }))
+    const pares = elementos(total).map(({ id, texto }) => ({
+      ...emparejar.pares[0],
+      id,
+      izquierda: { tipo: 'texto', texto },
+    }))
     assert.equal(EmparejarSchema.safeParse({ ...emparejar, pares }).success, total === 8)
   }
   const pares = [
@@ -172,6 +182,14 @@ test('emparejar discrimina texto e imagen y comprueba el número de pares', () =
     ...emparejar.pares.slice(1),
   ]
   assert.equal(EmparejarSchema.safeParse({ ...emparejar, pares }).success, false)
+})
+
+test('rechaza una columna vacía, pares repetidos y escenarios sin decisiones', () => {
+  const tarjetas = clasificacion.tarjetas.map((tarjeta) => ({ ...tarjeta, columnaId: 'item-1' }))
+  const pares = [...emparejar.pares.slice(0, 2), { ...emparejar.pares[0], id: 'otro' }]
+  assert.equal(ClasificacionSchema.safeParse({ ...clasificacion, tarjetas }).success, false)
+  assert.equal(EmparejarSchema.safeParse({ ...emparejar, pares }).success, false)
+  assert.equal(EscenarioSchema.safeParse({ ...escenario, nodos: [nodo('inicio')] }).success, false)
 })
 
 test('verdadero o falso valida los límites de afirmaciones y del temporizador', () => {

@@ -25,6 +25,9 @@ jobs:
     env:
       AWS_REGION: ${{ vars.AWS_REGION }}
       CDK_DEFAULT_REGION: ${{ vars.AWS_REGION }}
+      CAPACITACION_IA_URL: ${{ vars.CAPACITACION_IA_URL }}
+      CAPACITACION_IA_MODELO: ${{ vars.CAPACITACION_IA_MODELO }}
+      CAPACITACION_IA_API_KEY_SECRET_ARN: ${{ vars.CAPACITACION_IA_API_KEY_SECRET_ARN }}
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/apollo?schema=public
       APP_DB_USER: apollo_runtime
       APP_DB_PASSWORD: apollo-runtime-ci-password

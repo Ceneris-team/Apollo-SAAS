@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { PreguntaSchema } from '@apollo/schemas';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { esPantalla } from '../capsulas/politica';
@@ -32,6 +33,22 @@ const CAMBIO_CONCURRENTE =
   'El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.';
 
 type Tx = Prisma.TransactionClient;
+
+function opcionesValidadas(dto: GuardarPreguntaDto) {
+  const opciones = opcionesPregunta(dto);
+  const validada = PreguntaSchema.safeParse({
+    id: 'pregunta',
+    type: dto.tipo,
+    questionText: dto.enunciado,
+    options: opciones.map(({ id, texto }) => ({ id, text: texto })),
+    correctOptionIds: opciones.filter(({ correcta }) => correcta).map(({ id }) => id),
+    explanation: dto.explicacion,
+    ...(dto.segundo != null && { videoSecond: dto.segundo }),
+  });
+  if (!validada.success)
+    throw new BadRequestException('Revisa el enunciado y las opciones de la pregunta.');
+  return opciones;
+}
 
 function publica(p: Pregunta) {
   return {
@@ -189,7 +206,7 @@ export class PreguntasService {
   /** CA1: la pregunta se guarda al final del banco. CA2: si trae cápsula y segundo, queda anclada al video. */
   async crear(s: UsuarioSesion, cursoId: string, dto: GuardarPreguntaDto) {
     await this.curso(s, cursoId, true);
-    const opciones = opcionesPregunta(dto);
+    const opciones = opcionesValidadas(dto);
     return this.mutar(s, cursoId, dto.version, async (tx) => {
       const total = await tx.pregunta.count({
         where: { capacitacionId: cursoId },
@@ -247,7 +264,7 @@ export class PreguntasService {
 
   async actualizar(s: UsuarioSesion, cursoId: string, id: string, dto: GuardarPreguntaDto) {
     await this.curso(s, cursoId, true);
-    const opciones = opcionesPregunta(dto);
+    const opciones = opcionesValidadas(dto);
     return this.mutar(s, cursoId, dto.version, async (tx) => {
       const ancla = await this.anclaje(tx, cursoId, dto, id);
       const r = await tx.pregunta.updateMany({

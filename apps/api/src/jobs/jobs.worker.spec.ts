@@ -31,9 +31,8 @@ function crearWorker(attempt: string, processorResult?: Error) {
   const updateMany = jest
     .fn<Promise<{ count: number }>, [DbArgs]>()
     .mockResolvedValue({ count: 1 });
-  const update = jest.fn<Promise<unknown>, [DbArgs]>().mockResolvedValue({});
   const prisma = {
-    trabajoAsync: { findUnique, updateMany, update },
+    trabajoAsync: { findUnique, updateMany },
   } as unknown as PrismaService;
   const process = processorResult
     ? jest.fn<Promise<void>, [JobMessage, number]>().mockRejectedValue(processorResult)
@@ -50,12 +49,12 @@ function crearWorker(attempt: string, processorResult?: Error) {
     },
   } as Message;
 
-  return { worker, findUnique, updateMany, update, process, send, message };
+  return { worker, findUnique, updateMany, process, send, message };
 }
 
 describe('JobsWorker', () => {
   it('updates completed status and deletes the message after processing', async () => {
-    const { worker, update, process, send, message } = crearWorker('1');
+    const { worker, updateMany, process, send, message } = crearWorker('1');
 
     await worker.processMessage(message);
 
@@ -63,11 +62,23 @@ describe('JobsWorker', () => {
       expect.objectContaining({ jobId: JOB_ID, type: 'GENERAR_REPORTE' }),
       1,
     );
-    expect(update.mock.calls[0]?.[0]).toMatchObject({
-      where: { id: JOB_ID },
+    expect(updateMany.mock.calls[1]?.[0]).toMatchObject({
+      where: { id: JOB_ID, estado: EstadoTrabajoAsync.PROCESANDO, intentos: 1 },
       data: { estado: EstadoTrabajoAsync.COMPLETADO },
     });
     expect(send.mock.calls[0]?.[0]).toBeInstanceOf(DeleteMessageCommand);
+  });
+
+  it('does not acknowledge a delivery if a newer attempt still owns the job', async () => {
+    const { worker, updateMany, findUnique, send, message } = crearWorker('1');
+    updateMany.mockResolvedValueOnce({ count: 1 }).mockResolvedValueOnce({ count: 0 });
+    findUnique.mockResolvedValue({
+      id: JOB_ID,
+      tipo: 'GENERAR_REPORTE',
+      estado: EstadoTrabajoAsync.PENDIENTE,
+    });
+    await worker.processMessage(message);
+    expect(send).not.toHaveBeenCalledWith(expect.any(DeleteMessageCommand));
   });
 
   it('marks the final attempt for the dead-letter queue without deleting it', async () => {

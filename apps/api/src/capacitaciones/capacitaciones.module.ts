@@ -21,6 +21,7 @@ import { AsignacionesController } from './asignaciones/asignaciones.controller';
 import { AsignacionesService } from './asignaciones/asignaciones.service';
 import { RevisionCursoController } from './revision-curso.controller';
 import { RevisionCursoService } from './revision-curso.service';
+import { PropuestaIaModule } from './propuesta-ia.module';
 
 class EvaluarDto {
   @IsNumber({ maxDecimalPlaces: 2 })
@@ -76,8 +77,8 @@ export class CapacitacionesController {
   }
 }
 @Module({
-  imports: [LimitesModule],
+  imports: [LimitesModule, PropuestaIaModule],
   controllers: [CapacitacionesController, AsignacionesController, RevisionCursoController],
-  providers: [CapacitacionesService, ContenidoIaService, AsignacionesService, RevisionCursoService],
+  providers: [CapacitacionesService, AsignacionesService, RevisionCursoService],
 })
 export class CapacitacionesModule {}

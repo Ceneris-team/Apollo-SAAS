@@ -11,6 +11,7 @@ import {
   DataStack,
   NetworkStack,
   type DeploymentStage,
+  type ComputeStackProps,
   type MediaHlsSigningProps,
   type ObservabilityProps,
 } from '../src/stacks.js'
@@ -22,6 +23,7 @@ function createStacks(
   app = new cdk.App(),
   observability?: ObservabilityProps,
   mediaHls?: MediaHlsSigningProps,
+  contenidoIa?: ComputeStackProps['contenidoIa'],
 ) {
   const prefix = `Test${stage}`
   const network = new NetworkStack(app, `${prefix}Network`, { env, stage })
@@ -36,10 +38,46 @@ function createStacks(
     clientAssetsPath: path.resolve(import.meta.dirname, '../../test/fixtures/web'),
     observability,
     mediaHls,
+    contenidoIa,
   })
 
   return { network, data, compute }
 }
+
+test('configura el proveedor de IA y su secreto en la API y en el worker', () => {
+  const proveedor = {
+    url: 'https://ia.example/v1/chat/completions',
+    modelo: 'modelo-qa',
+    apiKeySecretArn: 'arn:aws:secretsmanager:us-east-1:111111111111:secret:apollo-ia-Abc123',
+  }
+  const { compute } = createStacks('dev', new cdk.App(), undefined, undefined, proveedor)
+  const tareas = Object.values(
+    Template.fromStack(compute).findResources('AWS::ECS::TaskDefinition'),
+  )
+  const configurados = tareas.flatMap((tarea) =>
+    tarea.Properties.ContainerDefinitions.filter((contenedor: { Name: string }) =>
+      ['ApiContainer', 'WorkerContainer'].includes(contenedor.Name),
+    ),
+  )
+  assert.equal(configurados.length, 2)
+  for (const contenedor of configurados) {
+    assert.ok(
+      contenedor.Environment.some(
+        ({ Name, Value }: { Name: string; Value: string }) =>
+          Name === 'CAPACITACION_IA_URL' && Value === proveedor.url,
+      ),
+    )
+    assert.ok(
+      contenedor.Environment.some(
+        ({ Name, Value }: { Name: string; Value: string }) =>
+          Name === 'CAPACITACION_IA_MODELO' && Value === proveedor.modelo,
+      ),
+    )
+    assert.ok(
+      contenedor.Secrets.some(({ Name }: { Name: string }) => Name === 'CAPACITACION_IA_API_KEY'),
+    )
+  }
+})
 
 test('creates public, private application, and isolated database subnet tiers', () => {
   const { network } = createStacks()

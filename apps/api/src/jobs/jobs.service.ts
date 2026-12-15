@@ -59,6 +59,16 @@ export class JobsService {
       },
     });
 
+    await this.publicarRegistrado(message, body);
+    return {
+      id: message.jobId,
+      estado: EstadoTrabajoAsync.PENDIENTE,
+      creadoEn: message.createdAt,
+    };
+  }
+
+  async publicarRegistrado(message: JobMessage, body = JSON.stringify(message)) {
+    if (!this.queueUrl) throw new ServiceUnavailableException('No hay una cola configurada.');
     let response: SendMessageCommandOutput;
     try {
       response = await this.sqs.send(
@@ -98,12 +108,6 @@ export class JobsService {
       where: { id: message.jobId },
       data: { sqsMessageId: response.MessageId },
     });
-
-    return {
-      id: message.jobId,
-      estado: EstadoTrabajoAsync.PENDIENTE,
-      creadoEn: message.createdAt,
-    };
   }
 
   async listarErrores(limit: number) {

@@ -40,6 +40,9 @@ export function validarEscenario(
       return [destino]
     }),
   )
+  if (nodos.every(({ opciones }) => opciones.length < 2)) {
+    agregarError(ctx, ['nodos'], 'El escenario requiere una decisión con al menos dos opciones.')
+  }
   if (ids.size !== nodos.length || !ids.has(nodoInicialId)) return
 
   // El orden topológico detecta ciclos y permite propagar el camino más largo desde el inicio.

@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { CapsulaTeoriaSchema } from './contenido.js'
+import { gameTemplateReferenceSchema, getEvaluationSchema } from './juegos/index.js'
 
 export const jobMessageSchema = z
   .object({
@@ -46,6 +48,72 @@ export const fichaCapacitacionIaSchema = crearCapacitacionSchema
   .strict()
 
 export type FichaCapacitacionIa = z.output<typeof fichaCapacitacionIaSchema>
+
+const juegoPropuestoSchema = z.unknown().transform((contenido, ctx) => {
+  const referencia = gameTemplateReferenceSchema.safeParse(contenido)
+  const esquema = referencia.success ? getEvaluationSchema(referencia.data) : undefined
+  if (!esquema) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['templateId'],
+      message: 'Plantilla o versión de juego no disponible.',
+    })
+    return z.NEVER
+  }
+  const validado = esquema.safeParse(contenido)
+  if (validado.success) return validado.data
+  for (const issue of validado.error.issues) ctx.addIssue(issue)
+  return z.NEVER
+})
+
+export const propuestaCursoIaSchema = z
+  .object({
+    ficha: crearCapacitacionSchema,
+    capsulas: z.array(CapsulaTeoriaSchema).min(1).max(10),
+    juegos: z
+      .array(
+        z
+          .object({ titulo: z.string().trim().min(1).max(120), contenido: juegoPropuestoSchema })
+          .strict(),
+      )
+      .max(5),
+  })
+  .strict()
+  .superRefine(({ capsulas }, ctx) => {
+    capsulas.forEach((capsula, indice) => {
+      const ruta = ['capsulas', indice]
+      if (capsula.title.length > 120)
+        ctx.addIssue({
+          code: 'custom',
+          path: [...ruta, 'title'],
+          message: 'El título admite hasta 120 caracteres.',
+        })
+      if (capsula.summaryText.length > 5000)
+        ctx.addIssue({
+          code: 'custom',
+          path: [...ruta, 'summaryText'],
+          message: 'El texto admite hasta 5000 caracteres.',
+        })
+      if (capsula.questions.length > 10)
+        ctx.addIssue({
+          code: 'custom',
+          path: [...ruta, 'questions'],
+          message: 'Se admiten hasta 10 preguntas por cápsula.',
+        })
+      capsula.questions.forEach((pregunta, j) => {
+        if (pregunta.videoSecond !== undefined)
+          ctx.addIssue({
+            code: 'custom',
+            path: [...ruta, 'questions', j, 'videoSecond'],
+            message: 'Una pantalla de texto no admite preguntas ancladas a video.',
+          })
+      })
+    })
+  })
+
+export type PropuestaCursoIa = z.output<typeof propuestaCursoIaSchema>
+export const ejemplosPropuestaIaSchema = z.enum(['valido', 'recuperable', 'invalido'])
+export type EjemploPropuestaIa = z.infer<typeof ejemplosPropuestaIaSchema>
 
 export const gameTemplateSchema = z
   .object({

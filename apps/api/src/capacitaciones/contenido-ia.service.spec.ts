@@ -101,4 +101,35 @@ describe('Generación de fichas y créditos de IA', () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(creditos.devolver).toHaveBeenCalledWith('consumo');
   });
+
+  it('guarda y devuelve la salida original de la IA para que el worker la valide después', async () => {
+    const crudo = '{ "ficha": {}, salida incompleta';
+    const fetchSpy = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(Response.json({ choices: [{ message: { content: crudo } }] }));
+    const guardar = jest.fn(async (json: string) => ({ id: 'previa', json }));
+    await expect(
+      servicio.previsualizarPropuesta('empresa', 'administrador', 'Trabajo en altura', guardar),
+    ).resolves.toEqual({ id: 'previa', json: crudo });
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(guardar).toHaveBeenCalledWith(crudo);
+    expect(creditos.devolver).not.toHaveBeenCalled();
+  });
+
+  it('envía al proveedor el JSON original y los errores de Zod cuando el worker pide la corrección', async () => {
+    const fetchSpy = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValue(
+        Response.json({ choices: [{ message: { content: '{"corregido":true}' } }] }),
+      );
+    await expect(servicio.corregirPropuesta('Altura', '{}', 'ficha: obligatoria')).resolves.toBe(
+      '{"corregido":true}',
+    );
+    const { messages } = JSON.parse(fetchSpy.mock.calls[0][1]?.body as string) as {
+      messages: { role: string; content: string }[];
+    };
+    expect(messages).toContainEqual({ role: 'assistant', content: '{}' });
+    expect(messages.at(-1)?.content).toContain('ficha: obligatoria');
+    expect(creditos.consumir).not.toHaveBeenCalled();
+  });
 });

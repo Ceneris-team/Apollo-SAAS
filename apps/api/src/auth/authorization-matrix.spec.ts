@@ -3,6 +3,7 @@ import { METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { Reflector } from '@nestjs/core';
 import { AppController } from '../app.controller';
 import { CapacitacionesController } from '../capacitaciones/capacitaciones.module';
+import { PropuestaIaController } from '../capacitaciones/propuesta-ia.module';
 import { EspaciosController } from '../espacios/espacios.module';
 import { EmpresasController } from '../empresas/empresas.controller';
 import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
@@ -194,6 +195,9 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'CapacitacionesController.evaluar': administrador,
   'CapacitacionesController.sugerir': administrador,
+  'PropuestaIaController.iniciar': administrador,
+  'PropuestaIaController.vistaPrevia': administrador,
+  'PropuestaIaController.estado': administrador,
   'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
   'EspaciosController.capacitaciones': {
     roles: ['SUPERVISOR'],
@@ -261,6 +265,7 @@ const controladores = [
   IntentosCursoController,
   CertificadosController,
   CapacitacionesController,
+  PropuestaIaController,
   EspaciosController,
   AppController,
   AuthController,

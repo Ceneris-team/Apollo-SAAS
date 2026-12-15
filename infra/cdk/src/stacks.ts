@@ -215,6 +215,7 @@ export interface ComputeStackProps extends ApolloStackProps {
   repoRoot: string
   clientAssetsPath: string
   mediaHls?: MediaHlsSigningProps
+  contenidoIa?: { url: string; modelo: string; apiKeySecretArn?: string }
   /** HT-25: Sentry y destinatarios de las alertas. Todo es opcional. */
   observability?: ObservabilityProps
 }
@@ -342,6 +343,19 @@ export class ComputeStack extends Stack {
         : {}),
     }
 
+    const entornoIa: Record<string, string> = props.contenidoIa
+      ? {
+          CAPACITACION_IA_URL: props.contenidoIa.url,
+          CAPACITACION_IA_MODELO: props.contenidoIa.modelo,
+        }
+      : {}
+    const apiKeyIa = props.contenidoIa?.apiKeySecretArn
+      ? secretsmanager.Secret.fromSecretCompleteArn(
+          this,
+          'ContenidoIaApiKey',
+          props.contenidoIa.apiKeySecretArn,
+        )
+      : undefined
     const apiTask = new ecs.FargateTaskDefinition(this, 'ApiTask', {
       cpu: 512,
       memoryLimitMiB: 1024,
@@ -381,6 +395,7 @@ export class ComputeStack extends Stack {
       workingDirectory: '/repo/apps/api',
       environment: {
         ...baseEnvironment,
+        ...entornoIa,
         PORT: '3000',
         SQS_WORKER_ENABLED: 'false',
         MATERIALES_WORKER: 'false',
@@ -413,6 +428,8 @@ export class ComputeStack extends Stack {
       ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
     )
     apiContainer.addSecret('JWT_ACCESS_SECRET', ecs.Secret.fromSecretsManager(jwtSecret))
+    if (apiKeyIa)
+      apiContainer.addSecret('CAPACITACION_IA_API_KEY', ecs.Secret.fromSecretsManager(apiKeyIa))
     props.data.uploadsBucket.grantReadWrite(apiTask.taskRole)
     props.data.materialsBucket.grantReadWrite(apiTask.taskRole)
     props.data.jobsQueue.grantSendMessages(apiTask.taskRole)
@@ -467,6 +484,7 @@ export class ComputeStack extends Stack {
       command: ['node', 'dist/worker.js'],
       environment: {
         ...baseEnvironment,
+        ...entornoIa,
         SQS_WORKER_ENABLED: 'true',
         MATERIALES_WORKER: 'true',
         RENDER_WORKER: 'true',
@@ -487,6 +505,8 @@ export class ComputeStack extends Stack {
       ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
     )
     workerContainer.addSecret('JWT_ACCESS_SECRET', ecs.Secret.fromSecretsManager(jwtSecret))
+    if (apiKeyIa)
+      workerContainer.addSecret('CAPACITACION_IA_API_KEY', ecs.Secret.fromSecretsManager(apiKeyIa))
     props.data.uploadsBucket.grantReadWrite(workerTask.taskRole)
     props.data.materialsBucket.grantReadWrite(workerTask.taskRole)
     videoOutputsBucket.grantRead(workerTask.taskRole)

@@ -582,6 +582,7 @@ model TrabajoAsync {
   tipo          String             @db.VarChar(100)
   estado        EstadoTrabajoAsync @default(PENDIENTE)
   payload       Json
+  resultado     Json?
   intentos      Int                @default(0)
   sqsMessageId  String?            @map("sqs_message_id") @db.VarChar(128)
   ultimoError   String?            @map("ultimo_error") @db.VarChar(2000)
