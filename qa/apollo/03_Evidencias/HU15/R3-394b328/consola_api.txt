@@ -1,0 +1,133 @@
+OK   CP-313 · Crear puesto eligiendo el área → 201 · Mantenimiento · true
+OK   CP-313 · El listado lo muestra dentro del área → Mantenimiento
+OK   CP-313 · Queda guardado en la base con esa área → Mantenimiento
+OK   CP-313 · El área cuenta el puesto → 2
+OK   CP-313 · Recorta espacios del nombre → 201 «Jefe de Turno»
+OK   CP-315 · Puesto sin área → 400 Selecciona el área a la que pertenece el puesto
+OK   CP-315 · Puesto área vacía → 400 Selecciona el área a la que pertenece el puesto
+OK   CP-315 · Puesto área con id inválido → 400 Selecciona el área a la que pertenece el puesto
+OK   CP-315 · Puesto área inexistente → 400 El área seleccionada no existe en tu empresa
+OK   CP-315 · Puesto área de otra empresa → 400 El área seleccionada no existe en tu empresa
+OK   CP-315 · Puesto área inactiva → 400 El área seleccionada está inactiva: reactívala o elige otra
+OK   CP-315 · Puesto sin nombre → 400 El nombre es obligatorio
+OK   CP-315 · Puesto nombre en blanco → 400 El nombre es obligatorio
+OK   CP-315 · Puesto nombre de 121 → 400 El nombre admite hasta 120 caracteres
+OK   CP-315 · Puesto nombre numérico → 400 El nombre es obligatorio
+OK   CP-315 · Puesto campo ajeno empresaId → 400 El campo «empresaId» no está permitido.
+OK   CP-315 · Acepta 120 caracteres → 201
+OK   CP-315 · Área {} → 400 El nombre es obligatorio
+OK   CP-315 · Área {"nombre":"  "} → 400 El nombre es obligatorio
+OK   CP-315 · Área {"nombre":"xxxxxxxxxxxxxxxxxxx → 400 El nombre admite hasta 120 caracteres
+OK   CP-316 · Puesto sin trabajadores se mueve de área y queda en una sola → 200 · Operaciones
+OK   CP-316 · Puesto con trabajadores no cambia de área → 409 El puesto tiene trabajadores asignados: no se puede mover a otra área
+OK   CP-316 · Guardar sin cambiar el área sí se permite → 200
+OK   CP-316 · No se mueve a un área inactiva → 400 El área seleccionada está inactiva: reactívala o elige otra
+OK   CP-316 · No se mueve a un área de otra empresa → 400 El área seleccionada no existe en tu empresa
+OK   CP-330 · Editar con areaId null se rechaza sin error interno → 400 · conserva Operaciones
+OK   CP-316 · Puesto «Sin área» no admite trabajadores → 400 El puesto seleccionado no pertenece al área elegida
+OK   CP-316 · Puesto «Sin área» puede recibir su área → 200 · true
+OK   CP-318 · DELETE de «Operario» (trabajadores activos) → 409 El puesto tiene 2 trabajadores asignados: no se puede eliminar, solo desactivar
+OK   CP-318 · «Operario» sigue existiendo → 1
+OK   CP-318 · DELETE de «Vigilante» (trabajadores solo inactivos) → 409 El puesto tiene 1 trabajador asignado: no se puede eliminar, solo desactivar
+OK   CP-318 · «Vigilante» sigue existiendo → 1
+OK   CP-318 · La salida es desactivar → 200 · activo=false · usuarios=2
+OK   CP-318 · Ya inactivo, tampoco se elimina → 409 El puesto tiene 2 trabajadores asignados: no se puede eliminar, solo desactivar
+OK   CP-322 · Alta en puesto inactivo → 400 El puesto seleccionado está inactivo y no admite usuarios nuevos
+OK   CP-322 · Carga Excel en puesto inactivo → 200 · creado: ninguno
+OK   CP-322 · Alta rápida de puesto en área inactiva → 400 El área seleccionada está inactiva: reactívala o elige otra
+OK   CP-322 · Cambio de puesto (HU-16) a un puesto disponible → 200
+OK   CP-322 · Cambio individual a puesto inactivo → 400 El puesto seleccionado está inactivo y no admite usuarios nuevos
+OK   CP-322 · Cambio masivo a puesto inactivo → 400 El puesto seleccionado está inactivo y no admite usuarios nuevos
+OK   CP-322 · El trabajador ya asignado conserva su puesto y se puede editar → 200 · sigue en Operario
+OK   CP-322 · El historial conserva el puesto anterior → 200 · true
+OK   CP-322 · Editar un puesto inactivo → 409 El puesto está inactivo: reactívalo antes de editarlo
+OK   CP-322 · Desactivar dos veces → 409 El puesto ya está inactivo
+OK   CP-322 · Reactivar → 200 · true
+OK   CP-322 · Reactivar dos veces → 409 El puesto ya está activo
+OK   CP-320 · DELETE de un puesto sin trabajadores → 204 · filas=0
+OK   CP-320 · Eliminar dos veces → 404 El puesto no existe en tu empresa
+OK   CP-323 · Alta con puesto de otra área → 400 El puesto seleccionado no pertenece al área elegida
+OK   CP-323 · Alta con puesto del área elegida → 201
+OK   CP-323 · Cambio de puesto con puesto de otra área → 400 El puesto seleccionado no pertenece al área elegida
+OK   CP-323 · Carga Excel: solo crea la fila con puesto de su área → ninguno · Mantenimiento / Soldador
+OK   CP-323 · El catálogo informa el área de cada puesto → true
+OK   CP-324 · Alta rápida crea el puesto dentro del área → 201 · Mantenimiento
+OK   CP-324 · Alta rápida sin área → 400 Selecciona primero el área del puesto
+OK   CP-321 · Crear área → 201 · true
+OK   CP-321 · Renombrar área → 200 · Logística y Almacén
+OK   CP-321 · Eliminar área vacía → 204
+OK   CP-321 · Eliminar área con puestos y trabajadores → 409 El área tiene puestos registrados: no se puede eliminar, solo desactivar
+OK   CP-321 · Eliminar área con puesto y sin trabajadores → 409 El área tiene puestos registrados: no se puede eliminar, solo desactivar
+OK   CP-321 · Eliminar área con trabajadores y sin puestos → 409 El área tiene trabajadores asignados: no se puede eliminar, solo desactivar
+OK   CP-321 · Desactivar área con trabajadores → 200 · activa=false · puestos=4 · usuarios=3
+OK   CP-321 · Sus puestos dejan de admitir trabajadores sin desactivarse → activo=true · disponible=false
+OK   CP-322 · Alta en área inactiva → 400 El área seleccionada está inactiva y no admite usuarios nuevos
+OK   CP-322 · Carga Excel en área inactiva → fila rechazada
+OK   CP-322 · Cambio de puesto hacia un área inactiva → 400 El área seleccionada está inactiva y no admite usuarios nuevos
+OK   CP-321 · Crear puesto en área desactivada → 400 El área seleccionada está inactiva: reactívala o elige otra
+OK   CP-321 · Editar área inactiva → 409 El área está inactiva: reactívala antes de editarla
+OK   CP-321 · Desactivar área dos veces → 409 El área ya está inactiva
+OK   CP-321 · Reactivar área devuelve la disponibilidad → 200 · true
+OK   CP-317 · Área duplicada «operaciones» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área duplicada «OPERACIONES» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área duplicada «  Operaciones  » → 409 Ya existe un área con ese nombre
+OK   CP-317 · Puesto duplicado «operario» (aun en otra área) → 409 Ya existe un puesto con ese nombre
+OK   CP-317 · Puesto duplicado « OPERARIO » (aun en otra área) → 409 Ya existe un puesto con ese nombre
+OK   CP-317 · Área duplicada contra una inactiva → 409 Ya existe un área con ese nombre
+OK   CP-317 · Renombrar área a un nombre usado → 409 Ya existe un área con ese nombre
+OK   CP-317 · Renombrar puesto a un nombre usado → 409 Ya existe un puesto con ese nombre
+OK   CP-317 · Otra empresa puede usar el mismo nombre de área → 201
+OK   CP-317 · Área «Zona_1» no actúa como comodín → 201
+OK   CP-317 · Su duplicado «ZONA_1» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área «100% Calidad» no actúa como comodín → 201
+OK   CP-317 · Su duplicado «100% CALIDAD» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área «Ruta\Sur» no actúa como comodín → 201
+OK   CP-317 · Su duplicado «RUTA\SUR» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área «Produccion» existiendo «Producción» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Puesto «Tecnico» existiendo «Técnico» → 409 Ya existe un puesto con ese nombre
+PARES EN BD: áreas: Producción | puestos: Técnico
+OK   CP-317 · Carga Excel «Producción / Técnico» respeta lo escrito → Producción / Técnico
+OK   CP-317 · 4 altas simultáneas de áreas ×5 → 201,409,409,409 filas=1
+OK   CP-317 · 4 altas simultáneas de puestos ×5 → 201,409,409,409 filas=1
+OK   CP-327 · Cada empresa solo lista lo suyo → A ve B: false · B ve A: false
+OK   CP-327 · Admin B → PATCH /areas/:idA → 404 El área no existe en tu empresa
+OK   CP-327 · Admin B → PATCH /areas/:idA/desactivar → 404 El área no existe en tu empresa
+OK   CP-327 · Admin B → PATCH /areas/:idA/reactivar → 404 El área no existe en tu empresa
+OK   CP-327 · Admin B → DELETE /areas/:idA → 404 El área no existe en tu empresa
+OK   CP-327 · Admin B → PATCH /puestos/:idA → 404 El puesto no existe en tu empresa
+OK   CP-327 · Admin B → PATCH /puestos/:idA/desactivar → 404 El puesto no existe en tu empresa
+OK   CP-327 · Admin B → PATCH /puestos/:idA/reactivar → 404 El puesto no existe en tu empresa
+OK   CP-327 · Admin B → DELETE /puestos/:idA → 404 El puesto no existe en tu empresa
+OK   CP-327 · Admin B crea puesto en área de A → 400 El área seleccionada no existe en tu empresa
+OK   CP-327 · Alta con área y puesto de otra empresa → 400 El área seleccionada no existe en tu empresa
+OK   CP-327 · El puesto de A quedó intacto → Operario/true
+OK   CP-327 · Id mal formado → 400
+OK   CP-328 · sin sesión: GET /areas → 401
+OK   CP-328 · sin sesión: GET /puestos → 401
+OK   CP-328 · sin sesión: POST /areas → 401
+OK   CP-328 · sin sesión: POST /puestos → 401
+OK   CP-328 · sin sesión: DELETE /puestos/:id → 401
+OK   CP-328 · sin sesión: PATCH /areas/:id/desactivar → 401
+OK   CP-328 · supervisor: GET /areas → 403
+OK   CP-328 · supervisor: GET /puestos → 403
+OK   CP-328 · supervisor: POST /areas → 403
+OK   CP-328 · supervisor: POST /puestos → 403
+OK   CP-328 · supervisor: DELETE /puestos/:id → 403
+OK   CP-328 · supervisor: PATCH /areas/:id/desactivar → 403
+OK   CP-328 · trabajador: GET /areas → 403
+OK   CP-328 · trabajador: GET /puestos → 403
+OK   CP-328 · trabajador: POST /areas → 403
+OK   CP-328 · trabajador: POST /puestos → 403
+OK   CP-328 · trabajador: DELETE /puestos/:id → 403
+OK   CP-328 · trabajador: PATCH /areas/:id/desactivar → 403
+OK   CP-328 · superadmin: GET /areas → 403
+OK   CP-328 · superadmin: GET /puestos → 403
+OK   CP-328 · superadmin: POST /areas → 403
+OK   CP-328 · superadmin: POST /puestos → 403
+OK   CP-328 · superadmin: DELETE /puestos/:id → 403
+OK   CP-328 · superadmin: PATCH /areas/:id/desactivar → 403
+OK   CP-329 · 24 carreras: eliminar puesto mientras se le asigna un trabajador → {"alta 400 / borrar 204":17,"alta 201 / borrar 409":7} · con 500: 0
+OK   CP-329 · 24 carreras: eliminar área mientras se le crea un puesto → {"alta 400 / borrar 204":24} · con 500: 0
+OK   CP-329 · Sin trabajadores huérfanos → 0
+
+130/130 verificaciones aprobadas

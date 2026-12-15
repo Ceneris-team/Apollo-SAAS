@@ -1,0 +1,112 @@
+{
+  "base": "http://127.0.0.1:3120",
+  "bd": "apo73_hu15_r3",
+  "fecha": "2026-12-15T16:01:19.188Z",
+  "resultados": [
+    {
+      "cp": "CP-329",
+      "nombre": "Cambio individual a destino vigente",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "Cambio masivo (3 usuarios) a destino vigente",
+      "esperado": "200",
+      "obtenido": "200",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "Individual · puesto destino ya eliminado",
+      "esperado": "400 «no existe»",
+      "obtenido": "400 El puesto seleccionado no existe en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "Masivo · puesto destino ya eliminado",
+      "esperado": "400 «no existe»",
+      "obtenido": "400 El puesto seleccionado no existe en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "Individual · área destino ya eliminado",
+      "esperado": "400 «no existe»",
+      "obtenido": "400 El área seleccionada no existe en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "Masivo · área destino ya eliminado",
+      "esperado": "400 «no existe»",
+      "obtenido": "400 El área seleccionada no existe en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "Individual · sede destino ya eliminado",
+      "esperado": "400 «no existe»",
+      "obtenido": "400 La sede seleccionada no existe en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "Masivo · sede destino ya eliminado",
+      "esperado": "400 «no existe»",
+      "obtenido": "400 La sede seleccionada no existe en tu empresa",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "12 carreras · individual · se elimina el puesto destino",
+      "esperado": "sin 500; 400 con motivo",
+      "obtenido": "{\"cambio 400 / borrar 204\":12} · con 500: 0 · 400 sin motivo: 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "12 carreras · masivo (3 usuarios) · se elimina el puesto destino",
+      "esperado": "sin 500; 400 con motivo",
+      "obtenido": "{\"cambio 400 / borrar 204\":12} · con 500: 0 · 400 sin motivo: 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "12 carreras · individual · se elimina el sede destino",
+      "esperado": "sin 500; 400 con motivo",
+      "obtenido": "{\"cambio 400 / borrar 204\":12} · con 500: 0 · 400 sin motivo: 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "12 carreras · masivo (3 usuarios) · se elimina el sede destino",
+      "esperado": "sin 500; 400 con motivo",
+      "obtenido": "{\"cambio 400 / borrar 204\":12} · con 500: 0 · 400 sin motivo: 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "12 carreras · individual · se elimina el area destino",
+      "esperado": "sin 500; 400 con motivo",
+      "obtenido": "{\"cambio 400 / borrar 204+204\":12} · con 500: 0 · 400 sin motivo: 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "12 carreras · masivo (3 usuarios) · se elimina el area destino",
+      "esperado": "sin 500; 400 con motivo",
+      "obtenido": "{\"cambio 400 / borrar 204+204\":12} · con 500: 0 · 400 sin motivo: 0",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-329",
+      "nombre": "Sin trabajadores con puesto huérfano",
+      "esperado": "0",
+      "obtenido": "0",
+      "resultado": "Aprobado"
+    }
+  ]
+}

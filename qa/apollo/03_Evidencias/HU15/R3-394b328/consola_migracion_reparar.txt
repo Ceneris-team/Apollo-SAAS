@@ -1,0 +1,28 @@
+## ANTES de 20261210130000_hu15_reparar_puestos_de_otra_area
+descuadrados | 5
+puestos_sin_area | 1
+usuarios | 9
+asignaciones | 2
+avances | 1
+## Aplicar
+NOTICE:  DEF-33: puesto "Empate 1 a 1" dividido; trabajadores del área "Mantenimiento" pasan a "Empate 1 a 1 (Mantenimiento)"
+NOTICE:  DEF-33: puesto "Inactivo QA" dividido; trabajadores del área "Mantenimiento" pasan a "Inactivo QA (Mantenimiento)"
+NOTICE:  DEF-33: puesto "Largo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" dividido; trabajadores del área "Mantenimiento" pasan a "Largo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 2"
+NOTICE:  DEF-33: puesto "Mayoria 3 a 1" dividido; trabajadores del área "Mantenimiento" pasan a "Mayoria 3 a 1 (Mantenimiento) 2"
+NOTICE:  DEF-33: puesto "Mayoria 3 a 1" dividido; trabajadores del área "Mantenimiento" pasan a "Mayoria 3 a 1 (Mantenimiento)"
+exit=0
+## DESPUÉS
+descuadrados | 0
+puestos_sin_area | 1
+usuarios | 9
+asignaciones | 4
+avances | 1
+mig.t1 | Operaciones | Mayoria 3 a 1
+mig.t2 | Operaciones | Mayoria 3 a 1
+mig.t3 | Operaciones | Mayoria 3 a 1
+mig.t4 | Mantenimiento | Mayoria 3 a 1 (Mantenimiento) 2
+mig.t5 | Operaciones | Empate 1 a 1
+mig.t6 | Mantenimiento | Empate 1 a 1 (Mantenimiento)
+mig.t7 | Mantenimiento | Un solo trabajador
+mig.t8 | Mantenimiento | Inactivo QA (Mantenimiento)
+mig.t9 | Mantenimiento | Largo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 2

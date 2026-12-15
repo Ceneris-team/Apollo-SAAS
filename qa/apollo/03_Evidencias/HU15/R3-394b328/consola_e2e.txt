@@ -1,0 +1,38 @@
+OK   CP-326 · Listado inicial de puestos → 4 filas
+INDICADORES: Organiza los puestos de trabajo por área para asignar las capacitaciones de cada trabajador. Nueva área Nuevo puesto Áreas 3 Puestos 4 Puestos que admiten trabajadores 3 
+OK   CP-326 · Indicadores: 3 áreas, 4 puestos, 3 admiten trabajadores → Organiza los puestos de trabajo por área para asignar las capacitaciones de cada trabajador. Nueva área Nuevo puesto Áreas 3 Puestos 4 Puestos que admiten trabajadores 3 
+OK   CP-326 · Aviso de puestos sin área → true
+OK   CP-314 · El alta solo ofrece áreas activas → Mantenimiento, Operaciones
+OK   CP-314 · Sin área no guarda → true
+OK   CP-314 · El puesto creado aparece dentro del área elegida → Electricista Mantenimiento 0 Activo
+OK   CP-314 · El filtro por área lo muestra → 2 filas
+OK   CP-319 · Eliminar un puesto con trabajadores no se permite → Cancelar / Desactivar puesto
+OK   CP-319 · Esc cierra sin cambios → Operario Operaciones 2 Activo
+OK   CP-319 · Ofrece desactivar y lo desactiva conservando los trabajadores → Operario Operaciones 2 Inactivo No admite trabajadores nuevos
+OK   CP-319 · Inactivo con trabajadores: solo informa → No se puede eliminar el puesto Operario tiene 2 trabajadores asignados. Ya está inactivo y conserva su historial. Cancelar Entendido
+OK   CP-319 · Editar deshabilitado en puesto inactivo → true
+OK   CP-319 · Reactivar → Operario Operaciones 2 Activo
+OK   CP-320 · Puesto sin trabajadores se elimina tras confirmar → 0 filas
+OK   CP-316 · Editar puesto con trabajadores: área bloqueada → deshabilitado=true
+OK   CP-326 · Pestaña Áreas → 3 · Operaciones 2 3 Activa
+OK   CP-321 · Área en uso: no se elimina y ofrece desactivar → No se puede eliminar el área Operaciones tiene 3 trabajadores asignados. Puedes desactivarla: deja de admitir trabajadores nuevos y conserva su historial. Cancelar Desactivar área
+OK   CP-321 · Sus puestos quedan «Área inactiva» → Soldador Mantenimiento 0 Área inactiva No admite trabajadores nuevos
+INDICADORES tras desactivar área: Organiza los puestos de trabajo por área para asignar las capacitaciones de cada trabajador. Nueva área Nuevo puesto Áreas 3 Puestos 4 Puestos que admiten trabajadores 2 
+OK   CP-326 · El indicador de puestos que admiten trabajadores baja → Organiza los puestos de trabajo por área para asignar las capacitaciones de cada trabajador. Nueva área Nuevo puesto Áreas 3 Puestos 4 Puestos que admiten trabajadores 2 
+OK   CP-326 · Filtro «No admiten trabajadores» → Puesto Antiguo, Soldador
+OK   CP-326 · Filtro «Admiten trabajadores» → 2
+OK   CP-326 · Filtro «Sin área» → 1
+OK   CP-326 · Buscar por área → 1
+OK   CP-326 · Sin resultados → 1
+OK   CP-326 · Limpiar filtros → 4
+OK   CP-322 · No ofrece áreas inactivas → Operaciones
+OK   CP-323 · Sin área elegida, el puesto está bloqueado → true
+OK   CP-323 · Solo ofrece los puestos del área elegida → Operario, Vigilante
+OK   CP-324 · El alta rápida crea y selecciona el puesto → Gruero
+OK   CP-323 · Al cambiar de área se limpia el puesto anterior → El área no tiene puestos activos
+OK   CP-324 · El puesto del alta rápida quedó en el área elegida → Gruero Operaciones 0 Activo
+OK   CP-317 · Crear «Produccion» existiendo «Producción» → 1 áreas en el listado
+OK   CP-326 · A 375 px la página no desborda → 0 px
+OK   CP-326 · Sin errores de JavaScript → 0
+
+34/34 verificaciones aprobadas

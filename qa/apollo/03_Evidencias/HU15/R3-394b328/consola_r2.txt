@@ -1,0 +1,38 @@
+OK   CP-317 · Crear área con ñ y tilde → 201
+OK   CP-317 · Área duplicada «Senalizacion 1ckw» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área duplicada «SEÑALIZACION 1ckw» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área duplicada «señalización   1ckw» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área duplicada «Señalización 1ckw» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Área duplicada «\tSeñalización 1ckw\t» → 409 Ya existe un área con ese nombre
+OK   CP-317 · Nombre parecido pero distinto no choca → 201
+OK   CP-317 · Otra empresa puede usar «Señalización» → 201
+OK   CP-317 · Puesto duplicado de «Operario»: «operário» → 409 Ya existe un puesto con ese nombre
+OK   CP-317 · Puesto duplicado de «Operario»: «OPERÁRIO» → 409 Ya existe un puesto con ese nombre
+OK   CP-317 · Puesto duplicado de «Operario»: «Operario » → 409 Ya existe un puesto con ese nombre
+OK   CP-317 · Puesto duplicado de «Operario»: «Óperario» → 409 Ya existe un puesto con ese nombre
+OK   CP-317 · Renombrar a sí mismo con otra forma (tilde/ñ/mayúsculas) → 200
+OK   CP-330 · PATCH areaId null → 400 Selecciona el área a la que pertenece el puesto
+OK   CP-330 · PATCH sin areaId conserva el área → 200 · Operaciones
+OK   CP-330 · PATCH areaId vacío → 400 Selecciona el área a la que pertenece el puesto
+OK   CP-329 · Eliminar puesto sin trabajadores → 204
+OK   CP-329 · Eliminar área sin puestos → 204
+OK   CP-329 · PATCH /puestos/:id-eliminado → 404 El puesto no existe en tu empresa
+OK   CP-329 · PATCH /puestos/:id-eliminado/desactivar → 404 El puesto no existe en tu empresa
+OK   CP-329 · PATCH /puestos/:id-eliminado/reactivar → 404 El puesto no existe en tu empresa
+OK   CP-329 · DELETE /puestos/:id-eliminado → 404 El puesto no existe en tu empresa
+OK   CP-329 · PATCH /areas/:id-eliminado → 404 El área no existe en tu empresa
+OK   CP-329 · PATCH /areas/:id-eliminado/desactivar → 404 El área no existe en tu empresa
+OK   CP-329 · PATCH /areas/:id-eliminado/reactivar → 404 El área no existe en tu empresa
+OK   CP-329 · DELETE /areas/:id-eliminado → 404 El área no existe en tu empresa
+OK   CP-329 · Alta de puesto en área eliminada → 400 El área seleccionada no existe en tu empresa
+OK   CP-329 · Alta de usuario con puesto eliminado → 400 El puesto seleccionado no existe en tu empresa
+OK   CP-329 · Cambio de puesto a puesto eliminado → 400 El puesto seleccionado no existe en tu empresa
+OK   CP-329 · Carga Excel: fila con puesto eliminado no frena las demás → 200 · creada · error
+OK   CP-329 · 12 carreras: cambio de puesto mientras se elimina el puesto → {"cambio 400 / borrar 204":12} · con 500: 0
+OK   CP-329 · 8 carreras: carga Excel mientras se elimina el puesto → {"carga 200 / borrar 204":8} · con 500: 0
+OK   CP-329 · Sin usuarios con puesto huérfano → 0
+OK   CP-325 · Asignar área a puesto antiguo con trabajadores de otra área → 409 El puesto tiene trabajadores asignados: no se puede mover a otra área · area_id=NULL
+OK   CP-325 · Asignar área a puesto antiguo cuyos trabajadores son de esa área → 200 · Mantenimiento
+OK   CP-325 · Descuadrados en la empresa tras las pruebas → 0
+
+36/36 verificaciones aprobadas

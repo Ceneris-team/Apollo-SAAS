@@ -1,0 +1,17 @@
+OK   CP-329 · Cambio individual a destino vigente → 200
+OK   CP-329 · Cambio masivo (3 usuarios) a destino vigente → 200
+OK   CP-329 · Individual · puesto destino ya eliminado → 400 El puesto seleccionado no existe en tu empresa
+OK   CP-329 · Masivo · puesto destino ya eliminado → 400 El puesto seleccionado no existe en tu empresa
+OK   CP-329 · Individual · área destino ya eliminado → 400 El área seleccionada no existe en tu empresa
+OK   CP-329 · Masivo · área destino ya eliminado → 400 El área seleccionada no existe en tu empresa
+OK   CP-329 · Individual · sede destino ya eliminado → 400 La sede seleccionada no existe en tu empresa
+OK   CP-329 · Masivo · sede destino ya eliminado → 400 La sede seleccionada no existe en tu empresa
+OK   CP-329 · 12 carreras · individual · se elimina el puesto destino → {"cambio 400 / borrar 204":12} · con 500: 0 · 400 sin motivo: 0
+OK   CP-329 · 12 carreras · masivo (3 usuarios) · se elimina el puesto destino → {"cambio 400 / borrar 204":12} · con 500: 0 · 400 sin motivo: 0
+OK   CP-329 · 12 carreras · individual · se elimina el sede destino → {"cambio 400 / borrar 204":12} · con 500: 0 · 400 sin motivo: 0
+OK   CP-329 · 12 carreras · masivo (3 usuarios) · se elimina el sede destino → {"cambio 400 / borrar 204":12} · con 500: 0 · 400 sin motivo: 0
+OK   CP-329 · 12 carreras · individual · se elimina el area destino → {"cambio 400 / borrar 204+204":12} · con 500: 0 · 400 sin motivo: 0
+OK   CP-329 · 12 carreras · masivo (3 usuarios) · se elimina el area destino → {"cambio 400 / borrar 204+204":12} · con 500: 0 · 400 sin motivo: 0
+OK   CP-329 · Sin trabajadores con puesto huérfano → 0
+
+15/15 verificaciones aprobadas

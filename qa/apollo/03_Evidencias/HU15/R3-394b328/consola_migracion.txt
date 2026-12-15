@@ -1,0 +1,55 @@
+## Escenario 'simple' · ANTES de 20261210120000
+area | Producción | 0
+area | Produccion | 0
+puesto | Técnico | 0
+puesto | Tecnico | 0
+## Aplicar 20261210120000_catalogos_nombre_sin_tildes (commit 394b328)
+exit=0
+## DESPUÉS
+area | Producción | 0
+area | Produccion (duplicado 2) | 0
+puesto | Técnico | 0
+puesto | Tecnico (duplicado 2) | 0
+## Índices
+areas_empresa_id_nombre_key
+puestos_empresa_id_nombre_key
+sedes_empresa_id_nombre_key
+
+## Escenario 'area' · ANTES de 20261210120000
+area | Producción | 0
+area | Produccion | 0
+area | Produccion (duplicado 2) | 0
+puesto | Técnico | 0
+puesto | Tecnico | 0
+## Aplicar 20261210120000_catalogos_nombre_sin_tildes (commit 394b328)
+exit=0
+## DESPUÉS
+area | Producción | 0
+area | Produccion (duplicado 3) | 0
+area | Produccion (duplicado 2) | 0
+puesto | Técnico | 0
+puesto | Tecnico (duplicado 2) | 0
+## Índices
+areas_empresa_id_nombre_key
+puestos_empresa_id_nombre_key
+sedes_empresa_id_nombre_key
+
+## Escenario 'puesto' · ANTES de 20261210120000
+area | Producción | 0
+area | Produccion | 0
+puesto | Técnico | 0
+puesto | Tecnico | 0
+puesto | Tecnico (duplicado 2) | 0
+## Aplicar 20261210120000_catalogos_nombre_sin_tildes (commit 394b328)
+exit=0
+## DESPUÉS
+area | Producción | 0
+area | Produccion (duplicado 2) | 0
+puesto | Técnico | 0
+puesto | Tecnico (duplicado 3) | 0
+puesto | Tecnico (duplicado 2) | 0
+## Índices
+areas_empresa_id_nombre_key
+puestos_empresa_id_nombre_key
+sedes_empresa_id_nombre_key
+
