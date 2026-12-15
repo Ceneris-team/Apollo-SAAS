@@ -29,6 +29,10 @@ import { esRol, INICIO } from './shared/lib/espacios'
 import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 import { useRutaActual } from './shared/lib/navegacion'
 import { GestionCursoPage } from './features/admin/capacitaciones/ResultadosCurso'
+import { PesosNotaPage } from './features/admin/capacitaciones/PesosNotaPage'
+import { FirmasPage } from './features/firmas/FirmasPage'
+import { CargaPagina } from './shared/components/ui/Carga'
+import { CargaCertificado } from './features/certificados/CargaCertificado'
 
 const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
@@ -42,21 +46,12 @@ const PracticaMotorPage = import.meta.env.DEV
 
 function Redirigir({ destino }: { destino: string }) {
   useEffect(() => window.location.replace(destino), [destino])
-  return (
-    <main className="ds-app grid min-h-screen place-items-center p-6" role="status">
-      Abriendo tu espacio…
-    </main>
-  )
+  return <CargaPagina mensaje="Abriendo tu espacio…" />
 }
 
 function RutaPrivada({ ruta }: { ruta: string }) {
   const { estado, usuario } = useVigilanteSesion()
-  if (estado === 'verificando')
-    return (
-      <main className="ds-app grid min-h-screen place-items-center p-6" role="status">
-        Verificando tu sesión…
-      </main>
-    )
+  if (estado === 'verificando') return <CargaPagina mensaje="Verificando tu sesión…" />
   if (estado === 'error')
     return (
       <main className="ds-app grid min-h-screen place-items-center p-6">
@@ -90,7 +85,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
   )
   if (consulta && new URLSearchParams(window.location.search).get('consulta') === '1')
     return (
-      <Suspense fallback={<p role="status">Cargando diapositivas…</p>}>
+      <Suspense fallback={<CargaPagina mensaje="Cargando diapositivas…" />}>
         <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
       </Suspense>
     )
@@ -111,7 +106,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
   )
   if (autorJuego)
     return (
-      <Suspense fallback={<p role="status">Cargando revisión…</p>}>
+      <Suspense fallback={<CargaPagina mensaje="Cargando revisión…" />}>
         <JuegoAutorPage
           key={autorJuego[2]}
           cursoId={autorJuego[1]}
@@ -134,13 +129,14 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       />
     )
   const curso = ruta.match(
-    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas|revision|resultados)$/i,
+    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas|nota|revision|resultados)$/i,
   )
   if (curso) {
     const [, espacio, id, seccion] = curso
     if (seccion === 'materiales') return <MaterialesPage key={id} cursoId={id} />
     if (seccion === 'capsulas') return <CapsulasPage key={id} cursoId={id} />
     if (seccion === 'preguntas') return <PreguntasPage key={id} cursoId={id} />
+    if (seccion === 'nota') return <PesosNotaPage key={id} cursoId={id} />
     if (seccion === 'revision' || seccion === 'resultados') {
       const rol = espacio === 'admin' ? 'ADMINISTRADOR_EMPRESA' : 'SUPERVISOR'
       if (seccion === 'resultados' && rol !== 'ADMINISTRADOR_EMPRESA')
@@ -155,6 +151,8 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       return <AdminDashboard />
     case '/admin/capacitaciones':
       return <CapacitacionesPage />
+    case '/admin/firmas':
+      return <FirmasPage key="admin" rol="ADMINISTRADOR_EMPRESA" />
     case '/admin/contenido-ia':
       return <CapacitacionesPage asistida />
     case '/admin/evaluacion':
@@ -189,6 +187,8 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       return <SuperadminInicio />
     case '/superadmin/empresas':
       return <EmpresasPage />
+    case '/superadmin/firmas':
+      return <FirmasPage key="superadmin" rol="SUPERADMIN" />
     case '/trabajador':
       return <MisCapacitacionesPage vista="inicio" />
     case '/trabajador/capacitaciones':
@@ -203,28 +203,25 @@ function RutaPrivada({ ruta }: { ruta: string }) {
 export default function App() {
   const ruta = useRutaActual()
   const certificado = ruta.match(/^\/certificados(?:\/([^/]+)(\/documento)?)?$/)
-  if (certificado)
+  if (certificado) {
+    const codigo =
+      certificado[1] ?? new URLSearchParams(window.location.search).get('codigo')?.trim() ?? ''
+    const documento = !!certificado[2]
     return (
-      <Suspense fallback={<p role="status">Cargando certificado…</p>}>
-        <CertificadoPage
-          codigo={
-            certificado[1] ??
-            new URLSearchParams(window.location.search).get('codigo')?.trim() ??
-            ''
-          }
-          documento={!!certificado[2]}
-        />
+      <Suspense fallback={<CargaCertificado documento={documento} />}>
+        <CertificadoPage key={`${ruta}:${codigo}`} codigo={codigo} documento={documento} />
       </Suspense>
     )
+  }
   if (PracticaMotorPage && ruta === '/dev/ht-17')
     return (
-      <Suspense fallback={<p role="status">Cargando la práctica…</p>}>
+      <Suspense fallback={<CargaPagina mensaje="Cargando la práctica…" />}>
         <PracticaMotorPage />
       </Suspense>
     )
   if (PracticaInteraccionPage && ruta === '/dev/ht-18')
     return (
-      <Suspense fallback={<p role="status">Cargando la práctica…</p>}>
+      <Suspense fallback={<CargaPagina mensaje="Cargando la práctica…" />}>
         <PracticaInteraccionPage />
       </Suspense>
     )

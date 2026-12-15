@@ -2,8 +2,10 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { z } from '@apollo/schemas';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
+import type { FirmaCertificado } from './emision';
 import { cargarLogoPng, normalizarFirma } from './imagenes';
 import { renderCertificadoPdf, type FirmaPlantilla } from './plantilla';
+import { urlVerificacion } from './url-verificacion';
 
 /** HU-57 (APO-262): firmantes de la empresa y vista previa de la plantilla. */
 
@@ -30,16 +32,6 @@ export const firmantesSchema = z
   .max(3, 'Puedes registrar hasta 3 firmantes.');
 
 export type FirmanteEntrada = z.infer<typeof firmantesSchema>[number];
-
-/** URL pública para verificar un certificado (va en el QR). */
-export function urlVerificacion(codigo: string) {
-  const base =
-    process.env.CERTIFICADOS_URL_BASE ||
-    (process.env.CLOUDFRONT_DOMAIN
-      ? `https://${process.env.CLOUDFRONT_DOMAIN}`
-      : 'http://localhost:5173');
-  return `${base.replace(/\/+$/, '')}/certificados/${codigo}`;
-}
 
 /** Datos de ejemplo de la vista previa: nunca de un trabajador real. */
 const CODIGO_EJEMPLO = '00000000-0000-4000-8000-000000000000';
@@ -123,7 +115,7 @@ export class ConfiguracionCertificadoService {
   /** Imágenes de las firmas de una empresa, por hash, para armar el PDF. */
   async firmasConImagen(
     empresaId: string,
-    firmas: readonly { nombre: string; cargo?: string | null; imagenSha256?: string | null }[],
+    firmas: readonly FirmaCertificado[],
   ): Promise<FirmaPlantilla[]> {
     const hashes = firmas.flatMap(({ imagenSha256 }) => (imagenSha256 ? [imagenSha256] : []));
     const imagenes = hashes.length
@@ -133,10 +125,14 @@ export class ConfiguracionCertificadoService {
         })
       : [];
     const porHash = new Map(imagenes.map(({ sha256, png }) => [sha256, new Uint8Array(png)]));
-    return firmas.map(({ nombre, cargo, imagenSha256 }) => ({
+    return firmas.map(({ nombre, cargo, imagenSha256, imagenUrl }) => ({
       nombre,
       cargo: cargo ?? null,
-      imagenPng: imagenSha256 ? (porHash.get(imagenSha256) ?? null) : null,
+      imagenPng: imagenUrl
+        ? Buffer.from(imagenUrl.slice('data:image/png;base64,'.length), 'base64')
+        : imagenSha256
+          ? (porHash.get(imagenSha256) ?? null)
+          : null,
     }));
   }
 

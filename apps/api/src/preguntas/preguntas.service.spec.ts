@@ -112,7 +112,7 @@ describe('HU26: servicio de preguntas', () => {
     const r = await servicio.listar(sesion, 'curso');
     expect(arg(db.capsula.findMany).where).toEqual({
       capacitacionId: 'curso',
-      OR: [{ tipo: 'VIDEO' }, { tipo: 'DIAPOSITIVAS', materialId: null }],
+      OR: [{ tipo: 'VIDEO' }, { tipo: 'DIAPOSITIVAS' }],
     });
     expect(r.version).toBe(4);
     expect(r.capsulasPantalla).toEqual([{ id: 'pantalla', titulo: 'Lectura', orden: 2 }]);
@@ -254,10 +254,28 @@ describe('HU26: servicio de preguntas', () => {
     expect(tx.pregunta.create).not.toHaveBeenCalled();
   });
 
-  it('CA2: rechaza anclar a una cápsula que no es de video o de otra capacitación', async () => {
+  it('CA2: rechaza anclar a una cápsula de diapositivas con un momento de video', async () => {
     tx.capsula.findFirst.mockResolvedValueOnce({
       ...capsulaVideo,
       tipo: 'DIAPOSITIVAS',
+      materialId: 'mat',
+      contenido: { desde: 1, hasta: 5 },
+    });
+    await expect(
+      servicio.crear(sesion, 'curso', {
+        ...unica,
+        capsulaId: 'cap',
+        segundo: 5,
+      }),
+    ).rejects.toThrow('no usa un momento de video');
+    expect(tx.pregunta.create).not.toHaveBeenCalled();
+  });
+
+  it('CA2: rechaza anclar a una cápsula de juego o de otra capacitación', async () => {
+    tx.capsula.findFirst.mockResolvedValueOnce({
+      ...capsulaVideo,
+      tipo: 'JUEGO',
+      contenido: {},
     });
     await expect(
       servicio.crear(sesion, 'curso', {
@@ -274,6 +292,34 @@ describe('HU26: servicio de preguntas', () => {
         segundo: 5,
       }),
     ).rejects.toThrow(NotFoundException);
+  });
+
+  /**
+   * DEF: antes de HU-25 el anclaje solo aceptaba pantallas propias, así que una
+   * pregunta que la IA ancló a una cápsula de diapositivas no se podía editar
+   * (400 «Selecciona una cápsula de video o una pantalla propia»).
+   */
+  it('CA2: editar una pregunta anclada a una cápsula de diapositivas conserva el anclaje', async () => {
+    tx.capsula.findFirst.mockResolvedValueOnce({
+      ...capsulaVideo,
+      tipo: 'DIAPOSITIVAS',
+      materialId: 'mat',
+      contenido: { desde: 1, hasta: 5 },
+    });
+    tx.pregunta.count.mockResolvedValueOnce(1);
+    await servicio.actualizar(sesion, 'curso', 'p1', {
+      ...unica,
+      capsulaId: 'cap',
+      segundo: null,
+    });
+    expect(tx.pregunta.updateMany).toHaveBeenCalledWith({
+      where: { id: 'p1', capacitacionId: 'curso' },
+      data: expect.objectContaining({
+        capsulaId: 'cap',
+        segundo: null,
+        editadaPorHumano: true,
+      }) as unknown,
+    });
   });
 
   it('CA2: al editar no se compara con su propio momento', async () => {

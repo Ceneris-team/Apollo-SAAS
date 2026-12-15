@@ -1,6 +1,9 @@
 .ht18-zona {
+  --ht18-borde-control: var(--muted-foreground, CanvasText);
   display: grid;
   gap: 1rem;
+  min-inline-size: 0;
+  container-type: inline-size;
   color: var(--foreground, CanvasText);
 }
 
@@ -8,22 +11,37 @@
   min-inline-size: 44px;
   min-block-size: 44px;
   padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--border, currentColor);
+  border-radius: 0.75rem;
+  border: 1px solid var(--ht18-borde-control);
   background: var(--card, Canvas);
   color: inherit;
   overflow-wrap: anywhere;
   text-align: start;
 }
 
-.ht18-control:focus-visible {
+.ht18-control:not([aria-disabled='true']) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .ht18-control:not([aria-disabled='true']):hover,
+  .ht18-respuesta:hover {
+    border-color: var(--accent-strong, Highlight);
+  }
+}
+
+.ht18-control:focus-visible,
+.ht18-respuesta:has(input:focus-visible),
+.ht18-enunciado:focus-visible {
   outline: 2px solid var(--accent-strong, Highlight);
   outline-offset: 2px;
 }
 
 .ht18-control[aria-pressed='true'],
-.ht18-control[data-sobre] {
+.ht18-control[data-sobre],
+.ht18-respuesta[data-elegida] {
   box-shadow: inset 0 0 0 2px var(--accent-strong, Highlight);
+  background: var(--curso-activo, var(--muted, Canvas));
 }
 
 .ht18-pieza {
@@ -40,9 +58,10 @@
 
 .ht18-seleccionar {
   flex: 1;
+  min-inline-size: 0;
 }
 
-.ht18-arrastrar {
+.ht18-pieza .ht18-arrastrar {
   flex: none;
   display: grid;
   place-items: center;
@@ -69,13 +88,53 @@
   flex: none;
 }
 
-.ht18-pareja-destino {
-  justify-content: space-between;
+.ht18-tablero-parejas,
+.ht18-tablero-clasificacion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1rem);
 }
 
-.ht18-pareja-destino > svg {
-  flex: none;
+.ht18-tablero-parejas h3 {
+  margin-block-end: 0.5rem;
   color: var(--muted-foreground, currentColor);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ht18-lista-parejas {
+  display: grid;
+  grid-auto-rows: minmax(clamp(7.5rem, 20cqi, 10rem), auto);
+  gap: 0.625rem;
+}
+
+.ht18-lista-parejas :is(.ht18-pieza, .ht18-destino) {
+  block-size: 100%;
+}
+
+.ht18-lista-parejas .ht18-pieza .ht18-arrastrar {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-end: 0.125rem;
+  background: transparent;
+  border-color: transparent;
+}
+
+.ht18-lista-parejas :is(.ht18-seleccionar, .ht18-destino) {
+  display: grid;
+  align-content: start;
+  padding: 0.75rem;
+  font-weight: 600;
+}
+
+.ht18-pareja {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.ht18-pareja .ht18-etiqueta {
+  flex-wrap: wrap;
 }
 
 .ht18-marca-pareja {
@@ -86,10 +145,14 @@
   block-size: 1.55rem;
   border: 1px solid currentColor;
   border-radius: 0.4rem;
-  color: var(--curso-acento, var(--accent-strong, currentColor));
+  color: var(--muted-foreground, currentColor);
   font-size: 0.75rem;
   font-weight: 700;
-  background: var(--curso-activo, var(--card, Canvas));
+  background: var(--curso-fondo, var(--muted, Canvas));
+}
+
+.ht18-marca-pareja[data-color='0'] {
+  color: var(--curso-acento, var(--accent-strong, currentColor));
 }
 
 .ht18-marca-pareja[data-color='1'] {
@@ -100,16 +163,138 @@
   color: var(--curso-correcta, var(--accent-strong, currentColor));
 }
 
-.ht18-opcion-pareja[data-asignada] .ht18-destino {
-  background: var(--curso-activo, var(--card, Canvas));
+.ht18-lista-parejas [data-asignada] :is(.ht18-seleccionar, .ht18-destino) {
+  background: var(--curso-activo, var(--muted, Canvas));
   border-style: solid;
+}
+
+.ht18-tablero-parejas:has([aria-pressed='true']) .ht18-destino {
+  border-color: var(--accent-strong, Highlight);
+}
+
+.ht18-avance {
+  display: grid;
+  gap: 0.375rem;
+  color: var(--muted-foreground, currentColor);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ht18-avance progress {
+  inline-size: 100%;
+  block-size: 0.5rem;
+  accent-color: var(--accent-strong, Highlight);
+}
+
+.ht18-decision {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+
+.ht18-enunciado {
+  inline-size: 100%;
+  margin-block-end: 1rem;
+  padding: clamp(0.875rem, 3vw, 1.5rem);
+  border: 1px solid var(--border, currentColor);
+  border-radius: 0.75rem;
+  background: var(--curso-panel, var(--muted, Canvas));
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.ht18-respuestas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: clamp(0.5rem, 2vw, 1rem);
+}
+
+.ht18-respuestas[data-binaria] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ht18-respuesta {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+  min-block-size: 5.75rem;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.625rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--ht18-borde-control);
+  border-radius: 0.75rem;
+  background: var(--card, Canvas);
+  cursor: pointer;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ht18-respuestas[data-binaria] .ht18-respuesta {
+  min-block-size: clamp(8rem, 24vw, 11rem);
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.ht18-respuestas[data-binaria] .ht18-etiqueta {
+  flex-direction: column;
+}
+
+.ht18-respuestas[data-binaria] .ht18-etiqueta svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.ht18-indicador-respuesta {
+  display: grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 1px solid var(--ht18-borde-control);
+  border-radius: 50%;
+}
+
+.ht18-respuestas[data-binaria] .ht18-indicador-respuesta {
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+}
+
+.ht18-respuesta[data-elegida] .ht18-indicador-respuesta {
+  border-color: currentColor;
+  color: var(--accent-strong, Highlight);
+}
+
+.ht18-accion {
+  justify-self: start;
+  min-block-size: 44px;
+}
+
+.ht18-tablero-clasificacion .ht18-control,
+.ht18-fila-destino .ht18-control {
+  min-block-size: 3.5rem;
 }
 
 .ht18-fila-destino {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, auto);
   gap: 0.5rem;
   border-radius: 0.55rem;
+}
+
+@container (max-width: 30rem) {
+  .ht18-accion {
+    inline-size: 100%;
+  }
+
+  .ht18-fila-destino .ht18-destino {
+    max-inline-size: 5.5rem;
+    padding-inline: 0.5rem;
+    text-align: center;
+  }
 }
 
 .ht18-fila-destino[data-sobre] {

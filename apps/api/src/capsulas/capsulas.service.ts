@@ -123,7 +123,7 @@ export class CapsulasService {
   private async mutar(
     s: UsuarioSesion,
     cursoId: string,
-    version: number | undefined,
+    version: number | null | undefined,
     cambio: (tx: Tx) => Promise<void>,
   ) {
     await this.db.$transaction(async (tx) => {
@@ -131,7 +131,9 @@ export class CapsulasService {
         where: {
           id: cursoId,
           estado: { in: [...ESTADOS_EDITABLES] },
-          ...(version === undefined ? {} : { versionCapsulas: version }),
+          // DEF-98: sin versión no se comprueba la concurrencia; un `null` nunca
+          // debe llegar a Prisma (lo rechaza el DTO), pero aquí tampoco pasa.
+          ...(version == null ? {} : { versionCapsulas: version }),
         },
         data: { versionCapsulas: { increment: 1 } },
       });
@@ -235,7 +237,8 @@ export class CapsulasService {
       const r = await tx.capsula.updateMany({
         where: { id, capacitacionId: cursoId },
         data: {
-          ...(dto.titulo === undefined ? {} : { titulo: dto.titulo }),
+          // DEF-98: `titulo` no admite nulo en la base; el DTO ya rechaza el null.
+          ...(dto.titulo == null ? {} : { titulo: dto.titulo }),
           ...(dto.descripcion === undefined ? {} : { descripcion: dto.descripcion }),
           materialId,
           contenido,

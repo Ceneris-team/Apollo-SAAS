@@ -18,7 +18,7 @@ export const MSJ_FECHA_INVALIDA = 'La fecha límite no es una fecha válida.';
 
 const aTexto = (fecha: Date | null) => (fecha ? fecha.toISOString().slice(0, 10) : null);
 
-function fechaValida(texto: string) {
+export function fechaValida(texto: string) {
   const d = new Date(`${texto}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === texto;
 }

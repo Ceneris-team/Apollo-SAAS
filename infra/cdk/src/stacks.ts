@@ -265,6 +265,7 @@ export interface ComputeStackProps extends ApolloStackProps {
   repoRoot: string
   clientAssetsPath: string
   mediaHls?: MediaHlsSigningProps
+  contenidoIa?: { url: string; modelo: string; apiKeySecretArn?: string }
   /** HT-25: Sentry y destinatarios de las alertas. Todo es opcional. */
   observability?: ObservabilityProps
 }
@@ -409,6 +410,30 @@ export class ComputeStack extends Stack {
         : {}),
     }
 
+    const entornoGateway = {
+      AI_GATEWAY_PROVIDER: process.env.AI_GATEWAY_PROVIDER || 'bedrock',
+      AI_GATEWAY_MODEL_ID: process.env.AI_GATEWAY_MODEL_ID ?? '',
+      AI_GATEWAY_PROMPT_CACHING: process.env.AI_GATEWAY_PROMPT_CACHING || 'true',
+      AI_GATEWAY_INPUT_USD_PER_MILLION: process.env.AI_GATEWAY_INPUT_USD_PER_MILLION ?? '',
+      AI_GATEWAY_OUTPUT_USD_PER_MILLION: process.env.AI_GATEWAY_OUTPUT_USD_PER_MILLION ?? '',
+      AI_GATEWAY_CACHE_READ_USD_PER_MILLION:
+        process.env.AI_GATEWAY_CACHE_READ_USD_PER_MILLION ?? '',
+      AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION:
+        process.env.AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION ?? '',
+    }
+    const entornoIa: Record<string, string> = props.contenidoIa
+      ? {
+          CAPACITACION_IA_URL: props.contenidoIa.url,
+          CAPACITACION_IA_MODELO: props.contenidoIa.modelo,
+        }
+      : {}
+    const apiKeyIa = props.contenidoIa?.apiKeySecretArn
+      ? secretsmanager.Secret.fromSecretCompleteArn(
+          this,
+          'ContenidoIaApiKey',
+          props.contenidoIa.apiKeySecretArn,
+        )
+      : undefined
     const apiTask = new ecs.FargateTaskDefinition(this, 'ApiTask', {
       cpu: 512,
       memoryLimitMiB: 1024,
@@ -448,15 +473,8 @@ export class ComputeStack extends Stack {
       workingDirectory: '/repo/apps/api',
       environment: {
         ...baseEnvironment,
-        AI_GATEWAY_PROVIDER: process.env.AI_GATEWAY_PROVIDER || 'bedrock',
-        AI_GATEWAY_MODEL_ID: process.env.AI_GATEWAY_MODEL_ID ?? '',
-        AI_GATEWAY_PROMPT_CACHING: process.env.AI_GATEWAY_PROMPT_CACHING || 'true',
-        AI_GATEWAY_INPUT_USD_PER_MILLION: process.env.AI_GATEWAY_INPUT_USD_PER_MILLION ?? '',
-        AI_GATEWAY_OUTPUT_USD_PER_MILLION: process.env.AI_GATEWAY_OUTPUT_USD_PER_MILLION ?? '',
-        AI_GATEWAY_CACHE_READ_USD_PER_MILLION:
-          process.env.AI_GATEWAY_CACHE_READ_USD_PER_MILLION ?? '',
-        AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION:
-          process.env.AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION ?? '',
+        ...entornoGateway,
+        ...entornoIa,
         PORT: '3000',
         SQS_WORKER_ENABLED: 'false',
         MATERIALES_WORKER: 'false',
@@ -490,17 +508,18 @@ export class ComputeStack extends Stack {
       ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
     )
     apiContainer.addSecret('JWT_ACCESS_SECRET', ecs.Secret.fromSecretsManager(jwtSecret))
+    if (apiKeyIa)
+      apiContainer.addSecret('CAPACITACION_IA_API_KEY', ecs.Secret.fromSecretsManager(apiKeyIa))
     props.data.uploadsBucket.grantReadWrite(apiTask.taskRole)
     props.data.materialsBucket.grantReadWrite(apiTask.taskRole)
     props.data.jobsQueue.grantSendMessages(apiTask.taskRole)
-    apiTask.taskRole.addToPrincipalPolicy(
-      new iam.PolicyStatement({
-        actions: ['bedrock:InvokeModel'],
-        resources: [
-          `arn:${Stack.of(this).partition}:bedrock:${Stack.of(this).region}::foundation-model/*`,
-        ],
-      }),
-    )
+    const invocarModeloIa = new iam.PolicyStatement({
+      actions: ['bedrock:InvokeModel'],
+      resources: [
+        `arn:${Stack.of(this).partition}:bedrock:${Stack.of(this).region}::foundation-model/*`,
+      ],
+    })
+    apiTask.taskRole.addToPrincipalPolicy(invocarModeloIa)
 
     const apiService = new ecs.FargateService(this, 'ApiService', {
       cluster,
@@ -552,6 +571,8 @@ export class ComputeStack extends Stack {
       command: ['node', 'dist/worker.js'],
       environment: {
         ...baseEnvironment,
+        ...entornoGateway,
+        ...entornoIa,
         SQS_WORKER_ENABLED: 'true',
         MATERIALES_WORKER: 'true',
         RENDER_WORKER: 'true',
@@ -572,10 +593,13 @@ export class ComputeStack extends Stack {
       ecs.Secret.fromSecretsManager(runtimeDatabaseSecret, 'password'),
     )
     workerContainer.addSecret('JWT_ACCESS_SECRET', ecs.Secret.fromSecretsManager(jwtSecret))
+    if (apiKeyIa)
+      workerContainer.addSecret('CAPACITACION_IA_API_KEY', ecs.Secret.fromSecretsManager(apiKeyIa))
     props.data.uploadsBucket.grantReadWrite(workerTask.taskRole)
     props.data.materialsBucket.grantReadWrite(workerTask.taskRole)
     videoOutputsBucket.grantRead(workerTask.taskRole)
     props.data.jobsQueue.grantConsumeMessages(workerTask.taskRole)
+    workerTask.taskRole.addToPrincipalPolicy(invocarModeloIa)
     // DEF-57: lee la DLQ para registrar cada fallo en trabajos_async. Los mensajes de
     // trabajos fallidos quedan para soporte (lectura y redrive) durante 14 días; solo
     // borra los de trabajos que sí terminaron (entregas duplicadas).

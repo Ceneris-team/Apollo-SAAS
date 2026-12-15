@@ -3,6 +3,21 @@ import { agregarError, IdSchema, TextoSchema, validarIdsUnicos } from './comun.j
 
 const SegundoSchema = z.number().finite().nonnegative()
 
+export const ReferenciaFuenteSchema = z
+  .object({
+    slideNumber: z.number().int().positive().optional(),
+    videoTimestampStart: SegundoSchema.optional(),
+    videoTimestampEnd: SegundoSchema.optional(),
+  })
+  .strict()
+  .refine(
+    ({ videoTimestampStart, videoTimestampEnd }) =>
+      videoTimestampStart === undefined ||
+      videoTimestampEnd === undefined ||
+      videoTimestampEnd > videoTimestampStart,
+    { path: ['videoTimestampEnd'], message: 'El fin del fragmento debe ser posterior al inicio.' },
+  )
+
 // Usa los nombres del contrato AICapsuleGenerationOutput del paquete shared.
 export const PreguntaSchema = z
   .object({
@@ -16,10 +31,18 @@ export const PreguntaSchema = z
     correctOptionIds: z.array(IdSchema).min(1).max(5),
     explanation: TextoSchema.max(1000),
     videoSecond: SegundoSchema.optional(),
+    sourceReference: ReferenciaFuenteSchema.optional(),
   })
   .strict()
   .superRefine((pregunta, ctx) => {
     const opciones = validarIdsUnicos(pregunta.options, 'options', ctx)
+    const textos = new Set<string>()
+    pregunta.options.forEach(({ text }, indice) => {
+      const normalizado = text.toLowerCase().replace(/\s+/g, ' ')
+      if (textos.has(normalizado))
+        agregarError(ctx, ['options', indice, 'text'], 'La opción está repetida.')
+      textos.add(normalizado)
+    })
     const correctas = new Set<string>()
     pregunta.correctOptionIds.forEach((id, indice) => {
       const ruta = ['correctOptionIds', indice]
@@ -42,6 +65,9 @@ export const PreguntaSchema = z
     if (pregunta.type === 'VERDADERO_FALSO' && pregunta.options.length !== 2) {
       agregarError(ctx, ['options'], 'Verdadero o falso requiere exactamente dos opciones.')
     }
+    if (pregunta.type === 'VERDADERO_FALSO' && (!textos.has('verdadero') || !textos.has('falso'))) {
+      agregarError(ctx, ['options'], 'Usa las opciones Verdadero y Falso.')
+    }
   })
 
 export const EscenarioBaseSchema = z
@@ -52,21 +78,6 @@ export const EscenarioBaseSchema = z
       .min(2),
   })
   .strict()
-
-const ReferenciaFuenteSchema = z
-  .object({
-    slideNumber: z.number().int().positive().optional(),
-    videoTimestampStart: SegundoSchema.optional(),
-    videoTimestampEnd: SegundoSchema.optional(),
-  })
-  .strict()
-  .refine(
-    ({ videoTimestampStart, videoTimestampEnd }) =>
-      videoTimestampStart === undefined ||
-      videoTimestampEnd === undefined ||
-      videoTimestampEnd > videoTimestampStart,
-    { path: ['videoTimestampEnd'], message: 'El fin del fragmento debe ser posterior al inicio.' },
-  )
 
 export const CapsulaTeoriaSchema = z
   .object({

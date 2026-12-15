@@ -10,7 +10,13 @@ import {
 import type { CollisionDetection } from '@dnd-kit/core'
 import { useId } from 'react'
 import type { ReactNode } from 'react'
-import { anuncios, instrucciones, instruccionesArrastre } from './anuncios'
+import {
+  anuncios,
+  colocada,
+  instrucciones as instruccionesGenerales,
+  instruccionesArrastre,
+  sinDestino,
+} from './anuncios'
 import { InteraccionContext } from './tipos'
 import type { MoverElemento } from './tipos'
 import { coordenadasTeclado } from './useAtajosTeclado'
@@ -28,10 +34,14 @@ const detectarDestino: CollisionDetection = (args) =>
 
 export function ZonaJuego({
   etiqueta,
+  instrucciones = instruccionesGenerales,
+  restaurarFocoArrastre = true,
   onMover,
   children,
 }: {
   etiqueta: string
+  instrucciones?: string
+  restaurarFocoArrastre?: boolean
   onMover: MoverElemento
   children: ReactNode
 }) {
@@ -57,12 +67,19 @@ export function ZonaJuego({
       sensors={sensores}
       collisionDetection={detectarDestino}
       accessibility={{
+        restoreFocus: restaurarFocoArrastre,
         announcements: anuncios,
         screenReaderInstructions: { draggable: instruccionesArrastre },
       }}
       onDragStart={() => control.cancelar(false)}
       onDragEnd={({ active, over }) => {
-        if (over) onMover(String(active.id), String(over.id))
+        if (!over) {
+          control.anunciar(sinDestino)
+          return
+        }
+        if (onMover(String(active.id), String(over.id)) !== false) {
+          control.anunciar(colocada(active.data.current?.etiqueta, over.data.current?.etiqueta))
+        }
       }}
     >
       <InteraccionContext.Provider value={control}>

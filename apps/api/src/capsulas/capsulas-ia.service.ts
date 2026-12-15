@@ -100,6 +100,20 @@ function salidaCapsulasSchema(duracionVideo: number, minimo: number, maximo: num
             path: ['capsulas', indice, 'questions', 0, 'videoSecond'],
             message: 'La pregunta debe aparecer dentro de su fragmento.',
           });
+        const sr = pregunta?.sourceReference;
+        if (
+          sr?.videoTimestampStart === undefined ||
+          sr?.videoTimestampEnd === undefined ||
+          sr.videoTimestampStart < inicio ||
+          sr.videoTimestampEnd > fin ||
+          sr.videoTimestampEnd <= sr.videoTimestampStart
+        )
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['capsulas', indice, 'questions', 0, 'sourceReference'],
+            message:
+              'Cada pregunta requiere sourceReference con videoTimestampStart y videoTimestampEnd dentro de su fragmento.',
+          });
         anterior = fin;
       }
       if (
@@ -236,6 +250,7 @@ export class CapsulasIaService {
                 'Coloca los cortes en pausas o cambios de tema observables en los segmentos temporizados.',
                 'Devuelve JSON con { "capsulas": [...] }. Cada cápsula debe incluir title, sourceReference.videoTimestampStart, sourceReference.videoTimestampEnd, summaryText, exactamente una pregunta en questions y scenarios: [].',
                 'La pregunta debe ser OPCION_UNICA, con una respuesta correcta, distractores plausibles y explicación basada solo en la transcripción. Incluye videoSecond dentro del fragmento.',
+                'En cada pregunta incluye sourceReference con videoTimestampStart y videoTimestampEnd indicando el tramo exacto de la transcripción dentro del fragmento que la origina.',
                 'No inventes información que no aparezca en la transcripción. No agregues texto fuera del JSON.',
               ].join(' '),
             },
@@ -327,6 +342,14 @@ export class CapsulasIaService {
           });
           const pregunta = capsula.questions[0];
           const segundo = pregunta.videoSecond ?? inicioSeg + (finSeg - inicioSeg) * 0.8;
+          const srcInicio = pregunta.sourceReference?.videoTimestampStart ?? inicioSeg;
+          const srcFin = pregunta.sourceReference?.videoTimestampEnd ?? finSeg;
+          const textoFuente = transcripcion.data
+            .filter((seg) => seg.finSeg > srcInicio && seg.inicioSeg < srcFin)
+            .map((seg) => seg.texto)
+            .join(' ')
+            .trim()
+            .slice(0, 1500);
           const opciones = opcionesPregunta({
             tipo: 'OPCION_UNICA',
             opciones: pregunta.options.map((opcion) => ({
@@ -347,6 +370,12 @@ export class CapsulasIaService {
               explicacion: pregunta.explanation,
               segundo,
               orden: totalPreguntas + indice + 1,
+              fuente: {
+                tipo: 'VIDEO',
+                inicioSeg: srcInicio,
+                finSeg: srcFin,
+                ...(textoFuente ? { texto: textoFuente } : {}),
+              } as Prisma.InputJsonValue,
             },
           });
         }

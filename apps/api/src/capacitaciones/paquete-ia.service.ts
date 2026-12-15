@@ -85,21 +85,39 @@ export class PaqueteIaService implements OnModuleInit {
       throw new ConflictException('Solo puedes generar contenido en un borrador.');
 
     await this.validarMaterialesListos(curso.id, curso.empresaId);
-    const previa = await this.db.generacionPaqueteIa.findFirst({
-      where: { capacitacionId, estado: { in: ['PENDIENTE', 'PROCESANDO'] } },
-      select: { id: true },
-    });
-    if (previa) throw new ConflictException('Ya hay una generación en curso.');
 
     let generacion: { id: string };
     try {
-      generacion = await this.db.generacionPaqueteIa.create({
-        data: {
-          empresaId: curso.empresaId,
-          capacitacionId: curso.id,
-          usuarioId: sesion.id,
-        },
-        select: { id: true },
+      generacion = await this.db.$transaction(async (tx) => {
+        const [actual] = await tx.$queryRaw<{ estado: string }[]>`
+          SELECT estado::text AS estado FROM capacitaciones
+          WHERE id = ${curso.id}::uuid AND empresa_id = ${curso.empresaId}::uuid
+          AND (${sesion.rol}::text <> 'SUPERVISOR' OR creado_por_id = ${sesion.id}::uuid)
+          FOR UPDATE`;
+        if (!actual) throw new NotFoundException('La capacitación no existe o no tienes acceso.');
+        if (!(ESTADOS_EDITABLES as readonly string[]).includes(actual.estado))
+          throw new ConflictException('Solo puedes generar contenido en un borrador.');
+
+        const previa = await tx.generacionPaqueteIa.findFirst({
+          where: {
+            empresaId: curso.empresaId,
+            capacitacionId: curso.id,
+            estado: { in: ['PENDIENTE', 'PROCESANDO', 'COMPLETADO'] },
+          },
+          orderBy: { actualizadoEn: 'desc' },
+          select: { estado: true },
+        });
+        if (previa)
+          throw new ConflictException(
+            previa.estado === 'COMPLETADO'
+              ? 'Esta capacitación ya tiene un paquete generado. Puedes editar el contenido del borrador.'
+              : 'Ya hay una generación en curso.',
+          );
+
+        return tx.generacionPaqueteIa.create({
+          data: { empresaId: curso.empresaId, capacitacionId: curso.id, usuarioId: sesion.id },
+          select: { id: true },
+        });
       });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002')
@@ -221,7 +239,7 @@ export class PaqueteIaService implements OnModuleInit {
           referencia: generacionId,
         });
         const paquete = await this.generar(curso.id, empresaId, usuarioId, fuentes);
-        await this.guardarPaquete(entrada, paquete);
+        await this.guardarPaquete(entrada, paquete, materiales);
       } catch (error) {
         if (consumo) await this.creditos.devolver(consumo.id);
         if (error instanceof ErrorGeneracionInvalida) {
@@ -258,7 +276,7 @@ export class PaqueteIaService implements OnModuleInit {
         if (material.transcripcionEstado !== 'LISTO' || !Array.isArray(material.transcripcion))
           throw new ConflictException(`El video "${material.nombre}" aún no tiene transcripción.`);
         texto = material.transcripcion
-          .map((segmento) => {
+          .flatMap((segmento) => {
             const dato = jsonObjeto(segmento as Prisma.JsonValue);
             if (
               !dato ||
@@ -271,7 +289,8 @@ export class PaqueteIaService implements OnModuleInit {
               throw new ConflictException(
                 `La transcripción del video "${material.nombre}" tiene frases sin marcas de tiempo válidas.`,
               );
-            return `[${dato.inicioSeg}-${dato.finSeg}s] ${dato.texto}`;
+            const frase = dato.texto.trim();
+            return frase ? [`[${dato.inicioSeg}-${dato.finSeg}s] ${frase}`] : [];
           })
           .join('\n');
       } else {
@@ -318,7 +337,10 @@ export class PaqueteIaService implements OnModuleInit {
       if (!dato || typeof dato !== 'object' || !('paginas' in dato) || !Array.isArray(dato.paginas))
         throw new ConflictException('El texto extraído del documento tiene un formato inválido.');
       return dato.paginas
-        .map((pagina, indice) => `Diapositiva ${indice + 1}: ${String(pagina ?? '')}`)
+        .flatMap((pagina, indice) => {
+          const texto = typeof pagina === 'string' ? pagina.trim() : '';
+          return texto ? [`Diapositiva ${indice + 1}: ${texto}`] : [];
+        })
         .join('\n');
     } finally {
       await rm(carpeta, { recursive: true, force: true });
@@ -345,6 +367,7 @@ export class PaqueteIaService implements OnModuleInit {
             'Cada cápsula debe referir a un materialId de entrada, tener título, resumen y preguntas de opción única con una sola respuesta correcta.',
             'En videos conserva las marcas de tiempo de las frases fuente. Incluye video.inicioSeg y video.finSeg dentro de la duración indicada y apóyate en esos timecodes; cada pregunta debe quedar dentro de su fragmento.',
             'Para PDF/PPT/PPTX incluye diapositivas.desde y diapositivas.hasta dentro del total de páginas.',
+            'Cada pregunta debe incluir sourceReference: si la cápsula es de video, { videoTimestampStart, videoTimestampEnd } dentro del fragmento de la cápsula; si la cápsula es de diapositivas, { slideNumber } dentro de [desde, hasta].',
             'Los escenarios contienen una situación y opciones con consecuencias, sin afirmar una opción correcta si el material no lo indica.',
             'Los juegos sugeridos deben ser actividades de ordenar de 3 a 10 pasos, y solo pueden ordenar acciones que el material describa explícitamente.',
             'No agregues texto fuera del JSON.',
@@ -452,6 +475,36 @@ export class PaqueteIaService implements OnModuleInit {
             message: 'La pregunta quedó fuera de su fragmento de video.',
           });
         }
+        const sr = pregunta.sourceReference;
+        if (capsula.video) {
+          if (
+            sr?.videoTimestampStart === undefined ||
+            sr?.videoTimestampEnd === undefined ||
+            sr.videoTimestampStart < capsula.video.inicioSeg ||
+            sr.videoTimestampEnd > capsula.video.finSeg ||
+            sr.videoTimestampEnd <= sr.videoTimestampStart
+          ) {
+            contexto.addIssue({
+              code: 'custom',
+              path: ['capsulas', indiceCapsula, 'preguntas', indicePregunta, 'sourceReference'],
+              message:
+                'Cada pregunta de video requiere sourceReference con videoTimestampStart y videoTimestampEnd dentro del fragmento.',
+            });
+          }
+        } else if (capsula.diapositivas) {
+          if (
+            sr?.slideNumber === undefined ||
+            sr.slideNumber < capsula.diapositivas.desde ||
+            sr.slideNumber > capsula.diapositivas.hasta
+          ) {
+            contexto.addIssue({
+              code: 'custom',
+              path: ['capsulas', indiceCapsula, 'preguntas', indicePregunta, 'sourceReference'],
+              message:
+                'Cada pregunta de diapositivas requiere sourceReference.slideNumber dentro del rango de la cápsula.',
+            });
+          }
+        }
       }
     }
   }
@@ -459,7 +512,11 @@ export class PaqueteIaService implements OnModuleInit {
   private async guardarPaquete(
     entrada: z.infer<typeof payloadTrabajoSchema>,
     paquete: PaqueteCapacitacionIa,
+    materiales: MaterialFuente[] = [],
   ) {
+    const transcripciones = new Map<string, Prisma.JsonValue | null>(
+      materiales.map((m) => [m.id, m.transcripcion]),
+    );
     await this.db.$transaction(async (tx) => {
       const curso = await tx.capacitacion.findFirst({
         where: {
@@ -537,6 +594,42 @@ export class PaqueteIaService implements OnModuleInit {
         for (const pregunta of propuesta.preguntas) {
           const segundo =
             propuesta.video && pregunta.videoSecond !== undefined ? pregunta.videoSecond : null;
+          let fuentePregunta: Prisma.InputJsonValue | undefined;
+          if (propuesta.video) {
+            const srcInicio =
+              pregunta.sourceReference?.videoTimestampStart ?? propuesta.video.inicioSeg;
+            const srcFin = pregunta.sourceReference?.videoTimestampEnd ?? propuesta.video.finSeg;
+            const segs = transcripciones.get(propuesta.materialId);
+            const textoFuente = Array.isArray(segs)
+              ? segs
+                  .map((s) => jsonObjeto(s as Prisma.JsonValue))
+                  .filter(
+                    (d): d is Record<string, unknown> =>
+                      !!d &&
+                      typeof d.texto === 'string' &&
+                      typeof d.inicioSeg === 'number' &&
+                      typeof d.finSeg === 'number' &&
+                      d.finSeg > srcInicio &&
+                      d.inicioSeg < srcFin,
+                  )
+                  .map((d) => String(d.texto))
+                  .join(' ')
+                  .trim()
+                  .slice(0, 1500)
+              : '';
+            fuentePregunta = {
+              tipo: 'VIDEO',
+              inicioSeg: srcInicio,
+              finSeg: srcFin,
+              ...(textoFuente ? { texto: textoFuente } : {}),
+            } as Prisma.InputJsonValue;
+          } else if (propuesta.diapositivas && pregunta.sourceReference?.slideNumber) {
+            fuentePregunta = {
+              tipo: 'DIAPOSITIVA',
+              materialId: propuesta.materialId,
+              numero: pregunta.sourceReference.slideNumber,
+            } as Prisma.InputJsonValue;
+          }
           const opciones = opcionesPregunta({
             tipo: 'OPCION_UNICA',
             opciones: pregunta.options.map((opcion) => ({
@@ -557,6 +650,7 @@ export class PaqueteIaService implements OnModuleInit {
               explicacion: pregunta.explanation,
               segundo,
               orden: ++ordenPregunta,
+              ...(fuentePregunta ? { fuente: fuentePregunta } : {}),
             },
           });
         }

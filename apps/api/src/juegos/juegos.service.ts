@@ -9,6 +9,7 @@ import {
   evaluateGame,
   gameContractSchema,
   normalizeEvaluationContent,
+  orderGame,
   publicEvaluationContent,
   z,
 } from '@apollo/schemas';
@@ -43,6 +44,19 @@ function entrada<T>(parse: () => T): T {
       [issue.path.join('.'), issue.message].filter(Boolean).join(' · '),
     );
   }
+}
+
+function conPasosDeRevision<T>(resultado: T, contenido: unknown) {
+  const orden = orderGame.schema.safeParse(contenido);
+  if (
+    !orden.success ||
+    typeof resultado !== 'object' ||
+    resultado === null ||
+    Array.isArray(resultado)
+  )
+    return resultado;
+  const pasos = orden.data.data.steps.map(({ id, texto }) => ({ id, texto }));
+  return { ...resultado, pasos };
 }
 
 @Injectable()
@@ -99,7 +113,12 @@ export class JuegosService {
     answer: unknown,
   ) {
     const contenido = await this.contenidoParaVistaPrevia(s, cursoId, capsulaId, revisionId);
-    return { resultado: entrada(() => evaluateGame(contenido, answer)) };
+    return {
+      resultado: conPasosDeRevision(
+        entrada(() => evaluateGame(contenido, answer)),
+        contenido,
+      ),
+    };
   }
 
   private async contenidoParaVistaPrevia(
@@ -266,7 +285,9 @@ export class JuegosService {
       revisionId: revision.id,
       payload: publicEvaluationContent(gameContractSchema.parse(revision.contenido)),
       ...(desde ? { intento: desde.toISOString() } : {}),
-      ...(anterior ? { resultadoAnterior: anterior.resultado } : {}),
+      ...(anterior
+        ? { resultadoAnterior: conPasosDeRevision(anterior.resultado, anterior.revision.contenido) }
+        : {}),
     };
   }
 
@@ -285,7 +306,12 @@ export class JuegosService {
         ...(desde ? { completadoEn: { gte: desde } } : {}),
       },
       orderBy: [{ completadoEn: 'desc' }, { id: 'desc' }],
-      select: { id: true, revisionId: true, resultado: true },
+      select: {
+        id: true,
+        revisionId: true,
+        resultado: true,
+        revision: { select: { contenido: true } },
+      },
     });
   }
 
@@ -326,7 +352,7 @@ export class JuegosService {
           return {
             intentoId: anterior.id,
             revisionId: anterior.revisionId,
-            resultado: anterior.resultado,
+            resultado: conPasosDeRevision(anterior.resultado, anterior.revision.contenido),
           };
       }
       const datosResultado = {
@@ -362,7 +388,11 @@ export class JuegosService {
           },
         });
       }
-      return { intentoId: intento.id, revisionId, resultado: intento.resultado };
+      return {
+        intentoId: intento.id,
+        revisionId,
+        resultado: conPasosDeRevision(intento.resultado, revision.contenido),
+      };
     });
   }
 }
