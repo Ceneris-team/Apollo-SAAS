@@ -1,0 +1,3 @@
+// Playwright HT-13. PW_TEST = playwright/test.js; HT13_SALIDA = carpeta de evidencias. Cliente servido con «vite» en el mismo commit.
+const {defineConfig,devices}=require(process.env.PW_TEST),s=process.env.HT13_SALIDA,c={locale:'es-PE',timezoneId:'America/Lima',baseURL:'http://localhost:8613',channel:'msedge'}
+module.exports=defineConfig({testDir:__dirname,testMatch:'qa_ht13_ui.spec.cjs',workers:1,timeout:120000,expect:{timeout:15000},outputDir:process.env.HT13_TMP,reporter:[['list'],['html',{outputFolder:s+'/playwright-html',open:'never'}],['json',{outputFile:s+'/playwright-resultados.json'}]],projects:[{name:'Laptop · Edge',use:{...c,viewport:{width:1366,height:768}}},{name:'Pixel 7 · Edge',use:{...devices['Pixel 7'],...c}}]})
