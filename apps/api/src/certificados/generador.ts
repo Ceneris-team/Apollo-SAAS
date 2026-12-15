@@ -95,7 +95,29 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
     );
     // Otro proceso lo tomó primero: se sigue con el siguiente.
     if (!tomado.count) return true;
-    await this.generar(pendiente.id, token, pendiente.pdfIntentos + 1);
+    const intento = pendiente.pdfIntentos + 1;
+    // Concesiones vencidas sin cierre (el proceso murió a mitad) también suman
+    // intentos: pasado el máximo se deja en ERROR en vez de reintentar sin fin.
+    if (intento > MAX_INTENTOS_PDF) {
+      await this.plataforma(() =>
+        this.db.certificado.updateMany({
+          where: { id: pendiente.id, pdfLeaseToken: token },
+          data: {
+            estadoPdf: 'ERROR',
+            pdfError: 'No se pudo generar el PDF tras varios intentos.',
+            pdfLeaseToken: null,
+            pdfLeaseHasta: null,
+          },
+        }),
+      );
+      reportarError(new Error('Certificado sin PDF tras el máximo de intentos'), {
+        etapa: 'certificado_pdf',
+        certificado_id: pendiente.id,
+        intento,
+      });
+      return true;
+    }
+    await this.generar(pendiente.id, token, intento);
     return true;
   }
 

@@ -141,6 +141,13 @@ describe('HU-57 generación del PDF al aprobar (APO-261)', () => {
     });
   });
 
+  it('si el proceso murió a mitad varias veces, lo deja en ERROR sin generarlo otra vez', async () => {
+    const { generador, updateMany, almacen } = preparar(MAX_INTENTOS_PDF);
+    await generador.tick();
+    expect(updateMany.mock.calls[1][0].data).toMatchObject({ estadoPdf: 'ERROR' });
+    expect(almacen.objetos.size).toBe(0);
+  });
+
   it('si otro proceso lo tomó primero, no lo genera', async () => {
     const { generador, updateMany, almacen } = preparar();
     updateMany.mockResolvedValueOnce({ count: 0 });
