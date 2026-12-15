@@ -17,6 +17,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { SedesModule } from './sedes/sedes.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
+import { VerificacionIdentidadModule } from './verificacion-identidad/verificacion-identidad.module';
 import { JobsModule } from './jobs/jobs.module';
 import { JuegosModule } from './juegos/juegos.module';
 import { TenantRlsInterceptor } from './prisma/tenant-rls.interceptor';
@@ -38,6 +39,7 @@ import { opcionesLogger } from './observabilidad/logger';
     AuthModule,
     EmpresasModule,
     UsuariosModule,
+    VerificacionIdentidadModule,
     SedesModule,
     OrganizacionModule,
     UploadsModule,

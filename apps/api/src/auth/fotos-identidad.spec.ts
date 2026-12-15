@@ -27,9 +27,11 @@ function archivo(buffer: Buffer) {
 describe('Fotos de identidad del trabajador', () => {
   const findUnique = jest.fn();
   const createMany = jest.fn();
+  const buscarEnvio = jest.fn();
+  const updateMany = jest.fn();
   const perfil = new PerfilService({
     consentimientoBiometrico: { findUnique },
-    envioIdentidad: { createMany },
+    envioIdentidad: { createMany, findUnique: buscarEnvio, updateMany },
   } as unknown as PrismaService);
   const interceptor = new ConsentimientoIdentidadInterceptor(perfil);
   const contexto = {
@@ -56,10 +58,75 @@ describe('Fotos de identidad del trabajador', () => {
     expect(siguiente.handle).toHaveBeenCalledTimes(1);
   });
 
-  it('evita reemplazar un envío existente', async () => {
-    findUnique.mockResolvedValue({ aceptadoEn: new Date(), envio: { estado: 'PENDIENTE' } });
+  it.each(['PENDIENTE', 'APROBADA'])('evita reemplazar un envío en estado %s', async (estado) => {
+    findUnique.mockResolvedValue({ aceptadoEn: new Date(), envio: { estado } });
     await expect(interceptor.intercept(contexto, siguiente)).rejects.toThrow(ConflictException);
     expect(siguiente.handle).not.toHaveBeenCalled();
+    buscarEnvio.mockResolvedValue({ estado });
+    await expect(perfil.enviarIdentidad(trabajador)).rejects.toThrow(ConflictException);
+    expect(createMany).not.toHaveBeenCalled();
+    expect(updateMany).not.toHaveBeenCalled();
+  });
+
+  it('muestra el motivo y reemplaza solo el envío rechazado de ese trabajador', async () => {
+    const anterior = {
+      estado: 'RECHAZADA',
+      enviadoEn: new Date('2026-01-01'),
+      motivoRechazo: 'No se lee el reverso.',
+    };
+    const aceptadoEn = new Date('2025-12-31');
+    findUnique.mockResolvedValue({ aceptadoEn, envio: anterior });
+    const aviso = await perfil.consentimiento(trabajador);
+    expect(aviso.envio?.motivoRechazo).toBe(anterior.motivoRechazo);
+    await interceptor.intercept(contexto, siguiente);
+    expect(siguiente.handle).toHaveBeenCalledTimes(1);
+    buscarEnvio.mockResolvedValue(anterior);
+    const fotos = { anverso: [foto], reverso: [foto], selfie: [foto] };
+    await expect(perfil.enviarIdentidad(trabajador, { ...fotos, selfie: [] })).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(updateMany).not.toHaveBeenCalled();
+
+    updateMany.mockResolvedValue({ count: 1 });
+    const envio = { estado: 'PENDIENTE', enviadoEn: new Date(), motivoRechazo: null };
+    findUnique.mockResolvedValue({ aceptadoEn, envio });
+    const resultado = await perfil.enviarIdentidad(trabajador, fotos);
+    const clave = {
+      usuarioId: trabajador.id,
+      empresaId: trabajador.empresaId,
+      version: aviso.version,
+    };
+    expect(buscarEnvio).toHaveBeenCalledWith({
+      where: { empresaId_usuarioId_version: clave },
+      select: { estado: true, enviadoEn: true },
+    });
+    expect(updateMany).toHaveBeenCalledWith({
+      where: { ...clave, estado: 'RECHAZADA', enviadoEn: anterior.enviadoEn },
+      data: {
+        anverso: expect.any(Uint8Array),
+        reverso: expect.any(Uint8Array),
+        selfie: expect.any(Uint8Array),
+        estado: 'PENDIENTE',
+        motivoRechazo: null,
+        enviadoEn: expect.any(Date),
+      },
+    });
+    expect(createMany).not.toHaveBeenCalled();
+    expect(resultado.envio).toEqual(envio);
+    expect(resultado.aceptadoEn).toEqual(aceptadoEn);
+  });
+
+  it('rechaza un segundo reenvío si otra pestaña ya sustituyó las fotos', async () => {
+    buscarEnvio.mockResolvedValue({ estado: 'RECHAZADA', enviadoEn: new Date() });
+    updateMany.mockResolvedValue({ count: 0 });
+    await expect(
+      perfil.enviarIdentidad(trabajador, {
+        anverso: [foto],
+        reverso: [foto],
+        selfie: [foto],
+      }),
+    ).rejects.toThrow(ConflictException);
+    expect(createMany).not.toHaveBeenCalled();
   });
 
   it('no guarda envíos incompletos, duplicados o con contenido inválido', async () => {

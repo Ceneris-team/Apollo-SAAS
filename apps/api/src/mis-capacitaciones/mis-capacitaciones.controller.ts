@@ -1,5 +1,7 @@
 import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put } from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
+import { RegistrarAvanceVideoDto } from './avance-video.dto';
+import { AvanceVideoService } from './avance-video.service';
 import { MisCapacitacionesService } from './mis-capacitaciones.service';
 import { CierreCursoService } from './cierre-curso.service';
 import { AvanceCursoService } from './avance-curso.service';
@@ -12,6 +14,7 @@ export class MisCapacitacionesController {
     private readonly servicio: MisCapacitacionesService,
     private readonly cierre: CierreCursoService,
     private readonly avance: AvanceCursoService,
+    private readonly avanceVideo: AvanceVideoService,
   ) {}
   @Get()
   listar(@UsuarioActual() s: UsuarioSesion) {
@@ -46,5 +49,27 @@ export class MisCapacitacionesController {
   @Post(':id/reintentar')
   reintentar(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.cierre.reintentar(s, id);
+  }
+
+  /** HU-45: lo que ya vio de un video; no puede adelantar más allá (CA1). */
+  @Get(':id/capsulas/:capsulaId/avance')
+  avanceVideoActual(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('capsulaId', ParseUUIDPipe) capsulaId: string,
+  ) {
+    return this.avanceVideo.obtener(s, id, capsulaId);
+  }
+
+  /** HU-45 (CA2): el servidor valida cada avance contra el tiempo real transcurrido. */
+  @Post(':id/capsulas/:capsulaId/avance')
+  @HttpCode(200)
+  registrarAvanceVideo(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('capsulaId', ParseUUIDPipe) capsulaId: string,
+    @Body() dto: RegistrarAvanceVideoDto,
+  ) {
+    return this.avanceVideo.registrar(s, id, capsulaId, dto.segundo);
   }
 }

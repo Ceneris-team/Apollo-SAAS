@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
 import { CargaIdentidad } from './CargaIdentidad'
+import { EstadoIdentidad } from './EstadoIdentidad'
 import { PerfilPanel } from './PerfilPanel'
 import { mensajePerfil, perfilApi, type Consentimiento } from './perfilApi'
 
@@ -76,15 +77,9 @@ export function ConsentimientoBiometrico() {
               </summary>
               <p className="mt-2">{aviso.texto}</p>
             </details>
-            {aviso.envio ? (
-              <div role="status" className="w-full rounded-ds-control bg-accent p-4">
-                <p className="font-semibold">Fotos recibidas</p>
-                {aviso.envio.estado === 'PENDIENTE' && (
-                  <p className="mt-1">Tu verificación de identidad está pendiente de revisión.</p>
-                )}
-              </div>
-            ) : (
-              <CargaIdentidad alEnviar={setAviso} />
+            {aviso.envio && <EstadoIdentidad envio={aviso.envio} />}
+            {(!aviso.envio || aviso.envio.estado === 'RECHAZADA') && (
+              <CargaIdentidad alEnviar={setAviso} reenvio={aviso.envio?.estado === 'RECHAZADA'} />
             )}
           </>
         ) : (

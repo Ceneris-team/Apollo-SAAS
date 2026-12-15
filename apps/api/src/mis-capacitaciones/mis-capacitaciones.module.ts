@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AvanceVideoService } from './avance-video.service';
 import { MisCapacitacionesController } from './mis-capacitaciones.controller';
 import { MisCapacitacionesService } from './mis-capacitaciones.service';
 import { AvanceCursoService } from './avance-curso.service';
@@ -9,6 +10,6 @@ import { DocumentosPdfModule } from '../documentos-pdf/documentos-pdf.module';
 @Module({
   imports: [DocumentosPdfModule],
   controllers: [MisCapacitacionesController, CertificadosController, IntentosCursoController],
-  providers: [MisCapacitacionesService, CierreCursoService, AvanceCursoService],
+  providers: [MisCapacitacionesService, CierreCursoService, AvanceCursoService, AvanceVideoService],
 })
 export class MisCapacitacionesModule {}

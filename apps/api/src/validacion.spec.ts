@@ -46,7 +46,7 @@ describe('OBS-24: mensajes de validación en español', () => {
         '«titulo» es obligatorio.',
         '«titulo» admite hasta 120 caracteres.',
         'El campo «orden» no está permitido.',
-        '«version» debe ser un número entero.',
+        '«version» es obligatorio.',
       ]),
     );
     for (const m of todos) expect(m).not.toMatch(/\b(should|must|property)\b/);
@@ -68,5 +68,28 @@ describe('OBS-24: mensajes de validación en español', () => {
         { type: 'body', metatype: LimiteMaterialDto },
       ),
     ).resolves.toMatchObject({ maxArchivoBytes: 5_000_000_000 });
+  });
+
+  it('DEF-66: un campo ausente o vacío da un solo mensaje claro', async () => {
+    const id = '11111111-1111-4111-8111-111111111111';
+    expect(await mensajes(ReordenarCapsulasDto, { ids: [id] })).toEqual([
+      '«version» es obligatorio.',
+    ]);
+    expect(await mensajes(CrearCapsulaDto, { titulo: '', tipo: 'JUEGO' })).toEqual([
+      '«titulo» es obligatorio.',
+    ]);
+    expect(await mensajes(CrearCapsulaDto, { titulo: '   ', tipo: 'JUEGO' })).toEqual([
+      '«titulo» es obligatorio.',
+    ]);
+  });
+
+  it('DEF-66: con valor inválido informa la regla más básica, una sola vez', async () => {
+    const id = '11111111-1111-4111-8111-111111111111';
+    expect(await mensajes(ReordenarCapsulasDto, { ids: [id], version: 'x' })).toEqual([
+      '«version» debe ser un número entero.',
+    ]);
+    expect(await mensajes(ReordenarCapsulasDto, { ids: [id], version: -1 })).toEqual([
+      '«version» no puede ser menor que 0.',
+    ]);
   });
 });

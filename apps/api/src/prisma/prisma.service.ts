@@ -16,6 +16,7 @@ const DELEGATES = new Set([
   'usuario',
   'consentimientoBiometrico',
   'envioIdentidad',
+  'verificacionIdentidad',
   'fotoPerfil',
   'preferenciasPerfil',
   'auditoriaEmpresa',
@@ -46,6 +47,7 @@ const DELEGATES = new Set([
   'asignacionCapacitacion',
   'asignacionTrabajador',
   'avanceCapacitacion',
+  'avanceCapsula',
   'historialPuesto',
 ]);
 

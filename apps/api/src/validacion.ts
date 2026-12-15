@@ -77,14 +77,63 @@ export function traducirMensaje(mensaje: string, ruta?: string): string {
   return mensaje;
 }
 
-/** Aplana los errores (incluidos los anidados) en mensajes en español, como hace Nest. */
+/** Reglas que dicen que el campo falta: su mensaje es el que se muestra si viene vacío. */
+const REGLAS_OBLIGATORIO = ['isDefined', 'isNotEmpty'];
+/**
+ * Orden en que se informa la primera regla que falla de un campo con valor: primero
+ * lo que no está permitido, después el tipo y al final los rangos y formatos.
+ */
+const PRIORIDAD = [
+  'whitelistValidation',
+  ...REGLAS_OBLIGATORIO,
+  'isString',
+  'isInt',
+  'isNumber',
+  'isNumberString',
+  'isBoolean',
+  'isUuid',
+  'isArray',
+  'isObject',
+  'isEnum',
+  'isIn',
+  'isDate',
+  'isDateString',
+  'isIso8601',
+];
+const prioridad = (regla: string) => {
+  const i = PRIORIDAD.indexOf(regla);
+  return i === -1 ? PRIORIDAD.length : i;
+};
+
+const vacio = (v: unknown) => v === undefined || v === null || (typeof v === 'string' && !v.trim());
+
+/**
+ * DEF-66 (HU-19): un solo mensaje claro por campo. Si el campo falta o viene
+ * vacío, «… es obligatorio» (o el mensaje propio de esa regla), no todas sus
+ * reglas («no puede ser menor que 0», «debe ser un número entero»…). Si trae un
+ * valor, la regla más básica que incumple (primero el tipo, luego el rango).
+ */
+function mensajeDelCampo(e: ValidationError, ruta: string, anidado: boolean): string | null {
+  const reglas = Object.entries(e.constraints ?? {});
+  if (!reglas.length) return null;
+  const campo = anidado ? ruta : undefined;
+  if (vacio(e.value) && !e.constraints?.whitelistValidation) {
+    const obligatorio = reglas.find(([regla]) => REGLAS_OBLIGATORIO.includes(regla));
+    if (obligatorio) return traducirMensaje(obligatorio[1], campo);
+    // Un mensaje propio del DTO (ya en español) se respeta: el DTO lo eligió a propósito.
+    const propio = reglas.find(([, m]) => traducirMensaje(m) === m);
+    return propio ? propio[1] : `«${ruta}» es obligatorio.`;
+  }
+  const [, mensaje] = [...reglas].sort(([a], [b]) => prioridad(a) - prioridad(b))[0];
+  return traducirMensaje(mensaje, campo);
+}
+
+/** Aplana los errores (incluidos los anidados) en mensajes en español, uno por campo. */
 export function mensajesValidacion(errores: ValidationError[], padre?: string): string[] {
   return errores.flatMap((e) => {
     const ruta = padre ? `${padre}.${e.property}` : e.property;
-    const propios = Object.values(e.constraints ?? {}).map((m) =>
-      traducirMensaje(m, padre ? ruta : undefined),
-    );
-    return [...propios, ...mensajesValidacion(e.children ?? [], ruta)];
+    const propio = mensajeDelCampo(e, ruta, !!padre);
+    return [...(propio ? [propio] : []), ...mensajesValidacion(e.children ?? [], ruta)];
   });
 }
 

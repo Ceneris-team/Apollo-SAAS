@@ -61,6 +61,7 @@ model Empresa {
   materiales         MaterialCapacitacion[]
   capsulas           Capsula[]
   preguntas          Pregunta[]
+  avancesCapsula     AvanceCapsula[]
   movimientosIa      MovimientoCreditosIa[]
   usosIaModelo       UsoIaModelo[]
   generacionesPaqueteIa GeneracionPaqueteIa[]
@@ -236,6 +237,7 @@ model CambioLimitesEmpresa {
 }
 
 model Usuario {
+  verificacionesRealizadas VerificacionIdentidad[]
   consentimientosBiometricos ConsentimientoBiometrico[]
   cursosAsignados            AsignacionTrabajador[]
   cursosPublicados           Capacitacion[]             @relation("CursoPublicadoPor")
@@ -246,6 +248,7 @@ model Usuario {
   preguntasCreadas           Pregunta[]
   asignacionesCreadas        AsignacionCapacitacion[]   @relation("AsignadoPor")
   avances                    AvanceCapacitacion[]
+  avancesCapsula             AvanceCapsula[]
   id                         String                     @id @default(uuid()) @db.Uuid
   /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
   empresaId                  String?                    @map("empresa_id") @db.Uuid
@@ -327,6 +330,7 @@ enum EstadoIdentidad {
 }
 
 model EnvioIdentidad {
+  verificaciones VerificacionIdentidad[]
   empresaId      String                   @map("empresa_id") @db.Uuid
   usuarioId      String                   @map("usuario_id") @db.Uuid
   version        String
@@ -336,9 +340,28 @@ model EnvioIdentidad {
   selfie         Bytes
   enviadoEn      DateTime                 @default(now()) @map("enviado_en") @db.Timestamptz(3)
   estado         EstadoIdentidad          @default(PENDIENTE)
+  motivoRechazo  String?                  @map("motivo_rechazo")
 
   @@id([empresaId, usuarioId, version])
   @@map("envios_identidad")
+}
+
+/// Una decisión por intento. HU-60 sustituye las fotos del envío al reenviar.
+model VerificacionIdentidad {
+  empresaId       String          @map("empresa_id") @db.Uuid
+  usuarioId       String          @map("usuario_id") @db.Uuid
+  version         String
+  enviadoEn       DateTime        @map("enviado_en") @db.Timestamptz(3)
+  estado          EstadoIdentidad
+  motivoRechazo   String?         @map("motivo_rechazo")
+  verificadoPorId String          @map("verificado_por_id") @db.Uuid
+  verificadoEn    DateTime        @default(now()) @map("verificado_en") @db.Timestamptz(3)
+  envio           EnvioIdentidad  @relation(fields: [empresaId, usuarioId, version], references: [empresaId, usuarioId, version], onDelete: Cascade, map: "verificaciones_identidad_envio_fk")
+  verificadoPor   Usuario         @relation(fields: [verificadoPorId], references: [id], onDelete: Restrict)
+
+  @@id([empresaId, usuarioId, version, enviadoEn])
+  @@index([verificadoPorId])
+  @@map("verificaciones_identidad")
 }
 
 enum RegionPerfil {
@@ -554,6 +577,7 @@ model Capacitacion {
   permitirRepetirJuegos Boolean                  @default(false) @map("permitir_repetir_juegos")
   asignaciones          AsignacionCapacitacion[]
   avances               AvanceCapacitacion[]
+  avancesCapsula   AvanceCapsula[]
   /// HU-26: control optimista del banco de preguntas.
   versionPreguntas      Int                      @default(0) @map("version_preguntas")
   id                    String                   @id @default(uuid()) @db.Uuid
@@ -827,6 +851,7 @@ model Capsula {
   material        MaterialCapacitacion? @relation(fields: [materialId], references: [id], onDelete: Restrict)
   creadoPor       Usuario               @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   preguntas       Pregunta[]
+  avances        AvanceCapsula[]
 
   @@index([empresaId])
   @@index([capacitacionId, orden])
@@ -965,6 +990,33 @@ model AvanceCapacitacion {
   @@unique([usuarioId, capacitacionId])
   @@index([capacitacionId])
   @@map("avances_capacitacion")
+}
+
+/// HU-45: avance validado por el servidor en una cápsula de video. Solo cuenta
+/// lo que el servidor aceptó; no existe un «marcar como visto».
+model AvanceCapsula {
+  id              String       @id @default(uuid()) @db.Uuid
+  empresaId       String       @map("empresa_id") @db.Uuid
+  usuarioId       String       @map("usuario_id") @db.Uuid
+  capacitacionId  String       @map("capacitacion_id") @db.Uuid
+  capsulaId       String       @map("capsula_id") @db.Uuid
+  /// Segundo absoluto del material hasta donde el trabajador vio (validado).
+  segundoMaximo   Float        @map("segundo_maximo")
+  /// null hasta el primer reporte aceptado.
+  ultimoReporteEn DateTime?    @map("ultimo_reporte_en") @db.Timestamptz(6)
+  completadaEn    DateTime?    @map("completada_en") @db.Timestamptz(6)
+  creadoEn        DateTime     @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn   DateTime     @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresa         Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario         Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  capacitacion    Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
+  capsula         Capsula      @relation(fields: [capsulaId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, capsulaId])
+  @@index([empresaId])
+  @@index([usuarioId, capacitacionId])
+  @@index([capsulaId])
+  @@map("avances_capsula")
 }
 
 /// HU-16: cambios de sede, área y puesto de un usuario. Solo se insertan filas.
