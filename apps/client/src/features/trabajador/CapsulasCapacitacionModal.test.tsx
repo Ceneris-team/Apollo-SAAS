@@ -1,13 +1,28 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import {
+  cleanup,
+  configure,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
+
+// Con toda la suite en paralelo el juego tarda más en montarse: se espera hasta 5 s.
+configure({ asyncUtilTimeout: 5000 })
 
 vi.mock('../../shared/lib/sesion', () => ({
   apiFetch: vi.fn(),
   obtenerUsuarioSesion: vi.fn(() => null),
 }))
+// Las secciones se cargan con lazy(): con la suite completa en paralelo, el primer
+// import puede tardar más que el segundo de espera por defecto de Testing Library.
+configure({ asyncUtilTimeout: 5000 })
+vi.setConfig({ testTimeout: 20_000 })
 afterEach(() => {
   cleanup()
   vi.clearAllMocks()
@@ -310,4 +325,141 @@ test('un intento nuevo no carga las respuestas ni los juegos de la evaluación a
   expect(screen.getByRole('progressbar')).toHaveProperty('value', 0)
   expect(screen.getByRole('button', { name: 'Finalizar curso' })).toHaveProperty('disabled', true)
   expect(localStorage.getItem(anterior)).toContain('juego')
+})
+
+test('HU-47: en otro dispositivo retoma desde el punto del servidor y guarda cada 10 s y al salir', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  try {
+    vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+      id: 'qa',
+      email: null,
+      username: 'qa',
+      role: 'TRABAJADOR',
+      tenantId: 'empresa',
+      companySubdomain: null,
+      debeCambiarPassword: false,
+    })
+    vi.mocked(apiFetch).mockImplementation(async (path) => {
+      if (path.endsWith('/capsulas'))
+        return Response.json({
+          id: 'curso',
+          titulo: 'Curso multidispositivo',
+          versionRecorrido: '2:1',
+          opcionesReproductor: { permitirRetroceder: true, permitirRepetirJuegos: false },
+          // Lo guardó otro dispositivo: este navegador no tiene copia local.
+          puntoGuardado: {
+            version: '2:1',
+            seccionId: 'b',
+            completadas: ['a'],
+            respuestas: {},
+            posiciones: { c: { diapositiva: 3 } },
+          },
+          capsulas: [
+            { id: 'a', titulo: 'Primera', tipo: 'DIAPOSITIVAS', pantalla: true },
+            { id: 'b', titulo: 'Segunda', tipo: 'DIAPOSITIVAS', pantalla: true },
+            { id: 'c', titulo: 'Tercera', tipo: 'DIAPOSITIVAS', pantalla: true },
+          ],
+        })
+      if (path.endsWith('/pantalla'))
+        return Response.json({ titulo: 'Pantalla', contenido: { texto: path }, preguntas: [] })
+      if (path.endsWith('/avance')) return Response.json({ guardado: true })
+      throw new Error(path)
+    })
+    const curso = { id: 'curso' }
+    const cerrar = vi.fn()
+    const { rerender } = render(
+      <CapsulasCapacitacionModal capacitacion={curso} onCerrar={cerrar} />,
+    )
+    expect(await screen.findByRole('heading', { name: 'Segunda' })).toBeTruthy()
+    const guardados = () =>
+      vi
+        .mocked(apiFetch)
+        .mock.calls.filter(([path]) => path === '/api/mis-capacitaciones/curso/avance')
+    expect(guardados()).toHaveLength(0)
+    // El respaldo local se escribe en cuanto el avance queda pendiente de enviar.
+    await waitFor(() =>
+      expect(localStorage.getItem('apollo:curso:qa:curso:2:1')).toContain(
+        '"completadas":["a","b"]',
+      ),
+    )
+
+    vi.advanceTimersByTime(10_000)
+    await waitFor(() => expect(guardados()).toHaveLength(1))
+    const [, envio] = guardados()[0]
+    expect(envio).toMatchObject({ method: 'PUT', keepalive: false })
+    expect(JSON.parse(String(envio!.body))).toMatchObject({
+      version: '2:1',
+      seccionId: 'b',
+      posiciones: { c: { diapositiva: 3 } },
+    })
+    expect(JSON.parse(String(envio!.body)).completadas).toEqual(expect.arrayContaining(['a', 'b']))
+
+    // Sin cambios no se vuelve a enviar.
+    vi.advanceTimersByTime(10_000)
+    await Promise.resolve()
+    expect(guardados()).toHaveLength(1)
+
+    // Al salir de la capacitación se guarda en el acto, aunque el navegador cierre la página.
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(await screen.findByRole('heading', { name: 'Tercera' })).toBeTruthy()
+    rerender(<CapsulasCapacitacionModal capacitacion={null} onCerrar={cerrar} />)
+    await waitFor(() => expect(guardados()).toHaveLength(2))
+    expect(guardados()[1][1]).toMatchObject({ keepalive: true })
+    expect(JSON.parse(String(guardados()[1][1]!.body))).toMatchObject({ seccionId: 'c' })
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+test('HU-47: si el servidor rechaza el avance deja de guardar y lo avisa', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  try {
+    vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+      id: 'qa',
+      email: null,
+      username: 'qa',
+      role: 'TRABAJADOR',
+      tenantId: 'empresa',
+      companySubdomain: null,
+      debeCambiarPassword: false,
+    })
+    vi.mocked(apiFetch).mockImplementation(async (path) => {
+      if (path.endsWith('/capsulas'))
+        return Response.json({
+          id: 'curso',
+          titulo: 'Curso republicado',
+          versionRecorrido: '1:1',
+          opcionesReproductor: { permitirRetroceder: true, permitirRepetirJuegos: false },
+          capsulas: [{ id: 'a', titulo: 'Primera', tipo: 'DIAPOSITIVAS', pantalla: true }],
+        })
+      if (path.endsWith('/pantalla'))
+        return Response.json({ titulo: 'Pantalla', contenido: { texto: 'Hola' }, preguntas: [] })
+      if (path.endsWith('/avance'))
+        return Response.json(
+          { message: 'El recorrido cambió. Abre nuevamente la capacitación.' },
+          { status: 409 },
+        )
+      throw new Error(path)
+    })
+    render(<CapsulasCapacitacionModal capacitacion={{ id: 'curso' }} onCerrar={vi.fn()} />)
+    await waitFor(() =>
+      expect(localStorage.getItem('apollo:curso:qa:curso:1:1')).toContain('"completadas":["a"]'),
+    )
+    const guardados = () =>
+      vi.mocked(apiFetch).mock.calls.filter(([path]) => path.endsWith('/avance'))
+    vi.advanceTimersByTime(10_000)
+    expect(
+      await screen.findByText(
+        'Tu avance ya no se está guardando. El recorrido cambió. Abre nuevamente la capacitación.',
+      ),
+    ).toBeTruthy()
+    const cuerpo = JSON.parse(String(guardados()[0][1]!.body))
+    expect(cuerpo).toMatchObject({ secuencia: 1, origen: expect.any(String) })
+    // No insiste: el rechazo no se arregla reintentando.
+    vi.advanceTimersByTime(30_000)
+    await Promise.resolve()
+    expect(guardados()).toHaveLength(1)
+  } finally {
+    vi.useRealTimers()
+  }
 })

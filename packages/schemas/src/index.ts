@@ -19,6 +19,55 @@ export const jobMessageSchema = z
 
 export type JobMessage = z.infer<typeof jobMessageSchema>
 
+/**
+ * HT-10 (DEF-55): contrato del mensaje de la cola SQS en JSON Schema (draft
+ * 2020-12), para quien produzca o lea mensajes sin TypeScript. Es el mismo
+ * contrato que `jobMessageSchema`: schemas.test.ts comprueba con Ajv que ambos
+ * aceptan y rechazan los mismos mensajes, y que `job-message.schema.json` (la
+ * copia en archivo que enlaza docs/ht10-sqs.md) es idéntica a esta constante.
+ */
+export const jobMessageJsonSchema = {
+  $schema: 'https://json-schema.org/draft/2020-12/schema',
+  $id: 'https://apollo.local/schemas/job-message.schema.json',
+  title: 'Mensaje de trabajo asíncrono de Apollo (cola SQS)',
+  type: 'object',
+  additionalProperties: false,
+  required: ['schemaVersion', 'jobId', 'type', 'payload', 'createdAt'],
+  properties: {
+    schemaVersion: { description: 'Versión del contrato.', const: 1 },
+    jobId: {
+      description: 'Id de la fila en trabajos_async (UUID).',
+      type: 'string',
+      format: 'uuid',
+      pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+    },
+    type: {
+      description: 'Tipo de trabajo: mayúsculas, dígitos y guiones bajos (p. ej. GENERAR_REPORTE).',
+      type: 'string',
+      minLength: 1,
+      maxLength: 100,
+      pattern: '^[A-Z][A-Z0-9_]*$',
+    },
+    payload: {
+      description:
+        'Datos del trabajo: JSON serializable, sin secretos; archivos grandes por referencia a S3.',
+      type: 'object',
+    },
+    createdAt: {
+      description: 'Fecha de creación en ISO 8601 UTC.',
+      type: 'string',
+      format: 'date-time',
+      pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$',
+    },
+    correlationId: {
+      description: 'Opcional: id para seguir el trabajo en los logs.',
+      type: 'string',
+      minLength: 1,
+      maxLength: 128,
+    },
+  },
+} as const
+
 export const crearCapacitacionSchema = z
   .object({
     titulo: z.string().trim().min(1).max(200),

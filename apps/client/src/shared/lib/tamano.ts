@@ -5,7 +5,16 @@
  * (apps/api/src/materiales/politica.ts).
  */
 export function formatoTamano(bytes: number): string {
-  return bytes >= 1_000_000_000
-    ? `${(bytes / 1_000_000_000).toLocaleString('es-PE', { maximumFractionDigits: 2 })} GB`
-    : `${(bytes / 1_000_000).toLocaleString('es-PE', { maximumFractionDigits: 1 })} MB`
+  const fmt = (n: number, decimales: number) =>
+    n.toLocaleString('es-PE', { maximumFractionDigits: decimales })
+  if (bytes >= 1_000_000_000) return `${fmt(bytes / 1_000_000_000, 2)} GB`
+  if (bytes >= 1_000_000) return `${fmt(bytes / 1_000_000, 1)} MB`
+  // DEF-65: un archivo pequeño ya no se muestra como «0 MB».
+  if (bytes >= 1_000) return `${fmt(bytes / 1_000, 0)} KB`
+  return `${fmt(bytes, 0)} ${bytes === 1 ? 'byte' : 'bytes'}`
+}
+
+/** DEF-64: «1 página», «2 páginas»; `plural` por defecto agrega «s». */
+export function cantidad(n: number, singular: string, plural = `${singular}s`): string {
+  return `${n.toLocaleString('es-PE')} ${n === 1 ? singular : plural}`
 }

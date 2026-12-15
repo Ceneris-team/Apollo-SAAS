@@ -67,11 +67,57 @@ export interface MisCapacitacionesDto {
   capacitaciones: MiCapacitacionDto[]
 }
 
+/** HU-47: dónde quedó el trabajador dentro de una sección. */
+export interface PosicionSeccionDto {
+  /** Video: segundo donde quedó. */
+  segundo?: number
+  /** Video: preguntas ancladas ya respondidas. */
+  respondidas?: string[]
+  /** Diapositivas: número de la diapositiva abierta (desde 1). */
+  diapositiva?: number
+  /** Minijuego a medio jugar (atado a la revisión publicada). */
+  juego?: { revisionId: string; estado: unknown }
+}
+
+/**
+ * HU-47: último punto guardado del recorrido (PUT /mis-capacitaciones/:id/avance).
+ * Solo vale para la misma `version` del recorrido y el mismo `intento`.
+ */
+export interface PuntoGuardadoDto {
+  version: string
+  intento?: string
+  /** Pestaña que guardó y orden de sus envíos (el servidor descarta uno que llega tarde). */
+  origen?: string
+  secuencia?: number
+  /** Sección abierta al guardar. */
+  seccionId?: string
+  completadas: string[]
+  /** Respuestas de las pantallas de preguntas, por sección. */
+  respuestas: Record<
+    string,
+    Record<
+      string,
+      {
+        ids: string[]
+        correcta: boolean
+        respuestas: string[]
+        opcionesCorrectas?: string[]
+        explicacion: string
+      }
+    >
+  >
+  posiciones: Record<string, PosicionSeccionDto>
+}
+
 /** DEF-16: GET /mis-capacitaciones/:id/capsulas. */
 export interface CapsulasDeMiCapacitacionDto {
+  /** HU-47: último punto guardado desde cualquier dispositivo. */
+  puntoGuardado?: PuntoGuardadoDto
   preguntasSueltas?: number
   opcionesReproductor?: import('./revision-curso.dto.js').OpcionesReproductorDto
   juegosCompletados?: string[]
+  /** HU-45: videos que el servidor validó como vistos completos en el intento actual. */
+  videosCompletados?: string[]
   versionRecorrido?: string
   intento?: string
   puedeReintentar?: boolean
@@ -83,4 +129,16 @@ export interface CapsulasDeMiCapacitacionDto {
     tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
     pantalla?: boolean
   }[]
+}
+
+/** HU-45: GET/POST /mis-capacitaciones/:id/capsulas/:capsulaId/avance. */
+export interface AvanceVideoDto {
+  /** Segundo absoluto del material hasta donde puede llegar (lo ya visto). */
+  segundoMaximo: number
+  completada: boolean
+}
+
+/** HU-45: avance al abrir el video; `registra` es false si ya no admite avance. */
+export interface AvanceVideoActualDto extends AvanceVideoDto {
+  registra: boolean
 }

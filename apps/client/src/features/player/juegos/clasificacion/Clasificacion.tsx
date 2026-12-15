@@ -1,18 +1,33 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ElementoJuego } from '@apollo/schemas'
 import { EtiquetaJuego } from '../components/EtiquetaJuego'
 import { Destino, Elemento, ZonaJuego } from '../interaccion'
+import { asignacionesGuardadas } from '../interaccion/asignaciones'
 
 const prefijoColumna = 'columna:'
 
 export function Clasificacion({
   juego,
   onVerify,
+  borrador,
+  alCambiar,
 }: {
   juego: { columnas: ElementoJuego[]; tarjetas: (ElementoJuego & { opcionesIds?: string[] })[] }
   onVerify?: (answers: { itemId: string; opcionId: string }[]) => void
+  /** HU-47: tarjeta → columna que llevaba; se descarta lo que ya no existe. */
+  borrador?: unknown
+  alCambiar?: (ubicaciones: Partial<Record<string, string>>) => void
 }) {
-  const [ubicaciones, setUbicaciones] = useState<Partial<Record<string, string>>>({})
+  const [ubicaciones, setUbicaciones] = useState<Partial<Record<string, string>>>(() =>
+    asignacionesGuardadas(
+      borrador,
+      juego.tarjetas,
+      juego.columnas.map(({ id }) => id),
+    ),
+  )
+  useEffect(() => {
+    alCambiar?.(ubicaciones)
+  }, [ubicaciones, alCambiar])
   const [aviso, setAviso] = useState('')
   const botones = useRef(new Map<string, HTMLButtonElement>())
   const focoPendiente = useRef<string | null>(null)

@@ -14,6 +14,8 @@ type TenantScope = {
 const DELEGATES = new Set([
   'empresa',
   'usuario',
+  'consentimientoBiometrico',
+  'envioIdentidad',
   'fotoPerfil',
   'preferenciasPerfil',
   'auditoriaEmpresa',
@@ -46,6 +48,7 @@ const DELEGATES = new Set([
   'asignacionTrabajador',
   'avanceCapacitacion',
   'certificadoAnterior',
+  'avanceCapsula',
   'historialPuesto',
 ]);
 

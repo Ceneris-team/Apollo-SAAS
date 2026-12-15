@@ -54,7 +54,7 @@ describe('HU20: worker + proceso de render real', () => {
     }
   });
 
-  it('convierte el PDF, publica 3 anchos por página y deja el manifiesto listo', async () => {
+  it('convierte el PDF, publica 4 anchos por página y deja el manifiesto listo', async () => {
     db.materialCapacitacion.findFirst.mockResolvedValue({
       id: 'm1',
       estado: 'LISTO',
@@ -88,10 +88,12 @@ describe('HU20: worker + proceso de render real', () => {
     expect(final.renderEstado).toBe('LISTO');
     const manifiesto = final.render;
     expect(validarManifiesto(manifiesto).paginas).toBe(3);
-    expect(manifiesto.hojas[0]).toMatchObject({ ancho: 2560, alto: 1440 });
+    // DEF-42: el lado mayor llega a 5120 px para ampliar en pantallas densas.
+    expect(manifiesto.hojas[0]).toMatchObject({ ancho: 5120, alto: 2880 });
 
-    // 3 páginas x 3 anchos + texto.json, todo dentro del prefijo del render.
-    expect(subidos.size).toBe(10);
+    // 3 páginas x 4 anchos + texto.json, todo dentro del prefijo del render.
+    expect(subidos.size).toBe(13);
+    expect(subidos.has(`${manifiesto.prefijo}1-5120.webp`)).toBe(true);
     expect([...subidos.keys()].every((k) => k.startsWith(manifiesto.prefijo))).toBe(true);
     const normal = subidos.get(`${manifiesto.prefijo}1-1280.webp`)!;
     expect(normal.tipo).toBe('image/webp');

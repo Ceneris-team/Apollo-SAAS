@@ -1,5 +1,5 @@
 import { ForbiddenException } from '@nestjs/common';
-import { DiapositivasService, paginasCapsula } from './diapositivas.service';
+import { anchosDelRender, DiapositivasService, paginasCapsula } from './diapositivas.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { AlmacenMaterial } from '../materiales/almacen';
 import type { UsuarioSesion } from '../auth/decoradores';
@@ -72,6 +72,7 @@ describe('HU20: diapositivas de una cápsula', () => {
         OR: [
           { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'trab' } } },
           { asignaciones: { some: { puestoId: 'puesto' } } },
+          { avances: { some: { usuarioId: 'trab', aprobadoEn: { not: null } } } },
           {
             asignaciones: { some: { puestoId: { in: ['antes'] } } },
             avances: { some: { usuarioId: 'trab' } },
@@ -86,6 +87,8 @@ describe('HU20: diapositivas de una cápsula', () => {
       await servicio.listar(trabajador, 'c', 'k').catch(() => undefined);
       expect(db.capacitacion.findFirst.mock.calls[0][0].where.OR).toEqual([
         { asignacionesDirectas: { some: { empresaId: 'empresa', usuarioId: 'trab' } } },
+        // DEF-67: solo lo que ya aprobó, para consulta.
+        { avances: { some: { usuarioId: 'trab', aprobadoEn: { not: null } } } },
       ]);
     });
 
@@ -125,6 +128,12 @@ describe('HU20: diapositivas de una cápsula', () => {
     expect(almacen.firmarLectura).toHaveBeenCalledTimes(6);
     // Todas llevan la vista previa y las dimensiones para reservar el espacio.
     expect(r.diapositivas.every((d) => d.lqip && d.ancho && d.alto)).toBe(true);
+  });
+
+  it('DEF-42: un render anterior no recibe URLs de 5120 px que no existen', async () => {
+    const r = await servicio.listar(sesion, 'c', 'k', 1, 1);
+    expect(r.anchos).toEqual([480, 1280, 2560]);
+    expect(Object.keys(r.diapositivas[0].urls ?? {})).toEqual(['480', '1280', '2560']);
   });
 
   it('usa la misma fecha de firma para todas las URLs (caché del navegador)', async () => {
@@ -195,5 +204,14 @@ describe('HU20: diapositivas de una cápsula', () => {
       desde: 5,
       hasta: 7,
     });
+  });
+});
+
+describe('DEF-42: anchosDelRender', () => {
+  it('un render nuevo firma también la versión de 5120 px', () => {
+    expect(anchosDelRender({ anchos: [480, 1280, 2560, 5120] })).toEqual([480, 1280, 2560, 5120]);
+  });
+  it('un manifiesto sin anchos se trata como render anterior', () => {
+    expect(anchosDelRender({ anchos: [] })).toEqual([480, 1280, 2560]);
   });
 });

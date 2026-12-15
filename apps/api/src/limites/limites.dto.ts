@@ -1,9 +1,10 @@
-import { IsInt, IsString, Max, MaxLength, Min, ValidateIf } from 'class-validator';
+import { IsInt, IsOptional, IsString, Max, MaxLength, Min, ValidateIf } from 'class-validator';
 
 /** Tope de cordura para los campos (no son límites de negocio). */
 export const MAX_USUARIOS = 1_000_000;
 export const MAX_ALMACENAMIENTO_BYTES = 100_000_000_000_000; // 100 TB
 export const MAX_CREDITOS_IA = 100_000_000;
+export const MAX_SEDES = 100_000;
 
 /**
  * HU-03: PATCH /empresas/:id/limites. Cada excepción es obligatoria en el cuerpo:
@@ -31,4 +32,15 @@ export class ActualizarLimitesDto {
   @Min(0, { message: 'Los créditos de IA no pueden ser negativos' })
   @Max(MAX_CREDITOS_IA)
   limiteCreditosIa!: number | null;
+
+  /**
+   * DEF-59 (HU-14): sedes activas. Opcional para no romper clientes anteriores:
+   * ausente = se conserva; null = valor del plan.
+   */
+  @IsOptional()
+  @ValidateIf((_, v: unknown) => v !== null)
+  @IsInt({ message: 'El límite de sedes debe ser un número entero' })
+  @Min(1, { message: 'El límite de sedes debe ser mayor que cero' })
+  @Max(MAX_SEDES)
+  limiteSedes?: number | null;
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ElementoJuego } from '@apollo/schemas'
 import { EtiquetaJuego } from '../components/EtiquetaJuego'
 import { Destino, Elemento, ZonaJuego, reordenar } from '../interaccion'
@@ -6,12 +6,20 @@ import { Destino, Elemento, ZonaJuego, reordenar } from '../interaccion'
 export function Orden({
   juego,
   onVerify,
+  borrador,
+  alCambiar,
 }: {
   juego: { pasos: ElementoJuego[] }
   onVerify?: (pasos: string[]) => void
+  /** HU-47: orden que llevaba (ids); se ignora si no calza con los pasos. */
+  borrador?: unknown
+  alCambiar?: (orden: string[]) => void
 }) {
-  const [pasos, setPasos] = useState(juego.pasos)
+  const [pasos, setPasos] = useState(() => ordenGuardado(juego.pasos, borrador))
   const [verificado, setVerificado] = useState(false)
+  useEffect(() => {
+    alCambiar?.(pasos.map(({ id }) => id))
+  }, [pasos, alCambiar])
 
   return (
     <ZonaJuego
@@ -57,4 +65,12 @@ export function Orden({
       )}
     </ZonaJuego>
   )
+}
+
+/** HU-47: aplica el orden guardado solo si tiene exactamente los mismos pasos. */
+function ordenGuardado(pasos: ElementoJuego[], borrador: unknown) {
+  if (!Array.isArray(borrador) || borrador.length !== pasos.length) return pasos
+  const porId = new Map(pasos.map((paso) => [paso.id, paso]))
+  const orden = borrador.flatMap((id) => (typeof id === 'string' && porId.get(id)) || [])
+  return new Set(orden).size === pasos.length ? orden : pasos
 }

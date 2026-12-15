@@ -16,6 +16,7 @@ const ESTANDAR = {
   maxUsuarios: 250,
   maxAlmacenamientoBytes: 50_000_000_000n,
   creditosIaMensuales: 3750,
+  maxSedes: 10,
   actualizadoEn: new Date(),
 };
 
@@ -32,6 +33,7 @@ function crear() {
         limiteUsuarios: null,
         limiteAlmacenamientoBytes: null,
         limiteCreditosIa: null,
+        limiteSedes: null,
       }),
       findMany: jest.fn().mockResolvedValue([
         {
@@ -40,6 +42,7 @@ function crear() {
           limiteUsuarios: 300,
           limiteAlmacenamientoBytes: null,
           limiteCreditosIa: null,
+          limiteSedes: null,
           plan: ESTANDAR,
         },
         {
@@ -48,11 +51,13 @@ function crear() {
           limiteUsuarios: null,
           limiteAlmacenamientoBytes: null,
           limiteCreditosIa: null,
+          limiteSedes: null,
           plan: ESTANDAR,
         },
       ]),
       update: jest.fn(),
     },
+    sede: { groupBy: jest.fn().mockResolvedValue([{ empresaId: EMP, _count: { _all: 4 } }]) },
     usuario: { groupBy: jest.fn().mockResolvedValue([{ empresaId: EMP, _count: { _all: 240 } }]) },
     movimientoCreditosIa: {
       groupBy: jest.fn().mockResolvedValue([{ empresaId: EMP, _sum: { creditos: 100 } }]),
@@ -104,10 +109,11 @@ describe('HU-03 LimitesEmpresaService (APO-15)', () => {
         { recurso: 'USUARIOS', uso: 240, limite: 300 },
         { recurso: 'ALMACENAMIENTO', uso: 2_000_000_000, limite: 50_000_000_000 },
         { recurso: 'CREDITOS_IA', uso: 100, limite: 3750 },
+        { recurso: 'SEDES', uso: 4, limite: 10 },
       ],
     });
     expect(b.personalizado).toBe(false);
-    expect(b.recursos.map((r) => r.uso)).toEqual([0, 0, 0]);
+    expect(b.recursos.map((r) => r.uso)).toEqual([0, 0, 0, 0]);
   });
 
   it('CA1: guarda plan y excepciones, deja historial y reevalúa los avisos', async () => {
@@ -120,6 +126,7 @@ describe('HU-03 LimitesEmpresaService (APO-15)', () => {
         limiteUsuarios: 300,
         limiteAlmacenamientoBytes: null,
         limiteCreditosIa: null,
+        limiteSedes: null,
       },
     });
     expect(db.cambioLimitesEmpresa.create.mock.calls[0][0].data).toMatchObject({
@@ -130,7 +137,25 @@ describe('HU-03 LimitesEmpresaService (APO-15)', () => {
       nuevo: { limiteUsuarios: 300 },
       realizadoPorId: 'superadmin',
     });
-    expect(limites.avisar).toHaveBeenCalledTimes(3);
+    expect(limites.avisar).toHaveBeenCalledTimes(4);
+  });
+
+  it('DEF-59: guarda la excepción de sedes; sin el campo conserva la actual', async () => {
+    const { db, servicio } = crear();
+    await servicio.actualizar(EMP, { ...cuerpo, limiteSedes: 25 }, 'superadmin');
+    expect(db.empresa.update.mock.calls[0][0].data.limiteSedes).toBe(25);
+
+    db.empresa.update.mockClear();
+    db.empresa.findUnique.mockResolvedValue({
+      id: EMP,
+      planId: 'ESTANDAR',
+      limiteUsuarios: 300,
+      limiteAlmacenamientoBytes: null,
+      limiteCreditosIa: null,
+      limiteSedes: 25,
+    });
+    await servicio.actualizar(EMP, cuerpo, 'superadmin');
+    expect(db.empresa.update).not.toHaveBeenCalled();
   });
 
   it('sin cambios no escribe historial ni avisa', async () => {

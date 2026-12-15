@@ -10,9 +10,17 @@ interface GameEngineProps {
   payload: unknown
   onComplete: (answer: unknown) => void
   permitirRetroceder?: boolean
+  borrador?: unknown
+  alCambiarBorrador?: (estado: unknown) => void
 }
 
-export function GameEngine({ payload, onComplete, permitirRetroceder }: GameEngineProps) {
+export function GameEngine({
+  payload,
+  onComplete,
+  permitirRetroceder,
+  borrador,
+  alCambiarBorrador,
+}: GameEngineProps) {
   const envelope = gameContractSchema.safeParse(payload)
   if (!envelope.success) return <p role="alert">El JSON de la actividad no es válido.</p>
 
@@ -39,6 +47,8 @@ export function GameEngine({ payload, onComplete, permitirRetroceder }: GameEngi
         Template={TemplateRegistry[key]}
         onComplete={onComplete}
         permitirRetroceder={permitirRetroceder}
+        borrador={borrador}
+        alCambiarBorrador={alCambiarBorrador}
       />
     </Suspense>
   )
@@ -49,11 +59,15 @@ function GameSession({
   Template,
   onComplete,
   permitirRetroceder,
+  borrador,
+  alCambiarBorrador,
 }: {
   activity: GameContract
   Template: ComponentType<TemplateProps>
   onComplete: GameEngineProps['onComplete']
   permitirRetroceder?: boolean
+  borrador?: unknown
+  alCambiarBorrador?: (estado: unknown) => void
 }) {
   const submitted = useRef(false)
   return (
@@ -62,6 +76,8 @@ function GameSession({
       assets={activity.assets}
       config={activity.config}
       permitirRetroceder={permitirRetroceder}
+      borrador={borrador}
+      alCambiarBorrador={alCambiarBorrador}
       onSubmit={(answer) => {
         if (submitted.current) return
         submitted.current = true

@@ -19,24 +19,33 @@ describe('HU20: reglas del render', () => {
       validarManifiesto({
         version: 1,
         paginas: 2,
-        anchos: [480, 1280, 2560],
+        anchos: [480, 1280, 2560, 5120],
         hojas: [hoja, hoja],
       }).paginas,
     ).toBe(2);
   });
+  it('DEF-42: acepta un documento largo sin la versión de 5120 px y conserva sus anchos', () => {
+    const m = validarManifiesto({
+      version: 1,
+      paginas: 1,
+      anchos: [480, 1280, 2560],
+      hojas: [hoja],
+    });
+    expect(m.anchos).toEqual([480, 1280, 2560]);
+  });
   it.each([
-    { version: 1, paginas: 2, anchos: [480, 1280, 2560], hojas: [hoja] },
+    { version: 1, paginas: 2, anchos: [480, 1280, 2560, 5120], hojas: [hoja] },
     { version: 1, paginas: 1, anchos: [480, 1280], hojas: [hoja] },
     {
       version: 1,
       paginas: 1,
-      anchos: [480, 1280, 2560],
+      anchos: [480, 1280, 2560, 5120],
       hojas: [{ ...hoja, lqip: 'https://externo/x.png' }],
     },
     {
       version: 1,
       paginas: 1,
-      anchos: [480, 1280, 2560],
+      anchos: [480, 1280, 2560, 5120],
       hojas: [{ ...hoja, ancho: 0 }],
     },
     null,

@@ -15,6 +15,8 @@ export default function DocumentViewer({
   assets: resources,
   config,
   onSubmit,
+  borrador,
+  alCambiarBorrador,
 }: TemplateProps) {
   const { data, assets } = pdfGame.publicSchema.parse({
     data: input,
@@ -30,6 +32,12 @@ export default function DocumentViewer({
       url={assets[data.documentAsset]}
       expectedPages={data.pages}
       onSubmit={onSubmit}
+      paginaInicial={
+        typeof (borrador as { pagina?: unknown } | undefined)?.pagina === 'number'
+          ? Math.min(data.pages, Math.max(1, Math.floor((borrador as { pagina: number }).pagina)))
+          : 1
+      }
+      alCambiarBorrador={alCambiarBorrador}
     />
   )
 }
@@ -39,14 +47,21 @@ function PdfActivity({
   url,
   expectedPages,
   onSubmit,
+  paginaInicial,
+  alCambiarBorrador,
 }: {
   title: string
   url: string
   expectedPages: number
   onSubmit: TemplateProps['onSubmit']
+  paginaInicial: number
+  alCambiarBorrador?: TemplateProps['alCambiarBorrador']
 }) {
   const [documentStatus, setDocumentStatus] = useState<DocumentStatus | null>(null)
-  const [page, setPage] = useState(1)
+  const [page, setPage] = useState(paginaInicial)
+  useEffect(() => {
+    alCambiarBorrador?.({ pagina: page })
+  }, [page, alCambiarBorrador])
   const [renderedPage, setRenderedPage] = useState(0)
   const pdf = documentStatus && 'pdf' in documentStatus ? documentStatus.pdf : null
   const pages = pdf?.numPages ?? 0

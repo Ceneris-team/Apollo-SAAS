@@ -1,7 +1,10 @@
 /** HU-20: reglas del renderizado de diapositivas (sin dependencias de Nest ni S3). */
 
 export const EXTENSIONES_RENDER = ['pdf', 'ppt', 'pptx'] as const;
-export const ANCHOS_RENDER = [480, 1280, 2560] as const;
+/** DEF-42: 5120 para ampliar en pantallas de alta densidad. */
+export const ANCHOS_RENDER = [480, 1280, 2560, 5120] as const;
+/** Anchos de los renders anteriores a DEF-42 (su manifiesto no trae 5120). */
+export const ANCHOS_RENDER_ANTERIOR = [480, 1280, 2560] as const;
 export type AnchoRender = (typeof ANCHOS_RENDER)[number];
 /** Reintentos automáticos antes de dejar el render en ERROR (evita bucles con archivos que tumban el proceso). */
 export const MAX_INTENTOS_RENDER = 3;
@@ -42,7 +45,10 @@ export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'>
     (x.paginas ?? 0) > 0 &&
     Array.isArray(x.hojas) &&
     x.hojas.length === x.paginas &&
-    JSON.stringify(x.anchos) === JSON.stringify(ANCHOS_RENDER) &&
+    // DEF-42: los documentos largos no traen la versión de 5120 px.
+    [ANCHOS_RENDER, ANCHOS_RENDER_ANTERIOR].some(
+      (lista) => JSON.stringify(x.anchos) === JSON.stringify(lista),
+    ) &&
     x.hojas.every(
       (h) =>
         Number.isInteger(h?.ancho) &&
@@ -57,7 +63,7 @@ export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'>
   return {
     version: 1,
     paginas: x.paginas!,
-    anchos: [...ANCHOS_RENDER],
+    anchos: [...x.anchos!],
     hojas: x.hojas!,
   };
 }

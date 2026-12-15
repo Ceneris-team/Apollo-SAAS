@@ -134,8 +134,19 @@ export class JobsService {
     });
   }
 
+  /**
+   * OBS-70: con SQS caído el SDK puede lanzar un error sin mensaje (p. ej. un
+   * AggregateError de conexión); se usa su nombre o código para no dejar el motivo vacío.
+   */
   private errorMessage(error: unknown) {
-    const message = error instanceof Error ? error.message : 'Unknown SQS send failure.';
-    return message.slice(0, 2000);
+    if (!(error instanceof Error)) return 'Unknown SQS send failure.';
+    if (error.message) return error.message.slice(0, 2000);
+    const codigo = (error as Error & { code?: unknown }).code;
+    const internos =
+      error instanceof AggregateError
+        ? error.errors.map((e: unknown) => (e instanceof Error ? e.message : String(e)))
+        : [];
+    const partes = [error.name, typeof codigo === 'string' ? codigo : '', ...internos];
+    return (partes.filter(Boolean).join(': ') || 'Unknown SQS send failure.').slice(0, 2000);
   }
 }

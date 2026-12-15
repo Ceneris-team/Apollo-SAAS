@@ -15,7 +15,7 @@ import { Alerta } from '../../../shared/components/ui/Field'
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { hashesArchivo, materialApi, reintentar, subirPartes } from './subidaMaterial'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
-import { formatoTamano } from '../../../shared/lib/tamano'
+import { cantidad, formatoTamano } from '../../../shared/lib/tamano'
 
 const nombres = {
   INICIANDO: 'Preparando carga',
@@ -377,9 +377,11 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                       <p className="break-all text-sm font-medium text-ds-text">{m.nombre}</p>
                       <p className="mt-1 text-xs text-ds-text-secondary">
                         {formatoTamano(m.bytes)}
-                        {m.metadatos?.paginas ? ` · ${m.metadatos.paginas} páginas` : ''}
+                        {m.metadatos?.paginas
+                          ? ` · ${cantidad(Number(m.metadatos.paginas), 'página')}`
+                          : ''}
                         {m.metadatos?.diapositivas
-                          ? ` · ${m.metadatos.diapositivas} diapositivas`
+                          ? ` · ${cantidad(Number(m.metadatos.diapositivas), 'diapositiva')}`
                           : ''}
                         {m.metadatos?.duracionSegundos
                           ? ` · ${Math.ceil(Number(m.metadatos.duracionSegundos) / 60)} min`

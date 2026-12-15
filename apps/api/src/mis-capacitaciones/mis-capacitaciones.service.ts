@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { hoyEnPeru } from '../sedes/sedes.service';
 import { esPantalla } from '../capsulas/politica';
+import { puntoVigente } from './punto-guardado';
 import {
   comparar,
   diasEntre,
@@ -163,17 +164,23 @@ export class MisCapacitacionesService {
     }
     // HU-16: lo que tiene avance pero ya no es del puesto actual (cambió de puesto).
     const consulta: typeof items = [];
-    // DEF-22: el historial necesita un antecedente válido: la capacitación tuvo
-    // que estar asignada a un puesto que el trabajador ocupó antes (HU-16).
+    // DEF-22: lo que sigue en curso necesita un antecedente válido: la capacitación
+    // tuvo que estar asignada a un puesto que el trabajador ocupó antes (HU-16).
     const deAntes = await this.dePuestosAnteriores(
       s,
       avances.map((a) => a.capacitacionId).filter((id) => !asignadas.has(id)),
     );
     for (const a of avances) {
-      if (asignadas.has(a.capacitacionId) || !deAntes.has(a.capacitacionId)) continue;
+      if (asignadas.has(a.capacitacionId)) continue;
       const item = armar(a.capacitacion, null, true);
-      // CA2: lo aprobado se conserva como historial, con su nota y fecha.
-      if (item.estado === 'APROBADA') items.push(item);
+      // CA2 (DEF-67): lo aprobado se conserva siempre como historial, con su nota,
+      // fecha y certificado, aunque el curso ya no esté asignado a ningún puesto
+      // que tuvo: aprobarlo es prueba de que le correspondió.
+      if (item.estado === 'APROBADA') {
+        items.push(item);
+        continue;
+      }
+      if (!deAntes.has(a.capacitacionId)) continue;
       // Lo que estaba en curso sigue visible, pero solo para consulta: ya no se puede terminar.
       else if (item.estado === 'EN_CURSO' || item.estado === 'SIN_INTENTOS')
         consulta.push({ ...item, soloConsulta: true });
@@ -256,7 +263,13 @@ export class MisCapacitacionesService {
         intentos: true,
         avances: {
           where: { usuarioId: s.id },
-          select: { reiniciadoEn: true, completadoEn: true, mejorNota: true, intentosUsados: true },
+          select: {
+            reiniciadoEn: true,
+            completadoEn: true,
+            mejorNota: true,
+            intentosUsados: true,
+            puntoGuardado: true,
+          },
           take: 1,
         },
         capsulas: {
@@ -292,6 +305,27 @@ export class MisCapacitacionesService {
     const juegosCompletados = activos
       ? [...new Set(activos.map(({ revision }) => revision.capsulaId))]
       : curso.capsulas.filter(({ revisionesJuego }) => revisionesJuego?.length).map(({ id }) => id);
+    const versionRecorrido =
+      curso.permitirRetroceder === undefined
+        ? undefined
+        : `${curso.versionCapsulas}:${curso.versionPreguntas}`;
+    // HU-47 CA2: el último punto guardado, desde el dispositivo que sea.
+    const puntoGuardado = avance?.completadoEn
+      ? null
+      : puntoVigente(avance?.puntoGuardado, versionRecorrido, intento?.toISOString());
+    // HU-45: videos que el servidor validó como vistos completos en este intento.
+    const videosCompletados = curso.capsulas.some(({ tipo }) => tipo === 'VIDEO')
+      ? (
+          await this.db.avanceCapsula.findMany({
+            where: {
+              usuarioId: s.id,
+              capacitacionId,
+              completadaEn: intento ? { gte: intento } : { not: null },
+            },
+            select: { capsulaId: true },
+          })
+        ).map(({ capsulaId }) => capsulaId)
+      : [];
     return {
       id: curso.id,
       titulo: curso.titulo,
@@ -299,7 +333,7 @@ export class MisCapacitacionesService {
       ...(curso.permitirRetroceder === undefined
         ? {}
         : {
-            versionRecorrido: `${curso.versionCapsulas}:${curso.versionPreguntas}`,
+            versionRecorrido,
             opcionesReproductor: {
               permitirRetroceder: curso.permitirRetroceder,
               permitirRepetirJuegos: curso.permitirRepetirJuegos,
@@ -312,6 +346,8 @@ export class MisCapacitacionesService {
         ? { puedeReintentar: true }
         : {}),
       ...(juegosCompletados.length ? { juegosCompletados } : {}),
+      ...(puntoGuardado ? { puntoGuardado } : {}),
+      ...(videosCompletados.length ? { videosCompletados } : {}),
       capsulas: curso.capsulas.map(({ id, titulo, tipo, contenido }) => ({
         id,
         titulo,

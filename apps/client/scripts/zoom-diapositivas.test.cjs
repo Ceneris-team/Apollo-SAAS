@@ -52,9 +52,49 @@ test('elige la imagen más liviana que se ve nítida', () => {
   assert.equal(z.elegirAncho(360, 2, 1), 1280) // celular: 720 px físicos
   assert.equal(z.elegirAncho(360, 1, 1), 480)
   assert.equal(z.elegirAncho(1200, 1, 1), 1280) // PC
-  assert.equal(z.elegirAncho(1200, 1, 2.5), 2560) // zoom: sin pérdida de calidad
+  assert.equal(z.elegirAncho(1200, 1, 2.5), 5120) // zoom: sin pérdida de calidad
+  assert.equal(z.elegirAncho(1200, 1, 2.5, false, [480, 1280, 2560]), 2560) // render anterior
   assert.equal(z.elegirAncho(360, 3, 1, true), 480) // red lenta sin zoom
   assert.equal(z.elegirAncho(360, 3, 2, true), 2560) // al ampliar manda la nitidez
+  // DEF-42: con 5120 disponible, la pantalla densa ampliada la usa; sin ella, la mayor que haya.
+  assert.equal(z.elegirAncho(1400, 2, 2), 5120)
+  assert.equal(z.elegirAncho(1400, 2, 2, false, [480, 1280, 2560]), 2560)
+})
+
+test('DEF-42: ampliada no usa la tolerancia: con 5120 disponible no muestra la de 2560 estirada', () => {
+  // Visor de ~455 px CSS a ×1,25 y 500 %: hacen falta 2845 px; 2560 daría relación 0,9.
+  assert.equal(z.elegirAncho(455, 1.25, 5), 5120)
+  // Sin zoom la tolerancia del 10 % sigue: 1180 px necesarios → 1280.
+  assert.equal(z.elegirAncho(1300, 1, 1), 1280)
+  // Render anterior (hasta 2560): se usa la mayor que haya.
+  assert.equal(z.elegirAncho(455, 1.25, 5, false, [480, 1280, 2560]), 2560)
+})
+
+test('DEF-42: en pantallas de alta densidad se puede ampliar al menos al 200 %', () => {
+  // Laptop 1440×900 ×2 a pantalla completa: diapositiva de ~1422 px CSS.
+  assert.ok(z.zoomMaximo(1422, 2, 5120) >= 2)
+  // Monitor 2560×1440 ×1,5: diapositiva de ~1600 px CSS.
+  assert.ok(z.zoomMaximo(1600, 1.5, 5120) >= 2)
+  // Laptop retina en el curso (escenario más angosto): más del 200 %.
+  assert.ok(z.zoomMaximo(1100, 2, 5120) > 2)
+})
+
+test('DEF-17 sigue: nunca amplía más de lo que la imagen muestra nítido', () => {
+  // PC 1920 ×1 con la imagen de 2560 (render anterior): 150 %, igual que en la R2.
+  assert.equal(Math.round(z.zoomMaximo(1700, 1, 2560, 2560) * 100), 151)
+  // La tolerancia del 200 % solo aplica si el faltante es menor al 10 %.
+  assert.equal(z.zoomMaximo(1422, 2, 5120), 2)
+  assert.ok(z.zoomMaximo(1600, 2, 5120) < 2)
+  // Render anterior (solo hasta 2560) en pantalla densa: no se estira.
+  assert.equal(z.zoomMaximo(1422, 2, 2560, 2560), 1)
+  // Celular 375 ×3 con 5120: tope absoluto respetado.
+  assert.ok(z.zoomMaximo(340, 3, 5120) <= z.ZOOM_MAX)
+})
+
+test('DEF-42: anchos disponibles según URLs firmadas o el tamaño de la hoja', () => {
+  assert.deepEqual(z.anchosDisponibles({ 480: 'a', 1280: 'b', 2560: 'c' }, 5120), [480, 1280, 2560])
+  assert.deepEqual(z.anchosDisponibles(undefined, 2560), [480, 1280, 2560])
+  assert.deepEqual(z.anchosDisponibles(undefined, 5120), [480, 1280, 2560, 5120])
 })
 
 test('distingue deslizar de un movimiento vertical o corto', () => {

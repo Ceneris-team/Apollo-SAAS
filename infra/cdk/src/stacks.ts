@@ -131,6 +131,8 @@ export class DataStack extends Stack {
   readonly materialsBucket: s3.Bucket
   readonly jobsQueue: sqs.Queue
   readonly deadLetterQueue: sqs.Queue
+  /** HT-10 (DEF-56): grupo IAM del equipo de soporte, con lectura y redrive de la DLQ. */
+  readonly supportGroup: iam.Group
 
   constructor(scope: Construct, id: string, props: DataStackProps) {
     super(scope, id, props)
@@ -194,6 +196,53 @@ export class DataStack extends Stack {
       },
     })
 
+    // DEF-56 (HT-10): la cola de errores es visible para soporte. Quien esté en este
+    // grupo puede ver cuántos mensajes hay, leerlos (consola de SQS → «Enviar y recibir
+    // mensajes») y devolverlos a la cola principal (redrive). No puede borrarlos ni
+    // enviar mensajes nuevos: el worker deja constancia de cada uno en trabajos_async.
+    this.supportGroup = new iam.Group(this, 'JobsSupportGroup', {
+      groupName: `apollo-${props.stage}-soporte`,
+    })
+    this.supportGroup.addManagedPolicy(
+      new iam.ManagedPolicy(this, 'JobsDeadLetterSupportPolicy', {
+        managedPolicyName: `apollo-${props.stage}-soporte-cola-errores`,
+        description:
+          'Soporte: ver la cola de errores de trabajos de Apollo y reenviar sus mensajes.',
+        statements: [
+          new iam.PolicyStatement({
+            sid: 'VerColaDeErrores',
+            actions: [
+              'sqs:GetQueueAttributes',
+              'sqs:GetQueueUrl',
+              'sqs:ListDeadLetterSourceQueues',
+              'sqs:ReceiveMessage',
+              'sqs:ChangeMessageVisibility',
+            ],
+            resources: [this.deadLetterQueue.queueArn],
+          }),
+          new iam.PolicyStatement({
+            sid: 'ReenviarAColaPrincipal',
+            actions: [
+              'sqs:StartMessageMoveTask',
+              'sqs:ListMessageMoveTasks',
+              'sqs:CancelMessageMoveTask',
+            ],
+            resources: [this.deadLetterQueue.queueArn],
+          }),
+          new iam.PolicyStatement({
+            sid: 'RedriveHaciaColaPrincipal',
+            actions: ['sqs:SendMessage', 'sqs:GetQueueAttributes'],
+            resources: [this.jobsQueue.queueArn],
+          }),
+          new iam.PolicyStatement({
+            sid: 'ListarColas',
+            actions: ['sqs:ListQueues'],
+            resources: ['*'],
+          }),
+        ],
+      }),
+    )
+
     new CfnOutput(this, 'DatabaseEndpoint', {
       value: this.database.instanceEndpoint.hostname,
     })
@@ -206,6 +255,7 @@ export class DataStack extends Stack {
     new CfnOutput(this, 'JobsDeadLetterQueueUrl', {
       value: this.deadLetterQueue.queueUrl,
     })
+    new CfnOutput(this, 'JobsSupportGroupName', { value: this.supportGroup.groupName })
   }
 }
 
@@ -333,6 +383,8 @@ export class ComputeStack extends Stack {
       S3_VIDEO_OUTPUT_BUCKET: videoOutputsBucket.bucketName,
       S3_REGION: Stack.of(this).region,
       SQS_QUEUE_URL: props.data.jobsQueue.queueUrl,
+      // DEF-57: el worker concilia la cola de errores con trabajos_async.
+      SQS_DLQ_URL: props.data.deadLetterQueue.queueUrl,
       MEDIACONVERT_ROLE_ARN: mediaConvertRole.roleArn,
       // HT-25: entorno de los logs y de Sentry. Sin SENTRY_DSN el SDK no envía nada.
       SENTRY_ENVIRONMENT: props.stage,
@@ -511,6 +563,20 @@ export class ComputeStack extends Stack {
     props.data.materialsBucket.grantReadWrite(workerTask.taskRole)
     videoOutputsBucket.grantRead(workerTask.taskRole)
     props.data.jobsQueue.grantConsumeMessages(workerTask.taskRole)
+    // DEF-57: lee la DLQ para registrar cada fallo en trabajos_async. Los mensajes de
+    // trabajos fallidos quedan para soporte (lectura y redrive) durante 14 días; solo
+    // borra los de trabajos que sí terminaron (entregas duplicadas).
+    workerTask.addToTaskRolePolicy(
+      new iam.PolicyStatement({
+        actions: [
+          'sqs:ReceiveMessage',
+          'sqs:ChangeMessageVisibility',
+          'sqs:GetQueueAttributes',
+          'sqs:DeleteMessage',
+        ],
+        resources: [props.data.deadLetterQueue.queueArn],
+      }),
+    )
     workerTask.addToTaskRolePolicy(
       new iam.PolicyStatement({
         actions: [
@@ -708,7 +774,19 @@ function handler(event) {
       treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
     })
 
-    for (const alarm of [apiErrorRateAlarm, workerErrorsAlarm]) {
+    // DEF-56 (HT-10): un trabajo agotó sus reintentos y llegó a la cola de errores.
+    const deadLetterAlarm = props.data.deadLetterQueue
+      .metricApproximateNumberOfMessagesVisible({ period: ALARM_PERIOD, statistic: 'Maximum' })
+      .createAlarm(this, 'JobsDeadLetterAlarm', {
+        alarmName: `apollo-${props.stage}-cola-errores`,
+        alarmDescription: `Hay trabajos de Apollo (${props.stage}) en la cola de errores tras 3 reintentos. Revisa GET /api/trabajos/errores o la DLQ en la consola de SQS (grupo IAM apollo-${props.stage}-soporte).`,
+        threshold: 0,
+        comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+        evaluationPeriods: 1,
+        treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+      })
+
+    for (const alarm of [apiErrorRateAlarm, workerErrorsAlarm, deadLetterAlarm]) {
       alarm.addAlarmAction(notify)
       // También avisa cuando se recupera, para saber que el incidente terminó.
       alarm.addOkAction(notify)

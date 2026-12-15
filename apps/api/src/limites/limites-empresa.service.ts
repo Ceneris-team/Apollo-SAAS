@@ -6,19 +6,22 @@ import { LimitesService } from './limites.service';
 import { creditosDelPeriodo, periodoIa } from './politica';
 
 export const MSJ_PLAN_INEXISTENTE = 'El plan seleccionado no existe';
-const RECURSOS: RecursoLimite[] = ['USUARIOS', 'ALMACENAMIENTO', 'CREDITOS_IA'];
+const RECURSOS: RecursoLimite[] = ['USUARIOS', 'ALMACENAMIENTO', 'CREDITOS_IA', 'SEDES'];
 const HISTORIAL = 10;
 
 const SELECCION_EXCEPCIONES = {
   limiteUsuarios: true,
   limiteAlmacenamientoBytes: true,
   limiteCreditosIa: true,
+  limiteSedes: true,
 } as const;
 
 type Excepciones = {
   limiteUsuarios: number | null;
   limiteAlmacenamientoBytes: bigint | number | null;
   limiteCreditosIa: number | null;
+  /** Opcional: el historial anterior a DEF-59 no la tiene. */
+  limiteSedes?: number | null;
 };
 
 /** En JSON los bytes viajan como número (seguro hasta 9 PB). */
@@ -27,6 +30,7 @@ const excepcionesJson = (e: Excepciones) => ({
   limiteAlmacenamientoBytes:
     e.limiteAlmacenamientoBytes === null ? null : Number(e.limiteAlmacenamientoBytes),
   limiteCreditosIa: e.limiteCreditosIa,
+  limiteSedes: e.limiteSedes ?? null,
 });
 
 /** HU-03 (APO-15): consulta y edición de plan y límites por el superadministrador. */
@@ -50,7 +54,7 @@ export class LimitesEmpresaService {
     const config = await this.prisma.configuracionIa.findUnique({ where: { id: 1 } });
     const tipo = config?.periodo ?? 'MENSUAL';
     const periodo = periodoIa(tipo);
-    const [empresas, usuarios, bytes, creditos] = await Promise.all([
+    const [empresas, usuarios, bytes, creditos, sedes] = await Promise.all([
       this.prisma.empresa.findMany({
         select: {
           id: true,
@@ -62,6 +66,7 @@ export class LimitesEmpresaService {
               maxUsuarios: true,
               maxAlmacenamientoBytes: true,
               creditosIaMensuales: true,
+              maxSedes: true,
             },
           },
         },
@@ -82,7 +87,13 @@ export class LimitesEmpresaService {
         where: { periodo },
         _sum: { creditos: true },
       }),
+      this.prisma.sede.groupBy({
+        by: ['empresaId'],
+        where: { activa: true },
+        _count: { _all: true },
+      }),
     ]);
+    const porSedes = new Map(sedes.map((s) => [s.empresaId, s._count._all]));
     const porUsuarios = new Map(usuarios.map((u) => [u.empresaId, u._count._all]));
     const porBytes = new Map(bytes.map((b) => [b.empresa_id, Number(b.bytes)]));
     const porCreditos = new Map(creditos.map((c) => [c.empresaId, c._sum.creditos ?? 0]));
@@ -94,7 +105,8 @@ export class LimitesEmpresaService {
       personalizado:
         e.limiteUsuarios !== null ||
         e.limiteAlmacenamientoBytes !== null ||
-        e.limiteCreditosIa !== null,
+        e.limiteCreditosIa !== null ||
+        e.limiteSedes !== null,
       recursos: [
         {
           recurso: 'USUARIOS' as const,
@@ -111,6 +123,11 @@ export class LimitesEmpresaService {
           uso: Math.max(0, porCreditos.get(e.id) ?? 0),
           limite: creditosDelPeriodo(e.limiteCreditosIa ?? e.plan.creditosIaMensuales, tipo),
         },
+        {
+          recurso: 'SEDES' as const,
+          uso: porSedes.get(e.id) ?? 0,
+          limite: e.limiteSedes ?? e.plan.maxSedes,
+        },
       ],
     }));
   }
@@ -122,19 +139,21 @@ export class LimitesEmpresaService {
     });
     if (!empresa) throw new NotFoundException('La empresa no existe');
 
-    const [usuarios, almacenamiento, creditos, config, planes, historial] = await Promise.all([
-      this.limites.estado(this.prisma, empresaId, 'USUARIOS'),
-      this.limites.estado(this.prisma, empresaId, 'ALMACENAMIENTO'),
-      this.limites.estado(this.prisma, empresaId, 'CREDITOS_IA'),
-      this.prisma.configuracionIa.findUnique({ where: { id: 1 } }),
-      this.planes(),
-      this.prisma.cambioLimitesEmpresa.findMany({
-        where: { empresaId },
-        orderBy: { realizadoEn: 'desc' },
-        take: HISTORIAL,
-        include: { realizadoPor: { select: { nombres: true, apellidos: true, usuario: true } } },
-      }),
-    ]);
+    const [usuarios, almacenamiento, creditos, sedes, config, planes, historial] =
+      await Promise.all([
+        this.limites.estado(this.prisma, empresaId, 'USUARIOS'),
+        this.limites.estado(this.prisma, empresaId, 'ALMACENAMIENTO'),
+        this.limites.estado(this.prisma, empresaId, 'CREDITOS_IA'),
+        this.limites.estado(this.prisma, empresaId, 'SEDES'),
+        this.prisma.configuracionIa.findUnique({ where: { id: 1 } }),
+        this.planes(),
+        this.prisma.cambioLimitesEmpresa.findMany({
+          where: { empresaId },
+          orderBy: { realizadoEn: 'desc' },
+          take: HISTORIAL,
+          include: { realizadoPor: { select: { nombres: true, apellidos: true, usuario: true } } },
+        }),
+      ]);
 
     return {
       empresaId,
@@ -144,6 +163,7 @@ export class LimitesEmpresaService {
         usuarios: Number(usuarios.uso),
         almacenamientoBytes: Number(almacenamiento.uso),
         creditosIa: Number(creditos.uso),
+        sedes: Number(sedes.uso),
       },
       periodoCreditos: { tipo: config?.periodo ?? 'MENSUAL', periodo: creditos.periodo! },
       planes,
@@ -181,12 +201,17 @@ export class LimitesEmpresaService {
         select: { planId: true, ...SELECCION_EXCEPCIONES },
       });
       if (!actual) throw new NotFoundException('La empresa no existe');
+      // Clientes anteriores a DEF-59 no envían limiteSedes: se conserva el valor.
+      const datos = {
+        ...nuevo,
+        limiteSedes: dto.limiteSedes === undefined ? actual.limiteSedes : dto.limiteSedes,
+      };
       const antes = excepcionesJson(actual);
-      const despues = excepcionesJson(nuevo);
+      const despues = excepcionesJson(datos);
       const igual =
         actual.planId === dto.planId && JSON.stringify(antes) === JSON.stringify(despues);
       if (igual) return false;
-      await tx.empresa.update({ where: { id: empresaId }, data: { planId: dto.planId, ...nuevo } });
+      await tx.empresa.update({ where: { id: empresaId }, data: { planId: dto.planId, ...datos } });
       await tx.cambioLimitesEmpresa.create({
         data: {
           empresaId,

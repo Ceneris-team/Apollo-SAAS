@@ -11,6 +11,7 @@ import { Alerta, Field, Select } from '../../../shared/components/ui/Field'
 import { Modal } from '../../../shared/components/ui/Modal'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { cn } from '../../../shared/lib/cn'
+import { cantidad } from '../../../shared/lib/tamano'
 import {
   capsulasApi,
   duracionTexto,
@@ -140,7 +141,7 @@ export function CapsulaModal({
         ? !Number.isInteger(desde) || desde < 1
           ? 'Indica un número desde 1.'
           : total && desde > total
-            ? `El material tiene ${total} diapositivas.`
+            ? `El material tiene ${cantidad(total, 'diapositiva')}.`
             : ''
         : '',
     hasta:
@@ -148,7 +149,7 @@ export function CapsulaModal({
         ? hasta !== null && (!Number.isInteger(hasta) || hasta < desde)
           ? 'Debe ser mayor o igual que «desde».'
           : total && (hasta ?? 0) > total
-            ? `El material tiene ${total} diapositivas.`
+            ? `El material tiene ${cantidad(total, 'diapositiva')}.`
             : ''
         : '',
   }
