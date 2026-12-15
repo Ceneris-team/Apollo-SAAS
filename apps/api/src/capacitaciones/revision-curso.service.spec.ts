@@ -1,4 +1,8 @@
-import { pendientesCurso, RevisionCursoService } from './revision-curso.service';
+import {
+  FALTA_DESTINATARIOS,
+  pendientesCurso,
+  RevisionCursoService,
+} from './revision-curso.service';
 import type { PrismaService } from '../prisma/prisma.service';
 
 const curso: Parameters<typeof pendientesCurso>[0] = {
@@ -10,8 +14,16 @@ const curso: Parameters<typeof pendientesCurso>[0] = {
   permitirRetroceder: true,
   permitirRepetirJuegos: false,
   observacionesRevision: null,
+  enviadaRevisionEn: null,
   publicadaEn: null,
   publicadaPor: null,
+  creadoPor: {
+    id: 'autor',
+    nombres: 'Sara',
+    apellidos: 'Quispe',
+    usuario: 'squispe',
+    rol: 'SUPERVISOR',
+  },
   _count: { asignaciones: 0, asignacionesDirectas: 0 },
   capsulas: [],
 };
@@ -99,7 +111,7 @@ test.each([
   });
   expect(actualizar).toHaveBeenCalledWith({
     where: { id: 'curso' },
-    data: { estado: destino, observacionesRevision: null },
+    data: expect.objectContaining({ estado: destino, observacionesRevision: null }),
   });
 });
 
@@ -125,4 +137,140 @@ test('bloquea publicar diapositivas sin render y juegos sin configuración', () 
   expect(
     pendientesCurso({ ...curso, capsulas, _count: { asignaciones: 1, asignacionesDirectas: 0 } }),
   ).toEqual(['«Guía»: las diapositivas aún no están listas.', '«Orden»: configura el juego.']);
+});
+
+describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
+  const supervisor = {
+    id: 'autor',
+    empresaId: 'empresa',
+    rol: 'SUPERVISOR' as const,
+    email: null,
+    usuario: 'squispe',
+  };
+  const admin = {
+    ...supervisor,
+    id: 'admin',
+    rol: 'ADMINISTRADOR_EMPRESA' as const,
+    usuario: 'admin',
+  };
+
+  function montar(estado: typeof curso.estado) {
+    const resumen = { ...curso, estado };
+    const tx = {
+      $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+      capacitacion: {
+        findFirst: jest.fn().mockImplementation(async () => ({ ...resumen })),
+        update: jest.fn().mockImplementation(async ({ data }) => Object.assign(resumen, data)),
+      },
+      juegoRevision: { updateMany: jest.fn() },
+      usuario: { findMany: jest.fn().mockResolvedValue([{ id: 'admin' }, { id: 'admin2' }]) },
+      notificacion: { createMany: jest.fn(), create: jest.fn() },
+    };
+    const servicio = new RevisionCursoService({
+      ...tx,
+      $transaction: (fn: (db: typeof tx) => unknown) => fn(tx),
+    } as unknown as PrismaService);
+    return { servicio, tx, resumen };
+  }
+
+  test('CA1: el supervisor no ve como pendiente asignar destinatarios; el administrador sí', async () => {
+    const { servicio } = montar('DRAFT');
+    const propio = await servicio.consultar(supervisor, 'curso');
+    expect(propio.faltantes).not.toContain(FALTA_DESTINATARIOS);
+    expect(propio.destinatariosPendientes).toBe(true);
+    expect(propio.creadoPor).toEqual({ nombre: 'Sara Quispe', rol: 'SUPERVISOR' });
+    expect((await servicio.consultar(admin, 'curso')).faltantes).toContain(FALTA_DESTINATARIOS);
+  });
+
+  test('CA1: al enviar a revisión guarda la fecha y avisa a los administradores activos', async () => {
+    const { servicio, tx } = montar('DRAFT');
+    const r = await servicio.transicion(supervisor, 'curso', 'enviar');
+    expect(r.curso.estado).toBe('IN_REVIEW');
+    expect(r.enviadaRevisionEn).toBeInstanceOf(Date);
+    expect(tx.usuario.findMany).toHaveBeenCalledWith({
+      where: { empresaId: 'empresa', rol: 'ADMINISTRADOR_EMPRESA', activo: true },
+      select: { id: true },
+    });
+    const { data } = tx.notificacion.createMany.mock.calls[0][0];
+    expect(data).toHaveLength(2);
+    expect(data[0]).toMatchObject({
+      usuarioId: 'admin',
+      capacitacionId: 'curso',
+      tipo: 'CAPACITACION_EN_REVISION',
+      titulo: 'Capacitación para revisar: Inducción',
+    });
+  });
+
+  test.each(['DRAFT', 'OBSERVED'] as const)(
+    'CA2: si el supervisor intenta publicar desde %s, se envía a revisión',
+    async (estado) => {
+      const { servicio, tx } = montar(estado);
+      const r = await servicio.transicion(supervisor, 'curso', 'publicar');
+      expect(r.curso.estado).toBe('IN_REVIEW');
+      expect(r.publicadaEn).toBeNull();
+      expect(tx.capacitacion.update).toHaveBeenCalledWith({
+        where: { id: 'curso' },
+        data: expect.objectContaining({ estado: 'IN_REVIEW' }),
+      });
+    },
+  );
+
+  test('CA2: el supervisor no publica una capacitación que ya está en revisión', async () => {
+    const { servicio, tx } = montar('IN_REVIEW');
+    await expect(servicio.transicion(supervisor, 'curso', 'publicar')).rejects.toThrow(
+      'ya está en revisión',
+    );
+    expect(tx.capacitacion.update).not.toHaveBeenCalled();
+  });
+
+  test('CA2: el supervisor no puede devolver ni cambiar el modo', async () => {
+    const { servicio, tx } = montar('IN_REVIEW');
+    await expect(servicio.transicion(supervisor, 'curso', 'devolver', 'x')).rejects.toThrow(
+      'Solo el administrador',
+    );
+    await expect(servicio.transicion(supervisor, 'curso', 'demo')).rejects.toThrow();
+    expect(tx.capacitacion.update).not.toHaveBeenCalled();
+  });
+
+  test('el administrador devuelve: queda «Observada» y se avisa al supervisor', async () => {
+    const { servicio, tx } = montar('IN_REVIEW');
+    const r = await servicio.transicion(admin, 'curso', 'devolver', '  Falta el video.  ');
+    expect(r.curso.estado).toBe('OBSERVED');
+    expect(r.observaciones).toBe('Falta el video.');
+    expect(tx.notificacion.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        usuarioId: 'autor',
+        tipo: 'CAPACITACION_OBSERVADA',
+        mensaje: 'Corrige y vuelve a enviarla. Observaciones: Falta el video.',
+      }),
+    });
+  });
+
+  test('el administrador publica y se avisa al supervisor que la creó', async () => {
+    const { servicio, tx, resumen } = montar('IN_REVIEW');
+    resumen._count = { asignaciones: 1, asignacionesDirectas: 0 };
+    resumen.capsulas = [
+      {
+        id: 'p',
+        titulo: 'Inicio',
+        tipo: 'DIAPOSITIVAS',
+        contenido: { texto: 'Hola' },
+        material: null,
+        revisionesJuego: [],
+      },
+    ];
+    const r = await servicio.transicion(admin, 'curso', 'publicar');
+    expect(r.curso.estado).toBe('PUBLISHED');
+    expect(tx.notificacion.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ usuarioId: 'autor', tipo: 'CAPACITACION_PUBLICADA' }),
+    });
+  });
+
+  test('no se avisa a sí mismo el administrador que creó y publicó su capacitación', async () => {
+    const { servicio, tx, resumen } = montar('IN_REVIEW');
+    resumen.creadoPorId = 'admin';
+    resumen.creadoPor = { ...resumen.creadoPor, id: 'admin', rol: 'ADMINISTRADOR_EMPRESA' };
+    await servicio.transicion(admin, 'curso', 'devolver', 'Ajustar');
+    expect(tx.notificacion.create).not.toHaveBeenCalled();
+  });
 });

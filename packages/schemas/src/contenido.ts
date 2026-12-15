@@ -36,6 +36,13 @@ export const PreguntaSchema = z
   .strict()
   .superRefine((pregunta, ctx) => {
     const opciones = validarIdsUnicos(pregunta.options, 'options', ctx)
+    const textos = new Set<string>()
+    pregunta.options.forEach(({ text }, indice) => {
+      const normalizado = text.toLowerCase().replace(/\s+/g, ' ')
+      if (textos.has(normalizado))
+        agregarError(ctx, ['options', indice, 'text'], 'La opción está repetida.')
+      textos.add(normalizado)
+    })
     const correctas = new Set<string>()
     pregunta.correctOptionIds.forEach((id, indice) => {
       const ruta = ['correctOptionIds', indice]
@@ -57,6 +64,9 @@ export const PreguntaSchema = z
     }
     if (pregunta.type === 'VERDADERO_FALSO' && pregunta.options.length !== 2) {
       agregarError(ctx, ['options'], 'Verdadero o falso requiere exactamente dos opciones.')
+    }
+    if (pregunta.type === 'VERDADERO_FALSO' && (!textos.has('verdadero') || !textos.has('falso'))) {
+      agregarError(ctx, ['options'], 'Usa las opciones Verdadero y Falso.')
     }
   })
 

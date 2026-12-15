@@ -27,7 +27,8 @@ import type { EvaluatedGame } from '@apollo/schemas'
 import type { BorradorJuego } from '../player/juegos/JuegoTrabajadorPage'
 import type { RespuestasPantalla } from '../admin/capacitaciones/PantallaCursoPage'
 import { Modal } from '../../shared/components/ui/Modal'
-import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
+import { CargaContenido } from '../../shared/components/ui/Carga'
+import { apiFetch, obtenerUsuarioSesion, RUTA_PERFIL } from '../../shared/lib/sesion'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { preguntasApi } from '../preguntas/preguntas'
 import './curso-flotante.css'
@@ -187,6 +188,7 @@ function Reproductor({
     nota: number
     aprobada: boolean
     codigo: string | null
+    certificadoRetenido?: boolean
     puedeReintentar?: boolean
   }>()
   const [guardandoCierre, setGuardandoCierre] = useState(false)
@@ -607,26 +609,41 @@ function Reproductor({
           </h2>
           <p>
             {cierre.aprobada
-              ? 'Aprobaste la capacitación y tu certificado ya está disponible.'
+              ? cierre.codigo
+                ? 'Aprobaste la capacitación y tu certificado ya está disponible.'
+                : 'Aprobaste la capacitación. Tu certificado queda retenido hasta que se verifique tu identidad.'
               : 'Tu avance y tu nota se guardaron. Para obtener el certificado debes alcanzar la nota mínima.'}
           </p>
           <p className="text-xl font-semibold">
             {cierre.nota.toLocaleString('es-PE', { maximumFractionDigits: 2 })} de 20
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <nav
+            aria-label="Acciones al finalizar el curso"
+            className="flex flex-wrap justify-center gap-3"
+          >
             {cierre.puedeReintentar && botonReintentar}
-            {cierre.codigo && (
+            {cierre.codigo ? (
               <a
                 className="curso-boton curso-boton-principal"
                 href={`/certificados/${cierre.codigo}/documento`}
               >
                 Ver certificado
               </a>
+            ) : (
+              cierre.aprobada && (
+                <a className="curso-boton curso-boton-principal" href={`${RUTA_PERFIL}#seguridad`}>
+                  Verificar identidad
+                </a>
+              )
             )}
             <button type="button" className="curso-boton" onClick={cerrar}>
-              Volver a mis capacitaciones
+              Volver al curso
             </button>
-          </div>
+            <a href="/trabajador/capacitaciones" className="curso-boton">
+              <ArrowLeft aria-hidden />
+              Volver a mis capacitaciones
+            </a>
+          </nav>
           {errorCierre && <p role="alert">{errorCierre}</p>}
         </section>
       ) : recorrido?.puedeReintentar ? (
@@ -651,9 +668,7 @@ function Reproductor({
           </button>
         </div>
       ) : !recorrido ? (
-        <p className="curso-panel" role="status">
-          Cargando el recorrido…
-        </p>
+        <CargaContenido mensaje="Cargando el recorrido…" className="curso-panel" />
       ) : !pasos.length ? (
         <p className="curso-panel">Esta capacitación aún no tiene secciones.</p>
       ) : (
@@ -790,9 +805,7 @@ function Reproductor({
               >
                 <Suspense
                   fallback={
-                    <p role="status" className="curso-panel">
-                      Cargando la actividad…
-                    </p>
+                    <CargaContenido mensaje="Cargando la actividad…" className="curso-panel" />
                   }
                 >
                   <div className={`curso-actividad ${vistaMovil ? 'curso-actividad-movil' : ''}`}>
@@ -973,11 +986,7 @@ function VideoCurso({
       </p>
     )
   if (!disponibles)
-    return (
-      <p role="status" className="curso-panel">
-        Cargando preguntas del video…
-      </p>
-    )
+    return <CargaContenido mensaje="Cargando preguntas del video…" className="curso-panel" />
   return (
     <ReproductorVideo
       cursoId={cursoId}

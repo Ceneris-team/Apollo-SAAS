@@ -113,15 +113,32 @@ export const AdminDashboard = () => {
             {enRevision.slice(0, 3).map((item) => (
               <div key={item.id} className="flex items-center gap-3 py-3">
                 <FileText aria-hidden className="size-5 shrink-0 text-ds-accent" />
-                <span className="min-w-0 flex-1 truncate font-medium">{item.titulo}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">{item.titulo}</span>
+                  {item.creadoPor && (
+                    <span className="block truncate text-xs text-ds-text-secondary">
+                      {item.creadoPor.nombres} {item.creadoPor.apellidos}
+                      {item.creadoPor.rol === 'SUPERVISOR' && ' · supervisor'}
+                    </span>
+                  )}
+                </span>
                 <a
                   className="shrink-0 rounded-full bg-ds-secondary px-3 py-1.5 text-xs font-semibold text-ds-text hover:bg-ds-secondary-hover"
-                  href={ruta}
+                  href={`${ruta}/${item.id}/revision`}
+                  aria-label={`Revisar ${item.titulo}`}
                 >
                   Revisar <span aria-hidden>→</span>
                 </a>
               </div>
             ))}
+            {enRevision.length > 3 && (
+              <a
+                className="block pt-3 text-sm font-medium text-ds-accent hover:underline"
+                href={`${ruta}?estado=IN_REVIEW`}
+              >
+                Ver las {enRevision.length} en revisión
+              </a>
+            )}
             {!cargando && !enRevision.length && (
               <p className="py-7 text-sm text-ds-text-secondary">
                 No hay capacitaciones en revisión.

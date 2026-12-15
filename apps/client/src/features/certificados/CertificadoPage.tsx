@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
+  ArrowLeft,
   BadgeCheck,
   Download,
   FileQuestion,
@@ -10,15 +11,23 @@ import {
 } from 'lucide-react'
 import { toDataURL } from 'qrcode'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
-import { CertificadoEnPreparacion, descargarCertificado } from './descargarCertificado'
+import {
+  CertificadoEnPreparacion,
+  descargarCertificado,
+  descargarCertificadoLocal,
+  ImagenCertificadoNoDisponible,
+  imprimirCertificado,
+} from './descargarCertificado'
 import { useCelebrarCertificado } from './useCelebrarCertificado'
-import './certificado.css'
+import { CargaCertificado } from './CargaCertificado'
 
-type Firma = { nombre: string; cargo?: string | null }
+type Firma = { nombre: string; cargo?: string | null; imagenUrl?: string }
 type Certificado = { nombre: string; curso: string; fecha: string }
 type Verificacion = Certificado & { estado: string }
 type Documento = Certificado & {
+  pdfServidor?: boolean
   nota: number | null
+  estado?: 'Reemplazado'
   firmas?: Firma[]
   tipoDocumento?: 'DNI' | 'CE' | null
   numeroDocumento?: string | null
@@ -50,7 +59,9 @@ function FirmasCertificado({ firmas, empresa }: { firmas: Firma[]; empresa?: str
       ) : (
         firmas.map((firma, indice) => (
           <li key={`${firma.nombre}-${indice}`}>
-            <div className="cert-firma-marca" />
+            <div className="cert-firma-marca">
+              {firma.imagenUrl && <img src={firma.imagenUrl} alt={`Firma de ${firma.nombre}`} />}
+            </div>
             <strong>{firma.nombre}</strong>
             {firma.cargo && <span>{firma.cargo}</span>}
           </li>
@@ -89,11 +100,20 @@ export default function CertificadoPage({
   documento: boolean
 }) {
   const [consulta, setConsulta] = useState<Consulta>()
+  const [reintento, setReintento] = useState(0)
   const [qr, setQr] = useState('')
   const [descargando, setDescargando] = useState(false)
   const [errorDescarga, setErrorDescarga] = useState('')
+  const tarjeta = useRef<HTMLElement>(null)
   const base = `/certificados/${encodeURIComponent(codigo)}`
   const url = new URL(base, window.location.origin).href
+  const volver = obtenerUsuarioSesion()?.role === 'TRABAJADOR' && (
+    <nav aria-label="Navegación del trabajador" className="cert-acciones cert-volver">
+      <a className="cert-enlace-accion" href="/trabajador/capacitaciones">
+        <ArrowLeft size={17} aria-hidden /> Volver a mis capacitaciones
+      </a>
+    </nav>
+  )
 
   useEffect(() => {
     if (!codigo) return
@@ -113,7 +133,7 @@ export default function CertificadoPage({
         if (!controller.signal.aborted) setConsulta({ error: 'conexion' })
       })
     return () => controller.abort()
-  }, [codigo, base, documento])
+  }, [codigo, base, documento, reintento])
 
   const valido = consulta && 'resultado' in consulta ? consulta.resultado : undefined
   const certificado = documento && valido && 'nota' in valido ? valido : undefined
@@ -134,22 +154,29 @@ export default function CertificadoPage({
     }
   }, [certificado, url])
 
-  async function descargar() {
-    if (descargando) return
+  async function preparar(accion: 'descargar' | 'imprimir') {
+    if (!tarjeta.current || descargando) return
     setDescargando(true)
     setErrorDescarga('')
     try {
-      await descargarCertificado(codigo)
-    } catch (e) {
+      if (accion === 'imprimir') await imprimirCertificado(tarjeta.current)
+      else if (certificado && 'pdfServidor' in certificado && certificado.pdfServidor === false)
+        await descargarCertificadoLocal(tarjeta.current, codigo, 'PDF')
+      else await descargarCertificado(codigo)
+    } catch (error) {
       setErrorDescarga(
-        e instanceof CertificadoEnPreparacion
-          ? e.message
-          : 'No se pudo descargar el certificado. Inténtalo de nuevo o usa Imprimir.',
+        error instanceof ImagenCertificadoNoDisponible || error instanceof CertificadoEnPreparacion
+          ? error.message
+          : accion === 'imprimir'
+            ? 'No se pudo abrir la impresión. Descarga el PDF para imprimirlo.'
+            : 'No se pudo descargar el certificado. Inténtalo de nuevo o usa Imprimir.',
       )
     } finally {
       setDescargando(false)
     }
   }
+
+  if (codigo && !consulta) return <CargaCertificado documento={documento} navegacion={volver} />
 
   const fecha =
     valido &&
@@ -159,7 +186,14 @@ export default function CertificadoPage({
   if (certificado) {
     return (
       <main className="cert-app">
-        <article className="cert-documento">
+        {volver}
+        {certificado.estado === 'Reemplazado' && (
+          <p role="status" className="cert-acciones">
+            Este certificado fue reemplazado. La versión vigente está disponible en Mis
+            capacitaciones.
+          </p>
+        )}
+        <article ref={tarjeta} className="cert-documento">
           <p className="cert-marca">{certificado.empresa ?? 'Apollo'}</p>
           <BadgeCheck className="cert-sello" size={44} aria-hidden />
           <h1>Certificado de aprobación</h1>
@@ -190,8 +224,13 @@ export default function CertificadoPage({
         </article>
         <div className="cert-acciones">
           <div className="cert-descargas">
-            <button type="button" disabled={descargando} onClick={() => void descargar()}>
-              <Download size={17} aria-hidden /> {descargando ? 'Preparando…' : 'Descargar PDF'}
+            <button
+              type="button"
+              disabled={!qr || descargando}
+              onClick={() => void preparar('descargar')}
+            >
+              <Download size={17} aria-hidden />{' '}
+              {descargando ? 'Preparando…' : 'Descargar certificado'}
             </button>
           </div>
           <a className="cert-enlace-accion" href={base}>
@@ -200,8 +239,8 @@ export default function CertificadoPage({
           <button
             className="cert-enlace-accion"
             type="button"
-            disabled={!qr}
-            onClick={() => window.print()}
+            disabled={!qr || descargando}
+            onClick={() => void preparar('imprimir')}
           >
             <Printer size={17} aria-hidden /> Imprimir
           </button>
@@ -221,6 +260,7 @@ export default function CertificadoPage({
       <header className="cert-cabecera">
         <ScanLine size={24} aria-hidden /> Apollo · Verificación de certificados
       </header>
+      {volver}
       <article className="cert-verificacion">
         {error === 'sesion' ? (
           <>
@@ -241,9 +281,19 @@ export default function CertificadoPage({
         ) : (
           <>
             <h1>Verificación de certificados</h1>
-            {codigo && !consulta && <p role="status">Consultando el certificado…</p>}
             {error === 'conexion' && (
-              <p role="alert">No se pudo consultar el certificado. Inténtalo de nuevo.</p>
+              <div className="cert-alerta">
+                <p role="alert">No se pudo consultar el certificado.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConsulta(undefined)
+                    setReintento((actual) => actual + 1)
+                  }}
+                >
+                  Reintentar
+                </button>
+              </div>
             )}
           </>
         )}
@@ -251,8 +301,8 @@ export default function CertificadoPage({
           <dl className="cert-datos">
             <div>
               <dt>Estado</dt>
-              <dd className="cert-vigente">
-                <BadgeCheck size={18} aria-hidden />
+              <dd className={valido.estado === 'Vigente' ? 'cert-vigente' : undefined}>
+                {valido.estado === 'Vigente' && <BadgeCheck size={18} aria-hidden />}
                 {valido.estado}
               </dd>
             </div>

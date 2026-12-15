@@ -1,4 +1,14 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Header,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { RegistrarAvanceVideoDto } from './avance-video.dto';
 import { AvanceVideoService } from './avance-video.service';
@@ -20,6 +30,7 @@ export class MisCapacitacionesController {
     private readonly preguntasVideo: PreguntasVideoService,
   ) {}
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   listar(@UsuarioActual() s: UsuarioSesion) {
     return this.servicio.listar(s);
   }

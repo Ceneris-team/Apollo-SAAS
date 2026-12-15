@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { ConfiguracionCertificado } from '../../firmas/ConfiguracionCertificado'
 import type { FormEvent } from 'react'
 import { RotateCcw, Search, SlidersHorizontal, Users } from 'lucide-react'
 import type {
@@ -13,7 +14,12 @@ import { revisionCursoApi } from './revisionCursoApi'
 import { revisionCursoConsulta } from './revisionCursoConsultas'
 import { ReactivarCursoModal } from './ReactivarCursoModal'
 import { Button } from '../../../shared/components/ui/Button'
-import { Avatar, StatusBadge } from '../../../shared/components/ui/DataDisplay'
+import {
+  Avatar,
+  EstadoCapacitacionBadge,
+  StatusBadge,
+} from '../../../shared/components/ui/DataDisplay'
+import { RevisionSupervisor } from './RevisionSupervisor'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 
@@ -21,6 +27,11 @@ const boton = 'rounded-ds-control border border-ds-border px-3 py-2 disabled:opa
 const tarjeta =
   'grid content-start gap-4 rounded-ds-card border border-ds-border bg-ds-surface p-4 sm:p-5'
 const icono = 'size-9 rounded-ds-control bg-ds-accent-subtle p-2 text-ds-accent'
+const fechaHora = new Intl.DateTimeFormat('es-PE', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'America/Lima',
+})
 const estados: Record<RevisionCursoDto['curso']['estado'], string> = {
   DRAFT: 'Modo demo',
   IN_REVIEW: 'En revisión',
@@ -81,10 +92,28 @@ export default function RevisionCursoPage({
     >
       <header className="grid gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          {datos && (
-            <StatusBadge activo={datos.curso.estado === 'PUBLISHED'}>
-              {estados[datos.curso.estado]}
-            </StatusBadge>
+          {datos &&
+            (administrador ? (
+              <StatusBadge activo={datos.curso.estado === 'PUBLISHED'}>
+                {estados[datos.curso.estado]}
+              </StatusBadge>
+            ) : (
+              <EstadoCapacitacionBadge estado={datos.curso.estado} />
+            ))}
+          {/* HU-12: el administrador ve quién se la envió. */}
+          {administrador && datos?.creadoPor.rol === 'SUPERVISOR' && (
+            <p className="text-sm text-ds-text-secondary">
+              Creada por <strong className="text-ds-text">{datos.creadoPor.nombre}</strong>{' '}
+              (supervisor)
+              {datos.curso.estado === 'IN_REVIEW' && datos.enviadaRevisionEn && (
+                <>
+                  {' · '}enviada el{' '}
+                  <time dateTime={datos.enviadaRevisionEn}>
+                    {fechaHora.format(new Date(datos.enviadaRevisionEn))}
+                  </time>
+                </>
+              )}
+            </p>
           )}
         </div>
         {datos?.publicadaEn && (
@@ -113,7 +142,17 @@ export default function RevisionCursoPage({
           className="h-32 rounded-ds-card bg-ds-secondary motion-safe:animate-pulse"
         />
       )}
-      {datos && (
+      {datos && !administrador && (
+        <>
+          <RevisionSupervisor
+            datos={datos}
+            ocupado={ocupado}
+            onEnviar={() => void accion('enviar')}
+          />
+          <PantallasEdicion cursoId={cursoId} base={base} editable={editable} onGuardar={cargar} />
+        </>
+      )}
+      {datos && administrador && (
         <>
           <section className={tarjeta}>
             <h2 className="text-lg font-semibold">Modo de la capacitación</h2>
@@ -196,6 +235,7 @@ export default function RevisionCursoPage({
           )}
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="grid gap-5">
+              {administrador && <ConfiguracionCertificado key={cursoId} cursoId={cursoId} />}
               {administrador && (
                 <OpcionesDelCurso
                   key={cursoId}
@@ -261,7 +301,7 @@ export default function RevisionCursoPage({
                   disabled={ocupado || !observaciones.trim()}
                   onClick={() => void accion('devolver')}
                 >
-                  Devolver a borrador
+                  Devolver con observaciones
                 </button>
               </div>
             </section>

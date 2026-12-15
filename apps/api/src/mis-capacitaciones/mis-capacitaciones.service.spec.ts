@@ -21,6 +21,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
     duracionMinutos: 20,
     notaMinima: 11,
     intentos: 3,
+    fechaLimite: null,
     _count: { capsulas: 4 },
     ...extra,
   });
@@ -126,6 +127,29 @@ describe('HU44: servicio Mis capacitaciones', () => {
       },
     ]);
     servicio = new MisCapacitacionesService(db as unknown as PrismaService);
+  });
+
+  it('aplica el plazo del curso a asignaciones directas y a puestos sin fecha propia', async () => {
+    const fechaLimite = dia('2026-12-08');
+    actuales = [
+      { fechaLimite: null, capacitacion: cap('por-puesto', { fechaLimite }) },
+      { fechaLimite: dia('2026-12-01'), capacitacion: cap('con-excepcion', { fechaLimite }) },
+    ];
+    db.asignacionTrabajador.findMany.mockResolvedValue([
+      { capacitacion: cap('directa', { fechaLimite }) },
+    ]);
+    const resultado = await servicio.listar(sesion, ahora);
+    expect(resultado.capacitaciones).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: 'por-puesto', fechaLimite: '2026-12-08', diasRestantes: 7 }),
+        expect.objectContaining({
+          id: 'con-excepcion',
+          fechaLimite: '2026-12-01',
+          urgencia: 'HOY',
+        }),
+        expect.objectContaining({ id: 'directa', fechaLimite: '2026-12-08', diasRestantes: 7 }),
+      ]),
+    );
   });
 
   it('solo atiende a trabajadores', async () => {
@@ -264,6 +288,40 @@ describe('HU44: servicio Mis capacitaciones', () => {
     );
     expect(r.continuarId).toBe('altura');
     expect(r.trabajador).toEqual({ nombres: 'Juan', puesto: 'Operario' });
+  });
+
+  it('HU-62 CA1: marca como retenida una capacitación aprobada sin certificado emitido', async () => {
+    db.avanceCapacitacion.findMany.mockResolvedValue([
+      {
+        capacitacionId: 'aprobada',
+        capsulasCompletadas: 4,
+        mejorNota: 16,
+        intentosUsados: 1,
+        iniciadoEn: new Date(),
+        aprobadoEn: new Date('2026-11-20T10:00:00Z'),
+        certificadoCodigo: null,
+        actualizadoEn: new Date(),
+        capacitacion: cap('aprobada'),
+      },
+      {
+        capacitacionId: 'anterior',
+        capsulasCompletadas: 4,
+        mejorNota: 18,
+        intentosUsados: 1,
+        iniciadoEn: new Date(),
+        aprobadoEn: new Date('2026-06-01T10:00:00Z'),
+        certificadoCodigo: 'cert-anterior',
+        actualizadoEn: new Date(),
+        capacitacion: cap('anterior'),
+      },
+    ]);
+    const r = await servicio.listar(sesion, ahora);
+    const retenida = r.capacitaciones.find((c) => c.id === 'aprobada')!;
+    expect(retenida.certificadoRetenido).toBe(true);
+    expect(retenida.certificadoCodigo).toBeUndefined();
+    const emitida = r.capacitaciones.find((c) => c.id === 'anterior')!;
+    expect(emitida.certificadoCodigo).toBe('cert-anterior');
+    expect(emitida.certificadoRetenido).toBeUndefined();
   });
 
   it('sin puesto no consulta asignaciones y lo indica', async () => {

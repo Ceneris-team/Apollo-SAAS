@@ -12,7 +12,6 @@ export const sinDestino = 'No se movió la pieza. Elige un destino.'
 export const anuncios: Announcements = {
   onDragStart: ({ active }) => `${active.data.current?.etiqueta} seleccionada.`,
   onDragOver: ({ over }) => (over ? `Destino: ${over.data.current?.etiqueta}.` : undefined),
-  onDragEnd: ({ active, over }) =>
-    over ? colocada(active.data.current?.etiqueta, over.data.current?.etiqueta) : sinDestino,
+  onDragEnd: () => undefined,
   onDragCancel: () => cancelada,
 }

@@ -3,6 +3,8 @@ import { METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { Reflector } from '@nestjs/core';
 import { AppController } from '../app.controller';
 import { CapacitacionesController } from '../capacitaciones/capacitaciones.module';
+import { PropuestaIaController } from '../capacitaciones/propuesta-ia.module';
+import { CertificadosConfiguracionController } from '../capacitaciones/certificados-configuracion.controller';
 import { EspaciosController } from '../espacios/espacios.module';
 import { EmpresasController } from '../empresas/empresas.controller';
 import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
@@ -54,6 +56,10 @@ const administrador: EntradaMatriz = {
   roles: ['ADMINISTRADOR_EMPRESA'],
   alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA' },
 };
+const gestoresFirmas: EntradaMatriz = {
+  roles: ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA'],
+  alcances: { SUPERADMIN: 'PLATAFORMA', ADMINISTRADOR_EMPRESA: 'EMPRESA' },
+};
 const administradorOSupervisor: EntradaMatriz = {
   roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   alcances: {
@@ -74,6 +80,13 @@ const verificador: EntradaMatriz = {
 };
 
 const matriz: Record<string, EntradaMatriz> = {
+  'CertificadosConfiguracionController.listar': gestoresFirmas,
+  'CertificadosConfiguracionController.crear': gestoresFirmas,
+  'CertificadosConfiguracionController.editar': gestoresFirmas,
+  'CertificadosConfiguracionController.imagen': gestoresFirmas,
+  'CertificadosConfiguracionController.eliminar': gestoresFirmas,
+  'CertificadosConfiguracionController.configuracion': gestoresFirmas,
+  'CertificadosConfiguracionController.guardarConfiguracion': gestoresFirmas,
   'VerificacionIdentidadController.listar': verificador,
   'VerificacionIdentidadController.detalle': verificador,
   'VerificacionIdentidadController.foto': verificador,
@@ -175,6 +188,10 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
+  'IntentosCursoController.reemitir': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
   'IntentosCursoController.resultados': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
@@ -240,6 +257,9 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'CapacitacionesController.evaluar': administrador,
   'CapacitacionesController.sugerir': administrador,
+  'PropuestaIaController.iniciar': administrador,
+  'PropuestaIaController.vistaPrevia': administrador,
+  'PropuestaIaController.estado': administrador,
   'CapacitacionesController.generarPaquete': administradorOSupervisor,
   'CapacitacionesController.estadoPaquete': administradorOSupervisor,
   'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
@@ -252,8 +272,15 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['SUPERVISOR'],
     alcances: { SUPERVISOR: 'SEDE_AREA' },
   },
-  'EspaciosController.reportes': administradorOSupervisor,
-  'EspaciosController.reportePdf': administradorOSupervisor,
+  // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).
+  'EspaciosController.reportes': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' },
+  },
+  'EspaciosController.reportePdf': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' },
+  },
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,
@@ -312,6 +339,8 @@ const controladores = [
   ConfiguracionCertificadoController,
   PdfCertificadoController,
   CapacitacionesController,
+  PropuestaIaController,
+  CertificadosConfiguracionController,
   EspaciosController,
   AppController,
   AuthController,

@@ -7,10 +7,16 @@ export interface OpcionesReproductorDto {
 
 export interface RevisionCursoDto {
   curso: Pick<CapacitacionDto, 'id' | 'titulo' | 'estado' | 'creadoPorId'>
+  /** HU-12: quién la creó, para que el administrador sepa si viene de un supervisor. */
+  creadoPor: { nombre: string; rol: 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR' }
   observaciones: string | null
+  /** HU-12: cuándo se envió a revisión (null fuera de revisión). */
+  enviadaRevisionEn: string | null
   publicadaEn: string | null
   publicadaPor: string | null
   faltantes: string[]
+  /** HU-12: aún no tiene puestos ni trabajadores; lo resuelve el administrador. */
+  destinatariosPendientes: boolean
   puestosAsignados: number
   trabajadoresAsignados: number
   intentos: number
@@ -52,5 +58,6 @@ export interface ResultadosCursoDto {
     intentosUsados: number
     aprobado: boolean
     completadoEn: string | null
+    certificadoCodigo: string | null
   })[]
 }

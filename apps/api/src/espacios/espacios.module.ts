@@ -41,22 +41,33 @@ class ReporteDto extends PaginaDto {
 
 const POR_PAGINA = 25;
 
-function alcance(sesion: UsuarioSesion, filtros: ReporteDto = new ReporteDto()) {
+/**
+ * HU-12 (CA3): el supervisor solo ve trabajadores de su sede y área. Si le falta
+ * una de las dos, se limita a la que tenga; sin ninguna no ve a nadie.
+ */
+export function alcance(sesion: UsuarioSesion, filtros: ReporteDto = new ReporteDto()) {
   const { empresaId, rol, sedeId, areaId } = sesion;
   if (!empresaId || (rol !== 'ADMINISTRADOR_EMPRESA' && rol !== 'SUPERVISOR'))
     throw new ForbiddenException();
   if (rol === 'SUPERVISOR') {
+    if (!sedeId && !areaId) throw new ForbiddenException(MSJ_SIN_ALCANCE);
     if (
-      !sedeId ||
-      !areaId ||
       (filtros.sedeId && filtros.sedeId !== sedeId) ||
       (filtros.areaId && filtros.areaId !== areaId)
     )
       throw new ForbiddenException('El equipo se limita a tu sede y área asignadas.');
-    return { empresaId, sedeId, areaId, rol: 'TRABAJADOR' as const };
+    return {
+      empresaId,
+      ...(sedeId ? { sedeId } : {}),
+      ...(areaId ? { areaId } : {}),
+      rol: 'TRABAJADOR' as const,
+    };
   }
   return { empresaId, sedeId: filtros.sedeId, areaId: filtros.areaId, rol: 'TRABAJADOR' as const };
 }
+
+export const MSJ_SIN_ALCANCE =
+  'No tienes una sede ni un área asignadas. Pide a tu administrador que te las asigne.';
 
 function pagina<T>(filas: T[], numero: number) {
   return {
@@ -171,20 +182,50 @@ export class EspaciosController {
     };
   }
 
+  // HU-12 (CA3): el alcance del supervisor (sede y/o área) lo aplica `alcance()`.
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @Get('reportes')
   async reportes(@UsuarioActual() sesion: UsuarioSesion, @Query() consulta: ReporteDto) {
-    return this.obtenerReportes(sesion, consulta);
+    // Sin sede ni área no hay equipo que mostrar: la pantalla explica qué pedir.
+    if (sesion.rol === 'SUPERVISOR' && !sesion.sedeId && !sesion.areaId)
+      return { items: [], pagina: 1, siguiente: false, alcance: { sede: null, area: null } };
+    const reporte = await this.obtenerReportes(sesion, consulta);
+    return { ...reporte, alcance: await this.limiteSupervisor(sesion) };
+  }
+
+  /** Nombres de la sede y el área que limitan al supervisor; null para el administrador. */
+  private async limiteSupervisor(sesion: UsuarioSesion) {
+    if (sesion.rol !== 'SUPERVISOR' || !sesion.empresaId) return null;
+    const empresaId = sesion.empresaId;
+    const [sede, area] = await Promise.all([
+      sesion.sedeId
+        ? this.prisma.sede.findFirst({
+            where: { id: sesion.sedeId, empresaId },
+            select: { nombre: true },
+          })
+        : null,
+      sesion.areaId
+        ? this.prisma.area.findFirst({
+            where: { id: sesion.areaId, empresaId },
+            select: { nombre: true },
+          })
+        : null,
+    ]);
+    return { sede: sede?.nombre ?? null, area: area?.nombre ?? null };
   }
 
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @Get('reportes/pdf')
   @Header('Cache-Control', 'private, no-store')
   async reportePdf(@UsuarioActual() sesion: UsuarioSesion, @Query() consulta: ReporteDto) {
     const reporte = await this.obtenerReportes(sesion, consulta);
-    const pdf = await this.documentosPdf.reporte(reporte.items, reporte.pagina);
+    const pdf = await this.documentosPdf.reporte(
+      reporte.items,
+      reporte.pagina,
+      await this.limiteSupervisor(sesion),
+    );
     return new StreamableFile(pdf, {
       type: 'application/pdf',
       disposition: `attachment; filename="reporte-formacion-pagina-${reporte.pagina}.pdf"`,

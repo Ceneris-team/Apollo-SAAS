@@ -53,7 +53,7 @@ export function Orden({
       {onVerify && (
         <button
           type="button"
-          className="curso-boton curso-boton-principal w-fit"
+          className="curso-boton curso-boton-principal ht18-accion"
           disabled={verificado}
           onClick={() => {
             setVerificado(true)

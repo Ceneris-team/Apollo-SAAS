@@ -4,8 +4,6 @@ import {
   Award,
   BookOpen,
   BookOpenCheck,
-  CalendarClock,
-  CalendarX2,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -25,19 +23,18 @@ import type {
   MisCapacitacionesDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { TrabajadorLayout } from '../../shared/components/layout/TrabajadorLayout'
-import { rutaCursoTrabajador } from './CursoModulosPage'
 import { Button } from '../../shared/components/ui/Button'
 import { Mosaico, Pastilla, StatCard } from '../../shared/components/ui/DataDisplay'
 import { cn } from '../../shared/lib/cn'
-import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
+import { obtenerUsuarioSesion, RUTA_PERFIL } from '../../shared/lib/sesion'
 import {
   cargarMisCapacitaciones,
   duracion,
-  fechaCorta,
   fechaCortaEnLima,
   nota,
-  textoVencimiento,
+  rutaCursoTrabajador,
 } from './misCapacitaciones'
+import { PlazoCurso } from './PlazoCurso'
 
 const GRUPOS: { estado: EstadoMiCapacitacion; titulo: string; vacio?: string }[] = [
   { estado: 'PENDIENTE', titulo: 'Pendientes' },
@@ -45,22 +42,6 @@ const GRUPOS: { estado: EstadoMiCapacitacion; titulo: string; vacio?: string }[]
   { estado: 'SIN_INTENTOS', titulo: 'Sin intentos disponibles' },
   { estado: 'APROBADA', titulo: 'Aprobadas' },
 ]
-
-/** CA2: color y texto según la urgencia; siempre con ícono y texto, no solo color. */
-const URGENCIA = {
-  VENCIDA: {
-    texto: 'text-ds-danger',
-    icono: CalendarX2,
-  },
-  HOY: {
-    texto: 'text-ds-danger',
-    icono: AlertTriangle,
-  },
-  PRONTO: {
-    texto: 'text-ds-warning',
-    icono: CalendarClock,
-  },
-} as const
 
 const abrirCurso = (c: MiCapacitacionDto) => window.location.assign(rutaCursoTrabajador(c.id))
 const AbrirCapacitacion = createContext<(c: MiCapacitacionDto) => void>(abrirCurso)
@@ -245,6 +226,9 @@ function Inicio({
   const conFecha = data.capacitaciones
     .filter((c) => c.estado !== 'APROBADA' && !c.soloConsulta && c.fechaLimite)
     .sort((a, b) => (a.diasRestantes ?? 0) - (b.diasRestantes ?? 0))
+  const retenidos = data.capacitaciones.filter(
+    (c) => c.estado === 'APROBADA' && !c.soloConsulta && !c.certificadoCodigo,
+  ).length
   return (
     <>
       {continuar && <Continuar c={continuar} />}
@@ -268,7 +252,7 @@ function Inicio({
           etiqueta="Aprobadas"
           valor={resumen.aprobadas}
           icono={<CheckCircle2 />}
-          nota="con constancia"
+          nota={retenidos > 0 ? `${retenidos} con certificado retenido` : 'con constancia'}
         />
       </section>
       {conFecha.length > 0 && (
@@ -281,14 +265,13 @@ function Inicio({
           </h2>
           <ul className="flex flex-col gap-1 px-3 pb-3">
             {conFecha.map((c) => {
-              const u = c.urgencia ? URGENCIA[c.urgencia] : null
-              const IconoU = u?.icono ?? CalendarClock
+              if (!c.fechaLimite) return null
               return (
                 <li key={c.id}>
                   <button
                     type="button"
                     onClick={() => abrir(c)}
-                    className="flex w-full items-center gap-3.5 rounded-ds-control px-3 py-2.5 text-left hover:bg-ds-secondary"
+                    className="flex w-full flex-wrap items-center gap-x-3.5 gap-y-2 rounded-ds-control px-3 py-2.5 text-left hover:bg-ds-secondary"
                   >
                     <Mosaico>
                       <BookOpen />
@@ -302,14 +285,8 @@ function Inicio({
                         {duracion(c.duracionMinutos)}
                       </span>
                     </span>
-                    <span
-                      className={cn(
-                        'flex shrink-0 items-center gap-1.5 text-[13px] font-semibold',
-                        u ? u.texto : 'text-ds-text-secondary',
-                      )}
-                    >
-                      <IconoU aria-hidden className="size-4" />
-                      {u ? textoVencimiento(c) : `Hasta el ${fechaCorta(c.fechaLimite!)}`}
+                    <span className="ml-12 w-full text-[13px] sm:ml-0 sm:w-auto">
+                      <PlazoCurso fecha={c.fechaLimite} />
                     </span>
                   </button>
                 </li>
@@ -404,7 +381,14 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                           </a>
                         </Button>
                       ) : (
-                        '—'
+                        <a
+                          href={`${RUTA_PERFIL}#seguridad`}
+                          className="inline-flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        >
+                          <Pastilla tono="aviso" icono={<Clock aria-hidden />}>
+                            Certificado retenido
+                          </Pastilla>
+                        </a>
                       )}
                     </td>
                   </tr>
@@ -613,10 +597,9 @@ function Continuar({ c }: { c: MiCapacitacionDto }) {
 
 function Tarjeta({ c }: { c: MiCapacitacionDto }) {
   const abrir = useContext(AbrirCapacitacion)
-  const u = c.urgencia ? URGENCIA[c.urgencia] : null
-  const IconoU = u?.icono
   const aprobada = c.estado === 'APROBADA'
   const sinIntentos = c.estado === 'SIN_INTENTOS'
+  const fechaLimite = !aprobada && !c.soloConsulta ? c.fechaLimite : null
   // HU-16: las de un puesto anterior no se pueden terminar.
   const accion = c.soloConsulta
     ? null
@@ -689,12 +672,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
         ))}
       </div>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-[13px]">
-        {u && IconoU ? (
-          <span className={cn('flex items-center gap-1.5 font-semibold', u.texto)}>
-            <IconoU className="size-4" aria-hidden />
-            {textoVencimiento(c)}
-          </span>
-        ) : sinIntentos ? (
+        {sinIntentos ? (
           <span className="font-semibold text-ds-danger">
             {c.nota.mejor !== null && <>Mejor nota {nota(c.nota.mejor)} · </>}usaste los{' '}
             {c.nota.intentosMaximos} intentos
@@ -704,8 +682,8 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
             Nota {c.nota.mejor === null ? '—' : nota(c.nota.mejor)}
             {c.aprobadoEn && <> · aprobada el {fechaCortaEnLima(c.aprobadoEn)}</>}
           </span>
-        ) : c.fechaLimite ? (
-          <span className="font-semibold text-ds-text">Vence el {fechaCorta(c.fechaLimite)}</span>
+        ) : fechaLimite ? (
+          <PlazoCurso fecha={fechaLimite} />
         ) : (
           <span className="text-ds-text-secondary">
             {c.nota.mejor === null
@@ -728,6 +706,20 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           Consulta con tu supervisor para habilitar un nuevo intento.
         </p>
       )}
+      {aprobada && !c.certificadoCodigo && (
+        <p className="rounded-ds-control bg-ds-secondary px-3 py-2 text-[12px] text-ds-text-secondary">
+          Certificado retenido hasta que se verifique tu identidad en{' '}
+          <a href={`${RUTA_PERFIL}#seguridad`} className="font-semibold text-ds-accent underline">
+            Mi perfil
+          </a>
+          .
+        </p>
+      )}
+      {sinIntentos && fechaLimite && (
+        <div className="text-[13px]">
+          <PlazoCurso fecha={fechaLimite} />
+        </div>
+      )}
       {(c.certificadoCodigo || accion) && (
         <div className="flex flex-wrap gap-2">
           {c.certificadoCodigo && (
@@ -740,7 +732,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
           )}
           {accion && (
             <Button
-              variante={c.estado === 'PENDIENTE' && !u ? 'secondary' : 'primary'}
+              variante={c.estado === 'PENDIENTE' && !c.urgencia ? 'secondary' : 'primary'}
               className="h-11"
               onClick={() => abrir(c)}
             >

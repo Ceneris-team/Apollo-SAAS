@@ -23,6 +23,7 @@ enum Rol {
 
 /// Empresa (tenant). Todo dato de negocio cuelga de su id.
 model Empresa {
+  firmas              FirmaCertificado[]
   certificados              Certificado[]
   firmantesCertificado      FirmanteCertificado[]
   imagenesFirma             ImagenFirma[]
@@ -199,27 +200,37 @@ enum TipoNotificacion {
   CAMBIO_PUESTO
   /// HU-57 (D3): un certificado salió sin documento; se avisa a los administradores.
   CERTIFICADO_SIN_DOCUMENTO
+  /// HU-12: un supervisor envió una capacitación; se avisa a los administradores.
+  CAPACITACION_EN_REVISION
+  /// HU-12: el administrador devolvió con observaciones; se avisa al creador.
+  CAPACITACION_OBSERVADA
+  /// HU-12: el administrador aprobó y publicó; se avisa al creador si es supervisor.
+  CAPACITACION_PUBLICADA
 }
 
 /// HU-03: notificación dentro del sistema. Se crea una por destinatario
 /// (administradores y supervisores activos de la empresa).
 model Notificacion {
-  id        String           @id @default(uuid()) @db.Uuid
-  empresaId String           @map("empresa_id") @db.Uuid
-  usuarioId String           @map("usuario_id") @db.Uuid
-  tipo      TipoNotificacion
-  titulo    String           @db.VarChar(200)
-  mensaje   String           @db.VarChar(500)
-  avisoId   String?          @map("aviso_id") @db.Uuid
-  leidaEn   DateTime?        @map("leida_en") @db.Timestamptz(6)
-  creadaEn  DateTime         @default(now()) @map("creada_en") @db.Timestamptz(6)
+  id             String           @id @default(uuid()) @db.Uuid
+  empresaId      String           @map("empresa_id") @db.Uuid
+  usuarioId      String           @map("usuario_id") @db.Uuid
+  tipo           TipoNotificacion
+  titulo         String           @db.VarChar(200)
+  mensaje        String           @db.VarChar(500)
+  avisoId        String?          @map("aviso_id") @db.Uuid
+  /// HU-12: capacitación a la que se refiere el aviso de revisión.
+  capacitacionId String?          @map("capacitacion_id") @db.Uuid
+  leidaEn        DateTime?        @map("leida_en") @db.Timestamptz(6)
+  creadaEn       DateTime         @default(now()) @map("creada_en") @db.Timestamptz(6)
 
-  empresa Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  usuario Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
-  aviso   AvisoLimite? @relation(fields: [avisoId], references: [id], onDelete: Restrict)
+  empresa      Empresa       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario      Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  aviso        AvisoLimite?  @relation(fields: [avisoId], references: [id], onDelete: Restrict)
+  capacitacion Capacitacion? @relation(fields: [capacitacionId], references: [id], onDelete: Cascade)
 
   @@unique([usuarioId, avisoId])
   @@index([usuarioId, leidaEn, creadaEn])
+  @@index([capacitacionId])
   @@map("notificaciones")
 }
 
@@ -570,9 +581,14 @@ enum EstadoGeneracionPaqueteIa {
 }
 
 model Capacitacion {
+  fechaLimite        DateTime? @map("fecha_limite") @db.Date
+  firmasCertificado  FirmaCapacitacion[]
   certificados          Certificado[]
   asignacionesDirectas  AsignacionTrabajador[]
   observacionesRevision String?                  @map("observaciones_revision") @db.VarChar(2000)
+  /// HU-12: última vez que se envió a revisión (se limpia al publicar o devolver).
+  enviadaRevisionEn     DateTime?                @map("enviada_revision_en")
+  notificaciones        Notificacion[]
   publicadaEn           DateTime?                @map("publicada_en")
   publicadaPorId        String?                  @map("publicada_por_id") @db.Uuid
   publicadaPor          Usuario?                 @relation("CursoPublicadoPor", fields: [publicadaPorId], references: [id], onDelete: Restrict)
@@ -606,7 +622,35 @@ model Capacitacion {
   creadoPor             Usuario                  @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
 
   @@index([empresaId, creadoPorId, creadoEn])
+  @@unique([empresaId, id])
   @@map("capacitaciones")
+}
+
+model FirmaCertificado {
+  id         String @id @default(uuid()) @db.Uuid
+  empresaId  String @map("empresa_id") @db.Uuid
+  nombre     String @db.VarChar(150)
+  cargo      String @db.VarChar(150)
+  imagen     Bytes
+  empresa    Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  cursos     FirmaCapacitacion[]
+
+  @@unique([empresaId, id])
+  @@map("firmas_certificado")
+}
+
+model FirmaCapacitacion {
+  empresaId      String @map("empresa_id") @db.Uuid
+  capacitacionId String @map("capacitacion_id") @db.Uuid
+  firmaId        String @map("firma_id") @db.Uuid
+  orden          Int
+  capacitacion   Capacitacion @relation(fields: [empresaId, capacitacionId], references: [empresaId, id], onDelete: Cascade)
+  firma          FirmaCertificado @relation(fields: [empresaId, firmaId], references: [empresaId, id], onDelete: Restrict)
+
+  @@id([capacitacionId, firmaId])
+  @@unique([capacitacionId, orden])
+  @@index([empresaId, firmaId])
+  @@map("firmas_capacitacion")
 }
 
 /// HU-23: paquete de contenido generado para revisión en borrador.
@@ -718,6 +762,7 @@ model TrabajoAsync {
   tipo          String             @db.VarChar(100)
   estado        EstadoTrabajoAsync @default(PENDIENTE)
   payload       Json
+  resultado     Json?
   intentos      Int                @default(0)
   sqsMessageId  String?            @map("sqs_message_id") @db.VarChar(128)
   ultimoError   String?            @map("ultimo_error") @db.VarChar(2000)
@@ -993,8 +1038,9 @@ model AvanceCapacitacion {
   iniciadoEn          DateTime?    @map("iniciado_en")
   aprobadoEn          DateTime?    @map("aprobado_en")
   completadoEn        DateTime?    @map("completado_en")
-  /// HU-57: apunta al certificado emitido; una vez puesto no cambia (trigger).
+  /// HU-57: apunta al certificado vigente. Solo se permite cambiar a una reemisión válida.
   certificadoCodigo   String?      @unique @map("certificado_codigo") @db.Uuid
+  certificadosAnteriores CertificadoAnterior[]
   firmaCierre         String?      @map("firma_cierre")
   reiniciadoEn        DateTime?    @map("reiniciado_en")
   /// HU-47: último punto del recorrido (sección, posición en video/diapositivas,
@@ -1009,6 +1055,16 @@ model AvanceCapacitacion {
   @@unique([usuarioId, capacitacionId])
   @@index([capacitacionId])
   @@map("avances_capacitacion")
+}
+
+model CertificadoAnterior {
+  codigo   String               @id @db.Uuid
+  avanceId String               @map("avance_id") @db.Uuid
+  datos    Json
+  avance   AvanceCapacitacion   @relation(fields: [avanceId], references: [id], onDelete: Cascade)
+
+  @@index([avanceId])
+  @@map("certificados_anteriores")
 }
 
 enum EstadoCertificadoPdf {
@@ -1057,7 +1113,10 @@ model Certificado {
   capacitacion Capacitacion        @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   avance       AvanceCapacitacion?
 
-  @@unique([usuarioId, capacitacionId])
+  reemplazaCodigo String? @unique @map("reemplaza_codigo") @db.Uuid
+  reemplaza Certificado? @relation("ReemisionCertificado", fields: [reemplazaCodigo], references: [codigo], onDelete: Restrict, onUpdate: Restrict)
+  reemplazadoPor Certificado? @relation("ReemisionCertificado")
+
   @@index([empresaId, emitidoEn])
   @@index([capacitacionId])
   @@map("certificados")
