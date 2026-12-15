@@ -774,11 +774,7 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
                     </div>
 
                     {pestana === 'fuente' ? (
-                      <PanelFuentePregunta
-                        cursoId={cursoId}
-                        rol={rol}
-                        pregunta={seleccionada}
-                      />
+                      <PanelFuentePregunta cursoId={cursoId} rol={rol} pregunta={seleccionada} />
                     ) : regenerando ? (
                       <div
                         aria-busy="true"

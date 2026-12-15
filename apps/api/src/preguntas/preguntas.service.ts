@@ -87,11 +87,7 @@ interface SegmentoTranscripcion {
 function leerFuenteGuardada(raw: Prisma.JsonValue | null | undefined): FuenteGuardada | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const obj = raw as Record<string, unknown>;
-  if (
-    obj.tipo === 'VIDEO' &&
-    typeof obj.inicioSeg === 'number' &&
-    typeof obj.finSeg === 'number'
-  ) {
+  if (obj.tipo === 'VIDEO' && typeof obj.inicioSeg === 'number' && typeof obj.finSeg === 'number') {
     return {
       tipo: 'VIDEO',
       inicioSeg: obj.inicioSeg,
@@ -406,7 +402,9 @@ export class PreguntasService {
         minOpciones: MIN_OPCIONES,
         maxOpciones: MAX_OPCIONES,
       },
-      preguntas: preguntas.map((p) => publica(p, p.capsulaId ? mapaCapsulas.get(p.capsulaId) : null)),
+      preguntas: preguntas.map((p) =>
+        publica(p, p.capsulaId ? mapaCapsulas.get(p.capsulaId) : null),
+      ),
       capsulasPantalla: capsulas
         .filter((c) => c.tipo === 'DIAPOSITIVAS' && !c.materialId && esPantalla(c.contenido))
         .map(({ id, titulo, orden }) => ({ id, titulo, orden })),
@@ -634,7 +632,10 @@ export class PreguntasService {
       const render =
         material?.renderEstado === 'LISTO' ? (material.render as ManifiestoRender | null) : null;
       const rango = render
-        ? paginasCapsula(p.capsula?.contenido ?? { desde: resumen.desde, hasta: resumen.hasta }, render.paginas)
+        ? paginasCapsula(
+            p.capsula?.contenido ?? { desde: resumen.desde, hasta: resumen.hasta },
+            render.paginas,
+          )
         : { desde: resumen.desde ?? 1, hasta: resumen.hasta ?? null };
       const paginaObjetivo = resumen.numero
         ? Math.max(1, Math.min(resumen.numero, render?.paginas ?? resumen.numero))
@@ -771,7 +772,9 @@ export class PreguntasService {
         '';
     }
     if (!textoFuente.trim()) {
-      throw new BadRequestException('No hay contenido de fuente disponible para regenerar esta pregunta.');
+      throw new BadRequestException(
+        'No hay contenido de fuente disponible para regenerar esta pregunta.',
+      );
     }
 
     const hermanas = await this.db.pregunta.findMany({

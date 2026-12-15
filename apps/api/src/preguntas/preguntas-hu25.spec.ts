@@ -1,8 +1,4 @@
-import {
-  BadGatewayException,
-  BadRequestException,
-  ConflictException,
-} from '@nestjs/common';
+import { BadGatewayException, BadRequestException, ConflictException } from '@nestjs/common';
 import { PreguntasService } from './preguntas.service';
 import type { PrismaService } from '../prisma/prisma.service';
 import type { AiGatewayService } from '../ai-gateway/ai-gateway.service';
@@ -334,9 +330,9 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
   });
 
   it('regenerar devuelve los créditos si la IA falla y rechaza preguntas manuales o versión obsoleta', async () => {
-    await expect(
-      servicio.regenerar(sesion, 'curso-1', 'p-1', { version: 2 }),
-    ).rejects.toThrow(ConflictException);
+    await expect(servicio.regenerar(sesion, 'curso-1', 'p-1', { version: 2 })).rejects.toThrow(
+      ConflictException,
+    );
 
     db.pregunta.findFirst.mockResolvedValueOnce({
       id: 'p-manual',
@@ -345,9 +341,9 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
       fuente: null,
       capsula: null,
     });
-    await expect(
-      servicio.regenerar(sesion, 'curso-1', 'p-manual', { version: 3 }),
-    ).rejects.toThrow(BadRequestException);
+    await expect(servicio.regenerar(sesion, 'curso-1', 'p-manual', { version: 3 })).rejects.toThrow(
+      BadRequestException,
+    );
 
     db.pregunta.findFirst.mockResolvedValueOnce({
       id: 'p-ia',
@@ -359,9 +355,9 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
     });
     ai.completar.mockRejectedValue(new Error('timeout'));
 
-    await expect(
-      servicio.regenerar(sesion, 'curso-1', 'p-ia', { version: 3 }),
-    ).rejects.toThrow(BadGatewayException);
+    await expect(servicio.regenerar(sesion, 'curso-1', 'p-ia', { version: 3 })).rejects.toThrow(
+      BadGatewayException,
+    );
     expect(creditos.devolver).toHaveBeenCalledWith('mov-1');
   });
 
