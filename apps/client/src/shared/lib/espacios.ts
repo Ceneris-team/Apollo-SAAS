@@ -1,4 +1,5 @@
 import {
+  Award,
   BarChart3,
   BookOpen,
   Building2,
@@ -56,6 +57,7 @@ export const NAVEGACION: Record<Rol, Seccion[]> = {
         { etiqueta: 'Sedes', href: '/admin/sedes', Icono: MapPin },
         { etiqueta: 'Áreas y puestos', href: '/admin/areas-puestos', Icono: Layers },
         { etiqueta: 'Archivos', href: '/admin/archivos', Icono: CloudUpload },
+        { etiqueta: 'Certificado', href: '/admin/certificado', Icono: Award },
       ],
     },
     {
