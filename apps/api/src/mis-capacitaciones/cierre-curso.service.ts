@@ -17,7 +17,12 @@ import {
   bloquearCursoPublicado,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
-import { emitirCertificado, firmasCertificado, identidadVerificada } from '../certificados/emision';
+import {
+  bloquearEmisionCertificados,
+  emitirCertificado,
+  firmasCertificado,
+  identidadVerificada,
+} from '../certificados/emision';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { videosConPreguntasPendientes } from './preguntas-video';
@@ -220,6 +225,7 @@ export class CierreCursoService {
         throw new NotFoundException('El trabajador no tiene asignado este curso publicado.');
       const identidad = { usuarioId, capacitacionId: cursoId };
       const where = { usuarioId_capacitacionId: identidad };
+      if (administrado) await bloquearEmisionCertificados(tx, empresaId, usuarioId);
       const anterior = await tx.avanceCapacitacion.findUnique({ where });
       if (!administrado) {
         if (!anterior?.completadoEn && anterior?.reiniciadoEn) return { disponible: true };
@@ -289,6 +295,8 @@ export class CierreCursoService {
       });
       if (!curso) throw new NotFoundException('La capacitación no está disponible para finalizar.');
       const identidad = { usuarioId: s.id, capacitacionId: cursoId };
+      // Leer el código después del bloqueo: la aprobación de identidad puede haberlo emitido.
+      await bloquearEmisionCertificados(tx, s.empresaId!, s.id);
       const anterior = await tx.avanceCapacitacion.findUnique({
         where: { usuarioId_capacitacionId: identidad },
       });

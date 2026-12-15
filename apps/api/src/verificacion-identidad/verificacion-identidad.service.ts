@@ -6,6 +6,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { UsuarioSesion } from '../auth/decoradores';
+import { versionConsentimiento } from '../auth/consentimiento-biometrico';
+import { bloquearEmisionCertificados, emitirCertificadosRetenidos } from '../certificados/emision';
 import type { FOTOS_IDENTIDAD } from '../auth/fotos-identidad';
 import { MSJ_SIN_PERMISO } from '../auth/mensajes';
 import type { EnvioIdentidad, Prisma } from '../generated/prisma/client';
@@ -168,6 +170,8 @@ export class VerificacionIdentidadService {
     const clave = { empresaId: trabajador.empresaId, usuarioId, version };
     const alcance = { ...clave, consentimiento: { usuario: trabajador } };
     return this.prisma.$transaction(async (tx) => {
+      const emitir = resultado.estado === 'APROBADA' && version === versionConsentimiento;
+      if (emitir) await bloquearEmisionCertificados(tx, clave.empresaId, usuarioId);
       // HU-60 conserva la clave al reenviar. La fecha distingue las fotos que vio el revisor.
       const { count } = await tx.envioIdentidad.updateMany({
         where: { ...alcance, estado: 'PENDIENTE', enviadoEn },
@@ -181,10 +185,12 @@ export class VerificacionIdentidadService {
         if (!visible) throw new NotFoundException('No se encontró el envío de identidad.');
         throw new ConflictException('Este envío cambió o ya fue revisado. Actualiza la bandeja.');
       }
-      return tx.verificacionIdentidad.create({
+      const verificacion = await tx.verificacionIdentidad.create({
         data: { ...clave, enviadoEn, ...resultado, verificadoPorId: sesion.id },
         select: { estado: true, motivoRechazo: true, verificadoPorId: true, verificadoEn: true },
       });
+      if (emitir) await emitirCertificadosRetenidos(tx, clave.empresaId, usuarioId);
+      return verificacion;
     });
   }
 }

@@ -48,12 +48,50 @@ export async function identidadVerificada(
   empresaId: string,
   usuarioId: string,
 ): Promise<boolean> {
-  await bloquearEmisionCertificados(tx, empresaId, usuarioId);
   const envio = await tx.envioIdentidad.findFirst({
     where: { empresaId, usuarioId, version: versionConsentimiento, estado: 'APROBADA' },
     select: { usuarioId: true },
   });
   return envio !== null;
+}
+
+/** Dentro de la aprobación vigente, con el bloqueo del trabajador ya adquirido. */
+export async function emitirCertificadosRetenidos(
+  tx: Prisma.TransactionClient,
+  empresaId: string,
+  usuarioId: string,
+) {
+  const retenidos = await tx.avanceCapacitacion.findMany({
+    where: {
+      usuarioId,
+      capacitacion: { empresaId },
+      aprobadoEn: { not: null },
+      certificadoCodigo: null,
+    },
+    select: {
+      id: true,
+      capacitacionId: true,
+      capacitacion: { select: { titulo: true } },
+      aprobadoEn: true,
+      mejorNota: true,
+    },
+  });
+  for (const avance of retenidos) {
+    if (!avance.aprobadoEn || avance.mejorNota === null) {
+      throw new Error('El curso aprobado carece de fecha o nota para emitir el certificado.');
+    }
+    const certificadoCodigo = await emitirCertificado(tx, {
+      usuarioId,
+      capacitacionId: avance.capacitacionId,
+      capacitacionTitulo: avance.capacitacion.titulo,
+      nota: avance.mejorNota,
+      aprobadoEn: avance.aprobadoEn,
+    });
+    await tx.avanceCapacitacion.update({
+      where: { id: avance.id },
+      data: { certificadoCodigo },
+    });
+  }
 }
 
 /**
