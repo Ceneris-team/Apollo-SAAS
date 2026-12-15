@@ -1,0 +1,8 @@
+﻿# Smoke rápido · dev @ adbada1 · 14/12/2026 16:43 (Lima)
+git rev-parse --short HEAD -> adbada1
+prisma migrate deploy -> All migrations have been successfully applied. (34 migraciones, base vacía)
+turbo run build --filter=api --force -> 3 successful
+GET http://localhost:5258/ -> 200
+GET http://localhost:3158/api/certificados/00000000-0000-4000-8000-000000000000 -> 404 (esperado 404 en el código de prueba)
+GET http://localhost:5258/certificados -> 200
+POST /api/auth/login (andina58 / trab.qa) -> 200, cookie apollo_access emitida

@@ -1,0 +1,58 @@
+﻿
+[PASA] CP-488 · Código válido: nombre, capacitación, fecha y estado
+  > GET /certificados/{codigoA}
+  < 200 {"nombre":"Ana María Quispe Huamán","curso":"[Demo] Bloqueo y aislamiento de equipos","fecha":"2026-12-10T22:30:00.000Z","estado":"Vigente"}
+
+[PASA] CP-493 · Respuesta pública solo con nombre, curso, fecha y estado (sin DNI, nota ni IDs)
+  > GET /certificados/{codigoA}
+  < 200 {"nombre":"Ana María Quispe Huamán","curso":"[Demo] Bloqueo y aislamiento de equipos","fecha":"2026-12-10T22:30:00.000Z","estado":"Vigente"}
+
+[PASA] CP-491 · UUID inexistente: 404 «Certificado no encontrado» sin otros datos
+  > GET /certificados/3fe3b588…
+  < 404 {"message":"Certificado no encontrado","error":"Not Found","statusCode":404}
+
+[PASA] CP-492 · Borde: texto que no es UUID → 404 sin datos
+  > GET /certificados/no-es-uuid
+  < 404 {"message":"Certificado no encontrado","error":"Not Found","statusCode":404}
+
+[PASA] CP-492 · Borde: código válido en mayúsculas → 200 o 404 controlado
+  > GET /certificados/07833C77…
+  < 200 {"nombre":"Ana María Quispe Huamán","curso":"[Demo] Bloqueo y aislamiento de equipos","fecha":"2026-12-10T22:30:00.000Z","estado":"Vigente"}
+
+[PASA] CP-492 · Borde: código con espacio inicial (%20) → 404 sin datos
+  > GET /certificados/%20{codigoA}
+  < 404 {"message":"Certificado no encontrado","error":"Not Found","statusCode":404}
+
+[PASA] CP-492 · Borde: 300 caracteres → 404 sin datos
+  > GET /certificados/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  < 404 {"message":"Certificado no encontrado","error":"Not Found","statusCode":404}
+
+[PASA] CP-492 · Borde: inyección SQL → 404 sin datos
+  > GET /certificados/'%20OR%201%3D1%20--
+  < 404 {"message":"Certificado no encontrado","error":"Not Found","statusCode":404}
+
+[PASA] CP-492 · Borde: path traversal codificado → 404 sin datos
+  > GET /certificados/%252e%252e%252fauth%252fme
+  < 404 {"message":"Certificado no encontrado","error":"Not Found","statusCode":404}
+
+[PASA] CP-495 · 404 idéntico para código mal formado e inexistente (no permite enumerar)
+  > GET /certificados/{mal formado | inexistente}
+  < 404 {"message":"Certificado no encontrado","error":"Not Found","statusCode":404}
+
+[PASA] CP-494 · /documento sin sesión → 401
+  > GET /certificados/{codigoA}/documento
+  < 401 {"message":"Tu sesión no es válida o expiró. Inicia sesión nuevamente.","error":"Unauthorized","statusCode":401}
+
+[PASA] CP-494 · /documento con sesión del titular → 200 con nota (solo con sesión)
+  > GET /certificados/{codigoA}/documento [titular]
+  < 200 {"nombre":"Ana María Quispe Huamán","curso":"[Demo] Bloqueo y aislamiento de equipos","fecha":"2026-12-10T22:30:00.000Z","nota":17.5}
+
+[PASA] CP-494 · /documento con sesión de otra empresa → 404 (aislamiento)
+  > GET /certificados/{codigoA}/documento [otra empresa]
+  < 404 {"message":"Certificado no encontrado","error":"Not Found","statusCode":404}
+
+[PASA] CP-488 · Verificación pública de un certificado de otra empresa con sesión ajena → 200 con los 4 campos
+  > GET /certificados/{codigoB}
+  < 200 {"nombre":"Bruno Otra Empresa","curso":"[Demo] Bloqueo y aislamiento de equipos","fecha":"2026-12-10T22:30:00.000Z","estado":"Vigente"}
+
+Resultado: 14 pasan, 0 fallan, 14 en total

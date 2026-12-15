@@ -54,6 +54,7 @@ function idPestana() {
 const Juego = lazy(() => import('../player/juegos/JuegoTrabajadorPage'))
 const Pantalla = lazy(() => import('../admin/capacitaciones/PantallaCursoPage'))
 const Diapositivas = lazy(() => import('../diapositivas/VisorDiapositivasPage'))
+const VideoTrabajador = lazy(() => import('./video/VideoTrabajador'))
 const ReproductorVideo = lazy(() =>
   import('../preguntas/ReproductorPreguntas').then(({ ReproductorPreguntas }) => ({
     default: ReproductorPreguntas,
@@ -247,9 +248,15 @@ function Reproductor({
           setSinGuardarAviso('')
           const pasos = pasosDe(trabajador)
           const juegos = new Set(trabajador.juegosCompletados)
+          // HU-45: un video está completo solo si el servidor lo validó, no por lo guardado aquí.
+          const videos = new Set(trabajador.videosCompletados)
           const completadas = pasos
             .filter(({ tipo, id }) =>
-              tipo === 'JUEGO' ? juegos.has(id) : anterior.completadas.includes(id),
+              tipo === 'JUEGO'
+                ? juegos.has(id)
+                : tipo === 'VIDEO'
+                  ? videos.has(id)
+                  : anterior.completadas.includes(id),
             )
             .map(({ id }) => id)
           const pendiente = pasos.findIndex(({ id }) => !completadas.includes(id))
@@ -811,7 +818,6 @@ function Reproductor({
                         completar()
                       }}
                       alCompletar={completar}
-                      completado={completadas.has(paso.id)}
                       posicion={posiciones.current[paso.id]}
                       alPosicionar={posicionar}
                     />
@@ -841,7 +847,6 @@ function ContenidoPaso({
   resultado,
   alCalificar,
   alCompletar,
-  completado,
   posicion,
   alPosicionar,
 }: {
@@ -855,7 +860,6 @@ function ContenidoPaso({
   resultado?: EvaluatedGame
   alCalificar: (resultado: EvaluatedGame) => void
   alCompletar: () => void
-  completado: boolean
   /** HU-47: dónde quedó en esta sección. */
   posicion?: PosicionSeccionDto
   alPosicionar: (id: string, cambio: PosicionSeccionDto | null) => void
@@ -923,16 +927,8 @@ function ContenidoPaso({
         alAvanzar={alAvanzarVideo}
       />
     )
-  return (
-    <div className="curso-panel space-y-3">
-      <p>El reproductor de video todavía no está disponible en este curso.</p>
-      {!completado && (
-        <button type="button" className="curso-boton" onClick={alCompletar}>
-          Continuar sin el video
-        </button>
-      )}
-    </div>
-  )
+  // HU-45: el trabajador no puede adelantar el video ni saltarse la sección.
+  return <VideoTrabajador cursoId={cursoId} capsulaId={paso.id} alCompletar={alCompletar} />
 }
 
 function VideoCurso({

@@ -1,0 +1,808 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\npm-cache\\_npx\\e41f203b7505f1fb\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa/apollo/scripts/qa_hu60_ui.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu60/playwright-result",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu60_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu60\\playwright-result",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu60_ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5261",
+          "channel": "msedge",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          },
+          "launchOptions": {
+            "args": [
+              "--use-fake-device-for-media-stream",
+              "--use-fake-ui-for-media-stream"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU60/R1-394b328/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU60/R1-394b328/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu60_ui.spec.cjs",
+      "file": "qa_hu60_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-498 · Smoke: inicia sesión y llega a «Verificar identidad» desde el menú",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2701,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:13.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-aca409a552b527fa2293",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-499 · Sin aceptar no se puede subir; al aceptar queda registrado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1395,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:16.419Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-dc5642db849af7b9e2fd",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "CP-502 · Sube 3 archivos: se guardan y el estado cambia a pendiente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2748,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:17.815Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-0b18f7171fa858d12039",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "CP-511 · El estado se mantiene al recargar y al volver a iniciar sesión",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2586,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:20.567Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-258d4d9f3ad21df7c7bd",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "CP-503 · Toma las 3 fotos con la cámara, repite, quita y envía",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:23.156Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-bd87658431a3f82c7b65",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "CP-504 · Cámara denegada: avisa y deja elegir un archivo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1074,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:25.852Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-86858c7eda54e5f2923f",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "CP-505 · La pantalla avisa en español cuando una foto supera 10 MB",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2823,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:26.928Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-ec3df61239dc0f891344",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "CP-507 · La pantalla rechaza PDF, HEIC, vacío y un archivo dañado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1381,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:29.753Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-562f8347cf2f36be9c23",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "CP-508 · Foto JPG de 108 MP y menos de 10 MB se envía",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5110,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Pendiente de revisión')\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Pendiente de revisión') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pendiente de revisión')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Pendiente de revisión')\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Pendiente de revisión') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pendiente de revisión')\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs:83:185",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                      "column": 185,
+                      "line": 83
+                    },
+                    "snippet": " \u001b[90m 81 |\u001b[39m   \u001b[36mconst\u001b[39m grande \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m sharp(imgs\u001b[33m.\u001b[39manverso)\u001b[33m.\u001b[39mresize(\u001b[35m12000\u001b[39m\u001b[33m,\u001b[39m \u001b[35m9000\u001b[39m\u001b[33m,\u001b[39m { fit\u001b[33m:\u001b[39m \u001b[32m'fill'\u001b[39m })\u001b[33m.\u001b[39mjpeg()\u001b[33m.\u001b[39mtoBuffer()\u001b[33m;\u001b[39m expect(grande\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[33mMB10\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m elegir(page\u001b[33m,\u001b[39m \u001b[33mCAMPOS\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m grande\u001b[33m,\u001b[39m \u001b[32m'IMG_108MP.jpg'\u001b[39m)\n \u001b[90m 82 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByAltText(\u001b[32m'Vista previa de '\u001b[39m \u001b[33m+\u001b[39m \u001b[33mCAMPOS\u001b[39m[\u001b[35m0\u001b[39m]))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Enviar fotos'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Pendiente de revisión|Foto no válida/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mwaitFor({ timeout\u001b[33m:\u001b[39m \u001b[35m30000\u001b[39m })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 83 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Pendiente de revisión|Foto no válida/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp508-108mp'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente de revisión'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m2000\u001b[39m })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 84 |\u001b[39m })\n \u001b[90m 85 |\u001b[39m test(\u001b[32m'CP-512 · Rechazado: muestra el motivo, también largo y con caracteres especiales'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 86 |\u001b[39m   \u001b[36mawait\u001b[39m listo(\u001b[32m'trab23'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m rechazar(\u001b[32m'trab23'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'No se lee el número del reverso: hay un reflejo. Tómala con mejor iluminación.'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m'trab23'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m seccion(page)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                        "column": 185,
+                        "line": 83
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Pendiente de revisión')\nExpected: visible\nTimeout: 2000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Pendiente de revisión') with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pendiente de revisión')\u001b[22m\n\n\n  81 |   const grande = await sharp(imgs.anverso).resize(12000, 9000, { fit: 'fill' }).jpeg().toBuffer(); expect(grande.length).toBeLessThan(MB10); await elegir(page, CAMPOS[0], grande, 'IMG_108MP.jpg')\n  82 |   await expect(page.getByAltText('Vista previa de ' + CAMPOS[0])).toBeVisible(); await page.getByRole('button', { name: 'Enviar fotos' }).click(); await page.getByText(/Pendiente de revisión|Foto no válida/).first().waitFor({ timeout: 30000 })\n> 83 |   await page.getByText(/Pendiente de revisión|Foto no válida/).first().scrollIntoViewIfNeeded(); await shot(page, 'cp508-108mp'); await expect(page.getByText('Pendiente de revisión')).toBeVisible({ timeout: 2000 })\n     |                                                                                                                                                                                         ^\n  84 | })\n  85 | test('CP-512 · Rechazado: muestra el motivo, también largo y con caracteres especiales', async ({ page }) => {\n  86 |   await listo('trab23', true); await rechazar('trab23', 'No se lee el número del reverso: hay un reflejo. Tómala con mejor iluminación.'); await entrar(page, 'trab23'); await seccion(page)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs:83:185"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:31.136Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu60\\playwright-result\\qa_hu60_ui-CP-508-·-Foto-J-4301a-P-y-menos-de-10-MB-se-envía\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                    "column": 185,
+                    "line": 83
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-29af21537a741ac81a55",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "CP-512 · Rechazado: muestra el motivo, también largo y con caracteres especiales",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1763,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:36.861Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-0cd93b248facbf2a43ed",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "CP-513 · Reenvía tras el rechazo: vuelve a pendiente y cambia las fotos; un corte de red no pierde lo elegido",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1584,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:38.886Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-ad83e24c3d529bd21102",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "CP-514 · Aprobada: informa el estado y no ofrece subir fotos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1238,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:40.472Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-8644684e821da8637437",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "CP-515 · Un administrador no ve la sección",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:41.713Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-9ec40fdfab5814a6c7da",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "CP-518 · Celular de 360 px: sin desborde ni botones cortados",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:42.424Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-33147fce67d8d712dd90",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "CP-518 · Teclado: abre y cierra la cámara y el foco vuelve al botón",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4167,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Usar cámara' }).first()\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('button', { name: 'Usar cámara' }).first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Usar cámara' }).first()\u001b[22m\n\u001b[2m    10 × locator resolved to <button type=\"button\" class=\"inline-flex h-11 items-center justify-center gap-2 rounded-full text-[14px] font-semibold motion-safe:transition-[background-color,border-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px] border border-input bg-card text-foreground hover:bg-secondary shrink-0 px-3\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Usar cámara' }).first()\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('button', { name: 'Usar cámara' }).first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Usar cámara' }).first()\u001b[22m\n\u001b[2m    10 × locator resolved to <button type=\"button\" class=\"inline-flex h-11 items-center justify-center gap-2 rounded-full text-[14px] font-semibold motion-safe:transition-[background-color,border-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px] border border-input bg-card text-foreground hover:bg-secondary shrink-0 px-3\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs:107:451",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                      "column": 451,
+                      "line": 107
+                    },
+                    "snippet": " \u001b[90m 105 |\u001b[39m })\n \u001b[90m 106 |\u001b[39m test(\u001b[32m'CP-518 · Teclado: abre y cierra la cámara y el foco vuelve al botón'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 107 |\u001b[39m   \u001b[36mawait\u001b[39m listo(\u001b[32m'trab24'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m'trab24'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m seccion(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Usar cámara'\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'foco tras Esc:'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mactiveElement\u001b[33m.\u001b[39mtagName))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoBeFocused({ timeout\u001b[33m:\u001b[39m \u001b[35m3000\u001b[39m })\n \u001b[90m     |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 108 |\u001b[39m })\n \u001b[90m 109 |\u001b[39m test(\u001b[32m'CP-518 · Accesibilidad automática (axe) en consentimiento, carga y rechazo'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 110 |\u001b[39m   \u001b[36mconst\u001b[39m axe \u001b[33m=\u001b[39m fs\u001b[33m.\u001b[39mreadFileSync(path\u001b[33m.\u001b[39mresolve(__dirname\u001b[33m,\u001b[39m \u001b[32m'../../../node_modules/.pnpm/axe-core@4.14.1/node_modules/axe-core/axe.min.js'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'utf8'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m fallos \u001b[33m=\u001b[39m []"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                        "column": 451,
+                        "line": 107
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Usar cámara' }).first()\nExpected: focused\nReceived: inactive\nTimeout:  3000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" getByRole('button', { name: 'Usar cámara' }).first() with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Usar cámara' }).first()\u001b[22m\n\u001b[2m    10 × locator resolved to <button type=\"button\" class=\"inline-flex h-11 items-center justify-center gap-2 rounded-full text-[14px] font-semibold motion-safe:transition-[background-color,border-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px] border border-input bg-card text-foreground hover:bg-secondary shrink-0 px-3\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  105 | })\n  106 | test('CP-518 · Teclado: abre y cierra la cámara y el foco vuelve al botón', async ({ page }) => {\n> 107 |   await listo('trab24'); await entrar(page, 'trab24'); await seccion(page); const b = page.getByRole('button', { name: 'Usar cámara' }).first(); await b.focus(); await page.keyboard.press('Enter'); await expect(page.getByRole('dialog')).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0); console.log('foco tras Esc:', await page.evaluate(() => document.activeElement.tagName)); await expect(b).toBeFocused({ timeout: 3000 })\n      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^\n  108 | })\n  109 | test('CP-518 · Accesibilidad automática (axe) en consentimiento, carga y rechazo', async ({ page }) => {\n  110 |   const axe = fs.readFileSync(path.resolve(__dirname, '../../../node_modules/.pnpm/axe-core@4.14.1/node_modules/axe-core/axe.min.js'), 'utf8'); const fallos = []\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs:107:451"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "foco tras Esc: BODY\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:44.104Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu60\\playwright-result\\qa_hu60_ui-CP-518-·-Teclad-d6eda-a-y-el-foco-vuelve-al-botón\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                    "column": 451,
+                    "line": 107
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-9449b083cf7043bdc15d",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "CP-518 · Accesibilidad automática (axe) en consentimiento, carga y rechazo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:48.927Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-61a170d6fc13f56706cc",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 109,
+          "column": 1
+        },
+        {
+          "title": "CP-518 · Las fechas de la sección usan la región del perfil (Madrid), como el resto de la pantalla",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1618,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"15:\"\u001b[39m\nReceived string:    \u001b[31m\"15/12/2026, 9:56:55 a. m.\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"15:\"\u001b[39m\nReceived string:    \u001b[31m\"15/12/2026, 9:56:55 a. m.\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs:120:56",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                      "column": 56,
+                      "line": 120
+                    },
+                    "snippet": " \u001b[90m 118 |\u001b[39m     \u001b[36mconst\u001b[39m ref \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'dl time'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m envio \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[role=status] time'\u001b[39m)\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m cons \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'summary time'\u001b[39m)\u001b[33m.\u001b[39minnerText()\n \u001b[90m 119 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'referencia:'\u001b[39m\u001b[33m,\u001b[39m ref\u001b[33m,\u001b[39m \u001b[32m'· último envío:'\u001b[39m\u001b[33m,\u001b[39m envio\u001b[33m,\u001b[39m \u001b[32m'· consentimiento:'\u001b[39m\u001b[33m,\u001b[39m cons)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pendiente de revisión'\u001b[39m)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp518-fechas'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 120 |\u001b[39m     \u001b[36mconst\u001b[39m hora \u001b[33m=\u001b[39m ref\u001b[33m.\u001b[39mmatch(\u001b[35m/(\\d+):/\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39m expect(envio)\u001b[33m.\u001b[39mtoContain(hora \u001b[33m+\u001b[39m \u001b[32m':'\u001b[39m)\u001b[33m;\u001b[39m expect(cons)\u001b[33m.\u001b[39mtoContain(hora \u001b[33m+\u001b[39m \u001b[32m':'\u001b[39m)\n \u001b[90m     |\u001b[39m                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 121 |\u001b[39m   } \u001b[36mfinally\u001b[39m { \u001b[36mawait\u001b[39m sql(\u001b[32m`update usuarios set region_perfil='ES_PE' where usuario='trab24'`\u001b[39m) }\n \u001b[90m 122 |\u001b[39m })\n \u001b[90m 123 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                        "column": 56,
+                        "line": 120
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"15:\"\u001b[39m\nReceived string:    \u001b[31m\"15/12/2026, 9:56:55 a. m.\"\u001b[39m\n\n  118 |     const ref = await page.locator('dl time').first().innerText(); const envio = await page.locator('[role=status] time').innerText(); const cons = await page.locator('summary time').innerText()\n  119 |     console.log('referencia:', ref, '· último envío:', envio, '· consentimiento:', cons); await page.getByText('Pendiente de revisión').scrollIntoViewIfNeeded(); await page.waitForTimeout(400); await shot(page, 'cp518-fechas')\n> 120 |     const hora = ref.match(/(\\d+):/)[1]; expect(envio).toContain(hora + ':'); expect(cons).toContain(hora + ':')\n      |                                                        ^\n  121 |   } finally { await sql(`update usuarios set region_perfil='ES_PE' where usuario='trab24'`) }\n  122 | })\n  123 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs:120:56"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "referencia: 15 dic 2026, 15:56 · último envío: 15/12/2026, 9:56:55 a. m. · consentimiento: 15/12/2026, 9:56:55 a. m.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T14:56:55.655Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu60\\playwright-result\\qa_hu60_ui-CP-518-·-Las-fe-b41d5-omo-el-resto-de-la-pantalla\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_ui.spec.cjs",
+                    "column": 56,
+                    "line": 120
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3c8914b105a40d237eda-2341719a3144283d02aa",
+          "file": "qa_hu60_ui.spec.cjs",
+          "line": 114,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T14:56:12.924Z",
+    "duration": 44684.346,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

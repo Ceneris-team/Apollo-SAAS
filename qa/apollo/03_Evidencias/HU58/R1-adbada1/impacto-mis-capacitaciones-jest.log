@@ -1,0 +1,14 @@
+﻿node.exe : 
+En C:\Users\Elliot\AppData\Local\Temp\claude\80f60574a0337d62\aa5cbdec-4f32-5f00-903b-8495fb6d9964\scratchpad\shims\pnp
+m.ps1: 24 Carácter: 5
++     & "node$exe"  "$basedir/../../../../../../SIGMA-local/node-v24.22 ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Test Suites: 3 passed, 3 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        1.088 s, estimated 24 s
+Ran all test suites matching src/mis-capacitaciones.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU58\R1-adbada1\impacto-mis-capacitaciones-jest.json
