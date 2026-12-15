@@ -21,6 +21,7 @@ export class NotificacionesService {
           mensaje: true,
           leidaEn: true,
           creadaEn: true,
+          capacitacionId: true,
         },
       }),
       this.prisma.notificacion.count({ where: { usuarioId, leidaEn: null } }),

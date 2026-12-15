@@ -57,7 +57,7 @@ export class RevisionCursoController {
   ) {
     return this.servicio.transicion(s, id, 'devolver', dto.observaciones);
   }
-  @Roles('ADMINISTRADOR_EMPRESA')
+  /** HU-12 (CA2): el supervisor puede intentarlo, pero el servicio lo envía a revisión. */
   @Post('publicar')
   publicar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) id: string) {
     return this.servicio.transicion(s, id, 'publicar');

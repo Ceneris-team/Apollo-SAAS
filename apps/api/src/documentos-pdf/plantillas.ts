@@ -108,7 +108,23 @@ export function plantillaCertificado(
 </html>`;
 }
 
-export function plantillaReporte(filas: FilaReportePdf[], pagina: number, generadoEn: Date) {
+/** HU-12: sede y área que limitan el reporte del supervisor. */
+export interface AlcanceReportePdf {
+  sede: string | null;
+  area: string | null;
+}
+
+export function plantillaReporte(
+  filas: FilaReportePdf[],
+  pagina: number,
+  generadoEn: Date,
+  alcance: AlcanceReportePdf | null = null,
+) {
+  const limite = alcance
+    ? [alcance.sede && `Sede ${alcance.sede}`, alcance.area && `Área ${alcance.area}`]
+        .filter(Boolean)
+        .join(' · ')
+    : '';
   const filasHtml = filas
     .map(
       (fila) => `<tr>
@@ -148,7 +164,7 @@ export function plantillaReporte(filas: FilaReportePdf[], pagina: number, genera
 </head>
 <body>
   <h1>Reporte de formación</h1>
-  <p class="fecha">Página ${pagina} · Generado el ${escaparHtml(fecha)}</p>
+  <p class="fecha">${limite ? `${escaparHtml(limite)} · ` : ''}Página ${pagina} · Generado el ${escaparHtml(fecha)}</p>
   <table>
     <thead><tr><th>Trabajador</th><th>Sede</th><th>Área</th><th>Capacitación</th><th>Nota</th><th>Estado</th><th>Avance</th></tr></thead>
     <tbody>${filasHtml || '<tr><td class="vacio" colspan="7">No hay avances para los filtros seleccionados.</td></tr>'}</tbody>

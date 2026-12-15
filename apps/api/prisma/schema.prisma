@@ -198,27 +198,37 @@ enum TipoNotificacion {
   CAMBIO_PUESTO
   /// HU-57 (D3): un certificado salió sin documento; se avisa a los administradores.
   CERTIFICADO_SIN_DOCUMENTO
+  /// HU-12: un supervisor envió una capacitación; se avisa a los administradores.
+  CAPACITACION_EN_REVISION
+  /// HU-12: el administrador devolvió con observaciones; se avisa al creador.
+  CAPACITACION_OBSERVADA
+  /// HU-12: el administrador aprobó y publicó; se avisa al creador si es supervisor.
+  CAPACITACION_PUBLICADA
 }
 
 /// HU-03: notificación dentro del sistema. Se crea una por destinatario
 /// (administradores y supervisores activos de la empresa).
 model Notificacion {
-  id        String           @id @default(uuid()) @db.Uuid
-  empresaId String           @map("empresa_id") @db.Uuid
-  usuarioId String           @map("usuario_id") @db.Uuid
-  tipo      TipoNotificacion
-  titulo    String           @db.VarChar(200)
-  mensaje   String           @db.VarChar(500)
-  avisoId   String?          @map("aviso_id") @db.Uuid
-  leidaEn   DateTime?        @map("leida_en") @db.Timestamptz(6)
-  creadaEn  DateTime         @default(now()) @map("creada_en") @db.Timestamptz(6)
+  id             String           @id @default(uuid()) @db.Uuid
+  empresaId      String           @map("empresa_id") @db.Uuid
+  usuarioId      String           @map("usuario_id") @db.Uuid
+  tipo           TipoNotificacion
+  titulo         String           @db.VarChar(200)
+  mensaje        String           @db.VarChar(500)
+  avisoId        String?          @map("aviso_id") @db.Uuid
+  /// HU-12: capacitación a la que se refiere el aviso de revisión.
+  capacitacionId String?          @map("capacitacion_id") @db.Uuid
+  leidaEn        DateTime?        @map("leida_en") @db.Timestamptz(6)
+  creadaEn       DateTime         @default(now()) @map("creada_en") @db.Timestamptz(6)
 
-  empresa Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  usuario Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
-  aviso   AvisoLimite? @relation(fields: [avisoId], references: [id], onDelete: Restrict)
+  empresa      Empresa       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario      Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  aviso        AvisoLimite?  @relation(fields: [avisoId], references: [id], onDelete: Restrict)
+  capacitacion Capacitacion? @relation(fields: [capacitacionId], references: [id], onDelete: Cascade)
 
   @@unique([usuarioId, avisoId])
   @@index([usuarioId, leidaEn, creadaEn])
+  @@index([capacitacionId])
   @@map("notificaciones")
 }
 
@@ -571,6 +581,9 @@ model Capacitacion {
   certificados          Certificado[]
   asignacionesDirectas  AsignacionTrabajador[]
   observacionesRevision String?                  @map("observaciones_revision") @db.VarChar(2000)
+  /// HU-12: última vez que se envió a revisión (se limpia al publicar o devolver).
+  enviadaRevisionEn     DateTime?                @map("enviada_revision_en")
+  notificaciones        Notificacion[]
   publicadaEn           DateTime?                @map("publicada_en")
   publicadaPorId        String?                  @map("publicada_por_id") @db.Uuid
   publicadaPor          Usuario?                 @relation("CursoPublicadoPor", fields: [publicadaPorId], references: [id], onDelete: Restrict)
