@@ -58,6 +58,24 @@ export function EditorPregunta({
     [datos.preguntas, pregunta?.id, b.capsulaId],
   )
   const fragmento = datos.capsulasVideo.find((c) => c.id === b.capsulaId)
+  /**
+   * HU-25: una pregunta puede estar anclada a una pantalla propia o a una cápsula
+   * de diapositivas del material (ahí la ancla la IA). Las dos van sin momento de
+   * video, así que comparten el selector.
+   */
+  const pantallas = useMemo(
+    () => [
+      ...(datos.capsulasDiapositivas ?? []).map(({ id, titulo, desde, hasta }) => ({
+        id,
+        titulo: `${titulo} · ${hasta ? `diapositivas ${desde}–${hasta}` : `desde la diapositiva ${desde}`}`,
+      })),
+      ...(datos.capsulasPantalla ?? []).map(({ id, titulo }) => ({ id, titulo })),
+    ],
+    [datos.capsulasDiapositivas, datos.capsulasPantalla],
+  )
+  const etiquetaPantallas = datos.capsulasDiapositivas?.length
+    ? 'En una diapositiva o pantalla'
+    : 'En una pantalla propia'
   const errores = validar(
     b,
     otras.map((o) => o.segundo),
@@ -400,7 +418,7 @@ export function EditorPregunta({
                   </button>
                 )
               })}
-              {!!datos.capsulasPantalla?.length && (
+              {!!pantallas.length && (
                 <button
                   type="button"
                   role="radio"
@@ -413,12 +431,12 @@ export function EditorPregunta({
                     cambiar({
                       enVideo: false,
                       enPantalla: true,
-                      capsulaId: datos.capsulasPantalla?.[0]?.id ?? '',
+                      capsulaId: b.capsulaId || pantallas[0].id,
                       segundo: null,
                     })
                   }
                 >
-                  En una pantalla propia
+                  {etiquetaPantallas}
                 </button>
               )}
             </div>
@@ -426,14 +444,14 @@ export function EditorPregunta({
 
           {b.enPantalla && (
             <label id="pregunta-momento" className="grid gap-2 text-sm">
-              Pantalla de la pregunta
+              {etiquetaPantallas}
               <select
                 value={b.capsulaId}
                 onChange={(e) => cambiar({ capsulaId: e.target.value })}
                 className="rounded-ds-control border p-2"
               >
-                <option value="">Selecciona una pantalla</option>
-                {datos.capsulasPantalla?.map(({ id, titulo }) => (
+                <option value="">Selecciona una opción</option>
+                {pantallas.map(({ id, titulo }) => (
                   <option key={id} value={id}>
                     {titulo}
                   </option>

@@ -310,18 +310,32 @@ export class PreguntasService {
       where: { id: dto.capsulaId!, capacitacionId: cursoId },
     });
     if (!capsula) throw new NotFoundException('La cápsula no pertenece a esta capacitación.');
-    if (capsula.tipo === 'DIAPOSITIVAS' && !capsula.materialId && esPantalla(capsula.contenido)) {
+    // HU-25: una pregunta puede quedar anclada a una pantalla propia o a una
+    // cápsula de diapositivas del material (donde la generó la IA). Ninguna de
+    // las dos usa un momento de video.
+    if (capsula.tipo === 'DIAPOSITIVAS') {
+      const propia = !capsula.materialId && esPantalla(capsula.contenido);
       if (conSegundo)
-        throw new BadRequestException('Una pantalla propia no usa un momento de video.');
+        throw new BadRequestException(
+          propia
+            ? 'Una pantalla propia no usa un momento de video.'
+            : 'Una cápsula de diapositivas no usa un momento de video.',
+        );
       const cantidad = await tx.pregunta.count({
         where: { capsulaId: capsula.id, ...(excluir ? { id: { not: excluir } } : {}) },
       });
       if (cantidad >= MAX_POR_CAPSULA)
-        throw new BadRequestException(`Esta pantalla admite hasta ${MAX_POR_CAPSULA} preguntas.`);
+        throw new BadRequestException(
+          propia
+            ? `Esta pantalla admite hasta ${MAX_POR_CAPSULA} preguntas.`
+            : `Esta cápsula admite hasta ${MAX_POR_CAPSULA} preguntas.`,
+        );
       return { capsulaId: capsula.id, segundo: null };
     }
     if (capsula.tipo !== 'VIDEO')
-      throw new BadRequestException('Selecciona una cápsula de video o una pantalla propia.');
+      throw new BadRequestException(
+        'Selecciona una cápsula de video, una de diapositivas o una pantalla propia.',
+      );
     if (!conSegundo)
       throw new BadRequestException(
         'Para que la pregunta aparezca en el video elige la cápsula y el momento.',

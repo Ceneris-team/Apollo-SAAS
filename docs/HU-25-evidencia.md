@@ -35,3 +35,25 @@ Rama: `feature/hu25-revisar-preguntas` (creada desde `origin/dev`)
 - `apps/client` TypeScript (`tsc -b --noEmit`): **0 errores**.
 - `apps/client` `oxlint src/features/preguntas/`: **0 warnings, 0 errors**.
 - `apps/client` Vitest (`src/features/preguntas/PreguntasPage.test.tsx`): **2/2** pruebas pasaron.
+
+## Verificación en la app real (2026-12-15)
+
+Entorno: BD `apollo_hu25` (copia de `apollo` con las migraciones de dev aplicadas), API en 3000 y cliente en 5173, empresa `rediseno-demo`, usuario `lcampos`, curso «[Demo HU-44] Borrador no publicado».
+
+| Criterio | Resultado |
+| --- | --- |
+| CA1 · video: chip «Inspección previa del arnés · 0:42» y panel de fuente con el tramo de transcripción y el segmento de origen resaltado | OK |
+| CA1 · diapositiva: chip «Diapositiva 3» y panel «Diapositiva 3 de 5» con la cápsula, el enlace al visor y la vista previa | OK (la imagen no carga: el objeto S3 del seed no existe; la URL se firma correctamente y se muestra el `lqip`) |
+| CA1 · backfill: las preguntas IA existentes conservan su fuente; la manual queda sin fuente | OK |
+| CA2 · editar solo esa pregunta (video y diapositiva), conservando `fuente` y marcando `editadaPorHumano` | OK tras corregir el defecto de abajo |
+| CA2 · eliminar solo esa pregunta, con confirmación | OK |
+| Marcar revisada y contador «n de m revisadas»; filtro «Generadas por IA» | OK |
+| CA2 · regenerar | **No verificado**: el entorno local no tiene `AI_GATEWAY_MODEL_ID` ni las tarifas de tokens. Se comprobó el camino de IA no configurada: el botón queda deshabilitado con el motivo. La llamada real al modelo queda pendiente de un entorno con Bedrock habilitado. |
+
+### Defecto encontrado y corregido
+
+Una pregunta anclada a una cápsula de diapositivas del material (donde la ancla la IA) **no se podía editar**: `anclaje()` solo aceptaba cápsulas de video y pantallas propias (`materialId` nulo), así que guardar respondía 400 «Selecciona una cápsula de video o una pantalla propia», y el selector «¿Dónde aparece?» del editor no representaba ese anclaje. Corregido en la API (se acepta la cápsula de diapositivas, sin momento de video y con el tope de `MAX_POR_CAPSULA`) y en `EditorPregunta.tsx` (la opción pasa a ser «En una diapositiva o pantalla» y lista las cápsulas de diapositivas). Regresión cubierta en `preguntas.service.spec.ts`.
+
+### Otro arreglo
+
+`20261215140000_hu25_pregunta_fuente_revision` colisionaba en timestamp con `20261215140000_hu56_reemision_pdf` de dev; con las dos repetidas `prisma migrate status` no listaba la de HU-25 entre las pendientes. Renombrada a `20261215150000_hu25_pregunta_fuente_revision`.
