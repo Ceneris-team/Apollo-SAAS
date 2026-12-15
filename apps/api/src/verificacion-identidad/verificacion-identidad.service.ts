@@ -1,0 +1,190 @@
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import type { UsuarioSesion } from '../auth/decoradores';
+import type { FOTOS_IDENTIDAD } from '../auth/fotos-identidad';
+import { MSJ_SIN_PERMISO } from '../auth/mensajes';
+import type { EnvioIdentidad, Prisma } from '../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+import { palabrasNombre } from '../usuarios/dto/buscar-usuarios.dto';
+import type { BandejaIdentidadDto } from './verificacion-identidad.dto';
+
+type EnvioRevisado = Pick<EnvioIdentidad, 'usuarioId' | 'version' | 'enviadoEn'>;
+type DecisionIdentidad = { estado: 'APROBADA' } | { estado: 'RECHAZADA'; motivoRechazo: string };
+
+const datosBandeja = {
+  usuarioId: true,
+  version: true,
+  enviadoEn: true,
+  estado: true,
+  consentimiento: {
+    select: {
+      usuario: {
+        select: {
+          nombres: true,
+          apellidos: true,
+          tipoDocumento: true,
+          numeroDocumento: true,
+          sede: { select: { id: true, nombre: true } },
+        },
+      },
+    },
+  },
+} satisfies Prisma.EnvioIdentidadSelect;
+
+function presentar({
+  consentimiento,
+  usuarioId,
+  version,
+  enviadoEn,
+  estado,
+}: Prisma.EnvioIdentidadGetPayload<{ select: typeof datosBandeja }>) {
+  return { usuarioId, version, enviadoEn, estado, ...consentimiento.usuario };
+}
+
+function busqueda(q?: string): Prisma.UsuarioWhereInput {
+  if (!q) return {};
+  const palabras = palabrasNombre(q);
+  if (!palabras.length) throw new BadRequestException('Escribe un nombre o número de documento.');
+  const documento = { numeroDocumento: { contains: q.toUpperCase() } };
+  if (/^\d+$/.test(q)) return documento;
+  const nombre = { AND: palabras.map((p) => ({ busqueda: { contains: p } })) };
+  return /^[a-z0-9]+$/i.test(q) ? { OR: [nombre, documento] } : nombre;
+}
+
+function alcanceVerificacion(sesion: UsuarioSesion) {
+  if (!sesion.empresaId) throw new ForbiddenException(MSJ_SIN_PERMISO);
+  const trabajador = { empresaId: sesion.empresaId, rol: 'TRABAJADOR' as const };
+  if (sesion.rol === 'ADMINISTRADOR_EMPRESA') return trabajador;
+  if (sesion.rol === 'SUPERVISOR' && sesion.sedeId) {
+    return { ...trabajador, sedeId: sesion.sedeId };
+  }
+  throw new ForbiddenException(MSJ_SIN_PERMISO);
+}
+
+function envioVisible(sesion: UsuarioSesion, envio: EnvioRevisado) {
+  const trabajador = alcanceVerificacion(sesion);
+  return {
+    empresaId: trabajador.empresaId,
+    usuarioId: envio.usuarioId,
+    version: envio.version,
+    enviadoEn: envio.enviadoEn,
+    consentimiento: { usuario: trabajador },
+  };
+}
+
+function validarDecision(decision: DecisionIdentidad) {
+  if (decision.estado === 'APROBADA') return { estado: decision.estado, motivoRechazo: null };
+  if (decision.estado !== 'RECHAZADA') throw new BadRequestException('Decisión no válida.');
+  const motivo = decision.motivoRechazo;
+  if (typeof motivo !== 'string' || !motivo.trim()) {
+    throw new BadRequestException('Indica el motivo del rechazo para el trabajador.');
+  }
+  return { estado: decision.estado, motivoRechazo: motivo.trim() };
+}
+
+@Injectable()
+export class VerificacionIdentidadService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async listar(sesion: UsuarioSesion, { q, estado, pagina, tamano }: BandejaIdentidadDto) {
+    const trabajador = alcanceVerificacion(sesion);
+    const where: Prisma.EnvioIdentidadWhereInput = {
+      empresaId: trabajador.empresaId,
+      estado,
+      consentimiento: { usuario: { ...trabajador, ...busqueda(q) } },
+    };
+    return this.prisma.$transaction(async (tx) => {
+      const total = await tx.envioIdentidad.count({ where });
+      const envios = await tx.envioIdentidad.findMany({
+        where,
+        orderBy: [{ enviadoEn: 'desc' }, { usuarioId: 'asc' }, { version: 'asc' }],
+        skip: (pagina - 1) * tamano,
+        take: tamano,
+        select: datosBandeja,
+      });
+      return {
+        items: envios.map(presentar),
+        total,
+        pagina,
+        tamano,
+        paginas: Math.ceil(total / tamano),
+      };
+    });
+  }
+
+  async detalle(sesion: UsuarioSesion, envio: EnvioRevisado) {
+    const registro = await this.prisma.envioIdentidad.findFirst({
+      where: envioVisible(sesion, envio),
+      select: {
+        ...datosBandeja,
+        motivoRechazo: true,
+        verificaciones: {
+          where: { enviadoEn: envio.enviadoEn },
+          select: {
+            verificadoEn: true,
+            verificadoPor: { select: { id: true, nombres: true, apellidos: true } },
+          },
+        },
+      },
+    });
+    if (!registro) throw new NotFoundException('No se encontró el envío de identidad.');
+    return {
+      ...presentar(registro),
+      motivoRechazo: registro.motivoRechazo,
+      verificacion: registro.verificaciones[0] ?? null,
+    };
+  }
+
+  async foto(sesion: UsuarioSesion, envio: EnvioRevisado, campo: (typeof FOTOS_IDENTIDAD)[number]) {
+    const registro = await this.prisma.envioIdentidad.findFirst({
+      where: envioVisible(sesion, envio),
+      select: {
+        anverso: campo === 'anverso',
+        reverso: campo === 'reverso',
+        selfie: campo === 'selfie',
+      },
+    });
+    if (!registro) throw new NotFoundException('No se encontró el envío de identidad.');
+    return registro[campo];
+  }
+
+  async registrar(sesion: UsuarioSesion, envio: EnvioRevisado, decision: DecisionIdentidad) {
+    const trabajador = alcanceVerificacion(sesion);
+    const resultado = validarDecision(decision);
+    const { usuarioId, version, enviadoEn } = envio;
+    if (
+      !usuarioId ||
+      !version ||
+      !(enviadoEn instanceof Date) ||
+      !Number.isFinite(enviadoEn.getTime())
+    ) {
+      throw new BadRequestException('Identifica el envío que revisaste.');
+    }
+    const clave = { empresaId: trabajador.empresaId, usuarioId, version };
+    const alcance = { ...clave, consentimiento: { usuario: trabajador } };
+    return this.prisma.$transaction(async (tx) => {
+      // HU-60 conserva la clave al reenviar. La fecha distingue las fotos que vio el revisor.
+      const { count } = await tx.envioIdentidad.updateMany({
+        where: { ...alcance, estado: 'PENDIENTE', enviadoEn },
+        data: resultado,
+      });
+      if (!count) {
+        const visible = await tx.envioIdentidad.findFirst({
+          where: alcance,
+          select: { usuarioId: true },
+        });
+        if (!visible) throw new NotFoundException('No se encontró el envío de identidad.');
+        throw new ConflictException('Este envío cambió o ya fue revisado. Actualiza la bandeja.');
+      }
+      return tx.verificacionIdentidad.create({
+        data: { ...clave, enviadoEn, ...resultado, verificadoPorId: sesion.id },
+        select: { estado: true, motivoRechazo: true, verificadoPorId: true, verificadoEn: true },
+      });
+    });
+  }
+}

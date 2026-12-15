@@ -22,6 +22,7 @@ import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage
 import { SedesPage } from './features/admin/sedes/SedesPage'
 import { CertificadoConfigPage } from './features/admin/certificado/CertificadoConfigPage'
 import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
+import { VerificacionesPage } from './features/verificaciones/VerificacionesPage'
 import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
 import { useVigilanteSesion } from './shared/hooks/useVigilanteSesion'
 import { esRol, INICIO } from './shared/lib/espacios'
@@ -162,6 +163,10 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       return <ReportesPage rol="ADMINISTRADOR_EMPRESA" />
     case '/admin/usuarios':
       return <UsuariosPage />
+    case '/admin/verificaciones-identidad':
+      return <VerificacionesPage rol="ADMINISTRADOR_EMPRESA" />
+    case '/supervisor/verificaciones-identidad':
+      return <VerificacionesPage rol="SUPERVISOR" />
     case '/admin/sedes':
       return <SedesPage />
     case '/admin/areas-puestos':

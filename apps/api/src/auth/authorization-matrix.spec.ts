@@ -22,6 +22,7 @@ import {
 } from './decoradores';
 import { SesionGuard } from './sesion.guard';
 import { PerfilController } from './perfil.controller';
+import { VerificacionIdentidadController } from '../verificacion-identidad/verificacion-identidad.controller';
 import { Rol } from '../generated/prisma/enums';
 import {
   MaterialesController,
@@ -67,7 +68,16 @@ const usuarioDeEmpresa: EntradaMatriz = {
   alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA', TRABAJADOR: 'EMPRESA' },
 };
 
+const verificador: EntradaMatriz = {
+  roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE' },
+};
+
 const matriz: Record<string, EntradaMatriz> = {
+  'VerificacionIdentidadController.listar': verificador,
+  'VerificacionIdentidadController.detalle': verificador,
+  'VerificacionIdentidadController.foto': verificador,
+  'VerificacionIdentidadController.decidir': verificador,
   'MaterialesController.listar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
@@ -283,6 +293,7 @@ const controladores = [
   AppController,
   AuthController,
   PerfilController,
+  VerificacionIdentidadController,
   EmpresasController,
   AreasController,
   PuestosController,
@@ -384,6 +395,21 @@ describe('Matriz automática de autorización por rol y alcance', () => {
       });
     }
   }
+
+  it('en la bandeja de identidad el supervisor necesita sede, pero no área', async () => {
+    const ruta = rutas.find(({ clave }) => clave === 'VerificacionIdentidadController.listar')!;
+    for (const sedeId of [null, 'sede-id']) {
+      const { executionContext } = contexto(ruta.handler, ruta.controlador);
+      const auth = {
+        resolverSesion: jest.fn().mockResolvedValue({
+          usuario: { ...usuarioParaRol('SUPERVISOR'), sedeId, areaId: null },
+        }),
+      } as unknown as AuthService;
+      const acceso = new SesionGuard(new Reflector(), auth).canActivate(executionContext);
+      if (sedeId) await expect(acceso).resolves.toBe(true);
+      else await expect(acceso).rejects.toMatchObject({ status: 403 });
+    }
+  });
 
   it('deniega el alcance de supervisor si falta su sede o área asignada', async () => {
     const ruta = rutas.find(({ clave }) => clave === 'UsuariosController.buscar')!;
