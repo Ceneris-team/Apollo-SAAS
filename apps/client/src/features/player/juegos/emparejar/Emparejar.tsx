@@ -32,10 +32,14 @@ function ContenidoPieza({ pieza, etiqueta }: { pieza: Pieza; etiqueta: string })
   )
 }
 
-function MarcaPareja({ indice }: { indice: number }) {
+function MarcaPareja({ indice, asignada }: { indice: number; asignada: boolean }) {
   return (
-    <span className="ht18-marca-pareja" data-color={indice % 3} aria-hidden="true">
-      {String.fromCharCode(65 + indice)}
+    <span
+      className="ht18-marca-pareja"
+      data-color={asignada ? indice % 3 : undefined}
+      aria-hidden="true"
+    >
+      {indice + 1}
     </span>
   )
 }
@@ -84,59 +88,85 @@ export function Emparejar({
     })
   }
 
+  function quitarPareja(origen: string) {
+    setParejas((previo) => {
+      const siguiente = { ...previo }
+      delete siguiente[origen]
+      return siguiente
+    })
+    setAviso('')
+  }
+
   return (
-    <ZonaJuego etiqueta="Emparejar" onMover={emparejar}>
-      <div className="curso-columnas grid gap-4 md:grid-cols-2">
-        <ul aria-label="Piezas" className="space-y-2">
-          {origenes.map(({ id, izquierda }, indice) => {
-            const etiqueta = etiquetaPieza(izquierda, indice)
-            return (
-              <li key={id}>
-                <Elemento id={id} etiqueta={etiqueta}>
-                  <span className="ht18-pareja">
-                    <MarcaPareja indice={indice} />
-                    <ContenidoPieza pieza={izquierda} etiqueta={etiqueta} />
-                  </span>
-                </Elemento>
-              </li>
-            )
-          })}
-        </ul>
-        <ul aria-label="Opciones" className="space-y-2">
-          {opciones.map(({ id, derecha }, indice) => {
-            const etiqueta = etiquetaPieza(derecha, indice)
-            const indiceAsignada = origenes.findIndex(
-              ({ id: piezaId }) => piezaId === asignadas.get(id),
-            )
-            const pieza = origenes[indiceAsignada]
-            return (
-              <li key={id} className="ht18-opcion-pareja" data-asignada={!!pieza || undefined}>
-                <Destino
-                  id={`${prefijoDestino}${id}`}
-                  etiqueta={etiqueta}
-                  descripcion={
-                    pieza
-                      ? `Emparejada con ${etiquetaPieza(pieza.izquierda, indiceAsignada)}`
-                      : 'Sin emparejar'
-                  }
-                >
-                  <span className="ht18-pareja ht18-pareja-destino">
-                    <ContenidoPieza pieza={derecha} etiqueta={etiqueta} />
-                    {pieza ? (
-                      <MarcaPareja indice={indiceAsignada} />
-                    ) : (
-                      <Link2 size={17} aria-hidden="true" />
-                    )}
-                  </span>
-                </Destino>
-              </li>
-            )
-          })}
-        </ul>
+    <ZonaJuego
+      etiqueta="Emparejar"
+      instrucciones="Toca un elemento y luego su pareja, o usa el asa para arrastrarlo. Toca una opción ya emparejada para deshacer la unión."
+      onMover={emparejar}
+    >
+      <div className="ht18-avance">
+        <p role="status">
+          {asignadas.size} de {origenes.length} parejas asignadas
+        </p>
+        <progress aria-label="Parejas asignadas" value={asignadas.size} max={origenes.length} />
       </div>
-      <p className="text-sm text-ds-text-secondary">
-        {asignadas.size} de {origenes.length} parejas asignadas
-      </p>
+      <div className="ht18-tablero-parejas">
+        <div>
+          <h3>Elementos</h3>
+          <ul aria-label="Piezas" className="ht18-lista-parejas">
+            {origenes.map(({ id, izquierda }, indice) => {
+              const etiqueta = etiquetaPieza(izquierda, indice)
+              const asignada = Boolean(parejas[id])
+              return (
+                <li key={id} data-asignada={asignada || undefined}>
+                  <Elemento id={id} etiqueta={etiqueta}>
+                    <span className="ht18-pareja">
+                      <MarcaPareja indice={indice} asignada={asignada} />
+                      <ContenidoPieza pieza={izquierda} etiqueta={etiqueta} />
+                    </span>
+                  </Elemento>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <div>
+          <h3>Parejas</h3>
+          <ul aria-label="Opciones" className="ht18-lista-parejas">
+            {opciones.map(({ id, derecha }, indice) => {
+              const etiqueta = etiquetaPieza(derecha, indice)
+              const indiceAsignada = origenes.findIndex(
+                ({ id: piezaId }) => piezaId === asignadas.get(id),
+              )
+              const pieza = origenes[indiceAsignada]
+              return (
+                <li key={id} data-asignada={!!pieza || undefined}>
+                  <Destino
+                    id={`${prefijoDestino}${id}`}
+                    etiqueta={etiqueta}
+                    descripcion={
+                      pieza
+                        ? `Emparejada con ${etiquetaPieza(pieza.izquierda, indiceAsignada)}`
+                        : 'Sin emparejar'
+                    }
+                    alPulsarSinSeleccion={pieza ? () => quitarPareja(pieza.id) : undefined}
+                  >
+                    <span className="ht18-pareja">
+                      {pieza ? (
+                        <MarcaPareja indice={indiceAsignada} asignada />
+                      ) : (
+                        <span className="ht18-marca-pareja" aria-hidden="true">
+                          <Link2 size={17} />
+                        </span>
+                      )}
+                      <ContenidoPieza pieza={derecha} etiqueta={etiqueta} />
+                    </span>
+                  </Destino>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
       {aviso && (
         <p role="status" className="text-sm">
           {aviso}
@@ -144,7 +174,7 @@ export function Emparejar({
       )}
       {onVerify && (
         <button
-          className="curso-boton curso-boton-principal w-fit"
+          className="curso-boton curso-boton-principal ht18-accion"
           type="button"
           disabled={juego.pares.some(({ id }) => !parejas[id])}
           onClick={() =>

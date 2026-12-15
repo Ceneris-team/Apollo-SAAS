@@ -8,12 +8,14 @@ export function Destino({
   children,
   contenidoFila,
   descripcion,
+  alPulsarSinSeleccion,
 }: {
   id: string
   etiqueta: string
   children?: ReactNode
   contenidoFila?: ReactNode
   descripcion?: string
+  alPulsarSinSeleccion?: () => void
 }) {
   const { seleccionado, colocar } = useInteraccion()
   const { isOver, setNodeRef } = useDroppable({ id, data: { etiqueta } })
@@ -26,8 +28,11 @@ export function Destino({
       data-sobre={(!contenidoFila && isOver) || undefined}
       aria-label={etiqueta}
       aria-description={descripcion}
-      aria-disabled={seleccionado === null}
-      onClick={() => colocar(id, etiqueta)}
+      aria-disabled={seleccionado === null && !alPulsarSinSeleccion}
+      onClick={() => {
+        if (seleccionado === null) alPulsarSinSeleccion?.()
+        else colocar(id, etiqueta)
+      }}
     >
       {children ?? etiqueta}
     </button>

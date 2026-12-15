@@ -10,7 +10,13 @@ import {
 import type { CollisionDetection } from '@dnd-kit/core'
 import { useId } from 'react'
 import type { ReactNode } from 'react'
-import { anuncios, instrucciones, instruccionesArrastre } from './anuncios'
+import {
+  anuncios,
+  colocada,
+  instrucciones as instruccionesGenerales,
+  instruccionesArrastre,
+  sinDestino,
+} from './anuncios'
 import { InteraccionContext } from './tipos'
 import type { MoverElemento } from './tipos'
 import { coordenadasTeclado } from './useAtajosTeclado'
@@ -28,10 +34,12 @@ const detectarDestino: CollisionDetection = (args) =>
 
 export function ZonaJuego({
   etiqueta,
+  instrucciones = instruccionesGenerales,
   onMover,
   children,
 }: {
   etiqueta: string
+  instrucciones?: string
   onMover: MoverElemento
   children: ReactNode
 }) {
@@ -62,7 +70,13 @@ export function ZonaJuego({
       }}
       onDragStart={() => control.cancelar(false)}
       onDragEnd={({ active, over }) => {
-        if (over) onMover(String(active.id), String(over.id))
+        if (!over) {
+          control.anunciar(sinDestino)
+          return
+        }
+        if (onMover(String(active.id), String(over.id)) !== false) {
+          control.anunciar(colocada(active.data.current?.etiqueta, over.data.current?.etiqueta))
+        }
       }}
     >
       <InteraccionContext.Provider value={control}>
