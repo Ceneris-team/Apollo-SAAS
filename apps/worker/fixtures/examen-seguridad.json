@@ -101,21 +101,39 @@
         "nodos": [
           {
             "id": "inicio",
-            "texto": "Encuentras una salida de emergencia bloqueada por cajas.",
+            "situacion": "Encuentras una salida de emergencia bloqueada por cajas.",
             "opciones": [
-              { "texto": "Informar desde una zona segura", "siguienteNodoId": "reporte" },
-              { "texto": "Continuar sin informar", "siguienteNodoId": "sin-aviso" }
+              {
+                "id": "reportar",
+                "texto": "Informar desde una zona segura",
+                "consecuencia": "El equipo recibe el aviso y puede restablecer el acceso.",
+                "siguienteNodoId": "reporte"
+              },
+              {
+                "id": "seguir",
+                "texto": "Continuar sin informar",
+                "consecuencia": "La obstrucción sigue presente y el equipo desconoce el riesgo.",
+                "siguienteNodoId": null
+              }
             ]
           },
           {
             "id": "reporte",
-            "texto": "El equipo recibe el aviso y puede restablecer el acceso.",
-            "opciones": []
-          },
-          {
-            "id": "sin-aviso",
-            "texto": "La obstrucción sigue presente y el equipo desconoce el riesgo.",
-            "opciones": []
+            "situacion": "El supervisor te pide ayuda para despejar la salida.",
+            "opciones": [
+              {
+                "id": "epp",
+                "texto": "Usar guantes y levantar con técnica segura",
+                "consecuencia": "La salida queda libre sin lesiones.",
+                "siguienteNodoId": null
+              },
+              {
+                "id": "apurar",
+                "texto": "Mover las cajas rápido sin protección",
+                "consecuencia": "Te lesionas la espalda y la salida sigue a medio despejar.",
+                "siguienteNodoId": null
+              }
+            ]
           }
         ]
       }

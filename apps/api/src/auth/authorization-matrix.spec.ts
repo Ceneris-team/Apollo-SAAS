@@ -126,6 +126,15 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapsulasController.recorrido': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'CapsulasController.escenario': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.guardarEscenario': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapsulasController.generarEscenario': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'PreguntasController.listar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },

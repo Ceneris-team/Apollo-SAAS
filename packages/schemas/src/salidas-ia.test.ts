@@ -7,6 +7,7 @@ import {
   EmparejarSchema,
   ErrorGeneracionInvalida,
   EscenarioSchema,
+  erroresEscenario,
   JuegoSchema,
   OrdenSchema,
   PreguntaSchema,
@@ -46,10 +47,18 @@ const verdaderoFalso = {
   afirmaciones: elementos(5).map((afirmacion) => ({ ...afirmacion, esVerdadera: true })),
 } satisfies Juego
 
-const nodo = (id: string, ...destinos: string[]) => ({
+/** Paso con una opción por destino; completa con opciones que terminan hasta tener dos. */
+const nodo = (id: string, ...destinos: (string | null)[]) => ({
   id,
-  texto: `Nodo ${id}`,
-  opciones: destinos.map((siguienteNodoId) => ({ texto: 'Continuar', siguienteNodoId })),
+  situacion: `Situación ${id}`,
+  opciones: [...destinos, null, null]
+    .slice(0, Math.max(2, destinos.length))
+    .map((siguienteNodoId, indice) => ({
+      id: `op${indice}`,
+      texto: 'Continuar',
+      consecuencia: 'Algo ocurre por esta decisión.',
+      siguienteNodoId,
+    })),
 })
 
 const escenario = {
@@ -213,6 +222,69 @@ test('escenario rechaza ciclos, nodos desconectados y ramas de cuatro niveles', 
   ]) {
     assert.equal(EscenarioSchema.safeParse({ ...escenario, nodos }).success, false)
   }
+})
+
+test('escenario exige entre 2 y 4 opciones por paso, cada una con su consecuencia', () => {
+  const [opcion] = nodo('x').opciones
+  const conOpciones = (cantidad: number) =>
+    EscenarioSchema.safeParse({
+      tipo: 'escenario',
+      nodoInicialId: 'inicio',
+      nodos: [
+        {
+          id: 'inicio',
+          situacion: 'Situación',
+          opciones: Array.from({ length: cantidad }, (_, indice) => ({
+            ...opcion,
+            id: `o${indice}`,
+          })),
+        },
+      ],
+    }).success
+  assert.deepEqual([1, 2, 3, 4, 5].map(conOpciones), [false, true, true, true, false])
+
+  const [inicial, ...resto] = escenario.nodos
+  const sinConsecuencia = {
+    ...inicial,
+    opciones: inicial.opciones.map(({ consecuencia: _omitida, ...opcion }) => opcion),
+  }
+  const resultado = EscenarioSchema.safeParse({ ...escenario, nodos: [sinConsecuencia, ...resto] })
+  assert.equal(resultado.success, false)
+  assert.deepEqual(resultado.error.issues[0].path, ['nodos', 0, 'opciones', 0, 'consecuencia'])
+})
+
+test('escenario termina con siguienteNodoId nulo y rechaza opciones repetidas', () => {
+  const unPaso = { tipo: 'escenario', nodoInicialId: 'inicio', nodos: [nodo('inicio')] }
+  assert.equal(EscenarioSchema.safeParse(unPaso).success, true)
+
+  const repetidas = structuredClone(unPaso)
+  repetidas.nodos[0].opciones[1].id = 'op0'
+  const resultado = EscenarioSchema.safeParse(repetidas)
+  assert.equal(resultado.success, false)
+  assert.deepEqual(resultado.error.issues[0].path, ['nodos', 0, 'opciones', 1, 'id'])
+})
+
+test('erroresEscenario explica en español qué campo corregir', () => {
+  assert.equal(erroresEscenario(escenario), null)
+  const vacio = structuredClone(escenario)
+  vacio.nodos[0].situacion = '  '
+  vacio.nodos[1].opciones = vacio.nodos[1].opciones.slice(0, 1)
+  assert.deepEqual(erroresEscenario(vacio), [
+    { ruta: 'nodos.0.situacion', mensaje: 'Completa este campo.' },
+    { ruta: 'nodos.1.opciones', mensaje: 'Cada paso necesita entre 2 y 4 opciones.' },
+  ])
+})
+
+test('escenario admite como máximo ocho pasos', () => {
+  // p0 abre cuatro ramas (p1..p4) y cada rama lleva a un paso final propio.
+  const conPasos = (cantidad: number) => {
+    const finales = Array.from({ length: cantidad - 5 }, (_, indice) => `f${indice}`)
+    const ramas = ['p1', 'p2', 'p3', 'p4'].map((id, indice) => nodo(id, finales[indice] ?? null))
+    const nodos = [nodo('p0', 'p1', 'p2', 'p3', 'p4'), ...ramas, ...finales.map((id) => nodo(id))]
+    return EscenarioSchema.safeParse({ tipo: 'escenario', nodoInicialId: 'p0', nodos }).success
+  }
+  assert.equal(conPasos(8), true)
+  assert.equal(conPasos(9), false)
 })
 
 test('generarValidado devuelve el juego en el primer intento válido', async () => {

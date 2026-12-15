@@ -27,6 +27,7 @@ import {
   ArrowUp,
   Eye,
   FileUp,
+  Gamepad2,
   GripVertical,
   Layers,
   Lock,
@@ -350,6 +351,9 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                               `${base}/capsulas/${c.id}/${c.tipo === 'JUEGO' ? 'juego' : 'texto' in c.contenido ? 'pantalla' : 'diapositivas'}`,
                             )
                           }
+                          escenarioHref={
+                            c.tipo === 'JUEGO' ? `${base}/capsulas/${c.id}/escenario` : undefined
+                          }
                         />
                       ))}
                     </ol>
@@ -465,6 +469,7 @@ function TarjetaCapsula({
   asa,
   acciones,
   movida,
+  escenarioHref,
 }: {
   capsula: CapsulaDto
   numero: number
@@ -472,6 +477,8 @@ function TarjetaCapsula({
   asa?: React.ReactNode
   acciones?: React.ReactNode
   movida?: boolean
+  /** HU-27: enlace al editor del escenario de una cápsula de juego. */
+  escenarioHref?: string
 }) {
   const tipo = TIPOS[capsula.tipo]
   const Icono = tipo.icono
@@ -508,6 +515,14 @@ function TarjetaCapsula({
           {capsula.material ? ` · ${capsula.material.nombre}` : ''}
         </p>
       </div>
+      {escenarioHref && !flotando && (
+        <a
+          href={escenarioHref}
+          className="hidden rounded-ds-control bg-ds-accent-subtle px-2.5 py-1 text-xs font-medium text-ds-accent hover:underline sm:inline"
+        >
+          {'nodos' in capsula.contenido ? 'Abrir escenario' : 'Armar escenario'}
+        </a>
+      )}
       {movida && !flotando && (
         <span className="hidden rounded-ds-control bg-ds-accent-subtle px-2 py-1 text-xs text-ds-accent sm:inline">
           Movida
@@ -530,6 +545,7 @@ function FilaCapsula({
   onEditar,
   onEliminar,
   onVer,
+  escenarioHref,
 }: {
   capsula: CapsulaDto
   numero: number
@@ -542,6 +558,7 @@ function FilaCapsula({
   onEditar: () => void
   onEliminar: () => void
   onVer: () => void
+  escenarioHref?: string
 }) {
   const {
     attributes,
@@ -562,6 +579,7 @@ function FilaCapsula({
         capsula={capsula}
         numero={numero}
         movida={movida}
+        escenarioHref={escenarioHref}
         asa={
           <>
             {capsula.tipo === 'JUEGO' && (
@@ -611,6 +629,15 @@ function FilaCapsula({
                           'texto' in capsula.contenido ? 'Ver pantalla' : 'Ver diapositivas',
                         icono: <Eye />,
                         onSeleccionar: onVer,
+                      },
+                    ]
+                  : []),
+                ...(escenarioHref
+                  ? [
+                      {
+                        etiqueta: 'Editar escenario',
+                        icono: <Gamepad2 />,
+                        onSeleccionar: () => window.location.assign(escenarioHref),
                       },
                     ]
                   : []),

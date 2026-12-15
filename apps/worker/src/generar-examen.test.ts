@@ -77,7 +77,10 @@ function invalidar(juego: Juego) {
         ...juego,
         nodos: juego.nodos.map((nodo) =>
           nodo.id === juego.nodoInicialId
-            ? { ...nodo, opciones: [{ texto: 'Volver al inicio', siguienteNodoId: nodo.id }] }
+            ? {
+                ...nodo,
+                opciones: nodo.opciones.map((opcion) => ({ ...opcion, siguienteNodoId: nodo.id })),
+              }
             : nodo,
         ),
       }

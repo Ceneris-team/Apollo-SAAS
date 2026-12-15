@@ -123,6 +123,8 @@ enum OperacionIa {
   GENERAR_CAPACITACION
   GENERAR_PREGUNTAS
   GENERAR_IMAGEN
+  /// HU-27: escenario de decisión generado con Claude Sonnet.
+  GENERAR_ESCENARIO
 }
 
 /// HU-03: costo en créditos de cada operación de IA (parámetro global).

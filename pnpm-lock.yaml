@@ -240,6 +240,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@anthropic-ai/sdk':
+        specifier: ^1.16.0
+        version: 1.16.0(zod@3.25.76)
       '@apollo/schemas':
         specifier: workspace:*
         version: link:../../packages/schemas

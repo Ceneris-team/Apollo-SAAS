@@ -9,7 +9,17 @@ export { ClasificacionSchema } from './clasificacion.js'
 export { OrdenSchema } from './orden.js'
 export { EmparejarSchema } from './emparejar.js'
 export { VerdaderoFalsoSchema } from './verdadero-falso.js'
-export { EscenarioSchema } from './escenario.js'
+export {
+  EscenarioSchema,
+  erroresEscenario,
+  ESCENARIO_JSON_SCHEMA,
+  ESCENARIO_MAX_NODOS,
+  ESCENARIO_MAX_OPCIONES,
+  ESCENARIO_MAX_PASOS,
+  ESCENARIO_MIN_OPCIONES,
+  LIMITES_ESCENARIO,
+} from './escenario.js'
+export type { ErrorEscenario, Escenario, NodoEscenario, OpcionEscenario } from './escenario.js'
 export * from './gameContract.schema.js'
 export * from './evaluation.js'
 export * from './selectionGame.js'

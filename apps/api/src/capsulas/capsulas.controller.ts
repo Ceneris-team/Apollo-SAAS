@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -17,10 +18,13 @@ import {
   ActualizarCapsulaDto,
   CrearCapsulaDto,
   EliminarCapsulaDto,
+  GenerarEscenarioDto,
+  GuardarEscenarioDto,
   ReordenarCapsulasDto,
   TramoDiapositivasDto,
 } from './capsulas.dto';
 import { DiapositivasService } from './diapositivas.service';
+import { EscenariosService } from './escenarios.service';
 import { CapsulasService } from './capsulas.service';
 import { VideoCapsulaService } from './video.service';
 
@@ -31,6 +35,7 @@ export class CapsulasController {
     private readonly servicio: CapsulasService,
     private readonly diapositivasServicio: DiapositivasService,
     private readonly videoServicio: VideoCapsulaService,
+    private readonly escenariosServicio: EscenariosService,
   ) {}
   @Get('capsulas')
   listar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string) {
@@ -105,6 +110,35 @@ export class CapsulasController {
       return dto;
     }
     return resultado;
+  }
+  /** HU-27: escenario de decisión de una cápsula de juego. */
+  @Get('capsulas/:id/escenario')
+  escenario(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.escenariosServicio.obtener(s, c, id);
+  }
+  @Put('capsulas/:id/escenario')
+  guardarEscenario(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: GuardarEscenarioDto,
+  ) {
+    return this.escenariosServicio.guardar(s, c, id, dto);
+  }
+  /** HU-27: genera el escenario con Claude Sonnet y lo deja guardado para editarlo. */
+  @Post('capsulas/:id/escenario/generar')
+  @HttpCode(200)
+  generarEscenario(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: GenerarEscenarioDto,
+  ) {
+    return this.escenariosServicio.generar(s, c, id, dto);
   }
   @Get('recorrido')
   recorrido(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) c: string) {

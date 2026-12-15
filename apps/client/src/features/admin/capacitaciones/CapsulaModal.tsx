@@ -361,7 +361,8 @@ export function CapsulaModal({
 
           {tipo === 'JUEGO' ? (
             <p className="rounded-ds-control bg-ds-secondary px-3 py-2.5 text-[13px] text-ds-text-secondary">
-              Guarda la cápsula y abre «Configurar juego» para agregar el contenido.
+              Guarda la cápsula y abre «Configurar juego» para agregar el contenido, o «Armar
+              escenario» para un escenario de decisión (genéralo con IA o escríbelo paso por paso).
             </p>
           ) : (
             <>

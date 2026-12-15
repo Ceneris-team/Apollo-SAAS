@@ -29,6 +29,7 @@
     "test:e2e": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config ./test/jest-e2e.json"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@apollo/schemas": "workspace:*",
     "@apollo/shared": "workspace:*",
     "@aws-sdk/client-mediaconvert": "^3.1188.0",

@@ -296,4 +296,17 @@ describe('HU19: servicio de cápsulas', () => {
       expect(tx.capsula.delete).toHaveBeenCalledWith({ where: { id: 'a' } });
     });
   });
+
+  it('HU-27: renombrar una cápsula de juego conserva su escenario', async () => {
+    db.capsula.findFirst.mockResolvedValue({
+      id: 'j',
+      tipo: 'JUEGO',
+      materialId: null,
+      contenido: { tipo: 'escenario', nodoInicialId: 'p1', nodos: [] },
+    });
+    tx.capsula.updateMany.mockResolvedValue({ count: 1 });
+    await servicio.actualizar(sesion, 'curso', 'j', { titulo: 'Derrames' });
+    const { data } = tx.capsula.updateMany.mock.calls[0][0];
+    expect(data).toEqual({ titulo: 'Derrames', materialId: null });
+  });
 });

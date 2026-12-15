@@ -5,8 +5,11 @@ import {
   IsArray,
   IsBoolean,
   IsEnum,
+  IsDateString,
+  IsIn,
   IsInt,
   IsNotEmpty,
+  IsObject,
   IsNumber,
   IsOptional,
   IsString,
@@ -111,4 +114,25 @@ const entero = ({ value }: { value: unknown }) =>
 export class TramoDiapositivasDto {
   @IsOptional() @Transform(entero) @IsInt() @Min(1) desde?: number;
   @IsOptional() @Transform(entero) @IsInt() @Min(1) @Max(40) cantidad?: number;
+}
+
+/** HU-27: pedido de un escenario de decisión generado con IA. */
+export class GenerarEscenarioDto {
+  @Transform(trim) @IsString() @IsNotEmpty() @MaxLength(500) tema!: string;
+  @IsInt() @IsIn([1, 2, 3]) pasos!: number;
+  @IsInt() @IsIn([2, 3, 4]) opcionesPorPaso!: number;
+  @IsOptional()
+  @Transform(vacioANulo)
+  @ValidateIf((_, v) => v !== null)
+  @IsString()
+  @MaxLength(1000)
+  indicaciones?: string | null;
+  /** Momento de la última versión que vio el cliente; si cambió, 409. */
+  @IsOptional() @IsDateString() actualizadoEn?: string;
+}
+
+/** HU-27: escenario editado. Su forma la revisa el esquema de `@apollo/schemas`. */
+export class GuardarEscenarioDto {
+  @IsObject() escenario!: Record<string, unknown>;
+  @IsOptional() @IsDateString() actualizadoEn?: string;
 }

@@ -1,3 +1,5 @@
+import type { Escenario } from '@apollo/schemas'
+
 /** HU-19: cápsulas que forman el recorrido de una capacitación. */
 export type TipoCapsula = 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
 
@@ -7,11 +9,15 @@ export interface PantallaCapsulaDto {
   imagenRequerida?: boolean
 }
 
-/** VIDEO: fragmento en segundos · DIAPOSITIVAS: páginas (hasta=null: hasta el final, PPT sin conteo) · JUEGO: vacío. */
+/**
+ * VIDEO: fragmento en segundos · DIAPOSITIVAS: páginas (hasta=null: hasta el final, PPT sin conteo) ·
+ * PANTALLA: texto con imagen · JUEGO: el escenario de decisión (HU-27), o vacío mientras no se arma.
+ */
 export type ContenidoCapsula =
   | { inicioSeg: number; finSeg: number }
   | { desde: number; hasta: number | null }
   | PantallaCapsulaDto
+  | Escenario
   | Record<string, never>
 
 export interface CapsulaDto {
@@ -116,4 +122,30 @@ export interface VideoCapsulaDto {
   inicioSeg: number
   finSeg: number
   expiraEn: string | null
+}
+
+/** HU-27: escenario de decisión de una cápsula de juego, para el editor. */
+export interface EscenarioCapsulaDto {
+  capacitacion: { id: string; titulo: string; editable: boolean }
+  capsula: { id: string; titulo: string; descripcion: string | null; actualizadoEn: string }
+  /** null mientras la cápsula no tiene un escenario guardado. */
+  escenario: Escenario | null
+  /** false si el servidor no tiene configurada la clave de Claude. */
+  iaDisponible: boolean
+}
+
+/** HU-27: pedido para generar el escenario con IA. */
+export interface GenerarEscenarioDto {
+  tema: string
+  pasos: 1 | 2 | 3
+  opcionesPorPaso: 2 | 3 | 4
+  indicaciones?: string | null
+  /** Última versión que vio el editor; si cambió, la API responde 409. */
+  actualizadoEn?: string
+}
+
+/** HU-27: escenario editado a mano. */
+export interface GuardarEscenarioDto {
+  escenario: Escenario
+  actualizadoEn?: string
 }

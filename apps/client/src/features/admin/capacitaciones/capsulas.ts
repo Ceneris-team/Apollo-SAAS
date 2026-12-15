@@ -32,8 +32,8 @@ export const TIPOS: Record<
     extensiones: ['pdf', 'ppt', 'pptx'],
   },
   JUEGO: {
-    nombre: 'Juego',
-    descripcion: 'Una actividad interactiva. Su configuración llegará pronto.',
+    nombre: 'Escenario',
+    descripcion: 'Una situación de decisión («¿qué harías?») con opciones y consecuencias.',
     icono: Gamepad2,
     clase: 'bg-ds-secondary text-ds-text-secondary',
     extensiones: [],
@@ -90,6 +90,11 @@ export function resumen(c: Pick<CapsulaDto, 'tipo' | 'contenido'>) {
     return k.desde === k.hasta
       ? `Diapositiva ${k.desde}`
       : `Diapositivas ${k.desde} – ${k.hasta} · ${k.hasta - k.desde + 1} en total`
+  }
+  if (c.tipo === 'JUEGO') {
+    const nodos = (c.contenido as { nodos?: unknown[] }).nodos
+    if (!nodos?.length) return 'Escenario por armar'
+    return nodos.length === 1 ? 'Escenario de 1 paso' : `Escenario de ${nodos.length} pasos`
   }
   return 'Configuración pendiente'
 }

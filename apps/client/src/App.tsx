@@ -3,6 +3,7 @@ import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
 import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
 import { PreguntasPage } from './features/preguntas/PreguntasPage'
+import { EscenarioEditorPage } from './features/admin/capacitaciones/escenario/EscenarioEditorPage'
 import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
 import { CursoModulosPage } from './features/trabajador/CursoModulosPage'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
@@ -93,6 +94,14 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       <Suspense fallback={<p role="status">Cargando diapositivas…</p>}>
         <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
       </Suspense>
+    )
+  // HU-27: editor del escenario de decisión de una cápsula de juego.
+  const escenario = ruta.match(
+    /^\/(?:admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/escenario$/i,
+  )
+  if (escenario)
+    return (
+      <EscenarioEditorPage key={escenario[2]} cursoId={escenario[1]} capsulaId={escenario[2]} />
     )
 
   const cursoTrabajador = ruta.match(

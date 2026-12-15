@@ -199,12 +199,15 @@ export class CapsulasService {
     const actual = await this.db.capsula.findFirst({ where: { id, capacitacionId: cursoId } });
     if (!actual) throw new NotFoundException('Cápsula no encontrada.');
     const materialId = dto.materialId ?? actual.materialId;
+    const juego = actual.tipo === 'JUEGO';
     // Al cambiar de material el rango anterior deja de tener sentido: se parte del archivo completo.
-    const base = esPantalla(actual.contenido)
-      ? { pantalla: actual.contenido }
-      : materialId === actual.materialId
-        ? (actual.contenido as RangoEntrada)
-        : {};
+    const base = juego
+      ? {}
+      : esPantalla(actual.contenido)
+        ? { pantalla: actual.contenido }
+        : materialId === actual.materialId
+          ? (actual.contenido as RangoEntrada)
+          : {};
     const contenido = contenidoCapsula(actual.tipo, await this.material(cursoId, materialId), {
       ...base,
       ...rango(dto),
@@ -216,7 +219,8 @@ export class CapsulasService {
           ...(dto.titulo === undefined ? {} : { titulo: dto.titulo }),
           ...(dto.descripcion === undefined ? {} : { descripcion: dto.descripcion }),
           materialId,
-          contenido,
+          // HU-27: el escenario de una cápsula de juego se edita en su propia pantalla.
+          ...(juego ? {} : { contenido }),
         },
       });
       if (!r.count) throw new NotFoundException('Cápsula no encontrada.');
