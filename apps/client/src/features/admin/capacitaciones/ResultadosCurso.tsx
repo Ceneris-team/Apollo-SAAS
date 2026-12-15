@@ -38,7 +38,9 @@ export function GestionCursoPage({
         titulo={curso?.titulo ?? 'Capacitación'}
         descripcion={
           esConfiguracion
-            ? 'Gestiona la publicación, el reproductor y las asignaciones.'
+            ? rol === 'SUPERVISOR'
+              ? 'Envía la capacitación a revisión y sigue su estado.'
+              : 'Gestiona la publicación, el reproductor y las asignaciones.'
             : 'Consulta las evaluaciones registradas y las mejores notas del curso.'
         }
       />

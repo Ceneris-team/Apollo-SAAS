@@ -243,8 +243,15 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['SUPERVISOR'],
     alcances: { SUPERVISOR: 'SEDE_AREA' },
   },
-  'EspaciosController.reportes': administradorOSupervisor,
-  'EspaciosController.reportePdf': administradorOSupervisor,
+  // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).
+  'EspaciosController.reportes': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' },
+  },
+  'EspaciosController.reportePdf': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' },
+  },
   'AreasController.listar': administrador,
   'AreasController.crear': administrador,
   'AreasController.renombrar': administrador,

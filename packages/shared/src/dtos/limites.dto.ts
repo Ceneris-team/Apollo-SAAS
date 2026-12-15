@@ -88,6 +88,10 @@ export type TipoNotificacion =
   | 'CAMBIO_PUESTO'
   /** HU-57 (D3): un certificado salió sin documento; se avisa a los administradores. */
   | 'CERTIFICADO_SIN_DOCUMENTO'
+  /** HU-12: revisión de capacitaciones creadas por supervisores. */
+  | 'CAPACITACION_EN_REVISION'
+  | 'CAPACITACION_OBSERVADA'
+  | 'CAPACITACION_PUBLICADA'
 
 export interface NotificacionDto {
   id: string
@@ -96,6 +100,8 @@ export interface NotificacionDto {
   mensaje: string
   leida: boolean
   creadaEn: string
+  /** HU-12: capacitación a la que lleva el aviso, si corresponde. */
+  capacitacionId?: string | null
 }
 
 /** GET /notificaciones: las más recientes y el total sin leer. */
