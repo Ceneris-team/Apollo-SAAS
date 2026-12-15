@@ -258,6 +258,10 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
   expect(dentro.getByRole('link', { name: 'Ver certificado' }).getAttribute('href')).toBe(
     '/certificados/codigo-demo/documento',
   )
+  expect(
+    dentro.getByRole('link', { name: 'Volver a mis capacitaciones' }).getAttribute('href'),
+  ).toBe('/trabajador/capacitaciones')
+  expect(dentro.getByRole('button', { name: 'Volver al curso' })).toBeTruthy()
   expect(apiFetch).toHaveBeenCalledWith(
     '/api/mis-capacitaciones/demo/finalizar',
     expect.objectContaining({
