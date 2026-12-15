@@ -155,16 +155,28 @@ test('devuelve el intento previo y evita que una nueva clave repita un juego blo
     titulo: 'Ordenar',
     capacitacion: { permitirRepetirJuegos: false },
   });
-  intentoJuego.findFirst.mockResolvedValue({ id: 'guardado', revisionId, resultado: { score: 2 } });
+  const anterior = {
+    ...contenido,
+    data: {
+      steps: contenido.data.steps.map((paso) => ({ ...paso, texto: `Anterior: ${paso.texto}` })),
+    },
+  };
+  intentoJuego.findFirst.mockResolvedValue({
+    id: 'guardado',
+    revisionId,
+    resultado: { score: 2 },
+    revision: { contenido: anterior },
+  });
   const previo = await juegos.jugar(sesion, 'curso', 'capsula');
-  expect(previo.resultadoAnterior).toEqual({ score: 2 });
+  const pasos = anterior.data.steps.map(({ id, texto }) => ({ id, texto }));
+  expect(previo.resultadoAnterior).toEqual({ score: 2, pasos });
   await expect(
     juegos.terminar(sesion, 'curso', 'capsula', {
       clave,
       revisionId,
       answer: ['a', 'b', 'c'],
     }),
-  ).resolves.toMatchObject({ intentoId: 'guardado', resultado: { score: 2 } });
+  ).resolves.toMatchObject({ intentoId: 'guardado', resultado: { score: 2, pasos } });
   expect(db.$executeRaw).toHaveBeenCalledTimes(1);
   expect(intentoJuego.createMany).not.toHaveBeenCalled();
 });
