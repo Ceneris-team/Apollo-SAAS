@@ -1,5 +1,8 @@
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import sharp from 'sharp';
+import { PerfilService } from '../auth/perfil.service';
+import { VerificacionIdentidadService } from '../verificacion-identidad/verificacion-identidad.service';
 import { MaterialesService } from '../materiales/materiales.service';
 import type { AlmacenMaterial } from '../materiales/almacen';
 import type { LimitesService } from '../limites/limites.service';
@@ -132,6 +135,123 @@ describe('PostgreSQL tenant RLS integration', () => {
         NotFoundException,
       );
     });
+  });
+
+  it('HU-61: conserva cada decisión de HU-60 y su autor dentro de la empresa', async () => {
+    const db = prisma!;
+    const perfil = new PerfilService(db);
+    const revisiones = new VerificacionIdentidadService(db);
+    const empresaId = ids.empresaA;
+    const admin: UsuarioSesion = {
+      id: ids.usuarioA,
+      empresaId,
+      email: null,
+      usuario: 'admin',
+      rol: 'ADMINISTRADOR_EMPRESA',
+    };
+    const sedeId = randomUUID();
+    const supervisor: UsuarioSesion = {
+      ...admin,
+      id: randomUUID(),
+      usuario: 'supervisor',
+      rol: 'SUPERVISOR',
+      sedeId,
+    };
+    const trabajador: UsuarioSesion = {
+      ...admin,
+      id: randomUUID(),
+      usuario: 'trabajador',
+      rol: 'TRABAJADOR',
+      sedeId,
+    };
+    const buffer = await sharp({
+      create: { width: 16, height: 16, channels: 3, background: 'blue' },
+    })
+      .png()
+      .toBuffer();
+    const foto = [{ buffer } as Express.Multer.File];
+    const archivos = { anverso: foto, reverso: foto, selfie: foto };
+    try {
+      await db.withTenantContext(empresaId, false, async () => {
+        await db.sede.create({ data: { id: sedeId, empresaId, nombre: 'Centro' } });
+        await db.usuario.createMany({
+          data: [supervisor, trabajador].map(({ id, usuario, rol }) => ({
+            id,
+            empresaId,
+            usuario,
+            rol,
+            sedeId,
+            nombres: 'Prueba',
+            apellidos: 'HU61',
+            passwordHash: 'no-se-utiliza',
+          })),
+        });
+        const { version } = await perfil.consentimiento(trabajador);
+        await perfil.aceptarConsentimiento(trabajador, { acepto: true, version });
+        const primero = await perfil.enviarIdentidad(trabajador, archivos);
+        const envio = { usuarioId: trabajador.id, version, enviadoEn: primero.envio!.enviadoEn };
+        const aprobar = { estado: 'APROBADA' } as const;
+        await expect(
+          revisiones.registrar({ ...supervisor, sedeId: randomUUID() }, envio, aprobar),
+        ).rejects.toThrow(NotFoundException);
+
+        // Si PostgreSQL rechaza al autor, también se revierte la actualización del envío.
+        await expect(
+          revisiones.registrar({ ...admin, id: ids.usuarioB }, envio, aprobar),
+        ).rejects.toThrow();
+        expect((await perfil.consentimiento(trabajador)).envio?.estado).toBe('PENDIENTE');
+        const rechazo = await revisiones.registrar(supervisor, envio, {
+          estado: 'RECHAZADA',
+          motivoRechazo: 'Reverso borroso',
+        });
+        expect(rechazo).toMatchObject({
+          verificadoPorId: supervisor.id,
+          verificadoEn: expect.any(Date),
+        });
+        expect((await perfil.consentimiento(trabajador)).envio?.motivoRechazo).toBe(
+          'Reverso borroso',
+        );
+
+        const segundo = await perfil.enviarIdentidad(trabajador, archivos);
+        await expect(revisiones.registrar(admin, envio, aprobar)).rejects.toThrow(
+          ConflictException,
+        );
+        const nuevo = { ...envio, enviadoEn: segundo.envio!.enviadoEn };
+        const resultados = await Promise.allSettled([
+          revisiones.registrar(admin, nuevo, aprobar),
+          revisiones.registrar(admin, nuevo, aprobar),
+        ]);
+        expect(resultados.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+        expect(resultados).toContainEqual({
+          status: 'rejected',
+          reason: expect.any(ConflictException),
+        });
+        const historial = await db.verificacionIdentidad.findMany({
+          where: { usuarioId: trabajador.id },
+          orderBy: { enviadoEn: 'asc' },
+        });
+        expect(historial).toMatchObject([
+          { estado: 'RECHAZADA', verificadoPorId: supervisor.id, enviadoEn: envio.enviadoEn },
+          {
+            estado: 'APROBADA',
+            verificadoPorId: admin.id,
+            enviadoEn: nuevo.enviadoEn,
+            verificadoEn: expect.any(Date),
+          },
+        ]);
+        expect((await perfil.consentimiento(trabajador)).envio?.estado).toBe('APROBADA');
+      });
+      const visibles = await db.withTenantContext(ids.empresaB, false, () =>
+        db.verificacionIdentidad.count({ where: { usuarioId: trabajador.id } }),
+      );
+      expect(visibles).toBe(0);
+    } finally {
+      await db.withTenantContext(empresaId, false, async () => {
+        await db.usuario.deleteMany({ where: { id: trabajador.id } });
+        await db.usuario.deleteMany({ where: { id: supervisor.id } });
+        await db.sede.deleteMany({ where: { id: sedeId } });
+      });
+    }
   });
 
   it('runs as a non-bypass role against a table forced to use RLS', async () => {

@@ -16,6 +16,7 @@ const DELEGATES = new Set([
   'usuario',
   'consentimientoBiometrico',
   'envioIdentidad',
+  'verificacionIdentidad',
   'fotoPerfil',
   'preferenciasPerfil',
   'auditoriaEmpresa',
