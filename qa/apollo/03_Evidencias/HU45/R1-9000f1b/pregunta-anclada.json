@@ -1,0 +1,32 @@
+{
+ "textoCurso": 0,
+ "video": {
+  "t": 12,
+  "pausado": false
+ },
+ "preguntaVisible": 0,
+ "recorrido": {
+  "version": "0:0",
+  "preguntasSueltas": 0,
+  "capsulas": 1
+ },
+ "rafaga": {
+  "llamadas": 4,
+  "maximo": 20
+ },
+ "avance": {
+  "status": 200,
+  "cuerpo": {
+   "segundoMaximo": 20,
+   "completada": true
+  }
+ },
+ "finalizar": {
+  "status": 409,
+  "cuerpo": {
+   "message": "Responde todas las preguntas antes de finalizar.",
+   "error": "Conflict",
+   "statusCode": 409
+  }
+ }
+}

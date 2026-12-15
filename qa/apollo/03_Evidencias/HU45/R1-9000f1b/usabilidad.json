@@ -1,0 +1,98 @@
+[
+ {
+  "vista": "escritorio",
+  "sinScrollHorizontal": true,
+  "videoAria": "Video: Video",
+  "barra": {
+   "nombre": "Parte del video que ya viste",
+   "min": "0",
+   "max": "100",
+   "actual": "0"
+  },
+  "contraste": {
+   "color": "rgb(241, 245, 249)",
+   "opacidad": "0.8",
+   "fondo": "rgb(11, 19, 32)",
+   "px": "13px"
+  },
+  "destinoTactil": {
+   "x": 289,
+   "y": 253.375,
+   "width": 928.609375,
+   "height": 522.328125
+  },
+  "ordenTab": [
+   "button:1. Video 20 sVideo",
+   "button[Expandir reproductor]",
+   "button[Usar tema claro]",
+   "video[Video: Video]",
+   "button[Cerrar]",
+   "button:1. Video 20 sVideo",
+   "button[Expandir reproductor]",
+   "button[Usar tema claro]",
+   "video[Video: Video]",
+   "button[Cerrar]",
+   "button:1. Video 20 sVideo",
+   "button[Expandir reproductor]"
+  ],
+  "aviso": {
+   "texto": "Solo puedes retroceder a lo que ya viste. Sigue mirando para avanzar.",
+   "rol": "status",
+   "tamano": "13px"
+  },
+  "cerrarAviso": {
+   "x": 955.453125,
+   "y": 180.375,
+   "width": 18,
+   "height": 18
+  }
+ },
+ {
+  "vista": "celular375",
+  "sinScrollHorizontal": true,
+  "videoAria": "Video: Video",
+  "barra": {
+   "nombre": "Parte del video que ya viste",
+   "min": "0",
+   "max": "100",
+   "actual": "17"
+  },
+  "contraste": {
+   "color": "rgb(241, 245, 249)",
+   "opacidad": "0.8",
+   "fondo": "rgb(11, 19, 32)",
+   "px": "13px"
+  },
+  "destinoTactil": {
+   "x": 30.59375,
+   "y": 336.84375,
+   "width": 313.8125,
+   "height": 176.515625
+  },
+  "ordenTab": [
+   "select:1. Video 20 s",
+   "button[Expandir reproductor]",
+   "button[Usar tema claro]",
+   "video[Video: Video]",
+   "button[Cerrar]",
+   "select:1. Video 20 s",
+   "button[Expandir reproductor]",
+   "button[Usar tema claro]",
+   "video[Video: Video]",
+   "button[Cerrar]",
+   "select:1. Video 20 s",
+   "button[Expandir reproductor]"
+  ],
+  "aviso": {
+   "texto": "Solo puedes retroceder a lo que ya viste. Sigue mirando para avanzar.",
+   "rol": "status",
+   "tamano": "13px"
+  },
+  "cerrarAviso": {
+   "x": 302.40625,
+   "y": 356.84375,
+   "width": 18,
+   "height": 18
+  }
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "pantalla": "1366x768",
+  "alto_viewport": 768,
+  "video_top": 247,
+  "video_bottom": 818,
+  "video_oculto_px": 50,
+  "contenedor_con_scroll": true,
+  "scroll_recorrido_px": 296,
+  "barra_avance_visible": false
+ },
+ {
+  "pantalla": "1280x860",
+  "alto_viewport": 860,
+  "video_top": 253,
+  "video_bottom": 776,
+  "video_oculto_px": 0,
+  "contenedor_con_scroll": true,
+  "scroll_recorrido_px": 168,
+  "barra_avance_visible": true
+ },
+ {
+  "pantalla": "1920x1080",
+  "alto_viewport": 1080,
+  "video_top": 277,
+  "video_bottom": 908,
+  "video_oculto_px": 0,
+  "contenedor_con_scroll": true,
+  "scroll_recorrido_px": 104,
+  "barra_avance_visible": true
+ },
+ {
+  "pantalla": "375x812",
+  "alto_viewport": 812,
+  "video_top": 337,
+  "video_bottom": 513,
+  "video_oculto_px": 0,
+  "contenedor_con_scroll": false,
+  "scroll_recorrido_px": 0,
+  "barra_avance_visible": true
+ }
+]
