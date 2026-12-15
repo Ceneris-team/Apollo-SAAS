@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-15T22:06:44.527Z",
+  "resultados": [
+    {
+      "cp": "CP-149",
+      "descripcion": "Pausar y reanudar",
+      "ok": true,
+      "obtenido": {
+        "alPausar": 40,
+        "alReanudar": 40,
+        "partesTrasReanudar": [
+          2,
+          3
+        ],
+        "final": "LISTO"
+      },
+      "resultado": "Aprobado"
+    }
+  ]
+}

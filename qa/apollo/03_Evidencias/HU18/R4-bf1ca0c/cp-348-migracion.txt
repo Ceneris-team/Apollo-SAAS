@@ -1,0 +1,12 @@
+23 migraciones previas aplicadas
+ANTES
+m-1gb|1000000000
+m-500mb|500000000
+m-750mb|750000000
+aplica 20261207120000_hu18_material_5gb
+DESPUES
+m-1gb|5000000000
+m-500mb|500000000
+m-750mb|750000000
+max_archivo_bytes|bigint|'5000000000'::bigint
+EXIT 0

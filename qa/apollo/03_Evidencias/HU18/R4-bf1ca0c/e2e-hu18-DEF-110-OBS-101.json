@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-15T22:09:04.630Z",
+  "resultados": [
+    {
+      "cp": "DEF-110",
+      "descripcion": "Modal de cápsulas con un PDF de 1 página",
+      "resultado": "Error de ejecución",
+      "detalle": "locator.innerText: Timeout 10000ms exceeded."
+    },
+    {
+      "cp": "OBS-101",
+      "descripcion": "Materiales cuando falla solo GET /paquete-ia (500 simulado en el navegador)",
+      "ok": false,
+      "obtenido": {
+        "zonaDeSubida": false,
+        "listaDeArchivos": false
+      },
+      "resultado": "Fallido"
+    }
+  ]
+}

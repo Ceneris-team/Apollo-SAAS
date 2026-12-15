@@ -1,0 +1,32 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apo88_hu18_r4_dev", schema "public" at "127.0.0.1:5434"
+
+57 migrations found in prisma/migrations
+
+Applying migration `20261214120000_hu51_hu56_configuracion_curso`
+Applying migration `20261214150505_hu51_vf`
+Applying migration `20261214160000_ht15_resultado_propuesta`
+Applying migration `20261214170000_hu56_maximo_dos_firmas`
+Applying migration `20261215103000_certificados_reemitidos`
+Applying migration `20261215140000_hu56_reemision_pdf`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261214120000_hu51_hu56_configuracion_curso/
+    └─ migration.sql
+  └─ 20261214150505_hu51_vf/
+    └─ migration.sql
+  └─ 20261214160000_ht15_resultado_propuesta/
+    └─ migration.sql
+  └─ 20261214170000_hu56_maximo_dos_firmas/
+    └─ migration.sql
+  └─ 20261215103000_certificados_reemitidos/
+    └─ migration.sql
+  └─ 20261215140000_hu56_reemision_pdf/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+EXIT 0

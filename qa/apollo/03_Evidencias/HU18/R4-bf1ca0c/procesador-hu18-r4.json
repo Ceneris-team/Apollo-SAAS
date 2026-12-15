@@ -1,0 +1,197 @@
+{
+  "fecha": "2026-12-15T21:54:24.349Z",
+  "resultados": [
+    {
+      "archivo": "pptx-bomba-5gb.pptx",
+      "bytes": 5220443,
+      "camino": "en memoria",
+      "resultado": {
+        "error": "El PPTX excede el límite de contenido descomprimido seguro.",
+        "ms": 21,
+        "maxRssMB": 72
+      },
+      "porPartesForzado": {
+        "error": "El PPTX excede el límite de contenido descomprimido seguro.",
+        "ms": 5,
+        "maxRssMB": 67
+      }
+    },
+    {
+      "archivo": "pptx-bomba-1_9gb.pptx",
+      "bytes": 2138483,
+      "camino": "en memoria",
+      "resultado": {
+        "error": "El PPTX excede el límite de contenido descomprimido seguro.",
+        "ms": 17,
+        "maxRssMB": 69
+      },
+      "porPartesForzado": {
+        "error": "El PPTX excede el límite de contenido descomprimido seguro.",
+        "ms": 5,
+        "maxRssMB": 67
+      }
+    },
+    {
+      "archivo": "pptx-bomba-zip.pptx",
+      "bytes": 3133198,
+      "camino": "en memoria",
+      "resultado": {
+        "error": "El PPTX excede el límite de contenido descomprimido seguro.",
+        "ms": 19,
+        "maxRssMB": 70
+      },
+      "porPartesForzado": {
+        "error": "El PPTX excede el límite de contenido descomprimido seguro.",
+        "ms": 4,
+        "maxRssMB": 67
+      }
+    },
+    {
+      "archivo": "una-diapositiva.pptx",
+      "bytes": 1731,
+      "camino": "en memoria",
+      "resultado": {
+        "ok": {
+          "formato": "PPTX",
+          "diapositivas": 1
+        },
+        "ms": 16,
+        "maxRssMB": 67
+      },
+      "porPartesForzado": {
+        "ok": {
+          "formato": "PPTX",
+          "diapositivas": 1
+        },
+        "ms": 12,
+        "maxRssMB": 67
+      }
+    },
+    {
+      "archivo": "una-pagina.pdf",
+      "bytes": 300000,
+      "camino": "en memoria",
+      "resultado": {
+        "ok": {
+          "formato": "PDF",
+          "paginas": 1
+        },
+        "ms": 9,
+        "maxRssMB": 67
+      },
+      "porPartesForzado": {
+        "ok": {
+          "formato": "PDF",
+          "paginas": 1
+        },
+        "ms": 519,
+        "maxRssMB": 102
+      }
+    },
+    {
+      "archivo": "pptx-comentario.pptx",
+      "bytes": 4531,
+      "camino": "en memoria",
+      "resultado": {
+        "ok": {
+          "formato": "PPTX",
+          "diapositivas": 1
+        },
+        "ms": 14,
+        "maxRssMB": 68
+      },
+      "porPartesForzado": {
+        "ok": {
+          "formato": "PPTX",
+          "diapositivas": 1
+        },
+        "ms": 11,
+        "maxRssMB": 67
+      }
+    },
+    {
+      "archivo": "pptx-descriptor.pptx",
+      "bytes": 1811,
+      "camino": "en memoria",
+      "resultado": {
+        "ok": {
+          "formato": "PPTX",
+          "diapositivas": 1
+        },
+        "ms": 12,
+        "maxRssMB": 67
+      },
+      "porPartesForzado": {
+        "ok": {
+          "formato": "PPTX",
+          "diapositivas": 1
+        },
+        "ms": 11,
+        "maxRssMB": 67
+      }
+    },
+    {
+      "archivo": "clase.pdf",
+      "bytes": 5000000,
+      "camino": "en memoria",
+      "resultado": {
+        "ok": {
+          "formato": "PDF",
+          "paginas": 1
+        },
+        "ms": 13,
+        "maxRssMB": 72
+      },
+      "porPartesForzado": {
+        "ok": {
+          "formato": "PDF",
+          "paginas": 1
+        },
+        "ms": 203,
+        "maxRssMB": 103
+      }
+    },
+    {
+      "archivo": "clase.pptx",
+      "bytes": 2156,
+      "camino": "en memoria",
+      "resultado": {
+        "ok": {
+          "formato": "PPTX",
+          "diapositivas": 2
+        },
+        "ms": 18,
+        "maxRssMB": 67
+      },
+      "porPartesForzado": {
+        "ok": {
+          "formato": "PPTX",
+          "diapositivas": 2
+        },
+        "ms": 11,
+        "maxRssMB": 67
+      }
+    },
+    {
+      "archivo": "clase.ppt",
+      "bytes": 319488,
+      "camino": "en memoria",
+      "resultado": {
+        "ok": {
+          "formato": "PPT",
+          "estructuraValidada": true
+        },
+        "ms": 5,
+        "maxRssMB": 67
+      },
+      "porPartesForzado": {
+        "ok": {
+          "formato": "PPT",
+          "estructuraValidada": true
+        },
+        "ms": 7,
+        "maxRssMB": 67
+      }
+    }
+  ]
+}

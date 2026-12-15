@@ -1,0 +1,177 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apo88_hu18_r4", schema "public" at "127.0.0.1:5434"
+
+51 migrations found in prisma/migrations
+
+Applying migration `20261125202006_hu01_empresas`
+Applying migration `20261126120000_hu02_suspension_auditoria`
+Applying migration `20261126160000_hu08_usuarios_catalogos`
+Applying migration `20261126180000_hu06_login`
+Applying migration `20261126190000_hu11_sesiones_desde`
+Applying migration `20261126200000_hu10_busqueda_usuarios`
+Applying migration `20261127120000_hu14_sedes`
+Applying migration `20261127180000_hu15_areas_puestos`
+Applying migration `20261127190000_ht06_jwt_refresh_rotation`
+Applying migration `20261127210000_ht08_tema_empresa`
+Applying migration `20261130100000_ht09_s3_multipart`
+Applying migration `20261130110000_ht10_sqs_jobs`
+Applying migration `20261130120000_hu17_capacitaciones`
+Applying migration `20261130150000_hu18_materiales`
+Applying migration `20261201120000_hu19_capsulas`
+Applying migration `20261201211102_hu13_perfil`
+Applying migration `20261201211200_hu13_restaurar_indices_usuarios`
+Applying migration `20261202120000_hu20_render_diapositivas`
+Applying migration `20261203120000_hu26_preguntas`
+Applying migration `20261203130000_ht05_rls_tenants`
+Applying migration `20261204120000_hu44_asignaciones_avances`
+Applying migration `20261205120000_hu03_limites_empresa`
+Applying migration `20261206120000_hu16_historial_puestos`
+Applying migration `20261207120000_hu18_material_5gb`
+Applying migration `20261208120000_hu03_aviso_bloqueo`
+Applying migration `20261210120000_catalogos_nombre_sin_tildes`
+Applying migration `20261210120000_hu42_revision_juegos`
+Applying migration `20261210130000_hu15_reparar_puestos_de_otra_area`
+Applying migration `20261210140000_hu28_publicacion_cursos`
+Applying migration `20261210150000_hu28_pantallas_sin_material`
+Applying migration `20261210160000_opciones_reproductor_curso`
+Applying migration `20261211120000_cierre_y_certificados`
+Applying migration `20261211120000_ht12_video_hls`
+Applying migration `20261211150000_reintentos_curso`
+Applying migration `20261214120000_hu14_limite_sedes`
+Applying migration `20261214120000_hu24_video_capsules`
+Applying migration `20261214120000_hu47_punto_guardado`
+Applying migration `20261214120000_hu60_consentimiento`
+Applying migration `20261214130000_ht10_bloqueo_trabajos`
+Applying migration `20261214130000_ht14_ai_gateway`
+Applying migration `20261214160000_hu60_envio_identidad`
+Applying migration `20261214170000_ht13_transcripcion_amazon`
+Applying migration `20261214180000_hu60_motivo_rechazo`
+Applying migration `20261214190000_hu45_avance_video`
+Applying migration `20261215090000_hu61_verificaciones_identidad`
+Applying migration `20261215100000_hu57_certificados`
+Applying migration `20261215100100_hu57_firmantes_certificado`
+Applying migration `20261215100200_hu57_generacion_pdf`
+Applying migration `20261215110000_hu23_generacion_paquete_ia`
+Applying migration `20261215120000_hu46_eventos_aprendizaje`
+Applying migration `20261215130000_hu12_revision_supervisor`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.0-rc.43                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261125202006_hu01_empresas/
+    └─ migration.sql
+  └─ 20261126120000_hu02_suspension_auditoria/
+    └─ migration.sql
+  └─ 20261126160000_hu08_usuarios_catalogos/
+    └─ migration.sql
+  └─ 20261126180000_hu06_login/
+    └─ migration.sql
+  └─ 20261126190000_hu11_sesiones_desde/
+    └─ migration.sql
+  └─ 20261126200000_hu10_busqueda_usuarios/
+    └─ migration.sql
+  └─ 20261127120000_hu14_sedes/
+    └─ migration.sql
+  └─ 20261127180000_hu15_areas_puestos/
+    └─ migration.sql
+  └─ 20261127190000_ht06_jwt_refresh_rotation/
+    └─ migration.sql
+  └─ 20261127210000_ht08_tema_empresa/
+    └─ migration.sql
+  └─ 20261130100000_ht09_s3_multipart/
+    └─ migration.sql
+  └─ 20261130110000_ht10_sqs_jobs/
+    └─ migration.sql
+  └─ 20261130120000_hu17_capacitaciones/
+    └─ migration.sql
+  └─ 20261130150000_hu18_materiales/
+    └─ migration.sql
+  └─ 20261201120000_hu19_capsulas/
+    └─ migration.sql
+  └─ 20261201211102_hu13_perfil/
+    └─ migration.sql
+  └─ 20261201211200_hu13_restaurar_indices_usuarios/
+    └─ migration.sql
+  └─ 20261202120000_hu20_render_diapositivas/
+    └─ migration.sql
+  └─ 20261203120000_hu26_preguntas/
+    └─ migration.sql
+  └─ 20261203130000_ht05_rls_tenants/
+    └─ migration.sql
+  └─ 20261204120000_hu44_asignaciones_avances/
+    └─ migration.sql
+  └─ 20261205120000_hu03_limites_empresa/
+    └─ migration.sql
+  └─ 20261206120000_hu16_historial_puestos/
+    └─ migration.sql
+  └─ 20261207120000_hu18_material_5gb/
+    └─ migration.sql
+  └─ 20261208120000_hu03_aviso_bloqueo/
+    └─ migration.sql
+  └─ 20261210120000_catalogos_nombre_sin_tildes/
+    └─ migration.sql
+  └─ 20261210120000_hu42_revision_juegos/
+    └─ migration.sql
+  └─ 20261210130000_hu15_reparar_puestos_de_otra_area/
+    └─ migration.sql
+  └─ 20261210140000_hu28_publicacion_cursos/
+    └─ migration.sql
+  └─ 20261210150000_hu28_pantallas_sin_material/
+    └─ migration.sql
+  └─ 20261210160000_opciones_reproductor_curso/
+    └─ migration.sql
+  └─ 20261211120000_cierre_y_certificados/
+    └─ migration.sql
+  └─ 20261211120000_ht12_video_hls/
+    └─ migration.sql
+  └─ 20261211150000_reintentos_curso/
+    └─ migration.sql
+  └─ 20261214120000_hu14_limite_sedes/
+    └─ migration.sql
+  └─ 20261214120000_hu24_video_capsules/
+    └─ migration.sql
+  └─ 20261214120000_hu47_punto_guardado/
+    └─ migration.sql
+  └─ 20261214120000_hu60_consentimiento/
+    └─ migration.sql
+  └─ 20261214130000_ht10_bloqueo_trabajos/
+    └─ migration.sql
+  └─ 20261214130000_ht14_ai_gateway/
+    └─ migration.sql
+  └─ 20261214160000_hu60_envio_identidad/
+    └─ migration.sql
+  └─ 20261214170000_ht13_transcripcion_amazon/
+    └─ migration.sql
+  └─ 20261214180000_hu60_motivo_rechazo/
+    └─ migration.sql
+  └─ 20261214190000_hu45_avance_video/
+    └─ migration.sql
+  └─ 20261215090000_hu61_verificaciones_identidad/
+    └─ migration.sql
+  └─ 20261215100000_hu57_certificados/
+    └─ migration.sql
+  └─ 20261215100100_hu57_firmantes_certificado/
+    └─ migration.sql
+  └─ 20261215100200_hu57_generacion_pdf/
+    └─ migration.sql
+  └─ 20261215110000_hu23_generacion_paquete_ia/
+    └─ migration.sql
+  └─ 20261215120000_hu46_eventos_aprendizaje/
+    └─ migration.sql
+  └─ 20261215130000_hu12_revision_supervisor/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+EXIT 0

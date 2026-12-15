@@ -1,0 +1,16 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +30 -2
+++++++++++++++++++++++++++++++--
+Progress: resolved 30, reused 30, downloaded 0, added 9
+Progress: resolved 30, reused 30, downloaded 0, added 9, done
+
+apps/api postinstall$ prisma generate
+apps/api postinstall: Loaded Prisma config from prisma.config.ts.
+apps/api postinstall: Prisma schema loaded from prisma\schema.prisma.
+apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 552ms
+apps/api postinstall: Done
+Done in 6.5s using pnpm v11.25.0
+EXIT 0

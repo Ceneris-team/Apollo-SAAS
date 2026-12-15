@@ -1,0 +1,38 @@
+Scope: all 9 workspace projects
+? Verifying lockfile against supply-chain policies (1499 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+[WARN] Request took 10667ms: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner
+[WARN] Request took 10850ms: https://registry.npmjs.org/@aws-sdk%2Fclient-transcribe
+[WARN] Request took 11747ms: https://registry.npmjs.org/@aws-sdk%2Fclient-sqs
+[WARN] Request took 11912ms: https://registry.npmjs.org/@aws-sdk%2Fclient-mediaconvert
+[WARN] Request took 12041ms: https://registry.npmjs.org/@aws-sdk%2Fclient-s3
+[WARN] Request took 42358ms: https://registry.npmjs.org/@typescript-eslint%2Futils
+[WARN] Request took 21655ms: https://registry.npmjs.org/typescript-eslint
+[WARN] Request took 44661ms: https://registry.npmjs.org/@typescript-eslint%2Ftype-utils
+[WARN] Request took 35836ms: https://registry.npmjs.org/hls.js
+[WARN] Request took 35189ms: https://registry.npmjs.org/turbo
+[WARN] GET https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@typescript-eslint%2Fparser error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@typescript-eslint%2Fscope-manager error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@typescript-eslint%2Ftypes error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@typescript-eslint%2Fvisitor-keys error (23). Will retry in 10 seconds. 2 retries left.
+[WARN] Request took 26582ms: https://registry.npmjs.org/@typescript-eslint%2Fvisitor-keys
+[WARN] Request took 27051ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+[WARN] Request took 28094ms: https://registry.npmjs.org/@typescript-eslint%2Ftypes
+[WARN] Request took 31411ms: https://registry.npmjs.org/@typescript-eslint%2Fscope-manager
+[WARN] Request took 35270ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+[WARN] Request took 38423ms: https://registry.npmjs.org/@typescript-eslint%2Fparser
+✓ Lockfile passes supply-chain policies (1499 entries in 2m 3.6s)
+
+apps/api postinstall$ prisma generate
+apps/api postinstall: Loaded Prisma config from prisma.config.ts.
+apps/api postinstall: Prisma schema loaded from prisma\schema.prisma.
+apps/api postinstall: ✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 614ms
+apps/api postinstall: Done
+Done in 2m 7.9s using pnpm v11.25.0
+EXIT 0

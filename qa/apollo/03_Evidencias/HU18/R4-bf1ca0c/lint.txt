@@ -1,0 +1,34 @@
+$ turbo run lint && pnpm format:check
+
+   • turbo 2.11.13
+   • Packages in scope: @apollo/game-templates, @apollo/infra, @apollo/schemas, @apollo/shared, @apollo/ui, @apollo/worker, api, client
+   • Running lint in 8 packages
+   • Remote caching disabled, using shared worktree cache
+
+@apollo/schemas:lint: cache miss, executing 15fd7ee55c0aa6f5
+@apollo/infra:lint: cache miss, executing ae747a583d1c92b5
+@apollo/ui:lint: cache hit, replaying logs bd29f43668b312f9
+@apollo/ui:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/schemas:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/infra:lint: $ eslint src test --config ../../eslint.config.mjs
+@apollo/game-templates:lint: cache miss, executing f2d04b200b839d3b
+@apollo/shared:lint: cache miss, executing 11e74c8891892fc8
+@apollo/worker:lint: cache miss, executing f0b8f68dce1a99f4
+@apollo/shared:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/game-templates:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/worker:lint: $ eslint src --config ../../eslint.config.mjs
+client:lint: cache miss, executing 5d056ebcb5879ab0
+api:lint: cache miss, executing 5c01a48a25d96293
+client:lint: $ oxlint . && eslint . --config ../../eslint.config.mjs
+api:lint: $ eslint src test --config ../../eslint.config.mjs
+client:lint: Found 0 warnings and 0 errors.
+client:lint: Finished in 62ms on 207 files with 72 rules using 16 threads.
+
+ Tasks:    8 successful, 8 total
+Cached:    1 cached, 8 total
+  Time:    22.365s 
+
+$ prettier --check "apps/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}" "packages/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,html}" "*.{json,md,yaml,yml,mjs,cjs}"
+Checking formatting...
+All matched files use Prettier code style!
+EXIT 0

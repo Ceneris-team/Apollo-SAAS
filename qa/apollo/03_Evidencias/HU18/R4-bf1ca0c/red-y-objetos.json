@@ -1,0 +1,675 @@
+{
+  "solicitudes": [
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/auth/login",
+      "parte": null,
+      "cuerpo": 83,
+      "t": 1797371546559
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 147,
+      "t": 1797371547590
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/cec86d37-070e-4671-aa3f-3487905e2975/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371547832
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/cec86d37-070e-4671-aa3f-3487905e2975.pdf",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371547872
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/cec86d37-070e-4671-aa3f-3487905e2975/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371551863
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 146,
+      "t": 1797371555644
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/4db99683-6213-4f7e-ba03-6c6f27b5ea08/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371556003
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/4db99683-6213-4f7e-ba03-6c6f27b5ea08.ppt",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371556067
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/4db99683-6213-4f7e-ba03-6c6f27b5ea08/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371558228
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 145,
+      "t": 1797371560439
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/9aa0dd1e-1d0b-4426-bd92-6eec0f836e22/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371560895
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/9aa0dd1e-1d0b-4426-bd92-6eec0f836e22.pptx",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371560933
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/9aa0dd1e-1d0b-4426-bd92-6eec0f836e22/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371561529
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 147,
+      "t": 1797371565046
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/f78d2a08-5e66-40a1-b629-cdb7770739e2/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371565194
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/f78d2a08-5e66-40a1-b629-cdb7770739e2.mp4",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371565227
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/f78d2a08-5e66-40a1-b629-cdb7770739e2/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371566855
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 147,
+      "t": 1797371570496
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/d32537c2-6268-4914-84aa-301f1a13f920/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371570631
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/d32537c2-6268-4914-84aa-301f1a13f920.mov",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371570665
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/d32537c2-6268-4914-84aa-301f1a13f920/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371572299
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 242,
+      "t": 1797371575902
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/8c9d396f-b83f-44ec-96aa-f1c430d7a598/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371576063
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/8c9d396f-b83f-44ec-96aa-f1c430d7a598.mp4",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371576103
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/8c9d396f-b83f-44ec-96aa-f1c430d7a598/partes/2",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371583627
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/8c9d396f-b83f-44ec-96aa-f1c430d7a598.mp4",
+      "parte": "2",
+      "cuerpo": 0,
+      "t": 1797371583658
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/8c9d396f-b83f-44ec-96aa-f1c430d7a598/partes/2",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371613321
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/8c9d396f-b83f-44ec-96aa-f1c430d7a598.mp4",
+      "parte": "2",
+      "cuerpo": 0,
+      "t": 1797371613353
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/8c9d396f-b83f-44ec-96aa-f1c430d7a598/partes/3",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371620894
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/8c9d396f-b83f-44ec-96aa-f1c430d7a598.mp4",
+      "parte": "3",
+      "cuerpo": 0,
+      "t": 1797371620925
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/8c9d396f-b83f-44ec-96aa-f1c430d7a598/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371626201
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 242,
+      "t": 1797371632767
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/d05df422-6d90-46f6-b119-4be2a8e92241/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371633006
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/d05df422-6d90-46f6-b119-4be2a8e92241.mp4",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371633053
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 242,
+      "t": 1797371637587
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/d05df422-6d90-46f6-b119-4be2a8e92241/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371637735
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/d05df422-6d90-46f6-b119-4be2a8e92241.mp4",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371637782
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/d05df422-6d90-46f6-b119-4be2a8e92241/partes/2",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371642176
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/d05df422-6d90-46f6-b119-4be2a8e92241.mp4",
+      "parte": "2",
+      "cuerpo": 0,
+      "t": 1797371642222
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/d05df422-6d90-46f6-b119-4be2a8e92241/partes/3",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371646629
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/d05df422-6d90-46f6-b119-4be2a8e92241.mp4",
+      "parte": "3",
+      "cuerpo": 0,
+      "t": 1797371646675
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/d05df422-6d90-46f6-b119-4be2a8e92241/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371649861
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 243,
+      "t": 1797371658214
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/7d8e986c-cbce-40e6-88f0-7850baa209c4/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371658428
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/7d8e986c-cbce-40e6-88f0-7850baa209c4.mp4",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371658490
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/7d8e986c-cbce-40e6-88f0-7850baa209c4/partes/2",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371662850
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/7d8e986c-cbce-40e6-88f0-7850baa209c4.mp4",
+      "parte": "2",
+      "cuerpo": 0,
+      "t": 1797371662897
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 243,
+      "t": 1797371665550
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/7d8e986c-cbce-40e6-88f0-7850baa209c4/partes/2",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371665736
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/7d8e986c-cbce-40e6-88f0-7850baa209c4.mp4",
+      "parte": "2",
+      "cuerpo": 0,
+      "t": 1797371665836
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/7d8e986c-cbce-40e6-88f0-7850baa209c4/partes/3",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371670171
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/7d8e986c-cbce-40e6-88f0-7850baa209c4.mp4",
+      "parte": "3",
+      "cuerpo": 0,
+      "t": 1797371670202
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/7d8e986c-cbce-40e6-88f0-7850baa209c4/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371673416
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 244,
+      "t": 1797371677150
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/353d61f5-409f-4871-8850-bbe5c480c179/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371677311
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/353d61f5-409f-4871-8850-bbe5c480c179.mp4",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371677355
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/353d61f5-409f-4871-8850-bbe5c480c179/partes/2",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371677602
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/353d61f5-409f-4871-8850-bbe5c480c179.mp4",
+      "parte": "2",
+      "cuerpo": 0,
+      "t": 1797371677648
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/353d61f5-409f-4871-8850-bbe5c480c179/partes/3",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371677909
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/353d61f5-409f-4871-8850-bbe5c480c179.mp4",
+      "parte": "3",
+      "cuerpo": 0,
+      "t": 1797371677955
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/353d61f5-409f-4871-8850-bbe5c480c179/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371678119
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 152,
+      "t": 1797371681802
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/afc22632-f9ee-445d-a742-7a8db5e06ac4/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371681953
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/afc22632-f9ee-445d-a742-7a8db5e06ac4.pdf",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371681995
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/afc22632-f9ee-445d-a742-7a8db5e06ac4/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371682070
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/afc22632-f9ee-445d-a742-7a8db5e06ac4/reintentar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371685546
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales",
+      "parte": null,
+      "cuerpo": 245,
+      "t": 1797371690976
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/455273d5-c3b4-4be2-894e-f367c13fc46a/partes/1",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371691133
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/455273d5-c3b4-4be2-894e-f367c13fc46a.mp4",
+      "parte": "1",
+      "cuerpo": 0,
+      "t": 1797371691174
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/455273d5-c3b4-4be2-894e-f367c13fc46a/partes/2",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371691422
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/455273d5-c3b4-4be2-894e-f367c13fc46a.mp4",
+      "parte": "2",
+      "cuerpo": 0,
+      "t": 1797371691468
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/455273d5-c3b4-4be2-894e-f367c13fc46a/partes/3",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371691730
+    },
+    {
+      "metodo": "PUT",
+      "host": "apollo-qa-hu18.s3.localhost.localstack.cloud:4567",
+      "ruta": "/empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/455273d5-c3b4-4be2-894e-f367c13fc46a.mp4",
+      "parte": "3",
+      "cuerpo": 0,
+      "t": 1797371691776
+    },
+    {
+      "metodo": "POST",
+      "host": "localhost:4183",
+      "ruta": "/api/capacitaciones/18180000-0000-4000-8000-000000000201/materiales/455273d5-c3b4-4be2-894e-f367c13fc46a/completar",
+      "parte": null,
+      "cuerpo": 0,
+      "t": 1797371691944
+    }
+  ],
+  "objetos": [
+    {
+      "nombre": "estados.mp4",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/353d61f5-409f-4871-8850-bbe5c480c179.mp4",
+      "bytesS3": 45921348,
+      "bytesBD": 45921348,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "reinicio.mp4",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/455273d5-c3b4-4be2-894e-f367c13fc46a.mp4",
+      "bytesS3": 45921348,
+      "bytesBD": 45921348,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "clase.ppt",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/4db99683-6213-4f7e-ba03-6c6f27b5ea08.ppt",
+      "bytesS3": 319488,
+      "bytesBD": 319488,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "cierre.mp4",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/7d8e986c-cbce-40e6-88f0-7850baa209c4.mp4",
+      "bytesS3": 45921348,
+      "bytesBD": 45921348,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "corte.mp4",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/8c9d396f-b83f-44ec-96aa-f1c430d7a598.mp4",
+      "bytesS3": 45921348,
+      "bytesBD": 45921348,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "clase.pptx",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/9aa0dd1e-1d0b-4426-bd92-6eec0f836e22.pptx",
+      "bytesS3": 2156,
+      "bytesBD": 2156,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "renombrado.pdf",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/afc22632-f9ee-445d-a742-7a8db5e06ac4.pdf",
+      "bytesS3": 3138361,
+      "bytesBD": 3138361,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "clase.pdf",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/cec86d37-070e-4671-aa3f-3487905e2975.pdf",
+      "bytesS3": 5000000,
+      "bytesBD": 5000000,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "pausa.mp4",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/d05df422-6d90-46f6-b119-4be2a8e92241.mp4",
+      "bytesS3": 45921348,
+      "bytesBD": 45921348,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "clase.mov",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/d32537c2-6268-4914-84aa-301f1a13f920.mov",
+      "bytesS3": 3138308,
+      "bytesBD": 3138308,
+      "sse": "AES256"
+    },
+    {
+      "nombre": "clase.mp4",
+      "clave": "empresas/18180000-0000-4000-8000-000000000001/capacitaciones/18180000-0000-4000-8000-000000000201/f78d2a08-5e66-40a1-b629-cdb7770739e2.mp4",
+      "bytesS3": 3138361,
+      "bytesBD": 3138361,
+      "sse": "AES256"
+    }
+  ]
+}

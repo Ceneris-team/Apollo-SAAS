@@ -1,0 +1,24 @@
+✔ CP-416 · DEF-64: singular con 1, plural con 0, 2 y 1 000 (35.8565ms)
+✔ CP-416 · DEF-65: los archivos de la R3 ya no salen en «0 MB» (0.5045ms)
+✔ CP-617 · de 1 byte a 5 GB el tamaño nunca es cero (252.9478ms)
+✔ CP-617 · DEF-40 sigue corregido: 2 decimales como máximo en GB y 1 en MB (0.7349ms)
+✔ CP-617 · bordes de unidad (OBS-100: no suben de unidad) (2.4833ms)
+ℹ 999 bytes → 999 bytes
+ℹ 1000 bytes → 1 KB
+ℹ 999499 bytes → 999 KB
+ℹ 999500 bytes → 1,000 KB
+ℹ 999999 bytes → 1,000 KB
+ℹ 1000000 bytes → 1 MB
+ℹ 999949999 bytes → 999.9 MB
+ℹ 999950000 bytes → 1,000 MB
+ℹ 999999999 bytes → 1,000 MB
+ℹ 1000000000 bytes → 1 GB
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 659.4085
+EXIT 0

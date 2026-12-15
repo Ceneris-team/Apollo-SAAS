@@ -1,0 +1,103 @@
+$ turbo run build
+
+   • turbo 2.11.13
+   • Packages in scope: @apollo/game-templates, @apollo/infra, @apollo/schemas, @apollo/shared, @apollo/ui, @apollo/worker, api, client
+   • Running build in 8 packages
+   • Remote caching disabled, using shared worktree cache
+
+@apollo/ui:build: cache hit, replaying logs 8c000121d0e707c8
+@apollo/ui:build: $ tsc -p tsconfig.json
+@apollo/infra:build: cache hit, replaying logs 3a72183604fedb1a
+@apollo/infra:build: $ tsc -p tsconfig.json
+@apollo/schemas:build: cache hit, replaying logs 6398f02a01a765d2
+@apollo/schemas:build: $ tsc -p tsconfig.json
+@apollo/shared:build: cache miss, executing f9415997cac65d6c
+@apollo/game-templates:build: cache hit, replaying logs 03a7758ac11d6291
+@apollo/game-templates:build: $ tsc -p tsconfig.json
+@apollo/worker:build: cache hit, replaying logs 408d8ed0ba862728
+@apollo/worker:build: $ tsc -p tsconfig.json
+@apollo/shared:build: $ tsc -p tsconfig.json
+api:build: cache miss, executing aed31793ee4a7a20
+client:build: cache miss, executing bbc2bb01056f4d0b
+api:build: $ nest build
+client:build: $ tsc -b && vite build
+client:build: [36mvite v6.4.6 [32mbuilding for production...[36m[39m
+client:build: transforming...
+client:build: [32m✓[39m 3114 modules transformed.
+client:build: rendering chunks...
+client:build: computing gzip size...
+client:build: [2mdist/[22m[32mindex.html                                                      [39m[1m[2m    2.52 kB[22m[1m[22m[2m │ gzip:   1.10 kB[22m
+client:build: [2mdist/[22m[32massets/inter-vietnamese-400-normal-DMkecbls.woff2               [39m[1m[2m    4.97 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-vietnamese-600-normal-Cc8MFFhd.woff2               [39m[1m[2m    5.10 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-vietnamese-500-normal-DOriooB6.woff2               [39m[1m[2m    5.11 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-ext-400-normal-DGGRlc-M.woff2                [39m[1m[2m    5.26 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-ext-500-normal-C4iEst2y.woff2                [39m[1m[2m    5.43 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-ext-600-normal-DRtmH8MT.woff2                [39m[1m[2m    5.43 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-vietnamese-400-normal-Bbgyi5SW.woff                [39m[1m[2m    6.50 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-vietnamese-500-normal-mJboJaSs.woff                [39m[1m[2m    6.60 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-vietnamese-600-normal-BuLX-rYi.woff                [39m[1m[2m    6.64 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-ext-400-normal-KugGGMne.woff                 [39m[1m[2m    7.06 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-ext-500-normal-2j5mBUwD.woff                 [39m[1m[2m    7.19 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-ext-600-normal-B8X0CLgF.woff                 [39m[1m[2m    7.21 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-400-normal-obahsSVq.woff2                 [39m[1m[2m    7.71 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-400-normal-B4URO6DV.woff2                    [39m[1m[2m    7.78 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-500-normal-BasfLYem.woff2                 [39m[1m[2m    7.90 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-500-normal-BIZE56-Y.woff2                    [39m[1m[2m    7.92 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-600-normal-plRanbMR.woff2                    [39m[1m[2m    7.94 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-600-normal-CWCymEST.woff2                 [39m[1m[2m    7.97 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2  [39m[1m[2m    8.35 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-400-normal-HOLc17fK.woff                  [39m[1m[2m    9.78 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-400-normal-q2sYcFCs.woff                     [39m[1m[2m    9.92 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-600-normal-4D_pXhcN.woff                  [39m[1m[2m    9.94 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-500-normal-CxZf_p3X.woff                  [39m[1m[2m    9.94 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-500-normal-Xzm54t5V.woff                     [39m[1m[2m    9.98 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-greek-600-normal-BZpKdvQh.woff                     [39m[1m[2m   10.03 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-ext-400-normal-BQZuk6qB.woff2             [39m[1m[2m   10.23 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-ext-500-normal-B0yAr1jD.woff2             [39m[1m[2m   10.43 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-ext-600-normal-Dfes3d0z.woff2             [39m[1m[2m   10.48 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-ext-400-normal-DQukG94-.woff              [39m[1m[2m   13.34 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-ext-500-normal-BmqWE9Dz.woff              [39m[1m[2m   13.45 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-cyrillic-ext-600-normal-Bcila6Z-.woff              [39m[1m[2m   13.46 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2   [39m[1m[2m   21.73 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-400-normal-C38fXH4l.woff2                    [39m[1m[2m   23.66 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-500-normal-Cerq10X2.woff2                    [39m[1m[2m   24.27 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-600-normal-LgqL8muc.woff2                    [39m[1m[2m   24.45 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2       [39m[1m[2m   27.35 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-400-normal-CyCys3Eg.woff                     [39m[1m[2m   30.70 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-600-normal-CiBQ2DWP.woff                     [39m[1m[2m   31.26 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-500-normal-BL9OpVg8.woff                     [39m[1m[2m   31.28 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-ext-400-normal-C1nco2VV.woff2                [39m[1m[2m   35.00 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-ext-500-normal-CV4jyFjo.woff2                [39m[1m[2m   36.02 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-ext-600-normal-D2bJ5OIk.woff2                [39m[1m[2m   36.26 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-ext-400-normal-77YHD8bZ.woff                 [39m[1m[2m   47.56 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-ext-500-normal-BxGbmqWO.woff                 [39m[1m[2m   48.49 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/inter-latin-ext-600-normal-CIVaiw4L.woff                 [39m[1m[2m   48.67 kB[22m[1m[22m
+client:build: [2mdist/[22m[32massets/pdf.worker.min-yatZIOMy.mjs                              [39m[1m[2m1,375.84 kB[22m[1m[22m
+client:build: [2mdist/[22m[35massets/JuegoTrabajadorPage-BGQmKCo7.css                         [39m[1m[2m    5.65 kB[22m[1m[22m[2m │ gzip:   1.51 kB[22m
+client:build: [2mdist/[22m[35massets/index-CXPZaI_6.css                                       [39m[1m[2m  123.52 kB[22m[1m[22m[2m │ gzip:  24.24 kB[22m
+client:build: [2mdist/[22m[36massets/juegosApi-wmWdYMUz.js                                    [39m[1m[2m    0.26 kB[22m[1m[22m[2m │ gzip:   0.22 kB[22m
+client:build: [2mdist/[22m[36massets/ReproductorPreguntas-D54qsb9u.js                         [39m[1m[2m    3.09 kB[22m[1m[22m[2m │ gzip:   1.45 kB[22m
+client:build: [2mdist/[22m[36massets/JuegoAutorPage-viACxcLW.js                               [39m[1m[2m    3.76 kB[22m[1m[22m[2m │ gzip:   1.75 kB[22m
+client:build: [2mdist/[22m[36massets/PantallaCursoPage-DkyDv3ta.js                            [39m[1m[2m    3.89 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+client:build: [2mdist/[22m[36massets/confetti.module-5PKC4vm3.js                              [39m[1m[2m   10.68 kB[22m[1m[22m[2m │ gzip:   4.28 kB[22m
+client:build: [2mdist/[22m[36massets/es-CR2O6Hwi.js                                           [39m[1m[2m   13.38 kB[22m[1m[22m[2m │ gzip:   5.32 kB[22m
+client:build: [2mdist/[22m[36massets/VideoTrabajador-BTHfC0Fx.js                              [39m[1m[2m   18.33 kB[22m[1m[22m[2m │ gzip:   6.59 kB[22m
+client:build: [2mdist/[22m[36massets/VisorDiapositivasPage-BGCHgKQ6.js                        [39m[1m[2m   20.48 kB[22m[1m[22m[2m │ gzip:   7.60 kB[22m
+client:build: [2mdist/[22m[36massets/JuegoTrabajadorPage-CZolu3Ef.js                          [39m[1m[2m   24.61 kB[22m[1m[22m[2m │ gzip:   9.03 kB[22m
+client:build: [2mdist/[22m[36massets/CertificadoPage-CEnAPV4b.js                              [39m[1m[2m   38.22 kB[22m[1m[22m[2m │ gzip:  14.88 kB[22m
+client:build: [2mdist/[22m[36massets/DocumentViewer-Dva7Jx3E.js                               [39m[1m[2m  367.16 kB[22m[1m[22m[2m │ gzip: 108.67 kB[22m
+client:build: [2mdist/[22m[36massets/es-D03elhCE.js                                           [39m[1m[2m  438.02 kB[22m[1m[22m[2m │ gzip: 181.27 kB[22m
+client:build: [2mdist/[22m[36massets/hls-C9EIuWUG.js                                          [39m[1m[33m  599.92 kB[39m[22m[2m │ gzip: 187.37 kB[22m
+client:build: [2mdist/[22m[36massets/index-CG38hLzX.js                                        [39m[1m[33m1,164.23 kB[39m[22m[2m │ gzip: 349.22 kB[22m
+client:build: [33m
+client:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+client:build: - Using dynamic import() to code-split the application
+client:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+client:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+client:build: [32m✓ built in 11.28s[39m
+
+ Tasks:    8 successful, 8 total
+Cached:    5 cached, 8 total
+  Time:    31.293s 
+
+EXIT 0
