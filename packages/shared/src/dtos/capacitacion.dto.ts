@@ -30,3 +30,32 @@ export interface AsignacionesCapacitacionDto {
 export interface AsignarPuestosRequestDto {
   puestos: { puestoId: string; fechaLimite?: string | null }[]
 }
+
+/** HU-52: regla para redondear la nota sobre 20 antes de compararla con la mínima. */
+export type RedondeoNota = 'DOS_DECIMALES' | 'ENTERO_MEDIO_ARRIBA' | 'ENTERO_TRUNCADO'
+
+/** HU-52: actividad que suma a la nota. `id` es la cápsula, o `EVALUACION`. */
+export interface ActividadCalificableDto {
+  id: string
+  tipo: 'VIDEO' | 'PANTALLA' | 'JUEGO' | 'EVALUACION'
+  titulo: string
+  /** Preguntas o elementos del juego que la componen. */
+  elementos: number
+}
+
+/** HU-52: GET y PUT /capacitaciones/:id/pesos-nota (administrador o supervisor creador). */
+export interface PesosNotaDto {
+  capacitacion: { id: string; titulo: string; estado: CapacitacionDto['estado']; editable: boolean }
+  notaMinima: number
+  redondeo: RedondeoNota
+  actividades: ActividadCalificableDto[]
+  /** Porcentaje por actividad; null: todas las preguntas y elementos de juego pesan igual. */
+  pesos: Record<string, number> | null
+  /** Por qué los pesos guardados ya no sirven (cambiaron las actividades). */
+  error: string | null
+}
+
+export interface GuardarPesosNotaDto {
+  pesos: Record<string, number> | null
+  redondeo: RedondeoNota
+}

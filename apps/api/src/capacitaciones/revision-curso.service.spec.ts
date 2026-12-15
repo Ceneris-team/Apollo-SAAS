@@ -25,6 +25,8 @@ const curso: Parameters<typeof pendientesCurso>[0] = {
     rol: 'SUPERVISOR',
   },
   _count: { asignaciones: 0, asignacionesDirectas: 0 },
+  pesosNota: null,
+  preguntas: [],
   capsulas: [],
 };
 
@@ -113,6 +115,34 @@ test.each([
     where: { id: 'curso' },
     data: expect.objectContaining({ estado: destino, observacionesRevision: null }),
   });
+});
+
+test('HU-52: bloquea publicar si los pesos de la nota ya no cuadran con las actividades', () => {
+  const base = {
+    ...curso,
+    _count: { asignaciones: 1, asignacionesDirectas: 0 },
+    preguntas: [{ capsulaId: null }],
+    capsulas: [
+      {
+        id: 'p1',
+        titulo: 'Bienvenida',
+        tipo: 'DIAPOSITIVAS' as const,
+        contenido: { texto: 'Hola' },
+        material: null,
+        revisionesJuego: [],
+      },
+    ],
+  };
+  expect(pendientesCurso({ ...base, pesosNota: { EVALUACION: 100 } })).toEqual([]);
+  expect(pendientesCurso({ ...base, pesosNota: null })).toEqual([]);
+  // Se agregó una pregunta a la pantalla después de guardar los pesos.
+  expect(
+    pendientesCurso({
+      ...base,
+      pesosNota: { EVALUACION: 100 },
+      preguntas: [{ capsulaId: null }, { capsulaId: 'p1' }],
+    }),
+  ).toEqual(['Pesos de la nota: Las actividades de la capacitación cambiaron: revisa los pesos.']);
 });
 
 test('bloquea publicar diapositivas sin render y juegos sin configuración', () => {

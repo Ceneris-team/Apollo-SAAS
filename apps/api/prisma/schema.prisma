@@ -561,6 +561,13 @@ model Sesion {
 }
 
 /// HU-17: estados alineados con TrainingStatus del contrato compartido.
+/// HU-52: cómo se redondea la nota final sobre 20 antes de compararla con la mínima.
+enum RedondeoNota {
+  DOS_DECIMALES
+  ENTERO_MEDIO_ARRIBA
+  ENTERO_TRUNCADO
+}
+
 enum EstadoCapacitacion {
   DRAFT
   IN_REVIEW
@@ -612,6 +619,10 @@ model Capacitacion {
   categoria             String                   @db.VarChar(120)
   duracionMinutos       Int                      @map("duracion_minutos")
   notaMinima            Float                    @default(11) @map("nota_minima")
+  /// HU-52: % de la nota por actividad calificable ({actividadId: porcentaje}, suma 100).
+  /// Null: todas las preguntas y elementos de juego pesan igual (fórmula anterior).
+  pesosNota             Json?                    @map("pesos_nota")
+  redondeoNota          RedondeoNota             @default(DOS_DECIMALES) @map("redondeo_nota")
   intentos              Int
   estado                EstadoCapacitacion       @default(DRAFT)
   creadoEn              DateTime                 @default(now()) @map("creado_en")
