@@ -18,7 +18,13 @@ import {
   bloquearCursoPublicado,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
-import { emitirCertificado, firmasCertificado, identidadVerificada } from '../certificados/emision';
+import {
+  bloquearEmisionCertificados,
+  emitirCertificado,
+  firmasCertificado,
+  firmasDelCurso,
+  identidadVerificada,
+} from '../certificados/emision';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { videosConPreguntasPendientes } from './preguntas-video';
@@ -96,19 +102,6 @@ export class CierreCursoService {
     return this.reiniciar(this.db, this.empresaGestionada(s, empresaId), cursoId, usuarioId, true);
   }
 
-  private async firmasDelCurso(tx: Prisma.TransactionClient, empresaId: string, cursoId: string) {
-    const firmas = await tx.firmaCapacitacion.findMany({
-      where: { capacitacionId: cursoId, empresaId },
-      orderBy: { orden: 'asc' },
-      select: { firma: { select: { nombre: true, cargo: true, imagen: true } } },
-    });
-    return firmas.map(({ firma }) => ({
-      nombre: firma.nombre,
-      ...(firma.cargo ? { cargo: firma.cargo } : {}),
-      imagenUrl: `data:image/png;base64,${Buffer.from(firma.imagen).toString('base64')}`,
-    }));
-  }
-
   async reemitir(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
     const empresa = this.empresaGestionada(s, empresaId);
     return this.db.$transaction(async (tx) => {
@@ -129,7 +122,7 @@ export class CierreCursoService {
         throw new NotFoundException(
           'El trabajador no tiene un certificado aprobado para reemitir.',
         );
-      const firmas = await this.firmasDelCurso(tx, empresa, cursoId);
+      const firmas = await firmasDelCurso(tx, empresa, cursoId);
       if (!firmas.length)
         throw new ConflictException(
           'Asigna y guarda al menos una firma en la configuración del curso.',
@@ -142,6 +135,11 @@ export class CierreCursoService {
       )
         return { codigo: anterior.codigo, reemitido: false };
 
+      if (!(await identidadVerificada(tx, empresa, usuarioId))) {
+        throw new ConflictException(
+          'Verifica la identidad del trabajador antes de reemitir el certificado.',
+        );
+      }
       const certificado = await tx.certificado.create({
         data: {
           codigo: randomUUID(),
@@ -322,6 +320,7 @@ export class CierreCursoService {
         throw new NotFoundException('El trabajador no tiene asignado este curso publicado.');
       const identidad = { usuarioId, capacitacionId: cursoId };
       const where = { usuarioId_capacitacionId: identidad };
+      if (administrado) await bloquearEmisionCertificados(tx, empresaId, usuarioId);
       const anterior = await tx.avanceCapacitacion.findUnique({ where });
       if (!administrado) {
         if (!anterior?.completadoEn && anterior?.reiniciadoEn) return { disponible: true };
@@ -391,11 +390,37 @@ export class CierreCursoService {
       });
       if (!curso) throw new NotFoundException('La capacitación no está disponible para finalizar.');
       const identidad = { usuarioId: s.id, capacitacionId: cursoId };
+      // Leer el código después del bloqueo: la aprobación de identidad puede haberlo emitido.
+      await bloquearEmisionCertificados(tx, s.empresaId!, s.id);
       const anterior = await tx.avanceCapacitacion.findUnique({
         where: { usuarioId_capacitacionId: identidad },
       });
-      if (anterior?.certificadoCodigo && anterior.aprobadoEn)
-        return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
+      if (anterior?.aprobadoEn) {
+        if (anterior.certificadoCodigo) {
+          return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
+        }
+        if (await identidadVerificada(tx, s.empresaId!, s.id)) {
+          const codigo = await emitirCertificado(tx, {
+            usuarioId: s.id,
+            capacitacionId: cursoId,
+            capacitacionTitulo: curso.titulo,
+            nota: anterior.mejorNota!,
+            aprobadoEn: anterior.aprobadoEn,
+            firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
+          });
+          await tx.avanceCapacitacion.update({
+            where: { usuarioId_capacitacionId: identidad },
+            data: { certificadoCodigo: codigo },
+          });
+          return { nota: anterior.mejorNota!, aprobada: true, codigo };
+        }
+        return {
+          nota: anterior.mejorNota!,
+          aprobada: true,
+          codigo: null,
+          certificadoRetenido: true,
+        };
+      }
       if (anterior?.reiniciadoEn?.toISOString() !== entrada.data.intento)
         throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
       if (`${curso.versionCapsulas}:${curso.versionPreguntas}` !== entrada.data.version)
@@ -516,7 +541,8 @@ export class CierreCursoService {
       // HU-57: un certificado por trabajador y capacitación. Si ya tenía uno
       // (aprobó antes de una reactivación), se conserva tal cual (D4).
       const codigo =
-        aprobadoEn && (anterior?.certificadoCodigo || (await identidadVerificada(tx, s.id)))
+        aprobadoEn &&
+        (anterior?.certificadoCodigo || (await identidadVerificada(tx, s.empresaId!, s.id)))
           ? (anterior?.certificadoCodigo ??
             (await emitirCertificado(tx, {
               usuarioId: s.id,
@@ -524,7 +550,7 @@ export class CierreCursoService {
               capacitacionTitulo: curso.titulo,
               nota: mejorNota,
               aprobadoEn,
-              firmasCurso: await this.firmasDelCurso(tx, s.empresaId!, cursoId),
+              firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
             })))
           : null;
       const cambios = {
@@ -550,6 +576,7 @@ export class CierreCursoService {
         nota: mejorNota,
         aprobada,
         codigo,
+        ...(aprobada && !codigo ? { certificadoRetenido: true } : {}),
         ...(!aprobada && cambios.intentosUsados < curso.intentos ? { puedeReintentar: true } : {}),
       };
     });

@@ -109,6 +109,8 @@ it('mueve una tarjeta de clasificación con flechas, conserva su foco y verifica
   await user.keyboard('[Enter]')
   const columna = screen.getByRole('list', { name: 'Tarjetas en Columna A' })
   const tarjeta = within(columna).getByRole('button', { name: 'Tarjeta A' })
+  // La restauración de foco de la biblioteca de arrastre se ejecuta en el siguiente cuadro.
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
   expect(document.activeElement).toBe(tarjeta)
   expect(screen.getByText('Tarjeta A colocada en Columna A.')).toBeTruthy()
 

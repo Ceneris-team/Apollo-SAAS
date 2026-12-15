@@ -35,11 +35,13 @@ const detectarDestino: CollisionDetection = (args) =>
 export function ZonaJuego({
   etiqueta,
   instrucciones = instruccionesGenerales,
+  restaurarFocoArrastre = true,
   onMover,
   children,
 }: {
   etiqueta: string
   instrucciones?: string
+  restaurarFocoArrastre?: boolean
   onMover: MoverElemento
   children: ReactNode
 }) {
@@ -65,6 +67,7 @@ export function ZonaJuego({
       sensors={sensores}
       collisionDetection={detectarDestino}
       accessibility={{
+        restoreFocus: restaurarFocoArrastre,
         announcements: anuncios,
         screenReaderInstructions: { draggable: instruccionesArrastre },
       }}

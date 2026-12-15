@@ -144,7 +144,11 @@ export class MisCapacitacionesService {
         diasRestantes,
         urgencia: urgenciaDe(estado, diasRestantes),
         aprobadoEn: avance?.aprobadoEn?.toISOString() ?? null,
-        ...(avance?.certificadoCodigo ? { certificadoCodigo: avance.certificadoCodigo } : {}),
+        ...(avance?.certificadoCodigo
+          ? { certificadoCodigo: avance.certificadoCodigo }
+          : estado === 'APROBADA'
+            ? { certificadoRetenido: true }
+            : {}),
         ...(avance?.completadoEn ? { completadoEn: avance.completadoEn.toISOString() } : {}),
         historial,
         // HU-16: solo cuentan como obligatorias las del puesto actual.

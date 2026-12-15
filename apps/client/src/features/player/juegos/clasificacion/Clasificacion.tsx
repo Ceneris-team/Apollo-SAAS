@@ -60,6 +60,7 @@ export function Clasificacion({
   return (
     <ZonaJuego
       etiqueta="Clasificación"
+      restaurarFocoArrastre={false}
       onMover={(tarjetaId, destino) => {
         const columna = destino.slice(prefijoColumna.length)
         const opciones = juego.tarjetas.find(({ id }) => id === tarjetaId)?.opcionesIds

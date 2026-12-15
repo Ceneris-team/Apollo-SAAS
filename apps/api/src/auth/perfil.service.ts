@@ -5,7 +5,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { createHash } from 'node:crypto';
+import {
+  textoConsentimiento as texto,
+  versionConsentimiento as version,
+} from './consentimiento-biometrico';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from './decoradores';
@@ -13,10 +16,6 @@ import { prepararFotos, type FotosIdentidad } from './fotos-identidad';
 import { verifyPassword } from './password';
 import type { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
 import { bloquearSesionesUsuario } from './sesiones-lock';
-
-const texto =
-  'Autorizo a Apollo a tratar las imágenes de ambas caras de mi documento de identidad, mi selfie y los datos biométricos de mi rostro únicamente para verificar mi identidad en la plataforma.';
-const version = createHash('sha256').update(texto).digest('hex');
 
 function claveConsentimiento(usuario: UsuarioSesion) {
   if (usuario.rol !== 'TRABAJADOR' || !usuario.empresaId) throw new ForbiddenException();
