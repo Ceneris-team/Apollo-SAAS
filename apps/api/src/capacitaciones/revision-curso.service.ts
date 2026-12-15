@@ -11,6 +11,7 @@ import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { palabrasNombre } from '../usuarios/dto/buscar-usuarios.dto';
 import { ESTADOS_EDITABLES, filtroCapacitacion } from './acceso';
+import { actividadesCalificables, errorPesos, leerPesos } from './pesos-nota';
 
 const persona = { id: true, nombres: true, apellidos: true, usuario: true } as const;
 
@@ -35,6 +36,8 @@ const datosRevision = {
   publicadaPor: { select: persona },
   creadoPor: { select: { ...persona, rol: true } },
   _count: { select: { asignaciones: true, asignacionesDirectas: true } },
+  pesosNota: true,
+  preguntas: { select: { capsulaId: true } },
   capsulas: {
     orderBy: { orden: 'asc' },
     select: {
@@ -93,6 +96,11 @@ export function pendientesCurso(curso: CursoRevision): string[] {
       faltantes.push(`${nombre}: las diapositivas aún no están listas.`);
     }
   }
+  // HU-52: pesos que dejaron de cuadrar tras cambiar cápsulas, juegos o preguntas.
+  const pesos = leerPesos(curso.pesosNota);
+  const errorNota =
+    pesos && errorPesos(actividadesCalificables(curso.capsulas, curso.preguntas), pesos);
+  if (errorNota) faltantes.push(`Pesos de la nota: ${errorNota}`);
   return faltantes;
 }
 

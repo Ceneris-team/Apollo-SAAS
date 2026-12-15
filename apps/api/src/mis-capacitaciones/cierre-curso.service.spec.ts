@@ -690,6 +690,114 @@ test('HU-46 D1: en un intento nuevo solo cuentan los eventos desde que empezó',
   expect(eventos.mock.calls[0][0].where.ocurridoEn).toEqual({ gte: reiniciadoEn });
 });
 
+describe('HU-52: la nota usa los pesos de cada actividad', () => {
+  const VIDEO = '6f1c2a3b-4d5e-4f60-8a71-829304a5b6c7';
+  const DEL_VIDEO = '7a2b3c4d-5e6f-4a70-8b81-92a3b4c5d6e7';
+  const SUELTA_1 = '8b3c4d5e-6f70-4b81-8c92-a3b4c5d6e7f8';
+  const SUELTA_2 = '9c4d5e6f-7081-4c92-8da3-b4c5d6e7f809';
+  const opciones = [
+    { id: 'a', texto: 'Casco', correcta: true },
+    { id: 'b', texto: 'Gorra', correcta: false },
+  ];
+  const trabajador = {
+    id: 'trabajador',
+    rol: 'TRABAJADOR' as const,
+    empresaId: 'empresa',
+    email: null,
+    usuario: 'qa',
+  };
+  // Falla la pregunta del video y acierta las dos de la evaluación final.
+  const cuerpo = {
+    version: '1:1',
+    secciones: [VIDEO],
+    respuestas: { [SUELTA_1]: ['a'], [SUELTA_2]: ['a'] },
+  };
+
+  function finalizar(curso: Record<string, unknown>) {
+    const tx = {
+      $executeRaw: jest.fn(),
+      $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
+      capacitacion: {
+        findFirst: jest.fn().mockResolvedValue({
+          titulo: 'Uso de EPP',
+          versionCapsulas: 1,
+          versionPreguntas: 1,
+          notaMinima: 11,
+          intentos: 3,
+          capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
+          preguntas: [
+            { id: DEL_VIDEO, capsulaId: VIDEO, tipo: 'OPCION_UNICA', opciones },
+            { id: SUELTA_1, capsulaId: null, tipo: 'OPCION_UNICA', opciones },
+            { id: SUELTA_2, capsulaId: null, tipo: 'OPCION_UNICA', opciones },
+          ],
+          ...curso,
+        }),
+      },
+      avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null), upsert: jest.fn() },
+      avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
+      pregunta: { findMany: jest.fn().mockResolvedValue([{ id: DEL_VIDEO, capsulaId: VIDEO }]) },
+      eventoAprendizaje: {
+        findMany: jest.fn().mockResolvedValue([{ preguntaId: DEL_VIDEO, opcionesElegidas: ['b'] }]),
+      },
+      usuario: {
+        findUniqueOrThrow: jest.fn().mockResolvedValue({
+          nombres: 'Juan',
+          apellidos: 'Pérez',
+          tipoDocumento: 'DNI',
+          numeroDocumento: '45678912',
+          empresa: {
+            id: 'empresa',
+            razonSocial: 'Empresa Demo SAC',
+            logoUrl: null,
+            colorPrimario: null,
+            colorAcento: null,
+            firmantesCertificado: [],
+          },
+        }),
+      },
+      certificado: { create: jest.fn().mockResolvedValue({ codigo: 'nuevo-codigo' }) },
+      // HU-62: el certificado se emite solo con identidad aprobada.
+      envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
+      firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
+    };
+    const db = {
+      usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
+      historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
+      $transaction: (fn: (t: typeof tx) => unknown) => fn(tx),
+    } as unknown as PrismaService;
+    return new CierreCursoService(db).finalizar(trabajador, 'curso', cuerpo);
+  }
+
+  test('sin pesos, cada pregunta pesa igual (fórmula anterior)', async () => {
+    await expect(finalizar({ pesosNota: null })).resolves.toEqual(
+      expect.objectContaining({ nota: 13.33, aprobada: true }),
+    );
+  });
+
+  test('CA2 y CA3: con más peso en el video, la misma respuesta desaprueba', async () => {
+    await expect(finalizar({ pesosNota: { [VIDEO]: 70, EVALUACION: 30 } })).resolves.toEqual(
+      expect.objectContaining({ nota: 6, aprobada: false }),
+    );
+  });
+
+  test('CA2 y CA3: con más peso en la evaluación final, aprueba', async () => {
+    await expect(finalizar({ pesosNota: { [VIDEO]: 10, EVALUACION: 90 } })).resolves.toEqual(
+      expect.objectContaining({ nota: 18, aprobada: true }),
+    );
+  });
+
+  test('aplica el redondeo configurado antes de comparar con la mínima', async () => {
+    // 47.5 % de 20 = 9.5 → 10 redondeando, 9 truncando.
+    const pesosNota = { [VIDEO]: 52.5, EVALUACION: 47.5 };
+    await expect(
+      finalizar({ pesosNota, redondeoNota: 'ENTERO_MEDIO_ARRIBA', notaMinima: 10 }),
+    ).resolves.toEqual(expect.objectContaining({ nota: 10, aprobada: true }));
+    await expect(
+      finalizar({ pesosNota, redondeoNota: 'ENTERO_TRUNCADO', notaMinima: 10 }),
+    ).resolves.toEqual(expect.objectContaining({ nota: 9, aprobada: false }));
+  });
+});
+
 test('reemite solo con firmas distintas y enlaza el certificado anterior', async () => {
   const anterior = {
     codigo: 'anterior',

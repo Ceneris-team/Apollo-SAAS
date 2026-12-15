@@ -29,6 +29,12 @@ import { origenVerificacionCertificados, urlVerificacion } from '../certificados
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { videosConPreguntasPendientes } from './preguntas-video';
+import {
+  ACTIVIDAD_EVALUACION,
+  calcularNota,
+  leerPesos,
+  notaSobreVeinte,
+} from '../capacitaciones/pesos-nota';
 
 const cierreSchema = z
   .object({
@@ -67,21 +73,7 @@ export const MSJ_PREGUNTAS_VIDEO_PENDIENTES = 'Aún faltan preguntas del video p
 const fallosSchema = z.object({ review: z.array(z.object({ itemId: z.string() })) });
 const opcionesSchema = z.array(z.object({ id: z.string(), correcta: z.boolean() }));
 
-export function notaSobreVeinte(preguntas: readonly (readonly boolean[])[]) {
-  if (!preguntas.length) return 20;
-  const base = Math.floor(2000 / preguntas.length);
-  const sobrantes = 2000 % preguntas.length;
-  const centimos = preguntas.reduce((suma, partes, i) => {
-    const peso = base + Number(i < sobrantes);
-    const pesoParte = Math.floor(peso / partes.length);
-    const residuo = peso % partes.length;
-    return partes.reduce(
-      (total, correcta, j) => total + (correcta ? pesoParte + Number(j < residuo) : 0),
-      suma,
-    );
-  }, 0);
-  return centimos / 100;
-}
+export { notaSobreVeinte };
 
 @Injectable()
 export class CierreCursoService {
@@ -378,6 +370,8 @@ export class CierreCursoService {
           versionCapsulas: true,
           versionPreguntas: true,
           notaMinima: true,
+          pesosNota: true,
+          redondeoNota: true,
           intentos: true,
           capsulas: {
             orderBy: [{ orden: 'asc' }, { id: 'asc' }],
@@ -473,6 +467,12 @@ export class CierreCursoService {
         throw new ConflictException(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
       const vistos = new Set(entrada.data.secciones);
       const aciertos: boolean[][] = [];
+      // HU-52: los mismos aciertos agrupados por actividad, para aplicar los pesos.
+      const porActividad = new Map<string, boolean[]>();
+      const sumar = (actividad: string, resultados: boolean[]) => {
+        aciertos.push(resultados);
+        porActividad.set(actividad, [...(porActividad.get(actividad) ?? []), ...resultados]);
+      };
       const registro: unknown[] = [entrada.data.version];
       for (const capsula of curso.capsulas) {
         if (capsula.tipo !== 'JUEGO') {
@@ -489,7 +489,10 @@ export class CierreCursoService {
           fallosSchema.parse(intento.resultado).review.map(({ itemId }) => itemId),
         );
         const elementos = 'steps' in juego.data ? juego.data.steps : juego.data.items;
-        aciertos.push(elementos.map(({ id }) => !fallos.has(id)));
+        sumar(
+          capsula.id,
+          elementos.map(({ id }) => !fallos.has(id)),
+        );
       }
       // HU-46 (D1): las preguntas del video se califican con el primer intento que
       // registró el servidor en este intento del curso; lo que envíe el navegador no cuenta.
@@ -524,13 +527,18 @@ export class CierreCursoService {
         )
           throw new ConflictException('Responde todas las preguntas antes de finalizar.');
         const correctas = opciones.filter(({ correcta }) => correcta);
-        aciertos.push([
+        sumar(pregunta.capsulaId ?? ACTIVIDAD_EVALUACION, [
           correctas.length === ids.length && correctas.every(({ id }) => ids.includes(id)),
         ]);
         registro.push([pregunta.id, [...ids].sort()]);
       }
       const firmaCierre = createHash('sha256').update(JSON.stringify(registro)).digest('hex');
-      const nota = notaSobreVeinte(aciertos);
+      const nota = calcularNota(
+        porActividad,
+        leerPesos(curso.pesosNota),
+        curso.redondeoNota,
+        aciertos,
+      );
       const mejorNota = Math.max(nota, anterior?.mejorNota ?? 0);
       if (anterior?.firmaCierre === firmaCierre)
         return { nota: mejorNota, aprobada: false, codigo: null };
