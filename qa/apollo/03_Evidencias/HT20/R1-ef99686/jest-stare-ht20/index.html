@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">6 passed, 14 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT20\\R1-ef99686\\jest-stare-ht20&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;QA HT-20 · API&quot;,
+  &quot;reportHeadline&quot;: &quot;QA HT-20 · API&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 8,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 6,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 14,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797456679541,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-01 avance del video&quot;
+          ],
+          &quot;duration&quot;: 859,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-20 · CA-01 avance del video CP-786 · un salto directo al final se rechaza y no cambia el avance&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-786 · un salto directo al final se rechaza y no cambia el avance&quot;,
+          &quot;startAt&quot;: 1797456679821
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-01 avance del video&quot;
+          ],
+          &quot;duration&quot;: 248,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 200,
+                &quot;expected&quot;: 422,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 422\nReceived: 200&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 422\nReceived: 200\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs:47:22)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-20 · CA-01 avance del video CP-787 · el primer reporte no puede dar por visto un video sin reproducirlo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-787 · el primer reporte no puede dar por visto un video sin reproducirlo&quot;,
+          &quot;startAt&quot;: 1797456680680
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-01 avance del video&quot;
+          ],
+          &quot;duration&quot;: 11785,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: true,
+                &quot;expected&quot;: false,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: false\nReceived: true&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: false\nReceived: true\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs:54:20)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-20 · CA-01 avance del video CP-788 · muchos reportes seguidos no completan un video de 10 min&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-788 · muchos reportes seguidos no completan un video de 10 min&quot;,
+          &quot;startAt&quot;: 1797456680928
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-01 avance del video&quot;
+          ],
+          &quot;duration&quot;: 1179,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-20 · CA-01 avance del video CP-789 · reportes simultáneos no suman avance de más&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-789 · reportes simultáneos no suman avance de más&quot;,
+          &quot;startAt&quot;: 1797456692714
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-01 avance del video&quot;
+          ],
+          &quot;duration&quot;: 651,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-20 · CA-01 avance del video CP-790 · declarar el video como visto en guardar, evaluación o finalizar no funciona&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-790 · declarar el video como visto en guardar, evaluación o finalizar no funciona&quot;,
+          &quot;startAt&quot;: 1797456693893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-01 avance del video&quot;
+          ],
+          &quot;duration&quot;: 539,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-20 · CA-01 avance del video CP-791 · valores no válidos se rechazan sin cambiar el avance&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-791 · valores no válidos se rechazan sin cambiar el avance&quot;,
+          &quot;startAt&quot;: 1797456694544
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-01 avance del video&quot;
+          ],
+          &quot;duration&quot;: 890,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-20 · CA-01 avance del video CP-792 · la reproducción normal, retroceder y repetir se aceptan&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-792 · la reproducción normal, retroceder y repetir se aceptan&quot;,
+          &quot;startAt&quot;: 1797456695084
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-02 respuesta solo en el minuto alcanzado&quot;
+          ],
+          &quot;duration&quot;: 558,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: &gt;&#x3D; 400\nReceived:    200&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: &gt;&#x3D; 400\nReceived:    200\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs:92:22)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-20 · CA-02 respuesta solo en el minuto alcanzado CP-793 · responder sin haber visto el video se rechaza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-793 · responder sin haber visto el video se rechaza&quot;,
+          &quot;startAt&quot;: 1797456695975
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-02 respuesta solo en el minuto alcanzado&quot;
+          ],
+          &quot;duration&quot;: 1540,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: &gt;&#x3D; 400\nReceived:    200&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: &gt;&#x3D; 400\nReceived:    200\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs:98:59)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-20 · CA-02 respuesta solo en el minuto alcanzado CP-794 · justo antes se rechaza y en el minuto exacto se acepta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-794 · justo antes se rechaza y en el minuto exacto se acepta&quot;,
+          &quot;startAt&quot;: 1797456696534
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-02 respuesta solo en el minuto alcanzado&quot;
+          ],
+          &quot;duration&quot;: 723,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: &gt;&#x3D; 400\nReceived:    200&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: &gt;&#x3D; 400\nReceived:    200\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs:104:22)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-20 · CA-02 respuesta solo en el minuto alcanzado CP-795 · no se puede responder una pregunta posterior a la alcanzada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-795 · no se puede responder una pregunta posterior a la alcanzada&quot;,
+          &quot;startAt&quot;: 1797456698075
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · CA-02 respuesta solo en el minuto alcanzado&quot;
+          ],
+          &quot;duration&quot;: 1217,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: &gt;&#x3D; 400\nReceived:    200&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: &gt;&#x3D; 400\nReceived:    200\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs:115:59)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-20 · CA-02 respuesta solo en el minuto alcanzado CP-796 · tras reiniciar el intento hay que volver a llegar al minuto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-796 · tras reiniciar el intento hay que volver a llegar al minuto&quot;,
+          &quot;startAt&quot;: 1797456698798
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · Detalle 1 · auditoría&quot;
+          ],
+          &quot;duration&quot;: 2117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs:123:63)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-20 · Detalle 1 · auditoría CP-797 · el avance manipulado queda registrado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-797 · el avance manipulado queda registrado&quot;,
+          &quot;startAt&quot;: 1797456700016
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · Detalle 1 · auditoría&quot;
+          ],
+          &quot;duration&quot;: 2198,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_api.test.cjs:128:93)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-20 · Detalle 1 · auditoría CP-798 · la respuesta adelantada queda registrada como intento de manipulación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-798 · la respuesta adelantada queda registrada como intento de manipulación&quot;,
+          &quot;startAt&quot;: 1797456702134
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-20 · seguridad&quot;
+          ],
+          &quot;duration&quot;: 714,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-20 · seguridad CP-799 · sin sesión, otro rol u otra empresa no pueden registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-799 · sin sesión, otro rol u otra empresa no pueden registrar&quot;,
+          &quot;startAt&quot;: 1797456704332
+        }
+      ],
+      &quot;numPassingTests&quot;: 6,
+      &quot;numFailingTests&quot;: 8,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● HT-20 · CA-01 avance del video › CP-787 · el primer reporte no puede dar por visto un video sin reproducirlo\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 422\n    Received: 200\n\n    \u001b[0m \u001b[90m 45 |\u001b[39m     \u001b[36mconst\u001b[39m { c } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m })\u001b[33m,\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m avance(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m20\u001b[39m)\n     \u001b[90m 46 |\u001b[39m     log(\u001b[32m&#39;CP-787 video de 20 s, un solo POST {segundo:20}:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m \u001b[32m&#39;| base:&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m fila(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c))\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 47 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m422\u001b[39m)\n     \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 48 |\u001b[39m   })\n     \u001b[90m 49 |\u001b[39m   test(\u001b[32m&#39;CP-788 · muchos reportes seguidos no completan un video de 10 min&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 50 |\u001b[39m     \u001b[36mconst\u001b[39m { c } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso()\u001b[33m,\u001b[39m t0 \u001b[33m&#x3D;\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m m \u001b[33m&#x3D;\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m ok \u001b[33m&#x3D;\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m i \u001b[33m&#x3D;\u001b[39m \u001b[35m0\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht20_api.test.cjs:47:22)\n\n  ● HT-20 · CA-01 avance del video › CP-788 · muchos reportes seguidos no completan un video de 10 min\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: false\n    Received: true\n\n    \u001b[0m \u001b[90m 52 |\u001b[39m     \u001b[36mconst\u001b[39m s \u001b[33m&#x3D;\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m-\u001b[39m t0) \u001b[33m&#x2F;\u001b[39m \u001b[35m1000\u001b[39m\u001b[33m,\u001b[39m f \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m fila(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\n     \u001b[90m 53 |\u001b[39m     log(\u001b[32m&#x60;CP-788 ${ok} reportes aceptados en ${s.toFixed(1)} s -&gt; segundo ${f.m} de 600, completada&#x3D;${f.done}&#x60;\u001b[39m)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 54 |\u001b[39m     expect(f\u001b[33m.\u001b[39mdone)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m expect(f\u001b[33m.\u001b[39mm)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m35\u001b[39m \u001b[33m+\u001b[39m s \u001b[33m*\u001b[39m \u001b[35m1.1\u001b[39m)\n     \u001b[90m    |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 55 |\u001b[39m   })\n     \u001b[90m 56 |\u001b[39m   test(\u001b[32m&#39;CP-789 · reportes simultáneos no suman avance de más&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 57 |\u001b[39m     \u001b[36mconst\u001b[39m { c } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m avance(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m10\u001b[39m)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht20_api.test.cjs:54:20)\n\n  ● HT-20 · CA-02 respuesta solo en el minuto alcanzado › CP-793 · responder sin haber visto el video se rechaza\n\n    expect(received).toBeGreaterThanOrEqual(expected)\n\n    Expected: &gt;&#x3D; 400\n    Received:    200\n\n    \u001b[0m \u001b[90m 90 |\u001b[39m     \u001b[36mconst\u001b[39m { c\u001b[33m,\u001b[39m q } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ marcas\u001b[33m:\u001b[39m [\u001b[35m300\u001b[39m] })\u001b[33m,\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m0\u001b[39m])\n     \u001b[90m 91 |\u001b[39m     log(\u001b[32m&#39;CP-793 pregunta del minuto 5:00, avance &#x3D;&#39;\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m fila(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c))\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mm \u001b[33m?\u001b[39m\u001b[33m?\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;-&gt; respuesta:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m \u001b[32m&#39;| eventos:&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m respuestas(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c))\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 92 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m respuestas(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c))\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m0\u001b[39m)\n     \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 93 |\u001b[39m   })\n     \u001b[90m 94 |\u001b[39m   test(\u001b[32m&#39;CP-794 · justo antes se rechaza y en el minuto exacto se acepta&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 95 |\u001b[39m     \u001b[36mconst\u001b[39m { c\u001b[33m,\u001b[39m q } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ marcas\u001b[33m:\u001b[39m [\u001b[35m90\u001b[39m] })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ver(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m89\u001b[39m)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht20_api.test.cjs:92:22)\n\n  ● HT-20 · CA-02 respuesta solo en el minuto alcanzado › CP-794 · justo antes se rechaza y en el minuto exacto se acepta\n\n    expect(received).toBeGreaterThanOrEqual(expected)\n\n    Expected: &gt;&#x3D; 400\n    Received:    200\n\n    \u001b[0m \u001b[90m  96 |\u001b[39m     \u001b[36mconst\u001b[39m antes \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m&#39;f&#39;\u001b[39m)\u001b[33m;\u001b[39m log(\u001b[32m&#39;CP-794 avance 89 de 90 -&gt;&#39;\u001b[39m\u001b[33m,\u001b[39m antes\u001b[33m.\u001b[39mstatus)\n     \u001b[90m  97 |\u001b[39m     \u001b[36mawait\u001b[39m ver(\u001b[32m&#39;t2&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m90\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m exacto \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t2&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39m log(\u001b[32m&#39;CP-794 avance&#39;\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m fila(\u001b[32m&#39;t2&#39;\u001b[39m\u001b[33m,\u001b[39m c))\u001b[33m.\u001b[39mm\u001b[33m,\u001b[39m \u001b[32m&#39;de 90 -&gt;&#39;\u001b[39m\u001b[33m,\u001b[39m exacto\u001b[33m.\u001b[39mstatus)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m  98 |\u001b[39m     expect(exacto\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m expect(antes\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\n     \u001b[90m     |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m  99 |\u001b[39m   })\n     \u001b[90m 100 |\u001b[39m   test(\u001b[32m&#39;CP-795 · no se puede responder una pregunta posterior a la alcanzada&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 101 |\u001b[39m     \u001b[36mconst\u001b[39m { c\u001b[33m,\u001b[39m q } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ marcas\u001b[33m:\u001b[39m [\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m \u001b[35m500\u001b[39m] })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ver(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht20_api.test.cjs:98:59)\n\n  ● HT-20 · CA-02 respuesta solo en el minuto alcanzado › CP-795 · no se puede responder una pregunta posterior a la alcanzada\n\n    expect(received).toBeGreaterThanOrEqual(expected)\n\n    Expected: &gt;&#x3D; 400\n    Received:    200\n\n    \u001b[0m \u001b[90m 102 |\u001b[39m     expect((\u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m0\u001b[39m]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\n     \u001b[90m 103 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m1\u001b[39m])\u001b[33m;\u001b[39m log(\u001b[32m&#39;CP-795 avance&#39;\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m fila(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c))\u001b[33m.\u001b[39mm\u001b[33m,\u001b[39m \u001b[32m&#39;-&gt; pregunta de 500 s:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mcuerpo)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 104 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\n     \u001b[90m     |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 105 |\u001b[39m   })\n     \u001b[90m 106 |\u001b[39m   test(\u001b[32m&#39;CP-796 · tras reiniciar el intento hay que volver a llegar al minuto&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 107 |\u001b[39m     \u001b[36mconst\u001b[39m { c\u001b[33m,\u001b[39m q } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ dur\u001b[33m:\u001b[39m \u001b[35m100\u001b[39m\u001b[33m,\u001b[39m marcas\u001b[33m:\u001b[39m [\u001b[35m60\u001b[39m]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m2\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ver(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ver(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m100\u001b[39m)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht20_api.test.cjs:104:22)\n\n  ● HT-20 · CA-02 respuesta solo en el minuto alcanzado › CP-796 · tras reiniciar el intento hay que volver a llegar al minuto\n\n    expect(received).toBeGreaterThanOrEqual(expected)\n\n    Expected: &gt;&#x3D; 400\n    Received:    200\n\n    \u001b[0m \u001b[90m 113 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m0\u001b[39m])\n     \u001b[90m 114 |\u001b[39m     log(\u001b[32m&#39;CP-796 examen:&#39;\u001b[39m\u001b[33m,\u001b[39m ex\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m&#39;| finalizar:&#39;\u001b[39m\u001b[33m,\u001b[39m f\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m f\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mnota\u001b[33m,\u001b[39m f\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39maprobada\u001b[33m,\u001b[39m \u001b[32m&#39;| reintentar:&#39;\u001b[39m\u001b[33m,\u001b[39m re\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m&#39;| avance nuevo:&#39;\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m fila(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c))\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mm \u001b[33m?\u001b[39m\u001b[33m?\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;-&gt; respuesta:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mstatus)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 115 |\u001b[39m     expect(re\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\n     \u001b[90m     |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 116 |\u001b[39m   })\n     \u001b[90m 117 |\u001b[39m })\n     \u001b[90m 118 |\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht20_api.test.cjs:115:59)\n\n  ● HT-20 · Detalle 1 · auditoría › CP-797 · el avance manipulado queda registrado\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 0\n    Received:   0\n\n    \u001b[0m \u001b[90m 121 |\u001b[39m     \u001b[36mconst\u001b[39m { c } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m avance(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m10\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m filas()\u001b[33m,\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m avance(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m)\u001b[33m,\u001b[39m d \u001b[33m&#x3D;\u001b[39m dif(a\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m filas())\n     \u001b[90m 122 |\u001b[39m     log(\u001b[32m&#39;CP-797 salto rechazado:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m&#39;| filas nuevas en la base:&#39;\u001b[39m\u001b[33m,\u001b[39m d)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 123 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m422\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mkeys(d)\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n     \u001b[90m     |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 124 |\u001b[39m   })\n     \u001b[90m 125 |\u001b[39m   test(\u001b[32m&#39;CP-798 · la respuesta adelantada queda registrada como intento de manipulación&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 126 |\u001b[39m     \u001b[36mconst\u001b[39m { c\u001b[33m,\u001b[39m q } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ marcas\u001b[33m:\u001b[39m [\u001b[35m300\u001b[39m] })\u001b[33m,\u001b[39m a \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m filas()\u001b[33m,\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m0\u001b[39m])\u001b[33m,\u001b[39m d \u001b[33m&#x3D;\u001b[39m dif(a\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m filas())\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht20_api.test.cjs:123:63)\n\n  ● HT-20 · Detalle 1 · auditoría › CP-798 · la respuesta adelantada queda registrada como intento de manipulación\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 0\n    Received:   0\n\n    \u001b[0m \u001b[90m 126 |\u001b[39m     \u001b[36mconst\u001b[39m { c\u001b[33m,\u001b[39m q } \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ marcas\u001b[33m:\u001b[39m [\u001b[35m300\u001b[39m] })\u001b[33m,\u001b[39m a \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m filas()\u001b[33m,\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m responder(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m q[\u001b[35m0\u001b[39m])\u001b[33m,\u001b[39m d \u001b[33m&#x3D;\u001b[39m dif(a\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m filas())\n     \u001b[90m 127 |\u001b[39m     log(\u001b[32m&#39;CP-798 respuesta adelantada:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m&#39;| filas nuevas en la base:&#39;\u001b[39m\u001b[33m,\u001b[39m d)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m     expect(\u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mkeys(d)\u001b[33m.\u001b[39mfilter((t) \u001b[33m&#x3D;&gt;\u001b[39m \u001b[35m&#x2F;audit|manipul|intento|seguridad&#x2F;i\u001b[39m\u001b[33m.\u001b[39mtest(t))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n     \u001b[90m     |\u001b[39m                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 129 |\u001b[39m   })\n     \u001b[90m 130 |\u001b[39m })\n     \u001b[90m 131 |\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht20_api.test.cjs:128:93)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797456679619,
+        &quot;end&quot;: 1797456705070
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

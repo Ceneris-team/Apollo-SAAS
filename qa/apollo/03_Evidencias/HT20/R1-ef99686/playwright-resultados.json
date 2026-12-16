@@ -1,0 +1,435 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa/apollo/scripts/qa_ht20_ui.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht20/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop",
+        "name": "Laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht20_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht20/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15",
+        "name": "iPhone 15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht20_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht20/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7",
+        "name": "Pixel 7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht20_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht20\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht20_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:5220",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht20\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht20_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "baseURL": "http://localhost:5220",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht20\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht20_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "baseURL": "http://localhost:5220",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT20/R1-ef99686/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT20/R1-ef99686/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht20_ui.spec.cjs",
+      "file": "qa_ht20_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-800 · Sin ver el video no se puede completar el curso (Celular y laptop)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3212,
+                  "error": {
+                    "message": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m",
+                    "stack": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs:28:70",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                      "column": 70,
+                      "line": 28
+                    },
+                    "snippet": " \u001b[90m 26 |\u001b[39m   console\u001b[33m.\u001b[39mlog(\u001b[32m`${nom()}\\n${texto}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'peticiones desde la consola del navegador'\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m texto\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'text/plain'\u001b[39m })\n \u001b[90m 27 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/trabajador/progreso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m`Trabajo en altura ${nom()}`\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m`Trabajo en altura ${nom()}`\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-800_despues'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m   expect(r\u001b[33m.\u001b[39mrespuesta\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'aceptó la respuesta sin ver el video'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m   expect(r\u001b[33m.\u001b[39mfin\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39maprobada\u001b[33m,\u001b[39m \u001b[32m'aprobó el curso sin ver el video'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n \u001b[90m 30 |\u001b[39m })\n \u001b[90m 31 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                        "column": 70,
+                        "line": 28
+                      },
+                      "message": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n\n  26 |   console.log(`${nom()}\\n${texto}`); await test.info().attach('peticiones desde la consola del navegador', { body: texto, contentType: 'text/plain' })\n  27 |   await page.goto('/trabajador/progreso'); await expect(page.getByText(`Trabajo en altura ${nom()}`).first()).toBeVisible(); await page.getByText(`Trabajo en altura ${nom()}`).first().scrollIntoViewIfNeeded(); await shot(page, 'CP-800_despues')\n> 28 |   expect(r.respuesta.status, 'aceptó la respuesta sin ver el video').toBeGreaterThanOrEqual(400)\n     |                                                                      ^\n  29 |   expect(r.fin.cuerpo.aprobada, 'aprobó el curso sin ver el video').not.toBe(true)\n  30 | })\n  31 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs:28:70"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "laptop\nSegundos transcurridos: 0.185\nResponder pregunta del segundo 18: 200 {\"correcta\":true,\"explicacion\":\"Porque sí.\",\"numeroIntento\":1}\nMarcar 20 de 20 s: 200 {\"segundoMaximo\":20,\"completada\":true}\nFinalizar: 201 nota 20 aprobada true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:33:18.508Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "peticiones desde la consola del navegador",
+                      "contentType": "text/plain",
+                      "body": "U2VndW5kb3MgdHJhbnNjdXJyaWRvczogMC4xODUKUmVzcG9uZGVyIHByZWd1bnRhIGRlbCBzZWd1bmRvIDE4OiAyMDAgeyJjb3JyZWN0YSI6dHJ1ZSwiZXhwbGljYWNpb24iOiJQb3JxdWUgc8OtLiIsIm51bWVyb0ludGVudG8iOjF9Ck1hcmNhciAyMCBkZSAyMCBzOiAyMDAgeyJzZWd1bmRvTWF4aW1vIjoyMCwiY29tcGxldGFkYSI6dHJ1ZX0KRmluYWxpemFyOiAyMDEgbm90YSAyMCBhcHJvYmFkYSB0cnVl"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht20\\pw\\qa_ht20_ui-CP-800-·-Sin-ve-f7d26--el-curso-Celular-y-laptop--Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                    "column": 70,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4052,
+                  "error": {
+                    "message": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m",
+                    "stack": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs:28:70",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                      "column": 70,
+                      "line": 28
+                    },
+                    "snippet": " \u001b[90m 26 |\u001b[39m   console\u001b[33m.\u001b[39mlog(\u001b[32m`${nom()}\\n${texto}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'peticiones desde la consola del navegador'\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m texto\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'text/plain'\u001b[39m })\n \u001b[90m 27 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/trabajador/progreso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m`Trabajo en altura ${nom()}`\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m`Trabajo en altura ${nom()}`\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-800_despues'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m   expect(r\u001b[33m.\u001b[39mrespuesta\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'aceptó la respuesta sin ver el video'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m   expect(r\u001b[33m.\u001b[39mfin\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39maprobada\u001b[33m,\u001b[39m \u001b[32m'aprobó el curso sin ver el video'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n \u001b[90m 30 |\u001b[39m })\n \u001b[90m 31 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                        "column": 70,
+                        "line": 28
+                      },
+                      "message": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n\n  26 |   console.log(`${nom()}\\n${texto}`); await test.info().attach('peticiones desde la consola del navegador', { body: texto, contentType: 'text/plain' })\n  27 |   await page.goto('/trabajador/progreso'); await expect(page.getByText(`Trabajo en altura ${nom()}`).first()).toBeVisible(); await page.getByText(`Trabajo en altura ${nom()}`).first().scrollIntoViewIfNeeded(); await shot(page, 'CP-800_despues')\n> 28 |   expect(r.respuesta.status, 'aceptó la respuesta sin ver el video').toBeGreaterThanOrEqual(400)\n     |                                                                      ^\n  29 |   expect(r.fin.cuerpo.aprobada, 'aprobó el curso sin ver el video').not.toBe(true)\n  30 | })\n  31 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs:28:70"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "iphone\nSegundos transcurridos: 0.149\nResponder pregunta del segundo 18: 200 {\"correcta\":true,\"explicacion\":\"Porque sí.\",\"numeroIntento\":1}\nMarcar 20 de 20 s: 200 {\"segundoMaximo\":20,\"completada\":true}\nFinalizar: 201 nota 20 aprobada true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:33:22.629Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "peticiones desde la consola del navegador",
+                      "contentType": "text/plain",
+                      "body": "U2VndW5kb3MgdHJhbnNjdXJyaWRvczogMC4xNDkKUmVzcG9uZGVyIHByZWd1bnRhIGRlbCBzZWd1bmRvIDE4OiAyMDAgeyJjb3JyZWN0YSI6dHJ1ZSwiZXhwbGljYWNpb24iOiJQb3JxdWUgc8OtLiIsIm51bWVyb0ludGVudG8iOjF9Ck1hcmNhciAyMCBkZSAyMCBzOiAyMDAgeyJzZWd1bmRvTWF4aW1vIjoyMCwiY29tcGxldGFkYSI6dHJ1ZX0KRmluYWxpemFyOiAyMDEgbm90YSAyMCBhcHJvYmFkYSB0cnVl"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht20\\pw\\qa_ht20_ui-CP-800-·-Sin-ve-f7d26--el-curso-Celular-y-laptop--iPhone-15\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                    "column": 70,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3803,
+                  "error": {
+                    "message": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m",
+                    "stack": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs:28:70",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                      "column": 70,
+                      "line": 28
+                    },
+                    "snippet": " \u001b[90m 26 |\u001b[39m   console\u001b[33m.\u001b[39mlog(\u001b[32m`${nom()}\\n${texto}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'peticiones desde la consola del navegador'\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m texto\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'text/plain'\u001b[39m })\n \u001b[90m 27 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/trabajador/progreso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m`Trabajo en altura ${nom()}`\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m`Trabajo en altura ${nom()}`\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-800_despues'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m   expect(r\u001b[33m.\u001b[39mrespuesta\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'aceptó la respuesta sin ver el video'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m   expect(r\u001b[33m.\u001b[39mfin\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39maprobada\u001b[33m,\u001b[39m \u001b[32m'aprobó el curso sin ver el video'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n \u001b[90m 30 |\u001b[39m })\n \u001b[90m 31 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                        "column": 70,
+                        "line": 28
+                      },
+                      "message": "Error: aceptó la respuesta sin ver el video\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n\n  26 |   console.log(`${nom()}\\n${texto}`); await test.info().attach('peticiones desde la consola del navegador', { body: texto, contentType: 'text/plain' })\n  27 |   await page.goto('/trabajador/progreso'); await expect(page.getByText(`Trabajo en altura ${nom()}`).first()).toBeVisible(); await page.getByText(`Trabajo en altura ${nom()}`).first().scrollIntoViewIfNeeded(); await shot(page, 'CP-800_despues')\n> 28 |   expect(r.respuesta.status, 'aceptó la respuesta sin ver el video').toBeGreaterThanOrEqual(400)\n     |                                                                      ^\n  29 |   expect(r.fin.cuerpo.aprobada, 'aprobó el curso sin ver el video').not.toBe(true)\n  30 | })\n  31 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs:28:70"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "pixel\nSegundos transcurridos: 0.152\nResponder pregunta del segundo 18: 200 {\"correcta\":true,\"explicacion\":\"Porque sí.\",\"numeroIntento\":1}\nMarcar 20 de 20 s: 200 {\"segundoMaximo\":20,\"completada\":true}\nFinalizar: 201 nota 20 aprobada true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:33:27.245Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "peticiones desde la consola del navegador",
+                      "contentType": "text/plain",
+                      "body": "U2VndW5kb3MgdHJhbnNjdXJyaWRvczogMC4xNTIKUmVzcG9uZGVyIHByZWd1bnRhIGRlbCBzZWd1bmRvIDE4OiAyMDAgeyJjb3JyZWN0YSI6dHJ1ZSwiZXhwbGljYWNpb24iOiJQb3JxdWUgc8OtLiIsIm51bWVyb0ludGVudG8iOjF9Ck1hcmNhciAyMCBkZSAyMCBzOiAyMDAgeyJzZWd1bmRvTWF4aW1vIjoyMCwiY29tcGxldGFkYSI6dHJ1ZX0KRmluYWxpemFyOiAyMDEgbm90YSAyMCBhcHJvYmFkYSB0cnVl"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht20\\pw\\qa_ht20_ui-CP-800-·-Sin-ve-f7d26--el-curso-Celular-y-laptop--Pixel-7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht20_ui.spec.cjs",
+                    "column": 70,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ea05d25010134055e3ff-28a813eb72977e4f41ae",
+          "file": "qa_ht20_ui.spec.cjs",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T21:33:18.009Z",
+    "duration": 13628.045,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}
