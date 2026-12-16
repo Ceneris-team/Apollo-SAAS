@@ -1,3 +1,8 @@
+import {
+  limpiarMotivoRechazoIdentidad,
+  MAX_MOTIVO_RECHAZO_IDENTIDAD,
+  validarMotivoRechazoIdentidad,
+} from '@apollo/schemas'
 import { Check, Maximize2, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '../../shared/components/ui/Button'
@@ -39,7 +44,10 @@ function Fotos({ fotos }: { fotos: Foto[] }) {
           key={foto.titulo}
           type="button"
           className="group min-w-0 rounded-ds-control border border-ds-border p-2 text-left hover:border-primary"
-          onClick={() => setAmpliada(foto)}
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true })
+            setAmpliada(foto)
+          }}
           aria-label={'Ampliar ' + foto.titulo}
         >
           <img
@@ -109,17 +117,21 @@ export function RevisionIdentidadModal({ solicitud, cerrar, actualizar }: Props)
   const persona = detalle ?? solicitud
   const nombre = persona.nombres + ' ' + persona.apellidos
   const rechazo = decision === 'RECHAZADA'
+  const motivoValidado = validarMotivoRechazoIdentidad(motivo)
+  const errorMotivo = motivo ? motivoValidado.error : null
   const desactualizado = requiereActualizar(error)
 
   async function confirmar() {
     if (!decision || guardando || desactualizado || detalle?.estado !== 'PENDIENTE') return
-    if (rechazo && !motivo.trim()) return
+    if (rechazo && motivoValidado.error) return
     setGuardando(true)
     setError(null)
     try {
       await guardarDecision(
         solicitud,
-        rechazo ? { estado: 'RECHAZADA', motivoRechazo: motivo.trim() } : { estado: 'APROBADA' },
+        rechazo
+          ? { estado: 'RECHAZADA', motivoRechazo: motivoValidado.texto }
+          : { estado: 'APROBADA' },
       )
       notify.success(rechazo ? 'Verificación rechazada' : 'Verificación aprobada', nombre)
       actualizar()
@@ -166,7 +178,7 @@ export function RevisionIdentidadModal({ solicitud, cerrar, actualizar }: Props)
                 <Button
                   variante={rechazo ? 'danger' : 'primary'}
                   cargando={guardando}
-                  disabled={guardando || (rechazo && !motivo.trim())}
+                  disabled={guardando || (rechazo && !!motivoValidado.error)}
                   onClick={confirmar}
                 >
                   {rechazo ? 'Confirmar rechazo' : 'Confirmar aprobación'}
@@ -187,13 +199,22 @@ export function RevisionIdentidadModal({ solicitud, cerrar, actualizar }: Props)
               disabled={guardando || desactualizado}
               value={motivo}
               className={cn(claseControl, 'h-28 resize-y py-3')}
-              aria-describedby="ayuda-motivo"
+              aria-describedby={`ayuda-motivo contador-motivo${errorMotivo ? ' error-motivo' : ''}`}
+              aria-invalid={errorMotivo ? true : undefined}
               onChange={(event) => setMotivo(event.target.value)}
               placeholder="Indica qué debe corregir el trabajador."
             />
             <p id="ayuda-motivo" className="mt-1 text-sm text-ds-text-secondary">
               El trabajador verá este motivo y podrá enviar nuevas fotos.
             </p>
+            <p id="contador-motivo" className="mt-1 text-sm text-ds-text-secondary">
+              {motivoValidado.cantidad} / {MAX_MOTIVO_RECHAZO_IDENTIDAD} caracteres
+            </p>
+            {errorMotivo && (
+              <p id="error-motivo" role="alert" className="mt-1 text-sm text-destructive">
+                {errorMotivo}
+              </p>
+            )}
           </>
         ) : (
           <p>
@@ -279,13 +300,13 @@ export function RevisionIdentidadModal({ solicitud, cerrar, actualizar }: Props)
                 {detalle.verificacion.verificadoPor.nombres}{' '}
                 {detalle.verificacion.verificadoPor.apellidos}
               </strong>{' '}
-              el <Fecha valor={detalle.verificacion.verificadoEn} />.
+              el <Fecha valor={detalle.verificacion.verificadoEn} />
             </p>
           )}
           {detalle.estado === 'RECHAZADA' && (
             <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
               <strong>Motivo del rechazo: </strong>
-              {detalle.motivoRechazo || 'Sin motivo registrado.'}
+              {limpiarMotivoRechazoIdentidad(detalle.motivoRechazo) || 'Sin motivo registrado.'}
             </p>
           )}
         </div>
