@@ -26,7 +26,7 @@ export function pesosProporcionales(actividades: readonly ActividadCalificableDt
       const parte =
         i === actividades.length - 1 ? restante : Math.floor((elementos * 10000) / total)
       restante -= parte
-      return [id, String(parte / 100)]
+      return [id, decimal(parte / 100)]
     }),
   )
 }
@@ -44,7 +44,7 @@ export function repartoIgual(actividades: readonly ActividadCalificableDto[]) {
   return Object.fromEntries(
     actividades.map(({ id }, i) => [
       id,
-      String((i === actividades.length - 1 ? 10000 - parte * i : parte) / 100),
+      decimal((i === actividades.length - 1 ? 10000 - parte * i : parte) / 100),
     ]),
   )
 }
@@ -57,7 +57,7 @@ export function completarA100(valores: Record<string, string>, id: string) {
   const diferencia = diferenciaPesos(valores)
   if (!diferencia) return null
   const nuevo = centesimas(valores[id] ?? '') + diferencia
-  return nuevo >= 0 && nuevo <= 10000 ? String(nuevo / 100) : null
+  return nuevo >= 0 && nuevo <= 10000 ? decimal(nuevo / 100) : null
 }
 
 /** Puntos de la nota sobre 20 que vale un peso (en %). */
@@ -96,3 +96,15 @@ export const normalizarPesos = (valores: Record<string, string>) =>
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([id, texto]) => [id, valido(texto) ? centesimas(texto) : texto]),
   )
+
+/**
+ * DEF-148: mensaje en español para un fallo al consultar o guardar. `fetch` rechaza con un
+ * `TypeError` en inglés («Failed to fetch») cuando se cae la conexión o el servidor no responde.
+ */
+export function mensajeDeFallo(fallo: unknown) {
+  if (fallo instanceof TypeError)
+    return navigator.onLine
+      ? 'No se pudo conectar con el servidor. Vuelve a intentarlo.'
+      : 'Sin conexión. Comprueba tu conexión de red y vuelve a intentarlo.'
+  return fallo instanceof Error ? fallo.message : 'No se pudo completar la operación.'
+}

@@ -1,163 +1,65 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { ExternalLink, RefreshCw } from 'lucide-react'
 import { MAX_FIRMAS_CERTIFICADO } from '@apollo/schemas'
-import {
-  ArrowDown,
-  ArrowUp,
-  ExternalLink,
-  ImageUp,
-  Info,
-  Plus,
-  RefreshCw,
-  Trash2,
-  X,
-} from 'lucide-react'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
-import { Button, IconButton } from '../../../shared/components/ui/Button'
+import { Button } from '../../../shared/components/ui/Button'
 import { DataPanel, PageHeader } from '../../../shared/components/ui/DataDisplay'
-import { Alerta, Field } from '../../../shared/components/ui/Field'
-import { claseControl } from '../../../shared/components/ui/estilos'
+import { Alerta, Select } from '../../../shared/components/ui/Field'
 import { abrirEnAplicacion } from '../../../shared/lib/navegacion'
 import { notify } from '../../../shared/lib/toast'
-import {
-  guardarFirmantes,
-  listarFirmantes,
-  subirFirma,
-  urlFirma,
-  vistaPrevia,
-  type Firmante,
-} from './certificadoApi'
+import { ErrorCargaFirmas } from '../../firmas/ErrorCargaFirmas'
+import { firmasConsulta, imagenFirmaUrl } from '../../firmas/firmasApi'
+import { firmaConfigurable } from '../../firmas/firmas.types'
+import { guardarFirmantes, listarFirmantes, vistaPrevia } from './certificadoApi'
 
-const FIRMA_MAX_BYTES = 1024 * 1024
-
-type Fila = Firmante & { clave: string }
-
-let siguiente = 0
-const conClave = (firmante: Firmante): Fila => ({ ...firmante, clave: `f${siguiente++}` })
-const sinClave = ({ nombre, cargo, imagenSha256 }: Fila): Firmante => ({
-  nombre: nombre.trim(),
-  cargo: cargo?.trim() || null,
-  imagenSha256,
-})
-
-function errorNombre(nombre: string) {
-  const limpio = nombre.trim()
-  if (!limpio) return 'Escribe el nombre de quien firma.'
-  if (limpio.length < 3) return 'El nombre debe tener al menos 3 caracteres.'
-  return null
-}
-
-/**
- * HU-57 (APO-262): quién firma los certificados de la empresa y cómo se ven.
- * El logo y los colores vienen de la empresa (HT-08); aquí solo los firmantes.
- */
 export function CertificadoConfigPage() {
-  const [filas, setFilas] = useState<Fila[] | null>(null)
-  const [guardadas, setGuardadas] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [intentoGuardar, setIntentoGuardar] = useState(false)
+  const cliente = useQueryClient()
+  const consultaCatalogo = firmasConsulta()
+  const catalogo = useQuery(consultaCatalogo)
+  const firmas = catalogo.data
+  const claveFirmantes = [...consultaCatalogo.queryKey, 'predeterminadas']
+  const configuracion = useQuery({ queryKey: claveFirmantes, queryFn: listarFirmantes })
+  const previa = useQuery({
+    queryKey: [...consultaCatalogo.queryKey, 'vista-previa-certificado'],
+    queryFn: vistaPrevia,
+  })
+  const [urlPrevia, setUrlPrevia] = useState<string>()
+  const [borrador, setBorrador] = useState<string[] | null>(null)
   const [guardando, setGuardando] = useState(false)
-  const [subiendo, setSubiendo] = useState<string | null>(null)
-  const [previa, setPrevia] = useState<string | null>(null)
-  const [cargandoPrevia, setCargandoPrevia] = useState(false)
-  const [errorPrevia, setErrorPrevia] = useState<string | null>(null)
-  const archivos = useRef<Record<string, HTMLInputElement | null>>({})
-
-  const cargarPrevia = useCallback(async () => {
-    setCargandoPrevia(true)
-    setErrorPrevia(null)
-    try {
-      const url = await vistaPrevia()
-      setPrevia((anterior) => {
-        if (anterior) URL.revokeObjectURL(anterior)
-        return url
-      })
-    } catch (e) {
-      setErrorPrevia(e instanceof Error ? e.message : 'No se pudo generar la vista previa.')
-    } finally {
-      setCargandoPrevia(false)
-    }
-  }, [])
+  const [errorGuardar, setErrorGuardar] = useState('')
+  const guardadas = configuracion.data?.firmaIds ?? []
+  const seleccion = borrador ?? guardadas
+  const seleccionLimpia = seleccion.filter(Boolean)
+  const hayCambios = JSON.stringify(seleccionLimpia) !== JSON.stringify(guardadas)
+  const incompletas = seleccionLimpia.some(
+    (id) => !firmas?.some((firma) => firma.id === id && firmaConfigurable(firma)),
+  )
+  const errorCarga = configuracion.error ?? catalogo.error
 
   useEffect(() => {
-    let vigente = true
-    void listarFirmantes()
-      .then(({ firmantes }) => {
-        if (!vigente) return
-        setFilas(firmantes.map(conClave))
-        setGuardadas(JSON.stringify(firmantes.map(conClave).map(sinClave)))
-      })
-      .catch((e) => {
-        if (vigente) {
-          setError(e instanceof Error ? e.message : 'No se pudieron cargar los firmantes.')
-        }
-      })
-    void cargarPrevia()
-    return () => {
-      vigente = false
-    }
-  }, [cargarPrevia])
-
-  useEffect(
-    () => () => {
-      if (previa) URL.revokeObjectURL(previa)
-    },
-    [previa],
-  )
-
-  const cambiar = (clave: string, cambio: Partial<Firmante>) =>
-    setFilas((lista) => lista?.map((f) => (f.clave === clave ? { ...f, ...cambio } : f)) ?? lista)
-
-  const mover = (indice: number, paso: -1 | 1) =>
-    setFilas((lista) => {
-      if (!lista) return lista
-      const copia = [...lista]
-      const [fila] = copia.splice(indice, 1)
-      copia.splice(indice + paso, 0, fila)
-      return copia
-    })
-
-  async function elegirImagen(clave: string, archivo: File | undefined) {
-    if (!archivo) return
-    if (!['image/png', 'image/jpeg'].includes(archivo.type)) {
-      notify.error('Formato no admitido', { message: 'La firma debe ser una imagen PNG o JPG.' })
-      return
-    }
-    if (archivo.size > FIRMA_MAX_BYTES) {
-      notify.error('Imagen muy pesada', { message: 'La imagen de la firma no puede superar 1 MB.' })
-      return
-    }
-    setSubiendo(clave)
-    try {
-      const { sha256 } = await subirFirma(archivo)
-      cambiar(clave, { imagenSha256: sha256 })
-    } catch (e) {
-      notify.error('No se pudo subir la firma', {
-        message: e instanceof Error ? e.message : 'Inténtalo de nuevo.',
-      })
-    } finally {
-      setSubiendo(null)
-    }
-  }
-
-  const actuales = filas ? JSON.stringify(filas.map(sinClave)) : ''
-  const hayCambios = !!filas && actuales !== guardadas
-  const errores = filas?.map((f) => errorNombre(f.nombre)) ?? []
+    if (!previa.data) return
+    const url = URL.createObjectURL(previa.data)
+    setUrlPrevia(url)
+    return () => URL.revokeObjectURL(url)
+  }, [previa.data])
 
   async function guardar() {
-    if (!filas) return
-    setIntentoGuardar(true)
-    if (errores.some(Boolean)) return
+    if (!hayCambios || incompletas || guardando) return
     setGuardando(true)
-    setError(null)
+    setErrorGuardar('')
     try {
-      const { firmantes } = await guardarFirmantes(filas.map(sinClave))
-      setFilas(firmantes.map(conClave))
-      setGuardadas(JSON.stringify(firmantes.map(conClave).map(sinClave)))
-      setIntentoGuardar(false)
-      notify.success('Firmantes guardados', 'Los próximos certificados saldrán con estas firmas.')
-      void cargarPrevia()
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudieron guardar los firmantes.')
+      const resultado = await guardarFirmantes(seleccionLimpia)
+      await cliente.cancelQueries({ queryKey: claveFirmantes })
+      cliente.setQueryData(claveFirmantes, resultado)
+      void cliente.invalidateQueries({ queryKey: consultaCatalogo.queryKey, exact: true })
+      setBorrador(null)
+      notify.success('Firmantes guardados', 'Los próximos certificados usarán esta selección.')
+      void previa.refetch()
+    } catch (causa) {
+      setErrorGuardar(
+        causa instanceof Error ? causa.message : 'No se pudieron guardar los firmantes.',
+      )
     } finally {
       setGuardando(false)
     }
@@ -167,7 +69,7 @@ export function CertificadoConfigPage() {
     <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Certificado">
       <PageHeader
         titulo="Certificado"
-        descripcion="Configura las firmas predeterminadas de la empresa. Se usan en los cursos que no tienen firmas propias."
+        descripcion="Elige las firmas predeterminadas para los cursos que no tienen firmas propias."
         accion={
           <Button asChild variante="outline">
             <a href="/admin/firmas" onClick={abrirEnAplicacion}>
@@ -176,197 +78,97 @@ export function CertificadoConfigPage() {
           </Button>
         }
       />
-
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <DataPanel
           titulo="Firmantes predeterminados"
-          contador={filas ? `${filas.length} de ${MAX_FIRMAS_CERTIFICADO}` : undefined}
+          contador={`${seleccionLimpia.length} de ${MAX_FIRMAS_CERTIFICADO}`}
           pie={
             <>
-              <p className="text-[12px] text-ds-text-secondary">
-                {hayCambios ? 'Tienes cambios sin guardar.' : 'Sin cambios pendientes.'}
-              </p>
-              <div className="flex gap-2.5">
-                {hayCambios && (
-                  <Button
-                    variante="ghost"
-                    disabled={guardando}
-                    onClick={() => {
-                      setFilas((JSON.parse(guardadas) as Firmante[]).map(conClave))
-                      setIntentoGuardar(false)
-                    }}
-                  >
-                    Descartar
-                  </Button>
-                )}
-                <Button
-                  onClick={() => void guardar()}
-                  cargando={guardando}
-                  disabled={!hayCambios || !!subiendo}
-                >
-                  Guardar cambios
+              {hayCambios && (
+                <Button variante="ghost" disabled={guardando} onClick={() => setBorrador(null)}>
+                  Descartar
                 </Button>
-              </div>
+              )}
+              <Button
+                onClick={() => void guardar()}
+                cargando={guardando}
+                disabled={!hayCambios || incompletas}
+              >
+                Guardar cambios
+              </Button>
             </>
           }
         >
-          <div className="flex flex-col gap-4 px-6 pb-6 pt-4">
-            {error && <Alerta>{error}</Alerta>}
-            <p className="flex gap-2 rounded-ds-control bg-ds-accent/5 px-3 py-2.5 text-[13px] text-ds-text-secondary">
-              <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-ds-accent" />
-              Los certificados ya emitidos no cambian: conservan las firmas con las que se
-              emitieron.
-            </p>
-
-            {filas === null && !error && (
-              <p role="status" className="text-[13px] text-ds-text-secondary">
-                Cargando firmantes…
-              </p>
+          <div className="grid gap-4 px-6 pb-6 pt-4">
+            {errorGuardar && <Alerta>{errorGuardar}</Alerta>}
+            {errorCarga && (
+              <ErrorCargaFirmas
+                error={errorCarga}
+                cargando={configuracion.isFetching || catalogo.isFetching}
+                hayDatos={Boolean(catalogo.data && configuracion.data)}
+                reintentar={() => {
+                  void configuracion.refetch()
+                  void catalogo.refetch()
+                }}
+              />
             )}
-
-            {filas?.length === 0 && (
-              <p className="rounded-ds-control border border-dashed border-ds-border px-4 py-6 text-center text-[13px] text-ds-text-secondary">
-                Aún no hay firmantes. Sin firmantes, el certificado lleva la razón social de tu
-                empresa como firma institucional.
-              </p>
+            {!errorCarga && (!catalogo.data || !configuracion.data) && (
+              <p role="status">Cargando firmantes…</p>
             )}
-
-            {filas?.map((fila, i) => {
-              const errorFila = intentoGuardar ? errores[i] : null
-              return (
-                <fieldset
-                  key={fila.clave}
-                  className="rounded-ds-card border border-ds-border p-4"
-                  aria-label={`Firmante ${i + 1}`}
-                >
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <legend className="text-[13px] font-semibold text-ds-text">
-                      Firmante {i + 1}
-                    </legend>
-                    <div className="flex gap-1">
-                      <IconButton
-                        tamano="sm"
-                        etiqueta="Subir"
-                        disabled={i === 0}
-                        onClick={() => mover(i, -1)}
-                      >
-                        <ArrowUp aria-hidden />
-                      </IconButton>
-                      <IconButton
-                        tamano="sm"
-                        etiqueta="Bajar"
-                        disabled={i === filas.length - 1}
-                        onClick={() => mover(i, 1)}
-                      >
-                        <ArrowDown aria-hidden />
-                      </IconButton>
-                      <IconButton
-                        tamano="sm"
-                        etiqueta={`Quitar firmante ${i + 1}`}
-                        onClick={() =>
-                          setFilas((lista) => lista?.filter((f) => f.clave !== fila.clave) ?? lista)
-                        }
-                      >
-                        <Trash2 aria-hidden />
-                      </IconButton>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <Field id={`${fila.clave}-nombre`} label="Nombre" error={errorFila}>
-                      <input
-                        id={`${fila.clave}-nombre`}
-                        className={claseControl}
-                        value={fila.nombre}
-                        maxLength={120}
-                        autoComplete="off"
-                        placeholder="Ej.: Ing. Carlos Rojas Díaz"
-                        onChange={(e) => cambiar(fila.clave, { nombre: e.target.value })}
-                      />
-                    </Field>
-                    <Field id={`${fila.clave}-cargo`} label="Cargo (opcional)">
-                      <input
-                        id={`${fila.clave}-cargo`}
-                        className={claseControl}
-                        value={fila.cargo ?? ''}
-                        maxLength={120}
-                        autoComplete="off"
-                        placeholder="Ej.: Gerente de Seguridad"
-                        onChange={(e) => cambiar(fila.clave, { cargo: e.target.value })}
-                      />
-                    </Field>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-3">
-                    <div className="flex h-16 w-44 items-center justify-center rounded-ds-control border border-ds-border bg-white">
-                      {fila.imagenSha256 ? (
-                        <img
-                          src={urlFirma(fila.imagenSha256)}
-                          alt={`Firma de ${fila.nombre || `firmante ${i + 1}`}`}
-                          className="max-h-14 max-w-40 object-contain"
-                        />
-                      ) : (
-                        <span className="text-[12px] text-ds-text-secondary">Sin imagen</span>
-                      )}
-                    </div>
-                    <input
-                      ref={(el) => {
-                        archivos.current[fila.clave] = el
-                      }}
-                      type="file"
-                      accept="image/png,image/jpeg"
-                      className="sr-only"
-                      tabIndex={-1}
-                      aria-label={`Imagen de la firma ${i + 1}`}
-                      onChange={(e) => {
-                        void elegirImagen(fila.clave, e.target.files?.[0])
-                        e.target.value = ''
-                      }}
-                    />
-                    <div className="flex flex-col gap-1.5">
-                      <Button
-                        variante="outline"
-                        cargando={subiendo === fila.clave}
-                        disabled={!!subiendo && subiendo !== fila.clave}
-                        onClick={() => archivos.current[fila.clave]?.click()}
-                      >
-                        <ImageUp aria-hidden />
-                        {fila.imagenSha256 ? 'Cambiar firma' : 'Subir firma'}
-                      </Button>
-                      {fila.imagenSha256 && (
-                        <Button
-                          variante="ghost"
-                          onClick={() => cambiar(fila.clave, { imagenSha256: null })}
-                        >
-                          <X aria-hidden />
-                          Quitar imagen
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                  <p className="mt-2 text-[12px] text-ds-text-secondary">
-                    PNG o JPG de hasta 1 MB, de preferencia con fondo blanco o transparente.
+            {firmas && configuracion.data && (
+              <>
+                {firmas.length === 0 && (
+                  <p className="text-sm text-ds-text-secondary">
+                    Registra un firmante en el catálogo para seleccionarlo aquí.
                   </p>
-                </fieldset>
-              )
-            })}
-
-            {filas && (
-              <Button
-                variante="outline"
-                className="self-start"
-                disabled={guardando || filas.length >= MAX_FIRMAS_CERTIFICADO}
-                onClick={() =>
-                  setFilas((lista) =>
-                    lista && lista.length < MAX_FIRMAS_CERTIFICADO
-                      ? [...lista, conClave({ nombre: '', cargo: null, imagenSha256: null })]
-                      : lista,
+                )}
+                {Array.from({ length: MAX_FIRMAS_CERTIFICADO }, (_, indice) => {
+                  const asignada = firmas.find(({ id }) => id === seleccion[indice])
+                  return (
+                    <div key={indice} className="flex flex-wrap items-end gap-3">
+                      <label className="grid min-w-36 flex-1 gap-1 text-sm font-medium">
+                        Firmante {indice + 1}
+                        <Select
+                          value={seleccion[indice] ?? ''}
+                          disabled={guardando}
+                          onChange={(evento) => {
+                            const siguiente = [...seleccion]
+                            siguiente[indice] = evento.target.value
+                            setBorrador(siguiente)
+                            setErrorGuardar('')
+                          }}
+                        >
+                          <option value="">Sin firma</option>
+                          {firmas
+                            .filter(({ id }) => id === seleccion[indice] || !seleccion.includes(id))
+                            .map((firma) => (
+                              <option
+                                key={firma.id}
+                                value={firma.id}
+                                disabled={!firmaConfigurable(firma)}
+                              >
+                                {firma.nombre}
+                                {firma.cargo ? ` · ${firma.cargo}` : ''}
+                              </option>
+                            ))}
+                        </Select>
+                      </label>
+                      {asignada && !asignada.sinImagen && (
+                        <img
+                          src={imagenFirmaUrl(asignada.id, undefined, catalogo.dataUpdatedAt)}
+                          alt={`Firma de ${asignada.nombre}`}
+                          className="h-10 w-20 rounded-ds-control border border-ds-border bg-white object-contain p-1"
+                        />
+                      )}
+                    </div>
                   )
-                }
-              >
-                <Plus aria-hidden />
-                Agregar firmante
-              </Button>
+                })}
+                {incompletas && (
+                  <Alerta>
+                    Completa el cargo y la imagen en el catálogo o quita la selección.
+                  </Alerta>
+                )}
+              </>
             )}
           </div>
         </DataPanel>
@@ -378,15 +180,15 @@ export function CertificadoConfigPage() {
             <>
               <Button
                 variante="ghost"
-                cargando={cargandoPrevia}
-                onClick={() => void cargarPrevia()}
+                cargando={previa.isFetching}
+                onClick={() => void previa.refetch()}
               >
                 <RefreshCw aria-hidden />
-                Actualizar
+                {previa.data ? 'Actualizar' : 'Generar vista previa'}
               </Button>
-              {previa && (
+              {urlPrevia && (
                 <a
-                  href={previa}
+                  href={urlPrevia}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ds-accent underline"
@@ -399,19 +201,14 @@ export function CertificadoConfigPage() {
           }
         >
           <div className="px-6 pb-6 pt-4">
-            {errorPrevia && <Alerta>{errorPrevia}</Alerta>}
-            {previa ? (
+            {previa.error && <Alerta>{previa.error.message}</Alerta>}
+            {previa.isPending && <p role="status">Generando vista previa…</p>}
+            {urlPrevia && (
               <iframe
                 title="Vista previa del certificado"
-                src={`${previa}#toolbar=0&navpanes=0&view=Fit`}
+                src={`${urlPrevia}#toolbar=0&navpanes=0&view=Fit`}
                 className="aspect-[1.414] w-full rounded-ds-control border border-ds-border bg-white"
               />
-            ) : (
-              !errorPrevia && (
-                <p role="status" className="text-[13px] text-ds-text-secondary">
-                  Generando vista previa…
-                </p>
-              )
             )}
           </div>
         </DataPanel>

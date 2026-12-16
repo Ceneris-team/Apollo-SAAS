@@ -12,6 +12,7 @@ import { Modal } from '../../../shared/components/ui/Modal'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { cn } from '../../../shared/lib/cn'
+import { useAvisoAlSalir } from '../../../shared/lib/navegacion'
 import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { notify } from '../../../shared/lib/toast'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
@@ -20,6 +21,7 @@ import {
   completarA100,
   decimal,
   diferenciaPesos,
+  mensajeDeFallo,
   normalizarPesos,
   notaSimulada,
   pesosProporcionales,
@@ -176,16 +178,19 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
   const [redondeo, setRedondeo] = useState<RedondeoNota>('DOS_DECIMALES')
   const [guardando, setGuardando] = useState(false)
   const [previa, setPrevia] = useState(false)
+  // DEF-144: «Volver a pesos iguales» borra los pesos guardados; se confirma antes.
+  const [confirmarIguales, setConfirmarIguales] = useState(false)
   // Lo último guardado (o propuesto al abrir): para saber si hay cambios sin guardar.
   const [base, setBase] = useState<{ valores: Record<string, string>; redondeo: RedondeoNota }>()
   // Simulador: cuántos elementos acierta cada actividad (por defecto, todos).
   const [aciertos, setAciertos] = useState<Record<string, number>>({})
 
   const aplicar = useCallback((datos: PesosNotaDto) => {
-    const inicial =
-      datos.pesos && !datos.error
-        ? Object.fromEntries(datos.actividades.map(({ id }) => [id, String(datos.pesos![id])]))
-        : pesosProporcionales(datos.actividades)
+    // DEF-142: sin pesos guardados se muestra el reparto con el que la API calcula hoy la nota.
+    const pesos = datos.pesos && !datos.error ? datos.pesos : datos.sinPesos
+    const inicial = Object.fromEntries(
+      datos.actividades.map(({ id }) => [id, decimal(pesos[id] ?? 0)]),
+    )
     setData(datos)
     setRedondeo(datos.redondeo)
     setValores(inicial)
@@ -199,7 +204,7 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
     materialApi<PesosNotaDto>(ruta, 'GET', undefined, control.signal)
       .then(aplicar)
       .catch((fallo: Error) => {
-        if (!control.signal.aborted) setError(fallo.message)
+        if (!control.signal.aborted) setError(mensajeDeFallo(fallo))
       })
     return () => control.abort()
   }, [permitido, ruta, aplicar])
@@ -214,13 +219,12 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
     [data, valores, aciertos, redondeo],
   )
 
-  // Avisa al cerrar o recargar la pestaña con cambios sin guardar.
-  useEffect(() => {
-    if (!sinGuardar || !editable) return
-    const avisar = (evento: BeforeUnloadEvent) => evento.preventDefault()
-    window.addEventListener('beforeunload', avisar)
-    return () => window.removeEventListener('beforeunload', avisar)
-  }, [sinGuardar, editable])
+  // DEF-145: avisa al salir (otra pestaña del curso, el menú, «Atrás», cerrar o recargar)
+  // con cambios sin guardar.
+  useAvisoAlSalir(
+    sinGuardar && editable,
+    'Tienes cambios sin guardar en los pesos de la nota. Si sales, se perderán. ¿Salir de todos modos?',
+  )
 
   async function guardar(pesos: Record<string, number> | null) {
     setGuardando(true)
@@ -228,11 +232,13 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
       aplicar(await materialApi<PesosNotaDto>(ruta, 'PUT', { pesos, redondeo }))
       notify.success(
         'Pesos guardados',
-        pesos ? 'La nota se calculará con estos porcentajes.' : 'Todas las preguntas pesan igual.',
+        pesos
+          ? 'La nota se calculará con estos porcentajes.'
+          : 'Cada pregunta y cada minijuego pesan igual.',
       )
     } catch (fallo) {
       notify.error('No se pudieron guardar los pesos', {
-        message: fallo instanceof Error ? fallo.message : undefined,
+        message: mensajeDeFallo(fallo),
       })
     } finally {
       setGuardando(false)
@@ -308,12 +314,13 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
                 ? 'Cambios sin guardar'
                 : data.pesos && !data.error
                   ? 'Guardado'
-                  : 'Sin guardar: hoy todas las preguntas pesan igual'}
+                  : 'Sin guardar: hoy cada pregunta y cada minijuego pesan igual'}
             </p>
             {!data.pesos && !sinGuardar && (
               <p className="text-sm text-ds-text-secondary">
-                Los valores de abajo son el reparto actual, donde cada pregunta y cada elemento de
-                un juego pesa lo mismo. Cámbialos y guarda para que cuenten.
+                Los valores de abajo son el reparto con el que se calcula hoy la nota: cada pregunta
+                y cada minijuego pesa lo mismo (un minijuego vale como una pregunta, tenga los
+                elementos que tenga). Cámbialos y guarda para que cuenten.
               </p>
             )}
             {editable && (
@@ -357,58 +364,69 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
                 const { nombre, icono: Icono } = TIPOS[actividad.tipo]
                 const texto = valores[actividad.id] ?? ''
                 return (
+                  // DEF-146: el nombre va en su propia línea; los controles, debajo si no caben.
                   <li
                     key={actividad.id}
-                    className="flex flex-wrap items-center gap-3 rounded-ds-control border border-ds-border px-3 py-2"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-ds-control border border-ds-border px-3 py-2"
                   >
-                    <Icono aria-hidden className="size-5 shrink-0 text-ds-accent" />
-                    <div className="min-w-0 flex-1">
-                      <label
-                        htmlFor={`peso-${actividad.id}`}
-                        className="block break-words font-medium"
-                      >
-                        {actividad.titulo}
-                      </label>
-                      <span className="text-sm text-ds-text-secondary">
-                        {nombre} · {actividad.elementos}{' '}
-                        {actividad.tipo === 'JUEGO' ? 'elementos' : 'preguntas'}
+                    <div className="flex min-w-0 basis-full items-start gap-3 sm:basis-60 sm:flex-1">
+                      <Icono aria-hidden className="mt-0.5 size-5 shrink-0 text-ds-accent" />
+                      <div className="min-w-0 flex-1">
+                        <label
+                          htmlFor={`peso-${actividad.id}`}
+                          className="block break-words font-medium"
+                        >
+                          {actividad.titulo}
+                        </label>
+                        <span className="text-sm text-ds-text-secondary">
+                          {nombre} · {actividad.elementos}{' '}
+                          {actividad.tipo === 'JUEGO' ? 'elementos' : 'preguntas'}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
+                      {valido(texto) && (
+                        <span className="text-sm text-ds-text-secondary">
+                          vale hasta {puntosDePeso(texto)} pts
+                        </span>
+                      )}
+                      {editable && completarA100(valores, actividad.id) !== null && (
+                        <button
+                          type="button"
+                          aria-label={`Poner el resto en ${actividad.titulo}`}
+                          title="Ajusta este peso para que todo sume 100 %"
+                          disabled={guardando}
+                          onClick={() =>
+                            setValores({
+                              ...valores,
+                              [actividad.id]: completarA100(valores, actividad.id)!,
+                            })
+                          }
+                          className="text-sm font-medium text-ds-accent underline-offset-4 hover:underline"
+                        >
+                          Completar a 100 %
+                        </button>
+                      )}
+                      <span className="flex items-center gap-1">
+                        <input
+                          id={`peso-${actividad.id}`}
+                          inputMode="decimal"
+                          value={texto}
+                          readOnly={!editable}
+                          disabled={guardando}
+                          aria-invalid={!valido(texto)}
+                          // DEF-147: un solo separador decimal, la coma.
+                          onChange={(e) =>
+                            setValores({
+                              ...valores,
+                              [actividad.id]: e.target.value.replace('.', ','),
+                            })
+                          }
+                          className={cn(claseControl, 'w-24 text-right')}
+                        />
+                        <span aria-hidden>%</span>
                       </span>
                     </div>
-                    {valido(texto) && (
-                      <span className="text-sm text-ds-text-secondary">
-                        vale hasta {puntosDePeso(texto)} pts
-                      </span>
-                    )}
-                    {editable && completarA100(valores, actividad.id) !== null && (
-                      <button
-                        type="button"
-                        aria-label={`Poner el resto en ${actividad.titulo}`}
-                        title="Ajusta este peso para que todo sume 100 %"
-                        disabled={guardando}
-                        onClick={() =>
-                          setValores({
-                            ...valores,
-                            [actividad.id]: completarA100(valores, actividad.id)!,
-                          })
-                        }
-                        className="text-sm font-medium text-ds-accent underline-offset-4 hover:underline"
-                      >
-                        Completar a 100 %
-                      </button>
-                    )}
-                    <span className="flex items-center gap-1">
-                      <input
-                        id={`peso-${actividad.id}`}
-                        inputMode="decimal"
-                        value={texto}
-                        readOnly={!editable}
-                        disabled={guardando}
-                        aria-invalid={!valido(texto)}
-                        onChange={(e) => setValores({ ...valores, [actividad.id]: e.target.value })}
-                        className={cn(claseControl, 'w-24 text-right')}
-                      />
-                      <span aria-hidden>%</span>
-                    </span>
                   </li>
                 )
               })}
@@ -480,7 +498,7 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
                     type="button"
                     variante="outline"
                     disabled={guardando}
-                    onClick={() => void guardar(null)}
+                    onClick={() => setConfirmarIguales(true)}
                   >
                     Volver a pesos iguales
                   </Button>
@@ -488,6 +506,43 @@ export function PesosNotaPage({ cursoId }: { cursoId: string }) {
               </div>
             )}
           </aside>
+          <Modal
+            abierto={confirmarIguales}
+            onCerrar={() => {
+              if (!guardando) setConfirmarIguales(false)
+            }}
+            titulo="¿Volver a pesos iguales?"
+            subtitulo="Se borrarán los pesos guardados y la nota se calculará con cada pregunta y cada minijuego pesando lo mismo. Esta acción no se puede deshacer."
+            ancho={480}
+            cierreLigero={!guardando}
+            footer={
+              <>
+                <Button
+                  type="button"
+                  variante="secondary"
+                  bloque
+                  disabled={guardando}
+                  onClick={() => setConfirmarIguales(false)}
+                >
+                  Cancelar
+                </Button>
+                <Button
+                  type="button"
+                  variante="danger"
+                  bloque
+                  cargando={guardando}
+                  onClick={async () => {
+                    await guardar(null)
+                    setConfirmarIguales(false)
+                  }}
+                >
+                  Borrar pesos
+                </Button>
+              </>
+            }
+          >
+            {null}
+          </Modal>
           <Modal
             abierto={previa}
             onCerrar={() => {

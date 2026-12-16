@@ -10,6 +10,7 @@ import { Button } from '../../shared/components/ui/Button'
 import { Alerta, Select } from '../../shared/components/ui/Field'
 import { abrirEnAplicacion } from '../../shared/lib/navegacion'
 import { ErrorCargaFirmas } from './ErrorCargaFirmas'
+import { firmaConfigurable } from './firmas.types'
 import {
   configuracionCertificado,
   configuracionCertificadoConsulta,
@@ -73,12 +74,16 @@ function Formulario({
   const [firmasEditadas, setFirmasEditadas] = useState<string[] | null>(null)
   const fecha = fechaEditada ?? inicial.fechaLimite ?? ''
   const seleccion = firmasEditadas ?? inicial.firmaIds.slice(0, MAX_FIRMAS_CERTIFICADO)
+  const firmasIncompletas = seleccion.some(
+    (id) => id && !firmas.some((firma) => firma.id === id && firmaConfigurable(firma)),
+  )
   const [guardando, setGuardando] = useState(false)
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
 
   async function guardar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
+    if (firmasIncompletas) return
     setGuardando(true)
     setMensaje('')
     setError('')
@@ -160,14 +165,18 @@ function Formulario({
                     {firmas
                       .filter(({ id }) => seleccion[i] === id || !seleccion.includes(id))
                       .map((firma) => (
-                        <option key={firma.id} value={firma.id}>
+                        <option
+                          key={firma.id}
+                          value={firma.id}
+                          disabled={!firmaConfigurable(firma)}
+                        >
                           {firma.nombre}
                           {firma.cargo ? ` · ${firma.cargo}` : ''}
                         </option>
                       ))}
                   </Select>
                 </label>
-                {asignada && (
+                {asignada && !asignada.sinImagen && (
                   <img
                     src={imagenFirmaUrl(asignada.id, empresaId, versionCatalogo)}
                     alt={`Firma de ${asignada.nombre}`}
@@ -190,7 +199,10 @@ function Formulario({
           </a>
         )}
       </fieldset>
-      <Button type="submit" className="w-fit" cargando={guardando}>
+      {firmasIncompletas && (
+        <Alerta>Completa las firmas seleccionadas en el catálogo o quítalas para guardar.</Alerta>
+      )}
+      <Button type="submit" className="w-fit" cargando={guardando} disabled={firmasIncompletas}>
         Guardar fecha y firmas
       </Button>
       {mensaje && <p role="status">{mensaje}</p>}

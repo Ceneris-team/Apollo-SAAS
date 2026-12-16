@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import { MAX_FIRMAS_CERTIFICADO } from '@apollo/schemas';
 import type { ConfiguracionCertificadoCursoDto } from '@apollo/shared/src/dtos/firmas.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
+import { comprobarFirmasConfigurables } from '../certificados/firmantes';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { hoyEnPeru } from '../sedes/sedes.service';
@@ -19,7 +20,10 @@ import {
 } from './asignaciones/asignaciones.service';
 
 const datosFirma = { id: true, nombre: true, cargo: true } as const;
-const seleccionFirma = { ...datosFirma, _count: { select: { cursos: true } } } as const;
+const seleccionFirma = {
+  ...datosFirma,
+  _count: { select: { cursos: true, predeterminadas: true } },
+} as const;
 type DatosFirma = Pick<Prisma.FirmaCertificadoCreateInput, 'nombre' | 'cargo'>;
 export const FIRMA_CATALOGO_MAX_BYTES = 2 * 1024 * 1024;
 
@@ -66,7 +70,17 @@ export class CertificadosConfiguracionService {
       select: seleccionFirma,
       orderBy: [{ nombre: 'asc' }, { id: 'asc' }],
     });
-    return firmas.map(({ _count, ...firma }) => ({ ...firma, cursos: _count.cursos }));
+    const sinImagen = await this.db.firmaCertificado.findMany({
+      where: { empresaId, imagen: null },
+      select: { id: true },
+    });
+    const idsSinImagen = new Set(sinImagen.map(({ id }) => id));
+    return firmas.map(({ _count, ...firma }) => ({
+      ...firma,
+      cursos: _count.cursos,
+      ...(idsSinImagen.has(firma.id) ? { sinImagen: true } : {}),
+      ...(_count.predeterminadas ? { predeterminada: true } : {}),
+    }));
   }
 
   async guardarFirma(
@@ -76,6 +90,7 @@ export class CertificadosConfiguracionService {
     archivo?: Express.Multer.File,
   ) {
     const empresaId = this.empresa(sesion, empresa);
+    if (!datos.cargo.trim()) throw new BadRequestException('Ingresa el cargo del firmante.');
     if (!archivo) throw new BadRequestException('Adjunta la imagen de la firma.');
     if (!(await this.db.empresa.findUnique({ where: { id: empresaId }, select: { id: true } })))
       throw new NotFoundException('No se encontró la empresa.');
@@ -97,6 +112,15 @@ export class CertificadosConfiguracionService {
     if (datos.nombre === undefined && datos.cargo === undefined && !archivo) {
       throw new BadRequestException('Ingresa un cambio para guardar la firma.');
     }
+    const anterior = await this.db.firmaCertificado.findFirst({
+      where: { id, empresaId },
+      select: { cargo: true, imagen: true },
+    });
+    if (!anterior) throw new NotFoundException('No se encontró la firma.');
+    if (!(datos.cargo ?? anterior.cargo).trim())
+      throw new BadRequestException('Ingresa el cargo del firmante.');
+    if (!archivo && !anterior.imagen?.length)
+      throw new BadRequestException('Adjunta la imagen de la firma.');
     const imagen = archivo ? await normalizarImagen(archivo) : undefined;
     const resultado = await this.db.firmaCertificado.updateMany({
       where: { id, empresaId },
@@ -111,7 +135,7 @@ export class CertificadosConfiguracionService {
       where: { id, empresaId: this.empresa(sesion, empresa) },
       select: { imagen: true },
     });
-    if (!firma) throw new NotFoundException('No se encontró la firma.');
+    if (!firma?.imagen) throw new NotFoundException('No se encontró la imagen de la firma.');
     return firma.imagen;
   }
 
@@ -123,7 +147,7 @@ export class CertificadosConfiguracionService {
     } catch (error) {
       if (esErrorDeReferencia(error))
         throw new ConflictException(
-          'Quita la firma de los cursos que la utilizan antes de eliminarla.',
+          'Quita la firma de los cursos o de las firmas predeterminadas antes de eliminarla.',
         );
       throw error;
     }
@@ -169,13 +193,7 @@ export class CertificadosConfiguracionService {
         if (!curso) throw new NotFoundException('No se encontró el curso.');
         if (fechaLimite && fechaLimite !== curso.fechaLimite && fechaLimite < hoyEnPeru(new Date()))
           throw new BadRequestException(MSJ_FECHA_PASADA);
-        if (firmaIds.length) {
-          const cantidad = await tx.firmaCertificado.count({
-            where: { empresaId, id: { in: firmaIds } },
-          });
-          if (cantidad !== firmaIds.length)
-            throw new BadRequestException('Alguna firma no está disponible para esta empresa.');
-        }
+        await comprobarFirmasConfigurables(tx, empresaId, firmaIds);
         await tx.capacitacion.update({
           where: { id },
           data: { fechaLimite: fechaLimite ? new Date(`${fechaLimite}T00:00:00Z`) : null },

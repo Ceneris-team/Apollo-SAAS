@@ -240,14 +240,16 @@ describe('certificados inmutables (PostgreSQL)', () => {
           alto: 1,
         },
       });
-      await tx.firmanteCertificado.create({
+      const firma = await tx.firmaCertificado.create({
         data: {
           empresaId: empresa.id,
-          orden: 1,
           nombre: 'Firmante',
-          imagenSha256: sha,
-          actualizadoPorId: usuario.id,
+          cargo: 'Dirección',
+          imagen: new Uint8Array([1, 2, 3]),
         },
+      });
+      await tx.firmanteCertificado.create({
+        data: { empresaId: empresa.id, firmaId: firma.id, orden: 1, actualizadoPorId: usuario.id },
       });
       expect(
         await intentar(tx, `UPDATE imagenes_firma SET ancho = 2 WHERE sha256 = '${sha}'`),
@@ -258,14 +260,14 @@ describe('certificados inmutables (PostgreSQL)', () => {
       expect(
         await intentar(
           tx,
-          `UPDATE firmantes_certificado SET nombre = 'Otro', imagen_sha256 = NULL WHERE empresa_id = '${empresa.id}'`,
+          `UPDATE firmas_certificado SET nombre = 'Otro' WHERE id = '${firma.id}'`,
         ),
       ).toBeNull();
       expect(
         await intentar(
           tx,
-          `INSERT INTO firmantes_certificado (id, empresa_id, orden, nombre, actualizado_por_id)
-           VALUES (gen_random_uuid(), '${empresa.id}', 4, 'Cuarto', '${usuario.id}')`,
+          `INSERT INTO firmantes_certificado (id, empresa_id, orden, firma_id, actualizado_por_id)
+           VALUES (gen_random_uuid(), '${empresa.id}', 3, '${firma.id}', '${usuario.id}')`,
         ),
       ).toContain('firmantes_certificado_orden_check');
     });
@@ -529,7 +531,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
     });
   });
 
-  it('HU-56: un certificado nuevo copia solo los dos primeros firmantes de una empresa con tres históricos', async () => {
+  it('HU-56: copia dos firmas reutilizables de un catálogo de tres y conserva la copia emitida', async () => {
     await enTransaccionDeshecha(async (tx) => {
       const { empresa, usuario } = await sembrar(tx, 'MaxFirmas');
       const curso = await tx.capacitacion.create({
@@ -543,12 +545,21 @@ describe('certificados inmutables (PostgreSQL)', () => {
           intentos: 1,
         },
       });
+      const catalogo = await tx.firmaCertificado.createManyAndReturn({
+        data: [1, 2, 3].map((orden) => ({
+          empresaId: empresa.id,
+          nombre: 'Firmante ' + orden,
+          cargo: 'Cargo ' + orden,
+          imagen: new Uint8Array([orden]),
+        })),
+      });
+      catalogo.sort((a, b) => a.nombre.localeCompare(b.nombre));
       await tx.firmanteCertificado.createMany({
-        data: [3, 1, 2].map((orden) => ({
+        data: catalogo.slice(0, 2).map((firma, indice) => ({
           empresaId: empresa.id,
           actualizadoPorId: usuario.id,
-          orden,
-          nombre: 'Firmante ' + orden,
+          orden: indice + 1,
+          firmaId: firma.id,
         })),
       });
       const codigo = await emitirCertificado(tx, {
@@ -563,15 +574,19 @@ describe('certificados inmutables (PostgreSQL)', () => {
         },
         nota: 18,
       });
+      await tx.firmaCertificado.update({
+        where: { id: catalogo[0].id },
+        data: { nombre: 'Nombre actualizado' },
+      });
       const { firmas } = await tx.certificado.findUniqueOrThrow({
         where: { codigo },
         select: { firmas: true },
       });
       expect(firmas).toEqual([
-        { nombre: 'Firmante 1', cargo: null, imagenSha256: null },
-        { nombre: 'Firmante 2', cargo: null, imagenSha256: null },
+        { nombre: 'Firmante 1', cargo: 'Cargo 1', imagenUrl: 'data:image/png;base64,AQ==' },
+        { nombre: 'Firmante 2', cargo: 'Cargo 2', imagenUrl: 'data:image/png;base64,Ag==' },
       ]);
-      expect(await tx.firmanteCertificado.count({ where: { empresaId: empresa.id } })).toBe(3);
+      expect(await tx.firmaCertificado.count({ where: { empresaId: empresa.id } })).toBe(3);
     });
   });
 

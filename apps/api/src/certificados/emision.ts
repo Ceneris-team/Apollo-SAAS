@@ -3,6 +3,7 @@ import { MAX_FIRMAS_CERTIFICADO, z } from '@apollo/schemas';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import { bloquearDatosIdentidad } from '../auth/vigencia-identidad';
 import type { Certificado, Prisma } from '../generated/prisma/client';
+import { datosFirmaParaCertificado, firmaParaCertificado } from './firmantes';
 
 /**
  * Formato de las firmas guardadas. Los certificados emitidos antes de HU-56
@@ -101,13 +102,9 @@ export async function firmasDelCurso(
     where: { capacitacionId: cursoId, empresaId },
     orderBy: { orden: 'asc' },
     take: MAX_FIRMAS_CERTIFICADO,
-    select: { firma: { select: { nombre: true, cargo: true, imagen: true } } },
+    select: { firma: { select: datosFirmaParaCertificado } },
   });
-  return firmas.map(({ firma }) => ({
-    nombre: firma.nombre,
-    ...(firma.cargo ? { cargo: firma.cargo } : {}),
-    imagenUrl: `data:image/png;base64,${Buffer.from(firma.imagen).toString('base64')}`,
-  }));
+  return firmas.flatMap(({ firma }) => firmaParaCertificado(firma));
 }
 
 /** Dentro de la aprobación vigente, con el bloqueo del trabajador ya adquirido. */
@@ -189,7 +186,7 @@ export async function emitirCertificado(
           firmantesCertificado: {
             orderBy: { orden: 'asc' },
             take: MAX_FIRMAS_CERTIFICADO,
-            select: { nombre: true, cargo: true, imagenSha256: true },
+            select: { firma: { select: datosFirmaParaCertificado } },
           },
         },
       },
@@ -213,11 +210,7 @@ export async function emitirCertificado(
       empresaColorAcento: usuario.empresa.colorAcento,
       firmas: entrada.firmasCurso?.length
         ? entrada.firmasCurso
-        : usuario.empresa.firmantesCertificado.map(({ nombre, cargo, imagenSha256 }) => ({
-            nombre,
-            cargo,
-            imagenSha256,
-          })),
+        : usuario.empresa.firmantesCertificado.flatMap(({ firma }) => firmaParaCertificado(firma)),
       plantillaVersion: PLANTILLA_CERTIFICADO_VERSION,
     },
     select: { codigo: true },
