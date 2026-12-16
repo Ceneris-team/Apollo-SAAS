@@ -677,9 +677,10 @@ model FirmaCertificado {
   empresaId  String @map("empresa_id") @db.Uuid
   nombre     String @db.VarChar(150)
   cargo      String @db.VarChar(150)
-  imagen     Bytes
+  imagen     Bytes?
   empresa    Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   cursos     FirmaCapacitacion[]
+  predeterminadas FirmanteCertificado[]
 
   @@unique([empresaId, id])
   @@map("firmas_certificado")
@@ -1247,29 +1248,26 @@ model ImagenFirma {
   creadaEn  DateTime @default(now()) @map("creada_en") @db.Timestamptz(6)
 
   empresa   Empresa               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  firmantes FirmanteCertificado[]
 
   @@id([empresaId, sha256])
   @@map("imagenes_firma")
 }
 
-/// HU-57 (APO-262): quienes firman los certificados de la empresa (orden 1 a 3).
-/// Se copian en cada certificado al emitirlo.
+/// Firmas predeterminadas de la empresa, seleccionadas del catálogo.
 model FirmanteCertificado {
   id               String   @id @default(uuid()) @db.Uuid
   empresaId        String   @map("empresa_id") @db.Uuid
   orden            Int      @db.SmallInt
-  nombre           String   @db.VarChar(120)
-  cargo            String?  @db.VarChar(120)
-  imagenSha256     String?  @map("imagen_sha256") @db.Char(64)
+  firmaId          String   @map("firma_id") @db.Uuid
   actualizadoPorId String   @map("actualizado_por_id") @db.Uuid
   actualizadoEn    DateTime @default(now()) @map("actualizado_en") @db.Timestamptz(6)
 
   empresa        Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
-  imagen         ImagenFirma? @relation(fields: [empresaId, imagenSha256], references: [empresaId, sha256], onDelete: Restrict, onUpdate: Restrict)
+  firma          FirmaCertificado @relation(fields: [empresaId, firmaId], references: [empresaId, id], onDelete: Restrict)
   actualizadoPor Usuario      @relation(fields: [actualizadoPorId], references: [id], onDelete: Restrict)
 
   @@unique([empresaId, orden])
+  @@unique([empresaId, firmaId])
   @@map("firmantes_certificado")
 }
 
