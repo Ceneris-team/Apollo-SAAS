@@ -20,4 +20,4 @@
 
 ## Migración
 
-`20261215150000_hu53_evaluacion_final`: agrega `capacitaciones.preguntas_evaluacion` y `avances_capacitacion.examen` / `examen_anterior`.
+`20261216100000_hu53_evaluacion_final`: agrega `capacitaciones.preguntas_evaluacion` y `avances_capacitacion.examen` / `examen_anterior`.

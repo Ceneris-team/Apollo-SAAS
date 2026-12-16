@@ -1,5 +1,6 @@
 import {
   Body,
+  BadRequestException,
   Controller,
   Delete,
   Get,
@@ -13,13 +14,17 @@ import {
   Query,
   StreamableFile,
   UploadedFile,
+  UseFilters,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { MAX_FIRMAS_CERTIFICADO, z } from '@apollo/schemas';
-import { BadRequestException } from '@nestjs/common';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
-import { CertificadosConfiguracionService } from './certificados-configuracion.service';
+import { FirmaTamanoFilter } from '../certificados/firma-tamano.filter';
+import {
+  CertificadosConfiguracionService,
+  FIRMA_CATALOGO_MAX_BYTES,
+} from './certificados-configuracion.service';
 
 const datosFirma = z
   .object({
@@ -36,7 +41,10 @@ const configuracionCurso = z
     firmaIds: z.array(z.string().uuid()).max(MAX_FIRMAS_CERTIFICADO),
   })
   .strict();
-const archivoFirma = FileInterceptor('imagen', { limits: { fileSize: 2 * 1024 * 1024, files: 1 } });
+const archivoFirma = FileInterceptor('imagen', {
+  limits: { fileSize: FIRMA_CATALOGO_MAX_BYTES, files: 1, fields: 2 },
+});
+const tamanoFirma = new FirmaTamanoFilter('La imagen de la firma no puede superar los 2 MB.');
 const empresaOpcional = new ParseUUIDPipe({ optional: true });
 
 @Controller()
@@ -55,6 +63,7 @@ export class CertificadosConfiguracionController {
   }
 
   @Post('firmas')
+  @UseFilters(tamanoFirma)
   @UseInterceptors(archivoFirma)
   crear(
     @UsuarioActual() sesion: UsuarioSesion,
@@ -68,6 +77,7 @@ export class CertificadosConfiguracionController {
   }
 
   @Patch('firmas/:id')
+  @UseFilters(tamanoFirma)
   @UseInterceptors(archivoFirma)
   editar(
     @UsuarioActual() sesion: UsuarioSesion,
@@ -76,13 +86,14 @@ export class CertificadosConfiguracionController {
     @Body() cuerpo: unknown,
     @UploadedFile() imagen?: Express.Multer.File,
   ) {
-    const datos = datosFirma.safeParse(cuerpo);
+    const datos = datosFirma.partial().safeParse(cuerpo);
     if (!datos.success) throw new BadRequestException('Revisa el nombre y el cargo de la firma.');
-    return this.servicio.guardarFirma(sesion, empresa, datos.data, imagen, id);
+    return this.servicio.editarFirma(sesion, id, empresa, datos.data, imagen);
   }
 
   @Get('firmas/:id/imagen')
   @Header('Cache-Control', 'private, no-store')
+  @Header('Content-Security-Policy', "default-src 'none'; sandbox")
   @Header('X-Content-Type-Options', 'nosniff')
   async imagen(
     @UsuarioActual() sesion: UsuarioSesion,

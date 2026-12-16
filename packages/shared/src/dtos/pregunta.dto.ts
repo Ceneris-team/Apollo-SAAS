@@ -9,6 +9,48 @@ export interface OpcionPreguntaDto {
   correcta: boolean
 }
 
+export interface FuentePreguntaResumenDto {
+  tipo: 'VIDEO' | 'DIAPOSITIVA' | 'MANUAL'
+  etiqueta: string
+  capsulaId: string | null
+  materialId?: string | null
+  numero?: number | null
+  desde?: number | null
+  hasta?: number | null
+  segundo?: number | null
+  inicioSeg?: number | null
+  finSeg?: number | null
+  texto?: string | null
+  aproximada?: boolean
+}
+
+export interface FuentePreguntaDetalleDto {
+  tipo: 'VIDEO' | 'DIAPOSITIVA' | 'MANUAL'
+  etiqueta: string
+  aproximada?: boolean
+  capsula?: { id: string; titulo: string } | null
+  video?: {
+    materialId: string
+    inicioSeg: number
+    finSeg: number
+    segundo: number | null
+    fraseOrigen: string | null
+    segmentos: Array<{ inicioSeg: number; finSeg: number; texto: string; resaltado: boolean }>
+  } | null
+  diapositiva?: {
+    materialId: string
+    numero: number | null
+    desde: number
+    hasta: number | null
+    totalPaginas: number | null
+    lqip: string | null
+    ancho: number | null
+    alto: number | null
+    url: string | null
+    texto: string | null
+  } | null
+}
+
 export interface PreguntaDto {
   id: string
   tipo: TipoPregunta
@@ -16,12 +58,16 @@ export interface PreguntaDto {
   enunciado: string
   opciones: OpcionPreguntaDto[]
   explicacion: string
-  /** Cápsula de video o pantalla propia; null si la pregunta está suelta en el banco. */
+  /** Cápsula de video, diapositivas o pantalla propia; null si la pregunta está suelta en el banco. */
   capsulaId: string | null
   /** Segundo absoluto del material de video (dentro del fragmento de la cápsula). */
   segundo: number | null
   orden: number
   actualizadoEn: string
+  fuente?: FuentePreguntaResumenDto | null
+  regeneraciones?: number
+  editadaPorHumano?: boolean
+  revisada?: boolean
 }
 
 /** Cápsula de video a la que se puede anclar una pregunta. */
@@ -32,6 +78,17 @@ export interface CapsulaVideoParaPreguntaDto {
   inicioSeg: number
   finSeg: number
   material: { id: string; nombre: string }
+}
+
+/** Cápsula de diapositivas con material (PDF/PPTX) a la que puede pertenecer una pregunta IA. */
+export interface CapsulaDiapositivasParaPreguntaDto {
+  id: string
+  titulo: string
+  orden: number
+  materialId: string
+  desde: number
+  hasta: number | null
+  material: { id: string; nombre: string } | null
 }
 
 export interface LimitesPreguntasDto {
@@ -51,6 +108,14 @@ export interface PreguntasDto {
   preguntas: PreguntaDto[]
   capsulasVideo: CapsulaVideoParaPreguntaDto[]
   capsulasPantalla?: { id: string; titulo: string; orden: number }[]
+  capsulasDiapositivas?: CapsulaDiapositivasParaPreguntaDto[]
+  iaDisponible?: boolean
+  iaMotivo?: string | null
+}
+
+export interface RegenerarPreguntaDto {
+  version: number
+  instruccion?: string
 }
 
 /**

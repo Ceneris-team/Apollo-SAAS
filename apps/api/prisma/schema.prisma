@@ -355,9 +355,10 @@ model EnvioIdentidad {
   usuarioId      String                   @map("usuario_id") @db.Uuid
   version        String
   consentimiento ConsentimientoBiometrico @relation(fields: [empresaId, usuarioId, version], references: [empresaId, usuarioId, version], onDelete: Cascade)
-  anverso        Bytes
-  reverso        Bytes
-  selfie         Bytes
+  anverso        Bytes?
+  reverso        Bytes?
+  selfie         Bytes?
+  objetoId       String?                  @map("objeto_id") @db.Uuid
   enviadoEn      DateTime                 @default(now()) @map("enviado_en") @db.Timestamptz(3)
   estado         EstadoIdentidad          @default(PENDIENTE)
   motivoRechazo  String?                  @map("motivo_rechazo")
@@ -382,6 +383,27 @@ model VerificacionIdentidad {
   @@id([empresaId, usuarioId, version, enviadoEn])
   @@index([verificadoPorId])
   @@map("verificaciones_identidad")
+}
+
+enum CampoFotoIdentidad {
+  anverso
+  reverso
+  selfie
+}
+
+/// Guarda el acceso aunque las fotos se sustituyan o el usuario se elimine.
+model AccesoFotoIdentidad {
+  id           String            @id @default(uuid()) @db.Uuid
+  empresaId    String            @map("empresa_id") @db.Uuid
+  usuarioId    String            @map("usuario_id") @db.Uuid
+  actorId      String            @map("actor_id") @db.Uuid
+  version      String
+  enviadoEn    DateTime          @map("enviado_en") @db.Timestamptz(3)
+  foto         CampoFotoIdentidad
+  consultadoEn DateTime          @default(now()) @map("consultado_en") @db.Timestamptz(3)
+
+  @@index([empresaId, usuarioId, consultadoEn])
+  @@map("accesos_fotos_identidad")
 }
 
 enum RegionPerfil {
@@ -922,7 +944,6 @@ model Capsula {
   creadoPor       Usuario               @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
   preguntas       Pregunta[]
   avances         AvanceCapsula[]
-  eventosAprendizaje EventoAprendizaje[]
 
   @@index([empresaId])
   @@index([capacitacionId, orden])
@@ -1001,13 +1022,17 @@ model Pregunta {
   segundo        Float?
   /// Posición 1..n dentro del banco.
   orden          Int
+  /// HU-25: origen exacto de la pregunta IA ({ tipo:'VIDEO', inicioSeg, finSeg, texto? } | { tipo:'DIAPOSITIVA', materialId, numero?, desde?, hasta? }).
+  fuente         Json?
+  regeneraciones Int            @default(0)
+  editadaPorHumano Boolean      @default(false) @map("editada_por_humano")
+  revisada       Boolean        @default(false)
   creadoEn       DateTime       @default(now()) @map("creado_en")
   actualizadoEn  DateTime       @updatedAt @map("actualizado_en")
   empresa        Empresa        @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   capacitacion   Capacitacion   @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   capsula        Capsula?       @relation(fields: [capsulaId], references: [id], onDelete: Restrict)
   creadoPor      Usuario        @relation(fields: [creadoPorId], references: [id], onDelete: Restrict)
-  eventosAprendizaje EventoAprendizaje[]
 
   @@index([empresaId])
   @@index([capacitacionId, orden])
@@ -1239,11 +1264,14 @@ model FirmanteCertificado {
 enum TipoEventoAprendizaje {
   /// El trabajador respondió una pregunta dentro del video (cada envío, también los reintentos).
   RESPUESTA_PREGUNTA_VIDEO
+  VIDEO_VISTO
+  DIAPOSITIVA_VISTA
+  RESPUESTA_PREGUNTA
+  JUEGO_TERMINADO
+  CURSO_CALIFICADO
 }
 
-/// HU-46 (CA3): hechos del aprendizaje del trabajador. Solo se insertan filas:
-/// el servicio nunca las actualiza ni las borra. Si se borra la pregunta o la
-/// cápsula, el evento queda con su copia del enunciado.
+/// Registro inmutable con identificadores históricos del contenido.
 model EventoAprendizaje {
   id               String                @id @default(uuid()) @db.Uuid
   empresaId        String                @map("empresa_id") @db.Uuid
@@ -1252,22 +1280,21 @@ model EventoAprendizaje {
   capsulaId        String?               @map("capsula_id") @db.Uuid
   preguntaId       String?               @map("pregunta_id") @db.Uuid
   tipo             TipoEventoAprendizaje
-  /// La genera el cliente: un mismo envío reintentado por la red no duplica el evento.
-  clave            String                @db.Uuid
-  opcionesElegidas String[]              @map("opciones_elegidas")
-  correcta         Boolean
+  /// Las respuestas de video usan una clave de idempotencia del cliente.
+  clave            String                @default(uuid()) @db.Uuid
+  datos            Json?
+  opcionesElegidas String[]              @default([]) @map("opciones_elegidas")
+  correcta         Boolean               @default(false)
   /// 1 = primer intento del trabajador en esta pregunta dentro del intento del curso (cuenta para la nota).
-  numeroIntento    Int                   @map("numero_intento")
+  numeroIntento    Int                   @default(1) @map("numero_intento")
   /// Segundo absoluto del material donde está anclada la pregunta.
   segundoVideo     Float?                @map("segundo_video")
-  versionPreguntas Int                   @map("version_preguntas")
-  enunciado        String                @db.VarChar(500)
+  versionPreguntas Int                   @default(0) @map("version_preguntas")
+  enunciado        String                @default("") @db.VarChar(500)
   ocurridoEn       DateTime              @default(now()) @map("ocurrido_en") @db.Timestamptz(6)
   empresa          Empresa               @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   usuario          Usuario               @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion     Capacitacion          @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
-  capsula          Capsula?              @relation(fields: [capsulaId], references: [id], onDelete: SetNull)
-  pregunta         Pregunta?             @relation(fields: [preguntaId], references: [id], onDelete: SetNull)
 
   @@unique([usuarioId, clave])
   @@index([empresaId])

@@ -28,13 +28,9 @@ import {
 import { origenVerificacionCertificados, urlVerificacion } from '../certificados/url-verificacion';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { recalcularNotaDesdeEvento } from './nota-eventos';
 import { videosConPreguntasPendientes } from './preguntas-video';
-import {
-  ACTIVIDAD_EVALUACION,
-  calcularNota,
-  leerPesos,
-  notaSobreVeinte,
-} from '../capacitaciones/pesos-nota';
+import { ACTIVIDAD_EVALUACION, leerPesos, notaSobreVeinte } from '../capacitaciones/pesos-nota';
 import {
   examenSchema,
   examenVigente,
@@ -616,6 +612,10 @@ export class CierreCursoService {
         ...(examen?.preguntas ?? []).map(({ id }) => sueltas.get(id)!),
       ];
       const vistos = new Set(entrada.data.secciones);
+      const aportes: (
+        | { intentoJuegoId: string; capsulaId: string; aciertos: boolean[] }
+        | { preguntaId: string; opcionesElegidas: string[]; aciertos: boolean[] }
+      )[] = [];
       const aciertos: boolean[][] = [];
       // HU-52: los mismos aciertos agrupados por actividad, para aplicar los pesos.
       const porActividad = new Map<string, boolean[]>();
@@ -623,6 +623,7 @@ export class CierreCursoService {
         aciertos.push(resultados);
         porActividad.set(actividad, [...(porActividad.get(actividad) ?? []), ...resultados]);
       };
+
       const registro: unknown[] = [entrada.data.version];
       for (const capsula of curso.capsulas) {
         if (capsula.tipo !== 'JUEGO') {
@@ -639,6 +640,11 @@ export class CierreCursoService {
           fallosSchema.parse(intento.resultado).review.map(({ itemId }) => itemId),
         );
         const elementos = 'steps' in juego.data ? juego.data.steps : juego.data.items;
+        aportes.push({
+          intentoJuegoId: intento.id,
+          capsulaId: capsula.id,
+          aciertos: elementos.map(({ id }) => !fallos.has(id)),
+        });
         sumar(
           capsula.id,
           elementos.map(({ id }) => !fallos.has(id)),
@@ -679,19 +685,33 @@ export class CierreCursoService {
         )
           throw new ConflictException('Responde todas las preguntas antes de finalizar.');
         const correctas = opciones.filter(({ correcta }) => correcta);
+        aportes.push({
+          preguntaId: pregunta.id,
+          opcionesElegidas: [...ids].sort(),
+          aciertos: [
+            correctas.length === ids.length && correctas.every(({ id }) => ids.includes(id)),
+          ],
+        });
         sumar(pregunta.capsulaId ?? ACTIVIDAD_EVALUACION, [
           correctas.length === ids.length && correctas.every(({ id }) => ids.includes(id)),
         ]);
         registro.push([pregunta.id, [...ids].sort()]);
       }
       const firmaCierre = createHash('sha256').update(JSON.stringify(registro)).digest('hex');
-      const nota = calcularNota(
-        porActividad,
-        leerPesos(curso.pesosNota),
-        curso.redondeoNota,
-        aciertos,
-      );
-      const mejorNota = Math.max(nota, anterior?.mejorNota ?? 0);
+      const datos = {
+        algoritmo: 2,
+        version: entrada.data.version,
+        intento: entrada.data.intento ?? null,
+        firmaCierre,
+        seccionesVistas: curso.capsulas.filter(({ id }) => vistos.has(id)).map(({ id }) => id),
+        mejorNotaAnterior: anterior?.mejorNota ?? 0,
+        aportes,
+        actividades: Array.from(porActividad, ([id, aciertos]) => ({ id, aciertos })),
+        pesos: leerPesos(curso.pesosNota),
+        redondeo: curso.redondeoNota,
+      };
+      const mejorNota = recalcularNotaDesdeEvento(datos);
+
       if (anterior?.firmaCierre === firmaCierre)
         return { nota: mejorNota, aprobada: false, codigo: null };
       if (anterior?.completadoEn || (anterior?.intentosUsados ?? 0) >= curso.intentos)
@@ -733,6 +753,15 @@ export class CierreCursoService {
         update: cambios,
         create: { ...identidad, ...cambios, iniciadoEn: ahora },
       });
+      await tx.eventoAprendizaje.create({
+        data: {
+          ...identidad,
+          empresaId: s.empresaId!,
+          tipo: 'CURSO_CALIFICADO',
+          ocurridoEn: ahora,
+          datos,
+        },
+      });
       return {
         nota: mejorNota,
         aprobada,
@@ -741,6 +770,21 @@ export class CierreCursoService {
         ...(!aprobada && cambios.intentosUsados < curso.intentos ? { puedeReintentar: true } : {}),
       };
     });
+  }
+
+  async recalcularNota(empresaId: string, usuarioId: string, cursoId: string, eventoId: string) {
+    const evento = await this.db.eventoAprendizaje.findFirst({
+      where: {
+        id: eventoId,
+        empresaId,
+        usuarioId,
+        capacitacionId: cursoId,
+        tipo: 'CURSO_CALIFICADO',
+      },
+      select: { datos: true },
+    });
+    if (!evento) throw new NotFoundException('Evento de calificación no encontrado.');
+    return recalcularNotaDesdeEvento(evento.datos);
   }
 
   async verificar(codigo: string) {

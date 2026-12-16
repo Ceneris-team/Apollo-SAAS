@@ -102,7 +102,7 @@ describe('Fotos de identidad del trabajador', () => {
     };
     expect(buscarEnvio).toHaveBeenCalledWith({
       where: { empresaId_usuarioId_version: clave },
-      select: { estado: true, enviadoEn: true },
+      select: { estado: true, enviadoEn: true, objetoId: true },
     });
     expect(updateMany).toHaveBeenCalledWith({
       where: { ...clave, estado: 'RECHAZADA', enviadoEn: anterior.enviadoEn },

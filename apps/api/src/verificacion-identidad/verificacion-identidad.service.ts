@@ -5,8 +5,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { validarMotivoRechazoIdentidad } from '@apollo/schemas';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
+import { AlmacenFotosIdentidad } from '../auth/almacen-fotos-identidad';
 import { bloquearEmisionCertificados, emitirCertificadosRetenidos } from '../certificados/emision';
 import type { FOTOS_IDENTIDAD } from '../auth/fotos-identidad';
 import { MSJ_SIN_PERMISO } from '../auth/mensajes';
@@ -14,8 +16,10 @@ import type { EnvioIdentidad, Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { palabrasNombre } from '../usuarios/dto/buscar-usuarios.dto';
 import type { BandejaIdentidadDto } from './verificacion-identidad.dto';
+import { comprobarEnlaceFoto, firmarFoto } from './enlace-foto';
 
 type EnvioRevisado = Pick<EnvioIdentidad, 'usuarioId' | 'version' | 'enviadoEn'>;
+type CampoFoto = (typeof FOTOS_IDENTIDAD)[number];
 type DecisionIdentidad = { estado: 'APROBADA' } | { estado: 'RECHAZADA'; motivoRechazo: string };
 
 const datosBandeja = {
@@ -79,19 +83,36 @@ function envioVisible(sesion: UsuarioSesion, envio: EnvioRevisado) {
   };
 }
 
+function referenciaFoto(
+  empresaId: string,
+  sesion: UsuarioSesion,
+  envio: EnvioRevisado,
+  campo: CampoFoto,
+) {
+  return [
+    empresaId,
+    sesion.id,
+    envio.usuarioId,
+    envio.version,
+    envio.enviadoEn.toISOString(),
+    campo,
+  ];
+}
+
 function validarDecision(decision: DecisionIdentidad) {
   if (decision.estado === 'APROBADA') return { estado: decision.estado, motivoRechazo: null };
   if (decision.estado !== 'RECHAZADA') throw new BadRequestException('Decisión no válida.');
-  const motivo = decision.motivoRechazo;
-  if (typeof motivo !== 'string' || !motivo.trim()) {
-    throw new BadRequestException('Indica el motivo del rechazo para el trabajador.');
-  }
-  return { estado: decision.estado, motivoRechazo: motivo.trim() };
+  const { texto, error } = validarMotivoRechazoIdentidad(decision.motivoRechazo);
+  if (error) throw new BadRequestException(error);
+  return { estado: decision.estado, motivoRechazo: texto };
 }
 
 @Injectable()
 export class VerificacionIdentidadService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly almacen: AlmacenFotosIdentidad = new AlmacenFotosIdentidad(),
+  ) {}
 
   async listar(sesion: UsuarioSesion, { q, estado, pagina, tamano }: BandejaIdentidadDto) {
     const trabajador = alcanceVerificacion(sesion);
@@ -142,17 +163,37 @@ export class VerificacionIdentidadService {
     };
   }
 
-  async foto(sesion: UsuarioSesion, envio: EnvioRevisado, campo: (typeof FOTOS_IDENTIDAD)[number]) {
+  async enlaceFoto(sesion: UsuarioSesion, envio: EnvioRevisado, campo: CampoFoto) {
+    const where = envioVisible(sesion, envio);
     const registro = await this.prisma.envioIdentidad.findFirst({
-      where: envioVisible(sesion, envio),
+      where,
+      select: { usuarioId: true },
+    });
+    if (!registro) throw new NotFoundException('No se encontró el envío de identidad.');
+    return firmarFoto(referenciaFoto(where.empresaId, sesion, envio, campo));
+  }
+
+  async foto(sesion: UsuarioSesion, envio: EnvioRevisado, campo: CampoFoto, token: string) {
+    const where = envioVisible(sesion, envio);
+    comprobarEnlaceFoto(referenciaFoto(where.empresaId, sesion, envio, campo), token);
+    const registro = await this.prisma.envioIdentidad.findFirst({
+      where,
       select: {
+        objetoId: true,
         anverso: campo === 'anverso',
         reverso: campo === 'reverso',
         selfie: campo === 'selfie',
       },
     });
     if (!registro) throw new NotFoundException('No se encontró el envío de identidad.');
-    return registro[campo];
+    const contenido = registro.objetoId
+      ? await this.almacen.obtener(where, registro.objetoId, campo)
+      : registro[campo];
+    if (!contenido) throw new NotFoundException('No se encontró la foto de identidad.');
+    await this.prisma.accesoFotoIdentidad.create({
+      data: { empresaId: where.empresaId, ...envio, actorId: sesion.id, foto: campo },
+    });
+    return contenido;
   }
 
   async registrar(sesion: UsuarioSesion, envio: EnvioRevisado, decision: DecisionIdentidad) {

@@ -90,6 +90,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'VerificacionIdentidadController.listar': verificador,
   'VerificacionIdentidadController.detalle': verificador,
   'VerificacionIdentidadController.foto': verificador,
+  'VerificacionIdentidadController.enlaceFoto': verificador,
   'VerificacionIdentidadController.decidir': verificador,
   'MaterialesController.listar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
@@ -164,6 +165,15 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'PreguntasController.duplicar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.fuente': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.regenerar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.revisar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },

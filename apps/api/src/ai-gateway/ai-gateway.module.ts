@@ -20,6 +20,6 @@ import { AI_MODEL_PROVIDERS } from './ai-gateway.types';
     },
     AiGatewayService,
   ],
-  exports: [AiGatewayService],
+  exports: [AiGatewayService, AiGatewayConfigService],
 })
 export class AiGatewayModule {}

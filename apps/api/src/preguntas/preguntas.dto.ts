@@ -73,3 +73,20 @@ export class OrdenPreguntasDto {
   @IsUUID('all', { each: true })
   ids!: string[];
 }
+
+export class RegenerarPreguntaDto {
+  @IsInt({ message: MSJ_VERSION_PREGUNTAS })
+  @Min(0, { message: MSJ_VERSION_PREGUNTAS })
+  version!: number;
+
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(300)
+  instruccion?: string;
+}
+
+export class MarcarRevisadaDto {
+  @IsBoolean()
+  revisada!: boolean;
+}

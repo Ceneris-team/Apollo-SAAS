@@ -1,4 +1,5 @@
 import { Transform } from 'class-transformer';
+import { MSJ_MOTIVO_RECHAZO_IDENTIDAD } from '@apollo/schemas';
 import {
   IsEnum,
   IsIn,
@@ -48,6 +49,12 @@ export class ReferenciaEnvioDto {
   enviadoEn!: string;
 }
 
+export class EnlaceFotoDto extends ReferenciaEnvioDto {
+  @IsString()
+  @MaxLength(56)
+  token!: string;
+}
+
 export class DecisionIdentidadDto extends ReferenciaEnvioDto {
   @IsIn(['APROBADA', 'RECHAZADA'], { message: 'Elige aprobar o rechazar la solicitud.' })
   estado!: 'APROBADA' | 'RECHAZADA';
@@ -56,6 +63,6 @@ export class DecisionIdentidadDto extends ReferenciaEnvioDto {
     (datos: DecisionIdentidadDto) =>
       datos.estado === 'RECHAZADA' || datos.motivoRechazo !== undefined,
   )
-  @Matches(/\S/, { message: 'Indica el motivo del rechazo para el trabajador.' })
+  @IsString({ message: MSJ_MOTIVO_RECHAZO_IDENTIDAD })
   motivoRechazo?: string;
 }

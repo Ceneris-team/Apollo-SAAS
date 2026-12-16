@@ -87,6 +87,8 @@ export const crearCapacitacionSchema = z
 export type CrearCapacitacionInput = z.input<typeof crearCapacitacionSchema>
 export type CrearCapacitacion = z.output<typeof crearCapacitacionSchema>
 
+export * from './motivo-rechazo-identidad.js'
+
 export const MAX_FIRMAS_CERTIFICADO = 2
 
 export const fichaCapacitacionIaSchema = crearCapacitacionSchema

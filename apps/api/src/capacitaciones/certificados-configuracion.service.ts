@@ -20,14 +20,18 @@ import {
 
 const datosFirma = { id: true, nombre: true, cargo: true } as const;
 const seleccionFirma = { ...datosFirma, _count: { select: { cursos: true } } } as const;
+type DatosFirma = Pick<Prisma.FirmaCertificadoCreateInput, 'nombre' | 'cargo'>;
+export const FIRMA_CATALOGO_MAX_BYTES = 2 * 1024 * 1024;
 
 function esErrorDeReferencia(error: unknown) {
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2003';
 }
 
 async function normalizarImagen(archivo: Express.Multer.File) {
+  if (archivo.buffer.length > FIRMA_CATALOGO_MAX_BYTES)
+    throw new BadRequestException('La imagen de la firma no puede superar los 2 MB.');
   try {
-    const imagen = sharp(archivo.buffer, { limitInputPixels: 8_000_000 });
+    const imagen = sharp(archivo.buffer, { limitInputPixels: 8_000_000, failOn: 'warning' });
     const { format } = await imagen.metadata();
     if (format === 'png' || format === 'jpeg') {
       const png = await imagen
@@ -68,27 +72,38 @@ export class CertificadosConfiguracionService {
   async guardarFirma(
     sesion: UsuarioSesion,
     empresa: string | undefined,
-    datos: Pick<Prisma.FirmaCertificadoCreateInput, 'nombre' | 'cargo'>,
+    datos: DatosFirma,
     archivo?: Express.Multer.File,
-    id?: string,
   ) {
     const empresaId = this.empresa(sesion, empresa);
-    const imagen = archivo ? await normalizarImagen(archivo) : undefined;
-    if (id) {
-      const resultado = await this.db.firmaCertificado.updateMany({
-        where: { id, empresaId },
-        data: { ...datos, ...(imagen ? { imagen } : {}) },
-      });
-      if (!resultado.count) throw new NotFoundException('No se encontró la firma.');
-      return { id };
-    }
-    if (!imagen) throw new BadRequestException('Adjunta la imagen de la firma.');
+    if (!archivo) throw new BadRequestException('Adjunta la imagen de la firma.');
     if (!(await this.db.empresa.findUnique({ where: { id: empresaId }, select: { id: true } })))
       throw new NotFoundException('No se encontró la empresa.');
+    const imagen = await normalizarImagen(archivo);
     return this.db.firmaCertificado.create({
       data: { ...datos, empresaId, imagen },
       select: { id: true },
     });
+  }
+
+  async editarFirma(
+    sesion: UsuarioSesion,
+    id: string,
+    empresa: string | undefined,
+    datos: Partial<DatosFirma>,
+    archivo?: Express.Multer.File,
+  ) {
+    const empresaId = this.empresa(sesion, empresa);
+    if (datos.nombre === undefined && datos.cargo === undefined && !archivo) {
+      throw new BadRequestException('Ingresa un cambio para guardar la firma.');
+    }
+    const imagen = archivo ? await normalizarImagen(archivo) : undefined;
+    const resultado = await this.db.firmaCertificado.updateMany({
+      where: { id, empresaId },
+      data: { ...datos, ...(imagen ? { imagen } : {}) },
+    });
+    if (!resultado.count) throw new NotFoundException('No se encontró la firma.');
+    return { id };
   }
 
   async imagen(sesion: UsuarioSesion, id: string, empresa?: string) {

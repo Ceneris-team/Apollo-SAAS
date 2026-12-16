@@ -14,6 +14,7 @@ import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/deco
 import {
   BandejaIdentidadDto,
   DecisionIdentidadDto,
+  EnlaceFotoDto,
   FotoIdentidadDto,
   ReferenciaEnvioDto,
 } from './verificacion-identidad.dto';
@@ -52,14 +53,35 @@ export class VerificacionIdentidadController {
   async foto(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param() ruta: FotoIdentidadDto,
-    @Query() datos: ReferenciaEnvioDto,
+    @Query() datos: EnlaceFotoDto,
   ) {
     const contenido = await this.servicio.foto(
       sesion,
       referencia(ruta.usuarioId, datos),
       ruta.foto,
+      datos.token,
     );
     return new StreamableFile(contenido, { type: 'image/jpeg' });
+  }
+
+  @Get(':usuarioId/fotos/:foto/enlace')
+  @Header('Cache-Control', 'private, no-store')
+  async enlaceFoto(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param() ruta: FotoIdentidadDto,
+    @Query() datos: ReferenciaEnvioDto,
+  ) {
+    const token = await this.servicio.enlaceFoto(
+      sesion,
+      referencia(ruta.usuarioId, datos),
+      ruta.foto,
+    );
+    const query = new URLSearchParams({
+      version: datos.version,
+      enviadoEn: datos.enviadoEn,
+      token,
+    });
+    return { url: `/api/verificaciones-identidad/${ruta.usuarioId}/fotos/${ruta.foto}?${query}` };
   }
 
   @Post(':usuarioId/decision')

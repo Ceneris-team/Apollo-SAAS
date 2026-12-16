@@ -12,6 +12,7 @@ import {
 import { SesionGuard } from './sesion.guard';
 import { PerfilController } from './perfil.controller';
 import { PerfilService } from './perfil.service';
+import { AlmacenFotosIdentidad } from './almacen-fotos-identidad';
 
 @Module({
   imports: [
@@ -41,6 +42,11 @@ import { PerfilService } from './perfil.service';
     }),
   ],
   controllers: [AuthController, PerfilController],
-  providers: [AuthService, PerfilService, { provide: APP_GUARD, useClass: SesionGuard }],
+  providers: [
+    AuthService,
+    PerfilService,
+    AlmacenFotosIdentidad,
+    { provide: APP_GUARD, useClass: SesionGuard },
+  ],
 })
 export class AuthModule {}

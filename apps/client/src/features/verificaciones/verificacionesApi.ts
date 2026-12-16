@@ -1,3 +1,4 @@
+import { MSJ_LIMITE_MOTIVO_RECHAZO_IDENTIDAD } from '@apollo/schemas'
 import { apiFetch } from '../../shared/lib/sesion'
 import { ErrorApi, leerRespuesta } from '../../shared/lib/respuestaApi'
 import type { EnvioIdentidad } from '../perfil/perfilApi'
@@ -62,7 +63,10 @@ export async function cargarRevision(solicitud: Solicitud, signal: AbortSignal) 
   const detalle = await leerRespuesta<Detalle>(await apiFetch(ruta + consulta, { signal }))
   const imagenes = await Promise.all(
     fotos.map(async ({ campo, titulo }) => {
-      const respuesta = await apiFetch(ruta + '/fotos/' + campo + consulta, { signal })
+      const { url } = await leerRespuesta<{ url: string }>(
+        await apiFetch(ruta + '/fotos/' + campo + '/enlace' + consulta, { signal }),
+      )
+      const respuesta = await apiFetch(url, { signal })
       if (!respuesta.ok) return leerRespuesta<never>(respuesta)
       return { titulo, blob: await respuesta.blob() }
     }),
@@ -76,6 +80,9 @@ export async function guardarDecision(solicitud: Solicitud, decision: Decision) 
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...referencia(solicitud), ...decision }),
   })
+  if (respuesta.status === 413 && decision.estado === 'RECHAZADA') {
+    throw new ErrorApi(413, MSJ_LIMITE_MOTIVO_RECHAZO_IDENTIDAD)
+  }
   await leerRespuesta(respuesta)
 }
 
