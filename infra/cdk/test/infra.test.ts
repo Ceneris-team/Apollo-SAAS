@@ -100,7 +100,7 @@ test('keeps RDS private and configures S3 and the SQS dead-letter policy', () =>
     PubliclyAccessible: false,
     StorageEncrypted: true,
   })
-  template.resourceCountIs('AWS::S3::Bucket', 2)
+  template.resourceCountIs('AWS::S3::Bucket', 3)
   const databaseSubnetGroups = template.findResources('AWS::RDS::DBSubnetGroup')
   assert.ok(
     Object.values(databaseSubnetGroups).some(
@@ -122,6 +122,83 @@ test('keeps RDS private and configures S3 and the SQS dead-letter policy', () =>
       maxReceiveCount: 4,
     },
   })
+})
+
+test('HT-24 provisions a private encrypted identity bucket with HTTPS and scoped API access', () => {
+  const { data, compute } = createStacks()
+  const dataTemplate = Template.fromStack(data)
+  const bucketId = data.getLogicalId(
+    data.identityDocumentsBucket.node.defaultChild as cdk.CfnResource,
+  )
+  const bucketRef = { Ref: bucketId }
+  const bucket = dataTemplate.findResources('AWS::S3::Bucket')[bucketId]
+  assert.equal(bucket.DeletionPolicy, 'Retain')
+  assert.equal(bucket.UpdateReplacePolicy, 'Retain')
+  assert.deepEqual(bucket.Properties.BucketEncryption, {
+    ServerSideEncryptionConfiguration: [
+      { ServerSideEncryptionByDefault: { SSEAlgorithm: 'AES256' } },
+    ],
+  })
+  assert.deepEqual(bucket.Properties.OwnershipControls, {
+    Rules: [{ ObjectOwnership: 'BucketOwnerEnforced' }],
+  })
+  assert.deepEqual(bucket.Properties.PublicAccessBlockConfiguration, {
+    BlockPublicAcls: true,
+    BlockPublicPolicy: true,
+    IgnorePublicAcls: true,
+    RestrictPublicBuckets: true,
+  })
+  assert.equal(bucket.Properties.CorsConfiguration, undefined)
+  assert.equal(bucket.Properties.WebsiteConfiguration, undefined)
+  dataTemplate.hasResourceProperties('AWS::S3::BucketPolicy', {
+    Bucket: bucketRef,
+    PolicyDocument: {
+      Statement: Match.arrayWith([
+        Match.objectLike({
+          Effect: 'Deny',
+          Principal: { AWS: '*' },
+          Action: 's3:*',
+          Condition: { Bool: { 'aws:SecureTransport': 'false' } },
+        }),
+      ]),
+    },
+  })
+
+  const computeTemplate = Template.fromStack(compute)
+  const tasks = Object.values(computeTemplate.findResources('AWS::ECS::TaskDefinition'))
+  const apiTask = tasks.find((task) =>
+    task.Properties.ContainerDefinitions.some(
+      ({ Name }: { Name: string }) => Name === 'ApiContainer',
+    ),
+  )
+  assert.ok(apiTask)
+  for (const task of tasks) {
+    for (const container of task.Properties.ContainerDefinitions) {
+      const config = container.Environment.find(
+        ({ Name }: { Name: string }) => Name === 'S3_IDENTIDAD_BUCKET',
+      )
+      if (container.Name === 'ApiContainer') {
+        assert.ok(config)
+        assert.match(JSON.stringify(config.Value), new RegExp(bucketId))
+      } else {
+        assert.equal(config, undefined)
+      }
+    }
+  }
+  const grants = Object.values(computeTemplate.findResources('AWS::IAM::Policy')).flatMap(
+    ({ Properties }) =>
+      Properties.PolicyDocument.Statement.filter((statement: { Resource: unknown }) =>
+        JSON.stringify(statement.Resource).includes(bucketId),
+      ).map((statement: { Action: string[]; Resource: unknown; Effect: string }) => ({
+        statement,
+        roles: Properties.Roles,
+      })),
+  )
+  assert.equal(grants.length, 1)
+  assert.deepEqual(grants[0].roles, [{ Ref: apiTask.Properties.TaskRoleArn['Fn::GetAtt'][0] }])
+  assert.equal(grants[0].statement.Effect, 'Allow')
+  assert.deepEqual(grants[0].statement.Action, ['s3:GetObject', 's3:PutObject', 's3:DeleteObject'])
+  assert.match(JSON.stringify(grants[0].statement.Resource), /\/empresas\/\*\/identidad\/\*/)
 })
 
 test('runs API and worker tasks privately behind CloudFront and a public load balancer', () => {
@@ -387,7 +464,7 @@ test('isolates dev, qa, and prod resources and enables production backups', () =
     const dataTemplate = Template.fromStack(data)
     const computeTemplate = Template.fromStack(compute)
     dataTemplate.resourceCountIs('AWS::RDS::DBInstance', 1)
-    dataTemplate.resourceCountIs('AWS::S3::Bucket', 2)
+    dataTemplate.resourceCountIs('AWS::S3::Bucket', 3)
     computeTemplate.resourceCountIs('AWS::S3::Bucket', 2)
     const database = Object.values(dataTemplate.findResources('AWS::RDS::DBInstance'))[0]
     const dataBuckets = Object.values(dataTemplate.findResources('AWS::S3::Bucket'))

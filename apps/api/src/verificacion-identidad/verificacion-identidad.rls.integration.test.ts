@@ -1,4 +1,10 @@
 import type { INestApplication } from '@nestjs/common';
+import {
+  DeleteObjectCommand,
+  GetObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from '@aws-sdk/client-s3';
 import { Test } from '@nestjs/testing';
 import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
@@ -173,7 +179,7 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
     const otro = ruta + '/' + usuarioId;
     await supervisor.get(otro).query({ version, enviadoEn }).expect(404);
     await supervisor
-      .get(otro + '/fotos/selfie')
+      .get(otro + '/fotos/selfie/enlace')
       .query({ version, enviadoEn })
       .expect(404);
     await supervisor
@@ -181,13 +187,46 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
       .send({ version, enviadoEn, estado: 'APROBADA' })
       .expect(404);
     for (const foto of ['anverso', 'reverso', 'selfie']) {
-      await supervisor
-        .get(detalle + '/fotos/' + foto)
+      const enlace = await supervisor
+        .get(detalle + '/fotos/' + foto + '/enlace')
         .query(referencia)
+        .expect('Cache-Control', 'private, no-store')
+        .expect(200);
+      await admin.get(enlace.body.url).expect(403);
+      await supervisor
+        .get(enlace.body.url)
         .expect('Cache-Control', 'private, no-store')
         .expect('Content-Type', 'image/jpeg')
         .expect(200);
     }
+    const accesos = await db.withTenantContext(empresaId, false, () =>
+      db.accesoFotoIdentidad.findMany({
+        where: { empresaId, enviadoEn: new Date(referencia.enviadoEn), usuarioId: trabajadorId },
+        orderBy: { foto: 'asc' },
+      }),
+    );
+    const actor = await db.withTenantContext(empresaId, false, () =>
+      db.usuario.findFirstOrThrow({ where: { empresaId, usuario: 'supervisor' } }),
+    );
+    expect(accesos.map(({ foto }) => foto)).toEqual(['anverso', 'reverso', 'selfie']);
+    expect(
+      accesos.every(
+        ({ actorId, version, consultadoEn }) =>
+          actorId === actor.id && version === referencia.version && consultadoEn instanceof Date,
+      ),
+    ).toBe(true);
+    await db.withTenantContext(empresaId, false, async () => {
+      const where = { id: accesos[0].id };
+      const cambio = await db.accesoFotoIdentidad.updateMany({ where, data: { foto: 'selfie' } });
+      const borrado = await db.accesoFotoIdentidad.deleteMany({ where });
+      expect(cambio.count).toBe(0);
+      expect(borrado.count).toBe(0);
+    });
+    expect(
+      await db.withTenantContext(randomUUID(), false, () =>
+        db.accesoFotoIdentidad.count({ where: { empresaId } }),
+      ),
+    ).toBe(0);
   });
 
   it('valida los filtros, la referencia, el tipo de foto y los campos de la decisión', async () => {
@@ -209,7 +248,7 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
       .query({ ...referencia, enviadoEn: '2026-01-01' })
       .expect(400);
     await admin
-      .get(detalle + '/fotos/otra')
+      .get(detalle + '/fotos/otra/enlace')
       .query(referencia)
       .expect(400);
     for (const datos of [
@@ -225,10 +264,103 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
         .expect(400);
   });
 
+  it('guarda fotos cifradas por intento en S3 y audita solo la apertura autorizada', async () => {
+    const bucketAnterior = process.env.S3_IDENTIDAD_BUCKET;
+    process.env.S3_IDENTIDAD_BUCKET = 'identidad-privada-pruebas';
+    const objetos = new Map<string, Uint8Array>();
+    let fallaCarga = false;
+    const s3 = jest.spyOn(S3Client.prototype, 'send').mockImplementation((async (
+      comando: unknown,
+    ) => {
+      if (comando instanceof PutObjectCommand) {
+        if (fallaCarga && comando.input.Key?.endsWith('/reverso.jpg')) {
+          throw new Error('S3 no está disponible');
+        }
+        expect(comando.input).toMatchObject({
+          Bucket: 'identidad-privada-pruebas',
+          ServerSideEncryption: 'AES256',
+          CacheControl: 'private, no-store',
+        });
+        objetos.set(comando.input.Key!, comando.input.Body as Uint8Array);
+        return {};
+      }
+      if (comando instanceof GetObjectCommand) {
+        const foto = objetos.get(comando.input.Key!);
+        if (!foto) throw new Error('No se encontró la clave de prueba');
+        return { Body: { transformToByteArray: async () => foto } };
+      }
+      if (comando instanceof DeleteObjectCommand) {
+        objetos.delete(comando.input.Key!);
+        return {};
+      }
+      throw new Error('Comando de S3 inesperado');
+    }) as S3Client['send']);
+    try {
+      const admin = await ingresar('admin');
+      const rechazar = (envio: typeof referencia) =>
+        admin
+          .post(detalle + '/decision')
+          .send({ ...envio, estado: 'RECHAZADA', motivoRechazo: 'Foto de prueba.' })
+          .expect(201);
+      await rechazar(referencia);
+      const vigente = await enviar('ana');
+      const fila = await db.withTenantContext(empresaId, false, () =>
+        db.envioIdentidad.findFirstOrThrow({ where: { empresaId, usuarioId: trabajadorId } }),
+      );
+      expect(fila).toMatchObject({
+        objetoId: expect.any(String),
+        anverso: null,
+        reverso: null,
+        selfie: null,
+      });
+      const prefijo = `empresas/${empresaId}/identidad/${trabajadorId}/${fila.objetoId}/`;
+      expect([...objetos.keys()]).toEqual(
+        ['anverso', 'reverso', 'selfie'].map((campo) => prefijo + campo + '.jpg'),
+      );
+
+      const rutaFoto = detalle + '/fotos/selfie';
+      const enlace = await admin
+        .get(rutaFoto + '/enlace')
+        .query(vigente)
+        .expect(200);
+      const contar = () =>
+        db.withTenantContext(empresaId, false, () =>
+          db.accesoFotoIdentidad.count({
+            where: { usuarioId: trabajadorId, enviadoEn: fila.enviadoEn },
+          }),
+        );
+      expect(await contar()).toBe(0);
+      await admin.get(rutaFoto).query(vigente).expect(400);
+      await (await ingresar('supervisor')).get(enlace.body.url).expect(403);
+      await admin.get(enlace.body.url).expect('Content-Type', 'image/jpeg').expect(200);
+      expect(await contar()).toBe(1);
+
+      await rechazar(vigente);
+      fallaCarga = true;
+      await expect(enviar('ana')).rejects.toThrow(/503/);
+      expect([...objetos.keys()].every((clave) => clave.startsWith(prefijo))).toBe(true);
+      expect(objetos.size).toBe(3);
+      fallaCarga = false;
+      await enviar('ana');
+      await admin.get(enlace.body.url).expect(404);
+      expect([...objetos.keys()].every((clave) => !clave.startsWith(prefijo))).toBe(true);
+      expect(objetos.size).toBe(3);
+      expect(await contar()).toBe(1);
+    } finally {
+      s3.mockRestore();
+      if (bucketAnterior === undefined) delete process.env.S3_IDENTIDAD_BUCKET;
+      else process.env.S3_IDENTIDAD_BUCKET = bucketAnterior;
+    }
+  });
+
   it('muestra el rechazo en HU-60 y permite aprobar únicamente las fotos del envío vigente', async () => {
     const admin = await ingresar('admin');
     const supervisor = await ingresar('supervisor');
     const motivoRechazo = 'El anverso está borroso.';
+    const enlace = await admin
+      .get(detalle + '/fotos/selfie/enlace')
+      .query(referencia)
+      .expect(200);
     await supervisor
       .post(detalle + '/decision')
       .send({ ...referencia, estado: 'RECHAZADA', motivoRechazo })
@@ -236,10 +368,7 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
     const perfil = await (await ingresar('ana')).get(consentimiento).expect(200);
     expect(perfil.body.envio).toMatchObject({ estado: 'RECHAZADA', motivoRechazo });
     const nuevo = await enviar('ana');
-    await admin
-      .get(detalle + '/fotos/selfie')
-      .query(referencia)
-      .expect(404);
+    await admin.get(enlace.body.url).expect(404);
     await admin
       .post(detalle + '/decision')
       .send({ ...referencia, estado: 'APROBADA' })
