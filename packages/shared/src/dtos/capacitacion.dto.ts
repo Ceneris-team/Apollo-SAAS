@@ -63,3 +63,19 @@ export interface GuardarPesosNotaDto {
   pesos: Record<string, number> | null
   redondeo: RedondeoNota
 }
+export interface MatrizPuestosDto {
+  capacitaciones: { id: string; titulo: string }[]
+  puestos: {
+    id: string
+    nombre: string
+    area: string | null
+    disponible: boolean
+    obligatorias: string[]
+  }[]
+}
+
+export interface CambioMatrizPuestosDto {
+  puestoId: string
+  capacitacionId: string
+  obligatoria: boolean
+}

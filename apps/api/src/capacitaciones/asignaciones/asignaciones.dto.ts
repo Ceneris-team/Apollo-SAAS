@@ -2,12 +2,33 @@ import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   IsArray,
+  IsBoolean,
+  IsObject,
   IsOptional,
   IsUUID,
   Matches,
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
+
+export class CambioMatrizDto {
+  @IsUUID('4')
+  puestoId!: string;
+
+  @IsUUID('4')
+  capacitacionId!: string;
+
+  @IsBoolean()
+  obligatoria!: boolean;
+}
+
+export class GuardarMatrizDto {
+  @IsArray()
+  @IsObject({ each: true })
+  @ValidateNested({ each: true })
+  @Type(() => CambioMatrizDto)
+  cambios!: CambioMatrizDto[];
+}
 
 export const MAX_PUESTOS_ASIGNADOS = 300;
 

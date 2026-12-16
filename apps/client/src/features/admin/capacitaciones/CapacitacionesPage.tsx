@@ -11,6 +11,7 @@ import {
   Play,
   Plus,
   Settings,
+  Table2,
 } from 'lucide-react'
 import type {
   CapacitacionDto,
@@ -264,28 +265,40 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
     >
       <TituloPagina titulo={asistida ? 'Contenido IA' : 'Capacitaciones'} />
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-[14px] text-ds-text-secondary">
-            {asistida
-              ? 'Genera una ficha de capacitación, revísala y guárdala como borrador.'
-              : sesion.role === 'SUPERVISOR'
-                ? 'Crea tus capacitaciones y envíalas a revisión del administrador para publicarlas.'
-                : 'Gestiona las capacitaciones de tu empresa.'}
-          </p>
-        </div>
-        {!abierto && !propuesta && (
-          <Button
-            disabled={cargando || Boolean(generandoPrevia)}
-            onClick={() => {
-              setAbierto(true)
-              setPropuesta(undefined)
-              setExito('')
-              setErrores({})
-            }}
-          >
-            <Plus aria-hidden />
-            {asistida ? 'Crear manualmente' : 'Nueva capacitación'}
-          </Button>
+        {(asistida || sesion.role === 'SUPERVISOR') && (
+          <div className="min-w-0">
+            <p className="text-[14px] text-ds-text-secondary">
+              {asistida
+                ? 'Genera una ficha de capacitación, revísala y guárdala como borrador.'
+                : 'Crea tus capacitaciones y envíalas a revisión del administrador para publicarlas.'}
+            </p>
+          </div>
+        )}
+        {((administrador && !asistida) || (!abierto && !propuesta)) && (
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+            {administrador && !asistida && (
+              <Button asChild variante="outline">
+                <a href="/admin/capacitaciones/matriz-puestos">
+                  <Table2 aria-hidden />
+                  Asignar por puesto
+                </a>
+              </Button>
+            )}
+            {!abierto && !propuesta && (
+              <Button
+                disabled={cargando || Boolean(generandoPrevia)}
+                onClick={() => {
+                  setAbierto(true)
+                  setPropuesta(undefined)
+                  setExito('')
+                  setErrores({})
+                }}
+              >
+                <Plus aria-hidden />
+                {asistida ? 'Crear manualmente' : 'Nueva capacitación'}
+              </Button>
+            )}
+          </div>
         )}
       </div>
       {error && <Alerta>{error}</Alerta>}
