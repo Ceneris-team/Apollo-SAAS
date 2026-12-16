@@ -533,7 +533,8 @@ function Reproductor({
     <Modal
       abierto
       onCerrar={cerrar}
-      ancho={1440}
+      // El resultado y el nuevo intento son tarjetas cortas: un modal más angosto evita márgenes vacíos.
+      ancho={cierre || recorrido?.puedeReintentar ? 960 : 1440}
       titulo={recorrido?.titulo ?? curso.titulo ?? 'Capacitación'}
       subtitulo={vistaPrevia ? 'Vista previa del curso' : 'Recorrido de la capacitación'}
       className={`curso-flotante ${oscuro ? 'curso-flotante-oscuro' : 'curso-flotante-claro'} ${expandido ? 'curso-flotante-expandido' : ''}`}
@@ -602,10 +603,7 @@ function Reproductor({
       }
     >
       {cierre ? (
-        <section
-          className="curso-panel mx-auto max-w-2xl space-y-4 p-8 text-center"
-          aria-live="polite"
-        >
+        <section className="curso-panel w-full space-y-4 p-8 text-center" aria-live="polite">
           <CheckCircle2 className="curso-completado mx-auto size-12" aria-hidden />
           <h2 className="text-3xl font-semibold">
             {cierre.aprobada ? '¡Felicitaciones!' : 'Curso completado'}
@@ -650,7 +648,7 @@ function Reproductor({
           {errorCierre && <p role="alert">{errorCierre}</p>}
         </section>
       ) : recorrido?.puedeReintentar ? (
-        <section className="curso-panel mx-auto max-w-xl space-y-4 p-8 text-center">
+        <section className="curso-panel w-full space-y-4 p-8 text-center">
           <h2 className="text-2xl font-semibold">Nuevo intento del curso</h2>
           <p>Vuelve a responder las preguntas y completa las actividades desde el inicio.</p>
           {botonReintentar}
