@@ -355,9 +355,10 @@ model EnvioIdentidad {
   usuarioId      String                   @map("usuario_id") @db.Uuid
   version        String
   consentimiento ConsentimientoBiometrico @relation(fields: [empresaId, usuarioId, version], references: [empresaId, usuarioId, version], onDelete: Cascade)
-  anverso        Bytes
-  reverso        Bytes
-  selfie         Bytes
+  anverso        Bytes?
+  reverso        Bytes?
+  selfie         Bytes?
+  objetoId       String?                  @map("objeto_id") @db.Uuid
   enviadoEn      DateTime                 @default(now()) @map("enviado_en") @db.Timestamptz(3)
   estado         EstadoIdentidad          @default(PENDIENTE)
   motivoRechazo  String?                  @map("motivo_rechazo")
@@ -382,6 +383,27 @@ model VerificacionIdentidad {
   @@id([empresaId, usuarioId, version, enviadoEn])
   @@index([verificadoPorId])
   @@map("verificaciones_identidad")
+}
+
+enum CampoFotoIdentidad {
+  anverso
+  reverso
+  selfie
+}
+
+/// Guarda el acceso aunque las fotos se sustituyan o el usuario se elimine.
+model AccesoFotoIdentidad {
+  id           String            @id @default(uuid()) @db.Uuid
+  empresaId    String            @map("empresa_id") @db.Uuid
+  usuarioId    String            @map("usuario_id") @db.Uuid
+  actorId      String            @map("actor_id") @db.Uuid
+  version      String
+  enviadoEn    DateTime          @map("enviado_en") @db.Timestamptz(3)
+  foto         CampoFotoIdentidad
+  consultadoEn DateTime          @default(now()) @map("consultado_en") @db.Timestamptz(3)
+
+  @@index([empresaId, usuarioId, consultadoEn])
+  @@map("accesos_fotos_identidad")
 }
 
 enum RegionPerfil {

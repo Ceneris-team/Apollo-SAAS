@@ -137,8 +137,8 @@ function Formulario({
           <Signature size={18} /> Firmas del certificado
         </h2>
         <p className="text-sm text-ds-text-secondary">
-          Asigna hasta {MAX_FIRMAS_CERTIFICADO} firmas del catálogo a este curso. Se incluirán en
-          los certificados que se emitan después de guardar.
+          Asigna hasta {MAX_FIRMAS_CERTIFICADO} firmas distintas del catálogo. Si dejas ambos campos
+          vacíos, se usarán las firmas predeterminadas de la empresa.
         </p>
         {firmas.length ? (
           Array.from({ length: MAX_FIRMAS_CERTIFICADO }, (_, i) => {

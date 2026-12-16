@@ -17,25 +17,32 @@ Las rutas usan la sesión de Apollo. El administrador ve los envíos de su empre
 
 Todos los filtros son opcionales. Sin filtros se muestran los envíos más recientes primero.
 
-| Parámetro | Uso |
-| --- | --- |
-| `q` | Nombre o apellidos sin distinguir mayúsculas ni tildes, o fragmento del número de documento. Conservar los ceros iniciales del DNI. |
-| `estado` | `PENDIENTE`, `APROBADA` o `RECHAZADA`. |
-| `pagina` | Desde 1. |
-| `tamano` | De 1 a 100, con 20 por defecto. |
+| Parámetro | Uso                                                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `q`       | Nombre o apellidos sin distinguir mayúsculas ni tildes, o fragmento del número de documento. Conservar los ceros iniciales del DNI. |
+| `estado`  | `PENDIENTE`, `APROBADA` o `RECHAZADA`.                                                                                              |
+| `pagina`  | Desde 1.                                                                                                                            |
+| `tamano`  | De 1 a 100, con 20 por defecto.                                                                                                     |
 
 La respuesta incluye `items`, `total`, `pagina`, `tamano` y `paginas`. Cada fila identifica al trabajador con `usuarioId`, `nombres`, `apellidos`, `tipoDocumento`, `numeroDocumento` y `sede`. También devuelve `estado`, `version` y `enviadoEn`. Los datos de documento y sede pueden ser nulos.
 
 ## Revisar un envío
 
-Conservar `usuarioId`, `version` y `enviadoEn` de la misma fila. En ambas consultas pasar `version` y `enviadoEn` como parámetros de consulta. Usar la fecha UTC original, con sus milisegundos, sin convertirla al formato de presentación.
+Conservar `usuarioId`, `version` y `enviadoEn` de la misma fila. Pasar `version` y `enviadoEn` al consultar el detalle y al pedir el enlace de una foto. Usar la fecha UTC original, con sus milisegundos, sin convertirla al formato de presentación.
 
-| Método y ruta | Respuesta |
-| --- | --- |
-| `GET /api/verificaciones-identidad/:usuarioId` | Datos de la fila más `motivoRechazo` y `verificacion`. Cuando existe una decisión registrada para ese intento, incluye `verificadoEn` y `verificadoPor` con identificador, nombres y apellidos. |
-| `GET /api/verificaciones-identidad/:usuarioId/fotos/:foto` | Imagen JPEG privada. Usar `anverso`, `reverso` o `selfie`. |
+| Método y ruta                                                     | Respuesta                                                                                                                                                                                       |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/verificaciones-identidad/:usuarioId`                    | Datos de la fila más `motivoRechazo` y `verificacion`. Cuando existe una decisión registrada para ese intento, incluye `verificadoEn` y `verificadoPor` con identificador, nombres y apellidos. |
+| `GET /api/verificaciones-identidad/:usuarioId/fotos/:foto/enlace` | Devuelve `url` con un enlace temporal para el anverso, el reverso o la selfie.                                                                                                                  |
+| `GET /api/verificaciones-identidad/:usuarioId/fotos/:foto`        | Sirve la imagen JPEG al abrir el enlace devuelto, que incluye el token.                                                                                                                         |
 
-La lista y el detalle omiten los archivos. Solicitar las imágenes solo al abrir un envío y descartar las vistas previas al cerrar la revisión.
+La lista y el detalle omiten los archivos. Solicitar los enlaces solo al abrir un envío y descartar las vistas previas al cerrar la revisión. El enlace vence a los 60 segundos y se vincula a la cuenta del revisor, a la empresa, a la foto y al intento. La apertura exige una sesión vigente y vuelve a verificar la empresa o sede. La API registra en `accesos_fotos_identidad` cada entrega autorizada, incluidos el actor, la foto y la fecha. La generación del enlace por sí sola no registra una apertura.
+
+## Almacenamiento de fotos
+
+Al configurar `S3_IDENTIDAD_BUCKET`, la API guarda las tres imágenes normalizadas en el bucket privado con cifrado SSE-S3. Cada intento tiene un identificador distinto. PostgreSQL conserva ese identificador, el estado y la referencia de auditoría. La API lee los envíos anteriores desde PostgreSQL y registra sus accesos del mismo modo. Para desarrollo y pruebas sin S3, PostgreSQL también admite cargas nuevas. En producción hace falta el bucket para aceptar cargas nuevas.
+
+El despliegue en AWS y la validación de las reglas de conservación y retiro del consentimiento quedan pendientes.
 
 ## Confirmar una decisión
 
@@ -54,12 +61,12 @@ Enviar JSON con la misma referencia de las imágenes revisadas. Este ejemplo mue
 
 Para aprobar, usar `APROBADA` y omitir `motivoRechazo`. Un rechazo exige un motivo visible para el trabajador en HU-60. La respuesta `201` incluye `estado`, `motivoRechazo`, `verificadoPorId` y `verificadoEn`.
 
-| Código | Acción |
-| --- | --- |
-| 400 | Corregir los datos indicados por la API. |
-| 401 o 403 | Revisar la sesión o los permisos. |
-| 404 | El envío solicitado no está disponible para esa sesión. Actualizar la bandeja. |
-| 409 | El envío ya fue revisado o el trabajador reemplazó las fotografías. Volver a abrir el envío antes de tomar otra decisión. |
+| Código    | Acción                                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 400       | Corregir los datos indicados por la API.                                                                                  |
+| 401 o 403 | Revisar la sesión o los permisos.                                                                                         |
+| 404       | El envío solicitado no está disponible para esa sesión. Actualizar la bandeja.                                            |
+| 409       | El envío ya fue revisado o el trabajador reemplazó las fotografías. Volver a abrir el envío antes de tomar otra decisión. |
 
 ## Pruebas
 
