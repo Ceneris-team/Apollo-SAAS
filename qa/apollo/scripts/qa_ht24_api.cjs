@@ -1,0 +1,4 @@
+// Arranca la API compilada con el rol sin BYPASSRLS. :3124 con bucket; HT24_SIN_BUCKET=1 → :3125, NODE_ENV=production y sin bucket (CP-712).
+const path=require('path'),s=require('../_local/ht24/secretos.json'),sin=process.env.HT24_SIN_BUCKET
+Object.assign(process.env,{DATABASE_URL:s.run,JWT_ACCESS_SECRET:s.jwt,SQS_WORKER_ENABLED:'false',MATERIALES_WORKER:'false',RENDER_WORKER:'false',VIDEO_HLS_WORKER:'false',TRANSCRIBE_WORKER:'false',PORT:sin?'3125':'3124',LOG_LEVEL:'warn',AWS_REGION:'us-east-1',AWS_ACCESS_KEY_ID:s.ak,AWS_SECRET_ACCESS_KEY:s.sk,AWS_ENDPOINT_URL_S3:'http://s3.localhost.localstack.cloud:4625',PUBLIC_APP_URL:'https://qa.invalid',S3_IDENTIDAD_BUCKET:sin?'':'ht24-identidad',...(sin&&{NODE_ENV:'production'})})
+process.chdir(path.resolve(__dirname,'../../../apps/api')); require(path.resolve('dist/main.js'))

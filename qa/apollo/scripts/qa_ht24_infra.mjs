@@ -1,0 +1,17 @@
+// QA HT-24 · CP-704 y CP-705: revisa las plantillas reales de dev, qa y prod (infra/cdk compilado), sin usar la prueba del dev.
+import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';import path from 'node:path'
+const raiz=process.cwd(),req=createRequire(raiz+'/infra/cdk/package.json'),cdk=req('aws-cdk-lib'),{Template}=req('aws-cdk-lib/assertions')
+const {NetworkStack,DataStack,ComputeStack}=await import(pathToFileURL(raiz+'/infra/cdk/dist/src/stacks.js'))
+let mal=0;const ok=(n,c,d='')=>{console.log(`  ${c?'OK ':'MAL'} ${n}${d?' · '+d:''}`);if(!c)mal++}
+for(const stage of ['dev','qa','prod']){const app=new cdk.App(),env={account:'111111111111',region:'us-east-1'},p='Apollo-'+stage
+  const network=new NetworkStack(app,p+'-Network',{env,stage}),data=new DataStack(app,p+'-Data',{env,stage,network}),compute=new ComputeStack(app,p+'-Compute',{env,stage,network,data,repoRoot:raiz,clientAssetsPath:path.join(raiz,'apps/client/dist')})
+  const D=Template.fromStack(data).toJSON().Resources,C=Template.fromStack(compute).toJSON().Resources,idb=Object.keys(D).find(k=>k.startsWith('IdentityDocumentsBucket')&&D[k].Type==='AWS::S3::Bucket'),b=D[idb].Properties,txt=x=>JSON.stringify(x)
+  console.log(`\n${stage} · ${idb}`)
+  ok('cifrado',b.BucketEncryption?.ServerSideEncryptionConfiguration[0].ServerSideEncryptionByDefault.SSEAlgorithm==='AES256','AES256');ok('4 bloqueos de acceso público',Object.values(b.PublicAccessBlockConfiguration??{}).filter(x=>x===true).length===4);ok('ACL deshabilitadas',txt(b.OwnershipControls).includes('BucketOwnerEnforced'));ok('sin CORS ni sitio web',!b.CorsConfiguration&&!b.WebsiteConfiguration);ok('se conserva si se borra el stack',D[idb].DeletionPolicy==='Retain')
+  const pol=Object.values(D).filter(r=>r.Type==='AWS::S3::BucketPolicy'&&txt(r.Properties.Bucket).includes(idb)).flatMap(r=>r.Properties.PolicyDocument.Statement);ok('política: solo niega HTTP, sin permisos a terceros',pol.length===1&&pol[0].Effect==='Deny'&&pol[0].Condition.Bool['aws:SecureTransport']==='false')
+  const per=Object.entries({...D,...C}).filter(([,r])=>r.Type==='AWS::IAM::Policy').flatMap(([k,r])=>r.Properties.PolicyDocument.Statement.map(s=>({k,roles:txt(r.Properties.Roles),s}))),de=per.filter(x=>txt(x.s.Resource).includes(idb));ok('un solo permiso, del rol de la API',de.length===1&&/ApiTask/.test(de[0].roles),de.map(x=>x.k).join());ok('acciones mínimas',txt(de[0].s.Action)===txt(['s3:GetObject','s3:PutObject','s3:DeleteObject']),[].concat(de[0].s.Action).join(', '));ok('limitado a la carpeta de identidad',txt(de[0].s.Resource).includes('/empresas/*/identidad/*'))
+  const amplio=per.filter(x=>txt(x.s.Action).includes('s3:')&&[].concat(x.s.Resource).some(r=>r==='*'||r==='arn:aws:s3:::*'));ok('ningún otro rol con S3 sobre todos los buckets',amplio.length===0,amplio.map(x=>x.k).join())
+  const cont=Object.values(C).filter(r=>r.Type==='AWS::ECS::TaskDefinition').flatMap(r=>r.Properties.ContainerDefinitions);ok('S3_IDENTIDAD_BUCKET solo en la API',cont.filter(c=>(c.Environment??[]).some(v=>v.Name==='S3_IDENTIDAD_BUCKET')).map(c=>c.Name).join()==='ApiContainer')
+  const aud=txt(D).includes('AWS::CloudTrail')||b.LoggingConfiguration;console.log('  --  registro de accesos directos al bucket (CloudTrail o access logs):',aud?'sí':'no')
+}
+console.log(mal?`\n${mal} comprobaciones fallidas`:'\nTodas las comprobaciones pasan');process.exitCode=mal?1:0
