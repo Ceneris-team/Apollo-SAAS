@@ -1,0 +1,976 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_ht19_ui.config.cjs",
+      "--grep-invert",
+      "CP-784"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht19/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop",
+        "name": "Laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht19_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht19/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15",
+        "name": "iPhone 15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht19_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht19/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7",
+        "name": "Pixel 7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht19_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht19_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:5219",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht19_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "baseURL": "http://localhost:5219",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht19_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "baseURL": "http://localhost:5219",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT19/R1-4eb8567/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT19/R1-4eb8567/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht19_ui.spec.cjs",
+      "file": "qa_ht19_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-765 · Smoke: el trabajador entra y abre su curso sin errores",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2045,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:07:43.585Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e20b5f9183bcc6f78e22-ffae357afdf38ee5586c",
+          "file": "qa_ht19_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-768 · Cada diapositiva vista queda registrada (Celular y laptop)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21008,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:21:59",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                      "column": 59,
+                      "line": 21
+                    },
+                    "snippet": " \u001b[90m 19 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<=\u001b[39m \u001b[35m5\u001b[39m\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) { \u001b[36mif\u001b[39m (i \u001b[33m>\u001b[39m \u001b[35m1\u001b[39m) { \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Diapositiva siguiente'\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick() } \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m`${i}\\\\s*(/|de)\\\\s*5`\u001b[39m))\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m vistas\u001b[33m.\u001b[39mpush([i\u001b[33m,\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()]) }\n \u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-768_ultima_diapositiva'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m12000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m e \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m eventos(u\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m'DIAPOSITIVA_VISTA'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabla(\u001b[32m'Vistas: '\u001b[39m \u001b[33m+\u001b[39m vistas\u001b[33m.\u001b[39mmap(([i\u001b[33m,\u001b[39m t]) \u001b[33m=>\u001b[39m \u001b[32m`${i} (${new Date(t).toISOString()})`\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m', '\u001b[39m)\u001b[33m,\u001b[39m e)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 21 |\u001b[39m   expect([\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(e\u001b[33m.\u001b[39mmap((x) \u001b[33m=>\u001b[39m x\u001b[33m.\u001b[39mdatos\u001b[33m.\u001b[39mdiapositiva))])\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m])\n \u001b[90m    |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 22 |\u001b[39m })\n \u001b[90m 23 |\u001b[39m\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                        "column": 59,
+                        "line": 21
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\n  19 |   for (let i = 1; i <= 5; i++) { if (i > 1) { await page.waitForTimeout(1500); await d.getByRole('button', { name: 'Diapositiva siguiente' }).last().click() } await expect(d.getByText(new RegExp(`${i}\\\\s*(/|de)\\\\s*5`)).first()).toBeVisible(); vistas.push([i, Date.now()]) }\n  20 |   await shot(page, 'CP-768_ultima_diapositiva'); await page.waitForTimeout(12000); const e = await eventos(u, c, 'DIAPOSITIVA_VISTA'); await tabla('Vistas: ' + vistas.map(([i, t]) => `${i} (${new Date(t).toISOString()})`).join(', '), e)\n> 21 |   expect([...new Set(e.map((x) => x.datos.diapositiva))]).toEqual([1, 2, 3, 4, 5])\n     |                                                           ^\n  22 | })\n  23 |\n  24 | test('CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:21:59"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Vistas: 1 (2026-12-16T21:07:48.259Z), 2 (2026-12-16T21:07:49.825Z), 3 (2026-12-16T21:07:51.352Z), 4 (2026-12-16T21:07:52.904Z), 5 (2026-12-16T21:07:54.439Z)\n2026-12-16T21:07:57.412Z | DIAPOSITIVA_VISTA | intento 1 |  | correcta false | {\"intento\":null,\"version\":\"0:0\",\"diapositiva\":5}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:07:45.942Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "VmlzdGFzOiAxICgyMDI2LTEyLTE2VDIxOjA3OjQ4LjI1OVopLCAyICgyMDI2LTEyLTE2VDIxOjA3OjQ5LjgyNVopLCAzICgyMDI2LTEyLTE2VDIxOjA3OjUxLjM1MlopLCA0ICgyMDI2LTEyLTE2VDIxOjA3OjUyLjkwNFopLCA1ICgyMDI2LTEyLTE2VDIxOjA3OjU0LjQzOVopCjIwMjYtMTItMTZUMjE6MDc6NTcuNDEyWiB8IERJQVBPU0lUSVZBX1ZJU1RBIHwgaW50ZW50byAxIHwgIHwgY29ycmVjdGEgZmFsc2UgfCB7ImludGVudG8iOm51bGwsInZlcnNpb24iOiIwOjAiLCJkaWFwb3NpdGl2YSI6NX0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw\\qa_ht19_ui-CP-768-·-Cada-d-5bb81-egistrada-Celular-y-laptop--Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                    "column": 59,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21570,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:21:59",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                      "column": 59,
+                      "line": 21
+                    },
+                    "snippet": " \u001b[90m 19 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<=\u001b[39m \u001b[35m5\u001b[39m\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) { \u001b[36mif\u001b[39m (i \u001b[33m>\u001b[39m \u001b[35m1\u001b[39m) { \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Diapositiva siguiente'\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick() } \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m`${i}\\\\s*(/|de)\\\\s*5`\u001b[39m))\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m vistas\u001b[33m.\u001b[39mpush([i\u001b[33m,\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()]) }\n \u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-768_ultima_diapositiva'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m12000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m e \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m eventos(u\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m'DIAPOSITIVA_VISTA'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabla(\u001b[32m'Vistas: '\u001b[39m \u001b[33m+\u001b[39m vistas\u001b[33m.\u001b[39mmap(([i\u001b[33m,\u001b[39m t]) \u001b[33m=>\u001b[39m \u001b[32m`${i} (${new Date(t).toISOString()})`\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m', '\u001b[39m)\u001b[33m,\u001b[39m e)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 21 |\u001b[39m   expect([\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(e\u001b[33m.\u001b[39mmap((x) \u001b[33m=>\u001b[39m x\u001b[33m.\u001b[39mdatos\u001b[33m.\u001b[39mdiapositiva))])\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m])\n \u001b[90m    |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 22 |\u001b[39m })\n \u001b[90m 23 |\u001b[39m\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                        "column": 59,
+                        "line": 21
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\n  19 |   for (let i = 1; i <= 5; i++) { if (i > 1) { await page.waitForTimeout(1500); await d.getByRole('button', { name: 'Diapositiva siguiente' }).last().click() } await expect(d.getByText(new RegExp(`${i}\\\\s*(/|de)\\\\s*5`)).first()).toBeVisible(); vistas.push([i, Date.now()]) }\n  20 |   await shot(page, 'CP-768_ultima_diapositiva'); await page.waitForTimeout(12000); const e = await eventos(u, c, 'DIAPOSITIVA_VISTA'); await tabla('Vistas: ' + vistas.map(([i, t]) => `${i} (${new Date(t).toISOString()})`).join(', '), e)\n> 21 |   expect([...new Set(e.map((x) => x.datos.diapositiva))]).toEqual([1, 2, 3, 4, 5])\n     |                                                           ^\n  22 | })\n  23 |\n  24 | test('CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:21:59"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Vistas: 1 (2026-12-16T21:09:17.415Z), 2 (2026-12-16T21:09:19.014Z), 3 (2026-12-16T21:09:20.594Z), 4 (2026-12-16T21:09:22.177Z), 5 (2026-12-16T21:09:23.757Z)\n2026-12-16T21:09:26.485Z | DIAPOSITIVA_VISTA | intento 1 |  | correcta false | {\"intento\":null,\"version\":\"0:0\",\"diapositiva\":5}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:09:14.854Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "VmlzdGFzOiAxICgyMDI2LTEyLTE2VDIxOjA5OjE3LjQxNVopLCAyICgyMDI2LTEyLTE2VDIxOjA5OjE5LjAxNFopLCAzICgyMDI2LTEyLTE2VDIxOjA5OjIwLjU5NFopLCA0ICgyMDI2LTEyLTE2VDIxOjA5OjIyLjE3N1opLCA1ICgyMDI2LTEyLTE2VDIxOjA5OjIzLjc1N1opCjIwMjYtMTItMTZUMjE6MDk6MjYuNDg1WiB8IERJQVBPU0lUSVZBX1ZJU1RBIHwgaW50ZW50byAxIHwgIHwgY29ycmVjdGEgZmFsc2UgfCB7ImludGVudG8iOm51bGwsInZlcnNpb24iOiIwOjAiLCJkaWFwb3NpdGl2YSI6NX0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw\\qa_ht19_ui-CP-768-·-Cada-d-5bb81-egistrada-Celular-y-laptop--iPhone-15\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                    "column": 59,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21767,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:21:59",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                      "column": 59,
+                      "line": 21
+                    },
+                    "snippet": " \u001b[90m 19 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<=\u001b[39m \u001b[35m5\u001b[39m\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) { \u001b[36mif\u001b[39m (i \u001b[33m>\u001b[39m \u001b[35m1\u001b[39m) { \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Diapositiva siguiente'\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick() } \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m`${i}\\\\s*(/|de)\\\\s*5`\u001b[39m))\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m vistas\u001b[33m.\u001b[39mpush([i\u001b[33m,\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()]) }\n \u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-768_ultima_diapositiva'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m12000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m e \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m eventos(u\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m'DIAPOSITIVA_VISTA'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabla(\u001b[32m'Vistas: '\u001b[39m \u001b[33m+\u001b[39m vistas\u001b[33m.\u001b[39mmap(([i\u001b[33m,\u001b[39m t]) \u001b[33m=>\u001b[39m \u001b[32m`${i} (${new Date(t).toISOString()})`\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m', '\u001b[39m)\u001b[33m,\u001b[39m e)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 21 |\u001b[39m   expect([\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(e\u001b[33m.\u001b[39mmap((x) \u001b[33m=>\u001b[39m x\u001b[33m.\u001b[39mdatos\u001b[33m.\u001b[39mdiapositiva))])\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m])\n \u001b[90m    |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 22 |\u001b[39m })\n \u001b[90m 23 |\u001b[39m\n \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                        "column": 59,
+                        "line": 21
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   1,\u001b[39m\n\u001b[32m-   2,\u001b[39m\n\u001b[32m-   3,\u001b[39m\n\u001b[32m-   4,\u001b[39m\n\u001b[2m    5,\u001b[22m\n\u001b[2m  ]\u001b[22m\n\n  19 |   for (let i = 1; i <= 5; i++) { if (i > 1) { await page.waitForTimeout(1500); await d.getByRole('button', { name: 'Diapositiva siguiente' }).last().click() } await expect(d.getByText(new RegExp(`${i}\\\\s*(/|de)\\\\s*5`)).first()).toBeVisible(); vistas.push([i, Date.now()]) }\n  20 |   await shot(page, 'CP-768_ultima_diapositiva'); await page.waitForTimeout(12000); const e = await eventos(u, c, 'DIAPOSITIVA_VISTA'); await tabla('Vistas: ' + vistas.map(([i, t]) => `${i} (${new Date(t).toISOString()})`).join(', '), e)\n> 21 |   expect([...new Set(e.map((x) => x.datos.diapositiva))]).toEqual([1, 2, 3, 4, 5])\n     |                                                           ^\n  22 | })\n  23 |\n  24 | test('CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:21:59"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Vistas: 1 (2026-12-16T21:10:02.866Z), 2 (2026-12-16T21:10:04.411Z), 3 (2026-12-16T21:10:05.957Z), 4 (2026-12-16T21:10:07.493Z), 5 (2026-12-16T21:10:09.028Z)\n2026-12-16T21:10:12.019Z | DIAPOSITIVA_VISTA | intento 1 |  | correcta false | {\"intento\":null,\"version\":\"0:0\",\"diapositiva\":5}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:09:59.610Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "VmlzdGFzOiAxICgyMDI2LTEyLTE2VDIxOjEwOjAyLjg2NlopLCAyICgyMDI2LTEyLTE2VDIxOjEwOjA0LjQxMVopLCAzICgyMDI2LTEyLTE2VDIxOjEwOjA1Ljk1N1opLCA0ICgyMDI2LTEyLTE2VDIxOjEwOjA3LjQ5M1opLCA1ICgyMDI2LTEyLTE2VDIxOjEwOjA5LjAyOFopCjIwMjYtMTItMTZUMjE6MTA6MTIuMDE5WiB8IERJQVBPU0lUSVZBX1ZJU1RBIHwgaW50ZW50byAxIHwgIHwgY29ycmVjdGEgZmFsc2UgfCB7ImludGVudG8iOm51bGwsInZlcnNpb24iOiIwOjAiLCJkaWFwb3NpdGl2YSI6NX0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw\\qa_ht19_ui-CP-768-·-Cada-d-5bb81-egistrada-Celular-y-laptop--Pixel-7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                    "column": 59,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e20b5f9183bcc6f78e22-da02efc090ae2296f228",
+          "file": "qa_ht19_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15019,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:26:248",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                      "column": 248,
+                      "line": 26
+                    },
+                    "snippet": " \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 25 |\u001b[39m   \u001b[36mconst\u001b[39m u \u001b[33m=\u001b[39m \u001b[33mW\u001b[39m[nom()]\u001b[33m,\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m curso({ titulo\u001b[33m:\u001b[39m \u001b[32m'Normas de seguridad'\u001b[39m\u001b[33m,\u001b[39m caps\u001b[33m:\u001b[39m [[\u001b[32m'pantalla'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Normas básicas'\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m u)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[32m'Lee y continúa.'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(sig(d))\u001b[33m.\u001b[39mtoBeEnabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-769_pantalla_vista'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sig(d)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m12000\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m sql(\u001b[32m'select capsulas_completadas n from avances_capacitacion where capacitacion_id=$1'\u001b[39m\u001b[33m,\u001b[39m [id(c)]))[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m e \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m eventos(u\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabla(\u001b[32m`Avance guardado: ${a?.n} cápsula completada`\u001b[39m\u001b[33m,\u001b[39m e)\u001b[33m;\u001b[39m expect(a\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m expect(e\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m })\n \u001b[90m 28 |\u001b[39m\n \u001b[90m 29 |\u001b[39m test(\u001b[32m'CP-770, CP-771 y CP-778 · Recorrido completo: responde, juega y termina (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                        "column": 248,
+                        "line": 26
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  24 | test('CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)', async ({ page }) => {\n  25 |   const u = W[nom()], c = await curso({ titulo: 'Normas de seguridad', caps: [['pantalla', 0, 'Normas básicas']], evaluacion: 1 }); await entrar(page, u); const d = await abrir(page, c); await expect(d.getByText('Lee y continúa.')).toBeVisible(); await expect(sig(d)).toBeEnabled(); await shot(page, 'CP-769_pantalla_vista'); await sig(d).click(); await page.waitForTimeout(12000)\n> 26 |   const a = (await sql('select capsulas_completadas n from avances_capacitacion where capacitacion_id=$1', [id(c)]))[0], e = await eventos(u, c); await tabla(`Avance guardado: ${a?.n} cápsula completada`, e); expect(a.n).toBe(1); expect(e.length).toBeGreaterThan(0)\n     |                                                                                                                                                                                                                                                        ^\n  27 | })\n  28 |\n  29 | test('CP-770, CP-771 y CP-778 · Recorrido completo: responde, juega y termina (Celular y laptop)', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:26:248"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Avance guardado: 1 cápsula completada\n(sin eventos)\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:08:07.688Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "QXZhbmNlIGd1YXJkYWRvOiAxIGPDoXBzdWxhIGNvbXBsZXRhZGEKKHNpbiBldmVudG9zKQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw\\qa_ht19_ui-CP-769-·-Ver-un-9d83e-un-evento-Celular-y-laptop--Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                    "column": 248,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15163,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:26:248",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                      "column": 248,
+                      "line": 26
+                    },
+                    "snippet": " \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 25 |\u001b[39m   \u001b[36mconst\u001b[39m u \u001b[33m=\u001b[39m \u001b[33mW\u001b[39m[nom()]\u001b[33m,\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m curso({ titulo\u001b[33m:\u001b[39m \u001b[32m'Normas de seguridad'\u001b[39m\u001b[33m,\u001b[39m caps\u001b[33m:\u001b[39m [[\u001b[32m'pantalla'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Normas básicas'\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m u)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[32m'Lee y continúa.'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(sig(d))\u001b[33m.\u001b[39mtoBeEnabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-769_pantalla_vista'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sig(d)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m12000\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m sql(\u001b[32m'select capsulas_completadas n from avances_capacitacion where capacitacion_id=$1'\u001b[39m\u001b[33m,\u001b[39m [id(c)]))[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m e \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m eventos(u\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabla(\u001b[32m`Avance guardado: ${a?.n} cápsula completada`\u001b[39m\u001b[33m,\u001b[39m e)\u001b[33m;\u001b[39m expect(a\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m expect(e\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m })\n \u001b[90m 28 |\u001b[39m\n \u001b[90m 29 |\u001b[39m test(\u001b[32m'CP-770, CP-771 y CP-778 · Recorrido completo: responde, juega y termina (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                        "column": 248,
+                        "line": 26
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  24 | test('CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)', async ({ page }) => {\n  25 |   const u = W[nom()], c = await curso({ titulo: 'Normas de seguridad', caps: [['pantalla', 0, 'Normas básicas']], evaluacion: 1 }); await entrar(page, u); const d = await abrir(page, c); await expect(d.getByText('Lee y continúa.')).toBeVisible(); await expect(sig(d)).toBeEnabled(); await shot(page, 'CP-769_pantalla_vista'); await sig(d).click(); await page.waitForTimeout(12000)\n> 26 |   const a = (await sql('select capsulas_completadas n from avances_capacitacion where capacitacion_id=$1', [id(c)]))[0], e = await eventos(u, c); await tabla(`Avance guardado: ${a?.n} cápsula completada`, e); expect(a.n).toBe(1); expect(e.length).toBeGreaterThan(0)\n     |                                                                                                                                                                                                                                                        ^\n  27 | })\n  28 |\n  29 | test('CP-770, CP-771 y CP-778 · Recorrido completo: responde, juega y termina (Celular y laptop)', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:26:248"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Avance guardado: 1 cápsula completada\n(sin eventos)\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:09:37.019Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "QXZhbmNlIGd1YXJkYWRvOiAxIGPDoXBzdWxhIGNvbXBsZXRhZGEKKHNpbiBldmVudG9zKQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw\\qa_ht19_ui-CP-769-·-Ver-un-9d83e-un-evento-Celular-y-laptop--iPhone-15\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                    "column": 248,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14721,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:26:248",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                      "column": 248,
+                      "line": 26
+                    },
+                    "snippet": " \u001b[90m 24 |\u001b[39m test(\u001b[32m'CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 25 |\u001b[39m   \u001b[36mconst\u001b[39m u \u001b[33m=\u001b[39m \u001b[33mW\u001b[39m[nom()]\u001b[33m,\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m curso({ titulo\u001b[33m:\u001b[39m \u001b[32m'Normas de seguridad'\u001b[39m\u001b[33m,\u001b[39m caps\u001b[33m:\u001b[39m [[\u001b[32m'pantalla'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Normas básicas'\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m u)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[32m'Lee y continúa.'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(sig(d))\u001b[33m.\u001b[39mtoBeEnabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-769_pantalla_vista'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sig(d)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m12000\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m sql(\u001b[32m'select capsulas_completadas n from avances_capacitacion where capacitacion_id=$1'\u001b[39m\u001b[33m,\u001b[39m [id(c)]))[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m e \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m eventos(u\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabla(\u001b[32m`Avance guardado: ${a?.n} cápsula completada`\u001b[39m\u001b[33m,\u001b[39m e)\u001b[33m;\u001b[39m expect(a\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m expect(e\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 27 |\u001b[39m })\n \u001b[90m 28 |\u001b[39m\n \u001b[90m 29 |\u001b[39m test(\u001b[32m'CP-770, CP-771 y CP-778 · Recorrido completo: responde, juega y termina (Celular y laptop)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                        "column": 248,
+                        "line": 26
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  24 | test('CP-769 · Ver una pantalla de texto deja un evento (Celular y laptop)', async ({ page }) => {\n  25 |   const u = W[nom()], c = await curso({ titulo: 'Normas de seguridad', caps: [['pantalla', 0, 'Normas básicas']], evaluacion: 1 }); await entrar(page, u); const d = await abrir(page, c); await expect(d.getByText('Lee y continúa.')).toBeVisible(); await expect(sig(d)).toBeEnabled(); await shot(page, 'CP-769_pantalla_vista'); await sig(d).click(); await page.waitForTimeout(12000)\n> 26 |   const a = (await sql('select capsulas_completadas n from avances_capacitacion where capacitacion_id=$1', [id(c)]))[0], e = await eventos(u, c); await tabla(`Avance guardado: ${a?.n} cápsula completada`, e); expect(a.n).toBe(1); expect(e.length).toBeGreaterThan(0)\n     |                                                                                                                                                                                                                                                        ^\n  27 | })\n  28 |\n  29 | test('CP-770, CP-771 y CP-778 · Recorrido completo: responde, juega y termina (Celular y laptop)', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:26:248"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Avance guardado: 1 cápsula completada\n(sin eventos)\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:10:22.573Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "QXZhbmNlIGd1YXJkYWRvOiAxIGPDoXBzdWxhIGNvbXBsZXRhZGEKKHNpbiBldmVudG9zKQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw\\qa_ht19_ui-CP-769-·-Ver-un-9d83e-un-evento-Celular-y-laptop--Pixel-7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                    "column": 248,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e20b5f9183bcc6f78e22-e9fef5eebf94179e051b",
+          "file": "qa_ht19_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-770, CP-771 y CP-778 · Recorrido completo: responde, juega y termina (Celular y laptop)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5777,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Recorrido completo\n2026-12-16T21:08:26.616Z | JUEGO_TERMINADO | intento 1 |  | correcta false | {\"intento\":null,\"resultado\":{\"score\":1,\"passed\":false,\"review\":[{\"item\":\"Afirmación 1\",\"itemId\":\"i1\",\"userAnswer\":\"Falso\",\"explanation\":\"Es verdadera\",\"correctAnswer\":\"Verdadero\"}],\"answers\":[{\"itemId\":\"i2\",\"opcionId\":\"v\"},{\"itemId\":\"i1\",\"opcionId\":\"f\"}],\"maxScore\":2},\"revisionId\":\"40400000-0000-4000-8000-000000301971\",\"intentoJuegoId\":\"578d3ac0-9f01-4cca-a32d-f0232060b68e\"}\n2026-12-16T21:08:27.631Z | RESPUESTA_PREGUNTA | intento 1 | v | correcta true | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:08:27.977Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:08:28.075Z | CURSO_CALIFICADO | intento 1 |  | correcta false | {\"pesos\":null,\"aportes\":[{\"aciertos\":[false,true],\"capsulaId\":\"40400000-0000-4000-8000-000000301901\",\"intentoJuegoId\":\"578d3ac0-9f01-4cca-a32d-f0232060b68e\"},{\"aciertos\":[true],\"preguntaId\":\"40400000-0000-4000-8000-000003019001\",\"opcionesElegidas\":[\"v\"]},{\"aciertos\":[false],\"preguntaId\":\"40400000-0000-4000-8000-000003019002\",\"opcionesElegidas\":[\"f\"]}],\"intento\":null,\"version\":\"0:0\",\"redondeo\":\"DOS_DECIMALES\",\"algoritmo\":2,\"actividades\":[{\"id\":\"40400000-0000-4000-8000-000000301901\",\"aciertos\":[false,true]},{\"id\":\"40400000-0000-4000-8000-000000301902\",\"aciertos\":[true]},{\"id\":\"EVALUACION\",\"aciertos\":[false]}],\"firmaCierre\":\"4728bfd0aa5e6e20fb44a971ccc41af3c287ad66b889122e57b77bbda497f61c\",\"seccionesVistas\":[\"40400000-0000-4000-8000-000000301901\",\"40400000-0000-4000-8000-000000301902\"],\"mejorNotaAnterior\":0}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:08:23.709Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "UmVjb3JyaWRvIGNvbXBsZXRvCjIwMjYtMTItMTZUMjE6MDg6MjYuNjE2WiB8IEpVRUdPX1RFUk1JTkFETyB8IGludGVudG8gMSB8ICB8IGNvcnJlY3RhIGZhbHNlIHwgeyJpbnRlbnRvIjpudWxsLCJyZXN1bHRhZG8iOnsic2NvcmUiOjEsInBhc3NlZCI6ZmFsc2UsInJldmlldyI6W3siaXRlbSI6IkFmaXJtYWNpw7NuIDEiLCJpdGVtSWQiOiJpMSIsInVzZXJBbnN3ZXIiOiJGYWxzbyIsImV4cGxhbmF0aW9uIjoiRXMgdmVyZGFkZXJhIiwiY29ycmVjdEFuc3dlciI6IlZlcmRhZGVybyJ9XSwiYW5zd2VycyI6W3siaXRlbUlkIjoiaTIiLCJvcGNpb25JZCI6InYifSx7Iml0ZW1JZCI6ImkxIiwib3BjaW9uSWQiOiJmIn1dLCJtYXhTY29yZSI6Mn0sInJldmlzaW9uSWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAzMDE5NzEiLCJpbnRlbnRvSnVlZ29JZCI6IjU3OGQzYWMwLTlmMDEtNGNjYS1hMzJkLWYwMjMyMDYwYjY4ZSJ9CjIwMjYtMTItMTZUMjE6MDg6MjcuNjMxWiB8IFJFU1BVRVNUQV9QUkVHVU5UQSB8IGludGVudG8gMSB8IHYgfCBjb3JyZWN0YSB0cnVlIHwgeyJ0aXBvUHJlZ3VudGEiOiJWRVJEQURFUk9fRkFMU08ifQoyMDI2LTEyLTE2VDIxOjA4OjI3Ljk3N1ogfCBSRVNQVUVTVEFfUFJFR1VOVEEgfCBpbnRlbnRvIDEgfCBmIHwgY29ycmVjdGEgZmFsc2UgfCB7InRpcG9QcmVndW50YSI6IlZFUkRBREVST19GQUxTTyJ9CjIwMjYtMTItMTZUMjE6MDg6MjguMDc1WiB8IENVUlNPX0NBTElGSUNBRE8gfCBpbnRlbnRvIDEgfCAgfCBjb3JyZWN0YSBmYWxzZSB8IHsicGVzb3MiOm51bGwsImFwb3J0ZXMiOlt7ImFjaWVydG9zIjpbZmFsc2UsdHJ1ZV0sImNhcHN1bGFJZCI6IjQwNDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDMwMTkwMSIsImludGVudG9KdWVnb0lkIjoiNTc4ZDNhYzAtOWYwMS00Y2NhLWEzMmQtZjAyMzIwNjBiNjhlIn0seyJhY2llcnRvcyI6W3RydWVdLCJwcmVndW50YUlkIjoiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAzMDE5MDAxIiwib3BjaW9uZXNFbGVnaWRhcyI6WyJ2Il19LHsiYWNpZXJ0b3MiOltmYWxzZV0sInByZWd1bnRhSWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDMwMTkwMDIiLCJvcGNpb25lc0VsZWdpZGFzIjpbImYiXX1dLCJpbnRlbnRvIjpudWxsLCJ2ZXJzaW9uIjoiMDowIiwicmVkb25kZW8iOiJET1NfREVDSU1BTEVTIiwiYWxnb3JpdG1vIjoyLCJhY3RpdmlkYWRlcyI6W3siaWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAzMDE5MDEiLCJhY2llcnRvcyI6W2ZhbHNlLHRydWVdfSx7ImlkIjoiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAxOTAyIiwiYWNpZXJ0b3MiOlt0cnVlXX0seyJpZCI6IkVWQUxVQUNJT04iLCJhY2llcnRvcyI6W2ZhbHNlXX1dLCJmaXJtYUNpZXJyZSI6IjQ3MjhiZmQwYWE1ZTZlMjBmYjQ0YTk3MWNjYzQxYWYzYzI4N2FkNjZiODg5MTIyZTU3Yjc3YmJkYTQ5N2Y2MWMiLCJzZWNjaW9uZXNWaXN0YXMiOlsiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAxOTAxIiwiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAxOTAyIl0sIm1lam9yTm90YUFudGVyaW9yIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6155,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Recorrido completo\n2026-12-16T21:09:55.410Z | JUEGO_TERMINADO | intento 1 |  | correcta false | {\"intento\":null,\"resultado\":{\"score\":1,\"passed\":false,\"review\":[{\"item\":\"Afirmación 1\",\"itemId\":\"i1\",\"userAnswer\":\"Falso\",\"explanation\":\"Es verdadera\",\"correctAnswer\":\"Verdadero\"}],\"answers\":[{\"itemId\":\"i2\",\"opcionId\":\"v\"},{\"itemId\":\"i1\",\"opcionId\":\"f\"}],\"maxScore\":2},\"revisionId\":\"40400000-0000-4000-8000-000000302571\",\"intentoJuegoId\":\"749a073e-2832-4726-ab4e-4ba7d731bde5\"}\n2026-12-16T21:09:56.566Z | RESPUESTA_PREGUNTA | intento 1 | v | correcta true | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:09:57.066Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:09:57.270Z | CURSO_CALIFICADO | intento 1 |  | correcta false | {\"pesos\":null,\"aportes\":[{\"aciertos\":[false,true],\"capsulaId\":\"40400000-0000-4000-8000-000000302501\",\"intentoJuegoId\":\"749a073e-2832-4726-ab4e-4ba7d731bde5\"},{\"aciertos\":[true],\"preguntaId\":\"40400000-0000-4000-8000-000003025001\",\"opcionesElegidas\":[\"v\"]},{\"aciertos\":[false],\"preguntaId\":\"40400000-0000-4000-8000-000003025002\",\"opcionesElegidas\":[\"f\"]}],\"intento\":null,\"version\":\"0:0\",\"redondeo\":\"DOS_DECIMALES\",\"algoritmo\":2,\"actividades\":[{\"id\":\"40400000-0000-4000-8000-000000302501\",\"aciertos\":[false,true]},{\"id\":\"40400000-0000-4000-8000-000000302502\",\"aciertos\":[true]},{\"id\":\"EVALUACION\",\"aciertos\":[false]}],\"firmaCierre\":\"79ff97c6cfb59966f91996e878d332badd3cc6fe14a0fdb3cf08702c69c04b84\",\"seccionesVistas\":[\"40400000-0000-4000-8000-000000302501\",\"40400000-0000-4000-8000-000000302502\"],\"mejorNotaAnterior\":0}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:09:52.683Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "UmVjb3JyaWRvIGNvbXBsZXRvCjIwMjYtMTItMTZUMjE6MDk6NTUuNDEwWiB8IEpVRUdPX1RFUk1JTkFETyB8IGludGVudG8gMSB8ICB8IGNvcnJlY3RhIGZhbHNlIHwgeyJpbnRlbnRvIjpudWxsLCJyZXN1bHRhZG8iOnsic2NvcmUiOjEsInBhc3NlZCI6ZmFsc2UsInJldmlldyI6W3siaXRlbSI6IkFmaXJtYWNpw7NuIDEiLCJpdGVtSWQiOiJpMSIsInVzZXJBbnN3ZXIiOiJGYWxzbyIsImV4cGxhbmF0aW9uIjoiRXMgdmVyZGFkZXJhIiwiY29ycmVjdEFuc3dlciI6IlZlcmRhZGVybyJ9XSwiYW5zd2VycyI6W3siaXRlbUlkIjoiaTIiLCJvcGNpb25JZCI6InYifSx7Iml0ZW1JZCI6ImkxIiwib3BjaW9uSWQiOiJmIn1dLCJtYXhTY29yZSI6Mn0sInJldmlzaW9uSWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAzMDI1NzEiLCJpbnRlbnRvSnVlZ29JZCI6Ijc0OWEwNzNlLTI4MzItNDcyNi1hYjRlLTRiYTdkNzMxYmRlNSJ9CjIwMjYtMTItMTZUMjE6MDk6NTYuNTY2WiB8IFJFU1BVRVNUQV9QUkVHVU5UQSB8IGludGVudG8gMSB8IHYgfCBjb3JyZWN0YSB0cnVlIHwgeyJ0aXBvUHJlZ3VudGEiOiJWRVJEQURFUk9fRkFMU08ifQoyMDI2LTEyLTE2VDIxOjA5OjU3LjA2NlogfCBSRVNQVUVTVEFfUFJFR1VOVEEgfCBpbnRlbnRvIDEgfCBmIHwgY29ycmVjdGEgZmFsc2UgfCB7InRpcG9QcmVndW50YSI6IlZFUkRBREVST19GQUxTTyJ9CjIwMjYtMTItMTZUMjE6MDk6NTcuMjcwWiB8IENVUlNPX0NBTElGSUNBRE8gfCBpbnRlbnRvIDEgfCAgfCBjb3JyZWN0YSBmYWxzZSB8IHsicGVzb3MiOm51bGwsImFwb3J0ZXMiOlt7ImFjaWVydG9zIjpbZmFsc2UsdHJ1ZV0sImNhcHN1bGFJZCI6IjQwNDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDMwMjUwMSIsImludGVudG9KdWVnb0lkIjoiNzQ5YTA3M2UtMjgzMi00NzI2LWFiNGUtNGJhN2Q3MzFiZGU1In0seyJhY2llcnRvcyI6W3RydWVdLCJwcmVndW50YUlkIjoiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAzMDI1MDAxIiwib3BjaW9uZXNFbGVnaWRhcyI6WyJ2Il19LHsiYWNpZXJ0b3MiOltmYWxzZV0sInByZWd1bnRhSWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDMwMjUwMDIiLCJvcGNpb25lc0VsZWdpZGFzIjpbImYiXX1dLCJpbnRlbnRvIjpudWxsLCJ2ZXJzaW9uIjoiMDowIiwicmVkb25kZW8iOiJET1NfREVDSU1BTEVTIiwiYWxnb3JpdG1vIjoyLCJhY3RpdmlkYWRlcyI6W3siaWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAzMDI1MDEiLCJhY2llcnRvcyI6W2ZhbHNlLHRydWVdfSx7ImlkIjoiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAyNTAyIiwiYWNpZXJ0b3MiOlt0cnVlXX0seyJpZCI6IkVWQUxVQUNJT04iLCJhY2llcnRvcyI6W2ZhbHNlXX1dLCJmaXJtYUNpZXJyZSI6Ijc5ZmY5N2M2Y2ZiNTk5NjZmOTE5OTZlODc4ZDMzMmJhZGQzY2M2ZmUxNGEwZmRiM2NmMDg3MDJjNjljMDRiODQiLCJzZWNjaW9uZXNWaXN0YXMiOlsiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAyNTAxIiwiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAyNTAyIl0sIm1lam9yTm90YUFudGVyaW9yIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5210,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Recorrido completo\n2026-12-16T21:10:40.982Z | JUEGO_TERMINADO | intento 1 |  | correcta false | {\"intento\":null,\"resultado\":{\"score\":1,\"passed\":false,\"review\":[{\"item\":\"Afirmación 1\",\"itemId\":\"i1\",\"userAnswer\":\"Falso\",\"explanation\":\"Es verdadera\",\"correctAnswer\":\"Verdadero\"}],\"answers\":[{\"itemId\":\"i2\",\"opcionId\":\"v\"},{\"itemId\":\"i1\",\"opcionId\":\"f\"}],\"maxScore\":2},\"revisionId\":\"40400000-0000-4000-8000-000000302871\",\"intentoJuegoId\":\"6cf2396e-2e45-45eb-b07a-764b6854e2e0\"}\n2026-12-16T21:10:41.987Z | RESPUESTA_PREGUNTA | intento 1 | v | correcta true | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:10:42.243Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:10:42.348Z | CURSO_CALIFICADO | intento 1 |  | correcta false | {\"pesos\":null,\"aportes\":[{\"aciertos\":[false,true],\"capsulaId\":\"40400000-0000-4000-8000-000000302801\",\"intentoJuegoId\":\"6cf2396e-2e45-45eb-b07a-764b6854e2e0\"},{\"aciertos\":[true],\"preguntaId\":\"40400000-0000-4000-8000-000003028001\",\"opcionesElegidas\":[\"v\"]},{\"aciertos\":[false],\"preguntaId\":\"40400000-0000-4000-8000-000003028002\",\"opcionesElegidas\":[\"f\"]}],\"intento\":null,\"version\":\"0:0\",\"redondeo\":\"DOS_DECIMALES\",\"algoritmo\":2,\"actividades\":[{\"id\":\"40400000-0000-4000-8000-000000302801\",\"aciertos\":[false,true]},{\"id\":\"40400000-0000-4000-8000-000000302802\",\"aciertos\":[true]},{\"id\":\"EVALUACION\",\"aciertos\":[false]}],\"firmaCierre\":\"ab15c129caead6859f626517f5e69fbcf56dd359199e496d521349a07ef7c5a7\",\"seccionesVistas\":[\"40400000-0000-4000-8000-000000302801\",\"40400000-0000-4000-8000-000000302802\"],\"mejorNotaAnterior\":0}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:10:38.468Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "UmVjb3JyaWRvIGNvbXBsZXRvCjIwMjYtMTItMTZUMjE6MTA6NDAuOTgyWiB8IEpVRUdPX1RFUk1JTkFETyB8IGludGVudG8gMSB8ICB8IGNvcnJlY3RhIGZhbHNlIHwgeyJpbnRlbnRvIjpudWxsLCJyZXN1bHRhZG8iOnsic2NvcmUiOjEsInBhc3NlZCI6ZmFsc2UsInJldmlldyI6W3siaXRlbSI6IkFmaXJtYWNpw7NuIDEiLCJpdGVtSWQiOiJpMSIsInVzZXJBbnN3ZXIiOiJGYWxzbyIsImV4cGxhbmF0aW9uIjoiRXMgdmVyZGFkZXJhIiwiY29ycmVjdEFuc3dlciI6IlZlcmRhZGVybyJ9XSwiYW5zd2VycyI6W3siaXRlbUlkIjoiaTIiLCJvcGNpb25JZCI6InYifSx7Iml0ZW1JZCI6ImkxIiwib3BjaW9uSWQiOiJmIn1dLCJtYXhTY29yZSI6Mn0sInJldmlzaW9uSWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAzMDI4NzEiLCJpbnRlbnRvSnVlZ29JZCI6IjZjZjIzOTZlLTJlNDUtNDVlYi1iMDdhLTc2NGI2ODU0ZTJlMCJ9CjIwMjYtMTItMTZUMjE6MTA6NDEuOTg3WiB8IFJFU1BVRVNUQV9QUkVHVU5UQSB8IGludGVudG8gMSB8IHYgfCBjb3JyZWN0YSB0cnVlIHwgeyJ0aXBvUHJlZ3VudGEiOiJWRVJEQURFUk9fRkFMU08ifQoyMDI2LTEyLTE2VDIxOjEwOjQyLjI0M1ogfCBSRVNQVUVTVEFfUFJFR1VOVEEgfCBpbnRlbnRvIDEgfCBmIHwgY29ycmVjdGEgZmFsc2UgfCB7InRpcG9QcmVndW50YSI6IlZFUkRBREVST19GQUxTTyJ9CjIwMjYtMTItMTZUMjE6MTA6NDIuMzQ4WiB8IENVUlNPX0NBTElGSUNBRE8gfCBpbnRlbnRvIDEgfCAgfCBjb3JyZWN0YSBmYWxzZSB8IHsicGVzb3MiOm51bGwsImFwb3J0ZXMiOlt7ImFjaWVydG9zIjpbZmFsc2UsdHJ1ZV0sImNhcHN1bGFJZCI6IjQwNDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDMwMjgwMSIsImludGVudG9KdWVnb0lkIjoiNmNmMjM5NmUtMmU0NS00NWViLWIwN2EtNzY0YjY4NTRlMmUwIn0seyJhY2llcnRvcyI6W3RydWVdLCJwcmVndW50YUlkIjoiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAzMDI4MDAxIiwib3BjaW9uZXNFbGVnaWRhcyI6WyJ2Il19LHsiYWNpZXJ0b3MiOltmYWxzZV0sInByZWd1bnRhSWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDMwMjgwMDIiLCJvcGNpb25lc0VsZWdpZGFzIjpbImYiXX1dLCJpbnRlbnRvIjpudWxsLCJ2ZXJzaW9uIjoiMDowIiwicmVkb25kZW8iOiJET1NfREVDSU1BTEVTIiwiYWxnb3JpdG1vIjoyLCJhY3RpdmlkYWRlcyI6W3siaWQiOiI0MDQwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAzMDI4MDEiLCJhY2llcnRvcyI6W2ZhbHNlLHRydWVdfSx7ImlkIjoiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAyODAyIiwiYWNpZXJ0b3MiOlt0cnVlXX0seyJpZCI6IkVWQUxVQUNJT04iLCJhY2llcnRvcyI6W2ZhbHNlXX1dLCJmaXJtYUNpZXJyZSI6ImFiMTVjMTI5Y2FlYWQ2ODU5ZjYyNjUxN2Y1ZTY5ZmJjZjU2ZGQzNTkxOTllNDk2ZDUyMTM0OWEwN2VmN2M1YTciLCJzZWNjaW9uZXNWaXN0YXMiOlsiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAyODAxIiwiNDA0MDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMzAyODAyIl0sIm1lam9yTm90YUFudGVyaW9yIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e20b5f9183bcc6f78e22-1cb8d728499b426253f8",
+          "file": "qa_ht19_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-775 · Doble clic en «Responder» deja un solo evento",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4275,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Doble clic\n2026-12-16T21:08:32.509Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:08:29.750Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "RG9ibGUgY2xpYwoyMDI2LTEyLTE2VDIxOjA4OjMyLjUwOVogfCBSRVNQVUVTVEFfUFJFR1VOVEEgfCBpbnRlbnRvIDEgfCBmIHwgY29ycmVjdGEgZmFsc2UgfCB7InRpcG9QcmVndW50YSI6IlZFUkRBREVST19GQUxTTyJ9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e20b5f9183bcc6f78e22-6188724f021b4b89b47f",
+          "file": "qa_ht19_ui.spec.cjs",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "CP-775 · Si se corta la red al responder y reintenta, queda un solo evento por respuesta",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4167,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"capacitacion_id\": \"40400000-0000-4000-8000-000000003021\", \"capsula_id\": \"40400000-0000-4000-8000-000000302101\", \"clave\": \"8e28a0e0-3e51-4383-8a20-f59399f16849\", \"correcta\": false, \"datos\": {\"tipoPregunta\": \"VERDADERO_FALSO\"}, \"empresa_id\": \"40400000-0000-4000-8000-000000000001\", \"enunciado\": \"Pantalla 1 · pregunta 1\", \"id\": \"5eb64a12-e4f3-48ca-97a2-db0c7b998779\", \"numero_intento\": 1, \"ocurrido_en\": 2026-12-16T21:08:36.090Z, \"opciones_elegidas\": [\"f\"], \"pregunta_id\": \"40400000-0000-4000-8000-000003021001\", \"segundo_video\": null, \"tipo\": \"RESPUESTA_PREGUNTA\", \"usuario_id\": \"40400000-0000-4000-8000-000000000225\", \"version_preguntas\": 0}, {\"capacitacion_id\": \"40400000-0000-4000-8000-000000003021\", \"capsula_id\": \"40400000-0000-4000-8000-000000302101\", \"clave\": \"29965447-305c-4618-9ae8-b4a2e9145ff6\", \"correcta\": false, \"datos\": {\"tipoPregunta\": \"VERDADERO_FALSO\"}, \"empresa_id\": \"40400000-0000-4000-8000-000000000001\", \"enunciado\": \"Pantalla 1 · pregunta 1\", \"id\": \"772c4ce9-6e93-413e-a6e2-d4952724bfc9\", \"numero_intento\": 1, \"ocurrido_en\": 2026-12-16T21:08:36.675Z, \"opciones_elegidas\": [\"f\"], \"pregunta_id\": \"40400000-0000-4000-8000-000003021001\", \"segundo_video\": null, \"tipo\": \"RESPUESTA_PREGUNTA\", \"usuario_id\": \"40400000-0000-4000-8000-000000000225\", \"version_preguntas\": 0}]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"capacitacion_id\": \"40400000-0000-4000-8000-000000003021\", \"capsula_id\": \"40400000-0000-4000-8000-000000302101\", \"clave\": \"8e28a0e0-3e51-4383-8a20-f59399f16849\", \"correcta\": false, \"datos\": {\"tipoPregunta\": \"VERDADERO_FALSO\"}, \"empresa_id\": \"40400000-0000-4000-8000-000000000001\", \"enunciado\": \"Pantalla 1 · pregunta 1\", \"id\": \"5eb64a12-e4f3-48ca-97a2-db0c7b998779\", \"numero_intento\": 1, \"ocurrido_en\": 2026-12-16T21:08:36.090Z, \"opciones_elegidas\": [\"f\"], \"pregunta_id\": \"40400000-0000-4000-8000-000003021001\", \"segundo_video\": null, \"tipo\": \"RESPUESTA_PREGUNTA\", \"usuario_id\": \"40400000-0000-4000-8000-000000000225\", \"version_preguntas\": 0}, {\"capacitacion_id\": \"40400000-0000-4000-8000-000000003021\", \"capsula_id\": \"40400000-0000-4000-8000-000000302101\", \"clave\": \"29965447-305c-4618-9ae8-b4a2e9145ff6\", \"correcta\": false, \"datos\": {\"tipoPregunta\": \"VERDADERO_FALSO\"}, \"empresa_id\": \"40400000-0000-4000-8000-000000000001\", \"enunciado\": \"Pantalla 1 · pregunta 1\", \"id\": \"772c4ce9-6e93-413e-a6e2-d4952724bfc9\", \"numero_intento\": 1, \"ocurrido_en\": 2026-12-16T21:08:36.675Z, \"opciones_elegidas\": [\"f\"], \"pregunta_id\": \"40400000-0000-4000-8000-000003021001\", \"segundo_video\": null, \"tipo\": \"RESPUESTA_PREGUNTA\", \"usuario_id\": \"40400000-0000-4000-8000-000000000225\", \"version_preguntas\": 0}]\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:41:103",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                      "column": 103,
+                      "line": 41
+                    },
+                    "snippet": " \u001b[90m 39 |\u001b[39m   \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m curso({ titulo\u001b[33m:\u001b[39m \u001b[32m'Corte de red'\u001b[39m\u001b[33m,\u001b[39m caps\u001b[33m:\u001b[39m [[\u001b[32m'pantalla'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Repaso'\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m't025'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\n \u001b[90m 40 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/pantalla/preguntas/*'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m (r) \u001b[33m=>\u001b[39m { \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mk\u001b[33m++\u001b[39m) { \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mfetch()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mabort() } \u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mcontinue() })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m responder(d\u001b[33m,\u001b[39m \u001b[32m'Falso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-775_corte_de_red'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Responder'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m   \u001b[36mconst\u001b[39m e \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m eventos(\u001b[32m't025'\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabla(\u001b[32m'Una respuesta, con un corte de red'\u001b[39m\u001b[33m,\u001b[39m e)\u001b[33m;\u001b[39m expect(e)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m1\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m })\n \u001b[90m 43 |\u001b[39m\n \u001b[90m 44 |\u001b[39m test(\u001b[32m'CP-781 · Curso abierto en dos equipos: la nota se puede reconstruir desde las respuestas'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ browser }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                        "column": 103,
+                        "line": 41
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"capacitacion_id\": \"40400000-0000-4000-8000-000000003021\", \"capsula_id\": \"40400000-0000-4000-8000-000000302101\", \"clave\": \"8e28a0e0-3e51-4383-8a20-f59399f16849\", \"correcta\": false, \"datos\": {\"tipoPregunta\": \"VERDADERO_FALSO\"}, \"empresa_id\": \"40400000-0000-4000-8000-000000000001\", \"enunciado\": \"Pantalla 1 · pregunta 1\", \"id\": \"5eb64a12-e4f3-48ca-97a2-db0c7b998779\", \"numero_intento\": 1, \"ocurrido_en\": 2026-12-16T21:08:36.090Z, \"opciones_elegidas\": [\"f\"], \"pregunta_id\": \"40400000-0000-4000-8000-000003021001\", \"segundo_video\": null, \"tipo\": \"RESPUESTA_PREGUNTA\", \"usuario_id\": \"40400000-0000-4000-8000-000000000225\", \"version_preguntas\": 0}, {\"capacitacion_id\": \"40400000-0000-4000-8000-000000003021\", \"capsula_id\": \"40400000-0000-4000-8000-000000302101\", \"clave\": \"29965447-305c-4618-9ae8-b4a2e9145ff6\", \"correcta\": false, \"datos\": {\"tipoPregunta\": \"VERDADERO_FALSO\"}, \"empresa_id\": \"40400000-0000-4000-8000-000000000001\", \"enunciado\": \"Pantalla 1 · pregunta 1\", \"id\": \"772c4ce9-6e93-413e-a6e2-d4952724bfc9\", \"numero_intento\": 1, \"ocurrido_en\": 2026-12-16T21:08:36.675Z, \"opciones_elegidas\": [\"f\"], \"pregunta_id\": \"40400000-0000-4000-8000-000003021001\", \"segundo_video\": null, \"tipo\": \"RESPUESTA_PREGUNTA\", \"usuario_id\": \"40400000-0000-4000-8000-000000000225\", \"version_preguntas\": 0}]\u001b[39m\n\n  39 |   const c = await curso({ titulo: 'Corte de red', caps: [['pantalla', 1, 'Repaso']], evaluacion: 1 }); await entrar(page, 't025'); const d = await abrir(page, c); let k = 0\n  40 |   await page.route('**/pantalla/preguntas/*', async (r) => { if (!k++) { await r.fetch(); await r.abort() } else await r.continue() }); await responder(d, 'Falso'); await expect(d.getByRole('alert')).toBeVisible(); await shot(page, 'CP-775_corte_de_red'); await d.getByRole('button', { name: 'Responder', exact: true }).click(); await page.waitForTimeout(1500)\n> 41 |   const e = await eventos('t025', c); await tabla('Una respuesta, con un corte de red', e); expect(e).toHaveLength(1)\n     |                                                                                                       ^\n  42 | })\n  43 |\n  44 | test('CP-781 · Curso abierto en dos equipos: la nota se puede reconstruir desde las respuestas', async ({ browser }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:41:103"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Una respuesta, con un corte de red\n2026-12-16T21:08:36.090Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:08:36.675Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:08:34.029Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "VW5hIHJlc3B1ZXN0YSwgY29uIHVuIGNvcnRlIGRlIHJlZAoyMDI2LTEyLTE2VDIxOjA4OjM2LjA5MFogfCBSRVNQVUVTVEFfUFJFR1VOVEEgfCBpbnRlbnRvIDEgfCBmIHwgY29ycmVjdGEgZmFsc2UgfCB7InRpcG9QcmVndW50YSI6IlZFUkRBREVST19GQUxTTyJ9CjIwMjYtMTItMTZUMjE6MDg6MzYuNjc1WiB8IFJFU1BVRVNUQV9QUkVHVU5UQSB8IGludGVudG8gMSB8IGYgfCBjb3JyZWN0YSBmYWxzZSB8IHsidGlwb1ByZWd1bnRhIjoiVkVSREFERVJPX0ZBTFNPIn0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw\\qa_ht19_ui-CP-775-·-Si-se--677fa-n-solo-evento-por-respuesta-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                    "column": 103,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e20b5f9183bcc6f78e22-337878f08684468a6c32",
+          "file": "qa_ht19_ui.spec.cjs",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "CP-781 · Curso abierto en dos equipos: la nota se puede reconstruir desde las respuestas",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 35040,
+                  "error": {
+                    "message": "Error: ninguna regla (primera o última respuesta) da la nota registrada en los dos casos · registrada / primera / última → t026: 20 / 0 / 20 · t027: 20 / 20 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: ninguna regla (primera o última respuesta) da la nota registrada en los dos casos · registrada / primera / última → t026: 20 / 0 / 20 · t027: 20 / 20 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:54:188",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                      "column": 188,
+                      "line": 54
+                    },
+                    "snippet": " \u001b[90m 52 |\u001b[39m     \u001b[36mawait\u001b[39m tabla(\u001b[32m`${u} · orden ${orden} · nota registrada ${reg} · con la primera respuesta ${n.primera} · con la última ${n['última']}`\u001b[39m\u001b[33m,\u001b[39m e)\u001b[33m;\u001b[39m lineas\u001b[33m.\u001b[39mpush(\u001b[32m`${u}: ${reg} / ${n.primera} / ${n['última']}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m r \u001b[36min\u001b[39m reglas) reglas[r] \u001b[33m&&=\u001b[39m n[r] \u001b[33m===\u001b[39m reg\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mclose()\n \u001b[90m 53 |\u001b[39m   }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 54 |\u001b[39m   expect(\u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mvalues(reglas)\u001b[33m.\u001b[39msome(\u001b[33mBoolean\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m`ninguna regla (primera o última respuesta) da la nota registrada en los dos casos · registrada / primera / última → ${lineas.join(' · ')}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 55 |\u001b[39m })\n \u001b[90m 56 |\u001b[39m\n \u001b[90m 57 |\u001b[39m test(\u001b[32m'CP-784 · Exploratoria: la flecha lateral del visor avanza en PC'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                        "column": 188,
+                        "line": 54
+                      },
+                      "message": "Error: ninguna regla (primera o última respuesta) da la nota registrada en los dos casos · registrada / primera / última → t026: 20 / 0 / 20 · t027: 20 / 20 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  52 |     await tabla(`${u} · orden ${orden} · nota registrada ${reg} · con la primera respuesta ${n.primera} · con la última ${n['última']}`, e); lineas.push(`${u}: ${reg} / ${n.primera} / ${n['última']}`); for (const r in reglas) reglas[r] &&= n[r] === reg; await x.close()\n  53 |   }\n> 54 |   expect(Object.values(reglas).some(Boolean), `ninguna regla (primera o última respuesta) da la nota registrada en los dos casos · registrada / primera / última → ${lineas.join(' · ')}`).toBe(true)\n     |                                                                                                                                                                                            ^\n  55 | })\n  56 |\n  57 | test('CP-784 · Exploratoria: la flecha lateral del visor avanza en PC', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs:54:188"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "t026 · orden AB · nota registrada 20 · con la primera respuesta 0 · con la última 20\n2026-12-16T21:08:48.306Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:08:54.352Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:08:55.243Z | RESPUESTA_PREGUNTA | intento 1 | v | correcta true | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:08:55.512Z | RESPUESTA_PREGUNTA | intento 1 | v | correcta true | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n"
+                    },
+                    {
+                      "text": "t027 · orden BA · nota registrada 20 · con la primera respuesta 20 · con la última 0\n2026-12-16T21:09:01.944Z | RESPUESTA_PREGUNTA | intento 1 | v | correcta true | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:09:02.170Z | RESPUESTA_PREGUNTA | intento 1 | v | correcta true | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:09:06.256Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n2026-12-16T21:09:12.292Z | RESPUESTA_PREGUNTA | intento 1 | f | correcta false | {\"tipoPregunta\":\"VERDADERO_FALSO\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T21:08:38.879Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "dDAyNiDCtyBvcmRlbiBBQiDCtyBub3RhIHJlZ2lzdHJhZGEgMjAgwrcgY29uIGxhIHByaW1lcmEgcmVzcHVlc3RhIDAgwrcgY29uIGxhIMO6bHRpbWEgMjAKMjAyNi0xMi0xNlQyMTowODo0OC4zMDZaIHwgUkVTUFVFU1RBX1BSRUdVTlRBIHwgaW50ZW50byAxIHwgZiB8IGNvcnJlY3RhIGZhbHNlIHwgeyJ0aXBvUHJlZ3VudGEiOiJWRVJEQURFUk9fRkFMU08ifQoyMDI2LTEyLTE2VDIxOjA4OjU0LjM1MlogfCBSRVNQVUVTVEFfUFJFR1VOVEEgfCBpbnRlbnRvIDEgfCBmIHwgY29ycmVjdGEgZmFsc2UgfCB7InRpcG9QcmVndW50YSI6IlZFUkRBREVST19GQUxTTyJ9CjIwMjYtMTItMTZUMjE6MDg6NTUuMjQzWiB8IFJFU1BVRVNUQV9QUkVHVU5UQSB8IGludGVudG8gMSB8IHYgfCBjb3JyZWN0YSB0cnVlIHwgeyJ0aXBvUHJlZ3VudGEiOiJWRVJEQURFUk9fRkFMU08ifQoyMDI2LTEyLTE2VDIxOjA4OjU1LjUxMlogfCBSRVNQVUVTVEFfUFJFR1VOVEEgfCBpbnRlbnRvIDEgfCB2IHwgY29ycmVjdGEgdHJ1ZSB8IHsidGlwb1ByZWd1bnRhIjoiVkVSREFERVJPX0ZBTFNPIn0="
+                    },
+                    {
+                      "name": "eventos en la base",
+                      "contentType": "text/plain",
+                      "body": "dDAyNyDCtyBvcmRlbiBCQSDCtyBub3RhIHJlZ2lzdHJhZGEgMjAgwrcgY29uIGxhIHByaW1lcmEgcmVzcHVlc3RhIDIwIMK3IGNvbiBsYSDDumx0aW1hIDAKMjAyNi0xMi0xNlQyMTowOTowMS45NDRaIHwgUkVTUFVFU1RBX1BSRUdVTlRBIHwgaW50ZW50byAxIHwgdiB8IGNvcnJlY3RhIHRydWUgfCB7InRpcG9QcmVndW50YSI6IlZFUkRBREVST19GQUxTTyJ9CjIwMjYtMTItMTZUMjE6MDk6MDIuMTcwWiB8IFJFU1BVRVNUQV9QUkVHVU5UQSB8IGludGVudG8gMSB8IHYgfCBjb3JyZWN0YSB0cnVlIHwgeyJ0aXBvUHJlZ3VudGEiOiJWRVJEQURFUk9fRkFMU08ifQoyMDI2LTEyLTE2VDIxOjA5OjA2LjI1NlogfCBSRVNQVUVTVEFfUFJFR1VOVEEgfCBpbnRlbnRvIDEgfCBmIHwgY29ycmVjdGEgZmFsc2UgfCB7InRpcG9QcmVndW50YSI6IlZFUkRBREVST19GQUxTTyJ9CjIwMjYtMTItMTZUMjE6MDk6MTIuMjkyWiB8IFJFU1BVRVNUQV9QUkVHVU5UQSB8IGludGVudG8gMSB8IGYgfCBjb3JyZWN0YSBmYWxzZSB8IHsidGlwb1ByZWd1bnRhIjoiVkVSREFERVJPX0ZBTFNPIn0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht19\\pw\\qa_ht19_ui-CP-781-·-Curso--3815d-struir-desde-las-respuestas-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_ui.spec.cjs",
+                    "column": 188,
+                    "line": 54
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e20b5f9183bcc6f78e22-9130bbab6ec537fca8ea",
+          "file": "qa_ht19_ui.spec.cjs",
+          "line": 44,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T21:07:42.900Z",
+    "duration": 181527.729,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

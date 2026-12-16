@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">26 passed, 30 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT19\\R1-4eb8567\\jest-stare-ht19&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-404 · HT-19 · eventos y recálculo&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-404 · HT-19 · eventos y recálculo&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 4,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 26,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 30,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797455241592,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-767 · ver un video&quot;
+          ],
+          &quot;duration&quot;: 745,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-767 · ver un video cada avance deja su tramo, seguido y sin huecos, y el último dice completada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 15,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cada avance deja su tramo, seguido y sin huecos, y el último dice completada&quot;,
+          &quot;startAt&quot;: 1797455242028
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-768 · ver diapositivas&quot;
+          ],
+          &quot;duration&quot;: 379,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-768 · ver diapositivas un guardado por diapositiva deja un evento por diapositiva&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un guardado por diapositiva deja un evento por diapositiva&quot;,
+          &quot;startAt&quot;: 1797455242774
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-769 · ver una pantalla de texto&quot;
+          ],
+          &quot;duration&quot;: 241,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_api.test.cjs:38:133)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-769 · ver una pantalla de texto abrir y completar una pantalla de texto deja un evento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;abrir y completar una pantalla de texto deja un evento&quot;,
+          &quot;startAt&quot;: 1797455243154
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-770 · responder&quot;
+          ],
+          &quot;duration&quot;: 357,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-770 · responder en el video, en una pantalla y en la evaluación final: un evento por envío&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;en el video, en una pantalla y en la evaluación final: un evento por envío&quot;,
+          &quot;startAt&quot;: 1797455243395
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-771 · jugar&quot;
+          ],
+          &quot;duration&quot;: 252,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-771 · jugar orden: al terminar deja un evento con el resultado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;orden: al terminar deja un evento con el resultado&quot;,
+          &quot;startAt&quot;: 1797455243752
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-771 · jugar&quot;
+          ],
+          &quot;duration&quot;: 228,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-771 · jugar vf: al terminar deja un evento con el resultado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;vf: al terminar deja un evento con el resultado&quot;,
+          &quot;startAt&quot;: 1797455244004
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-771 · jugar&quot;
+          ],
+          &quot;duration&quot;: 223,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-771 · jugar clasificar: al terminar deja un evento con el resultado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;clasificar: al terminar deja un evento con el resultado&quot;,
+          &quot;startAt&quot;: 1797455244232
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-771 · jugar&quot;
+          ],
+          &quot;duration&quot;: 215,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-771 · jugar pares: al terminar deja un evento con el resultado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;pares: al terminar deja un evento con el resultado&quot;,
+          &quot;startAt&quot;: 1797455244455
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-771 · jugar&quot;
+          ],
+          &quot;duration&quot;: 223,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-771 · jugar escenario: al terminar deja un evento con el resultado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;escenario: al terminar deja un evento con el resultado&quot;,
+          &quot;startAt&quot;: 1797455244670
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-771 · jugar&quot;
+          ],
+          &quot;duration&quot;: 206,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-771 · jugar visor: al terminar deja un evento con el resultado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;visor: al terminar deja un evento con el resultado&quot;,
+          &quot;startAt&quot;: 1797455244893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-772 · fecha, tipo y datos de la acción&quot;
+          ],
+          &quot;duration&quot;: 245,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                &quot;expected&quot;: [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 3\n+ Received  + 3\n\n  Array [\n    Array [\n      1,\n-     3,\n+     0,\n    ],\n    Array [\n-     2,\n-     3,\n+     1,\n+     0,\n    ],\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 3\n+ Received  + 3\n\n  Array [\n    Array [\n      1,\n-     3,\n+     0,\n    ],\n    Array [\n-     2,\n-     3,\n+     1,\n+     0,\n    ],\n  ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_api.test.cjs:62:69)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-772 · fecha, tipo y datos de la acción el evento de respuesta en pantalla dice el número de intento y la versión real de las preguntas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;el evento de respuesta en pantalla dice el número de intento y la versión real de las preguntas&quot;,
+          &quot;startAt&quot;: 1797455245099
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-773 · inmutabilidad&quot;
+          ],
+          &quot;duration&quot;: 578,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-773 · inmutabilidad ni la API ni el dueño de la tabla pueden modificar, borrar ni vaciar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ni la API ni el dueño de la tabla pueden modificar, borrar ni vaciar&quot;,
+          &quot;startAt&quot;: 1797455245344
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-774 · el historial sobrevive a los cambios del curso&quot;
+          ],
+          &quot;duration&quot;: 386,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-774 · el historial sobrevive a los cambios del curso editar o borrar la pregunta y la cápsula no altera ni borra el evento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar o borrar la pregunta y la cápsula no altera ni borra el evento&quot;,
+          &quot;startAt&quot;: 1797455245923
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-774 · el historial sobrevive a los cambios del curso&quot;
+          ],
+          &quot;duration&quot;: 303,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-774 · el historial sobrevive a los cambios del curso no se puede borrar al trabajador ni al curso que tienen eventos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no se puede borrar al trabajador ni al curso que tienen eventos&quot;,
+          &quot;startAt&quot;: 1797455246310
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-775 · repeticiones&quot;
+          ],
+          &quot;duration&quot;: 451,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-775 · repeticiones el mismo juego reenviado (reintento de red y a la vez) deja un solo evento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el mismo juego reenviado (reintento de red y a la vez) deja un solo evento&quot;,
+          &quot;startAt&quot;: 1797455246613
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-775 · repeticiones&quot;
+          ],
+          &quot;duration&quot;: 248,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-775 · repeticiones la misma respuesta del video reenviada deja un solo evento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la misma respuesta del video reenviada deja un solo evento&quot;,
+          &quot;startAt&quot;: 1797455247064
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-775 · repeticiones&quot;
+          ],
+          &quot;duration&quot;: 285,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-775 · repeticiones finalizar tres veces a la vez deja una sola calificación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;finalizar tres veces a la vez deja una sola calificación&quot;,
+          &quot;startAt&quot;: 1797455247312
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-776 · acciones rechazadas&quot;
+          ],
+          &quot;duration&quot;: 763,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-776 · acciones rechazadas opción inválida, adelanto del video, cierre incompleto y curso no asignado no dejan evento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 15,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción inválida, adelanto del video, cierre incompleto y curso no asignado no dejan evento&quot;,
+          &quot;startAt&quot;: 1797455247597
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-777 · aislamiento y vista previa&quot;
+          ],
+          &quot;duration&quot;: 892,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-777 · aislamiento y vista previa otra empresa no ve, no crea y no recalcula eventos ajenos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra empresa no ve, no crea y no recalcula eventos ajenos&quot;,
+          &quot;startAt&quot;: 1797455248361
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-777 · aislamiento y vista previa&quot;
+          ],
+          &quot;duration&quot;: 218,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-777 · aislamiento y vista previa la vista previa del administrador no deja eventos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la vista previa del administrador no deja eventos&quot;,
+          &quot;startAt&quot;: 1797455249254
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-778 · la nota recalculada es igual a la registrada&quot;
+          ],
+          &quot;duration&quot;: 2297,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-778 · la nota recalculada es igual a la registrada con pesos · DOS_DECIMALES&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con pesos · DOS_DECIMALES&quot;,
+          &quot;startAt&quot;: 1797455249472
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-778 · la nota recalculada es igual a la registrada&quot;
+          ],
+          &quot;duration&quot;: 2043,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-778 · la nota recalculada es igual a la registrada con pesos · ENTERO_MEDIO_ARRIBA&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con pesos · ENTERO_MEDIO_ARRIBA&quot;,
+          &quot;startAt&quot;: 1797455251769
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-778 · la nota recalculada es igual a la registrada&quot;
+          ],
+          &quot;duration&quot;: 2830,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-778 · la nota recalculada es igual a la registrada con pesos · ENTERO_TRUNCADO&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con pesos · ENTERO_TRUNCADO&quot;,
+          &quot;startAt&quot;: 1797455253813
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-778 · la nota recalculada es igual a la registrada&quot;
+          ],
+          &quot;duration&quot;: 2345,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-778 · la nota recalculada es igual a la registrada sin pesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin pesos&quot;,
+          &quot;startAt&quot;: 1797455256643
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-779 · varios intentos y reactivación&quot;
+          ],
+          &quot;duration&quot;: 1129,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-779 · varios intentos y reactivación cada calificación se recalcula igual a la nota de ese momento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cada calificación se recalcula igual a la nota de ese momento&quot;,
+          &quot;startAt&quot;: 1797455258989
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-779 · varios intentos y reactivación&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-779 · varios intentos y reactivación OBS · una nota anterior a HT-19 no tiene evento de calificación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;OBS · una nota anterior a HT-19 no tiene evento de calificación&quot;,
+          &quot;startAt&quot;: 1797455260118
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-780 · cambios posteriores al cierre&quot;
+          ],
+          &quot;duration&quot;: 553,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-780 · cambios posteriores al cierre cambiar pesos, redondeo, respuestas correctas o el juego no cambia el recálculo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cambiar pesos, redondeo, respuestas correctas o el juego no cambia el recálculo&quot;,
+          &quot;startAt&quot;: 1797455260154
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-781 · la nota sale de los eventos de cada acción&quot;
+          ],
+          &quot;duration&quot;: 386,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-781 · la nota sale de los eventos de cada acción si lo enviado al finalizar es lo respondido, coincide&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si lo enviado al finalizar es lo respondido, coincide&quot;,
+          &quot;startAt&quot;: 1797455260707
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-781 · la nota sale de los eventos de cada acción&quot;
+          ],
+          &quot;duration&quot;: 454,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 20,
+                &quot;expected&quot;: 0,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 0\nReceived: 20&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 0\nReceived: 20\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_api.test.cjs:138:609)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-781 · la nota sale de los eventos de cada acción si respondió mal y al finalizar llega otra respuesta, la nota sigue a los eventos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;si respondió mal y al finalizar llega otra respuesta, la nota sigue a los eventos&quot;,
+          &quot;startAt&quot;: 1797455261093
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-19 · eventos de aprendizaje&quot;,
+            &quot;CP-782 · el recálculo se puede ejecutar&quot;
+          ],
+          &quot;duration&quot;: 117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht19_api.test.cjs:142:358)\n    at Promise.finally.completed (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise (&lt;anonymous&gt;)\n    at callAsyncCircusFn (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1774:10)\n    at _callCircusTest (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1167:40)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)\n    at _runTestInContext (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1103:3)\n    at runTestWithContext (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:996:5)\n    at _runTestsForDescribeBlockOnce (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1008:11)\n    at _runTestsForDescribeBlock (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1003:11)\n    at _runTestsForDescribeBlock (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:824:5)\n    at _runTestsForDescribeBlockOnce (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1003:11)\n    at _runTestsForDescribeBlock (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:824:5)\n    at run (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:789:3)\n    at runAndTransformResultsToJestFormat (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\jestAdapterInit.js:2300:21)\n    at jestAdapter (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-circus@30.5.2_supports-color@8.1.1\\node_modules\\jest-circus\\build\\runner.js:111:19)\n    at runTestInternal (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:247:16)\n    at runTest (C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\jest-runner@30.5.2_supports-color@8.1.1\\node_modules\\jest-runner\\build\\index.js:315:7)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HT-19 · eventos de aprendizaje CP-782 · el recálculo se puede ejecutar alguna ruta, tarea o script llama a recalcularNota&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;alguna ruta, tarea o script llama a recalcularNota&quot;,
+          &quot;startAt&quot;: 1797455261548
+        }
+      ],
+      &quot;numPassingTests&quot;: 26,
+      &quot;numFailingTests&quot;: 4,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● HT-19 · eventos de aprendizaje › CP-769 · ver una pantalla de texto › abrir y completar una pantalla de texto deja un evento\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 0\n    Received:   0\n\n    \u001b[0m \u001b[90m 36 |\u001b[39m       expect((\u001b[36mawait\u001b[39m pedir(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#x60;&#x2F;capacitaciones&#x2F;${id(c)}&#x2F;capsulas&#x2F;${cap(c, 1)}&#x2F;pantalla&#x60;\u001b[39m))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\n     \u001b[90m 37 |\u001b[39m       expect((\u001b[36mawait\u001b[39m guardar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m punto(m\u001b[33m,\u001b[39m { seccionId\u001b[33m:\u001b[39m cap(c\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m completadas\u001b[33m:\u001b[39m [cap(c\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)] })))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mguardado)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 38 |\u001b[39m       \u001b[36mconst\u001b[39m e \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m eventos(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;CP-769 eventos tras ver y completar la pantalla:&#39;\u001b[39m\u001b[33m,\u001b[39m e\u001b[33m.\u001b[39mlength)\u001b[33m;\u001b[39m expect(e\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n     \u001b[90m    |\u001b[39m                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 39 |\u001b[39m     })\n     \u001b[90m 40 |\u001b[39m   })\n     \u001b[90m 41 |\u001b[39m   describe(\u001b[32m&#39;CP-770 · responder&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht19_api.test.cjs:38:133)\n\n  ● HT-19 · eventos de aprendizaje › CP-772 · fecha, tipo y datos de la acción › el evento de respuesta en pantalla dice el número de intento y la versión real de las preguntas\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 3\n    + Received  + 3\n\n      Array [\n        Array [\n          1,\n    -     3,\n    +     0,\n        ],\n        Array [\n    -     2,\n    -     3,\n    +     1,\n    +     0,\n        ],\n      ]\n\n    \u001b[0m \u001b[90m 60 |\u001b[39m       \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m o \u001b[36mof\u001b[39m [\u001b[32m&#39;f&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;v&#39;\u001b[39m]) \u001b[36mawait\u001b[39m contestar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m cap(c\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m p\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m [o])\n     \u001b[90m 61 |\u001b[39m       \u001b[36mconst\u001b[39m e \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m eventos(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m&#39;RESPUESTA_PREGUNTA&#39;\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;CP-772&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(e\u001b[33m.\u001b[39mmap((x) \u001b[33m&#x3D;&gt;\u001b[39m ({ opciones\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mopciones_elegidas\u001b[33m,\u001b[39m correcta\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mcorrecta\u001b[33m,\u001b[39m numero_intento\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mnumero_intento\u001b[33m,\u001b[39m version_preguntas\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mversion_preguntas\u001b[33m,\u001b[39m datos\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mdatos })))\u001b[33m,\u001b[39m \u001b[32m&#39;versión real del curso: 3&#39;\u001b[39m)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 62 |\u001b[39m       expect(e\u001b[33m.\u001b[39mmap((x) \u001b[33m&#x3D;&gt;\u001b[39m [x\u001b[33m.\u001b[39mnumero_intento\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mversion_preguntas]))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m2\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m]])\n     \u001b[90m    |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 63 |\u001b[39m     })\n     \u001b[90m 64 |\u001b[39m   })\n     \u001b[90m 65 |\u001b[39m   describe(\u001b[32m&#39;CP-773 · inmutabilidad&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht19_api.test.cjs:62:69)\n\n  ● HT-19 · eventos de aprendizaje › CP-781 · la nota sale de los eventos de cada acción › si respondió mal y al finalizar llega otra respuesta, la nota sigue a los eventos\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 0\n    Received: 20\n\n    \u001b[0m \u001b[90m 136 |\u001b[39m     test(\u001b[32m&#39;si respondió mal y al finalizar llega otra respuesta, la nota sigue a los eventos&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 137 |\u001b[39m       \u001b[36mconst\u001b[39m c \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m nuevo({ caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m2\u001b[39m })\u001b[33m,\u001b[39m p \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m preguntasDe(c)\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m x \u001b[36mof\u001b[39m p) expect((\u001b[36mawait\u001b[39m contestar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mcapsula_id\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m [\u001b[32m&#39;f&#39;\u001b[39m]))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcorrecta)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 138 |\u001b[39m       \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mfromEntries(p\u001b[33m.\u001b[39mmap((x) \u001b[33m&#x3D;&gt;\u001b[39m [x\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m [\u001b[32m&#39;v&#39;\u001b[39m]])))\u001b[33m,\u001b[39m q \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m reconstruir(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m&#39;última&#39;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m p2 \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t2&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mfromEntries(p\u001b[33m.\u001b[39mmap((x) \u001b[33m&#x3D;&gt;\u001b[39m [x\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m [\u001b[32m&#39;v&#39;\u001b[39m]])))\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;CP-781 otro trabajador finaliza sin ninguna respuesta registrada: nota&#39;\u001b[39m\u001b[33m,\u001b[39m p2\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mnota\u001b[33m,\u001b[39m \u001b[32m&#39;· eventos de respuesta&#39;\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m eventos(\u001b[32m&#39;t2&#39;\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m&#39;RESPUESTA_PREGUNTA&#39;\u001b[39m))\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m&#39;(aceptar respuestas sin validar es de HT-20)&#39;\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;CP-781 nota registrada&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mnota\u001b[33m,\u001b[39m \u001b[32m&#39;aprobada&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39maprobada\u001b[33m,\u001b[39m \u001b[32m&#39;· nota según los eventos de respuesta&#39;\u001b[39m\u001b[33m,\u001b[39m q)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m nota(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c))\u001b[33m.\u001b[39mtoBe(q)\n     \u001b[90m     |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 139 |\u001b[39m     })\n     \u001b[90m 140 |\u001b[39m   })\n     \u001b[90m 141 |\u001b[39m   describe(\u001b[32m&#39;CP-782 · el recálculo se puede ejecutar&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht19_api.test.cjs:138:609)\n\n  ● HT-19 · eventos de aprendizaje › CP-782 · el recálculo se puede ejecutar › alguna ruta, tarea o script llama a recalcularNota\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 0\n    Received:   0\n\n    \u001b[0m \u001b[90m 140 |\u001b[39m   })\n     \u001b[90m 141 |\u001b[39m   describe(\u001b[32m&#39;CP-782 · el recálculo se puede ejecutar&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 142 |\u001b[39m     test(\u001b[32m&#39;alguna ruta, tarea o script llama a recalcularNota&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mconst\u001b[39m s \u001b[33m&#x3D;\u001b[39m execSync(\u001b[32m&#39;git grep -nE \&quot;recalcularNota\\\\b\&quot; -- apps packages&#39;\u001b[39m\u001b[33m,\u001b[39m { cwd\u001b[33m:\u001b[39m path\u001b[33m.\u001b[39mresolve(__dirname\u001b[33m,\u001b[39m \u001b[32m&#39;..&#x2F;..&#x2F;..&#39;\u001b[39m)\u001b[33m,\u001b[39m encoding\u001b[33m:\u001b[39m \u001b[32m&#39;utf8&#39;\u001b[39m })\u001b[33m.\u001b[39mtrim()\u001b[33m.\u001b[39msplit(\u001b[32m&#39;\\n&#39;\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;CP-782 usos de recalcularNota:\\n&#39;\u001b[39m \u001b[33m+\u001b[39m s\u001b[33m.\u001b[39mjoin(\u001b[32m&#39;\\n&#39;\u001b[39m))\u001b[33m;\u001b[39m expect(s\u001b[33m.\u001b[39mfilter((x) \u001b[33m&#x3D;&gt;\u001b[39m \u001b[33m!\u001b[39m\u001b[35m&#x2F;async recalcularNota\\(&#x2F;\u001b[39m\u001b[33m.\u001b[39mtest(x))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m) })\n     \u001b[90m     |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 143 |\u001b[39m   })\n     \u001b[90m 144 |\u001b[39m })\n     \u001b[90m 145 |\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_ht19_api.test.cjs:142:358)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797455241687,
+        &quot;end&quot;: 1797455261709
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
