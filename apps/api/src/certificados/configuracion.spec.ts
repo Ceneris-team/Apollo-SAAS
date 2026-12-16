@@ -149,12 +149,12 @@ describe('HU-57 firmantes del certificado (APO-262)', () => {
     expect(tx.firmanteCertificado.createMany).not.toHaveBeenCalled();
   });
 
-  it('rechaza más de 3 firmantes, nombres vacíos, campos extra e imágenes de otra empresa', async () => {
+  it('rechaza un tercer firmante, nombres vacíos, campos extra e imágenes de otra empresa', async () => {
     const { tx, servicio } = preparar(0);
     const uno = { nombre: 'Carlos Rojas' };
-    await expect(
-      servicio.guardarFirmantes(admin, { firmantes: [uno, uno, uno, uno] }),
-    ).rejects.toThrow('hasta 3');
+    await expect(servicio.guardarFirmantes(admin, { firmantes: [uno, uno, uno] })).rejects.toThrow(
+      'hasta 2',
+    );
     await expect(
       servicio.guardarFirmantes(admin, { firmantes: [{ nombre: ' ' }] }),
     ).rejects.toThrow('nombre');

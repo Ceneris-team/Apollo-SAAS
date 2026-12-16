@@ -3,7 +3,7 @@ import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
 import { VerificacionIdentidadService } from '../verificacion-identidad/verificacion-identidad.service';
-import { identidadVerificada } from './emision';
+import { emitirCertificado, identidadVerificada } from './emision';
 
 /**
  * HU-57 (APO-263): el certificado emitido no se puede modificar ni borrar, y
@@ -460,6 +460,47 @@ describe('certificados inmutables (PostgreSQL)', () => {
         });
       }
       expect(await tx.certificado.count({ where: { usuarioId } })).toBe(3);
+    });
+  });
+
+  it('HU-56: un certificado nuevo copia solo los dos primeros firmantes de una empresa con tres históricos', async () => {
+    await enTransaccionDeshecha(async (tx) => {
+      const { empresa, usuario } = await sembrar(tx, 'MaxFirmas');
+      const curso = await tx.capacitacion.create({
+        data: {
+          empresaId: empresa.id,
+          creadoPorId: usuario.id,
+          titulo: 'Curso con firmas de empresa',
+          descripcion: 'Prueba de firmas',
+          categoria: 'Pruebas',
+          duracionMinutos: 1,
+          intentos: 1,
+        },
+      });
+      await tx.firmanteCertificado.createMany({
+        data: [3, 1, 2].map((orden) => ({
+          empresaId: empresa.id,
+          actualizadoPorId: usuario.id,
+          orden,
+          nombre: 'Firmante ' + orden,
+        })),
+      });
+      const codigo = await emitirCertificado(tx, {
+        usuarioId: usuario.id,
+        capacitacionId: curso.id,
+        capacitacionTitulo: curso.titulo,
+        aprobadoEn: new Date(),
+        nota: 18,
+      });
+      const { firmas } = await tx.certificado.findUniqueOrThrow({
+        where: { codigo },
+        select: { firmas: true },
+      });
+      expect(firmas).toEqual([
+        { nombre: 'Firmante 1', cargo: null, imagenSha256: null },
+        { nombre: 'Firmante 2', cargo: null, imagenSha256: null },
+      ]);
+      expect(await tx.firmanteCertificado.count({ where: { empresaId: empresa.id } })).toBe(3);
     });
   });
 

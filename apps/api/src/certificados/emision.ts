@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { z } from '@apollo/schemas';
+import { MAX_FIRMAS_CERTIFICADO, z } from '@apollo/schemas';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import type { Prisma } from '../generated/prisma/client';
 
 /**
- * Firmas que se imprimen en el certificado (CA3). Se copian de los firmantes
- * de la empresa al emitir; la imagen va por su hash (imagenes_firma no cambia).
+ * Formato de las firmas guardadas. Los certificados emitidos antes de HU-56
+ * todavía pueden contener tres firmas.
  */
 export const firmasCertificado = z
   .array(
@@ -67,6 +67,7 @@ export async function firmasDelCurso(
   const firmas = await tx.firmaCapacitacion.findMany({
     where: { capacitacionId: cursoId, empresaId },
     orderBy: { orden: 'asc' },
+    take: MAX_FIRMAS_CERTIFICADO,
     select: { firma: { select: { nombre: true, cargo: true, imagen: true } } },
   });
   return firmas.map(({ firma }) => ({
@@ -149,7 +150,7 @@ export async function emitirCertificado(
           colorAcento: true,
           firmantesCertificado: {
             orderBy: { orden: 'asc' },
-            take: 3,
+            take: MAX_FIRMAS_CERTIFICADO,
             select: { nombre: true, cargo: true, imagenSha256: true },
           },
         },

@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { z } from '@apollo/schemas';
+import { MAX_FIRMAS_CERTIFICADO, z } from '@apollo/schemas';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
 import type { FirmaCertificado } from './emision';
@@ -29,7 +29,7 @@ export const firmantesSchema = z
       })
       .strict(),
   )
-  .max(3, 'Puedes registrar hasta 3 firmantes.');
+  .max(MAX_FIRMAS_CERTIFICADO, `Puedes asignar hasta ${MAX_FIRMAS_CERTIFICADO} firmantes.`);
 
 export type FirmanteEntrada = z.infer<typeof firmantesSchema>[number];
 
@@ -49,9 +49,10 @@ export class ConfiguracionCertificadoService {
     const firmantes = await this.db.firmanteCertificado.findMany({
       where: { empresaId: this.empresa(s) },
       orderBy: { orden: 'asc' },
+      take: MAX_FIRMAS_CERTIFICADO,
       select: { orden: true, nombre: true, cargo: true, imagenSha256: true, actualizadoEn: true },
     });
-    return { firmantes, maximo: 3 };
+    return { firmantes, maximo: MAX_FIRMAS_CERTIFICADO };
   }
 
   /** Reemplaza la lista completa; el orden de la lista es el del certificado. */
@@ -151,7 +152,7 @@ export class ConfiguracionCertificadoService {
         colorAcento: true,
         firmantesCertificado: {
           orderBy: { orden: 'asc' },
-          take: 3,
+          take: MAX_FIRMAS_CERTIFICADO,
           select: { nombre: true, cargo: true, imagenSha256: true },
         },
       },

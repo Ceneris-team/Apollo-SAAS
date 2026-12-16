@@ -40,7 +40,7 @@ export class ConfiguracionCertificadoController {
   }
 
   @Post('firmas')
-  @UseFilters(FirmaTamanoFilter)
+  @UseFilters(new FirmaTamanoFilter())
   @UseInterceptors(
     FileInterceptor('imagen', {
       storage: memoryStorage(),
