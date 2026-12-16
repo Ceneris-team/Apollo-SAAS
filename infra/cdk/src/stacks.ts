@@ -129,6 +129,7 @@ export class DataStack extends Stack {
   readonly database: rds.DatabaseInstance
   readonly uploadsBucket: s3.Bucket
   readonly materialsBucket: s3.Bucket
+  readonly identityDocumentsBucket: s3.Bucket
   readonly jobsQueue: sqs.Queue
   readonly deadLetterQueue: sqs.Queue
   /** HT-10 (DEF-56): grupo IAM del equipo de soporte, con lectura y redrive de la DLQ. */
@@ -179,6 +180,14 @@ export class DataStack extends Stack {
       removalPolicy: RemovalPolicy.RETAIN,
       lifecycleRules: [{ abortIncompleteMultipartUploadAfter: Duration.days(7) }],
       cors: browserUploadCors,
+    })
+
+    this.identityDocumentsBucket = new s3.Bucket(this, 'IdentityDocumentsBucket', {
+      encryption: s3.BucketEncryption.S3_MANAGED,
+      enforceSSL: true,
+      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      objectOwnership: s3.ObjectOwnership.BUCKET_OWNER_ENFORCED,
+      removalPolicy: RemovalPolicy.RETAIN,
     })
 
     this.deadLetterQueue = new sqs.Queue(this, 'JobsDeadLetterQueue', {
@@ -251,6 +260,9 @@ export class DataStack extends Stack {
     })
     new CfnOutput(this, 'UploadsBucketName', { value: this.uploadsBucket.bucketName })
     new CfnOutput(this, 'MaterialsBucketName', { value: this.materialsBucket.bucketName })
+    new CfnOutput(this, 'IdentityDocumentsBucketName', {
+      value: this.identityDocumentsBucket.bucketName,
+    })
     new CfnOutput(this, 'JobsQueueUrl', { value: this.jobsQueue.queueUrl })
     new CfnOutput(this, 'JobsDeadLetterQueueUrl', {
       value: this.deadLetterQueue.queueUrl,
@@ -475,6 +487,7 @@ export class ComputeStack extends Stack {
         ...baseEnvironment,
         ...entornoGateway,
         ...entornoIa,
+        S3_IDENTIDAD_BUCKET: props.data.identityDocumentsBucket.bucketName,
         PORT: '3000',
         SQS_WORKER_ENABLED: 'false',
         MATERIALES_WORKER: 'false',
@@ -512,6 +525,12 @@ export class ComputeStack extends Stack {
       apiContainer.addSecret('CAPACITACION_IA_API_KEY', ecs.Secret.fromSecretsManager(apiKeyIa))
     props.data.uploadsBucket.grantReadWrite(apiTask.taskRole)
     props.data.materialsBucket.grantReadWrite(apiTask.taskRole)
+    apiTask.taskRole.addToPrincipalPolicy(
+      new iam.PolicyStatement({
+        actions: ['s3:GetObject', 's3:PutObject'],
+        resources: [props.data.identityDocumentsBucket.arnForObjects('empresas/*/identidad/*')],
+      }),
+    )
     props.data.jobsQueue.grantSendMessages(apiTask.taskRole)
     const invocarModeloIa = new iam.PolicyStatement({
       actions: ['bedrock:InvokeModel'],
