@@ -26,7 +26,8 @@ describe('APO-43: asignar una capacitación a puestos', () => {
   const ahora = new Date('2026-12-02T15:00:00Z');
   const tx = {
     $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
-    asignacionCapacitacion: { deleteMany: jest.fn(), upsert: jest.fn() },
+    asignacionCapacitacion: { deleteMany: jest.fn(), upsert: jest.fn(), createMany: jest.fn() },
+    puesto: { findMany: jest.fn() },
   };
   const db = {
     capacitacion: { findFirst: jest.fn() },
@@ -81,6 +82,35 @@ describe('APO-43: asignar una capacitación a puestos', () => {
     expect(tx.asignacionCapacitacion.deleteMany).toHaveBeenCalledWith({
       where: { capacitacionId: 'c', puestoId: { notIn: [] } },
     });
+  });
+
+  it('guarda solo las casillas modificadas sin sobrescribir otras asignaciones', async () => {
+    tx.$queryRaw.mockResolvedValueOnce([{ id: 'curso' }]);
+    tx.puesto.findMany.mockResolvedValueOnce([activo(P1), activo(P2)]);
+    await servicio.guardarMatriz(admin, {
+      cambios: [
+        { puestoId: P1, capacitacionId: 'curso', obligatoria: true },
+        { puestoId: P2, capacitacionId: 'curso', obligatoria: false },
+      ],
+    });
+    expect(tx.asignacionCapacitacion.createMany).toHaveBeenCalledWith({
+      data: [{ puestoId: P1, capacitacionId: 'curso', asignadoPorId: admin.id }],
+      skipDuplicates: true,
+    });
+    expect(tx.asignacionCapacitacion.deleteMany).toHaveBeenCalledWith({
+      where: { OR: [{ puestoId: P2, capacitacionId: 'curso' }] },
+    });
+  });
+
+  it('rechaza todo el guardado si una capacitación no está publicada en la empresa', async () => {
+    tx.$queryRaw.mockResolvedValueOnce([]);
+    await expect(
+      servicio.guardarMatriz(admin, {
+        cambios: [{ puestoId: P1, capacitacionId: 'curso', obligatoria: true }],
+      }),
+    ).rejects.toThrow(BadRequestException);
+    expect(tx.asignacionCapacitacion.createMany).not.toHaveBeenCalled();
+    expect(tx.asignacionCapacitacion.deleteMany).not.toHaveBeenCalled();
   });
 
   it('rechaza puestos de otra empresa, repetidos o no disponibles', async () => {

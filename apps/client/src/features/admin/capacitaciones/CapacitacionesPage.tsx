@@ -273,6 +273,14 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
                 : 'Gestiona las capacitaciones de tu empresa.'}
           </p>
         </div>
+        {administrador && !asistida && (
+          <a
+            className="text-sm font-semibold text-ds-active hover:underline"
+            href="/admin/capacitaciones/matriz-puestos"
+          >
+            Matriz por puesto
+          </a>
+        )}
         {!abierto && !propuesta && (
           <Button
             disabled={cargando || Boolean(generandoPrevia)}

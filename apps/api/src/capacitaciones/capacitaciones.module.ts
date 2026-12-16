@@ -32,7 +32,10 @@ import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
 import { ContenidoIaService } from './contenido-ia.service';
 import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
 import { LimitesModule } from '../limites/limites.module';
-import { AsignacionesController } from './asignaciones/asignaciones.controller';
+import {
+  AsignacionesController,
+  MatrizPuestosController,
+} from './asignaciones/asignaciones.controller';
 import { AsignacionesService } from './asignaciones/asignaciones.service';
 import { RevisionCursoController } from './revision-curso.controller';
 import { RevisionCursoService } from './revision-curso.service';
@@ -154,6 +157,7 @@ export class CapacitacionesController {
   controllers: [
     CapacitacionesController,
     AsignacionesController,
+    MatrizPuestosController,
     RevisionCursoController,
     CertificadosConfiguracionController,
   ],

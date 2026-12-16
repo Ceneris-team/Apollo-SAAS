@@ -1,7 +1,24 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Put } from '@nestjs/common';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../../auth/decoradores';
-import { AsignarPuestosDto } from './asignaciones.dto';
+import { AsignarPuestosDto, GuardarMatrizDto } from './asignaciones.dto';
 import { AsignacionesService } from './asignaciones.service';
+
+@Roles('ADMINISTRADOR_EMPRESA')
+@Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
+@Controller('capacitaciones/matriz-puestos')
+export class MatrizPuestosController {
+  constructor(private readonly servicio: AsignacionesService) {}
+
+  @Get()
+  listar(@UsuarioActual() s: UsuarioSesion) {
+    return this.servicio.listarMatriz(s);
+  }
+
+  @Put()
+  guardar(@UsuarioActual() s: UsuarioSesion, @Body() dto: GuardarMatrizDto) {
+    return this.servicio.guardarMatriz(s, dto);
+  }
+}
 
 /** APO-43: puestos que deben completar una capacitación. */
 @Roles('ADMINISTRADOR_EMPRESA')
