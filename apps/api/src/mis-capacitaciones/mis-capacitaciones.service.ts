@@ -12,6 +12,7 @@ import {
   porcentaje,
   puedeContinuar,
   urgenciaDe,
+  reintentoDisponibleDesde,
   type Estado,
 } from './politica';
 import { videosConPreguntasPendientes } from './preguntas-video';
@@ -282,6 +283,7 @@ export class MisCapacitacionesService {
         versionPreguntas: true,
         notaMinima: true,
         intentos: true,
+        esperaIntentosHoras: true,
         preguntasEvaluacion: true,
         avances: {
           where: { usuarioId: s.id },
@@ -351,6 +353,10 @@ export class MisCapacitacionesService {
           videosConPreguntasPendientes(this.db, s.id, capacitacionId, intento),
         ])
       : [[], new Set<string>()];
+    const reintentarDesde = reintentoDisponibleDesde(
+      avance?.completadoEn,
+      curso.esperaIntentosHoras ?? 0,
+    );
     const videosCompletados = vistos
       .map(({ capsulaId }) => capsulaId)
       .filter((id) => !conPendientes.has(id));
@@ -379,7 +385,11 @@ export class MisCapacitacionesService {
       ...(avance?.completadoEn &&
       (avance.mejorNota ?? -1) < curso.notaMinima &&
       avance.intentosUsados < curso.intentos
-        ? { puedeReintentar: true }
+        ? {
+            puedeReintentar: true,
+            // HU-54: mientras corre la espera, desde cuándo podrá empezar otro intento.
+            ...(reintentarDesde ? { reintentarDesde: reintentarDesde.toISOString() } : {}),
+          }
         : {}),
       ...(juegosCompletados.length ? { juegosCompletados } : {}),
       ...(puntoGuardado ? { puntoGuardado } : {}),

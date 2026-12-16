@@ -75,21 +75,32 @@ export class CapacitacionesService {
     });
   }
 
-  /** HU-53: `preguntasEvaluacion` sin enviar no cambia; null vuelve a «todas». */
+  /**
+   * HU-53: `preguntasEvaluacion` sin enviar no cambia; null vuelve a «todas».
+   * HU-54: `intentos` y `esperaIntentosHoras` sin enviar no cambian.
+   */
   async evaluar(
     sesion: UsuarioSesion,
     id: string,
     notaMinima: number,
     preguntasEvaluacion?: number | null,
+    reintentos: { intentos?: number; esperaIntentosHoras?: number } = {},
   ) {
     if (sesion.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
     const where = { id, empresaId: this.empresa(sesion) };
+    const data = {
+      notaMinima,
+      ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}),
+      ...(reintentos.intentos !== undefined ? { intentos: reintentos.intentos } : {}),
+      ...(reintentos.esperaIntentosHoras !== undefined
+        ? { esperaIntentosHoras: reintentos.esperaIntentosHoras }
+        : {}),
+    };
     const actualizado = await this.prisma.capacitacion.updateMany({
       where: { ...where, estado: { in: [...ESTADOS_EDITABLES] } },
-      data: { notaMinima, ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}) },
+      data,
     });
-    if (actualizado.count)
-      return { notaMinima, ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}) };
+    if (actualizado.count) return data;
     if (!(await this.prisma.capacitacion.findFirst({ where, select: { id: true } })))
       throw new NotFoundException('No se encontró la capacitación.');
     throw new ConflictException(

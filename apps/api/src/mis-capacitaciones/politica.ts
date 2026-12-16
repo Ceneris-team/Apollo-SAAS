@@ -85,3 +85,26 @@ export function comparar(a: Ordenable, b: Ordenable) {
   }
   return a.titulo.localeCompare(b.titulo, 'es');
 }
+
+/**
+ * HU-54: momento desde el que el trabajador puede empezar otro intento tras uno
+ * desaprobado. null: ya puede (sin espera configurada o ya pasó).
+ */
+export function reintentoDisponibleDesde(
+  completadoEn: Date | null | undefined,
+  esperaHoras: number,
+  ahora = new Date(),
+) {
+  if (!completadoEn || esperaHoras <= 0) return null;
+  const desde = new Date(completadoEn.getTime() + esperaHoras * 3_600_000);
+  return desde > ahora ? desde : null;
+}
+
+/** HU-54: fecha y hora de Perú para los mensajes de espera. */
+export function fechaHoraPeru(fecha: Date) {
+  return fecha.toLocaleString('es-PE', {
+    timeZone: 'America/Lima',
+    dateStyle: 'short',
+    timeStyle: 'short',
+  });
+}
