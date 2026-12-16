@@ -603,7 +603,7 @@ function Reproductor({
       }
     >
       {cierre ? (
-        <section className="curso-panel w-full space-y-4 p-8 text-center" aria-live="polite">
+        <section className="space-y-4 py-6 text-center" aria-live="polite">
           <CheckCircle2 className="curso-completado mx-auto size-12" aria-hidden />
           <h2 className="text-3xl font-semibold">
             {cierre.aprobada ? '¡Felicitaciones!' : 'Curso completado'}
@@ -648,7 +648,7 @@ function Reproductor({
           {errorCierre && <p role="alert">{errorCierre}</p>}
         </section>
       ) : recorrido?.puedeReintentar ? (
-        <section className="curso-panel w-full space-y-4 p-8 text-center">
+        <section className="space-y-4 py-6 text-center">
           <h2 className="text-2xl font-semibold">Nuevo intento del curso</h2>
           <p>Vuelve a responder las preguntas y completa las actividades desde el inicio.</p>
           {botonReintentar}
