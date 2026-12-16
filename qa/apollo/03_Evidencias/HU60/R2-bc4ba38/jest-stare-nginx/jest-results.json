@@ -1,0 +1,133 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 4,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 4,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1797435423872,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_nginx.spec.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-506 · Subida a través de Nginx"
+          ],
+          "duration": 202,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-506 · Subida a través de Nginx una foto de 10 MB + 1 byte: 413 en español (API)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una foto de 10 MB + 1 byte: 413 en español (API)",
+          "startAt": 1797435424959
+        },
+        {
+          "ancestorTitles": [
+            "CP-506 · Subida a través de Nginx"
+          ],
+          "duration": 107,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-506 · Subida a través de Nginx tres fotos de 11 MB, más de 31 MB en total: 413 en español (Nginx)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "tres fotos de 11 MB, más de 31 MB en total: 413 en español (Nginx)",
+          "startAt": 1797435425162
+        },
+        {
+          "ancestorTitles": [
+            "CP-506 · Subida a través de Nginx"
+          ],
+          "duration": 48,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-506 · Subida a través de Nginx ninguna de las anteriores se guarda",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "ninguna de las anteriores se guarda",
+          "startAt": 1797435425270
+        },
+        {
+          "ancestorTitles": [
+            "CP-506 · Subida a través de Nginx"
+          ],
+          "duration": 844,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-506 · Subida a través de Nginx tres fotos de 10 MB exactos se guardan y quedan pendientes",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "tres fotos de 10 MB exactos se guardan y quedan pendientes",
+          "startAt": 1797435425318
+        }
+      ],
+      "numPassingTests": 4,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797435424222,
+        "end": 1797435426166
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

@@ -2,7 +2,7 @@
 const path = require('path')
 const req = require('module').createRequire(path.resolve(__dirname, '../../../apps/api/package.json'))
 const sharp = req('sharp'), { Client } = req('pg')
-const sec = require('../_local/hu60/secretos.json')
+const sec = require(process.env.HU60_SEC ?? '../_local/hu60-r2/secretos.json')
 const API = process.env.API ?? 'http://localhost:3160/api'
 const MB10 = 10 * 1024 * 1024
 async function login(usuario, subdominio = 'qa-hu60-a') {

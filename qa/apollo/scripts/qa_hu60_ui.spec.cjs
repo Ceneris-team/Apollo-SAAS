@@ -122,3 +122,26 @@ test('CP-518 · Las fechas de la sección usan la región del perfil (Madrid), c
     const hora = ref.match(/(\d+):/)[1]; expect(envio).toContain(hora + ':'); expect(cons).toContain(hora + ':')
   } finally { await sql(`update usuarios set region_perfil='ES_PE' where usuario='trab24'`) }
 })
+
+// Ronda 2 (dev bc4ba38)
+for (const [cp, forma] of [['Escape', 'teclado'], ['Cancelar', 'botón'], ['Tomar foto', 'captura']]) test(`CP-518 · DEF-82: el foco vuelve al botón de la cámara al cerrar con «${cp}»`, async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit' && forma === 'captura', 'WebKit en Windows no incluye cámara; requiere un iPhone real')
+  await listo('trab24'); await entrar(page, 'trab24'); await seccion(page)
+  for (const c of CAMPOS) {
+    const b = page.getByRole('group', { name: c, exact: true }).getByRole('button', { name: /Usar cámara|Repetir foto/ }); await b.focus(); await page.keyboard.press('Enter')
+    const d = page.getByRole('dialog', { name: c }); await expect(d).toBeVisible()
+    if (forma === 'teclado') await page.keyboard.press('Escape'); else { const x = d.getByRole('button', { name: cp }); await expect(x).toBeEnabled(); await x.click() }
+    await expect(d).toHaveCount(0); await expect(b).toBeFocused(); if (c === 'Selfie') await shot(page, 'cp518-foco-' + forma)
+  }
+})
+test('CP-666 · El administrador rechaza en la bandeja, el trabajador ve ese motivo y reenvía; luego lo aprueban', async ({ page, browser }) => {
+  const motivo = 'El reverso tiene un reflejo. Tómalo de nuevo.'; await listo('trab22', true)
+  const otro = async (u) => { const ctx = await browser.newContext({ ...test.info().project.use }); const p = await ctx.newPage(); await entrar(p, u); return p }
+  const admin = await otro('admin.a')
+  const revisar = async () => { await admin.goto('/admin/verificaciones-identidad'); await admin.getByRole('searchbox').fill('Trabajador 22'); await admin.getByRole('button', { name: 'Buscar', exact: true }).click(); await admin.getByRole('button', { name: /Revisar solicitud de Trabajador 22 / }).click() }
+  await revisar(); await admin.getByRole('button', { name: 'Rechazar' }).click(); await admin.getByLabel(/Motivo del rechazo/).fill(motivo); await shot(admin, 'cp666-admin-rechaza'); await admin.getByRole('button', { name: 'Confirmar rechazo' }).click(); await expect(admin.getByRole('dialog')).toHaveCount(0)
+  await entrar(page, 'trab22'); await seccion(page); await expect(page.getByText('Verificación rechazada')).toBeVisible(); await expect(page.getByText(motivo)).toBeVisible(); await page.getByText('Verificación rechazada').scrollIntoViewIfNeeded(); await shot(page, 'cp666-trabajador-motivo')
+  await tres(page); await page.getByRole('button', { name: 'Reenviar fotos' }).click(); await expect(page.getByText('Pendiente de revisión')).toBeVisible(); await expect(page.getByText(motivo)).toHaveCount(0)
+  await revisar(); await admin.getByRole('button', { name: 'Aprobar' }).click(); await admin.getByRole('button', { name: 'Confirmar aprobación' }).click(); await expect(admin.getByRole('dialog')).toHaveCount(0)
+  await page.reload(); await expect(page.getByText('Pendiente de revisión')).toHaveCount(0); expect((await fila('trab22'))[0].estado).toBe('APROBADA'); await page.getByRole('heading', { name: 'Verificar identidad' }).scrollIntoViewIfNeeded(); await shot(page, 'cp666-aprobada')
+})

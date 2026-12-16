@@ -147,3 +147,16 @@ describe('HU-60 · Subir documento de identidad y selfie', () => {
     it('no hay envío sin consentimiento', async () => { await expect(sql(`insert into envios_identidad(empresa_id,usuario_id,version,anverso,reverso,selfie) values('60600000-0000-4000-8000-000000000001','60600000-0000-4000-8000-000000000122','x','a','a','a')`)).rejects.toThrow(/foreign key/) })
   })
 })
+
+// Ronda 2 (dev bc4ba38)
+describe('HU-60 · Ronda 2', () => {
+  it.each(['anverso', 'reverso', 'selfie'])('CP-505 · DEF-83: %s de 10 MB + 1 byte responde 413 en español con el límite', async (campo) => {
+    const r = await enviar(await trabajador('trab3'), { ...tres, [campo]: rellenar(rojo, MB10 + 1) })
+    expect(r.status).toBe(413); expect(r.cuerpo).toEqual({ statusCode: 413, message: 'Cada foto debe pesar como máximo 10 MB.', error: 'Archivo demasiado grande' })
+  })
+  it('CP-508 · DEF-80: tres fotos de 200 MP en un envío se guardan reducidas a 4096 px como máximo', async () => {
+    const g = await foto('#0000ff', { w: 16320, h: 12240 }); const r = await enviar(await trabajador('trab9'), { anverso: g, reverso: g, selfie: g })
+    expect(r.status).toBe(201); const [f] = await fila('trab9')
+    for (const c of ['anverso', 'reverso', 'selfie']) { const m = await sharp(f[c]).metadata(); expect([m.format, m.width, m.height]).toEqual(['jpeg', 4096, 3072]) }
+  })
+})
