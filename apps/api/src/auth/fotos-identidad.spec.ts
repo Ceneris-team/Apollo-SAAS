@@ -34,6 +34,7 @@ describe('Fotos de identidad del trabajador', () => {
   const buscarEnvio = jest.fn();
   const updateMany = jest.fn();
   const perfil = new PerfilService({
+    usuario: { findUniqueOrThrow: async () => ({ versionDatosIdentidad: 'actual' }) },
     consentimientoBiometrico: { findUnique },
     envioIdentidad: { createMany, findUnique: buscarEnvio, updateMany },
   } as unknown as PrismaService);
@@ -63,10 +64,14 @@ describe('Fotos de identidad del trabajador', () => {
   });
 
   it.each(['PENDIENTE', 'APROBADA'])('evita reemplazar un envío en estado %s', async (estado) => {
-    findUnique.mockResolvedValue({ aceptadoEn: new Date(), envio: { estado } });
+    findUnique.mockResolvedValue({
+      aceptadoEn: new Date(),
+      envio: { estado, versionDatos: 'actual' },
+      usuario: { versionDatosIdentidad: 'actual' },
+    });
     await expect(interceptor.intercept(contexto, siguiente)).rejects.toThrow(ConflictException);
     expect(siguiente.handle).not.toHaveBeenCalled();
-    buscarEnvio.mockResolvedValue({ estado });
+    buscarEnvio.mockResolvedValue({ estado, versionDatos: 'actual' });
     await expect(perfil.enviarIdentidad(trabajador)).rejects.toThrow(ConflictException);
     expect(createMany).not.toHaveBeenCalled();
     expect(updateMany).not.toHaveBeenCalled();
@@ -79,7 +84,11 @@ describe('Fotos de identidad del trabajador', () => {
       motivoRechazo: 'No se lee el reverso.',
     };
     const aceptadoEn = new Date('2025-12-31');
-    findUnique.mockResolvedValue({ aceptadoEn, envio: anterior });
+    findUnique.mockResolvedValue({
+      aceptadoEn,
+      envio: anterior,
+      usuario: { versionDatosIdentidad: 'actual' },
+    });
     const aviso = await perfil.consentimiento(trabajador);
     expect(aviso.envio?.motivoRechazo).toBe(anterior.motivoRechazo);
     await interceptor.intercept(contexto, siguiente);
@@ -93,7 +102,11 @@ describe('Fotos de identidad del trabajador', () => {
 
     updateMany.mockResolvedValue({ count: 1 });
     const envio = { estado: 'PENDIENTE', enviadoEn: new Date(), motivoRechazo: null };
-    findUnique.mockResolvedValue({ aceptadoEn, envio });
+    findUnique.mockResolvedValue({
+      aceptadoEn,
+      envio: { ...envio, versionDatos: 'actual' },
+      usuario: { versionDatosIdentidad: 'actual' },
+    });
     const resultado = await perfil.enviarIdentidad(trabajador, fotos);
     const clave = {
       usuarioId: trabajador.id,
@@ -102,7 +115,7 @@ describe('Fotos de identidad del trabajador', () => {
     };
     expect(buscarEnvio).toHaveBeenCalledWith({
       where: { empresaId_usuarioId_version: clave },
-      select: { estado: true, enviadoEn: true, objetoId: true },
+      select: { estado: true, enviadoEn: true, objetoId: true, versionDatos: true },
     });
     expect(updateMany).toHaveBeenCalledWith({
       where: { ...clave, estado: 'RECHAZADA', enviadoEn: anterior.enviadoEn },
@@ -110,6 +123,7 @@ describe('Fotos de identidad del trabajador', () => {
         anverso: expect.any(Uint8Array),
         reverso: expect.any(Uint8Array),
         selfie: expect.any(Uint8Array),
+        versionDatos: 'actual',
         estado: 'PENDIENTE',
         motivoRechazo: null,
         enviadoEn: expect.any(Date),
@@ -219,7 +233,11 @@ describe('Fotos de identidad del trabajador', () => {
 
   it('guarda las tres fotos juntas bajo el consentimiento de la sesión y devuelve solo metadatos', async () => {
     const envio = { estado: 'PENDIENTE', enviadoEn: new Date() };
-    findUnique.mockResolvedValue({ aceptadoEn: new Date(), envio });
+    findUnique.mockResolvedValue({
+      aceptadoEn: new Date(),
+      envio: { ...envio, versionDatos: 'actual' },
+      usuario: { versionDatosIdentidad: 'actual' },
+    });
     createMany.mockResolvedValue({ count: 1 });
     const fotos = { anverso: [foto], reverso: [foto], selfie: [foto] };
     const respuesta = await perfil.enviarIdentidad(trabajador, fotos);
@@ -229,6 +247,7 @@ describe('Fotos de identidad del trabajador', () => {
           empresaId: trabajador.empresaId,
           usuarioId: trabajador.id,
           version: respuesta.version,
+          versionDatos: 'actual',
           anverso: expect.any(Uint8Array),
           reverso: expect.any(Uint8Array),
           selfie: expect.any(Uint8Array),

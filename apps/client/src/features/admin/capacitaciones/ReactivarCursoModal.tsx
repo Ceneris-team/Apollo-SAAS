@@ -152,7 +152,8 @@ export function ReactivarCursoModal({
         <p>
           {seleccion?.nombres} {seleccion?.apellidos} volverá a empezar desde la primera sección con{' '}
           {seleccion?.intentosMaximos} intentos disponibles. Si ya recibió un certificado, su código
-          seguirá vigente.
+          seguirá vigente. Si el certificado quedó retenido, conservará su nota y fecha originales y
+          se emitirá cuando se apruebe la identidad.
         </p>
       </ConfirmDialog>
     </>

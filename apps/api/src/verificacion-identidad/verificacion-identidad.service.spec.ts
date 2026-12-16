@@ -22,6 +22,15 @@ const aprobacion = { estado: 'APROBADA' } as const;
 describe('HU-61: registrar una verificación de identidad', () => {
   const tx = {
     $executeRaw: jest.fn(),
+    usuario: {
+      findFirst: jest.fn().mockResolvedValue({
+        versionDatosIdentidad: 'actual',
+        nombres: 'Ana',
+        apellidos: 'Pérez',
+        tipoDocumento: 'DNI',
+        numeroDocumento: '01234567',
+      }),
+    },
     avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     envioIdentidad: { updateMany: jest.fn(), findFirst: jest.fn() },
     verificacionIdentidad: { create: jest.fn() },
@@ -44,7 +53,7 @@ describe('HU-61: registrar una verificación de identidad', () => {
         where: {
           usuarioId: envio.usuarioId,
           capacitacion: { empresaId: admin.empresaId },
-          aprobadoEn: { not: null },
+          OR: [{ aprobadoEn: { not: null } }, { certificadoGanadoEn: { not: null } }],
           certificadoCodigo: null,
         },
       }),
@@ -56,6 +65,9 @@ describe('HU-61: registrar una verificación de identidad', () => {
         estado: 'APROBADA',
         motivoRechazo: null,
         verificadoPorId: admin.id,
+        nombreVerificado: 'Ana Pérez',
+        tipoDocumentoVerificado: 'DNI',
+        numeroDocumentoVerificado: '01234567',
       },
       select: { estado: true, motivoRechazo: true, verificadoPorId: true, verificadoEn: true },
     });
@@ -100,6 +112,7 @@ describe('HU-61: registrar una verificación de identidad', () => {
         ...envio,
         empresaId: 'empresa',
         estado: 'PENDIENTE',
+        versionDatos: 'actual',
         consentimiento: { usuario: { rol: 'TRABAJADOR', empresaId: 'empresa', sedeId: 'norte' } },
       },
       data: { estado: 'RECHAZADA', motivoRechazo: 'Foto borrosa.' },

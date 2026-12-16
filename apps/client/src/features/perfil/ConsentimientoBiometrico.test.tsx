@@ -91,6 +91,18 @@ it('DEF-81: las fechas de consentimiento y envío siguen la región del perfil',
   }
 })
 
+it('DEF-133: solicita nuevas fotos cuando la aprobación corresponde a datos anteriores', async () => {
+  const datos = aviso('APROBADA')
+  vi.spyOn(perfilApi, 'consentimiento').mockResolvedValue({
+    ...datos,
+    envio: { ...datos.envio!, requiereNuevoEnvio: true },
+  })
+  render(<ConsentimientoBiometrico region="ES_PE" />)
+  await screen.findByText('Se requiere una nueva verificación')
+  expect(screen.getByRole('button', { name: 'Reenviar fotos' })).toBeTruthy()
+  expect(screen.queryByText('Verificación aprobada')).toBeNull()
+})
+
 it.each(['Cancelar', 'Escape'])(
   'DEF-82: devuelve el foco al botón de origen con %s',
   async (cierre) => {

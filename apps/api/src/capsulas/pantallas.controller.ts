@@ -7,7 +7,10 @@ class RespuestaPantallaDto {
   @IsArray() @ArrayNotEmpty() @ArrayMaxSize(10) @IsString({ each: true }) ids!: string[];
 }
 
-@Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
+// HU-53: las preguntas sueltas son la evaluación final del trabajador
+// (POST /mis-capacitaciones/:id/examen). Aquí solo las prueban el creador y el
+// administrador: corregir una por una revelaría las respuestas antes de finalizar.
+@Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
 @Controller('capacitaciones/:cursoId/practica')
 export class PracticaCursoController {
   constructor(private readonly servicio: PantallasService) {}

@@ -11,10 +11,11 @@ const texto = z.string().max(4000);
 const respuestaSchema = z
   .object({
     ids: z.array(z.string().min(1).max(80)).max(24),
-    correcta: z.boolean(),
-    respuestas: z.array(texto).max(24),
+    // HU-53: la evaluación final guarda solo `ids`; se corrige al finalizar.
+    correcta: z.boolean().optional(),
+    respuestas: z.array(texto).max(24).optional(),
     opcionesCorrectas: z.array(texto).max(24).optional(),
-    explicacion: texto,
+    explicacion: texto.optional(),
   })
   .strict();
 

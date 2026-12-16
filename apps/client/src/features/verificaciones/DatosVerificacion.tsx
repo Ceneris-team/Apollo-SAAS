@@ -1,6 +1,6 @@
 import { CircleCheck, CircleX, Clock3 } from 'lucide-react'
 import { Pastilla } from '../../shared/components/ui/DataDisplay'
-import type { Solicitud, Estado } from './verificacionesApi'
+import type { Solicitud } from './verificacionesApi'
 
 const estados = {
   PENDIENTE: { etiqueta: 'Pendiente', tono: 'aviso', Icono: Clock3 },
@@ -8,7 +8,17 @@ const estados = {
   RECHAZADA: { etiqueta: 'Rechazada', tono: 'peligro', Icono: CircleX },
 } as const
 
-export function EstadoSolicitud({ estado }: { estado: Estado }) {
+export function EstadoSolicitud({
+  estado,
+  requiereNuevoEnvio,
+}: Pick<Solicitud, 'estado' | 'requiereNuevoEnvio'>) {
+  if (requiereNuevoEnvio) {
+    return (
+      <Pastilla tono="aviso" icono={<Clock3 aria-hidden />}>
+        Requiere nuevo envío
+      </Pastilla>
+    )
+  }
   const { etiqueta, tono, Icono } = estados[estado]
   return (
     <Pastilla tono={tono} icono={<Icono aria-hidden />}>

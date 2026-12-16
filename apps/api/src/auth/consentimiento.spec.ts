@@ -66,7 +66,10 @@ describe('Consentimiento biométrico', () => {
       where: { empresaId_usuarioId_version: clave },
       select: {
         aceptadoEn: true,
-        envio: { select: { estado: true, enviadoEn: true, motivoRechazo: true } },
+        usuario: { select: { versionDatosIdentidad: true } },
+        envio: {
+          select: { estado: true, enviadoEn: true, motivoRechazo: true, versionDatos: true },
+        },
       },
     });
     expect(respuesta.aceptadoEn).toEqual(fecha);

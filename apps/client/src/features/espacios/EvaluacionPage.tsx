@@ -18,7 +18,11 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
   async function guardar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     if (!editable || guardando) return
-    const notaMinima = Number(new FormData(evento.currentTarget).get('nota'))
+    const datos = new FormData(evento.currentTarget)
+    const notaMinima = Number(datos.get('nota'))
+    // HU-53: vacío = todas las preguntas del banco en cada intento.
+    const cantidad = String(datos.get('preguntas') ?? '').trim()
+    const preguntasEvaluacion = cantidad ? Number(cantidad) : null
     setGuardando(true)
     setError('')
     setExito(false)
@@ -27,12 +31,12 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
         await apiFetch(`/api/capacitaciones/${curso.id}/evaluacion`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ notaMinima }),
+          body: JSON.stringify({ notaMinima, preguntasEvaluacion }),
         }),
       )
       setExito(true)
     } catch (fallo) {
-      setError(fallo instanceof Error ? fallo.message : 'No se pudo guardar la nota mínima.')
+      setError(fallo instanceof Error ? fallo.message : 'No se pudo guardar la evaluación.')
     } finally {
       setGuardando(false)
     }
@@ -44,7 +48,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
       {error && <Alerta>{error}</Alerta>}
       {exito && (
         <p role="status" className="text-sm text-ds-active">
-          Nota mínima guardada.
+          Evaluación guardada.
         </p>
       )}
       <div className="flex flex-wrap items-end gap-3">
@@ -64,9 +68,26 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
             onChange={() => setExito(false)}
           />
         </Field>
+        <Field id={`preguntas-${curso.id}`} label="Preguntas por intento">
+          <input
+            id={`preguntas-${curso.id}`}
+            name="preguntas"
+            type="number"
+            step="1"
+            min={1}
+            max={100}
+            placeholder="Todas"
+            aria-describedby={`preguntas-ayuda-${curso.id}`}
+            readOnly={!editable}
+            disabled={guardando}
+            defaultValue={curso.preguntasEvaluacion ?? ''}
+            className={`${claseControl} w-28`}
+            onChange={() => setExito(false)}
+          />
+        </Field>
         {editable && (
           <Button type="submit" cargando={guardando}>
-            Guardar nota mínima
+            Guardar evaluación
           </Button>
         )}
         <a
@@ -77,6 +98,10 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
           Pesos y redondeo
         </a>
       </div>
+      <p id={`preguntas-ayuda-${curso.id}`} className="text-sm text-ds-text-secondary">
+        En cada intento se sortean esas preguntas del banco, distintas a las del intento anterior
+        cuando el banco alcanza. Déjalo vacío para usar todas, en otro orden.
+      </p>
       {!editable && (
         <p className="text-sm text-ds-text-secondary">
           Se puede cambiar en borradores y capacitaciones observadas.
@@ -106,7 +131,7 @@ export function EvaluacionPage() {
     <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Evaluación">
       <PageHeader
         titulo="Evaluación"
-        descripcion="Consulta y configura la nota mínima de las capacitaciones de tu empresa."
+        descripcion="Configura la nota mínima y las preguntas de la evaluación final de tus capacitaciones."
       />
       {error ? (
         <Alerta>{error}</Alerta>

@@ -35,6 +35,7 @@ export interface MiCapacitacionDto {
   certificadoCodigo?: string
   /** HU-62: aprobada sin identidad verificada; el certificado queda retenido hasta aprobarla. */
   certificadoRetenido?: boolean
+  constancia?: { nota: number; aprobadoEn: string }
   completadoEn?: string
   /** De un puesto anterior (no asignada al actual): aprobada (historial) o solo consulta. */
   historial: boolean
@@ -101,10 +102,11 @@ export interface PuntoGuardadoDto {
       string,
       {
         ids: string[]
-        correcta: boolean
-        respuestas: string[]
+        /** Corrección de las pantallas; la evaluación final (HU-53) solo guarda `ids`. */
+        correcta?: boolean
+        respuestas?: string[]
         opcionesCorrectas?: string[]
-        explicacion: string
+        explicacion?: string
       }
     >
   >
@@ -115,6 +117,7 @@ export interface PuntoGuardadoDto {
 export interface CapsulasDeMiCapacitacionDto {
   /** HU-47: último punto guardado desde cualquier dispositivo. */
   puntoGuardado?: PuntoGuardadoDto
+  /** HU-53: preguntas de la evaluación final (las que se sortean en cada intento). */
   preguntasSueltas?: number
   opcionesReproductor?: import('./revision-curso.dto.js').OpcionesReproductorDto
   juegosCompletados?: string[]
@@ -176,4 +179,17 @@ export interface ResultadoPreguntaVideoDto {
   correcta: boolean
   explicacion: string
   numeroIntento: number
+}
+
+/**
+ * HU-53: POST /mis-capacitaciones/:id/examen. Preguntas sorteadas del banco para
+ * el intento actual, en el orden en que se muestran y sin las respuestas correctas.
+ */
+export interface ExamenFinalDto {
+  preguntas: {
+    id: string
+    enunciado: string
+    tipo: 'OPCION_UNICA' | 'OPCION_MULTIPLE' | 'VERDADERO_FALSO'
+    opciones: { id: string; texto: string }[]
+  }[]
 }

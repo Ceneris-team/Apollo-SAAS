@@ -17,6 +17,8 @@ export const MSJ_SIN_FILTROS = 'Aplica al menos un filtro para buscar.';
 export const MSJ_AREA_NO_VALIDA = 'El área no es válida';
 export const TAMANO_PAGINA_DEFECTO = 20;
 export const TAMANO_PAGINA_MAX = 100;
+// El offset de Prisma debe caber en un entero de 32 bits para cualquier tamaño admitido.
+const PAGINA_MAX = Math.floor(2_147_483_647 / TAMANO_PAGINA_MAX) + 1;
 
 const recortar = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() || undefined : value;
@@ -24,8 +26,9 @@ const recortar = ({ value }: { value: unknown }) =>
 export class PaginacionDto {
   @IsOptional()
   @Type(() => Number)
-  @IsInt()
-  @Min(1)
+  @IsInt({ message: 'La página debe ser un número entero.' })
+  @Min(1, { message: 'La página debe ser al menos 1.' })
+  @Max(PAGINA_MAX, { message: `La página no puede superar ${PAGINA_MAX}.` })
   pagina: number = 1;
 
   @IsOptional()

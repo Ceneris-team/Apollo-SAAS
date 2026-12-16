@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn'
 import { IconButton } from './Button'
 
 /** Anchos aprobados (§3.2): alta de usuario 520, empresa 480, confirmación/credenciales 440. */
-export type AnchoModal = 440 | 480 | 520 | 960 | 1200 | 1440
+export type AnchoModal = 440 | 480 | 520 | 720 | 960 | 1200 | 1440
 
 const FOCUSABLES =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -59,37 +59,40 @@ export function Modal({
   className,
 }: ModalProps) {
   const dialogo = useRef<HTMLDivElement>(null)
+  const origen = useRef<HTMLElement | null>(null)
 
   // Recuerda el control de origen al abrir y le devuelve el foco al cerrar. Se hace en un
   // efecto (no en onCloseAutoFocus de Radix, que llega en un setTimeout) para que, si un
   // modal sustituye a otro en el mismo render, el nuevo ya vea el origen heredado.
   useEffect(() => {
     if (!abierto) return
-    const activo = document.activeElement as HTMLElement | null
-    // Radix retira el modal sustituido un render después: si el foco sigue dentro de ese
-    // modal que se está cerrando, no sirve como origen y se usa el heredado.
-    const enModalCerrando = activo?.closest(
-      '[role=dialog][data-state=closed], [role=alertdialog][data-state=closed]',
-    )
-    const anterior =
-      activo && activo !== document.body && !enModalCerrando && document.contains(activo)
-        ? activo
-        : origenHeredado
     return () => {
+      const anterior = origen.current
       origenHeredado = anterior
-      if (anterior && document.contains(anterior)) {
-        window.setTimeout(() => {
-          // Si otro modal lo sustituyó, ese ya tiene el foco y heredó el origen.
-          if (!document.querySelector('[data-modal-cuerpo]')) anterior.focus()
-          if (origenHeredado === anterior) origenHeredado = null
-        }, 0)
-      }
+      if (!anterior) return
+      window.setTimeout(() => {
+        const capas = document.querySelectorAll('[data-apollo-modal][data-state="open"]')
+        const superior = capas.item(capas.length - 1)
+        // Al cerrar una ampliación, el origen está dentro del modal de revisión.
+        if (anterior.isConnected && (!superior || superior.contains(anterior))) anterior.focus()
+        if (origenHeredado === anterior) origenHeredado = null
+      }, 0)
     }
   }, [abierto])
 
   function enfocarInicial(e: Event) {
     e.preventDefault()
     const nodo = dialogo.current
+    const activo = document.activeElement
+    const modalCerrado = activo?.closest('[data-apollo-modal][data-state="closed"]')
+    origen.current =
+      activo instanceof HTMLElement &&
+      activo !== document.body &&
+      activo.isConnected &&
+      !nodo?.contains(activo) &&
+      !modalCerrado
+        ? activo
+        : origenHeredado
     const destino =
       focoInicial?.current ??
       nodo?.querySelector<HTMLElement>('[data-autofocus]') ??
@@ -160,6 +163,7 @@ export function Modal({
             y no se podría devolver el foco en el mismo gesto. */}
         <DialogPrimitive.Overlay className="ds-modal ds-overlay-anim fixed inset-0 z-[60] flex items-center justify-center bg-overlay p-4 font-sans text-foreground">
           <DialogPrimitive.Content
+            data-apollo-modal
             ref={dialogo}
             role={rol}
             // Sin subtítulo no hay descripción: se omite para que Radix no avise.

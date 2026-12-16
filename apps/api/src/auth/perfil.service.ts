@@ -17,6 +17,7 @@ import { prepararFotos, type FotosIdentidad } from './fotos-identidad';
 import { verifyPassword } from './password';
 import type { ActualizarPerfilDto, PreferenciasPerfilDto } from './perfil.dto';
 import { bloquearSesionesUsuario } from './sesiones-lock';
+import { requiereNuevoEnvio } from './vigencia-identidad';
 
 function claveConsentimiento(usuario: UsuarioSesion) {
   if (usuario.rol !== 'TRABAJADOR' || !usuario.empresaId) throw new ForbiddenException();
@@ -88,14 +89,26 @@ export class PerfilService {
       where: { empresaId_usuarioId_version: claveConsentimiento(usuario) },
       select: {
         aceptadoEn: true,
-        envio: { select: { estado: true, enviadoEn: true, motivoRechazo: true } },
+        usuario: { select: { versionDatosIdentidad: true } },
+        envio: {
+          select: { estado: true, enviadoEn: true, motivoRechazo: true, versionDatos: true },
+        },
       },
     });
     return {
       texto,
       version,
       aceptadoEn: registro?.aceptadoEn ?? null,
-      envio: registro?.envio ?? null,
+      envio: registro?.envio
+        ? {
+            estado: registro.envio.estado,
+            enviadoEn: registro.envio.enviadoEn,
+            motivoRechazo: registro.envio.motivoRechazo,
+            ...(requiereNuevoEnvio(registro.envio, registro.usuario.versionDatosIdentidad)
+              ? { requiereNuevoEnvio: true }
+              : {}),
+          }
+        : null,
     };
   }
 
@@ -103,9 +116,17 @@ export class PerfilService {
     const clave = claveConsentimiento(usuario);
     const anterior = await this.prisma.envioIdentidad.findUnique({
       where: { empresaId_usuarioId_version: clave },
-      select: { estado: true, enviadoEn: true, objetoId: true },
+      select: { estado: true, enviadoEn: true, objetoId: true, versionDatos: true },
     });
-    if (anterior && anterior.estado !== 'RECHAZADA') {
+    const { versionDatosIdentidad: versionDatos } = await this.prisma.usuario.findUniqueOrThrow({
+      where: { id: clave.usuarioId, empresaId: clave.empresaId },
+      select: { versionDatosIdentidad: true },
+    });
+    if (
+      anterior &&
+      anterior.estado !== 'RECHAZADA' &&
+      !requiereNuevoEnvio(anterior, versionDatos)
+    ) {
       throw new ConflictException('Ya recibimos tus fotos. Actualiza la página para ver el envío.');
     }
     const fotos = await prepararFotos(archivos);
@@ -114,16 +135,17 @@ export class PerfilService {
     // Si otra pestaña ya reenvió las fotos, no reemplazar el nuevo envío.
     const { count } = anterior
       ? await this.prisma.envioIdentidad.updateMany({
-          where: { ...clave, estado: 'RECHAZADA', enviadoEn: anterior.enviadoEn },
+          where: { ...clave, estado: anterior.estado, enviadoEn: anterior.enviadoEn },
           data: {
             ...datos,
+            versionDatos,
             estado: 'PENDIENTE',
             motivoRechazo: null,
             enviadoEn: new Date(Math.max(Date.now(), anterior.enviadoEn.getTime() + 1)),
           },
         })
       : await this.prisma.envioIdentidad.createMany({
-          data: [{ ...clave, ...datos }],
+          data: [{ ...clave, ...datos, versionDatos }],
           skipDuplicates: true,
         });
     if (!count) {

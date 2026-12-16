@@ -88,6 +88,7 @@ export type TipoNotificacion =
   | 'CAMBIO_PUESTO'
   /** HU-57 (D3): un certificado salió sin documento; se avisa a los administradores. */
   | 'CERTIFICADO_SIN_DOCUMENTO'
+  | 'CERTIFICADO_LIBERADO'
   /** HU-12: revisión de capacitaciones creadas por supervisores. */
   | 'CAPACITACION_EN_REVISION'
   | 'CAPACITACION_OBSERVADA'

@@ -19,10 +19,11 @@ import { Button } from '../../shared/components/ui/Button'
 import { Alerta } from '../../shared/components/ui/Field'
 import { CargaContenido } from '../../shared/components/ui/Carga'
 import { cn } from '../../shared/lib/cn'
-import { apiFetch, RUTA_PERFIL } from '../../shared/lib/sesion'
+import { apiFetch } from '../../shared/lib/sesion'
 import { cargarMisCapacitaciones, nota, rutaCursoTrabajador } from './misCapacitaciones'
 import { PlazoCurso } from './PlazoCurso'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
+import { EnlaceIdentidadCertificado } from './EnlaceIdentidadCertificado'
 
 const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
   `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas?consulta=1`
@@ -531,7 +532,7 @@ function DetalleFinal({
           </Button>
         ) : aprobada ? (
           <Button asChild variante="outline">
-            <a href={`${RUTA_PERFIL}#seguridad`}>Verificar identidad</a>
+            <EnlaceIdentidadCertificado />
           </Button>
         ) : null}
         {abrir && (

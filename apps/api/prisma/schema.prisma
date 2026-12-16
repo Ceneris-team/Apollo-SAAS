@@ -206,6 +206,7 @@ enum TipoNotificacion {
   CAPACITACION_OBSERVADA
   /// HU-12: el administrador aprobó y publicó; se avisa al creador si es supervisor.
   CAPACITACION_PUBLICADA
+  CERTIFICADO_LIBERADO
 }
 
 /// HU-03: notificación dentro del sistema. Se crea una por destinatario
@@ -273,6 +274,7 @@ model Usuario {
   /// null solo para SUPERADMIN (no pertenece a ninguna empresa)
   empresaId                  String?                    @map("empresa_id") @db.Uuid
   nombres                    String                     @db.VarChar(120)
+  versionDatosIdentidad      String                     @default(dbgenerated("gen_random_uuid()")) @map("version_datos_identidad") @db.Uuid
   apellidos                  String                     @db.VarChar(120)
   /// Nombre de usuario para iniciar sesión; único dentro de la empresa (HU-08).
   usuario                    String                     @db.VarChar(50)
@@ -362,6 +364,8 @@ model EnvioIdentidad {
   enviadoEn      DateTime                 @default(now()) @map("enviado_en") @db.Timestamptz(3)
   estado         EstadoIdentidad          @default(PENDIENTE)
   motivoRechazo  String?                  @map("motivo_rechazo")
+  /// Versión de los datos personales a la que corresponden las fotos.
+  versionDatos   String?                  @map("version_datos") @db.Uuid
 
   @@id([empresaId, usuarioId, version])
   @@map("envios_identidad")
@@ -377,6 +381,9 @@ model VerificacionIdentidad {
   motivoRechazo   String?         @map("motivo_rechazo")
   verificadoPorId String          @map("verificado_por_id") @db.Uuid
   verificadoEn    DateTime        @default(now()) @map("verificado_en") @db.Timestamptz(3)
+  nombreVerificado String?        @map("nombre_verificado") @db.VarChar(250)
+  tipoDocumentoVerificado TipoDocumento? @map("tipo_documento_verificado")
+  numeroDocumentoVerificado String? @map("numero_documento_verificado") @db.VarChar(12)
   envio           EnvioIdentidad  @relation(fields: [empresaId, usuarioId, version], references: [empresaId, usuarioId, version], onDelete: Cascade, map: "verificaciones_identidad_envio_fk")
   verificadoPor   Usuario         @relation(fields: [verificadoPorId], references: [id], onDelete: Restrict)
 
@@ -649,6 +656,9 @@ model Capacitacion {
   pesosNota             Json?                    @map("pesos_nota")
   redondeoNota          RedondeoNota             @default(DOS_DECIMALES) @map("redondeo_nota")
   intentos              Int
+  /// HU-53: preguntas sueltas que se sortean en cada intento de la evaluación
+  /// final. Null: todas las del banco (en otro orden en cada intento).
+  preguntasEvaluacion   Int?                     @map("preguntas_evaluacion")
   estado                EstadoCapacitacion       @default(DRAFT)
   creadoEn              DateTime                 @default(now()) @map("creado_en")
   empresa               Empresa                  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
@@ -1068,6 +1078,9 @@ model AvanceCapacitacion {
   intentosUsados      Int          @default(0) @map("intentos_usados")
   iniciadoEn          DateTime?    @map("iniciado_en")
   aprobadoEn          DateTime?    @map("aprobado_en")
+  /// Datos del certificado retenido antes de reiniciar los intentos del curso.
+  certificadoGanadoEn DateTime?    @map("certificado_ganado_en")
+  certificadoGanadoNota Float?    @map("certificado_ganado_nota")
   completadoEn        DateTime?    @map("completado_en")
   /// HU-57: apunta al certificado vigente. Solo se permite cambiar a una reemisión válida.
   certificadoCodigo   String?      @unique @map("certificado_codigo") @db.Uuid
@@ -1078,6 +1091,12 @@ model AvanceCapacitacion {
   /// minijuego en curso y respuestas) para retomar desde cualquier dispositivo.
   puntoGuardado       Json?        @map("punto_guardado")
   puntoGuardadoEn     DateTime?    @map("punto_guardado_en")
+  /// HU-53: preguntas sorteadas para la evaluación final del intento actual
+  /// ({ intento, version, preguntas: [{ id, opciones }] }). Se guarda al abrirla
+  /// para que recargar no cambie las preguntas y para corregir contra ellas.
+  examen              Json?
+  /// HU-53: ids de las preguntas del intento anterior; el sorteo nuevo las evita.
+  examenAnterior      Json?        @map("examen_anterior")
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
   usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)

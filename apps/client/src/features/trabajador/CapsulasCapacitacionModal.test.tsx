@@ -128,7 +128,7 @@ test.each([true, false])(
   },
 )
 
-test('bloquea el enlace directo si una sección anterior está pendiente y habilita la práctica al calificar', async () => {
+test('bloquea el enlace directo si una sección anterior está pendiente y habilita la evaluación final al calificar', async () => {
   vi.mocked(apiFetch).mockImplementation(async (path) => {
     if (path.endsWith('/capsulas'))
       return Response.json({
@@ -168,10 +168,9 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
       return Response.json({
         resultado: { passed: true, score: 3, maxScore: 3, review: [], answers: ['x', 'y', 'z'] },
       })
-    if (path.endsWith('/practica'))
+    // HU-53: el servidor sortea las preguntas y no envía las correctas.
+    if (path.endsWith('/demo/examen'))
       return Response.json({
-        titulo: 'Práctica',
-        contenido: { texto: '' },
         preguntas: [
           {
             id: 'libre',
@@ -192,19 +191,6 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
             ],
           },
         ],
-      })
-    if (path.endsWith('/preguntas/libre'))
-      return Response.json({
-        correcta: true,
-        respuestas: ['Casco'],
-        explicacion: 'Protege contra golpes.',
-      })
-    if (path.endsWith('/preguntas/segunda'))
-      return Response.json({
-        correcta: false,
-        respuestas: ['Guantes'],
-        opcionesCorrectas: ['guantes'],
-        explicacion: 'Usa guantes en las manos.',
       })
     if (path.endsWith('/finalizar'))
       return Response.json({ nota: 18.33, aprobada: true, codigo: 'codigo-demo' })
@@ -232,23 +218,24 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
   expect(dentro.queryByRole('button', { name: 'Volver a jugar' })).toBeNull()
   expect(dentro.getByRole('progressbar')).toHaveProperty('value', 2)
   fireEvent.click(within(modal).getByRole('button', { name: 'Siguiente' }))
-  fireEvent.click(await within(modal).findByRole('radio', { name: 'Casco' }))
+  expect(await dentro.findByRole('heading', { name: 'Evaluación final' })).toBeTruthy()
+  expect(apiFetch).toHaveBeenCalledWith(
+    '/api/mis-capacitaciones/demo/examen',
+    expect.objectContaining({ method: 'POST' }),
+  )
+  expect(await within(modal).findByText('Pregunta 1 de 2')).toBeTruthy()
   expect(dentro.getByRole('button', { name: 'Siguiente pregunta' })).toHaveProperty(
     'disabled',
     true,
   )
-  fireEvent.click(within(modal).getByRole('button', { name: 'Responder' }))
-  expect(await within(modal).findByText('Protege contra golpes.')).toBeTruthy()
+  fireEvent.click(dentro.getByRole('radio', { name: 'Casco' }))
+  // Sin corrección inmediata: la nota se calcula al finalizar.
+  expect(dentro.queryByRole('button', { name: 'Responder' })).toBeNull()
   expect(dentro.getByRole('progressbar')).toHaveProperty('value', 2)
   fireEvent.click(dentro.getByRole('button', { name: 'Siguiente pregunta' }))
   fireEvent.click(dentro.getByRole('radio', { name: 'Lentes' }))
-  fireEvent.click(dentro.getByRole('button', { name: 'Responder' }))
-  expect(await dentro.findByText('Usa guantes en las manos.')).toBeTruthy()
-  expect(dentro.getByRole('radio', { name: 'Guantes' }).closest('label')?.dataset.correcta).toBe(
-    'true',
-  )
   expect(dentro.getByRole('radio', { name: 'Lentes' }).closest('label')?.dataset.correcta).toBe(
-    'false',
+    undefined,
   )
   await waitFor(() => expect(dentro.getByRole('progressbar')).toHaveProperty('value', 3))
   fireEvent.click(within(modal).getByRole('button', { name: 'Anterior' }))
@@ -465,44 +452,52 @@ test('HU-47: si el servidor rechaza el avance deja de guardar y lo avisa', async
   }
 })
 
-test('HU-62 CA1: si aprueba sin identidad verificada informa el certificado retenido y enlaza al perfil', async () => {
-  vi.mocked(apiFetch).mockImplementation(async (path) => {
-    if (path.endsWith('/capsulas'))
-      return Response.json({
-        id: 'demo',
-        titulo: 'Curso seguridad',
-        versionRecorrido: '1:1',
-        capsulas: [{ id: 'intro', titulo: 'Introducción', tipo: 'DIAPOSITIVAS', pantalla: true }],
-      })
-    if (path.endsWith('/intro/pantalla'))
-      return Response.json({
-        titulo: 'Introducción',
-        contenido: { texto: 'Contenido breve.' },
-        preguntas: [],
-      })
-    if (path.endsWith('/finalizar'))
-      return Response.json({
-        nota: 18,
-        aprobada: true,
-        codigo: null,
-        certificadoRetenido: true,
-      })
-    throw new Error(path)
-  })
-  render(<CapsulasCapacitacionModal capacitacion={{ id: 'demo' }} onCerrar={vi.fn()} />)
-  const modal = await screen.findByRole('dialog', { name: 'Curso seguridad' })
-  const dentro = within(modal)
-  expect(await dentro.findByText('Contenido breve.')).toBeTruthy()
-  await waitFor(() => expect(dentro.getByRole('progressbar')).toHaveProperty('value', 1))
-  fireEvent.click(dentro.getByRole('button', { name: 'Finalizar curso' }))
-  expect(await dentro.findByText('¡Felicitaciones!')).toBeTruthy()
-  expect(
-    dentro.getByText(
-      'Aprobaste la capacitación. Tu certificado queda retenido hasta que se verifique tu identidad.',
-    ),
-  ).toBeTruthy()
-  expect(dentro.getByRole('link', { name: 'Verificar identidad' }).getAttribute('href')).toBe(
-    '/perfil#seguridad',
-  )
-  expect(dentro.queryByRole('link', { name: 'Ver certificado' })).toBeNull()
-})
+test.each([
+  [null, 'Verificar identidad'],
+  [{ estado: 'PENDIENTE' }, 'Ver estado de identidad (en revisión)'],
+  [{ estado: 'PENDIENTE', requiereNuevoEnvio: true }, 'Verificar identidad'],
+])(
+  'HU-62 CA1: informa el certificado retenido y adapta el enlace al envío %j',
+  async (envio, etiqueta) => {
+    vi.mocked(apiFetch).mockImplementation(async (path) => {
+      if (path.endsWith('/capsulas'))
+        return Response.json({
+          id: 'demo',
+          titulo: 'Curso seguridad',
+          versionRecorrido: '1:1',
+          capsulas: [{ id: 'intro', titulo: 'Introducción', tipo: 'DIAPOSITIVAS', pantalla: true }],
+        })
+      if (path.endsWith('/intro/pantalla'))
+        return Response.json({
+          titulo: 'Introducción',
+          contenido: { texto: 'Contenido breve.' },
+          preguntas: [],
+        })
+      if (path.endsWith('/finalizar'))
+        return Response.json({
+          nota: 18,
+          aprobada: true,
+          codigo: null,
+          certificadoRetenido: true,
+        })
+      if (path.endsWith('/perfil/consentimiento-biometrico')) return Response.json({ envio })
+      throw new Error(path)
+    })
+    render(<CapsulasCapacitacionModal capacitacion={{ id: 'demo' }} onCerrar={vi.fn()} />)
+    const modal = await screen.findByRole('dialog', { name: 'Curso seguridad' })
+    const dentro = within(modal)
+    expect(await dentro.findByText('Contenido breve.')).toBeTruthy()
+    await waitFor(() => expect(dentro.getByRole('progressbar')).toHaveProperty('value', 1))
+    fireEvent.click(dentro.getByRole('button', { name: 'Finalizar curso' }))
+    expect(await dentro.findByText('¡Felicitaciones!')).toBeTruthy()
+    expect(
+      dentro.getByText(
+        'Aprobaste la capacitación. Tu certificado queda retenido hasta que se verifique tu identidad.',
+      ),
+    ).toBeTruthy()
+    expect((await dentro.findByRole('link', { name: etiqueta })).getAttribute('href')).toBe(
+      '/perfil#seguridad',
+    )
+    expect(dentro.queryByRole('link', { name: 'Ver certificado' })).toBeNull()
+  },
+)

@@ -11,9 +11,11 @@ import sharp from 'sharp';
 import request from 'supertest';
 import { AuthModule } from '../auth/auth.module';
 import { hashPassword } from '../auth/password';
+import { configurarCuerpoHttp } from '../cuerpo-http';
 import { PrismaModule } from '../prisma/prisma.module';
 import { PrismaService } from '../prisma/prisma.service';
 import { TenantRlsInterceptor } from '../prisma/tenant-rls.interceptor';
+import { UsuariosModule } from '../usuarios/usuarios.module';
 import { crearValidationPipe } from '../validacion';
 import { VerificacionIdentidadModule } from './verificacion-identidad.module';
 
@@ -62,9 +64,10 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
     if (!process.env.RLS_TEST_DATABASE_URL) throw new Error('Se requiere RLS_TEST_DATABASE_URL.');
     process.env.DATABASE_URL = process.env.RLS_TEST_DATABASE_URL;
     const modulo = await Test.createTestingModule({
-      imports: [PrismaModule, AuthModule, VerificacionIdentidadModule],
+      imports: [PrismaModule, AuthModule, VerificacionIdentidadModule, UsuariosModule],
     }).compile();
-    app = modulo.createNestApplication();
+    app = modulo.createNestApplication({ bodyParser: false });
+    configurarCuerpoHttp(app);
     db = app.get(PrismaService);
     app.setGlobalPrefix('api');
     app.useGlobalPipes(crearValidationPipe());
@@ -264,6 +267,39 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
         .expect(400);
   });
 
+  it('responde 400 en español al desbordar la página de identidad o usuarios', async () => {
+    const admin = await ingresar('admin');
+    for (const url of [ruta, '/api/usuarios?nombre=Ana']) {
+      const { body } = await admin.get(url).query({ pagina: '99999999999999999999' }).expect(400);
+      expect(body.message).toEqual([expect.stringMatching(/^La página no puede superar \d+\.$/)]);
+    }
+  });
+
+  it('valida motivos invisibles, nulos y excesivos sin cambiar el estado', async () => {
+    const admin = await ingresar('admin');
+    for (const motivoRechazo of ['\u3164', '\u200B', '\u0000', '…']) {
+      const { body } = await admin
+        .post(detalle + '/decision')
+        .send({ ...referencia, estado: 'RECHAZADA', motivoRechazo })
+        .expect(400);
+      expect(body.message).toContain('al menos una letra o un número');
+    }
+    const excesivo = await admin
+      .post(detalle + '/decision')
+      .send({ ...referencia, estado: 'RECHAZADA', motivoRechazo: 'A'.repeat(2001) })
+      .expect(400);
+    expect(excesivo.body.message).toContain('2000 caracteres');
+
+    const muyGrande = await admin
+      .post(detalle + '/decision')
+      .send({ ...referencia, estado: 'RECHAZADA', motivoRechazo: 'A'.repeat(2 * 1024 * 1024) })
+      .expect(413);
+    expect(muyGrande.body.message).toContain('límite de 2 MB');
+
+    const pendiente = await admin.get(detalle).query(referencia).expect(200);
+    expect(pendiente.body).toMatchObject({ estado: 'PENDIENTE', verificacion: null });
+  });
+
   it('guarda fotos cifradas por intento en S3 y audita solo la apertura autorizada', async () => {
     const bucketAnterior = process.env.S3_IDENTIDAD_BUCKET;
     process.env.S3_IDENTIDAD_BUCKET = 'identidad-privada-pruebas';
@@ -356,14 +392,19 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
   it('muestra el rechazo en HU-60 y permite aprobar únicamente las fotos del envío vigente', async () => {
     const admin = await ingresar('admin');
     const supervisor = await ingresar('supervisor');
-    const motivoRechazo = 'El anverso está borroso.';
+    const motivoRechazo = 'El anverso está borroso.\n' + 'A'.repeat(1975);
+    expect(motivoRechazo.length).toBe(2000);
     const enlace = await admin
       .get(detalle + '/fotos/selfie/enlace')
       .query(referencia)
       .expect(200);
     await supervisor
       .post(detalle + '/decision')
-      .send({ ...referencia, estado: 'RECHAZADA', motivoRechazo })
+      .send({
+        ...referencia,
+        estado: 'RECHAZADA',
+        motivoRechazo: '  \u3164' + motivoRechazo.replace('\n', '\u0000\u200B\r\n') + '  ',
+      })
       .expect(201);
     const perfil = await (await ingresar('ana')).get(consentimiento).expect(200);
     expect(perfil.body.envio).toMatchObject({ estado: 'RECHAZADA', motivoRechazo });
@@ -387,6 +428,51 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
         verificadoEn: decision.body.verificadoEn,
         verificadoPor: { id: decision.body.verificadoPorId, nombres: 'Administrador' },
       },
+    });
+  });
+
+  it('DEF-133: un cambio de nombre o DNI exige fotos nuevas y una nueva decisión', async () => {
+    const admin = await ingresar('admin');
+    const ana = await ingresar('ana');
+    const decidir = (envio: typeof referencia) =>
+      admin.post(detalle + '/decision').send({ ...envio, estado: 'APROBADA' });
+
+    await decidir(referencia).expect(201);
+    await ana.patch('/api/perfil').send({ telefono: '+51987654321' }).expect(200);
+    expect(
+      (await ana.get(consentimiento).expect(200)).body.envio.requiereNuevoEnvio,
+    ).toBeUndefined();
+    await ana.patch('/api/perfil').send({ nombres: 'Ana Verificada' }).expect(200);
+    expect((await ana.get(consentimiento).expect(200)).body.envio).toMatchObject({
+      requiereNuevoEnvio: true,
+    });
+    expect((await admin.get(detalle).query(referencia).expect(200)).body.requiereNuevoEnvio).toBe(
+      true,
+    );
+
+    const pendiente = await enviar('ana');
+    await admin
+      .patch('/api/usuarios/' + trabajadorId + '/datos')
+      .send({ dni: '87654321', numeroDocumentoAnterior: '01234567' })
+      .expect(200);
+    await decidir(pendiente).expect(409);
+
+    const vigente = await enviar('ana');
+    await decidir(vigente).expect(201);
+    expect((await ana.get(consentimiento).expect(200)).body.envio).toEqual({
+      estado: 'APROBADA',
+      enviadoEn: vigente.enviadoEn,
+      motivoRechazo: null,
+    });
+    await db.withTenantContext(empresaId, false, async () => {
+      const ultima = await db.verificacionIdentidad.findFirstOrThrow({
+        where: { usuarioId: trabajadorId, enviadoEn: new Date(vigente.enviadoEn) },
+      });
+      expect(ultima).toMatchObject({
+        nombreVerificado: 'Ana Verificada Pérez',
+        tipoDocumentoVerificado: 'DNI',
+        numeroDocumentoVerificado: '87654321',
+      });
     });
   });
 });

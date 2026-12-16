@@ -69,6 +69,7 @@ function json(method: 'PATCH' | 'PUT', body: object): RequestInit {
 
 export interface EnvioIdentidad {
   estado: 'PENDIENTE' | 'APROBADA' | 'RECHAZADA'
+  requiereNuevoEnvio?: boolean
   enviadoEn: string
   motivoRechazo: string | null
 }
