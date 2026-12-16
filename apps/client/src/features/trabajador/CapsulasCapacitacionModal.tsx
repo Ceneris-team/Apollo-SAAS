@@ -32,6 +32,7 @@ import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import { EnlaceIdentidadCertificado } from './EnlaceIdentidadCertificado'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { preguntasApi } from '../preguntas/preguntas'
+import { ExamenFinal } from './ExamenFinal'
 import './curso-flotante.css'
 
 /** HU-47 CA1: cada cuánto se guarda el avance mientras el trabajador avanza. */
@@ -91,7 +92,7 @@ function pasosDe(recorrido: Recorrido): Paso[] {
   return [
     ...recorrido.capsulas,
     ...(recorrido.preguntasSueltas
-      ? [{ id: 'preguntas', titulo: 'Preguntas de práctica', tipo: 'PREGUNTAS' as const }]
+      ? [{ id: 'preguntas', titulo: 'Evaluación final', tipo: 'PREGUNTAS' as const }]
       : []),
   ]
 }
@@ -112,7 +113,7 @@ const nombres = {
   VIDEO: 'Video',
   DIAPOSITIVAS: 'Diapositivas',
   JUEGO: 'Minijuego',
-  PREGUNTAS: 'Práctica',
+  PREGUNTAS: 'Evaluación',
 }
 
 class LimiteActividad extends Component<
@@ -339,7 +340,9 @@ function Reproductor({
               Object.fromEntries(
                 Object.entries(porPregunta).map(([id, { ids, correcta }]) => [
                   id,
-                  { ids, correcta, respuestas: [], explicacion: '' },
+                  correcta === undefined
+                    ? { ids }
+                    : { ids, correcta, respuestas: [], explicacion: '' },
                 ]),
               ),
             ]),
@@ -531,7 +534,8 @@ function Reproductor({
     <Modal
       abierto
       onCerrar={cerrar}
-      ancho={1440}
+      // El resultado y el nuevo intento son tarjetas cortas: un modal más angosto evita márgenes vacíos.
+      ancho={cierre || recorrido?.puedeReintentar ? 720 : 1440}
       titulo={recorrido?.titulo ?? curso.titulo ?? 'Capacitación'}
       subtitulo={vistaPrevia ? 'Vista previa del curso' : 'Recorrido de la capacitación'}
       className={`curso-flotante ${oscuro ? 'curso-flotante-oscuro' : 'curso-flotante-claro'} ${expandido ? 'curso-flotante-expandido' : ''}`}
@@ -600,10 +604,7 @@ function Reproductor({
       }
     >
       {cierre ? (
-        <section
-          className="curso-panel mx-auto max-w-2xl space-y-4 p-8 text-center"
-          aria-live="polite"
-        >
+        <section className="space-y-4 py-6 text-center" aria-live="polite">
           <CheckCircle2 className="curso-completado mx-auto size-12" aria-hidden />
           <h2 className="text-3xl font-semibold">
             {cierre.aprobada ? '¡Felicitaciones!' : 'Curso completado'}
@@ -646,7 +647,7 @@ function Reproductor({
           {errorCierre && <p role="alert">{errorCierre}</p>}
         </section>
       ) : recorrido?.puedeReintentar ? (
-        <section className="curso-panel mx-auto max-w-xl space-y-4 p-8 text-center">
+        <section className="space-y-4 py-6 text-center">
           <h2 className="text-2xl font-semibold">Nuevo intento del curso</h2>
           <p>Vuelve a responder las preguntas y completa las actividades desde el inicio.</p>
           {botonReintentar}
@@ -889,6 +890,18 @@ function ContenidoPaso({
     (video: { segundo: number; respondidas: string[] }) => alPosicionar(id, video),
     [id, alPosicionar],
   )
+  // HU-53: el trabajador rinde la evaluación final con preguntas al azar; el
+  // creador y el administrador siguen probando todo el banco.
+  if (paso.tipo === 'PREGUNTAS' && espacio === 'trabajador')
+    return (
+      <ExamenFinal
+        cursoId={cursoId}
+        permitirRetroceder={opciones.permitirRetroceder}
+        respuestas={respuestas}
+        alResponder={alResponder}
+        alCompletar={alCompletar}
+      />
+    )
   if (paso.tipo === 'PREGUNTAS' || (paso.tipo === 'DIAPOSITIVAS' && paso.pantalla)) {
     return (
       <Pantalla

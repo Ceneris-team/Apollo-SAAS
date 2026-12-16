@@ -31,6 +31,13 @@ import { PrismaService } from '../prisma/prisma.service';
 import { recalcularNotaDesdeEvento } from './nota-eventos';
 import { videosConPreguntasPendientes } from './preguntas-video';
 import { ACTIVIDAD_EVALUACION, leerPesos, notaSobreVeinte } from '../capacitaciones/pesos-nota';
+import {
+  examenSchema,
+  examenVigente,
+  preguntasAnteriores,
+  sortearExamen,
+  type ExamenFinal,
+} from './examen-final';
 
 const cierreSchema = z
   .object({
@@ -66,8 +73,74 @@ const documentoCertificado = datosCertificado.extend({
     .optional(),
 });
 export const MSJ_PREGUNTAS_VIDEO_PENDIENTES = 'Aún faltan preguntas del video por responder.';
+export const MSJ_JUEGOS_PENDIENTES = 'Aún faltan minijuegos por completar.';
+export const MSJ_EXAMEN_PENDIENTE = 'Abre nuevamente la evaluación final para responderla.';
 const fallosSchema = z.object({ review: z.array(z.object({ itemId: z.string() })) });
-const opcionesSchema = z.array(z.object({ id: z.string(), correcta: z.boolean() }));
+const opcionesSchema = z.array(
+  z.object({ id: z.string(), texto: z.string().optional(), correcta: z.boolean() }),
+);
+
+type CapsulaCurso = { id: string; tipo: string };
+
+/**
+ * HU-45: minijuegos calificados y videos validados en el intento actual (lo que
+ * el servidor puede comprobar). Falla si falta algún video, alguna pregunta de
+ * video (HU-46) o algún minijuego. HU-53: abrir la evaluación final exige lo mismo.
+ */
+async function actividadesVerificadas(
+  tx: Prisma.TransactionClient,
+  s: UsuarioSesion,
+  cursoId: string,
+  capsulas: readonly CapsulaCurso[],
+  reiniciadoEn: Date | null | undefined,
+) {
+  const juegos = capsulas.filter(({ tipo }) => tipo === 'JUEGO');
+  const intentos = juegos.length
+    ? await tx.intentoJuego.findMany({
+        where: {
+          usuarioId: s.id,
+          empresaId: s.empresaId!,
+          ...(reiniciadoEn ? { completadoEn: { gte: reiniciadoEn } } : {}),
+          revision: { capsulaId: { in: juegos.map(({ id }) => id) }, estado: 'PUBLISHED' },
+        },
+        orderBy: [{ completadoEn: 'desc' }, { id: 'desc' }],
+        select: {
+          id: true,
+          resultado: true,
+          revision: { select: { capsulaId: true, contenido: true } },
+        },
+      })
+    : [];
+  // HU-45 (CA2): un video cuenta solo si el servidor validó que se vio completo;
+  // incluirlo en `secciones` no basta.
+  const videos = capsulas.filter(({ tipo }) => tipo === 'VIDEO');
+  const videosVistos = videos.length
+    ? new Set(
+        (
+          await tx.avanceCapsula.findMany({
+            where: {
+              usuarioId: s.id,
+              capacitacionId: cursoId,
+              capsulaId: { in: videos.map(({ id }) => id) },
+              completadaEn: reiniciadoEn ? { gte: reiniciadoEn } : { not: null },
+            },
+            select: { capsulaId: true },
+          })
+        ).map(({ capsulaId }) => capsulaId),
+      )
+    : new Set<string>();
+  if (videos.some(({ id }) => !videosVistos.has(id)))
+    throw new ConflictException(MSJ_VIDEOS_PENDIENTES);
+  // HU-46: un video con preguntas sin responder bien en este intento no cuenta como visto.
+  const conPendientes = videos.length
+    ? await videosConPreguntasPendientes(tx, s.id, cursoId, reiniciadoEn)
+    : new Set<string>();
+  if (videos.some(({ id }) => conPendientes.has(id)))
+    throw new ConflictException(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
+  if (juegos.some(({ id }) => !intentos.some(({ revision }) => revision.capsulaId === id)))
+    throw new ConflictException(MSJ_JUEGOS_PENDIENTES);
+  return intentos;
+}
 
 export { notaSobreVeinte };
 
@@ -332,6 +405,8 @@ export class CierreCursoService {
           throw new ConflictException('Este curso no tiene otro intento disponible.');
       }
       const ahora = new Date();
+      // HU-53: el próximo intento evita las preguntas que el trabajador ya vio.
+      const examenPrevio = examenSchema.safeParse(anterior?.examen);
       // Conserva el derecho al certificado al reiniciar el progreso del curso.
       const guardarCertificadoGanado =
         administrado &&
@@ -348,6 +423,10 @@ export class CierreCursoService {
         // HU-47: el intento nuevo arranca desde el inicio.
         puntoGuardado: Prisma.DbNull,
         puntoGuardadoEn: null,
+        examen: Prisma.DbNull,
+        ...(examenPrevio.success
+          ? { examenAnterior: examenPrevio.data.preguntas.map(({ id }) => id) }
+          : {}),
         ...(administrado ? { intentosUsados: 0, mejorNota: null, aprobadoEn: null } : {}),
         ...(guardarCertificadoGanado
           ? { certificadoGanadoEn: anterior.aprobadoEn, certificadoGanadoNota: anterior.mejorNota }
@@ -361,6 +440,98 @@ export class CierreCursoService {
       // HU-45: un intento nuevo pide ver los videos completos otra vez, como los minijuegos.
       await tx.avanceCapsula.deleteMany({ where: identidad });
       return { disponible: true };
+    });
+  }
+
+  /**
+   * HU-53: abre la evaluación final del intento actual. CA1: solo con las
+   * cápsulas completas, con preguntas al azar del banco del curso publicado.
+   * El sorteo se guarda: recargar devuelve las mismas preguntas y `finalizar`
+   * corrige contra ellas. CA2: un intento nuevo sortea otras (ver `reiniciar`).
+   */
+  async abrirExamen(s: UsuarioSesion, cursoId: string) {
+    if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
+    const puestos = await puestosDelTrabajador(this.db, s);
+    if (!puestos) throw new ForbiddenException();
+    return this.db.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, s.id, cursoId);
+      const curso = await tx.capacitacion.findFirst({
+        where: {
+          id: cursoId,
+          empresaId: s.empresaId!,
+          estado: 'PUBLISHED',
+          OR: asignacionesVigentes(s.empresaId!, s.id, puestos.actual),
+        },
+        select: {
+          versionPreguntas: true,
+          intentos: true,
+          preguntasEvaluacion: true,
+          capsulas: {
+            orderBy: [{ orden: 'asc' }, { id: 'asc' }],
+            select: { id: true, tipo: true },
+          },
+          preguntas: {
+            where: { capsulaId: null },
+            orderBy: [{ orden: 'asc' }, { id: 'asc' }],
+            select: { id: true, enunciado: true, tipo: true, opciones: true },
+          },
+        },
+      });
+      if (!curso) throw new NotFoundException('La capacitación no está disponible.');
+      if (!curso.preguntas.length)
+        throw new NotFoundException('Esta capacitación no tiene evaluación final.');
+      const identidad = { usuarioId: s.id, capacitacionId: cursoId };
+      const where = { usuarioId_capacitacionId: identidad };
+      const anterior = await tx.avanceCapacitacion.findUnique({
+        where,
+        select: {
+          reiniciadoEn: true,
+          completadoEn: true,
+          intentosUsados: true,
+          examen: true,
+          examenAnterior: true,
+        },
+      });
+      if (anterior?.completadoEn)
+        throw new ConflictException('Ya rendiste la evaluación final de este intento.');
+      if ((anterior?.intentosUsados ?? 0) >= curso.intentos)
+        throw new ConflictException('Ya usaste los intentos de esta capacitación.');
+      await actividadesVerificadas(tx, s, cursoId, curso.capsulas, anterior?.reiniciadoEn);
+      const banco = new Map(
+        curso.preguntas.map((p) => [p.id, { ...p, opciones: opcionesSchema.parse(p.opciones) }]),
+      );
+      let examen = examenVigente(anterior?.examen, anterior?.reiniciadoEn, curso.versionPreguntas);
+      if (!examen || examen.preguntas.some(({ id }) => !banco.has(id))) {
+        examen = {
+          intento: anterior?.reiniciadoEn?.toISOString() ?? null,
+          version: curso.versionPreguntas,
+          preguntas: sortearExamen(
+            [...banco.values()],
+            curso.preguntasEvaluacion,
+            preguntasAnteriores(anterior?.examenAnterior),
+          ),
+        } satisfies ExamenFinal;
+        await tx.avanceCapacitacion.upsert({
+          where,
+          update: { examen },
+          create: { ...identidad, examen, iniciadoEn: new Date() },
+        });
+      }
+      // Sin las respuestas correctas ni las explicaciones: se corrige al finalizar.
+      return {
+        preguntas: examen.preguntas.map(({ id, opciones }) => {
+          const pregunta = banco.get(id)!;
+          const textos = new Map(pregunta.opciones.map((o) => [o.id, o.texto ?? '']));
+          return {
+            id,
+            enunciado: pregunta.enunciado,
+            tipo: pregunta.tipo,
+            opciones: opciones
+              .filter((opcion) => textos.has(opcion))
+              .map((opcion) => ({ id: opcion, texto: textos.get(opcion)! })),
+          };
+        }),
+      };
     });
   }
 
@@ -439,50 +610,29 @@ export class CierreCursoService {
       if (`${curso.versionCapsulas}:${curso.versionPreguntas}` !== entrada.data.version)
         throw new ConflictException('El recorrido cambió. Abre nuevamente la capacitación.');
       if (!curso.capsulas.length) throw new ConflictException('La capacitación no tiene cápsulas.');
-      const juegos = curso.capsulas.filter(({ tipo }) => tipo === 'JUEGO');
-      const intentos = juegos.length
-        ? await tx.intentoJuego.findMany({
-            where: {
-              usuarioId: s.id,
-              empresaId: s.empresaId!,
-              ...(anterior?.reiniciadoEn ? { completadoEn: { gte: anterior.reiniciadoEn } } : {}),
-              revision: { capsulaId: { in: juegos.map(({ id }) => id) }, estado: 'PUBLISHED' },
-            },
-            orderBy: [{ completadoEn: 'desc' }, { id: 'desc' }],
-            select: {
-              id: true,
-              resultado: true,
-              revision: { select: { capsulaId: true, contenido: true } },
-            },
-          })
-        : [];
-      // HU-45 (CA2): un video cuenta solo si el servidor validó que se vio completo;
-      // incluirlo en `secciones` no basta.
-      const videos = curso.capsulas.filter(({ tipo }) => tipo === 'VIDEO');
-      const videosVistos = videos.length
-        ? new Set(
-            (
-              await tx.avanceCapsula.findMany({
-                where: {
-                  ...identidad,
-                  capsulaId: { in: videos.map(({ id }) => id) },
-                  completadaEn: anterior?.reiniciadoEn
-                    ? { gte: anterior.reiniciadoEn }
-                    : { not: null },
-                },
-                select: { capsulaId: true },
-              })
-            ).map(({ capsulaId }) => capsulaId),
-          )
-        : new Set<string>();
-      // HU-46: un video con preguntas sin responder bien en este intento no cuenta como visto.
-      const conPendientes = videos.length
-        ? await videosConPreguntasPendientes(tx, s.id, cursoId, anterior?.reiniciadoEn)
-        : new Set<string>();
-      if (videos.some(({ id }) => !videosVistos.has(id)))
-        throw new ConflictException(MSJ_VIDEOS_PENDIENTES);
-      if (videos.some(({ id }) => conPendientes.has(id)))
-        throw new ConflictException(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
+      const intentos = await actividadesVerificadas(
+        tx,
+        s,
+        cursoId,
+        curso.capsulas,
+        anterior?.reiniciadoEn,
+      );
+      // HU-53: las preguntas sueltas se corrigen solo si salieron en la evaluación
+      // sorteada de este intento; las de video y pantalla, siempre.
+      const sueltas = new Map(
+        curso.preguntas.filter(({ capsulaId }) => !capsulaId).map((p) => [p.id, p]),
+      );
+      const examen = examenVigente(
+        anterior?.examen,
+        anterior?.reiniciadoEn,
+        curso.versionPreguntas,
+      );
+      if (sueltas.size && (!examen || examen.preguntas.some(({ id }) => !sueltas.has(id))))
+        throw new ConflictException(MSJ_EXAMEN_PENDIENTE);
+      const evaluadas = [
+        ...curso.preguntas.filter(({ capsulaId }) => capsulaId),
+        ...(examen?.preguntas ?? []).map(({ id }) => sueltas.get(id)!),
+      ];
       const vistos = new Set(entrada.data.secciones);
       const aportes: (
         | { intentoJuegoId: string; capsulaId: string; aciertos: boolean[] }
@@ -504,7 +654,7 @@ export class CierreCursoService {
           continue;
         }
         const intento = intentos.find(({ revision }) => revision.capsulaId === capsula.id);
-        if (!intento) throw new ConflictException('Aún faltan minijuegos por completar.');
+        if (!intento) throw new ConflictException(MSJ_JUEGOS_PENDIENTES);
         registro.push(intento.id);
         const juego = normalizeEvaluationContent(intento.revision.contenido);
         if (juego.templateId === 'document_viewer') continue;
@@ -524,7 +674,9 @@ export class CierreCursoService {
       }
       // HU-46 (D1): las preguntas del video se califican con el primer intento que
       // registró el servidor en este intento del curso; lo que envíe el navegador no cuenta.
-      const idsVideos = new Set(videos.map(({ id }) => id));
+      const idsVideos = new Set(
+        curso.capsulas.filter(({ tipo }) => tipo === 'VIDEO').map(({ id }) => id),
+      );
       const delVideo = curso.preguntas.filter(
         ({ capsulaId }) => capsulaId !== null && idsVideos.has(capsulaId),
       );
@@ -544,7 +696,7 @@ export class CierreCursoService {
             primeros.set(evento.preguntaId, evento.opcionesElegidas);
       if (delVideo.some(({ id }) => !primeros.has(id)))
         throw new ConflictException(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
-      for (const pregunta of curso.preguntas) {
+      for (const pregunta of evaluadas) {
         const ids = primeros.get(pregunta.id) ?? entrada.data.respuestas[pregunta.id];
         const opciones = opcionesSchema.parse(pregunta.opciones);
         if (

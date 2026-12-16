@@ -282,6 +282,7 @@ export class MisCapacitacionesService {
         versionPreguntas: true,
         notaMinima: true,
         intentos: true,
+        preguntasEvaluacion: true,
         avances: {
           where: { usuarioId: s.id },
           select: {
@@ -356,7 +357,15 @@ export class MisCapacitacionesService {
     return {
       id: curso.id,
       titulo: curso.titulo,
-      ...(curso._count?.preguntas ? { preguntasSueltas: curso._count.preguntas } : {}),
+      // HU-53: preguntas que tendrá la evaluación final (las que se sortean).
+      ...(curso._count?.preguntas
+        ? {
+            preguntasSueltas: Math.min(
+              curso._count.preguntas,
+              curso.preguntasEvaluacion ?? curso._count.preguntas,
+            ),
+          }
+        : {}),
       ...(curso.permitirRetroceder === undefined
         ? {}
         : {

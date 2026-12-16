@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn'
 import { IconButton } from './Button'
 
 /** Anchos aprobados (§3.2): alta de usuario 520, empresa 480, confirmación/credenciales 440. */
-export type AnchoModal = 440 | 480 | 520 | 960 | 1200 | 1440
+export type AnchoModal = 440 | 480 | 520 | 720 | 960 | 1200 | 1440
 
 const FOCUSABLES =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'

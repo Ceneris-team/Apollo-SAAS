@@ -15,9 +15,11 @@ import { type CrearCapacitacion } from '@apollo/schemas';
 import { Transform } from 'class-transformer';
 import {
   IsIn,
+  IsInt,
   IsNotEmpty,
   IsNumber,
   IsObject,
+  IsOptional,
   IsString,
   Max,
   MaxLength,
@@ -48,6 +50,13 @@ class EvaluarDto {
   @Min(0)
   @Max(20)
   notaMinima!: number;
+
+  /** HU-53: preguntas al azar por intento; null: todas las del banco. */
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  preguntasEvaluacion?: number | null;
 }
 
 /** HU-52: los porcentajes se validan contra las actividades del curso en el servicio. */
@@ -97,7 +106,7 @@ export class CapacitacionesController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: EvaluarDto,
   ) {
-    return this.capacitaciones.evaluar(sesion, id, dto.notaMinima);
+    return this.capacitaciones.evaluar(sesion, id, dto.notaMinima, dto.preguntasEvaluacion);
   }
 
   @Get(':id/pesos-nota')

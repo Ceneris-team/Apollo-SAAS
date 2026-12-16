@@ -7,6 +7,8 @@ export interface CapacitacionDto extends CrearCapacitacionRequestDto {
   empresaId: string
   creadoPorId: string
   notaMinima: number
+  /** HU-53: preguntas al azar por intento de la evaluación final; null: todas. */
+  preguntasEvaluacion: number | null
   estado: 'DRAFT' | 'IN_REVIEW' | 'OBSERVED' | 'APPROVED' | 'PUBLISHED'
   creadoEn: string
   /** HU-12: solo en el listado del administrador y del supervisor. */

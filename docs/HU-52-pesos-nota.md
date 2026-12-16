@@ -16,7 +16,7 @@
   - las preguntas de cada **video** (una actividad por video con preguntas);
   - las preguntas de cada **pantalla propia** con preguntas (no lo pide la HU, pero ya suman a la nota);
   - cada **minijuego** con puntaje (el visor de documento no califica);
-  - la **evaluación final**: las preguntas del banco sin cápsula (clave `EVALUACION`). Con HU-35 son las del examen; el peso no cambia.
+  - la **evaluación final**: las preguntas del banco sin cápsula (clave `EVALUACION`). Con HU-53 son las del examen; el peso no cambia.
 - Dentro de una actividad, cada pregunta o elemento del juego pesa igual.
 - **Peso 0** está permitido (la actividad se completa pero no suma).
 - **Sin pesos guardados** (todas las capacitaciones existentes) se usa la fórmula anterior: cada pregunta y cada juego pesa igual. La pantalla propone ese mismo reparto en porcentajes. «Volver a pesos iguales» borra los pesos.

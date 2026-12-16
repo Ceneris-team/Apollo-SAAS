@@ -656,6 +656,9 @@ model Capacitacion {
   pesosNota             Json?                    @map("pesos_nota")
   redondeoNota          RedondeoNota             @default(DOS_DECIMALES) @map("redondeo_nota")
   intentos              Int
+  /// HU-53: preguntas sueltas que se sortean en cada intento de la evaluación
+  /// final. Null: todas las del banco (en otro orden en cada intento).
+  preguntasEvaluacion   Int?                     @map("preguntas_evaluacion")
   estado                EstadoCapacitacion       @default(DRAFT)
   creadoEn              DateTime                 @default(now()) @map("creado_en")
   empresa               Empresa                  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
@@ -1088,6 +1091,12 @@ model AvanceCapacitacion {
   /// minijuego en curso y respuestas) para retomar desde cualquier dispositivo.
   puntoGuardado       Json?        @map("punto_guardado")
   puntoGuardadoEn     DateTime?    @map("punto_guardado_en")
+  /// HU-53: preguntas sorteadas para la evaluación final del intento actual
+  /// ({ intento, version, preguntas: [{ id, opciones }] }). Se guarda al abrirla
+  /// para que recargar no cambie las preguntas y para corregir contra ellas.
+  examen              Json?
+  /// HU-53: ids de las preguntas del intento anterior; el sorteo nuevo las evita.
+  examenAnterior      Json?        @map("examen_anterior")
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
   usuario             Usuario      @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
   capacitacion        Capacitacion @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
