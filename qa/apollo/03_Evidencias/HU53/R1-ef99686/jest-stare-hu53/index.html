@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">14 passed, 18 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU53\\R1-ef99686\\jest-stare-hu53&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-243 · HU-53 · Evaluación final&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-243 · HU-53 · Evaluación final&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 4,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 14,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 18,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797457999367,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 480,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-801 · con todas las cápsulas completas se abre con la cantidad configurada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-801 · con todas las cápsulas completas se abre con la cantidad configurada&quot;,
+          &quot;startAt&quot;: 1797457999576
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 2541,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-802 · salen solo del banco de ese curso y varían entre trabajadores&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 22,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-802 · salen solo del banco de ese curso y varían entre trabajadores&quot;,
+          &quot;startAt&quot;: 1797458000056
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 507,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-803 · no se abre si falta un video, su pregunta o un juego&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-803 · no se abre si falta un video, su pregunta o un juego&quot;,
+          &quot;startAt&quot;: 1797458002597
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 377,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  200,
+                  200
+                ],
+                &quot;expected&quot;: [
+                  409,
+                  409
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   409,\n-   409,\n+   200,\n+   200,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   409,\n-   409,\n+   200,\n+   200,\n  ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_api.test.cjs:36:34)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-804 · no se abre si faltan las diapositivas o una pantalla con preguntas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-804 · no se abre si faltan las diapositivas o una pantalla con preguntas&quot;,
+          &quot;startAt&quot;: 1797458003104
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 303,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-805 · curso sin publicar, no asignado o sin preguntas se rechaza con mensaje claro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-805 · curso sin publicar, no asignado o sin preguntas se rechaza con mensaje claro&quot;,
+          &quot;startAt&quot;: 1797458003481
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 354,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-810 · volver a abrir en el mismo intento conserva preguntas y orden&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-810 · volver a abrir en el mismo intento conserva preguntas y orden&quot;,
+          &quot;startAt&quot;: 1797458003784
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 252,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-811 · la respuesta no incluye cuáles son correctas ni la explicación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-811 · la respuesta no incluye cuáles son correctas ni la explicación&quot;,
+          &quot;startAt&quot;: 1797458004138
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 415,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-812 · finalizar sin abrir, incompleto, con opciones ajenas o dos veces&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-812 · finalizar sin abrir, incompleto, con opciones ajenas o dos veces&quot;,
+          &quot;startAt&quot;: 1797458004390
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 372,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-813 · la nota usa solo lo sorteado y respeta los pesos de HU-52&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-813 · la nota usa solo lo sorteado y respeta los pesos de HU-52&quot;,
+          &quot;startAt&quot;: 1797458004806
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 1005,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-814 · el evento de calificación guarda lo sorteado y recalcula la misma nota&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-814 · el evento de calificación guarda lo sorteado y recalcula la misma nota&quot;,
+          &quot;startAt&quot;: 1797458005178
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas&quot;
+          ],
+          &quot;duration&quot;: 474,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas CP-816 · aperturas simultáneas devuelven el mismo sorteo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-816 · aperturas simultáneas devuelven el mismo sorteo&quot;,
+          &quot;startAt&quot;: 1797458006183
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento&quot;
+          ],
+          &quot;duration&quot;: 2389,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento CP-806 · con banco suficiente ninguna pregunta se repite en el intento siguiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-806 · con banco suficiente ninguna pregunta se repite en el intento siguiente&quot;,
+          &quot;startAt&quot;: 1797458006658
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento&quot;
+          ],
+          &quot;duration&quot;: 668,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 10,
+                &quot;expected&quot;: 0,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 0\nReceived: 10&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 0\nReceived: 10\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_api.test.cjs:89:69)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento CP-807 · con la cantidad por defecto (vacía) el intento nuevo trae preguntas distintas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-807 · con la cantidad por defecto (vacía) el intento nuevo trae preguntas distintas&quot;,
+          &quot;startAt&quot;: 1797458009047
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento&quot;
+          ],
+          &quot;duration&quot;: 466,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 4,
+                &quot;expected&quot;: 0,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 0\nReceived: 4&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 0\nReceived: 4\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_api.test.cjs:93:176)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento CP-808 · con un banco corto (6 preguntas, 5 por intento) el intento nuevo trae preguntas distintas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-808 · con un banco corto (6 preguntas, 5 por intento) el intento nuevo trae preguntas distintas&quot;,
+          &quot;startAt&quot;: 1797458009715
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento&quot;
+          ],
+          &quot;duration&quot;: 412,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  &quot;24300000-0000-4000-8000-000005043001&quot;
+                ],
+                &quot;expected&quot;: [
+                  &quot;24300000-0000-4000-8000-000005043001&quot;
+                ],
+                &quot;message&quot;: &quot;expect(received).not.toEqual(expected) &#x2F;&#x2F; deep equality\n\nExpected: not [\&quot;24300000-0000-4000-8000-000005043001\&quot;]\n&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toEqual(expected) &#x2F;&#x2F; deep equality\n\nExpected: not [\&quot;24300000-0000-4000-8000-000005043001\&quot;]\n\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_api.test.cjs:97:105)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento CP-808 · con una sola pregunta el intento nuevo no es igual al anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-808 · con una sola pregunta el intento nuevo no es igual al anterior&quot;,
+          &quot;startAt&quot;: 1797458010182
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento&quot;
+          ],
+          &quot;duration&quot;: 796,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento CP-809 · tercer intento y reactivación por el administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-809 · tercer intento y reactivación por el administrador&quot;,
+          &quot;startAt&quot;: 1797458010594
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento&quot;
+          ],
+          &quot;duration&quot;: 425,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · CA-02 preguntas y orden distintos en cada intento CP-817 · «Preguntas por intento» valida sus límites y solo cambia en borrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-817 · «Preguntas por intento» valida sus límites y solo cambia en borrador&quot;,
+          &quot;startAt&quot;: 1797458011390
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-53 · seguridad&quot;
+          ],
+          &quot;duration&quot;: 214,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-53 · seguridad CP-815 · sin sesión, otro rol u otra empresa no abren la evaluación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-815 · sin sesión, otro rol u otra empresa no abren la evaluación&quot;,
+          &quot;startAt&quot;: 1797458011815
+        }
+      ],
+      &quot;numPassingTests&quot;: 14,
+      &quot;numFailingTests&quot;: 4,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● HU-53 · CA-01 evaluación con preguntas al azar al completar las cápsulas › CP-804 · no se abre si faltan las diapositivas o una pantalla con preguntas\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Array [\n    -   409,\n    -   409,\n    +   200,\n    +   200,\n      ]\n\n    \u001b[0m \u001b[90m 34 |\u001b[39m     \u001b[36mconst\u001b[39m g \u001b[33m&#x3D;\u001b[39m (\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select capsulas_completadas n from avances_capacitacion where capacitacion_id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m [id(a)]))[\u001b[35m0\u001b[39m]\n     \u001b[90m 35 |\u001b[39m     log(\u001b[32m&#39;CP-804 solo diapositivas, ninguna vista:&#39;\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage \u001b[33m?\u001b[39m\u001b[33m?\u001b[39m \u001b[32m&#x60;${x.cuerpo.preguntas.length} preguntas entregadas&#x60;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;| cápsulas completadas en base:&#39;\u001b[39m\u001b[33m,\u001b[39m g\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mn \u001b[33m?\u001b[39m\u001b[33m?\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;de&#39;\u001b[39m\u001b[33m,\u001b[39m m\u001b[33m.\u001b[39mcapsulas\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m&#39;| video visto, pantalla con preguntas sin abrir:&#39;\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m y\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage \u001b[33m?\u001b[39m\u001b[33m?\u001b[39m \u001b[32m&#x60;${y.cuerpo.preguntas.length} preguntas entregadas&#x60;\u001b[39m)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 36 |\u001b[39m     expect([x\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m y\u001b[33m.\u001b[39mstatus])\u001b[33m.\u001b[39mtoEqual([\u001b[35m409\u001b[39m\u001b[33m,\u001b[39m \u001b[35m409\u001b[39m])\n     \u001b[90m    |\u001b[39m                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 37 |\u001b[39m   })\n     \u001b[90m 38 |\u001b[39m   test(\u001b[32m&#39;CP-805 · curso sin publicar, no asignado o sin preguntas se rechaza con mensaje claro&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 39 |\u001b[39m     \u001b[36mconst\u001b[39m bor \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m crearCurso(\u001b[33m++\u001b[39mn\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m2\u001b[39m })\u001b[33m,\u001b[39m na \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m2\u001b[39m })\u001b[33m,\u001b[39m sin \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu53_api.test.cjs:36:34)\n\n  ● HU-53 · CA-02 preguntas y orden distintos en cada intento › CP-807 · con la cantidad por defecto (vacía) el intento nuevo trae preguntas distintas\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 0\n    Received: 10\n\n    \u001b[0m \u001b[90m 87 |\u001b[39m     \u001b[36mconst\u001b[39m [q] \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select preguntas_evaluacion q from capacitaciones where id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m [id(c)])\n     \u001b[90m 88 |\u001b[39m     log(\u001b[32m&#39;CP-807 preguntas_evaluacion &#x3D;&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[33mString\u001b[39m(q\u001b[33m.\u001b[39mq)\u001b[33m,\u001b[39m \u001b[32m&#39;| intento 1:&#39;\u001b[39m\u001b[33m,\u001b[39m num(a\u001b[33m.\u001b[39mtextos)\u001b[33m,\u001b[39m \u001b[32m&#39;| intento 2:&#39;\u001b[39m\u001b[33m,\u001b[39m num(b\u001b[33m.\u001b[39mtextos)\u001b[33m,\u001b[39m \u001b[32m&#39;| repetidas:&#39;\u001b[39m\u001b[33m,\u001b[39m comunes(a\u001b[33m.\u001b[39mids\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mids)\u001b[33m,\u001b[39m \u001b[32m&#39;de&#39;\u001b[39m\u001b[33m,\u001b[39m a\u001b[33m.\u001b[39mids\u001b[33m.\u001b[39mlength)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 89 |\u001b[39m     expect(b\u001b[33m.\u001b[39mids)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoEqual(a\u001b[33m.\u001b[39mids)\u001b[33m;\u001b[39m expect(comunes(a\u001b[33m.\u001b[39mids\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mids))\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\n     \u001b[90m    |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 90 |\u001b[39m   })\n     \u001b[90m 91 |\u001b[39m   test(\u001b[32m&#39;CP-808 · con un banco corto (6 preguntas, 5 por intento) el intento nuevo trae preguntas distintas&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 92 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m6\u001b[39m }\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m)\u001b[33m,\u001b[39m a \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m intento(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m reintentar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m intento(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu53_api.test.cjs:89:69)\n\n  ● HU-53 · CA-02 preguntas y orden distintos en cada intento › CP-808 · con un banco corto (6 preguntas, 5 por intento) el intento nuevo trae preguntas distintas\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 0\n    Received: 4\n\n    \u001b[0m \u001b[90m 91 |\u001b[39m   test(\u001b[32m&#39;CP-808 · con un banco corto (6 preguntas, 5 por intento) el intento nuevo trae preguntas distintas&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 92 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m6\u001b[39m }\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m)\u001b[33m,\u001b[39m a \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m intento(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m reintentar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m intento(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m     log(\u001b[32m&#39;CP-808 banco 6, cantidad 5 | intento 1:&#39;\u001b[39m\u001b[33m,\u001b[39m num(a\u001b[33m.\u001b[39mtextos)\u001b[33m,\u001b[39m \u001b[32m&#39;| intento 2:&#39;\u001b[39m\u001b[33m,\u001b[39m num(b\u001b[33m.\u001b[39mtextos)\u001b[33m,\u001b[39m \u001b[32m&#39;| repetidas:&#39;\u001b[39m\u001b[33m,\u001b[39m comunes(a\u001b[33m.\u001b[39mids\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mids)\u001b[33m,\u001b[39m \u001b[32m&#39;de 5&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(comunes(a\u001b[33m.\u001b[39mids\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mids))\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 94 |\u001b[39m   })\n     \u001b[90m 95 |\u001b[39m   test(\u001b[32m&#39;CP-808 · con una sola pregunta el intento nuevo no es igual al anterior&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 96 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m })\u001b[33m,\u001b[39m a \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m intento(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m reintentar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m intento(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu53_api.test.cjs:93:176)\n\n  ● HU-53 · CA-02 preguntas y orden distintos en cada intento › CP-808 · con una sola pregunta el intento nuevo no es igual al anterior\n\n    expect(received).not.toEqual(expected) &#x2F;&#x2F; deep equality\n\n    Expected: not [\&quot;24300000-0000-4000-8000-000005043001\&quot;]\n\n    \u001b[0m \u001b[90m  95 |\u001b[39m   test(\u001b[32m&#39;CP-808 · con una sola pregunta el intento nuevo no es igual al anterior&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m  96 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m })\u001b[33m,\u001b[39m a \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m intento(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m reintentar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m intento(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m c)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m  97 |\u001b[39m     log(\u001b[32m&#39;CP-808 banco 1 | intento 1:&#39;\u001b[39m\u001b[33m,\u001b[39m num(a\u001b[33m.\u001b[39mtextos)\u001b[33m,\u001b[39m \u001b[32m&#39;| intento 2:&#39;\u001b[39m\u001b[33m,\u001b[39m num(b\u001b[33m.\u001b[39mtextos))\u001b[33m;\u001b[39m expect(b\u001b[33m.\u001b[39mids)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoEqual(a\u001b[33m.\u001b[39mids)\n     \u001b[90m     |\u001b[39m                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m  98 |\u001b[39m   })\n     \u001b[90m  99 |\u001b[39m   test(\u001b[32m&#39;CP-809 · tercer intento y reactivación por el administrador&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 100 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m curso({ caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m12\u001b[39m\u001b[33m,\u001b[39m intentos\u001b[33m:\u001b[39m \u001b[35m3\u001b[39m }\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m)\u001b[33m,\u001b[39m t \u001b[33m&#x3D;\u001b[39m []\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu53_api.test.cjs:97:105)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797457999424,
+        &quot;end&quot;: 1797458012051
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

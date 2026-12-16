@@ -1,0 +1,782 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_hu53_ui.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu53/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop",
+        "name": "Laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu53_ui.spec.cjs"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu53/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15",
+        "name": "iPhone 15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu53_ui.spec.cjs"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu53/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7",
+        "name": "Pixel 7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu53_ui.spec.cjs"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu53\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu53_ui.spec.cjs",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:5253",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu53\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu53_ui.spec.cjs",
+        "timeout": 120000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "baseURL": "http://localhost:5253",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu53\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu53_ui.spec.cjs",
+        "timeout": 120000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "baseURL": "http://localhost:5253",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU53/R1-ef99686/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU53/R1-ef99686/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu53_ui.spec.cjs",
+      "file": "qa_hu53_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-801, CP-806 y CP-810 · Completa módulos, rinde, recarga y repite con otras preguntas (Celular y laptop)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14956,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[laptop] CP-806: banco 10, 4 por intento\nIntento 1: ¿Cada cuánto se inspecciona la línea de vida? | ¿Dónde se ancla la línea de vida? | ¿Qué señal delimita la zona de caída de objetos? | La escalera se coloca con tres puntos de contacto\nIntento 2: ¿A partir de qué altura se exige sistema anticaídas? | Con viento fuerte se suspende el trabajo en altura | ¿Quién autoriza el permiso de trabajo en altura? | El arnés con costuras rotas se puede usar una vez más\nRepetidas: 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:05:22.905Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-806",
+                      "contentType": "text/plain",
+                      "body": "YmFuY28gMTAsIDQgcG9yIGludGVudG8KSW50ZW50byAxOiDCv0NhZGEgY3XDoW50byBzZSBpbnNwZWNjaW9uYSBsYSBsw61uZWEgZGUgdmlkYT8gfCDCv0TDs25kZSBzZSBhbmNsYSBsYSBsw61uZWEgZGUgdmlkYT8gfCDCv1F1w6kgc2XDsWFsIGRlbGltaXRhIGxhIHpvbmEgZGUgY2HDrWRhIGRlIG9iamV0b3M/IHwgTGEgZXNjYWxlcmEgc2UgY29sb2NhIGNvbiB0cmVzIHB1bnRvcyBkZSBjb250YWN0bwpJbnRlbnRvIDI6IMK/QSBwYXJ0aXIgZGUgcXXDqSBhbHR1cmEgc2UgZXhpZ2Ugc2lzdGVtYSBhbnRpY2HDrWRhcz8gfCBDb24gdmllbnRvIGZ1ZXJ0ZSBzZSBzdXNwZW5kZSBlbCB0cmFiYWpvIGVuIGFsdHVyYSB8IMK/UXVpw6luIGF1dG9yaXphIGVsIHBlcm1pc28gZGUgdHJhYmFqbyBlbiBhbHR1cmE/IHwgRWwgYXJuw6lzIGNvbiBjb3N0dXJhcyByb3RhcyBzZSBwdWVkZSB1c2FyIHVuYSB2ZXogbcOhcwpSZXBldGlkYXM6IDA="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18504,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[iphone] CP-806: banco 10, 4 por intento\nIntento 1: ¿Quién autoriza el permiso de trabajo en altura? | ¿Qué hacer si un compañero queda suspendido? | ¿Qué se revisa en el arnés antes de usarlo? | ¿Dónde se ancla la línea de vida?\nIntento 2: Con viento fuerte se suspende el trabajo en altura | ¿Qué señal delimita la zona de caída de objetos? | El arnés con costuras rotas se puede usar una vez más | ¿Cada cuánto se inspecciona la línea de vida?\nRepetidas: 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:06:21.047Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-806",
+                      "contentType": "text/plain",
+                      "body": "YmFuY28gMTAsIDQgcG9yIGludGVudG8KSW50ZW50byAxOiDCv1F1acOpbiBhdXRvcml6YSBlbCBwZXJtaXNvIGRlIHRyYWJham8gZW4gYWx0dXJhPyB8IMK/UXXDqSBoYWNlciBzaSB1biBjb21wYcOxZXJvIHF1ZWRhIHN1c3BlbmRpZG8/IHwgwr9RdcOpIHNlIHJldmlzYSBlbiBlbCBhcm7DqXMgYW50ZXMgZGUgdXNhcmxvPyB8IMK/RMOzbmRlIHNlIGFuY2xhIGxhIGzDrW5lYSBkZSB2aWRhPwpJbnRlbnRvIDI6IENvbiB2aWVudG8gZnVlcnRlIHNlIHN1c3BlbmRlIGVsIHRyYWJham8gZW4gYWx0dXJhIHwgwr9RdcOpIHNlw7FhbCBkZWxpbWl0YSBsYSB6b25hIGRlIGNhw61kYSBkZSBvYmpldG9zPyB8IEVsIGFybsOpcyBjb24gY29zdHVyYXMgcm90YXMgc2UgcHVlZGUgdXNhciB1bmEgdmV6IG3DoXMgfCDCv0NhZGEgY3XDoW50byBzZSBpbnNwZWNjaW9uYSBsYSBsw61uZWEgZGUgdmlkYT8KUmVwZXRpZGFzOiAw"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15002,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[pixel] CP-806: banco 10, 4 por intento\nIntento 1: ¿Qué se revisa en el arnés antes de usarlo? | ¿Quién autoriza el permiso de trabajo en altura? | ¿Qué señal delimita la zona de caída de objetos? | ¿Cada cuánto se inspecciona la línea de vida?\nIntento 2: ¿Qué hacer si un compañero queda suspendido? | El arnés con costuras rotas se puede usar una vez más | ¿A partir de qué altura se exige sistema anticaídas? | Con viento fuerte se suspende el trabajo en altura\nRepetidas: 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:06:48.359Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-806",
+                      "contentType": "text/plain",
+                      "body": "YmFuY28gMTAsIDQgcG9yIGludGVudG8KSW50ZW50byAxOiDCv1F1w6kgc2UgcmV2aXNhIGVuIGVsIGFybsOpcyBhbnRlcyBkZSB1c2FybG8/IHwgwr9RdWnDqW4gYXV0b3JpemEgZWwgcGVybWlzbyBkZSB0cmFiYWpvIGVuIGFsdHVyYT8gfCDCv1F1w6kgc2XDsWFsIGRlbGltaXRhIGxhIHpvbmEgZGUgY2HDrWRhIGRlIG9iamV0b3M/IHwgwr9DYWRhIGN1w6FudG8gc2UgaW5zcGVjY2lvbmEgbGEgbMOtbmVhIGRlIHZpZGE/CkludGVudG8gMjogwr9RdcOpIGhhY2VyIHNpIHVuIGNvbXBhw7Flcm8gcXVlZGEgc3VzcGVuZGlkbz8gfCBFbCBhcm7DqXMgY29uIGNvc3R1cmFzIHJvdGFzIHNlIHB1ZWRlIHVzYXIgdW5hIHZleiBtw6FzIHwgwr9BIHBhcnRpciBkZSBxdcOpIGFsdHVyYSBzZSBleGlnZSBzaXN0ZW1hIGFudGljYcOtZGFzPyB8IENvbiB2aWVudG8gZnVlcnRlIHNlIHN1c3BlbmRlIGVsIHRyYWJham8gZW4gYWx0dXJhClJlcGV0aWRhczogMA=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d692188f73182a79181-83bae34fd2eb8f110df5",
+          "file": "qa_hu53_ui.spec.cjs",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "CP-807 · Con la configuración por defecto, el intento nuevo trae preguntas distintas (Celular y laptop)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6104,
+                  "error": {
+                    "message": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs:45:287",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                      "column": 287,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m   \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[32m`Arnés y línea de vida ${nom()}`\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nuevo(t\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[33mW\u001b[39m[nom()])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m irCurso(page\u001b[33m,\u001b[39m t)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m modulo(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m llegar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-807_intento1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(page)\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Finalizar curso'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Empezar un nuevo intento'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Riesgos de caída'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m llegar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-807_intento2'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(page)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   \u001b[36mawait\u001b[39m nota(\u001b[32m'CP-807'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`«Preguntas por intento» vacío, banco de 4\\nIntento 1: ${a.join(' | ')}\\nIntento 2: ${b.join(' | ')}\\nRepetidas: ${a.filter((x) => b.includes(x)).length} de ${a.length}`\u001b[39m)\u001b[33m;\u001b[39m expect(a\u001b[33m.\u001b[39mfilter((x) \u001b[33m=>\u001b[39m b\u001b[33m.\u001b[39mincludes(x))\u001b[33m,\u001b[39m \u001b[32m'preguntas que ya salieron en el intento anterior'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m })\n \u001b[90m 47 |\u001b[39m test(\u001b[32m'CP-804 · Con las diapositivas sin ver, la sesión del navegador no obtiene las preguntas'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 48 |\u001b[39m   \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[32m'Bloqueo y etiquetado'\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nuevo(t\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[33mW\u001b[39m[nom()])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m irCurso(page\u001b[33m,\u001b[39m t)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Se desbloquea al completar los 2 módulos'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-804_bloqueada'\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                        "column": 287,
+                        "line": 45
+                      },
+                      "message": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  43 |   const t = `Arnés y línea de vida ${nom()}`; await nuevo(t, null, 4); await entrar(page, W[nom()]); await irCurso(page, t); await modulo(page); await llegar(page); await shot(page, 'CP-807_intento1'); const a = await rendir(page)\n  44 |   await dlg(page).getByRole('button', { name: 'Finalizar curso' }).click(); await dlg(page).getByRole('button', { name: 'Empezar un nuevo intento' }).click(); await expect(dlg(page).getByRole('heading', { name: 'Riesgos de caída' })).toBeVisible(); await llegar(page); await shot(page, 'CP-807_intento2'); const b = await rendir(page)\n> 45 |   await nota('CP-807', `«Preguntas por intento» vacío, banco de 4\\nIntento 1: ${a.join(' | ')}\\nIntento 2: ${b.join(' | ')}\\nRepetidas: ${a.filter((x) => b.includes(x)).length} de ${a.length}`); expect(a.filter((x) => b.includes(x)), 'preguntas que ya salieron en el intento anterior').toEqual([])\n     |                                                                                                                                                                                                                                                                                               ^\n  46 | })\n  47 | test('CP-804 · Con las diapositivas sin ver, la sesión del navegador no obtiene las preguntas', async ({ page }) => {\n  48 |   const t = 'Bloqueo y etiquetado'; const c = await nuevo(t, 3); await entrar(page, W[nom()]); await irCurso(page, t); await expect(page.getByText('Se desbloquea al completar los 2 módulos').first()).toBeVisible(); await shot(page, 'CP-804_bloqueada')\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs:45:287"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[laptop] CP-807: «Preguntas por intento» vacío, banco de 4\nIntento 1: ¿Quién autoriza el permiso de trabajo en altura? | El arnés con costuras rotas se puede usar una vez más | ¿A partir de qué altura se exige sistema anticaídas? | ¿Qué se revisa en el arnés antes de usarlo?\nIntento 2: ¿Qué se revisa en el arnés antes de usarlo? | ¿Quién autoriza el permiso de trabajo en altura? | El arnés con costuras rotas se puede usar una vez más | ¿A partir de qué altura se exige sistema anticaídas?\nRepetidas: 4 de 4\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:05:38.276Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-807",
+                      "contentType": "text/plain",
+                      "body": "wqtQcmVndW50YXMgcG9yIGludGVudG/CuyB2YWPDrW8sIGJhbmNvIGRlIDQKSW50ZW50byAxOiDCv1F1acOpbiBhdXRvcml6YSBlbCBwZXJtaXNvIGRlIHRyYWJham8gZW4gYWx0dXJhPyB8IEVsIGFybsOpcyBjb24gY29zdHVyYXMgcm90YXMgc2UgcHVlZGUgdXNhciB1bmEgdmV6IG3DoXMgfCDCv0EgcGFydGlyIGRlIHF1w6kgYWx0dXJhIHNlIGV4aWdlIHNpc3RlbWEgYW50aWNhw61kYXM/IHwgwr9RdcOpIHNlIHJldmlzYSBlbiBlbCBhcm7DqXMgYW50ZXMgZGUgdXNhcmxvPwpJbnRlbnRvIDI6IMK/UXXDqSBzZSByZXZpc2EgZW4gZWwgYXJuw6lzIGFudGVzIGRlIHVzYXJsbz8gfCDCv1F1acOpbiBhdXRvcml6YSBlbCBwZXJtaXNvIGRlIHRyYWJham8gZW4gYWx0dXJhPyB8IEVsIGFybsOpcyBjb24gY29zdHVyYXMgcm90YXMgc2UgcHVlZGUgdXNhciB1bmEgdmV6IG3DoXMgfCDCv0EgcGFydGlyIGRlIHF1w6kgYWx0dXJhIHNlIGV4aWdlIHNpc3RlbWEgYW50aWNhw61kYXM/ClJlcGV0aWRhczogNCBkZSA0"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu53\\pw\\qa_hu53_ui-CP-807-·-Con-la-1fabe-distintas-Celular-y-laptop--Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                    "column": 287,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7987,
+                  "error": {
+                    "message": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs:45:287",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                      "column": 287,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m   \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[32m`Arnés y línea de vida ${nom()}`\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nuevo(t\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[33mW\u001b[39m[nom()])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m irCurso(page\u001b[33m,\u001b[39m t)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m modulo(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m llegar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-807_intento1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(page)\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Finalizar curso'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Empezar un nuevo intento'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Riesgos de caída'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m llegar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-807_intento2'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(page)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   \u001b[36mawait\u001b[39m nota(\u001b[32m'CP-807'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`«Preguntas por intento» vacío, banco de 4\\nIntento 1: ${a.join(' | ')}\\nIntento 2: ${b.join(' | ')}\\nRepetidas: ${a.filter((x) => b.includes(x)).length} de ${a.length}`\u001b[39m)\u001b[33m;\u001b[39m expect(a\u001b[33m.\u001b[39mfilter((x) \u001b[33m=>\u001b[39m b\u001b[33m.\u001b[39mincludes(x))\u001b[33m,\u001b[39m \u001b[32m'preguntas que ya salieron en el intento anterior'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m })\n \u001b[90m 47 |\u001b[39m test(\u001b[32m'CP-804 · Con las diapositivas sin ver, la sesión del navegador no obtiene las preguntas'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 48 |\u001b[39m   \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[32m'Bloqueo y etiquetado'\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nuevo(t\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[33mW\u001b[39m[nom()])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m irCurso(page\u001b[33m,\u001b[39m t)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Se desbloquea al completar los 2 módulos'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-804_bloqueada'\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                        "column": 287,
+                        "line": 45
+                      },
+                      "message": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  43 |   const t = `Arnés y línea de vida ${nom()}`; await nuevo(t, null, 4); await entrar(page, W[nom()]); await irCurso(page, t); await modulo(page); await llegar(page); await shot(page, 'CP-807_intento1'); const a = await rendir(page)\n  44 |   await dlg(page).getByRole('button', { name: 'Finalizar curso' }).click(); await dlg(page).getByRole('button', { name: 'Empezar un nuevo intento' }).click(); await expect(dlg(page).getByRole('heading', { name: 'Riesgos de caída' })).toBeVisible(); await llegar(page); await shot(page, 'CP-807_intento2'); const b = await rendir(page)\n> 45 |   await nota('CP-807', `«Preguntas por intento» vacío, banco de 4\\nIntento 1: ${a.join(' | ')}\\nIntento 2: ${b.join(' | ')}\\nRepetidas: ${a.filter((x) => b.includes(x)).length} de ${a.length}`); expect(a.filter((x) => b.includes(x)), 'preguntas que ya salieron en el intento anterior').toEqual([])\n     |                                                                                                                                                                                                                                                                                               ^\n  46 | })\n  47 | test('CP-804 · Con las diapositivas sin ver, la sesión del navegador no obtiene las preguntas', async ({ page }) => {\n  48 |   const t = 'Bloqueo y etiquetado'; const c = await nuevo(t, 3); await entrar(page, W[nom()]); await irCurso(page, t); await expect(page.getByText('Se desbloquea al completar los 2 módulos').first()).toBeVisible(); await shot(page, 'CP-804_bloqueada')\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs:45:287"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[iphone] CP-807: «Preguntas por intento» vacío, banco de 4\nIntento 1: ¿Quién autoriza el permiso de trabajo en altura? | ¿Qué se revisa en el arnés antes de usarlo? | ¿A partir de qué altura se exige sistema anticaídas? | El arnés con costuras rotas se puede usar una vez más\nIntento 2: ¿Quién autoriza el permiso de trabajo en altura? | ¿Qué se revisa en el arnés antes de usarlo? | El arnés con costuras rotas se puede usar una vez más | ¿A partir de qué altura se exige sistema anticaídas?\nRepetidas: 4 de 4\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:06:39.679Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-807",
+                      "contentType": "text/plain",
+                      "body": "wqtQcmVndW50YXMgcG9yIGludGVudG/CuyB2YWPDrW8sIGJhbmNvIGRlIDQKSW50ZW50byAxOiDCv1F1acOpbiBhdXRvcml6YSBlbCBwZXJtaXNvIGRlIHRyYWJham8gZW4gYWx0dXJhPyB8IMK/UXXDqSBzZSByZXZpc2EgZW4gZWwgYXJuw6lzIGFudGVzIGRlIHVzYXJsbz8gfCDCv0EgcGFydGlyIGRlIHF1w6kgYWx0dXJhIHNlIGV4aWdlIHNpc3RlbWEgYW50aWNhw61kYXM/IHwgRWwgYXJuw6lzIGNvbiBjb3N0dXJhcyByb3RhcyBzZSBwdWVkZSB1c2FyIHVuYSB2ZXogbcOhcwpJbnRlbnRvIDI6IMK/UXVpw6luIGF1dG9yaXphIGVsIHBlcm1pc28gZGUgdHJhYmFqbyBlbiBhbHR1cmE/IHwgwr9RdcOpIHNlIHJldmlzYSBlbiBlbCBhcm7DqXMgYW50ZXMgZGUgdXNhcmxvPyB8IEVsIGFybsOpcyBjb24gY29zdHVyYXMgcm90YXMgc2UgcHVlZGUgdXNhciB1bmEgdmV6IG3DoXMgfCDCv0EgcGFydGlyIGRlIHF1w6kgYWx0dXJhIHNlIGV4aWdlIHNpc3RlbWEgYW50aWNhw61kYXM/ClJlcGV0aWRhczogNCBkZSA0"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu53\\pw\\qa_hu53_ui-CP-807-·-Con-la-1fabe-distintas-Celular-y-laptop--iPhone-15\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                    "column": 287,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5016,
+                  "error": {
+                    "message": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs:45:287",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                      "column": 287,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m   \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[32m`Arnés y línea de vida ${nom()}`\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nuevo(t\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[33mW\u001b[39m[nom()])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m irCurso(page\u001b[33m,\u001b[39m t)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m modulo(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m llegar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-807_intento1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(page)\n \u001b[90m 44 |\u001b[39m   \u001b[36mawait\u001b[39m dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Finalizar curso'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Empezar un nuevo intento'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dlg(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Riesgos de caída'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m llegar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-807_intento2'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(page)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   \u001b[36mawait\u001b[39m nota(\u001b[32m'CP-807'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`«Preguntas por intento» vacío, banco de 4\\nIntento 1: ${a.join(' | ')}\\nIntento 2: ${b.join(' | ')}\\nRepetidas: ${a.filter((x) => b.includes(x)).length} de ${a.length}`\u001b[39m)\u001b[33m;\u001b[39m expect(a\u001b[33m.\u001b[39mfilter((x) \u001b[33m=>\u001b[39m b\u001b[33m.\u001b[39mincludes(x))\u001b[33m,\u001b[39m \u001b[32m'preguntas que ya salieron en el intento anterior'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m })\n \u001b[90m 47 |\u001b[39m test(\u001b[32m'CP-804 · Con las diapositivas sin ver, la sesión del navegador no obtiene las preguntas'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 48 |\u001b[39m   \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[32m'Bloqueo y etiquetado'\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nuevo(t\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[33mW\u001b[39m[nom()])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m irCurso(page\u001b[33m,\u001b[39m t)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Se desbloquea al completar los 2 módulos'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-804_bloqueada'\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                        "column": 287,
+                        "line": 45
+                      },
+                      "message": "Error: preguntas que ya salieron en el intento anterior\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"¿A partir de qué altura se exige sistema anticaídas?\",\u001b[39m\n\u001b[31m+   \"¿Qué se revisa en el arnés antes de usarlo?\",\u001b[39m\n\u001b[31m+   \"¿Quién autoriza el permiso de trabajo en altura?\",\u001b[39m\n\u001b[31m+   \"El arnés con costuras rotas se puede usar una vez más\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  43 |   const t = `Arnés y línea de vida ${nom()}`; await nuevo(t, null, 4); await entrar(page, W[nom()]); await irCurso(page, t); await modulo(page); await llegar(page); await shot(page, 'CP-807_intento1'); const a = await rendir(page)\n  44 |   await dlg(page).getByRole('button', { name: 'Finalizar curso' }).click(); await dlg(page).getByRole('button', { name: 'Empezar un nuevo intento' }).click(); await expect(dlg(page).getByRole('heading', { name: 'Riesgos de caída' })).toBeVisible(); await llegar(page); await shot(page, 'CP-807_intento2'); const b = await rendir(page)\n> 45 |   await nota('CP-807', `«Preguntas por intento» vacío, banco de 4\\nIntento 1: ${a.join(' | ')}\\nIntento 2: ${b.join(' | ')}\\nRepetidas: ${a.filter((x) => b.includes(x)).length} de ${a.length}`); expect(a.filter((x) => b.includes(x)), 'preguntas que ya salieron en el intento anterior').toEqual([])\n     |                                                                                                                                                                                                                                                                                               ^\n  46 | })\n  47 | test('CP-804 · Con las diapositivas sin ver, la sesión del navegador no obtiene las preguntas', async ({ page }) => {\n  48 |   const t = 'Bloqueo y etiquetado'; const c = await nuevo(t, 3); await entrar(page, W[nom()]); await irCurso(page, t); await expect(page.getByText('Se desbloquea al completar los 2 módulos').first()).toBeVisible(); await shot(page, 'CP-804_bloqueada')\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs:45:287"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[pixel] CP-807: «Preguntas por intento» vacío, banco de 4\nIntento 1: ¿A partir de qué altura se exige sistema anticaídas? | ¿Qué se revisa en el arnés antes de usarlo? | ¿Quién autoriza el permiso de trabajo en altura? | El arnés con costuras rotas se puede usar una vez más\nIntento 2: ¿Qué se revisa en el arnés antes de usarlo? | El arnés con costuras rotas se puede usar una vez más | ¿Quién autoriza el permiso de trabajo en altura? | ¿A partir de qué altura se exige sistema anticaídas?\nRepetidas: 4 de 4\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:07:03.910Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-807",
+                      "contentType": "text/plain",
+                      "body": "wqtQcmVndW50YXMgcG9yIGludGVudG/CuyB2YWPDrW8sIGJhbmNvIGRlIDQKSW50ZW50byAxOiDCv0EgcGFydGlyIGRlIHF1w6kgYWx0dXJhIHNlIGV4aWdlIHNpc3RlbWEgYW50aWNhw61kYXM/IHwgwr9RdcOpIHNlIHJldmlzYSBlbiBlbCBhcm7DqXMgYW50ZXMgZGUgdXNhcmxvPyB8IMK/UXVpw6luIGF1dG9yaXphIGVsIHBlcm1pc28gZGUgdHJhYmFqbyBlbiBhbHR1cmE/IHwgRWwgYXJuw6lzIGNvbiBjb3N0dXJhcyByb3RhcyBzZSBwdWVkZSB1c2FyIHVuYSB2ZXogbcOhcwpJbnRlbnRvIDI6IMK/UXXDqSBzZSByZXZpc2EgZW4gZWwgYXJuw6lzIGFudGVzIGRlIHVzYXJsbz8gfCBFbCBhcm7DqXMgY29uIGNvc3R1cmFzIHJvdGFzIHNlIHB1ZWRlIHVzYXIgdW5hIHZleiBtw6FzIHwgwr9RdWnDqW4gYXV0b3JpemEgZWwgcGVybWlzbyBkZSB0cmFiYWpvIGVuIGFsdHVyYT8gfCDCv0EgcGFydGlyIGRlIHF1w6kgYWx0dXJhIHNlIGV4aWdlIHNpc3RlbWEgYW50aWNhw61kYXM/ClJlcGV0aWRhczogNCBkZSA0"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu53\\pw\\qa_hu53_ui-CP-807-·-Con-la-1fabe-distintas-Celular-y-laptop--Pixel-7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                    "column": 287,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7d692188f73182a79181-eec774cdf40576b15ff4",
+          "file": "qa_hu53_ui.spec.cjs",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "CP-804 · Con las diapositivas sin ver, la sesión del navegador no obtiene las preguntas",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3236,
+                  "error": {
+                    "message": "Error: entregó las preguntas con 0 de 2 módulos completos\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                    "stack": "Error: entregó las preguntas con 0 de 2 módulos completos\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs:50:277",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                      "column": 277,
+                      "line": 50
+                    },
+                    "snippet": " \u001b[90m 48 |\u001b[39m   \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[32m'Bloqueo y etiquetado'\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nuevo(t\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[33mW\u001b[39m[nom()])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m irCurso(page\u001b[33m,\u001b[39m t)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Se desbloquea al completar los 2 módulos'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'CP-804_bloqueada'\u001b[39m)\n \u001b[90m 49 |\u001b[39m   \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(\u001b[36masync\u001b[39m (c) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m fetch(\u001b[32m`/api/mis-capacitaciones/${c}/examen`\u001b[39m\u001b[33m,\u001b[39m { method\u001b[33m:\u001b[39m \u001b[32m'POST'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m { status\u001b[33m:\u001b[39m x\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m cuerpo\u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mjson() } }\u001b[33m,\u001b[39m id(c))\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 50 |\u001b[39m   \u001b[36mawait\u001b[39m nota(\u001b[32m'CP-804'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`Pantalla: 0 de 2 módulos, evaluación bloqueada\\nPOST /examen: ${r.status}\\n${(r.cuerpo.preguntas ?? []).map((q, i) => `${i + 1}. ${q.enunciado}`).join('\\n') || r.cuerpo.message}`\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'entregó las preguntas con 0 de 2 módulos completos'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m409\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 51 |\u001b[39m })\n \u001b[90m 52 |\u001b[39m test(\u001b[32m'CP-817 y CP-819 · El administrador configura «Preguntas por intento»'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 53 |\u001b[39m   \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[32m'Espacios confinados'\u001b[39m\u001b[33m,\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nuevo(t\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m4\u001b[39m\u001b[33m,\u001b[39m { borrador\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m'admin.a'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/admin/evaluacion'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Evaluación'\u001b[39m\u001b[33m,\u001b[39m level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                        "column": 277,
+                        "line": 50
+                      },
+                      "message": "Error: entregó las preguntas con 0 de 2 módulos completos\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  48 |   const t = 'Bloqueo y etiquetado'; const c = await nuevo(t, 3); await entrar(page, W[nom()]); await irCurso(page, t); await expect(page.getByText('Se desbloquea al completar los 2 módulos').first()).toBeVisible(); await shot(page, 'CP-804_bloqueada')\n  49 |   const r = await page.evaluate(async (c) => { const x = await fetch(`/api/mis-capacitaciones/${c}/examen`, { method: 'POST' }); return { status: x.status, cuerpo: await x.json() } }, id(c))\n> 50 |   await nota('CP-804', `Pantalla: 0 de 2 módulos, evaluación bloqueada\\nPOST /examen: ${r.status}\\n${(r.cuerpo.preguntas ?? []).map((q, i) => `${i + 1}. ${q.enunciado}`).join('\\n') || r.cuerpo.message}`); expect(r.status, 'entregó las preguntas con 0 de 2 módulos completos').toBe(409)\n     |                                                                                                                                                                                                                                                                                     ^\n  51 | })\n  52 | test('CP-817 y CP-819 · El administrador configura «Preguntas por intento»', async ({ page }) => {\n  53 |   const t = 'Espacios confinados', c = await nuevo(t, null, 4, { borrador: true }); await entrar(page, 'admin.a'); await page.goto('/admin/evaluacion'); await expect(page.getByRole('heading', { name: 'Evaluación', level: 1 })).toBeVisible()\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs:50:277"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[laptop] CP-804: Pantalla: 0 de 2 módulos, evaluación bloqueada\nPOST /examen: 200\n1. ¿Dónde se ancla la línea de vida?\n2. ¿Qué se revisa en el arnés antes de usarlo?\n3. ¿Cada cuánto se inspecciona la línea de vida?\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:05:45.219Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-804",
+                      "contentType": "text/plain",
+                      "body": "UGFudGFsbGE6IDAgZGUgMiBtw7NkdWxvcywgZXZhbHVhY2nDs24gYmxvcXVlYWRhClBPU1QgL2V4YW1lbjogMjAwCjEuIMK/RMOzbmRlIHNlIGFuY2xhIGxhIGzDrW5lYSBkZSB2aWRhPwoyLiDCv1F1w6kgc2UgcmV2aXNhIGVuIGVsIGFybsOpcyBhbnRlcyBkZSB1c2FybG8/CjMuIMK/Q2FkYSBjdcOhbnRvIHNlIGluc3BlY2Npb25hIGxhIGzDrW5lYSBkZSB2aWRhPw=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu53\\pw\\qa_hu53_ui-CP-804-·-Con-la-c36af-or-no-obtiene-las-preguntas-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu53_ui.spec.cjs",
+                    "column": 277,
+                    "line": 50
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7d692188f73182a79181-008b7ff649aa4cf02a65",
+          "file": "qa_hu53_ui.spec.cjs",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "CP-817 y CP-819 · El administrador configura «Preguntas por intento»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4076,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[laptop] CP-817 valor 0: El valor debe ser mayor o igual que 1.\n"
+                    },
+                    {
+                      "text": "[laptop] CP-817 · 50 por intento con banco de 4: Espacios confinados\n\nEvaluación guardada.\n\nNota mínima sobre 20\nPreguntas por intento\nGuardar evaluación\nPesos y redondeo\n\nEn cada intento se sortean esas preguntas del banco, distintas a las del intento anterior cuando el banco alcanza. Déjalo vacío para usar todas, en otro orden.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:05:49.419Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-817 valor 0",
+                      "contentType": "text/plain",
+                      "body": "RWwgdmFsb3IgZGViZSBzZXIgbWF5b3IgbyBpZ3VhbCBxdWUgMS4="
+                    },
+                    {
+                      "name": "CP-817 · 50 por intento con banco de 4",
+                      "contentType": "text/plain",
+                      "body": "RXNwYWNpb3MgY29uZmluYWRvcwoKRXZhbHVhY2nDs24gZ3VhcmRhZGEuCgpOb3RhIG3DrW5pbWEgc29icmUgMjAKUHJlZ3VudGFzIHBvciBpbnRlbnRvCkd1YXJkYXIgZXZhbHVhY2nDs24KUGVzb3MgeSByZWRvbmRlbwoKRW4gY2FkYSBpbnRlbnRvIHNlIHNvcnRlYW4gZXNhcyBwcmVndW50YXMgZGVsIGJhbmNvLCBkaXN0aW50YXMgYSBsYXMgZGVsIGludGVudG8gYW50ZXJpb3IgY3VhbmRvIGVsIGJhbmNvIGFsY2FuemEuIETDqWphbG8gdmFjw61vIHBhcmEgdXNhciB0b2RhcywgZW4gb3RybyBvcmRlbi4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d692188f73182a79181-566f014c65556af41039",
+          "file": "qa_hu53_ui.spec.cjs",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "CP-819 · Teclado, foco y reglas de accesibilidad (axe) en la evaluación",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4319,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[laptop] CP-819: axe: sin incumplimientos\nTab hasta la opción: 3 pasos; Espacio responde: true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:05:53.830Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-819",
+                      "contentType": "text/plain",
+                      "body": "YXhlOiBzaW4gaW5jdW1wbGltaWVudG9zClRhYiBoYXN0YSBsYSBvcGNpw7NuOiAzIHBhc29zOyBFc3BhY2lvIHJlc3BvbmRlOiB0cnVl"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d692188f73182a79181-982c039d50651c122ee9",
+          "file": "qa_hu53_ui.spec.cjs",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "CP-820 · Exploratoria: corte de red, dos pestañas, cerrar a mitad y vista previa",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22209,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[laptop] CP-820 sin red: Failed to fetch\n\nReintentar\n"
+                    },
+                    {
+                      "text": "[laptop] CP-820 segunda pestaña abre en: Sección 1 de 3\n"
+                    },
+                    {
+                      "text": "[laptop] CP-820 segunda pestaña: Pregunta 2 de 4\n"
+                    },
+                    {
+                      "text": "[laptop] CP-820 práctica del administrador: 200\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T22:05:58.152Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "CP-820 sin red",
+                      "contentType": "text/plain",
+                      "body": "RmFpbGVkIHRvIGZldGNoCgpSZWludGVudGFy"
+                    },
+                    {
+                      "name": "CP-820 segunda pestaña abre en",
+                      "contentType": "text/plain",
+                      "body": "U2VjY2nDs24gMSBkZSAz"
+                    },
+                    {
+                      "name": "CP-820 segunda pestaña",
+                      "contentType": "text/plain",
+                      "body": "UHJlZ3VudGEgMiBkZSA0"
+                    },
+                    {
+                      "name": "CP-820 práctica del administrador",
+                      "contentType": "text/plain",
+                      "body": "MjAw"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d692188f73182a79181-13df84a4a8c7708a80a6",
+          "file": "qa_hu53_ui.spec.cjs",
+          "line": 67,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T22:05:22.263Z",
+    "duration": 107045.141,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}
