@@ -75,18 +75,25 @@ export class CapacitacionesService {
     });
   }
 
-  async evaluar(sesion: UsuarioSesion, id: string, notaMinima: number) {
+  /** HU-53: `preguntasEvaluacion` sin enviar no cambia; null vuelve a «todas». */
+  async evaluar(
+    sesion: UsuarioSesion,
+    id: string,
+    notaMinima: number,
+    preguntasEvaluacion?: number | null,
+  ) {
     if (sesion.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
     const where = { id, empresaId: this.empresa(sesion) };
     const actualizado = await this.prisma.capacitacion.updateMany({
       where: { ...where, estado: { in: [...ESTADOS_EDITABLES] } },
-      data: { notaMinima },
+      data: { notaMinima, ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}) },
     });
-    if (actualizado.count) return { notaMinima };
+    if (actualizado.count)
+      return { notaMinima, ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}) };
     if (!(await this.prisma.capacitacion.findFirst({ where, select: { id: true } })))
       throw new NotFoundException('No se encontró la capacitación.');
     throw new ConflictException(
-      'Solo puedes actualizar la nota mínima de capacitaciones en borrador u observadas.',
+      'Solo puedes actualizar la evaluación de capacitaciones en borrador u observadas.',
     );
   }
 }

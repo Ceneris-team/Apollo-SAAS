@@ -51,6 +51,16 @@ export class MisCapacitacionesController {
     return this.avance.guardar(s, id, cuerpo);
   }
 
+  /**
+   * HU-53: abre la evaluación final del intento actual con preguntas al azar
+   * del banco. Repetir la llamada en el mismo intento devuelve las mismas.
+   */
+  @Post(':id/examen')
+  @HttpCode(200)
+  abrirExamen(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
+    return this.cierre.abrirExamen(s, id);
+  }
+
   @Post(':id/finalizar')
   finalizar(
     @UsuarioActual() s: UsuarioSesion,
