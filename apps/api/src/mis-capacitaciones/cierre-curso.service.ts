@@ -197,9 +197,19 @@ export class CierreCursoService {
       )
         return { codigo: anterior.codigo, reemitido: false };
 
-      if (!(await identidadVerificada(tx, empresa, usuarioId))) {
+      const identidad = await identidadVerificada(tx, empresa, usuarioId);
+      if (!identidad) {
         throw new ConflictException(
           'Verifica la identidad del trabajador antes de reemitir el certificado.',
+        );
+      }
+      if (
+        identidad.nombreCompleto !== anterior.nombreCompleto ||
+        identidad.tipoDocumento !== anterior.tipoDocumento ||
+        identidad.numeroDocumento !== anterior.numeroDocumento
+      ) {
+        throw new ConflictException(
+          'Los datos verificados difieren de los del certificado original.',
         );
       }
       const certificado = await tx.certificado.create({
@@ -347,6 +357,7 @@ export class CierreCursoService {
           ...usuario,
           ...resultado,
           aprobado: !!aprobadoEn,
+          certificadoRetenido: !!aprobadoEn && !resultado.certificadoCodigo,
           completadoEn: (completadoEn ?? aprobadoEn)?.toISOString() ?? null,
         })),
       };
@@ -394,10 +405,15 @@ export class CierreCursoService {
           throw new ConflictException('Este curso no tiene otro intento disponible.');
       }
       const ahora = new Date();
-      // HU-53 (CA2): el sorteo del intento nuevo evita las preguntas que ya vio.
+      // HU-53: el próximo intento evita las preguntas que el trabajador ya vio.
       const examenPrevio = examenSchema.safeParse(anterior?.examen);
-      // HU-57: el certificado ya emitido no se toca; la reactivación solo
-      // devuelve los intentos.
+      // Conserva el derecho al certificado al reiniciar el progreso del curso.
+      const guardarCertificadoGanado =
+        administrado &&
+        anterior?.aprobadoEn &&
+        anterior.mejorNota != null &&
+        !anterior.certificadoCodigo &&
+        !anterior.certificadoGanadoEn;
       const cambios = {
         reiniciadoEn: ahora,
         iniciadoEn: administrado ? null : ahora,
@@ -412,6 +428,9 @@ export class CierreCursoService {
           ? { examenAnterior: examenPrevio.data.preguntas.map(({ id }) => id) }
           : {}),
         ...(administrado ? { intentosUsados: 0, mejorNota: null, aprobadoEn: null } : {}),
+        ...(guardarCertificadoGanado
+          ? { certificadoGanadoEn: anterior.aprobadoEn, certificadoGanadoNota: anterior.mejorNota }
+          : {}),
       };
       await tx.avanceCapacitacion.upsert({
         where,
@@ -561,13 +580,16 @@ export class CierreCursoService {
         if (anterior.certificadoCodigo) {
           return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
         }
-        if (await identidadVerificada(tx, s.empresaId!, s.id)) {
+        const titular = await identidadVerificada(tx, s.empresaId!, s.id);
+        if (titular) {
           const codigo = await emitirCertificado(tx, {
             usuarioId: s.id,
             capacitacionId: cursoId,
             capacitacionTitulo: curso.titulo,
-            nota: anterior.mejorNota!,
-            aprobadoEn: anterior.aprobadoEn,
+            nota: anterior.certificadoGanadoNota ?? anterior.mejorNota!,
+            aprobadoEn: anterior.certificadoGanadoEn ?? anterior.aprobadoEn,
+            identidad: titular,
+            avisarLiberacion: true,
             firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
           });
           await tx.avanceCapacitacion.update({
@@ -721,19 +743,22 @@ export class CierreCursoService {
       const aprobadoEn = aprobada ? (anterior?.aprobadoEn ?? ahora) : null;
       // HU-57: un certificado por trabajador y capacitación. Si ya tenía uno
       // (aprobó antes de una reactivación), se conserva tal cual (D4).
-      const codigo =
-        aprobadoEn &&
-        (anterior?.certificadoCodigo || (await identidadVerificada(tx, s.empresaId!, s.id)))
-          ? (anterior?.certificadoCodigo ??
-            (await emitirCertificado(tx, {
-              usuarioId: s.id,
-              capacitacionId: cursoId,
-              capacitacionTitulo: curso.titulo,
-              nota: mejorNota,
-              aprobadoEn,
-              firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
-            })))
-          : null;
+      let codigo = aprobadoEn ? (anterior?.certificadoCodigo ?? null) : null;
+      if (aprobadoEn && !codigo) {
+        const titular = await identidadVerificada(tx, s.empresaId!, s.id);
+        if (titular) {
+          codigo = await emitirCertificado(tx, {
+            usuarioId: s.id,
+            capacitacionId: cursoId,
+            capacitacionTitulo: curso.titulo,
+            nota: anterior?.certificadoGanadoNota ?? mejorNota,
+            aprobadoEn: anterior?.certificadoGanadoEn ?? aprobadoEn,
+            identidad: titular,
+            avisarLiberacion: !!anterior?.certificadoGanadoEn,
+            firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
+          });
+        }
+      }
       const cambios = {
         capsulasCompletadas: curso.capsulas.length,
         mejorNota,

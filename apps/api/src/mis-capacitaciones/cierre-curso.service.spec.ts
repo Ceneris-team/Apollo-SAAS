@@ -12,6 +12,21 @@ import {
   notaSobreVeinte,
 } from './cierre-curso.service';
 
+const envioAprobado = {
+  enviadoEn: new Date('2026-12-15T12:00:00Z'),
+  versionDatos: 'actual',
+  consentimiento: { usuario: { versionDatosIdentidad: 'actual' } },
+};
+const datosVerificados = {
+  estado: 'APROBADA',
+  nombreVerificado: 'Ana María Núñez Pérez',
+  tipoDocumentoVerificado: 'DNI',
+  numeroDocumentoVerificado: '45678912',
+};
+const verificacionIdentidad = () => ({
+  findUnique: jest.fn().mockResolvedValue(datosVerificados),
+});
+
 test('resume las evaluaciones de la empresa y pagina los resultados registrados', async () => {
   const finalizacion = new Date('2026-12-11T18:00:00.000Z');
   const agregado = jest
@@ -57,6 +72,7 @@ test('resume las evaluaciones de la empresa y pagina los resultados registrados'
         intentosUsados: 1,
         completadoEn: finalizacion.toISOString(),
         aprobado: true,
+        certificadoRetenido: true,
       },
     ],
   });
@@ -278,8 +294,9 @@ describe('finalizar y el certificado', () => {
       eventoAprendizaje: { create: jest.fn() },
       intentoJuego: { findMany: jest.fn().mockResolvedValue([]) },
       envioIdentidad: {
-        findFirst: jest.fn().mockResolvedValue(verificada ? { usuarioId: trabajador.id } : null),
+        findFirst: jest.fn().mockResolvedValue(verificada ? envioAprobado : null),
       },
+      verificacionIdentidad: verificacionIdentidad(),
       firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
       usuario: {
         findUniqueOrThrow: jest.fn().mockResolvedValue({
@@ -301,6 +318,7 @@ describe('finalizar y el certificado', () => {
         }),
       },
       certificado: { create: jest.fn().mockResolvedValue({ codigo: 'nuevo-codigo' }) },
+      notificacion: { create: jest.fn() },
     };
     const db = {
       $transaction: (fn: (t: typeof tx) => unknown) => fn(tx),
@@ -310,7 +328,7 @@ describe('finalizar y el certificado', () => {
     return { tx, servicio: new CierreCursoService(db) };
   }
 
-  test('al aprobar emite el certificado con la copia de los datos del momento', async () => {
+  test('al aprobar emite el certificado con la copia de los datos verificados', async () => {
     const { tx, servicio } = preparar({ reiniciadoEn: new Date(intento), intentosUsados: 0 });
     await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).resolves.toEqual({
       nota: 20,
@@ -324,7 +342,7 @@ describe('finalizar y el certificado', () => {
         version: versionConsentimiento,
         estado: 'APROBADA',
       },
-      select: { usuarioId: true },
+      select: expect.objectContaining({ versionDatos: true }),
     });
     const { data } = tx.certificado.create.mock.calls[0][0];
     expect(data).toEqual({
@@ -363,6 +381,21 @@ describe('finalizar y el certificado', () => {
     expect(tx.avanceCapacitacion.upsert.mock.calls[0][0].update).not.toHaveProperty(
       'certificadoCodigo',
     );
+  });
+
+  test('DEF-133: retiene el certificado si los datos cambiaron después de la aprobación', async () => {
+    const { tx, servicio } = preparar({ reiniciadoEn: new Date(intento), intentosUsados: 0 });
+    tx.envioIdentidad.findFirst.mockResolvedValue({
+      ...envioAprobado,
+      consentimiento: { usuario: { versionDatosIdentidad: 'modificada' } },
+    });
+    await expect(servicio.finalizar(trabajador, 'curso', cuerpo)).resolves.toMatchObject({
+      nota: 20,
+      aprobada: true,
+      certificadoRetenido: true,
+      codigo: null,
+    });
+    expect(tx.certificado.create).not.toHaveBeenCalled();
   });
 
   test('si ya tenía certificado (reactivado) lo conserva y no emite otro', async () => {
@@ -405,7 +438,7 @@ describe('finalizar y el certificado', () => {
           version: versionConsentimiento,
           estado: 'APROBADA',
         },
-        select: { usuarioId: true },
+        select: expect.objectContaining({ versionDatos: true }),
       });
       expect(tx.certificado.create).not.toHaveBeenCalled();
       const { update } = tx.avanceCapacitacion.upsert.mock.calls[0][0];
@@ -473,7 +506,8 @@ test('HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo
     },
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null), upsert },
     avanceCapsula: { findMany: avancesVideo },
-    envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
+    envioIdentidad: { findFirst: jest.fn().mockResolvedValue(envioAprobado) },
+    verificacionIdentidad: verificacionIdentidad(),
     pregunta: { findMany: jest.fn().mockResolvedValue([]) },
     eventoAprendizaje: { create: jest.fn(), findMany: jest.fn().mockResolvedValue([]) },
     firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
@@ -567,7 +601,8 @@ test('HU-46 D1: las preguntas del video se califican con el primer intento regis
     avanceCapsula: { findMany: jest.fn().mockResolvedValue([{ capsulaId: VIDEO }]) },
     pregunta: { findMany: jest.fn().mockResolvedValue([{ id: PREGUNTA, capsulaId: VIDEO }]) },
     eventoAprendizaje: { create: jest.fn(), findMany: eventos },
-    envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
+    envioIdentidad: { findFirst: jest.fn().mockResolvedValue(envioAprobado) },
+    verificacionIdentidad: verificacionIdentidad(),
     firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
 
     usuario: {
@@ -794,7 +829,8 @@ describe('HU-52: la nota usa los pesos de cada actividad', () => {
       },
       certificado: { create: jest.fn().mockResolvedValue({ codigo: 'nuevo-codigo' }) },
       // HU-62: el certificado se emite solo con identidad aprobada.
-      envioIdentidad: { findFirst: jest.fn().mockResolvedValue({ usuarioId: 'trabajador' }) },
+      envioIdentidad: { findFirst: jest.fn().mockResolvedValue(envioAprobado) },
+      verificacionIdentidad: verificacionIdentidad(),
       firmaCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     };
     const db = {
@@ -842,6 +878,8 @@ test('reemite solo con firmas distintas y enlaza el certificado anterior', async
     usuarioId: 'trabajador',
     capacitacionId: 'curso',
     nombreCompleto: 'Trabajador Demo',
+    tipoDocumento: 'DNI',
+    numeroDocumento: '45678912',
     capacitacionTitulo: 'Bloqueo',
     aprobadoEn: new Date('2026-12-11T18:00:00.000Z'),
     nota: 18,
@@ -869,10 +907,12 @@ test('reemite solo con firmas distintas y enlaza el certificado anterior', async
     },
     firmaCapacitacion: { findMany },
     envioIdentidad: {
-      findFirst: jest
+      findFirst: jest.fn().mockResolvedValueOnce(null).mockResolvedValue(envioAprobado),
+    },
+    verificacionIdentidad: {
+      findUnique: jest
         .fn()
-        .mockResolvedValueOnce(null)
-        .mockResolvedValue({ usuarioId: 'trabajador' }),
+        .mockResolvedValue({ ...datosVerificados, nombreVerificado: 'Trabajador Demo' }),
     },
     certificado: { create },
   };

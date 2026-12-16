@@ -28,7 +28,13 @@ export function EstadoIdentidad({
   envio: EnvioIdentidad
   region: RegionPerfil
 }) {
-  const { titulo, icono: Icono, estilo } = estados[envio.estado]
+  const {
+    titulo,
+    icono: Icono,
+    estilo,
+  } = envio.requiereNuevoEnvio
+    ? { ...estados.PENDIENTE, titulo: 'Se requiere una nueva verificación' }
+    : estados[envio.estado]
   return (
     <div role="status" className="grid w-full min-w-0 gap-2">
       <div
@@ -40,6 +46,9 @@ export function EstadoIdentidad({
       <p className="text-muted-foreground">
         Último envío: <time dateTime={envio.enviadoEn}>{fechaPerfil(envio.enviadoEn, region)}</time>
       </p>
+      {envio.requiereNuevoEnvio && (
+        <p>Vuelve a enviar el documento y una selfie para verificar tus datos actuales.</p>
+      )}
       {envio.estado === 'RECHAZADA' && (
         <>
           <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">

@@ -40,7 +40,8 @@ const filtros: { valor: Estado | ''; etiqueta: string }[] = [
 
 function Fila({ item, abrir }: { item: Solicitud; abrir: () => void }) {
   const nombre = item.nombres + ' ' + item.apellidos
-  const accion = item.estado === 'PENDIENTE' ? 'Revisar' : 'Ver detalle'
+  const pendiente = item.estado === 'PENDIENTE' && !item.requiereNuevoEnvio
+  const accion = pendiente ? 'Revisar' : 'Ver detalle'
   const sede = item.sede?.nombre ?? 'Sin sede'
   const celdaGrande = cn(claseCelda, 'hidden lg:table-cell')
   return (
@@ -57,7 +58,7 @@ function Fila({ item, abrir }: { item: Solicitud; abrir: () => void }) {
                 <Documento solicitud={item} /> · {sede}
               </p>
               <Fecha valor={item.enviadoEn} />
-              <EstadoSolicitud estado={item.estado} />
+              <EstadoSolicitud estado={item.estado} requiereNuevoEnvio={item.requiereNuevoEnvio} />
             </div>
           </div>
         </div>
@@ -70,13 +71,13 @@ function Fila({ item, abrir }: { item: Solicitud; abrir: () => void }) {
         <Fecha valor={item.enviadoEn} />
       </td>
       <td className={celdaGrande}>
-        <EstadoSolicitud estado={item.estado} />
+        <EstadoSolicitud estado={item.estado} requiereNuevoEnvio={item.requiereNuevoEnvio} />
       </td>
       <td className={cn(claseCelda, 'text-right max-lg:px-1')}>
         <Button
-          variante={item.estado === 'PENDIENTE' ? 'outline' : 'ghost'}
+          variante={pendiente ? 'outline' : 'ghost'}
           className="whitespace-nowrap px-3"
-          aria-label={accion + (item.estado === 'PENDIENTE' ? ' solicitud de ' : ' de ') + nombre}
+          aria-label={accion + (pendiente ? ' solicitud de ' : ' de ') + nombre}
           onClick={abrir}
         >
           <Eye className="hidden sm:block" aria-hidden />

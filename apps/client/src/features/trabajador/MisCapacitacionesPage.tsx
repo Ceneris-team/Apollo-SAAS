@@ -306,6 +306,13 @@ function Inicio({
 function Progreso({ data }: { data: MisCapacitacionesDto }) {
   const { resumen } = data
   const aprobadas = data.capacitaciones.filter((c) => c.estado === 'APROBADA')
+  const constancias = data.capacitaciones
+    .filter((c) => c.estado === 'APROBADA' || c.certificadoCodigo || c.certificadoRetenido)
+    .map((c) => ({
+      ...c,
+      notaConstancia: c.constancia?.nota ?? c.nota.mejor,
+      fechaConstancia: c.constancia?.aprobadoEn ?? c.aprobadoEn,
+    }))
   const rendidas = data.capacitaciones.filter((c) => c.nota.intentosUsados > 0)
   const notas = aprobadas.map((c) => c.nota.mejor).filter((n): n is number => n !== null)
   const promedio = notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null
@@ -329,35 +336,44 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
         >
           Constancias
         </h2>
-        {aprobadas.length ? (
+        {constancias.length ? (
           <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
-            <table className="apollo-table w-full min-w-[560px] border-collapse text-left text-[14px]">
+            <table className="apollo-table w-full table-fixed border-collapse text-left text-[14px] sm:table-auto">
               <thead>
                 <tr>
-                  <th scope="col" className="h-12 px-4 text-[13px]">
+                  <th scope="col" className="h-12 px-2 text-[13px] sm:px-4">
                     Capacitación
                   </th>
-                  <th scope="col" className="h-12 px-4 text-right text-[13px]">
+                  <th scope="col" className="hidden h-12 px-4 text-right text-[13px] sm:table-cell">
                     Nota
                   </th>
-                  <th scope="col" className="h-12 px-4 text-[13px]">
+                  <th scope="col" className="hidden h-12 px-4 text-[13px] sm:table-cell">
                     Aprobada
                   </th>
-                  <th scope="col" className="h-12 px-4 text-[13px]">
+                  <th scope="col" className="h-12 w-[42%] px-2 text-[13px] sm:w-auto sm:px-4">
                     <span className="sr-only">Constancia</span>
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {aprobadas.map((c) => (
+                {constancias.map((c) => (
                   <tr key={c.id}>
-                    <td className="px-4 py-3">
+                    <th scope="row" className="px-2 py-3 font-normal sm:px-4">
                       <span className="flex items-center gap-3.5">
-                        <Mosaico>
-                          <Award />
-                        </Mosaico>
+                        <span className="hidden sm:block">
+                          <Mosaico>
+                            <Award />
+                          </Mosaico>
+                        </span>
                         <span className="min-w-0">
-                          <span className="block break-words font-semibold">{c.titulo}</span>
+                          <span className="block font-semibold [overflow-wrap:anywhere]">
+                            {c.titulo}
+                          </span>
+                          <span className="block text-xs text-ds-text-secondary sm:hidden">
+                            {c.notaConstancia !== null && <>Nota {nota(c.notaConstancia)} / 20</>}
+                            {c.notaConstancia !== null && c.fechaConstancia && ' · '}
+                            {c.fechaConstancia && fechaCortaEnLima(c.fechaConstancia)}
+                          </span>
                           {c.historial && (
                             <span className="block text-[12px] text-ds-text-secondary">
                               De un puesto anterior
@@ -365,16 +381,20 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                           )}
                         </span>
                       </span>
+                    </th>
+                    <td className="hidden px-4 py-3 text-right font-bold tabular-nums sm:table-cell">
+                      {c.notaConstancia === null ? '—' : nota(c.notaConstancia)}
                     </td>
-                    <td className="px-4 py-3 text-right font-bold tabular-nums">
-                      {c.nota.mejor === null ? '—' : nota(c.nota.mejor)}
+                    <td className="hidden whitespace-nowrap px-4 py-3 text-ds-text-secondary sm:table-cell">
+                      {c.fechaConstancia ? fechaCortaEnLima(c.fechaConstancia) : '—'}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-ds-text-secondary">
-                      {c.aprobadoEn ? fechaCortaEnLima(c.aprobadoEn) : '—'}
-                    </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-2 py-3 text-right sm:px-4">
                       {c.certificadoCodigo ? (
-                        <Button variante="secondary" className="h-9 px-4 text-[13px]" asChild>
+                        <Button
+                          variante="secondary"
+                          className="min-h-9 whitespace-normal px-2 text-[13px] sm:px-4"
+                          asChild
+                        >
                           <a href={`/certificados/${c.certificadoCodigo}/documento`}>
                             <Download aria-hidden />
                             Ver certificado
@@ -385,7 +405,11 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                           href={`${RUTA_PERFIL}#seguridad`}
                           className="inline-flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                         >
-                          <Pastilla tono="aviso" icono={<Clock aria-hidden />}>
+                          <Pastilla
+                            tono="aviso"
+                            icono={<Clock aria-hidden className="hidden sm:block" />}
+                            className="h-auto min-h-7 whitespace-normal px-2 py-1 text-center sm:px-3"
+                          >
                             Certificado retenido
                           </Pastilla>
                         </a>

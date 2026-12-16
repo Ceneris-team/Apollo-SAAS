@@ -59,5 +59,6 @@ export interface ResultadosCursoDto {
     aprobado: boolean
     completadoEn: string | null
     certificadoCodigo: string | null
+    certificadoRetenido: boolean
   })[]
 }

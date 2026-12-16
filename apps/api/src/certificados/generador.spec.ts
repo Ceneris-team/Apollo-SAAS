@@ -241,14 +241,10 @@ describe('HU-57 descarga del PDF (APO-261)', () => {
 });
 
 describe('HU-57 aviso de certificado sin documento (D3)', () => {
-  function tx(numeroDocumento: string | null) {
+  function tx() {
     return {
       usuario: {
         findUniqueOrThrow: jest.fn().mockResolvedValue({
-          nombres: 'Ana',
-          apellidos: 'Núñez',
-          tipoDocumento: numeroDocumento ? 'DNI' : null,
-          numeroDocumento,
           empresa: {
             id: 'empresa',
             razonSocial: 'Empresa Demo SAC',
@@ -273,8 +269,11 @@ describe('HU-57 aviso de certificado sin documento (D3)', () => {
   };
 
   it('avisa a los administradores activos de la empresa', async () => {
-    const t = tx(null);
-    await emitirCertificado(t as never, entrada);
+    const t = tx();
+    await emitirCertificado(t as never, {
+      ...entrada,
+      identidad: { nombreCompleto: 'Ana Núñez', tipoDocumento: null, numeroDocumento: null },
+    });
     expect(t.usuario.findMany).toHaveBeenCalledWith({
       where: { empresaId: 'empresa', rol: 'ADMINISTRADOR_EMPRESA', activo: true },
       select: { id: true },
@@ -291,8 +290,11 @@ describe('HU-57 aviso de certificado sin documento (D3)', () => {
   });
 
   it('con documento no avisa', async () => {
-    const t = tx('45678912');
-    await emitirCertificado(t as never, entrada);
+    const t = tx();
+    await emitirCertificado(t as never, {
+      ...entrada,
+      identidad: { nombreCompleto: 'Ana Núñez', tipoDocumento: 'DNI', numeroDocumento: '45678912' },
+    });
     expect(t.notificacion.createMany).not.toHaveBeenCalled();
   });
 });
