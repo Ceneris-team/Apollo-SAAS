@@ -5,6 +5,8 @@ import {
   errorPesos,
   leerPesos,
   redondearNota,
+  pesosDelIntento,
+  repartoSinPesos,
 } from './pesos-nota';
 
 const ordenar = {
@@ -135,6 +137,66 @@ describe('HU-52 CA2: nota de 0 a 20 con los pesos', () => {
     expect(calcularNota(new Map(), null, 'ENTERO_MEDIO_ARRIBA', [[true], [false], [true]])).toBe(
       13,
     );
+  });
+});
+
+describe('DEF-143: una actividad sin calificar no regala su peso', () => {
+  // El juego (80 %) pasó a ser un visor de documento: en el intento no tiene elementos.
+  const pesos = { j1: 80, [ACTIVIDAD_EVALUACION]: 20 };
+  const nota = (aciertos: boolean[]) =>
+    calcularNota(new Map([[ACTIVIDAD_EVALUACION, aciertos]]), pesos, 'DOS_DECIMALES', [aciertos]);
+
+  test('con 0 de 5 aciertos la nota es 0', () => {
+    expect(nota([false, false, false, false, false])).toBe(0);
+  });
+
+  test('la nota se calcula sobre las actividades calificadas', () => {
+    expect(nota([true, true, true, true, true])).toBe(20);
+    expect(nota([true, true, true, false, false])).toBe(12);
+  });
+
+  test('si ninguna actividad con peso se calificó, usa la fórmula sin pesos', () => {
+    expect(
+      calcularNota(new Map([['v1', [true, false]]]), { j1: 100, v1: 0 }, 'DOS_DECIMALES', [
+        [true],
+        [false],
+      ]),
+    ).toBe(10);
+  });
+});
+
+describe('DEF-142: reparto sin pesos guardados', () => {
+  const actividades = [
+    { id: 'j1', tipo: 'JUEGO' as const, titulo: 'Juego', elementos: 5 },
+    { id: ACTIVIDAD_EVALUACION, tipo: 'EVALUACION' as const, titulo: 'Evaluación', elementos: 5 },
+  ];
+
+  test('cada pregunta y cada juego pesa igual, como la fórmula sin pesos', () => {
+    // 5 preguntas + 1 juego = 6 partes: el juego vale 1/6 y no 50 %.
+    expect(repartoSinPesos(actividades, null)).toEqual({
+      j1: 16.66,
+      [ACTIVIDAD_EVALUACION]: 83.34,
+    });
+  });
+
+  test('el cierre sin pesos guardados califica con ese mismo reparto', () => {
+    const porActividad = new Map([
+      ['j1', [false, false, false, false, false]],
+      [ACTIVIDAD_EVALUACION, [true, true, true, true, true]],
+    ]);
+    const pesos = pesosDelIntento(null, [{ id: 'j1', tipo: 'JUEGO' }], porActividad);
+    expect(pesos).toEqual(repartoSinPesos(actividades, null));
+    // 83,34 % de 20: lo mismo que simula la pantalla con el juego mal y las preguntas bien.
+    expect(calcularNota(porActividad, pesos, 'DOS_DECIMALES', [])).toBe(16.67);
+    expect(pesosDelIntento({ j1: 50, [ACTIVIDAD_EVALUACION]: 50 }, [], porActividad)).toEqual({
+      j1: 50,
+      [ACTIVIDAD_EVALUACION]: 50,
+    });
+  });
+
+  test('la evaluación cuenta solo las preguntas que se sortean', () => {
+    expect(repartoSinPesos(actividades, 3)).toEqual({ j1: 25, [ACTIVIDAD_EVALUACION]: 75 });
+    expect(repartoSinPesos(actividades, 50)).toEqual(repartoSinPesos(actividades, null));
   });
 });
 

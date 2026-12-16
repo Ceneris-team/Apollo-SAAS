@@ -29,7 +29,7 @@ import {
 const datosFirma = z
   .object({
     nombre: z.string().trim().min(1).max(150),
-    cargo: z.string().trim().max(150),
+    cargo: z.string().trim().min(1, 'Ingresa el cargo del firmante.').max(150),
   })
   .strict();
 const configuracionCurso = z

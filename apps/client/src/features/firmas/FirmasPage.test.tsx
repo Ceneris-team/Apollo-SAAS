@@ -67,7 +67,7 @@ test('registra con imagen, actualiza el catálogo al editar y permite eliminar l
   fireEvent.change(screen.getByLabelText('Nombre del firmante'), {
     target: { value: 'Ana Torres' },
   })
-  fireEvent.change(screen.getByLabelText('Cargo (opcional)'), { target: { value: 'Gerencia' } })
+  fireEvent.change(screen.getByLabelText('Cargo'), { target: { value: 'Gerencia' } })
   fireEvent.change(screen.getByLabelText('Archivo de la firma'), {
     target: { files: [new File(['firma'], 'firma.png', { type: 'image/png' })] },
   })
@@ -80,7 +80,7 @@ test('registra con imagen, actualiza el catálogo al editar y permite eliminar l
   )
 
   fireEvent.click(screen.getByRole('button', { name: 'Editar firma de Ana Torres' }))
-  fireEvent.change(screen.getByLabelText('Cargo (opcional)'), { target: { value: 'Dirección' } })
+  fireEvent.change(screen.getByLabelText('Cargo'), { target: { value: 'Dirección' } })
   fireEvent.click(screen.getByRole('button', { name: 'Guardar firma' }))
   await screen.findByText('Dirección')
   const editar = apiFetch.mock.calls.find(([, opciones]) => opciones.method === 'PATCH')?.[1]
