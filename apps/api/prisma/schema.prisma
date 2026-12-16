@@ -206,6 +206,7 @@ enum TipoNotificacion {
   CAPACITACION_OBSERVADA
   /// HU-12: el administrador aprobó y publicó; se avisa al creador si es supervisor.
   CAPACITACION_PUBLICADA
+  CERTIFICADO_LIBERADO
 }
 
 /// HU-03: notificación dentro del sistema. Se crea una por destinatario

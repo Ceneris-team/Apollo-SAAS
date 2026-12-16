@@ -147,6 +147,7 @@ export async function emitirCertificadosRetenidos(
       nota,
       aprobadoEn,
       identidad,
+      avisarLiberacion: true,
       firmasCurso: await firmasDelCurso(tx, empresaId, avance.capacitacionId),
     });
     await tx.avanceCapacitacion.update({
@@ -171,6 +172,7 @@ export async function emitirCertificado(
     nota: number;
     aprobadoEn: Date;
     identidad: IdentidadCertificado;
+    avisarLiberacion?: boolean;
     firmasCurso?: FirmaCertificado[];
   },
 ) {
@@ -242,6 +244,18 @@ export async function emitirCertificado(
             ),
         })),
       });
+  }
+  if (entrada.avisarLiberacion) {
+    await tx.notificacion.create({
+      data: {
+        empresaId: usuario.empresa.id,
+        usuarioId: entrada.usuarioId,
+        tipo: 'CERTIFICADO_LIBERADO',
+        titulo: 'Tu certificado está disponible',
+        mensaje: `Ya puedes consultar el certificado de «${entrada.capacitacionTitulo}» en Mi progreso y constancias.`,
+        capacitacionId: entrada.capacitacionId,
+      },
+    });
   }
   return certificado.codigo;
 }

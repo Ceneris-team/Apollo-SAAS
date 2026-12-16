@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { RefreshCw } from 'lucide-react'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { Button } from '../../../shared/components/ui/Button'
-import { StatusBadge } from '../../../shared/components/ui/DataDisplay'
+import { Pastilla, StatusBadge } from '../../../shared/components/ui/DataDisplay'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
@@ -218,6 +218,8 @@ export function ResultadosCurso({
                             >
                               Reemitir certificado
                             </Button>
+                          ) : p.certificadoRetenido ? (
+                            <Pastilla tono="aviso">Retenido</Pastilla>
                           ) : (
                             '—'
                           )}

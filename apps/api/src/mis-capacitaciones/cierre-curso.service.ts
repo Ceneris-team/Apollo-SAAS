@@ -284,6 +284,7 @@ export class CierreCursoService {
           ...usuario,
           ...resultado,
           aprobado: !!aprobadoEn,
+          certificadoRetenido: !!aprobadoEn && !resultado.certificadoCodigo,
           completadoEn: (completadoEn ?? aprobadoEn)?.toISOString() ?? null,
         })),
       };
@@ -417,6 +418,7 @@ export class CierreCursoService {
             nota: anterior.certificadoGanadoNota ?? anterior.mejorNota!,
             aprobadoEn: anterior.certificadoGanadoEn ?? anterior.aprobadoEn,
             identidad: titular,
+            avisarLiberacion: true,
             firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
           });
           await tx.avanceCapacitacion.update({
@@ -600,6 +602,7 @@ export class CierreCursoService {
             nota: anterior?.certificadoGanadoNota ?? mejorNota,
             aprobadoEn: anterior?.certificadoGanadoEn ?? aprobadoEn,
             identidad: titular,
+            avisarLiberacion: !!anterior?.certificadoGanadoEn,
             firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
           });
         }

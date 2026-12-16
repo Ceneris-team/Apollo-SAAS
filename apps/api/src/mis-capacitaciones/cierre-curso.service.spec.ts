@@ -71,6 +71,7 @@ test('resume las evaluaciones de la empresa y pagina los resultados registrados'
         intentosUsados: 1,
         completadoEn: finalizacion.toISOString(),
         aprobado: true,
+        certificadoRetenido: true,
       },
     ],
   });
@@ -313,6 +314,7 @@ describe('finalizar y el certificado', () => {
         }),
       },
       certificado: { create: jest.fn().mockResolvedValue({ codigo: 'nuevo-codigo' }) },
+      notificacion: { create: jest.fn() },
     };
     const db = {
       $transaction: (fn: (t: typeof tx) => unknown) => fn(tx),

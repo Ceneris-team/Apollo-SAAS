@@ -28,7 +28,8 @@ import type { BorradorJuego } from '../player/juegos/JuegoTrabajadorPage'
 import type { RespuestasPantalla } from '../admin/capacitaciones/PantallaCursoPage'
 import { Modal } from '../../shared/components/ui/Modal'
 import { CargaContenido } from '../../shared/components/ui/Carga'
-import { apiFetch, obtenerUsuarioSesion, RUTA_PERFIL } from '../../shared/lib/sesion'
+import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
+import { EnlaceIdentidadCertificado } from './EnlaceIdentidadCertificado'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { preguntasApi } from '../preguntas/preguntas'
 import './curso-flotante.css'
@@ -631,9 +632,7 @@ function Reproductor({
               </a>
             ) : (
               cierre.aprobada && (
-                <a className="curso-boton curso-boton-principal" href={`${RUTA_PERFIL}#seguridad`}>
-                  Verificar identidad
-                </a>
+                <EnlaceIdentidadCertificado className="curso-boton curso-boton-principal" />
               )
             )}
             <button type="button" className="curso-boton" onClick={cerrar}>

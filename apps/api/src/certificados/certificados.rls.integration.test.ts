@@ -424,6 +424,10 @@ describe('certificados inmutables (PostgreSQL)', () => {
             data: { empresaId, capacitacionId: curso.id, usuarioId },
           });
           const cierre = new CierreCursoService(prisma!);
+          const resultados = await cierre.resultados(admin, curso.id, 1);
+          expect(resultados.trabajadores).toMatchObject([
+            { id: usuarioId, aprobado: true, certificadoRetenido: true, certificadoCodigo: null },
+          ]);
           for (let i = 0; i < 2; i++) {
             await cierre.reactivar(admin, curso.id, usuarioId);
           }
@@ -493,6 +497,15 @@ describe('certificados inmutables (PostgreSQL)', () => {
         });
       }
       expect(await tx.certificado.count({ where: { usuarioId } })).toBe(3);
+      const avisos = await tx.notificacion.findMany({
+        where: { empresaId, usuarioId, tipo: 'CERTIFICADO_LIBERADO' },
+        select: { capacitacionId: true, titulo: true, leidaEn: true },
+      });
+      expect(avisos).toHaveLength(2);
+      expect(new Set(avisos.map((n) => n.capacitacionId)).size).toBe(2);
+      for (const aviso of avisos) {
+        expect(aviso).toMatchObject({ titulo: 'Tu certificado está disponible', leidaEn: null });
+      }
 
       await tx.usuario.update({ where: { id: usuarioId }, data: { nombres: 'Otra persona' } });
       expect(await identidadVerificada(tx, empresaId, usuarioId)).toBeNull();

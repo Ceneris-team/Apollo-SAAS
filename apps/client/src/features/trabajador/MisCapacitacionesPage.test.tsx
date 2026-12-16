@@ -145,5 +145,5 @@ test('DEF-134: la constancia conserva la nota y la fecha si el curso se reactiva
   const fila = within(enlace.closest('tr')!)
   expect(fila.getByText('Bloqueo y etiquetado')).toBeTruthy()
   expect(fila.getByText('18')).toBeTruthy()
-  expect(fila.getByText(/15.*dic/)).toBeTruthy()
+  expect(fila.getAllByText(/15.*dic/)).toHaveLength(2)
 })
