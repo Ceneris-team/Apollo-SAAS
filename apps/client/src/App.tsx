@@ -6,6 +6,7 @@ import { PreguntasPage } from './features/preguntas/PreguntasPage'
 import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
 import { CursoModulosPage } from './features/trabajador/CursoModulosPage'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
+import { MatrizPuestosPage } from './features/admin/capacitaciones/MatrizPuestosPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
@@ -151,6 +152,8 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       return <AdminDashboard />
     case '/admin/capacitaciones':
       return <CapacitacionesPage />
+    case '/admin/capacitaciones/matriz-puestos':
+      return <MatrizPuestosPage />
     case '/admin/firmas':
       return <FirmasPage key="admin" rol="ADMINISTRADOR_EMPRESA" />
     case '/admin/contenido-ia':

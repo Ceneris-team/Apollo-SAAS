@@ -33,7 +33,10 @@ import {
 import { CapsulasController } from '../capsulas/capsulas.controller';
 import { PreguntasController } from '../preguntas/preguntas.controller';
 import { LimitesController, NotificacionesController } from '../limites/limites.controller';
-import { AsignacionesController } from '../capacitaciones/asignaciones/asignaciones.controller';
+import {
+  AsignacionesController,
+  MatrizPuestosController,
+} from '../capacitaciones/asignaciones/asignaciones.controller';
 import { MisCapacitacionesController } from '../mis-capacitaciones/mis-capacitaciones.controller';
 import { IntentosCursoController } from '../mis-capacitaciones/intentos-curso.controller';
 import { CertificadosController } from '../mis-capacitaciones/cierre-curso.service';
@@ -330,6 +333,8 @@ const matriz: Record<string, EntradaMatriz> = {
   'CatalogosController.crear': administrador,
   'AsignacionesController.listar': administrador,
   'AsignacionesController.guardar': administrador,
+  'MatrizPuestosController.listar': administrador,
+  'MatrizPuestosController.guardar': administrador,
 };
 
 const roles: Rol[] = ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'];
@@ -363,6 +368,7 @@ const controladores = [
   CargaUsuariosController,
   CatalogosController,
   AsignacionesController,
+  MatrizPuestosController,
 ] satisfies Type<unknown>[];
 
 const rutas = controladores.flatMap((controlador) =>

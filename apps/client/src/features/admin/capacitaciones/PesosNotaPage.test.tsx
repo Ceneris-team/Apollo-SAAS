@@ -8,11 +8,13 @@ import { PesosNotaPage } from './PesosNotaPage'
 import {
   completarA100,
   diferenciaPesos,
+  mensajeDeFallo,
   notaSimulada,
   pesosProporcionales,
   repartoIgual,
 } from './pesosNota'
 import { materialApi } from './subidaMaterial'
+import { navegarEnAplicacion } from '../../../shared/lib/navegacion'
 
 vi.mock('../../../shared/components/layout/AdminLayout', () => ({
   AdminLayout: ({ children }: { children: ReactNode }) => children,
@@ -36,6 +38,8 @@ const datos: PesosNotaDto = {
     { id: 'EVALUACION', tipo: 'EVALUACION', titulo: 'Evaluación final', elementos: 6 },
   ],
   pesos: null,
+  // Lo que calcula la API sin pesos guardados (cada pregunta y cada juego igual).
+  sinPesos: { v1: 10, j1: 30, EVALUACION: 60 },
   error: null,
 }
 
@@ -48,7 +52,7 @@ function abrir(respuesta: PesosNotaDto = datos) {
   )
 }
 
-test('sin pesos guardados propone el mismo reparto de hoy (cada pregunta igual)', () => {
+test('«Una pregunta, un mismo peso» reparte según las preguntas y elementos', () => {
   expect(pesosProporcionales(datos.actividades)).toEqual({ v1: '10', j1: '30', EVALUACION: '60' })
   expect(
     pesosProporcionales([
@@ -56,7 +60,7 @@ test('sin pesos guardados propone el mismo reparto de hoy (cada pregunta igual)'
       { id: 'b', tipo: 'VIDEO', titulo: 'B', elementos: 1 },
       { id: 'c', tipo: 'VIDEO', titulo: 'C', elementos: 1 },
     ]),
-  ).toEqual({ a: '33.33', b: '33.33', c: '33.34' })
+  ).toEqual({ a: '33,33', b: '33,33', c: '33,34' })
 })
 
 test('diferenciaPesos acepta coma decimal y rechaza valores no válidos', () => {
@@ -111,7 +115,7 @@ test('en una capacitación publicada los pesos son de solo lectura', async () =>
 })
 
 test('reparte en partes iguales sin perder centésimas y completa a 100 %', () => {
-  expect(repartoIgual(datos.actividades)).toEqual({ v1: '33.33', j1: '33.33', EVALUACION: '33.34' })
+  expect(repartoIgual(datos.actividades)).toEqual({ v1: '33,33', j1: '33,33', EVALUACION: '33,34' })
   expect(completarA100({ a: '40', b: '50' }, 'b')).toBe('60')
   expect(completarA100({ a: '70', b: '50' }, 'b')).toBe('30')
   // No hay nada que completar si ya suma 100 %, ni se puede si saldría de 0–100.
@@ -150,7 +154,9 @@ test('el simulador da la misma nota que el cálculo del servidor', () => {
 test('avisa si hay cambios sin guardar y permite descartarlos', async () => {
   abrir()
   const video = (await screen.findByLabelText('Video de bienvenida')) as HTMLInputElement
-  expect(screen.getByText(/^Sin guardar: hoy todas las preguntas pesan igual/)).toBeTruthy()
+  expect(
+    screen.getByText(/^Sin guardar: hoy cada pregunta y cada minijuego pesan igual/),
+  ).toBeTruthy()
   // El simulador ya no vive en la página: solo aparece al guardar.
   expect(screen.queryByText('Simulador de nota')).toBeNull()
   expect(screen.queryByLabelText('Aciertos en «Evaluación final»')).toBeNull()
@@ -214,4 +220,83 @@ test('al pulsar Guardar pesos se abre el simulador y solo guarda al confirmar', 
     }),
   )
   await waitFor(() => expect(screen.queryByText('Así quedaría la nota')).toBeNull())
+})
+
+test('DEF-142: sin pesos guardados muestra el reparto con el que calcula la API', async () => {
+  // Un juego vale como una pregunta: 1 pregunta del video, 1 juego y 6 de la evaluación.
+  abrir({ ...datos, sinPesos: { v1: 12.5, j1: 12.5, EVALUACION: 75 } })
+  const video = (await screen.findByLabelText('Video de bienvenida')) as HTMLInputElement
+  expect(video.value).toBe('12,5')
+  expect((screen.getByLabelText('Ordena los pasos') as HTMLInputElement).value).toBe('12,5')
+  expect((screen.getByLabelText('Evaluación final') as HTMLInputElement).value).toBe('75')
+  expect(screen.queryByText('Cambios sin guardar')).toBeNull()
+})
+
+test('DEF-144: «Volver a pesos iguales» pide confirmación antes de borrar', async () => {
+  abrir({ ...datos, pesos: { v1: 20, j1: 20, EVALUACION: 60 } })
+  fireEvent.click(await screen.findByRole('button', { name: 'Volver a pesos iguales' }))
+  expect(await screen.findByText('¿Volver a pesos iguales?')).toBeTruthy()
+  vi.mocked(materialApi).mockClear()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
+  await waitFor(() => expect(screen.queryByText('¿Volver a pesos iguales?')).toBeNull())
+  expect(materialApi).not.toHaveBeenCalled()
+
+  vi.mocked(materialApi).mockResolvedValue(datos)
+  fireEvent.click(screen.getByRole('button', { name: 'Volver a pesos iguales' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Borrar pesos' }))
+  await waitFor(() =>
+    expect(materialApi).toHaveBeenCalledWith('/api/capacitaciones/curso/pesos-nota', 'PUT', {
+      pesos: null,
+      redondeo: 'DOS_DECIMALES',
+    }),
+  )
+})
+
+test('DEF-145: con cambios sin guardar avisa antes de ir a otra pestaña', async () => {
+  window.history.replaceState(null, '', '/supervisor/capacitaciones/curso/nota')
+  const confirmar = vi.spyOn(window, 'confirm')
+  abrir()
+  const video = await screen.findByLabelText('Video de bienvenida')
+
+  // Sin cambios se navega sin preguntar.
+  navegarEnAplicacion('/supervisor/capacitaciones/curso/preguntas')
+  expect(confirmar).not.toHaveBeenCalled()
+  window.history.replaceState(null, '', '/supervisor/capacitaciones/curso/nota')
+
+  fireEvent.change(video, { target: { value: '0' } })
+  confirmar.mockReturnValue(false)
+  navegarEnAplicacion('/supervisor/capacitaciones/curso/preguntas')
+  expect(confirmar).toHaveBeenCalledWith(expect.stringMatching(/cambios sin guardar/))
+  expect(window.location.pathname).toBe('/supervisor/capacitaciones/curso/nota')
+
+  confirmar.mockReturnValue(true)
+  navegarEnAplicacion('/supervisor/capacitaciones/curso/preguntas')
+  expect(window.location.pathname).toBe('/supervisor/capacitaciones/curso/preguntas')
+  confirmar.mockRestore()
+})
+
+test('DEF-147: los pesos se muestran y se escriben con coma decimal', async () => {
+  abrir({ ...datos, sinPesos: { v1: 12.5, j1: 12.5, EVALUACION: 75 } })
+  const video = (await screen.findByLabelText('Video de bienvenida')) as HTMLInputElement
+  expect(video.value).toBe('12,5')
+  expect(screen.getAllByText('vale hasta 2,5 pts')).toHaveLength(2)
+  fireEvent.change(video, { target: { value: '7.5' } })
+  expect(video.value).toBe('7,5')
+  fireEvent.click(screen.getByRole('button', { name: 'Poner el resto en Evaluación final' }))
+  expect((screen.getByLabelText('Evaluación final') as HTMLInputElement).value).toBe('80')
+})
+
+test('DEF-148: un fallo de conexión se avisa en español', async () => {
+  vi.mocked(materialApi).mockRejectedValue(new TypeError('Failed to fetch'))
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <PesosNotaPage cursoId="curso" />
+    </QueryClientProvider>,
+  )
+  expect(await screen.findByText(/No se pudo conectar con el servidor|Sin conexión/)).toBeTruthy()
+  expect(screen.queryByText(/Failed to fetch/)).toBeNull()
+  expect(mensajeDeFallo(new Error('Los pesos deben sumar 100 %.'))).toBe(
+    'Los pesos deben sumar 100 %.',
+  )
 })

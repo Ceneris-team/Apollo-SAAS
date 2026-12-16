@@ -30,7 +30,12 @@ import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { recalcularNotaDesdeEvento } from './nota-eventos';
 import { videosConPreguntasPendientes } from './preguntas-video';
-import { ACTIVIDAD_EVALUACION, leerPesos, notaSobreVeinte } from '../capacitaciones/pesos-nota';
+import {
+  ACTIVIDAD_EVALUACION,
+  leerPesos,
+  notaSobreVeinte,
+  pesosDelIntento,
+} from '../capacitaciones/pesos-nota';
 import {
   examenSchema,
   examenVigente,
@@ -776,7 +781,8 @@ export class CierreCursoService {
         mejorNotaAnterior: anterior?.mejorNota ?? 0,
         aportes,
         actividades: Array.from(porActividad, ([id, aciertos]) => ({ id, aciertos })),
-        pesos: leerPesos(curso.pesosNota),
+        // Pesos aplicados: los guardados o, sin ellos, el reparto que muestra la pantalla.
+        pesos: pesosDelIntento(leerPesos(curso.pesosNota), curso.capsulas, porActividad),
         redondeo: curso.redondeoNota,
       };
       const mejorNota = recalcularNotaDesdeEvento(datos);

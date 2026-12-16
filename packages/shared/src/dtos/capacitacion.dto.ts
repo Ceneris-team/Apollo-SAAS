@@ -53,8 +53,10 @@ export interface PesosNotaDto {
   notaMinima: number
   redondeo: RedondeoNota
   actividades: ActividadCalificableDto[]
-  /** Porcentaje por actividad; null: todas las preguntas y elementos de juego pesan igual. */
+  /** Porcentaje por actividad; null: cada pregunta y cada juego pesa igual (`sinPesos`). */
   pesos: Record<string, number> | null
+  /** Porcentaje que tiene hoy cada actividad sin pesos guardados: lo que calcula la API. */
+  sinPesos: Record<string, number>
   /** Por qué los pesos guardados ya no sirven (cambiaron las actividades). */
   error: string | null
 }
@@ -62,4 +64,20 @@ export interface PesosNotaDto {
 export interface GuardarPesosNotaDto {
   pesos: Record<string, number> | null
   redondeo: RedondeoNota
+}
+export interface MatrizPuestosDto {
+  capacitaciones: { id: string; titulo: string }[]
+  puestos: {
+    id: string
+    nombre: string
+    area: string | null
+    disponible: boolean
+    obligatorias: string[]
+  }[]
+}
+
+export interface CambioMatrizPuestosDto {
+  puestoId: string
+  capacitacionId: string
+  obligatoria: boolean
 }
