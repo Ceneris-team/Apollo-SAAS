@@ -19,7 +19,11 @@
   - la **evaluación final**: las preguntas del banco sin cápsula (clave `EVALUACION`). Con HU-53 son las del examen; el peso no cambia.
 - Dentro de una actividad, cada pregunta o elemento del juego pesa igual.
 - **Peso 0** está permitido (la actividad se completa pero no suma).
-- **Sin pesos guardados** (todas las capacitaciones existentes) se usa la fórmula anterior: cada pregunta y cada juego pesa igual. La pantalla propone ese mismo reparto en porcentajes. «Volver a pesos iguales» borra los pesos.
+- **Sin pesos guardados** (todas las capacitaciones existentes) cada pregunta y cada juego pesa igual (un juego vale como una pregunta, tenga los elementos que tenga; la evaluación cuenta las preguntas que se sortean). Ese reparto (`repartoSinPesos`) es una sola regla: la API lo devuelve en `sinPesos`, la pantalla lo muestra tal cual y el cierre del curso califica con él (`pesosDelIntento`), así la nota coincide con lo que se ve (DEF-142).
+- **Volver a pesos iguales** borra los pesos guardados después de confirmarlo (DEF-144).
+- **Actividad sin calificar en el intento** (p. ej. el juego se cambió a un visor de documento): no regala su peso; la nota se calcula solo con las actividades calificadas, sobre la suma de sus pesos. Si ninguna actividad con peso se calificó, se usa el reparto sin pesos (DEF-143).
+- **Cambios sin guardar:** se pide confirmar antes de salir por otra pestaña del curso, el menú, las migas, «Atrás», o al cerrar o recargar (DEF-145, `useAvisoAlSalir`).
+- **Pantalla:** en el celular el nombre de cada actividad va en su propia línea y los controles debajo (DEF-146); los pesos se muestran y escriben con coma decimal (DEF-147); un fallo de conexión se avisa en español (DEF-148).
 - **Quién y cuándo:** administrador (cualquier capacitación de su empresa) y supervisor (solo las que creó); solo en borrador u observada, igual que la nota mínima.
 - **Si las actividades cambian** después de guardar (se agrega un juego, una pregunta a un video, etc.), la pantalla avisa y propone un reparto nuevo, y la revisión del curso lo marca como pendiente: no se puede publicar hasta corregirlo.
 - **Redondeo configurable** (pendiente de definir con el cliente):
