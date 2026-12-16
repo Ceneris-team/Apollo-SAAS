@@ -4,6 +4,7 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
@@ -13,11 +14,15 @@ import {
   eleccionValida,
   esCorrecta,
   filtroIntento,
+  llegoAPregunta,
   preguntasResueltas,
   type OpcionGuardada,
 } from './preguntas-video';
+import { registrarManipulacion } from './manipulacion';
 
 export const MSJ_ELECCION_INVALIDA = 'Selecciona opciones válidas para esta pregunta.';
+export const MSJ_PREGUNTA_NO_ALCANZADA =
+  'Todavía no se registra que el video llegó a esta pregunta. Espera unos segundos y vuelve a intentarlo.';
 
 /**
  * HU-46: preguntas dentro del video del trabajador. El trabajador nunca recibe
@@ -61,7 +66,9 @@ export class PreguntasVideoService {
   /**
    * CA2 y CA3: corrige la respuesta, devuelve la explicación (sin revelar la
    * correcta, D2) y registra el envío. Un reintento de red con la misma `clave`
-   * devuelve el mismo resultado sin duplicar el evento.
+   * devuelve el mismo resultado sin duplicar el evento. Si el video aún no llegó
+   * al segundo de la pregunta (avance validado), responde 422 sin corregir y deja
+   * el intento en la auditoría (APO-410, APO-411).
    */
   async responder(
     s: UsuarioSesion,
@@ -88,9 +95,9 @@ export class PreguntasVideoService {
     const opciones = pregunta.opciones as unknown as OpcionGuardada[];
     if (!eleccionValida(pregunta.tipo, opciones, entrada.opciones))
       throw new BadRequestException(MSJ_ELECCION_INVALIDA);
-    const correcta = esCorrecta(opciones, entrada.opciones);
+    const segundoPregunta = pregunta.segundo!;
 
-    return this.db.$transaction(async (tx) => {
+    const r = await this.db.$transaction(async (tx) => {
       // Serializa los envíos del trabajador a esta pregunta: el número de intento no se repite.
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`evento-pregunta:${s.id}:${preguntaId}`}, 0))`;
       const previo = await tx.eventoAprendizaje.findUnique({
@@ -106,6 +113,15 @@ export class PreguntasVideoService {
           numeroIntento: previo.numeroIntento,
         };
       }
+      // DEF-155: solo cuenta lo que el servidor validó del video, no lo que diga el cliente.
+      const avance = await tx.avanceCapsula.findUnique({
+        where: { usuarioId_capsulaId: { usuarioId: s.id, capsulaId } },
+        select: { segundoMaximo: true },
+      });
+      const validado = avance?.segundoMaximo ?? c.fragmento.inicioSeg;
+      if (!llegoAPregunta(validado, segundoPregunta))
+        return { adelantada: true as const, validado };
+      const correcta = esCorrecta(opciones, entrada.opciones);
       const anteriores = await tx.eventoAprendizaje.count({
         where: {
           usuarioId: s.id,
@@ -126,7 +142,7 @@ export class PreguntasVideoService {
           opcionesElegidas: [...entrada.opciones].sort(),
           correcta,
           numeroIntento: anteriores + 1,
-          segundoVideo: pregunta.segundo,
+          segundoVideo: segundoPregunta,
           versionPreguntas: c.curso.versionPreguntas,
           enunciado: pregunta.enunciado,
         },
@@ -134,5 +150,20 @@ export class PreguntasVideoService {
       });
       return { correcta, explicacion: pregunta.explicacion, numeroIntento: evento.numeroIntento };
     });
+    if (r.adelantada) {
+      await registrarManipulacion(this.db, {
+        empresaId: c.curso.empresaId,
+        usuarioId: s.id,
+        capacitacionId: cursoId,
+        capsulaId,
+        preguntaId,
+        tipo: 'RESPUESTA_ADELANTADA',
+        valorEnviado: segundoPregunta,
+        avanceValidado: r.validado,
+        ocurridoEn: new Date(),
+      });
+      throw new UnprocessableEntityException(MSJ_PREGUNTA_NO_ALCANZADA);
+    }
+    return r;
   }
 }

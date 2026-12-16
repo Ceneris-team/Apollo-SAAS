@@ -2,7 +2,6 @@ import {
   BadRequestException,
   ForbiddenException,
   Injectable,
-  Logger,
   NotFoundException,
   UnprocessableEntityException,
 } from '@nestjs/common';
@@ -14,7 +13,8 @@ import {
 } from '../capacitaciones/acceso';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { validarAvance, type EstadoAvance, type Fragmento } from './avance-video';
+import { saldoTrasAvance, validarAvance, type EstadoAvance, type Fragmento } from './avance-video';
+import { registrarManipulacion } from './manipulacion';
 import {
   limitarPorPregunta,
   MARGEN_PREGUNTA_SEG,
@@ -31,6 +31,7 @@ type FilaAvance = {
   segundo_maximo: number;
   ultimo_reporte_en: Date | null;
   completada_en: Date | null;
+  saldo_seg: number;
 };
 
 /**
@@ -102,8 +103,6 @@ export async function contextoVideoTrabajador(
  */
 @Injectable()
 export class AvanceVideoService {
-  private readonly log = new Logger(AvanceVideoService.name);
-
   constructor(private readonly db: PrismaService) {}
 
   private contexto(s: UsuarioSesion, cursoId: string, capsulaId: string) {
@@ -136,7 +135,8 @@ export class AvanceVideoService {
 
   /**
    * CA2: registra la posición informada por el reproductor. Si avanza más de lo
-   * que permite el tiempo real transcurrido, responde 422 y no guarda nada.
+   * que permite el tiempo real transcurrido, responde 422, no reconoce el avance
+   * y deja el intento en la auditoría (APO-411).
    */
   async registrar(
     s: UsuarioSesion,
@@ -146,7 +146,7 @@ export class AvanceVideoService {
     ahora = new Date(),
   ) {
     if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
-    return this.db.$transaction(async (tx) => {
+    const r = await this.db.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, s.id, cursoId);
       const c = await contextoVideoTrabajador(tx, s, cursoId, capsulaId);
       if (!c.registra)
@@ -166,7 +166,7 @@ export class AvanceVideoService {
       });
       // Bloquea la fila: dos pestañas no pueden validar a la vez sobre el mismo máximo.
       const [fila] = await tx.$queryRaw<FilaAvance[]>`
-        SELECT segundo_maximo, ultimo_reporte_en, completada_en
+        SELECT segundo_maximo, ultimo_reporte_en, completada_en, saldo_seg
         FROM avances_capsula
         WHERE usuario_id = ${s.id}::uuid AND capsula_id = ${capsulaId}::uuid
         FOR UPDATE`;
@@ -175,6 +175,7 @@ export class AvanceVideoService {
         segundoMaximo: Number(fila.segundo_maximo),
         ultimoReporteEn: fila.ultimo_reporte_en,
         completadaEn: fila.completada_en,
+        saldoSeg: Number(fila.saldo_seg),
       };
       // HU-46: sin responder sus preguntas, un video ya completo deja de contar como tal.
       const pendiente = await segundoPrimeraPendiente(tx, s.id, capsulaId, c.intentoDesde);
@@ -188,16 +189,17 @@ export class AvanceVideoService {
       if (r.tipo === 'fuera_de_rango')
         throw new BadRequestException('La posición del video no es válida.');
       if (r.tipo === 'rechazado') {
-        this.log.warn(
-          `Avance de video rechazado: usuario=${s.id} capsula=${capsulaId} ` +
-            `informado=${segundo} validado=${r.segundoMaximo}`,
-        );
-        // Lanzar dentro de la transacción la deshace: el rechazo no deja rastro en la tabla.
-        throw new UnprocessableEntityException({
-          statusCode: 422,
-          message: MSJ_AVANCE_RECHAZADO,
-          segundoMaximo: r.segundoMaximo,
+        // No se reconoce el avance, pero el reloj del saldo queda en marcha: así un
+        // reproductor que se resincroniza puede seguir sumando lo que de verdad ve.
+        await tx.avanceCapsula.update({
+          where: { usuarioId_capsulaId: { usuarioId: s.id, capsulaId } },
+          data: { ultimoReporteEn: ahora, saldoSeg: r.saldoSeg },
         });
+        return {
+          rechazado: true as const,
+          empresaId: c.curso.empresaId,
+          segundoMaximo: r.segundoMaximo,
+        };
       }
       if (vigente) return { segundoMaximo: r.segundoMaximo, completada: true };
       // HU-46 (CA1): sin responder la pregunta, el avance no pasa de ella ni completa el video.
@@ -207,6 +209,7 @@ export class AvanceVideoService {
         where: { usuarioId_capsulaId: { usuarioId: s.id, capsulaId } },
         data: {
           ultimoReporteEn: ahora,
+          saldoSeg: saldoTrasAvance(r.saldoSeg, estado.segundoMaximo, a.segundoMaximo),
           ...(a.cambio ? { segundoMaximo: a.segundoMaximo } : {}),
           ...(a.completada ? { completadaEn: ahora } : {}),
         },
@@ -229,9 +232,31 @@ export class AvanceVideoService {
           },
         });
       }
-      if (estado.ultimoReporteEn === null) await this.marcarIniciado(tx, s.id, cursoId, ahora);
+      // Primer reporte o primer avance real (un rechazo previo pudo arrancar el reloj).
+      const primerAvance = a.cambio && estado.segundoMaximo <= fragmento.inicioSeg;
+      if (estado.ultimoReporteEn === null || primerAvance)
+        await this.marcarIniciado(tx, s.id, cursoId, ahora);
       return { segundoMaximo: a.segundoMaximo, completada: a.completada };
     });
+    if (r.rechazado) {
+      // Fuera de la transacción: la evidencia queda aunque se responda con error.
+      await registrarManipulacion(this.db, {
+        empresaId: r.empresaId,
+        usuarioId: s.id,
+        capacitacionId: cursoId,
+        capsulaId,
+        tipo: 'AVANCE_VIDEO',
+        valorEnviado: segundo,
+        avanceValidado: r.segundoMaximo,
+        ocurridoEn: ahora,
+      });
+      throw new UnprocessableEntityException({
+        statusCode: 422,
+        message: MSJ_AVANCE_RECHAZADO,
+        segundoMaximo: r.segundoMaximo,
+      });
+    }
+    return r;
   }
 
   /** HU-44: ver el primer video cuenta como capacitación iniciada («En curso»). */
