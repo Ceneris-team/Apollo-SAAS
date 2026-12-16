@@ -193,6 +193,10 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
+  'IntentosCursoController.habilitarIntento': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
   'IntentosCursoController.reemitir': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },

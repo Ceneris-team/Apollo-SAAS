@@ -80,6 +80,7 @@ type Recorrido = {
   versionRecorrido?: string
   intento?: string
   puedeReintentar?: boolean
+  reintentarDesde?: string
 }
 const sinProgreso: Progreso = { completadas: [], respuestas: {} }
 const opcionesIniciales = { permitirRetroceder: true, permitirRepetirJuegos: false }
@@ -192,6 +193,7 @@ function Reproductor({
     codigo: string | null
     certificadoRetenido?: boolean
     puedeReintentar?: boolean
+    reintentarDesde?: string
   }>()
   const [guardandoCierre, setGuardandoCierre] = useState(false)
   const [errorCierre, setErrorCierre] = useState('')
@@ -530,6 +532,16 @@ function Reproductor({
     </button>
   )
 
+  /** HU-54: mientras corre la espera entre intentos se avisa desde cuándo, sin botón. */
+  function accionReintentar(desde?: string) {
+    if (!desde || Date.parse(desde) <= Date.now()) return botonReintentar
+    const fecha = new Date(desde).toLocaleString('es-PE', {
+      dateStyle: 'short',
+      timeStyle: 'short',
+    })
+    return <p role="status">Podrás empezar un nuevo intento desde el {fecha}.</p>
+  }
+
   return (
     <Modal
       abierto
@@ -623,7 +635,7 @@ function Reproductor({
             aria-label="Acciones al finalizar el curso"
             className="flex flex-wrap justify-center gap-3"
           >
-            {cierre.puedeReintentar && botonReintentar}
+            {cierre.puedeReintentar && accionReintentar(cierre.reintentarDesde)}
             {cierre.codigo ? (
               <a
                 className="curso-boton curso-boton-principal"
@@ -650,7 +662,7 @@ function Reproductor({
         <section className="space-y-4 py-6 text-center">
           <h2 className="text-2xl font-semibold">Nuevo intento del curso</h2>
           <p>Vuelve a responder las preguntas y completa las actividades desde el inicio.</p>
-          {botonReintentar}
+          {accionReintentar(recorrido.reintentarDesde)}
           {errorCierre && <p role="alert">{errorCierre}</p>}
         </section>
       ) : error ? (

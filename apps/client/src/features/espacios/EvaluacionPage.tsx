@@ -23,6 +23,9 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
     // HU-53: vacío = todas las preguntas del banco en cada intento.
     const cantidad = String(datos.get('preguntas') ?? '').trim()
     const preguntasEvaluacion = cantidad ? Number(cantidad) : null
+    // HU-54: intentos por trabajador y horas de espera entre ellos (0: sin espera).
+    const intentos = Number(datos.get('intentos'))
+    const esperaIntentosHoras = Number(datos.get('espera') || 0)
     setGuardando(true)
     setError('')
     setExito(false)
@@ -31,7 +34,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
         await apiFetch(`/api/capacitaciones/${curso.id}/evaluacion`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ notaMinima, preguntasEvaluacion }),
+          body: JSON.stringify({ notaMinima, preguntasEvaluacion, intentos, esperaIntentosHoras }),
         }),
       )
       setExito(true)
@@ -85,6 +88,39 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
             onChange={() => setExito(false)}
           />
         </Field>
+        <Field id={`intentos-${curso.id}`} label="Intentos permitidos">
+          <input
+            id={`intentos-${curso.id}`}
+            name="intentos"
+            type="number"
+            step="1"
+            min={1}
+            max={100}
+            required
+            readOnly={!editable}
+            disabled={guardando}
+            defaultValue={curso.intentos}
+            className={`${claseControl} w-28`}
+            onChange={() => setExito(false)}
+          />
+        </Field>
+        <Field id={`espera-${curso.id}`} label="Espera entre intentos (horas)">
+          <input
+            id={`espera-${curso.id}`}
+            name="espera"
+            type="number"
+            step="1"
+            min={0}
+            max={720}
+            placeholder="0"
+            aria-describedby={`espera-ayuda-${curso.id}`}
+            readOnly={!editable}
+            disabled={guardando}
+            defaultValue={curso.esperaIntentosHoras ?? 0}
+            className={`${claseControl} w-28`}
+            onChange={() => setExito(false)}
+          />
+        </Field>
         {editable && (
           <Button type="submit" cargando={guardando}>
             Guardar evaluación
@@ -101,6 +137,11 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
       <p id={`preguntas-ayuda-${curso.id}`} className="text-sm text-ds-text-secondary">
         En cada intento se sortean esas preguntas del banco, distintas a las del intento anterior
         cuando el banco alcanza. Déjalo vacío para usar todas, en otro orden.
+      </p>
+      <p id={`espera-ayuda-${curso.id}`} className="text-sm text-ds-text-secondary">
+        Al agotar los intentos el trabajador ya no puede rendir la evaluación. Tras un intento
+        desaprobado espera esas horas antes del siguiente (0: sin espera). Puedes habilitar un
+        intento adicional desde «Reactivar curso».
       </p>
       {!editable && (
         <p className="text-sm text-ds-text-secondary">
@@ -131,7 +172,7 @@ export function EvaluacionPage() {
     <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Evaluación">
       <PageHeader
         titulo="Evaluación"
-        descripcion="Configura la nota mínima y las preguntas de la evaluación final de tus capacitaciones."
+        descripcion="Configura la nota mínima, las preguntas, los intentos y la espera entre intentos de la evaluación final de tus capacitaciones."
       />
       {error ? (
         <Alerta>{error}</Alerta>

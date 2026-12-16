@@ -656,6 +656,9 @@ model Capacitacion {
   pesosNota             Json?                    @map("pesos_nota")
   redondeoNota          RedondeoNota             @default(DOS_DECIMALES) @map("redondeo_nota")
   intentos              Int
+  /// HU-54: horas que el trabajador espera tras un intento desaprobado antes de
+  /// empezar otro. 0: sin espera.
+  esperaIntentosHoras   Int                      @default(0) @map("espera_intentos_horas")
   /// HU-53: preguntas sueltas que se sortean en cada intento de la evaluación
   /// final. Null: todas las del banco (en otro orden en cada intento).
   preguntasEvaluacion   Int?                     @map("preguntas_evaluacion")

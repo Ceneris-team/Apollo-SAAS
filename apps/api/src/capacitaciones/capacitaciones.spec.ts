@@ -166,3 +166,23 @@ describe('HU-53: preguntas por intento de la evaluación final', () => {
     expect(updateMany.mock.calls[0][0].data).toEqual({ notaMinima: 12 });
   });
 });
+
+describe('HU-54: intentos y espera entre intentos', () => {
+  const admin: UsuarioSesion = { ...sesion, id: 'admin', rol: 'ADMINISTRADOR_EMPRESA' };
+  const updateMany = jest.fn().mockResolvedValue({ count: 1 });
+  const service = new CapacitacionesService({
+    capacitacion: { updateMany },
+  } as unknown as PrismaService);
+  beforeEach(() => jest.clearAllMocks());
+
+  it('guarda el número de intentos y las horas de espera con la evaluación', async () => {
+    await expect(
+      service.evaluar(admin, 'curso', 14, undefined, { intentos: 3, esperaIntentosHoras: 24 }),
+    ).resolves.toEqual({ notaMinima: 14, intentos: 3, esperaIntentosHoras: 24 });
+    expect(updateMany.mock.calls[0][0].data).toEqual({
+      notaMinima: 14,
+      intentos: 3,
+      esperaIntentosHoras: 24,
+    });
+  });
+});
