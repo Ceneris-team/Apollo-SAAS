@@ -1,18 +1,15 @@
+import type { FirmasPredeterminadasDto } from '@apollo/shared/src/dtos/firmas.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
 
 /** HU-57 (APO-262): firmantes y vista previa de la plantilla del certificado. */
-
-export type Firmante = {
-  nombre: string
-  cargo: string | null
-  imagenSha256: string | null
-}
 
 const BASE = '/api/configuracion-certificado'
 
 async function leer<T>(respuesta: Response): Promise<T> {
   const cuerpo = await respuesta.json().catch(() => null)
   if (!respuesta.ok) {
+    if (respuesta.status >= 500)
+      throw new Error('No se pudo completar la operación. Vuelve a intentarlo.')
     const mensaje = cuerpo?.message
     throw new Error(
       Array.isArray(mensaje)
@@ -24,32 +21,21 @@ async function leer<T>(respuesta: Response): Promise<T> {
 }
 
 export async function listarFirmantes() {
-  return leer<{ firmantes: Firmante[]; maximo: number }>(await apiFetch(`${BASE}/firmantes`))
+  return leer<FirmasPredeterminadasDto>(await apiFetch(`${BASE}/firmantes`))
 }
 
-export async function guardarFirmantes(firmantes: Firmante[]) {
-  return leer<{ firmantes: Firmante[]; maximo: number }>(
+export async function guardarFirmantes(firmaIds: string[]) {
+  return leer<FirmasPredeterminadasDto>(
     await apiFetch(`${BASE}/firmantes`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firmantes }),
+      body: JSON.stringify({ firmaIds }),
     }),
   )
 }
 
-export async function subirFirma(archivo: File) {
-  const datos = new FormData()
-  datos.append('imagen', archivo)
-  return leer<{ sha256: string; ancho: number; alto: number }>(
-    await apiFetch(`${BASE}/firmas`, { method: 'POST', body: datos }),
-  )
-}
-
-export const urlFirma = (sha256: string) => `${BASE}/firmas/${sha256}`
-
-/** PDF de la vista previa como URL local (blob) para mostrarlo o abrirlo. */
 export async function vistaPrevia() {
   const respuesta = await apiFetch(`${BASE}/vista-previa`)
   if (!respuesta.ok) await leer(respuesta)
-  return URL.createObjectURL(await respuesta.blob())
+  return respuesta.blob()
 }

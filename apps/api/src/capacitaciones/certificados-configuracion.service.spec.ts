@@ -34,7 +34,9 @@ test('rechaza la tercera firma por el endpoint y en el servicio', async () => {
 test('guarda dos firmas reutilizables de la empresa en el orden elegido', async () => {
   const tx = {
     $queryRaw: jest.fn().mockResolvedValue([{ fechaLimite: null }]),
-    firmaCertificado: { count: jest.fn().mockResolvedValue(2) },
+    firmaCertificado: {
+      findMany: jest.fn().mockResolvedValue([{ cargo: 'Gerencia' }, { cargo: 'Dirección' }]),
+    },
     capacitacion: { update: jest.fn() },
     firmaCapacitacion: { deleteMany: jest.fn(), createMany: jest.fn() },
   };
@@ -47,8 +49,9 @@ test('guarda dos firmas reutilizables de la empresa en el orden elegido', async 
   await expect(servicio.guardarConfiguracion(sesion, curso, undefined, datos)).resolves.toEqual(
     datos,
   );
-  expect(tx.firmaCertificado.count).toHaveBeenCalledWith({
-    where: { empresaId: sesion.empresaId, id: { in: datos.firmaIds } },
+  expect(tx.firmaCertificado.findMany).toHaveBeenCalledWith({
+    where: { empresaId: sesion.empresaId, id: { in: datos.firmaIds }, imagen: { not: null } },
+    select: { cargo: true },
   });
   expect(tx.firmaCapacitacion.createMany).toHaveBeenCalledWith({
     data: datos.firmaIds.map((firmaId, i) => ({

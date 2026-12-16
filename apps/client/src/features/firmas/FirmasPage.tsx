@@ -132,7 +132,7 @@ function Catalogo({ empresaId }: { empresaId?: string }) {
           <EmptyState
             icono={<Signature />}
             titulo="Aún no hay firmantes"
-            descripcion="Registra una firma para que esté disponible en la configuración de los cursos."
+            descripcion="Registra una firma para seleccionarla como predeterminada de la empresa o asignarla a un curso."
           />
         )}
         {Boolean(firmas?.length) && (
@@ -142,15 +142,27 @@ function Catalogo({ empresaId }: { empresaId?: string }) {
                 key={firma.id}
                 className="grid min-w-0 content-start gap-3 rounded-ds-card border border-ds-border p-4"
               >
-                <img
-                  className="h-20 w-full rounded-ds-control bg-white object-contain p-1"
-                  src={imagenFirmaUrl(firma.id, empresaId, dataUpdatedAt)}
-                  alt={`Firma de ${firma.nombre}`}
-                  loading="lazy"
-                />
+                {!firma.sinImagen && (
+                  <img
+                    className="h-20 w-full rounded-ds-control bg-white object-contain p-1"
+                    src={imagenFirmaUrl(firma.id, empresaId, dataUpdatedAt)}
+                    alt={`Firma de ${firma.nombre}`}
+                    loading="lazy"
+                  />
+                )}
                 <div className="min-w-0 break-words">
                   <h2 className="font-semibold">{firma.nombre}</h2>
-                  {firma.cargo && <p className="text-sm text-ds-text-secondary">{firma.cargo}</p>}
+                  {firma.cargo.trim() && (
+                    <p className="text-sm text-ds-text-secondary">{firma.cargo}</p>
+                  )}
+                  {(!firma.cargo.trim() || firma.sinImagen) && (
+                    <p className="text-sm text-ds-warning">
+                      Completa el cargo y la imagen para usar esta firma.
+                    </p>
+                  )}
+                  {firma.predeterminada && (
+                    <p className="text-sm text-ds-text-secondary">Predeterminada de la empresa</p>
+                  )}
                   <p className="text-sm text-ds-text-secondary">
                     {firma.cursos === 0
                       ? 'Sin cursos asignados'
@@ -165,7 +177,9 @@ function Catalogo({ empresaId }: { empresaId?: string }) {
                       setEdicion({
                         modo: 'editar',
                         firma,
-                        imagenActual: imagenFirmaUrl(firma.id, empresaId, dataUpdatedAt),
+                        imagenActual: firma.sinImagen
+                          ? undefined
+                          : imagenFirmaUrl(firma.id, empresaId, dataUpdatedAt),
                       })
                     }
                   >
@@ -174,8 +188,10 @@ function Catalogo({ empresaId }: { empresaId?: string }) {
                   <Button
                     variante="outline"
                     aria-label={`Eliminar firma de ${firma.nombre}`}
-                    disabled={firma.cursos > 0}
-                    aria-describedby={firma.cursos > 0 ? `en-uso-${firma.id}` : undefined}
+                    disabled={firma.cursos > 0 || firma.predeterminada}
+                    aria-describedby={
+                      firma.cursos > 0 || firma.predeterminada ? `en-uso-${firma.id}` : undefined
+                    }
                     onClick={() => {
                       setErrorEliminar('')
                       setParaEliminar(firma)
@@ -184,9 +200,11 @@ function Catalogo({ empresaId }: { empresaId?: string }) {
                     Eliminar
                   </Button>
                 </div>
-                {firma.cursos > 0 && (
+                {(firma.cursos > 0 || firma.predeterminada) && (
                   <p id={`en-uso-${firma.id}`} className="text-xs text-ds-text-secondary">
-                    Retírala de esos cursos para eliminarla.
+                    {firma.predeterminada
+                      ? 'Retira esta firma de las asignaciones antes de eliminarla.'
+                      : 'Retírala de esos cursos para eliminarla.'}
                   </p>
                 )}
               </li>

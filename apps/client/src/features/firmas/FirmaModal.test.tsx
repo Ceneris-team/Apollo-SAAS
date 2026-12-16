@@ -25,6 +25,7 @@ test('valida los campos y acepta la firma al arrastrar una imagen válida', asyn
   const guardarFirma = screen.getByRole('button', { name: 'Guardar firma' })
   fireEvent.click(guardarFirma)
   expect(screen.getByText('Ingresa el nombre del firmante.')).toBeTruthy()
+  expect(screen.getByText('Ingresa el cargo del firmante.')).toBeTruthy()
   expect(screen.getByText('Adjunta la imagen de la firma.')).toBeTruthy()
   expect(guardar).not.toHaveBeenCalled()
 
@@ -36,12 +37,15 @@ test('valida los campos y acepta la firma al arrastrar una imagen válida', asyn
   fireEvent.drop(zona, { dataTransfer: { files: [archivo] } })
   expect(screen.getByAltText('Vista previa de la firma').getAttribute('src')).toBe('blob:firma')
   fireEvent.click(guardarFirma)
+  expect(guardar).not.toHaveBeenCalled()
+  fireEvent.change(screen.getByLabelText('Cargo'), { target: { value: ' Dirección ' } })
+  fireEvent.click(guardarFirma)
 
   await waitFor(() => expect(cerrar).toHaveBeenCalledOnce())
   expect(guardar).toHaveBeenCalledWith({
     modo: 'crear',
     nombre: 'Ana Perú',
-    cargo: '',
+    cargo: 'Dirección',
     imagen: archivo,
   })
   unmount()
