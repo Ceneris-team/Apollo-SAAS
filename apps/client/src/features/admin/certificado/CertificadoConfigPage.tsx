@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { MAX_FIRMAS_CERTIFICADO } from '@apollo/schemas'
 import {
   ArrowDown,
   ArrowUp,
@@ -15,6 +16,7 @@ import { Button, IconButton } from '../../../shared/components/ui/Button'
 import { DataPanel, PageHeader } from '../../../shared/components/ui/DataDisplay'
 import { Alerta, Field } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
+import { abrirEnAplicacion } from '../../../shared/lib/navegacion'
 import { notify } from '../../../shared/lib/toast'
 import {
   guardarFirmantes,
@@ -25,7 +27,6 @@ import {
   type Firmante,
 } from './certificadoApi'
 
-const MAXIMO = 3
 const FIRMA_MAX_BYTES = 1024 * 1024
 
 type Fila = Firmante & { clave: string }
@@ -78,15 +79,22 @@ export function CertificadoConfigPage() {
   }, [])
 
   useEffect(() => {
+    let vigente = true
     void listarFirmantes()
       .then(({ firmantes }) => {
+        if (!vigente) return
         setFilas(firmantes.map(conClave))
         setGuardadas(JSON.stringify(firmantes.map(conClave).map(sinClave)))
       })
-      .catch((e) =>
-        setError(e instanceof Error ? e.message : 'No se pudieron cargar los firmantes.'),
-      )
+      .catch((e) => {
+        if (vigente) {
+          setError(e instanceof Error ? e.message : 'No se pudieron cargar los firmantes.')
+        }
+      })
     void cargarPrevia()
+    return () => {
+      vigente = false
+    }
   }, [cargarPrevia])
 
   useEffect(
@@ -159,13 +167,20 @@ export function CertificadoConfigPage() {
     <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Certificado">
       <PageHeader
         titulo="Certificado"
-        descripcion="Define quién firma los certificados que reciben tus trabajadores al aprobar una capacitación. El logo y los colores son los de tu empresa."
+        descripcion="Configura las firmas predeterminadas de la empresa. Se usan en los cursos que no tienen firmas propias."
+        accion={
+          <Button asChild variante="outline">
+            <a href="/admin/firmas" onClick={abrirEnAplicacion}>
+              Catálogo de firmantes
+            </a>
+          </Button>
+        }
       />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <DataPanel
-          titulo="Firmantes"
-          contador={filas ? `${filas.length} de ${MAXIMO}` : undefined}
+          titulo="Firmantes predeterminados"
+          contador={filas ? `${filas.length} de ${MAX_FIRMAS_CERTIFICADO}` : undefined}
           pie={
             <>
               <p className="text-[12px] text-ds-text-secondary">
@@ -336,15 +351,17 @@ export function CertificadoConfigPage() {
               )
             })}
 
-            {filas && filas.length < MAXIMO && (
+            {filas && (
               <Button
                 variante="outline"
                 className="self-start"
+                disabled={guardando || filas.length >= MAX_FIRMAS_CERTIFICADO}
                 onClick={() =>
-                  setFilas((lista) => [
-                    ...(lista ?? []),
-                    conClave({ nombre: '', cargo: null, imagenSha256: null }),
-                  ])
+                  setFilas((lista) =>
+                    lista && lista.length < MAX_FIRMAS_CERTIFICADO
+                      ? [...lista, conClave({ nombre: '', cargo: null, imagenSha256: null })]
+                      : lista,
+                  )
                 }
               >
                 <Plus aria-hidden />
