@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { apiFetch } from '../../shared/lib/sesion'
@@ -104,10 +104,21 @@ it('carga las tres fotos del mismo envío y exige un motivo antes de rechazar', 
   }
   await pulsar('Rechazar')
   const campo = screen.getByLabelText(/Motivo del rechazo/)
-  fireEvent.change(campo, { target: { value: '  ' } })
   const confirmar = screen.getByRole<HTMLButtonElement>('button', { name: 'Confirmar rechazo' })
   expect(confirmar.disabled).toBe(true)
-  fireEvent.change(campo, { target: { value: '  Reverso borroso.  ' } })
+  for (const invisible of ['  ', '\u3164', '\u200B', '\u0000']) {
+    fireEvent.change(campo, { target: { value: invisible } })
+    expect(confirmar.disabled).toBe(true)
+    screen.getByText(/al menos una letra o un número/)
+  }
+  fireEvent.change(campo, { target: { value: 'A'.repeat(2001) } })
+  expect(confirmar.disabled).toBe(true)
+  screen.getByText('2001 / 2000 caracteres')
+  screen.getByText(/no puede superar los 2000 caracteres/)
+  fireEvent.change(campo, { target: { value: 'A'.repeat(2000) } })
+  expect(confirmar.disabled).toBe(false)
+  screen.getByText('2000 / 2000 caracteres')
+  fireEvent.change(campo, { target: { value: '  Rever\u200Bso borroso.  ' } })
   fireEvent.click(confirmar)
   await waitFor(() => expect(revocar).toHaveBeenCalledTimes(3))
   const post = api.mock.calls.find(([, init]) => init?.method === 'POST')
@@ -118,6 +129,36 @@ it('carga las tres fotos del mismo envío y exige un motivo antes de rechazar', 
     motivoRechazo: 'Reverso borroso.',
   })
   expect(api.mock.lastCall![0]).toContain(base + '?')
+})
+
+it('muestra en español el error 413 del proxy al confirmar un rechazo', async () => {
+  bandeja()
+  await pulsar(/Revisar solicitud/)
+  await pulsar('Rechazar')
+  fireEvent.change(screen.getByLabelText(/Motivo del rechazo/), {
+    target: { value: 'Foto borrosa.' },
+  })
+  api.mockResolvedValueOnce(new Response('request entity too large', { status: 413 }))
+  await pulsar('Confirmar rechazo')
+  await screen.findByText(/no puede superar los 2000 caracteres/)
+})
+
+it('devuelve el foco a la misma foto al cerrar su ampliación con Escape o la X', async () => {
+  bandeja()
+  const revisar = await screen.findByRole('button', { name: /Revisar solicitud/ })
+  revisar.focus()
+  fireEvent.click(revisar)
+  for (const nombre of ['Anverso', 'Selfie']) {
+    const foto = await screen.findByRole('button', { name: 'Ampliar ' + nombre })
+    fireEvent.click(foto)
+    const ampliada = await screen.findByRole('dialog', { name: nombre })
+    const cerrar = within(ampliada).getByRole('button', { name: 'Cerrar' })
+    if (nombre === 'Anverso') fireEvent.keyDown(cerrar, { key: 'Escape' })
+    else fireEvent.click(cerrar)
+    await waitFor(() => expect(document.activeElement).toBe(foto))
+  }
+  await pulsar('Cerrar')
+  await waitFor(() => expect(document.activeElement).toBe(revisar))
 })
 
 it('confirma la aprobación sin motivo y bloquea un segundo intento ante un conflicto', async () => {
@@ -159,11 +200,11 @@ it('muestra la decisión, el motivo y quién revisó en modo de solo lectura', a
   }
   bandeja(item)
   await pulsar(/Ver detalle/)
-  await screen.findByText('Raúl Vega')
+  const quien = await screen.findByText('Raúl Vega')
   screen.getByText(/Foto borrosa/)
-  expect(
-    document.querySelector('time[datetime="' + item.verificacion.verificadoEn + '"]'),
-  ).toBeTruthy()
+  const fecha = quien.parentElement?.querySelector('time')
+  expect(fecha?.dateTime).toBe(item.verificacion.verificadoEn)
+  expect(quien.parentElement?.textContent).toBe('Revisado por Raúl Vega el ' + fecha?.textContent)
   expect(screen.queryByText('Rechazar')).toBeNull()
   expect(screen.queryByText('Aprobar')).toBeNull()
 })

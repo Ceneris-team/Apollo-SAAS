@@ -1,3 +1,4 @@
+import { MSJ_LIMITE_MOTIVO_RECHAZO_IDENTIDAD } from '@apollo/schemas'
 import { apiFetch } from '../../shared/lib/sesion'
 import { ErrorApi, leerRespuesta } from '../../shared/lib/respuestaApi'
 import type { EnvioIdentidad } from '../perfil/perfilApi'
@@ -79,6 +80,9 @@ export async function guardarDecision(solicitud: Solicitud, decision: Decision) 
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...referencia(solicitud), ...decision }),
   })
+  if (respuesta.status === 413 && decision.estado === 'RECHAZADA') {
+    throw new ErrorApi(413, MSJ_LIMITE_MOTIVO_RECHAZO_IDENTIDAD)
+  }
   await leerRespuesta(respuesta)
 }
 

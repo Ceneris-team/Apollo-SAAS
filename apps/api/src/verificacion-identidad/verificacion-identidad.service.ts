@@ -5,6 +5,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { validarMotivoRechazoIdentidad } from '@apollo/schemas';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import { AlmacenFotosIdentidad } from '../auth/almacen-fotos-identidad';
@@ -101,11 +102,9 @@ function referenciaFoto(
 function validarDecision(decision: DecisionIdentidad) {
   if (decision.estado === 'APROBADA') return { estado: decision.estado, motivoRechazo: null };
   if (decision.estado !== 'RECHAZADA') throw new BadRequestException('Decisión no válida.');
-  const motivo = decision.motivoRechazo;
-  if (typeof motivo !== 'string' || !motivo.trim()) {
-    throw new BadRequestException('Indica el motivo del rechazo para el trabajador.');
-  }
-  return { estado: decision.estado, motivoRechazo: motivo.trim() };
+  const { texto, error } = validarMotivoRechazoIdentidad(decision.motivoRechazo);
+  if (error) throw new BadRequestException(error);
+  return { estado: decision.estado, motivoRechazo: texto };
 }
 
 @Injectable()
