@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { MAX_FIRMAS_CERTIFICADO, z } from '@apollo/schemas';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
-import type { Prisma } from '../generated/prisma/client';
+import { bloquearDatosIdentidad } from '../auth/vigencia-identidad';
+import type { Certificado, Prisma } from '../generated/prisma/client';
 
 /**
  * Formato de las firmas guardadas. Los certificados emitidos antes de HU-56
@@ -42,21 +43,53 @@ export function bloquearEmisionCertificados(
   return tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${clave}, 0))`;
 }
 
-/**
- * HU-62 (CA1): regla obligatoria para todas las empresas. Solo permite emitir
- * el certificado si el trabajador tiene un envío de identidad aprobado en su
- * empresa; sin envío, pendiente o rechazado, el certificado queda retenido.
- */
+type IdentidadCertificado = Pick<
+  Certificado,
+  'nombreCompleto' | 'tipoDocumento' | 'numeroDocumento'
+>;
+
+/** Devuelve los datos aprobados del envío vigente y los protege de ediciones concurrentes. */
 export async function identidadVerificada(
   tx: Prisma.TransactionClient,
   empresaId: string,
   usuarioId: string,
-): Promise<boolean> {
+): Promise<IdentidadCertificado | null> {
+  await bloquearDatosIdentidad(tx, empresaId, usuarioId);
   const envio = await tx.envioIdentidad.findFirst({
     where: { empresaId, usuarioId, version: versionConsentimiento, estado: 'APROBADA' },
-    select: { usuarioId: true },
+    select: {
+      enviadoEn: true,
+      versionDatos: true,
+      consentimiento: { select: { usuario: { select: { versionDatosIdentidad: true } } } },
+    },
   });
-  return envio !== null;
+  if (
+    !envio?.versionDatos ||
+    envio.versionDatos !== envio.consentimiento.usuario.versionDatosIdentidad
+  )
+    return null;
+  const verificacion = await tx.verificacionIdentidad.findUnique({
+    where: {
+      empresaId_usuarioId_version_enviadoEn: {
+        empresaId,
+        usuarioId,
+        version: versionConsentimiento,
+        enviadoEn: envio.enviadoEn,
+      },
+    },
+    select: {
+      estado: true,
+      nombreVerificado: true,
+      tipoDocumentoVerificado: true,
+      numeroDocumentoVerificado: true,
+    },
+  });
+  if (verificacion?.estado !== 'APROBADA' || !verificacion.nombreVerificado) return null;
+  return {
+    nombreCompleto: verificacion.nombreVerificado,
+    tipoDocumento: verificacion.tipoDocumentoVerificado,
+    numeroDocumento: verificacion.numeroDocumentoVerificado,
+  };
 }
 
 export async function firmasDelCurso(
@@ -82,12 +115,13 @@ export async function emitirCertificadosRetenidos(
   tx: Prisma.TransactionClient,
   empresaId: string,
   usuarioId: string,
+  identidad: IdentidadCertificado,
 ) {
   const retenidos = await tx.avanceCapacitacion.findMany({
     where: {
       usuarioId,
       capacitacion: { empresaId },
-      aprobadoEn: { not: null },
+      OR: [{ aprobadoEn: { not: null } }, { certificadoGanadoEn: { not: null } }],
       certificadoCodigo: null,
     },
     select: {
@@ -96,18 +130,23 @@ export async function emitirCertificadosRetenidos(
       capacitacion: { select: { titulo: true } },
       aprobadoEn: true,
       mejorNota: true,
+      certificadoGanadoEn: true,
+      certificadoGanadoNota: true,
     },
   });
   for (const avance of retenidos) {
-    if (!avance.aprobadoEn || avance.mejorNota === null) {
+    const aprobadoEn = avance.certificadoGanadoEn ?? avance.aprobadoEn;
+    const nota = avance.certificadoGanadoNota ?? avance.mejorNota;
+    if (!aprobadoEn || nota === null) {
       throw new Error('El curso aprobado carece de fecha o nota para emitir el certificado.');
     }
     const certificadoCodigo = await emitirCertificado(tx, {
       usuarioId,
       capacitacionId: avance.capacitacionId,
       capacitacionTitulo: avance.capacitacion.titulo,
-      nota: avance.mejorNota,
-      aprobadoEn: avance.aprobadoEn,
+      nota,
+      aprobadoEn,
+      identidad,
       firmasCurso: await firmasDelCurso(tx, empresaId, avance.capacitacionId),
     });
     await tx.avanceCapacitacion.update({
@@ -131,16 +170,13 @@ export async function emitirCertificado(
     capacitacionTitulo: string;
     nota: number;
     aprobadoEn: Date;
+    identidad: IdentidadCertificado;
     firmasCurso?: FirmaCertificado[];
   },
 ) {
   const usuario = await tx.usuario.findUniqueOrThrow({
     where: { id: entrada.usuarioId },
     select: {
-      nombres: true,
-      apellidos: true,
-      tipoDocumento: true,
-      numeroDocumento: true,
       empresa: {
         select: {
           id: true,
@@ -165,9 +201,7 @@ export async function emitirCertificado(
       empresaId: usuario.empresa.id,
       usuarioId: entrada.usuarioId,
       capacitacionId: entrada.capacitacionId,
-      nombreCompleto: `${usuario.nombres} ${usuario.apellidos}`.trim(),
-      tipoDocumento: usuario.tipoDocumento,
-      numeroDocumento: usuario.numeroDocumento,
+      ...entrada.identidad,
       capacitacionTitulo: entrada.capacitacionTitulo,
       nota: entrada.nota,
       aprobadoEn: entrada.aprobadoEn,
@@ -188,12 +222,12 @@ export async function emitirCertificado(
   });
   // D3: sin documento el certificado sale con «—» y no se puede corregir después
   // (CA2). Se avisa a los administradores para que lo registren a tiempo para los siguientes.
-  if (!usuario.numeroDocumento) {
+  if (!entrada.identidad.numeroDocumento) {
     const administradores = await tx.usuario.findMany({
       where: { empresaId: usuario.empresa.id, rol: 'ADMINISTRADOR_EMPRESA', activo: true },
       select: { id: true },
     });
-    const nombre = `${usuario.nombres} ${usuario.apellidos}`.trim();
+    const nombre = entrada.identidad.nombreCompleto;
     if (administradores.length)
       await tx.notificacion.createMany({
         data: administradores.map(({ id }) => ({

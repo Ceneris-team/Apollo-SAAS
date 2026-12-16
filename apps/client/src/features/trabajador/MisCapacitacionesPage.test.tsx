@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { ReactNode } from 'react'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import type { MisCapacitacionesDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { MisCapacitacionesPage } from './MisCapacitacionesPage'
@@ -124,4 +124,26 @@ test('HU-62 CA1: muestra el certificado retenido con enlace a perfil en cursos, 
 
   rerender(<MisCapacitacionesPage vista="inicio" />)
   expect(await screen.findByText('1 con certificado retenido')).toBeTruthy()
+})
+
+test('DEF-134: la constancia conserva la nota y la fecha si el curso se reactiva', async () => {
+  const curso = datos.capacitaciones[0]
+  vi.mocked(cargarMisCapacitaciones).mockResolvedValue({
+    ...datos,
+    capacitaciones: [
+      {
+        ...curso,
+        estado: 'PENDIENTE',
+        nota: { ...curso.nota, mejor: null, intentosUsados: 0 },
+        aprobadoEn: null,
+        constancia: { nota: 18, aprobadoEn: curso.aprobadoEn! },
+      },
+    ],
+  })
+  render(<MisCapacitacionesPage vista="progreso" />)
+  const enlace = await screen.findByRole('link', { name: 'Certificado retenido' })
+  const fila = within(enlace.closest('tr')!)
+  expect(fila.getByText('Bloqueo y etiquetado')).toBeTruthy()
+  expect(fila.getByText('18')).toBeTruthy()
+  expect(fila.getByText(/15.*dic/)).toBeTruthy()
 })

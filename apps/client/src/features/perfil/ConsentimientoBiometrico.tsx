@@ -82,8 +82,10 @@ export function ConsentimientoBiometrico({ region }: { region: RegionPerfil }) {
               <p className="mt-2">{aviso.texto}</p>
             </details>
             {aviso.envio && <EstadoIdentidad envio={aviso.envio} region={region} />}
-            {(!aviso.envio || aviso.envio.estado === 'RECHAZADA') && (
-              <CargaIdentidad alEnviar={setAviso} reenvio={aviso.envio?.estado === 'RECHAZADA'} />
+            {(!aviso.envio ||
+              aviso.envio.estado === 'RECHAZADA' ||
+              aviso.envio.requiereNuevoEnvio) && (
+              <CargaIdentidad alEnviar={setAviso} reenvio={!!aviso.envio} />
             )}
           </>
         ) : (

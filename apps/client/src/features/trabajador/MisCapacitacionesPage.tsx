@@ -306,6 +306,13 @@ function Inicio({
 function Progreso({ data }: { data: MisCapacitacionesDto }) {
   const { resumen } = data
   const aprobadas = data.capacitaciones.filter((c) => c.estado === 'APROBADA')
+  const constancias = data.capacitaciones
+    .filter((c) => c.estado === 'APROBADA' || c.certificadoCodigo || c.certificadoRetenido)
+    .map((c) => ({
+      ...c,
+      notaConstancia: c.constancia?.nota ?? c.nota.mejor,
+      fechaConstancia: c.constancia?.aprobadoEn ?? c.aprobadoEn,
+    }))
   const rendidas = data.capacitaciones.filter((c) => c.nota.intentosUsados > 0)
   const notas = aprobadas.map((c) => c.nota.mejor).filter((n): n is number => n !== null)
   const promedio = notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null
@@ -329,7 +336,7 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
         >
           Constancias
         </h2>
-        {aprobadas.length ? (
+        {constancias.length ? (
           <div className="apollo-table-viewport mx-3 mb-3 overflow-x-auto">
             <table className="apollo-table w-full min-w-[560px] border-collapse text-left text-[14px]">
               <thead>
@@ -349,7 +356,7 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                 </tr>
               </thead>
               <tbody>
-                {aprobadas.map((c) => (
+                {constancias.map((c) => (
                   <tr key={c.id}>
                     <td className="px-4 py-3">
                       <span className="flex items-center gap-3.5">
@@ -367,10 +374,10 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right font-bold tabular-nums">
-                      {c.nota.mejor === null ? '—' : nota(c.nota.mejor)}
+                      {c.notaConstancia === null ? '—' : nota(c.notaConstancia)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-ds-text-secondary">
-                      {c.aprobadoEn ? fechaCortaEnLima(c.aprobadoEn) : '—'}
+                      {c.fechaConstancia ? fechaCortaEnLima(c.fechaConstancia) : '—'}
                     </td>
                     <td className="px-4 py-3 text-right">
                       {c.certificadoCodigo ? (

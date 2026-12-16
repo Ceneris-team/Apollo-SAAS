@@ -430,4 +430,49 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
       },
     });
   });
+
+  it('DEF-133: un cambio de nombre o DNI exige fotos nuevas y una nueva decisión', async () => {
+    const admin = await ingresar('admin');
+    const ana = await ingresar('ana');
+    const decidir = (envio: typeof referencia) =>
+      admin.post(detalle + '/decision').send({ ...envio, estado: 'APROBADA' });
+
+    await decidir(referencia).expect(201);
+    await ana.patch('/api/perfil').send({ telefono: '+51987654321' }).expect(200);
+    expect(
+      (await ana.get(consentimiento).expect(200)).body.envio.requiereNuevoEnvio,
+    ).toBeUndefined();
+    await ana.patch('/api/perfil').send({ nombres: 'Ana Verificada' }).expect(200);
+    expect((await ana.get(consentimiento).expect(200)).body.envio).toMatchObject({
+      requiereNuevoEnvio: true,
+    });
+    expect((await admin.get(detalle).query(referencia).expect(200)).body.requiereNuevoEnvio).toBe(
+      true,
+    );
+
+    const pendiente = await enviar('ana');
+    await admin
+      .patch('/api/usuarios/' + trabajadorId + '/datos')
+      .send({ dni: '87654321', numeroDocumentoAnterior: '01234567' })
+      .expect(200);
+    await decidir(pendiente).expect(409);
+
+    const vigente = await enviar('ana');
+    await decidir(vigente).expect(201);
+    expect((await ana.get(consentimiento).expect(200)).body.envio).toEqual({
+      estado: 'APROBADA',
+      enviadoEn: vigente.enviadoEn,
+      motivoRechazo: null,
+    });
+    await db.withTenantContext(empresaId, false, async () => {
+      const ultima = await db.verificacionIdentidad.findFirstOrThrow({
+        where: { usuarioId: trabajadorId, enviadoEn: new Date(vigente.enviadoEn) },
+      });
+      expect(ultima).toMatchObject({
+        nombreVerificado: 'Ana Verificada Pérez',
+        tipoDocumentoVerificado: 'DNI',
+        numeroDocumentoVerificado: '87654321',
+      });
+    });
+  });
 });

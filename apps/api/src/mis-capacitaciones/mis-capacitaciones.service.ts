@@ -95,6 +95,9 @@ export class MisCapacitacionesService {
           iniciadoEn: true,
           aprobadoEn: true,
           certificadoCodigo: true,
+          certificadoGanadoEn: true,
+          certificadoGanadoNota: true,
+          certificado: { select: { aprobadoEn: true, nota: true } },
           completadoEn: true,
           actualizadoEn: true,
           capacitacion: { select: capacitacionVisible },
@@ -120,6 +123,11 @@ export class MisCapacitacionesService {
       const limite = aTexto(fechaLimite);
       const diasRestantes = limite ? diasEntre(hoy, limite) : null;
       const intentosUsados = avance?.intentosUsados ?? 0;
+      const constancia =
+        avance?.certificado ??
+        (avance?.certificadoGanadoEn && avance.certificadoGanadoNota != null
+          ? { aprobadoEn: avance.certificadoGanadoEn, nota: avance.certificadoGanadoNota }
+          : null);
       return {
         id: c.id,
         titulo: c.titulo,
@@ -144,9 +152,17 @@ export class MisCapacitacionesService {
         diasRestantes,
         urgencia: urgenciaDe(estado, diasRestantes),
         aprobadoEn: avance?.aprobadoEn?.toISOString() ?? null,
+        ...(constancia
+          ? {
+              constancia: {
+                nota: constancia.nota,
+                aprobadoEn: constancia.aprobadoEn.toISOString(),
+              },
+            }
+          : {}),
         ...(avance?.certificadoCodigo
           ? { certificadoCodigo: avance.certificadoCodigo }
-          : estado === 'APROBADA'
+          : estado === 'APROBADA' || avance?.certificadoGanadoEn
             ? { certificadoRetenido: true }
             : {}),
         ...(avance?.completadoEn ? { completadoEn: avance.completadoEn.toISOString() } : {}),
@@ -181,7 +197,7 @@ export class MisCapacitacionesService {
       // CA2 (DEF-67): lo aprobado se conserva siempre como historial, con su nota,
       // fecha y certificado, aunque el curso ya no esté asignado a ningún puesto
       // que tuvo: aprobarlo es prueba de que le correspondió.
-      if (item.estado === 'APROBADA') {
+      if (item.estado === 'APROBADA' || a.certificadoGanadoEn || a.certificadoCodigo) {
         items.push(item);
         continue;
       }

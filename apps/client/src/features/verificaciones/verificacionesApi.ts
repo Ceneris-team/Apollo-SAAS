@@ -15,6 +15,7 @@ export interface Solicitud {
   numeroDocumento: string | null
   sede: { id: string; nombre: string } | null
   estado: Estado
+  requiereNuevoEnvio?: boolean
 }
 
 export interface Detalle extends Solicitud {

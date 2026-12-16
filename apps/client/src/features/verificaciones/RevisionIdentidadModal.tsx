@@ -122,7 +122,14 @@ export function RevisionIdentidadModal({ solicitud, cerrar, actualizar }: Props)
   const desactualizado = requiereActualizar(error)
 
   async function confirmar() {
-    if (!decision || guardando || desactualizado || detalle?.estado !== 'PENDIENTE') return
+    if (
+      !decision ||
+      guardando ||
+      desactualizado ||
+      detalle?.estado !== 'PENDIENTE' ||
+      detalle.requiereNuevoEnvio
+    )
+      return
     if (rechazo && motivoValidado.error) return
     setGuardando(true)
     setError(null)
@@ -242,7 +249,7 @@ export function RevisionIdentidadModal({ solicitud, cerrar, actualizar }: Props)
         <div className="flex w-full flex-wrap items-center justify-end gap-2">
           {desactualizado ? (
             recargar
-          ) : detalle?.estado === 'PENDIENTE' ? (
+          ) : detalle?.estado === 'PENDIENTE' && !detalle.requiereNuevoEnvio ? (
             <>
               <Button
                 variante="outline"
@@ -287,7 +294,10 @@ export function RevisionIdentidadModal({ solicitud, cerrar, actualizar }: Props)
       ) : revision && detalle ? (
         <div className="grid gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <EstadoSolicitud estado={detalle.estado} />
+            <EstadoSolicitud
+              estado={detalle.estado}
+              requiereNuevoEnvio={detalle.requiereNuevoEnvio}
+            />
             <span className="text-ds-text-secondary">
               Carga del <Fecha valor={detalle.enviadoEn} />
             </span>

@@ -12,6 +12,7 @@ import { AlmacenFotosIdentidad } from '../auth/almacen-fotos-identidad';
 import { bloquearEmisionCertificados, emitirCertificadosRetenidos } from '../certificados/emision';
 import type { FOTOS_IDENTIDAD } from '../auth/fotos-identidad';
 import { MSJ_SIN_PERMISO } from '../auth/mensajes';
+import { bloquearDatosIdentidad, requiereNuevoEnvio } from '../auth/vigencia-identidad';
 import type { EnvioIdentidad, Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { palabrasNombre } from '../usuarios/dto/buscar-usuarios.dto';
@@ -27,6 +28,7 @@ const datosBandeja = {
   version: true,
   enviadoEn: true,
   estado: true,
+  versionDatos: true,
   consentimiento: {
     select: {
       usuario: {
@@ -35,6 +37,7 @@ const datosBandeja = {
           apellidos: true,
           tipoDocumento: true,
           numeroDocumento: true,
+          versionDatosIdentidad: true,
           sede: { select: { id: true, nombre: true } },
         },
       },
@@ -48,8 +51,19 @@ function presentar({
   version,
   enviadoEn,
   estado,
+  versionDatos,
 }: Prisma.EnvioIdentidadGetPayload<{ select: typeof datosBandeja }>) {
-  return { usuarioId, version, enviadoEn, estado, ...consentimiento.usuario };
+  const { versionDatosIdentidad, ...persona } = consentimiento.usuario;
+  return {
+    usuarioId,
+    version,
+    enviadoEn,
+    estado,
+    ...persona,
+    ...(requiereNuevoEnvio({ estado, versionDatos }, versionDatosIdentidad)
+      ? { requiereNuevoEnvio: true }
+      : {}),
+  };
 }
 
 function busqueda(q?: string): Prisma.UsuarioWhereInput {
@@ -211,11 +225,29 @@ export class VerificacionIdentidadService {
     const clave = { empresaId: trabajador.empresaId, usuarioId, version };
     const alcance = { ...clave, consentimiento: { usuario: trabajador } };
     return this.prisma.$transaction(async (tx) => {
-      const emitir = resultado.estado === 'APROBADA' && version === versionConsentimiento;
+      const aprobada = resultado.estado === 'APROBADA';
+      const emitir = aprobada && version === versionConsentimiento;
       if (emitir) await bloquearEmisionCertificados(tx, clave.empresaId, usuarioId);
+      await bloquearDatosIdentidad(tx, clave.empresaId, usuarioId);
+      const persona = await tx.usuario.findFirst({
+        where: { id: usuarioId, ...trabajador },
+        select: {
+          versionDatosIdentidad: true,
+          nombres: true,
+          apellidos: true,
+          tipoDocumento: true,
+          numeroDocumento: true,
+        },
+      });
+      if (!persona) throw new NotFoundException('No se encontró el envío de identidad.');
       // HU-60 conserva la clave al reenviar. La fecha distingue las fotos que vio el revisor.
       const { count } = await tx.envioIdentidad.updateMany({
-        where: { ...alcance, estado: 'PENDIENTE', enviadoEn },
+        where: {
+          ...alcance,
+          estado: 'PENDIENTE',
+          enviadoEn,
+          versionDatos: persona.versionDatosIdentidad,
+        },
         data: resultado,
       });
       if (!count) {
@@ -226,11 +258,28 @@ export class VerificacionIdentidadService {
         if (!visible) throw new NotFoundException('No se encontró el envío de identidad.');
         throw new ConflictException('Este envío cambió o ya fue revisado. Actualiza la bandeja.');
       }
+      const identidad = {
+        nombreCompleto: `${persona.nombres} ${persona.apellidos}`.trim(),
+        tipoDocumento: persona.tipoDocumento,
+        numeroDocumento: persona.numeroDocumento,
+      };
       const verificacion = await tx.verificacionIdentidad.create({
-        data: { ...clave, enviadoEn, ...resultado, verificadoPorId: sesion.id },
+        data: {
+          ...clave,
+          enviadoEn,
+          ...resultado,
+          verificadoPorId: sesion.id,
+          ...(aprobada
+            ? {
+                nombreVerificado: identidad.nombreCompleto,
+                tipoDocumentoVerificado: identidad.tipoDocumento,
+                numeroDocumentoVerificado: identidad.numeroDocumento,
+              }
+            : {}),
+        },
         select: { estado: true, motivoRechazo: true, verificadoPorId: true, verificadoEn: true },
       });
-      if (emitir) await emitirCertificadosRetenidos(tx, clave.empresaId, usuarioId);
+      if (emitir) await emitirCertificadosRetenidos(tx, clave.empresaId, usuarioId, identidad);
       return verificacion;
     });
   }

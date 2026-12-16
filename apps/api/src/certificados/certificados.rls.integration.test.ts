@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
+import { CierreCursoService } from '../mis-capacitaciones/cierre-curso.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
 import { VerificacionIdentidadService } from '../verificacion-identidad/verificacion-identidad.service';
@@ -277,7 +278,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
       await tx.$executeRaw`SELECT set_config('app.is_platform', 'false', true)`;
       await tx.$executeRaw`SELECT set_config('app.empresa_id', ${a.empresa.id}, true)`;
 
-      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBeNull();
 
       const anterior = { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: 'anterior' };
       await tx.consentimientoBiometrico.create({
@@ -292,7 +293,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
           selfie: new Uint8Array([3]),
         },
       });
-      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBeNull();
 
       await tx.consentimientoBiometrico.create({
         data: {
@@ -313,13 +314,13 @@ describe('certificados inmutables (PostgreSQL)', () => {
           estado: 'PENDIENTE',
         },
       });
-      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBeNull();
 
       await tx.envioIdentidad.updateMany({
         where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: versionConsentimiento },
         data: { estado: 'RECHAZADA', motivoRechazo: 'Borrosa' },
       });
-      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBeNull();
 
       // Un envío aprobado en otra empresa no habilita la emisión en la empresa A.
       await tx.$executeRaw`SELECT set_config('app.empresa_id', ${b.empresa.id}, true)`;
@@ -343,13 +344,14 @@ describe('certificados inmutables (PostgreSQL)', () => {
         },
       });
       await tx.$executeRaw`SELECT set_config('app.empresa_id', ${a.empresa.id}, true)`;
-      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(false);
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBeNull();
 
       await tx.envioIdentidad.updateMany({
         where: { empresaId: a.empresa.id, usuarioId: a.usuario.id, version: versionConsentimiento },
         data: { estado: 'APROBADA', motivoRechazo: null },
       });
-      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBe(true);
+      // Un aprobado anterior a DEF-133, sin copia de la identidad, tampoco habilita la emisión.
+      expect(await identidadVerificada(tx, a.empresa.id, a.usuario.id)).toBeNull();
     });
   });
 
@@ -376,6 +378,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
         data: {
           ...clave,
           estado: 'PENDIENTE',
+          versionDatos: usuario.versionDatosIdentidad,
           anverso: new Uint8Array([1]),
           reverso: new Uint8Array([2]),
           selfie: new Uint8Array([3]),
@@ -392,6 +395,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
             categoria: 'Integración',
             duracionMinutos: 1,
             intentos: 1,
+            estado: nota === 19 ? 'PUBLISHED' : 'DRAFT',
           },
         });
         if (nota === 19) {
@@ -415,6 +419,26 @@ describe('certificados inmutables (PostgreSQL)', () => {
             aprobadoEn: nota === 5 ? null : aprobadoEn,
           },
         });
+        if (nota === 19) {
+          await tx.asignacionTrabajador.create({
+            data: { empresaId, capacitacionId: curso.id, usuarioId },
+          });
+          const cierre = new CierreCursoService(prisma!);
+          for (let i = 0; i < 2; i++) {
+            await cierre.reactivar(admin, curso.id, usuarioId);
+          }
+          expect(
+            await tx.avanceCapacitacion.findUnique({
+              where: { usuarioId_capacitacionId: { usuarioId, capacitacionId: curso.id } },
+            }),
+          ).toMatchObject({
+            mejorNota: null,
+            aprobadoEn: null,
+            certificadoCodigo: null,
+            certificadoGanadoEn: aprobadoEn,
+            certificadoGanadoNota: 19,
+          });
+        }
       }
       const servicio = new VerificacionIdentidadService(prisma!);
       const aprobar = () =>
@@ -425,10 +449,17 @@ describe('certificados inmutables (PostgreSQL)', () => {
         );
       await aprobar();
       await expect(aprobar()).rejects.toMatchObject({ status: 409 });
+      const nombreOriginal = `${usuario.nombres} ${usuario.apellidos}`;
+      expect(await identidadVerificada(tx, empresaId, usuarioId)).toEqual({
+        nombreCompleto: nombreOriginal,
+        tipoDocumento: 'DNI',
+        numeroDocumento: '45678912',
+      });
       const avances = await tx.avanceCapacitacion.findMany({
         where: { usuarioId },
         select: {
           mejorNota: true,
+          certificadoGanadoNota: true,
           certificado: {
             select: {
               codigo: true,
@@ -443,7 +474,9 @@ describe('certificados inmutables (PostgreSQL)', () => {
       expect(avances.find((a) => a.mejorNota === 5)?.certificado).toBeNull();
       expect(avances.find((a) => a.mejorNota === 17)?.certificado?.codigo).toBe(certificado.codigo);
       for (const nota of [15, 19]) {
-        expect(avances.find((a) => a.mejorNota === nota)?.certificado).toMatchObject({
+        expect(
+          avances.find((a) => (a.certificadoGanadoNota ?? a.mejorNota) === nota)?.certificado,
+        ).toMatchObject({
           nota,
           aprobadoEn,
           capacitacionTitulo: 'Curso ' + nota,
@@ -460,6 +493,26 @@ describe('certificados inmutables (PostgreSQL)', () => {
         });
       }
       expect(await tx.certificado.count({ where: { usuarioId } })).toBe(3);
+
+      await tx.usuario.update({ where: { id: usuarioId }, data: { nombres: 'Otra persona' } });
+      expect(await identidadVerificada(tx, empresaId, usuarioId)).toBeNull();
+      await tx.usuario.update({
+        where: { id: usuarioId },
+        data: { nombres: usuario.nombres, numeroDocumento: '87654321' },
+      });
+      expect(await identidadVerificada(tx, empresaId, usuarioId)).toBeNull();
+      await tx.usuario.update({ where: { id: usuarioId }, data: { numeroDocumento: '45678912' } });
+      expect(await identidadVerificada(tx, empresaId, usuarioId)).toBeNull();
+      expect(
+        await tx.verificacionIdentidad.findFirst({ where: { ...clave, enviadoEn } }),
+      ).toMatchObject({
+        nombreVerificado: nombreOriginal,
+        tipoDocumentoVerificado: 'DNI',
+        numeroDocumentoVerificado: '45678912',
+      });
+      expect(
+        await tx.certificado.count({ where: { usuarioId, nombreCompleto: nombreOriginal } }),
+      ).toBe(3);
     });
   });
 
@@ -490,6 +543,11 @@ describe('certificados inmutables (PostgreSQL)', () => {
         capacitacionId: curso.id,
         capacitacionTitulo: curso.titulo,
         aprobadoEn: new Date(),
+        identidad: {
+          nombreCompleto: `${usuario.nombres} ${usuario.apellidos}`,
+          tipoDocumento: usuario.tipoDocumento,
+          numeroDocumento: usuario.numeroDocumento,
+        },
         nota: 18,
       });
       const { firmas } = await tx.certificado.findUniqueOrThrow({
