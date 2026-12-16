@@ -1,6 +1,8 @@
 import type { MisCapacitacionesDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { apiFetch } from '../../shared/lib/sesion'
 
+export const rutaCursoTrabajador = (cursoId: string) => `/trabajador/capacitaciones/${cursoId}`
+
 export async function cargarMisCapacitaciones(): Promise<MisCapacitacionesDto> {
   const r = await apiFetch('/api/mis-capacitaciones', { cache: 'no-store' })
   const data = await r.json().catch(() => null)

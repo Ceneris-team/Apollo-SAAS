@@ -166,6 +166,15 @@ const matriz: Record<string, EntradaMatriz> = {
   'PreguntasController.duplicar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'PreguntasController.fuente': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.regenerar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'PreguntasController.revisar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.capsulas': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.guardarAvance': { roles: ['TRABAJADOR'] },
@@ -253,6 +262,8 @@ const matriz: Record<string, EntradaMatriz> = {
   'PropuestaIaController.estado': administrador,
   'CapacitacionesController.generarPaquete': administradorOSupervisor,
   'CapacitacionesController.estadoPaquete': administradorOSupervisor,
+  'CapacitacionesController.consultarPesosNota': administradorOSupervisor,
+  'CapacitacionesController.guardarPesosNota': administradorOSupervisor,
   'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
   'EspaciosController.capacitaciones': {
     roles: ['SUPERVISOR'],

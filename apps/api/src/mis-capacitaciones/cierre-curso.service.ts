@@ -18,10 +18,19 @@ import {
   bloquearCursoPublicado,
   puestosDelTrabajador,
 } from '../capacitaciones/acceso';
-import { emitirCertificado, firmasCertificado, identidadVerificada } from '../certificados/emision';
+import {
+  bloquearEmisionCertificados,
+  emitirCertificado,
+  firmasCertificado,
+  firmasDelCurso,
+  identidadVerificada,
+} from '../certificados/emision';
+import { origenVerificacionCertificados, urlVerificacion } from '../certificados/url-verificacion';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { recalcularNotaDesdeEvento } from './nota-eventos';
 import { videosConPreguntasPendientes } from './preguntas-video';
+import { ACTIVIDAD_EVALUACION, leerPesos, notaSobreVeinte } from '../capacitaciones/pesos-nota';
 
 const cierreSchema = z
   .object({
@@ -60,21 +69,7 @@ export const MSJ_PREGUNTAS_VIDEO_PENDIENTES = 'Aún faltan preguntas del video p
 const fallosSchema = z.object({ review: z.array(z.object({ itemId: z.string() })) });
 const opcionesSchema = z.array(z.object({ id: z.string(), correcta: z.boolean() }));
 
-export function notaSobreVeinte(preguntas: readonly (readonly boolean[])[]) {
-  if (!preguntas.length) return 20;
-  const base = Math.floor(2000 / preguntas.length);
-  const sobrantes = 2000 % preguntas.length;
-  const centimos = preguntas.reduce((suma, partes, i) => {
-    const peso = base + Number(i < sobrantes);
-    const pesoParte = Math.floor(peso / partes.length);
-    const residuo = peso % partes.length;
-    return partes.reduce(
-      (total, correcta, j) => total + (correcta ? pesoParte + Number(j < residuo) : 0),
-      suma,
-    );
-  }, 0);
-  return centimos / 100;
-}
+export { notaSobreVeinte };
 
 @Injectable()
 export class CierreCursoService {
@@ -94,19 +89,6 @@ export class CierreCursoService {
 
   async reactivar(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
     return this.reiniciar(this.db, this.empresaGestionada(s, empresaId), cursoId, usuarioId, true);
-  }
-
-  private async firmasDelCurso(tx: Prisma.TransactionClient, empresaId: string, cursoId: string) {
-    const firmas = await tx.firmaCapacitacion.findMany({
-      where: { capacitacionId: cursoId, empresaId },
-      orderBy: { orden: 'asc' },
-      select: { firma: { select: { nombre: true, cargo: true, imagen: true } } },
-    });
-    return firmas.map(({ firma }) => ({
-      nombre: firma.nombre,
-      ...(firma.cargo ? { cargo: firma.cargo } : {}),
-      imagenUrl: `data:image/png;base64,${Buffer.from(firma.imagen).toString('base64')}`,
-    }));
   }
 
   async reemitir(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
@@ -129,7 +111,7 @@ export class CierreCursoService {
         throw new NotFoundException(
           'El trabajador no tiene un certificado aprobado para reemitir.',
         );
-      const firmas = await this.firmasDelCurso(tx, empresa, cursoId);
+      const firmas = await firmasDelCurso(tx, empresa, cursoId);
       if (!firmas.length)
         throw new ConflictException(
           'Asigna y guarda al menos una firma en la configuración del curso.',
@@ -142,6 +124,11 @@ export class CierreCursoService {
       )
         return { codigo: anterior.codigo, reemitido: false };
 
+      if (!(await identidadVerificada(tx, empresa, usuarioId))) {
+        throw new ConflictException(
+          'Verifica la identidad del trabajador antes de reemitir el certificado.',
+        );
+      }
       const certificado = await tx.certificado.create({
         data: {
           codigo: randomUUID(),
@@ -322,6 +309,7 @@ export class CierreCursoService {
         throw new NotFoundException('El trabajador no tiene asignado este curso publicado.');
       const identidad = { usuarioId, capacitacionId: cursoId };
       const where = { usuarioId_capacitacionId: identidad };
+      if (administrado) await bloquearEmisionCertificados(tx, empresaId, usuarioId);
       const anterior = await tx.avanceCapacitacion.findUnique({ where });
       if (!administrado) {
         if (!anterior?.completadoEn && anterior?.reiniciadoEn) return { disponible: true };
@@ -378,6 +366,8 @@ export class CierreCursoService {
           versionCapsulas: true,
           versionPreguntas: true,
           notaMinima: true,
+          pesosNota: true,
+          redondeoNota: true,
           intentos: true,
           capsulas: {
             orderBy: [{ orden: 'asc' }, { id: 'asc' }],
@@ -391,11 +381,37 @@ export class CierreCursoService {
       });
       if (!curso) throw new NotFoundException('La capacitación no está disponible para finalizar.');
       const identidad = { usuarioId: s.id, capacitacionId: cursoId };
+      // Leer el código después del bloqueo: la aprobación de identidad puede haberlo emitido.
+      await bloquearEmisionCertificados(tx, s.empresaId!, s.id);
       const anterior = await tx.avanceCapacitacion.findUnique({
         where: { usuarioId_capacitacionId: identidad },
       });
-      if (anterior?.certificadoCodigo && anterior.aprobadoEn)
-        return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
+      if (anterior?.aprobadoEn) {
+        if (anterior.certificadoCodigo) {
+          return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
+        }
+        if (await identidadVerificada(tx, s.empresaId!, s.id)) {
+          const codigo = await emitirCertificado(tx, {
+            usuarioId: s.id,
+            capacitacionId: cursoId,
+            capacitacionTitulo: curso.titulo,
+            nota: anterior.mejorNota!,
+            aprobadoEn: anterior.aprobadoEn,
+            firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
+          });
+          await tx.avanceCapacitacion.update({
+            where: { usuarioId_capacitacionId: identidad },
+            data: { certificadoCodigo: codigo },
+          });
+          return { nota: anterior.mejorNota!, aprobada: true, codigo };
+        }
+        return {
+          nota: anterior.mejorNota!,
+          aprobada: true,
+          codigo: null,
+          certificadoRetenido: true,
+        };
+      }
       if (anterior?.reiniciadoEn?.toISOString() !== entrada.data.intento)
         throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
       if (`${curso.versionCapsulas}:${curso.versionPreguntas}` !== entrada.data.version)
@@ -446,7 +462,18 @@ export class CierreCursoService {
       if (videos.some(({ id }) => conPendientes.has(id)))
         throw new ConflictException(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
       const vistos = new Set(entrada.data.secciones);
+      const aportes: (
+        | { intentoJuegoId: string; capsulaId: string; aciertos: boolean[] }
+        | { preguntaId: string; opcionesElegidas: string[]; aciertos: boolean[] }
+      )[] = [];
       const aciertos: boolean[][] = [];
+      // HU-52: los mismos aciertos agrupados por actividad, para aplicar los pesos.
+      const porActividad = new Map<string, boolean[]>();
+      const sumar = (actividad: string, resultados: boolean[]) => {
+        aciertos.push(resultados);
+        porActividad.set(actividad, [...(porActividad.get(actividad) ?? []), ...resultados]);
+      };
+
       const registro: unknown[] = [entrada.data.version];
       for (const capsula of curso.capsulas) {
         if (capsula.tipo !== 'JUEGO') {
@@ -463,7 +490,15 @@ export class CierreCursoService {
           fallosSchema.parse(intento.resultado).review.map(({ itemId }) => itemId),
         );
         const elementos = 'steps' in juego.data ? juego.data.steps : juego.data.items;
-        aciertos.push(elementos.map(({ id }) => !fallos.has(id)));
+        aportes.push({
+          intentoJuegoId: intento.id,
+          capsulaId: capsula.id,
+          aciertos: elementos.map(({ id }) => !fallos.has(id)),
+        });
+        sumar(
+          capsula.id,
+          elementos.map(({ id }) => !fallos.has(id)),
+        );
       }
       // HU-46 (D1): las preguntas del video se califican con el primer intento que
       // registró el servidor en este intento del curso; lo que envíe el navegador no cuenta.
@@ -498,14 +533,33 @@ export class CierreCursoService {
         )
           throw new ConflictException('Responde todas las preguntas antes de finalizar.');
         const correctas = opciones.filter(({ correcta }) => correcta);
-        aciertos.push([
+        aportes.push({
+          preguntaId: pregunta.id,
+          opcionesElegidas: [...ids].sort(),
+          aciertos: [
+            correctas.length === ids.length && correctas.every(({ id }) => ids.includes(id)),
+          ],
+        });
+        sumar(pregunta.capsulaId ?? ACTIVIDAD_EVALUACION, [
           correctas.length === ids.length && correctas.every(({ id }) => ids.includes(id)),
         ]);
         registro.push([pregunta.id, [...ids].sort()]);
       }
       const firmaCierre = createHash('sha256').update(JSON.stringify(registro)).digest('hex');
-      const nota = notaSobreVeinte(aciertos);
-      const mejorNota = Math.max(nota, anterior?.mejorNota ?? 0);
+      const datos = {
+        algoritmo: 2,
+        version: entrada.data.version,
+        intento: entrada.data.intento ?? null,
+        firmaCierre,
+        seccionesVistas: curso.capsulas.filter(({ id }) => vistos.has(id)).map(({ id }) => id),
+        mejorNotaAnterior: anterior?.mejorNota ?? 0,
+        aportes,
+        actividades: Array.from(porActividad, ([id, aciertos]) => ({ id, aciertos })),
+        pesos: leerPesos(curso.pesosNota),
+        redondeo: curso.redondeoNota,
+      };
+      const mejorNota = recalcularNotaDesdeEvento(datos);
+
       if (anterior?.firmaCierre === firmaCierre)
         return { nota: mejorNota, aprobada: false, codigo: null };
       if (anterior?.completadoEn || (anterior?.intentosUsados ?? 0) >= curso.intentos)
@@ -516,7 +570,8 @@ export class CierreCursoService {
       // HU-57: un certificado por trabajador y capacitación. Si ya tenía uno
       // (aprobó antes de una reactivación), se conserva tal cual (D4).
       const codigo =
-        aprobadoEn && (anterior?.certificadoCodigo || (await identidadVerificada(tx, s.id)))
+        aprobadoEn &&
+        (anterior?.certificadoCodigo || (await identidadVerificada(tx, s.empresaId!, s.id)))
           ? (anterior?.certificadoCodigo ??
             (await emitirCertificado(tx, {
               usuarioId: s.id,
@@ -524,7 +579,7 @@ export class CierreCursoService {
               capacitacionTitulo: curso.titulo,
               nota: mejorNota,
               aprobadoEn,
-              firmasCurso: await this.firmasDelCurso(tx, s.empresaId!, cursoId),
+              firmasCurso: await firmasDelCurso(tx, s.empresaId!, cursoId),
             })))
           : null;
       const cambios = {
@@ -546,13 +601,38 @@ export class CierreCursoService {
         update: cambios,
         create: { ...identidad, ...cambios, iniciadoEn: ahora },
       });
+      await tx.eventoAprendizaje.create({
+        data: {
+          ...identidad,
+          empresaId: s.empresaId!,
+          tipo: 'CURSO_CALIFICADO',
+          ocurridoEn: ahora,
+          datos,
+        },
+      });
       return {
         nota: mejorNota,
         aprobada,
         codigo,
+        ...(aprobada && !codigo ? { certificadoRetenido: true } : {}),
         ...(!aprobada && cambios.intentosUsados < curso.intentos ? { puedeReintentar: true } : {}),
       };
     });
+  }
+
+  async recalcularNota(empresaId: string, usuarioId: string, cursoId: string, eventoId: string) {
+    const evento = await this.db.eventoAprendizaje.findFirst({
+      where: {
+        id: eventoId,
+        empresaId,
+        usuarioId,
+        capacitacionId: cursoId,
+        tipo: 'CURSO_CALIFICADO',
+      },
+      select: { datos: true },
+    });
+    if (!evento) throw new NotFoundException('Evento de calificación no encontrado.');
+    return recalcularNotaDesdeEvento(evento.datos);
   }
 
   async verificar(codigo: string) {
@@ -591,6 +671,8 @@ export class CierreCursoService {
       (!s.empresaId || !['ADMINISTRADOR_EMPRESA', 'TRABAJADOR'].includes(s.rol))
     )
       throw new ForbiddenException();
+    const origen = origenVerificacionCertificados();
+    const verificacion = origen ? { urlVerificacion: urlVerificacion(codigo, origen) } : {};
     const certificado = await this.db.certificado.findFirst({
       where: {
         codigo,
@@ -626,6 +708,7 @@ export class CierreCursoService {
         nota: datos.data.nota ?? null,
         estado: 'Reemplazado' as const,
         pdfServidor: false,
+        ...verificacion,
       };
     }
     const firmas = firmasCertificado.safeParse(certificado.firmas);
@@ -637,6 +720,7 @@ export class CierreCursoService {
       fecha: certificado.aprobadoEn.toISOString(),
       nota: certificado.nota,
       empresa: certificado.empresaRazonSocial,
+      ...verificacion,
       firmas: firmas.success ? firmas.data : [],
       ...(certificado.reemplazadoPor && { estado: 'Reemplazado' as const }),
     };

@@ -6,6 +6,7 @@ import { EmptyState, PageHeader } from '../../shared/components/ui/DataDisplay'
 import { Alerta, Field } from '../../shared/components/ui/Field'
 import { claseControl } from '../../shared/components/ui/estilos'
 import { leerRespuesta } from '../../shared/lib/respuestaApi'
+import { abrirEnAplicacion } from '../../shared/lib/navegacion'
 import { apiFetch } from '../../shared/lib/sesion'
 
 function NotaCurso({ curso }: { curso: CapacitacionDto }) {
@@ -68,6 +69,13 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
             Guardar nota mínima
           </Button>
         )}
+        <a
+          href={`/admin/capacitaciones/${curso.id}/nota`}
+          onClick={abrirEnAplicacion}
+          className="text-sm font-medium text-ds-accent underline-offset-4 hover:underline"
+        >
+          Pesos y redondeo
+        </a>
       </div>
       {!editable && (
         <p className="text-sm text-ds-text-secondary">
@@ -114,7 +122,8 @@ export function EvaluacionPage() {
         <p role="status">Cargando capacitaciones…</p>
       )}
       <p className="text-sm text-ds-text-secondary">
-        La configuración de pesos por juego está pendiente.
+        El peso de cada actividad y el redondeo de la nota se configuran en la pestaña «Nota» de
+        cada capacitación.
       </p>
     </AdminLayout>
   )

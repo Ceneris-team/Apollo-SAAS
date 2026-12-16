@@ -28,7 +28,7 @@ import type { BorradorJuego } from '../player/juegos/JuegoTrabajadorPage'
 import type { RespuestasPantalla } from '../admin/capacitaciones/PantallaCursoPage'
 import { Modal } from '../../shared/components/ui/Modal'
 import { CargaContenido } from '../../shared/components/ui/Carga'
-import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
+import { apiFetch, obtenerUsuarioSesion, RUTA_PERFIL } from '../../shared/lib/sesion'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { preguntasApi } from '../preguntas/preguntas'
 import './curso-flotante.css'
@@ -188,6 +188,7 @@ function Reproductor({
     nota: number
     aprobada: boolean
     codigo: string | null
+    certificadoRetenido?: boolean
     puedeReintentar?: boolean
   }>()
   const [guardandoCierre, setGuardandoCierre] = useState(false)
@@ -608,7 +609,9 @@ function Reproductor({
           </h2>
           <p>
             {cierre.aprobada
-              ? 'Aprobaste la capacitación y tu certificado ya está disponible.'
+              ? cierre.codigo
+                ? 'Aprobaste la capacitación y tu certificado ya está disponible.'
+                : 'Aprobaste la capacitación. Tu certificado queda retenido hasta que se verifique tu identidad.'
               : 'Tu avance y tu nota se guardaron. Para obtener el certificado debes alcanzar la nota mínima.'}
           </p>
           <p className="text-xl font-semibold">
@@ -619,13 +622,19 @@ function Reproductor({
             className="flex flex-wrap justify-center gap-3"
           >
             {cierre.puedeReintentar && botonReintentar}
-            {cierre.codigo && (
+            {cierre.codigo ? (
               <a
                 className="curso-boton curso-boton-principal"
                 href={`/certificados/${cierre.codigo}/documento`}
               >
                 Ver certificado
               </a>
+            ) : (
+              cierre.aprobada && (
+                <a className="curso-boton curso-boton-principal" href={`${RUTA_PERFIL}#seguridad`}>
+                  Verificar identidad
+                </a>
+              )
             )}
             <button type="button" className="curso-boton" onClick={cerrar}>
               Volver al curso

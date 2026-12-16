@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { toDataURL } from 'qrcode'
 import { afterEach, expect, test, vi } from 'vitest'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import CertificadoPage from './CertificadoPage'
@@ -28,7 +29,13 @@ test('permite volver a Mis capacitaciones desde un certificado abierto directame
     debeCambiarPassword: false,
   })
   vi.mocked(apiFetch).mockResolvedValue(
-    Response.json({ nombre: 'Ana', curso: 'Demo', fecha: '2026-12-14T12:00:00Z', nota: 18 }),
+    Response.json({
+      nombre: 'Ana',
+      curso: 'Demo',
+      fecha: '2026-12-14T12:00:00Z',
+      nota: 18,
+      urlVerificacion: 'https://apollo.test/certificados/demo',
+    }),
   )
   render(<CertificadoPage codigo="demo" documento />)
 
@@ -37,10 +44,21 @@ test('permite volver a Mis capacitaciones desde un certificado abierto directame
   expect(
     await screen.findByRole('img', { name: 'QR de verificación del certificado' }),
   ).toBeTruthy()
+  expect(toDataURL).toHaveBeenCalledWith(
+    'https://apollo.test/certificados/demo',
+    expect.any(Object),
+  )
   expect(screen.getByRole('link', { name: 'Volver a mis capacitaciones' })).toHaveProperty(
     'pathname',
     '/trabajador/capacitaciones',
   )
+})
+
+test('muestra un único mensaje si el certificado no existe', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 404 })))
+  render(<CertificadoPage codigo="inexistente" documento={false} />)
+  expect(await screen.findByRole('heading', { name: 'Certificado no encontrado' })).toBeTruthy()
+  expect(screen.getAllByText('Certificado no encontrado')).toHaveLength(1)
 })
 
 test('muestra el esqueleto al consultar un código y permite reintentar si falla la red', async () => {

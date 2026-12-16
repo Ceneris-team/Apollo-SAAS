@@ -9,10 +9,21 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Put,
 } from '@nestjs/common';
 import { type CrearCapacitacion } from '@apollo/schemas';
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, IsNumber, IsString, Max, MaxLength, Min } from 'class-validator';
+import {
+  IsIn,
+  IsNotEmpty,
+  IsNumber,
+  IsObject,
+  IsString,
+  Max,
+  MaxLength,
+  Min,
+  ValidateIf,
+} from 'class-validator';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { CapacitacionesService } from './capacitaciones.service';
 import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
@@ -29,12 +40,24 @@ import { PropuestaIaModule } from './propuesta-ia.module';
 import { PaqueteIaService } from './paquete-ia.service';
 import { JobsModule } from '../jobs/jobs.module';
 import { MaterialesModule } from '../materiales/materiales.module';
+import { REDONDEOS, type PesosNota } from './pesos-nota';
+import { PesosNotaService } from './pesos-nota.service';
 
 class EvaluarDto {
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0)
   @Max(20)
   notaMinima!: number;
+}
+
+/** HU-52: los porcentajes se validan contra las actividades del curso en el servicio. */
+class PesosNotaDto {
+  @ValidateIf((_, valor) => valor !== null)
+  @IsObject()
+  pesos!: PesosNota | null;
+
+  @IsIn(REDONDEOS)
+  redondeo!: (typeof REDONDEOS)[number];
 }
 
 class TemaIaDto {
@@ -51,6 +74,7 @@ export class CapacitacionesController {
     private readonly capacitaciones: CapacitacionesService,
     private readonly ia: ContenidoIaService,
     private readonly paqueteIa: PaqueteIaService,
+    private readonly pesosNota: PesosNotaService,
   ) {}
   @Get()
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
@@ -74,6 +98,25 @@ export class CapacitacionesController {
     @Body() dto: EvaluarDto,
   ) {
     return this.capacitaciones.evaluar(sesion, id, dto.notaMinima);
+  }
+
+  @Get(':id/pesos-nota')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  consultarPesosNota(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.pesosNota.consultar(sesion, id);
+  }
+
+  @Put(':id/pesos-nota')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  guardarPesosNota(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: PesosNotaDto,
+  ) {
+    return this.pesosNota.guardar(sesion, id, dto);
   }
 
   @Roles('ADMINISTRADOR_EMPRESA')
@@ -108,6 +151,7 @@ export class CapacitacionesController {
   providers: [
     CapacitacionesService,
     PaqueteIaService,
+    PesosNotaService,
     AsignacionesService,
     RevisionCursoService,
     CertificadosConfiguracionService,

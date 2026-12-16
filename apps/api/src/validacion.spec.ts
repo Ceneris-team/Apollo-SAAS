@@ -1,5 +1,10 @@
 import { BadRequestException } from '@nestjs/common';
-import { CrearCapsulaDto, ReordenarCapsulasDto } from './capsulas/capsulas.dto';
+import {
+  ActualizarCapsulaDto,
+  CrearCapsulaDto,
+  ReordenarCapsulasDto,
+  VersionDto,
+} from './capsulas/capsulas.dto';
 import { LimiteMaterialDto } from './materiales/materiales.dto';
 import { crearValidationPipe, traducirMensaje } from './validacion';
 
@@ -13,6 +18,25 @@ async function mensajes(dto: new () => object, cuerpo: unknown): Promise<string[
   }
   throw new Error('Se esperaba un 400');
 }
+
+it.each([
+  [CrearCapsulaDto, { tipo: 'JUEGO', titulo: 'Actividad', version: null }, 'version'],
+  [ActualizarCapsulaDto, { version: null }, 'version'],
+  [ActualizarCapsulaDto, { titulo: null }, 'titulo'],
+  [VersionDto, { version: null }, 'version'],
+] as const)('APO-93: devuelve un 400 en %p con %p', async (dto, cuerpo, campo) => {
+  expect(await mensajes(dto, cuerpo)).toEqual([`«${campo}» es obligatorio.`]);
+});
+
+it('APO-93: permite omitir campos y limpiar una descripción nullable', async () => {
+  const dto = await crearValidationPipe().transform(
+    { descripcion: null },
+    { type: 'body', metatype: ActualizarCapsulaDto },
+  );
+  expect(dto.descripcion).toBeNull();
+  expect(dto.version).toBeUndefined();
+  expect(dto.titulo).toBeUndefined();
+});
 
 describe('OBS-24: mensajes de validación en español', () => {
   it.each([
@@ -90,6 +114,63 @@ describe('OBS-24: mensajes de validación en español', () => {
     ]);
     expect(await mensajes(ReordenarCapsulasDto, { ids: [id], version: -1 })).toEqual([
       '«version» no puede ser menor que 0.',
+    ]);
+  });
+
+  it('DEF-98: un null en un campo opcional responde 400, no 500', async () => {
+    expect(await mensajes(CrearCapsulaDto, { titulo: 'Ok', tipo: 'JUEGO', version: null })).toEqual(
+      ['«version» es obligatorio.'],
+    );
+    expect(await mensajes(ActualizarCapsulaDto, { version: null })).toEqual([
+      '«version» es obligatorio.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { titulo: null })).toEqual([
+      '«titulo» es obligatorio.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { materialId: null })).toEqual([
+      '«materialId» es obligatorio.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { inicioSeg: null })).toEqual([
+      '«inicioSeg» es obligatorio.',
+    ]);
+  });
+
+  it('DEF-98: un campo opcional ausente o con valor sigue pasando', async () => {
+    await expect(
+      crearValidationPipe().transform(
+        { titulo: 'Ok', tipo: 'JUEGO' },
+        { type: 'body', metatype: CrearCapsulaDto },
+      ),
+    ).resolves.toMatchObject({ titulo: 'Ok' });
+    // `hasta: null` es «hasta el final» del material: se admite a propósito.
+    await expect(
+      crearValidationPipe().transform(
+        { desde: 1, hasta: null, version: 0 },
+        { type: 'body', metatype: ActualizarCapsulaDto },
+      ),
+    ).resolves.toMatchObject({ desde: 1, hasta: null });
+    // `descripcion: null` borra la descripción: también se admite.
+    await expect(
+      crearValidationPipe().transform(
+        { descripcion: null },
+        { type: 'body', metatype: ActualizarCapsulaDto },
+      ),
+    ).resolves.toMatchObject({ descripcion: null });
+  });
+
+  it('DEF-99: un opcional vacío no dice «es obligatorio»', async () => {
+    expect(await mensajes(ActualizarCapsulaDto, { materialId: '' })).toEqual([
+      '«materialId» no es un identificador válido.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { inicioSeg: '' })).toEqual([
+      '«inicioSeg» debe ser un número.',
+    ]);
+    expect(await mensajes(ActualizarCapsulaDto, { desde: '' })).toEqual([
+      '«desde» debe ser un número entero.',
+    ]);
+    // Un campo que el DTO sí marcó como obligatorio conserva su mensaje (DEF-66).
+    expect(await mensajes(ActualizarCapsulaDto, { titulo: '' })).toEqual([
+      '«titulo» es obligatorio.',
     ]);
   });
 });

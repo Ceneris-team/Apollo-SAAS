@@ -84,6 +84,23 @@ function preparar(pdfIntentos = 0) {
 }
 
 describe('HU-57 generación del PDF al aprobar (APO-261)', () => {
+  beforeEach(() => {
+    jest.replaceProperty(process, 'env', {
+      ...process.env,
+      CERTIFICADOS_URL_BASE: 'https://certificados.apollo.test',
+    });
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it('deja el PDF pendiente sin consumir intentos si el único origen es localhost', async () => {
+    const entorno = jest.replaceProperty(process, 'env', {
+      PUBLIC_APP_URL: 'http://localhost:5173',
+    });
+    const { generador, updateMany } = preparar();
+    await expect(generador.tick()).resolves.toBe(0);
+    expect(updateMany).not.toHaveBeenCalled();
+    entorno.restore();
+  });
   it('revisa la cola con margen de sobra para la meta de 1 minuto (CA1)', () => {
     expect(META_GENERACION_MS).toBe(60_000);
     expect(INTERVALO_MS).toBeLessThanOrEqual(10_000);

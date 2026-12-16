@@ -34,8 +34,9 @@ describe('HU45: avance del video del trabajador', () => {
     avanceCapacitacion: { createMany: jest.fn(), updateMany: jest.fn() },
     // HU-46: preguntas del video y respuestas correctas del intento.
     pregunta: { findMany: jest.fn() },
-    eventoAprendizaje: { findMany: jest.fn() },
+    eventoAprendizaje: { findMany: jest.fn(), create: jest.fn() },
     $queryRaw: jest.fn(),
+    $executeRaw: jest.fn(),
   };
   const db = {
     usuario: { findFirst: jest.fn() },
@@ -45,8 +46,17 @@ describe('HU45: avance del video del trabajador', () => {
     avanceCapacitacion: { findFirst: jest.fn() },
     avanceCapsula: { findUnique: jest.fn() },
     pregunta: { findMany: jest.fn() },
-    eventoAprendizaje: { findMany: jest.fn() },
-    $transaction: jest.fn((fn: (t: typeof tx) => unknown) => fn(tx)),
+    eventoAprendizaje: { findMany: jest.fn(), create: jest.fn() },
+    $transaction: jest.fn((fn: (t: typeof tx) => unknown) =>
+      fn({
+        usuario: db.usuario,
+        historialPuesto: db.historialPuesto,
+        capacitacion: db.capacitacion,
+        capsula: db.capsula,
+        ...tx,
+        avanceCapacitacion: { ...db.avanceCapacitacion, ...tx.avanceCapacitacion },
+      }),
+    ),
   };
   let servicio: AvanceVideoService;
   /** Primera consulta: la capacitación visible; segunda: si está asignada hoy. */
@@ -239,7 +249,8 @@ describe('HU45: avance del video del trabajador', () => {
       await expect(servicio.registrar(sesion, CURSO, CAPSULA, 110, mas(10))).rejects.toThrow(
         MSJ_SOLO_CONSULTA,
       );
-      expect(db.$transaction).not.toHaveBeenCalled();
+      expect(tx.avanceCapsula.createMany).not.toHaveBeenCalled();
+      expect(tx.eventoAprendizaje.create).not.toHaveBeenCalled();
     });
 
     it('un intento terminado o sin intentos ya no admite avance', async () => {
@@ -251,7 +262,8 @@ describe('HU45: avance del video del trabajador', () => {
       await expect(servicio.registrar(sesion, CURSO, CAPSULA, 110, mas(10))).rejects.toThrow(
         MSJ_SIN_AVANCE,
       );
-      expect(db.$transaction).not.toHaveBeenCalled();
+      expect(tx.avanceCapsula.createMany).not.toHaveBeenCalled();
+      expect(tx.eventoAprendizaje.create).not.toHaveBeenCalled();
     });
   });
 
