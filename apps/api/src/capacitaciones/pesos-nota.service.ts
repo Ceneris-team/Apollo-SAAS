@@ -9,7 +9,13 @@ import { Prisma } from '../generated/prisma/client';
 import type { RedondeoNota } from '../generated/prisma/enums';
 import { PrismaService } from '../prisma/prisma.service';
 import { esEditable, filtroCapacitacion } from './acceso';
-import { actividadesCalificables, errorPesos, leerPesos, type PesosNota } from './pesos-nota';
+import {
+  actividadesCalificables,
+  errorPesos,
+  leerPesos,
+  repartoSinPesos,
+  type PesosNota,
+} from './pesos-nota';
 
 /** Lo que hace falta para saber qué actividades califican (también en la revisión del curso). */
 export const datosActividades = {
@@ -37,6 +43,7 @@ const datosPesos = {
   notaMinima: true,
   pesosNota: true,
   redondeoNota: true,
+  preguntasEvaluacion: true,
 } satisfies Prisma.CapacitacionSelect;
 
 /** HU-52: pesos de cada actividad en la nota y regla de redondeo. */
@@ -67,6 +74,7 @@ export class PesosNotaService {
       redondeo: curso.redondeoNota,
       actividades,
       pesos,
+      sinPesos: repartoSinPesos(actividades, curso.preguntasEvaluacion),
       /** Pesos guardados que ya no cuadran con las actividades actuales (p. ej. se agregó un juego). */
       error: pesos ? errorPesos(actividades, pesos) : null,
     };

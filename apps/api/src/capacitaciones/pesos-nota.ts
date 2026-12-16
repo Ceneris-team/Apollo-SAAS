@@ -139,10 +139,65 @@ export function redondearNota(nota: number, modo: RedondeoNota) {
 }
 
 /**
+ * DEF-142: reparto que se usa cuando no hay pesos guardados, el mismo en la pantalla y en el
+ * cierre del curso: cada pregunta y cada juego pesa igual, sin importar cuántos elementos tenga
+ * el juego. La evaluación final cuenta las preguntas que se sortean (`preguntasEvaluacion`,
+ * todas si es null). Las centésimas que sobran van a la última actividad.
+ */
+export function repartoSinPesos(
+  actividades: readonly Pick<ActividadCalificable, 'id' | 'tipo' | 'elementos'>[],
+  preguntasEvaluacion: number | null,
+): PesosNota {
+  const unidades = actividades.map(({ tipo, elementos }) =>
+    tipo === 'JUEGO'
+      ? 1
+      : tipo === 'EVALUACION'
+        ? Math.min(preguntasEvaluacion ?? elementos, elementos)
+        : elementos,
+  );
+  const total = unidades.reduce((suma, n) => suma + n, 0);
+  if (!total) return {};
+  let restante = 10000;
+  return Object.fromEntries(
+    actividades.map(({ id }, i) => {
+      const parte =
+        i === actividades.length - 1 ? restante : Math.floor((unidades[i] * 10000) / total);
+      restante -= parte;
+      return [id, parte / 100];
+    }),
+  );
+}
+
+/**
+ * DEF-142: pesos con los que se califica un intento. Sin pesos guardados, el mismo reparto que
+ * muestra la pantalla, con las actividades calificadas en el intento en el orden del recorrido
+ * (la evaluación final al final, con las preguntas que salieron).
+ */
+export function pesosDelIntento(
+  guardados: PesosNota | null,
+  capsulas: readonly { id: string; tipo: string }[],
+  porActividad: ReadonlyMap<string, readonly boolean[]>,
+): PesosNota {
+  if (guardados) return guardados;
+  const calificadas = [
+    ...capsulas.map(
+      ({ id, tipo }) => ({ id, tipo: tipo === 'JUEGO' ? 'JUEGO' : 'VIDEO' }) as const,
+    ),
+    { id: ACTIVIDAD_EVALUACION, tipo: 'EVALUACION' as const },
+  ].flatMap((actividad) => {
+    const elementos = porActividad.get(actividad.id)?.length ?? 0;
+    return elementos ? [{ ...actividad, elementos }] : [];
+  });
+  return repartoSinPesos(calificadas, null);
+}
+
+/**
  * CA2: nota de 0 a 20. Con pesos, cada actividad aporta su porcentaje multiplicado por la
- * fracción de aciertos de sus elementos; sin pesos se usa la fórmula anterior. Una actividad
- * con peso que en el intento no tuvo elementos calificables (p. ej. el juego se cambió a un
- * visor de documento) se considera completa.
+ * fracción de aciertos de sus elementos; sin pesos se usa la fórmula anterior.
+ * DEF-143: una actividad con peso que en el intento no tuvo elementos calificables (p. ej. el
+ * juego se cambió a un visor de documento) no regala su peso: la nota se calcula solo con las
+ * actividades calificadas, sobre la suma de sus pesos. Si ninguna actividad con peso se
+ * calificó, se usa la fórmula sin pesos.
  */
 export function calcularNota(
   porActividad: ReadonlyMap<string, readonly boolean[]>,
@@ -151,12 +206,14 @@ export function calcularNota(
   /** Orden de la fórmula anterior: cada pregunta y cada juego como una entrada. */
   sinPesos: readonly (readonly boolean[])[],
 ) {
-  if (!pesos) return redondearNota(notaSobreVeinte(sinPesos), redondeo);
-  let centesimasLogradas = 0;
-  for (const [id, peso] of Object.entries(pesos)) {
+  let logradas = 0;
+  let calificadas = 0;
+  for (const [id, peso] of Object.entries(pesos ?? {})) {
     const aciertos = porActividad.get(id) ?? [];
-    const fraccion = aciertos.length ? aciertos.filter(Boolean).length / aciertos.length : 1;
-    centesimasLogradas += centesimas(peso) * fraccion;
+    if (!aciertos.length) continue;
+    calificadas += centesimas(peso);
+    logradas += (centesimas(peso) * aciertos.filter(Boolean).length) / aciertos.length;
   }
-  return redondearNota(Math.min(20, (centesimasLogradas * 20) / 10000), redondeo);
+  if (!calificadas) return redondearNota(notaSobreVeinte(sinPesos), redondeo);
+  return redondearNota(Math.min(20, (logradas * 20) / calificadas), redondeo);
 }
