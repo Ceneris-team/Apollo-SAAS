@@ -527,7 +527,7 @@ export class ComputeStack extends Stack {
     props.data.materialsBucket.grantReadWrite(apiTask.taskRole)
     apiTask.taskRole.addToPrincipalPolicy(
       new iam.PolicyStatement({
-        actions: ['s3:GetObject', 's3:PutObject'],
+        actions: ['s3:GetObject', 's3:PutObject', 's3:DeleteObject'],
         resources: [props.data.identityDocumentsBucket.arnForObjects('empresas/*/identidad/*')],
       }),
     )

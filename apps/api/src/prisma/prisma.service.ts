@@ -23,6 +23,7 @@ export const DELEGATES = new Set([
   'consentimientoBiometrico',
   'envioIdentidad',
   'verificacionIdentidad',
+  'accesoFotoIdentidad',
   'fotoPerfil',
   'preferenciasPerfil',
   'auditoriaEmpresa',

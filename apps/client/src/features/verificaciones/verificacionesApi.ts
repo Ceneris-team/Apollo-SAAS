@@ -62,7 +62,10 @@ export async function cargarRevision(solicitud: Solicitud, signal: AbortSignal) 
   const detalle = await leerRespuesta<Detalle>(await apiFetch(ruta + consulta, { signal }))
   const imagenes = await Promise.all(
     fotos.map(async ({ campo, titulo }) => {
-      const respuesta = await apiFetch(ruta + '/fotos/' + campo + consulta, { signal })
+      const { url } = await leerRespuesta<{ url: string }>(
+        await apiFetch(ruta + '/fotos/' + campo + '/enlace' + consulta, { signal }),
+      )
+      const respuesta = await apiFetch(url, { signal })
       if (!respuesta.ok) return leerRespuesta<never>(respuesta)
       return { titulo, blob: await respuesta.blob() }
     }),

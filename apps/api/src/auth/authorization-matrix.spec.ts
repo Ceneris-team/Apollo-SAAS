@@ -90,6 +90,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'VerificacionIdentidadController.listar': verificador,
   'VerificacionIdentidadController.detalle': verificador,
   'VerificacionIdentidadController.foto': verificador,
+  'VerificacionIdentidadController.enlaceFoto': verificador,
   'VerificacionIdentidadController.decidir': verificador,
   'MaterialesController.listar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],

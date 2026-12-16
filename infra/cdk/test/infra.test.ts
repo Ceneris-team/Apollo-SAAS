@@ -197,7 +197,7 @@ test('HT-24 provisions a private encrypted identity bucket with HTTPS and scoped
   assert.equal(grants.length, 1)
   assert.deepEqual(grants[0].roles, [{ Ref: apiTask.Properties.TaskRoleArn['Fn::GetAtt'][0] }])
   assert.equal(grants[0].statement.Effect, 'Allow')
-  assert.deepEqual(grants[0].statement.Action, ['s3:GetObject', 's3:PutObject'])
+  assert.deepEqual(grants[0].statement.Action, ['s3:GetObject', 's3:PutObject', 's3:DeleteObject'])
   assert.match(JSON.stringify(grants[0].statement.Resource), /\/empresas\/\*\/identidad\/\*/)
 })
 

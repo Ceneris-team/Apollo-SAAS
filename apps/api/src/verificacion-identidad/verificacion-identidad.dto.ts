@@ -48,6 +48,12 @@ export class ReferenciaEnvioDto {
   enviadoEn!: string;
 }
 
+export class EnlaceFotoDto extends ReferenciaEnvioDto {
+  @IsString()
+  @MaxLength(56)
+  token!: string;
+}
+
 export class DecisionIdentidadDto extends ReferenciaEnvioDto {
   @IsIn(['APROBADA', 'RECHAZADA'], { message: 'Elige aprobar o rechazar la solicitud.' })
   estado!: 'APROBADA' | 'RECHAZADA';

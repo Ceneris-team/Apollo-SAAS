@@ -52,6 +52,9 @@ afterEach(() => {
 
 function bandeja(item = solicitud, paginas = 1) {
   api.mockImplementation(async (url) => {
+    if (url.includes('/enlace?')) {
+      return Response.json({ url: url.replace('/enlace?', '?') + '&token=prueba' })
+    }
     if (url.includes('/fotos/')) return new Response(new Blob(['foto']))
     if (url.includes('/u1')) return Response.json(item)
     return Response.json({ items: [item], total: 1, pagina: 1, paginas, tamano: 10 })
@@ -93,8 +96,11 @@ it('carga las tres fotos del mismo envío y exige un motivo antes de rechazar', 
   await pulsar(/Revisar solicitud/)
   await screen.findByRole('button', { name: 'Ampliar Selfie' })
   const consulta = '?' + new URLSearchParams(referencia)
-  for (const ruta of ['', '/fotos/anverso', '/fotos/reverso', '/fotos/selfie']) {
-    expect(api).toHaveBeenCalledWith(base + '/u1' + ruta + consulta, expect.anything())
+  expect(api).toHaveBeenCalledWith(base + '/u1' + consulta, expect.anything())
+  for (const campo of ['anverso', 'reverso', 'selfie']) {
+    const ruta = base + '/u1/fotos/' + campo
+    expect(api).toHaveBeenCalledWith(ruta + '/enlace' + consulta, expect.anything())
+    expect(api).toHaveBeenCalledWith(ruta + consulta + '&token=prueba', expect.anything())
   }
   await pulsar('Rechazar')
   const campo = screen.getByLabelText(/Motivo del rechazo/)
