@@ -1124,6 +1124,65 @@ describe('HU-53: evaluación final con preguntas al azar', () => {
     ).rejects.toThrow('Responde todas las preguntas');
   });
 
+  test('la última respuesta del servidor prevalece sobre la copia de la pestaña al finalizar', async () => {
+    const { servicio, tx } = preparar({
+      reiniciadoEn: intento,
+      intentosUsados: 0,
+      examen: {
+        intento: intento.toISOString(),
+        version: 7,
+        preguntas: [{ id: id(1), opciones: ['si', 'no'] }],
+      },
+    });
+    tx.eventoAprendizaje.findMany.mockImplementation(async ({ where }) =>
+      where.tipo === 'RESPUESTA_PREGUNTA'
+        ? [
+            {
+              id: 'reciente',
+              preguntaId: id(1),
+              opcionesElegidas: ['no'],
+              correcta: false,
+              versionPreguntas: 7,
+              datos: { version: '2:7' },
+            },
+            {
+              id: 'anterior',
+              preguntaId: id(1),
+              opcionesElegidas: ['si'],
+              correcta: true,
+              versionPreguntas: 7,
+              datos: { version: '2:7' },
+            },
+          ]
+        : [],
+    );
+    await expect(
+      servicio.finalizar(trabajador, 'curso', {
+        version: '2:7',
+        intento: intento.toISOString(),
+        secciones: [VIDEO],
+        respuestas: { [id(1)]: ['si'] },
+      }),
+    ).resolves.toMatchObject({ nota: 0, aprobada: false });
+    expect(tx.eventoAprendizaje.create).toHaveBeenCalledTimes(1);
+    expect(tx.eventoAprendizaje.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        tipo: 'CURSO_CALIFICADO',
+        datos: expect.objectContaining({
+          notaRegistrada: 0,
+          aportes: [
+            {
+              preguntaId: id(1),
+              opcionesElegidas: ['no'],
+              aciertos: [false],
+              eventoId: 'reciente',
+            },
+          ],
+        }),
+      }),
+    });
+  });
+
   test('al reintentar, las preguntas del examen pasan a ser las del intento anterior', async () => {
     const upsert = jest.fn();
     const tx = {

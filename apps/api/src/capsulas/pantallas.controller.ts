@@ -1,10 +1,22 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Post } from '@nestjs/common';
-import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsString } from 'class-validator';
+import {
+  ArrayMaxSize,
+  ArrayNotEmpty,
+  IsArray,
+  IsDateString,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Matches,
+} from 'class-validator';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { PantallasService } from './pantallas.service';
 
 class RespuestaPantallaDto {
   @IsArray() @ArrayNotEmpty() @ArrayMaxSize(10) @IsString({ each: true }) ids!: string[];
+  @IsOptional() @IsUUID() clave?: string;
+  @IsOptional() @Matches(/^\d+:\d+$/) version?: string;
+  @IsOptional() @IsDateString() intento?: string;
 }
 
 // HU-53: las preguntas sueltas son la evaluación final del trabajador
@@ -27,7 +39,7 @@ export class PracticaCursoController {
     @Param('preguntaId', ParseUUIDPipe) pregunta: string,
     @Body() dto: RespuestaPantallaDto,
   ) {
-    return this.servicio.responder(s, curso, null, pregunta, dto.ids);
+    return this.servicio.responder(s, curso, null, pregunta, dto);
   }
 }
 
@@ -53,6 +65,6 @@ export class PantallasController {
     @Param('preguntaId', ParseUUIDPipe) pregunta: string,
     @Body() dto: RespuestaPantallaDto,
   ) {
-    return this.servicio.responder(s, curso, id, pregunta, dto.ids);
+    return this.servicio.responder(s, curso, id, pregunta, dto);
   }
 }

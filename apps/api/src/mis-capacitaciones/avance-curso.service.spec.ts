@@ -17,6 +17,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
   const v = '00000000-0000-4000-8000-00000000000a';
   const d = '00000000-0000-4000-8000-00000000000b';
   const j = '00000000-0000-4000-8000-00000000000c';
+  const pantalla = '00000000-0000-4000-8000-00000000000d';
   const revision = '00000000-0000-4000-8000-0000000000aa';
   const punto = {
     version: '3:2',
@@ -31,6 +32,8 @@ describe('HU47: guardar y retomar el avance del curso', () => {
   };
   const tx = {
     $executeRaw: jest.fn(),
+    $queryRaw: jest.fn(),
+    capacitacion: { findUnique: jest.fn() },
     avanceCapacitacion: { findUnique: jest.fn(), upsert: jest.fn() },
     avanceCapsula: { findMany: jest.fn() },
     pregunta: { findMany: jest.fn() },
@@ -65,6 +68,8 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       capsulas: [{ id: v }, { id: d, tipo: 'DIAPOSITIVAS' }, { id: j }],
     });
     tx.avanceCapacitacion.findUnique.mockResolvedValue(null);
+    tx.$queryRaw.mockResolvedValue([{ id: 'epp' }]);
+    tx.capacitacion.findUnique.mockResolvedValue({ versionCapsulas: 3, versionPreguntas: 2 });
     tx.avanceCapacitacion.upsert.mockResolvedValue({});
     tx.avanceCapsula.findMany.mockResolvedValue([]);
     tx.pregunta.findMany.mockResolvedValue([]);
@@ -109,6 +114,60 @@ describe('HU47: guardar y retomar el avance del curso', () => {
         }),
       ],
     });
+  });
+
+  it('registra la pantalla y todas las diapositivas con la hora y clave de cada vista', async () => {
+    db.capacitacion.findFirst.mockResolvedValue({
+      versionCapsulas: 3,
+      versionPreguntas: 2,
+      notaMinima: 11,
+      intentos: 3,
+      capsulas: [
+        { id: d, tipo: 'DIAPOSITIVAS', contenido: { desde: 8, hasta: 12 } },
+        { id: pantalla, tipo: 'DIAPOSITIVAS', contenido: { texto: 'Introducción' } },
+      ],
+    });
+    const diapositivas = [1, 2, 3, 4, 5].map((diapositiva) => ({
+      tipo: 'DIAPOSITIVA_VISTA',
+      clave: `00000000-0000-4000-8000-0000000000a${diapositiva}`,
+      capsulaId: d,
+      diapositiva,
+      ocurridoEn: new Date(ahora.getTime() - (6 - diapositiva) * 1500).toISOString(),
+    }));
+    const vistaPantalla = {
+      tipo: 'PANTALLA_VISTA',
+      capsulaId: pantalla,
+      clave: '00000000-0000-4000-8000-0000000000a0',
+      ocurridoEn: new Date(ahora.getTime() - 10_000).toISOString(),
+    };
+    await servicio.guardar(
+      sesion,
+      'epp',
+      { ...punto, eventos: [vistaPantalla, ...diapositivas] },
+      ahora,
+    );
+
+    expect(tx.eventoAprendizaje.createMany).toHaveBeenCalledWith({
+      skipDuplicates: true,
+      data: [
+        expect.objectContaining({
+          tipo: vistaPantalla.tipo,
+          capsulaId: pantalla,
+          clave: vistaPantalla.clave,
+          ocurridoEn: new Date(vistaPantalla.ocurridoEn),
+        }),
+        ...diapositivas.map(({ tipo, clave, diapositiva, ocurridoEn }) =>
+          expect.objectContaining({
+            tipo,
+            clave,
+            capsulaId: d,
+            ocurridoEn: new Date(ocurridoEn),
+            datos: { diapositiva, version: '3:2', intento: null },
+          }),
+        ),
+      ],
+    });
+    expect(tx.avanceCapacitacion.upsert.mock.calls[0][0].update.puntoGuardado).toEqual(punto);
   });
 
   it('otro dispositivo abierto desde antes no borra lo completado ni lo respondido', async () => {

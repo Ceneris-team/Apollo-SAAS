@@ -197,6 +197,10 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
+  'IntentosCursoController.recalcularNota': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
   'IntentosCursoController.resultados': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
