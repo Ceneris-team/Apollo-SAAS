@@ -534,7 +534,7 @@ function Reproductor({
       abierto
       onCerrar={cerrar}
       // El resultado y el nuevo intento son tarjetas cortas: un modal más angosto evita márgenes vacíos.
-      ancho={cierre || recorrido?.puedeReintentar ? 520 : 1440}
+      ancho={cierre || recorrido?.puedeReintentar ? 720 : 1440}
       titulo={recorrido?.titulo ?? curso.titulo ?? 'Capacitación'}
       subtitulo={vistaPrevia ? 'Vista previa del curso' : 'Recorrido de la capacitación'}
       className={`curso-flotante ${oscuro ? 'curso-flotante-oscuro' : 'curso-flotante-claro'} ${expandido ? 'curso-flotante-expandido' : ''}`}
