@@ -1,0 +1,3280 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 13,
+  "numPassedTests": 160,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 13,
+  "numTotalTests": 160,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1797441089736,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\auth\\fotos-identidad.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 30,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador comprueba el consentimiento antes de permitir la lectura de los archivos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "comprueba el consentimiento antes de permitir la lectura de los archivos",
+          "startAt": 1797441092040
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador evita reemplazar un envío en estado PENDIENTE",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "evita reemplazar un envío en estado PENDIENTE",
+          "startAt": 1797441092071
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador evita reemplazar un envío en estado APROBADA",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "evita reemplazar un envío en estado APROBADA",
+          "startAt": 1797441092075
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 36,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador muestra el motivo y reemplaza solo el envío rechazado de ese trabajador",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "muestra el motivo y reemplaza solo el envío rechazado de ese trabajador",
+          "startAt": 1797441092077
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 13,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador rechaza un segundo reenvío si otra pestaña ya sustituyó las fotos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza un segundo reenvío si otra pestaña ya sustituyó las fotos",
+          "startAt": 1797441092113
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 27,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador no guarda envíos incompletos, duplicados o con contenido inválido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no guarda envíos incompletos, duplicados o con contenido inválido",
+          "startAt": 1797441092126
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 1755,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador DEF-80: reduce un JPG de 12000 × 9000 (108 MP) antes de guardarlo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-80: reduce un JPG de 12000 × 9000 (108 MP) antes de guardarlo",
+          "startAt": 1797441092153
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 2151,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador DEF-80: reduce un JPG de 16000 × 12500 (200 MP) antes de guardarlo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-80: reduce un JPG de 16000 × 12500 (200 MP) antes de guardarlo",
+          "startAt": 1797441093908
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 126,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador DEF-83: Multer admite exactamente 10 MB y responde 413 en español si se exceden",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-83: Multer admite exactamente 10 MB y responde 413 en español si se exceden",
+          "startAt": 1797441096059
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 30,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador aplica el límite de tamaño a cada archivo y admite exactamente 10 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aplica el límite de tamaño a cada archivo y admite exactamente 10 MB",
+          "startAt": 1797441096185
+        },
+        {
+          "ancestorTitles": [
+            "Fotos de identidad del trabajador"
+          ],
+          "duration": 43,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Fotos de identidad del trabajador guarda las tres fotos juntas bajo el consentimiento de la sesión y devuelve solo metadatos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "guarda las tres fotos juntas bajo el consentimiento de la sesión y devuelve solo metadatos",
+          "startAt": 1797441096215
+        }
+      ],
+      "numPassingTests": 11,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441090138,
+        "end": 1797441096260
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\certificados\\generador.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) deja el PDF pendiente sin consumir intentos si el único origen es localhost",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "deja el PDF pendiente sin consumir intentos si el único origen es localhost",
+          "startAt": 1797441097145
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) revisa la cola con margen de sobra para la meta de 1 minuto (CA1)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "revisa la cola con margen de sobra para la meta de 1 minuto (CA1)",
+          "startAt": 1797441097147
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 136,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) toma el pendiente, guarda el PDF sin sobrescribir y lo marca GENERADO con su hash",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "toma el pendiente, guarda el PDF sin sobrescribir y lo marca GENERADO con su hash",
+          "startAt": 1797441097147
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 45,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) si falla deja el certificado pendiente con espera creciente y el motivo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si falla deja el certificado pendiente con espera creciente y el motivo",
+          "startAt": 1797441097283
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 51,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) tras el último intento queda en ERROR",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "tras el último intento queda en ERROR",
+          "startAt": 1797441097328
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) si el proceso murió a mitad varias veces, lo deja en ERROR sin generarlo otra vez",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si el proceso murió a mitad varias veces, lo deja en ERROR sin generarlo otra vez",
+          "startAt": 1797441097379
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 generación del PDF al aprobar (APO-261)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 generación del PDF al aprobar (APO-261) si otro proceso lo tomó primero, no lo genera",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si otro proceso lo tomó primero, no lo genera",
+          "startAt": 1797441097380
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 descarga del PDF (APO-261)"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 descarga del PDF (APO-261) entrega el PDF al titular si coincide con el hash registrado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "entrega el PDF al titular si coincide con el hash registrado",
+          "startAt": 1797441097381
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 descarga del PDF (APO-261)"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 descarga del PDF (APO-261) no entrega un PDF alterado (CA2)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no entrega un PDF alterado (CA2)",
+          "startAt": 1797441097381
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 descarga del PDF (APO-261)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 descarga del PDF (APO-261) mientras se genera responde el estado, y 404 si no es suyo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "mientras se genera responde el estado, y 404 si no es suyo",
+          "startAt": 1797441097389
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 aviso de certificado sin documento (D3)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 aviso de certificado sin documento (D3) avisa a los administradores activos de la empresa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "avisa a los administradores activos de la empresa",
+          "startAt": 1797441097391
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 aviso de certificado sin documento (D3)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 aviso de certificado sin documento (D3) con documento no avisa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "con documento no avisa",
+          "startAt": 1797441097392
+        }
+      ],
+      "numPassingTests": 12,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441096270,
+        "end": 1797441097394
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\capacitaciones\\certificados-configuracion.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "rechaza la tercera firma por el endpoint y en el servicio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza la tercera firma por el endpoint y en el servicio",
+          "startAt": 1797441097624
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "guarda dos firmas reutilizables de la empresa en el orden elegido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "guarda dos firmas reutilizables de la empresa en el orden elegido",
+          "startAt": 1797441097631
+        }
+      ],
+      "numPassingTests": 2,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441097410,
+        "end": 1797441097633
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\certificados\\configuracion.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-57 imágenes del certificado (APO-262)"
+          ],
+          "duration": 47,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 imágenes del certificado (APO-262) normaliza la firma: quita el margen vacío y da el mismo hash a la misma imagen",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "normaliza la firma: quita el margen vacío y da el mismo hash a la misma imagen",
+          "startAt": 1797441097824
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 imágenes del certificado (APO-262)"
+          ],
+          "duration": 248,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 imágenes del certificado (APO-262) limita la medida de una firma grande",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limita la medida de una firma grande",
+          "startAt": 1797441097872
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 imágenes del certificado (APO-262)"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 imágenes del certificado (APO-262) rechaza lo que no es PNG ni JPG, y archivos de más de 1 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza lo que no es PNG ni JPG, y archivos de más de 1 MB",
+          "startAt": 1797441098120
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 imágenes del certificado (APO-262)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 imágenes del certificado (APO-262) solo lee logos dentro de la carpeta de logos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "solo lee logos dentro de la carpeta de logos",
+          "startAt": 1797441098131
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 imágenes del certificado (APO-262)"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 imágenes del certificado (APO-262) arma la URL de verificación con la base configurada",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "arma la URL de verificación con la base configurada",
+          "startAt": 1797441098132
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 firmantes del certificado (APO-262)"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 firmantes del certificado (APO-262) reemplaza la lista y numera el orden según la posición",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reemplaza la lista y numera el orden según la posición",
+          "startAt": 1797441098136
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 firmantes del certificado (APO-262)"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 firmantes del certificado (APO-262) permite dejar la lista vacía",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "permite dejar la lista vacía",
+          "startAt": 1797441098138
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 firmantes del certificado (APO-262)"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 firmantes del certificado (APO-262) rechaza un tercer firmante, nombres vacíos, campos extra e imágenes de otra empresa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza un tercer firmante, nombres vacíos, campos extra e imágenes de otra empresa",
+          "startAt": 1797441098138
+        }
+      ],
+      "numPassingTests": 8,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441097636,
+        "end": 1797441098141
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\certificados\\plantilla.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-57 plantilla del certificado (APO-262)"
+          ],
+          "duration": 122,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 plantilla del certificado (APO-262) genera un PDF A4 horizontal de una página con los metadatos del certificado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "genera un PDF A4 horizontal de una página con los metadatos del certificado",
+          "startAt": 1797441098238
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 plantilla del certificado (APO-262)"
+          ],
+          "duration": 137,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 plantilla del certificado (APO-262) acepta logo, tres firmas (con y sin imagen) y vista previa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "acepta logo, tres firmas (con y sin imagen) y vista previa",
+          "startAt": 1797441098360
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 plantilla del certificado (APO-262)"
+          ],
+          "duration": 78,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 plantilla del certificado (APO-262) no falla con textos largos, sin documento, colores no válidos ni caracteres fuera de WinAnsi",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "no falla con textos largos, sin documento, colores no válidos ni caracteres fuera de WinAnsi",
+          "startAt": 1797441098497
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 plantilla del certificado (APO-262)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 plantilla del certificado (APO-262) formatea nota, fecha en hora de Lima y documento (D3)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 7,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "formatea nota, fecha en hora de Lima y documento (D3)",
+          "startAt": 1797441098575
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 plantilla del certificado (APO-262)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 plantilla del certificado (APO-262) conserva el español y reemplaza lo que la fuente no puede dibujar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "conserva el español y reemplaza lo que la fuente no puede dibujar",
+          "startAt": 1797441098576
+        },
+        {
+          "ancestorTitles": [
+            "HU-57 plantilla del certificado (APO-262)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-57 plantilla del certificado (APO-262) corta el título en dos líneas como máximo y marca lo que no cabe",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "corta el título en dos líneas como máximo y marca lo que no cabe",
+          "startAt": 1797441098577
+        }
+      ],
+      "numPassingTests": 6,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441098146,
+        "end": 1797441098579
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\mis-capacitaciones\\preguntas-video.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-46: reglas de las preguntas del video"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: reglas de las preguntas del video valida la elección según el tipo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "valida la elección según el tipo",
+          "startAt": 1797441098790
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: reglas de las preguntas del video"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: reglas de las preguntas del video en varias correctas exige todas y ninguna más (un acierto parcial es error)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "en varias correctas exige todas y ninguna más (un acierto parcial es error)",
+          "startAt": 1797441098791
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: reglas de las preguntas del video"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: reglas de las preguntas del video limita el avance validado a la pregunta pendiente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limita el avance validado a la pregunta pendiente",
+          "startAt": 1797441098791
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "listar (CA1)"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador listar (CA1) entrega las preguntas sin decir cuál es la correcta y marca las ya resueltas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "entrega las preguntas sin decir cuál es la correcta y marca las ya resueltas",
+          "startAt": 1797441098792
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "listar (CA1)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador listar (CA1) D4: con el curso aprobado las preguntas no bloquean",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "D4: con el curso aprobado las preguntas no bloquean",
+          "startAt": 1797441098795
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "responder (CA2 y CA3)"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) una respuesta incorrecta devuelve la explicación sin revelar la correcta y se registra",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una respuesta incorrecta devuelve la explicación sin revelar la correcta y se registra",
+          "startAt": 1797441098796
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "responder (CA2 y CA3)"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) el reintento suma un intento dentro del intento vigente del curso",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el reintento suma un intento dentro del intento vigente del curso",
+          "startAt": 1797441098798
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "responder (CA2 y CA3)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) el mismo envío reintentado por la red no duplica el evento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el mismo envío reintentado por la red no duplica el evento",
+          "startAt": 1797441098798
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "responder (CA2 y CA3)"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) una clave ya usada en otra pregunta se rechaza",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una clave ya usada en otra pregunta se rechaza",
+          "startAt": 1797441098799
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "responder (CA2 y CA3)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) opciones inválidas responden 400 y no registran nada",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "opciones inválidas responden 400 y no registran nada",
+          "startAt": 1797441098799
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "responder (CA2 y CA3)"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) una pregunta que no está anclada a este video responde 404",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una pregunta que no está anclada a este video responde 404",
+          "startAt": 1797441098800
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "responder (CA2 y CA3)"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) D4: sin intentos o de un puesto anterior no se registra",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "D4: sin intentos o de un puesto anterior no se registra",
+          "startAt": 1797441098800
+        },
+        {
+          "ancestorTitles": [
+            "HU-46: preguntas dentro del video del trabajador",
+            "responder (CA2 y CA3)"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) otro rol no puede responder como trabajador",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "otro rol no puede responder como trabajador",
+          "startAt": 1797441098806
+        }
+      ],
+      "numPassingTests": 13,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441098586,
+        "end": 1797441098807
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\mis-capacitaciones\\cierre-curso.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "resume las evaluaciones de la empresa y pagina los resultados registrados",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "resume las evaluaciones de la empresa y pagina los resultados registrados",
+          "startAt": 1797441098964
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "reparte veinte puntos en céntimos sin perder el residuo al subdividir",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reparte veinte puntos en céntimos sin perder el residuo al subdividir",
+          "startAt": 1797441098966
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "solo devuelve el nombre, curso, fecha y estado en la consulta pública",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "solo devuelve el nombre, curso, fecha y estado en la consulta pública",
+          "startAt": 1797441098967
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "el reintento conserva el límite usado y la reactivación restaura el cupo sin borrar el certificado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el reintento conserva el límite usado y la reactivación restaura el cupo sin borrar el certificado",
+          "startAt": 1797441098975
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "entrega la copia emitida con documento, nota y firmas solo al titular o su empresa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "entrega la copia emitida con documento, nota y firmas solo al titular o su empresa",
+          "startAt": 1797441098978
+        },
+        {
+          "ancestorTitles": [
+            "finalizar y el certificado"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "finalizar y el certificado al aprobar emite el certificado con la copia de los datos del momento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "al aprobar emite el certificado con la copia de los datos del momento",
+          "startAt": 1797441098980
+        },
+        {
+          "ancestorTitles": [
+            "finalizar y el certificado"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "finalizar y el certificado si desaprueba no emite certificado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si desaprueba no emite certificado",
+          "startAt": 1797441098986
+        },
+        {
+          "ancestorTitles": [
+            "finalizar y el certificado"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "finalizar y el certificado si ya tenía certificado (reactivado) lo conserva y no emite otro",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "si ya tenía certificado (reactivado) lo conserva y no emite otro",
+          "startAt": 1797441098989
+        },
+        {
+          "ancestorTitles": [
+            "finalizar y el certificado"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "finalizar y el certificado HU-62 CA1 (empresa-a): si aprueba sin identidad verificada retiene el certificado en cualquier empresa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-62 CA1 (empresa-a): si aprueba sin identidad verificada retiene el certificado en cualquier empresa",
+          "startAt": 1797441098991
+        },
+        {
+          "ancestorTitles": [
+            "finalizar y el certificado"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "finalizar y el certificado HU-62 CA1 (empresa-b): si aprueba sin identidad verificada retiene el certificado en cualquier empresa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-62 CA1 (empresa-b): si aprueba sin identidad verificada retiene el certificado en cualquier empresa",
+          "startAt": 1797441098993
+        },
+        {
+          "ancestorTitles": [
+            "finalizar y el certificado"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "finalizar y el certificado HU-62 CA1: reintentar finalizar con curso aprobado y certificado retenido es idempotente y emite si ya se verificó",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-62 CA1: reintentar finalizar con curso aprobado y certificado retenido es idempotente y emite si ya se verificó",
+          "startAt": 1797441098996
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-45 CA2: un video solo cuenta si el servidor validó que se vio completo",
+          "startAt": 1797441098999
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46 D1: las preguntas del video se califican con el primer intento registrado en el servidor",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 7,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-46 D1: las preguntas del video se califican con el primer intento registrado en el servidor",
+          "startAt": 1797441099003
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-46 D1: en un intento nuevo solo cuentan los eventos desde que empezó",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-46 D1: en un intento nuevo solo cuentan los eventos desde que empezó",
+          "startAt": 1797441099008
+        },
+        {
+          "ancestorTitles": [
+            "HU-52: la nota usa los pesos de cada actividad"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-52: la nota usa los pesos de cada actividad sin pesos, cada pregunta pesa igual (fórmula anterior)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin pesos, cada pregunta pesa igual (fórmula anterior)",
+          "startAt": 1797441099009
+        },
+        {
+          "ancestorTitles": [
+            "HU-52: la nota usa los pesos de cada actividad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-52: la nota usa los pesos de cada actividad CA2 y CA3: con más peso en el video, la misma respuesta desaprueba",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2 y CA3: con más peso en el video, la misma respuesta desaprueba",
+          "startAt": 1797441099012
+        },
+        {
+          "ancestorTitles": [
+            "HU-52: la nota usa los pesos de cada actividad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-52: la nota usa los pesos de cada actividad CA2 y CA3: con más peso en la evaluación final, aprueba",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2 y CA3: con más peso en la evaluación final, aprueba",
+          "startAt": 1797441099013
+        },
+        {
+          "ancestorTitles": [
+            "HU-52: la nota usa los pesos de cada actividad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-52: la nota usa los pesos de cada actividad aplica el redondeo configurado antes de comparar con la mínima",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aplica el redondeo configurado antes de comparar con la mínima",
+          "startAt": 1797441099014
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "reemite solo con firmas distintas y enlaza el certificado anterior",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reemite solo con firmas distintas y enlaza el certificado anterior",
+          "startAt": 1797441099015
+        }
+      ],
+      "numPassingTests": 19,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441098814,
+        "end": 1797441099019
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\verificacion-identidad\\verificacion-identidad.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad toma el autor de la sesión y deja la hora a PostgreSQL",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "toma el autor de la sesión y deja la hora a PostgreSQL",
+          "startAt": 1797441099318
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad HU-62: una aprobación anterior al consentimiento vigente no libera certificados",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-62: una aprobación anterior al consentimiento vigente no libera certificados",
+          "startAt": 1797441099319
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad exige un motivo no vacío al rechazar (\"\")",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "exige un motivo no vacío al rechazar (\"\")",
+          "startAt": 1797441099320
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad exige un motivo no vacío al rechazar (\"   \")",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "exige un motivo no vacío al rechazar (\"   \")",
+          "startAt": 1797441099328
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad exige un motivo no vacío al rechazar (\"\\t\\n\")",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "exige un motivo no vacío al rechazar (\"\\t\\n\")",
+          "startAt": 1797441099329
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad impide revisar sin el rol o ámbito requerido: {\"rol\":\"TRABAJADOR\"}",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "impide revisar sin el rol o ámbito requerido: {\"rol\":\"TRABAJADOR\"}",
+          "startAt": 1797441099330
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad impide revisar sin el rol o ámbito requerido: {\"rol\":\"SUPERADMIN\"}",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "impide revisar sin el rol o ámbito requerido: {\"rol\":\"SUPERADMIN\"}",
+          "startAt": 1797441099331
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad impide revisar sin el rol o ámbito requerido: {\"empresaId\":null}",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "impide revisar sin el rol o ámbito requerido: {\"empresaId\":null}",
+          "startAt": 1797441099331
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad impide revisar sin el rol o ámbito requerido: {\"rol\":\"SUPERVISOR\",\"sedeId\":null}",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "impide revisar sin el rol o ámbito requerido: {\"rol\":\"SUPERVISOR\",\"sedeId\":null}",
+          "startAt": 1797441099332
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad limita al supervisor a su sede sin restringirlo a su área",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "limita al supervisor a su sede sin restringirlo a su área",
+          "startAt": 1797441099333
+        },
+        {
+          "ancestorTitles": [
+            "HU-61: registrar una verificación de identidad"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61: registrar una verificación de identidad distingue un envío fuera del alcance de una revisión desactualizada",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "distingue un envío fuera del alcance de una revisión desactualizada",
+          "startAt": 1797441099333
+        }
+      ],
+      "numPassingTests": 11,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441099038,
+        "end": 1797441099334
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\mis-capacitaciones\\avance-video.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "obtener"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador obtener devuelve hasta dónde vio para retomar y limitar el adelanto",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "devuelve hasta dónde vio para retomar y limitar el adelanto",
+          "startAt": 1797441099504
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "obtener"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador obtener sin avance empieza en el inicio del fragmento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin avance empieza en el inicio del fragmento",
+          "startAt": 1797441099508
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "obtener"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador obtener una cápsula completada se repasa libremente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una cápsula completada se repasa libremente",
+          "startAt": 1797441099509
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "obtener"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador obtener un curso aprobado se repasa libremente y ya no registra avance",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un curso aprobado se repasa libremente y ya no registra avance",
+          "startAt": 1797441099510
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "obtener"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador obtener rechaza otros roles",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza otros roles",
+          "startAt": 1797441099510
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "obtener"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador obtener lo que no le toca responde 404",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lo que no le toca responde 404",
+          "startAt": 1797441099510
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "obtener"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador obtener una cápsula que no es de video responde 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una cápsula que no es de video responde 400",
+          "startAt": 1797441099510
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "registrar"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador registrar acepta el avance normal y guarda el nuevo máximo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "acepta el avance normal y guarda el nuevo máximo",
+          "startAt": 1797441099511
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "registrar"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador registrar CA2: rechaza con 422 un salto que no cabe en el tiempo real y no guarda nada",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: rechaza con 422 un salto que no cabe en el tiempo real y no guarda nada",
+          "startAt": 1797441099512
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "registrar"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador registrar el primer reporte crea el registro y marca la capacitación como iniciada",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el primer reporte crea el registro y marca la capacitación como iniciada",
+          "startAt": 1797441099515
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "registrar"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador registrar al llegar al final completa la cápsula",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "al llegar al final completa la cápsula",
+          "startAt": 1797441099517
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "registrar"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador registrar una cápsula ya completada no se vuelve a escribir",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una cápsula ya completada no se vuelve a escribir",
+          "startAt": 1797441099517
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "registrar"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador registrar rechaza posiciones fuera del fragmento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza posiciones fuera del fragmento",
+          "startAt": 1797441099518
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "registrar"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador registrar HU-16: lo que ya no está asignado queda solo para consulta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-16: lo que ya no está asignado queda solo para consulta",
+          "startAt": 1797441099519
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "registrar"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador registrar un intento terminado o sin intentos ya no admite avance",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un intento terminado o sin intentos ya no admite avance",
+          "startAt": 1797441099525
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "HU-46: preguntas pendientes en el video"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador HU-46: preguntas pendientes en el video el avance no pasa de la primera pregunta sin responder",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el avance no pasa de la primera pregunta sin responder",
+          "startAt": 1797441099527
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "HU-46: preguntas pendientes en el video"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador HU-46: preguntas pendientes en el video una pregunta respondida bien ya no frena el avance",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una pregunta respondida bien ya no frena el avance",
+          "startAt": 1797441099528
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "HU-46: preguntas pendientes en el video"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador HU-46: preguntas pendientes en el video con una pregunta pendiente al final, el video no se completa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "con una pregunta pendiente al final, el video no se completa",
+          "startAt": 1797441099529
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "HU-46: preguntas pendientes en el video"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador HU-46: preguntas pendientes en el video un video completo con una pregunta agregada después no cuenta y retoma en ella",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un video completo con una pregunta agregada después no cuenta y retoma en ella",
+          "startAt": 1797441099530
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "HU-46: preguntas pendientes en el video"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador HU-46: preguntas pendientes en el video con la pregunta respondida, un video completo sigue siéndolo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "con la pregunta respondida, un video completo sigue siéndolo",
+          "startAt": 1797441099531
+        },
+        {
+          "ancestorTitles": [
+            "HU45: avance del video del trabajador",
+            "HU-46: preguntas pendientes en el video"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: avance del video del trabajador HU-46: preguntas pendientes en el video al registrar, un video ya completo con una pregunta pendiente no se da por completo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "al registrar, un video ya completo con una pregunta pendiente no se da por completo",
+          "startAt": 1797441099531
+        }
+      ],
+      "numPassingTests": 21,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441099340,
+        "end": 1797441099534
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\mis-capacitaciones\\mis-capacitaciones.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones aplica el plazo del curso a asignaciones directas y a puestos sin fecha propia",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aplica el plazo del curso a asignaciones directas y a puestos sin fecha propia",
+          "startAt": 1797441099714
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones solo atiende a trabajadores",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "solo atiende a trabajadores",
+          "startAt": 1797441099717
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones solo pide capacitaciones publicadas del puesto y la empresa del trabajador",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "solo pide capacitaciones publicadas del puesto y la empresa del trabajador",
+          "startAt": 1797441099725
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones CA1: pendientes primero con avance y nota; luego en curso y aprobadas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA1: pendientes primero con avance y nota; luego en curso y aprobadas",
+          "startAt": 1797441099726
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones CA2: calcula los vencimientos con la fecha de Perú",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: calcula los vencimientos con la fecha de Perú",
+          "startAt": 1797441099727
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones HU-16 CA2: conserva como historial lo aprobado en otro puesto, con su nota",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-16 CA2: conserva como historial lo aprobado en otro puesto, con su nota",
+          "startAt": 1797441099728
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones HU-16: lo que estaba en curso en el puesto anterior queda al final, solo para consulta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-16: lo que estaba en curso en el puesto anterior queda al final, solo para consulta",
+          "startAt": 1797441099729
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones HU-16: lo que nunca empezó del puesto anterior desaparece",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-16: lo que nunca empezó del puesto anterior desaparece",
+          "startAt": 1797441099729
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones HU-16: solo deja continuar capacitaciones del puesto actual",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-16: solo deja continuar capacitaciones del puesto actual",
+          "startAt": 1797441099730
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones resume y propone continuar la última en curso",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "resume y propone continuar la última en curso",
+          "startAt": 1797441099732
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones HU-62 CA1: marca como retenida una capacitación aprobada sin certificado emitido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-62 CA1: marca como retenida una capacitación aprobada sin certificado emitido",
+          "startAt": 1797441099733
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones sin puesto no consulta asignaciones y lo indica",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin puesto no consulta asignaciones y lo indica",
+          "startAt": 1797441099734
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-67: una aprobada se conserva aunque el curso se quite del puesto anterior",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-67: una aprobada se conserva aunque el curso se quite del puesto anterior",
+          "startAt": 1797441099734
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-22: lo que sigue en curso necesita antecedente válido para mostrarse",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-22: lo que sigue en curso necesita antecedente válido para mostrarse",
+          "startAt": 1797441099735
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-22: sin puestos anteriores no queda nada en curso de otro puesto; lo aprobado sí",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-22: sin puestos anteriores no queda nada en curso de otro puesto; lo aprobado sí",
+          "startAt": 1797441099736
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones",
+            "DEF-16: cápsulas para abrir las diapositivas"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-16: cápsulas para abrir las diapositivas lista las cápsulas en orden con el filtro del trabajador",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lista las cápsulas en orden con el filtro del trabajador",
+          "startAt": 1797441099736
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones",
+            "DEF-16: cápsulas para abrir las diapositivas"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-16: cápsulas para abrir las diapositivas HU-45: informa los videos que el servidor validó como vistos completos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-45: informa los videos que el servidor validó como vistos completos",
+          "startAt": 1797441099738
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones",
+            "DEF-16: cápsulas para abrir las diapositivas"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-16: cápsulas para abrir las diapositivas HU-46: un video visto con una pregunta sin responder bien todavía no cuenta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-46: un video visto con una pregunta sin responder bien todavía no cuenta",
+          "startAt": 1797441099739
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones",
+            "DEF-16: cápsulas para abrir las diapositivas"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-16: cápsulas para abrir las diapositivas HU-45: en un intento nuevo solo cuentan los videos vistos desde que empezó",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-45: en un intento nuevo solo cuentan los videos vistos desde que empezó",
+          "startAt": 1797441099739
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones",
+            "DEF-16: cápsulas para abrir las diapositivas"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-16: cápsulas para abrir las diapositivas HU47 CA2: devuelve el punto guardado del intento y la versión vigentes",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU47 CA2: devuelve el punto guardado del intento y la versión vigentes",
+          "startAt": 1797441099740
+        },
+        {
+          "ancestorTitles": [
+            "HU44: servicio Mis capacitaciones",
+            "DEF-16: cápsulas para abrir las diapositivas"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: servicio Mis capacitaciones DEF-16: cápsulas para abrir las diapositivas lo que no le toca responde 404 y otros roles 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lo que no le toca responde 404 y otros roles 403",
+          "startAt": 1797441099742
+        }
+      ],
+      "numPassingTests": 21,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441099555,
+        "end": 1797441099743
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\mis-capacitaciones\\avance-curso.service.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso CA1: el primer guardado crea el avance con el punto y marca el curso como iniciado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA1: el primer guardado crea el avance con el punto y marca el curso como iniciado",
+          "startAt": 1797441099870
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso registra la diapositiva vista y evita duplicarla al guardar la misma posición",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "registra la diapositiva vista y evita duplicarla al guardar la misma posición",
+          "startAt": 1797441099875
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso otro dispositivo abierto desde antes no borra lo completado ni lo respondido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "otro dispositivo abierto desde antes no borra lo completado ni lo respondido",
+          "startAt": 1797441099877
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso un envío de la misma pestaña que llega tarde no pisa uno más nuevo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un envío de la misma pestaña que llega tarde no pisa uno más nuevo",
+          "startAt": 1797441099879
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso un intento ya finalizado, aprobado o sin intentos no se vuelve a abrir con un punto viejo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "un intento ya finalizado, aprobado o sin intentos no se vuelve a abrir con un punto viejo",
+          "startAt": 1797441099881
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso rechaza un punto de otra versión del recorrido o de otro intento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza un punto de otra versión del recorrido o de otro intento",
+          "startAt": 1797441099882
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso valida la forma y el tamaño del punto",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "valida la forma y el tamaño del punto",
+          "startAt": 1797441099889
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso HU-16: un curso de un puesto anterior queda solo para consulta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-16: un curso de un puesto anterior queda solo para consulta",
+          "startAt": 1797441099892
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso HU-45/46: un video cuenta solo si el servidor lo validó completo y sin preguntas pendientes",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-45/46: un video cuenta solo si el servidor lo validó completo y sin preguntas pendientes",
+          "startAt": 1797441099893
+        },
+        {
+          "ancestorTitles": [
+            "HU47: guardar y retomar el avance del curso"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU47: guardar y retomar el avance del curso CA2: el punto solo se retoma en la misma versión e intento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: el punto solo se retoma en la misma versión e intento",
+          "startAt": 1797441099895
+        }
+      ],
+      "numPassingTests": 10,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441099750,
+        "end": 1797441099897
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\mis-capacitaciones\\politica.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU44: estado de la capacitación del trabajador"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: estado de la capacitación del trabajador sin avance está pendiente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin avance está pendiente",
+          "startAt": 1797441099927
+        },
+        {
+          "ancestorTitles": [
+            "HU44: estado de la capacitación del trabajador"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: estado de la capacitación del trabajador al empezar o avanzar cápsulas pasa a en curso",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "al empezar o avanzar cápsulas pasa a en curso",
+          "startAt": 1797441099928
+        },
+        {
+          "ancestorTitles": [
+            "HU44: estado de la capacitación del trabajador"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: estado de la capacitación del trabajador desaprobada con intentos disponibles sigue en curso",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "desaprobada con intentos disponibles sigue en curso",
+          "startAt": 1797441099928
+        },
+        {
+          "ancestorTitles": [
+            "HU44: estado de la capacitación del trabajador"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: estado de la capacitación del trabajador desaprobada sin intentos queda sin intentos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "desaprobada sin intentos queda sin intentos",
+          "startAt": 1797441099928
+        },
+        {
+          "ancestorTitles": [
+            "HU44: estado de la capacitación del trabajador"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: estado de la capacitación del trabajador aprueba con nota igual o mayor a la mínima, aunque haya usado todos los intentos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aprueba con nota igual o mayor a la mínima, aunque haya usado todos los intentos",
+          "startAt": 1797441099929
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos calcula el porcentaje sin pasar de 100 ni dividir entre cero",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "calcula el porcentaje sin pasar de 100 ni dividir entre cero",
+          "startAt": 1797441099929
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos cuenta días de calendario",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "cuenta días de calendario",
+          "startAt": 1797441099929
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos CA2: -1 días → VENCIDA",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: -1 días → VENCIDA",
+          "startAt": 1797441099929
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos CA2: 0 días → HOY",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: 0 días → HOY",
+          "startAt": 1797441099929
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos CA2: 1 días → PRONTO",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: 1 días → PRONTO",
+          "startAt": 1797441099929
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos CA2: 7 días → PRONTO",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: 7 días → PRONTO",
+          "startAt": 1797441099930
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos CA2: 8 días → null",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: 8 días → null",
+          "startAt": 1797441099930
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos CA2: null días → null",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: null días → null",
+          "startAt": 1797441099930
+        },
+        {
+          "ancestorTitles": [
+            "HU44: avance y vencimientos"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: avance y vencimientos CA2: una aprobada nunca se destaca",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: una aprobada nunca se destaca",
+          "startAt": 1797441099930
+        },
+        {
+          "ancestorTitles": [
+            "HU44: orden de la lista"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: orden de la lista CA1: pendientes primero, luego en curso, sin intentos y aprobadas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA1: pendientes primero, luego en curso, sin intentos y aprobadas",
+          "startAt": 1797441099930
+        },
+        {
+          "ancestorTitles": [
+            "HU44: orden de la lista"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: orden de la lista dentro del grupo, la que vence antes primero y las sin fecha al final",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "dentro del grupo, la que vence antes primero y las sin fecha al final",
+          "startAt": 1797441099930
+        },
+        {
+          "ancestorTitles": [
+            "HU44: orden de la lista"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU44: orden de la lista las aprobadas, de la más reciente a la más antigua",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "las aprobadas, de la más reciente a la más antigua",
+          "startAt": 1797441099931
+        },
+        {
+          "ancestorTitles": [
+            "HU-16 puedeContinuar"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-16 puedeContinuar solo en capacitaciones del puesto actual, pendientes o en curso",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "solo en capacitaciones del puesto actual, pendientes o en curso",
+          "startAt": 1797441099931
+        }
+      ],
+      "numPassingTests": 18,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441099903,
+        "end": 1797441099932
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\mis-capacitaciones\\avance-video.spec.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU45: validación del avance del video en el servidor"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: validación del avance del video en el servidor acepta el avance normal a velocidad 1×",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "acepta el avance normal a velocidad 1×",
+          "startAt": 1797441099969
+        },
+        {
+          "ancestorTitles": [
+            "HU45: validación del avance del video en el servidor"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: validación del avance del video en el servidor CA2: rechaza saltar más de lo que permite el tiempo real",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: rechaza saltar más de lo que permite el tiempo real",
+          "startAt": 1797441099971
+        },
+        {
+          "ancestorTitles": [
+            "HU45: validación del avance del video en el servidor"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: validación del avance del video en el servidor CA2: rechaza marcar el final de golpe, aunque sea el primer reporte",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CA2: rechaza marcar el final de golpe, aunque sea el primer reporte",
+          "startAt": 1797441099971
+        },
+        {
+          "ancestorTitles": [
+            "HU45: validación del avance del video en el servidor"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: validación del avance del video en el servidor una pausa larga no da permiso para saltar: el intervalo tiene tope",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una pausa larga no da permiso para saltar: el intervalo tiene tope",
+          "startAt": 1797441099972
+        },
+        {
+          "ancestorTitles": [
+            "HU45: validación del avance del video en el servidor"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: validación del avance del video en el servidor retroceder no baja el máximo ni cuenta como cambio",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "retroceder no baja el máximo ni cuenta como cambio",
+          "startAt": 1797441099973
+        },
+        {
+          "ancestorTitles": [
+            "HU45: validación del avance del video en el servidor"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: validación del avance del video en el servidor marca completada al llegar al final del fragmento",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "marca completada al llegar al final del fragmento",
+          "startAt": 1797441099973
+        },
+        {
+          "ancestorTitles": [
+            "HU45: validación del avance del video en el servidor"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: validación del avance del video en el servidor una cápsula completada se repasa libremente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una cápsula completada se repasa libremente",
+          "startAt": 1797441099973
+        },
+        {
+          "ancestorTitles": [
+            "HU45: validación del avance del video en el servidor"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU45: validación del avance del video en el servidor rechaza posiciones fuera del fragmento o no numéricas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza posiciones fuera del fragmento o no numéricas",
+          "startAt": 1797441099973
+        }
+      ],
+      "numPassingTests": 8,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797441099946,
+        "end": 1797441099974
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

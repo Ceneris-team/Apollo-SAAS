@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">27 passed, 29 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU62\\R1-cb666a4\\jest-stare-hu62&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;HU-62 API&quot;,
+  &quot;reportHeadline&quot;: &quot;HU-62 API&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 2,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 27,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 29,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797440158988,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-686 · CA-01: documento pendiente&quot;
+          ],
+          &quot;duration&quot;: 1059,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-686 · CA-01: documento pendiente aprueba el curso: queda retenido, con su nota y su fecha, sin certificado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aprueba el curso: queda retenido, con su nota y su fecha, sin certificado&quot;,
+          &quot;startAt&quot;: 1797440159385
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-686 · CA-01: documento pendiente&quot;
+          ],
+          &quot;duration&quot;: 414,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-686 · CA-01: documento pendiente un curso desaprobado no se anuncia como retenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un curso desaprobado no se anuncia como retenido&quot;,
+          &quot;startAt&quot;: 1797440160445
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-687 · CA-01: sin envío o rechazado&quot;
+          ],
+          &quot;duration&quot;: 643,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-687 · CA-01: sin envío o rechazado sin enviar fotos queda retenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin enviar fotos queda retenido&quot;,
+          &quot;startAt&quot;: 1797440160860
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-687 · CA-01: sin envío o rechazado&quot;
+          ],
+          &quot;duration&quot;: 415,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-687 · CA-01: sin envío o rechazado con solo el consentimiento aceptado queda retenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con solo el consentimiento aceptado queda retenido&quot;,
+          &quot;startAt&quot;: 1797440161504
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-687 · CA-01: sin envío o rechazado&quot;
+          ],
+          &quot;duration&quot;: 1066,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-687 · CA-01: sin envío o rechazado con identidad rechazada queda retenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con identidad rechazada queda retenido&quot;,
+          &quot;startAt&quot;: 1797440161919
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 715,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-688 · CA-01: finalizar otra vez, incluso 10 veces a la vez, no emite ni gasta intentos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 22,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-688 · CA-01: finalizar otra vez, incluso 10 veces a la vez, no emite ni gasta intentos&quot;,
+          &quot;startAt&quot;: 1797440162985
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-690 · CA-01: reemitir&quot;
+          ],
+          &quot;duration&quot;: 67,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-690 · CA-01: reemitir un certificado retenido no se puede reemitir&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un certificado retenido no se puede reemitir&quot;,
+          &quot;startAt&quot;: 1797440163700
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-690 · CA-01: reemitir&quot;
+          ],
+          &quot;duration&quot;: 679,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-690 · CA-01: reemitir un certificado antiguo no se reemite sin identidad vigente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un certificado antiguo no se reemite sin identidad vigente&quot;,
+          &quot;startAt&quot;: 1797440163768
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar&quot;
+          ],
+          &quot;duration&quot;: 2591,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar aprobar emite uno por curso aprobado, con nota y fecha originales; el desaprobado no&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 13,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aprobar emite uno por curso aprobado, con nota y fecha originales; el desaprobado no&quot;,
+          &quot;startAt&quot;: 1797440164447
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar lleva la persona, el documento y la firma del curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lleva la persona, el documento y la firma del curso&quot;,
+          &quot;startAt&quot;: 1797440167039
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar&quot;
+          ],
+          &quot;duration&quot;: 80,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar el trabajador lo ve y la verificación pública responde Vigente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el trabajador lo ve y la verificación pública responde Vigente&quot;,
+          &quot;startAt&quot;: 1797440167039
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar&quot;
+          ],
+          &quot;duration&quot;: 4250,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar se genera el PDF del certificado retenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;se genera el PDF del certificado retenido&quot;,
+          &quot;startAt&quot;: 1797440167119
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar&quot;
+          ],
+          &quot;duration&quot;: 398,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar aprobar dos veces no duplica&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aprobar dos veces no duplica&quot;,
+          &quot;startAt&quot;: 1797440171369
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar&quot;
+          ],
+          &quot;duration&quot;: 348,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-691 y CP-692 · CA-02: emisión automática al aprobar un curso archivado después de aprobarlo también se emite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un curso archivado después de aprobarlo también se emite&quot;,
+          &quot;startAt&quot;: 1797440171767
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 669,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-693 · CA-02: rechazo y reenvío siguen retenidos; solo la aprobación emite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-693 · CA-02: rechazo y reenvío siguen retenidos; solo la aprobación emite&quot;,
+          &quot;startAt&quot;: 1797440172115
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 622,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-694 · CA-02: si aprueba el supervisor de la sede, también se emite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-694 · CA-02: si aprueba el supervisor de la sede, también se emite&quot;,
+          &quot;startAt&quot;: 1797440172784
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 128,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-695 · CA-02: con identidad aprobada, el siguiente curso emite directo y los anteriores no cambian&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-695 · CA-02: con identidad aprobada, el siguiente curso emite directo y los anteriores no cambian&quot;,
+          &quot;startAt&quot;: 1797440173406
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 11728,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-696 · CA-02: 20 veces, finalizar y aprobar a la vez: un certificado por curso y ninguno retenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-696 · CA-02: 20 veces, finalizar y aprobar a la vez: un certificado por curso y ninguno retenido&quot;,
+          &quot;startAt&quot;: 1797440173535
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-697 · CA-02: lote grande y todo o nada&quot;
+          ],
+          &quot;duration&quot;: 4804,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-697 · CA-02: lote grande y todo o nada 100 certificados retenidos se emiten en una sola aprobación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;100 certificados retenidos se emiten en una sola aprobación&quot;,
+          &quot;startAt&quot;: 1797440185263
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-697 · CA-02: lote grande y todo o nada&quot;
+          ],
+          &quot;duration&quot;: 685,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-697 · CA-02: lote grande y todo o nada si uno falla no se emite ninguno y el envío sigue pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si uno falla no se emite ninguno y el envío sigue pendiente&quot;,
+          &quot;startAt&quot;: 1797440190067
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-698 · CA-02: curso reactivado&quot;
+          ],
+          &quot;duration&quot;: 472,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-698 · CA-02: curso reactivado control: con el certificado ya emitido, reactivar lo conserva&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;control: con el certificado ya emitido, reactivar lo conserva&quot;,
+          &quot;startAt&quot;: 1797440190752
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-698 · CA-02: curso reactivado&quot;
+          ],
+          &quot;duration&quot;: 404,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_api.test.cjs:45:363)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-698 · CA-02: curso reactivado con el certificado retenido, al aprobar la identidad se emite igual&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;con el certificado retenido, al aprobar la identidad se emite igual&quot;,
+          &quot;startAt&quot;: 1797440191225
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-699 · Objetivo: el certificado corresponde a la persona verificada&quot;
+          ],
+          &quot;duration&quot;: 423,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected value: not \&quot;Otra Persona Distinta\&quot;\nReceived array:     [\&quot;Otra Persona Distinta\&quot;]&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected value: not \&quot;Otra Persona Distinta\&quot;\nReceived array:     [\&quot;Otra Persona Distinta\&quot;]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_api.test.cjs:49:417)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-699 · Objetivo: el certificado corresponde a la persona verificada cambiar el nombre después de la aprobación no llega a un certificado nuevo sin verificar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;cambiar el nombre después de la aprobación no llega a un certificado nuevo sin verificar&quot;,
+          &quot;startAt&quot;: 1797440191629
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-699 · Objetivo: el certificado corresponde a la persona verificada&quot;
+          ],
+          &quot;duration&quot;: 587,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-699 · Objetivo: el certificado corresponde a la persona verificada un certificado ya emitido conserva el nombre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un certificado ya emitido conserva el nombre&quot;,
+          &quot;startAt&quot;: 1797440192052
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-700 · Detalle 1: obligatoria para todas las empresas&quot;
+          ],
+          &quot;duration&quot;: 795,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-700 · Detalle 1: obligatoria para todas las empresas la empresa B retiene y emite igual&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la empresa B retiene y emite igual&quot;,
+          &quot;startAt&quot;: 1797440192640
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-700 · Detalle 1: obligatoria para todas las empresas&quot;
+          ],
+          &quot;duration&quot;: 173,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-700 · Detalle 1: obligatoria para todas las empresas el trabajador no puede pedir la emisión con datos extra&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el trabajador no puede pedir la emisión con datos extra&quot;,
+          &quot;startAt&quot;: 1797440193435
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-701 · Aislamiento&quot;
+          ],
+          &quot;duration&quot;: 597,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-701 · Aislamiento otra empresa, otra sede, un trabajador y sin sesión no pueden aprobar ni emitir&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra empresa, otra sede, un trabajador y sin sesión no pueden aprobar ni emitir&quot;,
+          &quot;startAt&quot;: 1797440193608
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-701 · Aislamiento&quot;
+          ],
+          &quot;duration&quot;: 1026,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-701 · Aislamiento aprobar a uno no emite los de su compañero ni los de otra empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aprobar a uno no emite los de su compañero ni los de otra empresa&quot;,
+          &quot;startAt&quot;: 1797440194205
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-701 · Aislamiento&quot;
+          ],
+          &quot;duration&quot;: 93,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-701 · Aislamiento el certificado emitido no lo ven otro trabajador ni otra empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el certificado emitido no lo ven otro trabajador ni otra empresa&quot;,
+          &quot;startAt&quot;: 1797440195231
+        }
+      ],
+      &quot;numPassingTests&quot;: 27,
+      &quot;numFailingTests&quot;: 2,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-698 · CA-02: curso reactivado › con el certificado retenido, al aprobar la identidad se emite igual\n\n    expect(received).toHaveLength(expected)\n\n    Expected length: 1\n    Received length: 0\n    Received array:  []\n\n    \u001b[0m \u001b[90m 43 |\u001b[39m describe(\u001b[32m&#39;CP-698 · CA-02: curso reactivado&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 44 |\u001b[39m   test(\u001b[32m&#39;control: con el certificado ya emitido, reactivar lo conserva&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;t43&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m enviar(\u001b[32m&#39;t43&#39;\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m {cuerpo}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t43&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m reactivar(\u001b[32m&#39;t43&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m avance(\u001b[32m&#39;t43&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m))\u001b[33m.\u001b[39mcodigo)\u001b[33m.\u001b[39mtoBe(cuerpo\u001b[33m.\u001b[39mcodigo) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   test(\u001b[32m&#39;con el certificado retenido, al aprobar la identidad se emite igual&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m enviar(\u001b[32m&#39;t44&#39;\u001b[39m)\u001b[33m;\u001b[39m retenido(\u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t44&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m))\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m reactivar(\u001b[32m&#39;t44&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;tras reactivar:&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m avance(\u001b[32m&#39;t44&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m)))\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;t44&#39;\u001b[39m\u001b[33m,\u001b[39mr))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m certs(\u001b[32m&#39;t44&#39;\u001b[39m))\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m1\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 46 |\u001b[39m })\n     \u001b[90m 47 |\u001b[39m describe(\u001b[32m&#39;CP-699 · Objetivo: el certificado corresponde a la persona verificada&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 48 |\u001b[39m   \u001b[36mconst\u001b[39m cambiar\u001b[33m&#x3D;\u001b[39mu\u001b[33m&#x3D;&gt;\u001b[39mpedir(u\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;perfil&#39;\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m&#39;Otra&#39;\u001b[39m\u001b[33m,\u001b[39mapellidos\u001b[33m:\u001b[39m\u001b[32m&#39;Persona Distinta&#39;\u001b[39m})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu62_api.test.cjs:45:363)\n\n  ● CP-699 · Objetivo: el certificado corresponde a la persona verificada › cambiar el nombre después de la aprobación no llega a un certificado nuevo sin verificar\n\n    expect(received).not.toContain(expected) &#x2F;&#x2F; indexOf\n\n    Expected value: not \&quot;Otra Persona Distinta\&quot;\n    Received array:     [\&quot;Otra Persona Distinta\&quot;]\n\n    \u001b[0m \u001b[90m 47 |\u001b[39m describe(\u001b[32m&#39;CP-699 · Objetivo: el certificado corresponde a la persona verificada&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 48 |\u001b[39m   \u001b[36mconst\u001b[39m cambiar\u001b[33m&#x3D;\u001b[39mu\u001b[33m&#x3D;&gt;\u001b[39mpedir(u\u001b[33m,\u001b[39m\u001b[32m&#39;PATCH&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;perfil&#39;\u001b[39m\u001b[33m,\u001b[39m{nombres\u001b[33m:\u001b[39m\u001b[32m&#39;Otra&#39;\u001b[39m\u001b[33m,\u001b[39mapellidos\u001b[33m:\u001b[39m\u001b[32m&#39;Persona Distinta&#39;\u001b[39m})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 49 |\u001b[39m   test(\u001b[32m&#39;cambiar el nombre después de la aprobación no llega a un certificado nuevo sin verificar&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;t45&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m enviar(\u001b[32m&#39;t45&#39;\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m cambiar(\u001b[32m&#39;t45&#39;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t45&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m certs(\u001b[32m&#39;t45&#39;\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;PATCH &#x2F;perfil:&#39;\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· certificado a nombre de:&#39;\u001b[39m\u001b[33m,\u001b[39mc[\u001b[35m0\u001b[39m]\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mnombre_completo\u001b[33m,\u001b[39m\u001b[32m&#39;· documento:&#39;\u001b[39m\u001b[33m,\u001b[39mc[\u001b[35m0\u001b[39m]\u001b[33m?\u001b[39m\u001b[33m.\u001b[39mnumero_documento)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mnombre_completo))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Otra Persona Distinta&#39;\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 50 |\u001b[39m   test(\u001b[32m&#39;un certificado ya emitido conserva el nombre&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;t46&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m enviar(\u001b[32m&#39;t46&#39;\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t46&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m cambiar(\u001b[32m&#39;t46&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m certs(\u001b[32m&#39;t46&#39;\u001b[39m))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mnombre_completo)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;Trabajador 46 Ficticio Lima&#39;\u001b[39m) })\n     \u001b[90m 51 |\u001b[39m })\n     \u001b[90m 52 |\u001b[39m describe(\u001b[32m&#39;CP-700 · Detalle 1: obligatoria para todas las empresas&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu62_api.test.cjs:49:417)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797440159066,
+        &quot;end&quot;: 1797440195336
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

@@ -1,0 +1,616 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_hu62_ui.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu62/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop",
+        "name": "Laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu62_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu62/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15",
+        "name": "iPhone 15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu62_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu62/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7",
+        "name": "Pixel 7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu62_ui.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu62\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu62_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5272",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu62\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu62_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "baseURL": "http://localhost:5272",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu62\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu62_ui.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "baseURL": "http://localhost:5272",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU62/R1-cb666a4/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU62/R1-cb666a4/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu62_ui.spec.cjs",
+      "file": "qa_hu62_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-685 · Smoke: entra y abre «Mi progreso y constancias»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1834,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:09:54.928Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33b4e13b660de997f318-b2644a0fa906b58117b0",
+          "file": "qa_hu62_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-686, CP-689 y CP-691 · Aprueba con documento pendiente, queda retenido en las 5 vistas y al aprobar la identidad aparece solo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12767,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:09:57.052Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33b4e13b660de997f318-c1b36e2c8237d8362d0f",
+          "file": "qa_hu62_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-695 · Con la identidad ya aprobada, el certificado sale al cerrar el curso",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2582,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:10:09.824Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33b4e13b660de997f318-bd43a947388bce8d09d4",
+          "file": "qa_hu62_ui.spec.cjs",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "CP-698 · Reactivar desde la pantalla un curso con certificado retenido",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16018,
+                  "error": {
+                    "message": "Error: el certificado ganado debería emitirse\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Ver certificado' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - el certificado ganado debería emitirse getByRole('link', { name: 'Ver certificado' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Ver certificado' })\u001b[22m\n",
+                    "stack": "Error: el certificado ganado debería emitirse\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Ver certificado' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - el certificado ganado debería emitirse getByRole('link', { name: 'Ver certificado' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Ver certificado' })\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs:36:378",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs",
+                      "column": 378,
+                      "line": 36
+                    },
+                    "snippet": " \u001b[90m 34 |\u001b[39m test(\u001b[32m'CP-698 · Reactivar desde la pantalla un curso con certificado retenido'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m browser }) \u001b[33m=>\u001b[39m {\n \u001b[90m 35 |\u001b[39m   \u001b[36mconst\u001b[39m ref \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m enviar(\u001b[32m't53'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m finalizar(\u001b[32m't53'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m'admin.a'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${id(401)}/revision`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Reactivar/\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByPlaceholder(\u001b[32m'Nombre o usuario'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m't053'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Buscar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m.\u001b[39mgetByText(\u001b[35m/@t0/\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m.\u001b[39mgetByText(\u001b[35m/@t053/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Reactivar'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Si ya recibió un certificado/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp698-confirmar'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Reactivar curso'\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Curso reactivado'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 36 |\u001b[39m   \u001b[36mawait\u001b[39m decidir(\u001b[32m'admin.a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m't53'\u001b[39m\u001b[33m,\u001b[39m ref)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m otro(browser\u001b[33m,\u001b[39m \u001b[32m't53'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m t\u001b[33m.\u001b[39mgoto(\u001b[32m'/trabajador/progreso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(t\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Mi progreso y constancias'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m t\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(t\u001b[33m,\u001b[39m \u001b[32m'cp698-trabajador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(t\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Ver certificado'\u001b[39m })\u001b[33m,\u001b[39m \u001b[32m'el certificado ganado debería emitirse'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 37 |\u001b[39m })\n \u001b[90m 38 |\u001b[39m test(\u001b[32m'CP-699 · Cambia su nombre en Mi perfil después de la aprobación y obtiene un certificado'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 39 |\u001b[39m   \u001b[36mawait\u001b[39m decidir(\u001b[32m'admin.a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m't54'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m enviar(\u001b[32m't54'\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m't54'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/perfil'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m ed \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/^Editar/\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (\u001b[36mawait\u001b[39m ed\u001b[33m.\u001b[39mcount()) \u001b[36mawait\u001b[39m ed\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[35m/^Nombres/\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Otra'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[35m/^Apellidos/\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Persona Distinta'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Guardar/\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Otra Persona Distinta'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/perfil#seguridad'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Verificación aprobada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Verificación aprobada'\u001b[39m)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp699-identidad-vigente'\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs",
+                        "column": 378,
+                        "line": 36
+                      },
+                      "message": "Error: el certificado ganado debería emitirse\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('link', { name: 'Ver certificado' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - el certificado ganado debería emitirse getByRole('link', { name: 'Ver certificado' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('link', { name: 'Ver certificado' })\u001b[22m\n\n\n  34 | test('CP-698 · Reactivar desde la pantalla un curso con certificado retenido', async ({ page, browser }) => {\n  35 |   const ref = await enviar('t53'); await finalizar('t53', 401); await entrar(page, 'admin.a'); await page.goto(`/admin/capacitaciones/${id(401)}/revision`); await page.getByRole('button', { name: /Reactivar/ }).first().click(); await page.getByPlaceholder('Nombre o usuario').fill('t053'); await page.getByRole('button', { name: 'Buscar' }).click(); await expect(page.getByRole('dialog').getByText(/@t0/)).toHaveCount(1); await expect(page.getByRole('dialog').getByText(/@t053/)).toBeVisible(); await page.getByRole('button', { name: 'Reactivar', exact: true }).click(); await expect(page.getByText(/Si ya recibió un certificado/)).toBeVisible(); await shot(page, 'cp698-confirmar'); await page.getByRole('button', { name: 'Reactivar curso' }).last().click(); await expect(page.getByText('Curso reactivado')).toBeVisible()\n> 36 |   await decidir('admin.a', 't53', ref); const t = await otro(browser, 't53'); await t.goto('/trabajador/progreso'); await expect(t.getByRole('heading', { name: 'Mi progreso y constancias' })).toBeVisible(); await t.waitForTimeout(1500); await shot(t, 'cp698-trabajador'); await expect(t.getByRole('link', { name: 'Ver certificado' }), 'el certificado ganado debería emitirse').toBeVisible()\n     |                                                                                                                                                                                                                                                                                                                                                                                          ^\n  37 | })\n  38 | test('CP-699 · Cambia su nombre en Mi perfil después de la aprobación y obtiene un certificado', async ({ page }) => {\n  39 |   await decidir('admin.a', 't54', await enviar('t54')); await entrar(page, 't54'); await page.goto('/perfil'); const ed = page.getByRole('button', { name: /^Editar/ }).first(); if (await ed.count()) await ed.click(); await page.getByLabel(/^Nombres/).fill('Otra'); await page.getByLabel(/^Apellidos/).fill('Persona Distinta'); await page.getByRole('button', { name: /Guardar/ }).first().click(); await expect(page.getByText('Otra Persona Distinta').first()).toBeVisible(); await page.waitForTimeout(800); await page.goto('/perfil#seguridad'); await expect(page.getByText('Verificación aprobada')).toBeVisible(); await page.getByText('Verificación aprobada').scrollIntoViewIfNeeded(); await shot(page, 'cp699-identidad-vigente')\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs:36:378"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:10:12.411Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu62\\pw\\qa_hu62_ui-CP-698-·-Reacti-1ac98-so-con-certificado-retenido-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs",
+                    "column": 378,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "33b4e13b660de997f318-bc1a231afaebb405c857",
+          "file": "qa_hu62_ui.spec.cjs",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "CP-699 · Cambia su nombre en Mi perfil después de la aprobación y obtiene un certificado",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7376,
+                  "error": {
+                    "message": "Error: el nombre verificado era «Trabajador 54 Ficticio Lima»\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"Trabajador 54 Ficticio Lima\",\u001b[39m\n\u001b[31m+   \"Otra Persona Distinta\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: el nombre verificado era «Trabajador 54 Ficticio Lima»\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"Trabajador 54 Ficticio Lima\",\u001b[39m\n\u001b[31m+   \"Otra Persona Distinta\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs:40:396",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs",
+                      "column": 396,
+                      "line": 40
+                    },
+                    "snippet": " \u001b[90m 38 |\u001b[39m test(\u001b[32m'CP-699 · Cambia su nombre en Mi perfil después de la aprobación y obtiene un certificado'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 39 |\u001b[39m   \u001b[36mawait\u001b[39m decidir(\u001b[32m'admin.a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m't54'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m enviar(\u001b[32m't54'\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m't54'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/perfil'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m ed \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/^Editar/\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (\u001b[36mawait\u001b[39m ed\u001b[33m.\u001b[39mcount()) \u001b[36mawait\u001b[39m ed\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[35m/^Nombres/\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Otra'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[35m/^Apellidos/\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'Persona Distinta'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Guardar/\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Otra Persona Distinta'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/perfil#seguridad'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Verificación aprobada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Verificación aprobada'\u001b[39m)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp699-identidad-vigente'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 40 |\u001b[39m   \u001b[36mawait\u001b[39m aprobarCurso(page\u001b[33m,\u001b[39m \u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Ver certificado'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/certificado de aprobación/i\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sinConfeti(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp699-certificado'\u001b[39m\u001b[33m,\u001b[39m { fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m certs(\u001b[32m't54'\u001b[39m))\u001b[33m.\u001b[39mmap((c) \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39mnombre_completo)\u001b[33m,\u001b[39m \u001b[32m'el nombre verificado era «Trabajador 54 Ficticio Lima»'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([\u001b[32m'Trabajador 54 Ficticio Lima'\u001b[39m])\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 41 |\u001b[39m })\n \u001b[90m 42 |\u001b[39m test(\u001b[32m'CP-702 · Administrador: en Resultados no se distingue un certificado retenido'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m enviar(\u001b[32m't55'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m finalizar(\u001b[32m't55'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m402\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m'admin.a'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${id(402)}/resultados`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m f \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'tbody tr'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m'@t055'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(f)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Aprobado'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp702-resultados'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/reten/i\u001b[39m) })\n \u001b[90m 43 |\u001b[39m test(\u001b[32m'CP-702 · Teclado: se llega con Tab al aviso de retenido, con foco visible y nombre claro'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m enviar(\u001b[32m't56'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m finalizar(\u001b[32m't56'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page\u001b[33m,\u001b[39m \u001b[32m't56'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/trabajador/progreso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Certificado retenido'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(a)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m ok \u001b[33m=\u001b[39m \u001b[36mfalse\u001b[39m\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m \u001b[35m40\u001b[39m \u001b[33m&&\u001b[39m \u001b[33m!\u001b[39mok\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) { \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Tab'\u001b[39m)\u001b[33m;\u001b[39m ok \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m e \u001b[33m===\u001b[39m document\u001b[33m.\u001b[39mactiveElement) } expect(ok)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m getComputedStyle(e)\u001b[33m.\u001b[39moutlineStyle))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m'none'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/perfil#seguridad/\u001b[39m) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs",
+                        "column": 396,
+                        "line": 40
+                      },
+                      "message": "Error: el nombre verificado era «Trabajador 54 Ficticio Lima»\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"Trabajador 54 Ficticio Lima\",\u001b[39m\n\u001b[31m+   \"Otra Persona Distinta\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  38 | test('CP-699 · Cambia su nombre en Mi perfil después de la aprobación y obtiene un certificado', async ({ page }) => {\n  39 |   await decidir('admin.a', 't54', await enviar('t54')); await entrar(page, 't54'); await page.goto('/perfil'); const ed = page.getByRole('button', { name: /^Editar/ }).first(); if (await ed.count()) await ed.click(); await page.getByLabel(/^Nombres/).fill('Otra'); await page.getByLabel(/^Apellidos/).fill('Persona Distinta'); await page.getByRole('button', { name: /Guardar/ }).first().click(); await expect(page.getByText('Otra Persona Distinta').first()).toBeVisible(); await page.waitForTimeout(800); await page.goto('/perfil#seguridad'); await expect(page.getByText('Verificación aprobada')).toBeVisible(); await page.getByText('Verificación aprobada').scrollIntoViewIfNeeded(); await shot(page, 'cp699-identidad-vigente')\n> 40 |   await aprobarCurso(page, 401); await page.getByRole('link', { name: 'Ver certificado' }).click(); await expect(page.getByRole('heading', { name: /certificado de aprobación/i })).toBeVisible(); await sinConfeti(page); await shot(page, 'cp699-certificado', { fullPage: true }); expect((await certs('t54')).map((c) => c.nombre_completo), 'el nombre verificado era «Trabajador 54 Ficticio Lima»').toEqual(['Trabajador 54 Ficticio Lima'])\n     |                                                                                                                                                                                                                                                                                                                                                                                                            ^\n  41 | })\n  42 | test('CP-702 · Administrador: en Resultados no se distingue un certificado retenido', async ({ page }) => { await enviar('t55'); await finalizar('t55', 402); await entrar(page, 'admin.a'); await page.goto(`/admin/capacitaciones/${id(402)}/resultados`); const f = page.locator('tbody tr').filter({ hasText: '@t055' }); await expect(f).toContainText('Aprobado'); await f.scrollIntoViewIfNeeded(); await shot(page, 'cp702-resultados'); expect(await f.innerText()).not.toMatch(/reten/i) })\n  43 | test('CP-702 · Teclado: se llega con Tab al aviso de retenido, con foco visible y nombre claro', async ({ page }) => { await enviar('t56'); await finalizar('t56', 401); await entrar(page, 't56'); await page.goto('/trabajador/progreso'); const a = page.getByRole('link', { name: 'Certificado retenido' }); await expect(a).toBeVisible(); let ok = false; for (let i = 0; i < 40 && !ok; i++) { await page.keyboard.press('Tab'); ok = await a.evaluate((e) => e === document.activeElement) } expect(ok).toBe(true); expect(await a.evaluate((e) => getComputedStyle(e).outlineStyle)).not.toBe('none'); await page.keyboard.press('Enter'); await expect(page).toHaveURL(/perfil#seguridad/) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs:40:396"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:10:29.312Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu62\\pw\\qa_hu62_ui-CP-699-·-Cambia-0044e-ón-y-obtiene-un-certificado-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu62_ui.spec.cjs",
+                    "column": 396,
+                    "line": 40
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "33b4e13b660de997f318-1646ee6dc39917ddfcac",
+          "file": "qa_hu62_ui.spec.cjs",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "CP-702 · Administrador: en Resultados no se distingue un certificado retenido",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3624,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:10:37.983Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33b4e13b660de997f318-30464a8eca0b1dade875",
+          "file": "qa_hu62_ui.spec.cjs",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "CP-702 · Teclado: se llega con Tab al aviso de retenido, con foco visible y nombre claro",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1714,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:10:41.990Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33b4e13b660de997f318-700438e1bf29e2d80331",
+          "file": "qa_hu62_ui.spec.cjs",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "CP-702 · Celular: retenido, aprobación del supervisor y certificado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8405,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:10:43.708Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12736,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:10:53.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8893,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T17:11:07.268Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33b4e13b660de997f318-7b3350eda91a93d9f571",
+          "file": "qa_hu62_ui.spec.cjs",
+          "line": 44,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T17:09:54.385Z",
+    "duration": 82394.133,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

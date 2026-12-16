@@ -1,0 +1,36 @@
+// QA HU-62 (APO-283): base nueva apollo_hu62 (contenedor apollo-qa-db), rol sin BYPASSRLS, dos empresas y cursos reales. Secretos en _local.
+const path=require('path'),fs=require('fs'),crypto=require('crypto'),{execSync}=require('child_process')
+const api=path.resolve(__dirname,'../../../apps/api'), f=path.resolve(__dirname,'../_local/hu62/secretos.json')
+const req=require('module').createRequire(api+'/package.json'); const {Client}=req('pg'),sharp=req('sharp')
+const base=new URL(fs.readFileSync(api+'/.env','utf8').match(/^DATABASE_URL=["']?([^"'\r\n]+)/m)[1])
+if(!['localhost','127.0.0.1'].includes(base.hostname)||base.port!=='5434') throw new Error('La base no es la QA local')
+const id=n=>'62620000-0000-4000-8000-'+String(n).padStart(12,'0')
+;(async()=>{
+  const sec=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{rol:crypto.randomBytes(18).toString('hex'),usuario:'Qa1!'+crypto.randomBytes(9).toString('hex')}
+  let c=new Client({connectionString:base.href}); await c.connect()
+  await c.query('drop database if exists apollo_hu62 with (force)'); await c.query('create database apollo_hu62')
+  if(!(await c.query("select 1 from pg_roles where rolname='qa_hu62_runtime'")).rowCount) await c.query('create role qa_hu62_runtime')
+  await c.query(`alter role qa_hu62_runtime login password '${sec.rol}' nosuperuser nobypassrls`); await c.end()
+  const admin=new URL(base.href); admin.pathname='/apollo_hu62'; const run=new URL(admin.href); run.username='qa_hu62_runtime'; run.password=sec.rol
+  Object.assign(sec,{admin:admin.href,run:run.href}); fs.mkdirSync(path.dirname(f),{recursive:true}); fs.writeFileSync(f,JSON.stringify(sec))
+  for(let i=1;i<=2;i++) console.log(`--- prisma migrate deploy (${i} de 2)\n`+execSync('node_modules\\.bin\\prisma migrate deploy',{cwd:api,env:{...process.env,DATABASE_URL:admin.href},encoding:'utf8'}).replaceAll(base.password,'***').split('\n').slice(-6).join('\n'))
+  c=new Client({connectionString:admin.href}); await c.connect()
+  await c.query('grant usage on schema public to qa_hu62_runtime; grant select,insert,update,delete on all tables in schema public to qa_hu62_runtime; grant usage,select on all sequences in schema public to qa_hu62_runtime; grant execute on all functions in schema public to qa_hu62_runtime')
+  const hash=await (req('bcryptjs')).hash(sec.usuario,10)
+  for(const [n,l] of [[1,'a'],[2,'b']]) await c.query('insert into empresas(id,razon_social,ruc,subdominio,actualizado_en) values($1,$2,$3,$4,now())',[id(n),'QA HU62 Empresa '+l.toUpperCase(),'2062620000'+n,'qa-hu62-'+l])
+  for(const [n,e,nom] of [[11,1,'Lima'],[12,1,'Cusco'],[13,2,'Sede B']]) await c.query('insert into sedes(id,empresa_id,nombre) values($1,$2,$3)',[id(n),id(e),nom])
+  const u=(n,nom,ape,usu,rol,e,s,doc)=>c.query(`insert into usuarios(id,empresa_id,nombres,apellidos,usuario,password_hash,rol,debe_cambiar_password,activo,sede_id,tipo_documento,numero_documento) values($1,$2,$3,$4,$5,$6,$7::"Rol",false,true,$8,$9::"TipoDocumento",$10)`,[id(n),id(e),nom,ape,usu,hash,rol,s?id(s):null,doc?'DNI':null,doc??null])
+  await u(100,'Andrea','Revisora Uno','admin.a','ADMINISTRADOR_EMPRESA',1); await u(101,'Beto','Admin B','admin.b','ADMINISTRADOR_EMPRESA',2); await u(102,'Sara','Supervisora Lima','sup.lima','SUPERVISOR',1,11); await u(103,'César','Supervisor Cusco','sup.cusco','SUPERVISOR',1,12)
+  for(let i=1;i<=70;i++) await u(200+i,'Trabajador '+i,'Ficticio Lima','t'+String(i).padStart(3,'0'),'TRABAJADOR',1,11,String(70620000+i))
+  for(let i=1;i<=5;i++) await u(300+i,'Trabajador B'+i,'Ficticio B','b'+String(i).padStart(3,'0'),'TRABAJADOR',2,13,String(70630000+i))
+  const firma=await sharp({create:{width:300,height:100,channels:3,background:'#335'}}).png().toBuffer()
+  for(const [n,e] of [[21,1],[22,1]]) await c.query('insert into firmas_certificado(id,empresa_id,nombre,cargo,imagen) values($1,$2,$3,$4,$5)',[id(n),id(e),'Firmante '+(n-20),'Instructor QA',firma])
+  const cursos=[[401,1,'Bloqueo y etiquetado'],[402,1,'Señalización y tránsito'],[403,1,'Primeros auxilios'],[404,1,'Curso que se archiva'],[410,2,'Trabajo en altura']]
+  for(const [n,e,t] of cursos){ const ad=id(e===1?100:101)
+    await c.query(`insert into capacitaciones(id,empresa_id,creado_por_id,titulo,descripcion,categoria,duracion_minutos,nota_minima,intentos,estado,publicada_en) values($1,$2,$3,$4,'Ficticio','Seguridad',10,14,3,'PUBLISHED',now())`,[id(n),id(e),ad,t])
+    await c.query(`insert into capsulas(id,empresa_id,capacitacion_id,creado_por_id,tipo,titulo,orden,contenido,actualizado_en) values($1,$2,$3,$4,'DIAPOSITIVAS','Introducción',1,'{"texto":"Lee y continúa."}',now())`,[id(n+100),id(e),id(n),ad])
+    for(let p=1;p<=5;p++) await c.query(`insert into preguntas(id,empresa_id,capacitacion_id,creado_por_id,tipo,enunciado,opciones,explicacion,orden,actualizado_en) values($1,$2,$3,$4,'VERDADERO_FALSO',$5,'[{"id":"v","texto":"Verdadero","correcta":true},{"id":"f","texto":"Falso","correcta":false}]','Porque sí.',$6,now())`,[id(n*100+p),id(e),id(n),ad,`Pregunta ${p} de prueba`,p])
+    await c.query(`insert into asignaciones_trabajador(empresa_id,capacitacion_id,usuario_id) select $1,$2,id from usuarios where rol='TRABAJADOR' and empresa_id=$1`,[id(e),id(n)]) }
+  await c.query('insert into firmas_capacitacion(empresa_id,capacitacion_id,firma_id,orden) values($1,$2,$3,1)',[id(1),id(402),id(21)])
+  console.log('usuarios',JSON.stringify((await c.query('select rol,count(*)::int n from usuarios group by 1 order by 1')).rows)); await c.end()
+})().catch(e=>{console.error((String(e.stdout||'')+String(e.stderr||e.message)).replaceAll(base.password,'***'));process.exit(1)})
