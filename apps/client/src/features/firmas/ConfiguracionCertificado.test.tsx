@@ -1,10 +1,8 @@
 // @vitest-environment jsdom
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { StrictMode, type ReactNode } from 'react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
-import { CertificadoConfigPage } from '../admin/certificado/CertificadoConfigPage'
 import { ConfiguracionCertificado } from './ConfiguracionCertificado'
 
 const { apiFetch } = vi.hoisted(() => ({ apiFetch: vi.fn() }))
@@ -12,9 +10,6 @@ const { apiFetch } = vi.hoisted(() => ({ apiFetch: vi.fn() }))
 vi.mock('../../shared/lib/sesion', () => ({
   apiFetch,
   obtenerUsuarioSesion: () => ({ id: 'admin', tenantId: 'empresa' }),
-}))
-vi.mock('../../shared/components/layout/AdminLayout', () => ({
-  AdminLayout: ({ children }: { children: ReactNode }) => children,
 }))
 
 afterEach(() => {
@@ -52,38 +47,4 @@ test('ofrece dos espacios por curso, evita repetir firmantes y guarda el orden e
   await screen.findByText('Configuración guardada.')
   const enviar = apiFetch.mock.calls.find(([, opciones]) => opciones.method === 'PUT')?.[1]
   expect(JSON.parse(enviar?.body)).toEqual({ fechaLimite: null, firmaIds: ['luis', 'ines'] })
-})
-
-test('impide añadir un tercer firmante predeterminado de empresa', async () => {
-  vi.stubGlobal(
-    'URL',
-    class extends URL {
-      static createObjectURL = () => 'blob:certificado'
-      static revokeObjectURL = vi.fn()
-    },
-  )
-  let responderPrimera!: (respuesta: Response) => void
-  const primeraConsulta = new Promise<Response>((resolver) => {
-    responderPrimera = resolver
-  })
-  let consultasFirmantes = 0
-  apiFetch.mockImplementation(async (ruta: string) => {
-    if (ruta.endsWith('/vista-previa')) return new Response(new Blob())
-    consultasFirmantes += 1
-    return consultasFirmantes === 1 ? primeraConsulta : Response.json({ firmantes: [], maximo: 2 })
-  })
-  render(
-    <StrictMode>
-      <CertificadoConfigPage />
-    </StrictMode>,
-  )
-  const agregar = await screen.findByRole<HTMLButtonElement>('button', { name: 'Agregar firmante' })
-  fireEvent.click(agregar)
-  fireEvent.click(agregar)
-  await act(async () => {
-    responderPrimera(Response.json({ firmantes: [], maximo: 2 }))
-  })
-  expect(agregar.disabled).toBe(true)
-  expect(screen.getByText('2 de 2')).toBeTruthy()
-  expect(screen.queryByRole('group', { name: 'Firmante 3' })).toBeNull()
 })

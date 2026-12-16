@@ -311,8 +311,10 @@ describe('finalizar y el certificado', () => {
             colorPrimario: '#0f766e',
             colorAcento: null,
             firmantesCertificado: [
-              { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagenSha256: 'a'.repeat(64) },
-              { nombre: 'Firmante Dos', cargo: null, imagenSha256: null },
+              {
+                firma: { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagen: Buffer.from([1]) },
+              },
+              { firma: { nombre: 'Firmante Dos', cargo: '', imagen: null } },
             ],
           },
         }),
@@ -361,8 +363,7 @@ describe('finalizar y el certificado', () => {
       empresaColorPrimario: '#0f766e',
       empresaColorAcento: null,
       firmas: [
-        { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagenSha256: 'a'.repeat(64) },
-        { nombre: 'Firmante Dos', cargo: null, imagenSha256: null },
+        { nombre: 'Firmante Uno', cargo: 'Gerente SSOMA', imagenUrl: 'data:image/png;base64,AQ==' },
       ],
       plantillaVersion: 1,
     });
@@ -885,15 +886,15 @@ test('reemite solo con firmas distintas y enlaza el certificado anterior', async
     nota: 18,
     empresaRazonSocial: 'Empresa Demo',
     plantillaVersion: 1,
-    firmas: [{ nombre: 'Firmante', imagenUrl: 'data:image/png;base64,AQID' }],
+    firmas: [{ nombre: 'Firmante', cargo: 'Instructor', imagenUrl: 'data:image/png;base64,AQID' }],
   };
   const findMany = jest
     .fn()
     .mockResolvedValueOnce([
-      { firma: { nombre: 'Firmante', cargo: '', imagen: Buffer.from([1, 2, 3]) } },
+      { firma: { nombre: 'Firmante', cargo: 'Instructor', imagen: Buffer.from([1, 2, 3]) } },
     ])
     .mockResolvedValue([
-      { firma: { nombre: 'Firmante nuevo', cargo: '', imagen: Buffer.from([4]) } },
+      { firma: { nombre: 'Firmante nuevo', cargo: 'Instructor', imagen: Buffer.from([4]) } },
     ]);
   const create = jest.fn().mockResolvedValue({ codigo: 'nuevo' });
   const update = jest.fn();
@@ -942,7 +943,13 @@ test('reemite solo con firmas distintas y enlaza el certificado anterior', async
       data: expect.objectContaining({
         reemplazaCodigo: 'anterior',
         nota: 18,
-        firmas: [{ nombre: 'Firmante nuevo', imagenUrl: 'data:image/png;base64,BA==' }],
+        firmas: [
+          {
+            nombre: 'Firmante nuevo',
+            cargo: 'Instructor',
+            imagenUrl: 'data:image/png;base64,BA==',
+          },
+        ],
       }),
     }),
   );

@@ -1,9 +1,10 @@
 import { join } from 'node:path';
+import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { LOGOS_DIR } from '../empresas/empresas.service';
 import type { PrismaService } from '../prisma/prisma.service';
-import { ConfiguracionCertificadoService, MSJ_FIRMA_NO_ENCONTRADA } from './configuracion.service';
+import { ConfiguracionCertificadoService } from './configuracion.service';
 import { origenVerificacionCertificados, urlVerificacion } from './url-verificacion';
 import { MSJ_FIRMA_FORMATO, MSJ_FIRMA_MUY_GRANDE, normalizarFirma, rutaLogo } from './imagenes';
 
@@ -14,7 +15,6 @@ const admin: UsuarioSesion = {
   rol: 'ADMINISTRADOR_EMPRESA',
   empresaId: 'empresa',
 };
-const hash = (letra: string) => letra.repeat(64);
 
 describe('HU-57 imágenes del certificado (APO-262)', () => {
   it('normaliza la firma: quita el margen vacío y da el mismo hash a la misma imagen', async () => {
@@ -93,10 +93,11 @@ describe('HU-57 imágenes del certificado (APO-262)', () => {
   });
 });
 
-describe('HU-57 firmantes del certificado (APO-262)', () => {
-  function preparar(imagenesExistentes = 0) {
+describe('HU-56 firmantes predeterminados del catálogo', () => {
+  function preparar(firmas: { cargo: string }[] = []) {
     const tx = {
-      imagenFirma: { count: jest.fn().mockResolvedValue(imagenesExistentes) },
+      $executeRaw: jest.fn(),
+      firmaCertificado: { findMany: jest.fn().mockResolvedValue(firmas) },
       firmanteCertificado: { deleteMany: jest.fn(), createMany: jest.fn() },
     };
     const db = {
@@ -107,63 +108,56 @@ describe('HU-57 firmantes del certificado (APO-262)', () => {
   }
 
   it('reemplaza la lista y numera el orden según la posición', async () => {
-    const { tx, servicio } = preparar(1);
-    await servicio.guardarFirmantes(admin, {
-      firmantes: [
-        { nombre: '  Carlos Rojas ', cargo: 'Gerente SSOMA', imagenSha256: hash('a') },
-        { nombre: 'Lucía Fernández', cargo: '  ' },
-      ],
+    const firmaIds = [randomUUID(), randomUUID()];
+    const { tx, servicio } = preparar([{ cargo: 'Gerente SSOMA' }, { cargo: 'Jefa de seguridad' }]);
+    await expect(servicio.guardarFirmantes(admin, { firmaIds })).resolves.toEqual({
+      firmaIds,
+      maximo: 2,
     });
-    expect(tx.imagenFirma.count).toHaveBeenCalledWith({
-      where: { empresaId: 'empresa', sha256: { in: [hash('a')] } },
+    expect(tx.$executeRaw).toHaveBeenCalledTimes(1);
+    expect(tx.firmaCertificado.findMany).toHaveBeenCalledWith({
+      where: { empresaId: 'empresa', id: { in: firmaIds }, imagen: { not: null } },
+      select: { cargo: true },
     });
     expect(tx.firmanteCertificado.deleteMany).toHaveBeenCalledWith({
       where: { empresaId: 'empresa' },
     });
     expect(tx.firmanteCertificado.createMany).toHaveBeenCalledWith({
-      data: [
-        {
-          empresaId: 'empresa',
-          orden: 1,
-          nombre: 'Carlos Rojas',
-          cargo: 'Gerente SSOMA',
-          imagenSha256: hash('a'),
-          actualizadoPorId: 'admin',
-        },
-        {
-          empresaId: 'empresa',
-          orden: 2,
-          nombre: 'Lucía Fernández',
-          cargo: null,
-          imagenSha256: null,
-          actualizadoPorId: 'admin',
-        },
-      ],
+      data: firmaIds.map((firmaId, indice) => ({
+        empresaId: 'empresa',
+        orden: indice + 1,
+        firmaId,
+        actualizadoPorId: 'admin',
+      })),
     });
   });
 
   it('permite dejar la lista vacía', async () => {
     const { tx, servicio } = preparar();
-    await servicio.guardarFirmantes(admin, { firmantes: [] });
+    await servicio.guardarFirmantes(admin, { firmaIds: [] });
     expect(tx.firmanteCertificado.deleteMany).toHaveBeenCalled();
     expect(tx.firmanteCertificado.createMany).not.toHaveBeenCalled();
   });
 
-  it('rechaza un tercer firmante, nombres vacíos, campos extra e imágenes de otra empresa', async () => {
-    const { tx, servicio } = preparar(0);
-    const uno = { nombre: 'Carlos Rojas' };
-    await expect(servicio.guardarFirmantes(admin, { firmantes: [uno, uno, uno] })).rejects.toThrow(
-      'hasta 2',
+  it('rechaza una tercera firma, duplicados, campos extra y firmantes incompletos o ajenos', async () => {
+    const { tx, servicio } = preparar();
+    const uno = randomUUID();
+    await expect(
+      servicio.guardarFirmantes(admin, { firmaIds: [uno, randomUUID(), randomUUID()] }),
+    ).rejects.toThrow('hasta 2');
+    await expect(servicio.guardarFirmantes(admin, { firmaIds: [uno, uno] })).rejects.toThrow(
+      'distintos',
     );
     await expect(
-      servicio.guardarFirmantes(admin, { firmantes: [{ nombre: ' ' }] }),
-    ).rejects.toThrow('nombre');
-    await expect(
-      servicio.guardarFirmantes(admin, { firmantes: [{ ...uno, empresaId: 'otra' }] }),
-    ).rejects.toThrow();
-    await expect(
-      servicio.guardarFirmantes(admin, { firmantes: [{ ...uno, imagenSha256: hash('b') }] }),
-    ).rejects.toThrow(MSJ_FIRMA_NO_ENCONTRADA);
+      servicio.guardarFirmantes(admin, { firmaIds: [uno], empresaId: 'otra' }),
+    ).rejects.toThrow('catálogo');
+    await expect(servicio.guardarFirmantes(admin, { firmaIds: [uno] })).rejects.toThrow(
+      'cargo e imagen',
+    );
+    tx.firmaCertificado.findMany.mockResolvedValue([{ cargo: '  ' }]);
+    await expect(servicio.guardarFirmantes(admin, { firmaIds: [uno] })).rejects.toThrow(
+      'cargo e imagen',
+    );
     expect(tx.firmanteCertificado.deleteMany).not.toHaveBeenCalled();
   });
 });

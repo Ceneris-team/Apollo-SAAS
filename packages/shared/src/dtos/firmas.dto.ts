@@ -3,6 +3,13 @@ export interface FirmaCertificadoDto {
   nombre: string
   cargo: string
   cursos: number
+  sinImagen?: boolean
+  predeterminada?: boolean
+}
+
+export interface FirmasPredeterminadasDto {
+  firmaIds: string[]
+  maximo: number
 }
 
 export interface ConfiguracionCertificadoCursoDto {

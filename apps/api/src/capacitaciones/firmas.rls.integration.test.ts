@@ -112,6 +112,7 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
       for (const { id: empresaId } of empresas) {
         await db.withTenantContext(empresaId, false, async () => {
           await db.firmaCapacitacion.deleteMany({ where: { empresaId } });
+          await db.firmanteCertificado.deleteMany({ where: { empresaId } });
           await db.firmaCertificado.deleteMany({ where: { empresaId } });
           await db.capacitacion.deleteMany({ where: { empresaId } });
           await db.sesion.deleteMany({ where: { empresaId } });
@@ -130,17 +131,23 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
 
   it('valida la imagen, normaliza JPEG a PNG y permite editar texto o imagen por separado', async () => {
     const admin = await ingresar();
-    await admin.post(rutasFirmas).field('nombre', 'Ana').field('cargo', '').expect(400);
+    await admin.post(rutasFirmas).field('nombre', 'Ana').field('cargo', 'Gerencia').expect(400);
     await admin
       .post(rutasFirmas)
       .field('nombre', 'Ana')
-      .field('cargo', '')
+      .field('cargo', '  ')
+      .attach('imagen', imagen, 'firma.jpg')
+      .expect(400);
+    await admin
+      .post(rutasFirmas)
+      .field('nombre', 'Ana')
+      .field('cargo', 'Gerencia')
       .attach('imagen', Buffer.from('<svg/>'), 'firma.svg')
       .expect(400);
     const demasiadoGrande = await admin
       .post(rutasFirmas)
       .field('nombre', 'Ana')
-      .field('cargo', '')
+      .field('cargo', 'Gerencia')
       .attach('imagen', Buffer.alloc(2 * 1024 * 1024 + 1), 'firma.jpg')
       .expect(413);
     expect(demasiadoGrande.body.message).toContain('2 MB');
@@ -158,6 +165,7 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
       height: 180,
     });
     await admin.patch(ruta).field('cargo', 'Gerencia').expect(200);
+    await admin.patch(ruta).field('cargo', '  ').expect(400);
     expect((await admin.get(ruta + '/imagen').expect(200)).body).toEqual(original.body);
 
     const nueva = await sharp({ create: { width: 70, height: 35, channels: 3, background: 'red' } })
@@ -207,19 +215,63 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
     await guardar([externa]).expect(400);
     await admin.get(rutaCurso).expect(200, { firmaIds: orden, fechaLimite: null });
     await admin.delete(rutaAjena).expect(409);
-    await guardar([]).expect(200);
-    await admin.delete(rutaAjena).expect(204);
-
     const rutaEmpresa = '/api/configuracion-certificado/firmantes';
-    await admin.get(rutaEmpresa).expect(200, { maximo: 2, firmantes: [] });
+    const guardarEmpresa = (firmaIds: string[]) => admin.put(rutaEmpresa).send({ firmaIds });
+    await admin.get(rutaEmpresa).expect(200, { maximo: 2, firmaIds: [] });
+    await guardarEmpresa(ids).expect(400);
+    await guardarEmpresa([externa]).expect(400);
+    await guardarEmpresa([ids[0], ids[0]]).expect(400);
+    await guardarEmpresa(orden).expect(200, { maximo: 2, firmaIds: orden });
+    expect((await admin.get(rutasFirmas).expect(200)).body).toHaveLength(3);
+    await guardar([]).expect(200);
+    await admin.delete(rutaAjena).expect(409);
+    await guardarEmpresa([]).expect(200);
+    await admin.delete(rutaAjena).expect(204);
+  });
+
+  it('DEF-141: serializa doce guardados simultáneos y mantiene una selección completa', async () => {
+    const admin = await ingresar();
+    const ids: string[] = [];
+    for (const nombre of ['Firmante concurrencia uno', 'Firmante concurrencia dos']) {
+      ids.push((await publicarFirma(admin, nombre).expect(201)).body.id as string);
+    }
+    const ruta = '/api/configuracion-certificado/firmantes';
+    const selecciones = [ids, [...ids].reverse()];
+    await Promise.all(
+      Array.from({ length: 12 }, (_, indice) => {
+        const firmaIds = selecciones[indice % 2];
+        return admin.put(ruta).send({ firmaIds }).expect(200, { firmaIds, maximo: 2 });
+      }),
+    );
+    const final = await admin.get(ruta).expect(200);
+    expect(selecciones).toContainEqual(final.body.firmaIds);
+  });
+
+  it('DEF-139: permite completar un firmante histórico antes de asignarlo', async () => {
+    const admin = await ingresar();
+    const empresaId = empresas[0].id;
+    const antigua = await db.withTenantContext(empresaId, false, () =>
+      db.firmaCertificado.create({
+        data: { empresaId, nombre: 'Firma antigua', cargo: ' ', imagen: null },
+      }),
+    );
+    const ruta = '/api/configuracion-certificado/firmantes';
     await admin
-      .put(rutaEmpresa)
-      .send({
-        firmantes: ['Primera persona', 'Segunda persona', 'Tercera persona'].map((nombre) => ({
-          nombre,
-        })),
-      })
+      .put(ruta)
+      .send({ firmaIds: [antigua.id] })
       .expect(400);
-    await admin.get(rutaEmpresa).expect(200, { maximo: 2, firmantes: [] });
+    await admin
+      .patch(rutasFirmas + '/' + antigua.id)
+      .field('cargo', 'Dirección')
+      .expect(400);
+    await admin
+      .patch(rutasFirmas + '/' + antigua.id)
+      .field('cargo', 'Dirección')
+      .attach('imagen', imagen, 'firma.jpg')
+      .expect(200);
+    await admin
+      .put(ruta)
+      .send({ firmaIds: [antigua.id] })
+      .expect(200);
   });
 });

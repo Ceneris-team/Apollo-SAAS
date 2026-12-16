@@ -16,10 +16,12 @@ export function FirmaModal({ edicion, onCerrar, onGuardar }: FirmaModalProps) {
   const id = useId()
   const firma = edicion.modo === 'editar' ? edicion.firma : undefined
   const nombreRef = useRef<HTMLInputElement>(null)
+  const cargoRef = useRef<HTMLInputElement>(null)
   const [nombre, setNombre] = useState(firma?.nombre ?? '')
   const [cargo, setCargo] = useState(firma?.cargo ?? '')
   const [archivo, setArchivo] = useState<File | null>(null)
   const [errorNombre, setErrorNombre] = useState<string>()
+  const [errorCargo, setErrorCargo] = useState<string>()
   const [errorImagen, setErrorImagen] = useState<string>()
   const [errorEnvio, setErrorEnvio] = useState<string>()
   const [guardando, setGuardando] = useState(false)
@@ -29,13 +31,16 @@ export function FirmaModal({ edicion, onCerrar, onGuardar }: FirmaModalProps) {
     if (guardando) return
 
     const nombreLimpio = nombre.trim()
-    const faltaImagen = edicion.modo === 'crear' && !archivo
+    const cargoLimpio = cargo.trim()
+    const faltaImagen = !archivo && (!firma || firma.sinImagen)
     setErrorNombre(nombreLimpio ? undefined : 'Ingresa el nombre del firmante.')
+    setErrorCargo(cargoLimpio ? undefined : 'Ingresa el cargo del firmante.')
     if (faltaImagen && !errorImagen) setErrorImagen('Adjunta la imagen de la firma.')
     if (!nombreLimpio) nombreRef.current?.focus()
-    if (!nombreLimpio || errorImagen || faltaImagen) return
+    else if (!cargoLimpio) cargoRef.current?.focus()
+    if (!nombreLimpio || !cargoLimpio || errorImagen || faltaImagen) return
 
-    const datos = { nombre: nombreLimpio, cargo: cargo.trim() }
+    const datos = { nombre: nombreLimpio, cargo: cargoLimpio }
     setErrorEnvio(undefined)
     setGuardando(true)
     try {
@@ -98,15 +103,18 @@ export function FirmaModal({ edicion, onCerrar, onGuardar }: FirmaModalProps) {
               }}
             />
           </Field>
-          <Field id={`${id}-cargo`} label="Cargo (opcional)">
+          <Field id={`${id}-cargo`} label="Cargo" error={errorCargo}>
             <input
+              ref={cargoRef}
               id={`${id}-cargo`}
               className={claseControl}
               maxLength={150}
+              required
               placeholder="Ej. Supervisor SST"
               value={cargo}
               onChange={(evento) => {
                 setCargo(evento.target.value)
+                setErrorCargo(undefined)
                 setErrorEnvio(undefined)
               }}
             />

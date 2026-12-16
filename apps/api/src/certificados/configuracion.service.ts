@@ -1,37 +1,34 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { MAX_FIRMAS_CERTIFICADO, z } from '@apollo/schemas';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
+import { Prisma } from '../generated/prisma/client';
 import type { FirmaCertificado } from './emision';
+import {
+  comprobarFirmasConfigurables,
+  datosFirmaParaCertificado,
+  firmaParaCertificado,
+} from './firmantes';
 import { cargarLogoPng, normalizarFirma } from './imagenes';
 import { renderCertificadoPdf, type FirmaPlantilla } from './plantilla';
 import { urlVerificacion } from './url-verificacion';
 
 /** HU-57 (APO-262): firmantes de la empresa y vista previa de la plantilla. */
 
-export const MSJ_FIRMA_NO_ENCONTRADA =
-  'La imagen de una firma ya no está disponible. Súbela otra vez.';
-
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/);
 
-export const firmantesSchema = z
-  .array(
-    z
-      .object({
-        nombre: z.string().trim().min(3, 'Escribe el nombre de quien firma.').max(120),
-        cargo: z
-          .string()
-          .trim()
-          .max(120)
-          .transform((cargo) => cargo || null)
-          .nullish(),
-        imagenSha256: sha256.nullish(),
-      })
-      .strict(),
-  )
-  .max(MAX_FIRMAS_CERTIFICADO, `Puedes asignar hasta ${MAX_FIRMAS_CERTIFICADO} firmantes.`);
-
-export type FirmanteEntrada = z.infer<typeof firmantesSchema>[number];
+const firmantesSchema = z
+  .object({
+    firmaIds: z
+      .array(z.string().uuid('Selecciona un firmante del catálogo.'))
+      .max(MAX_FIRMAS_CERTIFICADO, `Puedes asignar hasta ${MAX_FIRMAS_CERTIFICADO} firmantes.`),
+  })
+  .strict();
 
 /** Datos de ejemplo de la vista previa: nunca de un trabajador real. */
 const CODIGO_EJEMPLO = '00000000-0000-4000-8000-000000000000';
@@ -50,45 +47,53 @@ export class ConfiguracionCertificadoService {
       where: { empresaId: this.empresa(s) },
       orderBy: { orden: 'asc' },
       take: MAX_FIRMAS_CERTIFICADO,
-      select: { orden: true, nombre: true, cargo: true, imagenSha256: true, actualizadoEn: true },
+      select: { firmaId: true },
     });
-    return { firmantes, maximo: MAX_FIRMAS_CERTIFICADO };
+    return { firmaIds: firmantes.map(({ firmaId }) => firmaId), maximo: MAX_FIRMAS_CERTIFICADO };
   }
 
   /** Reemplaza la lista completa; el orden de la lista es el del certificado. */
   async guardarFirmantes(s: UsuarioSesion, cuerpo: unknown) {
-    const entrada = firmantesSchema.safeParse(
-      cuerpo && typeof cuerpo === 'object' ? (cuerpo as { firmantes?: unknown }).firmantes : cuerpo,
-    );
+    const entrada = firmantesSchema.safeParse(cuerpo);
     if (!entrada.success)
-      throw new BadRequestException(entrada.error.issues[0]?.message ?? 'Firmantes no válidos.');
+      throw new BadRequestException(
+        entrada.error.issues[0]?.code === 'too_big'
+          ? `Puedes asignar hasta ${MAX_FIRMAS_CERTIFICADO} firmantes.`
+          : 'Selecciona los firmantes del catálogo.',
+      );
+    const firmaIds = entrada.data.firmaIds.map((id) => id.toLowerCase());
+    if (new Set(firmaIds).size !== firmaIds.length)
+      throw new BadRequestException('Selecciona firmantes distintos.');
     const empresaId = this.empresa(s);
-    await this.db.$transaction(async (tx) => {
-      const hashes = [
-        ...new Set(
-          entrada.data.flatMap(({ imagenSha256 }) => (imagenSha256 ? [imagenSha256] : [])),
-        ),
-      ];
-      if (hashes.length) {
-        const existentes = await tx.imagenFirma.count({
-          where: { empresaId, sha256: { in: hashes } },
-        });
-        if (existentes !== hashes.length) throw new BadRequestException(MSJ_FIRMA_NO_ENCONTRADA);
+    try {
+      await this.db.$transaction(async (tx) => {
+        const clave = `firmantes-predeterminados:${empresaId}`;
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${clave}, 0))`;
+        await comprobarFirmasConfigurables(tx, empresaId, firmaIds);
+        await tx.firmanteCertificado.deleteMany({ where: { empresaId } });
+        if (firmaIds.length) {
+          await tx.firmanteCertificado.createMany({
+            data: firmaIds.map((firmaId, i) => ({
+              empresaId,
+              firmaId,
+              orden: i + 1,
+              actualizadoPorId: s.id,
+            })),
+          });
+        }
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        ['P2002', 'P2003', 'P2034'].includes(error.code)
+      ) {
+        throw new ConflictException(
+          'La configuración de firmas cambió. Actualiza la página y vuelve a guardar.',
+        );
       }
-      await tx.firmanteCertificado.deleteMany({ where: { empresaId } });
-      if (entrada.data.length)
-        await tx.firmanteCertificado.createMany({
-          data: entrada.data.map((firmante, i) => ({
-            empresaId,
-            orden: i + 1,
-            nombre: firmante.nombre,
-            cargo: firmante.cargo ?? null,
-            imagenSha256: firmante.imagenSha256 ?? null,
-            actualizadoPorId: s.id,
-          })),
-        });
-    });
-    return this.firmantes(s);
+      throw error;
+    }
+    return { firmaIds, maximo: MAX_FIRMAS_CERTIFICADO };
   }
 
   async subirImagen(s: UsuarioSesion, archivo: Express.Multer.File | undefined) {
@@ -153,13 +158,16 @@ export class ConfiguracionCertificadoService {
         firmantesCertificado: {
           orderBy: { orden: 'asc' },
           take: MAX_FIRMAS_CERTIFICADO,
-          select: { nombre: true, cargo: true, imagenSha256: true },
+          select: { firma: { select: datosFirmaParaCertificado } },
         },
       },
     });
     const [logoPng, firmas] = await Promise.all([
       cargarLogoPng(empresa.logoUrl),
-      this.firmasConImagen(empresaId, empresa.firmantesCertificado),
+      this.firmasConImagen(
+        empresaId,
+        empresa.firmantesCertificado.flatMap(({ firma }) => firmaParaCertificado(firma)),
+      ),
     ]);
     return renderCertificadoPdf({
       codigo: CODIGO_EJEMPLO,
