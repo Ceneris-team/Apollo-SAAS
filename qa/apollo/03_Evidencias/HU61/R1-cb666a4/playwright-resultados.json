@@ -1,0 +1,944 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa/apollo/scripts/qa_hu61_ui.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu61/pw-ui",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu61_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu61\\pw-ui",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu61_ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5271",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU61/R1-cb666a4/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU61/R1-cb666a4/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu61_ui.spec.cjs",
+      "file": "qa_hu61_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-667 · La bandeja se abre desde el menú y muestra tipo, fecha de carga y estado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1420,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:41.243Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-1f3c88885a58faa758cc",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-668 · Busca por nombre con Enter y con el botón",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 911,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:45.424Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-4bb7eb6a03ee7b01a920",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-669 · Busca por DNI y conserva el cero inicial",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:46.338Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-a9d0332d3b19ca406f77",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-669 · Observación: «DNI 01234567», tal como se ve en la tabla, no da resultados",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1639,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:47.823Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-82caca3ed9eb9e7f3329",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-670 · Filtros, paginación y sin resultados",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:49.465Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-e5e758e1ff25eab991a4",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-671 · Buscar solo símbolos: aviso entendible y la bandeja se recupera",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:51.607Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-f424f6f2365d59725b9c",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "CP-672 · Amplía las tres fotos; si una falla no deja decidir y permite reintentar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:53.292Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-220e737535bd776035c5",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-673 · No deja rechazar sin motivo ni con espacios",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2060,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:56.977Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-e5780070095a1f629cf4",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "CP-673 · Un motivo con solo caracteres invisibles no debe aceptarse",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3684,
+                  "error": {
+                    "message": "Error: el botón debería seguir deshabilitado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: el botón debería seguir deshabilitado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs:39:63",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                      "column": 63,
+                      "line": 39
+                    },
+                    "snippet": " \u001b[90m 37 |\u001b[39m   \u001b[36mawait\u001b[39m nuevo(\u001b[32m'elena'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m bandeja(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m revisar(page\u001b[33m,\u001b[39m \u001b[32m'Elena'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Rechazar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[35m/Motivo del rechazo/\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'\\u3164'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar rechazo'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m habilitado \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39misEnabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp673-invisible-admin'\u001b[39m)\n \u001b[90m 38 |\u001b[39m   \u001b[36mif\u001b[39m (habilitado) { \u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m otro(browser\u001b[33m,\u001b[39m \u001b[32m'elena'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m perfil(t)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(t\u001b[33m.\u001b[39mgetByText(\u001b[32m'Verificación rechazada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m t\u001b[33m.\u001b[39mgetByText(\u001b[32m'Verificación rechazada'\u001b[39m)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(t\u001b[33m,\u001b[39m \u001b[32m'cp673-invisible-trabajador'\u001b[39m) }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 39 |\u001b[39m   expect(habilitado\u001b[33m,\u001b[39m \u001b[32m'el botón debería seguir deshabilitado'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 40 |\u001b[39m })\n \u001b[90m 41 |\u001b[39m test(\u001b[32m'CP-674 y CP-676 · El trabajador ve el motivo, reenvía y vuelve a Pendiente'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m browser }) \u001b[33m=>\u001b[39m {\n \u001b[90m 42 |\u001b[39m   \u001b[36mawait\u001b[39m nuevo(\u001b[32m'elena'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m m \u001b[33m=\u001b[39m \u001b[32m'El reverso tiene un reflejo.\\nTómalo de nuevo con buena luz, señora Ñ.'\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m bandeja(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m revisar(page\u001b[33m,\u001b[39m \u001b[32m'Elena'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Rechazar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[35m/Motivo del rechazo/\u001b[39m)\u001b[33m.\u001b[39mfill(m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp674-rechazo'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar rechazo'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Verificación rechazada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp674-aviso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(filas(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Rechazada'\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                        "column": 63,
+                        "line": 39
+                      },
+                      "message": "Error: el botón debería seguir deshabilitado\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  37 |   await nuevo('elena'); await bandeja(page); await revisar(page, 'Elena'); await page.getByRole('button', { name: 'Rechazar' }).click(); await page.getByLabel(/Motivo del rechazo/).fill('\\u3164'); const b = page.getByRole('button', { name: 'Confirmar rechazo' }); const habilitado = await b.isEnabled(); await shot(page, 'cp673-invisible-admin')\n  38 |   if (habilitado) { await b.click(); await expect(page.getByRole('dialog')).toHaveCount(0); const t = await otro(browser, 'elena'); await perfil(t); await expect(t.getByText('Verificación rechazada')).toBeVisible(); await t.getByText('Verificación rechazada').scrollIntoViewIfNeeded(); await shot(t, 'cp673-invisible-trabajador') }\n> 39 |   expect(habilitado, 'el botón debería seguir deshabilitado').toBe(false)\n     |                                                               ^\n  40 | })\n  41 | test('CP-674 y CP-676 · El trabajador ve el motivo, reenvía y vuelve a Pendiente', async ({ page, browser }) => {\n  42 |   await nuevo('elena'); const m = 'El reverso tiene un reflejo.\\nTómalo de nuevo con buena luz, señora Ñ.'; await bandeja(page); await revisar(page, 'Elena'); await page.getByRole('button', { name: 'Rechazar' }).click(); await page.getByLabel(/Motivo del rechazo/).fill(m); await shot(page, 'cp674-rechazo'); await page.getByRole('button', { name: 'Confirmar rechazo' }).click(); await expect(page.getByText('Verificación rechazada')).toBeVisible(); await shot(page, 'cp674-aviso'); await expect(filas(page)).toContainText('Rechazada')\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs:39:63"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:30:59.039Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu61\\pw-ui\\qa_hu61_ui-CP-673-·-Un-mot-cc82e-nvisibles-no-debe-aceptarse\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                    "column": 63,
+                    "line": 39
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-7e4804e5dc59e6a534b2",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "CP-674 y CP-676 · El trabajador ve el motivo, reenvía y vuelve a Pendiente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:03.771Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-aff78043078256d5e588",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "CP-675 · Un motivo enorme: la pantalla debe poner un límite",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13924,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('request entity too large')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  8000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByText('request entity too large') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for getByText('request entity too large')\u001b[22m\n\u001b[2m    18 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('request entity too large')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  8000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByText('request entity too large') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for getByText('request entity too large')\u001b[22m\n\u001b[2m    18 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs:49:60",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                      "column": 60,
+                      "line": 49
+                    },
+                    "snippet": " \u001b[90m 47 |\u001b[39m test(\u001b[32m'CP-675 · Un motivo enorme: la pantalla debe poner un límite'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 48 |\u001b[39m   \u001b[36mawait\u001b[39m nuevo(\u001b[32m'elena'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m bandeja(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m revisar(page\u001b[33m,\u001b[39m \u001b[32m'Elena'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Rechazar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[35m/Motivo del rechazo/\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'x'\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m2100000\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar rechazo'\u001b[39m })\u001b[33m.\u001b[39mclick({ timeout\u001b[33m:\u001b[39m \u001b[35m20000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[role=dialog] [role=alert], [role=dialog] .text-ds-danger'\u001b[39m)\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp675-limite'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 49 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'request entity too large'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/máximo|límite|hasta/i\u001b[39m)\n \u001b[90m    |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 50 |\u001b[39m })\n \u001b[90m 51 |\u001b[39m test(\u001b[32m'CP-677 · Aprobar muestra quién y cuándo en el detalle'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 52 |\u001b[39m   \u001b[36mawait\u001b[39m nuevo(\u001b[32m'pedro'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m bandeja(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m revisar(page\u001b[33m,\u001b[39m \u001b[32m'Pedro'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Aprobar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp677-confirmar'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar aprobación'\u001b[39m })\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(filas(page))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Aprobada'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m sql(\u001b[32m'select count(*)::int n from verificaciones_identidad where usuario_id=$1'\u001b[39m\u001b[33m,\u001b[39m [id(\u001b[35m116\u001b[39m)]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mn)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                        "column": 60,
+                        "line": 49
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('request entity too large')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  8000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByText('request entity too large') with timeout 8000ms\u001b[22m\n\u001b[2m  - waiting for getByText('request entity too large')\u001b[22m\n\u001b[2m    18 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  47 | test('CP-675 · Un motivo enorme: la pantalla debe poner un límite', async ({ page }) => {\n  48 |   await nuevo('elena'); await bandeja(page); await revisar(page, 'Elena'); await page.getByRole('button', { name: 'Rechazar' }).click(); await page.getByLabel(/Motivo del rechazo/).fill('x'.repeat(2100000)); await page.getByRole('button', { name: 'Confirmar rechazo' }).click({ timeout: 20000 }); await page.waitForTimeout(3000); await page.locator('[role=dialog] [role=alert], [role=dialog] .text-ds-danger').last().scrollIntoViewIfNeeded().catch(() => {}); await shot(page, 'cp675-limite')\n> 49 |   await expect(page.getByText('request entity too large')).toHaveCount(0); await expect(page.getByRole('dialog')).toContainText(/máximo|límite|hasta/i)\n     |                                                            ^\n  50 | })\n  51 | test('CP-677 · Aprobar muestra quién y cuándo en el detalle', async ({ page }) => {\n  52 |   await nuevo('pedro'); await bandeja(page); await revisar(page, 'Pedro'); await page.getByRole('button', { name: 'Aprobar' }).click(); await shot(page, 'cp677-confirmar'); await page.getByRole('button', { name: 'Confirmar aprobación' }).dblclick(); await expect(page.getByRole('dialog')).toHaveCount(0); await expect(filas(page)).toContainText('Aprobada'); expect((await sql('select count(*)::int n from verificaciones_identidad where usuario_id=$1', [id(116)]))[0].n).toBe(1)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs:49:60"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:11.680Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu61\\pw-ui\\qa_hu61_ui-CP-675-·-Un-mot-78a64-ntalla-debe-poner-un-límite\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                    "column": 60,
+                    "line": 49
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-004afd39ba4fe184931c",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "CP-677 · Aprobar muestra quién y cuándo en el detalle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:26.585Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-6e1d8789fac286267e9d",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "CP-679 · Dos administradores a la vez: el segundo recibe aviso y puede actualizar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:34.786Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-3bfcd14a8a8eee378fbd",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "CP-680 · La fecha de carga coincide entre la bandeja y el perfil del trabajador",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2953,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:39.299Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-48ea2d76b32869ff0817",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "CP-680 · Observación: con otra región en el perfil, la bandeja sigue con la hora del equipo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1754,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:42.260Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-5c64491e36446079b074",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "CP-681 · El supervisor ve y aprueba solo su sede",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2886,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:44.020Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-5379a16a074efb09ba39",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "CP-682 · Trabajador y sin sesión no entran; supervisor sin sede recibe aviso",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:46.912Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-79d97d02a392839cc84b",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "CP-683 · Teclado: Tab, Escape y el foco vuelve al botón que abrió",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2327,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:51.360Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-0547c571f46d1afd4141",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "CP-683 · Cerrar con el motivo escrito y «Volver» lo conservan",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2175,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Escape con motivo: diálogos = \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:53.692Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-89a24f520de217409641",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 76,
+          "column": 1
+        },
+        {
+          "title": "CP-683 · Al cerrar una foto ampliada, el foco vuelve a esa foto",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2818,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Ampliar Selfie\"\u001b[39m\nReceived: \u001b[31m\"BODY\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Ampliar Selfie\"\u001b[39m\nReceived: \u001b[31m\"BODY\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs:80:504",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                      "column": 504,
+                      "line": 80
+                    },
+                    "snippet": " \u001b[90m 78 |\u001b[39m })\n \u001b[90m 79 |\u001b[39m test(\u001b[32m'CP-683 · Al cerrar una foto ampliada, el foco vuelve a esa foto'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 80 |\u001b[39m   \u001b[36mawait\u001b[39m bandeja(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m revisar(page\u001b[33m,\u001b[39m \u001b[32m'maria'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Ampliar Selfie'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Selfie'\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp683-foco-foto'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m foco \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mactiveElement\u001b[33m.\u001b[39mariaLabel \u001b[33m||\u001b[39m document\u001b[33m.\u001b[39mactiveElement\u001b[33m.\u001b[39mtagName)\u001b[33m;\u001b[39m expect(foco)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Ampliar Selfie'\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 81 |\u001b[39m })\n \u001b[90m 82 |\u001b[39m test(\u001b[32m'CP-683 · axe: bandeja, revisión y rechazo sin fallos'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 83 |\u001b[39m   \u001b[36mawait\u001b[39m nuevo(\u001b[32m'elena'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m axe \u001b[33m=\u001b[39m fs\u001b[33m.\u001b[39mreadFileSync(path\u001b[33m.\u001b[39mresolve(__dirname\u001b[33m,\u001b[39m \u001b[32m'../../../node_modules/.pnpm/axe-core@4.14.1/node_modules/axe-core/axe.min.js'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'utf8'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m rev \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m (n) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(axe)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m v \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m axe\u001b[33m.\u001b[39mrun(document\u001b[33m,\u001b[39m { runOnly\u001b[33m:\u001b[39m [\u001b[32m'wcag2a'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag2aa'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'wcag21aa'\u001b[39m] })\u001b[33m.\u001b[39mthen((r) \u001b[33m=>\u001b[39m r\u001b[33m.\u001b[39mviolations\u001b[33m.\u001b[39mmap((x) \u001b[33m=>\u001b[39m x\u001b[33m.\u001b[39mid \u001b[33m+\u001b[39m \u001b[32m': '\u001b[39m \u001b[33m+\u001b[39m x\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mmap((y) \u001b[33m=>\u001b[39m y\u001b[33m.\u001b[39mtarget)\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m))))\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'axe'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(v))\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m v }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                        "column": 504,
+                        "line": 80
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Ampliar Selfie\"\u001b[39m\nReceived: \u001b[31m\"BODY\"\u001b[39m\n\n  78 | })\n  79 | test('CP-683 · Al cerrar una foto ampliada, el foco vuelve a esa foto', async ({ page }) => {\n> 80 |   await bandeja(page); await revisar(page, 'maria'); const b = page.getByRole('button', { name: 'Ampliar Selfie' }); await b.focus(); await page.keyboard.press('Enter'); await expect(page.getByRole('dialog', { name: 'Selfie' })).toBeVisible(); await page.waitForTimeout(500); await page.keyboard.press('Escape'); await page.waitForTimeout(800); await shot(page, 'cp683-foco-foto'); const foco = await page.evaluate(() => document.activeElement.ariaLabel || document.activeElement.tagName); expect(foco).toBe('Ampliar Selfie')\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  81 | })\n  82 | test('CP-683 · axe: bandeja, revisión y rechazo sin fallos', async ({ page }) => {\n  83 |   await nuevo('elena'); const axe = fs.readFileSync(path.resolve(__dirname, '../../../node_modules/.pnpm/axe-core@4.14.1/node_modules/axe-core/axe.min.js'), 'utf8'); const rev = async (n) => { await page.waitForTimeout(500); await page.evaluate(axe); const v = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] }).then((r) => r.violations.map((x) => x.id + ': ' + x.nodes.map((y) => y.target).join(' | ')))); console.log('axe', n, JSON.stringify(v)); return v }\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs:80:504"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:55.872Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu61\\pw-ui\\qa_hu61_ui-CP-683-·-Al-cer-c6723-a-el-foco-vuelve-a-esa-foto\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_ui.spec.cjs",
+                    "column": 504,
+                    "line": 80
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-1ee89fd1a13a19813c7d",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "CP-683 · axe: bandeja, revisión y rechazo sin fallos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3787,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "axe bandeja []\n"
+                    },
+                    {
+                      "text": "axe revisión []\n"
+                    },
+                    {
+                      "text": "axe rechazo []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T16:31:59.524Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "19cc0c67582bf5fccdfe-37dbc8ffd0c7c0808bc5",
+          "file": "qa_hu61_ui.spec.cjs",
+          "line": 82,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T16:30:40.643Z",
+    "duration": 86468.81199999999,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

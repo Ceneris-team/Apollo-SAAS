@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">59 passed, 65 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU61\\R1-cb666a4\\jest-stare-hu61&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;HU-61 · API real&quot;,
+  &quot;reportHeadline&quot;: &quot;HU-61 · API real&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 6,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 59,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 65,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797438763917,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-667 · CA-01: datos de la bandeja&quot;
+          ],
+          &quot;duration&quot;: 35,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-667 · CA-01: datos de la bandeja cada fila trae tipo, número, fecha de carga y estado, sin fotos ni datos de más&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cada fila trae tipo, número, fecha de carga y estado, sin fotos ni datos de más&quot;,
+          &quot;startAt&quot;: 1797438765703
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-667 · CA-01: datos de la bandeja&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-667 · CA-01: datos de la bandeja un trabajador sin documento registrado también aparece&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un trabajador sin documento registrado también aparece&quot;,
+          &quot;startAt&quot;: 1797438765739
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-668 · CA-01: búsqueda por nombre&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-668 · CA-01: búsqueda por nombre «maria» encuentra a María José&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«maria» encuentra a María José&quot;,
+          &quot;startAt&quot;: 1797438765775
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-668 · CA-01: búsqueda por nombre&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-668 · CA-01: búsqueda por nombre «MARÍA» encuentra a María José&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«MARÍA» encuentra a María José&quot;,
+          &quot;startAt&quot;: 1797438765801
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-668 · CA-01: búsqueda por nombre&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-668 · CA-01: búsqueda por nombre «jose nunez» encuentra a María José&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«jose nunez» encuentra a María José&quot;,
+          &quot;startAt&quot;: 1797438765827
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-668 · CA-01: búsqueda por nombre&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-668 · CA-01: búsqueda por nombre «Ñahui» encuentra a María José&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«Ñahui» encuentra a María José&quot;,
+          &quot;startAt&quot;: 1797438765851
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-668 · CA-01: búsqueda por nombre&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-668 · CA-01: búsqueda por nombre «núñez maría» encuentra a María José&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«núñez maría» encuentra a María José&quot;,
+          &quot;startAt&quot;: 1797438765876
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-668 · CA-01: búsqueda por nombre&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-668 · CA-01: búsqueda por nombre «García-López» encuentra a Luis&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«García-López» encuentra a Luis&quot;,
+          &quot;startAt&quot;: 1797438765901
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-668 · CA-01: búsqueda por nombre&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-668 · CA-01: búsqueda por nombre «garcia lopez» encuentra a Luis&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«garcia lopez» encuentra a Luis&quot;,
+          &quot;startAt&quot;: 1797438765925
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-668 · CA-01: búsqueda por nombre&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-668 · CA-01: búsqueda por nombre «  carlos » encuentra a Carlos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«  carlos » encuentra a Carlos&quot;,
+          &quot;startAt&quot;: 1797438765952
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-669 · CA-01: búsqueda por DNI o CE&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-669 · CA-01: búsqueda por DNI o CE «01234567»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«01234567»&quot;,
+          &quot;startAt&quot;: 1797438765976
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-669 · CA-01: búsqueda por DNI o CE&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-669 · CA-01: búsqueda por DNI o CE «0123»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«0123»&quot;,
+          &quot;startAt&quot;: 1797438765999
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-669 · CA-01: búsqueda por DNI o CE&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-669 · CA-01: búsqueda por DNI o CE «567»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«567»&quot;,
+          &quot;startAt&quot;: 1797438766026
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-669 · CA-01: búsqueda por DNI o CE&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-669 · CA-01: búsqueda por DNI o CE «001234589»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«001234589»&quot;,
+          &quot;startAt&quot;: 1797438766051
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-669 · CA-01: búsqueda por DNI o CE&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-669 · CA-01: búsqueda por DNI o CE « 45678912 »&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;« 45678912 »&quot;,
+          &quot;startAt&quot;: 1797438766073
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-669 · CA-01: búsqueda por DNI o CE&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-669 · CA-01: búsqueda por DNI o CE «99999999»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«99999999»&quot;,
+          &quot;startAt&quot;: 1797438766096
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-670 · CA-01: filtro de estado y paginación&quot;
+          ],
+          &quot;duration&quot;: 100,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-670 · CA-01: filtro de estado y paginación filtra por estado y combina con el nombre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;filtra por estado y combina con el nombre&quot;,
+          &quot;startAt&quot;: 1797438766118
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-670 · CA-01: filtro de estado y paginación&quot;
+          ],
+          &quot;duration&quot;: 48,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-670 · CA-01: filtro de estado y paginación pagina sin repetir ni perder filas, de más reciente a más antigua&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;pagina sin repetir ni perder filas, de más reciente a más antigua&quot;,
+          &quot;startAt&quot;: 1797438766219
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda «!!» no rompe la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«!!» no rompe la API&quot;,
+          &quot;startAt&quot;: 1797438766268
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda «😀» no rompe la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«😀» no rompe la API&quot;,
+          &quot;startAt&quot;: 1797438766282
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda «%» no rompe la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«%» no rompe la API&quot;,
+          &quot;startAt&quot;: 1797438766295
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda «_» no rompe la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«_» no rompe la API&quot;,
+          &quot;startAt&quot;: 1797438766309
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda «xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx» no rompe la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx» no rompe la API&quot;,
+          &quot;startAt&quot;: 1797438766322
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda «a\u0000b» no rompe la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«a\u0000b» no rompe la API&quot;,
+          &quot;startAt&quot;: 1797438766337
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda «&#39; or 1&#x3D;1 --» no rompe la API&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;«&#39; or 1&#x3D;1 --» no rompe la API&quot;,
+          &quot;startAt&quot;: 1797438766359
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda estado&#x3D;X responde 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;estado&#x3D;X responde 400 en español&quot;,
+          &quot;startAt&quot;: 1797438766381
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda pagina&#x3D;0 responde 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;pagina&#x3D;0 responde 400 en español&quot;,
+          &quot;startAt&quot;: 1797438766397
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda pagina&#x3D;1.5 responde 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;pagina&#x3D;1.5 responde 400 en español&quot;,
+          &quot;startAt&quot;: 1797438766410
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda tamano&#x3D;101 responde 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;tamano&#x3D;101 responde 400 en español&quot;,
+          &quot;startAt&quot;: 1797438766422
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda empresaId&#x3D;61610000-0000-4000-8000-000000000002 responde 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;empresaId&#x3D;61610000-0000-4000-8000-000000000002 responde 400 en español&quot;,
+          &quot;startAt&quot;: 1797438766436
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-671 · Entradas raras en la búsqueda&quot;
+          ],
+          &quot;duration&quot;: 20,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 500,
+                &quot;expected&quot;: 500,
+                &quot;message&quot;: &quot;expect(received).not.toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: not 500&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: not 500\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_api.test.cjs:28:146)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-671 · Entradas raras en la búsqueda una página fuera de rango numérico no causa error interno&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;una página fuera de rango numérico no causa error interno&quot;,
+          &quot;startAt&quot;: 1797438766450
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-672 · Fotos privadas del envío&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-672 · Fotos privadas del envío anverso llega como JPEG sin caché&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;anverso llega como JPEG sin caché&quot;,
+          &quot;startAt&quot;: 1797438766475
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-672 · Fotos privadas del envío&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-672 · Fotos privadas del envío reverso llega como JPEG sin caché&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reverso llega como JPEG sin caché&quot;,
+          &quot;startAt&quot;: 1797438766494
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-672 · Fotos privadas del envío&quot;
+          ],
+          &quot;duration&quot;: 18,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-672 · Fotos privadas del envío selfie llega como JPEG sin caché&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;selfie llega como JPEG sin caché&quot;,
+          &quot;startAt&quot;: 1797438766513
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-672 · Fotos privadas del envío&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-672 · Fotos privadas del envío otra foto o sin referencia: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra foto o sin referencia: 400&quot;,
+          &quot;startAt&quot;: 1797438766531
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo vacío: 400 y sigue pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;vacío: 400 y sigue pendiente&quot;,
+          &quot;startAt&quot;: 1797438766748
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 30,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo espacios: 400 y sigue pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;espacios: 400 y sigue pendiente&quot;,
+          &quot;startAt&quot;: 1797438766784
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo saltos: 400 y sigue pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;saltos: 400 y sigue pendiente&quot;,
+          &quot;startAt&quot;: 1797438766814
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo espacio duro: 400 y sigue pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;espacio duro: 400 y sigue pendiente&quot;,
+          &quot;startAt&quot;: 1797438766843
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo nulo: 400 y sigue pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;nulo: 400 y sigue pendiente&quot;,
+          &quot;startAt&quot;: 1797438766870
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo sin campo: 400 y sigue pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin campo: 400 y sigue pendiente&quot;,
+          &quot;startAt&quot;: 1797438766898
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo número: 400 y sigue pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;número: 400 y sigue pendiente&quot;,
+          &quot;startAt&quot;: 1797438766926
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 157,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 201,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_api.test.cjs:37:191\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo solo caracteres invisibles (U+200B): debe responder 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;solo caracteres invisibles (U+200B): debe responder 400&quot;,
+          &quot;startAt&quot;: 1797438766952
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 163,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 201,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_api.test.cjs:37:191\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo solo caracteres invisibles (U+3164): debe responder 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;solo caracteres invisibles (U+3164): debe responder 400&quot;,
+          &quot;startAt&quot;: 1797438767109
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-673 · CA-02: el rechazo exige un motivo&quot;
+          ],
+          &quot;duration&quot;: 193,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 500,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 500&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 500\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_api.test.cjs:38:170)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-673 · CA-02: el rechazo exige un motivo un carácter nulo en el motivo no debe causar error 500&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;un carácter nulo en el motivo no debe causar error 500&quot;,
+          &quot;startAt&quot;: 1797438767272
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-674 · CA-02: el trabajador recibe el motivo&quot;
+          ],
+          &quot;duration&quot;: 274,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-674 · CA-02: el trabajador recibe el motivo llega completo, con tildes, saltos y sin espacios sobrantes&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;llega completo, con tildes, saltos y sin espacios sobrantes&quot;,
+          &quot;startAt&quot;: 1797438767465
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-675 · CA-02: longitud del motivo&quot;
+          ],
+          &quot;duration&quot;: 292,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 201,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_api.test.cjs:44:184)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-675 · CA-02: longitud del motivo un motivo de 1 000 000 de caracteres debe rechazarse con un límite claro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;un motivo de 1 000 000 de caracteres debe rechazarse con un límite claro&quot;,
+          &quot;startAt&quot;: 1797438767739
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-675 · CA-02: longitud del motivo&quot;
+          ],
+          &quot;duration&quot;: 187,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: &quot;request entity too large&quot;,
+                &quot;expected&quot;: &quot;request entity too large&quot;,
+                &quot;message&quot;: &quot;expect(received).not.toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: not \&quot;request entity too large\&quot;&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: not \&quot;request entity too large\&quot;\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu61_api.test.cjs:45:171)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-675 · CA-02: longitud del motivo un cuerpo de más de 2 MB debe avisar en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;un cuerpo de más de 2 MB debe avisar en español&quot;,
+          &quot;startAt&quot;: 1797438768031
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-677 · CA-03: aprobar registra quién y cuándo&quot;
+          ],
+          &quot;duration&quot;: 355,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-677 · CA-03: aprobar registra quién y cuándo autor de la sesión y hora del servidor; visible en el detalle&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;autor de la sesión y hora del servidor; visible en el detalle&quot;,
+          &quot;startAt&quot;: 1797438768218
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-677 · CA-03: aprobar registra quién y cuándo&quot;
+          ],
+          &quot;duration&quot;: 315,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-677 · CA-03: aprobar registra quién y cuándo no se puede suplantar al verificador ni la fecha&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no se puede suplantar al verificador ni la fecha&quot;,
+          &quot;startAt&quot;: 1797438768573
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-678 · CA-03: rechazar registra y el historial se conserva&quot;
+          ],
+          &quot;duration&quot;: 382,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-678 · CA-03: rechazar registra y el historial se conserva rechazo, reenvío y aprobación dejan dos registros con su autor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechazo, reenvío y aprobación dejan dos registros con su autor&quot;,
+          &quot;startAt&quot;: 1797438768888
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-678 · CA-03: rechazar registra y el historial se conserva&quot;
+          ],
+          &quot;duration&quot;: 15,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-678 · CA-03: rechazar registra y el historial se conserva la aplicación no puede modificar ni borrar el historial&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la aplicación no puede modificar ni borrar el historial&quot;,
+          &quot;startAt&quot;: 1797438769270
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-679 · CA-03: una sola decisión por envío&quot;
+          ],
+          &quot;duration&quot;: 332,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-679 · CA-03: una sola decisión por envío 10 decisiones simultáneas de dos administradores: una gana y nueve reciben 409&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;10 decisiones simultáneas de dos administradores: una gana y nueve reciben 409&quot;,
+          &quot;startAt&quot;: 1797438769286
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-679 · CA-03: una sola decisión por envío&quot;
+          ],
+          &quot;duration&quot;: 338,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-679 · CA-03: una sola decisión por envío si el trabajador reemplazó las fotos, la decisión vieja recibe 409&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si el trabajador reemplazó las fotos, la decisión vieja recibe 409&quot;,
+          &quot;startAt&quot;: 1797438769618
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-679 · CA-03: una sola decisión por envío&quot;
+          ],
+          &quot;duration&quot;: 191,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-679 · CA-03: una sola decisión por envío no se puede cambiar una decisión ya tomada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no se puede cambiar una decisión ya tomada&quot;,
+          &quot;startAt&quot;: 1797438769956
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-681 · Detalle 1: el supervisor verifica su sede&quot;
+          ],
+          &quot;duration&quot;: 77,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-681 · Detalle 1: el supervisor verifica su sede lista solo Lima y encuentra a su trabajador por DNI&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lista solo Lima y encuentra a su trabajador por DNI&quot;,
+          &quot;startAt&quot;: 1797438770147
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-681 · Detalle 1: el supervisor verifica su sede&quot;
+          ],
+          &quot;duration&quot;: 67,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-681 · Detalle 1: el supervisor verifica su sede no ve, no abre fotos ni decide sobre Cusco&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no ve, no abre fotos ni decide sobre Cusco&quot;,
+          &quot;startAt&quot;: 1797438770224
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-681 · Detalle 1: el supervisor verifica su sede&quot;
+          ],
+          &quot;duration&quot;: 263,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-681 · Detalle 1: el supervisor verifica su sede aprueba en su sede y queda como verificador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;aprueba en su sede y queda como verificador&quot;,
+          &quot;startAt&quot;: 1797438770291
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-681 · Detalle 1: el supervisor verifica su sede&quot;
+          ],
+          &quot;duration&quot;: 609,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-681 · Detalle 1: el supervisor verifica su sede si el trabajador cambia de sede, deja de verlo al instante&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si el trabajador cambia de sede, deja de verlo al instante&quot;,
+          &quot;startAt&quot;: 1797438770554
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-682 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-682 · Permisos y aislamiento entre empresas sin sesión: 4 rutas cerradas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión: 4 rutas cerradas&quot;,
+          &quot;startAt&quot;: 1797438771163
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-682 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 158,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-682 · Permisos y aislamiento entre empresas trabajador: 4 rutas cerradas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trabajador: 4 rutas cerradas&quot;,
+          &quot;startAt&quot;: 1797438771177
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-682 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 277,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-682 · Permisos y aislamiento entre empresas superadmin: 4 rutas cerradas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;superadmin: 4 rutas cerradas&quot;,
+          &quot;startAt&quot;: 1797438771335
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-682 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 250,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-682 · Permisos y aislamiento entre empresas supervisor sin sede: 4 rutas cerradas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;supervisor sin sede: 4 rutas cerradas&quot;,
+          &quot;startAt&quot;: 1797438771612
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-682 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 243,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-682 · Permisos y aislamiento entre empresas la empresa B no ve, abre ni decide sobre la empresa A, y al revés&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la empresa B no ve, abre ni decide sobre la empresa A, y al revés&quot;,
+          &quot;startAt&quot;: 1797438771863
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-684 · Cruce con HU-62: certificados retenidos&quot;
+          ],
+          &quot;duration&quot;: 234,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-684 · Cruce con HU-62: certificados retenidos rechazar no los emite; aprobar emite uno por curso con su nota&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechazar no los emite; aprobar emite uno por curso con su nota&quot;,
+          &quot;startAt&quot;: 1797438772106
+        }
+      ],
+      &quot;numPassingTests&quot;: 59,
+      &quot;numFailingTests&quot;: 6,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-671 · Entradas raras en la búsqueda › una página fuera de rango numérico no causa error interno\n\n    expect(received).not.toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: not 500\n\n    \u001b[0m \u001b[90m 26 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;!!&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;😀&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;%&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;_&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;x&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m101\u001b[39m)\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;a\\u0000b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m200\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m\&quot;&#39; or 1&#x3D;1 --\&quot;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m200\u001b[39m]])(\u001b[32m&#39;«%s» no rompe la API&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(q\u001b[33m,\u001b[39ms)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m listar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m{q})\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(s)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m(s\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m200\u001b[39m) expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mitems)\u001b[33m.\u001b[39mtoEqual([])})\n     \u001b[90m 27 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;estado&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pagina&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;0&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;pagina&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;1.5&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;tamano&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;101&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;empresaId&#39;\u001b[39m\u001b[33m,\u001b[39mid(\u001b[35m2\u001b[39m)]])(\u001b[32m&#39;%s&#x3D;%s responde 400 en español&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(k\u001b[33m,\u001b[39mv)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m listar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m{[k]\u001b[33m:\u001b[39mv})\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m&#x2F;must|should&#x2F;\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m   test(\u001b[32m&#39;una página fuera de rango numérico no causa error interno&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mexpect((\u001b[36mawait\u001b[39m listar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m{pagina\u001b[33m:\u001b[39m\u001b[32m&#39;99999999999999999999&#39;\u001b[39m}))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[35m500\u001b[39m))\n     \u001b[90m    |\u001b[39m                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 29 |\u001b[39m })\n     \u001b[90m 30 |\u001b[39m describe(\u001b[32m&#39;CP-672 · Fotos privadas del envío&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 31 |\u001b[39m   test\u001b[33m.\u001b[39meach([\u001b[32m&#39;anverso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;reverso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;selfie&#39;\u001b[39m])(\u001b[32m&#39;%s llega como JPEG sin caché&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m f\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m detalle(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m110\u001b[39m\u001b[33m,\u001b[39mref\u001b[33m.\u001b[39mmaria\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;fotos&#x2F;&#39;\u001b[39m\u001b[33m+\u001b[39mf)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mheaders\u001b[33m.\u001b[39m\u001b[36mget\u001b[39m(\u001b[32m&#39;content-type&#39;\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;image&#x2F;jpeg&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mheaders\u001b[33m.\u001b[39m\u001b[36mget\u001b[39m(\u001b[32m&#39;cache-control&#39;\u001b[39m))\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;no-store&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mreq_sharp(r\u001b[33m.\u001b[39mbuf))\u001b[33m.\u001b[39mformat)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;jpeg&#39;\u001b[39m)})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu61_api.test.cjs:28:146)\n\n  ● CP-673 · CA-02: el rechazo exige un motivo › solo caracteres invisibles (U+200B): debe responder 400\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 201\n\n    \u001b[0m \u001b[90m 35 |\u001b[39m   \u001b[36mlet\u001b[39m r\u001b[33m;\u001b[39m beforeAll(\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)})\n     \u001b[90m 36 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;vacío&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;espacios&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;   &#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;saltos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\n\\t&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;espacio duro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39; &#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;sin campo&#39;\u001b[39m\u001b[33m,\u001b[39mundefined]\u001b[33m,\u001b[39m[\u001b[32m&#39;número&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m]])(\u001b[32m&#39;%s: 400 y sigue pendiente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mm)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(m))\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;Indica el motivo del rechazo para el trabajador.&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select estado from envios_identidad where usuario_id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[id(\u001b[35m115\u001b[39m)]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;PENDIENTE&#39;\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 37 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;U+200B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;​​&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;U+3164&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;ㅤ&#39;\u001b[39m]])(\u001b[32m&#39;solo caracteres invisibles (%s): debe responder 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mm)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(m)))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 38 |\u001b[39m   test(\u001b[32m&#39;un carácter nulo en el motivo no debe causar error 500&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(\u001b[32m&#39;Foto\\u0000borrosa&#39;\u001b[39m)))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n     \u001b[90m 39 |\u001b[39m })\n     \u001b[90m 40 |\u001b[39m describe(\u001b[32m&#39;CP-674 · CA-02: el trabajador recibe el motivo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_hu61_api.test.cjs:37:191\n\n  ● CP-673 · CA-02: el rechazo exige un motivo › solo caracteres invisibles (U+3164): debe responder 400\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 201\n\n    \u001b[0m \u001b[90m 35 |\u001b[39m   \u001b[36mlet\u001b[39m r\u001b[33m;\u001b[39m beforeAll(\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)})\n     \u001b[90m 36 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;vacío&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;espacios&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;   &#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;saltos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\n\\t&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;espacio duro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39; &#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;sin campo&#39;\u001b[39m\u001b[33m,\u001b[39mundefined]\u001b[33m,\u001b[39m[\u001b[32m&#39;número&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m]])(\u001b[32m&#39;%s: 400 y sigue pendiente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mm)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(m))\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;Indica el motivo del rechazo para el trabajador.&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select estado from envios_identidad where usuario_id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[id(\u001b[35m115\u001b[39m)]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;PENDIENTE&#39;\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 37 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;U+200B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;​​&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;U+3164&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;ㅤ&#39;\u001b[39m]])(\u001b[32m&#39;solo caracteres invisibles (%s): debe responder 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mm)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(m)))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 38 |\u001b[39m   test(\u001b[32m&#39;un carácter nulo en el motivo no debe causar error 500&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(\u001b[32m&#39;Foto\\u0000borrosa&#39;\u001b[39m)))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n     \u001b[90m 39 |\u001b[39m })\n     \u001b[90m 40 |\u001b[39m describe(\u001b[32m&#39;CP-674 · CA-02: el trabajador recibe el motivo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at qa_hu61_api.test.cjs:37:191\n\n  ● CP-673 · CA-02: el rechazo exige un motivo › un carácter nulo en el motivo no debe causar error 500\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 500\n\n    \u001b[0m \u001b[90m 36 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;vacío&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;espacios&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;   &#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;saltos&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\n\\t&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;espacio duro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39; &#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;nulo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mnull\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;sin campo&#39;\u001b[39m\u001b[33m,\u001b[39mundefined]\u001b[33m,\u001b[39m[\u001b[32m&#39;número&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m5\u001b[39m]])(\u001b[32m&#39;%s: 400 y sigue pendiente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mm)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(m))\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m expect(x\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;Indica el motivo del rechazo para el trabajador.&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select estado from envios_identidad where usuario_id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[id(\u001b[35m115\u001b[39m)]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mestado)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;PENDIENTE&#39;\u001b[39m)})\n     \u001b[90m 37 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;U+200B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;​​&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;U+3164&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;ㅤ&#39;\u001b[39m]])(\u001b[32m&#39;solo caracteres invisibles (%s): debe responder 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mm)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(m)))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 38 |\u001b[39m   test(\u001b[32m&#39;un carácter nulo en el motivo no debe causar error 500&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mx\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(\u001b[32m&#39;Foto\\u0000borrosa&#39;\u001b[39m)))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 39 |\u001b[39m })\n     \u001b[90m 40 |\u001b[39m describe(\u001b[32m&#39;CP-674 · CA-02: el trabajador recibe el motivo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 41 |\u001b[39m   test(\u001b[32m&#39;llega completo, con tildes, saltos y sin espacios sobrantes&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m,\u001b[39m m\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;El reverso está borroso.\\n&lt;b&gt;Ñandú&lt;&#x2F;b&gt; «€» 😀&#39;\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(\u001b[32m&#39;  &#39;\u001b[39m\u001b[33m+\u001b[39mm\u001b[33m+\u001b[39m\u001b[32m&#39;  &#39;\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;perfil&#x2F;consentimiento-biometrico&#39;\u001b[39m\u001b[33m,\u001b[39m{cookie\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m ses(\u001b[32m&#39;elena&#39;\u001b[39m)})\u001b[33m;\u001b[39m expect(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(c\u001b[33m.\u001b[39mcuerpo))\u001b[33m.\u001b[39mtoContain(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(m)\u001b[33m.\u001b[39mslice(\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)) })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu61_api.test.cjs:38:170)\n\n  ● CP-675 · CA-02: longitud del motivo › un motivo de 1 000 000 de caracteres debe rechazarse con un límite claro\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 201\n\n    \u001b[0m \u001b[90m 42 |\u001b[39m })\n     \u001b[90m 43 |\u001b[39m describe(\u001b[32m&#39;CP-675 · CA-02: longitud del motivo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m   test(\u001b[32m&#39;un motivo de 1 000 000 de caracteres debe rechazarse con un límite claro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(\u001b[32m&#39;x&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m1e6\u001b[39m))))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 45 |\u001b[39m   test(\u001b[32m&#39;un cuerpo de más de 2 MB debe avisar en español&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(\u001b[32m&#39;x&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m3e6\u001b[39m))))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;request entity too large&#39;\u001b[39m)})\n     \u001b[90m 46 |\u001b[39m })\n     \u001b[90m 47 |\u001b[39m describe(\u001b[32m&#39;CP-677 · CA-03: aprobar registra quién y cuándo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu61_api.test.cjs:44:184)\n\n  ● CP-675 · CA-02: longitud del motivo › un cuerpo de más de 2 MB debe avisar en español\n\n    expect(received).not.toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: not \&quot;request entity too large\&quot;\n\n    \u001b[0m \u001b[90m 43 |\u001b[39m describe(\u001b[32m&#39;CP-675 · CA-02: longitud del motivo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 44 |\u001b[39m   test(\u001b[32m&#39;un motivo de 1 000 000 de caracteres debe rechazarse con un límite claro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(\u001b[32m&#39;x&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m1e6\u001b[39m))))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m   test(\u001b[32m&#39;un cuerpo de más de 2 MB debe avisar en español&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;elena&#39;\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m115\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mREC\u001b[39m(\u001b[32m&#39;x&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m3e6\u001b[39m))))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;request entity too large&#39;\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 46 |\u001b[39m })\n     \u001b[90m 47 |\u001b[39m describe(\u001b[32m&#39;CP-677 · CA-03: aprobar registra quién y cuándo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 48 |\u001b[39m   test(\u001b[32m&#39;autor de la sesión y hora del servidor; visible en el detalle&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m nuevo(\u001b[32m&#39;pedro&#39;\u001b[39m)\u001b[33m,\u001b[39mt0\u001b[33m&#x3D;\u001b[39m\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m decidir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m116\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m,\u001b[39m\u001b[33mAPR\u001b[39m)\u001b[33m;\u001b[39m expect(d\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m [f]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select * from verificaciones_identidad where usuario_id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[id(\u001b[35m116\u001b[39m)])\u001b[33m;\u001b[39m expect(f)\u001b[33m.\u001b[39mtoMatchObject({estado\u001b[33m:\u001b[39m\u001b[32m&#39;APROBADA&#39;\u001b[39m\u001b[33m,\u001b[39mmotivo_rechazo\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39mverificado_por_id\u001b[33m:\u001b[39mid(\u001b[35m100\u001b[39m)})\u001b[33m;\u001b[39m expect(\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(f\u001b[33m.\u001b[39mverificado_en\u001b[33m-\u001b[39mt0))\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m5000\u001b[39m)\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu61_api.test.cjs:45:171)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797438764030,
+        &quot;end&quot;: 1797438772381
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
