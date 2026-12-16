@@ -330,6 +330,33 @@ test('un intento nuevo no carga las respuestas ni los juegos de la evaluación a
   expect(localStorage.getItem(anterior)).toContain('juego')
 })
 
+test('HU-54: mientras corre la espera entre intentos avisa desde cuándo y no deja empezar otro', async () => {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+    id: 'qa',
+    email: null,
+    username: 'qa',
+    role: 'TRABAJADOR',
+    tenantId: 'empresa',
+    companySubdomain: null,
+    debeCambiarPassword: false,
+  })
+  const desde = new Date(Date.now() + 5 * 3_600_000).toISOString()
+  vi.mocked(apiFetch).mockImplementation(async (path) => {
+    if (path.endsWith('/capsulas'))
+      return Response.json({
+        titulo: 'Curso de prueba',
+        versionRecorrido: '1:1',
+        puedeReintentar: true,
+        reintentarDesde: desde,
+        capsulas: [{ id: 'juego', titulo: 'Ordenar', tipo: 'JUEGO' }],
+      })
+    throw new Error(path)
+  })
+  render(<CapsulasCapacitacionModal capacitacion={{ id: 'curso' }} onCerrar={vi.fn()} />)
+  expect(await screen.findByText(/Podrás empezar un nuevo intento desde el/)).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Empezar un nuevo intento' })).toBeNull()
+})
+
 test('HU-47: en otro dispositivo retoma desde el punto del servidor y guarda cada 10 s y al salir', async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true })
   try {

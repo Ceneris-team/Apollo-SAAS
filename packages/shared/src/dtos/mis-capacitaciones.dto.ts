@@ -133,6 +133,8 @@ export interface CapsulasDeMiCapacitacionDto {
   versionRecorrido?: string
   intento?: string
   puedeReintentar?: boolean
+  /** HU-54: mientras corre la espera entre intentos, desde cuándo podrá empezar otro (ISO). */
+  reintentarDesde?: string
   id: string
   titulo: string
   capsulas: {

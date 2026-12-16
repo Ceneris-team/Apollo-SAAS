@@ -60,6 +60,20 @@ class EvaluarDto {
   @Min(1)
   @Max(100)
   preguntasEvaluacion?: number | null;
+
+  /** HU-54: intentos permitidos por trabajador. Sin enviar no cambia. */
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  intentos?: number;
+
+  /** HU-54: horas de espera tras un intento desaprobado; 0: sin espera. */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(720)
+  esperaIntentosHoras?: number;
 }
 
 /** HU-52: los porcentajes se validan contra las actividades del curso en el servicio. */
@@ -109,7 +123,10 @@ export class CapacitacionesController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: EvaluarDto,
   ) {
-    return this.capacitaciones.evaluar(sesion, id, dto.notaMinima, dto.preguntasEvaluacion);
+    return this.capacitaciones.evaluar(sesion, id, dto.notaMinima, dto.preguntasEvaluacion, {
+      intentos: dto.intentos,
+      esperaIntentosHoras: dto.esperaIntentosHoras,
+    });
   }
 
   @Get(':id/pesos-nota')

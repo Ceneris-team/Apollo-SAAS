@@ -3,11 +3,12 @@ import {
   ConflictException,
   ForbiddenException,
   NotFoundException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 import { MSJ_SIN_AVANCE } from './avance-video.service';
 import { MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
-import { eleccionValida, esCorrecta, limitarPorPregunta } from './preguntas-video';
-import { PreguntasVideoService } from './preguntas-video.service';
+import { eleccionValida, esCorrecta, limitarPorPregunta, llegoAPregunta } from './preguntas-video';
+import { MSJ_PREGUNTA_NO_ALCANZADA, PreguntasVideoService } from './preguntas-video.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 
@@ -57,6 +58,14 @@ describe('HU-46: reglas de las preguntas del video', () => {
       limitarPorPregunta({ segundoMaximo: 610, completada: true, cambio: true }, 600, 609),
     ).toEqual({ segundoMaximo: 609.5, completada: false, cambio: true });
   });
+
+  it('APO-410: solo se llega a la pregunta con el avance validado (margen de 0,5 s)', () => {
+    expect(llegoAPregunta(0, 300)).toBe(false);
+    expect(llegoAPregunta(89, 90)).toBe(false);
+    expect(llegoAPregunta(89.5, 90)).toBe(true);
+    expect(llegoAPregunta(90, 90)).toBe(true);
+    expect(llegoAPregunta(120, 90)).toBe(true);
+  });
 });
 
 describe('HU-46: preguntas dentro del video del trabajador', () => {
@@ -77,6 +86,7 @@ describe('HU-46: preguntas dentro del video del trabajador', () => {
   const tx = {
     $executeRaw: jest.fn(),
     eventoAprendizaje: { findUnique: jest.fn(), count: jest.fn(), create: jest.fn() },
+    avanceCapsula: { findUnique: jest.fn() },
   };
   const db = {
     usuario: { findFirst: jest.fn() },
@@ -86,6 +96,7 @@ describe('HU-46: preguntas dentro del video del trabajador', () => {
     avanceCapacitacion: { findFirst: jest.fn() },
     pregunta: { findMany: jest.fn(), findFirst: jest.fn() },
     eventoAprendizaje: { findMany: jest.fn() },
+    intentoManipulacion: { create: jest.fn() },
     $transaction: jest.fn((fn: (t: typeof tx) => unknown) => fn(tx)),
   };
   let servicio: PreguntasVideoService;
@@ -140,6 +151,9 @@ describe('HU-46: preguntas dentro del video del trabajador', () => {
     db.eventoAprendizaje.findMany.mockResolvedValue([]);
     tx.eventoAprendizaje.findUnique.mockResolvedValue(null);
     tx.eventoAprendizaje.count.mockResolvedValue(0);
+    // Por defecto el video ya llegó a la pregunta (segundo 40).
+    tx.avanceCapsula.findUnique.mockResolvedValue({ segundoMaximo: 40 });
+    db.intentoManipulacion.create.mockResolvedValue({});
     tx.eventoAprendizaje.create.mockImplementation(
       ({ data }: { data: { numeroIntento: number } }) =>
         Promise.resolve({ numeroIntento: data.numeroIntento }),
@@ -307,6 +321,73 @@ describe('HU-46: preguntas dentro del video del trabajador', () => {
       armarCurso();
       await expect(responder(['a'])).rejects.toThrow(new ForbiddenException(MSJ_SOLO_CONSULTA));
       expect(tx.eventoAprendizaje.create).not.toHaveBeenCalled();
+    });
+
+    describe('APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas', () => {
+      const adelantada = async () => {
+        const error = await responder(['a']).catch((e: unknown) => e);
+        expect(error).toBeInstanceOf(UnprocessableEntityException);
+        expect((error as Error).message).toBe(MSJ_PREGUNTA_NO_ALCANZADA);
+        // No corrige, no explica y no registra la respuesta.
+        expect(tx.eventoAprendizaje.create).not.toHaveBeenCalled();
+      };
+
+      it('CP-793: con 0 s vistos (sin avance) se rechaza y queda en la auditoría', async () => {
+        tx.avanceCapsula.findUnique.mockResolvedValue(null);
+        await adelantada();
+        expect(tx.avanceCapsula.findUnique).toHaveBeenCalledWith({
+          where: { usuarioId_capsulaId: { usuarioId: sesion.id, capsulaId: CAPSULA } },
+          select: { segundoMaximo: true },
+        });
+        expect(db.intentoManipulacion.create).toHaveBeenCalledWith({
+          data: {
+            empresaId: 'empresa',
+            usuarioId: sesion.id,
+            capacitacionId: CURSO,
+            capsulaId: CAPSULA,
+            preguntaId: PREGUNTA,
+            tipo: 'RESPUESTA_ADELANTADA',
+            valorEnviado: 40,
+            avanceValidado: 0,
+            ocurridoEn: expect.any(Date),
+          },
+        });
+      });
+
+      it('CP-794: a un segundo de la pregunta todavía se rechaza', async () => {
+        tx.avanceCapsula.findUnique.mockResolvedValue({ segundoMaximo: 39 });
+        await adelantada();
+        expect(db.intentoManipulacion.create).toHaveBeenCalledWith({
+          data: expect.objectContaining({ avanceValidado: 39, valorEnviado: 40 }),
+        });
+      });
+
+      it('CP-795: una pregunta posterior a lo visto se rechaza', async () => {
+        tx.avanceCapsula.findUnique.mockResolvedValue({ segundoMaximo: 40.5 });
+        db.pregunta.findFirst.mockResolvedValue({
+          id: PREGUNTA,
+          tipo: 'OPCION_UNICA',
+          enunciado: '¿Qué protege la cabeza?',
+          opciones: unica,
+          explicacion: 'El casco protege de golpes.',
+          segundo: 90,
+        });
+        await adelantada();
+      });
+
+      it('dentro del margen de 0,5 s se acepta', async () => {
+        tx.avanceCapsula.findUnique.mockResolvedValue({ segundoMaximo: 39.6 });
+        await expect(responder(['a'])).resolves.toEqual(
+          expect.objectContaining({ correcta: true }),
+        );
+        expect(db.intentoManipulacion.create).not.toHaveBeenCalled();
+      });
+
+      it('si la auditoría falla, el rechazo se responde igual', async () => {
+        tx.avanceCapsula.findUnique.mockResolvedValue(null);
+        db.intentoManipulacion.create.mockRejectedValue(new Error('caída'));
+        await adelantada();
+      });
     });
 
     it('otro rol no puede responder como trabajador', async () => {

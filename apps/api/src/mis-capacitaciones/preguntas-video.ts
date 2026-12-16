@@ -14,6 +14,14 @@ export interface OpcionGuardada {
  */
 export const MARGEN_PREGUNTA_SEG = 0.5;
 
+/**
+ * APO-410 (DEF-155): la pregunta solo se responde si el avance validado por el
+ * servidor llegó a su segundo, con el mismo margen de redondeo del reproductor.
+ */
+export function llegoAPregunta(segundoMaximo: number, segundoPregunta: number) {
+  return segundoMaximo + MARGEN_PREGUNTA_SEG >= segundoPregunta;
+}
+
 /** true si las opciones elegidas son válidas para el tipo de pregunta. */
 export function eleccionValida(tipo: string, opciones: readonly { id: string }[], ids: string[]) {
   return (

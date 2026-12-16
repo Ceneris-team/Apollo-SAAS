@@ -1183,6 +1183,36 @@ describe('HU-53: evaluación final con preguntas al azar', () => {
     });
   });
 
+  test('un reenvío del cierre conserva la espera de HU-54 sin registrar otra calificación', async () => {
+    const completadoEn = new Date();
+    const { servicio, tx } = preparar({
+      reiniciadoEn: intento,
+      completadoEn,
+      intentosUsados: 1,
+      mejorNota: 8,
+      firmaCierre: 'guardada',
+    });
+    tx.capacitacion.findFirst.mockResolvedValueOnce({
+      versionCapsulas: 2,
+      versionPreguntas: 7,
+      intentos: 3,
+      esperaIntentosHoras: 2,
+    });
+    await expect(
+      servicio.finalizar(trabajador, 'curso', {
+        version: '2:7',
+        intento: intento.toISOString(),
+        secciones: [VIDEO],
+        respuestas: {},
+      }),
+    ).resolves.toMatchObject({
+      nota: 8,
+      puedeReintentar: true,
+      reintentarDesde: new Date(completadoEn.getTime() + 2 * 3_600_000).toISOString(),
+    });
+    expect(tx.eventoAprendizaje.create).not.toHaveBeenCalled();
+  });
+
   test('al reintentar, las preguntas del examen pasan a ser las del intento anterior', async () => {
     const upsert = jest.fn();
     const tx = {

@@ -50,6 +50,17 @@ export class IntentosCursoController {
     return this.cierre.recalcularNota(s, cursoId, usuarioId, empresaId);
   }
 
+  /** HU-54 CA2: habilita un intento más a quien agotó los suyos sin aprobar. */
+  @Post(':usuarioId/intento-adicional')
+  habilitarIntento(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) cursoId: string,
+    @Param('usuarioId', ParseUUIDPipe) usuarioId: string,
+    @Query('empresa', new ParseUUIDPipe({ optional: true })) empresaId?: string,
+  ) {
+    return this.cierre.habilitarIntento(s, cursoId, usuarioId, empresaId);
+  }
+
   @Post(':usuarioId/reemitir-certificado')
   reemitir(
     @UsuarioActual() s: UsuarioSesion,

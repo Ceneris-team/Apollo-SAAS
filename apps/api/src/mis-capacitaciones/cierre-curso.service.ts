@@ -53,6 +53,15 @@ import {
   sortearExamen,
   type ExamenFinal,
 } from './examen-final';
+import { fechaHoraPeru, reintentoDisponibleDesde } from './politica';
+
+/**
+ * HU-54: quién abre el intento nuevo. TRABAJADOR: reintenta tras desaprobar
+ * (respeta intentos y espera). REACTIVAR: el administrador reinicia el curso con
+ * todos los intentos. ADICIONAL: el administrador habilita un intento más a quien
+ * los agotó, conservando su mejor nota.
+ */
+type ModoReinicio = 'TRABAJADOR' | 'REACTIVAR' | 'ADICIONAL';
 
 const cierreSchema = z
   .object({
@@ -164,7 +173,7 @@ export class CierreCursoService {
 
   async reintentar(s: UsuarioSesion, cursoId: string) {
     if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
-    return this.reiniciar(this.db, s.empresaId, cursoId, s.id, false);
+    return this.reiniciar(this.db, s.empresaId, cursoId, s.id, 'TRABAJADOR');
   }
 
   private empresaGestionada(s: UsuarioSesion, empresaId?: string) {
@@ -175,7 +184,24 @@ export class CierreCursoService {
   }
 
   async reactivar(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
-    return this.reiniciar(this.db, this.empresaGestionada(s, empresaId), cursoId, usuarioId, true);
+    return this.reiniciar(
+      this.db,
+      this.empresaGestionada(s, empresaId),
+      cursoId,
+      usuarioId,
+      'REACTIVAR',
+    );
+  }
+
+  /** HU-54 CA2: un intento más para quien agotó los suyos sin aprobar. */
+  async habilitarIntento(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
+    return this.reiniciar(
+      this.db,
+      this.empresaGestionada(s, empresaId),
+      cursoId,
+      usuarioId,
+      'ADICIONAL',
+    );
   }
 
   async reemitir(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
@@ -383,8 +409,9 @@ export class CierreCursoService {
     empresaId: string,
     cursoId: string,
     usuarioId: string,
-    administrado: boolean,
+    modo: ModoReinicio,
   ) {
+    const administrado = modo === 'REACTIVAR';
     return db.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, usuarioId, cursoId);
       await bloquearCursoPublicado(tx, cursoId, empresaId);
@@ -401,7 +428,7 @@ export class CierreCursoService {
             estado: 'PUBLISHED',
             OR: asignacionesVigentes(empresaId, usuarioId, usuario.puestoId),
           },
-          select: { intentos: true, notaMinima: true },
+          select: { intentos: true, notaMinima: true, esperaIntentosHoras: true },
         }));
       if (!curso)
         throw new NotFoundException('El trabajador no tiene asignado este curso publicado.');
@@ -409,7 +436,8 @@ export class CierreCursoService {
       const where = { usuarioId_capacitacionId: identidad };
       if (administrado) await bloquearEmisionCertificados(tx, empresaId, usuarioId);
       const anterior = await tx.avanceCapacitacion.findUnique({ where });
-      if (!administrado) {
+      const ahora = new Date();
+      if (modo === 'TRABAJADOR') {
         if (!anterior?.completadoEn && anterior?.reiniciadoEn) return { disponible: true };
         if (
           !anterior?.completadoEn ||
@@ -417,8 +445,23 @@ export class CierreCursoService {
           anterior.intentosUsados >= curso.intentos
         )
           throw new ConflictException('Este curso no tiene otro intento disponible.');
+        // HU-54: la espera corre desde que terminó el intento desaprobado.
+        const desde = reintentoDisponibleDesde(
+          anterior.completadoEn,
+          curso.esperaIntentosHoras,
+          ahora,
+        );
+        if (desde)
+          throw new ConflictException(
+            `Podrás empezar otro intento desde el ${fechaHoraPeru(desde)}.`,
+          );
       }
-      const ahora = new Date();
+      if (modo === 'ADICIONAL') {
+        if (anterior?.aprobadoEn)
+          throw new ConflictException('El trabajador ya aprobó esta capacitación.');
+        if (!anterior || anterior.intentosUsados < curso.intentos)
+          throw new ConflictException('El trabajador aún tiene intentos disponibles.');
+      }
       // HU-53: el próximo intento evita las preguntas que el trabajador ya vio.
       const examenPrevio = examenSchema.safeParse(anterior?.examen);
       // Conserva el derecho al certificado al reiniciar el progreso del curso.
@@ -430,7 +473,8 @@ export class CierreCursoService {
         !anterior.certificadoGanadoEn;
       const cambios = {
         reiniciadoEn: ahora,
-        iniciadoEn: administrado ? null : ahora,
+        ...(modo === 'TRABAJADOR' ? { iniciadoEn: ahora } : {}),
+        ...(administrado ? { iniciadoEn: null } : {}),
         completadoEn: null,
         firmaCierre: null,
         capsulasCompletadas: 0,
@@ -442,6 +486,8 @@ export class CierreCursoService {
           ? { examenAnterior: examenPrevio.data.preguntas.map(({ id }) => id) }
           : {}),
         ...(administrado ? { intentosUsados: 0, mejorNota: null, aprobadoEn: null } : {}),
+        // HU-54 CA2: deja exactamente un intento libre, aunque luego bajaran el máximo.
+        ...(modo === 'ADICIONAL' ? { intentosUsados: curso.intentos - 1 } : {}),
         ...(guardarCertificadoGanado
           ? { certificadoGanadoEn: anterior.aprobadoEn, certificadoGanadoNota: anterior.mejorNota }
           : {}),
@@ -573,6 +619,7 @@ export class CierreCursoService {
           pesosNota: true,
           redondeoNota: true,
           intentos: true,
+          esperaIntentosHoras: true,
           capsulas: {
             orderBy: [{ orden: 'asc' }, { id: 'asc' }],
             select: { id: true, tipo: true, contenido: true },
@@ -623,13 +670,23 @@ export class CierreCursoService {
         throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
       if (`${curso.versionCapsulas}:${curso.versionPreguntas}` !== entrada.data.version)
         throw new ConflictException('El recorrido cambió. Abre nuevamente la capacitación.');
-      if (anterior?.completadoEn && anterior.firmaCierre && anterior.mejorNota !== null)
+      if (anterior?.completadoEn && anterior.firmaCierre && anterior.mejorNota !== null) {
+        const reintentarDesde = reintentoDisponibleDesde(
+          anterior.completadoEn,
+          curso.esperaIntentosHoras,
+        );
         return {
           nota: anterior.mejorNota,
           aprobada: false,
           codigo: null,
-          ...(anterior.intentosUsados < curso.intentos ? { puedeReintentar: true } : {}),
+          ...(anterior.intentosUsados < curso.intentos
+            ? {
+                puedeReintentar: true,
+                ...(reintentarDesde ? { reintentarDesde: reintentarDesde.toISOString() } : {}),
+              }
+            : {}),
         };
+      }
       if (anterior?.completadoEn || (anterior?.intentosUsados ?? 0) >= curso.intentos)
         throw new ConflictException('Ya usaste los intentos de esta capacitación.');
       if (!curso.capsulas.length) throw new ConflictException('La capacitación no tiene cápsulas.');
@@ -897,7 +954,19 @@ export class CierreCursoService {
         aprobada,
         codigo,
         ...(aprobada && !codigo ? { certificadoRetenido: true } : {}),
-        ...(!aprobada && cambios.intentosUsados < curso.intentos ? { puedeReintentar: true } : {}),
+        ...(!aprobada && cambios.intentosUsados < curso.intentos
+          ? {
+              puedeReintentar: true,
+              // HU-54: cuándo podrá empezarlo si el curso pide esperar.
+              ...(curso.esperaIntentosHoras > 0
+                ? {
+                    reintentarDesde: new Date(
+                      ahora.getTime() + curso.esperaIntentosHoras * 3_600_000,
+                    ).toISOString(),
+                  }
+                : {}),
+            }
+          : {}),
       };
     });
   }

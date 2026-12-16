@@ -60,6 +60,8 @@ export const DELEGATES = new Set([
   'certificadoAnterior',
   'avanceCapsula',
   'eventoAprendizaje',
+  // APO-411: auditoría de intentos de manipulación del avance (RLS por empresa).
+  'intentoManipulacion',
   'historialPuesto',
   // HU-57: certificados, firmantes e imágenes de firma (RLS por empresa).
   'certificado',

@@ -656,6 +656,9 @@ model Capacitacion {
   pesosNota             Json?                    @map("pesos_nota")
   redondeoNota          RedondeoNota             @default(DOS_DECIMALES) @map("redondeo_nota")
   intentos              Int
+  /// HU-54: horas que el trabajador espera tras un intento desaprobado antes de
+  /// empezar otro. 0: sin espera.
+  esperaIntentosHoras   Int                      @default(0) @map("espera_intentos_horas")
   /// HU-53: preguntas sueltas que se sortean en cada intento de la evaluación
   /// final. Null: todas las del banco (en otro orden en cada intento).
   preguntasEvaluacion   Int?                     @map("preguntas_evaluacion")
@@ -1186,6 +1189,8 @@ model AvanceCapsula {
   /// null hasta el primer reporte aceptado.
   ultimoReporteEn DateTime?    @map("ultimo_reporte_en") @db.Timestamptz(6)
   completadaEn    DateTime?    @map("completada_en") @db.Timestamptz(6)
+  /// APO-409: segundos de video que aún puede avanzar según el tiempo real (saldo acumulado).
+  saldoSeg        Float        @default(2) @map("saldo_seg")
   creadoEn        DateTime     @default(now()) @map("creado_en") @db.Timestamptz(6)
   actualizadoEn   DateTime     @updatedAt @map("actualizado_en") @db.Timestamptz(6)
   empresa         Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
@@ -1198,6 +1203,35 @@ model AvanceCapsula {
   @@index([usuarioId, capacitacionId])
   @@index([capsulaId])
   @@map("avances_capsula")
+}
+
+enum TipoManipulacion {
+  /// El reporte de avance del video superó lo que permite el tiempo real (422).
+  AVANCE_VIDEO
+  /// Respondió una pregunta del video antes de llegar a su segundo.
+  RESPUESTA_ADELANTADA
+}
+
+/// APO-411 (DEF-156): intentos de manipulación del avance del trabajador. Solo
+/// se insertan filas. Sin claves foráneas: la evidencia sobrevive aunque se
+/// borre el avance (reinicio de intento) o la cápsula.
+model IntentoManipulacion {
+  id              String           @id @default(uuid()) @db.Uuid
+  empresaId       String           @map("empresa_id") @db.Uuid
+  usuarioId       String           @map("usuario_id") @db.Uuid
+  capacitacionId  String           @map("capacitacion_id") @db.Uuid
+  capsulaId       String           @map("capsula_id") @db.Uuid
+  preguntaId      String?          @map("pregunta_id") @db.Uuid
+  tipo            TipoManipulacion
+  /// Segundo que envió el trabajador (en una respuesta: el segundo de la pregunta).
+  valorEnviado    Float            @map("valor_enviado")
+  /// Avance validado por el servidor en ese momento.
+  avanceValidado  Float            @map("avance_validado")
+  ocurridoEn      DateTime         @default(now()) @map("ocurrido_en") @db.Timestamptz(6)
+
+  @@index([empresaId, ocurridoEn])
+  @@index([usuarioId, capacitacionId])
+  @@map("intentos_manipulacion")
 }
 
 /// HU-16: cambios de sede, área y puesto de un usuario. Solo se insertan filas.
