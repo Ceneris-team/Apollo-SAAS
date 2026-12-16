@@ -1308,6 +1308,7 @@ enum TipoEventoAprendizaje {
   RESPUESTA_PREGUNTA_VIDEO
   VIDEO_VISTO
   DIAPOSITIVA_VISTA
+  PANTALLA_VISTA
   RESPUESTA_PREGUNTA
   JUEGO_TERMINADO
   CURSO_CALIFICADO
@@ -1322,7 +1323,7 @@ model EventoAprendizaje {
   capsulaId        String?               @map("capsula_id") @db.Uuid
   preguntaId       String?               @map("pregunta_id") @db.Uuid
   tipo             TipoEventoAprendizaje
-  /// Las respuestas de video usan una clave de idempotencia del cliente.
+  /// Identifica el envío del cliente para deduplicar los reintentos.
   clave            String                @default(uuid()) @db.Uuid
   datos            Json?
   opcionesElegidas String[]              @default([]) @map("opciones_elegidas")

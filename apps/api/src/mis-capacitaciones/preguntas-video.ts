@@ -23,7 +23,7 @@ export function llegoAPregunta(segundoMaximo: number, segundoPregunta: number) {
 }
 
 /** true si las opciones elegidas son válidas para el tipo de pregunta. */
-export function eleccionValida(tipo: string, opciones: readonly OpcionGuardada[], ids: string[]) {
+export function eleccionValida(tipo: string, opciones: readonly { id: string }[], ids: string[]) {
   return (
     ids.length > 0 &&
     new Set(ids).size === ids.length &&
@@ -33,7 +33,10 @@ export function eleccionValida(tipo: string, opciones: readonly OpcionGuardada[]
 }
 
 /** Acierta solo si marcó exactamente las correctas (en varias correctas, todas y ninguna más). */
-export function esCorrecta(opciones: readonly OpcionGuardada[], ids: string[]) {
+export function esCorrecta(
+  opciones: readonly Pick<OpcionGuardada, 'id' | 'correcta'>[],
+  ids: string[],
+) {
   const correctas = opciones.filter((o) => o.correcta).map((o) => o.id);
   return correctas.length === ids.length && correctas.every((id) => ids.includes(id));
 }

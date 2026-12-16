@@ -1,5 +1,6 @@
 import type {
   PosicionSeccionDto,
+  EventoRecorridoDto,
   PuntoGuardadoDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import type { RespuestasPantalla } from '../admin/capacitaciones/PantallaCursoPage'
@@ -9,6 +10,7 @@ export type Progreso = { completadas: string[]; respuestas: Record<string, Respu
 export type ProgresoLocal = Progreso & {
   seccionId?: string
   posiciones?: Record<string, PosicionSeccionDto>
+  eventos?: EventoRecorridoDto[]
 }
 /**
  * HU-47 CA2: une el punto guardado en el servidor (desde cualquier dispositivo)
@@ -23,6 +25,7 @@ export function unirPuntos(
   for (const [seccion, porPregunta] of Object.entries(servidor.respuestas))
     respuestas[seccion] = { ...respuestas[seccion], ...porPregunta }
   return {
+    eventos: local.eventos,
     completadas: [...new Set([...servidor.completadas, ...local.completadas])],
     respuestas,
     posiciones: { ...local.posiciones, ...servidor.posiciones },

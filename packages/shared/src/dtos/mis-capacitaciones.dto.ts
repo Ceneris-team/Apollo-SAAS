@@ -82,12 +82,19 @@ export interface PosicionSeccionDto {
   juego?: { revisionId: string; estado: unknown }
 }
 
+export type EventoRecorridoDto = { clave: string; ocurridoEn: string } & (
+  | { tipo: 'PANTALLA_VISTA'; capsulaId: string }
+  | { tipo: 'DIAPOSITIVA_VISTA'; capsulaId: string; diapositiva: number }
+  | { tipo: 'RESPUESTA_PREGUNTA'; preguntaId: string; ids: string[] }
+)
+
 /**
  * HU-47: último punto guardado del recorrido (PUT /mis-capacitaciones/:id/avance).
  * Solo vale para la misma `version` del recorrido y el mismo `intento`.
  */
 export interface PuntoGuardadoDto {
   version: string
+  eventos?: EventoRecorridoDto[]
   intento?: string
   /** Pestaña que guardó y orden de sus envíos (el servidor descarta uno que llega tarde). */
   origen?: string

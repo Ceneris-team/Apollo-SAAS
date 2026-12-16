@@ -250,16 +250,31 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
     dentro.getByRole('link', { name: 'Volver a mis capacitaciones' }).getAttribute('href'),
   ).toBe('/trabajador/capacitaciones')
   expect(dentro.getByRole('button', { name: 'Volver al curso' })).toBeTruthy()
-  expect(apiFetch).toHaveBeenCalledWith(
-    '/api/mis-capacitaciones/demo/finalizar',
-    expect.objectContaining({
-      body: JSON.stringify({
-        version: '1:1',
-        secciones: ['intro', 'orden'],
-        respuestas: { libre: ['x'], segunda: ['lentes'] },
+  const envios = vi.mocked(apiFetch).mock.calls
+  const cierre = envios.find(([ruta]) => ruta.endsWith('/finalizar'))
+  expect(JSON.parse(String(cierre?.[1]?.body))).toMatchObject({
+    version: '1:1',
+    secciones: ['intro', 'orden'],
+    respuestas: { libre: ['x'], segunda: ['lentes'] },
+  })
+  const eventos = envios
+    .filter(([ruta]) => ruta.endsWith('/avance') || ruta.endsWith('/finalizar'))
+    .flatMap(([, opciones]) => JSON.parse(String(opciones?.body)).eventos)
+  expect(eventos).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ tipo: 'PANTALLA_VISTA', capsulaId: 'intro' }),
+      expect.objectContaining({ tipo: 'RESPUESTA_PREGUNTA', preguntaId: 'libre', ids: ['x'] }),
+      expect.objectContaining({
+        tipo: 'RESPUESTA_PREGUNTA',
+        preguntaId: 'segunda',
+        ids: ['lentes'],
       }),
-    }),
+    ]),
   )
+  expect(
+    new Set(eventos.filter(({ preguntaId }) => preguntaId === 'libre').map(({ clave }) => clave))
+      .size,
+  ).toBe(1)
 })
 
 test('un intento nuevo no carga las respuestas ni los juegos de la evaluación anterior', async () => {

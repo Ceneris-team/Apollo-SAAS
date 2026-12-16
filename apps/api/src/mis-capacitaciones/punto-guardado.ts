@@ -1,5 +1,6 @@
 /** HU-47: forma y vigencia del punto guardado del recorrido. */
 import { z } from '@apollo/schemas';
+import { eventosRecorridoSchema } from './eventos-recorrido';
 
 /** Tamaño máximo del punto guardado (JSON) de un trabajador en un curso. */
 // Por debajo del límite de 100 KB del body parser de Nest: así se responde 400, no 413.
@@ -52,6 +53,10 @@ export const puntoSchema = z
   .strict();
 
 export type PuntoGuardado = z.infer<typeof puntoSchema>;
+
+export const guardadoAvanceSchema = puntoSchema.extend({
+  eventos: eventosRecorridoSchema.optional(),
+});
 
 /** El punto guardado solo vale para la misma versión del recorrido y el mismo intento. */
 export function puntoVigente(
