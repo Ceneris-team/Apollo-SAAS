@@ -1,0 +1,42 @@
+{
+  "fecha": "2026-12-16T22:27:08.096Z",
+  "resultados": [
+    {
+      "cp": "CP-584",
+      "nombre": "Editor: crear diapositivas sin acotar «hasta»",
+      "obtenido": "POST 201 · envía {\"tipo\":\"DIAPOSITIVAS\",\"titulo\":\"Grupo sin hasta\",\"descripcion\":null,\"materialId\":\"19190000-0000-4000-8000-000000000382\",\"desde\":1,\"hasta\":20,\"version\":0}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-584",
+      "nombre": "Editor: crear juego (sin material)",
+      "obtenido": "POST 201 · envía {\"tipo\":\"JUEGO\",\"titulo\":\"Juego R5\",\"descripcion\":null,\"version\":1}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-584",
+      "nombre": "Editor: editar «Bienvenida»",
+      "obtenido": "PATCH 200 · envía {\"titulo\":\"Bienvenida (editada)\",\"descripcion\":null,\"materialId\":\"19190000-0000-4000-8000-000000000381\",\"inicioSeg\":0,\"finSeg\":60,\"version\":2}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-584",
+      "nombre": "Editor: editar «Grupo sin hasta»",
+      "obtenido": "PATCH 200 · envía {\"titulo\":\"Grupo sin hasta (editada)\",\"descripcion\":null,\"materialId\":\"19190000-0000-4000-8000-000000000382\",\"desde\":1,\"hasta\":20,\"version\":3}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-584",
+      "nombre": "Editor: editar «Juego R5»",
+      "obtenido": "PATCH 200 · envía {\"titulo\":\"Juego R5 (editada)\",\"descripcion\":null,\"version\":4}",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "DEF-110",
+      "nombre": "Modal con un PDF de 1 página concuerda en singular",
+      "obtenido": "El archivo tiene 1 páginas",
+      "resultado": "Fallido"
+    }
+  ],
+  "rechazos": []
+}
