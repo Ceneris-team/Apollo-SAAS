@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">39 passed, 52 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU56\\R1-622c046\\jest-stare-hu56&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-256 · HU-56 · API&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-256 · HU-56 · API&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 13,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 39,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 52,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797450374777,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-724 · CA-01: alta con nombre, cargo e imagen&quot;
+          ],
+          &quot;duration&quot;: 141,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-724 · CA-01: alta con nombre, cargo e imagen responde 201, aparece en el catálogo y guarda la imagen como PNG&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;responde 201, aparece en el catálogo y guarda la imagen como PNG&quot;,
+          &quot;startAt&quot;: 1797450375516
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-724 · CA-01: alta con nombre, cargo e imagen&quot;
+          ],
+          &quot;duration&quot;: 33,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-724 · CA-01: alta con nombre, cargo e imagen el catálogo admite más de dos firmantes&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el catálogo admite más de dos firmantes&quot;,
+          &quot;startAt&quot;: 1797450375659
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-725 · CA-01: el firmante registrado queda disponible para la empresa&quot;
+          ],
+          &quot;duration&quot;: 169,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-725 · CA-01: el firmante registrado queda disponible para la empresa está disponible para todos los cursos de la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;está disponible para todos los cursos de la empresa&quot;,
+          &quot;startAt&quot;: 1797450375693
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-725 · CA-01: el firmante registrado queda disponible para la empresa&quot;
+          ],
+          &quot;duration&quot;: 92,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected substring: \&quot;Rosa\&quot;\nReceived string:    \&quot;{\\\&quot;firmantes\\\&quot;:[],\\\&quot;maximo\\\&quot;:2}\&quot;&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected substring: \&quot;Rosa\&quot;\nReceived string:    \&quot;{\\\&quot;firmantes\\\&quot;:[],\\\&quot;maximo\\\&quot;:2}\&quot;\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:12:397)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-725 · CA-01: el firmante registrado queda disponible para la empresa un firmante del catálogo «Firmas» está disponible en los firmantes predeterminados de la empresa, sin volver a crearlo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;un firmante del catálogo «Firmas» está disponible en los firmantes predeterminados de la empresa, sin volver a crearlo&quot;,
+          &quot;startAt&quot;: 1797450375862
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-725 · CA-01: el firmante registrado queda disponible para la empresa&quot;
+          ],
+          &quot;duration&quot;: 204,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected value: \&quot;Predeterminado Único\&quot;\nReceived array: [\&quot;Alta Uno\&quot;, \&quot;Dr. Luis Íñigo Vargas\&quot;, \&quot;Eva Ríos\&quot;, \&quot;Histórico 1\&quot;, \&quot;Histórico 2\&quot;, \&quot;Histórico 3\&quot;, \&quot;Ing. Rosa Ñahui Peña\&quot;]&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\nExpected value: \&quot;Predeterminado Único\&quot;\nReceived array: [\&quot;Alta Uno\&quot;, \&quot;Dr. Luis Íñigo Vargas\&quot;, \&quot;Eva Ríos\&quot;, \&quot;Histórico 1\&quot;, \&quot;Histórico 2\&quot;, \&quot;Histórico 3\&quot;, \&quot;Ing. Rosa Ñahui Peña\&quot;]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:13:323)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-725 · CA-01: el firmante registrado queda disponible para la empresa un firmante registrado como predeterminado en «Certificado» está disponible para una capacitación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;un firmante registrado como predeterminado en «Certificado» está disponible para una capacitación&quot;,
+          &quot;startAt&quot;: 1797450375954
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-725 · CA-01: el firmante registrado queda disponible para la empresa&quot;
+          ],
+          &quot;duration&quot;: 174,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 200,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 200&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 200\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:14:261)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-725 · CA-01: el firmante registrado queda disponible para la empresa predeterminados: el mismo firmante dos veces → 400, igual que en el curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;predeterminados: el mismo firmante dos veces → 400, igual que en el curso&quot;,
+          &quot;startAt&quot;: 1797450376159
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-726 · CA-01: disponible para una capacitación específica&quot;
+          ],
+          &quot;duration&quot;: 114,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-726 · CA-01: disponible para una capacitación específica se asigna a un curso, en el orden elegido, sin afectar a otro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;se asigna a un curso, en el orden elegido, sin afectar a otro&quot;,
+          &quot;startAt&quot;: 1797450376334
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · Objetivo: el certificado sale firmado por el responsable&quot;
+          ],
+          &quot;duration&quot;: 1513,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-727 · Objetivo: el certificado sale firmado por el responsable con dos firmas del curso: nombre, cargo e imagen en el PDF, en orden&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con dos firmas del curso: nombre, cargo e imagen en el PDF, en orden&quot;,
+          &quot;startAt&quot;: 1797450376448
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · Objetivo: el certificado sale firmado por el responsable&quot;
+          ],
+          &quot;duration&quot;: 4567,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-727 · Objetivo: el certificado sale firmado por el responsable sin firmas del curso usa las predeterminadas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin firmas del curso usa las predeterminadas&quot;,
+          &quot;startAt&quot;: 1797450377962
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · Objetivo: el certificado sale firmado por el responsable&quot;
+          ],
+          &quot;duration&quot;: 5524,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeGreaterThan(expected)\n\nExpected: &gt; 0\nReceived:   0\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:22:377)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-727 · Objetivo: el certificado sale firmado por el responsable con el firmante registrado en el catálogo y sin asignarlo, el certificado sale con un responsable&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;con el firmante registrado en el catálogo y sin asignarlo, el certificado sale con un responsable&quot;,
+          &quot;startAt&quot;: 1797450382529
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites catálogo: nombre vacío → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;catálogo: nombre vacío → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388054
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites catálogo: nombre solo espacios → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;catálogo: nombre solo espacios → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388082
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 33,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites catálogo: nombre 151 caracteres → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;catálogo: nombre 151 caracteres → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388111
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 20,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites catálogo: nombre ausente → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;catálogo: nombre ausente → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388144
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 121,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites catálogo: 150 caracteres, tildes, ñ y apóstrofo se aceptan&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;catálogo: 150 caracteres, tildes, ñ y apóstrofo se aceptan&quot;,
+          &quot;startAt&quot;: 1797450388165
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 15,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites catálogo: sin imagen → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;catálogo: sin imagen → 400&quot;,
+          &quot;startAt&quot;: 1797450388287
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 47,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 201,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:29:132\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites catálogo: cargo vacío → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;catálogo: cargo vacío → 400&quot;,
+          &quot;startAt&quot;: 1797450388302
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 67,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 201,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:29:132\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites catálogo: cargo solo espacios → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;catálogo: cargo solo espacios → 400&quot;,
+          &quot;startAt&quot;: 1797450388350
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 112,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 200,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 200&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 200\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:30:210)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites predeterminados: sin cargo → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;predeterminados: sin cargo → 400&quot;,
+          &quot;startAt&quot;: 1797450388417
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 57,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 200,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 200&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 200\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:31:198)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites predeterminados: sin imagen de firma → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;predeterminados: sin imagen de firma → 400&quot;,
+          &quot;startAt&quot;: 1797450388529
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · CA-01: datos obligatorios y límites&quot;
+          ],
+          &quot;duration&quot;: 60,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toBeLessThan(expected)\n\nExpected: &lt; 500\nReceived:   500&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBeLessThan(expected)\n\nExpected: &lt; 500\nReceived:   500\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:32:202)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-728 · CA-01: datos obligatorios y límites un carácter nulo en el nombre no rompe el servidor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;un carácter nulo en el nombre no rompe el servidor&quot;,
+          &quot;startAt&quot;: 1797450388586
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 119,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma PNG y JPG válidos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PNG y JPG válidos&quot;,
+          &quot;startAt&quot;: 1797450388646
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 21,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma texto con extensión png → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;texto con extensión png → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388766
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 20,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma archivo vacío → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;archivo vacío → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388787
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 30,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma PNG cortado → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PNG cortado → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388807
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma SVG → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SVG → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388837
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 39,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma WebP → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;WebP → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388862
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma GIF → 400 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;GIF → 400 en español&quot;,
+          &quot;startAt&quot;: 1797450388901
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 115,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma 2 MB exactos entra y 2 MB + 1 byte → 413 en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;2 MB exactos entra y 2 MB + 1 byte → 413 en español&quot;,
+          &quot;startAt&quot;: 1797450388937
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 120,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  201,
+                  201
+                ],
+                &quot;expected&quot;: [
+                  400,
+                  400
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   201,\n+   201,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   201,\n+   201,\n  ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:40:278)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma una imagen totalmente en blanco o transparente no se acepta como firma&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;una imagen totalmente en blanco o transparente no se acepta como firma&quot;,
+          &quot;startAt&quot;: 1797450389052
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · CA-01: archivo de la firma&quot;
+          ],
+          &quot;duration&quot;: 96,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  201,
+                  400
+                ],
+                &quot;expected&quot;: [
+                  201,
+                  201
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n    201,\n-   201,\n+   400,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n    201,\n-   201,\n+   400,\n  ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:41:227)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-729 · CA-01: archivo de la firma la misma firma de 1,5 MB sirve en las dos pantallas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;la misma firma de 1,5 MB sirve en las dos pantallas&quot;,
+          &quot;startAt&quot;: 1797450389172
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-730 · CA-01: edición&quot;
+          ],
+          &quot;duration&quot;: 207,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-730 · CA-01: edición cambiar solo el cargo conserva la imagen; cambiar solo la imagen conserva el texto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cambiar solo el cargo conserva la imagen; cambiar solo la imagen conserva el texto&quot;,
+          &quot;startAt&quot;: 1797450389269
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-730 · CA-01: edición&quot;
+          ],
+          &quot;duration&quot;: 55,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-730 · CA-01: edición sin cambios → 400, inexistente → 404, id mal formado → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin cambios → 400, inexistente → 404, id mal formado → 400&quot;,
+          &quot;startAt&quot;: 1797450389476
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-731 · CA-01: eliminación&quot;
+          ],
+          &quot;duration&quot;: 124,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-731 · CA-01: eliminación en uso → 409 y se conserva; sin uso → 204; repetida → 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;en uso → 409 y se conserva; sin uso → 204; repetida → 404&quot;,
+          &quot;startAt&quot;: 1797450389531
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-734 · CA-02: la API rechaza un tercero&quot;
+          ],
+          &quot;duration&quot;: 35,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-734 · CA-02: la API rechaza un tercero curso: tres firmas → 400 y conserva las dos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;curso: tres firmas → 400 y conserva las dos&quot;,
+          &quot;startAt&quot;: 1797450389655
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-734 · CA-02: la API rechaza un tercero&quot;
+          ],
+          &quot;duration&quot;: 51,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-734 · CA-02: la API rechaza un tercero curso: la misma firma dos veces (también en mayúsculas) → 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;curso: la misma firma dos veces (también en mayúsculas) → 400&quot;,
+          &quot;startAt&quot;: 1797450389690
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-734 · CA-02: la API rechaza un tercero&quot;
+          ],
+          &quot;duration&quot;: 176,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-734 · CA-02: la API rechaza un tercero superadmin: tampoco puede asignar tres&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;superadmin: tampoco puede asignar tres&quot;,
+          &quot;startAt&quot;: 1797450389741
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-734 · CA-02: la API rechaza un tercero&quot;
+          ],
+          &quot;duration&quot;: 147,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-734 · CA-02: la API rechaza un tercero predeterminados: tres → 400 y conserva los dos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;predeterminados: tres → 400 y conserva los dos&quot;,
+          &quot;startAt&quot;: 1797450389917
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-735 · CA-02: la base rechaza un tercero&quot;
+          ],
+          &quot;duration&quot;: 20,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-735 · CA-02: la base rechaza un tercero firmas_capacitacion (curso)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;firmas_capacitacion (curso)&quot;,
+          &quot;startAt&quot;: 1797450390064
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-735 · CA-02: la base rechaza un tercero&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {}
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;TypeError: expect(received).toMatch(expected)\n\nMatcher error: received value must be a string\n\nReceived has type:  array\nReceived has value: [{\&quot;orden\&quot;: 3}]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:59:356)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-735 · CA-02: la base rechaza un tercero firmantes_certificado (predeterminados)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;firmantes_certificado (predeterminados)&quot;,
+          &quot;startAt&quot;: 1797450390084
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-736 · CA-02: guardados simultáneos&quot;
+          ],
+          &quot;duration&quot;: 286,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-736 · CA-02: guardados simultáneos curso: 12 a la vez nunca dejan más de 2&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;curso: 12 a la vez nunca dejan más de 2&quot;,
+          &quot;startAt&quot;: 1797450390121
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-736 · CA-02: guardados simultáneos&quot;
+          ],
+          &quot;duration&quot;: 254,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).toHaveLength(expected)\n\nExpected length: 0\nReceived length: 6\nReceived array:  [{\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}]&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toHaveLength(expected)\n\nExpected length: 0\nReceived length: 6\nReceived array:  [{\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu56_api.test.cjs:63:417)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-736 · CA-02: guardados simultáneos predeterminados: 12 a la vez, sin error del servidor y nunca más de 2&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;predeterminados: 12 a la vez, sin error del servidor y nunca más de 2&quot;,
+          &quot;startAt&quot;: 1797450390407
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-737 · Aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 303,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-737 · Aislamiento entre empresas B no ve, abre, edita ni borra firmas de A&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B no ve, abre, edita ni borra firmas de A&quot;,
+          &quot;startAt&quot;: 1797450390661
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-737 · Aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 98,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-737 · Aislamiento entre empresas B no puede pedir la empresa A por parámetro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B no puede pedir la empresa A por parámetro&quot;,
+          &quot;startAt&quot;: 1797450390964
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-737 · Aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 164,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-737 · Aislamiento entre empresas B no asigna la firma de A ni toca sus cursos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B no asigna la firma de A ni toca sus cursos&quot;,
+          &quot;startAt&quot;: 1797450391062
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-737 · Aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 208,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-737 · Aislamiento entre empresas B no usa la imagen predeterminada de A&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B no usa la imagen predeterminada de A&quot;,
+          &quot;startAt&quot;: 1797450391226
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-738 · Permisos&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-738 · Permisos sin sesión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión&quot;,
+          &quot;startAt&quot;: 1797450391434
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-738 · Permisos&quot;
+          ],
+          &quot;duration&quot;: 384,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-738 · Permisos supervisor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;supervisor&quot;,
+          &quot;startAt&quot;: 1797450391458
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-738 · Permisos&quot;
+          ],
+          &quot;duration&quot;: 168,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-738 · Permisos trabajador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trabajador&quot;,
+          &quot;startAt&quot;: 1797450391843
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-739 · Superadministrador&quot;
+          ],
+          &quot;duration&quot;: 148,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-739 · Superadministrador gestiona el catálogo de la empresa elegida; sin empresa → 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;gestiona el catálogo de la empresa elegida; sin empresa → 403&quot;,
+          &quot;startAt&quot;: 1797450392012
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-740 · Los certificados emitidos no cambian&quot;
+          ],
+          &quot;duration&quot;: 11326,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-740 · Los certificados emitidos no cambian editar y eliminar al firmante no altera el certificado ya emitido; el siguiente sale con el dato nuevo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar y eliminar al firmante no altera el certificado ya emitido; el siguiente sale con el dato nuevo&quot;,
+          &quot;startAt&quot;: 1797450392160
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-741 · Datos históricos con tres firmas&quot;
+          ],
+          &quot;duration&quot;: 441,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-741 · Datos históricos con tres firmas el curso quedó con las dos primeras y el catálogo conserva las tres&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el curso quedó con las dos primeras y el catálogo conserva las tres&quot;,
+          &quot;startAt&quot;: 1797450403488
+        }
+      ],
+      &quot;numPassingTests&quot;: 39,
+      &quot;numFailingTests&quot;: 13,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-725 · CA-01: el firmante registrado queda disponible para la empresa › un firmante del catálogo «Firmas» está disponible en los firmantes predeterminados de la empresa, sin volver a crearlo\n\n    expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\n    Expected substring: \&quot;Rosa\&quot;\n    Received string:    \&quot;{\\\&quot;firmantes\\\&quot;:[],\\\&quot;maximo\\\&quot;:2}\&quot;\n\n    \u001b[0m \u001b[90m 10 |\u001b[39m describe(\u001b[32m&#39;CP-725 · CA-01: el firmante registrado queda disponible para la empresa&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 11 |\u001b[39m   test(\u001b[32m&#39;está disponible para todos los cursos de la empresa&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m [\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]) expect((\u001b[36mawait\u001b[39m asignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39m[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m [\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]) \u001b[36mawait\u001b[39m asignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39m[]) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m   test(\u001b[32m&#39;un firmante del catálogo «Firmas» está disponible en los firmantes predeterminados de la empresa, sin volver a crearlo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;configuracion-certificado&#x2F;firmantes&#39;\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;catálogo:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m catalogo())\u001b[33m.\u001b[39mmap(f\u001b[33m&#x3D;&gt;\u001b[39mf\u001b[33m.\u001b[39mnombre)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39; | &#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;· lo que ofrece &#x2F;configuracion-certificado&#x2F;firmantes:&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(r\u001b[33m.\u001b[39mcuerpo))\u001b[33m;\u001b[39m expect(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(r\u001b[33m.\u001b[39mcuerpo))\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Rosa&#39;\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 13 |\u001b[39m   test(\u001b[32m&#39;un firmante registrado como predeterminado en «Certificado» está disponible para una capacitación&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Predeterminado Único&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;Pred&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m catalogo())\u001b[33m.\u001b[39mmap(f\u001b[33m&#x3D;&gt;\u001b[39mf\u001b[33m.\u001b[39mnombre)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(n)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Predeterminado Único&#39;\u001b[39m) })\n     \u001b[90m 14 |\u001b[39m   test(\u001b[32m&#39;predeterminados: el mismo firmante dos veces → 400, igual que en el curso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Repetido&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;C&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;R&#39;\u001b[39m))}\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m,\u001b[39mx])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 15 |\u001b[39m })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:12:397)\n\n  ● CP-725 · CA-01: el firmante registrado queda disponible para la empresa › un firmante registrado como predeterminado en «Certificado» está disponible para una capacitación\n\n    expect(received).toContain(expected) &#x2F;&#x2F; indexOf\n\n    Expected value: \&quot;Predeterminado Único\&quot;\n    Received array: [\&quot;Alta Uno\&quot;, \&quot;Dr. Luis Íñigo Vargas\&quot;, \&quot;Eva Ríos\&quot;, \&quot;Histórico 1\&quot;, \&quot;Histórico 2\&quot;, \&quot;Histórico 3\&quot;, \&quot;Ing. Rosa Ñahui Peña\&quot;]\n\n    \u001b[0m \u001b[90m 11 |\u001b[39m   test(\u001b[32m&#39;está disponible para todos los cursos de la empresa&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m [\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]) expect((\u001b[36mawait\u001b[39m asignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39m[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m [\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]) \u001b[36mawait\u001b[39m asignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39m[]) })\n     \u001b[90m 12 |\u001b[39m   test(\u001b[32m&#39;un firmante del catálogo «Firmas» está disponible en los firmantes predeterminados de la empresa, sin volver a crearlo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;configuracion-certificado&#x2F;firmantes&#39;\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;catálogo:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m catalogo())\u001b[33m.\u001b[39mmap(f\u001b[33m&#x3D;&gt;\u001b[39mf\u001b[33m.\u001b[39mnombre)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39; | &#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;· lo que ofrece &#x2F;configuracion-certificado&#x2F;firmantes:&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(r\u001b[33m.\u001b[39mcuerpo))\u001b[33m;\u001b[39m expect(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(r\u001b[33m.\u001b[39mcuerpo))\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Rosa&#39;\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 13 |\u001b[39m   test(\u001b[32m&#39;un firmante registrado como predeterminado en «Certificado» está disponible para una capacitación&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Predeterminado Único&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;Pred&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m catalogo())\u001b[33m.\u001b[39mmap(f\u001b[33m&#x3D;&gt;\u001b[39mf\u001b[33m.\u001b[39mnombre)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(n)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Predeterminado Único&#39;\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 14 |\u001b[39m   test(\u001b[32m&#39;predeterminados: el mismo firmante dos veces → 400, igual que en el curso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Repetido&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;C&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;R&#39;\u001b[39m))}\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m,\u001b[39mx])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 15 |\u001b[39m })\n     \u001b[90m 16 |\u001b[39m describe(\u001b[32m&#39;CP-726 · CA-01: disponible para una capacitación específica&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:13:323)\n\n  ● CP-725 · CA-01: el firmante registrado queda disponible para la empresa › predeterminados: el mismo firmante dos veces → 400, igual que en el curso\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 200\n\n    \u001b[0m \u001b[90m 12 |\u001b[39m   test(\u001b[32m&#39;un firmante del catálogo «Firmas» está disponible en los firmantes predeterminados de la empresa, sin volver a crearlo&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;configuracion-certificado&#x2F;firmantes&#39;\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;catálogo:&#39;\u001b[39m\u001b[33m,\u001b[39m(\u001b[36mawait\u001b[39m catalogo())\u001b[33m.\u001b[39mmap(f\u001b[33m&#x3D;&gt;\u001b[39mf\u001b[33m.\u001b[39mnombre)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39; | &#39;\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;· lo que ofrece &#x2F;configuracion-certificado&#x2F;firmantes:&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(r\u001b[33m.\u001b[39mcuerpo))\u001b[33m;\u001b[39m expect(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(r\u001b[33m.\u001b[39mcuerpo))\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Rosa&#39;\u001b[39m) })\n     \u001b[90m 13 |\u001b[39m   test(\u001b[32m&#39;un firmante registrado como predeterminado en «Certificado» está disponible para una capacitación&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Predeterminado Único&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;Pred&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m catalogo())\u001b[33m.\u001b[39mmap(f\u001b[33m&#x3D;&gt;\u001b[39mf\u001b[33m.\u001b[39mnombre)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(n)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Predeterminado Único&#39;\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m   test(\u001b[32m&#39;predeterminados: el mismo firmante dos veces → 400, igual que en el curso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m x\u001b[33m&#x3D;\u001b[39m{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Repetido&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;C&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;R&#39;\u001b[39m))}\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[x\u001b[33m,\u001b[39mx])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 15 |\u001b[39m })\n     \u001b[90m 16 |\u001b[39m describe(\u001b[32m&#39;CP-726 · CA-01: disponible para una capacitación específica&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 17 |\u001b[39m   test(\u001b[32m&#39;se asigna a un curso, en el orden elegido, sin afectar a otro&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m asignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m404\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mluis\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m asignadas(\u001b[35m404\u001b[39m))\u001b[33m.\u001b[39mtoEqual([\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mluis\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa])\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;capacitaciones&#x2F;${id(404)}&#x2F;configuracion-certificado&#x60;\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mfirmaIds)\u001b[33m.\u001b[39mtoEqual([\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mluis\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m asignadas(\u001b[35m405\u001b[39m))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m catalogo())\u001b[33m.\u001b[39mfind(f\u001b[33m&#x3D;&gt;\u001b[39mf\u001b[33m.\u001b[39mid\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mluis)\u001b[33m.\u001b[39mcursos)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m) })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:14:261)\n\n  ● CP-727 · Objetivo: el certificado sale firmado por el responsable › con el firmante registrado en el catálogo y sin asignarlo, el certificado sale con un responsable\n\n    expect(received).toBeGreaterThan(expected)\n\n    Expected: &gt; 0\n    Received:   0\n\n    \u001b[0m \u001b[90m 20 |\u001b[39m   test(\u001b[32m&#39;con dos firmas del curso: nombre, cargo e imagen en el PDF, en orden&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m404\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m certificado(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mfirmas\u001b[33m.\u001b[39mmap(f\u001b[33m&#x3D;&gt;\u001b[39m[f\u001b[33m.\u001b[39mnombre\u001b[33m,\u001b[39mf\u001b[33m.\u001b[39mcargo]))\u001b[33m.\u001b[39mtoEqual([[\u001b[32m&#39;Dr. Luis Íñigo Vargas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Médico Ocupacional&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;Ing. Rosa Ñahui Peña&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa de Seguridad&#39;\u001b[39m]])\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pdf(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-curso&#39;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m t \u001b[36mof\u001b[39m [\u001b[32m&#39;Dr. Luis Íñigo Vargas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Médico Ocupacional&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Ing. Rosa Ñahui Peña&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa de Seguridad&#39;\u001b[39m]) expect(p\u001b[33m.\u001b[39mtexto)\u001b[33m.\u001b[39mtoContain(t)\u001b[33m;\u001b[39m expect(p\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mindexOf(\u001b[32m&#39;Luis&#39;\u001b[39m))\u001b[33m.\u001b[39mtoBeLessThan(p\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mindexOf(\u001b[32m&#39;Rosa&#39;\u001b[39m)) })\n     \u001b[90m 21 |\u001b[39m   test(\u001b[32m&#39;sin firmas del curso usa las predeterminadas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Predeterminado Único&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;Pred&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m405\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pdf(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-predeterminado&#39;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(p\u001b[33m.\u001b[39mtexto)\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Predeterminado Único&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(p\u001b[33m.\u001b[39mtexto)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m&#39;Rosa&#39;\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m   test(\u001b[32m&#39;con el firmante registrado en el catálogo y sin asignarlo, el certificado sale con un responsable&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m finalizar(\u001b[32m&#39;t2&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m405\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m certificado(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pdf(\u001b[32m&#39;t2&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-sin-asignar&#39;\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;firmas del certificado:&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(c\u001b[33m.\u001b[39mfirmas)\u001b[33m,\u001b[39m\u001b[32m&#39;· PDF:&#39;\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m220\u001b[39m))\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mfirmas\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 23 |\u001b[39m })\n     \u001b[90m 24 |\u001b[39m describe(\u001b[32m&#39;CP-728 · CA-01: datos obligatorios y límites&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 25 |\u001b[39m   \u001b[36mconst\u001b[39m alta\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m(n\u001b[33m,\u001b[39mc\u001b[33m,\u001b[39mq)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m crear(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39mn\u001b[33m,\u001b[39mc)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m) \u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DELETE&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#x2F;&#39;\u001b[39m\u001b[33m+\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m [r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage]}\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:22:377)\n\n  ● CP-728 · CA-01: datos obligatorios y límites › catálogo: cargo vacío → 400\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 201\n\n    \u001b[0m \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;catálogo: 150 caracteres, tildes, ñ y apóstrofo se aceptan&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Ñ&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m150\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;Ú&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m150\u001b[39m)))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m alta(\u001b[32m\&quot;María D&#39;Ángelo Núñez\&quot;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa &amp; Médica &lt;SST&gt;&#39;\u001b[39m))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m) })\n     \u001b[90m 28 |\u001b[39m   test(\u001b[32m&#39;catálogo: sin imagen → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#39;\u001b[39m\u001b[33m,\u001b[39mform({nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Imagen&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m}))\u001b[33m;\u001b[39m expect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage])\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Adjunta la imagen de la firma.&#39;\u001b[39m]) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;vacío&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;solo espacios&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;  &#39;\u001b[39m]])(\u001b[32m&#39;catálogo: cargo %s → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mc)\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mc))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin cargo → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;SC&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin imagen de firma → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Imagen&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;un carácter nulo en el nombre no rompe el servidor&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Nulo\\u0000QA&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m) })\u001b[0m\n\n      at qa_hu56_api.test.cjs:29:132\n\n  ● CP-728 · CA-01: datos obligatorios y límites › catálogo: cargo solo espacios → 400\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 201\n\n    \u001b[0m \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;catálogo: 150 caracteres, tildes, ñ y apóstrofo se aceptan&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Ñ&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m150\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;Ú&#39;\u001b[39m\u001b[33m.\u001b[39mrepeat(\u001b[35m150\u001b[39m)))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m alta(\u001b[32m\&quot;María D&#39;Ángelo Núñez\&quot;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa &amp; Médica &lt;SST&gt;&#39;\u001b[39m))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m) })\n     \u001b[90m 28 |\u001b[39m   test(\u001b[32m&#39;catálogo: sin imagen → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#39;\u001b[39m\u001b[33m,\u001b[39mform({nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Imagen&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m}))\u001b[33m;\u001b[39m expect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage])\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Adjunta la imagen de la firma.&#39;\u001b[39m]) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;vacío&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;solo espacios&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;  &#39;\u001b[39m]])(\u001b[32m&#39;catálogo: cargo %s → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mc)\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mc))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin cargo → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;SC&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin imagen de firma → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Imagen&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;un carácter nulo en el nombre no rompe el servidor&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Nulo\\u0000QA&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m) })\u001b[0m\n\n      at qa_hu56_api.test.cjs:29:132\n\n  ● CP-728 · CA-01: datos obligatorios y límites › predeterminados: sin cargo → 400\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 200\n\n    \u001b[0m \u001b[90m 28 |\u001b[39m   test(\u001b[32m&#39;catálogo: sin imagen → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#39;\u001b[39m\u001b[33m,\u001b[39mform({nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Imagen&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m}))\u001b[33m;\u001b[39m expect([r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage])\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Adjunta la imagen de la firma.&#39;\u001b[39m]) })\n     \u001b[90m 29 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;vacío&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;solo espacios&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;  &#39;\u001b[39m]])(\u001b[32m&#39;catálogo: cargo %s → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mc)\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mc))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin cargo → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;SC&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin imagen de firma → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Imagen&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;un carácter nulo en el nombre no rompe el servidor&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Nulo\\u0000QA&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m) })\n     \u001b[90m 33 |\u001b[39m })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:30:210)\n\n  ● CP-728 · CA-01: datos obligatorios y límites › predeterminados: sin imagen de firma → 400\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 200\n\n    \u001b[0m \u001b[90m 29 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;vacío&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;solo espacios&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;  &#39;\u001b[39m]])(\u001b[32m&#39;catálogo: cargo %s → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mc)\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mc))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin cargo → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;SC&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin imagen de firma → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Imagen&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;un carácter nulo en el nombre no rompe el servidor&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Nulo\\u0000QA&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m) })\n     \u001b[90m 33 |\u001b[39m })\n     \u001b[90m 34 |\u001b[39m describe(\u001b[32m&#39;CP-729 · CA-01: archivo de la firma&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:31:198)\n\n  ● CP-728 · CA-01: datos obligatorios y límites › un carácter nulo en el nombre no rompe el servidor\n\n    expect(received).toBeLessThan(expected)\n\n    Expected: &lt; 500\n    Received:   500\n\n    \u001b[0m \u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin cargo → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Cargo&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m subir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;SC&#39;\u001b[39m))}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n     \u001b[90m 31 |\u001b[39m   test(\u001b[32m&#39;predeterminados: sin imagen de firma → 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Sin Imagen&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m   test(\u001b[32m&#39;un carácter nulo en el nombre no rompe el servidor&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Nulo\\u0000QA&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m,\u001b[39mimagenSha256\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m}])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 33 |\u001b[39m })\n     \u001b[90m 34 |\u001b[39m describe(\u001b[32m&#39;CP-729 · CA-01: archivo de la firma&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 35 |\u001b[39m   \u001b[36mconst\u001b[39m sube\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m(b\u001b[33m,\u001b[39mt\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;image&#x2F;png&#39;\u001b[39m)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#39;\u001b[39m\u001b[33m,\u001b[39mform({nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Archivo&#39;\u001b[39m\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m}\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39m\u001b[32m&#39;mi firma ñ.png&#39;\u001b[39m\u001b[33m,\u001b[39mt))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m) \u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DELETE&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#x2F;&#39;\u001b[39m\u001b[33m+\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m [r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage]}\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:32:202)\n\n  ● CP-729 · CA-01: archivo de la firma › una imagen totalmente en blanco o transparente no se acepta como firma\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Array [\n    -   400,\n    -   400,\n    +   201,\n    +   201,\n      ]\n\n    \u001b[0m \u001b[90m 38 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;texto con extensión png&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39m\u001b[36mfrom\u001b[39m(\u001b[32m&#39;no soy una imagen&#39;\u001b[39m)]\u001b[33m,\u001b[39m[\u001b[32m&#39;archivo vacío&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39malloc(\u001b[35m0\u001b[39m)]\u001b[33m,\u001b[39m[\u001b[32m&#39;PNG cortado&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m(\u001b[36mawait\u001b[39m trazo(\u001b[32m&#39;a&#39;\u001b[39m))\u001b[33m.\u001b[39msubarray(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m300\u001b[39m)]\u001b[33m,\u001b[39m[\u001b[32m&#39;SVG&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39m\u001b[36mfrom\u001b[39m(\u001b[32m&#39;&lt;svg xmlns&#x3D;\&quot;http:&#x2F;&#x2F;www.w3.org&#x2F;2000&#x2F;svg\&quot; width&#x3D;\&quot;9\&quot; height&#x3D;\&quot;9\&quot;&#x2F;&gt;&#39;\u001b[39m)]\u001b[33m,\u001b[39m[\u001b[32m&#39;WebP&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mtrazo(\u001b[32m&#39;a&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;#000&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;webp&#39;\u001b[39m)]\u001b[33m,\u001b[39m[\u001b[32m&#39;GIF&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mtrazo(\u001b[32m&#39;a&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;#000&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;gif&#39;\u001b[39m)]])(\u001b[32m&#39;%s → 400 en español&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mb)\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m [s\u001b[33m,\u001b[39mm]\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sube(\u001b[36mawait\u001b[39m b())\u001b[33m;\u001b[39m expect(s)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m expect(m)\u001b[33m.\u001b[39mtoMatch(\u001b[35m&#x2F;imagen&#x2F;i\u001b[39m) })\n     \u001b[90m 39 |\u001b[39m   test(\u001b[32m&#39;2 MB exactos entra y 2 MB + 1 byte → 413 en español&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m sube(\u001b[36mawait\u001b[39m relleno(\u001b[35m2\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m)))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m sube(\u001b[36mawait\u001b[39m relleno(\u001b[35m2\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m)))\u001b[33m.\u001b[39mtoEqual([\u001b[35m413\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;La imagen de la firma no puede superar los 2 MB.&#39;\u001b[39m]) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 40 |\u001b[39m   test(\u001b[32m&#39;una imagen totalmente en blanco o transparente no se acepta como firma&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m bg \u001b[36mof\u001b[39m [\u001b[32m&#39;#ffffff&#39;\u001b[39m\u001b[33m,\u001b[39m{r\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mg\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39malpha\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m}]) r\u001b[33m.\u001b[39mpush((\u001b[36mawait\u001b[39m sube(\u001b[36mawait\u001b[39m sharp({create\u001b[33m:\u001b[39m{width\u001b[33m:\u001b[39m\u001b[35m300\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m100\u001b[39m\u001b[33m,\u001b[39mchannels\u001b[33m:\u001b[39m\u001b[35m4\u001b[39m\u001b[33m,\u001b[39mbackground\u001b[33m:\u001b[39mbg}})\u001b[33m.\u001b[39mpng()\u001b[33m.\u001b[39mtoBuffer()))[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39m expect(r)\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m]) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 41 |\u001b[39m   test(\u001b[32m&#39;la misma firma de 1,5 MB sirve en las dos pantallas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m relleno(\u001b[35m1.5\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;configuracion-certificado&#x2F;firmas&#39;\u001b[39m\u001b[33m,\u001b[39mform({}\u001b[33m,\u001b[39mb))\u001b[33m;\u001b[39m expect([(\u001b[36mawait\u001b[39m sube(b))[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mstatus])\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m]) })\n     \u001b[90m 42 |\u001b[39m })\n     \u001b[90m 43 |\u001b[39m describe(\u001b[32m&#39;CP-730 · CA-01: edición&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:40:278)\n\n  ● CP-729 · CA-01: archivo de la firma › la misma firma de 1,5 MB sirve en las dos pantallas\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 1\n    + Received  + 1\n\n      Array [\n        201,\n    -   201,\n    +   400,\n      ]\n\n    \u001b[0m \u001b[90m 39 |\u001b[39m   test(\u001b[32m&#39;2 MB exactos entra y 2 MB + 1 byte → 413 en español&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ expect((\u001b[36mawait\u001b[39m sube(\u001b[36mawait\u001b[39m relleno(\u001b[35m2\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m)))[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m sube(\u001b[36mawait\u001b[39m relleno(\u001b[35m2\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m+\u001b[39m\u001b[35m1\u001b[39m)))\u001b[33m.\u001b[39mtoEqual([\u001b[35m413\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;La imagen de la firma no puede superar los 2 MB.&#39;\u001b[39m]) })\n     \u001b[90m 40 |\u001b[39m   test(\u001b[32m&#39;una imagen totalmente en blanco o transparente no se acepta como firma&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m bg \u001b[36mof\u001b[39m [\u001b[32m&#39;#ffffff&#39;\u001b[39m\u001b[33m,\u001b[39m{r\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mg\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39malpha\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m}]) r\u001b[33m.\u001b[39mpush((\u001b[36mawait\u001b[39m sube(\u001b[36mawait\u001b[39m sharp({create\u001b[33m:\u001b[39m{width\u001b[33m:\u001b[39m\u001b[35m300\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m100\u001b[39m\u001b[33m,\u001b[39mchannels\u001b[33m:\u001b[39m\u001b[35m4\u001b[39m\u001b[33m,\u001b[39mbackground\u001b[33m:\u001b[39mbg}})\u001b[33m.\u001b[39mpng()\u001b[33m.\u001b[39mtoBuffer()))[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39m expect(r)\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m]) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m   test(\u001b[32m&#39;la misma firma de 1,5 MB sirve en las dos pantallas&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m b\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m relleno(\u001b[35m1.5\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m\u001b[33m*\u001b[39m\u001b[35m1024\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;configuracion-certificado&#x2F;firmas&#39;\u001b[39m\u001b[33m,\u001b[39mform({}\u001b[33m,\u001b[39mb))\u001b[33m;\u001b[39m expect([(\u001b[36mawait\u001b[39m sube(b))[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mstatus])\u001b[33m.\u001b[39mtoEqual([\u001b[35m201\u001b[39m\u001b[33m,\u001b[39m\u001b[35m201\u001b[39m]) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 42 |\u001b[39m })\n     \u001b[90m 43 |\u001b[39m describe(\u001b[32m&#39;CP-730 · CA-01: edición&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 44 |\u001b[39m   \u001b[36mconst\u001b[39m img\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m i\u001b[33m&#x3D;&gt;\u001b[39m(\u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;GET&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#x60;&#x2F;firmas&#x2F;${i}&#x2F;imagen&#x60;\u001b[39m))\u001b[33m.\u001b[39mbuf\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:41:227)\n\n  ● CP-735 · CA-02: la base rechaza un tercero › firmantes_certificado (predeterminados)\n\n    TypeError: expect(received).toMatch(expected)\n\n    Matcher error: received value must be a string\n\n    Received has type:  array\n    Received has value: [{\&quot;orden\&quot;: 3}]\n\n    \u001b[0m \u001b[90m 57 |\u001b[39m describe(\u001b[32m&#39;CP-735 · CA-02: la base rechaza un tercero&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 58 |\u001b[39m   test(\u001b[32m&#39;firmas_capacitacion (curso)&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mawait\u001b[39m expect(sql(\u001b[32m&#39;insert into firmas_capacitacion(empresa_id,capacitacion_id,firma_id,orden) values($1,$2,$3,3)&#39;\u001b[39m\u001b[33m,\u001b[39m[id(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mid(\u001b[35m404\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39meva]))\u001b[33m.\u001b[39mrejects\u001b[33m.\u001b[39mtoThrow(\u001b[35m&#x2F;orden_check&#x2F;\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 59 |\u001b[39m   test(\u001b[32m&#39;firmantes_certificado (predeterminados)&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m sql(\u001b[32m&#x60;insert into firmantes_certificado(id,empresa_id,orden,nombre,cargo,actualizado_por_id) values(gen_random_uuid(),$1,3,&#39;Tercero&#39;,&#39;C&#39;,$2) returning orden&#x60;\u001b[39m\u001b[33m,\u001b[39m[id(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mid(\u001b[35m100\u001b[39m)])\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mmessage)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m&#39;delete from firmantes_certificado where empresa_id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m[id(\u001b[35m1\u001b[39m)])\u001b[33m;\u001b[39m expect(e)\u001b[33m.\u001b[39mtoMatch(\u001b[35m&#x2F;orden_check&#x2F;\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 60 |\u001b[39m })\n     \u001b[90m 61 |\u001b[39m describe(\u001b[32m&#39;CP-736 · CA-02: guardados simultáneos&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 62 |\u001b[39m   test(\u001b[32m&#39;curso: 12 a la vez nunca dejan más de 2&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m[[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mluis\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa]\u001b[33m,\u001b[39m[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39meva]\u001b[33m,\u001b[39m[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39meva]\u001b[33m,\u001b[39m[]]\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall(\u001b[33mArray\u001b[39m\u001b[33m.\u001b[39m\u001b[36mfrom\u001b[39m({length\u001b[33m:\u001b[39m\u001b[35m12\u001b[39m}\u001b[33m,\u001b[39m(_\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m406\u001b[39m\u001b[33m,\u001b[39mc[i\u001b[33m%\u001b[39m\u001b[35m4\u001b[39m])))\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mstatus))\u001b[33m.\u001b[39mtoEqual(\u001b[33mArray\u001b[39m(\u001b[35m12\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[35m200\u001b[39m))\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m asignadas(\u001b[35m406\u001b[39m))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m asignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m406\u001b[39m\u001b[33m,\u001b[39m[]) })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:59:356)\n\n  ● CP-736 · CA-02: guardados simultáneos › predeterminados: 12 a la vez, sin error del servidor y nunca más de 2\n\n    expect(received).toHaveLength(expected)\n\n    Expected length: 0\n    Received length: 6\n    Received array:  [{\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}, {\&quot;buf\&quot;: {\&quot;data\&quot;: [123, 34, 115, 116, 97, 116, 117, 115, 67, 111, …], \&quot;type\&quot;: \&quot;Buffer\&quot;}, \&quot;cuerpo\&quot;: {\&quot;message\&quot;: \&quot;Internal server error\&quot;, \&quot;statusCode\&quot;: 500}, \&quot;status\&quot;: 500, \&quot;tipo\&quot;: \&quot;application&#x2F;json; charset&#x3D;utf-8\&quot;}]\n\n    \u001b[0m \u001b[90m 61 |\u001b[39m describe(\u001b[32m&#39;CP-736 · CA-02: guardados simultáneos&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 62 |\u001b[39m   test(\u001b[32m&#39;curso: 12 a la vez nunca dejan más de 2&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m[[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mluis\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa]\u001b[33m,\u001b[39m[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39meva]\u001b[33m,\u001b[39m[\u001b[33mF\u001b[39m\u001b[33m.\u001b[39mrosa\u001b[33m,\u001b[39m\u001b[33mF\u001b[39m\u001b[33m.\u001b[39meva]\u001b[33m,\u001b[39m[]]\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall(\u001b[33mArray\u001b[39m\u001b[33m.\u001b[39m\u001b[36mfrom\u001b[39m({length\u001b[33m:\u001b[39m\u001b[35m12\u001b[39m}\u001b[33m,\u001b[39m(_\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m406\u001b[39m\u001b[33m,\u001b[39mc[i\u001b[33m%\u001b[39m\u001b[35m4\u001b[39m])))\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mstatus))\u001b[33m.\u001b[39mtoEqual(\u001b[33mArray\u001b[39m(\u001b[35m12\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[35m200\u001b[39m))\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m asignadas(\u001b[35m406\u001b[39m))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m asignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m406\u001b[39m\u001b[33m,\u001b[39m[]) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m   test(\u001b[32m&#39;predeterminados: 12 a la vez, sin error del servidor y nunca más de 2&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{ \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall(\u001b[33mArray\u001b[39m\u001b[33m.\u001b[39m\u001b[36mfrom\u001b[39m({length\u001b[33m:\u001b[39m\u001b[35m12\u001b[39m}\u001b[33m,\u001b[39m(_\u001b[33m,\u001b[39mi)\u001b[33m&#x3D;&gt;\u001b[39mpredeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Con &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;C&#39;\u001b[39m}\u001b[33m,\u001b[39m{nombre\u001b[33m:\u001b[39m\u001b[32m&#39;Cur &#39;\u001b[39m\u001b[33m+\u001b[39mi\u001b[33m,\u001b[39mcargo\u001b[33m:\u001b[39m\u001b[32m&#39;C&#39;\u001b[39m}])))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m predeterminados())\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m predeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;estados:&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mmap(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mjoin(\u001b[32m&#39; &#39;\u001b[39m))\u001b[33m;\u001b[39m expect(n)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mfilter(x\u001b[33m&#x3D;&gt;\u001b[39mx\u001b[33m.\u001b[39mstatus\u001b[33m&gt;&#x3D;\u001b[39m\u001b[35m500\u001b[39m))\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m0\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 64 |\u001b[39m })\n     \u001b[90m 65 |\u001b[39m describe(\u001b[32m&#39;CP-737 · Aislamiento entre empresas&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 66 |\u001b[39m   \u001b[36mconst\u001b[39m \u001b[33mB\u001b[39m\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;admin.b&#39;\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_api.test.cjs:63:417)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797450374852,
+        &quot;end&quot;: 1797450404016
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
