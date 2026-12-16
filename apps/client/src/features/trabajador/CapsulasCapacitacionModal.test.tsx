@@ -223,7 +223,7 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
     '/api/mis-capacitaciones/demo/examen',
     expect.objectContaining({ method: 'POST' }),
   )
-  expect(await within(modal).findByText('Pregunta 1 de 2 · 0 respondidas')).toBeTruthy()
+  expect(await within(modal).findByText('Pregunta 1 de 2')).toBeTruthy()
   expect(dentro.getByRole('button', { name: 'Siguiente pregunta' })).toHaveProperty(
     'disabled',
     true,

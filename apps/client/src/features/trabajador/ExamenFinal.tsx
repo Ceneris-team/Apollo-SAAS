@@ -94,20 +94,19 @@ export function ExamenFinal({
 
   return (
     <section className="grid gap-4" aria-label="Evaluación final">
-      <p className="text-sm">
-        Las preguntas se eligen al azar del banco del curso. Puedes cambiar tus respuestas hasta
-        finalizar; tu nota se calcula al pulsar «Finalizar curso».
-      </p>
       <p className="curso-etiqueta">
-        Pregunta {indice + 1} de {lista.length} · {cantidadRespondida} respondidas
+        Pregunta {indice + 1} de {lista.length}
       </p>
-      <fieldset key={pregunta.id} className="curso-panel space-y-3">
-        <legend className="px-1 text-base font-semibold">{pregunta.enunciado}</legend>
-        {multiple && (
-          <p className="text-sm text-ds-text-secondary">
-            Selecciona todas las opciones que correspondan.
-          </p>
-        )}
+      <div
+        key={pregunta.id}
+        role="group"
+        aria-labelledby={`enunciado-${pregunta.id}`}
+        className="curso-panel space-y-3"
+      >
+        <h3 id={`enunciado-${pregunta.id}`} className="text-base font-semibold">
+          {pregunta.enunciado}
+        </h3>
+        {multiple && <p className="text-sm text-ds-text-secondary">Elige todas las correctas.</p>}
         <div className="curso-opciones">
           {pregunta.opciones.map(({ id, texto }) => (
             <label key={id} className="curso-opcion">
@@ -121,7 +120,7 @@ export function ExamenFinal({
             </label>
           ))}
         </div>
-      </fieldset>
+      </div>
       <nav className="flex flex-wrap gap-2" aria-label="Navegación entre preguntas">
         {permitirRetroceder && indice > 0 && (
           <button type="button" className="curso-boton" onClick={() => setIndice(indice - 1)}>
@@ -141,7 +140,7 @@ export function ExamenFinal({
       </nav>
       {completo && (
         <p role="status" className="text-sm">
-          Respondiste todas las preguntas. Pulsa «Finalizar curso» para enviar tu evaluación.
+          Pulsa «Finalizar curso» para enviar tu evaluación.
         </p>
       )}
     </section>
