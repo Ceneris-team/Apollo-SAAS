@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">47 passed, 50 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU52\\R1-622c046\\jest-stare-hu52&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;HU-52 ronda 1 · API&quot;,
+  &quot;reportHeadline&quot;: &quot;HU-52 ronda 1 · API&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 3,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 47,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 50,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797452824812,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia&quot;
+          ],
+          &quot;duration&quot;: 245,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia {\&quot;1\&quot;:33.33,\&quot;2\&quot;:33.33,\&quot;EV\&quot;:33.33} → 400 «Faltan 0,01 %» y la base no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;1\&quot;:33.33,\&quot;2\&quot;:33.33,\&quot;EV\&quot;:33.33} → 400 «Faltan 0,01 %» y la base no cambia&quot;,
+          &quot;startAt&quot;: 1797452825126
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia {\&quot;1\&quot;:33.34,\&quot;2\&quot;:33.33,\&quot;EV\&quot;:33.34} → 400 «Sobran 0,01 %» y la base no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;1\&quot;:33.34,\&quot;2\&quot;:33.33,\&quot;EV\&quot;:33.34} → 400 «Sobran 0,01 %» y la base no cambia&quot;,
+          &quot;startAt&quot;: 1797452825372
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia&quot;
+          ],
+          &quot;duration&quot;: 43,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia {\&quot;1\&quot;:20,\&quot;2\&quot;:30,\&quot;EV\&quot;:40} → 400 «Faltan 10 %» y la base no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;1\&quot;:20,\&quot;2\&quot;:30,\&quot;EV\&quot;:40} → 400 «Faltan 10 %» y la base no cambia&quot;,
+          &quot;startAt&quot;: 1797452825417
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia&quot;
+          ],
+          &quot;duration&quot;: 43,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia {\&quot;1\&quot;:50,\&quot;2\&quot;:50,\&quot;EV\&quot;:5.5} → 400 «Sobran 5,5 %» y la base no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;1\&quot;:50,\&quot;2\&quot;:50,\&quot;EV\&quot;:5.5} → 400 «Sobran 5,5 %» y la base no cambia&quot;,
+          &quot;startAt&quot;: 1797452825460
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia&quot;
+          ],
+          &quot;duration&quot;: 45,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia {\&quot;1\&quot;:0,\&quot;2\&quot;:0,\&quot;EV\&quot;:0} → 400 «Faltan 100 %» y la base no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;1\&quot;:0,\&quot;2\&quot;:0,\&quot;EV\&quot;:0} → 400 «Faltan 100 %» y la base no cambia&quot;,
+          &quot;startAt&quot;: 1797452825504
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia&quot;
+          ],
+          &quot;duration&quot;: 53,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia {\&quot;1\&quot;:100,\&quot;2\&quot;:100,\&quot;EV\&quot;:100} → 400 «Sobran 200 %» y la base no cambia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;{\&quot;1\&quot;:100,\&quot;2\&quot;:100,\&quot;EV\&quot;:100} → 400 «Sobran 200 %» y la base no cambia&quot;,
+          &quot;startAt&quot;: 1797452825549
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia&quot;
+          ],
+          &quot;duration&quot;: 94,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-746 · CA-01: si la suma no es 100 %, no guarda e indica la diferencia un intento fallido no borra los pesos que ya estaban guardados&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un intento fallido no borra los pesos que ya estaban guardados&quot;,
+          &quot;startAt&quot;: 1797452825602
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 43,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos negativo → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;negativo → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452825745
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 40,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos más de 100 → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;más de 100 → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452825788
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 50,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos tres decimales → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;tres decimales → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452825829
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 52,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos texto → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;texto → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452825879
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos nulo dentro → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;nulo dentro → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452825931
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 35,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos lista → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lista → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452825972
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 33,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos sin pesos → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin pesos → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452826007
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos vacío → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;vacío → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452826040
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 39,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos falta una actividad → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;falta una actividad → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452826081
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos actividad ajena con peso 0 → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;actividad ajena con peso 0 → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452826120
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos redondeo desconocido → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;redondeo desconocido → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452826157
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos campo de más → 400 sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo de más → 400 sin guardar&quot;,
+          &quot;startAt&quot;: 1797452826186
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 52,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos sin redondeo → 400; id mal formado → 400; curso inexistente → 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin redondeo → 400; id mal formado → 400; curso inexistente → 404&quot;,
+          &quot;startAt&quot;: 1797452826218
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-747 · CA-01: datos inválidos&quot;
+          ],
+          &quot;duration&quot;: 53,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-747 · CA-01: datos inválidos un curso sin actividades con nota no acepta pesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un curso sin actividades con nota no acepta pesos&quot;,
+          &quot;startAt&quot;: 1797452826271
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-748 · CA-01: con 100 % guarda&quot;
+          ],
+          &quot;duration&quot;: 123,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-748 · CA-01: con 100 % guarda 33,33 + 33,33 + 33,34 se guarda y se lee igual; repetir el envío no cambia nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;33,33 + 33,33 + 33,34 se guarda y se lee igual; repetir el envío no cambia nada&quot;,
+          &quot;startAt&quot;: 1797452826324
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-749 · CA-01: cada actividad del curso tiene su propio peso&quot;
+          ],
+          &quot;duration&quot;: 103,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-749 · CA-01: cada actividad del curso tiene su propio peso dos videos, los cinco juegos, la pantalla con pregunta y la evaluación final salen por separado; el visor no califica&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dos videos, los cinco juegos, la pantalla con pregunta y la evaluación final salen por separado; el visor no califica&quot;,
+          &quot;startAt&quot;: 1797452826447
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-751 · CA-02: cada tipo de actividad aporta según su peso y sus aciertos&quot;
+          ],
+          &quot;duration&quot;: 3247,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-751 · CA-02: cada tipo de actividad aporta según su peso y sus aciertos curso con video, cinco juegos, pantalla y evaluación: la nota es la calculada a mano&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;curso con video, cinco juegos, pantalla y evaluación: la nota es la calculada a mano&quot;,
+          &quot;startAt&quot;: 1797452826550
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-751 · CA-02: cada tipo de actividad aporta según su peso y sus aciertos&quot;
+          ],
+          &quot;duration&quot;: 702,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  16,
+                  true
+                ],
+                &quot;expected&quot;: [
+                  0,
+                  false
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   0,\n-   false,\n+   16,\n+   true,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   0,\n-   false,\n+   16,\n+   true,\n  ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_api.test.cjs:38:171)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-751 · CA-02: cada tipo de actividad aporta según su peso y sus aciertos un juego que el administrador cambia con el curso publicado no regala su peso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;un juego que el administrador cambia con el curso publicado no regala su peso&quot;,
+          &quot;startAt&quot;: 1797452829797
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-752 · CA-02: extremos&quot;
+          ],
+          &quot;duration&quot;: 202,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-752 · CA-02: extremos todo correcto &#x3D; 20 y aprueba&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;todo correcto &#x3D; 20 y aprueba&quot;,
+          &quot;startAt&quot;: 1797452830649
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-752 · CA-02: extremos&quot;
+          ],
+          &quot;duration&quot;: 190,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-752 · CA-02: extremos todo incorrecto &#x3D; 0 y no aprueba&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;todo incorrecto &#x3D; 0 y no aprueba&quot;,
+          &quot;startAt&quot;: 1797452830851
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-752 · CA-02: extremos&quot;
+          ],
+          &quot;duration&quot;: 629,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-752 · CA-02: extremos la actividad con peso 0 no suma ni resta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la actividad con peso 0 no suma ni resta&quot;,
+          &quot;startAt&quot;: 1797452831041
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual»&quot;
+          ],
+          &quot;duration&quot;: 283,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 16.66,
+                &quot;expected&quot;: 10,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 10\nReceived: 16.66&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 10\nReceived: 16.66\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_api.test.cjs:48:442)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual» evaluación perfecta y juego en 0: la nota debe ser la del reparto 50&#x2F;50 que se muestra (10)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;evaluación perfecta y juego en 0: la nota debe ser la del reparto 50&#x2F;50 que se muestra (10)&quot;,
+          &quot;startAt&quot;: 1797452831670
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual»&quot;
+          ],
+          &quot;duration&quot;: 299,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 10,
+                &quot;expected&quot;: 16.66,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 16.66\nReceived: 10&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 16.66\nReceived: 10\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_api.test.cjs:49:460)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual» guardar sin tocar el reparto propuesto no debe cambiar la nota&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;guardar sin tocar el reparto propuesto no debe cambiar la nota&quot;,
+          &quot;startAt&quot;: 1797452831953
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual»&quot;
+          ],
+          &quot;duration&quot;: 267,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual» curso solo con preguntas: con y sin pesos da lo mismo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;curso solo con preguntas: con y sin pesos da lo mismo&quot;,
+          &quot;startAt&quot;: 1797452832252
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-755 · CA-02: redondeo configurable&quot;
+          ],
+          &quot;duration&quot;: 263,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-755 · CA-02: redondeo configurable DOS_DECIMALES con 52.75 % logrado → 10.55&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DOS_DECIMALES con 52.75 % logrado → 10.55&quot;,
+          &quot;startAt&quot;: 1797452832520
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-755 · CA-02: redondeo configurable&quot;
+          ],
+          &quot;duration&quot;: 289,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-755 · CA-02: redondeo configurable ENTERO_MEDIO_ARRIBA con 52.75 % logrado → 11&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ENTERO_MEDIO_ARRIBA con 52.75 % logrado → 11&quot;,
+          &quot;startAt&quot;: 1797452832783
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-755 · CA-02: redondeo configurable&quot;
+          ],
+          &quot;duration&quot;: 371,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-755 · CA-02: redondeo configurable ENTERO_TRUNCADO con 52.75 % logrado → 10&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ENTERO_TRUNCADO con 52.75 % logrado → 10&quot;,
+          &quot;startAt&quot;: 1797452833072
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-755 · CA-02: redondeo configurable&quot;
+          ],
+          &quot;duration&quot;: 398,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-755 · CA-02: redondeo configurable ENTERO_MEDIO_ARRIBA con 52.25 % logrado → 10&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ENTERO_MEDIO_ARRIBA con 52.25 % logrado → 10&quot;,
+          &quot;startAt&quot;: 1797452833443
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-755 · CA-02: redondeo configurable&quot;
+          ],
+          &quot;duration&quot;: 436,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-755 · CA-02: redondeo configurable ENTERO_MEDIO_ARRIBA con 52.5 % logrado → 11&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ENTERO_MEDIO_ARRIBA con 52.5 % logrado → 11&quot;,
+          &quot;startAt&quot;: 1797452833841
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-755 · CA-02: redondeo configurable&quot;
+          ],
+          &quot;duration&quot;: 457,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-755 · CA-02: redondeo configurable ENTERO_TRUNCADO con 99.99 % logrado → 19&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;ENTERO_TRUNCADO con 99.99 % logrado → 19&quot;,
+          &quot;startAt&quot;: 1797452834277
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-756 y CP-757 · CA-03: aprueba si la nota es igual o mayor a la mínima&quot;
+          ],
+          &quot;duration&quot;: 716,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-756 y CP-757 · CA-03: aprueba si la nota es igual o mayor a la mínima mínima por defecto 11: con 11 aprueba y con 10,99 no&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mínima por defecto 11: con 11 aprueba y con 10,99 no&quot;,
+          &quot;startAt&quot;: 1797452834734
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-756 y CP-757 · CA-03: aprueba si la nota es igual o mayor a la mínima&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-756 y CP-757 · CA-03: aprueba si la nota es igual o mayor a la mínima curso creado por la API sin indicar mínima: 11&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;curso creado por la API sin indicar mínima: 11&quot;,
+          &quot;startAt&quot;: 1797452835450
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-756 y CP-757 · CA-03: aprueba si la nota es igual o mayor a la mínima&quot;
+          ],
+          &quot;duration&quot;: 403,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-756 y CP-757 · CA-03: aprueba si la nota es igual o mayor a la mínima mínima cambiada a 14,5 por el administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mínima cambiada a 14,5 por el administrador&quot;,
+          &quot;startAt&quot;: 1797452835482
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-758 · CA-03: la misma nota en todas partes&quot;
+          ],
+          &quot;duration&quot;: 693,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-758 · CA-03: la misma nota en todas partes cierre, base, mis capacitaciones, resultados, certificado y evento coinciden&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cierre, base, mis capacitaciones, resultados, certificado y evento coinciden&quot;,
+          &quot;startAt&quot;: 1797452835885
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-759 · CA-02: reintento&quot;
+          ],
+          &quot;duration&quot;: 555,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-759 · CA-02: reintento el segundo intento usa los mismos pesos; si baja, se conserva la mejor nota&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 10,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el segundo intento usa los mismos pesos; si baja, se conserva la mejor nota&quot;,
+          &quot;startAt&quot;: 1797452836578
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-760 · CA-01: si cambian las actividades, los pesos viejos no se usan&quot;
+          ],
+          &quot;duration&quot;: 422,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-760 · CA-01: si cambian las actividades, los pesos viejos no se usan agregar una actividad deja un aviso y no permite publicar hasta corregir&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;agregar una actividad deja un aviso y no permite publicar hasta corregir&quot;,
+          &quot;startAt&quot;: 1797452837133
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-761 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 192,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-761 · Permisos y aislamiento entre empresas administrador de otra empresa: no ve ni cambia los pesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;administrador de otra empresa: no ve ni cambia los pesos&quot;,
+          &quot;startAt&quot;: 1797452837621
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-761 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 194,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-761 · Permisos y aislamiento entre empresas supervisor que no lo creó: no ve ni cambia los pesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;supervisor que no lo creó: no ve ni cambia los pesos&quot;,
+          &quot;startAt&quot;: 1797452837813
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-761 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 46,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-761 · Permisos y aislamiento entre empresas trabajador: no ve ni cambia los pesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trabajador: no ve ni cambia los pesos&quot;,
+          &quot;startAt&quot;: 1797452838007
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-761 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-761 · Permisos y aislamiento entre empresas sin sesión: no ve ni cambia los pesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión: no ve ni cambia los pesos&quot;,
+          &quot;startAt&quot;: 1797452838053
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-761 · Permisos y aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 193,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-761 · Permisos y aislamiento entre empresas el supervisor creador sí puede&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el supervisor creador sí puede&quot;,
+          &quot;startAt&quot;: 1797452838069
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-762 · Solo se edita en borrador u observada&quot;
+          ],
+          &quot;duration&quot;: 360,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-762 · Solo se edita en borrador u observada en revisión y publicada → 409; observada → se puede&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;en revisión y publicada → 409; observada → se puede&quot;,
+          &quot;startAt&quot;: 1797452838262
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-764 · Guardados simultáneos&quot;
+          ],
+          &quot;duration&quot;: 271,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-764 · Guardados simultáneos diez guardados a la vez: ninguno falla y queda uno completo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;diez guardados a la vez: ninguno falla y queda uno completo&quot;,
+          &quot;startAt&quot;: 1797452838622
+        }
+      ],
+      &quot;numPassingTests&quot;: 47,
+      &quot;numFailingTests&quot;: 3,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-751 · CA-02: cada tipo de actividad aporta según su peso y sus aciertos › un juego que el administrador cambia con el curso publicado no regala su peso\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Array [\n    -   0,\n    -   false,\n    +   16,\n    +   true,\n      ]\n\n    \u001b[0m \u001b[90m 36 |\u001b[39m     \u001b[36mconst\u001b[39m b \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;PUT&#39;\u001b[39m\u001b[33m,\u001b[39m ruta \u001b[33m+\u001b[39m \u001b[32m&#39;&#x2F;borrador&#39;\u001b[39m\u001b[33m,\u001b[39m juegos\u001b[33m.\u001b[39mvisor())\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m e \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#x60;${ruta}&#x2F;${b.cuerpo.id}&#x2F;enviar&#x60;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m p \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m pedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#39;POST&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[32m&#x60;${ruta}&#x2F;${b.cuerpo.id}&#x2F;publicar&#x60;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m v \u001b[33m&#x3D;\u001b[39m (\u001b[36mawait\u001b[39m verPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m \u001b[35m416\u001b[39m))\u001b[33m.\u001b[39mcuerpo\n     \u001b[90m 37 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;cambio a visor de documento con el curso publicado:&#39;\u001b[39m\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m e\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m p\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m&#39;· aviso de la pantalla Nota:&#39;\u001b[39m\u001b[33m,\u001b[39m v\u001b[33m.\u001b[39merror\u001b[33m,\u001b[39m \u001b[32m&#39;· editable:&#39;\u001b[39m\u001b[33m,\u001b[39m v\u001b[33m.\u001b[39mcapacitacion\u001b[33m.\u001b[39meditable)\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 38 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m nota(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m416\u001b[39m\u001b[33m,\u001b[39m { \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;trabajador con 0 de 5 en la evaluación: nota&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mnota\u001b[33m,\u001b[39m \u001b[32m&#39;aprobada&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39maprobada)\u001b[33m;\u001b[39m expect([r\u001b[33m.\u001b[39mnota\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39maprobada])\u001b[33m.\u001b[39mtoEqual([\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[36mfalse\u001b[39m]) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 39 |\u001b[39m })\n     \u001b[90m 40 |\u001b[39m describe(\u001b[32m&#39;CP-752 · CA-02: extremos&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 41 |\u001b[39m   beforeAll(\u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mawait\u001b[39m crearCurso(\u001b[35m417\u001b[39m\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;orden&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m3\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m&#39;vf&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m4\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m listo(\u001b[35m417\u001b[39m\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m:\u001b[39m \u001b[35m33.33\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m66.67\u001b[39m }) })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu52_api.test.cjs:38:171)\n\n  ● CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual» › evaluación perfecta y juego en 0: la nota debe ser la del reparto 50&#x2F;50 que se muestra (10)\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 10\n    Received: 16.66\n\n    \u001b[0m \u001b[90m 46 |\u001b[39m describe(\u001b[32m&#39;CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual»&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\n     \u001b[90m 47 |\u001b[39m   \u001b[90m&#x2F;&#x2F; La pantalla reparte 100 % según «elementos»: 5 del juego y 5 de la evaluación &#x3D; 50 % y 50 %.\u001b[39m\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 48 |\u001b[39m   test(\u001b[32m&#39;evaluación perfecta y juego en 0: la nota debe ser la del reparto 50&#x2F;50 que se muestra (10)&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mawait\u001b[39m crearCurso(\u001b[35m418\u001b[39m\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;orden&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m verPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m \u001b[35m418\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mactividades\u001b[33m.\u001b[39mmap((a) \u001b[33m&#x3D;&gt;\u001b[39m a\u001b[33m.\u001b[39melementos))\u001b[33m.\u001b[39mtoEqual([\u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m listo(\u001b[35m418\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m nota(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m418\u001b[39m\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;nota sin pesos guardados:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mnota\u001b[33m,\u001b[39m \u001b[32m&#39;(la pantalla muestra 50 % y 50 % → 10)&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mnota)\u001b[33m.\u001b[39mtoBe(\u001b[35m10\u001b[39m) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 49 |\u001b[39m   test(\u001b[32m&#39;guardar sin tocar el reparto propuesto no debe cambiar la nota&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mawait\u001b[39m crearCurso(\u001b[35m419\u001b[39m\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;orden&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m listo(\u001b[35m419\u001b[39m\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m nota(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m419\u001b[39m\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m sin \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select mejor_nota n from avances_capacitacion where capacitacion_id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m [id(\u001b[35m418\u001b[39m)])\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;mismas respuestas · sin guardar:&#39;\u001b[39m\u001b[33m,\u001b[39m sin[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mn\u001b[33m,\u001b[39m \u001b[32m&#39;· guardando la propuesta tal cual:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mnota)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mnota)\u001b[33m.\u001b[39mtoBe(sin[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mn) })\n     \u001b[90m 50 |\u001b[39m   test(\u001b[32m&#39;curso solo con preguntas: con y sin pesos da lo mismo&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mawait\u001b[39m crearCurso(\u001b[35m420\u001b[39m\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m listo(\u001b[35m420\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m nota(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m420\u001b[39m\u001b[33m,\u001b[39m { \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m3\u001b[39m }))\u001b[33m.\u001b[39mnota)\u001b[33m.\u001b[39mtoBe(\u001b[35m12\u001b[39m) })\n     \u001b[90m 51 |\u001b[39m })\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu52_api.test.cjs:48:442)\n\n  ● CP-753 · CA-02: sin pesos guardados, se aplica el reparto que la pantalla llama «reparto actual» › guardar sin tocar el reparto propuesto no debe cambiar la nota\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 16.66\n    Received: 10\n\n    \u001b[0m \u001b[90m 47 |\u001b[39m   \u001b[90m&#x2F;&#x2F; La pantalla reparte 100 % según «elementos»: 5 del juego y 5 de la evaluación &#x3D; 50 % y 50 %.\u001b[39m\n     \u001b[90m 48 |\u001b[39m   test(\u001b[32m&#39;evaluación perfecta y juego en 0: la nota debe ser la del reparto 50&#x2F;50 que se muestra (10)&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mawait\u001b[39m crearCurso(\u001b[35m418\u001b[39m\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;orden&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m verPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m \u001b[35m418\u001b[39m))\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mactividades\u001b[33m.\u001b[39mmap((a) \u001b[33m&#x3D;&gt;\u001b[39m a\u001b[33m.\u001b[39melementos))\u001b[33m.\u001b[39mtoEqual([\u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m listo(\u001b[35m418\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m nota(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m418\u001b[39m\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;nota sin pesos guardados:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mnota\u001b[33m,\u001b[39m \u001b[32m&#39;(la pantalla muestra 50 % y 50 % → 10)&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mnota)\u001b[33m.\u001b[39mtoBe(\u001b[35m10\u001b[39m) })\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 49 |\u001b[39m   test(\u001b[32m&#39;guardar sin tocar el reparto propuesto no debe cambiar la nota&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mawait\u001b[39m crearCurso(\u001b[35m419\u001b[39m\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;orden&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m listo(\u001b[35m419\u001b[39m\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m nota(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m419\u001b[39m\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m sin \u001b[33m&#x3D;\u001b[39m \u001b[36mawait\u001b[39m sql(\u001b[32m&#39;select mejor_nota n from avances_capacitacion where capacitacion_id&#x3D;$1&#39;\u001b[39m\u001b[33m,\u001b[39m [id(\u001b[35m418\u001b[39m)])\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m&#39;mismas respuestas · sin guardar:&#39;\u001b[39m\u001b[33m,\u001b[39m sin[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mn\u001b[33m,\u001b[39m \u001b[32m&#39;· guardando la propuesta tal cual:&#39;\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mnota)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mnota)\u001b[33m.\u001b[39mtoBe(sin[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mn) })\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 50 |\u001b[39m   test(\u001b[32m&#39;curso solo con preguntas: con y sin pesos da lo mismo&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m { \u001b[36mawait\u001b[39m crearCurso(\u001b[35m420\u001b[39m\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m&#39;pantalla&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m listo(\u001b[35m420\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m nota(\u001b[32m&#39;t1&#39;\u001b[39m\u001b[33m,\u001b[39m \u001b[35m420\u001b[39m\u001b[33m,\u001b[39m { \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m3\u001b[39m }))\u001b[33m.\u001b[39mnota)\u001b[33m.\u001b[39mtoBe(\u001b[35m12\u001b[39m) })\n     \u001b[90m 51 |\u001b[39m })\n     \u001b[90m 52 |\u001b[39m describe(\u001b[32m&#39;CP-755 · CA-02: redondeo configurable&#39;\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m&#x3D;&gt;\u001b[39m {\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu52_api.test.cjs:49:460)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797452824881,
+        &quot;end&quot;: 1797452838913
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

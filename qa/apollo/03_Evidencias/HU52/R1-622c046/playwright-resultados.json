@@ -1,0 +1,1296 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/qa_hu52_ui.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu52/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop",
+        "name": "Laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu52_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu52/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15",
+        "name": "iPhone 15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu52_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu52/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7",
+        "name": "Pixel 7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu52_ui.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu52_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://localhost:5252",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu52_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "baseURL": "http://localhost:5252",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu52_ui.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "baseURL": "http://localhost:5252",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU52/R1-622c046/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU52/R1-622c046/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu52_ui.spec.cjs",
+      "file": "qa_hu52_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Smoke · entra y abre la pestaña «Nota» desde el curso",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2192,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:24.004Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-dfdeaccb283de6249ce5",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-744 y CP-745 · Con suma distinta de 100 % no deja guardar e indica la diferencia",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2426,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:26.696Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-2440d1952761cc7bf6b0",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-748 · Con 100 % guarda, avisa y se conserva al recargar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2267,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:29.127Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-b57c7843a3dbd1051130",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-748 · El supervisor creador también configura los pesos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1840,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:31.401Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-16e89c2ddf149b5c436f",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-749 · Muestra cada video, cada juego y la evaluación final por separado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1921,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:33.245Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-4264a94c4b66c720e59b",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-753 · Sin pesos guardados, el «reparto actual» que se muestra es el que se aplica",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3782,
+                  "error": {
+                    "message": "Error: la pantalla dice que la evaluación vale 50 % (10 puntos) y el trabajador que solo acertó la evaluación obtuvo 16.66\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m16.66\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m6.66\u001b[39m",
+                    "stack": "Error: la pantalla dice que la evaluación vale 50 % (10 puntos) y el trabajador que solo acertó la evaluación obtuvo 16.66\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m16.66\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m6.66\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:33:165",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                      "column": 165,
+                      "line": 33
+                    },
+                    "snippet": " \u001b[90m 31 |\u001b[39m   \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m6\u001b[39m)\u001b[33m,\u001b[39m { titulo\u001b[33m:\u001b[39m \u001b[32m'Juego de 5 pasos y 5 preguntas'\u001b[39m\u001b[33m,\u001b[39m caps\u001b[33m:\u001b[39m [[\u001b[32m'orden'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJ\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Los valores de abajo son el reparto actual'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp753-reparto-mostrado'\u001b[39m)\n \u001b[90m 32 |\u001b[39m   \u001b[36mconst\u001b[39m ev \u001b[33m=\u001b[39m \u001b[33mNumber\u001b[39m((\u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m)\u001b[33m.\u001b[39minputValue())\u001b[33m.\u001b[39mreplace(\u001b[32m','\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'.'\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m publicar(n)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(\u001b[32m't1'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${id(n)}/resultados`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Trabajador 1'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp753-nota-real'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m   expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mnota\u001b[33m,\u001b[39m \u001b[32m`la pantalla dice que la evaluación vale ${ev} % (${ev / 5} puntos) y el trabajador que solo acertó la evaluación obtuvo ${r.cuerpo.nota}`\u001b[39m)\u001b[33m.\u001b[39mtoBeCloseTo(ev \u001b[33m/\u001b[39m \u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m })\n \u001b[90m 35 |\u001b[39m test(\u001b[32m'CP-754 · El simulador anticipa la nota real'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 36 |\u001b[39m   \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m7\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m dialogo(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m`Aciertos en «${V}»`\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m`Aciertos en «${J}»`\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'2'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m`Aciertos en «${EV}»`\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'11'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Aprobaría'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp754-simulador'\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                        "column": 165,
+                        "line": 33
+                      },
+                      "message": "Error: la pantalla dice que la evaluación vale 50 % (10 puntos) y el trabajador que solo acertó la evaluación obtuvo 16.66\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m16.66\u001b[39m\n\nExpected precision:    1\nExpected difference: < \u001b[32m0.05\u001b[39m\nReceived difference:   \u001b[31m6.66\u001b[39m\n\n  31 |   const n = await crearCurso(num(6), { titulo: 'Juego de 5 pasos y 5 preguntas', caps: [['orden', 5, J]], evaluacion: 5 }); await entrar(page); await abrir(page, n); await expect(page.getByText('Los valores de abajo son el reparto actual')).toBeVisible(); await shot(page, 'cp753-reparto-mostrado')\n  32 |   const ev = Number((await peso(page, EV).inputValue()).replace(',', '.')); await publicar(n); const r = await rendir('t1', n, { 1: 0 }); await page.goto(`/admin/capacitaciones/${id(n)}/resultados`); await expect(page.getByText('Trabajador 1').first()).toBeVisible(); await shot(page, 'cp753-nota-real')\n> 33 |   expect(r.cuerpo.nota, `la pantalla dice que la evaluación vale ${ev} % (${ev / 5} puntos) y el trabajador que solo acertó la evaluación obtuvo ${r.cuerpo.nota}`).toBeCloseTo(ev / 5, 1)\n     |                                                                                                                                                                     ^\n  34 | })\n  35 | test('CP-754 · El simulador anticipa la nota real', async ({ page }) => {\n  36 |   const n = await crearCurso(num(7), TRES); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await boton(page).click(); const d = dialogo(page); await d.getByLabel(`Aciertos en «${V}»`).fill('1'); await d.getByLabel(`Aciertos en «${J}»`).fill('2'); await d.getByLabel(`Aciertos en «${EV}»`).fill('3'); await expect(d.getByRole('status')).toContainText('11'); await expect(d.getByRole('status')).toContainText('Aprobaría'); await shot(page, 'cp754-simulador')\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:33:165"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:35.170Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw\\qa_hu52_ui-CP-753-·-Sin-pe-85a05-muestra-es-el-que-se-aplica-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                    "column": 165,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-6b4ee8bb7e35f50607e0",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "CP-754 · El simulador anticipa la nota real",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3337,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:39.986Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-cd73797f6706e74899f2",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "CP-750 y CP-756 · Celular y laptop: el trabajador termina y aprueba con la mínima exacta (11)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4601,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:43.738Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:26.382Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4570,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:39.011Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-424a1dcfa0c96e16c0bc",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "CP-756 · Justo por debajo de la mínima (10,98) no aprueba",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4479,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:48.342Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-7ddc260635cf7c6918d7",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "CP-760 · Si se agrega una actividad, avisa, propone otro reparto y la revisión lo marca pendiente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2345,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:52.824Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-ccca048619389aefe672",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "title": "CP-762 · Publicada: se ve en modo lectura",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1223,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:55.172Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-b4e42743e59cf51662dd",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "CP-763 · Teclado: se configura y guarda sin ratón, y el foco se ve",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1291,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:56.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-ff5ea782bd894422e8c1",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "CP-763 · Los decimales usan el mismo separador en toda la fila",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1626,
+                  "error": {
+                    "message": "Error: casilla «12.5» y al lado «vale hasta 2,5 pts»\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\",\"\u001b[39m\nReceived: \u001b[31m\".\"\u001b[39m",
+                    "stack": "Error: casilla «12.5» y al lado «vale hasta 2,5 pts»\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\",\"\u001b[39m\nReceived: \u001b[31m\".\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:51:449",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                      "column": 449,
+                      "line": 51
+                    },
+                    "snippet": " \u001b[90m 49 |\u001b[39m test(\u001b[32m'CP-762 · Publicada: se ve en modo lectura'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m11\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ponerPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m:\u001b[39m \u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m publicar(n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(peso(page\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBeEditable()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(boton(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/modo\\s+lectura/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible() })\n \u001b[90m 50 |\u001b[39m test(\u001b[32m'CP-763 · Teclado: se configura y guarda sin ratón, y el foco se ve'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m12\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m)\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Control+a'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mtype(\u001b[32m'20'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mJ\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'30'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dialogo(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dialogo(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(boton(page))\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible() })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 51 |\u001b[39m test(\u001b[32m'CP-763 · Los decimales usan el mismo separador en toda la fila'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m13\u001b[39m)\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m'video'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m7\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-decimales'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m casilla \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m)\u001b[33m.\u001b[39minputValue()\u001b[33m,\u001b[39m puntos \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/^vale hasta/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m expect(casilla\u001b[33m.\u001b[39mmatch(\u001b[35m/[.,]/\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m`casilla «${casilla}» y al lado «${puntos}»`\u001b[39m)\u001b[33m.\u001b[39mtoBe(puntos\u001b[33m.\u001b[39mmatch(\u001b[35m/[.,]/\u001b[39m)[\u001b[35m0\u001b[39m]) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 52 |\u001b[39m test(\u001b[32m'CP-763 · Celular: el nombre de cada actividad se lee (no más de tres líneas)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m19\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m l \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m`label[for=\"peso-${cap(n, 1)}\"]`\u001b[39m)\u001b[33m,\u001b[39m lineas \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m l\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(e\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mheight \u001b[33m/\u001b[39m parseFloat(getComputedStyle(e)\u001b[33m.\u001b[39mlineHeight)))\u001b[33m,\u001b[39m ancho \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m l\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(e\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mwidth))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-nombres'\u001b[39m)\u001b[33m;\u001b[39m expect(lineas\u001b[33m,\u001b[39m \u001b[32m`«${V}» ocupa ${lineas} líneas en ${ancho} px de ancho`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m3\u001b[39m) })\n \u001b[90m 53 |\u001b[39m test(\u001b[32m'CP-763 · Celular: se configura y guarda sin desbordes'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m14\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-celular'\u001b[39m\u001b[33m,\u001b[39m { fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-simulador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible() })\n \u001b[90m 54 |\u001b[39m test(\u001b[32m'CP-764 · Doble clic al confirmar envía un solo guardado'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m15\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m page\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m r\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m&&\u001b[39m r\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'pesos-nota'\u001b[39m) \u001b[33m&&\u001b[39m k\u001b[33m++\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(k)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                        "column": 449,
+                        "line": 51
+                      },
+                      "message": "Error: casilla «12.5» y al lado «vale hasta 2,5 pts»\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\",\"\u001b[39m\nReceived: \u001b[31m\".\"\u001b[39m\n\n  49 | test('CP-762 · Publicada: se ve en modo lectura', async ({ page }) => { const n = await crearCurso(num(11), TRES); await ponerPesos(A, n, { 1: 20, 2: 30, EV: 50 }); await publicar(n); await entrar(page); await abrir(page, n); await expect(peso(page, V)).not.toBeEditable(); await expect(boton(page)).toHaveCount(0); await expect(page.getByText(/modo\\s+lectura/)).toBeVisible() })\n  50 | test('CP-763 · Teclado: se configura y guarda sin ratón, y el foco se ve', async ({ page }) => { const n = await crearCurso(num(12), TRES); await entrar(page); await abrir(page, n); await peso(page, V).focus(); await page.keyboard.press('Control+a'); await page.keyboard.type('20'); await peso(page, J).fill('30'); await peso(page, EV).fill('50'); await boton(page).focus(); await page.keyboard.press('Enter'); await expect(dialogo(page)).toBeVisible(); await page.keyboard.press('Escape'); await expect(dialogo(page)).toHaveCount(0); await expect(boton(page)).toBeFocused(); await page.keyboard.press('Enter'); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).focus(); await page.keyboard.press('Enter'); await expect(page.getByText('Pesos guardados')).toBeVisible() })\n> 51 | test('CP-763 · Los decimales usan el mismo separador en toda la fila', async ({ page }) => { const n = await crearCurso(num(13), { caps: [['video', 1, V]], evaluacion: 7 }); await entrar(page); await abrir(page, n); await shot(page, 'cp763-decimales'); const casilla = await peso(page, V).inputValue(), puntos = await page.getByText(/^vale hasta/).first().innerText(); expect(casilla.match(/[.,]/)[0], `casilla «${casilla}» y al lado «${puntos}»`).toBe(puntos.match(/[.,]/)[0]) })\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  52 | test('CP-763 · Celular: el nombre de cada actividad se lee (no más de tres líneas)', async ({ page }) => { const n = await crearCurso(num(19), TRES); await entrar(page); await abrir(page, n); const l = page.locator(`label[for=\"peso-${cap(n, 1)}\"]`), lineas = await l.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))), ancho = await l.evaluate((e) => Math.round(e.getBoundingClientRect().width)); await shot(page, 'cp763-nombres'); expect(lineas, `«${V}» ocupa ${lineas} líneas en ${ancho} px de ancho`).toBeLessThanOrEqual(3) })\n  53 | test('CP-763 · Celular: se configura y guarda sin desbordes', async ({ page }) => { const n = await crearCurso(num(14), TRES); await entrar(page); await abrir(page, n); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1); await shot(page, 'cp763-celular', { fullPage: true }); await poner(page, '20', '30', '50'); await boton(page).click(); await shot(page, 'cp763-simulador'); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('Pesos guardados')).toBeVisible() })\n  54 | test('CP-764 · Doble clic al confirmar envía un solo guardado', async ({ page }) => { const n = await crearCurso(num(15), TRES); let k = 0; page.on('request', (r) => r.method() === 'PUT' && r.url().includes('pesos-nota') && k++); await entrar(page); await abrir(page, n); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).dblclick(); await expect(page.getByText('Pesos guardados')).toBeVisible(); expect(k).toBe(1) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:51:449"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:34:57.692Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw\\qa_hu52_ui-CP-763-·-Los-de-22e84-o-separador-en-toda-la-fila-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                    "column": 449,
+                    "line": 51
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-9ba2dbf025247a41f74c",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "CP-763 · Celular: el nombre de cada actividad se lee (no más de tres líneas)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2085,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:00.118Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1717,
+                  "error": {
+                    "message": "Error: «Video de seguridad» ocupa 15 líneas en 10 px de ancho\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m15\u001b[39m",
+                    "stack": "Error: «Video de seguridad» ocupa 15 líneas en 10 px de ancho\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m15\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:52:561",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                      "column": 561,
+                      "line": 52
+                    },
+                    "snippet": " \u001b[90m 50 |\u001b[39m test(\u001b[32m'CP-763 · Teclado: se configura y guarda sin ratón, y el foco se ve'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m12\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m)\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Control+a'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mtype(\u001b[32m'20'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mJ\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'30'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dialogo(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dialogo(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(boton(page))\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible() })\n \u001b[90m 51 |\u001b[39m test(\u001b[32m'CP-763 · Los decimales usan el mismo separador en toda la fila'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m13\u001b[39m)\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m'video'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m7\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-decimales'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m casilla \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m)\u001b[33m.\u001b[39minputValue()\u001b[33m,\u001b[39m puntos \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/^vale hasta/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m expect(casilla\u001b[33m.\u001b[39mmatch(\u001b[35m/[.,]/\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m`casilla «${casilla}» y al lado «${puntos}»`\u001b[39m)\u001b[33m.\u001b[39mtoBe(puntos\u001b[33m.\u001b[39mmatch(\u001b[35m/[.,]/\u001b[39m)[\u001b[35m0\u001b[39m]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m test(\u001b[32m'CP-763 · Celular: el nombre de cada actividad se lee (no más de tres líneas)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m19\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m l \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m`label[for=\"peso-${cap(n, 1)}\"]`\u001b[39m)\u001b[33m,\u001b[39m lineas \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m l\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(e\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mheight \u001b[33m/\u001b[39m parseFloat(getComputedStyle(e)\u001b[33m.\u001b[39mlineHeight)))\u001b[33m,\u001b[39m ancho \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m l\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(e\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mwidth))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-nombres'\u001b[39m)\u001b[33m;\u001b[39m expect(lineas\u001b[33m,\u001b[39m \u001b[32m`«${V}» ocupa ${lineas} líneas en ${ancho} px de ancho`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m3\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m test(\u001b[32m'CP-763 · Celular: se configura y guarda sin desbordes'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m14\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-celular'\u001b[39m\u001b[33m,\u001b[39m { fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-simulador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible() })\n \u001b[90m 54 |\u001b[39m test(\u001b[32m'CP-764 · Doble clic al confirmar envía un solo guardado'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m15\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m page\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m r\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m&&\u001b[39m r\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'pesos-nota'\u001b[39m) \u001b[33m&&\u001b[39m k\u001b[33m++\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(k)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m) })\n \u001b[90m 55 |\u001b[39m test(\u001b[32m'CP-764 · Si el guardado falla, avisa y no pierde lo escrito'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m16\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/pesos-nota'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m (r\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m?\u001b[39m r\u001b[33m.\u001b[39mabort() \u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mcontinue()))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'No se pudieron guardar los pesos'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m ingles \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Failed to fetch'\u001b[39m)\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-error-red'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cambios sin guardar'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(ingles\u001b[33m,\u001b[39m \u001b[32m'el aviso muestra «Failed to fetch», en inglés'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                        "column": 561,
+                        "line": 52
+                      },
+                      "message": "Error: «Video de seguridad» ocupa 15 líneas en 10 px de ancho\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m15\u001b[39m\n\n  50 | test('CP-763 · Teclado: se configura y guarda sin ratón, y el foco se ve', async ({ page }) => { const n = await crearCurso(num(12), TRES); await entrar(page); await abrir(page, n); await peso(page, V).focus(); await page.keyboard.press('Control+a'); await page.keyboard.type('20'); await peso(page, J).fill('30'); await peso(page, EV).fill('50'); await boton(page).focus(); await page.keyboard.press('Enter'); await expect(dialogo(page)).toBeVisible(); await page.keyboard.press('Escape'); await expect(dialogo(page)).toHaveCount(0); await expect(boton(page)).toBeFocused(); await page.keyboard.press('Enter'); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).focus(); await page.keyboard.press('Enter'); await expect(page.getByText('Pesos guardados')).toBeVisible() })\n  51 | test('CP-763 · Los decimales usan el mismo separador en toda la fila', async ({ page }) => { const n = await crearCurso(num(13), { caps: [['video', 1, V]], evaluacion: 7 }); await entrar(page); await abrir(page, n); await shot(page, 'cp763-decimales'); const casilla = await peso(page, V).inputValue(), puntos = await page.getByText(/^vale hasta/).first().innerText(); expect(casilla.match(/[.,]/)[0], `casilla «${casilla}» y al lado «${puntos}»`).toBe(puntos.match(/[.,]/)[0]) })\n> 52 | test('CP-763 · Celular: el nombre de cada actividad se lee (no más de tres líneas)', async ({ page }) => { const n = await crearCurso(num(19), TRES); await entrar(page); await abrir(page, n); const l = page.locator(`label[for=\"peso-${cap(n, 1)}\"]`), lineas = await l.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))), ancho = await l.evaluate((e) => Math.round(e.getBoundingClientRect().width)); await shot(page, 'cp763-nombres'); expect(lineas, `«${V}» ocupa ${lineas} líneas en ${ancho} px de ancho`).toBeLessThanOrEqual(3) })\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  53 | test('CP-763 · Celular: se configura y guarda sin desbordes', async ({ page }) => { const n = await crearCurso(num(14), TRES); await entrar(page); await abrir(page, n); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1); await shot(page, 'cp763-celular', { fullPage: true }); await poner(page, '20', '30', '50'); await boton(page).click(); await shot(page, 'cp763-simulador'); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('Pesos guardados')).toBeVisible() })\n  54 | test('CP-764 · Doble clic al confirmar envía un solo guardado', async ({ page }) => { const n = await crearCurso(num(15), TRES); let k = 0; page.on('request', (r) => r.method() === 'PUT' && r.url().includes('pesos-nota') && k++); await entrar(page); await abrir(page, n); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).dblclick(); await expect(page.getByText('Pesos guardados')).toBeVisible(); expect(k).toBe(1) })\n  55 | test('CP-764 · Si el guardado falla, avisa y no pierde lo escrito', async ({ page }) => { const n = await crearCurso(num(16), TRES); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await page.route('**/pesos-nota', (r) => (r.request().method() === 'PUT' ? r.abort() : r.continue())); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('No se pudieron guardar los pesos')).toBeVisible(); const ingles = await page.getByText('Failed to fetch').count(); await shot(page, 'cp764-error-red'); await expect(peso(page, EV)).toHaveValue('50'); await expect(page.getByText('Cambios sin guardar')).toBeVisible(); expect(ingles, 'el aviso muestra «Failed to fetch», en inglés').toBe(0) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:52:561"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:32.199Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw\\qa_hu52_ui-CP-763-·-Celula-39772--lee-no-más-de-tres-líneas--iPhone-15\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                    "column": 561,
+                    "line": 52
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1696,
+                  "error": {
+                    "message": "Error: «Video de seguridad» ocupa 6 líneas en 29 px de ancho\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m6\u001b[39m",
+                    "stack": "Error: «Video de seguridad» ocupa 6 líneas en 29 px de ancho\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m6\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:52:561",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                      "column": 561,
+                      "line": 52
+                    },
+                    "snippet": " \u001b[90m 50 |\u001b[39m test(\u001b[32m'CP-763 · Teclado: se configura y guarda sin ratón, y el foco se ve'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m12\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m)\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Control+a'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mtype(\u001b[32m'20'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mJ\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'30'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dialogo(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(dialogo(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(boton(page))\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible() })\n \u001b[90m 51 |\u001b[39m test(\u001b[32m'CP-763 · Los decimales usan el mismo separador en toda la fila'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m13\u001b[39m)\u001b[33m,\u001b[39m { caps\u001b[33m:\u001b[39m [[\u001b[32m'video'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m7\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-decimales'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m casilla \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m peso(page\u001b[33m,\u001b[39m \u001b[33mV\u001b[39m)\u001b[33m.\u001b[39minputValue()\u001b[33m,\u001b[39m puntos \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/^vale hasta/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m expect(casilla\u001b[33m.\u001b[39mmatch(\u001b[35m/[.,]/\u001b[39m)[\u001b[35m0\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m`casilla «${casilla}» y al lado «${puntos}»`\u001b[39m)\u001b[33m.\u001b[39mtoBe(puntos\u001b[33m.\u001b[39mmatch(\u001b[35m/[.,]/\u001b[39m)[\u001b[35m0\u001b[39m]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m test(\u001b[32m'CP-763 · Celular: el nombre de cada actividad se lee (no más de tres líneas)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m19\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m l \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m`label[for=\"peso-${cap(n, 1)}\"]`\u001b[39m)\u001b[33m,\u001b[39m lineas \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m l\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(e\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mheight \u001b[33m/\u001b[39m parseFloat(getComputedStyle(e)\u001b[33m.\u001b[39mlineHeight)))\u001b[33m,\u001b[39m ancho \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m l\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(e\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mwidth))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-nombres'\u001b[39m)\u001b[33m;\u001b[39m expect(lineas\u001b[33m,\u001b[39m \u001b[32m`«${V}» ocupa ${lineas} líneas en ${ancho} px de ancho`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m3\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m test(\u001b[32m'CP-763 · Celular: se configura y guarda sin desbordes'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m14\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-celular'\u001b[39m\u001b[33m,\u001b[39m { fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-simulador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible() })\n \u001b[90m 54 |\u001b[39m test(\u001b[32m'CP-764 · Doble clic al confirmar envía un solo guardado'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m15\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m page\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m r\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m&&\u001b[39m r\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'pesos-nota'\u001b[39m) \u001b[33m&&\u001b[39m k\u001b[33m++\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(k)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m) })\n \u001b[90m 55 |\u001b[39m test(\u001b[32m'CP-764 · Si el guardado falla, avisa y no pierde lo escrito'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m16\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/pesos-nota'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m (r\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m?\u001b[39m r\u001b[33m.\u001b[39mabort() \u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mcontinue()))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'No se pudieron guardar los pesos'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m ingles \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Failed to fetch'\u001b[39m)\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-error-red'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cambios sin guardar'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(ingles\u001b[33m,\u001b[39m \u001b[32m'el aviso muestra «Failed to fetch», en inglés'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                        "column": 561,
+                        "line": 52
+                      },
+                      "message": "Error: «Video de seguridad» ocupa 6 líneas en 29 px de ancho\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m6\u001b[39m\n\n  50 | test('CP-763 · Teclado: se configura y guarda sin ratón, y el foco se ve', async ({ page }) => { const n = await crearCurso(num(12), TRES); await entrar(page); await abrir(page, n); await peso(page, V).focus(); await page.keyboard.press('Control+a'); await page.keyboard.type('20'); await peso(page, J).fill('30'); await peso(page, EV).fill('50'); await boton(page).focus(); await page.keyboard.press('Enter'); await expect(dialogo(page)).toBeVisible(); await page.keyboard.press('Escape'); await expect(dialogo(page)).toHaveCount(0); await expect(boton(page)).toBeFocused(); await page.keyboard.press('Enter'); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).focus(); await page.keyboard.press('Enter'); await expect(page.getByText('Pesos guardados')).toBeVisible() })\n  51 | test('CP-763 · Los decimales usan el mismo separador en toda la fila', async ({ page }) => { const n = await crearCurso(num(13), { caps: [['video', 1, V]], evaluacion: 7 }); await entrar(page); await abrir(page, n); await shot(page, 'cp763-decimales'); const casilla = await peso(page, V).inputValue(), puntos = await page.getByText(/^vale hasta/).first().innerText(); expect(casilla.match(/[.,]/)[0], `casilla «${casilla}» y al lado «${puntos}»`).toBe(puntos.match(/[.,]/)[0]) })\n> 52 | test('CP-763 · Celular: el nombre de cada actividad se lee (no más de tres líneas)', async ({ page }) => { const n = await crearCurso(num(19), TRES); await entrar(page); await abrir(page, n); const l = page.locator(`label[for=\"peso-${cap(n, 1)}\"]`), lineas = await l.evaluate((e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))), ancho = await l.evaluate((e) => Math.round(e.getBoundingClientRect().width)); await shot(page, 'cp763-nombres'); expect(lineas, `«${V}» ocupa ${lineas} líneas en ${ancho} px de ancho`).toBeLessThanOrEqual(3) })\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  53 | test('CP-763 · Celular: se configura y guarda sin desbordes', async ({ page }) => { const n = await crearCurso(num(14), TRES); await entrar(page); await abrir(page, n); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1); await shot(page, 'cp763-celular', { fullPage: true }); await poner(page, '20', '30', '50'); await boton(page).click(); await shot(page, 'cp763-simulador'); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('Pesos guardados')).toBeVisible() })\n  54 | test('CP-764 · Doble clic al confirmar envía un solo guardado', async ({ page }) => { const n = await crearCurso(num(15), TRES); let k = 0; page.on('request', (r) => r.method() === 'PUT' && r.url().includes('pesos-nota') && k++); await entrar(page); await abrir(page, n); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).dblclick(); await expect(page.getByText('Pesos guardados')).toBeVisible(); expect(k).toBe(1) })\n  55 | test('CP-764 · Si el guardado falla, avisa y no pierde lo escrito', async ({ page }) => { const n = await crearCurso(num(16), TRES); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await page.route('**/pesos-nota', (r) => (r.request().method() === 'PUT' ? r.abort() : r.continue())); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('No se pudieron guardar los pesos')).toBeVisible(); const ingles = await page.getByText('Failed to fetch').count(); await shot(page, 'cp764-error-red'); await expect(peso(page, EV)).toHaveValue('50'); await expect(page.getByText('Cambios sin guardar')).toBeVisible(); expect(ingles, 'el aviso muestra «Failed to fetch», en inglés').toBe(0) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:52:561"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:43.874Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw\\qa_hu52_ui-CP-763-·-Celula-39772--lee-no-más-de-tres-líneas--Pixel-7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                    "column": 561,
+                    "line": 52
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-96613b25416d04678c5f",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "CP-763 · Celular: se configura y guarda sin desbordes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:02.574Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3986,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:34.374Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3524,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:46.726Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-028aed4b271f6d528897",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "CP-764 · Doble clic al confirmar envía un solo guardado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1719,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:05.088Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-7c3fb7727a82d7a7d9ef",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "CP-764 · Si el guardado falla, avisa y no pierde lo escrito",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2041,
+                  "error": {
+                    "message": "Error: el aviso muestra «Failed to fetch», en inglés\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: el aviso muestra «Failed to fetch», en inglés\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:55:785",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                      "column": 785,
+                      "line": 55
+                    },
+                    "snippet": " \u001b[90m 53 |\u001b[39m test(\u001b[32m'CP-763 · Celular: se configura y guarda sin desbordes'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m14\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-celular'\u001b[39m\u001b[33m,\u001b[39m { fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp763-simulador'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible() })\n \u001b[90m 54 |\u001b[39m test(\u001b[32m'CP-764 · Doble clic al confirmar envía un solo guardado'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m15\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m page\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m r\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m&&\u001b[39m r\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'pesos-nota'\u001b[39m) \u001b[33m&&\u001b[39m k\u001b[33m++\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(k)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 55 |\u001b[39m test(\u001b[32m'CP-764 · Si el guardado falla, avisa y no pierde lo escrito'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m16\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/pesos-nota'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m (r\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m?\u001b[39m r\u001b[33m.\u001b[39mabort() \u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mcontinue()))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'No se pudieron guardar los pesos'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m ingles \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Failed to fetch'\u001b[39m)\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-error-red'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cambios sin guardar'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(ingles\u001b[33m,\u001b[39m \u001b[32m'el aviso muestra «Failed to fetch», en inglés'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 56 |\u001b[39m test(\u001b[32m'CP-764 · «Volver a pesos iguales» pide confirmación antes de borrar los pesos guardados'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m17\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ponerPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m:\u001b[39m \u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Volver a pesos iguales'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-borrado-sin-confirmar'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m enBase(n))\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m \u001b[32m'un solo clic borró los pesos guardados, sin preguntar'\u001b[39m)\u001b[33m.\u001b[39mtoEqual(pesosDe(n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m:\u001b[39m \u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })) })\n \u001b[90m 57 |\u001b[39m test(\u001b[32m'CP-764 · Cambiar de pestaña con pesos sin guardar avisa'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m18\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m aviso \u001b[33m=\u001b[39m \u001b[36mfalse\u001b[39m\u001b[33m;\u001b[39m page\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m (d) \u001b[33m=>\u001b[39m { aviso \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m d\u001b[33m.\u001b[39mdismiss() })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cambios sin guardar'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'navigation'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Secciones de la capacitación'\u001b[39m })\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Preguntas'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-sale-sin-aviso'\u001b[39m)\u001b[33m;\u001b[39m expect(aviso \u001b[33m||\u001b[39m page\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mendsWith(\u001b[32m'/nota'\u001b[39m) \u001b[33m||\u001b[39m (\u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mcount()) \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'salió de «Nota» y perdió los cambios sin ningún aviso'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n \u001b[90m 58 |\u001b[39m test(\u001b[32m'CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                        "column": 785,
+                        "line": 55
+                      },
+                      "message": "Error: el aviso muestra «Failed to fetch», en inglés\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  53 | test('CP-763 · Celular: se configura y guarda sin desbordes', async ({ page }) => { const n = await crearCurso(num(14), TRES); await entrar(page); await abrir(page, n); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1); await shot(page, 'cp763-celular', { fullPage: true }); await poner(page, '20', '30', '50'); await boton(page).click(); await shot(page, 'cp763-simulador'); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('Pesos guardados')).toBeVisible() })\n  54 | test('CP-764 · Doble clic al confirmar envía un solo guardado', async ({ page }) => { const n = await crearCurso(num(15), TRES); let k = 0; page.on('request', (r) => r.method() === 'PUT' && r.url().includes('pesos-nota') && k++); await entrar(page); await abrir(page, n); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).dblclick(); await expect(page.getByText('Pesos guardados')).toBeVisible(); expect(k).toBe(1) })\n> 55 | test('CP-764 · Si el guardado falla, avisa y no pierde lo escrito', async ({ page }) => { const n = await crearCurso(num(16), TRES); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await page.route('**/pesos-nota', (r) => (r.request().method() === 'PUT' ? r.abort() : r.continue())); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('No se pudieron guardar los pesos')).toBeVisible(); const ingles = await page.getByText('Failed to fetch').count(); await shot(page, 'cp764-error-red'); await expect(peso(page, EV)).toHaveValue('50'); await expect(page.getByText('Cambios sin guardar')).toBeVisible(); expect(ingles, 'el aviso muestra «Failed to fetch», en inglés').toBe(0) })\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  56 | test('CP-764 · «Volver a pesos iguales» pide confirmación antes de borrar los pesos guardados', async ({ page }) => { const n = await crearCurso(num(17), TRES); await ponerPesos(A, n, { 1: 20, 2: 30, EV: 50 }); await entrar(page); await abrir(page, n); await page.getByRole('button', { name: 'Volver a pesos iguales' }).click(); await page.waitForTimeout(1500); await shot(page, 'cp764-borrado-sin-confirmar'); expect((await enBase(n)).p, 'un solo clic borró los pesos guardados, sin preguntar').toEqual(pesosDe(n, { 1: 20, 2: 30, EV: 50 })) })\n  57 | test('CP-764 · Cambiar de pestaña con pesos sin guardar avisa', async ({ page }) => { const n = await crearCurso(num(18), TRES); let aviso = false; page.on('dialog', (d) => { aviso = true; d.dismiss() }); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await expect(page.getByText('Cambios sin guardar')).toBeVisible(); await page.getByRole('navigation', { name: 'Secciones de la capacitación' }).getByRole('link', { name: 'Preguntas' }).click(); await page.waitForTimeout(1500); await shot(page, 'cp764-sale-sin-aviso'); expect(aviso || page.url().endsWith('/nota') || (await dialogo(page).count()) > 0, 'salió de «Nota» y perdió los cambios sin ningún aviso').toBe(true) })\n  58 | test('CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:55:785"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:06.810Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw\\qa_hu52_ui-CP-764-·-Si-el--f3fcc-visa-y-no-pierde-lo-escrito-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                    "column": 785,
+                    "line": 55
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-91e74566345ccb26aa25",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "CP-764 · «Volver a pesos iguales» pide confirmación antes de borrar los pesos guardados",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3548,
+                  "error": {
+                    "message": "Error: un solo clic borró los pesos guardados, sin preguntar\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\nExpected: \u001b[32m{\"52520000-0000-4000-8000-000000065101\": 20, \"52520000-0000-4000-8000-000000065102\": 30, \"EVALUACION\": 50}\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: un solo clic borró los pesos guardados, sin preguntar\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\nExpected: \u001b[32m{\"52520000-0000-4000-8000-000000065101\": 20, \"52520000-0000-4000-8000-000000065102\": 30, \"EVALUACION\": 50}\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:56:497",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                      "column": 497,
+                      "line": 56
+                    },
+                    "snippet": " \u001b[90m 54 |\u001b[39m test(\u001b[32m'CP-764 · Doble clic al confirmar envía un solo guardado'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m15\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m page\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m r\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m&&\u001b[39m r\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mincludes(\u001b[32m'pesos-nota'\u001b[39m) \u001b[33m&&\u001b[39m k\u001b[33m++\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mdblclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pesos guardados'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(k)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m) })\n \u001b[90m 55 |\u001b[39m test(\u001b[32m'CP-764 · Si el guardado falla, avisa y no pierde lo escrito'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m16\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/pesos-nota'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m (r\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m?\u001b[39m r\u001b[33m.\u001b[39mabort() \u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mcontinue()))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'No se pudieron guardar los pesos'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m ingles \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Failed to fetch'\u001b[39m)\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-error-red'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cambios sin guardar'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(ingles\u001b[33m,\u001b[39m \u001b[32m'el aviso muestra «Failed to fetch», en inglés'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 56 |\u001b[39m test(\u001b[32m'CP-764 · «Volver a pesos iguales» pide confirmación antes de borrar los pesos guardados'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m17\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ponerPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m:\u001b[39m \u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Volver a pesos iguales'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-borrado-sin-confirmar'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m enBase(n))\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m \u001b[32m'un solo clic borró los pesos guardados, sin preguntar'\u001b[39m)\u001b[33m.\u001b[39mtoEqual(pesosDe(n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m:\u001b[39m \u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 57 |\u001b[39m test(\u001b[32m'CP-764 · Cambiar de pestaña con pesos sin guardar avisa'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m18\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m aviso \u001b[33m=\u001b[39m \u001b[36mfalse\u001b[39m\u001b[33m;\u001b[39m page\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m (d) \u001b[33m=>\u001b[39m { aviso \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m d\u001b[33m.\u001b[39mdismiss() })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cambios sin guardar'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'navigation'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Secciones de la capacitación'\u001b[39m })\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Preguntas'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-sale-sin-aviso'\u001b[39m)\u001b[33m;\u001b[39m expect(aviso \u001b[33m||\u001b[39m page\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mendsWith(\u001b[32m'/nota'\u001b[39m) \u001b[33m||\u001b[39m (\u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mcount()) \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'salió de «Nota» y perdió los cambios sin ningún aviso'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n \u001b[90m 58 |\u001b[39m test(\u001b[32m'CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 59 |\u001b[39m   \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m20\u001b[39m)\u001b[33m,\u001b[39m { titulo\u001b[33m:\u001b[39m \u001b[32m'Juego cambiado a documento'\u001b[39m\u001b[33m,\u001b[39m caps\u001b[33m:\u001b[39m [[\u001b[32m'vf'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Verdadero o falso'\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ponerPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m80\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m publicar(n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${id(n)}/capsulas/${cap(n, 1)}/juego`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Contenido JSON'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mjuegos\u001b[33m.\u001b[39mvisor()\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m b \u001b[36mof\u001b[39m [\u001b[32m'Guardar borrador'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Enviar a revisión'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Publicar juego'\u001b[39m]) \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m b })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Publicado'\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                        "column": 497,
+                        "line": 56
+                      },
+                      "message": "Error: un solo clic borró los pesos guardados, sin preguntar\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\nExpected: \u001b[32m{\"52520000-0000-4000-8000-000000065101\": 20, \"52520000-0000-4000-8000-000000065102\": 30, \"EVALUACION\": 50}\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  54 | test('CP-764 · Doble clic al confirmar envía un solo guardado', async ({ page }) => { const n = await crearCurso(num(15), TRES); let k = 0; page.on('request', (r) => r.method() === 'PUT' && r.url().includes('pesos-nota') && k++); await entrar(page); await abrir(page, n); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).dblclick(); await expect(page.getByText('Pesos guardados')).toBeVisible(); expect(k).toBe(1) })\n  55 | test('CP-764 · Si el guardado falla, avisa y no pierde lo escrito', async ({ page }) => { const n = await crearCurso(num(16), TRES); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await page.route('**/pesos-nota', (r) => (r.request().method() === 'PUT' ? r.abort() : r.continue())); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('No se pudieron guardar los pesos')).toBeVisible(); const ingles = await page.getByText('Failed to fetch').count(); await shot(page, 'cp764-error-red'); await expect(peso(page, EV)).toHaveValue('50'); await expect(page.getByText('Cambios sin guardar')).toBeVisible(); expect(ingles, 'el aviso muestra «Failed to fetch», en inglés').toBe(0) })\n> 56 | test('CP-764 · «Volver a pesos iguales» pide confirmación antes de borrar los pesos guardados', async ({ page }) => { const n = await crearCurso(num(17), TRES); await ponerPesos(A, n, { 1: 20, 2: 30, EV: 50 }); await entrar(page); await abrir(page, n); await page.getByRole('button', { name: 'Volver a pesos iguales' }).click(); await page.waitForTimeout(1500); await shot(page, 'cp764-borrado-sin-confirmar'); expect((await enBase(n)).p, 'un solo clic borró los pesos guardados, sin preguntar').toEqual(pesosDe(n, { 1: 20, 2: 30, EV: 50 })) })\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  57 | test('CP-764 · Cambiar de pestaña con pesos sin guardar avisa', async ({ page }) => { const n = await crearCurso(num(18), TRES); let aviso = false; page.on('dialog', (d) => { aviso = true; d.dismiss() }); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await expect(page.getByText('Cambios sin guardar')).toBeVisible(); await page.getByRole('navigation', { name: 'Secciones de la capacitación' }).getByRole('link', { name: 'Preguntas' }).click(); await page.waitForTimeout(1500); await shot(page, 'cp764-sale-sin-aviso'); expect(aviso || page.url().endsWith('/nota') || (await dialogo(page).count()) > 0, 'salió de «Nota» y perdió los cambios sin ningún aviso').toBe(true) })\n  58 | test('CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso', async ({ page }) => {\n  59 |   const n = await crearCurso(num(20), { titulo: 'Juego cambiado a documento', caps: [['vf', 5, 'Verdadero o falso']], evaluacion: 5 }); await ponerPesos(A, n, { 1: 80, EV: 20 }); await publicar(n); await entrar(page); await page.goto(`/admin/capacitaciones/${id(n)}/capsulas/${cap(n, 1)}/juego`); await page.getByLabel('Contenido JSON').fill(JSON.stringify(L.juegos.visor(), null, 2)); for (const b of ['Guardar borrador', 'Enviar a revisión', 'Publicar juego']) await page.getByRole('button', { name: b }).click(); await expect(page.getByRole('status')).toHaveText('Publicado')\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:56:497"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:09.673Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw\\qa_hu52_ui-CP-764-·-«Volve-8fc43--borrar-los-pesos-guardados-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                    "column": 497,
+                    "line": 56
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-16af71472898914680bf",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "CP-764 · Cambiar de pestaña con pesos sin guardar avisa",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4443,
+                  "error": {
+                    "message": "Error: salió de «Nota» y perdió los cambios sin ningún aviso\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: salió de «Nota» y perdió los cambios sin ningún aviso\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:57:694",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                      "column": 694,
+                      "line": 57
+                    },
+                    "snippet": " \u001b[90m 55 |\u001b[39m test(\u001b[32m'CP-764 · Si el guardado falla, avisa y no pierde lo escrito'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m16\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mroute(\u001b[32m'**/pesos-nota'\u001b[39m\u001b[33m,\u001b[39m (r) \u001b[33m=>\u001b[39m (r\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m \u001b[32m'PUT'\u001b[39m \u001b[33m?\u001b[39m r\u001b[33m.\u001b[39mabort() \u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mcontinue()))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m boton(page)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Confirmar y guardar'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'No se pudieron guardar los pesos'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m ingles \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Failed to fetch'\u001b[39m)\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-error-red'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(peso(page\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cambios sin guardar'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m expect(ingles\u001b[33m,\u001b[39m \u001b[32m'el aviso muestra «Failed to fetch», en inglés'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m) })\n \u001b[90m 56 |\u001b[39m test(\u001b[32m'CP-764 · «Volver a pesos iguales» pide confirmación antes de borrar los pesos guardados'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m17\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ponerPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m:\u001b[39m \u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Volver a pesos iguales'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-borrado-sin-confirmar'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m enBase(n))\u001b[33m.\u001b[39mp\u001b[33m,\u001b[39m \u001b[32m'un solo clic borró los pesos guardados, sin preguntar'\u001b[39m)\u001b[33m.\u001b[39mtoEqual(pesosDe(n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m\u001b[33m:\u001b[39m \u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m50\u001b[39m })) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m test(\u001b[32m'CP-764 · Cambiar de pestaña con pesos sin guardar avisa'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m18\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mTRES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mlet\u001b[39m aviso \u001b[33m=\u001b[39m \u001b[36mfalse\u001b[39m\u001b[33m;\u001b[39m page\u001b[33m.\u001b[39mon(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m (d) \u001b[33m=>\u001b[39m { aviso \u001b[33m=\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m d\u001b[33m.\u001b[39mdismiss() })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m poner(page\u001b[33m,\u001b[39m \u001b[32m'20'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'30'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cambios sin guardar'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'navigation'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Secciones de la capacitación'\u001b[39m })\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Preguntas'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp764-sale-sin-aviso'\u001b[39m)\u001b[33m;\u001b[39m expect(aviso \u001b[33m||\u001b[39m page\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39mendsWith(\u001b[32m'/nota'\u001b[39m) \u001b[33m||\u001b[39m (\u001b[36mawait\u001b[39m dialogo(page)\u001b[33m.\u001b[39mcount()) \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'salió de «Nota» y perdió los cambios sin ningún aviso'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m test(\u001b[32m'CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 59 |\u001b[39m   \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m20\u001b[39m)\u001b[33m,\u001b[39m { titulo\u001b[33m:\u001b[39m \u001b[32m'Juego cambiado a documento'\u001b[39m\u001b[33m,\u001b[39m caps\u001b[33m:\u001b[39m [[\u001b[32m'vf'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Verdadero o falso'\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ponerPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m80\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m publicar(n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${id(n)}/capsulas/${cap(n, 1)}/juego`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Contenido JSON'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mjuegos\u001b[33m.\u001b[39mvisor()\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m b \u001b[36mof\u001b[39m [\u001b[32m'Guardar borrador'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Enviar a revisión'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Publicar juego'\u001b[39m]) \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m b })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Publicado'\u001b[39m)\n \u001b[90m 60 |\u001b[39m   \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp751-pesos-sin-poder-corregir'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(\u001b[32m't7'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${id(n)}/resultados`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Trabajador 7'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp751-aprobado-sin-aciertos'\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m \u001b[32m'no acertó ninguna pregunta'\u001b[39m)\u001b[33m.\u001b[39mtoMatchObject({ nota\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m aprobada\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                        "column": 694,
+                        "line": 57
+                      },
+                      "message": "Error: salió de «Nota» y perdió los cambios sin ningún aviso\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  55 | test('CP-764 · Si el guardado falla, avisa y no pierde lo escrito', async ({ page }) => { const n = await crearCurso(num(16), TRES); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await page.route('**/pesos-nota', (r) => (r.request().method() === 'PUT' ? r.abort() : r.continue())); await boton(page).click(); await dialogo(page).getByRole('button', { name: 'Confirmar y guardar' }).click(); await expect(page.getByText('No se pudieron guardar los pesos')).toBeVisible(); const ingles = await page.getByText('Failed to fetch').count(); await shot(page, 'cp764-error-red'); await expect(peso(page, EV)).toHaveValue('50'); await expect(page.getByText('Cambios sin guardar')).toBeVisible(); expect(ingles, 'el aviso muestra «Failed to fetch», en inglés').toBe(0) })\n  56 | test('CP-764 · «Volver a pesos iguales» pide confirmación antes de borrar los pesos guardados', async ({ page }) => { const n = await crearCurso(num(17), TRES); await ponerPesos(A, n, { 1: 20, 2: 30, EV: 50 }); await entrar(page); await abrir(page, n); await page.getByRole('button', { name: 'Volver a pesos iguales' }).click(); await page.waitForTimeout(1500); await shot(page, 'cp764-borrado-sin-confirmar'); expect((await enBase(n)).p, 'un solo clic borró los pesos guardados, sin preguntar').toEqual(pesosDe(n, { 1: 20, 2: 30, EV: 50 })) })\n> 57 | test('CP-764 · Cambiar de pestaña con pesos sin guardar avisa', async ({ page }) => { const n = await crearCurso(num(18), TRES); let aviso = false; page.on('dialog', (d) => { aviso = true; d.dismiss() }); await entrar(page); await abrir(page, n); await poner(page, '20', '30', '50'); await expect(page.getByText('Cambios sin guardar')).toBeVisible(); await page.getByRole('navigation', { name: 'Secciones de la capacitación' }).getByRole('link', { name: 'Preguntas' }).click(); await page.waitForTimeout(1500); await shot(page, 'cp764-sale-sin-aviso'); expect(aviso || page.url().endsWith('/nota') || (await dialogo(page).count()) > 0, 'salió de «Nota» y perdió los cambios sin ningún aviso').toBe(true) })\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n  58 | test('CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso', async ({ page }) => {\n  59 |   const n = await crearCurso(num(20), { titulo: 'Juego cambiado a documento', caps: [['vf', 5, 'Verdadero o falso']], evaluacion: 5 }); await ponerPesos(A, n, { 1: 80, EV: 20 }); await publicar(n); await entrar(page); await page.goto(`/admin/capacitaciones/${id(n)}/capsulas/${cap(n, 1)}/juego`); await page.getByLabel('Contenido JSON').fill(JSON.stringify(L.juegos.visor(), null, 2)); for (const b of ['Guardar borrador', 'Enviar a revisión', 'Publicar juego']) await page.getByRole('button', { name: b }).click(); await expect(page.getByRole('status')).toHaveText('Publicado')\n  60 |   await abrir(page, n); await shot(page, 'cp751-pesos-sin-poder-corregir'); const r = await rendir('t7', n, { EV: 0 }); await page.goto(`/admin/capacitaciones/${id(n)}/resultados`); await expect(page.getByText('Trabajador 7').first()).toBeVisible(); await shot(page, 'cp751-aprobado-sin-aciertos'); expect(r.cuerpo, 'no acertó ninguna pregunta').toMatchObject({ nota: 0, aprobada: false })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:57:694"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:14.563Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw\\qa_hu52_ui-CP-764-·-Cambia-179ee-con-pesos-sin-guardar-avisa-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                    "column": 694,
+                    "line": 57
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-12cec2a7c87c76fa7b10",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop",
+              "projectName": "Laptop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4674,
+                  "error": {
+                    "message": "Error: no acertó ninguna pregunta\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"aprobada\": false,\u001b[39m\n\u001b[32m-   \"nota\": 0,\u001b[39m\n\u001b[31m+   \"aprobada\": true,\u001b[39m\n\u001b[31m+   \"nota\": 16,\u001b[39m\n\u001b[2m  }\u001b[22m",
+                    "stack": "Error: no acertó ninguna pregunta\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"aprobada\": false,\u001b[39m\n\u001b[32m-   \"nota\": 0,\u001b[39m\n\u001b[31m+   \"aprobada\": true,\u001b[39m\n\u001b[31m+   \"nota\": 16,\u001b[39m\n\u001b[2m  }\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:60:347",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                      "column": 347,
+                      "line": 60
+                    },
+                    "snippet": " \u001b[90m 58 |\u001b[39m test(\u001b[32m'CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 59 |\u001b[39m   \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m crearCurso(num(\u001b[35m20\u001b[39m)\u001b[33m,\u001b[39m { titulo\u001b[33m:\u001b[39m \u001b[32m'Juego cambiado a documento'\u001b[39m\u001b[33m,\u001b[39m caps\u001b[33m:\u001b[39m [[\u001b[32m'vf'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m5\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Verdadero o falso'\u001b[39m]]\u001b[33m,\u001b[39m evaluacion\u001b[33m:\u001b[39m \u001b[35m5\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m ponerPesos(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[35m1\u001b[39m\u001b[33m:\u001b[39m \u001b[35m80\u001b[39m\u001b[33m,\u001b[39m \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m20\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m publicar(n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m entrar(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${id(n)}/capsulas/${cap(n, 1)}/juego`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Contenido JSON'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mjuegos\u001b[33m.\u001b[39mvisor()\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m b \u001b[36mof\u001b[39m [\u001b[32m'Guardar borrador'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Enviar a revisión'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Publicar juego'\u001b[39m]) \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m b })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'status'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Publicado'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 60 |\u001b[39m   \u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp751-pesos-sin-poder-corregir'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rendir(\u001b[32m't7'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m,\u001b[39m { \u001b[33mEV\u001b[39m\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/admin/capacitaciones/${id(n)}/resultados`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Trabajador 7'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'cp751-aprobado-sin-aciertos'\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m,\u001b[39m \u001b[32m'no acertó ninguna pregunta'\u001b[39m)\u001b[33m.\u001b[39mtoMatchObject({ nota\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m aprobada\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 61 |\u001b[39m })\n \u001b[90m 62 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                        "column": 347,
+                        "line": 60
+                      },
+                      "message": "Error: no acertó ninguna pregunta\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"aprobada\": false,\u001b[39m\n\u001b[32m-   \"nota\": 0,\u001b[39m\n\u001b[31m+   \"aprobada\": true,\u001b[39m\n\u001b[31m+   \"nota\": 16,\u001b[39m\n\u001b[2m  }\u001b[22m\n\n  58 | test('CP-751 · Cambiar un juego por un documento con el curso publicado no regala su peso', async ({ page }) => {\n  59 |   const n = await crearCurso(num(20), { titulo: 'Juego cambiado a documento', caps: [['vf', 5, 'Verdadero o falso']], evaluacion: 5 }); await ponerPesos(A, n, { 1: 80, EV: 20 }); await publicar(n); await entrar(page); await page.goto(`/admin/capacitaciones/${id(n)}/capsulas/${cap(n, 1)}/juego`); await page.getByLabel('Contenido JSON').fill(JSON.stringify(L.juegos.visor(), null, 2)); for (const b of ['Guardar borrador', 'Enviar a revisión', 'Publicar juego']) await page.getByRole('button', { name: b }).click(); await expect(page.getByRole('status')).toHaveText('Publicado')\n> 60 |   await abrir(page, n); await shot(page, 'cp751-pesos-sin-poder-corregir'); const r = await rendir('t7', n, { EV: 0 }); await page.goto(`/admin/capacitaciones/${id(n)}/resultados`); await expect(page.getByText('Trabajador 7').first()).toBeVisible(); await shot(page, 'cp751-aprobado-sin-aciertos'); expect(r.cuerpo, 'no acertó ninguna pregunta').toMatchObject({ nota: 0, aprobada: false })\n     |                                                                                                                                                                                                                                                                                                                                                           ^\n  61 | })\n  62 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs:60:347"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:35:20.404Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu52\\pw\\qa_hu52_ui-CP-751-·-Cambia-e92ad-publicado-no-regala-su-peso-Laptop\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu52_ui.spec.cjs",
+                    "column": 347,
+                    "line": 60
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "45cb90849506a838a6df-844d08102bbd388eab8d",
+          "file": "qa_hu52_ui.spec.cjs",
+          "line": 58,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T20:34:23.299Z",
+    "duration": 87690.9,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}
