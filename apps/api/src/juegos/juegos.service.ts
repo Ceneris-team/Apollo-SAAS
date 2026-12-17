@@ -158,6 +158,10 @@ export class JuegosService {
       if (!curso) throw new NotFoundException('No se encontró la capacitación.');
       if (curso.estado === 'IN_REVIEW')
         throw new ConflictException('Devuelve la capacitación a borrador para modificar el juego.');
+      if (s.rol === 'SUPERVISOR' && curso.estado === 'PUBLISHED')
+        throw new ConflictException(
+          'No puedes modificar el juego de una capacitación publicada. Pide al administrador que la devuelva a revisión.',
+        );
       const capsula = await tx.capsula.findFirst({
         where: { id: capsulaId, capacitacionId: cursoId, tipo: 'JUEGO' },
         select: { id: true, empresaId: true },

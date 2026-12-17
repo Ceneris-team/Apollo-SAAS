@@ -165,7 +165,11 @@ export default function RevisionCursoPage({
             </p>
             {editable && (
               <div className="grid justify-items-start gap-2">
-                <Button cargando={ocupado} onClick={() => void accion('enviar')}>
+                <Button
+                  cargando={ocupado}
+                  disabled={datos.faltantes.length > (datos.destinatariosPendientes ? 1 : 0)}
+                  onClick={() => void accion('enviar')}
+                >
                   {datos.publicadaEn
                     ? 'Enviar a revisión para volver a publicar'
                     : 'Enviar a revisión'}

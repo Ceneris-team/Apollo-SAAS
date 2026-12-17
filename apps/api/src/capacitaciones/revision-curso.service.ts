@@ -257,6 +257,10 @@ export class RevisionCursoService {
         if (accion === 'devolver')
           await this.avisarAlCreador(tx, s, curso, 'CAPACITACION_OBSERVADA', observaciones);
       } else {
+        if (accion === 'enviar') {
+          const faltantes = pendientesCurso(curso).filter((f) => f !== FALTA_DESTINATARIOS);
+          if (faltantes.length) throw new BadRequestException(faltantes);
+        }
         await tx.capacitacion.update({
           where: { id },
           data: { estado: 'IN_REVIEW', observacionesRevision: null, enviadaRevisionEn: new Date() },
