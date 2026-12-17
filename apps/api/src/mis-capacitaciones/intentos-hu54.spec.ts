@@ -88,6 +88,7 @@ describe('HU-54: número de intentos', () => {
       puntoGuardado: Prisma.DbNull,
       puntoGuardadoEn: null,
       examen: Prisma.DbNull,
+      examenVenceEn: null,
       intentosUsados: 2,
     });
     expect(tx.avanceCapsula.deleteMany).toHaveBeenCalled();
