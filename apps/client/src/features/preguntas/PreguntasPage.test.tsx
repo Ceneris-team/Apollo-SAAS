@@ -218,16 +218,185 @@ describe('HU-25: PreguntasPage', () => {
       respuestaJson({
         ...baseData,
         iaDisponible: false,
-        iaMotivo: 'Falta AI_GATEWAY_MODEL_ID.',
+        iaMotivo:
+          'La regeneración con IA no está disponible en este momento. Puedes editar la pregunta manualmente o avisar al administrador de la plataforma.',
       }),
     )
 
     render(<PreguntasPage cursoId="curso-1" />)
 
     await waitFor(() => {
-      expect(screen.getByText('Falta AI_GATEWAY_MODEL_ID.')).toBeTruthy()
+      expect(
+        screen.getByText(
+          'La regeneración con IA no está disponible en este momento. Puedes editar la pregunta manualmente o avisar al administrador de la plataforma.',
+        ),
+      ).toBeTruthy()
     })
     const btn = screen.getByRole('button', { name: /Regenerar/i }) as HTMLButtonElement
     expect(btn.disabled).toBe(true)
+  })
+
+  it('DEF-169 y DEF-171: muestra el minuto de origen en video y evita «Escrita a mano» en pregunta IA sin fuente', async () => {
+    const datosConVideoYIaSinFuente: PreguntasDto = {
+      ...baseData,
+      capsulasVideo: [
+        {
+          id: 'cap-vid',
+          titulo: 'Anclaje seguro',
+          orden: 2,
+          inicioSeg: 0,
+          finSeg: 120,
+          material: { id: 'mat-vid', nombre: 'video.mp4' },
+        },
+      ],
+      preguntas: [
+        {
+          ...baseData.preguntas[0],
+          id: 'p-vid',
+          capsulaId: 'cap-vid',
+          segundo: 48,
+          fuente: {
+            tipo: 'VIDEO',
+            etiqueta: 'Minuto 0:10',
+            capsulaId: 'cap-vid',
+            segundo: 48,
+            inicioSeg: 10,
+            finSeg: 20,
+            aproximada: false,
+          },
+        },
+        {
+          ...baseData.preguntas[0],
+          id: 'p-ia-sin-fuente',
+          orden: 2,
+          capsulaId: null,
+          segundo: null,
+          fuente: {
+            tipo: 'MANUAL',
+            etiqueta: 'Sin fuente registrada',
+            capsulaId: null,
+            aproximada: true,
+          },
+        },
+      ],
+    }
+
+    fetchMock.mockImplementation((url: string) => {
+      if (url.endsWith('/preguntas')) return respuestaJson(datosConVideoYIaSinFuente)
+      if (url.endsWith('/preguntas/p-vid/fuente')) {
+        return respuestaJson({
+          tipo: 'VIDEO',
+          etiqueta: 'Minuto 0:10',
+          aproximada: false,
+          capsula: { id: 'cap-vid', titulo: 'Anclaje seguro' },
+          video: {
+            materialId: 'mat-vid',
+            inicioSeg: 10,
+            finSeg: 20,
+            segundo: 48,
+            fraseOrigen: 'Explica el anclaje en 0:10.',
+            segmentos: [
+              { inicioSeg: 10, finSeg: 20, texto: 'Explica el anclaje en 0:10.', resaltado: true },
+            ],
+          },
+        })
+      }
+      if (url.endsWith('/preguntas/p-ia-sin-fuente/fuente')) {
+        return respuestaJson({
+          tipo: 'MANUAL',
+          etiqueta: 'Sin fuente registrada',
+          capsula: null,
+        })
+      }
+      return respuestaJson({})
+    })
+
+    render(<PreguntasPage cursoId="curso-1" />)
+    await waitFor(() => {
+      expect(screen.getByText('Pregunta 1')).toBeTruthy()
+    })
+
+    // DEF-169: el botón "Ir al minuto" usa 0:10 (inicioSeg), no 0:48 (segundo)
+    fireEvent.click(screen.getByRole('tab', { name: 'Fuente' }))
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /Ir al minuto 0:10/i })).toBeTruthy()
+    })
+    expect(screen.queryByRole('button', { name: /Ir al minuto 0:48/i })).toBeNull()
+
+    // DEF-171: pregunta IA sin fuente no dice "Escrita a mano"
+    const botonesLista = screen.getAllByRole('button')
+    const btnSegunda = botonesLista.find((b) => b.textContent?.includes('2'))!
+    fireEvent.click(btnSegunda)
+    await waitFor(() => {
+      expect(screen.getByText('Generada por IA · sin fuente registrada')).toBeTruthy()
+    })
+    expect(screen.queryByText('Escrita a mano')).toBeNull()
+  })
+
+  it('DEF-174, DEF-175, DEF-178 y DEF-179: Enter abre el ítem enfocado, modo lectura oculta Marcar revisada, video sin segundo no dice Pantalla y Esc cierra el detalle', async () => {
+    const datos: PreguntasDto = {
+      ...baseData,
+      capacitacion: { ...baseData.capacitacion, estado: 'PUBLISHED', editable: false },
+      capsulasVideo: [
+        {
+          id: 'cap-vid',
+          titulo: 'Anclaje seguro',
+          orden: 2,
+          inicioSeg: 0,
+          finSeg: 120,
+          material: { id: 'mat-vid', nombre: 'video.mp4' },
+        },
+      ],
+      preguntas: [
+        baseData.preguntas[0],
+        {
+          ...baseData.preguntas[1],
+          id: 'p-vid-sin-min',
+          orden: 2,
+          enunciado: 'Pregunta de video sin minuto',
+          capsulaId: 'cap-vid',
+          segundo: null,
+          revisada: false,
+        },
+      ],
+    }
+
+    fetchMock.mockImplementation(() => respuestaJson(datos))
+
+    render(<PreguntasPage cursoId="curso-1" />)
+    await waitFor(() => {
+      expect(screen.getByText('Pregunta de video sin minuto')).toBeTruthy()
+    })
+
+    // DEF-178: no muestra "Anclaje seguro · Pantalla"
+    expect(screen.getByText(/Anclaje seguro · Video \(sin minuto asignado\)/)).toBeTruthy()
+    expect(screen.queryByText(/Anclaje seguro · Pantalla/)).toBeNull()
+
+    // DEF-174: keydown Enter sobre el botón de la pregunta 2 no queda bloqueado con preventDefault
+    const btnPregunta2 = screen.getByRole('button', { name: /Pregunta de video sin minuto/i })
+    const eventoEnter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+    })
+    btnPregunta2.dispatchEvent(eventoEnter)
+    expect(eventoEnter.defaultPrevented).toBe(false)
+
+    // Seleccionar pregunta 2 (no revisada) abre el detalle
+    fireEvent.click(btnPregunta2)
+    await waitFor(() => {
+      expect(screen.getByText('Pregunta 2')).toBeTruthy()
+    })
+
+    // DEF-175: en modo lectura no existe botón para marcar revisada
+    expect(screen.queryByRole('button', { name: /Marcar revisada/i })).toBeNull()
+
+    // DEF-179: Esc cierra el detalle (aside vuelve a tener clase hidden lg:block)
+    const aside = screen.getByLabelText('Detalle de la pregunta 2')
+    expect(aside.className).toContain('fixed inset-0')
+    fireEvent.keyDown(window, { key: 'Escape' })
+    await waitFor(() => {
+      expect(aside.className).toContain('hidden lg:block')
+    })
   })
 })
