@@ -40,9 +40,16 @@ La lista y el detalle omiten los archivos. Solicitar los enlaces solo al abrir u
 
 ## Almacenamiento de fotos
 
-Al configurar `S3_IDENTIDAD_BUCKET`, la API guarda las tres imágenes normalizadas en el bucket privado con cifrado SSE-S3. Cada intento tiene un identificador distinto. PostgreSQL conserva ese identificador, el estado y la referencia de auditoría. La API lee los envíos anteriores desde PostgreSQL y registra sus accesos del mismo modo. Para desarrollo y pruebas sin S3, PostgreSQL también admite cargas nuevas. En producción hace falta el bucket para aceptar cargas nuevas.
+Al configurar `S3_IDENTIDAD_BUCKET`, la API guarda las tres imágenes normalizadas en el bucket privado con cifrado SSE-S3. PostgreSQL conserva el identificador, el estado y la referencia de auditoría. La reserva en `limpiezas_fotos_identidad` se crea antes de subir las imágenes. Si el envío falla o se reemplaza, la API intenta borrar las fotos y revisa cada minuto los borrados pendientes. Para desarrollo y pruebas sin S3, PostgreSQL también admite cargas nuevas. En producción hace falta el bucket para aceptar cargas nuevas.
 
-El despliegue en AWS y la validación de las reglas de conservación y retiro del consentimiento quedan pendientes.
+### Despliegue y migración histórica de HT-24
+
+1. Confirmar la cuenta y región de AWS, el entorno dev o QA y dónde corre Apollo. Para CDK, usar los stacks del entorno con una sesión de despliegue autorizada. Si el entorno corre en Lightsail, confirmar la instancia, el servicio de API y el procedimiento de actualización.
+2. Configurar `S3_IDENTIDAD_BUCKET` y `S3_REGION` en la API. El bucket debe tener acceso público bloqueado y SSE-S3. La política debe denegar HTTP para los objetos de identidad. El CDK aprovisiona un bucket dedicado. En Lightsail, el bucket compartido de Apollo puede alojar las fotos bajo `empresas/*/identidad/*`. La identidad IAM que ejecuta la API y la migración necesita `s3:GetObject`, `s3:PutObject` y `s3:DeleteObject` sobre esos objetos.
+3. Aplicar las migraciones de PostgreSQL antes de activar la nueva API. En el ambiente con la API compilada, la base correcta y acceso al bucket, ejecutar `pnpm --filter api identidad:migrar-fotos` desde el monorepo, o `node dist/auth/migrar-fotos-identidad.js` desde el directorio de la API. La tarea comprueba las tres copias byte a byte y verifica `AES256` antes de retirar las fotos de PostgreSQL. Si se interrumpe, puede repetirse. Las fotos se pueden consultar durante la transición.
+4. Repetir CP-721 con fotos ficticias. Comprobar la configuración del bucket, el cifrado de las tres imágenes, las denegaciones de acceso anónimo y sin HTTPS, y el borrado de las fotos anteriores después de rechazar y reenviar. Conservar la evidencia sin incluir tokens ni documentos reales.
+
+La cola protege los intentos que pasan por esta versión. Si un entorno ya usaba un bucket de identidad, los posibles objetos huérfanos de versiones anteriores requieren un inventario separado antes de decidir su eliminación. La conservación y el retiro del consentimiento quedan pendientes de definición con asesoría legal.
 
 ## Confirmar una decisión
 

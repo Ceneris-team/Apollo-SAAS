@@ -351,6 +351,19 @@ enum EstadoIdentidad {
   RECHAZADA
 }
 
+/// Cola durable de objetos que podrían quedar sin el envío que los referencia.
+model LimpiezaFotoIdentidad {
+  objetoId     String   @id @map("objeto_id") @db.Uuid
+  empresaId    String   @map("empresa_id") @db.Uuid
+  usuarioId    String   @map("usuario_id") @db.Uuid
+  bucket       String
+  disponibleEn DateTime @map("disponible_en") @db.Timestamptz(3)
+  retirando    Boolean  @default(false)
+
+  @@index([bucket, disponibleEn])
+  @@map("limpiezas_fotos_identidad")
+}
+
 model EnvioIdentidad {
   verificaciones VerificacionIdentidad[]
   empresaId      String                   @map("empresa_id") @db.Uuid

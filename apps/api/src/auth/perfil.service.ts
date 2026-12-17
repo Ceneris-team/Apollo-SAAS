@@ -11,7 +11,8 @@ import {
 } from './consentimiento-biometrico';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { AlmacenFotosIdentidad } from './almacen-fotos-identidad';
+import { AlmacenFotosIdentidad, type FotosPreparadas } from './almacen-fotos-identidad';
+import { CicloFotosIdentidad, type FotosS3 } from './ciclo-fotos-identidad';
 import type { UsuarioSesion } from './decoradores';
 import { prepararFotos, type FotosIdentidad } from './fotos-identidad';
 import { verifyPassword } from './password';
@@ -82,6 +83,7 @@ export class PerfilService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly almacen: AlmacenFotosIdentidad = new AlmacenFotosIdentidad(),
+    private readonly cicloFotos: CicloFotosIdentidad = new CicloFotosIdentidad(prisma, almacen),
   ) {}
 
   async consentimiento(usuario: UsuarioSesion) {
@@ -130,29 +132,30 @@ export class PerfilService {
       throw new ConflictException('Ya recibimos tus fotos. Actualiza la página para ver el envío.');
     }
     const fotos = await prepararFotos(archivos);
-    const respaldo = this.almacen.usaS3 ? await this.almacen.guardar(clave, fotos) : null;
-    const datos = respaldo ?? (anterior?.objetoId ? { ...fotos, objetoId: null } : fotos);
     // Si otra pestaña ya reenvió las fotos, no reemplazar el nuevo envío.
-    const { count } = anterior
-      ? await this.prisma.envioIdentidad.updateMany({
-          where: { ...clave, estado: anterior.estado, enviadoEn: anterior.enviadoEn },
-          data: {
-            ...datos,
-            versionDatos,
-            estado: 'PENDIENTE',
-            motivoRechazo: null,
-            enviadoEn: new Date(Math.max(Date.now(), anterior.enviadoEn.getTime() + 1)),
-          },
-        })
-      : await this.prisma.envioIdentidad.createMany({
-          data: [{ ...clave, ...datos, versionDatos }],
-          skipDuplicates: true,
-        });
-    if (!count) {
-      if (respaldo) await this.almacen.descartar(clave, respaldo.objetoId);
-      throw new ConflictException('El estado de tu solicitud cambió. Actualiza la página.');
+    const escribir = (db: Prisma.TransactionClient, datos: FotosPreparadas | FotosS3) =>
+      anterior
+        ? db.envioIdentidad.updateMany({
+            where: { ...clave, estado: anterior.estado, enviadoEn: anterior.enviadoEn },
+            data: {
+              ...datos,
+              versionDatos,
+              estado: 'PENDIENTE',
+              motivoRechazo: null,
+              enviadoEn: new Date(Math.max(Date.now(), anterior.enviadoEn.getTime() + 1)),
+            },
+          })
+        : db.envioIdentidad.createMany({
+            data: [{ ...clave, ...datos, versionDatos }],
+            skipDuplicates: true,
+          });
+    if (this.almacen.usaS3 || anterior?.objetoId) {
+      await this.cicloFotos.guardar(clave, fotos, anterior?.objetoId ?? null, escribir);
+    } else {
+      const { count } = await escribir(this.prisma, fotos);
+      if (!count)
+        throw new ConflictException('El estado de tu solicitud cambió. Actualiza la página.');
     }
-    if (anterior?.objetoId) await this.almacen.descartar(clave, anterior.objetoId);
     return this.consentimiento(usuario);
   }
 

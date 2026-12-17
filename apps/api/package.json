@@ -10,6 +10,7 @@
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "node scripts/configure-rls-role.cjs && prisma migrate deploy && node scripts/configure-rls-role.cjs",
+    "identidad:migrar-fotos": "node dist/auth/migrar-fotos-identidad.js",
     "crear-superadmin": "tsc -p tsconfig.build.json && node dist/scripts/crear-superadmin.js",
     "seed:hu44": "tsc -p tsconfig.build.json && node dist/scripts/seed-hu44.js",
     "seed:demo": "pnpm --filter @apollo/schemas build && tsc -p tsconfig.build.json && node dist/scripts/seed-demo.js",
