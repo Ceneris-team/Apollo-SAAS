@@ -9,6 +9,7 @@ const curso: Parameters<typeof pendientesCurso>[0] = {
   id: 'curso',
   titulo: 'Inducción',
   intentos: 2,
+  preguntasEvaluacion: null,
   estado: 'IN_REVIEW',
   creadoPorId: 'autor',
   permitirRetroceder: true,
@@ -121,7 +122,8 @@ test('HU-52: bloquea publicar si los pesos de la nota ya no cuadran con las acti
   const base = {
     ...curso,
     _count: { asignaciones: 1, asignacionesDirectas: 0 },
-    preguntas: [{ capsulaId: null }],
+    preguntasEvaluacion: 1,
+    preguntas: [{ capsulaId: null }, { capsulaId: null }],
     capsulas: [
       {
         id: 'p1',
@@ -140,7 +142,7 @@ test('HU-52: bloquea publicar si los pesos de la nota ya no cuadran con las acti
     pendientesCurso({
       ...base,
       pesosNota: { EVALUACION: 100 },
-      preguntas: [{ capsulaId: null }, { capsulaId: 'p1' }],
+      preguntas: [...base.preguntas, { capsulaId: 'p1' }],
     }),
   ).toEqual(['Pesos de la nota: Las actividades de la capacitación cambiaron: revisa los pesos.']);
 });
@@ -202,6 +204,30 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     } as unknown as PrismaService);
     return { servicio, tx, resumen };
   }
+
+  test.each([
+    ['enviar', 'DRAFT', null, 10, /Configura la cantidad/],
+    ['enviar', 'DRAFT', 5, 6, /faltan 4 preguntas/],
+    ['publicar', 'IN_REVIEW', 1, 1, /falta 1 pregunta/],
+  ] as const)(
+    'bloquea %s con un banco final mal configurado',
+    async (accion, estado, cantidad, total, aviso) => {
+      const { servicio, tx, resumen } = montar(estado);
+      resumen.preguntasEvaluacion = cantidad;
+      resumen.preguntas = [
+        ...Array.from({ length: total }, () => ({ capsulaId: null })),
+        { capsulaId: 'pantalla' },
+      ];
+      expect((await servicio.consultar(admin, 'curso')).faltantes).toEqual(
+        expect.arrayContaining([expect.stringMatching(aviso)]),
+      );
+      await expect(servicio.transicion(admin, 'curso', accion)).rejects.toMatchObject({
+        status: 400,
+        response: { message: expect.arrayContaining([expect.stringMatching(aviso)]) },
+      });
+      expect(tx.capacitacion.update).not.toHaveBeenCalled();
+    },
+  );
 
   test('CA1: el supervisor no ve como pendiente asignar destinatarios; el administrador sí', async () => {
     const { servicio } = montar('DRAFT');

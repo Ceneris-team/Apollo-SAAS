@@ -433,6 +433,12 @@ function Reproductor({
   /** CA1: al salir de la capacitación se guarda antes de que el curso recargue su avance. */
   const cerrar = () => onCerrar(guardarAvance(true))
 
+  const guardarAntesDelExamen = useCallback(() => {
+    // Incluye el último módulo aunque el guardado periódico todavía no haya ocurrido.
+    sucio.current = true
+    return guardarAvance(true)
+  }, [guardarAvance])
+
   // Cada cambio de sección, completado o respuesta queda pendiente de guardar.
   useEffect(() => {
     if (!recorrido) return
@@ -905,6 +911,7 @@ function Reproductor({
                   <div className={`curso-actividad ${vistaMovil ? 'curso-actividad-movil' : ''}`}>
                     <ContenidoPaso
                       cursoId={cursoId}
+                      guardarAntesDelExamen={guardarAntesDelExamen}
                       paso={paso}
                       espacio={espacio}
                       preguntas={preguntas}
@@ -954,6 +961,7 @@ function Reproductor({
 
 function ContenidoPaso({
   cursoId,
+  guardarAntesDelExamen,
   paso,
   espacio,
   preguntas,
@@ -970,6 +978,7 @@ function ContenidoPaso({
   alAbrirPantalla,
 }: {
   cursoId: string
+  guardarAntesDelExamen: () => Promise<void>
   paso: Paso
   espacio: Espacio
   preguntas?: PreguntaDto[]
@@ -1006,6 +1015,7 @@ function ContenidoPaso({
     return (
       <ExamenFinal
         cursoId={cursoId}
+        guardarAvance={guardarAntesDelExamen}
         permitirRetroceder={opciones.permitirRetroceder}
         respuestas={respuestas}
         alResponder={alResponder}

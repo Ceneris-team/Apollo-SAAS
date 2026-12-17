@@ -28,6 +28,7 @@ const datosRevision = {
   id: true,
   titulo: true,
   intentos: true,
+  preguntasEvaluacion: true,
   estado: true,
   creadoPorId: true,
   observacionesRevision: true,
@@ -55,6 +56,23 @@ const datosRevision = {
   },
 } satisfies Prisma.CapacitacionSelect;
 type CursoRevision = Prisma.CapacitacionGetPayload<{ select: typeof datosRevision }>;
+
+function pendientesEvaluacion({ preguntasEvaluacion, preguntas }: CursoRevision): string[] {
+  const banco = preguntas.filter(({ capsulaId }) => capsulaId === null).length;
+  if (!preguntasEvaluacion) {
+    if (!banco) return [];
+    return [
+      'Configura la cantidad de preguntas por intento en Evaluación.',
+      ...(banco === 1 ? ['Falta 1 pregunta en el banco para poder sortear una distinta.'] : []),
+    ];
+  }
+  const faltan = preguntasEvaluacion * 2 - banco;
+  return faltan > 0
+    ? [
+        `Para sortear ${preguntasEvaluacion} por intento, ${faltan === 1 ? 'falta 1 pregunta' : `faltan ${faltan} preguntas`} en el banco de evaluación final.`,
+      ]
+    : [];
+}
 
 export function pendientesCurso(curso: CursoRevision): string[] {
   const faltantes: string[] = [];
@@ -101,7 +119,7 @@ export function pendientesCurso(curso: CursoRevision): string[] {
   const errorNota =
     pesos && errorPesos(actividadesCalificables(curso.capsulas, curso.preguntas), pesos);
   if (errorNota) faltantes.push(`Pesos de la nota: ${errorNota}`);
-  return faltantes;
+  return [...faltantes, ...pendientesEvaluacion(curso)];
 }
 
 function recortar(texto: string, max: number) {
@@ -251,6 +269,8 @@ export class RevisionCursoService {
         if (accion === 'devolver')
           await this.avisarAlCreador(tx, s, curso, 'CAPACITACION_OBSERVADA', observaciones);
       } else {
+        const faltantes = pendientesEvaluacion(curso);
+        if (faltantes.length) throw new BadRequestException(faltantes);
         await tx.capacitacion.update({
           where: { id },
           data: { estado: 'IN_REVIEW', observacionesRevision: null, enviadaRevisionEn: new Date() },

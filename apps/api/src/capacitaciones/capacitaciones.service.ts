@@ -54,7 +54,10 @@ export class CapacitacionesService {
         ...(sesion.rol === 'SUPERVISOR' ? { creadoPorId: sesion.id } : {}),
       },
       // HU-12: el administrador distingue lo que le envían sus supervisores.
-      include: { creadoPor: { select: { nombres: true, apellidos: true, rol: true } } },
+      include: {
+        creadoPor: { select: { nombres: true, apellidos: true, rol: true } },
+        _count: { select: { preguntas: { where: { capsulaId: null } } } },
+      },
       orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
     });
   }
@@ -76,7 +79,7 @@ export class CapacitacionesService {
   }
 
   /**
-   * HU-53: `preguntasEvaluacion` sin enviar no cambia; null vuelve a «todas».
+   * HU-53: `preguntasEvaluacion` sin enviar no cambia; null deja la cantidad sin configurar.
    * HU-54: `intentos` y `esperaIntentosHoras` sin enviar no cambian.
    */
   async evaluar(

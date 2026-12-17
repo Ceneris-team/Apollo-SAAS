@@ -7,8 +7,10 @@ export interface CapacitacionDto extends CrearCapacitacionRequestDto {
   empresaId: string
   creadoPorId: string
   notaMinima: number
-  /** HU-53: preguntas al azar por intento de la evaluación final; null: todas. */
+  /** HU-53: preguntas al azar por intento de la evaluación final; null si falta configurarla. */
   preguntasEvaluacion: number | null
+  /** Preguntas del banco final en el listado de gestión. */
+  _count?: { preguntas: number }
   /** HU-54: horas de espera tras un intento desaprobado; 0: sin espera. */
   esperaIntentosHoras: number
   estado: 'DRAFT' | 'IN_REVIEW' | 'OBSERVED' | 'APPROVED' | 'PUBLISHED'
