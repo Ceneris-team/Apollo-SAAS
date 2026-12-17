@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 import type { ReactNode } from 'react'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import type { MisCapacitacionesDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { MisCapacitacionesPage } from './MisCapacitacionesPage'
 import { cargarMisCapacitaciones } from './misCapacitaciones'
 import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
+import { descargarDesdeLista } from '../certificados/descargarDesdeLista'
+
+vi.mock('../certificados/descargarDesdeLista', () => ({ descargarDesdeLista: vi.fn() }))
 
 vi.mock('../../shared/components/layout/TrabajadorLayout', () => ({
   TrabajadorLayout: ({ children }: { children: ReactNode }) => children,
@@ -146,4 +149,16 @@ test('DEF-134: la constancia conserva la nota y la fecha si el curso se reactiva
   expect(fila.getByText('Bloqueo y etiquetado')).toBeTruthy()
   expect(fila.getByText('18')).toBeTruthy()
   expect(fila.getAllByText(/15.*dic/)).toHaveLength(2)
+})
+
+test('descarga el certificado emitido directamente desde el progreso', async () => {
+  vi.mocked(descargarDesdeLista).mockResolvedValue(undefined)
+  render(<MisCapacitacionesPage vista="progreso" />)
+  const boton = await screen.findByRole('button', { name: 'Descargar PDF' })
+  fireEvent.click(boton)
+  await waitFor(() =>
+    expect(descargarDesdeLista).toHaveBeenCalledExactlyOnceWith(
+      '3fe3b588-9ca6-4b09-a379-876fc103eab8',
+    ),
+  )
 })

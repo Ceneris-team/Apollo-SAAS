@@ -1,5 +1,6 @@
 import type { ZodError, ZodType, ZodTypeDef } from 'zod'
 import { JuegoSchema, type Juego } from './juegos/index.js'
+import { mensajeValidacionZod } from './errores-zod.js'
 
 export class ErrorGeneracionInvalida extends Error {
   readonly intentos = 2
@@ -21,9 +22,9 @@ function limpiarBloqueMarkdown(salida: string): string {
 }
 
 function erroresDe(error: ZodError): ErrorValidacionIa[] {
-  return error.issues.map(({ path, message }) => ({
-    ruta: path.length ? path.join('.') : 'contenido',
-    mensaje: message,
+  return error.issues.map((issue) => ({
+    ruta: issue.path.length ? issue.path.join('.') : 'contenido',
+    mensaje: mensajeValidacionZod(issue),
   }))
 }
 

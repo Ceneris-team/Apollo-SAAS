@@ -1,4 +1,4 @@
-import { claveImagen, prefijoRender, validarManifiesto, ventanaFirma } from './render';
+import { claveImagen, densaEnHoja, prefijoRender, validarManifiesto, ventanaFirma } from './render';
 import { enParalelo } from './render.worker';
 
 const hoja = { ancho: 2560, alto: 1440, lqip: 'data:image/webp;base64,AAAA' };
@@ -23,6 +23,28 @@ describe('HU20: reglas del render', () => {
         hojas: [hoja, hoja],
       }).paginas,
     ).toBe(2);
+  });
+  it('DEF-42: acepta la marca por página de la versión de 5120 px', () => {
+    const m = validarManifiesto({
+      version: 1,
+      paginas: 2,
+      anchos: [480, 1280, 2560, 5120],
+      hojas: [
+        { ...hoja, densa: true },
+        { ...hoja, densa: false },
+      ],
+    });
+    expect(m.hojas.map((h) => h.densa)).toEqual([true, false]);
+  });
+  it('DEF-42: densaEnHoja distingue las páginas con y sin la versión de 5120 px', () => {
+    const conDensa = { anchos: [480, 1280, 2560, 5120] };
+    expect(densaEnHoja(conDensa, { ...hoja, densa: true })).toBe(true);
+    expect(densaEnHoja(conDensa, { ...hoja, densa: false })).toBe(false);
+    // Render que la generó para todas (sin la marca por hoja): la tienen todas.
+    expect(densaEnHoja(conDensa, hoja)).toBe(true);
+    // Render anterior a DEF-42: ninguna la tiene, diga lo que diga la hoja.
+    expect(densaEnHoja({ anchos: [480, 1280, 2560] }, { ...hoja, densa: true })).toBe(false);
+    expect(densaEnHoja(conDensa, undefined)).toBe(true);
   });
   it('DEF-42: acepta un documento largo sin la versión de 5120 px y conserva sus anchos', () => {
     const m = validarManifiesto({

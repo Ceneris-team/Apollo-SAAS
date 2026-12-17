@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
+import { agregarError, claveTexto, IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
 import { ElementoJuegoSchema } from './iconos.js'
 import { gameContractSchema } from './gameContract.schema.js'
 import type { GameReviewItem } from './evaluation.js'
@@ -21,10 +21,69 @@ const datos = z
   })
   .strict()
 const itemPublico = ElementoJuegoSchema.extend({ opcionesIds: z.array(IdSchema).min(2).max(24) })
-export const seleccionPublicaSchema = referencia.extend({
-  data: datos.extend({ items: z.array(itemPublico).min(1).max(24) }),
-})
-export const seleccionSchema = referencia
+function validarEstructuraSeleccion(
+  {
+    templateId,
+    data,
+  }: {
+    templateId: (typeof templateIdsSeleccion)[number]
+    data: { opciones: z.infer<typeof ElementoJuegoSchema>[]; items: z.infer<typeof itemPublico>[] }
+  },
+  ctx: z.RefinementCtx,
+) {
+  if (templateId === 'match_pairs') {
+    for (const campo of ['items', 'opciones'] as const) {
+      const vistos = new Set<string>()
+      data[campo].forEach(({ texto }, indice) => {
+        const clave = claveTexto(texto)
+        if (vistos.has(clave))
+          agregarError(
+            ctx,
+            ['data', campo, indice, 'texto'],
+            'Esta pieza ya existe en el mismo lado del emparejamiento.',
+          )
+        vistos.add(clave)
+      })
+    }
+  }
+  if (templateId === 'classify_blocks') {
+    const disponibles = new Set(data.items.flatMap(({ opcionesIds }) => opcionesIds))
+    data.opciones.forEach(({ id }, indice) => {
+      if (!disponibles.has(id))
+        agregarError(
+          ctx,
+          ['data', 'opciones', indice],
+          'La columna debe estar disponible para al menos una tarjeta.',
+        )
+    })
+    if (data.items.length < data.opciones.length)
+      agregarError(ctx, ['data', 'items'], 'Debe haber al menos una tarjeta por columna.')
+  }
+}
+
+export const seleccionPublicaSchema = referencia
+  .extend({
+    data: datos
+      .extend({ items: z.array(itemPublico).min(1).max(24) })
+      .superRefine(({ opciones, items }, ctx) => {
+        const ids = validarIdsUnicos(opciones, 'opciones', ctx)
+        validarIdsUnicos(items, 'items', ctx)
+        items.forEach(({ opcionesIds }, i) => {
+          if (
+            new Set(opcionesIds).size !== opcionesIds.length ||
+            opcionesIds.some((id) => !ids.has(id))
+          ) {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['items', i, 'opcionesIds'],
+              message: 'Incluye opciones únicas y válidas.',
+            })
+          }
+        })
+      }),
+  })
+  .superRefine(validarEstructuraSeleccion)
+const seleccionRegistradaSchema = referencia
   .extend({
     data: datos
       .extend({
@@ -63,6 +122,28 @@ export const seleccionSchema = referencia
       })
     }
   })
+
+export const seleccionSchema = seleccionRegistradaSchema.superRefine(
+  ({ templateId, data }, ctx) => {
+    validarEstructuraSeleccion({ templateId, data }, ctx)
+    if (templateId === 'classify_blocks') {
+      const asignadas = new Set(data.items.map(({ correctaId }) => correctaId))
+      data.opciones.forEach(({ id }, indice) => {
+        if (!asignadas.has(id))
+          agregarError(
+            ctx,
+            ['data', 'opciones', indice],
+            'La columna debe tener al menos una tarjeta correcta.',
+          )
+      })
+    }
+  },
+)
+
+/** Solo para obtener los IDs de un intento previamente calificado y persistido. */
+export function idsSeleccionRegistrada(contenido: unknown) {
+  return seleccionRegistradaSchema.parse(contenido).data.items.map(({ id }) => id)
+}
 
 export type SeleccionPublica = z.infer<typeof seleccionPublicaSchema>
 type Seleccion = z.infer<typeof seleccionSchema>
@@ -105,7 +186,7 @@ export const seleccionGame = {
       },
     }
   },
-  answerSchema(content: Seleccion) {
+  answerSchema(content: SeleccionPublica) {
     const items = new Map(content.data.items.map((item) => [item.id, item]))
     return respuesta.refine((answers) => {
       if (

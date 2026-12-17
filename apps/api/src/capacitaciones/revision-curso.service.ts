@@ -46,7 +46,7 @@ const datosRevision = {
       titulo: true,
       tipo: true,
       contenido: true,
-      material: { select: { estado: true, renderEstado: true } },
+      material: { select: { estado: true, renderEstado: true, videoEstado: true } },
       revisionesJuego: {
         orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
         take: 1,
@@ -112,6 +112,12 @@ export function pendientesCurso(curso: CursoRevision): string[] {
       faltantes.push(`${nombre}: el material aún no está listo.`);
     } else if (capsula.tipo === 'DIAPOSITIVAS' && capsula.material.renderEstado !== 'LISTO') {
       faltantes.push(`${nombre}: las diapositivas aún no están listas.`);
+    } else if (
+      capsula.tipo === 'VIDEO' &&
+      capsula.material.videoEstado !== 'NO_APLICA' &&
+      capsula.material.videoEstado !== 'LISTO'
+    ) {
+      faltantes.push(`${nombre}: el video aún no está listo.`);
     }
   }
   // HU-52: pesos que dejaron de cuadrar tras cambiar cápsulas, juegos o preguntas.
@@ -269,8 +275,10 @@ export class RevisionCursoService {
         if (accion === 'devolver')
           await this.avisarAlCreador(tx, s, curso, 'CAPACITACION_OBSERVADA', observaciones);
       } else {
-        const faltantes = pendientesEvaluacion(curso);
-        if (faltantes.length) throw new BadRequestException(faltantes);
+        if (accion === 'enviar') {
+          const faltantes = pendientesCurso(curso).filter((f) => f !== FALTA_DESTINATARIOS);
+          if (faltantes.length) throw new BadRequestException(faltantes);
+        }
         await tx.capacitacion.update({
           where: { id },
           data: { estado: 'IN_REVIEW', observacionesRevision: null, enviadaRevisionEn: new Date() },

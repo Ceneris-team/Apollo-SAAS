@@ -37,6 +37,30 @@ const GRUPOS: { titulo: string; tokens: Token[] }[] = [
         uso: 'Anillo de foco (sigue al acento)',
         marca: true,
       },
+      {
+        variable: '--strong-fill',
+        clase: 'apollo-destacada',
+        uso: 'Superficie destacada: una tarjeta por vista, héroe y cabeceras (DEF-62)',
+        marca: true,
+      },
+      {
+        variable: '--strong',
+        clase: 'bg-strong',
+        uso: 'Énfasis sólido: pastilla de pestaña activa, barras de gráficos',
+        marca: true,
+      },
+      {
+        variable: '--strong-muted',
+        clase: 'text-strong-muted',
+        uso: 'Texto secundario sobre la superficie destacada',
+        marca: true,
+      },
+      {
+        variable: '--highlight',
+        clase: 'bg-highlight',
+        uso: 'Realce sobre la superficie destacada (avance, palabra clave)',
+        marca: true,
+      },
     ],
   },
   {

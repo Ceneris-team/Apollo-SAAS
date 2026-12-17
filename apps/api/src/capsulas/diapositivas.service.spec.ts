@@ -207,6 +207,73 @@ describe('HU20: diapositivas de una cápsula', () => {
   });
 });
 
+describe('DEF-42 (CP-822): un documento de 101 páginas sí puede ampliarse', () => {
+  const sesion: UsuarioSesion = {
+    id: 'admin',
+    usuario: 'a',
+    email: null,
+    rol: 'ADMINISTRADOR_EMPRESA',
+    empresaId: 'empresa',
+  };
+  /** 101 páginas; las 2 últimas se quedaron sin la densa (presupuesto agotado). */
+  const hojas = Array.from({ length: 101 }, (_, i) => {
+    const densa = i < 99;
+    return {
+      ancho: densa ? 5120 : 2560,
+      alto: densa ? 2880 : 1440,
+      lqip: `data:image/webp;base64,${i}`,
+      densa,
+    };
+  });
+  const render = {
+    version: 1,
+    prefijo: 'empresas/e/capacitaciones/c/render/m/v1/',
+    paginas: 101,
+    anchos: [480, 1280, 2560, 5120],
+    hojas,
+  };
+  const db = {
+    capacitacion: { findFirst: jest.fn().mockResolvedValue({ id: 'c' }) },
+    capsula: {
+      findFirst: jest.fn().mockResolvedValue({
+        id: 'k',
+        titulo: 'EPP',
+        tipo: 'DIAPOSITIVAS',
+        contenido: { desde: 1, hasta: 101 },
+        material: { renderEstado: 'LISTO', renderMotivo: null, render },
+      }),
+    },
+  };
+  const almacen = {
+    firmarLectura: jest.fn((clave: string) => Promise.resolve(`https://s3/${clave}?firma`)),
+  };
+  const servicio = new DiapositivasService(
+    db as unknown as PrismaService,
+    almacen as unknown as AlmacenMaterial,
+  );
+
+  it('firma la versión de 5120 px en las páginas que la tienen', async () => {
+    // El corte de 100 páginas dejaba todo el documento sin 5120: el visor se
+    // quedaba en 100 % en pantallas densas. Ahora se decide página por página.
+    const r = await servicio.listar(sesion, 'c', 'k', 1, 3);
+    expect(r.total).toBe(101);
+    expect(r.anchos).toEqual([480, 1280, 2560, 5120]);
+    expect(Object.keys(r.diapositivas[0].urls ?? {})).toEqual(['480', '1280', '2560', '5120']);
+    expect(r.diapositivas[0].urls?.[5120]).toBe(
+      'https://s3/empresas/e/capacitaciones/c/render/m/v1/1-5120.webp?firma',
+    );
+    // La hoja informa el tamaño de la mayor: con eso el visor calcula el zoom máximo.
+    expect([r.diapositivas[0].ancho, r.diapositivas[0].alto]).toEqual([5120, 2880]);
+  });
+
+  it('no firma URLs de 5120 px en las páginas que se quedaron sin ella', async () => {
+    const r = await servicio.listar(sesion, 'c', 'k', 100, 2);
+    const ultimas = r.diapositivas.filter((d) => d.urls);
+    expect(ultimas.map((d) => d.numero)).toEqual([100, 101]);
+    for (const d of ultimas) expect(Object.keys(d.urls ?? {})).toEqual(['480', '1280', '2560']);
+  });
+});
+
 describe('DEF-42: anchosDelRender', () => {
   it('un render nuevo firma también la versión de 5120 px', () => {
     expect(anchosDelRender({ anchos: [480, 1280, 2560, 5120] })).toEqual([480, 1280, 2560, 5120]);

@@ -22,6 +22,7 @@ import {
   ZoomOut,
 } from 'lucide-react'
 import { cn } from '../../shared/lib/cn'
+import './visor-diapositivas.css'
 import { useDiapositivas, type Urls } from './useDiapositivas'
 import {
   acotar,
@@ -84,7 +85,8 @@ export function VisorDiapositivas({
   const [gesto, setGesto] = useState(false)
   const [arrastre, setArrastre] = useState(0)
   const [miniaturas, setMiniaturas] = useState(false)
-  const [completa, setCompleta] = useState(false)
+  /** DEF-160: '' sin pantalla completa, 'nativa' con la del navegador, 'css' con el respaldo (iPhone). */
+  const [completa, setCompleta] = useState<'' | 'nativa' | 'css'>('')
   const [tam, setTam] = useState<Tamano>({ ancho: 0, alto: 0 })
   /** Mayor ancho ya descargado de cada diapositiva: nunca se baja de calidad. */
   const [cargadas, setCargadas] = useState<Record<number, Ancho>>({})
@@ -118,8 +120,8 @@ export function VisorDiapositivas({
   }, [actual, d.total, alCambiarDiapositiva])
 
   // Últimos valores para los manejadores nativos (rueda, teclado) sin re-suscribirse.
-  const ultimo = useRef({ vista, tam, base, actual, total: d.total })
-  ultimo.current = { vista, tam, base, actual, total: d.total }
+  const ultimo = useRef({ vista, tam, base, actual, total: d.total, completa, miniaturas })
+  ultimo.current = { vista, tam, base, actual, total: d.total, completa, miniaturas }
 
   // Si la pantalla cambia (giro, ventana) y el máximo nítido baja, se ajusta el zoom actual.
   useEffect(() => {
@@ -362,6 +364,36 @@ export function VisorDiapositivas({
     if (punteros.current.size === 0) setGesto(false)
   }
 
+  // --- Pantalla completa ---
+  /**
+   * DEF-160: en iPhone (WebKit) un div no puede pedir pantalla completa, así que el
+   * botón no hacía nada. Si el navegador no lo soporta o lo rechaza, el visor se
+   * pone sobre todo lo demás con CSS (ver visor-diapositivas.css).
+   */
+  // Estable (lee el estado de `ultimo`): el manejador de teclado no se re-suscribe,
+  // así que una versión nueva por render dejaría a la tecla F con la de la primera.
+  const alternarCompleta = useCallback(async () => {
+    if (ultimo.current.completa === 'css') return setCompleta('')
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen()
+      } catch {
+        /* ya salió por su cuenta */
+      }
+      return
+    }
+    const el = raiz.current
+    if (el?.requestFullscreen) {
+      try {
+        await el.requestFullscreen()
+        return
+      } catch {
+        /* el navegador puede negarlo: se usa el respaldo */
+      }
+    }
+    setCompleta('css')
+  }, [])
+
   // --- Teclado ---
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
@@ -385,7 +417,11 @@ export function VisorDiapositivas({
         '0': () => setVista(VISTA_INICIAL),
         f: () => void alternarCompleta(),
         F: () => void alternarCompleta(),
-        Escape: () => setMiniaturas(false),
+        // DEF-160: Escape cierra las miniaturas y, si no hay, sale del respaldo de pantalla completa.
+        Escape: () => {
+          if (u.miniaturas) setMiniaturas(false)
+          else if (u.completa === 'css') setCompleta('')
+        },
       }
       const accion = acciones[e.key]
       if (!accion || ((e.ctrlKey || e.metaKey) && !['+', '=', '-', '0'].includes(e.key))) return
@@ -394,22 +430,23 @@ export function VisorDiapositivas({
     }
     window.addEventListener('keydown', tecla)
     return () => window.removeEventListener('keydown', tecla)
-  }, [ir, zoom])
+  }, [ir, zoom, alternarCompleta])
 
-  // --- Pantalla completa ---
-  async function alternarCompleta() {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen()
-      else await raiz.current?.requestFullscreen()
-    } catch {
-      /* el navegador puede negarlo (p. ej. iPhone): se sigue en modo normal */
-    }
-  }
   useEffect(() => {
-    const cambio = () => setCompleta(!!document.fullscreenElement)
+    // Solo la pantalla completa nativa se refleja aquí: el respaldo por CSS lo lleva el visor.
+    const cambio = () =>
+      setCompleta((m) => (document.fullscreenElement ? 'nativa' : m === 'nativa' ? '' : m))
     document.addEventListener('fullscreenchange', cambio)
     return () => document.removeEventListener('fullscreenchange', cambio)
   }, [])
+  // Mientras el visor ocupa la pantalla con el respaldo, la página de atrás no se desplaza.
+  useEffect(() => {
+    if (completa !== 'css') return
+    document.body.dataset.visorCompleta = 'true'
+    return () => {
+      delete document.body.dataset.visorCompleta
+    }
+  }, [completa])
 
   const { asegurarTodas } = d
   useEffect(() => {
@@ -423,24 +460,31 @@ export function VisorDiapositivas({
   return (
     <div
       ref={raiz}
+      // DEF-160: el alto (ventana baja en horizontal) y el respaldo de pantalla
+      // completa se resuelven en visor-diapositivas.css.
+      data-integrado={integrado ? 'true' : 'false'}
+      data-completa={completa}
       className={cn(
-        'flex flex-col bg-[#0b1220] font-sans text-white',
-        integrado
-          ? 'relative h-[clamp(14rem,42dvh,29rem)] overflow-hidden rounded-xl'
-          : 'fixed inset-0 z-40 h-dvh',
+        'visor-diapositivas flex flex-col bg-[#0b1220] font-sans text-white',
+        integrado ? 'relative overflow-hidden rounded-xl' : 'fixed inset-0 z-40 h-dvh',
       )}
     >
       {/* Barra superior */}
-      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-white/10 px-2 sm:px-4">
+      <header className="visor-barra flex h-14 shrink-0 items-center gap-2 border-b border-white/10 px-2 sm:px-4">
         {!integrado && (
           <a href={volverA} className={boton} aria-label="Volver">
             <ArrowLeft />
           </a>
         )}
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium">{d.titulo || 'Diapositivas'}</p>
+          <p className="visor-barra-titulo truncate text-sm font-medium">
+            {d.titulo || 'Diapositivas'}
+          </p>
           {d.total > 0 && (
-            <p className="text-xs text-white/60 tabular-nums" aria-live="polite">
+            <p
+              className="visor-barra-contador text-xs text-white/60 tabular-nums"
+              aria-live="polite"
+            >
               Diapositiva {actual} de {d.total}
             </p>
           )}
@@ -614,7 +658,7 @@ export function VisorDiapositivas({
 
       {/* Barra inferior */}
       {d.estado === 'LISTO' && d.total > 0 && (
-        <footer className="flex h-16 shrink-0 items-center gap-1 border-t border-white/10 px-2 sm:gap-2 sm:px-4">
+        <footer className="visor-pie flex h-16 shrink-0 items-center gap-1 border-t border-white/10 px-2 sm:gap-2 sm:px-4">
           <button
             type="button"
             className={boton}

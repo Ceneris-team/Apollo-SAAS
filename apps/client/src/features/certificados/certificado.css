@@ -165,6 +165,25 @@
   padding-block-start: 1rem;
   border-top: 1px solid #c4d5df;
 }
+.cert-documento-pdf {
+  padding: clamp(0.5rem, 1.5vw, 1rem);
+  background: #fff;
+  text-align: initial;
+}
+.cert-pdf-lienzo {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0.25rem 1rem #152d4520;
+}
+.cert-pdf-estado {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 5vw, 3rem) 1rem;
+  color: #375269;
+  text-align: center;
+}
 .cert-documento .cert-marca {
   font-weight: 800;
   color: #07587d;
@@ -380,6 +399,14 @@
     box-shadow: none;
     padding: 9mm;
     print-color-adjust: exact;
+  }
+  .cert-documento-pdf {
+    border: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .cert-pdf-lienzo {
+    box-shadow: none;
   }
   .cert-acciones,
   .cert-confeti,

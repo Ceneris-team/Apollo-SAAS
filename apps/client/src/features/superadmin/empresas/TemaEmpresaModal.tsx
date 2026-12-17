@@ -195,6 +195,11 @@ export function TemaEmpresaModal({
               Enlace
             </span>
           </div>
+          {/* DEF-62: la superficie destacada también sigue al primario, así que se ve aquí. */}
+          <div className="apollo-destacada mt-3 inline-flex flex-col rounded-ds-control px-4 py-2.5">
+            <span className="text-[11px] font-medium text-strong-muted">Dato destacado</span>
+            <span className="text-[18px] font-semibold leading-tight">248</span>
+          </div>
         </section>
       </form>
     </Modal>

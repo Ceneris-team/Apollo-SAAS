@@ -151,7 +151,7 @@ describe('HU-53: preguntas por intento de la evaluación final', () => {
   } as unknown as PrismaService);
   beforeEach(() => jest.clearAllMocks());
 
-  it('guarda la cantidad junto a la nota mínima y null vuelve a «todas»', async () => {
+  it('guarda la cantidad junto a la nota mínima y permite dejarla sin configurar', async () => {
     await expect(service.evaluar(admin, 'curso', 14, 10)).resolves.toEqual({
       notaMinima: 14,
       preguntasEvaluacion: 10,
@@ -184,5 +184,57 @@ describe('HU-54: intentos y espera entre intentos', () => {
       intentos: 3,
       esperaIntentosHoras: 24,
     });
+  });
+});
+
+describe('HU-12 (CA1) / DEF-167: editar datos de la ficha', () => {
+  const admin: UsuarioSesion = { ...sesion, id: 'admin', rol: 'ADMINISTRADOR_EMPRESA' };
+  const cambios = {
+    titulo: 'Inducción SST',
+    descripcion: 'Actualizada',
+    categoria: 'Seguridad',
+    duracionMinutos: 90,
+  };
+  const updateMany = jest.fn().mockResolvedValue({ count: 1 });
+  const findFirst = jest.fn();
+  const service = new CapacitacionesService({
+    capacitacion: { updateMany, findFirst },
+  } as unknown as PrismaService);
+  beforeEach(() => jest.clearAllMocks());
+
+  it('actualiza título, descripción, categoría y duración de una capacitación editable', async () => {
+    updateMany.mockResolvedValueOnce({ count: 1 });
+    await expect(service.editar(sesion, 'curso', cambios)).resolves.toEqual(cambios);
+    expect(updateMany).toHaveBeenCalledWith({
+      where: {
+        id: 'curso',
+        empresaId: 'empresa-a',
+        creadoPorId: 'creador',
+        estado: { in: ['DRAFT', 'OBSERVED'] },
+      },
+      data: cambios,
+    });
+  });
+
+  it('el administrador edita cualquier capacitación de su empresa (sin filtrar por creador)', async () => {
+    updateMany.mockResolvedValueOnce({ count: 1 });
+    await service.editar(admin, 'curso', cambios);
+    expect(updateMany.mock.calls[0][0].where).toEqual({
+      id: 'curso',
+      empresaId: 'empresa-a',
+      estado: { in: ['DRAFT', 'OBSERVED'] },
+    });
+  });
+
+  it('404 si la capacitación no existe o no es del supervisor', async () => {
+    updateMany.mockResolvedValueOnce({ count: 0 });
+    findFirst.mockResolvedValueOnce(null);
+    await expect(service.editar(sesion, 'ajeno', cambios)).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('409 si la capacitación ya no es editable (p. ej. publicada)', async () => {
+    updateMany.mockResolvedValueOnce({ count: 0 });
+    findFirst.mockResolvedValueOnce({ id: 'curso' });
+    await expect(service.editar(sesion, 'curso', cambios)).rejects.toMatchObject({ status: 409 });
   });
 });

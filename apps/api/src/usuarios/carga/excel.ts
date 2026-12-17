@@ -79,7 +79,7 @@ export async function generarPlantilla(catalogos: Catalogos) {
   // Hoja oculta con los valores válidos para las listas desplegables.
   const listas = libro.addWorksheet('Listas', { state: 'hidden' });
   const columnasListas: [string, string[]][] = [
-    ['Tipo de documento', ['DNI']],
+    ['Tipo de documento', ['DNI', 'CE']],
     ['Rol', ['Trabajador', 'Supervisor']],
     ['Sedes', catalogos.sedes],
     ['Áreas', catalogos.areas],
@@ -91,7 +91,7 @@ export async function generarPlantilla(catalogos: Catalogos) {
     valores.forEach((v, j) => (listas.getCell(`${letra}${j + 2}`).value = v));
     return valores.length ? `Listas!$${letra}$2:$${letra}$${valores.length + 1}` : null;
   });
-  listaDesplegable(hoja, letraDe('tipoDocumento'), rangos[0], 'Usa DNI.');
+  listaDesplegable(hoja, letraDe('tipoDocumento'), rangos[0], 'Usa DNI o CE.');
   listaDesplegable(hoja, letraDe('rol'), rangos[1], 'Usa Trabajador o Supervisor.');
   listaDesplegable(
     hoja,

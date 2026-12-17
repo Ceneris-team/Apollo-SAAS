@@ -49,6 +49,8 @@ const NO_EDITABLE =
   'Solo puedes modificar las preguntas de un borrador o una capacitación observada.';
 const CAMBIO_CONCURRENTE =
   'El banco de preguntas cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.';
+const IA_NO_DISPONIBLE =
+  'La regeneración con IA no está disponible en este momento. Puedes editar la pregunta manualmente o avisar al administrador de la plataforma.';
 
 type Tx = Prisma.TransactionClient;
 
@@ -57,11 +59,14 @@ interface FuenteGuardadaVideo {
   inicioSeg: number;
   finSeg: number;
   texto?: string;
+  materialId?: string;
+  capsulaId?: string;
 }
 
 interface FuenteGuardadaDiapositiva {
   tipo: 'DIAPOSITIVA';
   materialId: string;
+  capsulaId?: string;
   numero?: number;
   desde?: number;
   hasta?: number | null;
@@ -93,12 +98,15 @@ function leerFuenteGuardada(raw: Prisma.JsonValue | null | undefined): FuenteGua
       inicioSeg: obj.inicioSeg,
       finSeg: obj.finSeg,
       ...(typeof obj.texto === 'string' ? { texto: obj.texto } : {}),
+      ...(typeof obj.materialId === 'string' ? { materialId: obj.materialId } : {}),
+      ...(typeof obj.capsulaId === 'string' ? { capsulaId: obj.capsulaId } : {}),
     };
   }
   if (obj.tipo === 'DIAPOSITIVA' && typeof obj.materialId === 'string') {
     return {
       tipo: 'DIAPOSITIVA',
       materialId: obj.materialId,
+      ...(typeof obj.capsulaId === 'string' ? { capsulaId: obj.capsulaId } : {}),
       ...(typeof obj.numero === 'number' ? { numero: obj.numero } : {}),
       ...(typeof obj.desde === 'number' ? { desde: obj.desde } : {}),
       ...(typeof obj.hasta === 'number' || obj.hasta === null
@@ -139,11 +147,12 @@ function resolverFuenteResumen(
   }
   const guardada = leerFuenteGuardada(p.fuente);
   if (guardada?.tipo === 'VIDEO') {
-    const momento = p.segundo ?? guardada.inicioSeg;
+    const momento = guardada.inicioSeg;
     return {
       tipo: 'VIDEO',
       etiqueta: `Minuto ${formatoTiempo(momento)}`,
-      capsulaId: p.capsulaId,
+      capsulaId: guardada.capsulaId ?? p.capsulaId,
+      ...(guardada.materialId ? { materialId: guardada.materialId } : {}),
       segundo: p.segundo,
       inicioSeg: guardada.inicioSeg,
       finSeg: guardada.finSeg,
@@ -156,7 +165,7 @@ function resolverFuenteResumen(
       return {
         tipo: 'DIAPOSITIVA',
         etiqueta: `Diapositiva ${guardada.numero}`,
-        capsulaId: p.capsulaId,
+        capsulaId: guardada.capsulaId ?? p.capsulaId,
         materialId: guardada.materialId,
         numero: guardada.numero,
         aproximada: false,
@@ -167,7 +176,7 @@ function resolverFuenteResumen(
     return {
       tipo: 'DIAPOSITIVA',
       etiqueta: hasta ? `Diapositivas ${desde}–${hasta}` : `Desde diapositiva ${desde}`,
-      capsulaId: p.capsulaId,
+      capsulaId: guardada.capsulaId ?? p.capsulaId,
       materialId: guardada.materialId,
       desde,
       hasta,
@@ -353,7 +362,7 @@ export class PreguntasService {
 
   private estadoIa(): { iaDisponible: boolean; iaMotivo: string | null } {
     if (!this.ai || !this.creditos) {
-      return { iaDisponible: false, iaMotivo: 'El servicio de IA no está disponible.' };
+      return { iaDisponible: false, iaMotivo: IA_NO_DISPONIBLE };
     }
     if (!this.aiConfig) {
       return { iaDisponible: true, iaMotivo: null };
@@ -361,10 +370,10 @@ export class PreguntasService {
     try {
       this.aiConfig.read();
       return { iaDisponible: true, iaMotivo: null };
-    } catch (e) {
+    } catch {
       return {
         iaDisponible: false,
-        iaMotivo: e instanceof Error ? e.message : 'La IA no está configurada.',
+        iaMotivo: IA_NO_DISPONIBLE,
       };
     }
   }
@@ -503,6 +512,57 @@ export class PreguntasService {
     const opciones = opcionesValidadas(dto);
     return this.mutar(s, cursoId, dto.version, async (tx) => {
       const ancla = await this.anclaje(tx, cursoId, dto, id);
+      const existente = await tx.pregunta.findFirst({
+        where: { id, capacitacionId: cursoId },
+        include: { capsula: true },
+      });
+
+      let fuenteActualizada: Prisma.InputJsonValue | undefined;
+      if (
+        existente &&
+        existente.origen === 'IA' &&
+        ancla.capsulaId !== existente.capsulaId &&
+        existente.capsula
+      ) {
+        const guardada = leerFuenteGuardada(existente.fuente);
+        if (guardada?.tipo === 'VIDEO') {
+          fuenteActualizada = {
+            ...guardada,
+            ...(guardada.capsulaId ? {} : { capsulaId: existente.capsula.id }),
+            ...(!guardada.materialId && existente.capsula.materialId
+              ? { materialId: existente.capsula.materialId }
+              : {}),
+          } as unknown as Prisma.InputJsonValue;
+        } else if (guardada?.tipo === 'DIAPOSITIVA') {
+          fuenteActualizada = {
+            ...guardada,
+            ...(guardada.capsulaId ? {} : { capsulaId: existente.capsula.id }),
+          } as unknown as Prisma.InputJsonValue;
+        } else if (existente.capsula.tipo === 'VIDEO') {
+          const frag = (existente.capsula.contenido ?? {}) as Partial<Fragmento>;
+          const inicio = existente.segundo ?? frag.inicioSeg ?? 0;
+          fuenteActualizada = {
+            tipo: 'VIDEO',
+            inicioSeg: inicio,
+            finSeg: frag.finSeg ?? inicio,
+            capsulaId: existente.capsula.id,
+            ...(existente.capsula.materialId ? { materialId: existente.capsula.materialId } : {}),
+          } as unknown as Prisma.InputJsonValue;
+        } else if (existente.capsula.tipo === 'DIAPOSITIVAS' && existente.capsula.materialId) {
+          const cont = (existente.capsula.contenido ?? {}) as {
+            desde?: number;
+            hasta?: number | null;
+          };
+          fuenteActualizada = {
+            tipo: 'DIAPOSITIVA',
+            materialId: existente.capsula.materialId,
+            capsulaId: existente.capsula.id,
+            desde: cont.desde ?? 1,
+            hasta: cont.hasta ?? null,
+          } as unknown as Prisma.InputJsonValue;
+        }
+      }
+
       const r = await tx.pregunta.updateMany({
         where: { id, capacitacionId: cursoId },
         data: {
@@ -511,6 +571,8 @@ export class PreguntasService {
           opciones: opciones as unknown as Prisma.InputJsonValue,
           explicacion: dto.explicacion,
           editadaPorHumano: true,
+          revisada: false,
+          ...(fuenteActualizada ? { fuente: fuenteActualizada } : {}),
           ...ancla,
         },
       });
@@ -585,16 +647,66 @@ export class PreguntasService {
       },
     });
     if (!p) throw new NotFoundException('Pregunta no encontrada.');
+    const guardada = leerFuenteGuardada(p.fuente);
     const resumen = resolverFuenteResumen(p, p.capsula);
     const capsulaInfo = p.capsula ? { id: p.capsula.id, titulo: p.capsula.titulo } : null;
 
     if (resumen.tipo === 'VIDEO') {
       const inicioSeg = resumen.inicioSeg ?? 0;
       const finSeg = resumen.finSeg ?? inicioSeg;
-      const frag = (p.capsula?.contenido ?? null) as Fragmento | null;
-      const capInicio = frag?.inicioSeg ?? inicioSeg;
-      const capFin = frag?.finSeg ?? finSeg;
-      const todos = leerSegmentos(p.capsula?.material?.transcripcion);
+      const leerFrag = (c: { tipo?: string; contenido?: Prisma.JsonValue } | null | undefined) => {
+        if (!c || (c.tipo && c.tipo !== 'VIDEO')) return null;
+        const f = (c.contenido ?? null) as Partial<Fragmento> | null;
+        return typeof f?.inicioSeg === 'number' && typeof f?.finSeg === 'number'
+          ? { inicioSeg: f.inicioSeg, finSeg: f.finSeg }
+          : null;
+      };
+      const fragActual = leerFrag(p.capsula);
+      const coincideCapsulaActual =
+        !!p.capsula &&
+        (!p.capsula.tipo || p.capsula.tipo === 'VIDEO') &&
+        (!guardada ||
+          guardada.tipo !== 'VIDEO' ||
+          !guardada.capsulaId ||
+          p.capsula.id === guardada.capsulaId) &&
+        (!guardada ||
+          guardada.tipo !== 'VIDEO' ||
+          !guardada.materialId ||
+          p.capsula.materialId === guardada.materialId) &&
+        (!fragActual || (finSeg > fragActual.inicioSeg && inicioSeg < fragActual.finSeg));
+
+      let capsulaFuente = coincideCapsulaActual ? p.capsula : null;
+      if (!capsulaFuente) {
+        const selectMat = { id: true, renderEstado: true, render: true, transcripcion: true };
+        const capsulasVideo = await this.db.capsula.findMany({
+          where: { capacitacionId: cursoId, tipo: 'VIDEO' },
+          include: { material: { select: selectMat } },
+        });
+        capsulaFuente =
+          (guardada?.tipo === 'VIDEO' && guardada.capsulaId
+            ? capsulasVideo.find((c) => c.id === guardada.capsulaId)
+            : null) ??
+          capsulasVideo.find((c) => {
+            if (
+              guardada?.tipo === 'VIDEO' &&
+              guardada.materialId &&
+              c.materialId !== guardada.materialId
+            ) {
+              return false;
+            }
+            const f = leerFrag(c);
+            return !!f && finSeg > f.inicioSeg && inicioSeg < f.finSeg;
+          }) ??
+          (guardada?.tipo === 'VIDEO' && guardada.materialId
+            ? capsulasVideo.find((c) => c.materialId === guardada.materialId)
+            : null) ??
+          p.capsula;
+      }
+
+      const frag = leerFrag(capsulaFuente);
+      const capInicio = frag ? Math.min(frag.inicioSeg, inicioSeg) : inicioSeg;
+      const capFin = frag ? Math.max(frag.finSeg, finSeg) : finSeg;
+      const todos = leerSegmentos(capsulaFuente?.material?.transcripcion);
       const segmentos = todos
         .filter((seg) => seg.finSeg > capInicio && seg.inicioSeg < capFin)
         .map((seg) => ({
@@ -607,9 +719,11 @@ export class PreguntasService {
         tipo: 'VIDEO',
         etiqueta: resumen.etiqueta,
         aproximada: resumen.aproximada,
-        capsula: capsulaInfo,
+        capsula: capsulaFuente
+          ? { id: capsulaFuente.id, titulo: capsulaFuente.titulo }
+          : capsulaInfo,
         video: {
-          materialId: p.capsula?.materialId ?? '',
+          materialId: capsulaFuente?.materialId ?? resumen.materialId ?? '',
           inicioSeg,
           finSeg,
           segundo: p.segundo,
@@ -621,19 +735,40 @@ export class PreguntasService {
 
     if (resumen.tipo === 'DIAPOSITIVA') {
       const materialId = resumen.materialId ?? p.capsula?.materialId ?? '';
-      const material =
-        p.capsula?.material ??
-        (materialId
+      const mismaCapsulaMaterial =
+        !!p.capsula?.material &&
+        p.capsula.materialId === materialId &&
+        (!guardada ||
+          guardada.tipo !== 'DIAPOSITIVA' ||
+          !guardada.capsulaId ||
+          p.capsula.id === guardada.capsulaId);
+      const material = mismaCapsulaMaterial
+        ? p.capsula!.material
+        : materialId
           ? await this.db.materialCapacitacion.findFirst({
               where: { id: materialId, capacitacionId: cursoId },
               select: { id: true, renderEstado: true, render: true, transcripcion: true },
             })
-          : null);
+          : null;
+      let capsulaDiap = mismaCapsulaMaterial ? capsulaInfo : null;
+      if (!mismaCapsulaMaterial && materialId) {
+        const capsulasSlide = await this.db.capsula.findMany({
+          where: { capacitacionId: cursoId, tipo: 'DIAPOSITIVAS', materialId },
+          select: { id: true, titulo: true },
+        });
+        const encontrada =
+          (guardada?.tipo === 'DIAPOSITIVA' && guardada.capsulaId
+            ? capsulasSlide.find((c) => c.id === guardada.capsulaId)
+            : null) ?? capsulasSlide[0];
+        if (encontrada) capsulaDiap = { id: encontrada.id, titulo: encontrada.titulo };
+      }
       const render =
         material?.renderEstado === 'LISTO' ? (material.render as ManifiestoRender | null) : null;
       const rango = render
         ? paginasCapsula(
-            p.capsula?.contenido ?? { desde: resumen.desde, hasta: resumen.hasta },
+            mismaCapsulaMaterial
+              ? (p.capsula?.contenido ?? { desde: resumen.desde, hasta: resumen.hasta })
+              : { desde: resumen.desde, hasta: resumen.hasta },
             render.paginas,
           )
         : { desde: resumen.desde ?? 1, hasta: resumen.hasta ?? null };
@@ -658,7 +793,7 @@ export class PreguntasService {
         tipo: 'DIAPOSITIVA',
         etiqueta: resumen.etiqueta,
         aproximada: resumen.aproximada,
-        capsula: capsulaInfo,
+        capsula: capsulaDiap,
         diapositiva: {
           materialId,
           numero: resumen.numero ?? null,
@@ -748,7 +883,14 @@ export class PreguntasService {
     if (resumen.tipo === 'VIDEO') {
       const inicio = resumen.inicioSeg ?? 0;
       const fin = resumen.finSeg ?? inicio;
-      const segs = leerSegmentos(p.capsula?.material?.transcripcion).filter(
+      const matVideo =
+        resumen.materialId && p.capsula?.materialId !== resumen.materialId
+          ? await this.db.materialCapacitacion.findFirst({
+              where: { id: resumen.materialId, capacitacionId: cursoId },
+              select: { transcripcion: true },
+            })
+          : p.capsula?.material;
+      const segs = leerSegmentos(matVideo?.transcripcion).filter(
         (seg) => seg.finSeg > inicio && seg.inicioSeg < fin,
       );
       textoFuente =
@@ -757,10 +899,18 @@ export class PreguntasService {
         p.capsula?.descripcion ||
         '';
     } else if (resumen.tipo === 'DIAPOSITIVA') {
+      const materialId = resumen.materialId ?? p.capsula?.materialId ?? '';
+      const matSlide =
+        p.capsula?.material && p.capsula.materialId === materialId
+          ? p.capsula.material
+          : materialId
+            ? await this.db.materialCapacitacion.findFirst({
+                where: { id: materialId, capacitacionId: cursoId },
+                select: { renderEstado: true, render: true },
+              })
+            : null;
       const render =
-        p.capsula?.material?.renderEstado === 'LISTO'
-          ? (p.capsula.material.render as ManifiestoRender | null)
-          : null;
+        matSlide?.renderEstado === 'LISTO' ? (matSlide.render as ManifiestoRender | null) : null;
       textoFuente =
         (await this.textoDiapositivaFuente(
           render,
@@ -788,21 +938,29 @@ export class PreguntasService {
       referencia: id,
     });
 
-    const esquema = PreguntaSchema.refine((preg) => preg.type === 'OPCION_UNICA', {
+    const tipoObjetivo = p.tipo ?? 'OPCION_UNICA';
+    const esquema = PreguntaSchema.refine((preg) => preg.type === tipoObjetivo, {
       path: ['type'],
-      message: 'La pregunta regenerada debe ser de tipo OPCION_UNICA.',
+      message: `La pregunta regenerada debe ser de tipo ${tipoObjetivo}.`,
     });
+    const formatoTipo =
+      tipoObjetivo === 'VERDADERO_FALSO'
+        ? 'Devuelve únicamente un objeto JSON válido con: id, type ("VERDADERO_FALSO"), questionText, options (exactamente 2 objetos: {id: "v", text: "Verdadero"} y {id: "f", text: "Falso"}), correctOptionIds (exactamente 1 id: ["v"] o ["f"]) y explanation.'
+        : tipoObjetivo === 'OPCION_MULTIPLE'
+          ? 'Devuelve únicamente un objeto JSON válido con: id, type ("OPCION_MULTIPLE"), questionText, options (3 a 6 objetos {id, text}), correctOptionIds (al menos 2 ids, dejando al menos 1 opción incorrecta) y explanation.'
+          : 'Devuelve únicamente un objeto JSON válido con: id, type ("OPCION_UNICA"), questionText, options (2 a 6 objetos {id, text}), correctOptionIds (exactamente 1 id) y explanation.';
 
     let nueva;
+    let opciones;
     try {
       nueva = await generarValidado(esquema, async (correcciones) => {
         const messages: AiMessage[] = [
           {
             role: 'system',
             content: [
-              'Eres un evaluador pedagógico en español. Regenera una única pregunta de evaluación de tipo OPCION_UNICA basada exclusivamente en el fragmento fuente.',
+              `Eres un evaluador pedagógico en español. Regenera una única pregunta de evaluación de tipo ${tipoObjetivo} basada exclusivamente en el fragmento fuente.`,
               'No repitas la pregunta anterior ni los enunciados de las preguntas hermanas.',
-              'Devuelve únicamente un objeto JSON válido con: id, type ("OPCION_UNICA"), questionText, options (2 a 6 objetos {id, text}), correctOptionIds (exactamente 1 id) y explanation.',
+              formatoTipo,
               'No agregues texto fuera del JSON.',
             ].join(' '),
           },
@@ -834,9 +992,28 @@ export class PreguntasService {
           timeoutMs: 45_000,
         });
       });
+
+      if (tipoObjetivo === 'VERDADERO_FALSO') {
+        const correcta = nueva.options.find((o) => nueva.correctOptionIds.includes(o.id));
+        const esVerdadera = correcta
+          ? correcta.id.toLowerCase() === 'v' ||
+            correcta.text.trim().toLowerCase().startsWith('verdadero')
+          : true;
+        opciones = opcionesPregunta({ tipo: 'VERDADERO_FALSO', esVerdadera });
+      } else {
+        opciones = opcionesPregunta({
+          tipo: tipoObjetivo,
+          opciones: nueva.options.map((o) => ({
+            texto: o.text,
+            correcta: nueva.correctOptionIds.includes(o.id),
+          })),
+        });
+      }
     } catch (error) {
       if (consumo) await this.creditos.devolver(consumo.id);
-      if (error instanceof ServiceUnavailableException) throw error;
+      if (error instanceof ServiceUnavailableException) {
+        throw new ServiceUnavailableException(IA_NO_DISPONIBLE);
+      }
       if (error instanceof Error && ['AbortError', 'TimeoutError'].includes(error.name)) {
         throw new BadGatewayException('La regeneración excedió el tiempo de espera.');
       }
@@ -845,33 +1022,30 @@ export class PreguntasService {
       );
     }
 
-    const opciones = opcionesPregunta({
-      tipo: 'OPCION_UNICA',
-      opciones: nueva.options.map((o) => ({
-        texto: o.text,
-        correcta: nueva.correctOptionIds.includes(o.id),
-      })),
-    });
-
-    return this.mutar(s, cursoId, dto.version, async (tx) => {
-      const r = await tx.pregunta.updateMany({
-        where: { id, capacitacionId: cursoId },
-        data: {
-          tipo: 'OPCION_UNICA',
-          enunciado: nueva.questionText,
-          opciones: opciones as unknown as Prisma.InputJsonValue,
-          explicacion: nueva.explanation,
-          regeneraciones: { increment: 1 },
-          revisada: false,
-        },
+    try {
+      return await this.mutar(s, cursoId, dto.version, async (tx) => {
+        const r = await tx.pregunta.updateMany({
+          where: { id, capacitacionId: cursoId },
+          data: {
+            tipo: tipoObjetivo,
+            enunciado: nueva.questionText,
+            opciones: opciones as unknown as Prisma.InputJsonValue,
+            explicacion: nueva.explanation,
+            regeneraciones: { increment: 1 },
+            revisada: false,
+          },
+        });
+        if (!r.count) throw new NotFoundException('Pregunta no encontrada.');
       });
-      if (!r.count) throw new NotFoundException('Pregunta no encontrada.');
-    });
+    } catch (error) {
+      if (consumo) await this.creditos.devolver(consumo.id);
+      throw error;
+    }
   }
 
   /** HU-25: marca o desmarca una pregunta como revisada por el creador. */
   async revisar(s: UsuarioSesion, cursoId: string, id: string, revisada: boolean) {
-    await this.curso(s, cursoId);
+    await this.curso(s, cursoId, true);
     const r = await this.db.pregunta.updateMany({
       where: { id, capacitacionId: cursoId },
       data: { revisada },

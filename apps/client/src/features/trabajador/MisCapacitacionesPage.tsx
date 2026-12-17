@@ -36,6 +36,54 @@ import {
 } from './misCapacitaciones'
 import { PlazoCurso } from './PlazoCurso'
 
+function AccionesCertificado({ codigo }: { codigo: string }) {
+  const [descargando, setDescargando] = useState(false)
+  const [error, setError] = useState('')
+
+  async function descargar() {
+    setDescargando(true)
+    setError('')
+    try {
+      const { descargarDesdeLista } = await import('../certificados/descargarDesdeLista')
+      await descargarDesdeLista(codigo)
+    } catch (e) {
+      setError(
+        e instanceof Error && e.message !== 'Failed to fetch'
+          ? e.message
+          : 'No se pudo descargar el certificado. Inténtalo de nuevo.',
+      )
+    } finally {
+      setDescargando(false)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variante="secondary" className="h-11" asChild>
+          <a href={`/certificados/${encodeURIComponent(codigo)}/documento`}>
+            <Eye aria-hidden /> Ver certificado
+          </a>
+        </Button>
+        <Button
+          variante="secondary"
+          className="h-11"
+          cargando={descargando}
+          disabled={descargando}
+          onClick={descargar}
+        >
+          <Download aria-hidden /> {descargando ? 'Preparando PDF…' : 'Descargar PDF'}
+        </Button>
+      </div>
+      {error && (
+        <p role="alert" className="text-[13px] text-ds-danger">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
 const GRUPOS: { estado: EstadoMiCapacitacion; titulo: string; vacio?: string }[] = [
   { estado: 'PENDIENTE', titulo: 'Pendientes' },
   { estado: 'EN_CURSO', titulo: 'En curso' },
@@ -390,16 +438,7 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
                     </td>
                     <td className="px-2 py-3 text-right sm:px-4">
                       {c.certificadoCodigo ? (
-                        <Button
-                          variante="secondary"
-                          className="min-h-9 whitespace-normal px-2 text-[13px] sm:px-4"
-                          asChild
-                        >
-                          <a href={`/certificados/${c.certificadoCodigo}/documento`}>
-                            <Download aria-hidden />
-                            Ver certificado
-                          </a>
-                        </Button>
+                        <AccionesCertificado codigo={c.certificadoCodigo} />
                       ) : (
                         <a
                           href={`${RUTA_PERFIL}#seguridad`}
@@ -746,14 +785,7 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
       )}
       {(c.certificadoCodigo || accion) && (
         <div className="flex flex-wrap gap-2">
-          {c.certificadoCodigo && (
-            <Button variante="secondary" className="h-10" asChild>
-              <a href={`/certificados/${c.certificadoCodigo}/documento`}>
-                <Download aria-hidden />
-                Ver certificado
-              </a>
-            </Button>
-          )}
+          {c.certificadoCodigo && <AccionesCertificado codigo={c.certificadoCodigo} />}
           {accion && (
             <Button
               variante={c.estado === 'PENDIENTE' && !c.urgencia ? 'secondary' : 'primary'}

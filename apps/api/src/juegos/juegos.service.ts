@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import {
   evaluateGame,
+  formatearErrorZod,
   gameContractSchema,
   normalizeEvaluationContent,
   orderGame,
@@ -39,10 +40,7 @@ function entrada<T>(parse: () => T): T {
     return parse();
   } catch (error) {
     if (!(error instanceof z.ZodError)) throw error;
-    const issue = error.issues[0];
-    throw new BadRequestException(
-      [issue.path.join('.'), issue.message].filter(Boolean).join(' · '),
-    );
+    throw new BadRequestException(formatearErrorZod(error));
   }
 }
 
@@ -96,13 +94,13 @@ export class JuegosService {
     if (!revision) throw new NotFoundException('La cápsula aún no tiene un juego para probar.');
     return {
       revisionId: revision.id,
-      payload: publicEvaluationContent(gameContractSchema.parse(revision.contenido)),
+      payload: entrada(() => publicEvaluationContent(gameContractSchema.parse(revision.contenido))),
     };
   }
 
   async vistaPrevia(s: UsuarioSesion, cursoId: string, capsulaId: string, revisionId: string) {
     const contenido = await this.contenidoParaVistaPrevia(s, cursoId, capsulaId, revisionId);
-    return { payload: publicEvaluationContent(contenido) };
+    return { payload: entrada(() => publicEvaluationContent(contenido)) };
   }
 
   async corregirVistaPrevia(
@@ -141,7 +139,7 @@ export class JuegosService {
       throw new NotFoundException(
         'La revisión de este juego ya no está disponible para vista previa.',
       );
-    return gameContractSchema.parse(revision.contenido);
+    return entrada(() => gameContractSchema.parse(revision.contenido));
   }
 
   private editarJuego<T>(
@@ -160,6 +158,10 @@ export class JuegosService {
       if (!curso) throw new NotFoundException('No se encontró la capacitación.');
       if (curso.estado === 'IN_REVIEW')
         throw new ConflictException('Devuelve la capacitación a borrador para modificar el juego.');
+      if (s.rol === 'SUPERVISOR' && curso.estado === 'PUBLISHED')
+        throw new ConflictException(
+          'No puedes modificar el juego de una capacitación publicada. Pide al administrador que la devuelva a revisión.',
+        );
       const capsula = await tx.capsula.findFirst({
         where: { id: capsulaId, capacitacionId: cursoId, tipo: 'JUEGO' },
         select: { id: true, empresaId: true },
@@ -283,7 +285,7 @@ export class JuegosService {
     return {
       titulo: capsula.titulo,
       revisionId: revision.id,
-      payload: publicEvaluationContent(gameContractSchema.parse(revision.contenido)),
+      payload: entrada(() => publicEvaluationContent(gameContractSchema.parse(revision.contenido))),
       ...(desde ? { intento: desde.toISOString() } : {}),
       ...(anterior
         ? { resultadoAnterior: conPasosDeRevision(anterior.resultado, anterior.revision.contenido) }

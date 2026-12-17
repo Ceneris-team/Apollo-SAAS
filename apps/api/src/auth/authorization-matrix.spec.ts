@@ -7,6 +7,7 @@ import { PropuestaIaController } from '../capacitaciones/propuesta-ia.module';
 import { CertificadosConfiguracionController } from '../capacitaciones/certificados-configuracion.controller';
 import { EspaciosController } from '../espacios/espacios.module';
 import { EmpresasController } from '../empresas/empresas.controller';
+import { LogosController } from '../empresas/logos.controller';
 import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
 import { SedesController } from '../sedes/sedes.controller';
 import { CargaUsuariosController } from '../usuarios/carga/carga-usuarios.controller';
@@ -62,6 +63,13 @@ const administrador: EntradaMatriz = {
 const gestoresFirmas: EntradaMatriz = {
   roles: ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA'],
   alcances: { SUPERADMIN: 'PLATAFORMA', ADMINISTRADOR_EMPRESA: 'EMPRESA' },
+};
+const administradorOSupervisorEmpresa: EntradaMatriz = {
+  roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  alcances: {
+    ADMINISTRADOR_EMPRESA: 'EMPRESA',
+    SUPERVISOR: 'EMPRESA',
+  },
 };
 const administradorOSupervisor: EntradaMatriz = {
   roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
@@ -210,6 +218,7 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
+  'LogosController.obtener': publico,
   'CertificadosController.verificar': publico,
   'CertificadosController.documento': {
     roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
@@ -269,24 +278,28 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapacitacionesController.crear': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'CapacitacionesController.editar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'CapacitacionesController.evaluar': administrador,
   'CapacitacionesController.sugerir': administrador,
   'PropuestaIaController.iniciar': administrador,
   'PropuestaIaController.vistaPrevia': administrador,
   'PropuestaIaController.estado': administrador,
-  'CapacitacionesController.generarPaquete': administradorOSupervisor,
-  'CapacitacionesController.estadoPaquete': administradorOSupervisor,
-  'CapacitacionesController.consultarPesosNota': administradorOSupervisor,
-  'CapacitacionesController.guardarPesosNota': administradorOSupervisor,
-  'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
+  'CapacitacionesController.generarPaquete': administradorOSupervisorEmpresa,
+  'CapacitacionesController.estadoPaquete': administradorOSupervisorEmpresa,
+  'CapacitacionesController.consultarPesosNota': administradorOSupervisorEmpresa,
+  'CapacitacionesController.guardarPesosNota': administradorOSupervisorEmpresa,
+  // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).
+  'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'EMPRESA' } },
   'EspaciosController.capacitaciones': {
     roles: ['SUPERVISOR'],
-    alcances: { SUPERVISOR: 'SEDE_AREA' },
+    alcances: { SUPERVISOR: 'EMPRESA' },
   },
-  'EspaciosController.archivos': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
+  'EspaciosController.archivos': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'EMPRESA' } },
   'EspaciosController.abrirArchivo': {
     roles: ['SUPERVISOR'],
-    alcances: { SUPERVISOR: 'SEDE_AREA' },
+    alcances: { SUPERVISOR: 'EMPRESA' },
   },
   // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).
   'EspaciosController.reportes': {
@@ -365,6 +378,7 @@ const controladores = [
   PerfilController,
   VerificacionIdentidadController,
   EmpresasController,
+  LogosController,
   AreasController,
   PuestosController,
   SedesController,

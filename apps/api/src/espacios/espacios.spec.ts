@@ -20,6 +20,7 @@ describe('Alcance de los espacios por rol', () => {
     $transaction: jest.fn((ejecutar: (tx: unknown) => unknown) => ejecutar(prisma)),
     usuario: { findMany: jest.fn().mockResolvedValue([]), count: jest.fn().mockResolvedValue(0) },
     avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
+    capacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     sede: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Lima' }) },
     area: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Operaciones' }) },
     materialCapacitacion: {
@@ -143,6 +144,41 @@ describe('Alcance de los espacios por rol', () => {
     await expect(
       controller.reportePdf(sesion, { pagina: 1, sedeId: 'otra' }),
     ).rejects.toMatchObject({ status: 403 });
+  });
+
+  it('DEF-168: incluye al trabajador asignado que aún no empezó, con 0 % y sin nota', async () => {
+    prisma.avanceCapacitacion.findMany.mockResolvedValueOnce([]);
+    prisma.usuario.findMany.mockResolvedValueOnce([
+      {
+        id: 'trab-1',
+        nombres: 'Ana',
+        apellidos: 'Pérez',
+        puestoId: 'puesto-1',
+        sede: { nombre: 'Lima' },
+        area: { nombre: 'Operaciones' },
+      },
+    ]);
+    prisma.capacitacion.findMany.mockResolvedValueOnce([
+      {
+        id: 'curso-1',
+        titulo: 'Inducción',
+        asignacionesDirectas: [],
+        asignaciones: [{ puestoId: 'puesto-1' }],
+      },
+    ]);
+    const reporte = await controller.reportes(sesion, { pagina: 1 });
+    expect(reporte.items).toEqual([
+      {
+        id: 'trab-1:curso-1',
+        trabajador: 'Ana Pérez',
+        sede: 'Lima',
+        area: 'Operaciones',
+        capacitacion: 'Inducción',
+        nota: null,
+        aprobada: false,
+        avance: 0,
+      },
+    ]);
   });
 
   it('solo firma un archivo listo de una capacitación asignada al equipo', async () => {

@@ -1,5 +1,5 @@
 import { isEmail } from 'class-validator';
-import { DNI_REGEX } from '../dto/crear-usuario.dto';
+import { DNI_REGEX, CE_REGEX } from '../dto/crear-usuario.dto';
 import { elegirUsuarioLibre, normalizar, USUARIO_REGEX } from '../nombre-usuario';
 import { claveNombre, type ClaveColumna } from './columnas';
 
@@ -17,7 +17,7 @@ export interface FilaValida {
   usuario: {
     nombres: string;
     apellidos: string;
-    tipoDocumento: 'DNI';
+    tipoDocumento: 'DNI' | 'CE';
     numeroDocumento: string;
     rol: 'TRABAJADOR' | 'SUPERVISOR';
     sedeId: string;
@@ -86,23 +86,27 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
     else if (apellidos.length > 120) errores.push('Los apellidos admiten hasta 120 caracteres');
 
     const esDni = normalizar(datos.tipoDocumento) === 'dni';
+    const esCe = normalizar(datos.tipoDocumento) === 'ce';
     if (!datos.tipoDocumento.trim()) errores.push('El tipo de documento es obligatorio');
-    else if (!esDni) errores.push('El tipo de documento debe ser DNI');
+    else if (!esDni && !esCe) errores.push('El tipo de documento debe ser DNI o CE');
 
     const numero = normalizarDocumento(datos.numeroDocumento);
     if (!numero) errores.push('El número de documento es obligatorio');
     else if (esDni && !DNI_REGEX.test(numero)) errores.push('El DNI debe tener 8 dígitos');
+    else if (esCe && !CE_REGEX.test(numero))
+      errores.push('El carné de extranjería debe tener entre 9 y 12 caracteres alfanuméricos');
 
     // Documento ya registrado o repetido: la fila se omite (no es un error de datos).
-    if (esDni && DNI_REGEX.test(numero)) {
-      const clave = `DNI:${numero}`;
+    if ((esDni && DNI_REGEX.test(numero)) || (esCe && CE_REGEX.test(numero))) {
+      const clave = `${esDni ? 'DNI' : 'CE'}:${numero}`;
+      const documento = esDni ? 'DNI' : 'carné de extranjería';
       const previa = docsArchivo.get(clave);
       if (ctx.documentos.has(clave)) {
         noCreadas.push({
           fila,
           datos,
           estado: 'OMITIDA',
-          motivo: 'El DNI ya está registrado en tu empresa',
+          motivo: `El ${documento} ya está registrado en tu empresa`,
         });
         continue;
       }
@@ -111,7 +115,7 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
           fila,
           datos,
           estado: 'OMITIDA',
-          motivo: `El DNI se repite en la fila ${previa}; solo se registra la primera`,
+          motivo: `El ${documento} se repite en la fila ${previa}; solo se registra la primera`,
         });
         continue;
       }
@@ -179,7 +183,7 @@ export function validarFilas(filas: FilaLeida[], ctx: Contexto) {
       usuario: {
         nombres,
         apellidos,
-        tipoDocumento: 'DNI',
+        tipoDocumento: esDni ? 'DNI' : 'CE',
         numeroDocumento: numero,
         rol,
         sedeId: sede!.id,

@@ -105,7 +105,7 @@ describe('HU-09: validarFilas', () => {
       }),
       expect.objectContaining({
         fila: 5,
-        motivo: 'El tipo de documento debe ser DNI. El rol debe ser Trabajador o Supervisor',
+        motivo: 'El tipo de documento debe ser DNI o CE. El rol debe ser Trabajador o Supervisor',
       }),
     ]);
   });
@@ -128,6 +128,16 @@ describe('HU-09: validarFilas', () => {
         motivo: 'El DNI se repite en la fila 3; solo se registra la primera',
       }),
     ]);
+  });
+
+  it('acepta CE y deduplica por tipo de documento conservando ceros', () => {
+    const { validas, noCreadas } = validar([
+      { tipoDocumento: 'CE', numeroDocumento: '001234567' },
+      { tipoDocumento: 'CE', numeroDocumento: '001234567' },
+      { tipoDocumento: 'CE', numeroDocumento: '12345678' },
+    ]);
+    expect(validas[0].usuario).toMatchObject({ tipoDocumento: 'CE', numeroDocumento: '001234567' });
+    expect(noCreadas.map(({ estado }) => estado)).toEqual(['OMITIDA', 'ERROR']);
   });
 
   it('aplica las reglas de HU-14 y HU-15: sede, área y puesto disponibles y puesto del área', () => {
