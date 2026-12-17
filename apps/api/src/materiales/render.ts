@@ -3,6 +3,7 @@
 export const EXTENSIONES_RENDER = ['pdf', 'ppt', 'pptx'] as const;
 /** DEF-42: 5120 para ampliar en pantallas de alta densidad. */
 export const ANCHOS_RENDER = [480, 1280, 2560, 5120] as const;
+export const ANCHO_DENSO = 5120;
 /** Anchos de los renders anteriores a DEF-42 (su manifiesto no trae 5120). */
 export const ANCHOS_RENDER_ANTERIOR = [480, 1280, 2560] as const;
 export type AnchoRender = (typeof ANCHOS_RENDER)[number];
@@ -15,14 +16,35 @@ export interface HojaRender {
   ancho: number;
   alto: number;
   lqip: string;
+  /**
+   * DEF-42: esta página tiene la versión de 5120 px. Se decide página por página
+   * (presupuesto del render), así que un documento largo puede traerla solo en
+   * las primeras. Los renders anteriores a DEF-42 no traen el campo: lo deduce
+   * `densaEnHoja` del `anchos` global.
+   */
+  densa?: boolean;
 }
 export interface ManifiestoRender {
   version: 1;
   /** Carpeta en S3 de este render, p. ej. empresas/…/render/<material>/<id>/ */
   prefijo: string;
   paginas: number;
+  /** Unión de los anchos generados; `hojas[n].densa` dice qué páginas traen 5120. */
   anchos: number[];
   hojas: HojaRender[];
+}
+
+/**
+ * DEF-42: ¿esta página tiene la versión de 5120 px? Los renders con `densa` por
+ * hoja lo dicen; los anteriores (y los que la generaron para todas) se deducen de
+ * que 5120 esté entre los anchos del manifiesto.
+ */
+export function densaEnHoja(
+  render: Pick<ManifiestoRender, 'anchos'>,
+  hoja: HojaRender | undefined,
+): boolean {
+  if (!render.anchos.includes(ANCHO_DENSO)) return false;
+  return hoja?.densa ?? true;
 }
 
 /** empresas/e/capacitaciones/c/<material>.pptx → empresas/e/capacitaciones/c/render/<material>/<id>/ */
@@ -57,7 +79,8 @@ export function validarManifiesto(m: unknown): Omit<ManifiestoRender, 'prefijo'>
         h.alto > 0 &&
         typeof h.lqip === 'string' &&
         h.lqip.startsWith('data:image/webp;base64,') &&
-        h.lqip.length < 4000,
+        h.lqip.length < 4000 &&
+        (h.densa === undefined || typeof h.densa === 'boolean'),
     );
   if (!ok) throw new Error('El resultado de la conversión no es válido.');
   return {

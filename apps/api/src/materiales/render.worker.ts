@@ -11,8 +11,10 @@ import { AlmacenMaterial } from './almacen';
 import { motivoSeguro } from './errores';
 import { esFalloInesperado, reportarError } from '../observabilidad/reportar';
 import {
+  ANCHO_DENSO,
   CACHE_IMAGEN,
   claveImagen,
+  densaEnHoja,
   MAX_INTENTOS_RENDER,
   prefijoRender,
   validarManifiesto,
@@ -141,7 +143,10 @@ export class RenderWorker implements OnModuleInit, OnModuleDestroy {
         const prefijo = prefijoRender(m.claveS3, m.id, token.slice(0, 8));
         const subidas: (() => Promise<void>)[] = [];
         for (let n = 1; n <= base.paginas; n++) {
+          // DEF-42: la versión de 5120 px solo existe en las páginas que la generaron.
+          const densa = densaEnHoja(base, base.hojas[n - 1]);
           for (const ancho of base.anchos) {
+            if (ancho === ANCHO_DENSO && !densa) continue;
             subidas.push(() =>
               this.almacen.subir(
                 claveImagen(prefijo, n, ancho),

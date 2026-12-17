@@ -1,0 +1,70 @@
+/*
+ * HU-20 · DEF-160: alto del visor y pantalla completa de respaldo.
+ *
+ * Las reglas que dependen del alto de la ventana (celular en horizontal) y el
+ * respaldo de pantalla completa para iPhone no se pueden escribir con utilidades
+ * de Tailwind sin volverlas ilegibles, así que viven aquí.
+ */
+
+/* Dentro de la ventana del curso el visor ocupa una franja; suelto, toda la pantalla. */
+.visor-diapositivas[data-integrado='true'] {
+  height: clamp(14rem, 42dvh, 29rem);
+}
+
+/*
+ * DEF-160: celular en horizontal (844 × 390). Con el alto fijo de 14 rem al
+ * escenario le quedaban 102 px y la diapositiva salía de 181 × 102 px, además de
+ * caer fuera de la vista inicial. En una ventana baja el visor toma el alto que
+ * haya y las barras se compactan, así que la diapositiva se ve entera y de
+ * inmediato, sin desplazar.
+ */
+@media (max-height: 560px) and (orientation: landscape) {
+  .visor-diapositivas[data-integrado='true'] {
+    height: 100%;
+    min-height: 11rem;
+  }
+
+  .visor-diapositivas[data-integrado='true'] .visor-barra {
+    height: 2.25rem;
+  }
+
+  .visor-diapositivas[data-integrado='true'] .visor-pie {
+    height: 2.75rem;
+  }
+
+  /* El título y el contador sobran cuando el alto es el recurso escaso. */
+  .visor-diapositivas[data-integrado='true'] .visor-barra-titulo {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .visor-diapositivas[data-integrado='true'] .visor-barra-contador {
+    display: none;
+  }
+}
+
+/*
+ * DEF-160: en iPhone (WebKit) `requestFullscreen` no existe para un div, así que
+ * el botón no hacía nada. Cuando el navegador no lo soporta o lo rechaza, el visor
+ * se pone él mismo sobre todo lo demás: respeta las zonas seguras, se queda por
+ * encima de los modales del curso y se sale con el botón de la barra o con Escape.
+ */
+.visor-diapositivas[data-completa='css'] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100vw;
+  border-radius: 0;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Mientras el visor ocupa la pantalla, el resto de la página no se desplaza. */
+body[data-visor-completa='true'] {
+  overflow: hidden;
+  touch-action: none;
+}

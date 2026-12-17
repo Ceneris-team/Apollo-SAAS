@@ -135,6 +135,50 @@
   }
 }
 
+/*
+ * DEF-160: celular en horizontal. El alto es el recurso escaso, así que la columna
+ * de contenido reparte el que hay en vez de desplazarse: el encabezado de la
+ * sección se compacta y la actividad (el visor de diapositivas) se queda con el
+ * resto. Antes la actividad medía 14 rem fijas y quedaba fuera de la vista inicial.
+ */
+@media (max-height: 560px) and (orientation: landscape) {
+  .curso-flotante:has(.curso-rejilla) {
+    height: calc(100dvh - 16px);
+  }
+
+  /* El cromo de la ventana también cede alto: en horizontal es lo que falta. */
+  .curso-flotante > :first-child,
+  .curso-flotante [data-modal-pie] {
+    padding-block: 0.4rem;
+  }
+
+  .curso-flotante [data-modal-cuerpo] {
+    padding-block: 0.5rem;
+    overflow: hidden;
+  }
+
+  .curso-contenido {
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;
+  }
+
+  .curso-contenido > header h2 {
+    font-size: 1rem;
+    line-height: 1.4rem;
+  }
+
+  .curso-contenido > .curso-actividad {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* La etiqueta «Sección n de m» y el aviso no compiten con la diapositiva. */
+  .curso-contenido > header .curso-etiqueta {
+    display: none;
+  }
+}
+
 .curso-flotante.curso-flotante-expandido {
   width: calc(100vw - 8px) !important;
   max-width: calc(100vw - 8px);

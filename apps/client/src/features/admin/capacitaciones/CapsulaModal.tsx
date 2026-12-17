@@ -496,7 +496,8 @@ export function CapsulaModal({
                   <div className="mt-2 flex items-center justify-between gap-3 text-[12px] text-ds-text-secondary">
                     <span>
                       {total
-                        ? `El archivo tiene ${total} ${material.extension === 'pdf' ? 'páginas' : 'diapositivas'}`
+                        ? // DEF-110: «1 página», no «1 páginas» (igual que el resto de conteos).
+                          `El archivo tiene ${cantidad(total, material.extension === 'pdf' ? 'página' : 'diapositiva')}`
                         : 'Aún no se conoce cuántas diapositivas tiene este PPT: la cápsula usará la presentación completa. Cuando termine de prepararse podrás elegir un grupo.'}
                     </span>
                     {total && (

@@ -99,6 +99,53 @@ test('genera cuatro anchos WebP (con 5120, DEF-42), vista previa y texto por pá
   })
 })
 
+test('DEF-42: sin presupuesto para la pasada densa, el documento sale con los anchos de siempre', async () => {
+  await conCarpeta(async (dir) => {
+    const archivo = join(dir, 'original.pdf')
+    await writeFile(archivo, await pdf([[960, 540]]))
+    const m = await renderizar(archivo, 'pdf', join(dir, 'salida'), { presupuestoDenso: 0 })
+    // Igual que un render anterior a DEF-42: el visor amplía con la de 2560.
+    assert.deepEqual(m.anchos, [480, 1280, 2560])
+    assert.equal(m.hojas[0].densa, false)
+    assert.deepEqual([m.hojas[0].ancho, m.hojas[0].alto], [2560, 1440])
+    const archivos = await readdir(join(dir, 'salida', 'paginas'))
+    assert.ok(!archivos.some((n) => n.endsWith('-5120.webp')))
+  })
+})
+
+test('DEF-42: el corte es por página, no por documento: las primeras traen la de 5120 px', async () => {
+  await conCarpeta(async (dir) => {
+    const archivo = join(dir, 'original.pdf')
+    await writeFile(
+      archivo,
+      await pdf([
+        [960, 540],
+        [960, 540],
+        [960, 540],
+      ]),
+    )
+    // Presupuesto mínimo: la primera página entra (el gasto arranca en 0) y las
+    // demás ya no. Antes del arreglo, pasado el corte ninguna página la tenía.
+    const m = await renderizar(archivo, 'pdf', join(dir, 'salida'), { presupuestoDenso: 1 })
+    assert.deepEqual(
+      m.hojas.map((h) => h.densa),
+      [true, false, false],
+    )
+    // La unión de anchos avisa que la densa existe; `densa` dice en qué páginas.
+    assert.deepEqual(m.anchos, [480, 1280, 2560, 5120])
+    assert.deepEqual([m.hojas[0].ancho, m.hojas[0].alto], [5120, 2880])
+    assert.deepEqual([m.hojas[1].ancho, m.hojas[1].alto], [2560, 1440])
+    const archivos = (await readdir(join(dir, 'salida', 'paginas'))).filter((n) =>
+      n.endsWith('-5120.webp'),
+    )
+    assert.deepEqual(archivos, ['1-5120.webp'])
+    // Las páginas sin la densa conservan los anchos de siempre, completos.
+    for (const n of [2, 3])
+      for (const a of [480, 1280, 2560])
+        assert.ok((await readFile(join(dir, 'salida', 'paginas', `${n}-${a}.webp`))).length > 0)
+  })
+})
+
 test('rechaza un PDF dañado con un mensaje claro', async () => {
   await conCarpeta(async (dir) => {
     const archivo = join(dir, 'original.pdf')
