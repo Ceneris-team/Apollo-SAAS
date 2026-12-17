@@ -59,13 +59,13 @@ export function PanelFuentePregunta({
   useEffect(() => {
     const v = videoRef.current
     if (!v || fuente?.tipo !== 'VIDEO' || !fuente.video) return
-    const { inicioSeg, finSeg, segundo } = fuente.video
+    const { inicioSeg, finSeg } = fuente.video
     const alCargar = () => {
-      v.currentTime = segundo ?? inicioSeg
+      v.currentTime = inicioSeg
     }
     const limitar = () => {
       if (v.currentTime < inicioSeg) v.currentTime = inicioSeg
-      if (v.currentTime > finSeg) {
+      if (finSeg > inicioSeg && v.currentTime > finSeg) {
         v.pause()
         v.currentTime = finSeg
       }
@@ -108,9 +108,15 @@ export function PanelFuentePregunta({
             <FileText className="size-5 text-[var(--highlight)]" aria-hidden />
           </span>
           <div>
-            <p className="text-sm font-semibold">Escrita a mano</p>
+            <p className="text-sm font-semibold">
+              {pregunta.origen === 'IA'
+                ? 'Generada por IA · sin fuente registrada'
+                : 'Escrita a mano'}
+            </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--strong-muted)]">
-              Esta pregunta fue redactada manualmente y no tiene un fragmento de IA asociado.
+              {pregunta.origen === 'IA'
+                ? 'Esta pregunta fue creada por la IA, pero no tiene una diapositiva ni un minuto de video de origen registrado.'
+                : 'Esta pregunta fue redactada manualmente y no tiene un fragmento de IA asociado.'}
             </p>
           </div>
         </div>
@@ -121,16 +127,14 @@ export function PanelFuentePregunta({
               <Video className="size-4 text-[var(--highlight)]" aria-hidden />
               <span className="text-sm font-semibold">{fuente.etiqueta}</span>
             </div>
-            {fuente.video.segundo !== null && (
-              <button
-                type="button"
-                onClick={() => saltarAlMinuto(fuente.video!.segundo!)}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--highlight)]"
-              >
-                <Play className="size-3.5" aria-hidden />
-                Ir al minuto {tiempoCorto(fuente.video.segundo)}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => saltarAlMinuto(fuente.video!.inicioSeg)}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--highlight)]"
+            >
+              <Play className="size-3.5" aria-hidden />
+              Ir al minuto {tiempoCorto(fuente.video.inicioSeg)}
+            </button>
           </div>
 
           {fuente.capsula && (
