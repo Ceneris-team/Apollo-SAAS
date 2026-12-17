@@ -29,6 +29,10 @@ import { ResultadoNota } from './ResultadoNota'
 const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
   `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas?consulta=1`
 
+/** HU-46 (DEF-161): repaso del video sin pausas ni registro (curso aprobado o de solo consulta). */
+const rutaVideoConsultaTrabajador = (cursoId: string, capsulaId: string) =>
+  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/video?consulta=1`
+
 type Capsula = CapsulasDeMiCapacitacionDto['capsulas'][number]
 
 const TIPO = {
@@ -522,6 +526,13 @@ function DetalleModulo({
             <a href={rutaVisorTrabajador(cursoId, capsula.id)}>
               <Presentation aria-hidden />
               {hecho ? 'Repasar' : 'Abrir módulo'}
+            </a>
+          </Button>
+        ) : capsula.tipo === 'VIDEO' ? (
+          <Button asChild className="h-12 px-6">
+            <a href={rutaVideoConsultaTrabajador(cursoId, capsula.id)}>
+              <Video aria-hidden />
+              {hecho ? 'Repasar' : 'Ver video'}
             </a>
           </Button>
         ) : null}
