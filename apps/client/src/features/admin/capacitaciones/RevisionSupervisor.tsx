@@ -128,11 +128,7 @@ export function RevisionSupervisor({
             </div>
           )}
           <div className="grid justify-items-start gap-2 border-t border-ds-border pt-5">
-            <Button
-              cargando={ocupado}
-              disabled={datos.faltantes.length > 0}
-              onClick={onEnviar}
-            >
+            <Button cargando={ocupado} disabled={datos.faltantes.length > 0} onClick={onEnviar}>
               {observada ? 'Volver a enviar a revisión' : 'Enviar a revisión'}
             </Button>
             <p className="text-sm text-ds-text-secondary">
