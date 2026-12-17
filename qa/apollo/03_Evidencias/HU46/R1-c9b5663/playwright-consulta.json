@@ -1,0 +1,260 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "qa/apollo/_local/hu46/playwright-consulta.config.cjs",
+      "-g",
+      "CP-834"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\playwright-consulta.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu46",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu46/playwright-work-consulta",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu46",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu46_consulta.spec.cjs"
+        ],
+        "timeout": 100000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\playwright-work-consulta",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46",
+        "testIgnore": [],
+        "testMatch": "qa_hu46_consulta.spec.cjs",
+        "timeout": 100000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5141",
+          "channel": "msedge",
+          "locale": "es-PE",
+          "trace": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU46\\R1-c9b5663\\playwright-consulta",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU46\\R1-c9b5663\\playwright-consulta.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu46_consulta.spec.cjs",
+      "file": "qa_hu46_consulta.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-834 · abre el video en solo_consulta",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5479,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video')) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video')) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs:59:52",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs",
+                      "column": 52,
+                      "line": 59
+                    },
+                    "snippet": " \u001b[90m 57 |\u001b[39m     \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m \u001b[32m'EV-CP-834_'\u001b[39m \u001b[33m+\u001b[39m state\u001b[33m.\u001b[39mlabel)\n \u001b[90m 58 |\u001b[39m     expect(response)\u001b[33m.\u001b[39mtoEqual({ registra\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m\u001b[33m,\u001b[39m preguntas\u001b[33m:\u001b[39m [] })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 59 |\u001b[39m     \u001b[36mawait\u001b[39m expect(player\u001b[33m.\u001b[39mor(page\u001b[33m.\u001b[39mlocator(\u001b[32m'video'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m3000\u001b[39m })\n \u001b[90m    |\u001b[39m                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 60 |\u001b[39m   })\n \u001b[90m 61 |\u001b[39m }\n \u001b[90m 62 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs",
+                        "column": 52,
+                        "line": 59
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video')) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\u001b[22m\n\n\n  57 |     await save(page, 'EV-CP-834_' + state.label)\n  58 |     expect(response).toEqual({ registra: false, preguntas: [] })\n> 59 |     await expect(player.or(page.locator('video'))).toBeVisible({ timeout: 3000 })\n     |                                                    ^\n  60 |   })\n  61 | }\n  62 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs:59:52"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Estado: solo_consulta preguntas: { registra: \u001b[33mfalse\u001b[39m, preguntas: [] } botones de reproducción: \u001b[33m0\u001b[39m videos: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T14:50:06.534Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\playwright-work-consulta\\qa_hu46_consulta-CP-834-·-abre-el-video-en-solo-consulta\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs",
+                    "column": 52,
+                    "line": 59
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8c2b5e2ed9fea8d2631d-a86a1beaf9b0e27d5ecc",
+          "file": "qa_hu46_consulta.spec.cjs",
+          "line": 49,
+          "column": 3
+        },
+        {
+          "title": "CP-834 · abre el video en aprobado",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4793,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video')) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video')) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs:59:52",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs",
+                      "column": 52,
+                      "line": 59
+                    },
+                    "snippet": " \u001b[90m 57 |\u001b[39m     \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m \u001b[32m'EV-CP-834_'\u001b[39m \u001b[33m+\u001b[39m state\u001b[33m.\u001b[39mlabel)\n \u001b[90m 58 |\u001b[39m     expect(response)\u001b[33m.\u001b[39mtoEqual({ registra\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m\u001b[33m,\u001b[39m preguntas\u001b[33m:\u001b[39m [] })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 59 |\u001b[39m     \u001b[36mawait\u001b[39m expect(player\u001b[33m.\u001b[39mor(page\u001b[33m.\u001b[39mlocator(\u001b[32m'video'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m3000\u001b[39m })\n \u001b[90m    |\u001b[39m                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 60 |\u001b[39m   })\n \u001b[90m 61 |\u001b[39m }\n \u001b[90m 62 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs",
+                        "column": 52,
+                        "line": 59
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video')) with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).or(locator('video'))\u001b[22m\n\n\n  57 |     await save(page, 'EV-CP-834_' + state.label)\n  58 |     expect(response).toEqual({ registra: false, preguntas: [] })\n> 59 |     await expect(player.or(page.locator('video'))).toBeVisible({ timeout: 3000 })\n     |                                                    ^\n  60 |   })\n  61 | }\n  62 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs:59:52"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Estado: aprobado preguntas: { registra: \u001b[33mfalse\u001b[39m, preguntas: [] } botones de reproducción: \u001b[33m0\u001b[39m videos: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T14:50:15.219Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\playwright-work-consulta\\qa_hu46_consulta-CP-834-·-abre-el-video-en-aprobado\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46\\qa_hu46_consulta.spec.cjs",
+                    "column": 52,
+                    "line": 59
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8c2b5e2ed9fea8d2631d-c5f0ea71c8359abbc8f9",
+          "file": "qa_hu46_consulta.spec.cjs",
+          "line": 49,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T14:50:05.764Z",
+    "duration": 17597.888000000003,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
