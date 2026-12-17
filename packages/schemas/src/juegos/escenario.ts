@@ -40,8 +40,13 @@ export function validarEscenario(
       return [destino]
     }),
   )
-  if (nodos.every(({ opciones }) => opciones.length < 2)) {
-    agregarError(ctx, ['nodos'], 'El escenario requiere una decisión con al menos dos opciones.')
+  const inicio = indices.get(nodoInicialId)
+  if (inicio !== undefined && nodos[inicio].opciones.length < 2) {
+    agregarError(
+      ctx,
+      ['nodos', inicio, 'opciones'],
+      'El nodo inicial requiere al menos dos opciones.',
+    )
   }
   if (ids.size !== nodos.length || !ids.has(nodoInicialId)) return
 

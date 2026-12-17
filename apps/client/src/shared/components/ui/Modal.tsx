@@ -140,6 +140,7 @@ export function Modal({
       {mostrarCerrar && (
         <IconButton
           etiqueta="Cerrar"
+          data-modal-cerrar
           tamano="sm"
           onClick={onCerrar}
           // DEF-23: en celular y tablet el área táctil llega a 44 × 44 px.

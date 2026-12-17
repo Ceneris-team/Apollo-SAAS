@@ -60,7 +60,7 @@ export interface BuscarUsuariosResponseDto {
 export interface CrearUsuarioRequestDto {
   nombres: string
   apellidos: string
-  tipoDocumento: 'DNI'
+  tipoDocumento: TipoDocumento
   numeroDocumento: string
   usuario: string
   rol: RolAsignable
@@ -80,4 +80,8 @@ export type EditarUsuarioRequestDto = {
   nombres?: string
   apellidos?: string
   email?: string | null
-} & ({ dni: string; numeroDocumentoAnterior: string | null } | { dni?: undefined })
+} & (
+  | { dni: string; ce?: never; numeroDocumentoAnterior: string | null }
+  | { ce: string; dni?: never; numeroDocumentoAnterior: string | null }
+  | { dni?: undefined; ce?: undefined }
+)

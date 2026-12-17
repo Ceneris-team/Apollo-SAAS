@@ -15,6 +15,9 @@ import {
   VerdaderoFalsoSchema,
   fichaCapacitacionIaSchema,
   generarValidado,
+  idsEvaluacionRegistrada,
+  seleccionSchema,
+  seleccionPublicaSchema,
   type Juego,
 } from './index.js'
 
@@ -175,6 +178,7 @@ test('emparejar discrimina texto e imagen y comprueba el número de pares', () =
       ...emparejar.pares[0],
       id,
       izquierda: { tipo: 'texto', texto },
+      derecha: { tipo: 'imagen', url: `https://example.org/${id}.png` },
     }))
     assert.equal(EmparejarSchema.safeParse({ ...emparejar, pares }).success, total === 8)
   }
@@ -188,9 +192,150 @@ test('emparejar discrimina texto e imagen y comprueba el número de pares', () =
 test('rechaza una columna vacía, pares repetidos y escenarios sin decisiones', () => {
   const tarjetas = clasificacion.tarjetas.map((tarjeta) => ({ ...tarjeta, columnaId: 'item-1' }))
   const pares = [...emparejar.pares.slice(0, 2), { ...emparejar.pares[0], id: 'otro' }]
-  assert.equal(ClasificacionSchema.safeParse({ ...clasificacion, tarjetas }).success, false)
-  assert.equal(EmparejarSchema.safeParse({ ...emparejar, pares }).success, false)
-  assert.equal(EscenarioSchema.safeParse({ ...escenario, nodos: [nodo('inicio')] }).success, false)
+  for (const [schema, juego, ruta] of [
+    [ClasificacionSchema, { ...clasificacion, tarjetas }, ['columnas', 1]],
+    [EmparejarSchema, { ...emparejar, pares }, ['pares', 2, 'izquierda']],
+    [EscenarioSchema, { ...escenario, nodos: [nodo('inicio')] }, ['nodos', 0, 'opciones']],
+  ] as const) {
+    for (const esquema of [schema, JuegoSchema]) {
+      const resultado = esquema.safeParse(juego)
+      assert.equal(resultado.success, false)
+      assert.ok(
+        resultado.error.issues.some(({ path }) => JSON.stringify(path) === JSON.stringify(ruta)),
+      )
+    }
+  }
+})
+
+test('emparejar rechaza piezas repetidas de forma independiente aunque sus IDs sean distintos', () => {
+  const [primero, segundo, tercero] = emparejar.pares
+  for (const [lado, par] of [
+    ['izquierda', { ...segundo, izquierda: { tipo: 'texto', texto: '  ELEMENTO   1  ' } }],
+    [
+      'derecha',
+      {
+        ...segundo,
+        derecha: {
+          ...primero.derecha,
+          url: 'https://EXAMPLE.org/item-1.png',
+          textoAlternativo: 'Otro texto',
+        },
+      },
+    ],
+  ] as const) {
+    const resultado = JuegoSchema.safeParse({ ...emparejar, pares: [primero, par, tercero] })
+    assert.equal(resultado.success, false)
+    assert.deepEqual(resultado.error.issues[0].path, ['pares', 1, lado])
+  }
+  assert.equal(
+    EmparejarSchema.safeParse({
+      ...emparejar,
+      pares: [primero, { ...segundo, derecha: { tipo: 'imagen', url: 'inválida' } }, tercero],
+    }).success,
+    false,
+  )
+})
+
+test('escenario exige dos opciones desde el propio inicio aunque un nodo posterior tenga dos', () => {
+  const nodos = [nodo('inicio', 'medio'), nodo('medio', 'fin1', 'fin2'), nodo('fin1'), nodo('fin2')]
+  const resultado = JuegoSchema.safeParse({ ...escenario, nodos })
+  assert.equal(resultado.success, false)
+  assert.deepEqual(resultado.error.issues[0].path, ['nodos', 0, 'opciones'])
+})
+
+test('contratos versionados rechazan piezas duplicadas y clasificación sin asignar todas las columnas', () => {
+  const datos = {
+    templateId: 'match_pairs',
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {
+      opciones: [
+        { id: 'a', texto: 'Casco' },
+        { id: 'b', texto: 'Guantes' },
+      ],
+      items: [
+        {
+          id: 'i1',
+          texto: 'Cabeza',
+          opcionesIds: ['a', 'b'],
+          correctaId: 'a',
+          explanation: 'Motivo',
+        },
+        {
+          id: 'i2',
+          texto: 'Manos',
+          opcionesIds: ['a', 'b'],
+          correctaId: 'b',
+          explanation: 'Motivo',
+        },
+      ],
+    },
+  }
+  const publicar = (juego: typeof datos) => ({
+    ...juego,
+    data: {
+      ...juego.data,
+      items: juego.data.items.map(({ correctaId: _id, explanation: _exp, ...item }) => item),
+    },
+  })
+  assert.equal(seleccionSchema.safeParse(datos).success, true)
+  for (const juego of [
+    {
+      ...datos,
+      data: { ...datos.data, opciones: [datos.data.opciones[0], { id: 'b', texto: ' CASCO ' }] },
+    },
+    {
+      ...datos,
+      data: {
+        ...datos.data,
+        items: [datos.data.items[0], { ...datos.data.items[1], texto: ' cabeza ' }],
+      },
+    },
+  ]) {
+    assert.equal(seleccionSchema.safeParse(juego).success, false)
+    assert.equal(seleccionPublicaSchema.safeParse(publicar(juego)).success, false)
+  }
+  const clasificar = { ...datos, templateId: 'classify_blocks' }
+  assert.equal(seleccionSchema.safeParse(clasificar).success, true)
+  const clasificacionSinCobertura = {
+    ...clasificar,
+    data: {
+      ...clasificar.data,
+      items: clasificar.data.items.map((item) => ({ ...item, correctaId: 'a' })),
+    },
+  }
+  assert.equal(seleccionSchema.safeParse(clasificacionSinCobertura).success, false)
+  assert.deepEqual(idsEvaluacionRegistrada(clasificacionSinCobertura), ['i1', 'i2'])
+  const publico = publicar(clasificar)
+  assert.equal(
+    seleccionPublicaSchema.safeParse({
+      ...publico,
+      data: { ...publico.data, items: publico.data.items.slice(0, 1) },
+    }).success,
+    false,
+  )
+})
+
+test('CP-374: cada defecto activa el reintento y bloquea la persistencia tras dos salidas inválidas', async () => {
+  const casos = [
+    {
+      ...emparejar,
+      pares: [emparejar.pares[0], { ...emparejar.pares[0], id: 'repetido' }, emparejar.pares[2]],
+    },
+    { ...escenario, nodos: [nodo('inicio')] },
+    {
+      ...clasificacion,
+      tarjetas: clasificacion.tarjetas.map((tarjeta) => ({ ...tarjeta, columnaId: 'item-1' })),
+    },
+  ]
+  for (const juego of casos) {
+    const generar = test.mock.fn(async (_correcciones?: string) => JSON.stringify(juego))
+    const guardar = test.mock.fn()
+    await assert.rejects(generarValidado(generar).then(guardar), ErrorGeneracionInvalida)
+    assert.equal(generar.mock.callCount(), 2)
+    assert.ok(generar.mock.calls[1].arguments[0])
+    assert.equal(guardar.mock.callCount(), 0)
+  }
 })
 
 test('verdadero o falso valida los límites de afirmaciones y del temporizador', () => {

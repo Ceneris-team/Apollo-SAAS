@@ -1,4 +1,5 @@
 import type { UsuarioSesion } from '../auth/decoradores';
+import { BadRequestException } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service';
 import { JuegosService } from './juegos.service';
 
@@ -86,6 +87,79 @@ test('entrega solo la proyección pública de una revisión publicada y asignada
     expect.objectContaining({
       where: { capsulaId: 'capsula', empresaId: 'empresa', estado: 'PUBLISHED' },
     }),
+  );
+});
+
+test.each([2, 11])(
+  'DEF-80: guardar %i pasos devuelve 400 en español sin persistir',
+  async (total) => {
+    const { servicio: juegos, db } = servicio();
+    const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+    const steps = Array.from({ length: total }, (_, i) => ({
+      id: `p${i}`,
+      texto: `Paso ${i + 1}`,
+      explanation: 'Motivo',
+    }));
+    await expect(
+      juegos.guardar(autor, 'curso', 'capsula', { ...contenido, data: { steps } }),
+    ).rejects.toMatchObject({
+      message: expect.stringContaining(total < 3 ? 'al menos 3 pasos' : 'como máximo 10 pasos'),
+      status: 400,
+    });
+    expect(db.$queryRaw).not.toHaveBeenCalled();
+    expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+  },
+);
+
+test('rechaza antes de persistir una clasificación sin cobertura y parejas con piezas repetidas', async () => {
+  const { servicio: juegos, db } = servicio();
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  const base = {
+    version: '1.0',
+    config: contenido.config,
+    data: {
+      opciones: [
+        { id: 'a', texto: 'Casco' },
+        { id: 'b', texto: 'Guantes' },
+      ],
+      items: [
+        {
+          id: 'i1',
+          texto: 'Cabeza',
+          opcionesIds: ['a', 'b'],
+          correctaId: 'a',
+          explanation: 'Motivo',
+        },
+        {
+          id: 'i2',
+          texto: 'Manos',
+          opcionesIds: ['a', 'b'],
+          correctaId: 'b',
+          explanation: 'Motivo',
+        },
+      ],
+    },
+  };
+  await expect(
+    juegos.guardar(autor, 'curso', 'capsula', {
+      ...base,
+      templateId: 'classify_blocks',
+      data: { ...base.data, items: base.data.items.map((item) => ({ ...item, correctaId: 'a' })) },
+    }),
+  ).rejects.toBeInstanceOf(BadRequestException);
+  const duplicado = {
+    ...base,
+    templateId: 'match_pairs',
+    data: { ...base.data, opciones: [base.data.opciones[0], { id: 'b', texto: ' casco ' }] },
+  };
+  await expect(juegos.guardar(autor, 'curso', 'capsula', duplicado)).rejects.toBeInstanceOf(
+    BadRequestException,
+  );
+  expect(db.$queryRaw).not.toHaveBeenCalled();
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+  db.juegoRevision.findFirst.mockResolvedValueOnce({ id: revisionId, contenido: duplicado });
+  await expect(juegos.jugar(sesion, 'curso', 'capsula')).rejects.toBeInstanceOf(
+    BadRequestException,
   );
 });
 

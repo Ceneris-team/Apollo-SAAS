@@ -44,14 +44,14 @@ export const COLUMNAS: Columna[] = [
     clave: 'tipoDocumento',
     titulo: 'Tipo de documento',
     obligatoria: true,
-    ayuda: 'DNI.',
+    ayuda: 'DNI o CE.',
     ancho: 18,
   },
   {
     clave: 'numeroDocumento',
     titulo: 'Número de documento',
     obligatoria: true,
-    ayuda: '8 dígitos numéricos.',
+    ayuda: 'DNI: 8 dígitos. CE: 9 a 12 caracteres alfanuméricos. Conserva los ceros iniciales.',
     ancho: 20,
   },
   {

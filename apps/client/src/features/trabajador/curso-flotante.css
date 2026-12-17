@@ -58,6 +58,17 @@
   padding-block: 0.75rem;
 }
 
+.curso-flotante [data-modal-cerrar] {
+  background-color: var(--curso-panel);
+  color: var(--curso-texto);
+  box-shadow: inset 0 0 0 1px var(--curso-borde);
+}
+
+.curso-flotante [data-modal-cerrar]:hover {
+  background-color: var(--curso-activo);
+  color: var(--curso-texto);
+}
+
 .curso-flotante [data-modal-cuerpo] {
   padding-block: 1.25rem;
   overscroll-behavior: contain;

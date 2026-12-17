@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import { normalizeEvaluationContent, z } from '@apollo/schemas';
+import { idsEvaluacionRegistrada, z } from '@apollo/schemas';
 import { Publico, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import {
   asignacionesVigentes,
@@ -749,21 +749,18 @@ export class CierreCursoService {
         const intento = intentos.find(({ revision }) => revision.capsulaId === capsula.id);
         if (!intento) throw new ConflictException(MSJ_JUEGOS_PENDIENTES);
         registro.push(intento.id);
-        const juego = normalizeEvaluationContent(intento.revision.contenido);
-        if (juego.templateId === 'document_viewer') continue;
+        const elementos = idsEvaluacionRegistrada(intento.revision.contenido);
+        if (!elementos) continue;
         const fallos = new Set(
           fallosSchema.parse(intento.resultado).review.map(({ itemId }) => itemId),
         );
-        const elementos = 'steps' in juego.data ? juego.data.steps : juego.data.items;
+        const resultados = elementos.map((id) => !fallos.has(id));
         aportes.push({
           intentoJuegoId: intento.id,
           capsulaId: capsula.id,
-          aciertos: elementos.map(({ id }) => !fallos.has(id)),
+          aciertos: resultados,
         });
-        sumar(
-          capsula.id,
-          elementos.map(({ id }) => !fallos.has(id)),
-        );
+        sumar(capsula.id, resultados);
       }
       // HU-46 (D1): las preguntas del video se califican con el primer intento que
       // registró el servidor en este intento del curso; lo que envíe el navegador no cuenta.

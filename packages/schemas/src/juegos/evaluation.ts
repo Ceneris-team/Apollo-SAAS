@@ -4,31 +4,26 @@ import { ElementoJuegoSchema, IconoJuegoSchema } from './iconos.js'
 import { gameContractSchema, gameTemplateKey } from './gameContract.schema.js'
 import type { GameContract } from './gameContract.schema.js'
 import { scoreGame } from './score.js'
-import { seleccionGame, type RespuestaSeleccion } from './selectionGame.js'
+import { idsSeleccionRegistrada, seleccionGame, type RespuestaSeleccion } from './selectionGame.js'
+import { pasosOrdenSchema } from './orden.js'
 
-const steps = z
-  .array(ElementoJuegoSchema.extend({ explanation: TextoSchema }))
-  .min(3)
-  .max(10)
+const steps = pasosOrdenSchema(ElementoJuegoSchema.extend({ explanation: TextoSchema }))
 export const ordenarContentSchema = z
   .object({
     type: z.literal('ordenar'),
     version: z.literal(1),
     content: z
       .object({
-        steps: z
-          .array(
-            z
-              .object({
-                id: IdSchema,
-                text: TextoSchema.max(200),
-                explanation: TextoSchema,
-                icono: IconoJuegoSchema.optional(),
-              })
-              .strict(),
-          )
-          .min(3)
-          .max(10),
+        steps: pasosOrdenSchema(
+          z
+            .object({
+              id: IdSchema,
+              text: TextoSchema.max(200, 'El texto del paso admite hasta 200 caracteres.'),
+              explanation: TextoSchema,
+              icono: IconoJuegoSchema.optional(),
+            })
+            .strict(),
+        ),
       })
       .strict(),
   })
@@ -44,13 +39,15 @@ const orderSchema = gameContractSchema.extend({
     .superRefine(({ steps }, ctx) => validarIdsUnicos(steps, 'steps', ctx)),
 })
 const orderPublicSchema = orderSchema.extend({
-  data: z.object({ steps: z.array(ElementoJuegoSchema).min(3).max(10) }).strict(),
+  data: z
+    .object({ steps: pasosOrdenSchema(ElementoJuegoSchema) })
+    .strict()
+    .superRefine(({ steps }, ctx) => validarIdsUnicos(steps, 'steps', ctx)),
 })
-const orderAnswer = z
-  .array(IdSchema)
-  .min(3)
-  .max(10)
-  .refine((ids) => new Set(ids).size === ids.length, 'Hay identificadores repetidos.')
+const orderAnswer = pasosOrdenSchema(IdSchema).refine(
+  (ids) => new Set(ids).size === ids.length,
+  'Hay identificadores repetidos.',
+)
 
 const pdfPublicSchema = gameContractSchema
   .extend({
@@ -124,7 +121,7 @@ export const orderGame = {
       },
     }
   },
-  answerSchema(content: z.infer<typeof orderSchema>) {
+  answerSchema(content: z.infer<typeof orderPublicSchema>) {
     const valid = new Set(content.data.steps.map(({ id }) => id))
     return orderAnswer.refine(
       (ids) => ids.length === valid.size && ids.every((id) => valid.has(id)),
@@ -183,7 +180,20 @@ export const evaluationTemplates = {
 } as const
 
 export function getPublicGameSchema(reference: Pick<GameContract, 'templateId' | 'version'>) {
-  return getEvaluationTemplate(reference)?.publicSchema
+  const schema: z.ZodType<GameContract> | undefined = getEvaluationTemplate(reference)?.publicSchema
+  return schema?.refine((content) => content.templateId === reference.templateId, {
+    path: ['templateId'],
+    message: 'La plantilla no coincide con la actividad solicitada.',
+  })
+}
+
+/** Valida respuestas con los datos públicos, sin necesitar las soluciones. */
+export function validatePublicGameAnswer(input: GameContract, submitted: unknown) {
+  if (input.templateId === 'drag_drop_blocks')
+    return orderGame.answerSchema(orderPublicSchema.parse(input)).safeParse(submitted)
+  if (input.templateId === 'document_viewer')
+    return pdfGame.answerSchema(pdfPublicSchema.parse(input)).safeParse(submitted)
+  return seleccionGame.answerSchema(seleccionGame.publicSchema.parse(input)).safeParse(submitted)
 }
 
 export function getEvaluationSchema(
@@ -235,6 +245,23 @@ export function publicEvaluationContent(input: GameContract): GameContract {
     return orderGame.toPublic(orderGame.schema.parse(input))
   if (input.templateId === 'document_viewer') return pdfGame.toPublic(pdfGame.schema.parse(input))
   return seleccionGame.toPublic(seleccionGame.schema.parse(input))
+}
+
+/** Recupera los elementos calificables de una revisión de un intento ya registrado. */
+export function idsEvaluacionRegistrada(input: unknown): string[] | null {
+  const referencia = gameContractSchema.safeParse(input)
+  if (
+    referencia.success &&
+    referencia.data.templateId !== 'drag_drop_blocks' &&
+    referencia.data.templateId !== 'document_viewer'
+  ) {
+    return idsSeleccionRegistrada(input)
+  }
+  const contenido = normalizeEvaluationContent(input)
+  if (contenido.templateId === 'document_viewer') return null
+  return ('steps' in contenido.data ? contenido.data.steps : contenido.data.items).map(
+    ({ id }) => id,
+  )
 }
 
 export function evaluateGame(input: GameContract, submitted: unknown): EvaluatedGame {

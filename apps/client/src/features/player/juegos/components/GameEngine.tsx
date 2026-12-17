@@ -1,6 +1,12 @@
-import { gameContractSchema, gameTemplateKey, getPublicGameSchema } from '@apollo/schemas'
+import {
+  gameContractSchema,
+  formatearErrorZod,
+  gameTemplateKey,
+  getPublicGameSchema,
+  validatePublicGameAnswer,
+} from '@apollo/schemas'
 import type { GameContract } from '@apollo/schemas'
-import { Suspense, useRef } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import type { ComponentType } from 'react'
 import { CargaContenido } from '../../../../shared/components/ui/Carga'
 import { TemplateRegistry } from '../engine/TemplateRegistry'
@@ -22,7 +28,10 @@ export function GameEngine({
   alCambiarBorrador,
 }: GameEngineProps) {
   const envelope = gameContractSchema.safeParse(payload)
-  if (!envelope.success) return <p role="alert">El JSON de la actividad no es válido.</p>
+  if (!envelope.success)
+    return (
+      <p role="alert">El JSON de la actividad no es válido. {formatearErrorZod(envelope.error)}</p>
+    )
 
   const key = gameTemplateKey(envelope.data)
   const schema = getPublicGameSchema(envelope.data)
@@ -34,7 +43,7 @@ export function GameEngine({
   if (!activity.success) {
     return (
       <p role="alert">
-        El contenido de {key} no es válido. Revisa {activity.error.issues[0].path.join('.')}.
+        El contenido de {key} no es válido. {formatearErrorZod(activity.error)}
       </p>
     )
   }
@@ -70,19 +79,48 @@ function GameSession({
   alCambiarBorrador?: (estado: unknown) => void
 }) {
   const submitted = useRef(false)
+  const [error, setError] = useState('')
+  const [reinicio, setReinicio] = useState(0)
   return (
-    <Template
-      data={activity.data}
-      assets={activity.assets}
-      config={activity.config}
-      permitirRetroceder={permitirRetroceder}
-      borrador={borrador}
-      alCambiarBorrador={alCambiarBorrador}
-      onSubmit={(answer) => {
-        if (submitted.current) return
-        submitted.current = true
-        onComplete(answer)
-      }}
-    />
+    <>
+      {error && (
+        <div className="flex flex-wrap items-center gap-2">
+          <p role="alert" className="text-sm text-ds-danger">
+            {error}
+          </p>
+          <button
+            type="button"
+            className="curso-boton"
+            onClick={() => {
+              setError('')
+              setReinicio((actual) => actual + 1)
+              alCambiarBorrador?.(undefined)
+            }}
+          >
+            Reiniciar actividad
+          </button>
+        </div>
+      )}
+      <Template
+        key={reinicio}
+        data={activity.data}
+        assets={activity.assets}
+        config={activity.config}
+        permitirRetroceder={permitirRetroceder}
+        borrador={reinicio ? undefined : borrador}
+        alCambiarBorrador={alCambiarBorrador}
+        onSubmit={(answer) => {
+          if (submitted.current) return
+          const resultado = validatePublicGameAnswer(activity, answer)
+          if (!resultado.success) {
+            setError(formatearErrorZod(resultado.error))
+            return
+          }
+          setError('')
+          submitted.current = true
+          onComplete(resultado.data)
+        }}
+      />
+    </>
   )
 }
