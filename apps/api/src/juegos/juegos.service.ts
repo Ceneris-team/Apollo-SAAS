@@ -9,9 +9,10 @@ import {
   evaluateGame,
   formatearErrorZod,
   gameContractSchema,
-  normalizeEvaluationContent,
+  validarJuegoAutor,
   orderGame,
   publicEvaluationContent,
+  seleccionPublicaSchema,
   z,
 } from '@apollo/schemas';
 import { randomUUID } from 'node:crypto';
@@ -25,6 +26,7 @@ import {
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service';
+import { avanzarTemporizador, type RespuestaTemporizada } from './temporizador-juego';
 
 const intentoSchema = z
   .object({
@@ -168,7 +170,7 @@ export class JuegosService {
   }
 
   async guardar(s: UsuarioSesion, cursoId: string, capsulaId: string, input: unknown) {
-    const contenido = entrada(() => normalizeEvaluationContent(input));
+    const contenido = entrada(() => validarJuegoAutor(input));
     if (contenido.templateId === 'drag_drop_blocks') {
       contenido.data.steps = contenido.data.steps.map((step) => ({ ...step, id: randomUUID() }));
     } else if (contenido.templateId !== 'document_viewer') {
@@ -252,7 +254,7 @@ export class JuegosService {
             permitirRepetirJuegos: true,
             avances: {
               where: { usuarioId: s.id },
-              select: { reiniciadoEn: true },
+              select: { reiniciadoEn: true, completadoEn: true },
               take: 1,
             },
           },
@@ -263,7 +265,7 @@ export class JuegosService {
     return capsula;
   }
 
-  async jugar(s: UsuarioSesion, cursoId: string, capsulaId: string) {
+  async jugar(s: UsuarioSesion, cursoId: string, capsulaId: string, repetir = false) {
     const capsula = await this.capsulaTrabajador(s, cursoId, capsulaId);
     const revision = await this.prisma.juegoRevision.findFirst({
       where: { capsulaId, empresaId: capsula.empresaId, estado: 'PUBLISHED' },
@@ -278,15 +280,150 @@ export class JuegosService {
       capsulaId,
       desde,
     );
+    const payload = entrada(() =>
+      publicEvaluationContent(gameContractSchema.parse(revision.contenido)),
+    );
+    if (payload.templateId === 'true_false') {
+      if (capsula.capacitacion.avances?.[0]?.completadoEn && anterior)
+        return {
+          titulo: capsula.titulo,
+          revisionId: revision.id,
+          payload,
+          ...(desde ? { intento: desde.toISOString() } : {}),
+          resultadoAnterior: anterior.resultado,
+        };
+      return this.prisma.$transaction(async (tx) => {
+        await bloquearIntentoCurso(tx, s.id, cursoId);
+        await bloquearCursoPublicado(tx, cursoId, capsula.empresaId);
+        const ciclo = await this.cicloTemporizado(tx, s.id, cursoId);
+        const ultima = await tx.sesionJuegoTemporizado.findFirst({
+          where: { usuarioId: s.id, empresaId: capsula.empresaId, revisionId: revision.id, ciclo },
+          orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
+        });
+        const calificada = ultima
+          ? await tx.intentoJuego.findUnique({
+              where: {
+                usuarioId_revisionId_clave: {
+                  usuarioId: s.id,
+                  revisionId: revision.id,
+                  clave: ultima.id,
+                },
+              },
+            })
+          : null;
+        if (ultima && !calificada) return this.respuestaSesion(tx, ultima, capsula.titulo, ciclo);
+        if ((anterior || calificada) && (!repetir || !capsula.capacitacion.permitirRepetirJuegos))
+          return {
+            titulo: capsula.titulo,
+            revisionId: revision.id,
+            payload,
+            ...(ciclo ? { intento: ciclo } : {}),
+            resultadoAnterior: calificada?.resultado ?? anterior?.resultado,
+          };
+        const publico = seleccionPublicaSchema.parse(payload);
+        publico.data.segundos ??= 20;
+        const sesion = await tx.sesionJuegoTemporizado.create({
+          data: {
+            empresaId: capsula.empresaId,
+            usuarioId: s.id,
+            revisionId: revision.id,
+            ciclo,
+            payload: publico as Prisma.InputJsonValue,
+            respuestas: [],
+            venceEn: new Date(Date.now() + publico.data.segundos * 1000),
+          },
+        });
+        return this.respuestaSesion(tx, sesion, capsula.titulo, ciclo);
+      });
+    }
     return {
       titulo: capsula.titulo,
       revisionId: revision.id,
-      payload: entrada(() => publicEvaluationContent(gameContractSchema.parse(revision.contenido))),
+      payload,
       ...(desde ? { intento: desde.toISOString() } : {}),
       ...(anterior
         ? { resultadoAnterior: conPasosDeRevision(anterior.resultado, anterior.revision.contenido) }
         : {}),
     };
+  }
+
+  private async cicloTemporizado(tx: Prisma.TransactionClient, usuarioId: string, cursoId: string) {
+    const avance = await tx.avanceCapacitacion.findUnique({
+      where: { usuarioId_capacitacionId: { usuarioId, capacitacionId: cursoId } },
+      select: { reiniciadoEn: true, completadoEn: true },
+    });
+    if (avance?.completadoEn) throw new ConflictException('Este intento de curso ya se cerró.');
+    return avance?.reiniciadoEn?.toISOString() ?? '';
+  }
+
+  private async respuestaSesion(
+    tx: Prisma.TransactionClient,
+    sesion: {
+      id: string;
+      revisionId: string;
+      payload: Prisma.JsonValue;
+      respuestas: Prisma.JsonValue;
+      venceEn: Date | null;
+    },
+    titulo: string,
+    ciclo: string,
+    envio?: RespuestaTemporizada,
+  ) {
+    const ahora = new Date();
+    const estado = avanzarTemporizador(
+      sesion.payload,
+      sesion.respuestas,
+      sesion.venceEn,
+      ahora,
+      envio,
+    );
+    if (estado.cambio)
+      await tx.sesionJuegoTemporizado.update({
+        where: { id: sesion.id },
+        data: { respuestas: estado.respuestas as Prisma.InputJsonValue, venceEn: estado.venceEn },
+      });
+    return {
+      titulo,
+      revisionId: sesion.revisionId,
+      payload: sesion.payload,
+      ...(ciclo ? { intento: ciclo } : {}),
+      temporizador: {
+        id: sesion.id,
+        respuestas: estado.respuestas,
+        venceEn: estado.venceEn?.toISOString() ?? null,
+        serverNow: ahora.toISOString(),
+      },
+    };
+  }
+
+  async responderTemporizado(s: UsuarioSesion, cursoId: string, capsulaId: string, input: unknown) {
+    const { sesionId, itemId, opcionId } = entrada(() =>
+      z
+        .object({
+          sesionId: z.string().uuid(),
+          itemId: z.string(),
+          opcionId: z.string().nullable(),
+        })
+        .strict()
+        .parse(input),
+    );
+    const capsula = await this.capsulaTrabajador(s, cursoId, capsulaId);
+    return this.prisma.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, s.id, cursoId);
+      await bloquearCursoPublicado(tx, cursoId, capsula.empresaId);
+      const ciclo = await this.cicloTemporizado(tx, s.id, cursoId);
+      const sesion = await tx.sesionJuegoTemporizado.findFirst({
+        where: {
+          id: sesionId,
+          usuarioId: s.id,
+          empresaId: capsula.empresaId,
+          ciclo,
+          revision: { capsulaId, estado: 'PUBLISHED' },
+        },
+      });
+      if (!sesion) throw new NotFoundException('El intento temporizado no está disponible.');
+      return this.respuestaSesion(tx, sesion, capsula.titulo, ciclo, { itemId, opcionId });
+    });
   }
 
   private ultimoIntento(
@@ -325,9 +462,9 @@ export class JuegosService {
       where: { id: revisionId, capsulaId, empresaId: capsula.empresaId, estado: 'PUBLISHED' },
     });
     if (!revision) throw new NotFoundException('No se encontró la revisión publicada.');
-    const resultado = entrada(() =>
-      evaluateGame(gameContractSchema.parse(revision.contenido), answer),
-    );
+    const contenido = entrada(() => gameContractSchema.parse(revision.contenido));
+    const resultadoNormal =
+      contenido.templateId === 'true_false' ? null : entrada(() => evaluateGame(contenido, answer));
     const identidad = { usuarioId: s.id, revisionId, clave };
     return this.prisma.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, s.id, cursoId);
@@ -338,6 +475,24 @@ export class JuegosService {
       });
       if (avance?.reiniciadoEn?.toISOString() !== intentoCurso || avance?.completadoEn)
         throw new ConflictException('Este intento ya se cerró o cambió. Vuelve a abrir el curso.');
+      let respuesta = answer;
+      if (contenido.templateId === 'true_false') {
+        const sesion = await tx.sesionJuegoTemporizado.findFirst({
+          where: {
+            id: clave,
+            revisionId,
+            usuarioId: s.id,
+            empresaId: capsula.empresaId,
+            ciclo: intentoCurso ?? '',
+          },
+        });
+        if (!sesion || sesion.venceEn !== null)
+          throw new ConflictException(
+            'Completa todas las afirmaciones del intento temporizado antes de calificar.',
+          );
+        respuesta = sesion.respuestas;
+      }
+      const resultado = resultadoNormal ?? entrada(() => evaluateGame(contenido, respuesta));
       if (!capsula.capacitacion.permitirRepetirJuegos) {
         const anterior = await this.ultimoIntento(
           tx,

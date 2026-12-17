@@ -18,12 +18,13 @@ function ContenidoPieza({ pieza, etiqueta }: { pieza: Pieza; etiqueta: string })
   return pieza.tipo === 'texto' ? (
     <EtiquetaJuego texto={pieza.texto} icono={pieza.icono} />
   ) : (
-    <span className="grid gap-1">
+    <span className="grid min-w-0 gap-2 text-center">
       <img
         src={pieza.url}
         alt=""
         draggable={false}
-        className="h-16 max-w-full object-contain"
+        className="mx-auto h-24 w-full max-w-40 rounded-ds-control bg-ds-bg object-contain sm:h-32"
+        referrerPolicy="no-referrer"
         onError={(event) => {
           event.currentTarget.hidden = true
         }}

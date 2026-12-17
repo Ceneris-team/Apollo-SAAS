@@ -27,6 +27,7 @@ import { cn } from '../../shared/lib/cn'
 import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import { notify } from '../../shared/lib/toast'
 import { CabeceraCapacitacion } from '../admin/capacitaciones/CabeceraCapacitacion'
+import { AmpliarContenidoIa } from '../admin/capacitaciones/AmpliarContenidoIa'
 import { EditorPregunta } from './EditorPregunta'
 import { PanelFuentePregunta } from './PanelFuentePregunta'
 import { TarjetaPregunta } from './TarjetaPregunta'
@@ -344,6 +345,14 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
             </p>
           )}
 
+          {editable && (
+            <AmpliarContenidoIa
+              cursoId={cursoId}
+              modo="PREGUNTAS"
+              onCompletado={cargar}
+              disabled={creandoNueva || editandoInline || ocupado || regenerando}
+            />
+          )}
           {creandoNueva && editable ? (
             <EditorPregunta
               key="nueva"

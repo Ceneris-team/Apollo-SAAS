@@ -32,6 +32,14 @@ const TIPO_TRABAJO = 'GENERAR_PAQUETE_CAPACITACION';
 const MAX_TEXTO_FUENTE = 150_000;
 const MAX_BYTES_TEXTO_DIAPOSITIVAS = 4_000_000;
 const MAX_CAPSULAS = 50;
+export type ModoPaqueteIa = 'COMPLETO' | 'PREGUNTAS' | 'CAPSULAS';
+const claveContenido = (texto: string) =>
+  texto
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
 
 const payloadTrabajoSchema = z
   .object({
@@ -39,6 +47,7 @@ const payloadTrabajoSchema = z
     empresaId: z.string().uuid(),
     capacitacionId: z.string().uuid(),
     usuarioId: z.string().uuid(),
+    modo: z.enum(['COMPLETO', 'PREGUNTAS', 'CAPSULAS']).optional(),
   })
   .strict();
 
@@ -75,7 +84,7 @@ export class PaqueteIaService implements OnModuleInit {
     this.processors.register(TIPO_TRABAJO, (payload) => this.procesar(payload));
   }
 
-  async iniciar(sesion: UsuarioSesion, capacitacionId: string) {
+  async iniciar(sesion: UsuarioSesion, capacitacionId: string, modo: ModoPaqueteIa = 'COMPLETO') {
     const curso = await this.db.capacitacion.findFirst({
       where: filtroCapacitacion(sesion, capacitacionId),
       select: { id: true, empresaId: true, estado: true },
@@ -102,7 +111,12 @@ export class PaqueteIaService implements OnModuleInit {
           where: {
             empresaId: curso.empresaId,
             capacitacionId: curso.id,
-            estado: { in: ['PENDIENTE', 'PROCESANDO', 'COMPLETADO'] },
+            estado: {
+              in:
+                modo === 'COMPLETO'
+                  ? ['PENDIENTE', 'PROCESANDO', 'COMPLETADO']
+                  : ['PENDIENTE', 'PROCESANDO'],
+            },
           },
           orderBy: { actualizadoEn: 'desc' },
           select: { estado: true },
@@ -115,7 +129,12 @@ export class PaqueteIaService implements OnModuleInit {
           );
 
         return tx.generacionPaqueteIa.create({
-          data: { empresaId: curso.empresaId, capacitacionId: curso.id, usuarioId: sesion.id },
+          data: {
+            empresaId: curso.empresaId,
+            capacitacionId: curso.id,
+            usuarioId: sesion.id,
+            ...(modo !== 'COMPLETO' ? { resultado: { modo } } : {}),
+          },
           select: { id: true },
         });
       });
@@ -131,6 +150,7 @@ export class PaqueteIaService implements OnModuleInit {
         empresaId: curso.empresaId,
         capacitacionId: curso.id,
         usuarioId: sesion.id,
+        ...(modo !== 'COMPLETO' ? { modo } : {}),
       });
       await this.db.generacionPaqueteIa.update({
         where: { id: generacion.id },
@@ -160,13 +180,17 @@ export class PaqueteIaService implements OnModuleInit {
       orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
     });
     if (!generacion) return { estado: 'NO_INICIADA' as const };
+    const modo = jsonObjeto(generacion.resultado)?.modo;
     return {
       id: generacion.id,
       estado: generacion.estado,
       motivo: generacion.motivo,
       creadoEn: generacion.creadoEn.toISOString(),
       actualizadoEn: generacion.actualizadoEn.toISOString(),
-      ...(generacion.resultado ? { resultado: generacion.resultado } : {}),
+      ...(modo === 'PREGUNTAS' || modo === 'CAPSULAS' ? { modo } : {}),
+      ...(generacion.estado === 'COMPLETADO' && generacion.resultado
+        ? { resultado: generacion.resultado }
+        : {}),
     };
   }
 
@@ -238,7 +262,30 @@ export class PaqueteIaService implements OnModuleInit {
           usuarioId,
           referencia: generacionId,
         });
-        const paquete = await this.generar(curso.id, empresaId, usuarioId, fuentes);
+        const ampliacion = entrada.modo && entrada.modo !== 'COMPLETO';
+        const existentes = ampliacion
+          ? await Promise.all([
+              this.db.capsula.findMany({
+                where: { capacitacionId, empresaId },
+                select: { titulo: true },
+              }),
+              this.db.pregunta.findMany({
+                where: { capacitacionId, empresaId },
+                select: { enunciado: true },
+              }),
+            ])
+          : undefined;
+        const paquete = await this.generar(
+          curso.id,
+          empresaId,
+          usuarioId,
+          fuentes,
+          entrada.modo,
+          existentes && {
+            capsulas: existentes[0].map((c) => c.titulo),
+            preguntas: existentes[1].map((p) => p.enunciado),
+          },
+        );
         await this.guardarPaquete(entrada, paquete, materiales);
       } catch (error) {
         if (consumo) await this.creditos.devolver(consumo.id);
@@ -352,6 +399,8 @@ export class PaqueteIaService implements OnModuleInit {
     empresaId: string,
     usuarioId: string,
     fuentes: { materialId: string; extension: string; texto: string; metadatos: unknown }[],
+    modo: ModoPaqueteIa = 'COMPLETO',
+    existentes?: { capsulas: string[]; preguntas: string[] },
   ): Promise<PaqueteCapacitacionIa> {
     const esquema = PaqueteCapacitacionIaSchema.superRefine((paquete, contexto) =>
       this.validarReferencias(paquete, fuentes, contexto),
@@ -391,6 +440,14 @@ export class PaqueteIaService implements OnModuleInit {
             })),
           ),
         },
+        ...(existentes
+          ? [
+              {
+                role: 'user' as const,
+                content: `Amplía el contenido existente sin repetirlo. Modo: ${modo}. Propón preguntas nuevas basadas en las fuentes y, si se solicitan cápsulas, temas o enfoques nuevos. Conserva el contrato JSON completo. Contenido que no debes repetir: ${JSON.stringify(existentes)}`,
+              },
+            ]
+          : []),
         ...(correcciones
           ? [
               {
@@ -527,6 +584,43 @@ export class PaqueteIaService implements OnModuleInit {
         select: { id: true, versionCapsulas: true, versionPreguntas: true },
       });
       if (!curso) throw new ConflictException('La capacitación dejó de estar editable.');
+      const soloPreguntas = entrada.modo === 'PREGUNTAS';
+      const ampliacion = soloPreguntas || entrada.modo === 'CAPSULAS';
+      if (ampliacion) {
+        const [capsulas, preguntas] = await Promise.all([
+          tx.capsula.findMany({ where: { capacitacionId: curso.id }, select: { titulo: true } }),
+          tx.pregunta.findMany({
+            where: { capacitacionId: curso.id },
+            select: { enunciado: true },
+          }),
+        ]);
+        const titulos = new Set(capsulas.map((c) => claveContenido(c.titulo)));
+        const enunciados = new Set(preguntas.map((p) => claveContenido(p.enunciado)));
+        const nuevo = (vistos: Set<string>, texto: string) => {
+          const clave = claveContenido(texto);
+          if (vistos.has(clave)) return false;
+          vistos.add(clave);
+          return true;
+        };
+        paquete = {
+          ...paquete,
+          capsulas: paquete.capsulas
+            .filter((c) => soloPreguntas || nuevo(titulos, c.titulo))
+            .map((c) => ({
+              ...c,
+              preguntas: c.preguntas.filter((p) => nuevo(enunciados, p.questionText)),
+            })),
+          juegos: soloPreguntas ? [] : paquete.juegos.filter((j) => nuevo(titulos, j.titulo)),
+        };
+        if (
+          soloPreguntas
+            ? !paquete.capsulas.some((c) => c.preguntas.length)
+            : !paquete.capsulas.length && !paquete.juegos.length
+        )
+          throw new ConflictException(
+            'La IA no propuso contenido nuevo. Intenta con otro material fuente.',
+          );
+      }
       const [capsulasActuales, preguntasActuales] = await Promise.all([
         tx.capsula.count({ where: { capacitacionId: curso.id } }),
         tx.pregunta.count({ where: { capacitacionId: curso.id } }),
@@ -536,7 +630,8 @@ export class PaqueteIaService implements OnModuleInit {
         0,
       );
       if (
-        capsulasActuales + paquete.capsulas.length + paquete.juegos.length > MAX_CAPSULAS ||
+        capsulasActuales + (soloPreguntas ? 0 : paquete.capsulas.length + paquete.juegos.length) >
+          MAX_CAPSULAS ||
         preguntasActuales + nuevasPreguntas > MAX_PREGUNTAS
       )
         throw new ConflictException('No hay espacio suficiente para guardar el paquete generado.');
@@ -548,7 +643,7 @@ export class PaqueteIaService implements OnModuleInit {
           versionPreguntas: curso.versionPreguntas,
         },
         data: {
-          versionCapsulas: { increment: 1 },
+          ...(!soloPreguntas ? { versionCapsulas: { increment: 1 } } : {}),
           ...(nuevasPreguntas ? { versionPreguntas: { increment: 1 } } : {}),
         },
       });
@@ -569,28 +664,30 @@ export class PaqueteIaService implements OnModuleInit {
         const diapositivas =
           jsonObjeto(fuente.metadatos as Prisma.JsonValue | null)?.paginas ??
           jsonObjeto(fuente.metadatos as Prisma.JsonValue | null)?.diapositivas;
-        const creada = await tx.capsula.create({
-          data: {
-            empresaId: entrada.empresaId,
-            capacitacionId: curso.id,
-            materialId: propuesta.materialId,
-            creadoPorId: entrada.usuarioId,
-            generadaPorIa: esVideo,
-            tipo: esVideo ? 'VIDEO' : 'DIAPOSITIVAS',
-            titulo: propuesta.titulo,
-            descripcion: propuesta.resumen,
-            orden: ++ordenCapsula,
-            contenido: (propuesta.video ??
-              (propuesta.diapositivas && {
-                desde: propuesta.diapositivas.desde,
-                hasta:
-                  propuesta.diapositivas.hasta >= Number(diapositivas)
-                    ? null
-                    : propuesta.diapositivas.hasta,
-              })) as Prisma.InputJsonValue,
-          },
-          select: { id: true },
-        });
+        const creada = soloPreguntas
+          ? null
+          : await tx.capsula.create({
+              data: {
+                empresaId: entrada.empresaId,
+                capacitacionId: curso.id,
+                materialId: propuesta.materialId,
+                creadoPorId: entrada.usuarioId,
+                generadaPorIa: esVideo,
+                tipo: esVideo ? 'VIDEO' : 'DIAPOSITIVAS',
+                titulo: propuesta.titulo,
+                descripcion: propuesta.resumen,
+                orden: ++ordenCapsula,
+                contenido: (propuesta.video ??
+                  (propuesta.diapositivas && {
+                    desde: propuesta.diapositivas.desde,
+                    hasta:
+                      propuesta.diapositivas.hasta >= Number(diapositivas)
+                        ? null
+                        : propuesta.diapositivas.hasta,
+                  })) as Prisma.InputJsonValue,
+              },
+              select: { id: true },
+            });
         for (const pregunta of propuesta.preguntas) {
           const segundo =
             propuesta.video && pregunta.videoSecond !== undefined ? pregunta.videoSecond : null;
@@ -641,14 +738,14 @@ export class PaqueteIaService implements OnModuleInit {
             data: {
               empresaId: entrada.empresaId,
               capacitacionId: curso.id,
-              capsulaId: creada.id,
+              capsulaId: creada?.id ?? null,
               creadoPorId: entrada.usuarioId,
               tipo: 'OPCION_UNICA',
               origen: 'IA',
               enunciado: pregunta.questionText,
               opciones: opciones as unknown as Prisma.InputJsonValue,
               explicacion: pregunta.explanation,
-              segundo,
+              segundo: soloPreguntas ? null : segundo,
               orden: ++ordenPregunta,
               ...(fuentePregunta ? { fuente: fuentePregunta } : {}),
             },
@@ -696,7 +793,9 @@ export class PaqueteIaService implements OnModuleInit {
         where: { id: entrada.generacionId },
         data: {
           estado: 'COMPLETADO',
-          resultado: paquete as unknown as Prisma.InputJsonValue,
+          resultado: (ampliacion
+            ? { ...paquete, modo: entrada.modo }
+            : paquete) as unknown as Prisma.InputJsonValue,
           motivo: null,
         },
       });

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ExamenFinalDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import type { RespuestasPantalla } from '../admin/capacitaciones/PantallaCursoPage'
 import { leerRespuesta } from '../../shared/lib/respuestaApi'
@@ -15,41 +15,76 @@ export function ExamenFinal({
   respuestas,
   alResponder,
   alCompletar,
+  alVencer,
+  antesDeAbrir,
 }: {
   cursoId: string
   permitirRetroceder: boolean
   respuestas: RespuestasPantalla
   alResponder: (id: string, respuesta: RespuestasPantalla[string]) => void
   alCompletar: () => void
+  alVencer: () => void
+  antesDeAbrir?: (alSalir?: boolean) => Promise<void>
 }) {
   const [preguntas, setPreguntas] = useState<ExamenFinalDto['preguntas']>()
   const [error, setError] = useState('')
   const [recarga, setRecarga] = useState(0)
   const [indiceElegido, setIndice] = useState<number>()
+  const [limite, setLimite] = useState<number | null>(null)
+  const [restante, setRestante] = useState<number | null>(null)
+  const notificado = useRef(false)
 
   useEffect(() => {
     const control = new AbortController()
-    void apiFetch(`/api/mis-capacitaciones/${cursoId}/examen`, {
-      method: 'POST',
-      signal: control.signal,
-    })
+    // Persiste los módulos completados antes de arrancar el reloj del examen.
+    void Promise.resolve(antesDeAbrir?.(true))
+      .then(() =>
+        apiFetch(`/api/mis-capacitaciones/${cursoId}/examen`, {
+          method: 'POST',
+          signal: control.signal,
+        }),
+      )
       .then(leerRespuesta<ExamenFinalDto>)
       .then((examen) => {
-        if (!control.signal.aborted) setPreguntas(examen.preguntas)
+        if (!control.signal.aborted) {
+          setPreguntas(examen.preguntas)
+          const ms =
+            examen.venceEn && examen.horaServidor
+              ? Math.max(0, Date.parse(examen.venceEn) - Date.parse(examen.horaServidor))
+              : null
+          setLimite(ms === null ? null : performance.now() + ms)
+          setRestante(ms === null ? null : Math.ceil(ms / 1000))
+        }
       })
       .catch((fallo: Error) => {
         if (!control.signal.aborted) setError(fallo.message || 'No se pudo abrir la evaluación.')
       })
     return () => control.abort()
-  }, [cursoId, recarga])
+  }, [cursoId, recarga, antesDeAbrir])
+
+  useEffect(() => {
+    if (limite === null) return
+    const actualizar = () =>
+      setRestante(Math.max(0, Math.ceil((limite - performance.now()) / 1000)))
+    actualizar()
+    const reloj = window.setInterval(actualizar, 250)
+    return () => window.clearInterval(reloj)
+  }, [limite])
+  const vencido = restante === 0
+  useEffect(() => {
+    if (vencido && !notificado.current) {
+      notificado.current = true
+      alVencer()
+    }
+  }, [vencido, alVencer])
 
   const lista = preguntas ?? []
   const respondida = (id: string) => (respuestas[id]?.ids.length ?? 0) > 0
   const cantidadRespondida = lista.filter(({ id }) => respondida(id)).length
   const completo = !!preguntas && cantidadRespondida === lista.length
   useEffect(() => {
-    if (completo) alCompletar()
-  }, [completo, alCompletar])
+    if (completo && !vencido) alCompletar()
+  }, [completo, vencido, alCompletar])
 
   if (error)
     return (
@@ -74,6 +109,14 @@ export function ExamenFinal({
       </p>
     )
 
+  if (vencido)
+    return (
+      <div role="status" className="curso-panel space-y-2">
+        <h3 className="text-lg font-semibold">Tiempo de examen agotado</h3>
+        <p>Se califican las respuestas guardadas hasta el vencimiento.</p>
+      </div>
+    )
+
   const pendiente = lista.findIndex(({ id }) => !respondida(id))
   const indice = indiceElegido ?? (pendiente === -1 ? Math.max(0, lista.length - 1) : pendiente)
   const pregunta = lista[indice]
@@ -82,6 +125,7 @@ export function ExamenFinal({
   const multiple = pregunta.tipo === 'OPCION_MULTIPLE'
 
   function elegir(opcion: string) {
+    if (limite !== null && performance.now() >= limite) return
     const siguiente = !multiple
       ? [opcion]
       : elegidas.includes(opcion)
@@ -94,6 +138,15 @@ export function ExamenFinal({
 
   return (
     <section className="grid gap-4" aria-label="Evaluación final">
+      {restante !== null && (
+        <div
+          role="timer"
+          aria-label="Tiempo restante del examen"
+          className="curso-panel font-semibold tabular-nums"
+        >
+          Tiempo restante · {Math.floor(restante / 60)}:{String(restante % 60).padStart(2, '0')}
+        </div>
+      )}
       <p className="curso-etiqueta">
         Pregunta {indice + 1} de {lista.length}
       </p>

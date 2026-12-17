@@ -20,6 +20,7 @@ describe('Alcance de los espacios por rol', () => {
     $transaction: jest.fn((ejecutar: (tx: unknown) => unknown) => ejecutar(prisma)),
     usuario: { findMany: jest.fn().mockResolvedValue([]), count: jest.fn().mockResolvedValue(0) },
     avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
+    $queryRaw: jest.fn().mockResolvedValue([]),
     sede: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Lima' }) },
     area: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Operaciones' }) },
     materialCapacitacion: {
@@ -85,13 +86,13 @@ describe('Alcance de los espacios por rol', () => {
     await expect(controller.reportes(sesion, { pagina: 1, sedeId: 'otra' })).rejects.toMatchObject({
       status: 403,
     });
-    expect(prisma.avanceCapacitacion.findMany).not.toHaveBeenCalled();
+    expect(prisma.$queryRaw).not.toHaveBeenCalled();
     await controller.reportes(sesion, { pagina: 1 });
-    expect(prisma.avanceCapacitacion.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: { usuario: equipo, capacitacion: { empresaId: 'empresa', estado: 'PUBLISHED' } },
-      }),
-    );
+    const sql = prisma.$queryRaw.mock.calls[0][0];
+    expect(sql.values).toEqual(expect.arrayContaining(['empresa', 'sede', 'area']));
+    expect(sql.sql).toContain('sede_id =');
+    expect(sql.sql).toContain('area_id =');
+    expect(sql.sql).toContain("c.estado = 'PUBLISHED'");
   });
 
   it('HU-12: devuelve el alcance del supervisor con los nombres de su sede y área', async () => {
@@ -109,14 +110,11 @@ describe('Alcance de los espacios por rol', () => {
     ['solo área', { sedeId: null, areaId: 'area' }, { areaId: 'area' }],
   ])('HU-12: un supervisor con %s ve solo a ese grupo', async (_, asignado, filtro) => {
     await controller.reportes({ ...sesion, ...asignado }, { pagina: 1 });
-    expect(prisma.avanceCapacitacion.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: {
-          usuario: { empresaId: 'empresa', ...filtro, rol: 'TRABAJADOR' },
-          capacitacion: { empresaId: 'empresa', estado: 'PUBLISHED' },
-        },
-      }),
-    );
+    const consulta = prisma.$queryRaw.mock.calls[0][0];
+    expect(consulta.values).toEqual(expect.arrayContaining(['empresa', ...Object.values(filtro)]));
+    expect(consulta.sql).toContain("rol = 'TRABAJADOR'");
+    expect(consulta.sql.includes('AND sede_id =')).toBe('sedeId' in filtro);
+    expect(consulta.sql.includes('AND area_id =')).toBe('areaId' in filtro);
   });
 
   it('HU-12: sin sede ni área el supervisor no ve a nadie ni lee avances', async () => {
@@ -130,7 +128,51 @@ describe('Alcance de los espacios por rol', () => {
     await expect(controller.reportePdf(sinAlcance, { pagina: 1 })).rejects.toMatchObject({
       status: 403,
     });
-    expect(prisma.avanceCapacitacion.findMany).not.toHaveBeenCalled();
+    expect(prisma.$queryRaw).not.toHaveBeenCalled();
+  });
+
+  it('incluye asignaciones vencidas sin avance y aplica el mismo filtro en PDF', async () => {
+    const fila = {
+      id: 'trabajador:curso',
+      trabajador: 'Ana',
+      sede: 'Lima',
+      area: 'Operaciones',
+      capacitacion: 'Inducción',
+      tieneAvance: false,
+      capsulasCompletadas: 0,
+      mejorNota: null,
+      intentosUsados: 0,
+      iniciadoEn: null,
+      notaMinima: 14,
+      intentos: 3,
+      totalCapsulas: 4,
+      fechaLimite: '2000-01-01',
+    };
+    prisma.$queryRaw.mockResolvedValueOnce([fila]);
+    const r = await controller.reportes(sesion, { pagina: 1, estado: 'VENCIDA' });
+    expect(r.items).toEqual([
+      expect.objectContaining({
+        id: 'trabajador:curso',
+        estado: 'PENDIENTE',
+        avance: 0,
+        nota: null,
+        urgencia: 'VENCIDA',
+        fechaLimite: '2000-01-01',
+        aprobada: false,
+      }),
+    ]);
+    const sql = prisma.$queryRaw.mock.calls[0][0].sql;
+    expect(sql).toContain('JOIN asignaciones_capacitacion');
+    expect(sql).toContain('JOIN asignaciones_trabajador');
+    expect(sql).toContain('LEFT JOIN avances_capacitacion');
+    expect(sql).toContain('GROUP BY usuario_id, capacitacion_id');
+    expect(sql).toContain('WHERE f.fecha_limite <');
+    prisma.$queryRaw.mockResolvedValueOnce([fila]);
+    await controller.reportePdf(sesion, { pagina: 1, estado: 'VENCIDA' });
+    expect(documentosPdf.reporte).toHaveBeenCalledWith(r.items, 1, {
+      sede: 'Lima',
+      area: 'Operaciones',
+    });
   });
 
   it('genera el PDF solo para el alcance autorizado del reporte', async () => {

@@ -12,10 +12,11 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { Type } from 'class-transformer';
-import { IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
+import { IsIn, IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
-import { porcentaje } from '../mis-capacitaciones/politica';
+import { hoyEnPeru } from '../sedes/hoy-en-peru';
+import { consultaFormacion, filaFormacion, type FilaFormacionBD } from './reportes-formacion';
 import { AlmacenMaterial } from '../materiales/almacen';
 import { MaterialesModule } from '../materiales/materiales.module';
 import { DocumentosPdfModule } from '../documentos-pdf/documentos-pdf.module';
@@ -37,6 +38,10 @@ class ReporteDto extends PaginaDto {
   @IsOptional()
   @IsUUID()
   areaId?: string;
+
+  @IsOptional()
+  @IsIn(['VENCIDA'])
+  estado?: 'VENCIDA';
 }
 
 const POR_PAGINA = 25;
@@ -186,6 +191,7 @@ export class EspaciosController {
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
   @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @Get('reportes')
+  @Header('Cache-Control', 'private, no-store')
   async reportes(@UsuarioActual() sesion: UsuarioSesion, @Query() consulta: ReporteDto) {
     // Sin sede ni área no hay equipo que mostrar: la pantalla explica qué pedir.
     if (sesion.rol === 'SUPERVISOR' && !sesion.sedeId && !sesion.areaId)
@@ -234,44 +240,12 @@ export class EspaciosController {
 
   private async obtenerReportes(sesion: UsuarioSesion, consulta: ReporteDto) {
     const usuario = alcance(sesion, consulta);
-    const filas = await this.prisma.avanceCapacitacion.findMany({
-      where: { usuario, capacitacion: { empresaId: usuario.empresaId, estado: 'PUBLISHED' } },
-      select: {
-        id: true,
-        capsulasCompletadas: true,
-        mejorNota: true,
-        usuario: {
-          select: {
-            nombres: true,
-            apellidos: true,
-            sede: { select: { nombre: true } },
-            area: { select: { nombre: true } },
-          },
-        },
-        capacitacion: {
-          select: { titulo: true, notaMinima: true, _count: { select: { capsulas: true } } },
-        },
-      },
-      orderBy: [{ actualizadoEn: 'desc' }, { id: 'asc' }],
-      skip: (consulta.pagina - 1) * POR_PAGINA,
-      take: POR_PAGINA + 1,
-    });
+    const hoy = hoyEnPeru();
+    const filas = await this.prisma.$queryRaw<FilaFormacionBD[]>(
+      consultaFormacion(usuario, hoy, consulta.pagina, POR_PAGINA, consulta.estado === 'VENCIDA'),
+    );
     return pagina(
-      filas.map((fila) => {
-        const aprobada = fila.mejorNota !== null && fila.mejorNota >= fila.capacitacion.notaMinima;
-        return {
-          id: fila.id,
-          trabajador: `${fila.usuario.nombres} ${fila.usuario.apellidos}`,
-          sede: fila.usuario.sede?.nombre ?? null,
-          area: fila.usuario.area?.nombre ?? null,
-          capacitacion: fila.capacitacion.titulo,
-          nota: fila.mejorNota,
-          aprobada,
-          avance: aprobada
-            ? 100
-            : porcentaje(fila.capsulasCompletadas, fila.capacitacion._count.capsulas),
-        };
-      }),
+      filas.map((fila) => filaFormacion(fila, hoy)),
       consulta.pagina,
     );
   }

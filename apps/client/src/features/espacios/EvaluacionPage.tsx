@@ -23,6 +23,8 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
     // HU-53: vacío = todas las preguntas del banco en cada intento.
     const cantidad = String(datos.get('preguntas') ?? '').trim()
     const preguntasEvaluacion = cantidad ? Number(cantidad) : null
+    const tiempo = String(datos.get('tiempo') ?? '').trim()
+    const tiempoExamenMinutos = tiempo ? Number(tiempo) : null
     // HU-54: intentos por trabajador y horas de espera entre ellos (0: sin espera).
     const intentos = Number(datos.get('intentos'))
     const esperaIntentosHoras = Number(datos.get('espera') || 0)
@@ -34,7 +36,13 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
         await apiFetch(`/api/capacitaciones/${curso.id}/evaluacion`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ notaMinima, preguntasEvaluacion, intentos, esperaIntentosHoras }),
+          body: JSON.stringify({
+            notaMinima,
+            preguntasEvaluacion,
+            intentos,
+            esperaIntentosHoras,
+            tiempoExamenMinutos,
+          }),
         }),
       )
       setExito(true)
@@ -88,6 +96,22 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
             onChange={() => setExito(false)}
           />
         </Field>
+        <Field id={`tiempo-${curso.id}`} label="Tiempo de examen (minutos)">
+          <input
+            id={`tiempo-${curso.id}`}
+            name="tiempo"
+            type="number"
+            min={1}
+            max={480}
+            step={1}
+            placeholder="Sin límite"
+            readOnly={!editable}
+            disabled={guardando}
+            defaultValue={curso.tiempoExamenMinutos ?? ''}
+            className={`${claseControl} w-32`}
+            onChange={() => setExito(false)}
+          />
+        </Field>
         <Field id={`intentos-${curso.id}`} label="Intentos permitidos">
           <input
             id={`intentos-${curso.id}`}
@@ -137,6 +161,10 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
       <p id={`preguntas-ayuda-${curso.id}`} className="text-sm text-ds-text-secondary">
         En cada intento se sortean esas preguntas del banco, distintas a las del intento anterior
         cuando el banco alcanza. Déjalo vacío para usar todas, en otro orden.
+      </p>
+      <p className="text-sm text-ds-text-secondary">
+        El tiempo comienza al abrir la evaluación final y continúa aunque se cierre la página. Si
+        vence, se califican las respuestas guardadas. Déjalo vacío para no limitar el tiempo.
       </p>
       <p id={`espera-ayuda-${curso.id}`} className="text-sm text-ds-text-secondary">
         Al agotar los intentos el trabajador ya no puede rendir la evaluación. Tras un intento

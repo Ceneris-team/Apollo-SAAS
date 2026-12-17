@@ -84,13 +84,20 @@ export class CapacitacionesService {
     id: string,
     notaMinima: number,
     preguntasEvaluacion?: number | null,
-    reintentos: { intentos?: number; esperaIntentosHoras?: number } = {},
+    reintentos: {
+      intentos?: number;
+      esperaIntentosHoras?: number;
+      tiempoExamenMinutos?: number | null;
+    } = {},
   ) {
     if (sesion.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
     const where = { id, empresaId: this.empresa(sesion) };
     const data = {
       notaMinima,
       ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}),
+      ...(reintentos.tiempoExamenMinutos !== undefined
+        ? { tiempoExamenMinutos: reintentos.tiempoExamenMinutos }
+        : {}),
       ...(reintentos.intentos !== undefined ? { intentos: reintentos.intentos } : {}),
       ...(reintentos.esperaIntentosHoras !== undefined
         ? { esperaIntentosHoras: reintentos.esperaIntentosHoras }

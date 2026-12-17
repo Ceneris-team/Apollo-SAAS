@@ -9,25 +9,13 @@ const examples = {
   orden: normalizeEvaluationContent({
     ...fixtures.orden,
     data: {
-      steps: [...fixtures.orden.data.pasos]
-        .sort((a, b) => a.posicion - b.posicion)
-        .map(({ id, texto }, index) => ({
-          id,
-          texto,
-          icono: ['power', 'lock', 'zap-off'][index],
-          explanation: [
-            'Primero detén el equipo para evitar que siga operando.',
-            'El bloqueo impide que otra persona reactive la energía.',
-            'Al final, verifica que el equipo quedó desenergizado.',
-          ][index],
-        })),
+      steps: fixtures.orden.data.steps.map((step, index) => ({
+        ...step,
+        icono: ['power', 'lock', 'zap-off'][index],
+      })),
     },
   }),
-  documento: normalizeEvaluationContent({
-    ...fixtures.documento,
-    assets: { guia: '/guia-bloqueo.pdf' },
-    data: { ...fixtures.documento.data, pages: 2 },
-  }),
+  documento: normalizeEvaluationContent(fixtures.documento),
   parejas: normalizeEvaluationContent({
     templateId: 'match_pairs',
     version: '1.0',

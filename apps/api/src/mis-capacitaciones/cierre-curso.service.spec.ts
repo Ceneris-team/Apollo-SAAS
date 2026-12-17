@@ -173,6 +173,7 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
     puntoGuardadoEn: null,
     // HU-53: el intento nuevo sortea su propia evaluación final.
     examen: Prisma.DbNull,
+    examenVenceEn: null,
   });
   // HU-45: el intento nuevo pide volver a ver los videos completos.
   expect(tx.avanceCapsula.deleteMany).toHaveBeenCalledWith({
@@ -192,6 +193,7 @@ test('el reintento conserva el límite usado y la reactivación restaura el cupo
     }),
   );
   expect(tx.avanceCapacitacion.upsert.mock.calls[1][0].update).toEqual({
+    examenVenceEn: null,
     reiniciadoEn: expect.any(Date),
     iniciadoEn: null,
     completadoEn: null,
@@ -1069,6 +1071,61 @@ describe('HU-53: evaluación final con preguntas al azar', () => {
       [id(2), ['si', 'no']],
     ]);
     expect(upsert).not.toHaveBeenCalled();
+  });
+
+  test('el examen cronometrado conserva el vencimiento al volver a abrirlo', async () => {
+    const examen = {
+      intento: intento.toISOString(),
+      version: 7,
+      preguntas: [{ id: id(1), opciones: ['si', 'no'] }],
+      venceEn: '2026-12-17T15:00:00.000Z',
+    };
+    const { servicio, upsert } = preparar({ reiniciadoEn: intento, intentosUsados: 0, examen });
+    await expect(servicio.abrirExamen(trabajador, 'curso')).resolves.toMatchObject({
+      venceEn: examen.venceEn,
+      horaServidor: expect.any(String),
+    });
+    expect(upsert).not.toHaveBeenCalled();
+  });
+
+  test('al vencer califica lo guardado y rechaza las respuestas nuevas aunque sean correctas', async () => {
+    const examen = {
+      intento: intento.toISOString(),
+      version: 7,
+      preguntas: [
+        { id: id(1), opciones: ['si', 'no'] },
+        { id: id(2), opciones: ['si', 'no'] },
+      ],
+      venceEn: new Date(Date.now() - 1_000).toISOString(),
+    };
+    const { servicio, tx, upsert } = preparar({ reiniciadoEn: intento, intentosUsados: 0, examen });
+    tx.eventoAprendizaje.findMany.mockImplementation(async ({ where }) =>
+      where.tipo === 'RESPUESTA_PREGUNTA'
+        ? [
+            {
+              id: 'guardada',
+              preguntaId: id(1),
+              opcionesElegidas: ['si'],
+              correcta: true,
+              versionPreguntas: 7,
+              datos: { version: '2:7' },
+            },
+          ]
+        : [],
+    );
+    await expect(
+      servicio.finalizar(trabajador, 'curso', {
+        version: '2:7',
+        intento: intento.toISOString(),
+        secciones: [VIDEO],
+        respuestas: { [id(2)]: ['si'] },
+      }),
+    ).resolves.toMatchObject({ nota: 10, aprobada: false, vencido: true, puedeReintentar: true });
+    expect(upsert.mock.calls[0][0].update).toMatchObject({
+      examen: { vencido: true },
+      intentosUsados: 1,
+      completadoEn: expect.any(Date),
+    });
   });
 
   test('CA2: el intento nuevo evita las preguntas del intento anterior', async () => {

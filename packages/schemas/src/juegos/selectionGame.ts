@@ -14,28 +14,48 @@ const referencia = gameContractSchema.extend({
   templateId: z.enum(templateIdsSeleccion),
   version: z.literal('1.0'),
 })
+const elementoSeleccion = ElementoJuegoSchema.extend({
+  imagenUrl: z
+    .string()
+    .trim()
+    .max(2048)
+    .refine((url) => {
+      if (/\s|\\/.test(url)) return false
+      if (url.startsWith('/') && !url.startsWith('//')) return true
+      const parsed = URL.parse(url)
+      return (
+        !!parsed &&
+        ['https:', 'http:'].includes(parsed.protocol) &&
+        !parsed.username &&
+        !parsed.password
+      )
+    }, 'Usa una URL de imagen HTTP(S) o una ruta local absoluta.')
+    .optional(),
+})
 const datos = z
   .object({
-    opciones: z.array(ElementoJuegoSchema).min(2).max(24),
+    opciones: z.array(elementoSeleccion).min(2).max(24),
     segundos: z.number().int().min(5).max(120).optional(),
   })
   .strict()
-const itemPublico = ElementoJuegoSchema.extend({ opcionesIds: z.array(IdSchema).min(2).max(24) })
+const itemPublico = elementoSeleccion.extend({ opcionesIds: z.array(IdSchema).min(2).max(24) })
 function validarEstructuraSeleccion(
   {
     templateId,
     data,
   }: {
     templateId: (typeof templateIdsSeleccion)[number]
-    data: { opciones: z.infer<typeof ElementoJuegoSchema>[]; items: z.infer<typeof itemPublico>[] }
+    data: { opciones: z.infer<typeof elementoSeleccion>[]; items: z.infer<typeof itemPublico>[] }
   },
   ctx: z.RefinementCtx,
 ) {
   if (templateId === 'match_pairs') {
     for (const campo of ['items', 'opciones'] as const) {
       const vistos = new Set<string>()
-      data[campo].forEach(({ texto }, indice) => {
-        const clave = claveTexto(texto)
+      data[campo].forEach(({ texto, imagenUrl }, indice) => {
+        const clave = imagenUrl
+          ? `imagen:${URL.parse(imagenUrl)?.href ?? imagenUrl}`
+          : `texto:${claveTexto(texto)}`
         if (vistos.has(clave))
           agregarError(
             ctx,
@@ -176,10 +196,11 @@ export const seleccionGame = {
         ...(data.segundos === undefined ? {} : { segundos: data.segundos }),
         opciones: mezclar(data.opciones),
         items: mezclar(
-          data.items.map(({ id, texto, icono, opcionesIds }) => ({
+          data.items.map(({ id, texto, icono, imagenUrl, opcionesIds }) => ({
             id,
             texto,
             ...(icono && { icono }),
+            ...(imagenUrl && { imagenUrl }),
             opcionesIds: mezclar(opcionesIds),
           })),
         ),

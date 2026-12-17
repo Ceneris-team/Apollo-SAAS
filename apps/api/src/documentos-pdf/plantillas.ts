@@ -19,6 +19,9 @@ export interface FilaReportePdf {
   nota: number | null;
   aprobada: boolean;
   avance: number;
+  estado?: 'PENDIENTE' | 'EN_CURSO' | 'SIN_INTENTOS' | 'APROBADA';
+  fechaLimite?: string | null;
+  urgencia?: 'VENCIDA' | 'HOY' | 'PRONTO' | null;
 }
 
 export function urlVerificacionCertificado(publicUrl: string, codigo: string) {
@@ -133,7 +136,8 @@ export function plantillaReporte(
         <td>${escaparHtml(fila.area ?? '—')}</td>
         <td>${escaparHtml(fila.capacitacion)}</td>
         <td>${fila.nota === null ? '—' : `${fila.nota} / 20`}</td>
-        <td>${fila.aprobada ? 'Aprobada' : 'En progreso'}</td>
+        <td>${fila.urgencia === 'VENCIDA' ? '<strong class="vencida">Vencida</strong><br>' : ''}${fila.aprobada ? 'Aprobada' : fila.estado === 'PENDIENTE' ? 'Sin empezar' : fila.estado === 'SIN_INTENTOS' ? 'Sin intentos' : 'En progreso'}</td>
+        <td>${fila.fechaLimite ? escaparHtml(fila.fechaLimite.split('-').reverse().join('/')) : '-'}</td>
         <td>${fila.aprobada ? 100 : Math.round(fila.avance)}%</td>
       </tr>`,
     )
@@ -159,6 +163,7 @@ export function plantillaReporte(
     th { background: #eaf4f8; color: #07587d; font-size: 10px; text-transform: uppercase; }
     tr { break-inside: avoid; }
     .vacio { padding: 12mm; color: #536b7d; text-align: center; }
+    .vencida { color: #a12626; }
     footer { margin-top: 7mm; color: #536b7d; font-size: 10px; text-align: right; }
   </style>
 </head>
@@ -166,8 +171,8 @@ export function plantillaReporte(
   <h1>Reporte de formación</h1>
   <p class="fecha">${limite ? `${escaparHtml(limite)} · ` : ''}Página ${pagina} · Generado el ${escaparHtml(fecha)}</p>
   <table>
-    <thead><tr><th>Trabajador</th><th>Sede</th><th>Área</th><th>Capacitación</th><th>Nota</th><th>Estado</th><th>Avance</th></tr></thead>
-    <tbody>${filasHtml || '<tr><td class="vacio" colspan="7">No hay avances para los filtros seleccionados.</td></tr>'}</tbody>
+    <thead><tr><th>Trabajador</th><th>Sede</th><th>Área</th><th>Capacitación</th><th>Nota</th><th>Estado</th><th>Fecha límite</th><th>Avance</th></tr></thead>
+    <tbody>${filasHtml || '<tr><td class="vacio" colspan="8">No hay capacitaciones para los filtros seleccionados.</td></tr>'}</tbody>
   </table>
   <footer>Apollo · Reporte generado desde la plataforma</footer>
 </body>

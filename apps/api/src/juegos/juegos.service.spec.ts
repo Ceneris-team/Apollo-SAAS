@@ -29,6 +29,7 @@ function servicio() {
   let intento: { id: string; resultado: unknown } | undefined;
   const intentoJuego = {
     findFirst: jest.fn(),
+    findUnique: jest.fn().mockResolvedValue(null),
     createMany: jest.fn(async ({ data }: { data: { resultado: unknown } }) => {
       if (intento) return { count: 0 };
       intento = { id: 'intento', resultado: data.resultado };
@@ -37,6 +38,11 @@ function servicio() {
     findUniqueOrThrow: jest.fn(async () => intento),
   };
   const delegates = {
+    sesionJuegoTemporizado: {
+      findFirst: jest.fn().mockResolvedValue(null),
+      create: jest.fn(),
+      update: jest.fn(),
+    },
     eventoAprendizaje: { create: jest.fn() },
     $queryRaw: jest.fn().mockResolvedValue([{ estado: 'DRAFT' }]),
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null) },
@@ -70,6 +76,57 @@ function servicio() {
   };
   return { servicio: new JuegosService(db as unknown as PrismaService), db, intentoJuego };
 }
+
+const contenidoTemporizado = {
+  templateId: 'true_false',
+  version: '1.0',
+  config: contenido.config,
+  data: {
+    segundos: 20,
+    opciones: [
+      { id: 'v', texto: 'Verdadero' },
+      { id: 'f', texto: 'Falso' },
+    ],
+    items: Array.from({ length: 5 }, (_, i) => ({
+      id: `p${i}`,
+      texto: `Afirmación ${i}`,
+      correctaId: 'v',
+      explanation: 'Motivo',
+      opcionesIds: ['v', 'f'],
+    })),
+  },
+};
+
+test('HU-39: recargar conserva la misma sesión, orden y plazo; el envío directo no califica', async () => {
+  const { servicio: juegos, db, intentoJuego } = servicio();
+  db.juegoRevision.findFirst.mockResolvedValue({ id: revisionId, contenido: contenidoTemporizado });
+  const venceEn = new Date(Date.now() + 15_000);
+  const publico = {
+    ...contenidoTemporizado,
+    data: {
+      ...contenidoTemporizado.data,
+      items: contenidoTemporizado.data.items.map(({ correctaId, explanation, ...item }) => item),
+    },
+  };
+  const activa = { id: clave, revisionId, payload: publico, respuestas: [], venceEn };
+  db.sesionJuegoTemporizado.findFirst.mockResolvedValue(activa);
+  const primero = await juegos.jugar(sesion, 'curso', 'capsula');
+  const segundo = await juegos.jugar(sesion, 'curso', 'capsula');
+  expect(primero).toMatchObject({
+    payload: publico,
+    temporizador: { id: clave, venceEn: venceEn.toISOString() },
+  });
+  expect(segundo).toMatchObject({ temporizador: { id: clave, venceEn: venceEn.toISOString() } });
+  expect(db.sesionJuegoTemporizado.create).not.toHaveBeenCalled();
+  await expect(
+    juegos.terminar(sesion, 'curso', 'capsula', {
+      clave,
+      revisionId,
+      answer: contenidoTemporizado.data.items.map(({ id }) => ({ itemId: id, opcionId: 'v' })),
+    }),
+  ).rejects.toMatchObject({ status: 409 });
+  expect(intentoJuego.createMany).not.toHaveBeenCalled();
+});
 
 test('entrega solo la proyección pública de una revisión publicada y asignada', async () => {
   const { servicio: juegos, db } = servicio();

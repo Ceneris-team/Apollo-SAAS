@@ -53,6 +53,31 @@ describe('plantillas de documentos oficiales', () => {
     expect(html).toContain('Aprobada');
     expect(html).toContain('100%');
   });
+
+  it('identifica una capacitación vencida sin empezar en el PDF', () => {
+    const html = plantillaReporte(
+      [
+        {
+          trabajador: 'Ana',
+          sede: null,
+          area: null,
+          capacitacion: 'EPP',
+          nota: null,
+          aprobada: false,
+          avance: 0,
+          estado: 'PENDIENTE',
+          fechaLimite: '2026-12-15',
+          urgencia: 'VENCIDA',
+        },
+      ],
+      1,
+      new Date('2026-12-17T12:00:00.000Z'),
+    );
+    expect(html).toContain('Vencida');
+    expect(html).toContain('Sin empezar');
+    expect(html).toContain('15/12/2026');
+    expect(html).toContain('0%');
+  });
 });
 
 describe('DocumentosPdfService con Chromium real', () => {

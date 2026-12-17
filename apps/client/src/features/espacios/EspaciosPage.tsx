@@ -1,6 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Building2, Download, FileText, MapPin, Users } from 'lucide-react'
 import type { CatalogoItemDto } from '@apollo/shared/src/dtos/usuario.dto'
+import {
+  ETIQUETA_ESTADO_FORMACION,
+  type FilaReporteFormacionDto,
+} from '@apollo/shared/src/dtos/reporte-formacion.dto'
 import { AdminLayout } from '../../shared/components/layout/AdminLayout'
 import { Button } from '../../shared/components/ui/Button'
 import { EmptyState, PageHeader, StatCard } from '../../shared/components/ui/DataDisplay'
@@ -22,16 +26,7 @@ type Miembro = {
 }
 type Equipo = Pagina<Miembro> & { activos: number; total: number }
 type Archivo = { id: string; nombre: string; bytes: number; capacitacion: { titulo: string } }
-type Avance = {
-  id: string
-  trabajador: string
-  sede: string | null
-  area: string | null
-  capacitacion: string
-  nota: number | null
-  avance: number
-  aprobada: boolean
-}
+type Avance = FilaReporteFormacionDto
 type Curso = { id: string; titulo: string; categoria: string; notaMinima: number }
 
 function usePagina<T>(ruta: string, filtros = '') {
@@ -225,11 +220,13 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
   const [errorCatalogo, setErrorCatalogo] = useState(false)
   const [sedeId, setSede] = useState('')
   const [areaId, setArea] = useState('')
+  const [soloVencidas, setSoloVencidas] = useState(false)
   const [descargando, setDescargando] = useState(false)
   const [errorDescarga, setErrorDescarga] = useState(false)
   const filtros = new URLSearchParams({
     ...(sedeId && { sedeId }),
     ...(areaId && { areaId }),
+    ...(soloVencidas && { estado: 'VENCIDA' }),
   }).toString()
   const listado = usePagina<Pagina<Avance> & { alcance?: AlcanceReporte }>(
     'reportes',
@@ -247,6 +244,7 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
         pagina: String(listado.datos?.pagina ?? 1),
         ...(sedeId && { sedeId }),
         ...(areaId && { areaId }),
+        ...(soloVencidas && { estado: 'VENCIDA' }),
       })
       const respuesta = await apiFetch(`/api/espacios/reportes/pdf?${consulta}`)
       if (!respuesta.ok) throw new Error('No se pudo generar el reporte.')
@@ -366,35 +364,65 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
           />
         </section>
       ) : (
-        <Listado
-          {...listado}
-          vacio="Aún no hay avances registrados"
-          fila={(avance) => (
-            <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(9rem,16rem)] sm:items-center">
-              <div>
-                <p className="break-words font-semibold">{avance.capacitacion}</p>
-                <p className="text-sm text-ds-text-secondary">
-                  {[avance.trabajador, avance.sede, avance.area].filter(Boolean).join(' · ')}
-                </p>
-              </div>
-              <div>
-                <div className="flex flex-wrap justify-between gap-2 text-sm">
-                  <span>
-                    {avance.nota === null ? 'Sin nota' : `${avance.nota}/20`}
-                    {avance.aprobada && ' · Aprobada'}
-                  </span>
-                  <strong>{avance.avance}%</strong>
+        <>
+          <Field id="reporte-estado" label="Estado del plazo">
+            <Select
+              id="reporte-estado"
+              value={soloVencidas ? 'VENCIDA' : ''}
+              onChange={(e) => {
+                setSoloVencidas(e.target.value === 'VENCIDA')
+                listado.setPagina(1)
+              }}
+            >
+              <option value="">Todas las capacitaciones</option>
+              <option value="VENCIDA">Solo vencidas</option>
+            </Select>
+          </Field>
+          <Listado
+            {...listado}
+            vacio={
+              soloVencidas
+                ? 'No hay capacitaciones vencidas'
+                : 'Aún no hay capacitaciones asignadas ni avances registrados'
+            }
+            fila={(avance) => (
+              <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(9rem,16rem)] sm:items-center">
+                <div>
+                  <p className="break-words font-semibold">{avance.capacitacion}</p>
+                  <p className="text-sm text-ds-text-secondary">
+                    {[avance.trabajador, avance.sede, avance.area].filter(Boolean).join(' · ')}
+                  </p>
+                  {avance.fechaLimite && (
+                    <p className="text-sm text-ds-text-secondary">
+                      Fecha límite: {avance.fechaLimite.split('-').reverse().join('/')}
+                    </p>
+                  )}
                 </div>
-                <progress
-                  className="h-2 w-full accent-ds-accent"
-                  aria-label={`Avance de ${avance.trabajador} en ${avance.capacitacion}`}
-                  max={100}
-                  value={avance.avance}
-                />
+                <div>
+                  <div className="flex flex-wrap justify-between gap-2 text-sm">
+                    <span>
+                      {avance.nota === null ? 'Sin nota' : `${avance.nota}/20`}
+                      {' · '}
+                      {ETIQUETA_ESTADO_FORMACION[avance.estado]}
+                    </span>
+                    <strong>{avance.avance}%</strong>
+                  </div>
+                  {avance.urgencia === 'VENCIDA' && (
+                    <p className="mb-1 text-sm font-semibold text-ds-danger">
+                      Vencida · {Math.abs(avance.diasRestantes ?? 0)} días de retraso
+                    </p>
+                  )}
+                  <progress
+                    className="h-2 w-full accent-ds-accent"
+                    aria-label={`Avance de ${avance.trabajador} en ${avance.capacitacion}`}
+                    max={100}
+                    value={avance.avance}
+                  />
+                </div>
               </div>
-            </div>
-          )}
-        />
+            )}
+          />
+        </>
       )}
       {!sinAlcance && (
         <p className="text-sm text-ds-text-secondary">

@@ -287,31 +287,39 @@ test('exige explicaciones cuando se pide contenido para publicar y corregir', as
 
 for (const templateId of ['classify_blocks', 'match_pairs', 'true_false', 'decision_scenario']) {
   test(`valida el contrato versionado de ${templateId}`, async () => {
+    const opciones =
+      templateId === 'true_false'
+        ? [
+            { id: 'a', texto: 'Verdadero' },
+            { id: 'b', texto: 'Falso' },
+          ]
+        : [
+            { id: 'a', texto: 'A' },
+            { id: 'b', texto: 'B' },
+            ...(templateId === 'match_pairs' ? [{ id: 'c', texto: 'C' }] : []),
+          ]
+    const total =
+      templateId === 'classify_blocks'
+        ? 4
+        : templateId === 'match_pairs'
+          ? 3
+          : templateId === 'true_false'
+            ? 5
+            : 2
     const contenido = {
       templateId,
       version: '1.0',
       config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
       data: {
-        opciones: [
-          { id: 'a', texto: 'A' },
-          { id: 'b', texto: 'B' },
-        ],
-        items: [
-          {
-            id: 'item',
-            texto: 'Pregunta',
-            opcionesIds: ['a', 'b'],
-            correctaId: 'a',
-            explanation: 'Motivo',
-          },
-          {
-            id: 'item2',
-            texto: 'Otra pregunta',
-            opcionesIds: ['a', 'b'],
-            correctaId: 'b',
-            explanation: 'Otro motivo',
-          },
-        ],
+        opciones,
+        items: Array.from({ length: total }, (_, i) => ({
+          id: `item${i}`,
+          texto: `Pregunta ${i}`,
+          opcionesIds: opciones.map((o) => o.id),
+          correctaId: opciones[i % opciones.length].id,
+          explanation: `Motivo ${i}`,
+        })),
+        ...(templateId === 'true_false' ? { segundos: 20 } : {}),
       },
     }
     const trabajo = {
@@ -329,7 +337,7 @@ for (const templateId of ['classify_blocks', 'match_pairs', 'true_false', 'decis
                   ...contenido.data,
                   items: [
                     { ...contenido.data.items[0], correctaId: 'ausente' },
-                    contenido.data.items[1],
+                    ...contenido.data.items.slice(1),
                   ],
                 },
               },
