@@ -34,6 +34,12 @@ type MaterialPublicable = Pick<
   | 'transcripcionEstado'
   | 'transcripcionMotivo'
   | 'transcripcionAudioKey'
+  | 'videoEstado'
+  | 'videoMotivo'
+  | 'videoJobId'
+  | 'videoManifestKey'
+  | 'videoThumbnailKey'
+  | 'videoIntentos'
 >;
 
 export function publico(m: MaterialPublicable) {
@@ -55,6 +61,12 @@ export function publico(m: MaterialPublicable) {
     transcripcionEstado: m.transcripcionEstado,
     transcripcionMotivo: m.transcripcionMotivo,
     transcripcionReintentable: m.extension !== 'mov' || m.transcripcionAudioKey !== null,
+    videoEstado: m.videoEstado,
+    videoMotivo: m.videoMotivo,
+    videoJobId: m.videoJobId,
+    videoIntentos: m.videoIntentos,
+    videoManifestKey: m.videoManifestKey,
+    videoThumbnailKey: m.videoThumbnailKey,
   };
 }
 @Injectable()
@@ -100,6 +112,12 @@ export class MaterialesService {
         transcripcionEstado: true,
         transcripcionMotivo: true,
         transcripcionAudioKey: true,
+        videoEstado: true,
+        videoMotivo: true,
+        videoJobId: true,
+        videoManifestKey: true,
+        videoThumbnailKey: true,
+        videoIntentos: true,
       },
     });
     return {
@@ -181,6 +199,7 @@ export class MaterialesService {
         transcripcionMotivo: null,
         transcripcionJobName: null,
         transcripcionIntentos: 0,
+        transcripcionProcesandoDesde: null,
         transcripcionLeaseHasta: null,
         transcripcionLeaseToken: null,
         transcripcionDisponible: false,
@@ -371,6 +390,29 @@ export class MaterialesService {
         motivo: null,
         leaseHasta: null,
         leaseToken: null,
+      },
+    });
+    return publico(await this.db.materialCapacitacion.findUniqueOrThrow({ where: { id } }));
+  }
+
+  async reintentarVideo(s: UsuarioSesion, cursoId: string, id: string) {
+    const m = await this.material(s, cursoId, id);
+    if (m.videoEstado !== 'ERROR')
+      throw new ConflictException('La conversión de video no está en error.');
+    if (m.estado !== 'LISTO' || !['mp4', 'mov'].includes(m.extension))
+      throw new ConflictException('El video todavía no está listo para volver a procesarse.');
+    await this.db.materialCapacitacion.updateMany({
+      where: { id, videoEstado: 'ERROR' },
+      data: {
+        videoEstado: 'PENDIENTE',
+        videoMotivo: null,
+        videoJobId: null,
+        videoManifestKey: null,
+        videoThumbnailKey: null,
+        videoProcesandoDesde: null,
+        videoIntentos: 0,
+        videoLeaseHasta: null,
+        videoLeaseToken: null,
       },
     });
     return publico(await this.db.materialCapacitacion.findUniqueOrThrow({ where: { id } }));

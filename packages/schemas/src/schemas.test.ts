@@ -15,7 +15,51 @@ import {
   formatearErrorZod,
   generarValidado,
   publicEvaluationContent,
+  seleccionSchema,
 } from './index.js'
+
+test('HU-27: decisión exige 2-4 opciones y consecuencias para cada opción', () => {
+  const base = {
+    templateId: 'decision_scenario',
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {
+      opciones: [
+        { id: 'detener', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+        { id: 'continuar', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+      ],
+      items: [
+        {
+          id: 'situacion',
+          texto: 'Hay un peligro activo.',
+          opcionesIds: ['detener', 'continuar'],
+          correctaId: 'detener',
+          explanation: 'Primero se controla el peligro.',
+        },
+      ],
+    },
+  }
+  assert.equal(seleccionSchema.safeParse(base).success, true)
+  assert.equal(
+    seleccionSchema.safeParse({
+      ...base,
+      data: { ...base.data, opciones: [base.data.opciones[0]] },
+    }).success,
+    false,
+  )
+  assert.equal(
+    seleccionSchema.safeParse({
+      ...base,
+      data: {
+        ...base.data,
+        opciones: base.data.opciones.map((opcion) =>
+          opcion.id === 'continuar' ? { ...opcion, consecuencia: undefined } : opcion,
+        ),
+      },
+    }).success,
+    false,
+  )
+})
 
 test('los juegos de selección solo envían opciones públicas y corrigen contra los IDs privados', () => {
   for (const templateId of ['classify_blocks', 'match_pairs', 'true_false', 'decision_scenario']) {
@@ -25,8 +69,21 @@ test('los juegos de selección solo envían opciones públicas y corrigen contra
       config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
       data: {
         opciones: [
-          { id: 'x', texto: 'Correcta', icono: 'hard-hat' },
-          { id: 'y', texto: 'Incorrecta' },
+          {
+            id: 'x',
+            texto: 'Correcta',
+            icono: 'hard-hat',
+            ...(templateId === 'decision_scenario'
+              ? { consecuencia: 'Se aplica la medida correcta.' }
+              : {}),
+          },
+          {
+            id: 'y',
+            texto: 'Incorrecta',
+            ...(templateId === 'decision_scenario'
+              ? { consecuencia: 'La situación aumenta el riesgo.' }
+              : {}),
+          },
         ],
         items: [
           {
@@ -35,7 +92,9 @@ test('los juegos de selección solo envían opciones públicas y corrigen contra
             icono: 'shield-check',
             opcionesIds: ['x', 'y'],
             correctaId: 'x',
-            explanation: 'Motivo de la respuesta',
+            explanation:             templateId === 'decision_scenario'
+              ? 'La situación aumenta el riesgo.'
+              : 'Motivo de la respuesta',
           },
           {
             id: 'b',
@@ -64,7 +123,9 @@ test('los juegos de selección solo envían opciones públicas y corrigen contra
         { itemId: 'a', opcionId: 'y' },
         { itemId: 'b', opcionId: 'x' },
       ]).review[0].explanation,
-      'Motivo de la respuesta',
+      templateId === 'decision_scenario'
+        ? 'La situación aumenta el riesgo.'
+        : 'Motivo de la respuesta',
     )
     assert.throws(() =>
       evaluateGame(contenido, [

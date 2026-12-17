@@ -39,9 +39,21 @@ export class DocumentosPdfService implements OnModuleInit, OnModuleDestroy {
     return this.generar(plantillaCertificado(datos, codigo, qr, url), inicio);
   }
 
-  reporte(filas: FilaReportePdf[], pagina: number, alcance: AlcanceReportePdf | null = null) {
+  async reporte(
+    filas: FilaReportePdf[],
+    pagina: number,
+    alcance: AlcanceReportePdf | null = null,
+  ) {
     const inicio = performance.now();
-    return this.generar(plantillaReporte(filas, pagina, new Date(), alcance), inicio);
+    const generadoEn = new Date();
+    const fecha = generadoEn.toISOString();
+    const url = `${this.urlPublica()}/reportes/verificacion?pagina=${pagina}&fecha=${encodeURIComponent(fecha)}`;
+    const qr = await toDataURL(url, {
+      errorCorrectionLevel: 'M',
+      margin: 1,
+      width: 220,
+    });
+    return this.generar(plantillaReporte(filas, pagina, generadoEn, alcance, qr, url), inicio);
   }
 
   async onModuleDestroy() {

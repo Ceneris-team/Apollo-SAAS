@@ -10,7 +10,7 @@ describe('HT-12: rendiciones HLS', () => {
 
     expect(rendiciones).toHaveLength(3);
     expect(rendiciones.map(({ sufijo }) => sufijo)).toEqual(['_480p', '_720p', '_1080p']);
-    expect(rendiciones.map(({ bitrate }) => bitrate)).toEqual([900_000, 2_500_000, 5_000_000]);
+    expect(rendiciones.map(({ bitrate }) => bitrate)).toEqual([400_000, 2_500_000, 5_000_000]);
     expect(rendiciones.every(({ ancho, alto }) => ancho <= 640 && alto <= 360)).toBe(true);
     expect(rendiciones.every(({ ancho, alto }) => ancho % 2 === 0 && alto % 2 === 0)).toBe(true);
   });

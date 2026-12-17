@@ -60,7 +60,7 @@ export class CapacitacionesService {
   }
   crear(sesion: UsuarioSesion, dto: CrearCapacitacion) {
     const empresaId = this.empresa(sesion);
-    return this.prisma.capacitacion.create({
+    const creada = this.prisma.capacitacion.create({
       data: {
         empresaId,
         creadoPorId: sesion.id,
@@ -72,6 +72,14 @@ export class CapacitacionesService {
         notaMinima: dto.notaMinima ?? 11,
         intentos: dto.intentos,
       },
+    });
+    if (!dto.propuestaId) return creada;
+    return creada.then(async (capacitacion) => {
+      await this.prisma.usoIaModelo.updateMany({
+        where: { empresaId, propuestaId: dto.propuestaId, usuarioId: sesion.id },
+        data: { capacitacionId: capacitacion.id },
+      });
+      return capacitacion;
     });
   }
 

@@ -1,6 +1,7 @@
 /** HU-20: generación de imágenes por diapositiva. */
 export type EstadoRender = 'NO_APLICA' | 'PENDIENTE' | 'PROCESANDO' | 'LISTO' | 'ERROR'
 export type EstadoTranscripcion = 'NO_APLICA' | 'PENDIENTE' | 'PROCESANDO' | 'LISTO' | 'ERROR'
+export type EstadoVideo = 'NO_APLICA' | 'PENDIENTE' | 'PROCESANDO' | 'LISTO' | 'ERROR'
 export type EstadoMaterial =
   'INICIANDO' | 'SUBIENDO' | 'COMPLETANDO' | 'PROCESANDO' | 'LISTO' | 'ERROR' | 'CANCELADO'
 export interface MaterialDto {
@@ -20,6 +21,12 @@ export interface MaterialDto {
   transcripcionEstado: EstadoTranscripcion
   transcripcionMotivo: string | null
   transcripcionReintentable: boolean
+  videoEstado: EstadoVideo
+  videoMotivo: string | null
+  videoJobId: string | null
+  videoManifestKey: string | null
+  videoThumbnailKey: string | null
+  videoIntentos: number
 }
 export interface MaterialesDto {
   capacitacion: { id: string; titulo: string; estado: string }

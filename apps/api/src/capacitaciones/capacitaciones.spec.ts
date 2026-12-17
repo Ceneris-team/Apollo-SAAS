@@ -30,6 +30,7 @@ describe('HU-17: creación de capacitación', () => {
       create: jest.fn().mockImplementation(({ data }) => Promise.resolve({ id: 'nueva', ...data })),
       findMany: jest.fn().mockResolvedValue([]),
     },
+    usoIaModelo: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
   };
   const service = new CapacitacionesService(prisma as unknown as PrismaService);
   beforeEach(() => jest.clearAllMocks());

@@ -70,6 +70,7 @@ export const jobMessageJsonSchema = {
 
 export const crearCapacitacionSchema = z
   .object({
+    propuestaId: z.string().uuid().optional(),
     titulo: z.string().trim().min(1).max(200),
     descripcion: z.string().trim().min(1).max(5000),
     categoria: z.string().trim().min(1).max(120),

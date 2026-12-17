@@ -82,7 +82,25 @@ export const seleccionPublicaSchema = referencia
         })
       }),
   })
-  .superRefine(validarEstructuraSeleccion)
+  .superRefine((contenido, ctx) => {
+    validarEstructuraSeleccion(contenido, ctx)
+    if (contenido.templateId === 'decision_scenario') {
+      if (contenido.data.opciones.length < 2 || contenido.data.opciones.length > 4)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['data', 'opciones'],
+          message: 'Un escenario debe tener entre 2 y 4 opciones por situación.',
+        })
+      contenido.data.items.forEach((item, indice) => {
+        if (item.opcionesIds.length < 2 || item.opcionesIds.length > 4)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['data', 'items', indice, 'opcionesIds'],
+            message: 'Cada situación debe tener entre 2 y 4 opciones.',
+          })
+      })
+    }
+  })
 const seleccionRegistradaSchema = referencia
   .extend({
     data: datos
@@ -126,6 +144,30 @@ const seleccionRegistradaSchema = referencia
 export const seleccionSchema = seleccionRegistradaSchema.superRefine(
   ({ templateId, data }, ctx) => {
     validarEstructuraSeleccion({ templateId, data }, ctx)
+    if (templateId === 'decision_scenario') {
+      if (data.opciones.length < 2 || data.opciones.length > 4)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['data', 'opciones'],
+          message: 'Un escenario debe tener entre 2 y 4 opciones por situación.',
+        })
+      data.opciones.forEach((opcion, indice) => {
+        if (!opcion.consecuencia?.trim())
+          ctx.addIssue({
+            code: 'custom',
+            path: ['data', 'opciones', indice, 'consecuencia'],
+            message: 'Cada opción del escenario debe tener una consecuencia.',
+          })
+      })
+      data.items.forEach((item, indice) => {
+        if (item.opcionesIds.length < 2 || item.opcionesIds.length > 4)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['data', 'items', indice, 'opcionesIds'],
+            message: 'Cada situación debe tener entre 2 y 4 opciones.',
+          })
+      })
+    }
     if (templateId === 'classify_blocks') {
       const asignadas = new Set(data.items.map(({ correctaId }) => correctaId))
       data.opciones.forEach(({ id }, indice) => {
@@ -174,7 +216,13 @@ export const seleccionGame = {
       config,
       data: {
         ...(data.segundos === undefined ? {} : { segundos: data.segundos }),
-        opciones: mezclar(data.opciones),
+        opciones: mezclar(
+          data.opciones.map(({ id, texto, icono }) => ({
+            id,
+            texto,
+            ...(icono && { icono }),
+          })),
+        ),
         items: mezclar(
           data.items.map(({ id, texto, icono, opcionesIds }) => ({
             id,
@@ -217,6 +265,9 @@ export const seleccionGame = {
   review(content: Seleccion, answers: RespuestaSeleccion): GameReviewItem[] {
     const ids = new Map(answers.map(({ itemId, opcionId }) => [itemId, opcionId]))
     const textos = new Map(content.data.opciones.map(({ id, texto }) => [id, texto]))
+    const consecuencias = new Map(
+      content.data.opciones.map(({ id, consecuencia }) => [id, consecuencia]),
+    )
     return content.data.items.flatMap(({ id, texto, correctaId, explanation }) => {
       const elegida = ids.get(id)
       return elegida === correctaId
@@ -227,7 +278,10 @@ export const seleccionGame = {
               item: texto,
               userAnswer: elegida ? (textos.get(elegida) ?? 'Sin respuesta') : 'Sin respuesta',
               correctAnswer: textos.get(correctaId) ?? correctaId,
-              explanation,
+              explanation:
+                content.templateId === 'decision_scenario'
+                  ? (consecuencias.get(elegida ?? '') ?? consecuencias.get(correctaId) ?? explanation)
+                  : explanation,
             },
           ]
     })

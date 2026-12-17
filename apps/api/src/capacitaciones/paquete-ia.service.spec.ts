@@ -164,7 +164,11 @@ describe('PaqueteIaService', () => {
     expect(ai.completar).not.toHaveBeenCalled();
     expect(db.generacionPaqueteIa.update).toHaveBeenLastCalledWith({
       where: { id: GENERACION_ID },
-      data: { estado: 'ERROR', motivo: 'No se pudo extraer texto del material "escaneado.pdf".' },
+      data: {
+        estado: 'ERROR',
+        motivo:
+          'El PDF no contiene texto extraíble. Convierte las páginas a texto o sube una versión con contenido legible.',
+      },
     });
   });
 
@@ -288,6 +292,7 @@ describe('PaqueteIaService', () => {
           versionPreguntas: 0,
         }),
         data: {
+          descripcion: 'Resumen del material.',
           versionCapsulas: { increment: 1 },
           versionPreguntas: { increment: 1 },
         },

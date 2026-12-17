@@ -1,6 +1,6 @@
 export interface FirmaCertificadoPdf {
   nombre: string;
-  cargo?: string;
+  cargo?: string | null;
 }
 
 export interface CertificadoPdfDatos {
@@ -8,6 +8,9 @@ export interface CertificadoPdfDatos {
   curso: string;
   fecha: string;
   nota: number | null;
+  empresa?: string;
+  documento?: string;
+  logoDataUrl?: string;
   firmas?: FirmaCertificadoPdf[];
 }
 
@@ -19,6 +22,7 @@ export interface FilaReportePdf {
   nota: number | null;
   aprobada: boolean;
   avance: number;
+  estado?: 'Aprobada' | 'Desaprobada' | 'En progreso';
 }
 
 export function urlVerificacionCertificado(publicUrl: string, codigo: string) {
@@ -53,6 +57,8 @@ export function plantillaCertificado(
   qr: string,
   urlVerificacion: string,
 ) {
+  const nombreTamano = datos.nombre.length > 160 ? 18 : datos.nombre.length > 100 ? 21 : 28;
+  const cursoTamano = datos.curso.length > 150 ? 15 : datos.curso.length > 100 ? 17 : 21;
   const firmas = datos.firmas?.length
     ? datos.firmas
         .map(
@@ -60,7 +66,10 @@ export function plantillaCertificado(
             `<div class="firma"><strong>${escaparHtml(firma.nombre)}</strong>${firma.cargo ? `<span>${escaparHtml(firma.cargo)}</span>` : ''}</div>`,
         )
         .join('')
-    : '<div class="firma"><strong>Apollo</strong><span>Firma institucional</span></div>';
+    : `<div class="firma"><strong>${escaparHtml(datos.empresa ?? 'Apollo')}</strong><span>Firma institucional</span></div>`;
+  const logo = datos.logoDataUrl
+    ? `<img class="logo" src="${escaparHtml(datos.logoDataUrl)}" alt="Logo de la empresa">`
+    : '';
 
   return `<!doctype html>
 <html lang="es">
@@ -70,13 +79,14 @@ export function plantillaCertificado(
     @page { size: A4 landscape; margin: 12mm; }
     * { box-sizing: border-box; }
     body { margin: 0; color: #183044; font: 16px Arial, sans-serif; }
-    main { min-height: 186mm; border: 2px solid #1686a3; padding: 18mm 22mm 14mm; text-align: center; position: relative; }
+    main { min-height: 186mm; border: 2px solid #1686a3; padding: 18mm 22mm 44mm; text-align: center; position: relative; }
+    .logo { position: absolute; left: 22mm; top: 14mm; max-width: 32mm; max-height: 18mm; }
     .marca { margin: 0; color: #07587d; font-size: 15px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     h1 { margin: 8mm 0 4mm; color: #007491; font-size: 27px; text-transform: uppercase; }
-    .nombre { margin: 4mm 0; font-size: 28px; font-weight: 700; }
-    .curso { margin: 4mm 0; color: #07587d; font-size: 21px; font-weight: 700; }
+    .nombre { margin: 4mm 0; font-size: ${nombreTamano}px; line-height: 1.15; font-weight: 700; }
+    .curso { margin: 4mm 0; color: #07587d; font-size: ${cursoTamano}px; line-height: 1.15; font-weight: 700; }
     .nota { margin: 4mm 0; font-size: 14px; }
-    .pie { position: absolute; inset: auto 18mm 10mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; align-items: end; }
+    .pie { position: absolute; inset: auto 18mm 8mm; height: 32mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; align-items: end; }
     .firmas { display: flex; justify-content: center; gap: 10mm; }
     .firma { min-width: 38mm; border-top: 1px solid #8298ab; padding-top: 2mm; font-size: 11px; }
     .firma span { display: block; margin-top: 1mm; color: #536b7d; }
@@ -87,10 +97,13 @@ export function plantillaCertificado(
 </head>
 <body>
   <main>
+    ${logo}
     <p class="marca">Apollo · Formación</p>
     <h1>Certificado de aprobación</h1>
+    ${datos.empresa ? `<p class="marca">${escaparHtml(datos.empresa)}</p>` : ''}
     <p>Se otorga el presente certificado a</p>
     <p class="nombre">${escaparHtml(datos.nombre)}</p>
+    ${datos.documento ? `<p class="nota">${escaparHtml(datos.documento)}</p>` : ''}
     <p>por haber completado y aprobado la capacitación</p>
     <p class="curso">${escaparHtml(datos.curso)}</p>
     <p class="nota">Nota final: <strong>${datos.nota === null ? 'No registrada' : `${datos.nota} / 20`}</strong></p>
@@ -119,6 +132,8 @@ export function plantillaReporte(
   pagina: number,
   generadoEn: Date,
   alcance: AlcanceReportePdf | null = null,
+  qr?: string,
+  urlVerificacion?: string,
 ) {
   const limite = alcance
     ? [alcance.sede && `Sede ${alcance.sede}`, alcance.area && `Área ${alcance.area}`]
@@ -133,7 +148,7 @@ export function plantillaReporte(
         <td>${escaparHtml(fila.area ?? '—')}</td>
         <td>${escaparHtml(fila.capacitacion)}</td>
         <td>${fila.nota === null ? '—' : `${fila.nota} / 20`}</td>
-        <td>${fila.aprobada ? 'Aprobada' : 'En progreso'}</td>
+        <td>${escaparHtml(fila.estado ?? (fila.aprobada ? 'Aprobada' : 'En progreso'))}</td>
         <td>${fila.aprobada ? 100 : Math.round(fila.avance)}%</td>
       </tr>`,
     )
@@ -160,6 +175,8 @@ export function plantillaReporte(
     tr { break-inside: avoid; }
     .vacio { padding: 12mm; color: #536b7d; text-align: center; }
     footer { margin-top: 7mm; color: #536b7d; font-size: 10px; text-align: right; }
+    .verificacion { position: absolute; right: 14mm; bottom: 14mm; text-align: center; font-size: 8px; }
+    .verificacion img { width: 22mm; height: 22mm; }
   </style>
 </head>
 <body>
@@ -169,6 +186,7 @@ export function plantillaReporte(
     <thead><tr><th>Trabajador</th><th>Sede</th><th>Área</th><th>Capacitación</th><th>Nota</th><th>Estado</th><th>Avance</th></tr></thead>
     <tbody>${filasHtml || '<tr><td class="vacio" colspan="7">No hay avances para los filtros seleccionados.</td></tr>'}</tbody>
   </table>
+  ${qr ? `<aside class="verificacion"><img src="${escaparHtml(qr)}" alt="QR del reporte"><br>${urlVerificacion ? escaparHtml(urlVerificacion) : ''}</aside>` : ''}
   <footer>Apollo · Reporte generado desde la plataforma</footer>
 </body>
 </html>`;

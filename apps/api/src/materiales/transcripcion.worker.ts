@@ -16,6 +16,7 @@ import type { Prisma } from '../generated/prisma/client';
 const LEASE_MS = 60_000;
 const REINTENTO_MS = 30_000;
 const MAX_INTENTOS = 3;
+const MAX_PROCESAMIENTO_MS = 30 * 60_000;
 const MAX_BYTES_TRANSCRIPCION = 5_000_000;
 const MAX_CARACTERES_SEGMENTO = 2_000;
 const PAUSA_FRASE_SEGUNDOS = 1.5;
@@ -56,7 +57,7 @@ export function segmentosDeTranscripcion(
   }
   const items = (archivo as ArchivoTranscripcion).results?.items;
   if (!Array.isArray(items) || items.length === 0) {
-    throw new Error('Amazon Transcribe no devolvió palabras con marcas de tiempo.');
+    throw new Error('El video no contiene palabras reconocibles para transcribir.');
   }
 
   const segmentos: SegmentoTranscripcion[] = [];
@@ -254,6 +255,27 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
 
       const mio = { id: material.id, transcripcionLeaseToken: token };
       try {
+        if (
+          material.transcripcionEstado === 'PROCESANDO' &&
+          material.transcripcionProcesandoDesde &&
+          Date.now() - material.transcripcionProcesandoDesde.getTime() >= MAX_PROCESAMIENTO_MS
+        ) {
+          await this.plataforma(() =>
+            this.db.materialCapacitacion.updateMany({
+              where: mio,
+              data: {
+                transcripcionEstado: 'ERROR',
+                transcripcionMotivo:
+                  'La transcripción tardó demasiado. Reintenta el proceso.',
+                transcripcionJobName: null,
+                transcripcionProcesandoDesde: null,
+                transcripcionLeaseHasta: null,
+                transcripcionLeaseToken: null,
+              },
+            }),
+          );
+          return;
+        }
         await this.procesar(material, mio);
       } catch (error) {
         if (esFalloInesperado(error)) {
@@ -264,8 +286,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
           });
         }
         if (error instanceof FalloConsultaTranscripcion) {
-          const intentos =
-            material.transcripcionIntentos + (material.transcripcionEstado === 'PENDIENTE' ? 1 : 0);
+          const intentos = material.transcripcionIntentos + 1;
           const agotados = intentos >= MAX_INTENTOS;
           const conservarTrabajo = Boolean(error.jobName);
           const motivo = motivoSeguro(
@@ -284,6 +305,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
                     : 'PENDIENTE',
                 transcripcionMotivo: agotados ? motivo : null,
                 transcripcionJobName: agotados ? null : error.jobName,
+                ...(!conservarTrabajo ? { transcripcionProcesandoDesde: null } : {}),
                 transcripcionIntentos: intentos,
                 transcripcionLeaseHasta: agotados ? null : new Date(Date.now() + REINTENTO_MS),
                 transcripcionLeaseToken: null,
@@ -311,6 +333,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
               transcripcionEstado: intentos >= MAX_INTENTOS ? 'ERROR' : 'PENDIENTE',
               transcripcionMotivo: intentos >= MAX_INTENTOS ? motivo : null,
               transcripcionJobName: null,
+              transcripcionProcesandoDesde: null,
               transcripcionLeaseHasta:
                 intentos >= MAX_INTENTOS ? null : new Date(Date.now() + REINTENTO_MS),
               transcripcionLeaseToken: null,
@@ -337,6 +360,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
       transcripcionIntentos: number;
       transcripcionJobName: string | null;
       transcripcionAudioKey: string | null;
+      transcripcionProcesandoDesde: Date | null;
       metadatos: Prisma.JsonValue | null;
     },
     mio: { id: string; transcripcionLeaseToken: string },
@@ -349,7 +373,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
 
     if (material.transcripcionEstado === 'PENDIENTE') {
       intentos += 1;
-      jobName = `apollo-${material.id}-${intentos}`;
+      jobName = `apollo-${material.id}-${intentos}-${randomUUID().slice(0, 8)}`;
       await this.plataforma(() =>
         this.db.materialCapacitacion.updateMany({
           where: mio,
@@ -358,6 +382,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
             transcripcionJobName: jobName,
             transcripcionIntentos: intentos,
             transcripcionMotivo: null,
+            transcripcionProcesandoDesde: new Date(),
           },
         }),
       );
@@ -434,6 +459,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
             transcripcionJobName: null,
             transcripcionLeaseHasta: agotados ? null : new Date(Date.now() + REINTENTO_MS),
             transcripcionLeaseToken: null,
+            transcripcionProcesandoDesde: null,
           },
         }),
       );
@@ -472,6 +498,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
           transcripcionMotivo: null,
           transcripcionLeaseHasta: null,
           transcripcionLeaseToken: null,
+          transcripcionProcesandoDesde: null,
         },
       }),
     );

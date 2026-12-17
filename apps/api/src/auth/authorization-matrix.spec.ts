@@ -130,6 +130,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.reintentarRender': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'MaterialesController.reintentarVideo': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'MaterialesController.reintentarTranscripcion': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },

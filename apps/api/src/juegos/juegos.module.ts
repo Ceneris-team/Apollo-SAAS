@@ -1,11 +1,22 @@
 import { Body, Controller, Get, Module, Param, ParseUUIDPipe, Post, Put } from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { JuegosService } from './juegos.service';
+import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
 
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'SUPERADMIN')
 @Controller('capacitaciones/:cursoId/capsulas/:capsulaId/juego')
 class JuegoAutorController {
   constructor(private readonly servicio: JuegosService) {}
+
+  @Post('generar-escenario')
+  generarEscenario(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) curso: string,
+    @Param('capsulaId', ParseUUIDPipe) capsula: string,
+    @Body() entrada: { tema?: unknown },
+  ) {
+    return this.servicio.generarEscenario(s, curso, capsula, entrada?.tema);
+  }
 
   @Get()
   obtener(
@@ -104,6 +115,7 @@ class JuegoTrabajadorController {
 }
 
 @Module({
+  imports: [AiGatewayModule],
   controllers: [JuegoAutorController, JuegoTrabajadorController],
   providers: [JuegosService],
 })

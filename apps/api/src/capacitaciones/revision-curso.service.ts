@@ -27,6 +27,7 @@ const datosRevision = {
   ...opcionesReproductor,
   id: true,
   titulo: true,
+  descripcion: true,
   intentos: true,
   estado: true,
   creadoPorId: true,
@@ -43,8 +44,11 @@ const datosRevision = {
     select: {
       id: true,
       titulo: true,
+      descripcion: true,
       tipo: true,
+      generadaPorIa: true,
       contenido: true,
+      _count: { select: { preguntas: true } },
       material: { select: { estado: true, renderEstado: true, videoEstado: true } },
       revisionesJuego: {
         orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
@@ -64,6 +68,10 @@ export function pendientesCurso(curso: CursoRevision): string[] {
   }
   for (const capsula of curso.capsulas) {
     const nombre = `«${capsula.titulo}»`;
+    if (capsula.generadaPorIa && !capsula.descripcion?.trim())
+      faltantes.push(`${nombre}: agrega un resumen obligatorio.`);
+    if (capsula.generadaPorIa && capsula.tipo === 'VIDEO' && capsula._count.preguntas < 1)
+      faltantes.push(`${nombre}: agrega una pregunta de control.`);
     if (capsula.tipo === 'JUEGO') {
       const revision = capsula.revisionesJuego[0];
       if (!revision) {

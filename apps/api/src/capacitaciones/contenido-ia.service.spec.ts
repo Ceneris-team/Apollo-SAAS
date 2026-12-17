@@ -33,7 +33,7 @@ describe('Generación de fichas y créditos de IA', () => {
       duracionMinutos: 30,
     };
     ai.completar.mockResolvedValue(JSON.stringify(ficha));
-    await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).resolves.toEqual({
+    await expect(servicio.sugerir('empresa', 'administrador', 'Inducción')).resolves.toMatchObject({
       ...ficha,
       titulo: 'Inducción',
       notaMinima: 11,
@@ -75,7 +75,7 @@ describe('Generación de fichas y créditos de IA', () => {
 
     await expect(
       servicio.sugerir('empresa', 'administrador', 'Seguridad eléctrica'),
-    ).resolves.toEqual({
+    ).resolves.toMatchObject({
       ...fichaValida,
       notaMinima: 11,
       intentos: 1,

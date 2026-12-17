@@ -14,8 +14,12 @@ export interface AiGatewayConfiguration {
 
 @Injectable()
 export class AiGatewayConfigService {
-  read(): AiGatewayConfiguration {
-    const modelId = process.env.AI_GATEWAY_MODEL_ID?.trim();
+  read(operacion?: string): AiGatewayConfiguration {
+    const modelId =
+      operacion === 'GENERAR_ESCENARIO'
+        ? process.env.AI_GATEWAY_SCENARIO_MODEL_ID?.trim() ||
+          process.env.AI_GATEWAY_MODEL_ID?.trim()
+        : process.env.AI_GATEWAY_MODEL_ID?.trim();
     if (!modelId) {
       throw new ServiceUnavailableException(
         'La generación con IA no está configurada: falta AI_GATEWAY_MODEL_ID.',

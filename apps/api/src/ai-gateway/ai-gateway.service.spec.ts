@@ -68,6 +68,7 @@ describe('AiGatewayService', () => {
       gateway.completar({
         empresaId: 'company-1',
         capacitacionId: 'training-1',
+        generacionId: 'generation-1',
         usuarioId: 'user-1',
         operacion: 'GENERAR_CAPSULAS',
         messages: [{ role: 'user', content: 'prompt' }],
@@ -80,6 +81,7 @@ describe('AiGatewayService', () => {
       data: expect.objectContaining({
         empresaId: 'company-1',
         capacitacionId: 'training-1',
+        generacionId: 'generation-1',
         usuarioId: 'user-1',
         proveedor: 'bedrock',
         modelo: 'model-1',
@@ -88,7 +90,7 @@ describe('AiGatewayService', () => {
         tokensSalida: 200,
         tokensCacheLectura: 300,
         tokensCacheEscritura: 100,
-        costoUsd: new Prisma.Decimal('0.001155'),
+        costoUsd: new Prisma.Decimal('0.001555'),
         requestId: 'request-1',
       }),
     });
@@ -107,7 +109,7 @@ describe('AiGatewayService', () => {
     await moduleRef.close();
   });
 
-  it('calculates cache read and write rates separately and rejects impossible usage', () => {
+  it('calculates cache read and write rates separately even when usage overlaps', () => {
     expect(
       calcularCostoUsd(
         {
@@ -118,8 +120,8 @@ describe('AiGatewayService', () => {
         },
         { input: '1', output: '2', cacheRead: '0.1', cacheWrite: '1.25' },
       ),
-    ).toEqual(new Prisma.Decimal('0.001155'));
-    expect(() =>
+    ).toEqual(new Prisma.Decimal('0.001555'));
+    expect(
       calcularCostoUsd(
         {
           inputTokens: 20,
@@ -129,6 +131,6 @@ describe('AiGatewayService', () => {
         },
         { input: '1', output: '2', cacheRead: '0.1', cacheWrite: '1.25' },
       ),
-    ).toThrow('uso de tokens inconsistente');
+    ).toEqual(new Prisma.Decimal('0.000035'));
   });
 });

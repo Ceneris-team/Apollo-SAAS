@@ -216,7 +216,12 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
   }
   async function accion(
     m: MaterialDto,
-    accion: 'cancelar' | 'reintentar' | 'reintentar-render' | 'reintentar-transcripcion',
+    accion:
+      | 'cancelar'
+      | 'reintentar'
+      | 'reintentar-render'
+      | 'reintentar-transcripcion'
+      | 'reintentar-video',
   ) {
     setError('')
     try {
@@ -435,6 +440,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                       {m.motivo && <p className="mt-2 text-sm text-ds-danger">{m.motivo}</p>}
                       <EstadoRender m={m} />
                       <EstadoTranscripcion m={m} />
+                      <EstadoVideo m={m} />
                       {m.renderEstado === 'ERROR' && !ocupado && (
                         <Button
                           variante="outline"
@@ -458,6 +464,16 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                             Reintentar transcripción
                           </Button>
                         )}
+                      {m.videoEstado === 'ERROR' && editable && !ocupado && (
+                          <Button
+                            variante="outline"
+                            className="mt-2 h-8 px-3 text-[13px]"
+                            onClick={() => void accion(m, 'reintentar-video')}
+                          >
+                            <RefreshCw />
+                            Reintentar video
+                          </Button>
+                      )}
                     </div>
                     <span
                       className={`rounded-ds-control px-2 py-1 text-xs ${m.estado === 'ERROR' ? 'bg-ds-danger-bg text-ds-danger' : 'bg-ds-accent-subtle text-ds-accent'}`}
@@ -567,10 +583,23 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
               </div>
             )}
             {paqueteIa.estado === 'REVISION_MANUAL' && (
-              <Alerta>
-                La IA devolvió un formato inválido después de un reintento. Se requiere revisión
-                manual. {paqueteIa.motivo}
-              </Alerta>
+              <div className="mt-4">
+                <Alerta>
+                  La IA devolvió un formato inválido después de un reintento. Se requiere revisión
+                  manual. {paqueteIa.motivo}
+                </Alerta>
+                {editable && (
+                  <Button
+                    className="mt-3"
+                    variante="outline"
+                    disabled={!materialesListos || ocupado}
+                    onClick={() => void generarPaquete()}
+                  >
+                    <RefreshCw />
+                    Reintentar generación
+                  </Button>
+                )}
+              </div>
             )}
             {paqueteIa.estado === 'COMPLETADO' && paqueteIa.resultado && (
               <div className="mt-5 space-y-4">
@@ -733,6 +762,35 @@ function EstadoTranscripcion({ m }: { m: MaterialDto }) {
     <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ds-text-secondary">
       <LoaderCircle className="size-3.5 animate-spin" aria-hidden />
       Transcribiendo el video en español…
+    </p>
+  )
+}
+
+/** HT-12: estado de la conversión HLS con MediaConvert. */
+function EstadoVideo({ m }: { m: MaterialDto }) {
+  if (
+    m.estado !== 'LISTO' ||
+    !['mp4', 'mov'].includes(m.extension.toLowerCase()) ||
+    m.videoEstado === 'NO_APLICA'
+  )
+    return null
+  if (m.videoEstado === 'LISTO')
+    return (
+      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ds-active">
+        <CheckCircle2 className="size-3.5" aria-hidden />
+        Video HLS listo en tres calidades
+      </p>
+    )
+  if (m.videoEstado === 'ERROR')
+    return (
+      <p className="mt-1.5 text-xs text-ds-danger">
+        No se pudo convertir el video: {m.videoMotivo}
+      </p>
+    )
+  return (
+    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ds-text-secondary">
+      <LoaderCircle className="size-3.5 animate-spin" aria-hidden />
+      Preparando el video HLS…
     </p>
   )
 }

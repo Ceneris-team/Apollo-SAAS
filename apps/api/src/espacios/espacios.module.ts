@@ -243,6 +243,7 @@ export class EspaciosController {
           capacitacionId: true,
           capsulasCompletadas: true,
           mejorNota: true,
+          intentosUsados: true,
           usuario: {
             select: {
               nombres: true,
@@ -252,7 +253,12 @@ export class EspaciosController {
             },
           },
           capacitacion: {
-            select: { titulo: true, notaMinima: true, _count: { select: { capsulas: true } } },
+            select: {
+              titulo: true,
+              notaMinima: true,
+              intentos: true,
+              _count: { select: { capsulas: true } },
+            },
           },
         },
       }),
@@ -274,6 +280,16 @@ export class EspaciosController {
     const filas = [
       ...avances.map((fila) => {
         const aprobada = fila.mejorNota !== null && fila.mejorNota >= fila.capacitacion.notaMinima;
+        const desaprobada =
+          !aprobada &&
+          fila.mejorNota !== null &&
+          fila.intentosUsados >= fila.capacitacion.intentos &&
+          fila.capsulasCompletadas >= fila.capacitacion._count.capsulas;
+        const estado: 'Aprobada' | 'Desaprobada' | 'En progreso' = aprobada
+          ? 'Aprobada'
+          : desaprobada
+            ? 'Desaprobada'
+            : 'En progreso';
         return {
           id: fila.id,
           trabajador: `${fila.usuario.nombres} ${fila.usuario.apellidos}`,
@@ -282,6 +298,9 @@ export class EspaciosController {
           capacitacion: fila.capacitacion.titulo,
           nota: fila.mejorNota as number | null,
           aprobada,
+          estado,
+          intentosUsados: fila.intentosUsados,
+          intentosPermitidos: fila.capacitacion.intentos,
           avance: aprobada
             ? 100
             : porcentaje(fila.capsulasCompletadas, fila.capacitacion._count.capsulas),
@@ -334,6 +353,7 @@ export class EspaciosController {
       select: {
         id: true,
         titulo: true,
+        intentos: true,
         asignacionesDirectas: { where: { usuarioId: { in: ids } }, select: { usuarioId: true } },
         asignaciones: { where: { puestoId: { in: puestoIds } }, select: { puestoId: true } },
       },

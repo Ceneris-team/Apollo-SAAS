@@ -25,7 +25,7 @@ const contenido = {
   },
 };
 
-function servicio() {
+function servicio(ai?: { completar: jest.Mock }) {
   let intento: { id: string; resultado: unknown } | undefined;
   const intentoJuego = {
     findFirst: jest.fn(),
@@ -40,6 +40,14 @@ function servicio() {
     eventoAprendizaje: { create: jest.fn() },
     $queryRaw: jest.fn().mockResolvedValue([{ estado: 'DRAFT' }]),
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null) },
+    capacitacion: {
+      findFirst: jest.fn().mockResolvedValue({
+        id: 'curso',
+        titulo: 'Seguridad',
+        descripcion: 'Control de riesgos',
+        categoria: 'SST',
+      }),
+    },
     usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
     historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
     capsula: {
@@ -68,7 +76,11 @@ function servicio() {
       ) => unknown,
     ) => run({ ...delegates, intentoJuego, $executeRaw: ejecutarSql }),
   };
-  return { servicio: new JuegosService(db as unknown as PrismaService), db, intentoJuego };
+  return {
+    servicio: new JuegosService(db as unknown as PrismaService, ai as never),
+    db,
+    intentoJuego,
+  };
 }
 
 test('entrega solo la proyección pública de una revisión publicada y asignada', async () => {
@@ -180,6 +192,47 @@ test('la vista previa del autor proyecta y corrige sin abrir una transacción de
       where: expect.objectContaining({ estado: { in: ['DRAFT', 'IN_REVIEW', 'PUBLISHED'] } }),
     }),
   );
+});
+
+test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
+  const ai = {
+    completar: jest.fn().mockResolvedValue(
+      JSON.stringify({
+        templateId: 'decision_scenario',
+        version: '1.0',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'detener', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+            { id: 'continuar', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+          ],
+          items: [
+            {
+              id: 'situacion',
+              texto: 'Hay un peligro activo.',
+              opcionesIds: ['detener', 'continuar'],
+              correctaId: 'detener',
+              explanation: 'Primero se controla el peligro.',
+            },
+          ],
+        },
+      }),
+    ),
+  };
+  const { servicio: juegos, db } = servicio(ai);
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+
+  await expect(
+    juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado antes de iniciar'),
+  ).resolves.toBeDefined();
+
+  expect(ai.completar).toHaveBeenCalledWith(
+    expect.objectContaining({
+      operacion: 'GENERAR_ESCENARIO',
+      capacitacionId: 'curso',
+    }),
+  );
+  expect(db.juegoRevision.updateManyAndReturn).toHaveBeenCalled();
 });
 
 test('abre en vista previa una revisión publicada cuando no queda un borrador activo', async () => {
