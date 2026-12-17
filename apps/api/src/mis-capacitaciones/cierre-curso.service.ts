@@ -55,6 +55,7 @@ import {
   type ExamenFinal,
 } from './examen-final';
 import { fechaHoraPeru, reintentoDisponibleDesde } from './politica';
+import { puntoVigente } from './punto-guardado';
 
 /**
  * HU-54: quién abre el intento nuevo. TRABAJADOR: reintenta tras desaprobar
@@ -101,6 +102,10 @@ const documentoCertificado = datosCertificado.extend({
 export const MSJ_PREGUNTAS_VIDEO_PENDIENTES = 'Aún faltan preguntas del video por responder.';
 export const MSJ_JUEGOS_PENDIENTES = 'Aún faltan minijuegos por completar.';
 export const MSJ_EXAMEN_PENDIENTE = 'Abre nuevamente la evaluación final para responderla.';
+const MSJ_DIAPOSITIVAS_PENDIENTES =
+  'Completa las diapositivas y pantallas antes de abrir la evaluación.';
+const MSJ_PREGUNTAS_PANTALLA_PENDIENTES =
+  'Responde las preguntas de las pantallas antes de abrir la evaluación.';
 const fallosSchema = z.object({ review: z.array(z.object({ itemId: z.string() })) });
 const opcionesSchema = opcionesPregunta;
 
@@ -517,6 +522,7 @@ export class CierreCursoService {
     if (!puestos) throw new ForbiddenException();
     return this.db.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, s.id, cursoId);
+      await bloquearCursoPublicado(tx, cursoId, s.empresaId!);
       const curso = await tx.capacitacion.findFirst({
         where: {
           id: cursoId,
@@ -525,6 +531,7 @@ export class CierreCursoService {
           OR: asignacionesVigentes(s.empresaId!, s.id, puestos.actual),
         },
         select: {
+          versionCapsulas: true,
           versionPreguntas: true,
           intentos: true,
           preguntasEvaluacion: true,
@@ -553,6 +560,7 @@ export class CierreCursoService {
           intentosUsados: true,
           examen: true,
           examenAnterior: true,
+          puntoGuardado: true,
         },
       });
       if (anterior?.completadoEn)
@@ -560,6 +568,26 @@ export class CierreCursoService {
       if ((anterior?.intentosUsados ?? 0) >= curso.intentos)
         throw new ConflictException('Ya usaste los intentos de esta capacitación.');
       await actividadesVerificadas(tx, s, cursoId, curso.capsulas, anterior?.reiniciadoEn);
+      // Pantallas y diapositivas se completan en el punto guardado del recorrido.
+      const diapositivas = curso.capsulas.filter(({ tipo }) => tipo === 'DIAPOSITIVAS');
+      if (diapositivas.length) {
+        const punto = puntoVigente(
+          anterior?.puntoGuardado,
+          `${curso.versionCapsulas}:${curso.versionPreguntas}`,
+          anterior?.reiniciadoEn?.toISOString(),
+        );
+        if (!punto || diapositivas.some(({ id }) => !punto.completadas.includes(id)))
+          throw new ConflictException(MSJ_DIAPOSITIVAS_PENDIENTES);
+        const preguntas = await tx.pregunta.findMany({
+          where: { capacitacionId: cursoId, capsulaId: { in: diapositivas.map(({ id }) => id) } },
+          select: { id: true, capsulaId: true, tipo: true, opciones: true },
+        });
+        for (const pregunta of preguntas) {
+          const ids = punto.respuestas[pregunta.capsulaId!]?.[pregunta.id]?.ids ?? [];
+          if (!eleccionValida(pregunta.tipo, opcionesSchema.parse(pregunta.opciones), ids))
+            throw new ConflictException(MSJ_PREGUNTAS_PANTALLA_PENDIENTES);
+        }
+      }
       const banco = new Map(
         curso.preguntas.map((p) => [p.id, { ...p, opciones: opcionesSchema.parse(p.opciones) }]),
       );

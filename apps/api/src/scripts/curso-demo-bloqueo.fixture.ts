@@ -7,6 +7,7 @@ export const cursoDemoBloqueo = {
     duracionMinutos: 8,
     notaMinima: 11,
     intentos: 3,
+    preguntasEvaluacion: 1,
     permitirRetroceder: true,
     permitirRepetirJuegos: false,
   },

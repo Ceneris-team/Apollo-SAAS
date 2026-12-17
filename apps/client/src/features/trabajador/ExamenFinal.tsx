@@ -11,6 +11,7 @@ import { apiFetch } from '../../shared/lib/sesion'
  */
 export function ExamenFinal({
   cursoId,
+  guardarAvance,
   permitirRetroceder,
   respuestas,
   alResponder,
@@ -19,6 +20,7 @@ export function ExamenFinal({
   antesDeAbrir,
 }: {
   cursoId: string
+  guardarAvance: () => Promise<void>
   permitirRetroceder: boolean
   respuestas: RespuestasPantalla
   alResponder: (id: string, respuesta: RespuestasPantalla[string]) => void
@@ -36,17 +38,18 @@ export function ExamenFinal({
 
   useEffect(() => {
     const control = new AbortController()
-    // Persiste los módulos completados antes de arrancar el reloj del examen.
-    void Promise.resolve(antesDeAbrir?.(true))
-      .then(() =>
-        apiFetch(`/api/mis-capacitaciones/${cursoId}/examen`, {
-          method: 'POST',
-          signal: control.signal,
-        }),
-      )
-      .then(leerRespuesta<ExamenFinalDto>)
-      .then((examen) => {
-        if (!control.signal.aborted) {
+      // Persiste los módulos completados antes de arrancar el reloj del examen.
+      async function abrir() {
+        try {
+          if (antesDeAbrir) await antesDeAbrir(true)
+          else await guardarAvance()
+          if (control.signal.aborted) return
+          const respuesta = await apiFetch(`/api/mis-capacitaciones/${cursoId}/examen`, {
+            method: 'POST',
+            signal: control.signal,
+          })
+          const examen = await leerRespuesta<ExamenFinalDto>(respuesta)
+          if (control.signal.aborted) return
           setPreguntas(examen.preguntas)
           const ms =
             examen.venceEn && examen.horaServidor
@@ -54,29 +57,34 @@ export function ExamenFinal({
               : null
           setLimite(ms === null ? null : performance.now() + ms)
           setRestante(ms === null ? null : Math.ceil(ms / 1000))
+        } catch (fallo) {
+          if (control.signal.aborted) return
+          setError(
+            fallo instanceof TypeError
+              ? 'Sin conexión. Comprueba tu red y vuelve a intentarlo.'
+              : (fallo instanceof Error && fallo.message) || 'No se pudo abrir la evaluación.',
+          )
         }
-      })
-      .catch((fallo: Error) => {
-        if (!control.signal.aborted) setError(fallo.message || 'No se pudo abrir la evaluación.')
-      })
-    return () => control.abort()
-  }, [cursoId, recarga, antesDeAbrir])
+      }
+      void abrir()
+      return () => control.abort()
+    }, [cursoId, guardarAvance, antesDeAbrir, recarga])
 
-  useEffect(() => {
-    if (limite === null) return
-    const actualizar = () =>
-      setRestante(Math.max(0, Math.ceil((limite - performance.now()) / 1000)))
-    actualizar()
-    const reloj = window.setInterval(actualizar, 250)
-    return () => window.clearInterval(reloj)
-  }, [limite])
-  const vencido = restante === 0
-  useEffect(() => {
-    if (vencido && !notificado.current) {
-      notificado.current = true
-      alVencer()
-    }
-  }, [vencido, alVencer])
+    useEffect(() => {
+      if (limite === null) return
+      const actualizar = () =>
+        setRestante(Math.max(0, Math.ceil((limite - performance.now()) / 1000)))
+      actualizar()
+      const reloj = window.setInterval(actualizar, 250)
+      return () => window.clearInterval(reloj)
+    }, [limite])
+    const vencido = restante === 0
+    useEffect(() => {
+      if (vencido && !notificado.current) {
+        notificado.current = true
+        alVencer()
+      }
+    }, [vencido, alVencer])
 
   const lista = preguntas ?? []
   const respondida = (id: string) => (respuestas[id]?.ids.length ?? 0) > 0

@@ -55,7 +55,7 @@ class EvaluarDto {
   @Max(20)
   notaMinima!: number;
 
-  /** HU-53: preguntas al azar por intento; null: todas las del banco. */
+  /** HU-53: preguntas al azar por intento; null deja la cantidad sin configurar. */
   @IsOptional()
   @IsInt()
   @Min(1)

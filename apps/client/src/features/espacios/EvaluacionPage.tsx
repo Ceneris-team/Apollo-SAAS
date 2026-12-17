@@ -20,7 +20,6 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
     if (!editable || guardando) return
     const datos = new FormData(evento.currentTarget)
     const notaMinima = Number(datos.get('nota'))
-    // HU-53: vacío = todas las preguntas del banco en cada intento.
     const cantidad = String(datos.get('preguntas') ?? '').trim()
     const preguntasEvaluacion = cantidad ? Number(cantidad) : null
     const tiempo = String(datos.get('tiempo') ?? '').trim()
@@ -87,7 +86,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
             step="1"
             min={1}
             max={100}
-            placeholder="Todas"
+            required={editable && (curso._count?.preguntas ?? 0) > 0}
             aria-describedby={`preguntas-ayuda-${curso.id}`}
             readOnly={!editable}
             disabled={guardando}
@@ -159,8 +158,8 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
         </a>
       </div>
       <p id={`preguntas-ayuda-${curso.id}`} className="text-sm text-ds-text-secondary">
-        En cada intento se sortean esas preguntas del banco, distintas a las del intento anterior
-        cuando el banco alcanza. Déjalo vacío para usar todas, en otro orden.
+        Si hay evaluación final, configura cuántas preguntas se sortearán por intento. Para enviar a
+        revisión o publicar, el banco debe tener al menos el doble de esa cantidad.
       </p>
       <p className="text-sm text-ds-text-secondary">
         El tiempo comienza al abrir la evaluación final y continúa aunque se cierre la página. Si

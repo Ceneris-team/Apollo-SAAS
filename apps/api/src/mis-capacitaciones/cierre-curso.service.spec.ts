@@ -862,6 +862,13 @@ describe('HU-52: la nota usa los pesos de cada actividad', () => {
     );
   });
 
+  test('conserva los decimales de la nota ponderada de la evaluación sorteada', async () => {
+    await expect(finalizar({ pesosNota: { [VIDEO]: 24, EVALUACION: 76 } })).resolves.toMatchObject({
+      nota: 15.2,
+      aprobada: true,
+    });
+  });
+
   test('aplica el redondeo configurado antes de comparar con la mínima', async () => {
     // 47.5 % de 20 = 9.5 → 10 redondeando, 9 truncando.
     const pesosNota = { [VIDEO]: 52.5, EVALUACION: 47.5 };
@@ -983,7 +990,11 @@ describe('HU-53: evaluación final con preguntas al azar', () => {
     ],
   }));
 
-  function preparar(avance: Record<string, unknown> | null, videosVistos = [VIDEO]) {
+  function preparar(
+    avance: Record<string, unknown> | null,
+    videosVistos = [VIDEO],
+    capsulas = [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
+  ) {
     const upsert = jest.fn();
     const tx = {
       $executeRaw: jest.fn(),
@@ -998,7 +1009,7 @@ describe('HU-53: evaluación final con preguntas al azar', () => {
           preguntasEvaluacion: 3,
           pesosNota: null,
           redondeoNota: 'DOS_DECIMALES',
-          capsulas: [{ id: VIDEO, tipo: 'VIDEO', contenido: {} }],
+          capsulas,
           preguntas: banco,
         }),
       },
@@ -1022,6 +1033,49 @@ describe('HU-53: evaluación final con preguntas al azar', () => {
     const { servicio, upsert } = preparar({ reiniciadoEn: intento, intentosUsados: 0 }, []);
     await expect(servicio.abrirExamen(trabajador, 'curso')).rejects.toThrow(MSJ_VIDEOS_PENDIENTES);
     expect(upsert).not.toHaveBeenCalled();
+  });
+
+  test('exige diapositivas completas y respuestas de pantalla en el avance de este intento', async () => {
+    const diapositivas = id(7);
+    const pantalla = id(8);
+    const pregunta = { ...banco[0], id: id(9), capsulaId: pantalla };
+    const punto = {
+      version: '2:7',
+      intento: intento.toISOString(),
+      completadas: [diapositivas, pantalla],
+      posiciones: {},
+      respuestas: { [pantalla]: { [pregunta.id]: { ids: ['no'] } } },
+    };
+    const avance = { reiniciadoEn: intento, puntoGuardado: punto };
+    const { servicio, tx, upsert } = preparar(
+      avance,
+      [],
+      [
+        { id: diapositivas, tipo: 'DIAPOSITIVAS', contenido: {} },
+        { id: pantalla, tipo: 'DIAPOSITIVAS', contenido: {} },
+      ],
+    );
+    tx.pregunta.findMany.mockResolvedValue([pregunta]);
+    for (const cambio of [
+      { completadas: [pantalla] },
+      { intento: undefined },
+      { version: '1:7' },
+      { respuestas: {} },
+      { respuestas: { [pantalla]: { [pregunta.id]: { ids: ['opción inexistente'] } } } },
+    ]) {
+      tx.avanceCapacitacion.findUnique.mockResolvedValueOnce({
+        ...avance,
+        puntoGuardado: { ...punto, ...cambio },
+      });
+      await expect(servicio.abrirExamen(trabajador, 'curso')).rejects.toMatchObject({
+        status: 409,
+      });
+    }
+    expect(upsert).not.toHaveBeenCalled();
+    await expect(servicio.abrirExamen(trabajador, 'curso')).resolves.toMatchObject({
+      preguntas: expect.any(Array),
+    });
+    expect(upsert).toHaveBeenCalledTimes(1);
   });
 
   test('CA1: sortea del banco publicado, lo guarda y no envía las respuestas correctas', async () => {
