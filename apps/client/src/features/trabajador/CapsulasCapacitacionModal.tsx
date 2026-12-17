@@ -145,12 +145,15 @@ export function CapsulasCapacitacionModal({
   onCerrar,
   espacio = 'trabajador',
   preguntas,
+  onVerResultado,
 }: {
   capacitacion: CursoSeleccionado | null
   /** `guardado` se resuelve cuando el servidor ya tiene el último punto (HU-47). */
   onCerrar: (guardado?: Promise<void>) => void
   espacio?: Espacio
   preguntas?: PreguntaDto[]
+  /** HU-55: al finalizar, cierra el reproductor para mostrar el detalle de la nota. */
+  onVerResultado?: () => void
 }) {
   return capacitacion ? (
     <Reproductor
@@ -159,6 +162,7 @@ export function CapsulasCapacitacionModal({
       espacio={espacio}
       preguntas={preguntas}
       onCerrar={onCerrar}
+      onVerResultado={onVerResultado}
     />
   ) : null
 }
@@ -168,12 +172,14 @@ function Reproductor({
   espacio,
   preguntas,
   onCerrar,
+  onVerResultado,
 }: {
   curso: CursoSeleccionado
   espacio: Espacio
   preguntas?: PreguntaDto[]
   /** `guardado` se resuelve cuando el servidor ya tiene el último punto (HU-47). */
   onCerrar: (guardado?: Promise<void>) => void
+  onVerResultado?: () => void
 }) {
   const [recorrido, setRecorrido] = useState<Recorrido | null>(null)
   const [seleccion, setSeleccion] = useState(curso.capsulaId)
@@ -711,6 +717,18 @@ function Reproductor({
               cierre.aprobada && (
                 <EnlaceIdentidadCertificado className="curso-boton curso-boton-principal" />
               )
+            )}
+            {onVerResultado && (
+              <button
+                type="button"
+                className="curso-boton"
+                onClick={() => {
+                  onVerResultado()
+                  cerrar()
+                }}
+              >
+                Ver el detalle de mi nota
+              </button>
             )}
             <button type="button" className="curso-boton" onClick={cerrar}>
               Volver al curso

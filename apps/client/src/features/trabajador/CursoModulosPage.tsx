@@ -24,6 +24,7 @@ import { cargarMisCapacitaciones, nota, rutaCursoTrabajador } from './misCapacit
 import { PlazoCurso } from './PlazoCurso'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 import { EnlaceIdentidadCertificado } from './EnlaceIdentidadCertificado'
+import { ResultadoNota } from './ResultadoNota'
 
 const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
   `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas?consulta=1`
@@ -60,6 +61,8 @@ export function CursoModulosPage({
     capsulaInicial ? { capsulaId: capsulaInicial } : null,
   )
   const [recarga, setRecarga] = useState(0)
+  /** HU-55: se pidió ver el detalle de la nota al terminar el curso. */
+  const [verDetalle, setVerDetalle] = useState(false)
 
   useEffect(() => {
     let activo = true
@@ -290,6 +293,7 @@ export function CursoModulosPage({
                   curso={curso}
                   faltan={total - hechos}
                   abrir={puedeAvanzar ? () => setReproductor({}) : undefined}
+                  verDetalle={verDetalle}
                 />
               )}
             </div>
@@ -329,6 +333,7 @@ export function CursoModulosPage({
           capacitacion={
             reproductor ? { id: cursoId, titulo: recorrido.titulo, ...reproductor } : null
           }
+          onVerResultado={() => setVerDetalle(true)}
           onCerrar={(guardado) => {
             setReproductor(null)
             // HU-47: recarga el avance cuando el servidor ya guardó el último punto.
@@ -474,10 +479,12 @@ function DetalleFinal({
   curso,
   faltan,
   abrir,
+  verDetalle,
 }: {
   curso: MiCapacitacionDto | null
   faltan: number
   abrir?: () => void
+  verDetalle?: boolean
 }) {
   const aprobada = curso?.estado === 'APROBADA'
   const reglas = curso
@@ -539,6 +546,15 @@ function DetalleFinal({
           <Button onClick={abrir}>{curso?.completadoEn ? 'Reintentar' : 'Continuar curso'}</Button>
         )}
       </div>
+      {curso && curso.nota.mejor !== null && (
+        <div id="resultado-curso" className="mt-5">
+          <ResultadoNota
+            cursoId={curso.id}
+            version={`${curso.nota.mejor}:${curso.nota.intentosUsados}`}
+            abrirDetalle={verDetalle}
+          />
+        </div>
+      )}
     </>
   )
 }
