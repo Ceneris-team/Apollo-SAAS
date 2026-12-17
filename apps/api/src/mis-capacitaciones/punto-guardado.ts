@@ -45,12 +45,21 @@ export const puntoSchema = z
     /** Pestaña que guardó y orden de sus envíos: descarta un envío viejo que llega tarde. */
     origen: z.string().uuid().optional(),
     secuencia: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).optional(),
+    /**
+     * HU-47 (DEF-163): última secuencia aceptada por cada pestaña/dispositivo. Lo
+     * mantiene el servidor; permite descartar un envío viejo de A aunque entre A y
+     * su llegada haya guardado otra pestaña B (que cambia `origen`/`secuencia`).
+     */
+    secuencias: z.record(z.string().uuid(), z.number().int().min(0)).optional(),
     seccionId: seccionId.optional(),
     completadas: z.array(seccionId).max(1500),
     respuestas: z.record(seccionId, z.record(z.string().uuid(), respuestaSchema)),
     posiciones: z.record(seccionId, posicionSchema),
   })
   .strict();
+
+/** Cuántas pestañas/dispositivos se recuerdan para descartar envíos tardíos. */
+export const MAX_ORIGENES = 50;
 
 export type PuntoGuardado = z.infer<typeof puntoSchema>;
 
@@ -71,29 +80,66 @@ export function puntoVigente(
 }
 
 /**
+ * Mapa «origen → última secuencia» del punto guardado, migrando el formato
+ * anterior (un solo `origen`/`secuencia`) al mapa por pestaña.
+ */
+function secuenciasGuardadas(guardado: PuntoGuardado | null): Record<string, number> {
+  if (!guardado) return {};
+  const mapa = { ...(guardado.secuencias ?? {}) };
+  if (guardado.origen !== undefined && !(guardado.origen in mapa))
+    mapa[guardado.origen] = guardado.secuencia ?? 0;
+  return mapa;
+}
+
+/** Deja solo los últimos `MAX_ORIGENES` para que el mapa no crezca sin límite. */
+function recortarOrigenes(mapa: Record<string, number>): Record<string, number> {
+  const claves = Object.keys(mapa);
+  if (claves.length <= MAX_ORIGENES) return mapa;
+  return Object.fromEntries(claves.slice(-MAX_ORIGENES).map((k) => [k, mapa[k]]));
+}
+
+/**
  * HU-47: une el punto que llega con el guardado (mismo intento y versión). Lo
  * completado y lo respondido nunca se pierde aunque otro dispositivo abierto
  * desde antes guarde después; la sección y las posiciones son las más recientes.
+ * Mantiene la secuencia de cada pestaña para descartar envíos tardíos (DEF-163).
  */
 export function unirConGuardado(nuevo: PuntoGuardado, guardado: PuntoGuardado | null) {
-  if (!guardado) return nuevo;
+  const mapa = secuenciasGuardadas(guardado);
+  if (nuevo.origen !== undefined) {
+    // El origen actual queda al final (el más reciente) y con su mayor secuencia.
+    const previo = mapa[nuevo.origen] ?? 0;
+    delete mapa[nuevo.origen];
+    mapa[nuevo.origen] = Math.max(previo, nuevo.secuencia ?? 0);
+  }
+  const secuencias = recortarOrigenes(mapa);
+  const conSecuencias = <T extends object>(punto: T) =>
+    Object.keys(secuencias).length ? { ...punto, secuencias } : punto;
+  // Los campos de una sola pestaña ya no se guardan: manda el mapa por origen.
+  const { origen: _origen, secuencia: _secuencia, secuencias: _viejas, ...base } = nuevo;
+  void _origen;
+  void _secuencia;
+  void _viejas;
+  if (!guardado) return conSecuencias(base);
   const respuestas = { ...guardado.respuestas };
   for (const [seccion, porPregunta] of Object.entries(nuevo.respuestas))
     respuestas[seccion] = { ...respuestas[seccion], ...porPregunta };
-  return {
-    ...nuevo,
+  return conSecuencias({
+    ...base,
     completadas: [...new Set([...guardado.completadas, ...nuevo.completadas])],
     respuestas,
     posiciones: { ...guardado.posiciones, ...nuevo.posiciones },
-  };
+  });
 }
 
-/** Un envío de la misma pestaña con una secuencia menor o igual a la guardada llegó tarde. */
+/**
+ * Un envío de una pestaña con una secuencia menor o igual a la última que el
+ * servidor ya aceptó de esa misma pestaña llegó tarde, aunque entretanto haya
+ * guardado otra pestaña (DEF-163).
+ */
 export function esEnvioViejo(nuevo: PuntoGuardado, guardado: PuntoGuardado | null) {
-  return (
-    !!guardado &&
-    nuevo.origen !== undefined &&
-    nuevo.origen === guardado.origen &&
-    (nuevo.secuencia ?? 0) <= (guardado.secuencia ?? 0)
-  );
+  if (!guardado || nuevo.origen === undefined) return false;
+  const mapa = secuenciasGuardadas(guardado);
+  if (!(nuevo.origen in mapa)) return false;
+  return (nuevo.secuencia ?? 0) <= mapa[nuevo.origen];
 }
