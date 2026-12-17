@@ -11,12 +11,14 @@ import { apiFetch } from '../../shared/lib/sesion'
  */
 export function ExamenFinal({
   cursoId,
+  guardarAvance,
   permitirRetroceder,
   respuestas,
   alResponder,
   alCompletar,
 }: {
   cursoId: string
+  guardarAvance: () => Promise<void>
   permitirRetroceder: boolean
   respuestas: RespuestasPantalla
   alResponder: (id: string, respuesta: RespuestasPantalla[string]) => void
@@ -29,19 +31,28 @@ export function ExamenFinal({
 
   useEffect(() => {
     const control = new AbortController()
-    void apiFetch(`/api/mis-capacitaciones/${cursoId}/examen`, {
-      method: 'POST',
-      signal: control.signal,
-    })
-      .then(leerRespuesta<ExamenFinalDto>)
-      .then((examen) => {
+    async function abrir() {
+      try {
+        await guardarAvance()
+        if (control.signal.aborted) return
+        const respuesta = await apiFetch(`/api/mis-capacitaciones/${cursoId}/examen`, {
+          method: 'POST',
+          signal: control.signal,
+        })
+        const examen = await leerRespuesta<ExamenFinalDto>(respuesta)
         if (!control.signal.aborted) setPreguntas(examen.preguntas)
-      })
-      .catch((fallo: Error) => {
-        if (!control.signal.aborted) setError(fallo.message || 'No se pudo abrir la evaluación.')
-      })
+      } catch (fallo) {
+        if (control.signal.aborted) return
+        setError(
+          fallo instanceof TypeError
+            ? 'Sin conexión. Comprueba tu red y vuelve a intentarlo.'
+            : (fallo instanceof Error && fallo.message) || 'No se pudo abrir la evaluación.',
+        )
+      }
+    }
+    void abrir()
     return () => control.abort()
-  }, [cursoId, recarga])
+  }, [cursoId, guardarAvance, recarga])
 
   const lista = preguntas ?? []
   const respondida = (id: string) => (respuestas[id]?.ids.length ?? 0) > 0

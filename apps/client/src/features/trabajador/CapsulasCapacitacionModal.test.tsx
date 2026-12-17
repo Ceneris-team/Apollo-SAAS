@@ -129,7 +129,9 @@ test.each([true, false])(
 )
 
 test('bloquea el enlace directo si una sección anterior está pendiente y habilita la evaluación final al calificar', async () => {
-  vi.mocked(apiFetch).mockImplementation(async (path) => {
+  let sinConexion = true
+  const guardadas = new Set<string>()
+  vi.mocked(apiFetch).mockImplementation(async (path, opciones) => {
     if (path.endsWith('/capsulas'))
       return Response.json({
         id: 'demo',
@@ -168,8 +170,16 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
       return Response.json({
         resultado: { passed: true, score: 3, maxScore: 3, review: [], answers: ['x', 'y', 'z'] },
       })
-    // HU-53: el servidor sortea las preguntas y no envía las correctas.
-    if (path.endsWith('/demo/examen'))
+    if (path.endsWith('/avance')) {
+      const punto = JSON.parse(String(opciones?.body))
+      for (const id of punto.completadas) guardadas.add(id)
+      return Response.json({ guardado: true })
+    }
+    // El examen exige el avance guardado y devuelve las preguntas sin las correctas.
+    if (path.endsWith('/demo/examen')) {
+      if (sinConexion) throw new TypeError('Failed to fetch')
+      if (!guardadas.has('intro') || !guardadas.has('orden'))
+        return Response.json({ message: 'Completa los módulos.' }, { status: 409 })
       return Response.json({
         preguntas: [
           {
@@ -192,6 +202,7 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
           },
         ],
       })
+    }
     if (path.endsWith('/finalizar'))
       return Response.json({ nota: 18.33, aprobada: true, codigo: 'codigo-demo' })
     throw new Error(path)
@@ -222,6 +233,12 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
   expect(dentro.getByRole('progressbar')).toHaveProperty('value', 2)
   fireEvent.click(within(modal).getByRole('button', { name: 'Siguiente' }))
   expect(await dentro.findByRole('heading', { name: 'Evaluación final' })).toBeTruthy()
+  expect(
+    await dentro.findByText('Sin conexión. Comprueba tu red y vuelve a intentarlo.'),
+  ).toBeTruthy()
+  expect(guardadas).toEqual(new Set(['intro', 'orden']))
+  sinConexion = false
+  fireEvent.click(dentro.getByRole('button', { name: 'Reintentar' }))
   expect(apiFetch).toHaveBeenCalledWith(
     '/api/mis-capacitaciones/demo/examen',
     expect.objectContaining({ method: 'POST' }),

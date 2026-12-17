@@ -151,7 +151,7 @@ describe('HU-53: preguntas por intento de la evaluación final', () => {
   } as unknown as PrismaService);
   beforeEach(() => jest.clearAllMocks());
 
-  it('guarda la cantidad junto a la nota mínima y null vuelve a «todas»', async () => {
+  it('guarda la cantidad junto a la nota mínima y permite dejarla sin configurar', async () => {
     await expect(service.evaluar(admin, 'curso', 14, 10)).resolves.toEqual({
       notaMinima: 14,
       preguntasEvaluacion: 10,
