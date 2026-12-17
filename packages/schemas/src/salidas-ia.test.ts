@@ -329,7 +329,9 @@ test('CP-374: cada defecto activa el reintento y bloquea la persistencia tras do
     },
   ]
   for (const juego of casos) {
-    const generar = test.mock.fn(async (_correcciones?: string) => JSON.stringify(juego))
+    const generar = test.mock.fn<(correcciones?: string) => Promise<string>>(async () =>
+      JSON.stringify(juego),
+    )
     const guardar = test.mock.fn()
     await assert.rejects(generarValidado(generar).then(guardar), ErrorGeneracionInvalida)
     assert.equal(generar.mock.callCount(), 2)
