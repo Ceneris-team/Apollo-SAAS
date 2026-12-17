@@ -86,6 +86,32 @@ class PesosNotaDto {
   redondeo!: (typeof REDONDEOS)[number];
 }
 
+/** HU-12 (CA1) / DEF-167: datos editables de la ficha; el resto se gestiona aparte. */
+class EditarDatosDto {
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(200)
+  titulo!: string;
+
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(5000)
+  descripcion!: string;
+
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(120)
+  categoria!: string;
+
+  @IsInt()
+  @Min(1)
+  @Max(2_147_483_647)
+  duracionMinutos!: number;
+}
+
 class TemaIaDto {
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
@@ -113,6 +139,15 @@ export class CapacitacionesController {
     @Body(new CrearCapacitacionPipe()) dto: CrearCapacitacion,
   ) {
     return this.capacitaciones.crear(sesion, dto);
+  }
+
+  @Patch(':id')
+  editar(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: EditarDatosDto,
+  ) {
+    return this.capacitaciones.editar(sesion, id, dto);
   }
 
   @Roles('ADMINISTRADOR_EMPRESA')
