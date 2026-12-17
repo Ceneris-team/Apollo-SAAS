@@ -1,0 +1,19 @@
+[33m[Nest] 8792  - [39m16/12/2026, 5:57:46 p. m. [33m   WARN[39m [38;5;3m[GeneradorCertificados] [39m[33mCertificado 3fe3b588-9ca6-4b09-a379-876fc103eab8 generado en 201467 s (supera la meta de 1 minuto)[39m
+[31m[Nest] 1824  - [39m16/12/2026, 5:57:47 p. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mJob 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on attempt 4/4: Processor failed[39m
+[31m[Nest] 1824  - [39m16/12/2026, 5:57:47 p. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mJob 69af8e4b-ed35-4f44-8711-7723767a0e95 failed on attempt 1/4: Temporary processor failure[39m
+[33m[Nest] 1824  - [39m16/12/2026, 5:57:47 p. m. [33m   WARN[39m [38;5;3m[JobsWorker] [39m[33mJob 69af8e4b-ed35-4f44-8711-7723767a0e95 is already being processed by another worker; skipping duplicate delivery.[39m
+[31m[Nest] 1824  - [39m16/12/2026, 5:57:47 p. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mInvalid message in the dead-letter queue (msg-1): El mensaje no cumple el JSON Schema de trabajos (job-message).[39m
+[31m[Nest] 1824  - [39m16/12/2026, 5:57:47 p. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mInvalid message in the dead-letter queue (msg-1): El mensaje no cumple el JSON Schema de trabajos (job-message).[39m
+[31m[Nest] 1824  - [39m16/12/2026, 5:57:47 p. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31mInvalid message in the dead-letter queue (msg-2): El trabajo 69af8e4b-ed35-4f44-8711-7723767a0e95 no existe en trabajos_async.[39m
+[31m[Nest] 1824  - [39m16/12/2026, 5:57:47 p. m. [31m  ERROR[39m [38;5;3m[JobsWorker] [39m[31m1 job(s) stopped on their final attempt.[39m
+[33m[Nest] 19876  - [39m16/12/2026, 5:57:53 p. m. [33m   WARN[39m [38;5;3m[AvanceVideoService] [39m[33mAvance de video rechazado: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula informado=610 validado=100[39m
+[31m[Nest] 6136  - [39m16/12/2026, 5:57:54 p. m. [31m  ERROR[39m [38;5;3m[TranscripcionWorker] [39m[31mAmazon Transcribe agotó intentos para material 11111111-1111-4111-8111-111111111111.[39m
+[31m[Nest] 6136  - [39m16/12/2026, 5:57:56 p. m. [31m  ERROR[39m [38;5;3m[JobsService] [39m[31mCould not enqueue job 8e5f0db0-b1cf-47f6-ab89-956458c44cae: Access denied[39m
+[31m[Nest] 6136  - [39m16/12/2026, 5:57:56 p. m. [31m  ERROR[39m [38;5;3m[JobsService] [39m[31mCould not enqueue job 6fa1d164-ea46-4c7a-a576-360a61cfd86c: AggregateError: connect ECONNREFUSED 127.0.0.1:9324[39m
+
+Test Suites: 71 passed, 71 total
+Tests:       1472 passed, 1472 total
+Snapshots:   0 total
+Time:        22.899 s, estimated 25 s
+Ran all test suites.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU20\R3-c7d74a8\api-jest.json

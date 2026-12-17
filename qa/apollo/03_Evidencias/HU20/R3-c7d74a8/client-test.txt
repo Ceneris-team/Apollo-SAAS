@@ -1,0 +1,35 @@
+$ node --test scripts/*.test.cjs && vitest run src --testTimeout=20000
+✔ un rechazo 403 detiene la carga sin reenviar el archivo (4.6206ms)
+✔ recupera una respuesta perdida sin retransmitir la parte recibida (4.3482ms)
+✔ retransmite una parte que realmente se perdió y completa (14.933ms)
+✔ al reanudar conserva las partes previas (1.6815ms)
+✔ ajusta una diapositiva 16:9 al escenario sin deformarla (1.8795ms)
+✔ el punto bajo el dedo queda quieto al ampliar (0.5874ms)
+✔ no deja franjas vacías al desplazar ni sale del rango de zoom (1.7476ms)
+✔ doble toque alterna entre ampliar y ver completa (0.3365ms)
+✔ elige la imagen más liviana que se ve nítida (0.4834ms)
+✔ DEF-42: ampliada no usa la tolerancia: con 5120 disponible no muestra la de 2560 estirada (0.271ms)
+✔ DEF-42: en pantallas de alta densidad se puede ampliar al menos al 200 % (0.3656ms)
+✔ DEF-17 sigue: nunca amplía más de lo que la imagen muestra nítido (0.2631ms)
+✔ DEF-42: anchos disponibles según URLs firmadas o el tamaño de la hoja (0.5269ms)
+✔ distingue deslizar de un movimiento vertical o corto (0.5205ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 587.7591
+
+ RUN  v5.1.2 C:/Proyectos/APOLO/Apollo-SAAS/apps/client
+
+
+ Test Files  35 passed (35)
+      Tests  155 passed (155)
+   Start at  17:58:06
+   Duration  22.50s (environment 48%, import 38%, tests 13%, transform 1%)
+
+    Isolate  35 workers spawned · ~4.68s startup each (spawn + environment, per file)
+             at least ~6.24s faster with isolate: false — reuses workers across files instead of one per file
+

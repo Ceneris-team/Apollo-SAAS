@@ -1,0 +1,130 @@
+[
+  {
+    "pantalla": "PC 1920",
+    "rol": "Trabajador",
+    "entrada": "directo",
+    "ruta": "/trabajador/capacitaciones/651/capsulas/671/diapositivas",
+    "slide": "590×332",
+    "area": "1121×332",
+    "centroVisible": true,
+    "top": 335,
+    "modal": true,
+    "captura": "EV-HU20-R3-visor_Trabajador-directo-PC-1920.png"
+  },
+  {
+    "pantalla": "PC 1920",
+    "rol": "Trabajador",
+    "entrada": "mis capacitaciones",
+    "ruta": "/trabajador/capacitaciones/651",
+    "slide": "sin diapositiva",
+    "captura": "EV-HU20-R3-visor_Trabajador-mis-capacitaciones-PC-1920.png"
+  },
+  {
+    "pantalla": "PC 1920",
+    "rol": "Supervisor",
+    "entrada": "directo",
+    "ruta": "/supervisor/capacitaciones/201/capsulas/501/diapositivas",
+    "slide": "590×332",
+    "area": "1121×332",
+    "centroVisible": true,
+    "top": 335,
+    "modal": true,
+    "captura": "EV-HU20-R3-visor_Supervisor-directo-PC-1920.png"
+  },
+  {
+    "pantalla": "Laptop 1440 ×2",
+    "rol": "Trabajador",
+    "entrada": "directo",
+    "ruta": "/trabajador/capacitaciones/651/capsulas/671/diapositivas",
+    "slide": "455×256",
+    "area": "1089×256",
+    "centroVisible": true,
+    "top": 314,
+    "modal": true,
+    "captura": "EV-HU20-R3-visor_Trabajador-directo-Laptop-1440-2.png"
+  },
+  {
+    "pantalla": "Laptop 1440 ×2",
+    "rol": "Trabajador",
+    "entrada": "mis capacitaciones",
+    "ruta": "/trabajador/capacitaciones/651",
+    "slide": "sin diapositiva",
+    "captura": "EV-HU20-R3-visor_Trabajador-mis-capacitaciones-Laptop-1440-2.png"
+  },
+  {
+    "pantalla": "Laptop 1440 ×2",
+    "rol": "Supervisor",
+    "entrada": "directo",
+    "ruta": "/supervisor/capacitaciones/201/capsulas/501/diapositivas",
+    "slide": "455×256",
+    "area": "1089×256",
+    "centroVisible": true,
+    "top": 314,
+    "modal": true,
+    "captura": "EV-HU20-R3-visor_Supervisor-directo-Laptop-1440-2.png"
+  },
+  {
+    "pantalla": "Celular 375",
+    "rol": "Trabajador",
+    "entrada": "directo",
+    "ruta": "/trabajador/capacitaciones/651/capsulas/671/diapositivas",
+    "slide": "314×177",
+    "area": "314×219",
+    "centroVisible": true,
+    "top": 444,
+    "modal": true,
+    "captura": "EV-HU20-R3-visor_Trabajador-directo-Celular-375.png"
+  },
+  {
+    "pantalla": "Celular 375",
+    "rol": "Trabajador",
+    "entrada": "mis capacitaciones",
+    "ruta": "/trabajador/capacitaciones/651",
+    "slide": "sin diapositiva",
+    "captura": "EV-HU20-R3-visor_Trabajador-mis-capacitaciones-Celular-375.png"
+  },
+  {
+    "pantalla": "Celular 375",
+    "rol": "Supervisor",
+    "entrada": "directo",
+    "ruta": "/supervisor/capacitaciones/201/capsulas/501/diapositivas",
+    "slide": "314×177",
+    "area": "314×219",
+    "centroVisible": true,
+    "top": 416,
+    "modal": true,
+    "captura": "EV-HU20-R3-visor_Supervisor-directo-Celular-375.png"
+  },
+  {
+    "pantalla": "Celular horizontal",
+    "rol": "Trabajador",
+    "entrada": "directo",
+    "ruta": "/trabajador/capacitaciones/651/capsulas/671/diapositivas",
+    "slide": "181×102",
+    "area": "540×102",
+    "centroVisible": true,
+    "top": 271,
+    "modal": true,
+    "captura": "EV-HU20-R3-visor_Trabajador-directo-Celular-horizontal.png"
+  },
+  {
+    "pantalla": "Celular horizontal",
+    "rol": "Trabajador",
+    "entrada": "mis capacitaciones",
+    "ruta": "/trabajador/capacitaciones/651",
+    "slide": "sin diapositiva",
+    "captura": "EV-HU20-R3-visor_Trabajador-mis-capacitaciones-Celular-horizontal.png"
+  },
+  {
+    "pantalla": "Celular horizontal",
+    "rol": "Supervisor",
+    "entrada": "directo",
+    "ruta": "/supervisor/capacitaciones/201/capsulas/501/diapositivas",
+    "slide": "181×102",
+    "area": "540×102",
+    "centroVisible": true,
+    "top": 271,
+    "modal": true,
+    "captura": "EV-HU20-R3-visor_Supervisor-directo-Celular-horizontal.png"
+  }
+]

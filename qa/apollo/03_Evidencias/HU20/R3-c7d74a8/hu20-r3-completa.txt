@@ -1,0 +1,30 @@
+OK   CP-354 · PC 1920×1080 ×1 · PDF 12 · tecla + en pantalla completa · amplía → 301 %
+OK   CP-354 · PC 1920×1080 ×1 · PDF 12 · tecla + en pantalla completa · nítido → 5120 px · relación 1 · fallos de imagen 0
+OK   CP-822 · PC 1920×1080 ×1 · PDF 101 · tecla + en pantalla completa · amplía → 150 %
+OK   CP-822 · PC 1920×1080 ×1 · PDF 101 · tecla + en pantalla completa · nítido → 2560 px · relación 1 · fallos de imagen 0
+OK   CP-354 · PC 1366×768 ×1 · PDF 12 · tecla + en pantalla completa · amplía → 446 %
+OK   CP-354 · PC 1366×768 ×1 · PDF 12 · tecla + en pantalla completa · nítido → 5120 px · relación 1 · fallos de imagen 0
+OK   CP-822 · PC 1366×768 ×1 · PDF 101 · tecla + en pantalla completa · amplía → 223 %
+OK   CP-822 · PC 1366×768 ×1 · PDF 101 · tecla + en pantalla completa · nítido → 2560 px · relación 1 · fallos de imagen 0
+OK   CP-354 · PC 1024×768 ×1,25 · PDF 12 · tecla + en pantalla completa · amplía → 400 %
+OK   CP-354 · PC 1024×768 ×1,25 · PDF 12 · tecla + en pantalla completa · nítido → 5120 px · relación 1 · fallos de imagen 0
+OK   CP-822 · PC 1024×768 ×1,25 · PDF 101 · tecla + en pantalla completa · amplía → 200 %
+OK   CP-822 · PC 1024×768 ×1,25 · PDF 101 · tecla + en pantalla completa · nítido → 2560 px · relación 1 · fallos de imagen 0
+OK   CP-354 · Laptop 1536×864 ×1,25 · PDF 12 · tecla + en pantalla completa · amplía → 311 %
+OK   CP-354 · Laptop 1536×864 ×1,25 · PDF 12 · tecla + en pantalla completa · nítido → 5120 px · relación 1 · fallos de imagen 0
+OK   CP-822 · Laptop 1536×864 ×1,25 · PDF 101 · tecla + en pantalla completa · amplía → 155 %
+OK   CP-822 · Laptop 1536×864 ×1,25 · PDF 101 · tecla + en pantalla completa · nítido → 2560 px · relación 1 · fallos de imagen 0
+OK   CP-354 · Laptop 1440×900 ×2 retina · PDF 12 · tecla + en pantalla completa · amplía → 200 %
+OK   CP-354 · Laptop 1440×900 ×2 retina · PDF 12 · tecla + en pantalla completa · nítido → 5120 px · relación 0.93 · fallos de imagen 0
+FAIL CP-822 · Laptop 1440×900 ×2 retina · PDF 101 · tecla + en pantalla completa · amplía → 100 %
+OK   CP-822 · Laptop 1440×900 ×2 retina · PDF 101 · tecla + en pantalla completa · nítido → 2560 px · relación 0.93 · fallos de imagen 0
+FAIL CP-354 · Monitor 2560×1440 ×1,5 · PDF 12 · tecla + en pantalla completa · amplía → 146 %
+OK   CP-354 · Monitor 2560×1440 ×1,5 · PDF 12 · tecla + en pantalla completa · nítido → 5120 px · relación 1 · fallos de imagen 0
+FAIL CP-822 · Monitor 2560×1440 ×1,5 · PDF 101 · tecla + en pantalla completa · amplía → 100 %
+FAIL CP-822 · Monitor 2560×1440 ×1,5 · PDF 101 · tecla + en pantalla completa · nítido → 2560 px · relación 0.73 · fallos de imagen 0
+FAIL CP-823 · Laptop 1440×900 ×2 retina · render anterior · tecla + en pantalla completa · amplía → 100 %
+OK   CP-823 · Laptop 1440×900 ×2 retina · render anterior · tecla + en pantalla completa · nítido → 2560 px · relación 0.93 · fallos de imagen 0
+FAIL CP-823 · Monitor 2560×1440 ×1,5 · render anterior · tecla + en pantalla completa · amplía → 100 %
+FAIL CP-823 · Monitor 2560×1440 ×1,5 · render anterior · tecla + en pantalla completa · nítido → 2560 px · relación 0.73 · fallos de imagen 0
+
+28 verificaciones · 21 OK · 7 FAIL
