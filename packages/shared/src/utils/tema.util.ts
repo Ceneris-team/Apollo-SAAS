@@ -7,6 +7,9 @@ export const COLOR_HEX_REGEX = /^#[0-9a-fA-F]{6}$/
 /** WCAG AA para texto normal. */
 export const CONTRASTE_MINIMO = 4.5
 
+/** WCAG AA para iconos y elementos gráficos (barras, realces). */
+export const CONTRASTE_GRAFICO = 3
+
 /**
  * Colores de marca por defecto (tema Apollo «Soft Blue»). Deben coincidir con los
  * valores por defecto de --marca-primary y --marca-accent-strong en
@@ -113,15 +116,100 @@ export function errorColorTema(campo: CampoTema, color: string): string | null {
   return `Contraste insuficiente en ${uso.donde}: ${ratio.toFixed(1)}:1 (mínimo ${CONTRASTE_MINIMO}:1)`
 }
 
+/**
+ * Mezcla `color` con negro o con blanco hasta alcanzar la luminancia `objetivo`
+ * (búsqueda binaria: la mezcla es monótona). Conserva el matiz de la marca.
+ */
+function aLuminancia(color: string, objetivo: number): string {
+  const aNegro = luminancia(color) > objetivo
+  const hacia = aNegro ? '#000000' : '#ffffff'
+  let bajo = 0
+  let alto = 1
+  for (let i = 0; i < 24; i++) {
+    const medio = (bajo + alto) / 2
+    if (luminancia(mezclar(color, hacia, medio)) > objetivo === aNegro) bajo = medio
+    else alto = medio
+  }
+  return mezclar(color, hacia, (bajo + alto) / 2)
+}
+
+/**
+ * Aclara `color` con blanco lo justo para llegar a `minimo` de contraste con `fondo`.
+ * Solo hace falta con marcas claras (un primario gris, que la validación acepta): ahí
+ * el tono equivalente de Apollo se queda por debajo de AA sobre su propia superficie.
+ */
+function conContraste(color: string, fondo: string, minimo: number): string {
+  for (let peso = 0; peso < 1; peso += 0.02) {
+    const tono = mezclar(color, '#ffffff', peso)
+    if (contraste(tono, fondo) >= minimo) return tono
+  }
+  return '#ffffff'
+}
+
 /** Mezcla `a` con `b` (peso = proporción de `b`, 0 a 1). */
 export function mezclar(a: string, b: string, peso: number): string {
   const [ca, cb] = [rgb(a), rgb(b)]
   return hex([0, 1, 2].map((i) => ca[i] + (cb[i] - ca[i]) * peso) as [number, number, number])
 }
 
+/** Modo de color de la interfaz: cada uno tiene su propia profundidad de énfasis. */
+export type ModoColor = 'claro' | 'oscuro'
+
+/**
+ * Tonos del énfasis en el azul marino de Apollo («Soft Blue»), uno por modo. De ellos
+ * se toma la luminancia objetivo: el tema de una empresa reproduce esa misma
+ * profundidad con su propio color, así que la jerarquía visual del rediseño se
+ * mantiene con cualquier marca. Deben coincidir con los respaldos de index.css.
+ */
+export const APOLLO_FUERTE = {
+  claro: {
+    '--strong': '#0b1b3a',
+    '--strong-hover': '#132a52',
+    '--strong-muted': '#b7c6de',
+    '--highlight': '#8eb4f0',
+    desde: '#17325f',
+    hasta: '#0b1b3a',
+  },
+  oscuro: {
+    '--strong': '#1e3a6e',
+    '--strong-hover': '#27477f',
+    '--strong-muted': '#b7c6de',
+    '--highlight': '#7fa8f5',
+    desde: '#2a4b85',
+    hasta: '#1a3363',
+  },
+} as const
+
+/**
+ * DEF-62: superficie de énfasis (tarjeta destacada, pastilla activa, héroe del
+ * trabajador) derivada del primario de la empresa. Antes era azul marino fijo, así que
+ * no seguía el tema de la empresa (CA1).
+ *
+ * Cada tono se obtiene llevando el primario a la luminancia del tono equivalente de
+ * Apollo, no con un porcentaje fijo de negro: un primario ya oscuro (verde #14532d) no
+ * se va a negro y uno claro (gris #767676) no se queda lavado. El texto de encima es
+ * blanco (--strong-foreground), que contrasta de sobra con esas luminancias; el texto
+ * secundario y el realce además se comprueban contra la superficie (RQ-133).
+ */
+export function superficieFuerte(primario: string, modo: ModoColor): Record<string, string> {
+  const apollo = APOLLO_FUERTE[modo]
+  const como = (referencia: string) => aLuminancia(primario, luminancia(referencia))
+  const desde = como(apollo.desde)
+  return {
+    '--strong': como(apollo['--strong']),
+    '--strong-hover': como(apollo['--strong-hover']),
+    // La parada más clara del degradado es el peor fondo para el texto de encima.
+    '--strong-muted': conContraste(como(apollo['--strong-muted']), desde, CONTRASTE_MINIMO),
+    '--strong-fill': `linear-gradient(155deg, ${desde} 0%, ${como(apollo.hasta)} 62%)`,
+    '--highlight': conContraste(como(apollo['--highlight']), desde, CONTRASTE_GRAFICO),
+  }
+}
+
 /**
  * Variables CSS que cambia el tema de una empresa (capa semántica de index.css).
  * Solo se derivan de los dos colores de marca; los estados (éxito, peligro…) no cambian.
+ * Las del énfasis se devuelven por duplicado: las del modo oscuro llevan el sufijo
+ * «-dark» y index.css las aplica solo bajo .dark.
  * Devuelve {} para el tema por defecto.
  */
 export function variablesTema(tema: TemaEmpresa | null | undefined): Record<string, string> {
@@ -131,6 +219,10 @@ export function variablesTema(tema: TemaEmpresa | null | undefined): Record<stri
   if (primario && COLOR_HEX_REGEX.test(primario)) {
     vars['--primary'] = primario
     vars['--primary-hover'] = hoverPrimario(primario)
+    Object.assign(vars, superficieFuerte(primario, 'claro'))
+    for (const [token, valor] of Object.entries(superficieFuerte(primario, 'oscuro'))) {
+      vars[`${token}-dark`] = valor
+    }
   }
   if (acento && COLOR_HEX_REGEX.test(acento)) {
     vars['--accent-strong'] = acento
