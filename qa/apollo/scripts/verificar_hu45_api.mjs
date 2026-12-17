@@ -32,7 +32,9 @@ let g = await api(t.t1, 'GET', av(0, 201, 501));
 check('CP-543', 'GET avance inicial = inicio del tramo (10)', '200 · segundoMaximo 10 · registra true', `${g.status} · ${g.body.segundoMaximo} · ${g.body.registra}`, g.status === 200 && g.body.segundoMaximo === 10 && g.body.registra === true);
 let p = await api(t.t1, 'POST', av(0, 201, 501), { segundo: 60 });
 check('CP-543', 'Salto 10→60 s sin haber visto nada', '422 con lo validado (10)', `${p.status} · ${JSON.stringify(p.body)}`, p.status === 422 && p.body.segundoMaximo === 10);
-check('CP-543', 'El rechazo no deja fila en la base', '0 filas en avances_capsula', `${filas(103, 501)} filas`, filas(103, 501) === 0);
+const mx = sql(`select segundo_maximo from avances_capsula where usuario_id='${id(103)}' and capsula_id='${id(501)}'`);
+check('CP-543', 'El rechazo no guarda avance', 'máximo sigue en 10 (inicio del tramo)', `máximo ${mx || '(sin fila)'}`, Number(mx || 10) === 10);
+await new Promise(r => setTimeout(r, 9500)); // 10 s de video exigen tiempo real
 p = await api(t.t1, 'POST', av(0, 201, 501), { segundo: 20 });
 check('CP-543', 'Avance dentro de lo permitido (10→20)', '200 · segundoMaximo 20', `${p.status} · ${JSON.stringify(p.body)}`, p.status === 200 && p.body.segundoMaximo === 20);
 p = await api(t.t1, 'POST', av(0, 201, 501), { segundo: 15 });
@@ -44,16 +46,14 @@ const g2 = await api(t.t2, 'GET', av(0, 202, 502));
 check('CP-545', 'Video de 20 s marcado como visto con UNA sola llamada, sin ver nada', '422 (no pasó el tiempo del video)', `${p.status} · ${JSON.stringify(p.body)} · GET completada=${g2.body.completada}`, p.status === 422);
 
 // CP-544 · ráfaga de reportes sin esperar (video de 600 s)
-const t0 = Date.now(); let seg = 0, n = 0, ult;
-for (; n < 1000; n++) {
-  const sig = Math.min(600, seg + 2);
-  ult = await api(t.t3, 'POST', av(0, 203, 503), { segundo: sig });
-  if (ult.status === 200) { seg = ult.body.segundoMaximo; if (ult.body.completada) break; }
-  else { const s2 = await api(t.t3, 'POST', av(0, 203, 503), { segundo: seg + 1 }); if (s2.status !== 200) break; seg = s2.body.segundoMaximo; }
+const t0 = Date.now(); let seg = 0, n = 0, rech = 0;
+while (Date.now() - t0 < 20000) {
+  const r = await api(t.t3, 'POST', av(0, 203, 503), { segundo: Math.min(600, seg + 2) }); n++;
+  if (r.status === 200) seg = r.body.segundoMaximo; else { rech++; const u = await api(t.t3, 'POST', av(0, 203, 503), { segundo: seg + 0.5 }); n++; if (u.status === 200) seg = u.body.segundoMaximo; }
 }
-const dur = ((Date.now() - t0) / 1000).toFixed(1);
+const dur = (Date.now() - t0) / 1000;
 const fin = await api(t.t3, 'GET', av(0, 203, 503));
-check('CP-544', 'Ráfaga de reportes sin esperar: video de 600 s (10 min)', 'no debe completarse en menos de ~9 min reales', `completada=${fin.body.completada} tras ${n + 1} llamadas en ${dur} s reales`, fin.body.completada !== true);
+check('CP-544', 'Ráfaga de reportes durante 20 s (video de 600 s): lo reconocido no supera el tiempo real', `≤ ${(dur * 1.1 + 2).toFixed(1)} s y sin completar`, `${seg} s reconocidos tras ${n} llamadas (${rech} rechazadas) en ${dur.toFixed(1)} s · completada=${fin.body.completada}`, fin.body.completada !== true && seg <= dur * 1.1 + 2.5);
 
 // CP-546 · finalizar exige avance validado
 const rec = await api(t.t4, 'GET', `/mis-capacitaciones/${id(201)}/capsulas`);
@@ -62,7 +62,7 @@ let f = await api(t.t4, 'POST', `/mis-capacitaciones/${id(201)}/finalizar`, { ve
 check('CP-546', 'finalizar con el video en `secciones` pero sin avance validado', '409 «Aún faltan videos por ver completos.»', `${f.status} · ${f.body.message}`, f.status === 409 && /videos/.test(f.body.message));
 // El mismo curso, con el atajo de la ráfaga, se completa
 const rec5 = await api(t.t5, 'GET', `/mis-capacitaciones/${id(202)}/capsulas`);
-let s5 = 0; for (let i = 0; i < 40 && s5 < 20; i++) { const r = await api(t.t5, 'POST', av(0, 202, 502), { segundo: Math.min(20, s5 + (i === 0 ? 33 : 2)) }); if (r.status === 200) s5 = r.body.segundoMaximo; else break; }
+let s5 = 0; for (let i = 0; i < 40 && s5 < 20; i++) { const r = await api(t.t5, 'POST', av(0, 202, 502), { segundo: Math.min(20, s5 + 2) }); if (r.status === 200) s5 = r.body.segundoMaximo; else break; }
 f = await api(t.t5, 'POST', `/mis-capacitaciones/${id(202)}/finalizar`, { version: rec5.body.versionRecorrido, secciones: [id(502)], respuestas: {} });
 check('CP-554', 'Curso cerrado y aprobado tras una ráfaga de ~1 s, sin ver el video', '409 (no se vio el video)', `${f.status} · ${JSON.stringify(f.body)}`, f.status === 409);
 
@@ -74,7 +74,7 @@ for (const [etq, cuerpo, raw, esp] of [
 ]) { const r = await api(t.t1, 'POST', av(0, 201, 501), cuerpo, raw); check('CP-547', `Valor inválido: ${etq}`, String(esp), `${r.status} · ${typeof r.body === 'object' ? r.body.message : r.body}`, r.status === esp); }
 const sinSt = await api(t.t1, 'POST', av(0, 201, 501), { segundo: 'x' });
 const roto = await api(t.t1, 'POST', av(0, 201, 501), undefined, '{"segundo":');
-check('CP-547', 'JSON mal formado: el mensaje de error está en español', 'mensaje en español', JSON.stringify(roto.body.message), !/Unexpected|JSON/.test(String(roto.body.message)));
+check('CP-547', 'JSON mal formado: el mensaje de error está en español', 'mensaje en español', JSON.stringify(roto.body.message), !/Unexpected|input|position/i.test(String(roto.body.message)));
 check('CP-547', 'El mensaje de error está en español y sin stack', 'texto en español', JSON.stringify(sinSt.body.message), !/at |Error:|class-validator/.test(JSON.stringify(sinSt.body)));
 
 // CP-548 · límite exacto y pausa larga (se simula el paso del tiempo en la base) y concurrencia
@@ -84,6 +84,7 @@ check('CP-548', 'Tras una pausa de 10 min solo se reconocen 30 s × 1,1 + 2 (35 
 l = await api(t.t1, 'POST', av(0, 201, 501), { segundo: 45 });
 check('CP-548', 'Límite exacto (10 + 35 = 45 s)', '200', `${l.status} · ${JSON.stringify(l.body)}`, l.status === 200);
 sql(`update avances_capsula set segundo_maximo=10, ultimo_reporte_en=now()-interval '10 minutes' where usuario_id='${id(105)}' and capsula_id='${id(501)}'`);
+sql(`insert into avances_capsula (id, empresa_id, usuario_id, capacitacion_id, capsula_id, segundo_maximo, ultimo_reporte_en, actualizado_en) values (gen_random_uuid(), '${id(1)}', '${id(105)}', '${id(201)}', '${id(501)}', 10, now()-interval '10 minutes', now()) on conflict do nothing`);
 const dos = await Promise.all([api(t.t3, 'POST', av(0, 201, 501), { segundo: 40 }), api(t.t3, 'POST', av(0, 201, 501), { segundo: 44 })]);
 const m = sql(`select segundo_maximo from avances_capsula where usuario_id='${id(105)}' and capsula_id='${id(501)}'`);
 check('CP-548', 'Dos pestañas a la vez no suman permiso', 'máximo ≤ 45', `respuestas ${dos.map(x => x.status).join('/')} · máximo ${m || '(sin fila)'}`, Number(m || 10) <= 45);

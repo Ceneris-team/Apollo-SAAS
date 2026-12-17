@@ -1,0 +1,43 @@
+{
+ "conPregunta_1280x860_inicio": {
+  "alto": 860,
+  "video": [
+   253,
+   576,
+   574,
+   323
+  ],
+  "barra_bottom": 620,
+  "scroll_px": 0
+ },
+ "conPregunta_1280x860_abierta": {
+  "alto": 860,
+  "video": [
+   253,
+   576,
+   574,
+   323
+  ],
+  "barra_bottom": 620,
+  "scroll_px": 93
+ },
+ "videoCompleto": true,
+ "finalizar": {
+  "status": 201,
+  "cuerpo": {
+   "nota": 20,
+   "aprobada": true,
+   "codigo": null,
+   "certificadoRetenido": true
+  }
+ },
+ "cp554": {
+  "status": 201,
+  "cuerpo": {
+   "nota": 20,
+   "aprobada": true,
+   "codigo": null,
+   "certificadoRetenido": true
+  }
+ }
+}

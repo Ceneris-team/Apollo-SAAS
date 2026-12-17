@@ -1,0 +1,233 @@
+[
+ {
+  "cp": "CP-543",
+  "nombre": "GET avance inicial = inicio del tramo (10)",
+  "esperado": "200 · segundoMaximo 10 · registra true",
+  "obtenido": "200 · 10 · true",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-543",
+  "nombre": "Salto 10→60 s sin haber visto nada",
+  "esperado": "422 con lo validado (10)",
+  "obtenido": "422 · {\"statusCode\":422,\"message\":\"El avance no coincide con el tiempo de reproducción: solo cuenta lo que realmente viste.\",\"segundoMaximo\":10}",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-543",
+  "nombre": "El rechazo no guarda avance",
+  "esperado": "máximo sigue en 10 (inicio del tramo)",
+  "obtenido": "máximo 10",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-543",
+  "nombre": "Avance dentro de lo permitido (10→20)",
+  "esperado": "200 · segundoMaximo 20",
+  "obtenido": "200 · {\"segundoMaximo\":20,\"completada\":false}",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-543",
+  "nombre": "Retroceder no baja el máximo",
+  "esperado": "200 · segundoMaximo 20",
+  "obtenido": "200 · {\"segundoMaximo\":20,\"completada\":false}",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-545",
+  "nombre": "Video de 20 s marcado como visto con UNA sola llamada, sin ver nada",
+  "esperado": "422 (no pasó el tiempo del video)",
+  "obtenido": "422 · {\"statusCode\":422,\"message\":\"El avance no coincide con el tiempo de reproducción: solo cuenta lo que realmente viste.\",\"segundoMaximo\":0} · GET completada=false",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-544",
+  "nombre": "Ráfaga de reportes durante 20 s (video de 600 s): lo reconocido no supera el tiempo real",
+  "esperado": "≤ 24.0 s y sin completar",
+  "obtenido": "23.5 s reconocidos tras 403 llamadas (201 rechazadas) en 20.0 s · completada=false",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-546",
+  "nombre": "finalizar con el video en `secciones` pero sin avance validado",
+  "esperado": "409 «Aún faltan videos por ver completos.»",
+  "obtenido": "409 · Aún faltan videos por ver completos.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-554",
+  "nombre": "Curso cerrado y aprobado tras una ráfaga de ~1 s, sin ver el video",
+  "esperado": "409 (no se vio el video)",
+  "obtenido": "409 · {\"message\":\"Aún faltan videos por ver completos.\",\"error\":\"Conflict\",\"statusCode\":409}",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: sin cuerpo",
+  "esperado": "400",
+  "obtenido": "400 · «segundo» es obligatorio.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: texto",
+  "esperado": "400",
+  "obtenido": "400 · «segundo» debe ser un número.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: negativo",
+  "esperado": "400",
+  "obtenido": "400 · «segundo» no puede ser menor que 0.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: mayor a 86 400",
+  "esperado": "400",
+  "obtenido": "400 · «segundo» no puede ser mayor que 86400.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: 4 decimales",
+  "esperado": "400",
+  "obtenido": "400 · «segundo» debe ser un número.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: null",
+  "esperado": "400",
+  "obtenido": "400 · «segundo» es obligatorio.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: antes del tramo (2 s)",
+  "esperado": "400",
+  "obtenido": "400 · La posición del video no es válida.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: después del tramo (80 s)",
+  "esperado": "400",
+  "obtenido": "400 · La posición del video no es válida.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "Valor inválido: JSON roto",
+  "esperado": "400",
+  "obtenido": "400 · El cuerpo de la solicitud no es un JSON válido.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "JSON mal formado: el mensaje de error está en español",
+  "esperado": "mensaje en español",
+  "obtenido": "\"El cuerpo de la solicitud no es un JSON válido.\"",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-547",
+  "nombre": "El mensaje de error está en español y sin stack",
+  "esperado": "texto en español",
+  "obtenido": "[\"«segundo» debe ser un número.\"]",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-548",
+  "nombre": "Tras una pausa de 10 min solo se reconocen 30 s × 1,1 + 2 (35 s): 46 s se rechaza",
+  "esperado": "422",
+  "obtenido": "422",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-548",
+  "nombre": "Límite exacto (10 + 35 = 45 s)",
+  "esperado": "200",
+  "obtenido": "200 · {\"segundoMaximo\":45,\"completada\":false}",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-548",
+  "nombre": "Dos pestañas a la vez no suman permiso",
+  "esperado": "máximo ≤ 45",
+  "obtenido": "respuestas 200/200 · máximo 44",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-549",
+  "nombre": "reintentar borra el avance de video",
+  "esperado": "200/201 · 0 filas",
+  "obtenido": "201 · 0 filas",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-549",
+  "nombre": "La reactivación del administrador borra el avance de video",
+  "esperado": "200/201 · 0 filas",
+  "obtenido": "201 · 0 filas",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-551",
+  "nombre": "Curso ya aprobado: GET completada y no registra; POST 403",
+  "esperado": "registra false · 403",
+  "obtenido": "false/true · 403 Esta capacitación ya no admite avance.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-551",
+  "nombre": "Intentos agotados: no registra; POST 403",
+  "esperado": "registra false · 403",
+  "obtenido": "false · 403 Esta capacitación ya no admite avance.",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-551",
+  "nombre": "Cápsula inexistente",
+  "esperado": "404",
+  "obtenido": "404",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-552",
+  "nombre": "Sin sesión (POST y GET)",
+  "esperado": "401",
+  "obtenido": "401/401",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-552",
+  "nombre": "Administrador de empresa (rol que no es TRABAJADOR)",
+  "esperado": "403",
+  "obtenido": "403/403",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-552",
+  "nombre": "Trabajador de OTRA empresa sobre el curso de la empresa A",
+  "esperado": "404",
+  "obtenido": "404/404",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-552",
+  "nombre": "Trabajador de A sobre el curso de la empresa B",
+  "esperado": "404",
+  "obtenido": "404",
+  "resultado": "Aprobado"
+ },
+ {
+  "cp": "CP-552",
+  "nombre": "Identificadores que no son UUID",
+  "esperado": "400",
+  "obtenido": "400",
+  "resultado": "Aprobado"
+ }
+]

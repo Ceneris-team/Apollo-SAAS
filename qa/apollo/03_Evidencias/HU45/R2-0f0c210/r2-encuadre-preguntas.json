@@ -1,0 +1,79 @@
+{
+ "conPregunta_1366x768_inicio": {
+  "alto": 768,
+  "video": [
+   247,
+   490,
+   432,
+   243
+  ],
+  "barra_bottom": 534,
+  "scroll_px": 0
+ },
+ "conPregunta_1366x768_abierta": {
+  "alto": 768,
+  "video": [
+   215,
+   458,
+   432,
+   243
+  ],
+  "barra_bottom": 502,
+  "scroll_px": 221
+ },
+ "conPregunta_1280x860_inicio": {
+  "alto": 860,
+  "video": [
+   253,
+   576,
+   574,
+   323
+  ],
+  "barra_bottom": 620,
+  "scroll_px": 93
+ },
+ "conPregunta_1280x860_abierta": {
+  "alto": 860,
+  "video": [
+   253,
+   576,
+   574,
+   323
+  ],
+  "barra_bottom": 620,
+  "scroll_px": 93
+ },
+ "videoCompleto": true,
+ "cursoFinalizado": true,
+ "sinRed_1366x768": {
+  "alto": 768,
+  "video": [
+   247,
+   522,
+   488,
+   275
+  ],
+  "barra_bottom": 565,
+  "scroll_px": 0,
+  "aviso_bottom": 439
+ },
+ "primerReportePerdido": {
+  "reportes": [
+   "perdido",
+   "{\"segundo\":3.946} -> 422",
+   "{\"segundo\":10.047} -> 200",
+   "{\"segundo\":20.141} -> 200"
+  ],
+  "t": 8.8,
+  "aviso": [],
+  "despues": {
+   "t": 20.9,
+   "reportes": [
+    "perdido",
+    "{\"segundo\":3.946} -> 422",
+    "{\"segundo\":10.047} -> 200",
+    "{\"segundo\":20.141} -> 200"
+   ]
+  }
+ }
+}
