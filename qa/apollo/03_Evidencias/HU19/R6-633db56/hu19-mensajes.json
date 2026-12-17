@@ -1,0 +1,99 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "fecha": "2026-12-17T19:14:50.975Z",
+  "resumen": {
+    "aprobados": 11,
+    "fallidos": 0,
+    "total": 11
+  },
+  "resultados": [
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Auth",
+      "nombre": "POST /auth/login sin contraseña",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El usuario no es válido | La contraseña es obligatoria",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Auth",
+      "nombre": "POST /auth/login con campo extra",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El campo «hack» no está permitido. | El usuario no es válido",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Usuarios",
+      "nombre": "POST /usuarios vacío",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · Los nombres son obligatorios | Los apellidos son obligatorios | Selecciona DNI o carné de extranjería | El usuario debe tener de 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo | El rol debe ser Supervisor o Trabajador | Selecciona una sede | Selecciona un área | Selecciona un pues",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Usuarios",
+      "nombre": "POST /usuarios con email inválido y campo extra",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El campo «extra» no está permitido. | Selecciona DNI o carné de extranjería | El usuario debe tener de 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo | El rol debe ser Supervisor o Trabajador | Selecciona una sede | Selecciona un área | Selecciona un puesto | El correo no es válid",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Usuarios",
+      "nombre": "GET /usuarios?pagina=abc",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · La página debe ser un número entero.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Sedes",
+      "nombre": "POST /sedes vacío",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El nombre es obligatorio",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Empresas",
+      "nombre": "POST /empresas vacío (superadmin)",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · La razón social es obligatoria | El RUC debe tener 11 dígitos | El subdominio solo admite letras minúsculas, números y guiones (sin guion al inicio ni al final, máx. 63)",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Empresas",
+      "nombre": "PATCH /empresas/:id/tema con color inválido",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El color debe tener el formato #RRGGBB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Materiales",
+      "nombre": "PATCH límite de material con texto",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · El límite debe expresarse en bytes enteros.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Materiales",
+      "nombre": "POST material vacío",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · «clienteId» es obligatorio. | «nombre» es obligatorio. | «bytes» es obligatorio. | «hashes» es obligatorio.",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "RG-HU19-R2",
+      "modulo": "Preguntas",
+      "nombre": "POST pregunta vacía",
+      "esperado": "400 · mensajes en español sin repetir",
+      "obtenido": "400 · «tipo» es obligatorio. | «enunciado» es obligatorio. | «explicacion» es obligatorio. | Falta la versión del banco de preguntas que estás viendo. Recarga la página e inténtalo de nuevo.",
+      "resultado": "Aprobado"
+    }
+  ]
+}
