@@ -46,14 +46,18 @@ export function EmparejarBloques({
   return (
     <Emparejar
       juego={{
-        pares: actividad.data.items.map(({ id, texto, icono, opcionesIds }) => ({
+        pares: actividad.data.items.map(({ id, texto, icono, imagenUrl, opcionesIds }) => ({
           id,
           opcionesIds,
-          izquierda: { tipo: 'texto', texto, icono },
+          izquierda: imagenUrl
+            ? { tipo: 'imagen', url: imagenUrl, textoAlternativo: texto }
+            : { tipo: 'texto', texto, icono },
         })),
-        opciones: actividad.data.opciones.map(({ id, texto, icono }) => ({
+        opciones: actividad.data.opciones.map(({ id, texto, icono, imagenUrl }) => ({
           id,
-          derecha: { tipo: 'texto', texto, icono },
+          derecha: imagenUrl
+            ? { tipo: 'imagen', url: imagenUrl, textoAlternativo: texto }
+            : { tipo: 'texto', texto, icono },
         })),
       }}
       onVerify={onSubmit}

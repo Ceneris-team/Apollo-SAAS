@@ -7,6 +7,7 @@ export function Destino({
   etiqueta,
   children,
   contenidoFila,
+  contenidoInferior,
   descripcion,
   alPulsarSinSeleccion,
 }: {
@@ -14,6 +15,7 @@ export function Destino({
   etiqueta: string
   children?: ReactNode
   contenidoFila?: ReactNode
+  contenidoInferior?: ReactNode
   descripcion?: string
   alPulsarSinSeleccion?: () => void
 }) {
@@ -22,7 +24,7 @@ export function Destino({
 
   const boton = (
     <button
-      ref={contenidoFila ? undefined : setNodeRef}
+      ref={contenidoFila || contenidoInferior ? undefined : setNodeRef}
       type="button"
       className="ht18-control ht18-destino"
       data-sobre={(!contenidoFila && isOver) || undefined}
@@ -37,7 +39,12 @@ export function Destino({
       {children ?? etiqueta}
     </button>
   )
-  return contenidoFila ? (
+  return contenidoInferior ? (
+    <div ref={setNodeRef} className="ht18-columna-destino" data-sobre={isOver || undefined}>
+      {boton}
+      {contenidoInferior}
+    </div>
+  ) : contenidoFila ? (
     <div ref={setNodeRef} className="ht18-fila-destino" data-sobre={isOver || undefined}>
       {contenidoFila}
       {boton}

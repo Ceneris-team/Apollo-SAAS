@@ -6,8 +6,8 @@ import {
   gameTemplateKey,
   gameTemplateReferenceSchema,
   generarValidado,
-  getEvaluationSchema,
   getGameContractSchema,
+  validarJuegoAutor,
   z,
   type GameContract,
   type Juego,
@@ -80,9 +80,7 @@ export function crearHandlerGenerarExamen({
           )
           bloques.push({ id: bloque.id, juego })
         } else {
-          const esquema = bloque.revisionContent
-            ? getEvaluationSchema(bloque)
-            : (getGameContractSchema(bloque) ?? getEvaluationSchema(bloque))
+          const esquema = getGameContractSchema(bloque)
           if (!esquema) {
             await guardarResultado(job.jobId, {
               estado: 'FALLIDO',
@@ -92,7 +90,15 @@ export function crearHandlerGenerarExamen({
             })
             return
           }
-          const plantilla = await generarValidado(esquema, (correcciones) =>
+          const contratoAutor = esquema.superRefine((contenido, ctx) => {
+            try {
+              validarJuegoAutor(contenido)
+            } catch (error) {
+              if (!(error instanceof z.ZodError)) throw error
+              for (const issue of error.issues) ctx.addIssue(issue)
+            }
+          })
+          const plantilla = await generarValidado(contratoAutor, (correcciones) =>
             generarBloque(bloque, correcciones),
           )
           bloques.push({ id: bloque.id, plantilla })

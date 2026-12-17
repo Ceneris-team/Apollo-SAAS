@@ -41,6 +41,9 @@ test('HU-54: guarda el número de intentos y la espera en horas', async () => {
   fireEvent.change(screen.getByLabelText('Espera entre intentos (horas)'), {
     target: { value: '24' },
   })
+  fireEvent.change(screen.getByLabelText('Tiempo de examen (minutos)'), {
+    target: { value: '15' },
+  })
   fireEvent.click(screen.getByRole('button', { name: 'Guardar evaluación' }))
   await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Evaluación guardada.'))
   const [ruta, opciones] = vi.mocked(apiFetch).mock.calls[1]
@@ -50,5 +53,6 @@ test('HU-54: guarda el número de intentos y la espera en horas', async () => {
     preguntasEvaluacion: null,
     intentos: 3,
     esperaIntentosHoras: 24,
+    tiempoExamenMinutos: 15,
   })
 })

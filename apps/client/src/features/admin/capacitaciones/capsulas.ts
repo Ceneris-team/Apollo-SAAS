@@ -71,11 +71,16 @@ export function leerTiempo(texto: string): number | null {
   return partes.reduce((total, p) => total * 60 + Number(p), 0)
 }
 export function duracionTexto(segundos: number) {
-  if (segundos < 60) return `${Math.round(segundos)} s`
-  const min = Math.round(segundos / 60)
-  return min < 60
-    ? `${min} min`
-    : `${Math.floor(min / 60)} h ${min % 60 ? `${min % 60} min` : ''}`.trim()
+  const total = Math.round(segundos)
+  if (total < 3600) {
+    const min = Math.floor(total / 60)
+    const sec = total % 60
+    return `${min}:${String(sec).padStart(2, '0')}`
+  }
+  const h = Math.floor(total / 3600)
+  const min = Math.floor((total % 3600) / 60)
+  const sec = total % 60
+  return `${h}:${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`
 }
 
 export const duracionVideo = (m?: MaterialParaCapsulaDto | null) => {

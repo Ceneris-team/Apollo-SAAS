@@ -16,10 +16,11 @@ import type { Prisma } from '../generated/prisma/client';
 const LEASE_MS = 60_000;
 const MAX_INTENTOS = 3;
 const REINTENTO_MS = 30_000;
+const MAX_PROCESAMIENTO_MS = 30 * 60_000;
 class FalloConsultaJob extends Error {}
 
 const RENDICIONES = [
-  { sufijo: '_480p', ancho: 854, alto: 480, bitrate: 900_000 },
+  { sufijo: '_480p', ancho: 854, alto: 480, bitrate: 400_000 },
   { sufijo: '_720p', ancho: 1280, alto: 720, bitrate: 2_500_000 },
   { sufijo: '_1080p', ancho: 1920, alto: 1080, bitrate: 5_000_000 },
 ] as const;
@@ -169,6 +170,29 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
       const mio = { id: m.id, videoLeaseToken: token };
 
       try {
+        if (
+          m.videoEstado === 'PROCESANDO' &&
+          m.videoProcesandoDesde &&
+          Date.now() - m.videoProcesandoDesde.getTime() >= MAX_PROCESAMIENTO_MS
+        ) {
+          await this.plataforma(() =>
+            this.db.materialCapacitacion.updateMany({
+              where: mio,
+              data: {
+                videoEstado: 'ERROR',
+                videoMotivo:
+                  'La conversión excedió el tiempo máximo. Vuelve a intentar el procesamiento.',
+                videoJobId: null,
+                videoManifestKey: null,
+                videoThumbnailKey: null,
+                videoProcesandoDesde: null,
+                videoLeaseHasta: null,
+                videoLeaseToken: null,
+              },
+            }),
+          );
+          return;
+        }
         if (m.videoEstado === 'PENDIENTE') {
           await this.enviarTrabajo(m, mio);
           return;
@@ -215,6 +239,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
                   : 'PENDIENTE',
               videoMotivo: consultarMasTarde || intentos < MAX_INTENTOS ? null : motivo,
               videoJobId: consultarMasTarde ? m.videoJobId : null,
+              ...(!consultarMasTarde ? { videoProcesandoDesde: null } : {}),
               videoLeaseHasta:
                 consultarMasTarde || intentos < MAX_INTENTOS
                   ? new Date(Date.now() + REINTENTO_MS)
@@ -315,6 +340,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
       Inputs: [
         {
           FileInput: `s3://${bucket}/${material.claveS3}`,
+          VideoSelector: { Rotate: 'AUTO' as const },
           ...(audioHabilitado
             ? {
                 AudioSelectors: {
@@ -389,6 +415,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
           videoJobId: respuesta.Job!.Id,
           videoLeaseHasta: null,
           videoLeaseToken: null,
+          videoProcesandoDesde: new Date(),
           videoIntentos: intento,
         },
       }),
@@ -433,6 +460,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
             videoMotivo: null,
             videoManifestKey: manifestKey,
             videoThumbnailKey: thumbnailKey,
+            videoProcesandoDesde: null,
             videoLeaseHasta: null,
             videoLeaseToken: null,
             transcripcionAudioKey:
@@ -461,6 +489,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
               ? 'No se pudo convertir el video tras varios intentos. Revisa el archivo o vuelve a subirlo.'
               : null,
             videoJobId: null,
+            videoProcesandoDesde: null,
             videoLeaseHasta: agotados ? null : new Date(Date.now() + REINTENTO_MS),
             videoLeaseToken: null,
             ...(agotados && material.extension === 'mov'

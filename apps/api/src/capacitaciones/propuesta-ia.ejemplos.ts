@@ -141,10 +141,20 @@ const minijuegosComplementarios = [
       {
         id: 'detener',
         texto: 'Detener el inicio y reportar la condición',
+        consecuencia: 'El equipo revisa el daño antes de que alguien use la herramienta.',
         icono: 'triangle-alert',
       },
-      { id: 'iniciar', texto: 'Iniciar con los controles establecidos', icono: 'shield-check' },
-      { id: 'posponer', texto: 'Continuar y dejar la revisión para el final' },
+      {
+        id: 'iniciar',
+        texto: 'Iniciar con los controles establecidos',
+        consecuencia: 'La tarea comienza con los riesgos y controles ya verificados.',
+        icono: 'shield-check',
+      },
+      {
+        id: 'posponer',
+        texto: 'Continuar y dejar la revisión para el final',
+        consecuencia: 'La condición peligrosa permanece sin revisar durante la tarea.',
+      },
     ],
     [
       {

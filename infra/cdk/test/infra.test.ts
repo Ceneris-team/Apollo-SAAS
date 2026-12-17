@@ -77,6 +77,16 @@ test('configura el proveedor de IA y su secreto en la API y en el worker', () =>
       contenedor.Environment.some(({ Name }: { Name: string }) => Name === 'AI_GATEWAY_MODEL_ID'),
     )
     assert.ok(
+      contenedor.Environment.some(
+        ({ Name }: { Name: string }) => Name === 'AI_GATEWAY_SCENARIO_MODEL_ID',
+      ),
+    )
+    assert.ok(
+      contenedor.Environment.some(
+        ({ Name }: { Name: string }) => Name === 'AI_GATEWAY_SCENARIO_INPUT_USD_PER_MILLION',
+      ),
+    )
+    assert.ok(
       contenedor.Secrets.some(({ Name }: { Name: string }) => Name === 'CAPACITACION_IA_API_KEY'),
     )
   }

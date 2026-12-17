@@ -14,23 +14,28 @@ export interface AiGatewayConfiguration {
 
 @Injectable()
 export class AiGatewayConfigService {
-  read(): AiGatewayConfiguration {
-    const modelId = process.env.AI_GATEWAY_MODEL_ID?.trim();
+  read(operacion?: string): AiGatewayConfiguration {
+    const escenario = operacion === 'GENERAR_ESCENARIO';
+    const modeloEscenario = escenario
+      ? process.env.AI_GATEWAY_SCENARIO_MODEL_ID?.trim()
+      : undefined;
+    const modelId = modeloEscenario || process.env.AI_GATEWAY_MODEL_ID?.trim();
     if (!modelId) {
       throw new ServiceUnavailableException(
         'La generación con IA no está configurada: falta AI_GATEWAY_MODEL_ID.',
       );
     }
+    const prefijoPrecios = modeloEscenario ? 'AI_GATEWAY_SCENARIO_' : 'AI_GATEWAY_';
 
     return {
       provider: process.env.AI_GATEWAY_PROVIDER?.trim().toLowerCase() || 'bedrock',
       modelId,
       promptCaching: this.readPromptCaching(),
       pricesUsdPerMillion: {
-        input: this.readPrice('AI_GATEWAY_INPUT_USD_PER_MILLION'),
-        output: this.readPrice('AI_GATEWAY_OUTPUT_USD_PER_MILLION'),
-        cacheRead: this.readPrice('AI_GATEWAY_CACHE_READ_USD_PER_MILLION'),
-        cacheWrite: this.readPrice('AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION'),
+        input: this.readPrice(`${prefijoPrecios}INPUT_USD_PER_MILLION`),
+        output: this.readPrice(`${prefijoPrecios}OUTPUT_USD_PER_MILLION`),
+        cacheRead: this.readPrice(`${prefijoPrecios}CACHE_READ_USD_PER_MILLION`),
+        cacheWrite: this.readPrice(`${prefijoPrecios}CACHE_WRITE_USD_PER_MILLION`),
       },
     };
   }

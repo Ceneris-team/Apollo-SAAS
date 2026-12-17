@@ -68,6 +68,7 @@ export const DELEGATES = new Set([
   'certificado',
   'firmanteCertificado',
   'imagenFirma',
+  'sesionJuegoTemporizado',
 ]);
 
 const QUERY_OPERATIONS = new Set([

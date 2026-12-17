@@ -130,6 +130,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'MaterialesController.reintentarRender': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'MaterialesController.reintentarVideo': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'MaterialesController.reintentarTranscripcion': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
@@ -287,6 +290,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'PropuestaIaController.vistaPrevia': administrador,
   'PropuestaIaController.estado': administrador,
   'CapacitacionesController.generarPaquete': administradorOSupervisorEmpresa,
+  'CapacitacionesController.ampliarPaquete': administradorOSupervisorEmpresa,
   'CapacitacionesController.estadoPaquete': administradorOSupervisorEmpresa,
   'CapacitacionesController.consultarPesosNota': administradorOSupervisorEmpresa,
   'CapacitacionesController.guardarPesosNota': administradorOSupervisorEmpresa,

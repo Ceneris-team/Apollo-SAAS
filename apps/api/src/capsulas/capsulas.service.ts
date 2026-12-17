@@ -28,6 +28,17 @@ const NO_EDITABLE =
   'Solo puedes modificar las cápsulas de un borrador o una capacitación observada.';
 const CAMBIO_CONCURRENTE =
   'El recorrido cambió en otra pestaña o la capacitación ya no es editable. Recarga para ver la última versión.';
+const TOLERANCIA_CORTE_SEG = 0.001;
+
+function redondear(segundos: number) {
+  return Math.round(segundos * 1000) / 1000;
+}
+
+function corteValido(corte: number, limites: number[]) {
+  return limites.some(
+    (limite) => Math.abs(redondear(limite) - redondear(corte)) <= TOLERANCIA_CORTE_SEG,
+  );
+}
 
 const conMaterial = { material: { select: { id: true, nombre: true, extension: true } } } as const;
 type CapsulaConMaterial = Prisma.CapsulaGetPayload<{ include: typeof conMaterial }>;
@@ -160,6 +171,8 @@ export class CapsulasService {
           extension: true,
           metadatos: true,
           transcripcionDisponible: true,
+          transcripcionEstado: true,
+          transcripcionMotivo: true,
         },
       }),
     ]);
@@ -179,6 +192,8 @@ export class CapsulasService {
         extension: m.extension,
         metadatos: m.metadatos,
         transcripcionDisponible: m.transcripcionDisponible,
+        transcripcionEstado: m.transcripcionEstado,
+        transcripcionMotivo: m.transcripcionMotivo,
       })),
     };
   }
@@ -214,6 +229,19 @@ export class CapsulasService {
     await this.curso(s, cursoId, true);
     const actual = await this.db.capsula.findFirst({ where: { id, capacitacionId: cursoId } });
     if (!actual) throw new NotFoundException('Cápsula no encontrada.');
+    if (
+      actual.generadaPorIa &&
+      (dto.descripcion !== undefined
+        ? !dto.descripcion?.trim()
+        : actual.descripcion !== undefined && !actual.descripcion?.trim())
+    )
+      throw new BadRequestException('Una cápsula generada debe tener resumen.');
+    if (actual.generadaPorIa && dto.titulo !== undefined && !dto.titulo.trim())
+      throw new BadRequestException('Una cápsula generada debe tener título.');
+    if (actual.generadaPorIa && dto.desanclarPreguntas)
+      throw new BadRequestException(
+        'Una cápsula generada debe conservar su pregunta de control. Crea otra pregunta o conserva la actual.',
+      );
     const materialId = dto.materialId ?? actual.materialId;
     if (actual.generadaPorIa && materialId !== actual.materialId)
       throw new BadRequestException('Una cápsula generada debe conservar su video de origen.');
@@ -227,13 +255,92 @@ export class CapsulasService {
       ...base,
       ...rango(dto),
     });
+    const rangoModificado = dto.inicioSeg !== undefined || dto.finSeg !== undefined;
     if (
       actual.generadaPorIa &&
       actual.tipo === 'VIDEO' &&
+      rangoModificado &&
       !duracionCapsulaIaValida((contenido as Fragmento).inicioSeg, (contenido as Fragmento).finSeg)
-    )
-      throw new BadRequestException('Una cápsula generada debe durar entre 3 y 5 minutos.');
+    ) {
+      throw new BadRequestException('Una cápsula generada debe durar entre 3:00 y 5:00 minutos.');
+    }
+    let limitesTranscripcion: number[] | null = null;
+    if (actual.generadaPorIa && actual.tipo === 'VIDEO' && rangoModificado) {
+      if (!materialId) throw new BadRequestException('Selecciona el video de origen.');
+      const materialVideo = await this.db.materialCapacitacion.findFirst({
+        where: { id: materialId, capacitacionId: cursoId },
+        select: { transcripcion: true, metadatos: true },
+      });
+      if (materialVideo?.transcripcion && Array.isArray(materialVideo.transcripcion)) {
+        const segmentos = materialVideo.transcripcion as Array<{
+          inicioSeg?: unknown;
+          finSeg?: unknown;
+        }>;
+        const duracion = Number(
+          (materialVideo.metadatos as { duracionSegundos?: unknown } | null)?.duracionSegundos,
+        );
+        limitesTranscripcion = [
+          0,
+          ...segmentos.flatMap((segmento) => [Number(segmento.inicioSeg), Number(segmento.finSeg)]),
+          ...(Number.isFinite(duracion) ? [duracion] : []),
+        ].filter(Number.isFinite);
+      }
+      const nuevo = contenido as Fragmento;
+      if (
+        limitesTranscripcion &&
+        (!corteValido(nuevo.inicioSeg, limitesTranscripcion) ||
+          !corteValido(nuevo.finSeg, limitesTranscripcion))
+      )
+        throw new BadRequestException(
+          'Los cortes deben coincidir con el inicio o fin de una frase de la transcripción.',
+        );
+    }
     return this.mutar(s, cursoId, dto.version, async (tx) => {
+      if (actual.generadaPorIa && actual.tipo === 'VIDEO' && rangoModificado) {
+        const vecinas = await tx.capsula.findMany({
+          where: {
+            capacitacionId: cursoId,
+            tipo: 'VIDEO',
+            materialId: actual.materialId,
+            generadaPorIa: true,
+          },
+          orderBy: { orden: 'asc' },
+          select: { id: true, contenido: true },
+        });
+        const indice = vecinas.findIndex((capsula) => capsula.id === id);
+        const nuevo = contenido as Fragmento;
+        if (dto.inicioSeg !== undefined && indice > 0) {
+          const anterior = vecinas[indice - 1].contenido as Partial<Fragmento>;
+          const finAnterior = redondear(nuevo.inicioSeg);
+          const inicioAnterior = redondear(Number(anterior.inicioSeg));
+          if (!duracionCapsulaIaValida(inicioAnterior, finAnterior))
+            throw new ConflictException(
+              'El ajuste dejaría a la cápsula anterior fuera del límite de 3 a 5 minutos.',
+            );
+          await tx.capsula.update({
+            where: { id: vecinas[indice - 1].id },
+            data: { contenido: { inicioSeg: inicioAnterior, finSeg: finAnterior } },
+          });
+        }
+        if (dto.finSeg !== undefined && indice >= 0 && indice < vecinas.length - 1) {
+          const vecinaSiguiente = vecinas[indice + 1];
+          if (vecinaSiguiente?.contenido) {
+            const siguiente = vecinaSiguiente.contenido as Partial<Fragmento>;
+            if (siguiente?.finSeg !== undefined) {
+              const inicioSiguiente = redondear(nuevo.finSeg);
+              const finSiguiente = redondear(Number(siguiente.finSeg));
+              if (!duracionCapsulaIaValida(inicioSiguiente, finSiguiente))
+                throw new ConflictException(
+                  'El ajuste dejaría a la cápsula siguiente fuera del límite de 3 a 5 minutos.',
+                );
+              await tx.capsula.update({
+                where: { id: vecinaSiguiente.id },
+                data: { contenido: { inicioSeg: inicioSiguiente, finSeg: finSiguiente } },
+              });
+            }
+          }
+        }
+      }
       const r = await tx.capsula.updateMany({
         where: { id, capacitacionId: cursoId },
         data: {
@@ -279,6 +386,10 @@ export class CapsulasService {
     return this.mutar(s, cursoId, version, async (tx) => {
       const capsula = await tx.capsula.findFirst({ where: { id, capacitacionId: cursoId } });
       if (!capsula) throw new NotFoundException('Cápsula no encontrada.');
+      if (capsula.generadaPorIa)
+        throw new ConflictException(
+          'Una cápsula generada conserva su pregunta de control y no puede eliminarse desde este editor.',
+        );
       await resguardarPreguntas(tx, id, cursoId, () => true, desanclarPreguntas);
       await tx.capsula.delete({ where: { id } });
       // Compacta el recorrido para que el orden siga siendo 1..n.

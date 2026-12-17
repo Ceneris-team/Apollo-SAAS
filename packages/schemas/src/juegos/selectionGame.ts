@@ -14,28 +14,48 @@ const referencia = gameContractSchema.extend({
   templateId: z.enum(templateIdsSeleccion),
   version: z.literal('1.0'),
 })
+const elementoSeleccion = ElementoJuegoSchema.extend({
+  imagenUrl: z
+    .string()
+    .trim()
+    .max(2048)
+    .refine((url) => {
+      if (/\s|\\/.test(url)) return false
+      if (url.startsWith('/') && !url.startsWith('//')) return true
+      const parsed = URL.parse(url)
+      return (
+        !!parsed &&
+        ['https:', 'http:'].includes(parsed.protocol) &&
+        !parsed.username &&
+        !parsed.password
+      )
+    }, 'Usa una URL de imagen HTTP(S) o una ruta local absoluta.')
+    .optional(),
+})
 const datos = z
   .object({
-    opciones: z.array(ElementoJuegoSchema).min(2).max(24),
+    opciones: z.array(elementoSeleccion).min(2).max(24),
     segundos: z.number().int().min(5).max(120).optional(),
   })
   .strict()
-const itemPublico = ElementoJuegoSchema.extend({ opcionesIds: z.array(IdSchema).min(2).max(24) })
+const itemPublico = elementoSeleccion.extend({ opcionesIds: z.array(IdSchema).min(2).max(24) })
 function validarEstructuraSeleccion(
   {
     templateId,
     data,
   }: {
     templateId: (typeof templateIdsSeleccion)[number]
-    data: { opciones: z.infer<typeof ElementoJuegoSchema>[]; items: z.infer<typeof itemPublico>[] }
+    data: { opciones: z.infer<typeof elementoSeleccion>[]; items: z.infer<typeof itemPublico>[] }
   },
   ctx: z.RefinementCtx,
 ) {
   if (templateId === 'match_pairs') {
     for (const campo of ['items', 'opciones'] as const) {
       const vistos = new Set<string>()
-      data[campo].forEach(({ texto }, indice) => {
-        const clave = claveTexto(texto)
+      data[campo].forEach(({ texto, imagenUrl }, indice) => {
+        const clave = imagenUrl
+          ? `imagen:${URL.parse(imagenUrl)?.href ?? imagenUrl}`
+          : `texto:${claveTexto(texto)}`
         if (vistos.has(clave))
           agregarError(
             ctx,
@@ -82,7 +102,25 @@ export const seleccionPublicaSchema = referencia
         })
       }),
   })
-  .superRefine(validarEstructuraSeleccion)
+  .superRefine((contenido, ctx) => {
+    validarEstructuraSeleccion(contenido, ctx)
+    if (contenido.templateId === 'decision_scenario') {
+      if (contenido.data.opciones.length < 2 || contenido.data.opciones.length > 4)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['data', 'opciones'],
+          message: 'Un escenario debe tener entre 2 y 4 opciones por situación.',
+        })
+      contenido.data.items.forEach((item, indice) => {
+        if (item.opcionesIds.length < 2 || item.opcionesIds.length > 4)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['data', 'items', indice, 'opcionesIds'],
+            message: 'Cada situación debe tener entre 2 y 4 opciones.',
+          })
+      })
+    }
+  })
 const seleccionRegistradaSchema = referencia
   .extend({
     data: datos
@@ -126,6 +164,30 @@ const seleccionRegistradaSchema = referencia
 export const seleccionSchema = seleccionRegistradaSchema.superRefine(
   ({ templateId, data }, ctx) => {
     validarEstructuraSeleccion({ templateId, data }, ctx)
+    if (templateId === 'decision_scenario') {
+      if (data.opciones.length < 2 || data.opciones.length > 4)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['data', 'opciones'],
+          message: 'Un escenario debe tener entre 2 y 4 opciones por situación.',
+        })
+      data.opciones.forEach((opcion, indice) => {
+        if (!opcion.consecuencia?.trim())
+          ctx.addIssue({
+            code: 'custom',
+            path: ['data', 'opciones', indice, 'consecuencia'],
+            message: 'Cada opción del escenario debe tener una consecuencia.',
+          })
+      })
+      data.items.forEach((item, indice) => {
+        if (item.opcionesIds.length < 2 || item.opcionesIds.length > 4)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['data', 'items', indice, 'opcionesIds'],
+            message: 'Cada situación debe tener entre 2 y 4 opciones.',
+          })
+      })
+    }
     if (templateId === 'classify_blocks') {
       const asignadas = new Set(data.items.map(({ correctaId }) => correctaId))
       data.opciones.forEach(({ id }, indice) => {
@@ -174,12 +236,19 @@ export const seleccionGame = {
       config,
       data: {
         ...(data.segundos === undefined ? {} : { segundos: data.segundos }),
-        opciones: mezclar(data.opciones),
-        items: mezclar(
-          data.items.map(({ id, texto, icono, opcionesIds }) => ({
+        opciones: mezclar(
+          data.opciones.map(({ id, texto, icono }) => ({
             id,
             texto,
             ...(icono && { icono }),
+          })),
+        ),
+        items: mezclar(
+          data.items.map(({ id, texto, icono, imagenUrl, opcionesIds }) => ({
+            id,
+            texto,
+            ...(icono && { icono }),
+            ...(imagenUrl && { imagenUrl }),
             opcionesIds: mezclar(opcionesIds),
           })),
         ),
@@ -217,6 +286,9 @@ export const seleccionGame = {
   review(content: Seleccion, answers: RespuestaSeleccion): GameReviewItem[] {
     const ids = new Map(answers.map(({ itemId, opcionId }) => [itemId, opcionId]))
     const textos = new Map(content.data.opciones.map(({ id, texto }) => [id, texto]))
+    const consecuencias = new Map(
+      content.data.opciones.map(({ id, consecuencia }) => [id, consecuencia]),
+    )
     return content.data.items.flatMap(({ id, texto, correctaId, explanation }) => {
       const elegida = ids.get(id)
       return elegida === correctaId
@@ -227,7 +299,12 @@ export const seleccionGame = {
               item: texto,
               userAnswer: elegida ? (textos.get(elegida) ?? 'Sin respuesta') : 'Sin respuesta',
               correctAnswer: textos.get(correctaId) ?? correctaId,
-              explanation,
+              explanation:
+                content.templateId === 'decision_scenario'
+                  ? (consecuencias.get(elegida ?? '') ??
+                    consecuencias.get(correctaId) ??
+                    explanation)
+                  : explanation,
             },
           ]
     })

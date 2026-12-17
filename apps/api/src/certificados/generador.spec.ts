@@ -158,7 +158,7 @@ describe('HU-57 generación del PDF al aprobar (APO-261)', () => {
       pdfLeaseToken: null,
     });
     expect(cierre.data.pdfLeaseHasta.getTime()).toBeGreaterThanOrEqual(antes + esperaReintento(2));
-    expect([1, 2, 3, 4].map(esperaReintento)).toEqual([15_000, 30_000, 60_000, 120_000]);
+    expect([1, 2, 3, 4].map(esperaReintento)).toEqual([1_000, 2_000, 4_000, 8_000]);
   });
 
   it('tras el último intento queda en ERROR con una espera para reintentarlo', async () => {

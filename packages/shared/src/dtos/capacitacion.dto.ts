@@ -11,6 +11,7 @@ export interface CapacitacionDto extends CrearCapacitacionRequestDto {
   preguntasEvaluacion: number | null
   /** Preguntas del banco final en el listado de gestión. */
   _count?: { preguntas: number }
+  tiempoExamenMinutos?: number | null
   /** HU-54: horas de espera tras un intento desaprobado; 0: sin espera. */
   esperaIntentosHoras: number
   estado: 'DRAFT' | 'IN_REVIEW' | 'OBSERVED' | 'APPROVED' | 'PUBLISHED'

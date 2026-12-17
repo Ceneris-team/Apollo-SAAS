@@ -23,7 +23,7 @@ import {
   unirConGuardado,
 } from './punto-guardado';
 import { videosConPreguntasPendientes } from './preguntas-video';
-import { examenVigente } from './examen-final';
+import { examenVencido, examenVigente } from './examen-final';
 import { registrarEventosRecorrido } from './eventos-recorrido';
 
 @Injectable()
@@ -116,6 +116,8 @@ export class AvanceCursoService {
         const examen = eventos.some(({ tipo }) => tipo === 'RESPUESTA_PREGUNTA')
           ? examenVigente(anterior?.examen, anterior?.reiniciadoEn, curso.versionPreguntas)
           : null;
+        if (examenVencido(examen, new Date()))
+          throw new ConflictException('El tiempo de la evaluación final ha vencido.');
         const preguntasExamen = examen?.preguntas.length
           ? await tx.pregunta.findMany({
               where: {

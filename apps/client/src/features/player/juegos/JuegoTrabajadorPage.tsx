@@ -4,6 +4,7 @@ import { juegoFetch } from './juegosApi'
 import { GameEngine } from './components/GameEngine'
 import { GameReview } from './components/GameReview'
 import { CargaContenido } from '../../../shared/components/ui/Carga'
+import { TemporizadoServidor, type EstadoTemporizador } from './templates/TemporizadoServidor'
 
 interface JuegoAbierto {
   revisionId: string
@@ -11,6 +12,7 @@ interface JuegoAbierto {
   payload: unknown
   resultadoAnterior?: EvaluatedGame
   intento?: string
+  temporizador?: EstadoTemporizador
 }
 
 /** HU-47: juego a medio jugar, atado a la revisión publicada. */
@@ -54,22 +56,43 @@ export default function JuegoTrabajadorPage({
   const [enviando, setEnviando] = useState(false)
   const [pendiente, setPendiente] = useState<RespuestaPendiente | null>(null)
   const [ronda, setRonda] = useState(0)
+  const [repetirTemporizado, setRepetirTemporizado] = useState(false)
+  const [respuestaTiempo, setRespuestaTiempo] = useState<{
+    itemId: string
+    opcionId: string | null
+  } | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
-    void juegoFetch<JuegoAbierto>(vistaPrevia ? `${endpoint}/vista-previa` : endpoint, {
-      signal: controller.signal,
-    })
+    void juegoFetch<JuegoAbierto>(
+      vistaPrevia
+        ? `${endpoint}/vista-previa`
+        : repetirTemporizado
+          ? `${endpoint}/temporizado/repetir`
+          : endpoint,
+      {
+        signal: controller.signal,
+        ...(repetirTemporizado && !vistaPrevia ? { method: 'POST' } : {}),
+      },
+    )
       .then((data) => {
         if (controller.signal.aborted) return
         setJuego(data)
-        if (ronda === 0 && data.resultadoAnterior) setResultado(data.resultadoAnterior)
+        if (data.temporizador) setResultado(null)
+        if (
+          (ronda === 0 ||
+            repetirTemporizado ||
+            (data.payload as { templateId?: string })?.templateId === 'true_false') &&
+          data.resultadoAnterior &&
+          !data.temporizador
+        )
+          setResultado(data.resultadoAnterior)
       })
       .catch((error: Error) => {
         if (!controller.signal.aborted) setFallo(error.message)
       })
     return () => controller.abort()
-  }, [endpoint, ronda, vistaPrevia])
+  }, [endpoint, ronda, vistaPrevia, repetirTemporizado])
 
   const revisionId = juego?.revisionId
   const cambiarBorrador = useCallback(
@@ -82,12 +105,40 @@ export default function JuegoTrabajadorPage({
   const borradorVigente =
     ronda === 0 && borrador && borrador.revisionId === revisionId ? borrador.estado : undefined
 
-  function reiniciar() {
+  function reiniciar(repetir = false) {
+    setRepetirTemporizado(
+      repetir &&
+        !vistaPrevia &&
+        !!juego &&
+        (juego.temporizador !== undefined ||
+          (juego.payload as { templateId?: string })?.templateId === 'true_false'),
+    )
     setJuego(null)
     setFallo('')
     setResultado(null)
     setPendiente(null)
+    setRespuestaTiempo(null)
     setRonda((n) => n + 1)
+  }
+
+  async function responderTiempo(data: { itemId: string; opcionId: string | null }) {
+    if (!juego?.temporizador || enviando) return
+    setRespuestaTiempo(data)
+    setEnviando(true)
+    setFallo('')
+    try {
+      const nuevo = await juegoFetch<JuegoAbierto>(`${endpoint}/temporizado/respuesta`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sesionId: juego.temporizador.id, ...data }),
+      })
+      setJuego(nuevo)
+      setRespuestaTiempo(null)
+    } catch (e) {
+      setFallo(e instanceof Error ? e.message : 'No se pudo registrar la respuesta.')
+    } finally {
+      setEnviando(false)
+    }
   }
 
   async function enviar(data: RespuestaPendiente) {
@@ -130,9 +181,19 @@ export default function JuegoTrabajadorPage({
           Reintentar envío
         </button>
       )}
+      {respuestaTiempo && fallo && (
+        <button
+          type="button"
+          className="curso-boton w-fit"
+          disabled={enviando}
+          onClick={() => void responderTiempo(respuestaTiempo)}
+        >
+          Reintentar respuesta
+        </button>
+      )}
       {!juego && !fallo && <CargaContenido mensaje="Cargando juego…" />}
       {!juego && fallo && (
-        <button type="button" className="curso-boton w-fit" onClick={reiniciar}>
+        <button type="button" className="curso-boton w-fit" onClick={() => reiniciar()}>
           Reintentar
         </button>
       )}
@@ -140,13 +201,26 @@ export default function JuegoTrabajadorPage({
         <>
           <GameReview result={resultado} pasos={resultado.pasos} />
           {permitirRepetir && (
-            <button type="button" className="curso-boton w-fit" onClick={reiniciar}>
+            <button type="button" className="curso-boton w-fit" onClick={() => reiniciar(true)}>
               Volver a jugar
             </button>
           )}
         </>
       ) : (
-        juego && (
+        juego &&
+        (juego.temporizador ? (
+          <TemporizadoServidor
+            key={juego.temporizador.id}
+            payload={juego.payload}
+            estado={juego.temporizador}
+            ocupado={enviando || !!respuestaTiempo}
+            onResponder={(itemId, opcionId) => void responderTiempo({ itemId, opcionId })}
+            onCompletar={() => {
+              if (juego.temporizador)
+                void enviar({ clave: juego.temporizador.id, answer: juego.temporizador.respuestas })
+            }}
+          />
+        ) : (
           <GameEngine
             payload={juego.payload}
             permitirRetroceder={permitirRetroceder}
@@ -154,7 +228,7 @@ export default function JuegoTrabajadorPage({
             alCambiarBorrador={vistaPrevia ? undefined : cambiarBorrador}
             onComplete={(answer) => void enviar({ clave: crypto.randomUUID(), answer })}
           />
-        )
+        ))
       )}
     </section>
   )
