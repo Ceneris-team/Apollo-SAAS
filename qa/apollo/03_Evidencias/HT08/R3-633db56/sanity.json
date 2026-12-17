@@ -1,0 +1,66 @@
+[
+  {
+    "cp": "CP-336",
+    "nombre": "Sin tema: campos vacíos, Guardar deshabilitado y vista previa Apollo",
+    "esperado": "'' · '' · deshabilitado · #1a5fd0",
+    "obtenido": "'' · '' · deshabilitado · #1a5fd0",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-336",
+    "nombre": "Color sin contraste: avisa y bloquea Guardar",
+    "esperado": "aviso 4.5:1 · deshabilitado · previa sin cambiar",
+    "obtenido": "Contraste insuficiente en el texto blanco del botón principal: 1.3:1 (mínimo 4.5:1) · deshabilitado · #1a5fd0",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-336_sin_contraste.png"
+  },
+  {
+    "cp": "CP-336",
+    "nombre": "Formato incompleto: avisa y bloquea",
+    "esperado": "Usa el formato #RRGGBB",
+    "obtenido": "Usa el formato #RRGGBB",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-336",
+    "nombre": "Vista previa usa los colores escritos",
+    "esperado": "botón #14532d · enlace #9d174d",
+    "obtenido": "#14532d · #9d174d",
+    "resultado": "Aprobado",
+    "evidencia": "EV-CP-336_vista_previa.png"
+  },
+  {
+    "cp": "CP-336",
+    "nombre": "La vista previa no tiñe la página del superadmin",
+    "esperado": "primary #1a5fd0",
+    "obtenido": "#1a5fd0",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-336",
+    "nombre": "Restablecer deja el campo vacío",
+    "esperado": "''",
+    "obtenido": "''",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-336",
+    "nombre": "Al reabrir muestra lo guardado",
+    "esperado": "#14532d · #9d174d",
+    "obtenido": "#14532d · #9d174d",
+    "resultado": "Aprobado",
+    "evidencia": ""
+  },
+  {
+    "cp": "CP-336",
+    "nombre": "Vista previa destacada con primario verde",
+    "esperado": "degradado verde",
+    "obtenido": "linear-gradient(155deg, rgb(14, 59, 32) 0%, rgb(8, 32, 18) 62%)",
+    "resultado": "Aprobado",
+    "evidencia": "sanity-vista-previa-verde.png"
+  }
+]

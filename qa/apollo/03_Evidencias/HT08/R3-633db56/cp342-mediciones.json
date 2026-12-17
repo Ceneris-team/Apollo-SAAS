@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "light",
+    "width": 1440,
+    "background": "linear-gradient(155deg, rgb(14, 59, 32) 0%, rgb(8, 32, 18) 62%)",
+    "white": "rgb(255, 255, 255)",
+    "muted": "rgb(182, 202, 190)",
+    "highlight": "rgb(159, 185, 169)",
+    "overflow": false,
+    "ratios": {
+      "white": 12.611740166607788,
+      "muted": 7.315271553173055,
+      "highlight": 5.997594077682017
+    }
+  },
+  {
+    "mode": "dark",
+    "width": 1440,
+    "background": "linear-gradient(155deg, rgb(25, 86, 49) 0%, rgb(15, 60, 33) 62%)",
+    "white": "rgb(255, 255, 255)",
+    "muted": "rgb(182, 202, 190)",
+    "highlight": "rgb(145, 174, 157)",
+    "overflow": false,
+    "ratios": {
+      "white": 8.689174930625876,
+      "muted": 5.040039943008817,
+      "highlight": 3.61851730036386
+    }
+  },
+  {
+    "mode": "light",
+    "width": 390,
+    "background": "linear-gradient(155deg, rgb(14, 59, 32) 0%, rgb(8, 32, 18) 62%)",
+    "white": "rgb(255, 255, 255)",
+    "muted": "rgb(182, 202, 190)",
+    "highlight": "rgb(159, 185, 169)",
+    "overflow": false,
+    "ratios": {
+      "white": 12.611740166607788,
+      "muted": 7.315271553173055,
+      "highlight": 5.997594077682017
+    }
+  },
+  {
+    "mode": "dark",
+    "width": 390,
+    "background": "linear-gradient(155deg, rgb(25, 86, 49) 0%, rgb(15, 60, 33) 62%)",
+    "white": "rgb(255, 255, 255)",
+    "muted": "rgb(182, 202, 190)",
+    "highlight": "rgb(145, 174, 157)",
+    "overflow": false,
+    "ratios": {
+      "white": 8.689174930625876,
+      "muted": 5.040039943008817,
+      "highlight": 3.61851730036386
+    }
+  },
+  {
+    "control": "Empresa B",
+    "background": "linear-gradient(155deg, rgb(23, 50, 95) 0%, rgb(11, 27, 58) 62%)"
+  }
+]

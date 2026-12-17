@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">2 passed, 2 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">72 passed, 72 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT08\\R3-633db56\\jest-stare-api-tema&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-351 · Ronda 3 · API del tema&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-351 · Ronda 3 · API del tema&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 2,
+  &quot;numPassedTests&quot;: 72,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 2,
+  &quot;numTotalTests&quot;: 72,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797533144384,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\empresas\\empresas.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 317,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto acepta datos válidos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta datos válidos&quot;,
+          &quot;startAt&quot;: 1797533152960
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza RUC \&quot;123\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza RUC \&quot;123\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153281
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza RUC \&quot;2012345678a\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza RUC \&quot;2012345678a\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153287
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza RUC \&quot;201234567860\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza RUC \&quot;201234567860\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153290
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza RUC \&quot;\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza RUC \&quot;\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153294
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza subdominio \&quot;Minera\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza subdominio \&quot;Minera\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153296
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza subdominio \&quot;mi_empresa\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza subdominio \&quot;mi_empresa\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153298
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza subdominio \&quot;mi empresa\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza subdominio \&quot;mi empresa\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153299
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza subdominio \&quot;-minera\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza subdominio \&quot;-minera\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153303
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza subdominio \&quot;minera-\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza subdominio \&quot;minera-\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153305
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto rechaza subdominio \&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza subdominio \&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153307
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza RUC \&quot;20123456789\&quot; con el dígito verificador alterado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza RUC \&quot;20123456789\&quot; con el dígito verificador alterado&quot;,
+          &quot;startAt&quot;: 1797533153310
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza RUC \&quot;20131312954\&quot; con el dígito verificador alterado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza RUC \&quot;20131312954\&quot; con el dígito verificador alterado&quot;,
+          &quot;startAt&quot;: 1797533153313
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza RUC \&quot;10463639390\&quot; con el dígito verificador alterado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza RUC \&quot;10463639390\&quot; con el dígito verificador alterado&quot;,
+          &quot;startAt&quot;: 1797533153315
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: acepta RUC \&quot;20131312955\&quot; con dígito verificador correcto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: acepta RUC \&quot;20131312955\&quot; con dígito verificador correcto&quot;,
+          &quot;startAt&quot;: 1797533153317
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 0,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: acepta RUC \&quot;20100047218\&quot; con dígito verificador correcto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: acepta RUC \&quot;20100047218\&quot; con dígito verificador correcto&quot;,
+          &quot;startAt&quot;: 1797533153319
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: acepta RUC \&quot;10463639391\&quot; con dígito verificador correcto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: acepta RUC \&quot;10463639391\&quot; con dígito verificador correcto&quot;,
+          &quot;startAt&quot;: 1797533153320
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: acepta RUC \&quot;20123456786\&quot; con dígito verificador correcto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: acepta RUC \&quot;20123456786\&quot; con dígito verificador correcto&quot;,
+          &quot;startAt&quot;: 1797533153321
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza el subdominio reservado \&quot;www\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza el subdominio reservado \&quot;www\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153322
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza el subdominio reservado \&quot;api\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza el subdominio reservado \&quot;api\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153323
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza el subdominio reservado \&quot;admin\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza el subdominio reservado \&quot;admin\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153325
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza el subdominio reservado \&quot;superadmin\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza el subdominio reservado \&quot;superadmin\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153326
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza el subdominio reservado \&quot;login\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza el subdominio reservado \&quot;login\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153327
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza el subdominio reservado \&quot;apollo\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza el subdominio reservado \&quot;apollo\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153329
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza el subdominio reservado \&quot;mail\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza el subdominio reservado \&quot;mail\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153330
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto APO-2: rechaza el subdominio reservado \&quot;staging\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-2: rechaza el subdominio reservado \&quot;staging\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153331
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto acepta subdominio \&quot;abc\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta subdominio \&quot;abc\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153332
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto acepta subdominio \&quot;a1-b2\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta subdominio \&quot;a1-b2\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153333
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CrearEmpresaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CrearEmpresaDto acepta subdominio \&quot;123\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta subdominio \&quot;123\&quot;&quot;,
+          &quot;startAt&quot;: 1797533153335
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo acepta PNG por su firma&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta PNG por su firma&quot;,
+          &quot;startAt&quot;: 1797533153337
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo acepta SVG limpio&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta SVG limpio&quot;,
+          &quot;startAt&quot;: 1797533153340
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 623,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533153347
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533153971
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533153974
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533153976
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533153979
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 87,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533153981
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 74,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533154137
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533154211
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533154218
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533154221
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533154225
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza SVG con contenido activo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza SVG con contenido activo&quot;,
+          &quot;startAt&quot;: 1797533154228
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo acepta entidades inofensivas en un SVG&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta entidades inofensivas en un SVG&quot;,
+          &quot;startAt&quot;: 1797533154230
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza otros formatos aunque digan ser PNG&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza otros formatos aunque digan ser PNG&quot;,
+          &quot;startAt&quot;: 1797533154232
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo rechaza más de 2 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza más de 2 MB&quot;,
+          &quot;startAt&quot;: 1797533154234
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;validarLogo&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;validarLogo exige el logo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige el logo&quot;,
+          &quot;startAt&quot;: 1797533154235
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;
+          ],
+          &quot;duration&quot;: 18,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService CA2: no permite un RUC ya registrado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: no permite un RUC ya registrado&quot;,
+          &quot;startAt&quot;: 1797533154238
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService no permite un subdominio ya registrado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no permite un subdominio ya registrado&quot;,
+          &quot;startAt&quot;: 1797533154257
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;
+          ],
+          &quot;duration&quot;: 267,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService CA3: crea el administrador con contraseña temporal hasheada y ligado a la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA3: crea el administrador con contraseña temporal hasheada y ligado a la empresa&quot;,
+          &quot;startAt&quot;: 1797533154260
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService no crea un segundo administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no crea un segundo administrador&quot;,
+          &quot;startAt&quot;: 1797533154531
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;,
+            &quot;cambiarEstado (HU-02)&quot;
+          ],
+          &quot;duration&quot;: 10,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService cambiarEstado (HU-02) CA1: suspende solo cambiando el estado y registra la auditoría&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: suspende solo cambiando el estado y registra la auditoría&quot;,
+          &quot;startAt&quot;: 1797533154538
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;,
+            &quot;cambiarEstado (HU-02)&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService cambiarEstado (HU-02) CA2: reactiva una empresa suspendida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: reactiva una empresa suspendida&quot;,
+          &quot;startAt&quot;: 1797533154548
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;,
+            &quot;cambiarEstado (HU-02)&quot;
+          ],
+          &quot;duration&quot;: 8,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService cambiarEstado (HU-02) no audita si la empresa ya estaba en ese estado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no audita si la empresa ya estaba en ese estado&quot;,
+          &quot;startAt&quot;: 1797533154551
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;,
+            &quot;cambiarEstado (HU-02)&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService cambiarEstado (HU-02) 404 si la empresa no existe&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;404 si la empresa no existe&quot;,
+          &quot;startAt&quot;: 1797533154560
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;EmpresasService&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;EmpresasService genera contraseñas distintas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;genera contraseñas distintas&quot;,
+          &quot;startAt&quot;: 1797533154562
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Restablecer la contraseña del administrador (superadmin)&quot;
+          ],
+          &quot;duration&quot;: 162,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Restablecer la contraseña del administrador (superadmin) genera una temporal, obliga a cambiarla y cierra sus sesiones&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;genera una temporal, obliga a cambiarla y cierra sus sesiones&quot;,
+          &quot;startAt&quot;: 1797533154564
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Restablecer la contraseña del administrador (superadmin)&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Restablecer la contraseña del administrador (superadmin) 404 si la empresa no existe o no tiene administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;404 si la empresa no existe o no tiene administrador&quot;,
+          &quot;startAt&quot;: 1797533154726
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Restablecer la contraseña del administrador (superadmin)&quot;
+          ],
+          &quot;duration&quot;: 347,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Restablecer la contraseña del administrador (superadmin) 409 si el administrador está desactivado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;409 si el administrador está desactivado&quot;,
+          &quot;startAt&quot;: 1797533154729
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;contraste&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa contraste blanco contra negro es 21:1 y un color contra sí mismo 1:1&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;blanco contra negro es 21:1 y un color contra sí mismo 1:1&quot;,
+          &quot;startAt&quot;: 1797533155076
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;contraste&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa contraste acepta el azul de Apollo y rechaza un amarillo claro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta el azul de Apollo y rechaza un amarillo claro&quot;,
+          &quot;startAt&quot;: 1797533155079
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;contraste&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa contraste DEF-36: mide el acento sobre su fondo real, no solo sobre el blanco&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-36: mide el acento sobre su fondo real, no solo sobre el blanco&quot;,
+          &quot;startAt&quot;: 1797533155083
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;ActualizarTemaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa ActualizarTemaDto normaliza a minúsculas y convierte \&quot;\&quot; en null&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;normaliza a minúsculas y convierte \&quot;\&quot; en null&quot;,
+          &quot;startAt&quot;: 1797533155085
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;ActualizarTemaDto&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa ActualizarTemaDto rechaza formatos que no son #rrggbb&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza formatos que no son #rrggbb&quot;,
+          &quot;startAt&quot;: 1797533155087
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;ActualizarTemaDto&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa ActualizarTemaDto deja ausentes los campos no enviados&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;deja ausentes los campos no enviados&quot;,
+          &quot;startAt&quot;: 1797533155089
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;EmpresasService.actualizarTema&quot;
+          ],
+          &quot;duration&quot;: 76,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa EmpresasService.actualizarTema guarda colores con contraste suficiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guarda colores con contraste suficiente&quot;,
+          &quot;startAt&quot;: 1797533155091
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;EmpresasService.actualizarTema&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa EmpresasService.actualizarTema null vuelve al color por defecto y un campo ausente no se toca&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;null vuelve al color por defecto y un campo ausente no se toca&quot;,
+          &quot;startAt&quot;: 1797533155167
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;EmpresasService.actualizarTema&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa EmpresasService.actualizarTema rechaza un primario o acento demasiado claro sin guardar nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un primario o acento demasiado claro sin guardar nada&quot;,
+          &quot;startAt&quot;: 1797533155168
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HT-08: tema por empresa&quot;,
+            &quot;EmpresasService.actualizarTema&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HT-08: tema por empresa EmpresasService.actualizarTema 404 si la empresa no existe&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;404 si la empresa no existe&quot;,
+          &quot;startAt&quot;: 1797533155180
+        }
+      ],
+      &quot;numPassingTests&quot;: 69,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797533145271,
+        &quot;end&quot;: 1797533155247
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\empresas\\logos.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 &#x2F; DEF-94: logos de empresa&quot;
+          ],
+          &quot;duration&quot;: 108,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 &#x2F; DEF-94: logos de empresa guarda el logo bajo empresas&#x2F;, el prefijo donde el usuario IAM puede escribir&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guarda el logo bajo empresas&#x2F;, el prefijo donde el usuario IAM puede escribir&quot;,
+          &quot;startAt&quot;: 1797533156392
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 &#x2F; DEF-94: logos de empresa&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 &#x2F; DEF-94: logos de empresa usa el mismo bucket que los certificados (S3_MATERIALES_BUCKET)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;usa el mismo bucket que los certificados (S3_MATERIALES_BUCKET)&quot;,
+          &quot;startAt&quot;: 1797533156501
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-57 &#x2F; DEF-94: logos de empresa&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-57 &#x2F; DEF-94: logos de empresa solo acepta nombres de archivo seguros&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;solo acepta nombres de archivo seguros&quot;,
+          &quot;startAt&quot;: 1797533156507
+        }
+      ],
+      &quot;numPassingTests&quot;: 3,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797533155450,
+        &quot;end&quot;: 1797533156511
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

@@ -1,0 +1,180 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\playwright@1.66.0\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa/apollo/_local/ht08-r3/pw.config.cjs",
+      "--output",
+      "qa/apollo/_local/ht08-r3/pw-output"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht08-r3\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht08-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht08-r3/pw-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht08-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "cp342.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht08-r3\\pw-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht08-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht08-r3",
+        "testIgnore": [],
+        "testMatch": "cp342.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "channel": "msedge",
+          "baseURL": "http://127.0.0.1:4175",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT08\\R3-633db56/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT08\\R3-633db56/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "cp342.spec.cjs",
+      "file": "cp342.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-342 · app real en claro y oscuro, escritorio y móvil",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8623,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T18:48:22.332Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Usuarios light 1440",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht08-r3\\pw-output\\cp342-CP-342-·-app-real-en-claro-y-oscuro-escritorio-y-móvil\\attachments\\Usuarios-light-1440-f16bfa3768d8dfc3962878127636f7d7e23660b7.png"
+                    },
+                    {
+                      "name": "Usuarios dark 1440",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht08-r3\\pw-output\\cp342-CP-342-·-app-real-en-claro-y-oscuro-escritorio-y-móvil\\attachments\\Usuarios-dark-1440-a6cdbee0e419c2e8c2ee142a2f834ebc46e824aa.png"
+                    },
+                    {
+                      "name": "Usuarios light 390",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht08-r3\\pw-output\\cp342-CP-342-·-app-real-en-claro-y-oscuro-escritorio-y-móvil\\attachments\\Usuarios-light-390-59d5ac1c7560f96d6b05a3118ea6e99df7061543.png"
+                    },
+                    {
+                      "name": "Usuarios dark 390",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht08-r3\\pw-output\\cp342-CP-342-·-app-real-en-claro-y-oscuro-escritorio-y-móvil\\attachments\\Usuarios-dark-390-21eb7a9e704e4b17502bbb6e857a0baedfea4307.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0934d10950a54c2904fb-7f1133bf9117c2cf79ff",
+          "file": "cp342.spec.cjs",
+          "line": 25,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T18:48:21.226Z",
+    "duration": 12585.833,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
