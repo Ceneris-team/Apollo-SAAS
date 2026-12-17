@@ -1,0 +1,192 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "qa/apollo/_local/hu47/playwright-video.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\playwright-video.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47/pw-video",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47_video.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw-video",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47",
+        "testIgnore": [],
+        "testMatch": "qa_hu47_video.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5141",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R1-716bb24\\playwright-video",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R1-716bb24\\playwright-video.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47_video.spec.cjs",
+      "file": "qa_hu47_video.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-844 · video y pregunta respondida se retoman en otro contexto",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18348,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m4\u001b[39m\nReceived:   \u001b[31m2.996\u001b[39m\n\nCall Log:\n- Timeout 9000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m4\u001b[39m\nReceived:   \u001b[31m2.996\u001b[39m\n\nCall Log:\n- Timeout 9000ms exceeded while waiting on the predicate\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_video.spec.cjs:42:76",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_video.spec.cjs",
+                      "column": 76,
+                      "line": 42
+                    },
+                    "snippet": " \u001b[90m 40 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m video\u001b[33m.\u001b[39mevaluate(v \u001b[33m=>\u001b[39m v\u001b[33m.\u001b[39mcurrentTime))\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m4.5\u001b[39m)\n \u001b[90m 41 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Cerrar'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 42 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m (\u001b[36mawait\u001b[39m videoProgress(page))\u001b[33m.\u001b[39msegundoMaximo)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m4\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 43 |\u001b[39m   \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m videoProgress(page)\n \u001b[90m 44 |\u001b[39m   \u001b[36mconst\u001b[39m other \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext()\n \u001b[90m 45 |\u001b[39m   \u001b[36mtry\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_video.spec.cjs",
+                        "column": 76,
+                        "line": 42
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m4\u001b[39m\nReceived:   \u001b[31m2.996\u001b[39m\n\nCall Log:\n- Timeout 9000ms exceeded while waiting on the predicate\n\n  40 |   await expect.poll(() => video.evaluate(v => v.currentTime)).toBeGreaterThan(4.5)\n  41 |   await page.getByRole('button',{name:'Cerrar',exact:true}).click()\n> 42 |   await expect.poll(async () => (await videoProgress(page)).segundoMaximo).toBeGreaterThan(4)\n     |                                                                            ^\n  43 |   const saved = await videoProgress(page)\n  44 |   const other = await browser.newContext()\n  45 |   try {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_video.spec.cjs:42:76"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Segundo previo: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:26:59.935Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw-video\\qa_hu47_video-CP-844-·-vid-b8c42-se-retoman-en-otro-contexto\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_video.spec.cjs",
+                    "column": 76,
+                    "line": 42
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "128b73d617c2872e93d8-070b1b952b005c967e11",
+          "file": "qa_hu47_video.spec.cjs",
+          "line": 31,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T15:26:58.876Z",
+    "duration": 20528.523,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

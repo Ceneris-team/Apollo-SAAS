@@ -1,0 +1,188 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "qa/apollo/_local/hu47/playwright-diapositivas-r2.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\playwright-diapositivas-r2.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47/pw-diapositivas-r2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47_diapositivas.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw-diapositivas-r2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47",
+        "testIgnore": [],
+        "testMatch": "qa_hu47_diapositivas.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5142",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R1-716bb24\\playwright-diapositivas-r2",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R1-716bb24\\playwright-diapositivas-r2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47_diapositivas.spec.cjs",
+      "file": "qa_hu47_diapositivas.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-843 · retoma la diapositiva 2 de 3, imagen incluida",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11267,
+                  "error": {
+                    "message": "Error: Timeout 9000ms exceeded while waiting on the predicate",
+                    "stack": "Error: Timeout 9000ms exceeded while waiting on the predicate\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_diapositivas.spec.cjs:52:64",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_diapositivas.spec.cjs",
+                      "column": 64,
+                      "line": 52
+                    },
+                    "snippet": " \u001b[90m 50 |\u001b[39m   \u001b[36mawait\u001b[39m open(page\u001b[33m,\u001b[39mcourse)\n \u001b[90m 51 |\u001b[39m   \u001b[36mconst\u001b[39m first\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByAltText(\u001b[32m'Diapositiva 1 de 3'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39mfirst\u001b[33m.\u001b[39mevaluate(img\u001b[33m=>\u001b[39mimg\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\n \u001b[90m    |\u001b[39m                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Diapositiva siguiente'\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick()\n \u001b[90m 54 |\u001b[39m   \u001b[36mconst\u001b[39m second\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByAltText(\u001b[32m'Diapositiva 2 de 3'\u001b[39m)\n \u001b[90m 55 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(()\u001b[33m=>\u001b[39msecond\u001b[33m.\u001b[39mevaluate(img\u001b[33m=>\u001b[39mimg\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_diapositivas.spec.cjs",
+                        "column": 64,
+                        "line": 52
+                      },
+                      "message": "Error: Timeout 9000ms exceeded while waiting on the predicate\n\n  50 |   await open(page,course)\n  51 |   const first=page.getByAltText('Diapositiva 1 de 3')\n> 52 |   await expect.poll(()=>first.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)\n     |                                                                ^\n  53 |   await page.getByRole('button',{name:'Diapositiva siguiente',exact:true}).last().click()\n  54 |   const second=page.getByAltText('Diapositiva 2 de 3')\n  55 |   await expect.poll(()=>second.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_diapositivas.spec.cjs:52:64"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:35:51.762Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw-diapositivas-r2\\qa_hu47_diapositivas-CP-84-4cb92-tiva-2-de-3-imagen-incluida\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_diapositivas.spec.cjs",
+                    "column": 64,
+                    "line": 52
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "216cba0ed40995b0aa77-204b2617e0053f0e146c",
+          "file": "qa_hu47_diapositivas.spec.cjs",
+          "line": 47,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T15:35:50.774Z",
+    "duration": 13086.811,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

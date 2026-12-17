@@ -1,0 +1,292 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "qa/apollo/_local/hu47/playwright-juegos-r3.config.cjs",
+      "--grep",
+      "CP-848|CP-849|CP-855"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\playwright-juegos-r3.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47/pw-juegos-r3",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47_cursos_r3.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw-juegos-r3",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47",
+        "testIgnore": [],
+        "testMatch": "qa_hu47_cursos_r3.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5141",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R1-716bb24\\playwright-juegos-r3",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R1-716bb24\\playwright-juegos-r3.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47_cursos_r3.spec.cjs",
+      "file": "qa_hu47_cursos_r3.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-848 · respuesta y posición se retoman",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16275,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Pregunta 2 de /)\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Pregunta 2 de /) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Pregunta 2 de /)\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Pregunta 2 de /)\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Pregunta 2 de /) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Pregunta 2 de /)\u001b[22m\n\n    at check (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:128:56)\n    at restore (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:42:11)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:127:5",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs",
+                      "column": 56,
+                      "line": 128
+                    },
+                    "snippet": " \u001b[90m 126 |\u001b[39m     \u001b[36mawait\u001b[39m close(page\u001b[33m,\u001b[39mcourse)\n \u001b[90m 127 |\u001b[39m     \u001b[36mawait\u001b[39m restore(browser\u001b[33m,\u001b[39mcourse\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m second\u001b[33m=>\u001b[39m{\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m       \u001b[36mawait\u001b[39m expect(second\u001b[33m.\u001b[39mgetByText(\u001b[35m/Pregunta 2 de /\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m     |\u001b[39m                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m(index\u001b[33m===\u001b[39m\u001b[35m6\u001b[39m){\n \u001b[90m 130 |\u001b[39m         \u001b[36mconst\u001b[39m time\u001b[33m=\u001b[39m\u001b[33mNumber\u001b[39m((\u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mgetByText(\u001b[35m/Tiempo restante: \\d+ s/\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mmatch(\u001b[35m/\\d+/\u001b[39m)[\u001b[35m0\u001b[39m])\n \u001b[90m 131 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m'Segundos al guardar:'\u001b[39m\u001b[33m,\u001b[39mremaining\u001b[33m,\u001b[39m\u001b[32m'al retomar:'\u001b[39m\u001b[33m,\u001b[39mtime)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs",
+                        "column": 56,
+                        "line": 128
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Pregunta 2 de /)\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Pregunta 2 de /) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Pregunta 2 de /)\u001b[22m\n\n\n  126 |     await close(page,course)\n  127 |     await restore(browser,course,async second=>{\n> 128 |       await expect(second.getByText(/Pregunta 2 de /)).toBeVisible()\n      |                                                        ^\n  129 |       if(index===6){\n  130 |         const time=Number((await second.getByText(/Tiempo restante: \\d+ s/).innerText()).match(/\\d+/)[0])\n  131 |         console.log('Segundos al guardar:',remaining,'al retomar:',time)\n    at check (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:128:56)\n    at restore (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:42:11)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:127:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:35:52.088Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw-juegos-r3\\qa_hu47_cursos_r3-CP-848-·-respuesta-y-posición-se-retoman\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs",
+                    "column": 56,
+                    "line": 128
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dced5241e7f2303317e9-f02210144eb8fd78f193",
+          "file": "qa_hu47_cursos_r3.spec.cjs",
+          "line": 111,
+          "column": 3
+        },
+        {
+          "title": "CP-849 · respuesta y posición se retoman",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13051,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Pregunta 2 de /)\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Pregunta 2 de /) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Pregunta 2 de /)\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Pregunta 2 de /)\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Pregunta 2 de /) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Pregunta 2 de /)\u001b[22m\n\n    at check (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:128:56)\n    at restore (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:42:11)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:127:5",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs",
+                      "column": 56,
+                      "line": 128
+                    },
+                    "snippet": " \u001b[90m 126 |\u001b[39m     \u001b[36mawait\u001b[39m close(page\u001b[33m,\u001b[39mcourse)\n \u001b[90m 127 |\u001b[39m     \u001b[36mawait\u001b[39m restore(browser\u001b[33m,\u001b[39mcourse\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m second\u001b[33m=>\u001b[39m{\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m       \u001b[36mawait\u001b[39m expect(second\u001b[33m.\u001b[39mgetByText(\u001b[35m/Pregunta 2 de /\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m     |\u001b[39m                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m(index\u001b[33m===\u001b[39m\u001b[35m6\u001b[39m){\n \u001b[90m 130 |\u001b[39m         \u001b[36mconst\u001b[39m time\u001b[33m=\u001b[39m\u001b[33mNumber\u001b[39m((\u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mgetByText(\u001b[35m/Tiempo restante: \\d+ s/\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mmatch(\u001b[35m/\\d+/\u001b[39m)[\u001b[35m0\u001b[39m])\n \u001b[90m 131 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m'Segundos al guardar:'\u001b[39m\u001b[33m,\u001b[39mremaining\u001b[33m,\u001b[39m\u001b[32m'al retomar:'\u001b[39m\u001b[33m,\u001b[39mtime)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs",
+                        "column": 56,
+                        "line": 128
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Pregunta 2 de /)\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/Pregunta 2 de /) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Pregunta 2 de /)\u001b[22m\n\n\n  126 |     await close(page,course)\n  127 |     await restore(browser,course,async second=>{\n> 128 |       await expect(second.getByText(/Pregunta 2 de /)).toBeVisible()\n      |                                                        ^\n  129 |       if(index===6){\n  130 |         const time=Number((await second.getByText(/Tiempo restante: \\d+ s/).innerText()).match(/\\d+/)[0])\n  131 |         console.log('Segundos al guardar:',remaining,'al retomar:',time)\n    at check (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:128:56)\n    at restore (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:42:11)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs:127:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:36:09.791Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw-juegos-r3\\qa_hu47_cursos_r3-CP-849-·-respuesta-y-posición-se-retoman\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47_cursos_r3.spec.cjs",
+                    "column": 56,
+                    "line": 128
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dced5241e7f2303317e9-4830a5258362641bee51",
+          "file": "qa_hu47_cursos_r3.spec.cjs",
+          "line": 111,
+          "column": 3
+        },
+        {
+          "title": "CP-855 · versión nueva durante la reproducción, aviso y cese de envíos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12269,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:36:24.018Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dced5241e7f2303317e9-39a01114864f285e31b9",
+          "file": "qa_hu47_cursos_r3.spec.cjs",
+          "line": 142,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T15:35:51.143Z",
+    "duration": 46002.404,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

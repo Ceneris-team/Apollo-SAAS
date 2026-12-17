@@ -1,0 +1,438 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "qa/apollo/_local/hu47/playwright.config.cjs",
+      "--grep",
+      "CP-840|CP-841|CP-850|CP-851|CP-853"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\playwright.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47/pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47",
+        "testIgnore": [],
+        "testMatch": "qa_hu47.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5141",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R1-716bb24\\playwright-rerun",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R1-716bb24\\playwright-rerun.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47.spec.cjs",
+      "file": "qa_hu47.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-840 y CP-842 · intervalo, sin cambios, y apertura en otro contexto",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 45044,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                        "column": 60,
+                        "line": 29
+                      },
+                      "message": "Error: locator.click: Test timeout of 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Abrir módulo' })\u001b[22m\n\n\n  27 |       .getByRole('button', {name, exact:false}).click()\n  28 |   }\n> 29 |   await page.getByRole('button', { name: 'Abrir módulo' }).click()\n     |                                                            ^\n  30 | }\n  31 | async function point(page, data) {\n  32 |   const response = await page.request.put(api + '/avance', { data })\n    at open (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:29:60)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:46:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:26:10.045Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw\\qa_hu47-CP-840-y-CP-842-·--9d98b-y-apertura-en-otro-contexto\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7d1e7527b97129ec03c5-81a52a7cecbaa0997828",
+          "file": "qa_hu47.spec.cjs",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "CP-850 · PDF en página 2 desde otro contexto",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16042,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 12000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 12000ms exceeded while waiting on the predicate\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:78:26",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                      "column": 26,
+                      "line": 78
+                    },
+                    "snippet": " \u001b[90m 76 |\u001b[39m     \u001b[36mconst\u001b[39m id \u001b[33m=\u001b[39m capsulas\u001b[33m.\u001b[39mfind(c \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39mtitulo \u001b[33m===\u001b[39m \u001b[32m'Guía de bloqueo de equipos'\u001b[39m)\u001b[33m.\u001b[39mid\n \u001b[90m 77 |\u001b[39m     \u001b[36mreturn\u001b[39m puntoGuardado\u001b[33m?.\u001b[39mposiciones\u001b[33m?.\u001b[39m[id]\u001b[33m?.\u001b[39mjuego\u001b[33m?.\u001b[39mestado\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 78 |\u001b[39m   }\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m12000\u001b[39m })\u001b[33m.\u001b[39mtoBeTruthy()\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 79 |\u001b[39m   \u001b[36mconst\u001b[39m other \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({ baseURL\u001b[33m:\u001b[39m\u001b[32m'http://127.0.0.1:5141'\u001b[39m })\n \u001b[90m 80 |\u001b[39m   \u001b[36mtry\u001b[39m {\n \u001b[90m 81 |\u001b[39m     \u001b[36mconst\u001b[39m restored \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m other\u001b[33m.\u001b[39mnewPage()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                        "column": 26,
+                        "line": 78
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\nCall Log:\n- Timeout 12000ms exceeded while waiting on the predicate\n\n  76 |     const id = capsulas.find(c => c.titulo === 'Guía de bloqueo de equipos').id\n  77 |     return puntoGuardado?.posiciones?.[id]?.juego?.estado\n> 78 |   }, { timeout: 12000 }).toBeTruthy()\n     |                          ^\n  79 |   const other = await browser.newContext({ baseURL:'http://127.0.0.1:5141' })\n  80 |   try {\n  81 |     const restored = await other.newPage()\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:78:26"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:26:56.413Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw\\qa_hu47-CP-850-·-PDF-en-página-2-desde-otro-contexto\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                    "column": 26,
+                    "line": 78
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7d1e7527b97129ec03c5-e8168126436791093042",
+          "file": "qa_hu47.spec.cjs",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "CP-851 · secuencia atrasada con guardado del segundo contexto intercalado",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1718,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"c2d33e4e-515f-400b-8d74-9e1af20a68c4\"\u001b[39m\nReceived: \u001b[31m\"a2aa4af7-9972-426a-992a-10bde873a2c7\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"c2d33e4e-515f-400b-8d74-9e1af20a68c4\"\u001b[39m\nReceived: \u001b[31m\"a2aa4af7-9972-426a-992a-10bde873a2c7\"\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:107:28",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                      "column": 28,
+                      "line": 107
+                    },
+                    "snippet": " \u001b[90m 105 |\u001b[39m   expect(a1\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\n \u001b[90m 106 |\u001b[39m   expect(actual\u001b[33m.\u001b[39mcompletadas)\u001b[33m.\u001b[39mtoContain(first\u001b[33m.\u001b[39mid)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 107 |\u001b[39m   expect(actual\u001b[33m.\u001b[39mseccionId)\u001b[33m.\u001b[39mtoBe(second\u001b[33m.\u001b[39mid)\n \u001b[90m     |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 108 |\u001b[39m })\n \u001b[90m 109 |\u001b[39m\n \u001b[90m 110 |\u001b[39m test(\u001b[32m'CP-853 · versión inválida y límite ASCII/multibyte'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                        "column": 28,
+                        "line": 107
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"c2d33e4e-515f-400b-8d74-9e1af20a68c4\"\u001b[39m\nReceived: \u001b[31m\"a2aa4af7-9972-426a-992a-10bde873a2c7\"\u001b[39m\n\n  105 |   expect(a1.status).toBe(200)\n  106 |   expect(actual.completadas).toContain(first.id)\n> 107 |   expect(actual.seccionId).toBe(second.id)\n      |                            ^\n  108 | })\n  109 |\n  110 | test('CP-853 · versión inválida y límite ASCII/multibyte', async ({ page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:107:28"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "A2, B1, A1 - HTTP: \u001b[33m200\u001b[39m \u001b[33m200\u001b[39m \u001b[33m200\u001b[39m sección esperada: c2d33e4e-515f-400b-8d74-9e1af20a68c4 guardada: a2aa4af7-9972-426a-992a-10bde873a2c7\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:27:13.754Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw\\qa_hu47-CP-851-·-secuencia-d4c74-egundo-contexto-intercalado\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                    "column": 28,
+                    "line": 107
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7d1e7527b97129ec03c5-747458697276f22d99f1",
+          "file": "qa_hu47.spec.cjs",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "CP-853 · versión inválida y límite ASCII/multibyte",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1599,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:129:28",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                      "column": 28,
+                      "line": 129
+                    },
+                    "snippet": " \u001b[90m 127 |\u001b[39m   expect(ascii\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\n \u001b[90m 128 |\u001b[39m   expect(over\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 129 |\u001b[39m   expect(multibyte\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\n \u001b[90m     |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 130 |\u001b[39m })\n \u001b[90m 131 |\u001b[39m\n \u001b[90m 132 |\u001b[39m test(\u001b[32m'CP-854 · ausencia de sesión y otra empresa'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ browser\u001b[33m,\u001b[39m page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                        "column": 28,
+                        "line": 129
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  127 |   expect(ascii.status).toBe(200)\n  128 |   expect(over.status).toBe(400)\n> 129 |   expect(multibyte.status).toBe(400)\n      |                            ^\n  130 | })\n  131 |\n  132 | test('CP-854 · ausencia de sesión y otra empresa', async ({ browser, page }) => {\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:129:28"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "ASCII \u001b[33m98304\u001b[39m \u001b[33m200\u001b[39m ASCII +1 \u001b[33m400\u001b[39m UTF-8 \u001b[33m99001\u001b[39m \u001b[33m200\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:27:16.800Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw\\qa_hu47-CP-853-·-versión-inválida-y-límite-ASCII-multibyte\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                    "column": 28,
+                    "line": 129
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7d1e7527b97129ec03c5-e5eec5b15c4fe1adea13",
+          "file": "qa_hu47.spec.cjs",
+          "line": 110,
+          "column": 1
+        },
+        {
+          "title": "CP-841 y CP-845 · orden a medias, cierre del reproductor y segunda sesión",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 45088,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs",
+                        "column": 87,
+                        "line": 166
+                      },
+                      "message": "Error: locator.getAttribute: Test timeout of 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('list', { name: 'Pasos' }).getByRole('listitem').first().getByRole('button').first()\u001b[22m\n\n\n  164 |   await open(page, target.titulo)\n  165 |   const steps = page.getByRole('list', {name:'Pasos'})\n> 166 |   const first = await steps.getByRole('listitem').first().getByRole('button').first().getAttribute('aria-label')\n      |                                                                                       ^\n  167 |   await steps.getByRole('button', {name:first,exact:true}).click()\n  168 |   await steps.getByRole('button', {name:'Posición 2',exact:true}).click()\n  169 |   const expected = await steps.getByRole('listitem').allTextContents()\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\qa_hu47.spec.cjs:166:87"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T15:27:19.854Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47\\pw\\qa_hu47-CP-841-y-CP-845-·--cc741-eproductor-y-segunda-sesión\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7d1e7527b97129ec03c5-a88757f690955019759d",
+          "file": "qa_hu47.spec.cjs",
+          "line": 160,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T15:26:09.117Z",
+    "duration": 116511.651,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
