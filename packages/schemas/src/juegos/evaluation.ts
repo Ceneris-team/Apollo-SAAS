@@ -206,6 +206,8 @@ export function getEvaluationSchema(
   })
 }
 
+export const getGameContractSchema = getEvaluationSchema
+
 function getEvaluationTemplate(reference: Pick<GameContract, 'templateId' | 'version'>) {
   const key = gameTemplateKey(reference)
   return Object.hasOwn(evaluationTemplates, key)
@@ -238,6 +240,56 @@ export function normalizeEvaluationContent(input: unknown) {
   if (reference.templateId === 'drag_drop_blocks') return orderGame.schema.parse(input)
   if (reference.templateId === 'document_viewer') return pdfGame.schema.parse(input)
   return seleccionGame.schema.parse(input)
+}
+
+/** Límites de autoría de HU-36/38/39; las revisiones históricas siguen siendo reproducibles. */
+export function validarJuegoAutor(input: unknown) {
+  const juego = normalizeEvaluationContent(input)
+  if (juego.templateId === 'drag_drop_blocks' || juego.templateId === 'document_viewer')
+    return juego
+  const { items, opciones, segundos } = juego.data
+  const errores: z.ZodIssue[] = []
+  const regla = (ok: boolean, campo: string, message: string) => {
+    if (!ok) errores.push({ code: 'custom', path: ['data', campo], message })
+  }
+  if (juego.templateId === 'match_pairs') {
+    regla(
+      items.length >= 3 && items.length <= 8 && items.length === opciones.length,
+      'items',
+      'Incluye entre 3 y 8 pares, con una pieza en cada lado por pareja.',
+    )
+    regla(
+      items.every((i) => i.opcionesIds.length === opciones.length),
+      'opciones',
+      'Todas las piezas deben poder emparejarse con cualquier opción.',
+    )
+  }
+  if (juego.templateId === 'classify_blocks') {
+    regla(opciones.length >= 2 && opciones.length <= 4, 'opciones', 'Incluye entre 2 y 4 columnas.')
+    regla(items.length >= 4 && items.length <= 12, 'items', 'Incluye entre 4 y 12 tarjetas.')
+    regla(
+      items.every((i) => i.opcionesIds.length === opciones.length),
+      'opciones',
+      'Cada tarjeta debe poder ubicarse en cualquier columna.',
+    )
+  }
+  if (juego.templateId === 'true_false') {
+    regla(items.length >= 5 && items.length <= 15, 'items', 'Incluye entre 5 y 15 afirmaciones.')
+    regla(
+      opciones.length === 2 &&
+        new Set(opciones.map((o) => o.texto.trim().toLowerCase())).size === 2 &&
+        opciones.every((o) => ['verdadero', 'falso'].includes(o.texto.trim().toLowerCase())),
+      'opciones',
+      'Las opciones deben ser Verdadero y Falso.',
+    )
+    regla(
+      segundos !== undefined,
+      'segundos',
+      'Configura el tiempo por afirmación (5 a 120 segundos).',
+    )
+  }
+  if (errores.length) throw new z.ZodError(errores)
+  return juego
 }
 
 export function publicEvaluationContent(input: GameContract): GameContract {

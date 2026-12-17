@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Module, Param, ParseUUIDPipe, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Header,
+  Module,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { JuegosService } from './juegos.service';
 import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
@@ -95,6 +105,7 @@ class JuegoTrabajadorController {
   constructor(private readonly servicio: JuegosService) {}
 
   @Get()
+  @Header('Cache-Control', 'no-store')
   jugar(
     @UsuarioActual() s: UsuarioSesion,
     @Param('cursoId', ParseUUIDPipe) curso: string,
@@ -111,6 +122,25 @@ class JuegoTrabajadorController {
     @Body() answer: unknown,
   ) {
     return this.servicio.terminar(s, curso, capsula, answer);
+  }
+
+  @Post('temporizado/respuesta')
+  responderTemporizado(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) curso: string,
+    @Param('capsulaId', ParseUUIDPipe) capsula: string,
+    @Body() input: unknown,
+  ) {
+    return this.servicio.responderTemporizado(s, curso, capsula, input);
+  }
+
+  @Post('temporizado/repetir')
+  repetirTemporizado(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) curso: string,
+    @Param('capsulaId', ParseUUIDPipe) capsula: string,
+  ) {
+    return this.servicio.jugar(s, curso, capsula, true);
   }
 }
 

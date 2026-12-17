@@ -92,9 +92,10 @@ test('los juegos de selección solo envían opciones públicas y corrigen contra
             icono: 'shield-check',
             opcionesIds: ['x', 'y'],
             correctaId: 'x',
-            explanation:             templateId === 'decision_scenario'
-              ? 'La situación aumenta el riesgo.'
-              : 'Motivo de la respuesta',
+            explanation:
+              templateId === 'decision_scenario'
+                ? 'La situación aumenta el riesgo.'
+                : 'Motivo de la respuesta',
           },
           {
             id: 'b',

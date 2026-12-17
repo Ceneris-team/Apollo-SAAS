@@ -76,6 +76,17 @@ export function Clasificacion({
         setUbicaciones((previo) => ({ ...previo, [tarjetaId]: columna }))
       }}
     >
+      <div className="ht18-avance">
+        <p role="status">
+          {juego.tarjetas.length - pendientes.length} de {juego.tarjetas.length} tarjetas
+          clasificadas
+        </p>
+        <progress
+          aria-label="Tarjetas clasificadas"
+          value={juego.tarjetas.length - pendientes.length}
+          max={juego.tarjetas.length}
+        />
+      </div>
       <div className="ht18-tablero-clasificacion">
         <div>
           <h3 className="mb-2 text-sm font-semibold">Por clasificar</h3>
@@ -86,15 +97,21 @@ export function Clasificacion({
             <p className="text-sm text-ds-text-secondary">Todas las tarjetas están clasificadas.</p>
           )}
         </div>
-        <ul aria-label="Columnas" className="space-y-2">
+        <ul aria-label="Columnas" className="ht18-columnas-clasificacion">
           {juego.columnas.map(({ id, texto, icono }) => (
             <li key={id} className="rounded-ds-control bg-ds-secondary p-2">
-              <Destino id={`${prefijoColumna}${id}`} etiqueta={texto}>
+              <Destino
+                id={`${prefijoColumna}${id}`}
+                etiqueta={texto}
+                descripcion={`${juego.tarjetas.filter((pieza) => ubicaciones[pieza.id] === id).length} tarjetas`}
+                contenidoInferior={
+                  <ul aria-label={`Tarjetas en ${texto}`} className="mt-2 space-y-2 empty:mt-0">
+                    {juego.tarjetas.filter((pieza) => ubicaciones[pieza.id] === id).map(tarjeta)}
+                  </ul>
+                }
+              >
                 <EtiquetaJuego texto={texto} icono={icono} />
               </Destino>
-              <ul aria-label={`Tarjetas en ${texto}`} className="mt-2 space-y-2 empty:mt-0">
-                {juego.tarjetas.filter((pieza) => ubicaciones[pieza.id] === id).map(tarjeta)}
-              </ul>
             </li>
           ))}
         </ul>

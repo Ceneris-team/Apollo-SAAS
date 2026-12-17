@@ -534,6 +534,26 @@ export const cursoDemoBloqueo = {
                 '00076099-72ea-4aa5-b5d1-3b4ef06aacbf',
               ],
             },
+            {
+              id: 'inspeccion-previa-4',
+              texto: 'Un equipo dañado puede utilizarse si la tarea es corta.',
+              correctaId: '00076099-72ea-4aa5-b5d1-3b4ef06aacbf',
+              explanation: 'El daño debe reportarse antes de usar el equipo.',
+              opcionesIds: [
+                '687f8bad-47f7-4a3c-8235-30db3022a401',
+                '00076099-72ea-4aa5-b5d1-3b4ef06aacbf',
+              ],
+            },
+            {
+              id: 'inspeccion-previa-5',
+              texto: 'Se deben revisar los controles antes de iniciar la tarea.',
+              correctaId: '687f8bad-47f7-4a3c-8235-30db3022a401',
+              explanation: 'La revisión ayuda a identificar y controlar riesgos antes de comenzar.',
+              opcionesIds: [
+                '687f8bad-47f7-4a3c-8235-30db3022a401',
+                '00076099-72ea-4aa5-b5d1-3b4ef06aacbf',
+              ],
+            },
           ],
           opciones: [
             {
@@ -545,6 +565,7 @@ export const cursoDemoBloqueo = {
               texto: 'Falso',
             },
           ],
+          segundos: 20,
         },
         config: {
           passingScore: 2,
@@ -607,7 +628,8 @@ export const cursoDemoBloqueo = {
             {
               id: 'e142bb31-244a-432d-a536-a36d9e2d1196',
               texto: 'Revisar el procedimiento',
-              consecuencia: 'Puedes confirmar el paso correcto, pero debes señalizar mientras tanto.',
+              consecuencia:
+                'Puedes confirmar el paso correcto, pero debes señalizar mientras tanto.',
             },
             {
               id: 'f88013c0-2634-426a-8967-a0fa92835eaf',

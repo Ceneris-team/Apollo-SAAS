@@ -576,6 +576,11 @@ function DetalleFinal({
           ))}
         </dl>
       )}
+      {curso?.examenVencido && (
+        <p role="status" className="mt-4 text-sm font-medium text-ds-danger">
+          Tiempo de examen agotado.
+        </p>
+      )}
       <div className="mt-5 flex flex-col items-start gap-4 rounded-ds-card bg-ds-secondary p-5 sm:flex-row sm:flex-wrap sm:items-center">
         <span
           aria-hidden

@@ -9,20 +9,25 @@ API task role in ECS.
 
 Set these variables in the API environment:
 
-| Variable | Purpose |
-| --- | --- |
-| `AI_GATEWAY_PROVIDER` | Registered adapter name; currently `bedrock`. |
-| `AI_GATEWAY_MODEL_ID` | Bedrock foundation model ID. |
-| `AI_GATEWAY_PROMPT_CACHING` | Enables supported Bedrock cache points for long reusable prompt prefixes; defaults to `true`. |
-| `AI_GATEWAY_INPUT_USD_PER_MILLION` | Price for uncached input tokens. |
-| `AI_GATEWAY_OUTPUT_USD_PER_MILLION` | Price for output tokens. |
-| `AI_GATEWAY_CACHE_READ_USD_PER_MILLION` | Price for cached input tokens read. |
-| `AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION` | Price for cached input tokens written. |
+| Variable                                          | Purpose                                                                                                                                                   |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AI_GATEWAY_PROVIDER`                             | Registered adapter name; currently `bedrock`.                                                                                                             |
+| `AI_GATEWAY_MODEL_ID`                             | Bedrock foundation model ID.                                                                                                                              |
+| `AI_GATEWAY_SCENARIO_MODEL_ID`                    | Optional model ID for decision-scenario generation; when unset, uses `AI_GATEWAY_MODEL_ID`. Set it to the approved Claude Sonnet Bedrock model for HU-27. |
+| `AI_GATEWAY_SCENARIO_INPUT_USD_PER_MILLION`       | Sonnet input-token price; required when the scenario model is set.                                                                                        |
+| `AI_GATEWAY_SCENARIO_OUTPUT_USD_PER_MILLION`      | Sonnet output-token price; required when the scenario model is set.                                                                                       |
+| `AI_GATEWAY_SCENARIO_CACHE_READ_USD_PER_MILLION`  | Sonnet cached-input read price; required when the scenario model is set.                                                                                  |
+| `AI_GATEWAY_SCENARIO_CACHE_WRITE_USD_PER_MILLION` | Sonnet cached-input write price; required when the scenario model is set.                                                                                 |
+| `AI_GATEWAY_PROMPT_CACHING`                       | Enables supported Bedrock cache points for long reusable prompt prefixes; defaults to `true`.                                                             |
+| `AI_GATEWAY_INPUT_USD_PER_MILLION`                | Price for uncached input tokens.                                                                                                                          |
+| `AI_GATEWAY_OUTPUT_USD_PER_MILLION`               | Price for output tokens.                                                                                                                                  |
+| `AI_GATEWAY_CACHE_READ_USD_PER_MILLION`           | Price for cached input tokens read.                                                                                                                       |
+| `AI_GATEWAY_CACHE_WRITE_USD_PER_MILLION`          | Price for cached input tokens written.                                                                                                                    |
 
 Prices are USD per million tokens and must match the configured model and region.
 For QA and production, set the corresponding GitHub Environment variables before
-deploying. To change the model, update `AI_GATEWAY_MODEL_ID` and its token prices,
-then deploy; no application code changes are required. Local development uses the
+deploying. For HU-27, configure `AI_GATEWAY_SCENARIO_MODEL_ID` to the approved Claude
+Sonnet model and its four token prices in each environment. Local development uses the
 IAM profile or other standard AWS credentials with `bedrock:InvokeModel` permission.
 
 The API rejects generation when the model or any price is missing or invalid. A

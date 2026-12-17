@@ -15,12 +15,19 @@ export const examenSchema = z
     intento: z.string().datetime().nullable(),
     /** `versionPreguntas` del curso al sortear: si el banco cambia, se sortea de nuevo. */
     version: z.number().int(),
+    /** Plazo absoluto fijado por el servidor al iniciar, no cambia al recargar. */
+    venceEn: z.string().datetime().nullable().optional(),
+    vencido: z.boolean().optional(),
     /** Preguntas en el orden en que se muestran, con sus opciones barajadas. */
     preguntas: z.array(preguntaSorteada).max(100),
   })
   .strict();
 
 export type ExamenFinal = z.infer<typeof examenSchema>;
+
+export function examenVencido(examen: ExamenFinal | null, ahora: Date): boolean {
+  return !!examen?.venceEn && ahora.getTime() >= Date.parse(examen.venceEn);
+}
 
 const anteriorSchema = z.array(z.string()).max(100);
 

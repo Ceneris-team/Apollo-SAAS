@@ -290,6 +290,7 @@ const matriz: Record<string, EntradaMatriz> = {
   'PropuestaIaController.vistaPrevia': administrador,
   'PropuestaIaController.estado': administrador,
   'CapacitacionesController.generarPaquete': administradorOSupervisorEmpresa,
+  'CapacitacionesController.ampliarPaquete': administradorOSupervisorEmpresa,
   'CapacitacionesController.estadoPaquete': administradorOSupervisorEmpresa,
   'CapacitacionesController.consultarPesosNota': administradorOSupervisorEmpresa,
   'CapacitacionesController.guardarPesosNota': administradorOSupervisorEmpresa,

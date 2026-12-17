@@ -57,6 +57,7 @@ import {
 import { CapsulaModal } from './CapsulaModal'
 import { OrdenPreguntas } from './OrdenPreguntas'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
+import { AmpliarContenidoIa } from './AmpliarContenidoIa'
 
 const mensaje = (e: unknown, alterno: string) => (e instanceof Error ? e.message : alterno)
 
@@ -145,8 +146,7 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   async function conflicto(e: unknown, alterno: string) {
     const texto = mensaje(e, alterno)
     if (e instanceof ErrorApi && e.status === 409) {
-      const concurrencia =
-        /recorrido cambió|otra pestaña|ya no es editable/i.test(texto)
+      const concurrencia = /recorrido cambió|otra pestaña|ya no es editable/i.test(texto)
       if (concurrencia) {
         await cargar()
         notify.error('El recorrido cambió', {
@@ -289,6 +289,14 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                 ? 'Pasa el curso a modo demo desde Configuración para editar las cápsulas.'
                 : 'El recorrido está en modo lectura. Pasa a modo demo para editarlo.'}
             </p>
+          )}
+          {editable && (
+            <AmpliarContenidoIa
+              cursoId={cursoId}
+              modo="CAPSULAS"
+              onCompletado={cargar}
+              disabled={sinGuardar || guardando || generando || !!modal}
+            />
           )}
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
             <section aria-labelledby="titulo-capsulas" className="rounded-ds-card bg-ds-surface">

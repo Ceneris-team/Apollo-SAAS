@@ -29,6 +29,7 @@ const nombres = {
 }
 type EstadoPaqueteIa = {
   id?: string
+  modo?: 'PREGUNTAS' | 'CAPSULAS'
   estado: 'NO_INICIADA' | 'PENDIENTE' | 'PROCESANDO' | 'COMPLETADO' | 'REVISION_MANUAL' | 'ERROR'
   motivo?: string | null
   resultado?: PaqueteCapacitacionIa
@@ -465,14 +466,14 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                           </Button>
                         )}
                       {m.videoEstado === 'ERROR' && editable && !ocupado && (
-                          <Button
-                            variante="outline"
-                            className="mt-2 h-8 px-3 text-[13px]"
-                            onClick={() => void accion(m, 'reintentar-video')}
-                          >
-                            <RefreshCw />
-                            Reintentar video
-                          </Button>
+                        <Button
+                          variante="outline"
+                          className="mt-2 h-8 px-3 text-[13px]"
+                          onClick={() => void accion(m, 'reintentar-video')}
+                        >
+                          <RefreshCw />
+                          Reintentar video
+                        </Button>
                       )}
                     </div>
                     <span
@@ -526,6 +527,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                 </p>
               </div>
               {editable &&
+                !paqueteIa.modo &&
                 paqueteIa.estado !== 'COMPLETADO' &&
                 paqueteIa.estado !== 'REVISION_MANUAL' && (
                   <Button
@@ -543,6 +545,22 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                   </Button>
                 )}
             </div>
+            {editable && (
+              <div className="mt-3 flex flex-wrap gap-3 text-sm">
+                <a
+                  className="text-ds-accent underline"
+                  href={`/${sesion?.role === 'SUPERVISOR' ? 'supervisor' : 'admin'}/capacitaciones/${cursoId}/preguntas`}
+                >
+                  Añadir preguntas con IA
+                </a>
+                <a
+                  className="text-ds-accent underline"
+                  href={`/${sesion?.role === 'SUPERVISOR' ? 'supervisor' : 'admin'}/capacitaciones/${cursoId}/capsulas`}
+                >
+                  Añadir cápsulas con IA
+                </a>
+              </div>
+            )}
             {paqueteIa.estado === 'NO_INICIADA' && (
               <p className="mt-4 text-sm text-ds-text-secondary">
                 {materialesListos
@@ -569,7 +587,7 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                 <Alerta>
                   {paqueteIa.motivo ?? 'La generación falló. Puedes volver a intentarlo.'}
                 </Alerta>
-                {editable && (
+                {editable && !paqueteIa.modo && (
                   <Button
                     className="mt-3"
                     variante="outline"
@@ -612,7 +630,9 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                 <p className="text-sm text-ds-text">{paqueteIa.resultado.resumen}</p>
                 <section>
                   <h3 className="font-semibold text-ds-text">
-                    Cápsulas y preguntas ({paqueteIa.resultado.capsulas.length})
+                    {paqueteIa.modo === 'PREGUNTAS'
+                      ? 'Preguntas nuevas agrupadas por material fuente'
+                      : `Cápsulas y preguntas (${paqueteIa.resultado.capsulas.length})`}
                   </h3>
                   <div className="mt-3 space-y-3">
                     {paqueteIa.resultado.capsulas.map((capsula) => (

@@ -16,6 +16,7 @@ import {
   type Estado,
 } from './politica';
 import { videosConPreguntasPendientes } from './preguntas-video';
+import { examenSchema, examenVencido } from './examen-final';
 
 type AsignacionVisible = {
   fechaLimite: Date | null;
@@ -100,6 +101,7 @@ export class MisCapacitacionesService {
           certificadoGanadoNota: true,
           certificado: { select: { aprobadoEn: true, nota: true } },
           completadoEn: true,
+          examen: true,
           actualizadoEn: true,
           capacitacion: { select: capacitacionVisible },
         },
@@ -124,6 +126,9 @@ export class MisCapacitacionesService {
       const limite = aTexto(fechaLimite);
       const diasRestantes = limite ? diasEntre(hoy, limite) : null;
       const intentosUsados = avance?.intentosUsados ?? 0;
+      const examen = examenSchema.safeParse(avance?.examen).data;
+      const vencido =
+        examen?.vencido || (!avance?.completadoEn && examenVencido(examen ?? null, ahora));
       const constancia =
         avance?.certificado ??
         (avance?.certificadoGanadoEn && avance.certificadoGanadoNota != null
@@ -136,6 +141,7 @@ export class MisCapacitacionesService {
         categoria: c.categoria,
         duracionMinutos: c.duracionMinutos,
         estado,
+        ...(vencido ? { examenVencido: true } : {}),
         avance: {
           // Aprobada cuenta como completa aunque el registro de cápsulas quede atrás.
           porcentaje: estado === 'APROBADA' ? 100 : porcentaje(completadas, total),

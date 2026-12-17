@@ -22,7 +22,17 @@ export interface FilaReportePdf {
   nota: number | null;
   aprobada: boolean;
   avance: number;
-  estado?: 'Aprobada' | 'Desaprobada' | 'En progreso';
+  estado?:
+    | 'Aprobada'
+    | 'Desaprobada'
+    | 'En progreso'
+    | 'PENDIENTE'
+    | 'EN_CURSO'
+    | 'SIN_INTENTOS'
+    | 'DESAPROBADA'
+    | 'APROBADA';
+  fechaLimite?: string | null;
+  urgencia?: 'VENCIDA' | 'HOY' | 'PRONTO' | null;
 }
 
 export function urlVerificacionCertificado(publicUrl: string, codigo: string) {
@@ -49,6 +59,32 @@ function formatoFecha(fecha: string) {
       timeZone: 'America/Lima',
     }).format(new Date(fecha)),
   );
+}
+
+function etiquetaEstadoReporte(fila: FilaReportePdf) {
+  switch (fila.estado) {
+    case 'PENDIENTE':
+      return 'Sin empezar';
+    case 'EN_CURSO':
+      return 'En progreso';
+    case 'SIN_INTENTOS':
+      return 'Sin intentos';
+    case 'DESAPROBADA':
+      return 'Desaprobada';
+    case 'APROBADA':
+    case 'Aprobada':
+      return 'Aprobada';
+    case 'Desaprobada':
+      return 'Desaprobada';
+    case 'En progreso':
+      return 'En progreso';
+    default:
+      return fila.aprobada ? 'Aprobada' : 'En progreso';
+  }
+}
+
+function fechaLimiteReporte(fecha: string | null | undefined) {
+  return fecha ? escaparHtml(fecha.split('-').reverse().join('/')) : '—';
 }
 
 export function plantillaCertificado(
@@ -148,7 +184,8 @@ export function plantillaReporte(
         <td>${escaparHtml(fila.area ?? '—')}</td>
         <td>${escaparHtml(fila.capacitacion)}</td>
         <td>${fila.nota === null ? '—' : `${fila.nota} / 20`}</td>
-        <td>${escaparHtml(fila.estado ?? (fila.aprobada ? 'Aprobada' : 'En progreso'))}</td>
+        <td>${fila.urgencia === 'VENCIDA' ? '<strong class="vencida">Vencida · </strong>' : ''}${escaparHtml(etiquetaEstadoReporte(fila))}</td>
+        <td>${fechaLimiteReporte(fila.fechaLimite)}</td>
         <td>${fila.aprobada ? 100 : Math.round(fila.avance)}%</td>
       </tr>`,
     )
@@ -174,6 +211,7 @@ export function plantillaReporte(
     th { background: #eaf4f8; color: #07587d; font-size: 10px; text-transform: uppercase; }
     tr { break-inside: avoid; }
     .vacio { padding: 12mm; color: #536b7d; text-align: center; }
+    .vencida { color: #a12626; }
     footer { margin-top: 7mm; color: #536b7d; font-size: 10px; text-align: right; }
     .verificacion { position: absolute; right: 14mm; bottom: 14mm; text-align: center; font-size: 8px; }
     .verificacion img { width: 22mm; height: 22mm; }
@@ -183,8 +221,8 @@ export function plantillaReporte(
   <h1>Reporte de formación</h1>
   <p class="fecha">${limite ? `${escaparHtml(limite)} · ` : ''}Página ${pagina} · Generado el ${escaparHtml(fecha)}</p>
   <table>
-    <thead><tr><th>Trabajador</th><th>Sede</th><th>Área</th><th>Capacitación</th><th>Nota</th><th>Estado</th><th>Avance</th></tr></thead>
-    <tbody>${filasHtml || '<tr><td class="vacio" colspan="7">No hay avances para los filtros seleccionados.</td></tr>'}</tbody>
+    <thead><tr><th>Trabajador</th><th>Sede</th><th>Área</th><th>Capacitación</th><th>Nota</th><th>Estado</th><th>Fecha límite</th><th>Avance</th></tr></thead>
+    <tbody>${filasHtml || '<tr><td class="vacio" colspan="8">No hay capacitaciones para los filtros seleccionados.</td></tr>'}</tbody>
   </table>
   ${qr ? `<aside class="verificacion"><img src="${escaparHtml(qr)}" alt="QR del reporte"><br>${urlVerificacion ? escaparHtml(urlVerificacion) : ''}</aside>` : ''}
   <footer>Apollo · Reporte generado desde la plataforma</footer>

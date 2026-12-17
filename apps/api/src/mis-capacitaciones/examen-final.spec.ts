@@ -1,4 +1,21 @@
-import { barajar, examenVigente, preguntasAnteriores, sortearExamen } from './examen-final';
+import {
+  barajar,
+  examenVencido,
+  examenVigente,
+  preguntasAnteriores,
+  sortearExamen,
+} from './examen-final';
+
+test('el plazo del examen vence exactamente en el instante establecido por el servidor', () => {
+  const examen = { intento: null, version: 1, preguntas: [], venceEn: '2026-12-17T15:00:00.000Z' };
+  expect(examenVencido(examen, new Date('2026-12-17T14:59:59.999Z'))).toBe(false);
+  expect(examenVencido(examen, new Date('2026-12-17T15:00:00.000Z'))).toBe(true);
+  expect(examenVencido({ ...examen, venceEn: null }, new Date('2026-12-18T00:00:00.000Z'))).toBe(
+    false,
+  );
+  expect(examenVencido(null, new Date())).toBe(false);
+  expect(examenVigente(examen, null, 1)).toEqual(examen);
+});
 
 const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const banco = (n: number) =>

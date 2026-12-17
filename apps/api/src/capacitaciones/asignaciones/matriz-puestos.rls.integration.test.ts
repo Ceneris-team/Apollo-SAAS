@@ -3,6 +3,11 @@ import type { UsuarioSesion } from '../../auth/decoradores';
 import { MisCapacitacionesService } from '../../mis-capacitaciones/mis-capacitaciones.service';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AsignacionesService } from './asignaciones.service';
+import {
+  consultaFormacion,
+  filaFormacion,
+  type FilaFormacionBD,
+} from '../../espacios/reportes-formacion';
 
 describe('HU-49 · Matriz de capacitaciones por puesto', () => {
   const empresaId = randomUUID();
@@ -132,6 +137,61 @@ describe('HU-49 · Matriz de capacitaciones por puesto', () => {
           await matriz.guardarMatriz(admin, { cambios: [casilla] });
           expect((await misCapacitaciones.listar(ana)).capacitaciones).toMatchObject([
             { id: curso.id, obligatoria: true, estado: 'EN_CURSO' },
+          ]);
+
+          // Reportes no dependen de que el trabajador ya haya iniciado el curso.
+          // Ana recibe la misma capacitación dos veces (puesto y directa); Luis
+          // continúa sin avance y Elena solo tiene una asignación directa.
+          await tx.capacitacion.update({
+            where: { id: curso.id },
+            data: { fechaLimite: new Date('2026-12-16') },
+          });
+          await tx.asignacionCapacitacion.update({
+            where: { capacitacionId_puestoId: { capacitacionId: curso.id, puestoId: puesto.id } },
+            data: { fechaLimite: new Date('2026-12-15') },
+          });
+          await tx.asignacionTrabajador.createMany({
+            data: [ana, elena].map(({ id }) => ({
+              empresaId,
+              capacitacionId: curso.id,
+              usuarioId: id,
+            })),
+          });
+          const hoy = '2026-12-17';
+          const filas = await tx.$queryRaw<FilaFormacionBD[]>(
+            consultaFormacion({ empresaId }, hoy, 1, 25, true),
+          );
+          const reporte = filas.map((fila) => filaFormacion(fila, hoy));
+          expect(reporte).toHaveLength(3);
+          expect(reporte).toEqual(
+            expect.arrayContaining([
+              expect.objectContaining({
+                trabajador: 'ana Pruebas',
+                estado: 'EN_CURSO',
+                urgencia: 'VENCIDA',
+                fechaLimite: '2026-12-15',
+              }),
+              expect.objectContaining({
+                trabajador: 'luis Pruebas',
+                estado: 'PENDIENTE',
+                avance: 0,
+                nota: null,
+                urgencia: 'VENCIDA',
+                fechaLimite: '2026-12-15',
+              }),
+              expect.objectContaining({
+                trabajador: 'elena Pruebas',
+                estado: 'PENDIENTE',
+                avance: 0,
+                urgencia: 'VENCIDA',
+                fechaLimite: '2026-12-16',
+              }),
+            ]),
+          );
+          expect(
+            (await misCapacitaciones.listar(luis, new Date('2026-12-17T12:00:00Z'))).capacitaciones,
+          ).toMatchObject([
+            { id: curso.id, estado: 'PENDIENTE', urgencia: 'VENCIDA', fechaLimite: '2026-12-15' },
           ]);
           throw revertirDatos;
         }),
