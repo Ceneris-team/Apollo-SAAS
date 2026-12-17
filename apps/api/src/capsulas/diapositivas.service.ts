@@ -13,9 +13,11 @@ import {
 } from '../capacitaciones/acceso';
 import { AlmacenMaterial } from '../materiales/almacen';
 import {
+  ANCHO_DENSO,
   ANCHOS_RENDER,
   ANCHOS_RENDER_ANTERIOR,
   claveImagen,
+  densaEnHoja,
   ventanaFirma,
   type AnchoRender,
   type ManifiestoRender,
@@ -31,6 +33,20 @@ export function anchosDelRender(render: Pick<ManifiestoRender, 'anchos'> | null)
   );
   if (validos.length) return validos;
   return render ? [...ANCHOS_RENDER_ANTERIOR] : [...ANCHOS_RENDER];
+}
+
+/**
+ * DEF-42: anchos de una página concreta. El manifiesto trae la unión; las páginas
+ * sin la versión de 5120 px (presupuesto agotado en documentos muy largos) se
+ * firman sin ella, para no dar URLs rotas.
+ */
+export function anchosDeLaPagina(
+  render: Pick<ManifiestoRender, 'anchos' | 'hojas'>,
+  anchos: AnchoRender[],
+  pagina: number,
+): AnchoRender[] {
+  if (densaEnHoja(render, render.hojas[pagina - 1])) return anchos;
+  return anchos.filter((a) => a !== ANCHO_DENSO);
 }
 
 /** Diapositivas con URL firmada por petición: las primeras se piden de inmediato y el resto al avanzar. */
@@ -140,7 +156,7 @@ export class DiapositivasService {
         const urls = conUrl
           ? (Object.fromEntries(
               await Promise.all(
-                anchos.map(
+                anchosDeLaPagina(render, anchos, pagina).map(
                   async (a) =>
                     [
                       a,

@@ -26,11 +26,18 @@ export const ANCHOS_BASE = [480, 1280, 2560]
  */
 export const ANCHO_DENSO = 5120
 /**
- * Con más páginas no se genera la versión densa: el render debe terminar dentro
- * de su tiempo (15 min) en el worker (0,5 vCPU). El visor amplía entonces con la
- * de 2560, como con los renders anteriores a DEF-42.
+ * DEF-42: tiempo que el render puede dedicar, en todo el documento, a la pasada
+ * de 5120 px. Antes el corte era por páginas (con más de 100 ninguna la tenía),
+ * así que un documento de 101 páginas no se podía ampliar en pantallas densas.
+ * Ahora se decide página por página mientras quede presupuesto: lo que el corte
+ * protegía era el tiempo del worker (0,5 vCPU, 15 min), no el número de páginas.
+ *
+ * La pasada densa cuesta ~1,2 s/página, así que 6 min cubren ~300 páginas; un
+ * documento de 101 las lleva todas con holgura. Si se agota (documento muy largo
+ * o con muchas fotos), las páginas restantes salen con los anchos de siempre y el
+ * visor las amplía con la de 2560, como antes de DEF-42.
  */
-export const MAX_PAGINAS_DENSAS = 100
+export const PRESUPUESTO_DENSO_MS = 6 * 60_000
 export const ANCHOS = [...ANCHOS_BASE, ANCHO_DENSO]
 const CALIDAD = { 480: 72, 1280: 80, 2560: 82 }
 const CALIDAD_DENSA = 78
@@ -80,7 +87,12 @@ async function aPdf(archivo, salida) {
   return join(destino, pdf)
 }
 
-export async function renderizar(archivo, extension, salida) {
+export async function renderizar(
+  archivo,
+  extension,
+  salida,
+  { presupuestoDenso = PRESUPUESTO_DENSO_MS } = {},
+) {
   const sharp = require('sharp')
   const { createCanvas } = require('@napi-rs/canvas')
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
@@ -113,7 +125,7 @@ export async function renderizar(archivo, extension, salida) {
   await mkdir(carpeta, { recursive: true })
   const hojas = []
   const textos = []
-  const conDensa = total <= MAX_PAGINAS_DENSAS
+  let gastoDenso = 0
   /** Rasteriza la página con el lado mayor en `lado` px, sobre fondo blanco. */
   const rasterizar = async (pagina, lado) => {
     const base1 = pagina.getViewport({ scale: 1 })
@@ -145,15 +157,18 @@ export async function renderizar(archivo, extension, salida) {
     }
     // LQIP: versión diminuta que se muestra al instante mientras llega la buena.
     const lqip = await imagen.clone().resize({ width: 24 }).webp({ quality: 40 }).toBuffer()
-    let hoja = { ancho, alto }
-    if (conDensa) {
+    let hoja = { ancho, alto, densa: false }
+    // DEF-42: se decide por página, mientras quede presupuesto para la pasada densa.
+    if (gastoDenso < presupuestoDenso) {
+      const inicio = Date.now()
       // DEF-42: lado mayor en 5120 px. Codificación rápida (effort 1, sin smartSubsample):
       // con los ajustes de las demás tardaba ~4 veces más por página.
       const densa = await rasterizar(pagina, ANCHO_DENSO)
       await densa.imagen
         .webp({ quality: CALIDAD_DENSA, effort: 1 })
         .toFile(join(carpeta, `${n}-${ANCHO_DENSO}.webp`))
-      hoja = { ancho: densa.ancho, alto: densa.alto }
+      gastoDenso += Date.now() - inicio
+      hoja = { ancho: densa.ancho, alto: densa.alto, densa: true }
     }
     hojas.push({
       ...hoja,
@@ -173,7 +188,14 @@ export async function renderizar(archivo, extension, salida) {
   }
   await documento.destroy()
   await writeFile(join(salida, 'texto.json'), JSON.stringify({ version: 1, paginas: textos }))
-  return { version: 1, paginas: total, anchos: conDensa ? ANCHOS : ANCHOS_BASE, hojas }
+  // `anchos` es la unión: si alguna página trae la densa, el visor sabe que existe y
+  // `hojas[n].densa` dice en cuáles. Sin ninguna, el manifiesto es el de antes de DEF-42.
+  return {
+    version: 1,
+    paginas: total,
+    anchos: hojas.some((h) => h.densa) ? ANCHOS : ANCHOS_BASE,
+    hojas,
+  }
 }
 
 if (process.argv[1] && basename(process.argv[1]) === 'renderizar-diapositivas.mjs') {
