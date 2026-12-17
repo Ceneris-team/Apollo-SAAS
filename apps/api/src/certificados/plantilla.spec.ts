@@ -5,6 +5,7 @@ import {
   fechaCertificado,
   lineas,
   notaCertificado,
+  repartirNombre,
   renderCertificadoPdf,
   textoImprimible,
   type DatosPlantilla,
@@ -100,5 +101,26 @@ describe('HU-57 plantilla del certificado (APO-262)', () => {
     for (const linea of resultado)
       expect(font.widthOfTextAtSize(linea, 18)).toBeLessThanOrEqual(300);
     expect(lineas(font, 'Corto', 18, 300, 2)).toEqual(['Corto']);
+  });
+  it('DEF-95: un nombre muy largo se reparte completo, sin recortar ni salirse', async () => {
+    const pdf = await PDFDocument.create();
+    const serif = await pdf.embedFont(StandardFonts.TimesRoman);
+    const anchoUtil = 841.89 - 2 * 28 - 120;
+    // 240 caracteres: el maximo que admite Apollo.
+    const largo = 'Maria Jose Nunez Pena de la Torre Villanueva '.repeat(6).trim().slice(0, 240);
+    expect(largo).toHaveLength(240);
+
+    const { size, filas } = repartirNombre(serif, largo, anchoUtil);
+    // Nada recortado: el nombre completo esta en el certificado.
+    expect(filas.join(' ')).toBe(largo.replace(/\s+/g, ' '));
+    expect(filas.join('')).not.toContain('\u2026');
+    expect(filas.length).toBeLessThanOrEqual(3);
+    for (const fila of filas)
+      expect(serif.widthOfTextAtSize(fila, size)).toBeLessThanOrEqual(anchoUtil);
+
+    // Un nombre normal sigue en una sola linea y con letra grande.
+    const corto = repartirNombre(serif, 'Maria Jose Nunez Pena', anchoUtil);
+    expect(corto.filas).toHaveLength(1);
+    expect(corto.size).toBeGreaterThanOrEqual(22);
   });
 });

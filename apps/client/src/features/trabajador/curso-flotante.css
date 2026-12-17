@@ -120,6 +120,42 @@
     grid-template-rows: minmax(0, 1fr);
   }
 
+  /* DEF-86: el video se encoge hasta lo que deje libre el panel, para que los
+     controles, el «Visto hasta ahora» y los avisos quepan sin desplazar a
+     1366×768. No se reserva una medida fija porque lo que va debajo cambia:
+     puede haber preguntas del video o el aviso de «sin conexión». */
+  .curso-contenido:has(.curso-video) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .curso-contenido:has(.curso-video) > .curso-actividad,
+  .curso-contenido:has(.curso-video) > .curso-actividad > :first-child {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .curso-flotante:has(.curso-rejilla) .curso-video {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* La caja negra del reproductor: se encoge y el video mantiene su proporción. */
+  .curso-flotante:has(.curso-rejilla) .curso-video > :first-child {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .curso-flotante:has(.curso-rejilla) .curso-video > :first-child > video {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+
   .curso-indice,
   .curso-contenido {
     overflow-y: auto;

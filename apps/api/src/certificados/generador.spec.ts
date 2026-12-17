@@ -5,10 +5,13 @@ import { AlmacenCertificados, clavePdf, hashPdf } from './almacen';
 import type { ConfiguracionCertificadoService } from './configuracion.service';
 import { emitirCertificado } from './emision';
 import {
+  ESPERA_ERROR_MS,
   GeneradorCertificados,
   INTERVALO_MS,
+  LEASE_MS,
   MAX_INTENTOS_PDF,
   META_GENERACION_MS,
+  VENTANA_REINTENTO_ERROR_MS,
   esperaReintento,
 } from './generador';
 import { PdfCertificadoService } from './pdf.controller';
@@ -49,24 +52,33 @@ const certificadoBase = {
   aprobadoEn: emitido,
   emitidoEn: emitido,
   empresaRazonSocial: 'Empresa Demo SAC',
-  empresaLogoUrl: null,
+  empresaLogoUrl: null as string | null,
   empresaColorPrimario: '#0f766e',
-  empresaColorAcento: null,
+  empresaColorAcento: null as string | null,
   firmas: [{ nombre: 'Carlos Rojas', cargo: 'Gerente', imagenSha256: null }],
 };
 
-function preparar(pdfIntentos = 0) {
+function preparar(
+  pdfIntentos = 0,
+  opciones: { estadoPdf?: 'PENDIENTE' | 'ERROR'; cambios?: Partial<typeof certificadoBase> } = {},
+) {
   const updateMany = jest.fn().mockResolvedValue({ count: 1 });
   const findFirst = jest
     .fn()
-    .mockResolvedValueOnce({ id: 'cert-1', pdfIntentos })
+    .mockResolvedValueOnce({
+      id: 'cert-1',
+      pdfIntentos,
+      estadoPdf: opciones.estadoPdf ?? 'PENDIENTE',
+    })
     .mockResolvedValue(null);
   const db = {
     withTenantContext: (_e: null, _p: boolean, accion: () => unknown) => accion(),
     certificado: {
       findFirst,
       updateMany,
-      findUniqueOrThrow: jest.fn().mockResolvedValue(certificadoBase),
+      findUniqueOrThrow: jest
+        .fn()
+        .mockResolvedValue({ ...certificadoBase, ...(opciones.cambios ?? {}) }),
     },
   } as unknown as PrismaService;
   const configuracion = {
@@ -77,6 +89,7 @@ function preparar(pdfIntentos = 0) {
   const almacen = new AlmacenMemoria();
   return {
     db,
+    findFirst,
     updateMany,
     almacen,
     generador: new GeneradorCertificados(db, almacen, configuracion),
@@ -148,14 +161,44 @@ describe('HU-57 generación del PDF al aprobar (APO-261)', () => {
     expect([1, 2, 3, 4].map(esperaReintento)).toEqual([15_000, 30_000, 60_000, 120_000]);
   });
 
-  it('tras el último intento queda en ERROR', async () => {
+  it('tras el último intento queda en ERROR con una espera para reintentarlo', async () => {
     const { generador, updateMany, almacen } = preparar(MAX_INTENTOS_PDF - 1);
     almacen.falla = 1;
+    const antes = Date.now();
     await generador.tick();
-    expect(updateMany.mock.calls[1][0].data).toMatchObject({
-      estadoPdf: 'ERROR',
-      pdfLeaseHasta: null,
+    const cierre = updateMany.mock.calls[1][0].data;
+    expect(cierre).toMatchObject({ estadoPdf: 'ERROR', pdfLeaseToken: null });
+    expect(cierre.pdfLeaseHasta.getTime()).toBeGreaterThanOrEqual(antes + ESPERA_ERROR_MS);
+  });
+
+  it('DEF-92: toma los ERROR vencidos y reintenta con un ciclo nuevo de intentos', async () => {
+    // La concesión corta deja que otro worker lo retome dentro de la meta de 1 min.
+    expect(LEASE_MS).toBeLessThanOrEqual(30_000);
+    const { generador, findFirst, updateMany, almacen } = preparar(3, { estadoPdf: 'ERROR' });
+    await generador.tick();
+    // Los PENDIENTE siempre; los ERROR solo dentro de la ventana de reintento.
+    const estados = findFirst.mock.calls[0][0].where.AND[0].OR;
+    expect(estados[0]).toEqual({ estadoPdf: 'PENDIENTE' });
+    expect(estados[1].estadoPdf).toBe('ERROR');
+    expect(estados[1].emitidoEn.gt.getTime()).toBeCloseTo(
+      Date.now() - VENTANA_REINTENTO_ERROR_MS,
+      -4,
+    );
+    const [toma, cierre] = updateMany.mock.calls.map(([args]) => args);
+    expect(toma.where).toMatchObject({ id: 'cert-1', estadoPdf: 'ERROR' });
+    expect(toma.data.pdfIntentos).toBe(1);
+    expect(cierre.data.estadoPdf).toBe('GENERADO');
+    expect(almacen.objetos.size).toBe(1);
+  });
+
+  it('DEF-94: si el logo de la empresa no se puede cargar, no genera el PDF sin logo', async () => {
+    const { generador, updateMany, almacen } = preparar(0, {
+      cambios: { empresaLogoUrl: '/api/uploads/logos/no-existe-qa.png' },
     });
+    await generador.tick();
+    expect(almacen.objetos.size).toBe(0);
+    expect(updateMany.mock.calls[1][0].data).toMatchObject({ estadoPdf: 'PENDIENTE' });
+    expect(updateMany.mock.calls[1][0].data.pdfError).toMatch(/logo/i);
   });
 
   it('si el proceso murió a mitad varias veces, lo deja en ERROR sin generarlo otra vez', async () => {

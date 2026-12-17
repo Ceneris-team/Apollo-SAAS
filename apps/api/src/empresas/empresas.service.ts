@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { randomInt } from 'node:crypto';
@@ -15,6 +16,7 @@ import { CrearAdministradorDto } from './dto/crear-administrador.dto';
 import { CrearEmpresaDto } from './dto/crear-empresa.dto';
 import { ActualizarTemaDto } from './dto/actualizar-tema.dto';
 import { validarLogo } from './logo.validator';
+import { LOGOS_DIR, LOGOS_URL, guardarLogoEnS3 } from './logos';
 import { errorColorTema } from './tema';
 import { hashPassword } from '../auth/password';
 import { bloquearIntentosLogin, bloquearSesionesUsuario } from '../auth/sesiones-lock';
@@ -30,8 +32,7 @@ export const MSJ_ADMIN_INACTIVO = 'El administrador está desactivado';
 export const msjContrastePrimario = (motivo: string) => `Color primario: ${motivo}`;
 export const msjContrasteAcento = (motivo: string) => `Color de acento: ${motivo}`;
 
-export const LOGOS_DIR = join(process.cwd(), 'uploads', 'logos');
-const LOGOS_URL = '/api/uploads/logos';
+export { LOGOS_DIR } from './logos';
 
 const ALFABETO_PASSWORD = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
 
@@ -46,6 +47,8 @@ export function generarPasswordTemporal(longitud = 12): string {
 
 @Injectable()
 export class EmpresasService {
+  private readonly log = new Logger(EmpresasService.name);
+
   constructor(private readonly prisma: PrismaService) {}
 
   async listar() {
@@ -93,6 +96,15 @@ export class EmpresasService {
     try {
       await mkdir(LOGOS_DIR, { recursive: true });
       await writeFile(ruta, logo!.buffer);
+      // DEF-94: el worker de certificados corre en otra tarea y no ve este disco.
+      // Si S3 falla (permisos, red), la empresa se crea igual: el logo queda en
+      // disco y el certificado reintenta leerlo. No se revierte por esto.
+      await guardarLogoEnS3(nombreArchivo, logo!.buffer).catch((error: unknown) => {
+        this.log.error(
+          `No se pudo copiar a S3 el logo de la empresa ${empresa.id}: ` +
+            `${error instanceof Error ? error.message : String(error)}`,
+        );
+      });
       return await this.prisma.empresa.update({
         where: { id: empresa.id },
         data: { logoUrl: `${LOGOS_URL}/${nombreArchivo}` },

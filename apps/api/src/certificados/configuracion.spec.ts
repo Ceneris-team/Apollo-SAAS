@@ -6,7 +6,14 @@ import { LOGOS_DIR } from '../empresas/empresas.service';
 import type { PrismaService } from '../prisma/prisma.service';
 import { ConfiguracionCertificadoService } from './configuracion.service';
 import { origenVerificacionCertificados, urlVerificacion } from './url-verificacion';
-import { MSJ_FIRMA_FORMATO, MSJ_FIRMA_MUY_GRANDE, normalizarFirma, rutaLogo } from './imagenes';
+import {
+  cargarLogoPng,
+  MSJ_FIRMA_FORMATO,
+  MSJ_FIRMA_MUY_GRANDE,
+  MSJ_LOGO_NO_DISPONIBLE,
+  normalizarFirma,
+  rutaLogo,
+} from './imagenes';
 
 const admin: UsuarioSesion = {
   id: 'admin',
@@ -70,6 +77,20 @@ describe('HU-57 imágenes del certificado (APO-262)', () => {
     expect(rutaLogo('/api/uploads/logos/abc.svg?v=2')).toBe(join(LOGOS_DIR, 'abc.svg'));
     expect(rutaLogo('/api/uploads/logos/../../.env')).toBeNull();
     expect(rutaLogo('/api/uploads/logos/archivo.exe')).toBeNull();
+  });
+
+  it('DEF-94: sin logo devuelve null, pero si la empresa tiene uno y no se puede cargar falla', async () => {
+    const entorno = jest.replaceProperty(process, 'env', { ...process.env });
+    delete process.env.S3_BUCKET;
+    delete process.env.S3_MATERIALES_BUCKET;
+    try {
+      await expect(cargarLogoPng(null)).resolves.toBeNull();
+      await expect(cargarLogoPng('/api/uploads/logos/no-existe-qa.png')).rejects.toThrow(
+        MSJ_LOGO_NO_DISPONIBLE,
+      );
+    } finally {
+      entorno.restore();
+    }
   });
 
   it('arma la URL de verificación con la base configurada', () => {
@@ -159,5 +180,26 @@ describe('HU-56 firmantes predeterminados del catálogo', () => {
       'cargo e imagen',
     );
     expect(tx.firmanteCertificado.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it('DEF-96: todos los rechazos salen en español, sin textos de Zod', async () => {
+    const { servicio } = preparar();
+    const casos: unknown[] = [
+      {},
+      { firmaIds: 'no-es-lista' },
+      { firmaIds: [123] },
+      { firmaIds: ['no-es-uuid'] },
+      { firmaIds: [randomUUID()], extra: true },
+      { firmaIds: [randomUUID(), randomUUID(), randomUUID()] },
+    ];
+    for (const cuerpo of casos) {
+      const error = await servicio.guardarFirmantes(admin, cuerpo).catch((e: unknown) => e);
+      expect(error).toBeInstanceOf(Error);
+      const texto = (error as Error).message;
+      expect(texto).toMatch(/[áéíóúñ¿¡]|Selecciona|Puedes|Revisa/i);
+      expect(texto).not.toMatch(
+        /Required|Expected|Unrecognized|Invalid|Too big|Too small|String must|array/i,
+      );
+    }
   });
 });
