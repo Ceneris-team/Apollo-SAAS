@@ -64,6 +64,13 @@ const gestoresFirmas: EntradaMatriz = {
   roles: ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA'],
   alcances: { SUPERADMIN: 'PLATAFORMA', ADMINISTRADOR_EMPRESA: 'EMPRESA' },
 };
+const administradorOSupervisorEmpresa: EntradaMatriz = {
+  roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  alcances: {
+    ADMINISTRADOR_EMPRESA: 'EMPRESA',
+    SUPERVISOR: 'EMPRESA',
+  },
+};
 const administradorOSupervisor: EntradaMatriz = {
   roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   alcances: {
@@ -279,19 +286,20 @@ const matriz: Record<string, EntradaMatriz> = {
   'PropuestaIaController.iniciar': administrador,
   'PropuestaIaController.vistaPrevia': administrador,
   'PropuestaIaController.estado': administrador,
-  'CapacitacionesController.generarPaquete': administradorOSupervisor,
-  'CapacitacionesController.estadoPaquete': administradorOSupervisor,
-  'CapacitacionesController.consultarPesosNota': administradorOSupervisor,
-  'CapacitacionesController.guardarPesosNota': administradorOSupervisor,
-  'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
+  'CapacitacionesController.generarPaquete': administradorOSupervisorEmpresa,
+  'CapacitacionesController.estadoPaquete': administradorOSupervisorEmpresa,
+  'CapacitacionesController.consultarPesosNota': administradorOSupervisorEmpresa,
+  'CapacitacionesController.guardarPesosNota': administradorOSupervisorEmpresa,
+  // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).
+  'EspaciosController.equipo': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'EMPRESA' } },
   'EspaciosController.capacitaciones': {
     roles: ['SUPERVISOR'],
-    alcances: { SUPERVISOR: 'SEDE_AREA' },
+    alcances: { SUPERVISOR: 'EMPRESA' },
   },
-  'EspaciosController.archivos': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'SEDE_AREA' } },
+  'EspaciosController.archivos': { roles: ['SUPERVISOR'], alcances: { SUPERVISOR: 'EMPRESA' } },
   'EspaciosController.abrirArchivo': {
     roles: ['SUPERVISOR'],
-    alcances: { SUPERVISOR: 'SEDE_AREA' },
+    alcances: { SUPERVISOR: 'EMPRESA' },
   },
   // HU-12: el servicio limita al supervisor a su sede y/o área (alcance()).
   'EspaciosController.reportes': {

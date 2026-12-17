@@ -107,7 +107,11 @@ export function RevisionSupervisor({
         <>
           {(datos.faltantes.length > 0 || datos.destinatariosPendientes) && (
             <div className="grid gap-2">
-              <h3 className="text-sm font-semibold text-ds-text">Antes de que se pueda publicar</h3>
+              <h3 className="text-sm font-semibold text-ds-text">
+                {datos.faltantes.length > 0
+                  ? 'Antes de enviar a revisión'
+                  : 'Antes de que se pueda publicar'}
+              </h3>
               {datos.faltantes.length > 0 && (
                 <ul className="grid gap-1 pl-5 text-sm text-ds-text marker:text-ds-text-secondary [list-style:disc]">
                   {datos.faltantes.map((item) => (
@@ -124,7 +128,7 @@ export function RevisionSupervisor({
             </div>
           )}
           <div className="grid justify-items-start gap-2 border-t border-ds-border pt-5">
-            <Button cargando={ocupado} onClick={onEnviar}>
+            <Button cargando={ocupado} disabled={datos.faltantes.length > 0} onClick={onEnviar}>
               {observada ? 'Volver a enviar a revisión' : 'Enviar a revisión'}
             </Button>
             <p className="text-sm text-ds-text-secondary">

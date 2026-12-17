@@ -165,7 +165,7 @@ export class CapacitacionesController {
   }
 
   @Get(':id/pesos-nota')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   consultarPesosNota(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', ParseUUIDPipe) id: string,
@@ -174,7 +174,7 @@ export class CapacitacionesController {
   }
 
   @Put(':id/pesos-nota')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   guardarPesosNota(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', ParseUUIDPipe) id: string,
@@ -192,14 +192,14 @@ export class CapacitacionesController {
   }
 
   @Post(':id/paquete-ia')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @HttpCode(HttpStatus.ACCEPTED)
   generarPaquete(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.paqueteIa.iniciar(sesion, id);
   }
 
   @Get(':id/paquete-ia')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   estadoPaquete(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.paqueteIa.estado(sesion, id);
   }
