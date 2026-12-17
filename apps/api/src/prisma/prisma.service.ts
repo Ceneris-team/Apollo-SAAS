@@ -24,6 +24,7 @@ export const DELEGATES = new Set([
   'envioIdentidad',
   'verificacionIdentidad',
   'accesoFotoIdentidad',
+  'limpiezaFotoIdentidad',
   'fotoPerfil',
   'preferenciasPerfil',
   'auditoriaEmpresa',

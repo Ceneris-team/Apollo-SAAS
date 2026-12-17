@@ -10,6 +10,9 @@ import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import request from 'supertest';
 import { AuthModule } from '../auth/auth.module';
+import { AlmacenFotosIdentidad } from '../auth/almacen-fotos-identidad';
+import { CicloFotosIdentidad } from '../auth/ciclo-fotos-identidad';
+import { migrarFotosIdentidad } from '../auth/migrar-fotos-identidad';
 import { hashPassword } from '../auth/password';
 import { configurarCuerpoHttp } from '../cuerpo-http';
 import { PrismaModule } from '../prisma/prisma.module';
@@ -137,6 +140,7 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
     try {
       if (db) {
         await db.withTenantContext(empresaId, false, async () => {
+          await db.limpiezaFotoIdentidad.deleteMany({ where: { empresaId } });
           await db.sesion.deleteMany({ where: { empresaId } });
           await db.usuario.deleteMany({ where: { empresaId, rol: 'TRABAJADOR' } });
           await db.usuario.deleteMany({ where: { empresaId } });
@@ -305,6 +309,8 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
     process.env.S3_IDENTIDAD_BUCKET = 'identidad-privada-pruebas';
     const objetos = new Map<string, Uint8Array>();
     let fallaCarga = false;
+    let fallaBorrado = false;
+    let copiaCifrada = true;
     const s3 = jest.spyOn(S3Client.prototype, 'send').mockImplementation((async (
       comando: unknown,
     ) => {
@@ -323,9 +329,13 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
       if (comando instanceof GetObjectCommand) {
         const foto = objetos.get(comando.input.Key!);
         if (!foto) throw new Error('No se encontró la clave de prueba');
-        return { Body: { transformToByteArray: async () => foto } };
+        return {
+          Body: { transformToByteArray: async () => foto },
+          ServerSideEncryption: copiaCifrada ? 'AES256' : undefined,
+        };
       }
       if (comando instanceof DeleteObjectCommand) {
+        if (fallaBorrado) throw new Error('S3 no puede borrar por el momento');
         objetos.delete(comando.input.Key!);
         return {};
       }
@@ -338,6 +348,64 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
           .post(detalle + '/decision')
           .send({ ...envio, estado: 'RECHAZADA', motivoRechazo: 'Foto de prueba.' })
           .expect(201);
+      const tenant = <T>(accion: () => Promise<T>) =>
+        db.withTenantContext(empresaId, false, accion);
+      const ciclo = app.get(CicloFotosIdentidad);
+      const almacen = app.get(AlmacenFotosIdentidad);
+      const original = await tenant(() =>
+        db.envioIdentidad.findFirstOrThrow({ where: { usuarioId: trabajadorId } }),
+      );
+      const fotos = {
+        anverso: original.anverso!,
+        reverso: original.reverso!,
+        selfie: original.selfie!,
+      };
+      const { objetoId: _objetoId, ...legado } = original;
+      expect(_objetoId).toBeNull();
+      copiaCifrada = false;
+      await expect(migrarFotosIdentidad(db, almacen, empresaId)).rejects.toThrow('copia cifrada');
+      expect(
+        await tenant(() =>
+          db.envioIdentidad.findFirstOrThrow({ where: { usuarioId: trabajadorId } }),
+        ),
+      ).toEqual(original);
+      expect(objetos.size).toBe(0);
+      copiaCifrada = true;
+      expect(await migrarFotosIdentidad(db, almacen, empresaId)).toBe(2);
+      expect(await migrarFotosIdentidad(db, almacen, empresaId)).toBe(0);
+      expect(
+        await tenant(() =>
+          db.envioIdentidad.findFirstOrThrow({ where: { usuarioId: trabajadorId } }),
+        ),
+      ).toEqual({
+        ...legado,
+        objetoId: expect.any(String),
+        anverso: null,
+        reverso: null,
+        selfie: null,
+      });
+      // La otra sede también migró. Aísla las aserciones de objetos al trabajador en prueba.
+      for (const clave of objetos.keys())
+        if (!clave.includes('/' + trabajadorId + '/')) objetos.delete(clave);
+      for (let intento = 0; intento < 2; intento++) {
+        await expect(
+          tenant(() =>
+            ciclo.guardar(
+              { empresaId, usuarioId: trabajadorId },
+              fotos,
+              null,
+              async (tx, datos) => {
+                await tx.envioIdentidad.updateMany({
+                  where: { usuarioId: trabajadorId },
+                  data: datos,
+                });
+                throw new Error('Escritura revertida');
+              },
+            ),
+          ),
+        ).rejects.toThrow('Escritura revertida');
+        expect(objetos.size).toBe(3);
+      }
       await rechazar(referencia);
       const vigente = await enviar('ana');
       const fila = await db.withTenantContext(empresaId, false, () =>
@@ -377,8 +445,24 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
       expect([...objetos.keys()].every((clave) => clave.startsWith(prefijo))).toBe(true);
       expect(objetos.size).toBe(3);
       fallaCarga = false;
+      fallaBorrado = true;
       await enviar('ana');
       await admin.get(enlace.body.url).expect(404);
+      expect(objetos.size).toBe(6);
+      expect(
+        await tenant(() => db.limpiezaFotoIdentidad.count({ where: { objetoId: fila.objetoId! } })),
+      ).toBe(1);
+      fallaBorrado = false;
+      await tenant(() =>
+        db.limpiezaFotoIdentidad.updateMany({
+          where: { objetoId: fila.objetoId! },
+          data: { disponibleEn: new Date(0) },
+        }),
+      );
+      await ciclo.reintentar();
+      expect(
+        await tenant(() => db.limpiezaFotoIdentidad.count({ where: { objetoId: fila.objetoId! } })),
+      ).toBe(0);
       expect([...objetos.keys()].every((clave) => !clave.startsWith(prefijo))).toBe(true);
       expect(objetos.size).toBe(3);
       expect(await contar()).toBe(1);
