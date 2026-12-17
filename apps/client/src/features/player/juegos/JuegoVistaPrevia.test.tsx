@@ -73,6 +73,9 @@ test.each(['admin', 'supervisor'] as const)(
       />,
     )
     const modal = within(await screen.findByRole('dialog', { name: 'Curso demo' }))
+    expect(
+      modal.getByText('Vista previa del curso. El avance y los resultados no se guardan.'),
+    ).toBeTruthy()
     expect(await modal.findByText('Leer antes de jugar.')).toBeTruthy()
     const formato = modal.getByRole('button', { name: 'Vista móvil' })
     fireEvent.click(formato)

@@ -82,12 +82,19 @@ export interface PosicionSeccionDto {
   juego?: { revisionId: string; estado: unknown }
 }
 
+export type EventoRecorridoDto = { clave: string; ocurridoEn: string } & (
+  | { tipo: 'PANTALLA_VISTA'; capsulaId: string }
+  | { tipo: 'DIAPOSITIVA_VISTA'; capsulaId: string; diapositiva: number }
+  | { tipo: 'RESPUESTA_PREGUNTA'; preguntaId: string; ids: string[] }
+)
+
 /**
  * HU-47: último punto guardado del recorrido (PUT /mis-capacitaciones/:id/avance).
  * Solo vale para la misma `version` del recorrido y el mismo `intento`.
  */
 export interface PuntoGuardadoDto {
   version: string
+  eventos?: EventoRecorridoDto[]
   intento?: string
   /** Pestaña que guardó y orden de sus envíos (el servidor descarta uno que llega tarde). */
   origen?: string
@@ -126,6 +133,8 @@ export interface CapsulasDeMiCapacitacionDto {
   versionRecorrido?: string
   intento?: string
   puedeReintentar?: boolean
+  /** HU-54: mientras corre la espera entre intentos, desde cuándo podrá empezar otro (ISO). */
+  reintentarDesde?: string
   id: string
   titulo: string
   capsulas: {
@@ -134,6 +143,36 @@ export interface CapsulasDeMiCapacitacionDto {
     tipo: 'VIDEO' | 'DIAPOSITIVAS' | 'JUEGO'
     pantalla?: boolean
   }[]
+}
+
+/** HU-55: actividad calificada en el intento con la mejor nota. */
+export interface ActividadResultadoDto {
+  /** Id de la cápsula, o `EVALUACION` para la evaluación final. */
+  id: string
+  /** VIDEO: preguntas del video · PANTALLA: preguntas de una pantalla · JUEGO · EVALUACION. */
+  tipo: 'VIDEO' | 'PANTALLA' | 'JUEGO' | 'EVALUACION'
+  titulo: string
+  /** Porcentaje de la nota final que representa (0 a 100). */
+  peso: number
+  /** Preguntas o elementos del juego resueltos bien. */
+  aciertos: number
+  total: number
+  /** Nota de la actividad de 0 a 20. */
+  nota: number
+}
+
+/** HU-55: GET /mis-capacitaciones/:id/resultado. La nota y el detalle son del mejor intento. */
+export interface ResultadoMiCapacitacionDto {
+  /** Mejor nota de 0 a 20. */
+  nota: number
+  notaMinima: number
+  aprobada: boolean
+  intentosUsados: number
+  intentosMaximos: number
+  /** Cuándo se calificó el intento con la mejor nota (ISO); null si no hay registro. */
+  calificadoEn: string | null
+  /** Vacío si el intento no dejó el detalle registrado. */
+  actividades: ActividadResultadoDto[]
 }
 
 /** HU-45: GET/POST /mis-capacitaciones/:id/capsulas/:capsulaId/avance. */

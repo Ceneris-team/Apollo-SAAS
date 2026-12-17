@@ -82,7 +82,7 @@ export function crearHandlerGenerarExamen({
         } else {
           const esquema = bloque.revisionContent
             ? getEvaluationSchema(bloque)
-            : getGameContractSchema(bloque)
+            : (getGameContractSchema(bloque) ?? getEvaluationSchema(bloque))
           if (!esquema) {
             await guardarResultado(job.jobId, {
               estado: 'FALLIDO',

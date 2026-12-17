@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { iconosJuego } from '@apollo/schemas'
+import { formatearErrorZod, iconosJuego, normalizeEvaluationContent, z } from '@apollo/schemas'
 import { juegoFetch } from './juegosApi'
 import { CapsulasCapacitacionModal } from '../../trabajador/CapsulasCapacitacionModal'
 import { Modal } from '../../../shared/components/ui/Modal'
@@ -56,10 +56,15 @@ export default function JuegoAutorPage({
     setError('')
     setMensaje('')
     try {
+      let contenido: unknown
+      if (accion === 'borrador') {
+        contenido = JSON.parse(json)
+        normalizeEvaluationContent(contenido)
+      }
       const next = await (accion === 'borrador'
         ? juegoFetch<Revision>(`${endpoint}/borrador`, {
             method: 'PUT',
-            body: JSON.stringify(JSON.parse(json)),
+            body: JSON.stringify(contenido),
             headers: { 'Content-Type': 'application/json' },
           })
         : juegoFetch<Revision>(`${endpoint}/${revision?.id}/${accion}`, { method: 'POST' }))
@@ -71,9 +76,11 @@ export default function JuegoAutorPage({
       setError(
         err instanceof SyntaxError
           ? 'Revisa la sintaxis del JSON.'
-          : err instanceof Error
-            ? err.message
-            : 'No se pudo guardar el juego.',
+          : err instanceof z.ZodError
+            ? formatearErrorZod(err)
+            : err instanceof Error
+              ? err.message
+              : 'No se pudo guardar el juego.',
       )
     } finally {
       setOcupado(false)
@@ -92,7 +99,14 @@ export default function JuegoAutorPage({
         {plataforma ? 'Volver al espacio de administración' : 'Volver a las cápsulas'}
       </a>
       <h1 className="text-2xl font-semibold">Configurar juego</h1>
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p
+          role="alert"
+          className="rounded-ds-control border border-ds-danger/30 bg-ds-danger-bg p-3 text-sm text-ds-danger"
+        >
+          {error}
+        </p>
+      )}
       {!cargado && !error && <CargaContenido mensaje="Cargando revisión…" />}
       {cargado && (
         <>
@@ -105,9 +119,11 @@ export default function JuegoAutorPage({
               spellCheck={false}
               readOnly={soloLectura || ocupado}
               value={json}
+              aria-invalid={!!error || undefined}
               onChange={(event) => {
                 setJson(event.target.value)
                 setPrevia(false)
+                setError('')
               }}
             />
           </label>

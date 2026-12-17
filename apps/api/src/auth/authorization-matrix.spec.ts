@@ -7,6 +7,7 @@ import { PropuestaIaController } from '../capacitaciones/propuesta-ia.module';
 import { CertificadosConfiguracionController } from '../capacitaciones/certificados-configuracion.controller';
 import { EspaciosController } from '../espacios/espacios.module';
 import { EmpresasController } from '../empresas/empresas.controller';
+import { LogosController } from '../empresas/logos.controller';
 import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
 import { SedesController } from '../sedes/sedes.controller';
 import { CargaUsuariosController } from '../usuarios/carga/carga-usuarios.controller';
@@ -33,7 +34,10 @@ import {
 import { CapsulasController } from '../capsulas/capsulas.controller';
 import { PreguntasController } from '../preguntas/preguntas.controller';
 import { LimitesController, NotificacionesController } from '../limites/limites.controller';
-import { AsignacionesController } from '../capacitaciones/asignaciones/asignaciones.controller';
+import {
+  AsignacionesController,
+  MatrizPuestosController,
+} from '../capacitaciones/asignaciones/asignaciones.controller';
 import { MisCapacitacionesController } from '../mis-capacitaciones/mis-capacitaciones.controller';
 import { IntentosCursoController } from '../mis-capacitaciones/intentos-curso.controller';
 import { CertificadosController } from '../mis-capacitaciones/cierre-curso.service';
@@ -178,6 +182,7 @@ const matriz: Record<string, EntradaMatriz> = {
   },
   'MisCapacitacionesController.listar': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.capsulas': { roles: ['TRABAJADOR'] },
+  'MisCapacitacionesController.resultado': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.guardarAvance': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.abrirExamen': { roles: ['TRABAJADOR'] },
   'MisCapacitacionesController.finalizar': { roles: ['TRABAJADOR'] },
@@ -190,7 +195,15 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
+  'IntentosCursoController.habilitarIntento': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
   'IntentosCursoController.reemitir': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
+    alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
+  },
+  'IntentosCursoController.recalcularNota': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
@@ -198,6 +211,7 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
+  'LogosController.obtener': publico,
   'CertificadosController.verificar': publico,
   'CertificadosController.documento': {
     roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
@@ -255,6 +269,9 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
   },
   'CapacitacionesController.crear': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'CapacitacionesController.editar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
   'CapacitacionesController.evaluar': administrador,
@@ -326,6 +343,8 @@ const matriz: Record<string, EntradaMatriz> = {
   'CatalogosController.crear': administrador,
   'AsignacionesController.listar': administrador,
   'AsignacionesController.guardar': administrador,
+  'MatrizPuestosController.listar': administrador,
+  'MatrizPuestosController.guardar': administrador,
 };
 
 const roles: Rol[] = ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'];
@@ -351,6 +370,7 @@ const controladores = [
   PerfilController,
   VerificacionIdentidadController,
   EmpresasController,
+  LogosController,
   AreasController,
   PuestosController,
   SedesController,
@@ -359,6 +379,7 @@ const controladores = [
   CargaUsuariosController,
   CatalogosController,
   AsignacionesController,
+  MatrizPuestosController,
 ] satisfies Type<unknown>[];
 
 const rutas = controladores.flatMap((controlador) =>

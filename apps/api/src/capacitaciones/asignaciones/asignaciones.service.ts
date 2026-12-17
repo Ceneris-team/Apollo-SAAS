@@ -7,7 +7,8 @@ import {
 import { PrismaService } from '../../prisma/prisma.service';
 import type { UsuarioSesion } from '../../auth/decoradores';
 import { hoyEnPeru } from '../../sedes/sedes.service';
-import type { AsignarPuestosDto } from './asignaciones.dto';
+import { Prisma } from '../../generated/prisma/client';
+import type { AsignarPuestosDto, GuardarMatrizDto } from './asignaciones.dto';
 
 export const MSJ_PUESTO_REPETIDO = 'Un puesto aparece más de una vez.';
 export const MSJ_PUESTO_AJENO = 'Alguno de los puestos no existe en tu empresa.';
@@ -33,10 +34,116 @@ export function fechaValida(texto: string) {
 export class AsignacionesService {
   constructor(private readonly db: PrismaService) {}
 
-  private async curso(s: UsuarioSesion, id: string) {
+  async listarMatriz(s: UsuarioSesion) {
+    const empresaId = this.empresaAdministrada(s);
+    const [capacitaciones, puestos] = await Promise.all([
+      this.db.capacitacion.findMany({
+        where: { empresaId, estado: 'PUBLISHED' },
+        select: { id: true, titulo: true },
+        orderBy: [{ titulo: 'asc' }, { id: 'asc' }],
+      }),
+      this.db.puesto.findMany({
+        where: {
+          empresaId,
+          OR: [
+            { activo: true, area: { activa: true } },
+            { asignaciones: { some: { capacitacion: { empresaId, estado: 'PUBLISHED' } } } },
+          ],
+        },
+        select: {
+          id: true,
+          nombre: true,
+          activo: true,
+          area: { select: { nombre: true, activa: true } },
+          asignaciones: {
+            where: { capacitacion: { empresaId, estado: 'PUBLISHED' } },
+            select: { capacitacionId: true },
+          },
+        },
+        orderBy: [{ nombre: 'asc' }, { id: 'asc' }],
+      }),
+    ]);
+    return {
+      capacitaciones,
+      puestos: puestos.map(({ id, nombre, activo, area, asignaciones }) => ({
+        id,
+        nombre,
+        area: area?.nombre ?? null,
+        disponible: activo && Boolean(area?.activa),
+        obligatorias: asignaciones.map((a) => a.capacitacionId),
+      })),
+    };
+  }
+
+  async guardarMatriz(s: UsuarioSesion, dto: GuardarMatrizDto) {
+    const empresaId = this.empresaAdministrada(s);
+    const cambios = dto.cambios.map(({ puestoId, capacitacionId, obligatoria }) => ({
+      puestoId: puestoId.toLowerCase(),
+      capacitacionId: capacitacionId.toLowerCase(),
+      obligatoria,
+    }));
+    if (!cambios.length) return;
+    const claves = new Set(
+      cambios.map(({ puestoId, capacitacionId }) => `${puestoId}:${capacitacionId}`),
+    );
+    if (claves.size !== cambios.length)
+      throw new BadRequestException('Una casilla aparece más de una vez.');
+    const cursos = [...new Set(cambios.map((c) => c.capacitacionId))];
+    const puestosIds = [...new Set(cambios.map((c) => c.puestoId))];
+
+    await this.db.$transaction(async (tx) => {
+      // Comparte el bloqueo por curso con el editor individual de asignaciones.
+      const publicadas = await tx.$queryRaw<{ id: string }[]>`
+        SELECT id FROM capacitaciones
+        WHERE empresa_id = ${empresaId}::uuid AND estado = 'PUBLISHED'
+          AND id IN (${Prisma.join(cursos.map((id) => Prisma.sql`${id}::uuid`))})
+        ORDER BY id FOR UPDATE
+      `;
+      if (publicadas.length !== cursos.length)
+        throw new BadRequestException(
+          'Solo se pueden modificar capacitaciones publicadas de tu empresa.',
+        );
+
+      const puestos = await tx.puesto.findMany({
+        where: { id: { in: puestosIds }, empresaId },
+        select: { id: true, activo: true, area: { select: { activa: true } } },
+      });
+      if (puestos.length !== puestosIds.length) throw new BadRequestException(MSJ_PUESTO_AJENO);
+      const disponibles = new Set(
+        puestos.filter((p) => p.activo && p.area?.activa).map((p) => p.id),
+      );
+      const altas = cambios.filter((c) => c.obligatoria);
+      if (altas.some((c) => !disponibles.has(c.puestoId)))
+        throw new BadRequestException(MSJ_PUESTO_NO_DISPONIBLE);
+
+      const bajas = cambios.filter((c) => !c.obligatoria);
+      if (bajas.length)
+        await tx.asignacionCapacitacion.deleteMany({
+          where: {
+            OR: bajas.map(({ puestoId, capacitacionId }) => ({ puestoId, capacitacionId })),
+          },
+        });
+      if (altas.length)
+        await tx.asignacionCapacitacion.createMany({
+          data: altas.map(({ puestoId, capacitacionId }) => ({
+            puestoId,
+            capacitacionId,
+            asignadoPorId: s.id,
+          })),
+          skipDuplicates: true,
+        });
+    });
+  }
+
+  private empresaAdministrada(s: UsuarioSesion) {
     if (s.rol !== 'ADMINISTRADOR_EMPRESA' || !s.empresaId) throw new ForbiddenException();
+    return s.empresaId;
+  }
+
+  private async curso(s: UsuarioSesion, id: string) {
+    const empresaId = this.empresaAdministrada(s);
     const curso = await this.db.capacitacion.findFirst({
-      where: { id, empresaId: s.empresaId },
+      where: { id, empresaId },
       select: { id: true, titulo: true, estado: true },
     });
     if (!curso) throw new NotFoundException('La capacitación no existe o no tienes acceso.');

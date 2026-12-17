@@ -6,7 +6,7 @@
  *   y las asigna al puesto con fechas límite variadas (vencida, hoy, en 3 días, en 30 días, sin fecha).
  * - Crea (o reutiliza) un trabajador de prueba en ese puesto y le carga avances en todos los
  *   estados: pendiente, en curso, desaprobada con intentos, sin intentos y aprobada.
- * - Es repetible: antes borra los datos «[Demo HU-44]» anteriores de la empresa.
+ * - Reutiliza las capacitaciones de demo y conserva el progreso y los eventos existentes.
  * La contraseña del trabajador nuevo se toma de SEED_TRABAJADOR_PASSWORD o se genera y se imprime una vez.
  */
 import 'dotenv/config';
@@ -150,23 +150,6 @@ async function main() {
           : 'La empresa no tiene puestos activos con área.',
       );
 
-    await prisma.$transaction(async (tx) => {
-      // Repetible: borra la demo anterior de esta empresa.
-      const previas = await tx.capacitacion.findMany({
-        where: { empresaId: empresa.id, titulo: { startsWith: PREFIJO } },
-        select: { id: true },
-      });
-      const ids = previas.map((c) => c.id);
-      await tx.avanceCapacitacion.deleteMany({
-        where: { capacitacionId: { in: ids } },
-      });
-      await tx.asignacionCapacitacion.deleteMany({
-        where: { capacitacionId: { in: ids } },
-      });
-      await tx.capsula.deleteMany({ where: { capacitacionId: { in: ids } } });
-      await tx.capacitacion.deleteMany({ where: { id: { in: ids } } });
-    });
-
     let trabajador = await prisma.usuario.findFirst({
       where: { empresaId: empresa.id, usuario: nombreUsuario },
     });
@@ -196,52 +179,68 @@ async function main() {
     }
 
     for (const d of DEMOS) {
-      const capacitacion = await prisma.capacitacion.create({
-        data: {
-          empresaId: empresa.id,
-          creadoPorId: admin.id,
-          titulo: `${PREFIJO} ${d.titulo}`,
-          descripcion: `Capacitación de prueba para «Mis capacitaciones» (${d.categoria}).`,
-          categoria: d.categoria,
-          duracionMinutos: d.minutos,
-          intentos: d.intentos,
-          estado: d.estado ?? 'PUBLISHED',
-        },
-      });
-      await prisma.capsula.createMany({
-        data: [1, 2, 3, 4].map((orden) => ({
-          empresaId: empresa.id,
-          capacitacionId: capacitacion.id,
-          creadoPorId: admin.id,
-          tipo: 'JUEGO' as const,
-          titulo: `Paso ${orden}`,
-          orden,
-          contenido: {},
-        })),
-      });
-      await prisma.asignacionCapacitacion.create({
-        data: {
-          capacitacionId: capacitacion.id,
-          puestoId: puesto.id,
-          asignadoPorId: admin.id,
-          fechaLimite: d.limite === null ? null : dia(d.limite),
-        },
-      });
-      if (d.avance) {
-        await prisma.avanceCapacitacion.create({
-          data: {
+      await prisma.$transaction(async (tx) => {
+        const titulo = `${PREFIJO} ${d.titulo}`;
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`seed-hu44:${empresa.id}:${titulo}`}, 0))`;
+        const existente = await tx.capacitacion.findFirst({
+          where: { empresaId: empresa.id, titulo },
+          orderBy: [{ creadoEn: 'asc' }, { id: 'asc' }],
+          select: { id: true },
+        });
+        const capacitacion =
+          existente ??
+          (await tx.capacitacion.create({
+            data: {
+              empresaId: empresa.id,
+              creadoPorId: admin.id,
+              titulo,
+              descripcion: `Capacitación de prueba para «Mis capacitaciones» (${d.categoria}).`,
+              categoria: d.categoria,
+              duracionMinutos: d.minutos,
+              intentos: d.intentos,
+              estado: d.estado ?? 'PUBLISHED',
+            },
+          }));
+        if (!existente)
+          await tx.capsula.createMany({
+            data: [1, 2, 3, 4].map((orden) => ({
+              empresaId: empresa.id,
+              capacitacionId: capacitacion.id,
+              creadoPorId: admin.id,
+              tipo: 'JUEGO' as const,
+              titulo: `Paso ${orden}`,
+              orden,
+              contenido: {},
+            })),
+          });
+        const asignacion = { capacitacionId: capacitacion.id, puestoId: puesto.id };
+        const fechaLimite = d.limite === null ? null : dia(d.limite);
+        await tx.asignacionCapacitacion.upsert({
+          where: { capacitacionId_puestoId: asignacion },
+          update: { fechaLimite },
+          create: { ...asignacion, asignadoPorId: admin.id, fechaLimite },
+        });
+        if (d.avance) {
+          const identidad = {
             usuarioId: trabajador.id,
             capacitacionId: capacitacion.id,
-            capsulasCompletadas: d.avance.capsulas,
-            mejorNota: d.avance.nota ?? null,
-            intentosUsados: d.avance.intentosUsados ?? 0,
-            iniciadoEn: haceHoras(d.avance.horas + 1),
-            aprobadoEn: d.avance.aprobada ? haceHoras(d.avance.horas) : null,
-            // Fecha de la última actividad: decide qué se propone en «Continúa donde lo dejaste».
-            actualizadoEn: haceHoras(d.avance.horas),
-          },
-        });
-      }
+          };
+          await tx.avanceCapacitacion.upsert({
+            where: { usuarioId_capacitacionId: identidad },
+            update: {},
+            create: {
+              ...identidad,
+              capsulasCompletadas: d.avance.capsulas,
+              mejorNota: d.avance.nota ?? null,
+              intentosUsados: d.avance.intentosUsados ?? 0,
+              iniciadoEn: haceHoras(d.avance.horas + 1),
+              aprobadoEn: d.avance.aprobada ? haceHoras(d.avance.horas) : null,
+              // Fecha de la última actividad: decide qué se propone en «Continúa donde lo dejaste».
+              actualizadoEn: haceHoras(d.avance.horas),
+            },
+          });
+        }
+      });
     }
 
     console.log(

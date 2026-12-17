@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import type {
   CapsulasDeMiCapacitacionDto,
+  EventoRecorridoDto,
   PosicionSeccionDto,
   PuntoGuardadoDto,
 } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
@@ -33,6 +34,7 @@ import { EnlaceIdentidadCertificado } from './EnlaceIdentidadCertificado'
 import type { PreguntaDto, PreguntasDto } from '@apollo/shared/src/dtos/pregunta.dto'
 import { preguntasApi } from '../preguntas/preguntas'
 import { ExamenFinal } from './ExamenFinal'
+import { idEnvio } from '../../shared/lib/idEnvio'
 import './curso-flotante.css'
 
 /** HU-47 CA1: cada cuánto se guarda el avance mientras el trabajador avanza. */
@@ -41,18 +43,16 @@ export const INTERVALO_GUARDADO_MS = 10_000
 const MAX_KEEPALIVE = 60_000
 /** Debajo del máximo que acepta la API (96 KB). */
 const MAX_PUNTO = 90_000
+const EVENTOS_POR_ENVIO = 200
 /** Errores que se arreglan solos al reintentar (sesión, espera, saturación). */
 const REINTENTABLES = new Set([401, 408, 429])
 
-/** UUID v4 de la pestaña. `crypto.randomUUID` solo existe en HTTPS o localhost. */
-function idPestana() {
-  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
-  const b = crypto.getRandomValues(new Uint8Array(16))
-  b[6] = (b[6] & 0x0f) | 0x40
-  b[8] = (b[8] & 0x3f) | 0x80
-  const h = [...b].map((n) => n.toString(16).padStart(2, '0')).join('')
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
-}
+type EventoPendiente = {
+  [T in EventoRecorridoDto['tipo']]: Omit<
+    Extract<EventoRecorridoDto, { tipo: T }>,
+    'clave' | 'ocurridoEn'
+  >
+}[EventoRecorridoDto['tipo']]
 
 const Juego = lazy(() => import('../player/juegos/JuegoTrabajadorPage'))
 const Pantalla = lazy(() => import('../admin/capacitaciones/PantallaCursoPage'))
@@ -80,6 +80,7 @@ type Recorrido = {
   versionRecorrido?: string
   intento?: string
   puedeReintentar?: boolean
+  reintentarDesde?: string
 }
 const sinProgreso: Progreso = { completadas: [], respuestas: {} }
 const opcionesIniciales = { permitirRetroceder: true, permitirRepetirJuegos: false }
@@ -144,12 +145,15 @@ export function CapsulasCapacitacionModal({
   onCerrar,
   espacio = 'trabajador',
   preguntas,
+  onVerResultado,
 }: {
   capacitacion: CursoSeleccionado | null
   /** `guardado` se resuelve cuando el servidor ya tiene el último punto (HU-47). */
   onCerrar: (guardado?: Promise<void>) => void
   espacio?: Espacio
   preguntas?: PreguntaDto[]
+  /** HU-55: al finalizar, cierra el reproductor para mostrar el detalle de la nota. */
+  onVerResultado?: () => void
 }) {
   return capacitacion ? (
     <Reproductor
@@ -158,6 +162,7 @@ export function CapsulasCapacitacionModal({
       espacio={espacio}
       preguntas={preguntas}
       onCerrar={onCerrar}
+      onVerResultado={onVerResultado}
     />
   ) : null
 }
@@ -167,12 +172,14 @@ function Reproductor({
   espacio,
   preguntas,
   onCerrar,
+  onVerResultado,
 }: {
   curso: CursoSeleccionado
   espacio: Espacio
   preguntas?: PreguntaDto[]
   /** `guardado` se resuelve cuando el servidor ya tiene el último punto (HU-47). */
   onCerrar: (guardado?: Promise<void>) => void
+  onVerResultado?: () => void
 }) {
   const [recorrido, setRecorrido] = useState<Recorrido | null>(null)
   const [seleccion, setSeleccion] = useState(curso.capsulaId)
@@ -192,6 +199,7 @@ function Reproductor({
     codigo: string | null
     certificadoRetenido?: boolean
     puedeReintentar?: boolean
+    reintentarDesde?: string
   }>()
   const [guardandoCierre, setGuardandoCierre] = useState(false)
   const [errorCierre, setErrorCierre] = useState('')
@@ -199,13 +207,14 @@ function Reproductor({
   const cuerpoPaso = useRef<HTMLDivElement>(null)
   /** HU-47: posición dentro de cada sección (cambia seguido: no re-renderiza). */
   const posiciones = useRef<Record<string, PosicionSeccionDto>>({})
+  const eventosPendientes = useRef<EventoRecorridoDto[]>([])
   /** HU-47: hay cambios sin enviar al servidor. */
   const sucio = useRef(false)
   const enviando = useRef(false)
   /** El intento terminó o cambió: ya no se guarda nada. */
   const sinGuardar = useRef(false)
   /** Identifica esta pestaña y ordena sus envíos: el servidor descarta uno que llegue tarde. */
-  const origen = useRef(idPestana())
+  const origen = useRef(idEnvio())
   const secuencia = useRef(0)
   const cursoId = curso.id
   const vistaPrevia = espacio !== 'trabajador'
@@ -247,6 +256,7 @@ function Reproductor({
             trabajador.puntoGuardado,
           )
           posiciones.current = anterior.posiciones
+          eventosPendientes.current = anterior.eventos ?? []
           sucio.current = false
           sinGuardar.current = !!trabajador.puedeReintentar
           setSinGuardarAviso('')
@@ -304,6 +314,7 @@ function Reproductor({
         ...progreso,
         seccionId: seleccion,
         posiciones: posiciones.current,
+        eventos: eventosPendientes.current,
       }
       localStorage.setItem(claveProgreso(claveBase, recorrido), JSON.stringify(copia))
     } catch {
@@ -311,15 +322,30 @@ function Reproductor({
     }
   }, [claveBase])
 
+  const anotarEvento = useCallback(
+    (evento: EventoPendiente) => {
+      if (vistaPrevia || sinGuardar.current) return
+      eventosPendientes.current.push({
+        ...evento,
+        clave: idEnvio(),
+        ocurridoEn: new Date().toISOString(),
+      })
+      sucio.current = true
+      guardarCopiaLocal()
+    },
+    [vistaPrevia, guardarCopiaLocal],
+  )
+
   /** HU-47 CA1: envía el punto actual al servidor si hubo cambios. */
   const guardarAvance = useCallback(
-    (alSalir = false): Promise<void> => {
+    function guardar(alSalir = false): Promise<void> {
       const { recorrido, seleccion, progreso } = actual.current
       const nada = Promise.resolve()
       if (vistaPrevia || !recorrido?.versionRecorrido || sinGuardar.current) return nada
-      if (!sucio.current || (enviando.current && !alSalir)) return nada
+      if ((!sucio.current && !eventosPendientes.current.length) || (enviando.current && !alSalir))
+        return nada
       guardarCopiaLocal()
-      const punto: PuntoGuardadoDto = {
+      let punto: PuntoGuardadoDto = {
         version: recorrido.versionRecorrido,
         origen: origen.current,
         secuencia: ++secuencia.current,
@@ -329,10 +355,9 @@ function Reproductor({
         respuestas: progreso.respuestas,
         posiciones: posiciones.current,
       }
-      let cuerpo = JSON.stringify(punto)
       // Muchas preguntas con explicaciones largas: se guardan solo las elecciones (sin textos).
-      if (cuerpo.length > MAX_PUNTO)
-        cuerpo = JSON.stringify({
+      if (JSON.stringify(punto).length > MAX_PUNTO)
+        punto = {
           ...punto,
           respuestas: Object.fromEntries(
             Object.entries(punto.respuestas).map(([seccion, porPregunta]) => [
@@ -347,7 +372,18 @@ function Reproductor({
               ),
             ]),
           ),
-        })
+        }
+      const tamanoPunto = JSON.stringify(punto).length
+      const lote: EventoRecorridoDto[] = []
+      let espacio =
+        (alSalir && tamanoPunto < MAX_KEEPALIVE ? MAX_KEEPALIVE : MAX_PUNTO) - tamanoPunto - 20
+      for (const evento of eventosPendientes.current.slice(0, EVENTOS_POR_ENVIO)) {
+        espacio -= JSON.stringify(evento).length + 1
+        if (espacio < 0 && lote.length) break
+        lote.push(evento)
+      }
+      const cuerpo = JSON.stringify({ ...punto, eventos: lote })
+      let confirmado = false
       sucio.current = false
       enviando.current = true
       return apiFetch(`/api/mis-capacitaciones/${cursoId}/avance`, {
@@ -358,7 +394,15 @@ function Reproductor({
         keepalive: alSalir && cuerpo.length < MAX_KEEPALIVE,
       })
         .then(async (respuesta) => {
-          if (respuesta.ok) return
+          if (respuesta.ok) {
+            confirmado = true
+            const recibidos = new Set(lote.map(({ clave }) => clave))
+            eventosPendientes.current = eventosPendientes.current.filter(
+              ({ clave }) => !recibidos.has(clave),
+            )
+            guardarCopiaLocal()
+            return
+          }
           if (respuesta.status >= 500 || REINTENTABLES.has(respuesta.status)) {
             sucio.current = true
             return
@@ -380,6 +424,7 @@ function Reproductor({
         })
         .finally(() => {
           enviando.current = false
+          if (confirmado && !alSalir && eventosPendientes.current.length) void guardar()
         })
     },
     [cursoId, vistaPrevia, guardarCopiaLocal],
@@ -394,6 +439,11 @@ function Reproductor({
     sucio.current = true
     guardarCopiaLocal()
   }, [recorrido, seleccion, progreso, guardarCopiaLocal])
+
+  useEffect(() => {
+    if (eventosPendientes.current.some(({ tipo }) => tipo === 'RESPUESTA_PREGUNTA'))
+      void guardarAvance()
+  }, [progreso.respuestas, guardarAvance])
 
   useEffect(() => {
     if (vistaPrevia) return
@@ -413,17 +463,29 @@ function Reproductor({
     }
   }, [guardarAvance, vistaPrevia])
 
-  const posicionar = useCallback((id: string, cambio: PosicionSeccionDto | null) => {
-    const previa = posiciones.current[id]
-    const nueva = { ...previa, ...cambio }
-    if (cambio === null) {
-      if (!previa?.juego) return
-      delete nueva.juego
-    }
-    if (JSON.stringify(nueva) === JSON.stringify(previa)) return
-    posiciones.current = { ...posiciones.current, [id]: nueva }
-    sucio.current = true
-  }, [])
+  const posicionar = useCallback(
+    (id: string, cambio: PosicionSeccionDto | null) => {
+      if (cambio?.diapositiva !== undefined)
+        anotarEvento({ tipo: 'DIAPOSITIVA_VISTA', capsulaId: id, diapositiva: cambio.diapositiva })
+      const previa = posiciones.current[id]
+      const nueva = { ...previa, ...cambio }
+      if (cambio === null) {
+        if (!previa?.juego) return
+        delete nueva.juego
+      }
+      if (JSON.stringify(nueva) === JSON.stringify(previa)) return
+      posiciones.current = { ...posiciones.current, [id]: nueva }
+      sucio.current = true
+    },
+    [anotarEvento],
+  )
+
+  const abrirPantalla = useCallback(
+    (capsulaId: string) => {
+      anotarEvento({ tipo: 'PANTALLA_VISTA', capsulaId })
+    },
+    [anotarEvento],
+  )
 
   const pasos = recorrido ? pasosDe(recorrido) : []
   const indice = seleccion ? pasos.findIndex(({ id }) => id === seleccion) : 0
@@ -470,6 +532,13 @@ function Reproductor({
     setGuardandoCierre(true)
     setErrorCierre('')
     try {
+      while (eventosPendientes.current.length > EVENTOS_POR_ENVIO) {
+        const pendientes = eventosPendientes.current.length
+        await guardarAvance(true)
+        if (eventosPendientes.current.length >= pendientes)
+          throw new Error('No se pudo guardar la actividad pendiente. Vuelve a intentar.')
+      }
+      const eventos = [...eventosPendientes.current]
       const respuesta = await apiFetch(`/api/mis-capacitaciones/${cursoId}/finalizar`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -477,6 +546,7 @@ function Reproductor({
           version: recorrido?.versionRecorrido,
           intento: recorrido?.intento,
           secciones: progreso.completadas.filter((id) => id !== 'preguntas'),
+          eventos,
           respuestas: Object.fromEntries(
             Object.values(progreso.respuestas).flatMap((seccion) =>
               Object.entries(seccion).map(([id, respuesta]) => [id, respuesta.ids]),
@@ -488,6 +558,8 @@ function Reproductor({
       if (!respuesta.ok) throw new Error(datos?.message ?? 'No se pudo guardar la finalización.')
       // HU-47: el intento terminó; el punto guardado ya no se usa.
       sinGuardar.current = true
+      eventosPendientes.current = []
+      guardarCopiaLocal()
       setCierre(datos)
     } catch (fallo) {
       setErrorCierre(fallo instanceof Error ? fallo.message : 'No se pudo guardar la finalización.')
@@ -530,6 +602,16 @@ function Reproductor({
     </button>
   )
 
+  /** HU-54: mientras corre la espera entre intentos se avisa desde cuándo, sin botón. */
+  function accionReintentar(desde?: string) {
+    if (!desde || Date.parse(desde) <= Date.now()) return botonReintentar
+    const fecha = new Date(desde).toLocaleString('es-PE', {
+      dateStyle: 'short',
+      timeStyle: 'short',
+    })
+    return <p role="status">Podrás empezar un nuevo intento desde el {fecha}.</p>
+  }
+
   return (
     <Modal
       abierto
@@ -537,7 +619,11 @@ function Reproductor({
       // El resultado y el nuevo intento son tarjetas cortas: un modal más angosto evita márgenes vacíos.
       ancho={cierre || recorrido?.puedeReintentar ? 720 : 1440}
       titulo={recorrido?.titulo ?? curso.titulo ?? 'Capacitación'}
-      subtitulo={vistaPrevia ? 'Vista previa del curso' : 'Recorrido de la capacitación'}
+      subtitulo={
+        vistaPrevia
+          ? 'Vista previa del curso. El avance y los resultados no se guardan.'
+          : 'Recorrido de la capacitación'
+      }
       className={`curso-flotante ${oscuro ? 'curso-flotante-oscuro' : 'curso-flotante-claro'} ${expandido ? 'curso-flotante-expandido' : ''}`}
       footer={
         paso &&
@@ -623,7 +709,7 @@ function Reproductor({
             aria-label="Acciones al finalizar el curso"
             className="flex flex-wrap justify-center gap-3"
           >
-            {cierre.puedeReintentar && botonReintentar}
+            {cierre.puedeReintentar && accionReintentar(cierre.reintentarDesde)}
             {cierre.codigo ? (
               <a
                 className="curso-boton curso-boton-principal"
@@ -635,6 +721,18 @@ function Reproductor({
               cierre.aprobada && (
                 <EnlaceIdentidadCertificado className="curso-boton curso-boton-principal" />
               )
+            )}
+            {onVerResultado && (
+              <button
+                type="button"
+                className="curso-boton"
+                onClick={() => {
+                  onVerResultado()
+                  cerrar()
+                }}
+              >
+                Ver el detalle de mi nota
+              </button>
             )}
             <button type="button" className="curso-boton" onClick={cerrar}>
               Volver al curso
@@ -650,7 +748,7 @@ function Reproductor({
         <section className="space-y-4 py-6 text-center">
           <h2 className="text-2xl font-semibold">Nuevo intento del curso</h2>
           <p>Vuelve a responder las preguntas y completa las actividades desde el inicio.</p>
-          {botonReintentar}
+          {accionReintentar(recorrido.reintentarDesde)}
           {errorCierre && <p role="alert">{errorCierre}</p>}
         </section>
       ) : error ? (
@@ -815,8 +913,16 @@ function Reproductor({
                       espacio={espacio}
                       preguntas={preguntas}
                       opciones={opciones}
+                      version={recorrido?.versionRecorrido}
+                      intento={recorrido?.intento}
                       respuestas={progreso.respuestas[paso.id] ?? {}}
-                      alResponder={(id, respuesta) =>
+                      alResponder={(id, respuesta) => {
+                        if (paso.tipo === 'PREGUNTAS')
+                          anotarEvento({
+                            tipo: 'RESPUESTA_PREGUNTA',
+                            preguntaId: id,
+                            ids: respuesta.ids,
+                          })
                         setProgreso((previo) => ({
                           ...previo,
                           respuestas: {
@@ -824,7 +930,7 @@ function Reproductor({
                             [paso.id]: { ...previo.respuestas[paso.id], [id]: respuesta },
                           },
                         }))
-                      }
+                      }}
                       resultado={resultados[paso.id]}
                       alCalificar={(resultado) => {
                         setResultados((previos) => ({ ...previos, [paso.id]: resultado }))
@@ -833,6 +939,7 @@ function Reproductor({
                       alCompletar={completar}
                       posicion={posiciones.current[paso.id]}
                       alPosicionar={posicionar}
+                      alAbrirPantalla={abrirPantalla}
                     />
                   </div>
                 </Suspense>
@@ -855,6 +962,8 @@ function ContenidoPaso({
   espacio,
   preguntas,
   opciones,
+  version,
+  intento,
   respuestas,
   alResponder,
   resultado,
@@ -862,12 +971,15 @@ function ContenidoPaso({
   alCompletar,
   posicion,
   alPosicionar,
+  alAbrirPantalla,
 }: {
   cursoId: string
   paso: Paso
   espacio: Espacio
   preguntas?: PreguntaDto[]
   opciones: OpcionesReproductorDto
+  version?: string
+  intento?: string
   respuestas: RespuestasPantalla
   alResponder: (id: string, respuesta: RespuestasPantalla[string]) => void
   resultado?: EvaluatedGame
@@ -876,8 +988,10 @@ function ContenidoPaso({
   /** HU-47: dónde quedó en esta sección. */
   posicion?: PosicionSeccionDto
   alPosicionar: (id: string, cambio: PosicionSeccionDto | null) => void
+  alAbrirPantalla: (id: string) => void
 }) {
   const id = paso.id
+  const alAbrir = useCallback(() => alAbrirPantalla(id), [id, alAbrirPantalla])
   const alCambiarDiapositiva = useCallback(
     (diapositiva: number) => alPosicionar(id, { diapositiva }),
     [id, alPosicionar],
@@ -911,6 +1025,9 @@ function ContenidoPaso({
         integrado
         permitirRetroceder={opciones.permitirRetroceder}
         respuestasGuardadas={respuestas}
+        version={version}
+        intento={intento}
+        alAbrir={alAbrir}
         alResponder={alResponder}
         alCompletar={alCompletar}
       />

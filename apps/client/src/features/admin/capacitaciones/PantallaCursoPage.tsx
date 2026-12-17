@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PantallaCapsulaDto } from '@apollo/shared/src/dtos/capsula.dto'
 import type { TipoPregunta } from '@apollo/shared/src/dtos/pregunta.dto'
 import { revisionCursoApi } from './revisionCursoApi'
+import { idEnvio } from '../../../shared/lib/idEnvio'
 
 type Pregunta = {
   id: string
@@ -34,6 +35,9 @@ export default function PantallaCursoPage({
   respuestasGuardadas,
   alResponder,
   alCompletar,
+  alAbrir,
+  version,
+  intento,
 }: {
   cursoId: string
   capsulaId?: string
@@ -43,6 +47,9 @@ export default function PantallaCursoPage({
   respuestasGuardadas?: RespuestasPantalla
   alResponder?: (id: string, respuesta: RespuestasPantalla[string]) => void
   alCompletar?: () => void
+  alAbrir?: () => void
+  version?: string
+  intento?: string
 }) {
   const [data, setData] = useState<Pantalla | null>(null)
   const [error, setError] = useState('')
@@ -75,6 +82,9 @@ export default function PantallaCursoPage({
   const pregunta = preguntas[indice]
   const resultado = pregunta ? respuestas[pregunta.id] : undefined
   const completo = !!data && cantidadRespondida === preguntas.length
+  useEffect(() => {
+    if (data) alAbrir?.()
+  }, [data, alAbrir])
   useEffect(() => {
     if (completo) alCompletar?.()
   }, [completo, alCompletar])
@@ -118,6 +128,8 @@ export default function PantallaCursoPage({
                 cursoId={cursoId}
                 ruta={ruta}
                 resultado={resultado}
+                version={version}
+                intento={intento}
                 alResponder={(respuesta) => {
                   setIndice(indice)
                   if (alResponder) alResponder(pregunta.id, respuesta)
@@ -160,20 +172,26 @@ function PreguntaDePantalla({
   cursoId,
   ruta,
   resultado,
+  version,
+  intento,
   alResponder,
 }: {
   pregunta: Pregunta
   cursoId: string
   ruta: string
   resultado?: RespuestasPantalla[string]
+  version?: string
+  intento?: string
   alResponder: (respuesta: RespuestasPantalla[string]) => void
 }) {
   const [ids, setIds] = useState<string[]>([])
   const [error, setError] = useState('')
   const [ocupado, setOcupado] = useState(false)
+  const envio = useRef<{ ids: string[]; clave: string } | null>(null)
   const multiple = pregunta.tipo === 'OPCION_MULTIPLE'
 
   async function responder() {
+    if (envio.current?.ids !== ids) envio.current = { ids, clave: idEnvio() }
     setError('')
     setOcupado(true)
     try {
@@ -181,7 +199,7 @@ function PreguntaDePantalla({
         cursoId,
         `${ruta}/preguntas/${pregunta.id}`,
         'POST',
-        { ids },
+        { ids, clave: envio.current.clave, version, intento },
       )
       alResponder({ ...correccion, ids })
     } catch (err) {

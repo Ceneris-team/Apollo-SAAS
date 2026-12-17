@@ -32,7 +32,10 @@ import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
 import { ContenidoIaService } from './contenido-ia.service';
 import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
 import { LimitesModule } from '../limites/limites.module';
-import { AsignacionesController } from './asignaciones/asignaciones.controller';
+import {
+  AsignacionesController,
+  MatrizPuestosController,
+} from './asignaciones/asignaciones.controller';
 import { AsignacionesService } from './asignaciones/asignaciones.service';
 import { RevisionCursoController } from './revision-curso.controller';
 import { RevisionCursoService } from './revision-curso.service';
@@ -57,6 +60,20 @@ class EvaluarDto {
   @Min(1)
   @Max(100)
   preguntasEvaluacion?: number | null;
+
+  /** HU-54: intentos permitidos por trabajador. Sin enviar no cambia. */
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  intentos?: number;
+
+  /** HU-54: horas de espera tras un intento desaprobado; 0: sin espera. */
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(720)
+  esperaIntentosHoras?: number;
 }
 
 /** HU-52: los porcentajes se validan contra las actividades del curso en el servicio. */
@@ -67,6 +84,32 @@ class PesosNotaDto {
 
   @IsIn(REDONDEOS)
   redondeo!: (typeof REDONDEOS)[number];
+}
+
+/** HU-12 (CA1) / DEF-167: datos editables de la ficha; el resto se gestiona aparte. */
+class EditarDatosDto {
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(200)
+  titulo!: string;
+
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(5000)
+  descripcion!: string;
+
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(120)
+  categoria!: string;
+
+  @IsInt()
+  @Min(1)
+  @Max(2_147_483_647)
+  duracionMinutos!: number;
 }
 
 class TemaIaDto {
@@ -98,6 +141,15 @@ export class CapacitacionesController {
     return this.capacitaciones.crear(sesion, dto);
   }
 
+  @Patch(':id')
+  editar(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: EditarDatosDto,
+  ) {
+    return this.capacitaciones.editar(sesion, id, dto);
+  }
+
   @Roles('ADMINISTRADOR_EMPRESA')
   @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
   @Patch(':id/evaluacion')
@@ -106,7 +158,10 @@ export class CapacitacionesController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: EvaluarDto,
   ) {
-    return this.capacitaciones.evaluar(sesion, id, dto.notaMinima, dto.preguntasEvaluacion);
+    return this.capacitaciones.evaluar(sesion, id, dto.notaMinima, dto.preguntasEvaluacion, {
+      intentos: dto.intentos,
+      esperaIntentosHoras: dto.esperaIntentosHoras,
+    });
   }
 
   @Get(':id/pesos-nota')
@@ -154,6 +209,7 @@ export class CapacitacionesController {
   controllers: [
     CapacitacionesController,
     AsignacionesController,
+    MatrizPuestosController,
     RevisionCursoController,
     CertificadosConfiguracionController,
   ],

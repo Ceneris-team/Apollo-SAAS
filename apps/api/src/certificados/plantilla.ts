@@ -181,6 +181,45 @@ export function lineas(font: PDFFont, texto: string, size: number, ancho: number
   return visibles;
 }
 
+/** Corta `texto` en todas las líneas que hagan falta para `ancho`, sin recortar. */
+function envolver(font: PDFFont, texto: string, size: number, ancho: number) {
+  const palabras = texto.split(/\s+/).filter(Boolean);
+  const filas: string[] = [];
+  let actual = '';
+  for (const palabra of palabras) {
+    const prueba = actual ? `${actual} ${palabra}` : palabra;
+    if (font.widthOfTextAtSize(prueba, size) <= ancho || !actual) actual = prueba;
+    else {
+      filas.push(actual);
+      actual = palabra;
+    }
+  }
+  if (actual) filas.push(actual);
+  return filas;
+}
+
+/**
+ * DEF-95: el nombre se muestra COMPLETO, nunca recortado con «…». Se busca la
+ * letra más grande que lo deje caber en dos líneas; si ni al mínimo entra (un
+ * nombre de 240 caracteres, el máximo que admite Apollo), se pasa a tres.
+ */
+export function repartirNombre(font: PDFFont, texto: string, ancho: number) {
+  const intentos: Array<{ maxFilas: number; desde: number; hasta: number }> = [
+    { maxFilas: 1, desde: 30, hasta: 22 },
+    { maxFilas: 2, desde: 22, hasta: 16 },
+    { maxFilas: 3, desde: 16, hasta: 9 },
+  ];
+  for (const { maxFilas, desde, hasta } of intentos) {
+    for (let size = desde; size >= hasta; size -= 0.5) {
+      const filas = envolver(font, texto, size, ancho);
+      const cabe = filas.every((f) => font.widthOfTextAtSize(f, size) <= ancho);
+      if (filas.length <= maxFilas && cabe) return { size, filas };
+    }
+  }
+  // Caso extremo (una sola palabra larguísima): la letra mínima, sin recortar.
+  return { size: 9, filas: envolver(font, texto, 9, ancho) };
+}
+
 function encajar(imagen: PDFImage, anchoMax: number, altoMax: number) {
   const escala = Math.min(anchoMax / imagen.width, altoMax / imagen.height, 1);
   return { width: imagen.width * escala, height: imagen.height * escala };
@@ -296,19 +335,17 @@ export async function renderCertificadoPdf(datos: DatosPlantilla): Promise<Uint8
     centro,
   );
   const nombre = textoImprimible(serif, datos.nombreCompleto);
-  centrado(
-    page,
-    nombre,
-    340,
-    serif,
-    tamanoQueCabe(serif, nombre, 30, 16, anchoUtil),
-    TINTA,
-    centro,
+  // DEF-95: el nombre se reparte en las líneas que haga falta (hasta tres) en vez
+  // de encogerse hasta ser ilegible, salirse del marco o quedar recortado.
+  const { size: sizeNombre, filas: nombreLineas } = repartirNombre(serif, nombre, anchoUtil);
+  nombreLineas.forEach((linea, i) =>
+    centrado(page, linea, 340 - i * (sizeNombre + 4), serif, sizeNombre, TINTA, centro),
   );
+  const yDocumento = 340 - (nombreLineas.length - 1) * (sizeNombre + 4) - 20;
   centrado(
     page,
     documentoCertificado(datos.tipoDocumento, datos.numeroDocumento),
-    320,
+    yDocumento,
     sans,
     11,
     GRIS,
@@ -316,15 +353,25 @@ export async function renderCertificadoPdf(datos: DatosPlantilla): Promise<Uint8
   );
 
   // Capacitación (CA3), hasta dos líneas.
-  centrado(page, 'por haber completado y aprobado la capacitación', 294, sans, 11.5, GRIS, centro);
+  const yCurso = yDocumento - 26;
+  const yTitulo = yDocumento - 52;
+  centrado(
+    page,
+    'por haber completado y aprobado la capacitación',
+    yCurso,
+    sans,
+    11.5,
+    GRIS,
+    centro,
+  );
   const sizeCurso = tamanoQueCabe(negrita, datos.capacitacionTitulo, 18, 13, anchoUtil * 2);
   const titulo = lineas(negrita, datos.capacitacionTitulo, sizeCurso, anchoUtil, 2);
   titulo.forEach((linea, i) =>
-    centrado(page, linea, 268 - i * (sizeCurso + 4), negrita, sizeCurso, primario, centro),
+    centrado(page, linea, yTitulo - i * (sizeCurso + 4), negrita, sizeCurso, primario, centro),
   );
 
   // Nota y fecha (CA3).
-  const filaDatos = 268 - titulo.length * (sizeCurso + 4) - 14;
+  const filaDatos = yTitulo - titulo.length * (sizeCurso + 4) - 14;
   const nota = `Nota final: ${notaCertificado(datos.nota)}`;
   const fecha = `Fecha de aprobación: ${fechaCertificado(datos.aprobadoEn)}`;
   const separador = '   ·   ';

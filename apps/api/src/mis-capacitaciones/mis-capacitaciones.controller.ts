@@ -17,6 +17,7 @@ import { CierreCursoService } from './cierre-curso.service';
 import { AvanceCursoService } from './avance-curso.service';
 import { ResponderPreguntaVideoDto } from './preguntas-video.dto';
 import { PreguntasVideoService } from './preguntas-video.service';
+import { ResultadoCursoService } from './resultado-curso.service';
 
 /** HU-44: capacitaciones del trabajador según su puesto. */
 @Roles('TRABAJADOR')
@@ -28,6 +29,7 @@ export class MisCapacitacionesController {
     private readonly avance: AvanceCursoService,
     private readonly avanceVideo: AvanceVideoService,
     private readonly preguntasVideo: PreguntasVideoService,
+    private readonly resultadoCurso: ResultadoCursoService,
   ) {}
   @Get()
   @Header('Cache-Control', 'private, no-store')
@@ -38,6 +40,13 @@ export class MisCapacitacionesController {
   @Get(':id/capsulas')
   capsulas(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.servicio.capsulas(s, id);
+  }
+
+  /** HU-55: mi nota (la del mejor intento), si aprobé y el detalle por actividad. */
+  @Get(':id/resultado')
+  @Header('Cache-Control', 'private, no-store')
+  resultado(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
+    return this.resultadoCurso.resultado(s, id);
   }
 
   /** HU-47: guarda el último punto del recorrido (cada 10 s y al salir). */

@@ -1,12 +1,14 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import {
   DNI_REGEX,
+  CE_REGEX,
+  type TipoDocumento,
   type EditarUsuarioRequestDto,
   type UsuarioListadoDto,
 } from '@apollo/shared/src/dtos/usuario.dto'
 import { Button } from '../../../shared/components/ui/Button'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
-import { Alerta, Field } from '../../../shared/components/ui/Field'
+import { Alerta, Field, Select } from '../../../shared/components/ui/Field'
 import { Modal } from '../../../shared/components/ui/Modal'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { cn } from '../../../shared/lib/cn'
@@ -25,7 +27,9 @@ export function EditarUsuarioModal({
   onCerrar: () => void
 }) {
   const id = useId()
-  const dniActual = usuario.tipoDocumento === 'DNI' ? (usuario.numeroDocumento ?? '') : ''
+  const tipoActual = usuario.tipoDocumento ?? 'DNI'
+  const dniActual = usuario.numeroDocumento ?? ''
+  const [tipo, setTipo] = useState<TipoDocumento>(tipoActual)
   const [nombres, setNombres] = useState(usuario.nombres)
   const [apellidos, setApellidos] = useState(usuario.apellidos)
   const [email, setEmail] = useState(usuario.email ?? '')
@@ -64,12 +68,20 @@ export function EditarUsuarioModal({
       setError('Ingresa los nombres y apellidos')
       return
     }
-    if (dni !== dniActual) {
-      if (!DNI_REGEX.test(dni)) {
-        setErrorDni('El DNI debe tener 8 dígitos numéricos')
+    if (dni !== dniActual || tipo !== tipoActual) {
+      if (!(tipo === 'DNI' ? DNI_REGEX : CE_REGEX).test(dni)) {
+        setErrorDni(
+          tipo === 'DNI'
+            ? 'El DNI debe tener 8 dígitos numéricos'
+            : 'El carné debe tener entre 9 y 12 caracteres alfanuméricos',
+        )
         return
       }
-      setPendiente({ ...datos, dni, numeroDocumentoAnterior: usuario.numeroDocumento })
+      setPendiente(
+        tipo === 'DNI'
+          ? { ...datos, dni, numeroDocumentoAnterior: usuario.numeroDocumento }
+          : { ...datos, ce: dni, numeroDocumentoAnterior: usuario.numeroDocumento },
+      )
     } else if (Object.keys(datos).length) {
       void guardarCambios(datos)
     } else {
@@ -140,16 +152,37 @@ export function EditarUsuarioModal({
               onChange={(e) => setEmail(e.target.value)}
             />
           </Field>
-          <Field id={`${id}-dni`} label="DNI" ayuda="8 dígitos" error={errorDni ?? undefined}>
+          <Field id={`${id}-tipo`} label="Tipo de documento">
+            <Select
+              id={`${id}-tipo`}
+              className={controlEditable}
+              value={tipo}
+              onChange={(e) => {
+                setTipo(e.target.value as TipoDocumento)
+                setDni('')
+                setErrorDni(null)
+              }}
+            >
+              <option value="DNI">DNI</option>
+              <option value="CE">Carné de extranjería</option>
+            </Select>
+          </Field>
+          <Field
+            id={`${id}-dni`}
+            label={tipo === 'DNI' ? 'DNI' : 'Número de carné de extranjería'}
+            ayuda={tipo === 'DNI' ? '8 dígitos' : '9 a 12 caracteres alfanuméricos'}
+            error={errorDni ?? undefined}
+          >
             <input
               id={`${id}-dni`}
               className={controlEditable}
               value={dni}
-              inputMode="numeric"
+              inputMode={tipo === 'DNI' ? 'numeric' : 'text'}
+              maxLength={tipo === 'DNI' ? 8 : 12}
               autoComplete="off"
               aria-invalid={!!errorDni}
               onChange={(e) => {
-                setDni(e.target.value)
+                setDni(e.target.value.toUpperCase())
                 setErrorDni(null)
               }}
             />
@@ -158,7 +191,9 @@ export function EditarUsuarioModal({
       </Modal>
       <ConfirmDialog
         abierto={!!pendiente}
-        titulo="Confirmar cambio de DNI"
+        titulo={
+          tipo === 'DNI' ? 'Confirmar cambio de DNI' : 'Confirmar cambio de carné de extranjería'
+        }
         textoConfirmar="Guardar cambios"
         cargando={guardando}
         onConfirmar={() => {
@@ -175,7 +210,8 @@ export function EditarUsuarioModal({
           </strong>
         </p>
         <p>
-          DNI nuevo <strong>{pendiente?.dni}</strong>
+          {tipo === 'DNI' ? 'DNI nuevo' : 'Carné nuevo'}{' '}
+          <strong>{pendiente?.dni ?? pendiente?.ce}</strong>
         </p>
       </ConfirmDialog>
     </>

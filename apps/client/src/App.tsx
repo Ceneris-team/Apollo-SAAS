@@ -6,6 +6,7 @@ import { PreguntasPage } from './features/preguntas/PreguntasPage'
 import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
 import { CursoModulosPage } from './features/trabajador/CursoModulosPage'
 import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
+import { MatrizPuestosPage } from './features/admin/capacitaciones/MatrizPuestosPage'
 import { AdminDashboard } from './features/admin/pages/AdminDashboard'
 import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
@@ -36,6 +37,7 @@ import { CargaCertificado } from './features/certificados/CargaCertificado'
 
 const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
+const VideoConsultaPage = lazy(() => import('./features/trabajador/video/VideoConsultaPage'))
 const CertificadoPage = lazy(() => import('./features/certificados/CertificadoPage'))
 const PracticaInteraccionPage = import.meta.env.DEV
   ? lazy(() => import('./features/player/juegos/PracticaInteraccionPage'))
@@ -87,6 +89,17 @@ function RutaPrivada({ ruta }: { ruta: string }) {
     return (
       <Suspense fallback={<CargaPagina mensaje="Cargando diapositivas…" />}>
         <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
+      </Suspense>
+    )
+
+  // HU-46 (DEF-161): repaso del video en un curso aprobado o de solo consulta.
+  const videoConsulta = ruta.match(
+    /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/video$/i,
+  )
+  if (videoConsulta && new URLSearchParams(window.location.search).get('consulta') === '1')
+    return (
+      <Suspense fallback={<CargaPagina mensaje="Cargando video…" />}>
+        <VideoConsultaPage cursoId={videoConsulta[1]} capsulaId={videoConsulta[2]} />
       </Suspense>
     )
 
@@ -151,6 +164,8 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       return <AdminDashboard />
     case '/admin/capacitaciones':
       return <CapacitacionesPage />
+    case '/admin/capacitaciones/matriz-puestos':
+      return <MatrizPuestosPage />
     case '/admin/firmas':
       return <FirmasPage key="admin" rol="ADMINISTRADOR_EMPRESA" />
     case '/admin/contenido-ia':

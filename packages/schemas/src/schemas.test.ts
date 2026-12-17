@@ -10,6 +10,10 @@ import {
   jobMessageSchema,
   normalizeEvaluationContent,
   orderGame,
+  ordenarContentSchema,
+  OrdenSchema,
+  formatearErrorZod,
+  generarValidado,
   publicEvaluationContent,
 } from './index.js'
 
@@ -33,6 +37,13 @@ test('los juegos de selección solo envían opciones públicas y corrigen contra
             correctaId: 'x',
             explanation: 'Motivo de la respuesta',
           },
+          {
+            id: 'b',
+            texto: 'Otro ejercicio',
+            opcionesIds: ['x', 'y'],
+            correctaId: 'y',
+            explanation: 'Otro motivo',
+          },
         ],
       },
     })
@@ -41,12 +52,26 @@ test('los juegos de selección solo envían opciones públicas y corrigen contra
     assert.match(JSON.stringify(publico), /"icono":"shield-check"/)
     assert.equal(JSON.stringify(publico).includes('correctaId'), false)
     assert.equal(JSON.stringify(publico).includes('Motivo de la respuesta'), false)
-    assert.equal(evaluateGame(contenido, [{ itemId: 'a', opcionId: 'x' }]).score, 1)
     assert.equal(
-      evaluateGame(contenido, [{ itemId: 'a', opcionId: 'y' }]).review[0].explanation,
+      evaluateGame(contenido, [
+        { itemId: 'a', opcionId: 'x' },
+        { itemId: 'b', opcionId: 'y' },
+      ]).score,
+      2,
+    )
+    assert.equal(
+      evaluateGame(contenido, [
+        { itemId: 'a', opcionId: 'y' },
+        { itemId: 'b', opcionId: 'x' },
+      ]).review[0].explanation,
       'Motivo de la respuesta',
     )
-    assert.throws(() => evaluateGame(contenido, [{ itemId: 'a', opcionId: 'desconocida' }]))
+    assert.throws(() =>
+      evaluateGame(contenido, [
+        { itemId: 'a', opcionId: 'desconocida' },
+        { itemId: 'b', opcionId: 'y' },
+      ]),
+    )
   }
 })
 
@@ -63,6 +88,55 @@ const ordering = orderGame.schema.parse(
     },
   }),
 )
+
+test('DEF-80: los cuatro formatos de HU-37 rechazan cantidades inválidas en español', () => {
+  for (const total of [0, 2, 3, 10, 11]) {
+    const steps = Array.from({ length: total }, (_, i) => ({
+      id: `p${i}`,
+      texto: `Paso ${i + 1}`,
+      explanation: 'Motivo',
+    }))
+    const publico = steps.map(({ explanation: _exp, ...paso }) => paso)
+    const casos = [
+      OrdenSchema.safeParse({
+        tipo: 'orden',
+        pasos: publico.map((paso, i) => ({ ...paso, posicion: i + 1 })),
+      }),
+      ordenarContentSchema.safeParse({
+        type: 'ordenar',
+        version: 1,
+        content: { steps: steps.map(({ texto, ...paso }) => ({ ...paso, text: texto })) },
+      }),
+      orderGame.schema.safeParse({ ...ordering, data: { steps } }),
+      orderGame.publicSchema.safeParse({ ...ordering, data: { steps: publico } }),
+    ]
+    for (const resultado of casos) {
+      assert.equal(resultado.success, total >= 3 && total <= 10)
+      if (!resultado.success) {
+        assert.match(
+          formatearErrorZod(resultado.error),
+          total < 3 ? /al menos 3 pasos/ : /como máximo 10 pasos/,
+        )
+        assert.doesNotMatch(formatearErrorZod(resultado.error), /Array must contain/)
+      }
+    }
+  }
+})
+
+test('DEF-80: los errores de formato y los reintentos del worker están en español', async () => {
+  const sinConfig = orderGame.schema.safeParse({ ...ordering, config: undefined })
+  assert.equal(sinConfig.success, false)
+  assert.match(formatearErrorZod(sinConfig.error), /campo es obligatorio/)
+  const invalido = { ...ordering, data: { steps: ordering.data.steps.slice(0, 2) } }
+  const generar = test.mock.fn(async (correcciones?: string) =>
+    JSON.stringify(correcciones ? ordering : invalido),
+  )
+  assert.deepEqual(await generarValidado(orderGame.schema, generar), ordering)
+  assert.match(
+    generar.mock.calls[1].arguments[0] ?? '',
+    /data.steps: El juego debe tener al menos 3 pasos/,
+  )
+})
 
 test('corrige orden correcto, incorrecto y parcial y devuelve cada fallo', () => {
   assert.deepEqual(evaluateGame(ordering, ['xk', 'mp', 'zt']).review, [])

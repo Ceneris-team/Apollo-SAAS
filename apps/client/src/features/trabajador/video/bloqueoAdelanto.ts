@@ -16,7 +16,7 @@ export const HOLGURA_NATURAL = 0.75
 export const INTERVALO_REPORTE_MS = 10_000
 /**
  * Lo máximo que se deja avanzar sin que el servidor haya guardado el avance.
- * El servidor reconoce hasta ~35 s por reporte (TOPE_INTERVALO_SEG en la API):
+ * El servidor acumula como máximo ~35 s de saldo (SALDO_MAXIMO_SEG en la API):
  * si se acumulara más sin conexión, lo rechazaría y el trabajador perdería lo visto.
  */
 export const MAXIMO_SIN_GUARDAR_SEG = 20

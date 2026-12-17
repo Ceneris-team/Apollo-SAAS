@@ -5,7 +5,12 @@ import { afterEach, expect, test, vi } from 'vitest'
 import fixtures from '../../../../../../worker/fixtures/plantillas-juego.json'
 import { GameEngine } from './GameEngine'
 import { GameReview } from './GameReview'
-import { evaluateGame, normalizeEvaluationContent } from '@apollo/schemas'
+import {
+  evaluateGame,
+  normalizeEvaluationContent,
+  validatePublicGameAnswer,
+  type GameContract,
+} from '@apollo/schemas'
 
 const ordenPublico = {
   ...fixtures.orden,
@@ -44,6 +49,120 @@ test('muestra errores de contrato, versión o contenido sin montar una actividad
   view.rerender(<GameEngine payload={{ ...documento, assets: {} }} onComplete={onComplete} />)
   expect(screen.getByRole('alert').textContent).toMatch(/data\.documentAsset/)
   expect(onComplete).not.toHaveBeenCalled()
+})
+
+test.each(['classify_blocks', 'match_pairs', 'true_false', 'decision_scenario'])(
+  'rechaza referencias inexistentes para %s antes de montar el juego',
+  (templateId) => {
+    const onComplete = vi.fn()
+    render(
+      <GameEngine
+        onComplete={onComplete}
+        payload={{
+          templateId,
+          version: '1.0',
+          config: ordenPublico.config,
+          data: {
+            opciones: [
+              { id: 'a', texto: 'A' },
+              { id: 'b', texto: 'B' },
+            ],
+            items: [{ id: 'item', texto: 'Pregunta', opcionesIds: ['a', 'ausente'] }],
+          },
+        }}
+      />,
+    )
+    expect(screen.getByRole('alert').textContent).toMatch(/opcionesIds/)
+    expect(onComplete).not.toHaveBeenCalled()
+  },
+)
+
+test('rechaza pasos repetidos en el contenido público de ordenar', () => {
+  render(
+    <GameEngine
+      onComplete={vi.fn()}
+      payload={{
+        ...ordenPublico,
+        data: { steps: [ordenPublico.data.steps[0], ...ordenPublico.data.steps.slice(0, 2)] },
+      }}
+    />,
+  )
+  expect(screen.getByRole('alert').textContent).toMatch(/steps/)
+})
+
+test('bloquea el montaje de emparejar si dos opciones tienen el mismo texto con distinto ID', () => {
+  const onComplete = vi.fn()
+  render(
+    <GameEngine
+      payload={{
+        templateId: 'match_pairs',
+        version: '1.0',
+        config: ordenPublico.config,
+        data: {
+          opciones: [
+            { id: 'a', texto: 'Casco' },
+            { id: 'b', texto: ' CASCO ' },
+          ],
+          items: [
+            { id: 'i1', texto: 'Cabeza', opcionesIds: ['a', 'b'] },
+            { id: 'i2', texto: 'Manos', opcionesIds: ['a', 'b'] },
+          ],
+        },
+      }}
+      onComplete={onComplete}
+    />,
+  )
+  expect(screen.getByRole('alert').textContent).toContain('data.opciones.1.texto')
+  expect(onComplete).not.toHaveBeenCalled()
+})
+
+test.each(['classify_blocks', 'match_pairs', 'true_false', 'decision_scenario'])(
+  'valida las respuestas públicas de %s',
+  (templateId) => {
+    const actividad: GameContract = {
+      templateId,
+      version: '1.0',
+      config: ordenPublico.config,
+      data: {
+        opciones: [
+          { id: 'a', texto: 'A' },
+          { id: 'b', texto: 'B' },
+        ],
+        items: [
+          { id: 'item', texto: 'Pregunta', opcionesIds: ['a', 'b'] },
+          { id: 'item2', texto: 'Otra pregunta', opcionesIds: ['a', 'b'] },
+        ],
+      },
+    }
+    expect(
+      validatePublicGameAnswer(actividad, [
+        { itemId: 'item', opcionId: 'a' },
+        { itemId: 'item2', opcionId: 'b' },
+      ]).success,
+    ).toBe(true)
+    expect(
+      validatePublicGameAnswer(actividad, [
+        { itemId: 'item', opcionId: 'ausente' },
+        { itemId: 'item2', opcionId: 'b' },
+      ]).success,
+    ).toBe(false)
+    expect(
+      validatePublicGameAnswer(actividad, [
+        { itemId: 'otro', opcionId: 'a' },
+        { itemId: 'item2', opcionId: 'b' },
+      ]).success,
+    ).toBe(false)
+  },
+)
+test('valida orden y última página antes de enviar', () => {
+  expect(validatePublicGameAnswer(ordenPublico, ['apagar', 'bloquear', 'verificar']).success).toBe(
+    true,
+  )
+  expect(validatePublicGameAnswer(ordenPublico, ['apagar', 'bloquear', 'ausente']).success).toBe(
+    false,
+  )
+  expect(validatePublicGameAnswer(documento, { lastPage: 2 }).success).toBe(true)
+  expect(validatePublicGameAnswer(documento, { lastPage: 1 }).success).toBe(false)
 })
 
 test('permite mover un bloque y envía solo el orden elegido una vez', () => {

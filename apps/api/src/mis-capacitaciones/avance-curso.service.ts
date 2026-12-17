@@ -5,7 +5,11 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { asignacionesVigentes, puestosDelTrabajador } from '../capacitaciones/acceso';
+import {
+  asignacionesVigentes,
+  bloquearCursoPublicado,
+  puestosDelTrabajador,
+} from '../capacitaciones/acceso';
 import type { UsuarioSesion } from '../auth/decoradores';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -14,11 +18,13 @@ import { bloquearIntentoCurso } from './cierre-curso.service';
 import {
   esEnvioViejo,
   MAX_BYTES_PUNTO,
-  puntoSchema,
+  guardadoAvanceSchema,
   puntoVigente,
   unirConGuardado,
 } from './punto-guardado';
 import { videosConPreguntasPendientes } from './preguntas-video';
+import { examenVigente } from './examen-final';
+import { registrarEventosRecorrido } from './eventos-recorrido';
 
 @Injectable()
 export class AvanceCursoService {
@@ -30,11 +36,13 @@ export class AvanceCursoService {
    */
   async guardar(s: UsuarioSesion, cursoId: string, cuerpo: unknown, ahora = new Date()) {
     if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
-    if (JSON.stringify(cuerpo ?? null).length > MAX_BYTES_PUNTO)
+    // El límite es en bytes del cuerpo UTF-8, no en largo de cadena: un cuerpo con
+    // caracteres multibyte tiene más bytes que code units y debe rechazarse igual (DEF-164).
+    if (Buffer.byteLength(JSON.stringify(cuerpo ?? null), 'utf8') > MAX_BYTES_PUNTO)
       throw new BadRequestException('El avance enviado es demasiado grande.');
-    const entrada = puntoSchema.safeParse(cuerpo);
+    const entrada = guardadoAvanceSchema.safeParse(cuerpo);
     if (!entrada.success) throw new BadRequestException('El avance enviado no es válido.');
-    const punto = entrada.data;
+    const { eventos, ...punto } = entrada.data;
     const puestos = await puestosDelTrabajador(this.db, s);
     if (!puestos) throw new ForbiddenException();
     const empresaId = s.empresaId;
@@ -51,7 +59,7 @@ export class AvanceCursoService {
         versionPreguntas: true,
         notaMinima: true,
         intentos: true,
-        capsulas: { select: { id: true, tipo: true } },
+        capsulas: { select: { id: true, tipo: true, contenido: true } },
       },
     });
     if (!curso) {
@@ -81,6 +89,7 @@ export class AvanceCursoService {
           intentosUsados: true,
           iniciadoEn: true,
           puntoGuardado: true,
+          examen: true,
         },
       });
       if (anterior?.reiniciadoEn?.toISOString() !== punto.intento)
@@ -93,6 +102,41 @@ export class AvanceCursoService {
       )
         return false;
       const previo = puntoVigente(anterior?.puntoGuardado, punto.version, punto.intento);
+      if (eventos?.length) {
+        await bloquearCursoPublicado(tx, cursoId, empresaId);
+        const versionActual = await tx.capacitacion.findUnique({
+          where: { id: cursoId },
+          select: { versionCapsulas: true, versionPreguntas: true },
+        });
+        if (
+          !versionActual ||
+          `${versionActual.versionCapsulas}:${versionActual.versionPreguntas}` !== punto.version
+        )
+          throw new ConflictException('El recorrido cambió. Abre nuevamente la capacitación.');
+        const examen = eventos.some(({ tipo }) => tipo === 'RESPUESTA_PREGUNTA')
+          ? examenVigente(anterior?.examen, anterior?.reiniciadoEn, curso.versionPreguntas)
+          : null;
+        const preguntasExamen = examen?.preguntas.length
+          ? await tx.pregunta.findMany({
+              where: {
+                capacitacionId: cursoId,
+                capsulaId: null,
+                id: { in: examen.preguntas.map(({ id }) => id) },
+              },
+              select: { id: true, tipo: true, opciones: true, enunciado: true },
+            })
+          : [];
+        await registrarEventosRecorrido(tx, eventos, {
+          ...identidad,
+          empresaId,
+          ahora,
+          version: punto.version,
+          versionPreguntas: curso.versionPreguntas,
+          intentoDesde: anterior?.reiniciadoEn,
+          capsulas: curso.capsulas,
+          preguntasExamen,
+        });
+      }
       if (esEnvioViejo(punto, previo)) return false;
       const unido = unirConGuardado(punto, previo);
       // HU-45/HU-46: un video cuenta solo si el servidor lo validó completo y sin
@@ -130,21 +174,24 @@ export class AvanceCursoService {
         update: cambios,
         create: { ...identidad, ...cambios },
       });
+      if (eventos !== undefined) return true;
+      // Clientes anteriores a HT-19 solo envían la posición actual.
       const datosComunes = { intento: punto.intento ?? null, version: punto.version };
       const evento = { ...identidad, empresaId, ocurridoEn: ahora };
-      const eventos: Prisma.EventoAprendizajeCreateManyInput[] = [];
+      const posicionesVistas: Prisma.EventoAprendizajeCreateManyInput[] = [];
       for (const { id, tipo } of curso.capsulas) {
         if (tipo !== 'DIAPOSITIVAS') continue;
         const diapositiva = punto.posiciones[id]?.diapositiva;
         if (diapositiva !== undefined && diapositiva !== previo?.posiciones[id]?.diapositiva)
-          eventos.push({
+          posicionesVistas.push({
             ...evento,
             capsulaId: id,
             tipo: 'DIAPOSITIVA_VISTA',
             datos: { ...datosComunes, diapositiva },
           });
       }
-      if (eventos.length) await tx.eventoAprendizaje.createMany({ data: eventos });
+      if (posicionesVistas.length)
+        await tx.eventoAprendizaje.createMany({ data: posicionesVistas });
       return true;
     });
     if (!guardado) return { guardado: false };

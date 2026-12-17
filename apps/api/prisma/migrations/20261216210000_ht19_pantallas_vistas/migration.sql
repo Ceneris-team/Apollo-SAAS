@@ -1,0 +1,1 @@
+ALTER TYPE "TipoEventoAprendizaje" ADD VALUE 'PANTALLA_VISTA';

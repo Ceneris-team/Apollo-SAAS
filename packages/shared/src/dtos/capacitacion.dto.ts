@@ -9,6 +9,8 @@ export interface CapacitacionDto extends CrearCapacitacionRequestDto {
   notaMinima: number
   /** HU-53: preguntas al azar por intento de la evaluación final; null: todas. */
   preguntasEvaluacion: number | null
+  /** HU-54: horas de espera tras un intento desaprobado; 0: sin espera. */
+  esperaIntentosHoras: number
   estado: 'DRAFT' | 'IN_REVIEW' | 'OBSERVED' | 'APPROVED' | 'PUBLISHED'
   creadoEn: string
   /** HU-12: solo en el listado del administrador y del supervisor. */
@@ -62,4 +64,20 @@ export interface PesosNotaDto {
 export interface GuardarPesosNotaDto {
   pesos: Record<string, number> | null
   redondeo: RedondeoNota
+}
+export interface MatrizPuestosDto {
+  capacitaciones: { id: string; titulo: string }[]
+  puestos: {
+    id: string
+    nombre: string
+    area: string | null
+    disponible: boolean
+    obligatorias: string[]
+  }[]
+}
+
+export interface CambioMatrizPuestosDto {
+  puestoId: string
+  capacitacionId: string
+  obligatoria: boolean
 }

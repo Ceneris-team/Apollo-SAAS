@@ -196,10 +196,13 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
       return Response.json({ nota: 18.33, aprobada: true, codigo: 'codigo-demo' })
     throw new Error(path)
   })
+  const cerrar = vi.fn()
+  const verResultado = vi.fn()
   render(
     <CapsulasCapacitacionModal
       capacitacion={{ id: 'demo', capsulaId: 'orden' }}
-      onCerrar={vi.fn()}
+      onCerrar={cerrar}
+      onVerResultado={verResultado}
     />,
   )
   const modal = await screen.findByRole('dialog', { name: 'Curso demo' })
@@ -250,16 +253,35 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
     dentro.getByRole('link', { name: 'Volver a mis capacitaciones' }).getAttribute('href'),
   ).toBe('/trabajador/capacitaciones')
   expect(dentro.getByRole('button', { name: 'Volver al curso' })).toBeTruthy()
-  expect(apiFetch).toHaveBeenCalledWith(
-    '/api/mis-capacitaciones/demo/finalizar',
-    expect.objectContaining({
-      body: JSON.stringify({
-        version: '1:1',
-        secciones: ['intro', 'orden'],
-        respuestas: { libre: ['x'], segunda: ['lentes'] },
+  const envios = vi.mocked(apiFetch).mock.calls
+  const cierre = envios.find(([ruta]) => ruta.endsWith('/finalizar'))
+  expect(JSON.parse(String(cierre?.[1]?.body))).toMatchObject({
+    version: '1:1',
+    secciones: ['intro', 'orden'],
+    respuestas: { libre: ['x'], segunda: ['lentes'] },
+  })
+  const eventos = envios
+    .filter(([ruta]) => ruta.endsWith('/avance') || ruta.endsWith('/finalizar'))
+    .flatMap(([, opciones]) => JSON.parse(String(opciones?.body)).eventos)
+  expect(eventos).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ tipo: 'PANTALLA_VISTA', capsulaId: 'intro' }),
+      expect.objectContaining({ tipo: 'RESPUESTA_PREGUNTA', preguntaId: 'libre', ids: ['x'] }),
+      expect.objectContaining({
+        tipo: 'RESPUESTA_PREGUNTA',
+        preguntaId: 'segunda',
+        ids: ['lentes'],
       }),
-    }),
+    ]),
   )
+  expect(
+    new Set(eventos.filter(({ preguntaId }) => preguntaId === 'libre').map(({ clave }) => clave))
+      .size,
+  ).toBe(1)
+  // HU-55: desde el cierre se pide ver el detalle de la nota y se cierra el reproductor.
+  fireEvent.click(dentro.getByRole('button', { name: 'Ver el detalle de mi nota' }))
+  expect(verResultado).toHaveBeenCalledOnce()
+  expect(cerrar).toHaveBeenCalledOnce()
 })
 
 test('un intento nuevo no carga las respuestas ni los juegos de la evaluación anterior', async () => {
@@ -313,6 +335,33 @@ test('un intento nuevo no carga las respuestas ni los juegos de la evaluación a
   expect(screen.getByRole('progressbar')).toHaveProperty('value', 0)
   expect(screen.getByRole('button', { name: 'Finalizar curso' })).toHaveProperty('disabled', true)
   expect(localStorage.getItem(anterior)).toContain('juego')
+})
+
+test('HU-54: mientras corre la espera entre intentos avisa desde cuándo y no deja empezar otro', async () => {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+    id: 'qa',
+    email: null,
+    username: 'qa',
+    role: 'TRABAJADOR',
+    tenantId: 'empresa',
+    companySubdomain: null,
+    debeCambiarPassword: false,
+  })
+  const desde = new Date(Date.now() + 5 * 3_600_000).toISOString()
+  vi.mocked(apiFetch).mockImplementation(async (path) => {
+    if (path.endsWith('/capsulas'))
+      return Response.json({
+        titulo: 'Curso de prueba',
+        versionRecorrido: '1:1',
+        puedeReintentar: true,
+        reintentarDesde: desde,
+        capsulas: [{ id: 'juego', titulo: 'Ordenar', tipo: 'JUEGO' }],
+      })
+    throw new Error(path)
+  })
+  render(<CapsulasCapacitacionModal capacitacion={{ id: 'curso' }} onCerrar={vi.fn()} />)
+  expect(await screen.findByText(/Podrás empezar un nuevo intento desde el/)).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Empezar un nuevo intento' })).toBeNull()
 })
 
 test('HU-47: en otro dispositivo retoma desde el punto del servidor y guarda cada 10 s y al salir', async () => {
@@ -501,3 +550,71 @@ test.each([
     expect(dentro.queryByRole('link', { name: 'Ver certificado' })).toBeNull()
   },
 )
+
+test('HU-47 (DEF-166): el minijuego a medio responder se retoma al reabrir en otro dispositivo', async () => {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue({
+    id: 'qa',
+    email: null,
+    username: 'qa',
+    role: 'TRABAJADOR',
+    tenantId: 'empresa',
+    companySubdomain: null,
+    debeCambiarPassword: false,
+  })
+  const REV = '00000000-0000-4000-8000-0000000000aa'
+  const juegoPayload = {
+    templateId: 'true_false',
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {
+      segundos: 30,
+      opciones: [
+        { id: 'v', texto: 'Verdadero' },
+        { id: 'f', texto: 'Falso' },
+      ],
+      items: [
+        { id: 'p1', texto: 'Primera', opcionesIds: ['v', 'f'] },
+        { id: 'p2', texto: 'Segunda', opcionesIds: ['v', 'f'] },
+      ],
+    },
+  }
+  let puntoGuardado: unknown
+  vi.mocked(apiFetch).mockImplementation(async (path, init) => {
+    if (path.endsWith('/capsulas'))
+      return Response.json({
+        id: 'curso',
+        titulo: 'Curso',
+        versionRecorrido: '1:1',
+        opcionesReproductor: { permitirRetroceder: true, permitirRepetirJuegos: false },
+        ...(puntoGuardado ? { puntoGuardado } : {}),
+        capsulas: [{ id: 'juego', titulo: 'Decisiones', tipo: 'JUEGO' }],
+      })
+    if (path.endsWith('/juego')) return Response.json({ revisionId: REV, payload: juegoPayload })
+    if (path.endsWith('/avance')) {
+      const { eventos, ...punto } = JSON.parse(String(init?.body))
+      void eventos
+      puntoGuardado = punto
+      return Response.json({ guardado: true, guardadoEn: new Date().toISOString() })
+    }
+    throw new Error(String(path))
+  })
+  const curso = { id: 'curso' }
+  const cerrar = vi.fn()
+  const { rerender } = render(<CapsulasCapacitacionModal capacitacion={curso} onCerrar={cerrar} />)
+
+  // Responde la primera pregunta: avanza a la segunda.
+  fireEvent.click(await screen.findByText('Verdadero'))
+  fireEvent.click(screen.getByRole('button', { name: 'Confirmar respuesta' }))
+  await waitFor(() => expect(screen.getByText('Pregunta 2 de 2')).toBeTruthy())
+
+  // Cierra el reproductor: el borrador llega al servidor.
+  rerender(<CapsulasCapacitacionModal capacitacion={null} onCerrar={cerrar} />)
+  await waitFor(() => expect(puntoGuardado).toBeTruthy())
+
+  // Otro dispositivo no tiene copia local: solo cuenta el punto del servidor (CA2).
+  localStorage.clear()
+
+  // Reabre: retoma en la pregunta 2, no vuelve a la pregunta 1.
+  rerender(<CapsulasCapacitacionModal capacitacion={curso} onCerrar={cerrar} />)
+  await waitFor(() => expect(screen.getByText('Pregunta 2 de 2')).toBeTruthy())
+})

@@ -79,16 +79,39 @@ test('DEF-42: en pantallas de alta densidad se puede ampliar al menos al 200 %',
   assert.ok(z.zoomMaximo(1100, 2, 5120) > 2)
 })
 
-test('DEF-17 sigue: nunca amplía más de lo que la imagen muestra nítido', () => {
-  // PC 1920 ×1 con la imagen de 2560 (render anterior): 150 %, igual que en la R2.
-  assert.equal(Math.round(z.zoomMaximo(1700, 1, 2560, 2560) * 100), 151)
-  // La tolerancia del 200 % solo aplica si el faltante es menor al 10 %.
-  assert.equal(z.zoomMaximo(1422, 2, 5120), 2)
-  assert.ok(z.zoomMaximo(1600, 2, 5120) < 2)
-  // Render anterior (solo hasta 2560) en pantalla densa: no se estira.
-  assert.equal(z.zoomMaximo(1422, 2, 2560, 2560), 1)
+test('DEF-17 sigue: por encima del 200 % no amplía más de lo que la imagen muestra nítido', () => {
+  // PC 1920 ×1 con la imagen de 2560 (render anterior): el nítido (150 %) queda bajo
+  // el suelo del 200 %, que es el mínimo que el visor siempre ofrece.
+  assert.equal(z.zoomMaximo(1700, 1, 2560, 2560), z.ZOOM_GARANTIZADO)
+  // Por encima del 200 % manda el nítido: con 5120 en un escenario angosto, más zoom…
+  assert.ok(z.zoomMaximo(1100, 2, 5120) > 2)
+  // …y a igual densidad, un escenario más ancho da menos.
+  assert.ok(z.zoomMaximo(1100, 2, 5120) > z.zoomMaximo(1300, 2, 5120))
   // Celular 375 ×3 con 5120: tope absoluto respetado.
   assert.ok(z.zoomMaximo(340, 3, 5120) <= z.ZOOM_MAX)
+})
+
+test('DEF-42 (CP-822): el visor nunca queda bloqueado en 100 % sin la versión de 5120 px', () => {
+  // El caso del reporte: laptop retina a pantalla completa y una página que solo
+  // tiene la de 2560 (documento de 101 páginas, o material anterior a DEF-42).
+  // Antes el máximo caía a 1 y el botón de acercar quedaba desactivado.
+  assert.equal(z.zoomMaximo(1422, 2, 2560, 2560), z.ZOOM_GARANTIZADO)
+  assert.ok(z.zoomMaximo(1422, 2, 2560, 2560) > z.ZOOM_MIN)
+  // Monitor 4K ×2, donde el nítido es aún más bajo: sigue pudiendo ampliar.
+  assert.ok(z.zoomMaximo(1900, 2, 2560, 2560) >= z.ZOOM_GARANTIZADO)
+  // Con la de 5120 el máximo es el real, mayor que el suelo.
+  assert.ok(z.zoomMaximo(1100, 2, 5120) > z.zoomMaximo(1100, 2, 2560, 2560))
+  // Sin diapositiva medida todavía no se amplía.
+  assert.equal(z.zoomMaximo(0, 2, 5120), z.ZOOM_MIN)
+})
+
+test('DEF-42: una página sin la versión densa usa la de 2560 y la que sí la tiene usa 5120', () => {
+  // Las URLs firmadas mandan: el servidor solo firma 5120 en las páginas que la tienen.
+  assert.deepEqual(z.anchosDisponibles({ 480: 'a', 1280: 'b', 2560: 'c' }, 2560), [480, 1280, 2560])
+  assert.deepEqual(
+    z.anchosDisponibles({ 480: 'a', 1280: 'b', 2560: 'c', 5120: 'd' }, 5120),
+    [480, 1280, 2560, 5120],
+  )
 })
 
 test('DEF-42: anchos disponibles según URLs firmadas o el tamaño de la hoja', () => {

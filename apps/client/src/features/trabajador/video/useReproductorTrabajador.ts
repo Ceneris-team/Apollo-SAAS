@@ -60,6 +60,8 @@ export function useReproductorTrabajador({
   /** Cargas del archivo: al renovar la fuente (firma nueva) se retoma donde iba. */
   const cargasRef = useRef(0)
   const iniciadoRef = useRef(false)
+  /** Ya se avisó al servidor que empezó a reproducir: su reloj del avance está en marcha. */
+  const relojRef = useRef(false)
   /** El video lo pausó el reproductor por falta de guardado (se reanuda al guardar). */
   const pausadoPorGuardadoRef = useRef(false)
 
@@ -90,8 +92,13 @@ export function useReproductorTrabajador({
     [],
   )
 
+  /**
+   * `arrancar`: reporte sin avance al empezar a reproducir. El servidor solo
+   * reconoce lo que cabe en el tiempo real desde su primer reporte (APO-409):
+   * sin él, el primer reporte con avance sería rechazado.
+   */
   const enviar = useCallback(
-    async (salida = false) => {
+    async (salida = false, arrancar = false) => {
       if (!registraRef.current || completadaRef.current || !fragmento) {
         pausadoPorGuardadoRef.current = false
         setEsperandoGuardado(false)
@@ -99,7 +106,7 @@ export function useReproductorTrabajador({
         return
       }
       const segundo = redondear(Math.min(maximoRef.current, fragmento.finSeg))
-      if (segundo <= enviadoRef.current) {
+      if (segundo <= enviadoRef.current && !arrancar) {
         setReintentando(false)
         return
       }
@@ -262,6 +269,10 @@ export function useReproductorTrabajador({
       }
       lecturaRef.current = leer()
       if (v.currentTime >= fragmento.finSeg - 0.05) v.currentTime = fragmento.inicioSeg
+      if (!relojRef.current) {
+        relojRef.current = true
+        void enviar(false, true)
+      }
     }
     const sinMenu = (e: Event) => e.preventDefault()
     const alSalir = () => void enviar(true)
@@ -291,6 +302,9 @@ export function useReproductorTrabajador({
       v.removeEventListener('contextmenu', sinMenu)
       window.removeEventListener('pagehide', alSalir)
       document.removeEventListener('visibilitychange', alOcultar)
+      // DEF-165: al cerrar el reproductor (desmontar o cambiar de sección) sin que
+      // haya salido la página, se guarda el último segundo visto antes de irse.
+      void enviar(true)
     }
   }, [ref, activo, fragmento, inicial, enviar, fijarMaximo, debeEsperar])
 

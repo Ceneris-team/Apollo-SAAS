@@ -100,9 +100,13 @@ describe('CrearUsuarioDto', () => {
     expect(errores(valido)).toEqual([]);
   });
 
-  it('exige DNI para las altas', () => {
+  it('valida DNI y carné de extranjería según el tipo', () => {
     expect(errores({ ...valido, numeroDocumento: undefined })).toContain('numeroDocumento');
-    expect(errores({ ...valido, tipoDocumento: 'CE' })).toContain('tipoDocumento');
+    expect(errores({ ...valido, tipoDocumento: 'CE' })).toContain('numeroDocumento');
+    expect(errores({ ...valido, tipoDocumento: 'CE', numeroDocumento: '001234567' })).toEqual([]);
+    expect(errores({ ...valido, tipoDocumento: 'CE', numeroDocumento: '1234567890123' })).toContain(
+      'numeroDocumento',
+    );
   });
 
   it('no permite crear SUPERADMIN ni ADMINISTRADOR_EMPRESA', () => {
@@ -259,14 +263,17 @@ describe('UsuariosService.crear', () => {
     ).rejects.toThrow(BadRequestException);
   });
 
-  it('rechaza altas con carné de extranjería', async () => {
-    await expect(
-      service.crear('emp1', {
-        ...valido,
-        tipoDocumento: 'CE',
-        numeroDocumento: '001234567',
+  it('registra altas con carné de extranjería y conserva los ceros', async () => {
+    await service.crear('emp1', {
+      ...valido,
+      tipoDocumento: 'CE',
+      numeroDocumento: '001234567',
+    });
+    expect(prisma.usuario.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ tipoDocumento: 'CE', numeroDocumento: '001234567' }),
       }),
-    ).rejects.toThrow(BadRequestException);
+    );
   });
 
   it('rechaza una sede de otra empresa', async () => {
@@ -348,6 +355,27 @@ describe('DEF-27: edición del DNI', () => {
       perfil: new PerfilService(prisma as never),
     };
   }
+
+  it('permite editar un CE válido y rechaza CE fuera de longitud o dos documentos', async () => {
+    const { service, perfil } = contexto();
+    const ce = '001234567';
+    expect(validateSync(plainToInstance(EditarUsuarioDto, { ce }))).toEqual([]);
+    expect(validateSync(plainToInstance(EditarUsuarioDto, { ce: '12345678' }))).toContainEqual(
+      expect.objectContaining({ property: 'ce' }),
+    );
+    await expect(
+      service.editar('empresa', 'usuario', {
+        ce,
+        dni: '12345678',
+        numeroDocumentoAnterior: '12345678',
+      }),
+    ).rejects.toThrow(BadRequestException);
+    await service.editar('empresa', 'usuario', { ce, numeroDocumentoAnterior: '12345678' });
+    await expect(perfil.obtener('usuario')).resolves.toMatchObject({
+      tipoDocumento: 'CE',
+      numeroDocumento: ce,
+    });
+  });
 
   it.each(['12345678', null])(
     'CP-293: muestra el nuevo DNI en el perfil si antes tenía %p',

@@ -12,6 +12,7 @@ import {
   porcentaje,
   puedeContinuar,
   urgenciaDe,
+  reintentoDisponibleDesde,
   type Estado,
 } from './politica';
 import { videosConPreguntasPendientes } from './preguntas-video';
@@ -160,11 +161,14 @@ export class MisCapacitacionesService {
               },
             }
           : {}),
-        ...(avance?.certificadoCodigo
-          ? { certificadoCodigo: avance.certificadoCodigo }
-          : estado === 'APROBADA' || avance?.certificadoGanadoEn
-            ? { certificadoRetenido: true }
-            : {}),
+        // HU-62: o el código del certificado emitido, o la marca de que quedó
+        // retenido esperando la identidad. `undefined` no se serializa, así que
+        // el cuerpo de la respuesta no cambia, pero el tipo sí los declara.
+        certificadoCodigo: avance?.certificadoCodigo ?? undefined,
+        certificadoRetenido:
+          !avance?.certificadoCodigo && (estado === 'APROBADA' || avance?.certificadoGanadoEn)
+            ? (true as const)
+            : undefined,
         ...(avance?.completadoEn ? { completadoEn: avance.completadoEn.toISOString() } : {}),
         historial,
         // HU-16: solo cuentan como obligatorias las del puesto actual.
@@ -282,6 +286,7 @@ export class MisCapacitacionesService {
         versionPreguntas: true,
         notaMinima: true,
         intentos: true,
+        esperaIntentosHoras: true,
         preguntasEvaluacion: true,
         avances: {
           where: { usuarioId: s.id },
@@ -351,6 +356,10 @@ export class MisCapacitacionesService {
           videosConPreguntasPendientes(this.db, s.id, capacitacionId, intento),
         ])
       : [[], new Set<string>()];
+    const reintentarDesde = reintentoDisponibleDesde(
+      avance?.completadoEn,
+      curso.esperaIntentosHoras ?? 0,
+    );
     const videosCompletados = vistos
       .map(({ capsulaId }) => capsulaId)
       .filter((id) => !conPendientes.has(id));
@@ -379,7 +388,11 @@ export class MisCapacitacionesService {
       ...(avance?.completadoEn &&
       (avance.mejorNota ?? -1) < curso.notaMinima &&
       avance.intentosUsados < curso.intentos
-        ? { puedeReintentar: true }
+        ? {
+            puedeReintentar: true,
+            // HU-54: mientras corre la espera, desde cuándo podrá empezar otro intento.
+            ...(reintentarDesde ? { reintentarDesde: reintentarDesde.toISOString() } : {}),
+          }
         : {}),
       ...(juegosCompletados.length ? { juegosCompletados } : {}),
       ...(puntoGuardado ? { puntoGuardado } : {}),

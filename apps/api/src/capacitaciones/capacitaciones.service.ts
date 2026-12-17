@@ -7,7 +7,7 @@ import {
 import type { CrearCapacitacion } from '@apollo/schemas';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsuarioSesion } from '../auth/decoradores';
-import { ESTADOS_EDITABLES } from './acceso';
+import { ESTADOS_EDITABLES, filtroCapacitacion } from './acceso';
 @Injectable()
 export class CapacitacionesService {
   constructor(private readonly prisma: PrismaService) {}
@@ -75,21 +75,64 @@ export class CapacitacionesService {
     });
   }
 
-  /** HU-53: `preguntasEvaluacion` sin enviar no cambia; null vuelve a «todas». */
+  /**
+   * HU-12 (CA1) / DEF-167: el creador corrige los datos de la ficha (título,
+   * descripción, categoría y duración) mientras la capacitación sea editable.
+   * El supervisor solo toca las que creó (lo aplica `filtroCapacitacion`).
+   */
+  async editar(
+    sesion: UsuarioSesion,
+    id: string,
+    dto: {
+      titulo: string;
+      descripcion: string;
+      categoria: string;
+      duracionMinutos: number;
+    },
+  ) {
+    const where = filtroCapacitacion(sesion, id);
+    const data = {
+      titulo: dto.titulo,
+      descripcion: dto.descripcion,
+      categoria: dto.categoria,
+      duracionMinutos: dto.duracionMinutos,
+    };
+    const actualizado = await this.prisma.capacitacion.updateMany({
+      where: { ...where, estado: { in: [...ESTADOS_EDITABLES] } },
+      data,
+    });
+    if (actualizado.count) return data;
+    if (!(await this.prisma.capacitacion.findFirst({ where, select: { id: true } })))
+      throw new NotFoundException('No se encontró la capacitación.');
+    throw new ConflictException('Solo puedes editar capacitaciones en borrador u observadas.');
+  }
+
+  /**
+   * HU-53: `preguntasEvaluacion` sin enviar no cambia; null vuelve a «todas».
+   * HU-54: `intentos` y `esperaIntentosHoras` sin enviar no cambian.
+   */
   async evaluar(
     sesion: UsuarioSesion,
     id: string,
     notaMinima: number,
     preguntasEvaluacion?: number | null,
+    reintentos: { intentos?: number; esperaIntentosHoras?: number } = {},
   ) {
     if (sesion.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
     const where = { id, empresaId: this.empresa(sesion) };
+    const data = {
+      notaMinima,
+      ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}),
+      ...(reintentos.intentos !== undefined ? { intentos: reintentos.intentos } : {}),
+      ...(reintentos.esperaIntentosHoras !== undefined
+        ? { esperaIntentosHoras: reintentos.esperaIntentosHoras }
+        : {}),
+    };
     const actualizado = await this.prisma.capacitacion.updateMany({
       where: { ...where, estado: { in: [...ESTADOS_EDITABLES] } },
-      data: { notaMinima, ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}) },
+      data,
     });
-    if (actualizado.count)
-      return { notaMinima, ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}) };
+    if (actualizado.count) return data;
     if (!(await this.prisma.capacitacion.findFirst({ where, select: { id: true } })))
       throw new NotFoundException('No se encontró la capacitación.');
     throw new ConflictException(

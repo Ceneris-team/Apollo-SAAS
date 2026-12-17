@@ -8,9 +8,11 @@ import {
   Eye,
   FileUp,
   Layers,
+  Pencil,
   Play,
   Plus,
   Settings,
+  Table2,
 } from 'lucide-react'
 import type {
   CapacitacionDto,
@@ -43,6 +45,11 @@ const inicial = {
   intentos: '1',
 }
 type Campo = keyof typeof inicial
+// HU-12 (CA1) / DEF-167: la ficha solo deja corregir estos datos; nota e intentos
+// se gestionan en Configuración.
+const CAMPOS_EDITABLES = ['titulo', 'descripcion', 'categoria', 'duracionMinutos'] as const
+// Estados en los que el creador todavía puede corregir la ficha.
+const EDITABLE_ESTADOS: ReadonlyArray<CapacitacionDto['estado']> = ['DRAFT', 'OBSERVED']
 const etiquetas: Record<Campo, string> = {
   titulo: 'Título',
   descripcion: 'Descripción',
@@ -67,6 +74,8 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
   const [items, setItems] = useState<CapacitacionDto[]>([])
   const [cargando, setCargando] = useState(true)
   const [abierto, setAbierto] = useState(false)
+  // DEF-167: capacitación en edición (null = alta nueva).
+  const [editando, setEditando] = useState<CapacitacionDto | null>(null)
   const [datos, setDatos] = useState(inicial)
   const [errores, setErrores] = useState<Partial<Record<Campo, string>>>({})
   const [error, setError] = useState('')
@@ -195,16 +204,24 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
     event.preventDefault()
     if (enviando.current) return
     const fallos: Partial<Record<Campo, string>> = {}
-    for (const campo of Object.keys(inicial) as Campo[]) {
+    // DEF-167: al editar la ficha solo se validan y envían los datos editables.
+    const campos: ReadonlyArray<Campo> = editando
+      ? CAMPOS_EDITABLES
+      : (Object.keys(inicial) as Campo[])
+    for (const campo of campos) {
       if (!datos[campo].trim()) fallos[campo] = 'Este campo es obligatorio'
     }
-    for (const campo of ['duracionMinutos', 'intentos'] as const) {
+    const enteros: ReadonlyArray<Campo> = editando
+      ? ['duracionMinutos']
+      : ['duracionMinutos', 'intentos']
+    for (const campo of enteros) {
       const valor = Number(datos[campo])
       if (!fallos[campo] && (!Number.isInteger(valor) || valor < 1 || valor > 2147483647))
         fallos[campo] = 'Ingresa un número entero mayor que cero'
     }
     const nota = Number(datos.notaMinima)
     if (
+      !editando &&
       !fallos.notaMinima &&
       (!Number.isFinite(nota) ||
         nota < 0 ||
@@ -223,15 +240,37 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
     setGuardando(true)
     setError('')
     setExito('')
-    const cuerpo: CrearCapacitacionRequestDto = {
-      titulo: datos.titulo.trim(),
-      descripcion: datos.descripcion.trim(),
-      categoria: datos.categoria.trim(),
-      duracionMinutos: Number(datos.duracionMinutos),
-      notaMinima: nota,
-      intentos: Number(datos.intentos),
-    }
     try {
+      if (editando) {
+        // DEF-167: corrige los datos de la ficha de una capacitación editable.
+        const cambios = {
+          titulo: datos.titulo.trim(),
+          descripcion: datos.descripcion.trim(),
+          categoria: datos.categoria.trim(),
+          duracionMinutos: Number(datos.duracionMinutos),
+        }
+        await leer(
+          await apiFetch(`/api/capacitaciones/${editando.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cambios),
+          }),
+        )
+        setItems((actual) => actual.map((i) => (i.id === editando.id ? { ...i, ...cambios } : i)))
+        setAbierto(false)
+        setEditando(null)
+        setDatos(inicial)
+        setExito('Capacitación actualizada: ' + cambios.titulo)
+        return
+      }
+      const cuerpo: CrearCapacitacionRequestDto = {
+        titulo: datos.titulo.trim(),
+        descripcion: datos.descripcion.trim(),
+        categoria: datos.categoria.trim(),
+        duracionMinutos: Number(datos.duracionMinutos),
+        notaMinima: nota,
+        intentos: Number(datos.intentos),
+      }
       const creada = await leer<CapacitacionDto>(
         await apiFetch('/api/capacitaciones', {
           method: 'POST',
@@ -264,28 +303,42 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
     >
       <TituloPagina titulo={asistida ? 'Contenido IA' : 'Capacitaciones'} />
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-[14px] text-ds-text-secondary">
-            {asistida
-              ? 'Genera una ficha de capacitación, revísala y guárdala como borrador.'
-              : sesion.role === 'SUPERVISOR'
-                ? 'Crea tus capacitaciones y envíalas a revisión del administrador para publicarlas.'
-                : 'Gestiona las capacitaciones de tu empresa.'}
-          </p>
-        </div>
-        {!abierto && !propuesta && (
-          <Button
-            disabled={cargando || Boolean(generandoPrevia)}
-            onClick={() => {
-              setAbierto(true)
-              setPropuesta(undefined)
-              setExito('')
-              setErrores({})
-            }}
-          >
-            <Plus aria-hidden />
-            {asistida ? 'Crear manualmente' : 'Nueva capacitación'}
-          </Button>
+        {(asistida || sesion.role === 'SUPERVISOR') && (
+          <div className="min-w-0">
+            <p className="text-[14px] text-ds-text-secondary">
+              {asistida
+                ? 'Genera una ficha de capacitación, revísala y guárdala como borrador.'
+                : 'Crea tus capacitaciones y envíalas a revisión del administrador para publicarlas.'}
+            </p>
+          </div>
+        )}
+        {((administrador && !asistida) || (!abierto && !propuesta)) && (
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+            {administrador && !asistida && (
+              <Button asChild variante="outline">
+                <a href="/admin/capacitaciones/matriz-puestos">
+                  <Table2 aria-hidden />
+                  Asignar por puesto
+                </a>
+              </Button>
+            )}
+            {!abierto && !propuesta && (
+              <Button
+                disabled={cargando || Boolean(generandoPrevia)}
+                onClick={() => {
+                  setAbierto(true)
+                  setEditando(null)
+                  setDatos(inicial)
+                  setPropuesta(undefined)
+                  setExito('')
+                  setErrores({})
+                }}
+              >
+                <Plus aria-hidden />
+                {asistida ? 'Crear manualmente' : 'Nueva capacitación'}
+              </Button>
+            )}
+          </div>
         )}
       </div>
       {error && <Alerta>{error}</Alerta>}
@@ -391,14 +444,18 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
               <BookOpen />
             </Mosaico>
             <div>
-              <h2 className="text-[17px] font-semibold text-ds-text">Nueva capacitación</h2>
+              <h2 className="text-[17px] font-semibold text-ds-text">
+                {editando ? 'Editar capacitación' : 'Nueva capacitación'}
+              </h2>
               <p className="mt-1 text-sm text-ds-text-secondary">
-                Todos los campos son obligatorios. Se guardará como Borrador.
+                {editando
+                  ? 'Corrige el título, la descripción, la categoría o la duración.'
+                  : 'Todos los campos son obligatorios. Se guardará como Borrador.'}
               </p>
             </div>
           </div>
           <fieldset disabled={guardando} className="grid gap-5 md:grid-cols-2">
-            {(Object.keys(inicial) as Campo[]).map((campo) => (
+            {(editando ? CAMPOS_EDITABLES : (Object.keys(inicial) as Campo[])).map((campo) => (
               <Field
                 key={campo}
                 id={campo}
@@ -439,6 +496,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
               disabled={guardando}
               onClick={() => {
                 setAbierto(false)
+                setEditando(null)
                 setPropuesta(undefined)
                 setDatos(inicial)
                 setErrores({})
@@ -447,7 +505,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
               Cancelar
             </Button>
             <Button type="submit" cargando={guardando}>
-              {asistida ? 'Guardar borrador' : 'Crear'}
+              {editando ? 'Guardar cambios' : asistida ? 'Guardar borrador' : 'Crear'}
             </Button>
           </div>
         </form>
@@ -575,6 +633,31 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
                         <ActionMenu
                           etiqueta={`Acciones de ${item.titulo}`}
                           acciones={[
+                            ...(EDITABLE_ESTADOS.includes(item.estado)
+                              ? [
+                                  {
+                                    etiqueta: 'Editar datos',
+                                    icono: <Pencil />,
+                                    onSeleccionar: () => {
+                                      setEditando(item)
+                                      setDatos({
+                                        ...inicial,
+                                        titulo: item.titulo,
+                                        descripcion: item.descripcion,
+                                        categoria: item.categoria,
+                                        duracionMinutos: String(item.duracionMinutos),
+                                      })
+                                      setErrores({})
+                                      setError('')
+                                      setExito('')
+                                      setAbierto(true)
+                                      requestAnimationFrame(() =>
+                                        formulario.current?.scrollIntoView({ behavior: 'smooth' }),
+                                      )
+                                    },
+                                  },
+                                ]
+                              : []),
                             {
                               etiqueta: 'Configuración',
                               icono: <Settings />,

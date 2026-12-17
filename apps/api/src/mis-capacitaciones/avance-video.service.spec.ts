@@ -26,6 +26,7 @@ describe('HU45: avance del video del trabajador', () => {
     segundo_maximo: number;
     ultimo_reporte_en: Date | null;
     completada_en: Date | null;
+    saldo_seg?: number;
   } | null;
   /** Respuesta de la consulta «asignada hoy» (puesto actual o asignación directa). */
   let vigente: { id: string } | null;
@@ -47,7 +48,11 @@ describe('HU45: avance del video del trabajador', () => {
     avanceCapsula: { findUnique: jest.fn() },
     pregunta: { findMany: jest.fn() },
     eventoAprendizaje: { findMany: jest.fn(), create: jest.fn() },
-    $transaction: jest.fn((fn: (t: typeof tx) => unknown) =>
+    intentoManipulacion: { create: jest.fn() },
+    // El servicio también usa usuario/historialPuesto/capacitacion/capsula dentro de
+    // la transacción (contextoVideoTrabajador): el cliente los expone desde `db` para
+    // que las aserciones sobre esos mocks sigan viendo las llamadas.
+    $transaction: jest.fn((fn: (t: Record<string, unknown>) => unknown) =>
       fn({
         usuario: db.usuario,
         historialPuesto: db.historialPuesto,
@@ -82,7 +87,8 @@ describe('HU45: avance del video del trabajador', () => {
     db.pregunta.findMany.mockResolvedValue([]);
     db.eventoAprendizaje.findMany.mockResolvedValue([]);
     fila = { segundo_maximo: 100, ultimo_reporte_en: t0, completada_en: null };
-    tx.$queryRaw.mockImplementation(() => Promise.resolve(fila ? [fila] : []));
+    tx.$queryRaw.mockImplementation(() => Promise.resolve(fila ? [{ saldo_seg: 2, ...fila }] : []));
+    db.intentoManipulacion.create.mockResolvedValue({});
     tx.pregunta.findMany.mockResolvedValue([]);
     tx.eventoAprendizaje.findMany.mockResolvedValue([]);
     servicio = new AvanceVideoService(db as unknown as PrismaService);
@@ -174,13 +180,14 @@ describe('HU45: avance del video del trabajador', () => {
       });
       expect(tx.avanceCapsula.update).toHaveBeenCalledWith({
         where: { usuarioId_capsulaId: { usuarioId: sesion.id, capsulaId: CAPSULA } },
-        data: { ultimoReporteEn: mas(10), segundoMaximo: 110 },
+        // Saldo: 2 + 10 s × 1,1 − 10 s avanzados.
+        data: { ultimoReporteEn: mas(10), saldoSeg: expect.closeTo(3), segundoMaximo: 110 },
       });
       // No es el primer reporte: no toca el avance del curso.
       expect(tx.avanceCapacitacion.createMany).not.toHaveBeenCalled();
     });
 
-    it('CA2: rechaza con 422 un salto que no cabe en el tiempo real y no guarda nada', async () => {
+    it('CA2: rechaza con 422 un salto que no cabe en el tiempo real y no reconoce avance', async () => {
       const error = await servicio
         .registrar(sesion, CURSO, CAPSULA, 610, mas(10))
         .catch((e: unknown) => e);
@@ -188,12 +195,57 @@ describe('HU45: avance del video del trabajador', () => {
       expect((error as UnprocessableEntityException).getResponse()).toEqual(
         expect.objectContaining({ segundoMaximo: 100 }),
       );
-      expect(tx.avanceCapsula.update).not.toHaveBeenCalled();
+      // Solo avanza el reloj del saldo: ni máximo, ni completada, ni evento.
+      expect(tx.avanceCapsula.update).toHaveBeenCalledWith({
+        where: { usuarioId_capsulaId: { usuarioId: sesion.id, capsulaId: CAPSULA } },
+        data: { ultimoReporteEn: mas(10), saldoSeg: expect.closeTo(13) },
+      });
+      expect(tx.eventoAprendizaje.create).not.toHaveBeenCalled();
+    });
+
+    it('APO-411 (DEF-156, CP-797): el salto rechazado queda en la auditoría', async () => {
+      await servicio.registrar(sesion, CURSO, CAPSULA, 610, mas(10)).catch(() => undefined);
+      expect(db.intentoManipulacion.create).toHaveBeenCalledWith({
+        data: {
+          empresaId: 'empresa',
+          usuarioId: sesion.id,
+          capacitacionId: CURSO,
+          capsulaId: CAPSULA,
+          tipo: 'AVANCE_VIDEO',
+          valorEnviado: 610,
+          avanceValidado: 100,
+          ocurridoEn: mas(10),
+        },
+      });
+      // Se escribe con el cliente normal, fuera de la transacción que responde 422.
+      expect(tx).not.toHaveProperty('intentoManipulacion');
+    });
+
+    it('APO-411: si la auditoría falla, el rechazo se responde igual', async () => {
+      db.intentoManipulacion.create.mockRejectedValue(new Error('caída'));
+      await expect(servicio.registrar(sesion, CURSO, CAPSULA, 610, mas(10))).rejects.toBeInstanceOf(
+        UnprocessableEntityException,
+      );
+    });
+
+    it('DEF-85 (CP-787): el primer reporte no completa un video corto sin reproducirlo', async () => {
+      db.capsula.findFirst.mockResolvedValue({
+        tipo: 'VIDEO',
+        contenido: { inicioSeg: 0, finSeg: 20 },
+        material: { estado: 'LISTO' },
+      });
+      fila = { segundo_maximo: 0, ultimo_reporte_en: null, completada_en: null };
+      await expect(servicio.registrar(sesion, CURSO, CAPSULA, 20, t0)).rejects.toBeInstanceOf(
+        UnprocessableEntityException,
+      );
+      expect(tx.avanceCapsula.update.mock.calls[0][0].data).not.toHaveProperty('completadaEn');
+      expect(tx.avanceCapsula.update.mock.calls[0][0].data).not.toHaveProperty('segundoMaximo');
     });
 
     it('el primer reporte crea el registro y marca la capacitación como iniciada', async () => {
       fila = { segundo_maximo: 10, ultimo_reporte_en: null, completada_en: null };
-      await servicio.registrar(sesion, CURSO, CAPSULA, 20, t0);
+      // Sin reportes previos solo cabe la holgura de red (2 s).
+      await servicio.registrar(sesion, CURSO, CAPSULA, 12, t0);
       expect(tx.avanceCapsula.createMany).toHaveBeenCalledWith({
         data: [
           {
@@ -224,7 +276,12 @@ describe('HU45: avance del video del trabajador', () => {
       });
       expect(tx.avanceCapsula.update).toHaveBeenCalledWith(
         expect.objectContaining({
-          data: { ultimoReporteEn: mas(10), segundoMaximo: 610, completadaEn: mas(10) },
+          data: {
+            ultimoReporteEn: mas(10),
+            saldoSeg: expect.closeTo(3),
+            segundoMaximo: 610,
+            completadaEn: mas(10),
+          },
         }),
       );
     });

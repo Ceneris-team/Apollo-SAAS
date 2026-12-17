@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import { normalizeEvaluationContent, z } from '@apollo/schemas';
+import { idsEvaluacionRegistrada, z } from '@apollo/schemas';
 import { Publico, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import {
   asignacionesVigentes,
@@ -29,7 +29,17 @@ import { origenVerificacionCertificados, urlVerificacion } from '../certificados
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { recalcularNotaDesdeEvento } from './nota-eventos';
-import { videosConPreguntasPendientes } from './preguntas-video';
+import {
+  eleccionValida,
+  esCorrecta,
+  filtroIntento,
+  videosConPreguntasPendientes,
+} from './preguntas-video';
+import {
+  eventosRecorridoSchema,
+  opcionesPregunta,
+  registrarEventosRecorrido,
+} from './eventos-recorrido';
 import {
   ACTIVIDAD_EVALUACION,
   leerPesos,
@@ -43,6 +53,15 @@ import {
   sortearExamen,
   type ExamenFinal,
 } from './examen-final';
+import { fechaHoraPeru, reintentoDisponibleDesde } from './politica';
+
+/**
+ * HU-54: quién abre el intento nuevo. TRABAJADOR: reintenta tras desaprobar
+ * (respeta intentos y espera). REACTIVAR: el administrador reinicia el curso con
+ * todos los intentos. ADICIONAL: el administrador habilita un intento más a quien
+ * los agotó, conservando su mejor nota.
+ */
+type ModoReinicio = 'TRABAJADOR' | 'REACTIVAR' | 'ADICIONAL';
 
 const cierreSchema = z
   .object({
@@ -50,6 +69,7 @@ const cierreSchema = z
     intento: z.string().datetime().optional(),
     secciones: z.array(z.string().uuid()).max(1500),
     respuestas: z.record(z.string().uuid(), z.array(z.string().min(1).max(80)).min(1).max(24)),
+    eventos: eventosRecorridoSchema.optional(),
   })
   .strict();
 export const MSJ_VIDEOS_PENDIENTES = 'Aún faltan videos por ver completos.';
@@ -81,9 +101,7 @@ export const MSJ_PREGUNTAS_VIDEO_PENDIENTES = 'Aún faltan preguntas del video p
 export const MSJ_JUEGOS_PENDIENTES = 'Aún faltan minijuegos por completar.';
 export const MSJ_EXAMEN_PENDIENTE = 'Abre nuevamente la evaluación final para responderla.';
 const fallosSchema = z.object({ review: z.array(z.object({ itemId: z.string() })) });
-const opcionesSchema = z.array(
-  z.object({ id: z.string(), texto: z.string().optional(), correcta: z.boolean() }),
-);
+const opcionesSchema = opcionesPregunta;
 
 type CapsulaCurso = { id: string; tipo: string };
 
@@ -155,7 +173,7 @@ export class CierreCursoService {
 
   async reintentar(s: UsuarioSesion, cursoId: string) {
     if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
-    return this.reiniciar(this.db, s.empresaId, cursoId, s.id, false);
+    return this.reiniciar(this.db, s.empresaId, cursoId, s.id, 'TRABAJADOR');
   }
 
   private empresaGestionada(s: UsuarioSesion, empresaId?: string) {
@@ -166,7 +184,24 @@ export class CierreCursoService {
   }
 
   async reactivar(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
-    return this.reiniciar(this.db, this.empresaGestionada(s, empresaId), cursoId, usuarioId, true);
+    return this.reiniciar(
+      this.db,
+      this.empresaGestionada(s, empresaId),
+      cursoId,
+      usuarioId,
+      'REACTIVAR',
+    );
+  }
+
+  /** HU-54 CA2: un intento más para quien agotó los suyos sin aprobar. */
+  async habilitarIntento(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
+    return this.reiniciar(
+      this.db,
+      this.empresaGestionada(s, empresaId),
+      cursoId,
+      usuarioId,
+      'ADICIONAL',
+    );
   }
 
   async reemitir(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
@@ -374,8 +409,9 @@ export class CierreCursoService {
     empresaId: string,
     cursoId: string,
     usuarioId: string,
-    administrado: boolean,
+    modo: ModoReinicio,
   ) {
+    const administrado = modo === 'REACTIVAR';
     return db.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, usuarioId, cursoId);
       await bloquearCursoPublicado(tx, cursoId, empresaId);
@@ -392,7 +428,7 @@ export class CierreCursoService {
             estado: 'PUBLISHED',
             OR: asignacionesVigentes(empresaId, usuarioId, usuario.puestoId),
           },
-          select: { intentos: true, notaMinima: true },
+          select: { intentos: true, notaMinima: true, esperaIntentosHoras: true },
         }));
       if (!curso)
         throw new NotFoundException('El trabajador no tiene asignado este curso publicado.');
@@ -400,7 +436,8 @@ export class CierreCursoService {
       const where = { usuarioId_capacitacionId: identidad };
       if (administrado) await bloquearEmisionCertificados(tx, empresaId, usuarioId);
       const anterior = await tx.avanceCapacitacion.findUnique({ where });
-      if (!administrado) {
+      const ahora = new Date();
+      if (modo === 'TRABAJADOR') {
         if (!anterior?.completadoEn && anterior?.reiniciadoEn) return { disponible: true };
         if (
           !anterior?.completadoEn ||
@@ -408,8 +445,23 @@ export class CierreCursoService {
           anterior.intentosUsados >= curso.intentos
         )
           throw new ConflictException('Este curso no tiene otro intento disponible.');
+        // HU-54: la espera corre desde que terminó el intento desaprobado.
+        const desde = reintentoDisponibleDesde(
+          anterior.completadoEn,
+          curso.esperaIntentosHoras,
+          ahora,
+        );
+        if (desde)
+          throw new ConflictException(
+            `Podrás empezar otro intento desde el ${fechaHoraPeru(desde)}.`,
+          );
       }
-      const ahora = new Date();
+      if (modo === 'ADICIONAL') {
+        if (anterior?.aprobadoEn)
+          throw new ConflictException('El trabajador ya aprobó esta capacitación.');
+        if (!anterior || anterior.intentosUsados < curso.intentos)
+          throw new ConflictException('El trabajador aún tiene intentos disponibles.');
+      }
       // HU-53: el próximo intento evita las preguntas que el trabajador ya vio.
       const examenPrevio = examenSchema.safeParse(anterior?.examen);
       // Conserva el derecho al certificado al reiniciar el progreso del curso.
@@ -421,7 +473,8 @@ export class CierreCursoService {
         !anterior.certificadoGanadoEn;
       const cambios = {
         reiniciadoEn: ahora,
-        iniciadoEn: administrado ? null : ahora,
+        ...(modo === 'TRABAJADOR' ? { iniciadoEn: ahora } : {}),
+        ...(administrado ? { iniciadoEn: null } : {}),
         completadoEn: null,
         firmaCierre: null,
         capsulasCompletadas: 0,
@@ -433,6 +486,8 @@ export class CierreCursoService {
           ? { examenAnterior: examenPrevio.data.preguntas.map(({ id }) => id) }
           : {}),
         ...(administrado ? { intentosUsados: 0, mejorNota: null, aprobadoEn: null } : {}),
+        // HU-54 CA2: deja exactamente un intento libre, aunque luego bajaran el máximo.
+        ...(modo === 'ADICIONAL' ? { intentosUsados: curso.intentos - 1 } : {}),
         ...(guardarCertificadoGanado
           ? { certificadoGanadoEn: anterior.aprobadoEn, certificadoGanadoNota: anterior.mejorNota }
           : {}),
@@ -564,13 +619,14 @@ export class CierreCursoService {
           pesosNota: true,
           redondeoNota: true,
           intentos: true,
+          esperaIntentosHoras: true,
           capsulas: {
             orderBy: [{ orden: 'asc' }, { id: 'asc' }],
             select: { id: true, tipo: true, contenido: true },
           },
           preguntas: {
             orderBy: [{ orden: 'asc' }, { id: 'asc' }],
-            select: { id: true, capsulaId: true, tipo: true, opciones: true },
+            select: { id: true, capsulaId: true, tipo: true, opciones: true, enunciado: true },
           },
         },
       });
@@ -614,6 +670,25 @@ export class CierreCursoService {
         throw new ConflictException('El intento cambió. Abre nuevamente la capacitación.');
       if (`${curso.versionCapsulas}:${curso.versionPreguntas}` !== entrada.data.version)
         throw new ConflictException('El recorrido cambió. Abre nuevamente la capacitación.');
+      if (anterior?.completadoEn && anterior.firmaCierre && anterior.mejorNota !== null) {
+        const reintentarDesde = reintentoDisponibleDesde(
+          anterior.completadoEn,
+          curso.esperaIntentosHoras,
+        );
+        return {
+          nota: anterior.mejorNota,
+          aprobada: false,
+          codigo: null,
+          ...(anterior.intentosUsados < curso.intentos
+            ? {
+                puedeReintentar: true,
+                ...(reintentarDesde ? { reintentarDesde: reintentarDesde.toISOString() } : {}),
+              }
+            : {}),
+        };
+      }
+      if (anterior?.completadoEn || (anterior?.intentosUsados ?? 0) >= curso.intentos)
+        throw new ConflictException('Ya usaste los intentos de esta capacitación.');
       if (!curso.capsulas.length) throw new ConflictException('La capacitación no tiene cápsulas.');
       const intentos = await actividadesVerificadas(
         tx,
@@ -638,16 +713,29 @@ export class CierreCursoService {
         ...curso.preguntas.filter(({ capsulaId }) => capsulaId),
         ...(examen?.preguntas ?? []).map(({ id }) => sueltas.get(id)!),
       ];
+      const ahora = new Date();
+      const version = entrada.data.version;
+      const intentoDesde = anterior?.reiniciadoEn;
+      const empresaId = s.empresaId!;
+      const contexto = {
+        ...identidad,
+        empresaId,
+        version,
+        intentoDesde,
+        versionPreguntas: curso.versionPreguntas,
+        ahora,
+        capsulas: curso.capsulas,
+        preguntasExamen: (examen?.preguntas ?? []).map(({ id }) => sueltas.get(id)!),
+      };
+      await registrarEventosRecorrido(tx, entrada.data.eventos ?? [], contexto);
       const vistos = new Set(entrada.data.secciones);
       const aportes: (
         | { intentoJuegoId: string; capsulaId: string; aciertos: boolean[] }
-        | { preguntaId: string; opcionesElegidas: string[]; aciertos: boolean[] }
+        | { preguntaId: string; opcionesElegidas: string[]; aciertos: boolean[]; eventoId?: string }
       )[] = [];
-      const aciertos: boolean[][] = [];
       // HU-52: los mismos aciertos agrupados por actividad, para aplicar los pesos.
       const porActividad = new Map<string, boolean[]>();
       const sumar = (actividad: string, resultados: boolean[]) => {
-        aciertos.push(resultados);
         porActividad.set(actividad, [...(porActividad.get(actividad) ?? []), ...resultados]);
       };
 
@@ -661,21 +749,18 @@ export class CierreCursoService {
         const intento = intentos.find(({ revision }) => revision.capsulaId === capsula.id);
         if (!intento) throw new ConflictException(MSJ_JUEGOS_PENDIENTES);
         registro.push(intento.id);
-        const juego = normalizeEvaluationContent(intento.revision.contenido);
-        if (juego.templateId === 'document_viewer') continue;
+        const elementos = idsEvaluacionRegistrada(intento.revision.contenido);
+        if (!elementos) continue;
         const fallos = new Set(
           fallosSchema.parse(intento.resultado).review.map(({ itemId }) => itemId),
         );
-        const elementos = 'steps' in juego.data ? juego.data.steps : juego.data.items;
+        const resultados = elementos.map((id) => !fallos.has(id));
         aportes.push({
           intentoJuegoId: intento.id,
           capsulaId: capsula.id,
-          aciertos: elementos.map(({ id }) => !fallos.has(id)),
+          aciertos: resultados,
         });
-        sumar(
-          capsula.id,
-          elementos.map(({ id }) => !fallos.has(id)),
-        );
+        sumar(capsula.id, resultados);
       }
       // HU-46 (D1): las preguntas del video se califican con el primer intento que
       // registró el servidor en este intento del curso; lo que envíe el navegador no cuenta.
@@ -701,27 +786,100 @@ export class CierreCursoService {
             primeros.set(evento.preguntaId, evento.opcionesElegidas);
       if (delVideo.some(({ id }) => !primeros.has(id)))
         throw new ConflictException(MSJ_PREGUNTAS_VIDEO_PENDIENTES);
+      // Pantallas y evaluación final usan la última respuesta registrada para el intento.
+      const otras = evaluadas.filter(({ id }) => !primeros.has(id));
+      const ultimas = new Map<
+        string,
+        {
+          id: string;
+          opcionesElegidas: string[];
+          correcta: boolean;
+          versionada: boolean;
+        }
+      >();
+      if (otras.length) {
+        const respuestas = await tx.eventoAprendizaje.findMany({
+          where: {
+            ...identidad,
+            empresaId,
+            tipo: 'RESPUESTA_PREGUNTA',
+            ...filtroIntento(intentoDesde),
+            OR: [
+              {
+                versionPreguntas: curso.versionPreguntas,
+                preguntaId: { in: otras.map(({ id }) => id) },
+              },
+              {
+                versionPreguntas: 0,
+                preguntaId: { in: otras.filter(({ capsulaId }) => capsulaId).map(({ id }) => id) },
+              },
+            ],
+          },
+          orderBy: [{ ocurridoEn: 'desc' }, { numeroIntento: 'desc' }, { id: 'desc' }],
+          select: {
+            id: true,
+            preguntaId: true,
+            opcionesElegidas: true,
+            correcta: true,
+            datos: true,
+            versionPreguntas: true,
+          },
+        });
+        for (const respuesta of respuestas) {
+          if (!respuesta.preguntaId) continue;
+          const { datos } = respuesta;
+          const versionada =
+            !!datos && typeof datos === 'object' && !Array.isArray(datos) && 'version' in datos;
+          if (versionada && respuesta.versionPreguntas !== curso.versionPreguntas) continue;
+          const actual = ultimas.get(respuesta.preguntaId);
+          if (!actual || (versionada && !actual.versionada))
+            ultimas.set(respuesta.preguntaId, { ...respuesta, versionada });
+        }
+      }
       for (const pregunta of evaluadas) {
-        const ids = primeros.get(pregunta.id) ?? entrada.data.respuestas[pregunta.id];
+        const respuesta = ultimas.get(pregunta.id);
+        let ids = primeros.get(pregunta.id) ?? respuesta?.opcionesElegidas;
         const opciones = opcionesSchema.parse(pregunta.opciones);
-        if (
-          !ids ||
-          ids.length !== new Set(ids).size ||
-          (pregunta.tipo !== 'OPCION_MULTIPLE' && ids.length !== 1) ||
-          ids.some((id) => !opciones.some((opcion) => opcion.id === id))
-        )
+        let eventoId = respuesta?.id;
+        // Compatibilidad con evaluaciones iniciadas antes de que el reproductor enviara eventos.
+        // Solo se importa una respuesta de la evaluación si todavía no hay una en el servidor.
+        if (!ids && !pregunta.capsulaId) {
+          const anterior = entrada.data.respuestas[pregunta.id];
+          if (anterior && eleccionValida(pregunta.tipo, opciones, anterior)) {
+            ids = anterior;
+            eventoId = randomUUID();
+            await tx.eventoAprendizaje.create({
+              data: {
+                ...identidad,
+                empresaId,
+                id: eventoId,
+                tipo: 'RESPUESTA_PREGUNTA',
+                preguntaId: pregunta.id,
+                enunciado: pregunta.enunciado,
+                opcionesElegidas: [...ids].sort(),
+                correcta: esCorrecta(opciones, ids),
+                numeroIntento: 1,
+                versionPreguntas: curso.versionPreguntas,
+                ocurridoEn: ahora,
+                datos: {
+                  version,
+                  intento: entrada.data.intento ?? null,
+                  tipoPregunta: pregunta.tipo,
+                },
+              },
+            });
+          }
+        }
+        if (!ids || !eleccionValida(pregunta.tipo, opciones, ids))
           throw new ConflictException('Responde todas las preguntas antes de finalizar.');
-        const correctas = opciones.filter(({ correcta }) => correcta);
+        const correcta = respuesta?.versionada ? respuesta.correcta : esCorrecta(opciones, ids);
         aportes.push({
           preguntaId: pregunta.id,
           opcionesElegidas: [...ids].sort(),
-          aciertos: [
-            correctas.length === ids.length && correctas.every(({ id }) => ids.includes(id)),
-          ],
+          aciertos: [correcta],
+          ...(eventoId ? { eventoId } : {}),
         });
-        sumar(pregunta.capsulaId ?? ACTIVIDAD_EVALUACION, [
-          correctas.length === ids.length && correctas.every(({ id }) => ids.includes(id)),
-        ]);
+        sumar(pregunta.capsulaId ?? ACTIVIDAD_EVALUACION, [correcta]);
         registro.push([pregunta.id, [...ids].sort()]);
       }
       const firmaCierre = createHash('sha256').update(JSON.stringify(registro)).digest('hex');
@@ -740,12 +898,7 @@ export class CierreCursoService {
       };
       const mejorNota = recalcularNotaDesdeEvento(datos);
 
-      if (anterior?.firmaCierre === firmaCierre)
-        return { nota: mejorNota, aprobada: false, codigo: null };
-      if (anterior?.completadoEn || (anterior?.intentosUsados ?? 0) >= curso.intentos)
-        throw new ConflictException('Ya usaste los intentos de esta capacitación.');
       const aprobada = mejorNota >= curso.notaMinima;
-      const ahora = new Date();
       const aprobadoEn = aprobada ? (anterior?.aprobadoEn ?? ahora) : null;
       // HU-57: un certificado por trabajador y capacitación. Si ya tenía uno
       // (aprobó antes de una reactivación), se conserva tal cual (D4).
@@ -790,7 +943,7 @@ export class CierreCursoService {
           empresaId: s.empresaId!,
           tipo: 'CURSO_CALIFICADO',
           ocurridoEn: ahora,
-          datos,
+          datos: { ...datos, notaRegistrada: mejorNota },
         },
       });
       return {
@@ -798,24 +951,69 @@ export class CierreCursoService {
         aprobada,
         codigo,
         ...(aprobada && !codigo ? { certificadoRetenido: true } : {}),
-        ...(!aprobada && cambios.intentosUsados < curso.intentos ? { puedeReintentar: true } : {}),
+        ...(!aprobada && cambios.intentosUsados < curso.intentos
+          ? {
+              puedeReintentar: true,
+              // HU-54: cuándo podrá empezarlo si el curso pide esperar.
+              ...(curso.esperaIntentosHoras > 0
+                ? {
+                    reintentarDesde: new Date(
+                      ahora.getTime() + curso.esperaIntentosHoras * 3_600_000,
+                    ).toISOString(),
+                  }
+                : {}),
+            }
+          : {}),
       };
     });
   }
 
-  async recalcularNota(empresaId: string, usuarioId: string, cursoId: string, eventoId: string) {
-    const evento = await this.db.eventoAprendizaje.findFirst({
-      where: {
-        id: eventoId,
-        empresaId,
-        usuarioId,
-        capacitacionId: cursoId,
-        tipo: 'CURSO_CALIFICADO',
-      },
-      select: { datos: true },
+  async recalcularNota(s: UsuarioSesion, cursoId: string, usuarioId: string, empresaId?: string) {
+    const empresa = this.empresaGestionada(s, empresaId);
+    return this.db.$transaction(async (tx) => {
+      await bloquearIntentoCurso(tx, usuarioId, cursoId);
+      const avance = await tx.avanceCapacitacion.findFirst({
+        where: {
+          usuarioId,
+          capacitacionId: cursoId,
+          capacitacion: { empresaId: empresa },
+          usuario: { empresaId: empresa },
+        },
+        select: { mejorNota: true },
+      });
+      if (!avance) throw new NotFoundException('No se encontró el avance de la capacitación.');
+      const evento = await tx.eventoAprendizaje.findFirst({
+        where: { empresaId: empresa, usuarioId, capacitacionId: cursoId, tipo: 'CURSO_CALIFICADO' },
+        orderBy: [{ ocurridoEn: 'desc' }, { id: 'desc' }],
+        select: { id: true, ocurridoEn: true, datos: true },
+      });
+      if (!evento)
+        return {
+          notaRegistrada: avance.mejorNota,
+          notaRecalculada: null,
+          coincide: null,
+          evento: null,
+        };
+      const notaRecalculada = recalcularNotaDesdeEvento(evento.datos);
+      const datos = evento.datos;
+      const notaEnEvento =
+        datos &&
+        typeof datos === 'object' &&
+        !Array.isArray(datos) &&
+        typeof datos.notaRegistrada === 'number'
+          ? datos.notaRegistrada
+          : null;
+      return {
+        notaRegistrada: avance.mejorNota,
+        notaRecalculada,
+        coincide: notaRecalculada === avance.mejorNota,
+        evento: {
+          id: evento.id,
+          ocurridoEn: evento.ocurridoEn.toISOString(),
+          notaRegistrada: notaEnEvento,
+        },
+      };
     });
-    if (!evento) throw new NotFoundException('Evento de calificación no encontrado.');
-    return recalcularNotaDesdeEvento(evento.datos);
   }
 
   async verificar(codigo: string) {

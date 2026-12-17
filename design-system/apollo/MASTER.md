@@ -26,6 +26,10 @@
 | `--primary-subtle` (blue-100) | `#E3EDFC` | Ítem de menú activo, fila seleccionada, mosaico de tipo de contenido | texto primario 6:1 |
 
 `--primary` lee `--marca-primary` si la empresa tiene color propio; validar 4.5:1 con blanco antes de aceptarlo.
+El énfasis (`--strong`, `--strong-hover`, `--strong-muted`, `--strong-fill`, `--highlight`) también sigue a la
+empresa (DEF-62): los hex de la tabla son los de Apollo y, con tema propio, `superficieFuerte()`
+(`packages/shared/src/utils/tema.util.ts`) reproduce esas mismas luminancias con el color de la marca.
+El marino fijo se queda solo en la identidad del producto: el logo (`.apollo-marca`) y el login, que no tienen empresa.
 
 ### Neutrales
 | Token | Claro | Oscuro | Uso |

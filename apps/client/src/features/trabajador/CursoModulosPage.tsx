@@ -24,9 +24,14 @@ import { cargarMisCapacitaciones, nota, rutaCursoTrabajador } from './misCapacit
 import { PlazoCurso } from './PlazoCurso'
 import { CapsulasCapacitacionModal } from './CapsulasCapacitacionModal'
 import { EnlaceIdentidadCertificado } from './EnlaceIdentidadCertificado'
+import { ResultadoNota } from './ResultadoNota'
 
 const rutaVisorTrabajador = (cursoId: string, capsulaId: string) =>
   `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/diapositivas?consulta=1`
+
+/** HU-46 (DEF-161): repaso del video sin pausas ni registro (curso aprobado o de solo consulta). */
+const rutaVideoConsultaTrabajador = (cursoId: string, capsulaId: string) =>
+  `/trabajador/capacitaciones/${cursoId}/capsulas/${capsulaId}/video?consulta=1`
 
 type Capsula = CapsulasDeMiCapacitacionDto['capsulas'][number]
 
@@ -38,6 +43,25 @@ const TIPO = {
 
 /** Paso del índice: un módulo (una cápsula) o la evaluación final. */
 type Paso = { tipo: 'modulo'; indice: number } | { tipo: 'final' }
+
+function modulosCompletados(
+  recorrido: CapsulasDeMiCapacitacionDto,
+  curso: MiCapacitacionDto | null,
+) {
+  const total = recorrido.capsulas.length
+  if (curso?.estado === 'APROBADA') return total
+  if (curso?.soloConsulta || curso?.estado === 'SIN_INTENTOS')
+    return Math.min(curso.avance.completadas, total)
+  const juegos = new Set(recorrido.juegosCompletados)
+  const videos = new Set(recorrido.videosCompletados)
+  const guardadas = new Set(recorrido.puntoGuardado?.completadas)
+  const pendiente = recorrido.capsulas.findIndex(({ id, tipo }) => {
+    if (tipo === 'JUEGO') return !juegos.has(id)
+    if (tipo === 'VIDEO') return !videos.has(id)
+    return !guardadas.has(id)
+  })
+  return pendiente < 0 ? total : pendiente
+}
 
 /**
  * Vista del curso por módulos (decisión de diseño: cápsula = módulo). El índice lateral
@@ -60,6 +84,8 @@ export function CursoModulosPage({
     capsulaInicial ? { capsulaId: capsulaInicial } : null,
   )
   const [recarga, setRecarga] = useState(0)
+  /** HU-55: se pidió ver el detalle de la nota al terminar el curso. */
+  const [verDetalle, setVerDetalle] = useState(false)
 
   useEffect(() => {
     let activo = true
@@ -76,11 +102,11 @@ export function CursoModulosPage({
         const encontrado = mias.capacitaciones.find((c) => c.id === cursoId) ?? null
         setRecorrido(datos)
         setCurso(encontrado)
-        const hechos = encontrado?.avance.completadas ?? 0
+        const hechos = modulosCompletados(datos, encontrado)
         // HU-47 CA2: abre el módulo donde quedó, aunque haya sido en otro dispositivo.
         const guardado = datos.capsulas.findIndex(({ id }) => id === datos.puntoGuardado?.seccionId)
         setPaso(
-          guardado !== -1
+          guardado !== -1 && (encontrado?.soloConsulta || guardado <= hechos)
             ? { tipo: 'modulo', indice: guardado }
             : datos.capsulas.length && hechos < datos.capsulas.length
               ? { tipo: 'modulo', indice: hechos }
@@ -114,10 +140,14 @@ export function CursoModulosPage({
 
   const capsulas = recorrido.capsulas
   const total = capsulas.length
-  const hechos = Math.min(curso?.avance.completadas ?? 0, total)
+  const hechos = modulosCompletados(recorrido, curso)
+  const porcentaje = total ? Math.round((hechos * 100) / total) : 0
   const aprobada = curso?.estado === 'APROBADA'
   const puedeAvanzar =
     !!curso && !curso.soloConsulta && (curso.estado === 'PENDIENTE' || curso.estado === 'EN_CURSO')
+  function bloqueado(p: Paso) {
+    return puedeAvanzar && (p.tipo === 'final' ? hechos < total : p.indice > hechos)
+  }
   const pasos: Paso[] = [
     ...capsulas.map((_, indice) => ({ tipo: 'modulo' as const, indice })),
     { tipo: 'final' },
@@ -131,6 +161,7 @@ export function CursoModulosPage({
     p.tipo === 'final' ? 'Evaluación final' : `Módulo ${p.indice + 1}: ${capsulas[p.indice].titulo}`
 
   function ir(p: Paso) {
+    if (bloqueado(p)) return
     setPaso(p)
     setIndiceAbierto(false)
     document.getElementById('modulo-actual')?.focus()
@@ -158,19 +189,17 @@ export function CursoModulosPage({
             <div
               className="h-2 flex-1 overflow-hidden rounded-full bg-white/15"
               role="progressbar"
-              aria-valuenow={curso?.avance.porcentaje ?? 0}
+              aria-valuenow={porcentaje}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-label="Avance de la capacitación"
             >
               <div
                 className="h-full rounded-full bg-highlight"
-                style={{ width: `${curso?.avance.porcentaje ?? 0}%` }}
+                style={{ width: `${porcentaje}%` }}
               />
             </div>
-            <span className="text-[13px] font-semibold tabular-nums">
-              {curso?.avance.porcentaje ?? 0}%
-            </span>
+            <span className="text-[13px] font-semibold tabular-nums">{porcentaje}%</span>
           </div>
           <div className="flex gap-2">
             <Button
@@ -221,7 +250,13 @@ export function CursoModulosPage({
                     capsula={k}
                     indice={i}
                     estado={
-                      i < hechos ? 'hecho' : i === hechos && !aprobada ? 'actual' : 'pendiente'
+                      i < hechos
+                        ? 'hecho'
+                        : bloqueado({ tipo: 'modulo', indice: i })
+                          ? 'bloqueado'
+                          : i === hechos && !aprobada
+                            ? 'actual'
+                            : 'pendiente'
                     }
                     seleccionado={paso.tipo === 'modulo' && paso.indice === i}
                     onSeleccionar={() => ir({ tipo: 'modulo', indice: i })}
@@ -232,10 +267,11 @@ export function CursoModulosPage({
                 <button
                   type="button"
                   onClick={() => ir({ tipo: 'final' })}
+                  disabled={bloqueado({ tipo: 'final' })}
                   aria-current={paso.tipo === 'final' ? 'step' : undefined}
                   className={cn(
                     'flex w-full items-center gap-3 rounded-ds-control px-3 py-2.5 text-left transition-colors',
-                    paso.tipo === 'final' ? 'bg-ds-accent-subtle' : 'hover:bg-ds-secondary',
+                    paso.tipo === 'final' ? 'bg-ds-accent-subtle' : 'enabled:hover:bg-ds-secondary',
                   )}
                 >
                   <span
@@ -247,7 +283,13 @@ export function CursoModulosPage({
                         : 'bg-ds-secondary-hover text-ds-text-secondary',
                     )}
                   >
-                    {aprobada ? <Check className="size-4" /> : <Lock className="size-3.5" />}
+                    {aprobada ? (
+                      <Check className="size-4" />
+                    ) : bloqueado({ tipo: 'final' }) ? (
+                      <Lock className="size-3.5" />
+                    ) : (
+                      <ListChecks className="size-4" />
+                    )}
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[14px] font-semibold leading-5 text-ds-text">
@@ -290,6 +332,7 @@ export function CursoModulosPage({
                   curso={curso}
                   faltan={total - hechos}
                   abrir={puedeAvanzar ? () => setReproductor({}) : undefined}
+                  verDetalle={verDetalle}
                 />
               )}
             </div>
@@ -311,11 +354,16 @@ export function CursoModulosPage({
                 <button
                   type="button"
                   onClick={() => ir(siguiente)}
-                  className="ml-auto flex max-w-full flex-col items-end gap-0.5 rounded-ds-control bg-primary px-4 py-3 text-right text-[14px] font-semibold text-primary-foreground hover:bg-primary-hover sm:max-w-[48%]"
+                  disabled={bloqueado(siguiente)}
+                  className="ml-auto flex max-w-full flex-col items-end gap-0.5 rounded-ds-control bg-primary px-4 py-3 text-right text-[14px] font-semibold text-primary-foreground enabled:hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-ds-secondary disabled:text-ds-text-secondary sm:max-w-[48%]"
                 >
                   <span className="flex items-center gap-1 text-[12px] font-medium opacity-80">
                     Siguiente
-                    <ChevronRight aria-hidden className="size-3.5" />
+                    {bloqueado(siguiente) ? (
+                      <Lock aria-hidden className="size-3.5" />
+                    ) : (
+                      <ChevronRight aria-hidden className="size-3.5" />
+                    )}
                   </span>
                   <span className="max-w-full truncate">{nombrePaso(siguiente)}</span>
                 </button>
@@ -329,6 +377,7 @@ export function CursoModulosPage({
           capacitacion={
             reproductor ? { id: cursoId, titulo: recorrido.titulo, ...reproductor } : null
           }
+          onVerResultado={() => setVerDetalle(true)}
           onCerrar={(guardado) => {
             setReproductor(null)
             // HU-47: recarga el avance cuando el servidor ya guardó el último punto.
@@ -362,7 +411,7 @@ function ItemModulo({
 }: {
   capsula: Capsula
   indice: number
-  estado: 'hecho' | 'actual' | 'pendiente'
+  estado: 'hecho' | 'actual' | 'pendiente' | 'bloqueado'
   seleccionado: boolean
   onSeleccionar: () => void
 }) {
@@ -371,10 +420,12 @@ function ItemModulo({
     <button
       type="button"
       onClick={onSeleccionar}
+      disabled={estado === 'bloqueado'}
       aria-current={seleccionado ? 'step' : undefined}
       className={cn(
         'flex w-full items-center gap-3 rounded-ds-control px-3 py-2.5 text-left transition-colors',
-        seleccionado ? 'bg-ds-accent-subtle' : 'hover:bg-ds-secondary',
+        seleccionado ? 'bg-ds-accent-subtle' : 'enabled:hover:bg-ds-secondary',
+        estado === 'bloqueado' && 'cursor-not-allowed',
       )}
     >
       <span
@@ -383,10 +434,17 @@ function ItemModulo({
           'grid size-[34px] shrink-0 place-items-center rounded-full text-[12px] font-bold tabular-nums',
           estado === 'hecho' && 'bg-ds-active-bg text-ds-active',
           estado === 'actual' && 'bg-primary text-primary-foreground',
-          estado === 'pendiente' && 'bg-ds-secondary-hover text-ds-text-secondary',
+          (estado === 'pendiente' || estado === 'bloqueado') &&
+            'bg-ds-secondary-hover text-ds-text-secondary',
         )}
       >
-        {estado === 'hecho' ? <Check className="size-4" /> : indice + 1}
+        {estado === 'hecho' ? (
+          <Check className="size-4" />
+        ) : estado === 'bloqueado' ? (
+          <Lock className="size-3.5" />
+        ) : (
+          indice + 1
+        )}
       </span>
       <span className="min-w-0">
         <span
@@ -399,7 +457,13 @@ function ItemModulo({
         </span>
         <span className="block text-[12px] text-ds-text-secondary">
           {tipo.etiqueta} ·{' '}
-          {estado === 'hecho' ? 'Completado' : estado === 'actual' ? 'En curso' : 'Sin empezar'}
+          {estado === 'hecho'
+            ? 'Completado'
+            : estado === 'actual'
+              ? 'En curso'
+              : estado === 'bloqueado'
+                ? 'Bloqueado'
+                : 'Sin empezar'}
         </span>
       </span>
     </button>
@@ -464,6 +528,13 @@ function DetalleModulo({
               {hecho ? 'Repasar' : 'Abrir módulo'}
             </a>
           </Button>
+        ) : capsula.tipo === 'VIDEO' ? (
+          <Button asChild className="h-12 px-6">
+            <a href={rutaVideoConsultaTrabajador(cursoId, capsula.id)}>
+              <Video aria-hidden />
+              {hecho ? 'Repasar' : 'Ver video'}
+            </a>
+          </Button>
         ) : null}
       </div>
     </>
@@ -474,10 +545,12 @@ function DetalleFinal({
   curso,
   faltan,
   abrir,
+  verDetalle,
 }: {
   curso: MiCapacitacionDto | null
   faltan: number
   abrir?: () => void
+  verDetalle?: boolean
 }) {
   const aprobada = curso?.estado === 'APROBADA'
   const reglas = curso
@@ -539,6 +612,15 @@ function DetalleFinal({
           <Button onClick={abrir}>{curso?.completadoEn ? 'Reintentar' : 'Continuar curso'}</Button>
         )}
       </div>
+      {curso && curso.nota.mejor !== null && (
+        <div id="resultado-curso" className="mt-5">
+          <ResultadoNota
+            cursoId={curso.id}
+            version={`${curso.nota.mejor}:${curso.nota.intentosUsados}`}
+            abrirDetalle={verDetalle}
+          />
+        </div>
+      )}
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { agregarError, IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
+import { agregarError, claveTexto, IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
 
 const PiezaSchema = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('texto'), texto: TextoSchema.max(200) }).strict(),
@@ -29,15 +29,23 @@ export const EmparejarObjeto = z
 
 export function validarEmparejar({ pares }: z.infer<typeof EmparejarObjeto>, ctx: z.RefinementCtx) {
   validarIdsUnicos(pares, 'pares', ctx)
-  const vistos = new Set<string>()
+  const vistos = { izquierda: new Set<string>(), derecha: new Set<string>() }
   const clave = (pieza: z.infer<typeof PiezaSchema>) =>
     pieza.tipo === 'texto'
-      ? ['texto', pieza.texto.toLowerCase().replace(/\s+/g, ' ')]
-      : ['imagen', pieza.url]
-  pares.forEach(({ izquierda, derecha }, indice) => {
-    const par = JSON.stringify([clave(izquierda), clave(derecha)])
-    if (vistos.has(par)) agregarError(ctx, ['pares', indice], 'Este par ya existe.')
-    vistos.add(par)
+      ? `texto:${claveTexto(pieza.texto)}`
+      : `imagen:${URL.canParse(pieza.url) ? new URL(pieza.url).href : pieza.url}`
+  pares.forEach((par, indice) => {
+    for (const lado of ['izquierda', 'derecha'] as const) {
+      const pieza = clave(par[lado])
+      if (vistos[lado].has(pieza)) {
+        agregarError(
+          ctx,
+          ['pares', indice, lado],
+          'Esta pieza ya existe en el mismo lado del emparejamiento.',
+        )
+      }
+      vistos[lado].add(pieza)
+    }
   })
 }
 
