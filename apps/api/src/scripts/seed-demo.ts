@@ -26,7 +26,7 @@ const cursos = [
       descripcion: 'Ordena los pasos del bloqueo y verifica tu comprensión.',
       duracionMinutos: 4,
     },
-    recorrido: { capsulas: demo.capsulas.slice(0, 2), preguntas: demo.preguntas.slice(-1) },
+    recorrido: { capsulas: demo.capsulas.slice(0, 2), preguntas: demo.preguntas.slice(-2) },
   },
 ];
 const cuentas = [

@@ -491,14 +491,14 @@ function DetalleModulo({
       <h2 className="mt-1 break-words text-[26px] font-bold leading-[34px] tracking-[-0.025em] text-ds-text">
         {capsula.titulo}
       </h2>
-      <div className="mt-6 flex flex-wrap items-center gap-5 rounded-ds-card bg-ds-accent-subtle p-5 sm:p-6">
+      <div className="mt-6 flex flex-col items-start gap-4 rounded-ds-card bg-ds-accent-subtle p-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 sm:p-6">
         <span
           aria-hidden
           className="grid size-16 shrink-0 place-items-center rounded-[18px] bg-ds-surface text-ds-accent"
         >
           <Icono className="size-7" />
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 sm:flex-[1_1_12rem]">
           <p className="text-[12px] font-bold uppercase tracking-[.04em] text-ds-accent">
             {tipo.etiqueta}
           </p>
@@ -576,14 +576,14 @@ function DetalleFinal({
           ))}
         </dl>
       )}
-      <div className="mt-5 flex flex-wrap items-center gap-4 rounded-ds-card bg-ds-secondary p-5">
+      <div className="mt-5 flex flex-col items-start gap-4 rounded-ds-card bg-ds-secondary p-5 sm:flex-row sm:flex-wrap sm:items-center">
         <span
           aria-hidden
           className="grid size-14 shrink-0 place-items-center rounded-[18px] bg-ds-surface text-ds-text-secondary"
         >
           {aprobada ? <Check className="size-6 text-ds-active" /> : <Lock className="size-6" />}
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 sm:flex-[1_1_12rem]">
           <p className="text-[15px] font-semibold text-ds-text">
             {aprobada
               ? 'Aprobaste esta capacitación'
