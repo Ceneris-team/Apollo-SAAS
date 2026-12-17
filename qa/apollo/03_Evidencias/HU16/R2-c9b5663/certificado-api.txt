@@ -1,0 +1,2 @@
+GET /certificados/<código>/documento como titular → 200; curso=HU16 Solo Operario aprobada; nota=17
+GET /certificados/<código> público → 200; estado=Vigente; curso=HU16 Solo Operario aprobada

@@ -1,0 +1,25 @@
+
+   • turbo 2.11.13
+   • Packages in scope: @apollo/game-templates, @apollo/schemas, @apollo/shared, @apollo/ui, api, client
+   • Running lint in 6 packages
+   • Remote caching disabled
+
+@apollo/schemas:lint: cache hit, replaying logs 570fb2572e2075a9
+@apollo/ui:lint: cache hit, replaying logs bd29f43668b312f9
+@apollo/schemas:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/ui:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/shared:lint: cache miss, executing 31d5e577edb86fdc
+@apollo/game-templates:lint: cache hit, replaying logs cb5c6fd12f8ec98c
+@apollo/game-templates:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/shared:lint: $ eslint src --config ../../eslint.config.mjs
+client:lint: cache miss, executing 44dae2ebee288087
+api:lint: cache miss, executing f2efeadade900317
+client:lint: $ oxlint . && eslint . --config ../../eslint.config.mjs
+api:lint: $ eslint src test --config ../../eslint.config.mjs
+client:lint: Found 0 warnings and 0 errors.
+client:lint: Finished in 139ms on 238 files with 72 rules using 16 threads.
+
+ Tasks:    6 successful, 6 total
+Cached:    3 cached, 6 total
+  Time:    36.447s 
+

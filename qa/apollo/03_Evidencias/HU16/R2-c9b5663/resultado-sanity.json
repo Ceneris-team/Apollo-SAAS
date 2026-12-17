@@ -1,0 +1,37 @@
+[
+  {
+    "cp": "sanity",
+    "caso": "El mismo destino muestra el aviso original",
+    "esperado": "Pasa",
+    "observado": "El usuario ya está en esa sede, área y puesto",
+    "ok": true
+  },
+  {
+    "cp": "sanity",
+    "caso": "DEF-68 · Al corregir el destino desaparece el aviso obsoleto",
+    "esperado": "Pasa",
+    "observado": "oculto",
+    "ok": true
+  },
+  {
+    "cp": "sanity",
+    "caso": "Se guardó el cambio a Electricista",
+    "esperado": "Pasa",
+    "observado": "16160000-0000-4000-8000-000000000022",
+    "ok": true
+  },
+  {
+    "cp": "sanity",
+    "caso": "DEF-67 · Aprobada visible con la misma fecha y nota 17, y detalle consultable",
+    "esperado": "Pasa",
+    "observado": "{\"estado\":\"APROBADA\",\"nota\":17,\"fecha\":\"2026-12-07T14:03:45.360Z\",\"detalle\":200}",
+    "ok": true
+  },
+  {
+    "cp": "sanity",
+    "caso": "DEF-22 · En curso sin antecedente queda fuera del listado y del detalle",
+    "esperado": "Pasa",
+    "observado": "{\"antes\":true,\"despues\":false,\"detalle\":404}",
+    "ok": true
+  }
+]

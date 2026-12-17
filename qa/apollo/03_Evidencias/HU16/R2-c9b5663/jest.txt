@@ -1,0 +1,18 @@
+[Nest] 22984  - 17/12/2026, 9:05:46 a. m.    WARN [GeneradorCertificados] Certificado 3fe3b588-9ca6-4b09-a379-876fc103eab8 generado en 255946 s (supera la meta de 1 minuto)
+[Nest] 22984  - 17/12/2026, 9:05:56 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=0
+[Nest] 22984  - 17/12/2026, 9:05:56 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=39
+[Nest] 22984  - 17/12/2026, 9:05:56 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=90 validado=40.5
+[Nest] 22984  - 17/12/2026, 9:05:56 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=0
+[Nest] 22984  - 17/12/2026, 9:05:56 a. m.   ERROR [IntentoManipulacion] No se pudo auditar el intento de manipulación: Error: caída
+[Nest] 22984  - 17/12/2026, 9:05:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 22984  - 17/12/2026, 9:05:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 22984  - 17/12/2026, 9:05:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 22984  - 17/12/2026, 9:05:58 a. m.   ERROR [IntentoManipulacion] No se pudo auditar el intento de manipulación: Error: caída
+[Nest] 22984  - 17/12/2026, 9:05:58 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=20 validado=0
+
+Test Suites: 28 passed, 28 total
+Tests:       1065 passed, 1065 total
+Snapshots:   0 total
+Time:        62.565 s, estimated 119 s
+Ran all test suites matching mis-capacitaciones|capacitaciones|usuarios|auth|certificados.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU16\R2-c9b5663\jest.json

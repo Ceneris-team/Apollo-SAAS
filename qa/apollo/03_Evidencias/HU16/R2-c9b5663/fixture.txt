@@ -1,0 +1,40 @@
+BEGIN
+DELETE 0
+ALTER TABLE
+DELETE 0
+ALTER TABLE
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+DELETE 0
+SELECT 1
+SELECT 1
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 5
+INSERT 0 9
+INSERT 0 205
+INSERT 0 12
+INSERT 0 48
+INSERT 0 14
+INSERT 0 24
+COMMIT
+    usuario    |          rol          | subdominio |       puesto       
+---------------+-----------------------+------------+--------------------
+ hu16.admin.a  | ADMINISTRADOR_EMPRESA | qa-hu16-a  | —
+ hu16.admin.b  | ADMINISTRADOR_EMPRESA | qa-hu16-b  | —
+ hu16.inactivo | TRABAJADOR            | qa-hu16-a  | Operario de planta
+ hu16.jorge    | TRABAJADOR            | qa-hu16-b  | Operario B
+ hu16.luis     | TRABAJADOR            | qa-hu16-a  | Operario de planta
+ hu16.marta    | TRABAJADOR            | qa-hu16-a  | Operario de planta
+ hu16.pedro    | TRABAJADOR            | qa-hu16-a  | Almacenero
+ hu16.rosa     | TRABAJADOR            | qa-hu16-a  | Operario de planta
+ hu16.sup.a    | SUPERVISOR            | qa-hu16-a  | —
+(9 rows)
+

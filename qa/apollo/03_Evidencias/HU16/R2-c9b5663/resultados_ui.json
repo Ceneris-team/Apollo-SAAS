@@ -1,0 +1,177 @@
+[
+  {
+    "cp": "CP-418",
+    "caso": "El modal «Cambiar puesto» muestra la ubicación actual y los 3 selectores precargados",
+    "esperado": "Actual: Operario de planta · Operaciones · Sede Lima; selectores con esos valores",
+    "observado": "Cambiar puesto Rosa QA HU16 Actual Operario de planta · Operaciones · Sede Lima Sede Selec | selectores: Sede Lima / Operaciones / Operario de planta",
+    "ok": true
+  },
+  {
+    "cp": "CP-423",
+    "caso": "Guardar sin cambiar nada: avisa que ya está en esa ubicación y no registra historial",
+    "esperado": "mensaje claro (U1) y 0 filas de historial",
+    "observado": "mensaje «ya está en esa sede, área y puesto»; historial=0",
+    "ok": true
+  },
+  {
+    "cp": "CP-437",
+    "caso": "Sin área, el puesto queda deshabilitado con la ayuda «Primero elige el área» (U7)",
+    "esperado": "puesto deshabilitado + ayuda",
+    "observado": "deshabilitado=true; ayuda=true",
+    "ok": true
+  },
+  {
+    "cp": "CP-437",
+    "caso": "Guardar sin área ni puesto muestra el error junto a cada campo (U7)",
+    "esperado": "Selecciona un área / un puesto",
+    "observado": "Selecciona un puesto",
+    "ok": true
+  },
+  {
+    "cp": "CP-437",
+    "caso": "Al corregir los campos desaparece el mensaje de error anterior (U1)",
+    "esperado": "sin el aviso «ya está en esa sede, área y puesto» mientras se elige otro destino",
+    "observado": "sin aviso obsoleto",
+    "ok": true
+  },
+  {
+    "cp": "CP-418",
+    "caso": "La vista previa muestra el efecto antes de guardar",
+    "esperado": "3 nuevas · 1 siguen igual · 2 solo consulta · 3 aprobadas se conservan",
+    "observado": "Efecto en sus capacitaciones | 3 capacitaciones nuevas por completar | 1 siguen igual (también son del nuevo puesto) | 2 en curso quedan solo para consulta (ya no se podrán terminar) | 3 aprobadas se conservan con su nota | Las fechas límite son las del nuevo puesto: si alguna ya pasó, aparecerá vencida. Recibirá un aviso en Apo",
+    "ok": true
+  },
+  {
+    "cp": "CP-420",
+    "caso": "El modal advierte que si la fecha límite ya pasó aparecerá vencida",
+    "esperado": "texto de advertencia + aviso en Apollo",
+    "observado": "true",
+    "ok": true
+  },
+  {
+    "cp": "CP-417",
+    "caso": "Guardar con doble clic: un solo cambio y un solo registro de historial (U4)",
+    "esperado": "puesto Electricista, 1 fila de historial",
+    "observado": "Electricista; historial=1",
+    "ok": true
+  },
+  {
+    "cp": "CP-437",
+    "caso": "Aviso visible al guardar (U2) y el modal se cierra",
+    "esperado": "toast de confirmación y sin modal",
+    "observado": "modal abierto=false; toast=true",
+    "ok": true
+  },
+  {
+    "cp": "CP-432",
+    "caso": "Modal «Historial de puestos» del usuario",
+    "esperado": "Operario de planta → Electricista, quién y cuándo",
+    "observado": "Historial de puestos | Rosa QA HU16 | Operario de planta · Operaciones · Sede Lima | Electricista · Mantenimiento · Sede Lima | 17 dic. 2026, 9:05 a. m. · por Admin A QA HU16",
+    "ok": true
+  },
+  {
+    "cp": "CP-437",
+    "caso": "Esc cierra el modal del historial (U9)",
+    "esperado": "sin modal",
+    "observado": "true",
+    "ok": true
+  },
+  {
+    "cp": "CP-432",
+    "caso": "Historial vacío con texto (U5)",
+    "esperado": "mensaje de estado vacío, no una tabla en blanco",
+    "observado": "Historial de puestos | Pedro QA HU16 | Aún no tiene cambios de puesto. | Hoy está en Almacenero · Operaciones · Sede Lima.",
+    "ok": true
+  },
+  {
+    "cp": "CP-421",
+    "caso": "Cambio masivo: título con la cantidad y vista previa agregada",
+    "esperado": "«Cambiar puesto de 3 usuarios» · 15 nuevas",
+    "observado": "Cambiar puesto de 3 usuarios | Seleccionados | Masivo001 QA HU16, Masivo002 QA HU16, Masivo003 QA HU16 | Sede | Selecciona… | Sede Cusco | Sede Lima | Área | Selecciona… | Mantenimiento | Operaciones | Puesto | Selecciona… | Electricista | Efecto en ",
+    "ok": true
+  },
+  {
+    "cp": "CP-421",
+    "caso": "Cambio masivo desde la pantalla (3 usuarios, otra sede)",
+    "esperado": "3 en Electricista/Sede Cusco; 1 lote",
+    "observado": "movidos=3; lotes=1",
+    "ok": true
+  },
+  {
+    "cp": "CP-437",
+    "caso": "Sin errores en consola del navegador (admin)",
+    "esperado": "0 errores",
+    "observado": "0",
+    "ok": true
+  },
+  {
+    "cp": "CP-437",
+    "caso": "Modal a 375 px: cabe en pantalla, sin desborde horizontal (U8)",
+    "esperado": "ancho del modal ≤ 375 y sin scroll horizontal",
+    "observado": "modal 343px; desborde=false",
+    "ok": true
+  },
+  {
+    "cp": "CP-417",
+    "caso": "Mis capacitaciones: el trabajador ve las 3 capacitaciones nuevas del Electricista",
+    "esperado": "las 3 «Nueva Electricista …» visibles",
+    "observado": "vencida:true sin fecha:true en 10 días:true",
+    "ok": true
+  },
+  {
+    "cp": "CP-427",
+    "caso": "Las del puesto anterior se muestran aparte y marcadas como solo consulta",
+    "esperado": "sección «De tu puesto anterior» con los 2 cursos y la marca «Solo consulta»",
+    "observado": "solo consulta=true; en curso=true; sin intentos=true",
+    "ok": true
+  },
+  {
+    "cp": "CP-420",
+    "caso": "La nueva con fecha ya pasada se ve vencida",
+    "esperado": "etiqueta «Vencida»",
+    "observado": "true",
+    "ok": true
+  },
+  {
+    "cp": "CP-429",
+    "caso": "La que nunca empezó del puesto anterior no aparece",
+    "esperado": "sin «Solo Operario nunca empezada»",
+    "observado": "false",
+    "ok": true
+  },
+  {
+    "cp": "CP-433",
+    "caso": "Campana del trabajador muestra el aviso del cambio de puesto",
+    "esperado": "«Tu puesto cambió a Electricista»",
+    "observado": "true",
+    "ok": true
+  },
+  {
+    "cp": "CP-428",
+    "caso": "Las tarjetas de solo consulta no ofrecen «Empezar», «Continuar» ni «Reintentar»",
+    "esperado": "sin botones de acción en las 2 tarjetas",
+    "observado": "(sin acciones) ; (sin acciones)",
+    "ok": true
+  },
+  {
+    "cp": "CP-428",
+    "caso": "Curso de solo consulta abierto por URL y recorrido: avisa, deja consultar y no registra avance ni permite la evaluación final",
+    "esperado": "aviso «ya no terminarla», evaluación final bloqueada, 0 peticiones de escritura y avance sin cambios",
+    "observado": "aviso=true; evaluación final=bloqueada; escrituras=0; avance 2|0 → 2|0",
+    "ok": true
+  },
+  {
+    "cp": "CP-426",
+    "caso": "La aprobada (nota 17) del puesto anterior sigue en Mis capacitaciones aunque el curso se desasigne de ese puesto (CA2)",
+    "esperado": "sigue visible en «Aprobadas» con su nota",
+    "observado": "visible",
+    "ok": true
+  },
+  {
+    "cp": "CP-437",
+    "caso": "Sin errores en consola del navegador (trabajador)",
+    "esperado": "0 errores",
+    "observado": "0",
+    "ok": true
+  }
+]

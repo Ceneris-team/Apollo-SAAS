@@ -1,0 +1,14 @@
+$ node scripts/configure-rls-role.cjs && prisma migrate deploy && node scripts/configure-rls-role.cjs
+Could not configure the restricted database role. Error: APP_DB_USER and APP_DB_PASSWORD are required for the restricted API role.
+    at main (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\scripts\configure-rls-role.cjs:26:11)
+    at Object.<anonymous> (C:\Proyectos\APOLO\Apollo-SAAS\apps\api\scripts\configure-rls-role.cjs:132:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+C:\Proyectos\APOLO\Apollo-SAAS\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] api@0.0.1 db:deploy: `node scripts/configure-rls-role.cjs && prisma migrate deploy && node scripts/configure-rls-role.cjs`
+Exit status 1
