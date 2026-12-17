@@ -196,10 +196,13 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
       return Response.json({ nota: 18.33, aprobada: true, codigo: 'codigo-demo' })
     throw new Error(path)
   })
+  const cerrar = vi.fn()
+  const verResultado = vi.fn()
   render(
     <CapsulasCapacitacionModal
       capacitacion={{ id: 'demo', capsulaId: 'orden' }}
-      onCerrar={vi.fn()}
+      onCerrar={cerrar}
+      onVerResultado={verResultado}
     />,
   )
   const modal = await screen.findByRole('dialog', { name: 'Curso demo' })
@@ -275,6 +278,10 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
     new Set(eventos.filter(({ preguntaId }) => preguntaId === 'libre').map(({ clave }) => clave))
       .size,
   ).toBe(1)
+  // HU-55: desde el cierre se pide ver el detalle de la nota y se cierra el reproductor.
+  fireEvent.click(dentro.getByRole('button', { name: 'Ver el detalle de mi nota' }))
+  expect(verResultado).toHaveBeenCalledOnce()
+  expect(cerrar).toHaveBeenCalledOnce()
 })
 
 test('un intento nuevo no carga las respuestas ni los juegos de la evaluación anterior', async () => {
