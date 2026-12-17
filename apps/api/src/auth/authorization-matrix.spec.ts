@@ -271,6 +271,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'CapacitacionesController.crear': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'CapacitacionesController.editar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'CapacitacionesController.evaluar': administrador,
   'CapacitacionesController.sugerir': administrador,
   'PropuestaIaController.iniciar': administrador,
