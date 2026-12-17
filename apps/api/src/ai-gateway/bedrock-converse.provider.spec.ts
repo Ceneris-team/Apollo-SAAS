@@ -12,12 +12,15 @@ class FakeBedrockRuntime implements BedrockRuntime {
       output: {
         message: { role: 'assistant', content: [{ text: '{"result":true}' }] },
       },
+      stopReason: 'end_turn',
       usage: {
         inputTokens: 12,
         outputTokens: 4,
+        totalTokens: 16,
         cacheReadInputTokens: 3,
         cacheWriteInputTokens: 2,
       },
+      metrics: { latencyMs: 0 },
       $metadata: { requestId: 'bedrock-request' },
     } satisfies ConverseCommandOutput;
   }

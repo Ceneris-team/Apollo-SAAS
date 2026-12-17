@@ -49,7 +49,10 @@ describe('HU45: avance del video del trabajador', () => {
     pregunta: { findMany: jest.fn() },
     eventoAprendizaje: { findMany: jest.fn(), create: jest.fn() },
     intentoManipulacion: { create: jest.fn() },
-    $transaction: jest.fn((fn: (t: typeof tx) => unknown) =>
+    // El servicio también usa usuario/historialPuesto/capacitacion/capsula dentro de
+    // la transacción (contextoVideoTrabajador): el cliente los expone desde `db` para
+    // que las aserciones sobre esos mocks sigan viendo las llamadas.
+    $transaction: jest.fn((fn: (t: Record<string, unknown>) => unknown) =>
       fn({
         usuario: db.usuario,
         historialPuesto: db.historialPuesto,
