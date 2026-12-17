@@ -21,13 +21,30 @@ export class CertificadoEnPreparacion extends Error {
 
 const esperar = (ms: number) => new Promise((listo) => setTimeout(listo, ms))
 
-export async function descargarCertificado(
+function errorAbortado() {
+  const error = new Error('Solicitud cancelada.')
+  error.name = 'AbortError'
+  return error
+}
+
+export type OpcionesPdf = {
+  intentos?: number
+  esperaMs?: number
+  signal?: AbortSignal
+}
+
+/**
+ * Obtiene el PDF real generado por el servidor (reintentando mientras responde
+ * 202). Lo usan la descarga y la vista/impresión fiel en pantalla (DEF-93).
+ */
+export async function obtenerPdfCertificado(
   codigo: string,
-  { intentos = 12, esperaMs = 5000 }: { intentos?: number; esperaMs?: number } = {},
-) {
+  { intentos = 12, esperaMs = 5000, signal }: OpcionesPdf = {},
+): Promise<Blob> {
   const url = `/api/certificados/${encodeURIComponent(codigo)}/pdf`
   for (let intento = 1; ; intento++) {
-    const respuesta = await apiFetch(url)
+    if (signal?.aborted) throw errorAbortado()
+    const respuesta = signal ? await apiFetch(url, { signal }) : await apiFetch(url)
     if (respuesta.status === 202) {
       const cuerpo: unknown = await respuesta.json()
       if (
@@ -44,16 +61,7 @@ export async function descargarCertificado(
       continue
     }
     if (!respuesta.ok) throw new Error('No se pudo descargar el certificado.')
-    const archivo = await respuesta.blob()
-    const enlace = document.createElement('a')
-    const objeto = URL.createObjectURL(archivo)
-    enlace.href = objeto
-    enlace.download = `certificado-${codigo}.pdf`
-    document.body.append(enlace)
-    enlace.click()
-    enlace.remove()
-    window.setTimeout(() => URL.revokeObjectURL(objeto), 1000)
-    return
+    return respuesta.blob()
   }
 }
 
@@ -162,4 +170,16 @@ export async function descargarCertificadoLocal(
   enlace.click()
   enlace.remove()
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+export async function descargarCertificado(codigo: string, opciones: OpcionesPdf = {}) {
+  const archivo = await obtenerPdfCertificado(codigo, opciones)
+  const enlace = document.createElement('a')
+  const objeto = URL.createObjectURL(archivo)
+  enlace.href = objeto
+  enlace.download = `certificado-${codigo}.pdf`
+  document.body.append(enlace)
+  enlace.click()
+  enlace.remove()
+  window.setTimeout(() => URL.revokeObjectURL(objeto), 1000)
 }

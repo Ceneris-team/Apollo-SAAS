@@ -4,6 +4,7 @@ import { toDataURL } from 'qrcode'
 import { afterEach, expect, test, vi } from 'vitest'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import CertificadoPage from './CertificadoPage'
+import { imprimirPdf } from './imprimirPdf'
 
 vi.mock('../../shared/lib/sesion', () => ({
   apiFetch: vi.fn(),
@@ -11,29 +12,62 @@ vi.mock('../../shared/lib/sesion', () => ({
 }))
 vi.mock('./useCelebrarCertificado', () => ({ useCelebrarCertificado: vi.fn() }))
 vi.mock('qrcode', () => ({ toDataURL: vi.fn().mockResolvedValue('data:image/png;base64,AA==') }))
+vi.mock('./imprimirPdf', () => ({ imprimirPdf: vi.fn() }))
+
+const documentoPdf = vi.hoisted(() => ({
+  getPage: vi.fn(async () => ({
+    getViewport: () => ({ width: 842, height: 595 }),
+    render: () => ({ promise: Promise.resolve(), cancel: vi.fn() }),
+  })),
+}))
+const cargaPdf = vi.hoisted(() => ({
+  promise: Promise.resolve(documentoPdf),
+  destroy: vi.fn(async () => undefined),
+}))
+vi.mock('pdfjs-dist', () => ({
+  GlobalWorkerOptions: {},
+  getDocument: () => cargaPdf,
+}))
+vi.mock('pdfjs-dist/build/pdf.worker.min.mjs?url', () => ({ default: 'worker.js' }))
+
+const trabajador = {
+  id: 'qa',
+  email: null,
+  username: 'qa',
+  role: 'TRABAJADOR' as const,
+  tenantId: 'empresa',
+  companySubdomain: null,
+  debeCambiarPassword: false,
+}
+
+const datosCertificado = {
+  nombre: 'Ana Núñez',
+  curso: 'Bloqueo y etiquetado',
+  fecha: '2026-12-14T15:00:00Z',
+  nota: 17,
+}
+
+const respuestaJson = (cuerpo: unknown, status = 200) =>
+  new Response(JSON.stringify(cuerpo), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  })
 
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
   vi.resetAllMocks()
+  vi.restoreAllMocks()
 })
 
-test('permite volver a Mis capacitaciones desde un certificado abierto directamente', async () => {
-  vi.mocked(obtenerUsuarioSesion).mockReturnValue({
-    id: 'qa',
-    email: null,
-    username: 'qa',
-    role: 'TRABAJADOR',
-    tenantId: 'empresa',
-    companySubdomain: null,
-    debeCambiarPassword: false,
-  })
+test('permite volver a Mis capacitaciones desde un certificado reemplazado (tarjeta local)', async () => {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue(trabajador)
   vi.mocked(apiFetch).mockResolvedValue(
     Response.json({
-      nombre: 'Ana',
-      curso: 'Demo',
-      fecha: '2026-12-14T12:00:00Z',
+      ...datosCertificado,
       nota: 18,
+      // Los certificados anteriores no tienen PDF en el servidor: se arma en el navegador.
+      pdfServidor: false,
       urlVerificacion: 'https://apollo.test/certificados/demo',
     }),
   )
@@ -52,6 +86,60 @@ test('permite volver a Mis capacitaciones desde un certificado abierto directame
     'pathname',
     '/trabajador/capacitaciones',
   )
+})
+
+test('DEF-93: muestra el PDF real del servidor y lo usa al imprimir', async () => {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue(trabajador)
+  vi.mocked(apiFetch)
+    .mockResolvedValueOnce(respuestaJson(datosCertificado))
+    .mockResolvedValueOnce(
+      new Response(new Blob(['%PDF-1.7'], { type: 'application/pdf' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/pdf' },
+      }),
+    )
+  globalThis.URL.createObjectURL = vi.fn(() => 'blob:certificado-real')
+  globalThis.URL.revokeObjectURL = vi.fn()
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+    {} as CanvasRenderingContext2D,
+  )
+
+  render(<CertificadoPage codigo="abc" documento />)
+
+  // El lienzo aparece tras encadenar fetch -> blob -> pdfjs; con la máquina
+  // cargada eso pasa del segundo que espera findBy por omisión.
+  const lienzo = await screen.findByRole(
+    'img',
+    { name: /Certificado de aprobación abc/ },
+    { timeout: 5000 },
+  )
+  expect(lienzo.hasAttribute('hidden')).toBe(false)
+  // La tarjeta HTML ya no se dibuja: lo que se ve es el archivo descargable.
+  expect(screen.queryByRole('heading', { name: 'Certificado de aprobación' })).toBeNull()
+  expect(apiFetch).toHaveBeenCalledWith(
+    '/api/certificados/abc/pdf',
+    expect.objectContaining({ signal: expect.any(AbortSignal) }),
+  )
+  expect(vi.mocked(apiFetch).mock.calls[0][0]).toBe('/api/certificados/abc/documento')
+
+  const imprimir = screen.getByRole('button', { name: 'Imprimir' })
+  expect(imprimir.hasAttribute('disabled')).toBe(false)
+  fireEvent.click(imprimir)
+  expect(imprimirPdf).toHaveBeenCalledWith('blob:certificado-real')
+})
+
+test('DEF-93: muestra el mensaje en español si el PDF todavía no está generado', async () => {
+  vi.mocked(obtenerUsuarioSesion).mockReturnValue(trabajador)
+  vi.mocked(apiFetch)
+    .mockResolvedValueOnce(respuestaJson(datosCertificado))
+    .mockResolvedValueOnce(respuestaJson({ estado: 'ERROR' }, 202))
+
+  render(<CertificadoPage codigo="abc" documento />)
+
+  expect(
+    await screen.findByText('No se pudo generar el PDF del certificado. El equipo ya fue avisado.'),
+  ).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Imprimir' }).hasAttribute('disabled')).toBe(true)
 })
 
 test('muestra un único mensaje si el certificado no existe', async () => {

@@ -7,6 +7,7 @@ import { PropuestaIaController } from '../capacitaciones/propuesta-ia.module';
 import { CertificadosConfiguracionController } from '../capacitaciones/certificados-configuracion.controller';
 import { EspaciosController } from '../espacios/espacios.module';
 import { EmpresasController } from '../empresas/empresas.controller';
+import { LogosController } from '../empresas/logos.controller';
 import { AreasController, PuestosController } from '../organizacion/organizacion.controller';
 import { SedesController } from '../sedes/sedes.controller';
 import { CargaUsuariosController } from '../usuarios/carga/carga-usuarios.controller';
@@ -210,6 +211,7 @@ const matriz: Record<string, EntradaMatriz> = {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
     alcances: { ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERADMIN: 'PLATAFORMA' },
   },
+  'LogosController.obtener': publico,
   'CertificadosController.verificar': publico,
   'CertificadosController.documento': {
     roles: ['TRABAJADOR', 'ADMINISTRADOR_EMPRESA', 'SUPERADMIN'],
@@ -365,6 +367,7 @@ const controladores = [
   PerfilController,
   VerificacionIdentidadController,
   EmpresasController,
+  LogosController,
   AreasController,
   PuestosController,
   SedesController,

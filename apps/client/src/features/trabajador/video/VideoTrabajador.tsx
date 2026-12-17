@@ -121,7 +121,7 @@ export function VideoTrabajador({
     <div className="flex flex-col gap-3">
       {/* La pregunta va sobre el video si el reproductor es ancho (56rem); si es angosto
           (teléfono o el modal del curso) va debajo, para que no quede recortada. */}
-      <div className="@container/video relative flex flex-col gap-3">
+      <div className="@container/video curso-video relative flex flex-col gap-3">
         <div className="relative overflow-hidden rounded-ds-card bg-black">
           {listo ? (
             <video
@@ -172,9 +172,9 @@ export function VideoTrabajador({
                 type="button"
                 onClick={cerrarAviso}
                 aria-label="Cerrar aviso"
-                className="ml-1 rounded p-0.5 hover:bg-white/15"
+                className="ml-1 inline-flex size-8 shrink-0 items-center justify-center rounded hover:bg-white/15"
               >
-                <X aria-hidden className="size-3.5" />
+                <X aria-hidden className="size-4" />
               </button>
             </div>
           )}

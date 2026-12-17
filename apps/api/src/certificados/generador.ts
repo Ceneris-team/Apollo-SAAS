@@ -14,7 +14,20 @@ export const META_GENERACION_MS = 60_000;
 /** Cada cuánto se revisa la cola: deja margen de sobra dentro de la meta. */
 export const INTERVALO_MS = 5_000;
 export const MAX_INTENTOS_PDF = 5;
-const LEASE_MS = 2 * 60_000;
+/**
+ * DEF-92: la concesión es corta para que, si el proceso muere a mitad, otro
+ * worker retome el certificado dentro de la meta de 1 minuto.
+ */
+export const LEASE_MS = 30_000;
+/** Pasado este tiempo, un certificado en ERROR se vuelve a intentar solo. */
+export const ESPERA_ERROR_MS = 60_000;
+/**
+ * Hasta cuándo se reintenta solo un certificado en ERROR. Pasada esta ventana
+ * desde la emisión deja de volver a la cola: si lo que falla es permanente (el
+ * logo ya no existe, falta la URL pública) el worker no se queda dando vueltas
+ * para siempre y hace falta regenerarlo a mano.
+ */
+export const VENTANA_REINTENTO_ERROR_MS = 24 * 60 * 60_000;
 const POR_VUELTA = 10;
 
 /** Espera antes de reintentar: 15 s, 30 s, 60 s, 120 s. */
@@ -81,26 +94,44 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
     const libre = { OR: [{ pdfLeaseHasta: null }, { pdfLeaseHasta: { lt: ahora } }] };
     const pendiente = await this.plataforma(() =>
       this.db.certificado.findFirst({
-        where: { estadoPdf: 'PENDIENTE', ...libre },
+        // DEF-92: los ERROR también vuelven a la cola cuando vence su espera,
+        // pero solo dentro de la ventana de reintento.
+        where: {
+          AND: [
+            {
+              OR: [
+                { estadoPdf: 'PENDIENTE' as const },
+                {
+                  estadoPdf: 'ERROR' as const,
+                  emitidoEn: { gt: new Date(ahora.getTime() - VENTANA_REINTENTO_ERROR_MS) },
+                },
+              ],
+            },
+            libre,
+          ],
+        },
         orderBy: { emitidoEn: 'asc' },
-        select: { id: true, pdfIntentos: true },
+        select: { id: true, pdfIntentos: true, estadoPdf: true },
       }),
     );
     if (!pendiente) return false;
+    const estadoPrevio = pendiente.estadoPdf === 'ERROR' ? 'ERROR' : 'PENDIENTE';
+    const reintentoDeError = estadoPrevio === 'ERROR';
     const token = randomUUID();
     const tomado = await this.plataforma(() =>
       this.db.certificado.updateMany({
-        where: { id: pendiente.id, estadoPdf: 'PENDIENTE', ...libre },
+        where: { id: pendiente.id, estadoPdf: estadoPrevio, ...libre },
         data: {
           pdfLeaseToken: token,
           pdfLeaseHasta: new Date(Date.now() + LEASE_MS),
-          pdfIntentos: { increment: 1 },
+          // Un ciclo nuevo de reintentos para un ERROR que se recupera.
+          pdfIntentos: reintentoDeError ? 1 : { increment: 1 },
         },
       }),
     );
     // Otro proceso lo tomó primero: se sigue con el siguiente.
     if (!tomado.count) return true;
-    const intento = pendiente.pdfIntentos + 1;
+    const intento = reintentoDeError ? 1 : pendiente.pdfIntentos + 1;
     // Concesiones vencidas sin cierre (el proceso murió a mitad) también suman
     // intentos: pasado el máximo se deja en ERROR en vez de reintentar sin fin.
     if (intento > MAX_INTENTOS_PDF) {
@@ -111,7 +142,7 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
             estadoPdf: 'ERROR',
             pdfError: 'No se pudo generar el PDF tras varios intentos.',
             pdfLeaseToken: null,
-            pdfLeaseHasta: null,
+            pdfLeaseHasta: new Date(Date.now() + ESPERA_ERROR_MS),
           },
         }),
       );
@@ -193,7 +224,9 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
             estadoPdf: agotado ? 'ERROR' : 'PENDIENTE',
             pdfError: (error instanceof Error ? error.message : String(error)).slice(0, 500),
             pdfLeaseToken: null,
-            pdfLeaseHasta: agotado ? null : new Date(Date.now() + esperaReintento(intento)),
+            pdfLeaseHasta: new Date(
+              Date.now() + (agotado ? ESPERA_ERROR_MS : esperaReintento(intento)),
+            ),
           },
         }),
       );

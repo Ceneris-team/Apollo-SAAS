@@ -1,9 +1,8 @@
 import { BadRequestException, Logger } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { basename, join } from 'node:path';
 import sharp from 'sharp';
-import { LOGOS_DIR } from '../empresas/empresas.service';
+import { archivoLogo, leerLogoDeS3, rutaLogo as rutaLogoArchivo } from '../empresas/logos';
 
 /** HU-57 (APO-262): imágenes del certificado (logo de la empresa y firmas). */
 
@@ -12,6 +11,8 @@ const registro = new Logger('CertificadosImagenes');
 export const FIRMA_MAX_BYTES = 1024 * 1024;
 export const MSJ_FIRMA_MUY_GRANDE = 'La imagen de la firma no puede superar 1 MB';
 export const MSJ_FIRMA_FORMATO = 'La firma debe ser una imagen PNG o JPG';
+export const MSJ_LOGO_NO_DISPONIBLE =
+  'No se pudo cargar el logo de la empresa para el certificado.';
 
 /** Medida máxima con la que se guarda la firma: de sobra para 190×50 pt a 300 ppp. */
 const FIRMA_ANCHO = 900;
@@ -19,19 +20,39 @@ const FIRMA_ALTO = 300;
 
 /** URL del logo (HT-08: `/api/uploads/logos/<archivo>`) → ruta en disco, sin salir de LOGOS_DIR. */
 export function rutaLogo(logoUrl: string) {
-  const archivo = basename(logoUrl.split(/[?#]/)[0]);
-  return /^[\w.-]+\.(png|svg)$/i.test(archivo) ? join(LOGOS_DIR, archivo) : null;
+  return rutaLogoArchivo(logoUrl);
+}
+
+async function leerLogo(logoUrl: string): Promise<Buffer> {
+  const archivo = archivoLogo(logoUrl);
+  const ruta = rutaLogo(logoUrl);
+  if (!archivo || !ruta) throw new Error(`${MSJ_LOGO_NO_DISPONIBLE} (${logoUrl})`);
+  try {
+    return await readFile(ruta);
+  } catch (errorLocal) {
+    // DEF-94: en AWS el API que guarda el logo y el worker que genera el PDF
+    // son tareas distintas; si no está en disco se recupera de S3.
+    try {
+      const enS3 = await leerLogoDeS3(archivo);
+      if (enS3) return enS3;
+    } catch (errorS3) {
+      registro.warn(`No se pudo leer el logo ${logoUrl} de S3: ${(errorS3 as Error).message}`);
+      throw errorS3;
+    }
+    registro.warn(`No se pudo leer el logo ${logoUrl}: ${(errorLocal as Error).message}`);
+    throw new Error(`${MSJ_LOGO_NO_DISPONIBLE} (${logoUrl})`);
+  }
 }
 
 /**
- * Logo de la empresa en PNG para el PDF (pdf-lib no dibuja SVG). Si el archivo
- * falta o no se puede leer, el certificado sale con la razón social en su lugar.
+ * Logo de la empresa en PNG para el PDF (pdf-lib no dibuja SVG). Si la empresa
+ * no tiene logo devuelve null; si tiene uno pero no se puede cargar, lanza un
+ * error para no generar el certificado sin logo (DEF-94).
  */
 export async function cargarLogoPng(logoUrl: string | null | undefined) {
-  const ruta = logoUrl ? rutaLogo(logoUrl) : null;
-  if (!ruta) return null;
+  if (!logoUrl) return null;
+  const original = await leerLogo(logoUrl);
   try {
-    const original = await readFile(ruta);
     return new Uint8Array(
       await sharp(original, { density: 300 })
         .resize({ width: 760, height: 248, fit: 'inside', withoutEnlargement: true })
@@ -39,8 +60,8 @@ export async function cargarLogoPng(logoUrl: string | null | undefined) {
         .toBuffer(),
     );
   } catch (error) {
-    registro.warn(`No se pudo leer el logo ${logoUrl}: ${(error as Error).message}`);
-    return null;
+    const detalle = error instanceof Error ? error.message : String(error);
+    throw new Error(`${MSJ_LOGO_NO_DISPONIBLE} (${detalle})`);
   }
 }
 

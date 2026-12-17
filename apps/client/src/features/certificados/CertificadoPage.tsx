@@ -9,6 +9,8 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { toDataURL } from 'qrcode'
+import { GlobalWorkerOptions, getDocument, type RenderTask } from 'pdfjs-dist'
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { apiFetch, obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import {
   CertificadoEnPreparacion,
@@ -16,9 +18,13 @@ import {
   descargarCertificadoLocal,
   ImagenCertificadoNoDisponible,
   imprimirCertificado,
+  obtenerPdfCertificado,
 } from './descargarCertificado'
+import { imprimirPdf } from './imprimirPdf'
 import { useCelebrarCertificado } from './useCelebrarCertificado'
 import { CargaCertificado } from './CargaCertificado'
+
+GlobalWorkerOptions.workerSrc = workerUrl
 
 type Firma = { nombre: string; cargo?: string | null; imagenUrl?: string }
 type Certificado = { nombre: string; curso: string; fecha: string }
@@ -92,6 +98,73 @@ function formularioCodigo(codigo: string) {
   )
 }
 
+/**
+ * DEF-93: muestra el PDF real que generó el servidor (logo, colores, firmas y
+ * QR incluidos) en vez de una reconstrucción HTML que no coincidía con el
+ * archivo descargado y que se imprimía distinta.
+ */
+function VisorPdf({ url, codigo }: { url: string; codigo: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [estado, setEstado] = useState<'cargando' | 'listo' | 'error'>('cargando')
+
+  useEffect(() => {
+    let activo = true
+    let tarea: RenderTask | undefined
+    const carga = getDocument({ url, isEvalSupported: false })
+    setEstado('cargando')
+    void carga.promise
+      .then(async (pdf) => {
+        if (!activo) return
+        const pagina = await pdf.getPage(1)
+        if (!activo) return
+        const canvas = canvasRef.current
+        const contexto = canvas?.getContext('2d')
+        if (!canvas || !contexto) throw new Error('No se pudo preparar el lienzo del certificado.')
+        const base = pagina.getViewport({ scale: 1 })
+        const viewport = pagina.getViewport({
+          scale: Math.min(2, 1600 / Math.max(base.width, base.height)),
+        })
+        canvas.width = Math.ceil(viewport.width)
+        canvas.height = Math.ceil(viewport.height)
+        tarea = pagina.render({ canvasContext: contexto, viewport })
+        await tarea.promise
+        if (activo) setEstado('listo')
+      })
+      .catch((error: unknown) => {
+        if (!activo) return
+        if ((error as { name?: string })?.name !== 'RenderingCancelledException') setEstado('error')
+      })
+    return () => {
+      activo = false
+      tarea?.cancel()
+      void carga.destroy().catch(() => {})
+    }
+  }, [url])
+
+  if (estado === 'error')
+    return (
+      <p role="alert" className="cert-pdf-estado">
+        No se pudo mostrar el certificado. Descárgalo para verlo completo.
+      </p>
+    )
+  return (
+    <>
+      {estado === 'cargando' && (
+        <p role="status" className="cert-pdf-estado">
+          Cargando certificado…
+        </p>
+      )}
+      <canvas
+        ref={canvasRef}
+        role="img"
+        aria-label={`Certificado de aprobación ${codigo}`}
+        hidden={estado !== 'listo'}
+        className="cert-pdf-lienzo"
+      />
+    </>
+  )
+}
+
 export default function CertificadoPage({
   codigo,
   documento,
@@ -104,6 +177,10 @@ export default function CertificadoPage({
   const [qr, setQr] = useState('')
   const [descargando, setDescargando] = useState(false)
   const [errorDescarga, setErrorDescarga] = useState('')
+  const [pdfUrl, setPdfUrl] = useState('')
+  const [estadoPdf, setEstadoPdf] = useState<'cargando' | 'listo' | 'error'>('cargando')
+  const [errorPdf, setErrorPdf] = useState('')
+  const [intentoPdf, setIntentoPdf] = useState(0)
   const tarjeta = useRef<HTMLElement>(null)
   const base = `/certificados/${encodeURIComponent(codigo)}`
   const volver = obtenerUsuarioSesion()?.role === 'TRABAJADOR' && (
@@ -141,7 +218,9 @@ export default function CertificadoPage({
   useCelebrarCertificado(certificado ? codigo : undefined)
   useEffect(() => {
     setQr('')
-    if (!urlQr) return
+    // El QR solo hace falta para la tarjeta HTML de respaldo: el PDF del
+    // servidor ya lo trae dibujado (DEF-93).
+    if (!urlQr || !exportacionLocal) return
     let vigente = true
     void toDataURL(urlQr, { width: 240, margin: 2 })
       .then((imagen) => {
@@ -154,15 +233,48 @@ export default function CertificadoPage({
     return () => {
       vigente = false
     }
-  }, [urlQr])
+  }, [urlQr, exportacionLocal])
+
+  // DEF-93: con el PDF del servidor disponible, la pantalla muestra ese archivo.
+  const vistaPdf = Boolean(certificado) && !exportacionLocal
+  useEffect(() => {
+    if (!vistaPdf) return
+    const controller = new AbortController()
+    let objeto: string | undefined
+    setPdfUrl('')
+    setEstadoPdf('cargando')
+    setErrorPdf('')
+    void obtenerPdfCertificado(codigo, { signal: controller.signal })
+      .then((archivo) => {
+        if (controller.signal.aborted) return
+        objeto = URL.createObjectURL(archivo)
+        setPdfUrl(objeto)
+        setEstadoPdf('listo')
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted || (error as { name?: string })?.name === 'AbortError') return
+        setEstadoPdf('error')
+        setErrorPdf(
+          error instanceof CertificadoEnPreparacion
+            ? error.message
+            : 'No se pudo mostrar el certificado. Inténtalo de nuevo.',
+        )
+      })
+    return () => {
+      controller.abort()
+      if (objeto) URL.revokeObjectURL(objeto)
+    }
+  }, [vistaPdf, codigo, intentoPdf])
 
   async function preparar(accion: 'descargar' | 'imprimir') {
-    if (!tarjeta.current || descargando) return
+    // En la vista del PDF del servidor no hay tarjeta que capturar (DEF-93).
+    if (descargando || (!tarjeta.current && !vistaPdf)) return
     setDescargando(true)
     setErrorDescarga('')
     try {
-      if (accion === 'imprimir') await imprimirCertificado(tarjeta.current)
-      else if (exportacionLocal) await descargarCertificadoLocal(tarjeta.current, codigo, 'PDF')
+      if (accion === 'imprimir' && tarjeta.current) await imprimirCertificado(tarjeta.current)
+      else if (exportacionLocal && tarjeta.current)
+        await descargarCertificadoLocal(tarjeta.current, codigo, 'PDF')
       else await descargarCertificado(codigo)
     } catch (error) {
       setErrorDescarga(
@@ -184,6 +296,63 @@ export default function CertificadoPage({
     new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'America/Lima' }).format(
       new Date(valido.fecha),
     )
+  if (certificado && vistaPdf) {
+    return (
+      <main className="cert-app">
+        {volver}
+        {certificado.estado === 'Reemplazado' && (
+          <p role="status" className="cert-acciones">
+            Este certificado fue reemplazado. La versión vigente está disponible en Mis
+            capacitaciones.
+          </p>
+        )}
+        <article
+          className="cert-documento cert-documento-pdf"
+          aria-label="Certificado de aprobación"
+        >
+          {estadoPdf === 'cargando' && (
+            <p role="status" className="cert-pdf-estado">
+              Preparando tu certificado…
+            </p>
+          )}
+          {estadoPdf === 'error' && (
+            <div role="alert" className="cert-pdf-estado">
+              <p>{errorPdf}</p>
+              <button type="button" onClick={() => setIntentoPdf((intento) => intento + 1)}>
+                Reintentar
+              </button>
+            </div>
+          )}
+          {pdfUrl && <VisorPdf url={pdfUrl} codigo={codigo} />}
+        </article>
+        <div className="cert-acciones">
+          <div className="cert-descargas">
+            <button type="button" disabled={descargando} onClick={() => void preparar('descargar')}>
+              <Download size={17} aria-hidden />{' '}
+              {descargando ? 'Preparando…' : 'Descargar certificado'}
+            </button>
+          </div>
+          <a className="cert-enlace-accion" href={base}>
+            <ScanLine size={17} aria-hidden /> Verificar
+          </a>
+          <button
+            className="cert-enlace-accion"
+            type="button"
+            disabled={!pdfUrl || descargando}
+            onClick={() => imprimirPdf(pdfUrl)}
+          >
+            <Printer size={17} aria-hidden /> Imprimir
+          </button>
+          {errorDescarga && (
+            <p className="cert-alerta cert-descarga-error" role="alert">
+              {errorDescarga}
+            </p>
+          )}
+        </div>
+      </main>
+    )
+  }
+
   if (certificado) {
     return (
       <main className="cert-app">

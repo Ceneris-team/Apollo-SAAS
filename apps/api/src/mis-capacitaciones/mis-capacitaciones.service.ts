@@ -161,11 +161,14 @@ export class MisCapacitacionesService {
               },
             }
           : {}),
-        ...(avance?.certificadoCodigo
-          ? { certificadoCodigo: avance.certificadoCodigo }
-          : estado === 'APROBADA' || avance?.certificadoGanadoEn
-            ? { certificadoRetenido: true }
-            : {}),
+        // HU-62: o el código del certificado emitido, o la marca de que quedó
+        // retenido esperando la identidad. `undefined` no se serializa, así que
+        // el cuerpo de la respuesta no cambia, pero el tipo sí los declara.
+        certificadoCodigo: avance?.certificadoCodigo ?? undefined,
+        certificadoRetenido:
+          !avance?.certificadoCodigo && (estado === 'APROBADA' || avance?.certificadoGanadoEn)
+            ? (true as const)
+            : undefined,
         ...(avance?.completadoEn ? { completadoEn: avance.completadoEn.toISOString() } : {}),
         historial,
         // HU-16: solo cuentan como obligatorias las del puesto actual.
