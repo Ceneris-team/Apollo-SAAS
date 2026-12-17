@@ -340,7 +340,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
       Inputs: [
         {
           FileInput: `s3://${bucket}/${material.claveS3}`,
-        VideoSelector: { Rotate: 'AUTO' as const },
+          VideoSelector: { Rotate: 'AUTO' as const },
           ...(audioHabilitado
             ? {
                 AudioSelectors: {

@@ -265,8 +265,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
               where: mio,
               data: {
                 transcripcionEstado: 'ERROR',
-                transcripcionMotivo:
-                  'La transcripción tardó demasiado. Reintenta el proceso.',
+                transcripcionMotivo: 'La transcripción tardó demasiado. Reintenta el proceso.',
                 transcripcionJobName: null,
                 transcripcionProcesandoDesde: null,
                 transcripcionLeaseHasta: null,

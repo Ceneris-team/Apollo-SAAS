@@ -1,10 +1,4 @@
-import {
-  ArgumentsHost,
-  Catch,
-  ExceptionFilter,
-  HttpException,
-  HttpStatus,
-} from '@nestjs/common';
+import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';
 import type { Response } from 'express';
 
 @Catch()
@@ -15,14 +9,14 @@ export class HttpExceptionFilter implements ExceptionFilter {
       const estado = exception.getStatus();
       const cuerpo = exception.getResponse();
       const traducido =
-        typeof cuerpo === 'string'
-          ? this.traducir(cuerpo)
-          : this.traducirObjeto(cuerpo);
-      response.status(estado).json(
-        typeof traducido === 'string'
-          ? { statusCode: estado, message: traducido, error: this.nombre(estado) }
-          : traducido,
-      );
+        typeof cuerpo === 'string' ? this.traducir(cuerpo) : this.traducirObjeto(cuerpo);
+      response
+        .status(estado)
+        .json(
+          typeof traducido === 'string'
+            ? { statusCode: estado, message: traducido, error: this.nombre(estado) }
+            : traducido,
+        );
       return;
     }
     response.status(HttpStatus.INTERNAL_SERVER_ERROR).json({

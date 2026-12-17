@@ -35,7 +35,9 @@ function redondear(segundos: number) {
 }
 
 function corteValido(corte: number, limites: number[]) {
-  return limites.some((limite) => Math.abs(redondear(limite) - redondear(corte)) <= TOLERANCIA_CORTE_SEG);
+  return limites.some(
+    (limite) => Math.abs(redondear(limite) - redondear(corte)) <= TOLERANCIA_CORTE_SEG,
+  );
 }
 
 const conMaterial = { material: { select: { id: true, nombre: true, extension: true } } } as const;
@@ -260,14 +262,11 @@ export class CapsulasService {
       rangoModificado &&
       !duracionCapsulaIaValida((contenido as Fragmento).inicioSeg, (contenido as Fragmento).finSeg)
     ) {
-      throw new BadRequestException(
-        'Una cápsula generada debe durar entre 3:00 y 5:00 minutos.',
-      );
+      throw new BadRequestException('Una cápsula generada debe durar entre 3:00 y 5:00 minutos.');
     }
     let limitesTranscripcion: number[] | null = null;
     if (actual.generadaPorIa && actual.tipo === 'VIDEO' && rangoModificado) {
-      if (!materialId)
-        throw new BadRequestException('Selecciona el video de origen.');
+      if (!materialId) throw new BadRequestException('Selecciona el video de origen.');
       const materialVideo = await this.db.materialCapacitacion.findFirst({
         where: { id: materialId, capacitacionId: cursoId },
         select: { transcripcion: true, metadatos: true },
@@ -282,10 +281,7 @@ export class CapsulasService {
         );
         limitesTranscripcion = [
           0,
-          ...segmentos.flatMap((segmento) => [
-            Number(segmento.inicioSeg),
-            Number(segmento.finSeg),
-          ]),
+          ...segmentos.flatMap((segmento) => [Number(segmento.inicioSeg), Number(segmento.finSeg)]),
           ...(Number.isFinite(duracion) ? [duracion] : []),
         ].filter(Number.isFinite);
       }

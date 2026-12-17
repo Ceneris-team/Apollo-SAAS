@@ -206,9 +206,7 @@ describe('HU18: autorización y reanudación', () => {
       videoEstado: 'PENDIENTE',
     });
 
-    await expect(
-      servicio.reintentarVideo(sesion, 'curso', 'material'),
-    ).resolves.toBeDefined();
+    await expect(servicio.reintentarVideo(sesion, 'curso', 'material')).resolves.toBeDefined();
 
     expect(db.materialCapacitacion.updateMany).toHaveBeenCalledWith({
       where: { id: 'material', videoEstado: 'ERROR' },
