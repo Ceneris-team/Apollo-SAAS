@@ -29,7 +29,7 @@ GlobalWorkerOptions.workerSrc = workerUrl
 type Firma = { nombre: string; cargo?: string | null; imagenUrl?: string }
 type Certificado = { nombre: string; curso: string; fecha: string }
 type Verificacion = Certificado & { estado: string }
-type Documento = Certificado & {
+export type Documento = Certificado & {
   pdfServidor?: boolean
   urlVerificacion?: string
   nota: number | null
@@ -74,6 +74,52 @@ function FirmasCertificado({ firmas, empresa }: { firmas: Firma[]; empresa?: str
         ))
       )}
     </ul>
+  )
+}
+
+export function TarjetaCertificado({
+  certificado,
+  codigo,
+  qr,
+  tarjeta,
+}: {
+  certificado: Documento
+  codigo: string
+  qr: string
+  tarjeta?: React.Ref<HTMLElement>
+}) {
+  const fecha = new Intl.DateTimeFormat('es-PE', {
+    dateStyle: 'long',
+    timeZone: 'America/Lima',
+  }).format(new Date(certificado.fecha))
+  return (
+    <article ref={tarjeta} className="cert-documento">
+      <p className="cert-marca">{certificado.empresa ?? 'Apollo'}</p>
+      <BadgeCheck className="cert-sello" size={44} aria-hidden />
+      <h1>Certificado de aprobación</h1>
+      <p>Se otorga el presente certificado a</p>
+      <h2>{certificado.nombre}</h2>
+      <p>{textoDocumento(certificado)}</p>
+      <p>por haber completado y aprobado la capacitación</p>
+      <h3>{certificado.curso}</h3>
+      <p className="cert-nota">
+        Nota final{' '}
+        <strong>
+          {certificado.nota === null
+            ? 'No registrada'
+            : `${notaLocal.format(certificado.nota)} / 20`}
+        </strong>
+      </p>
+      <p>Emitido el {fecha}</p>
+      <footer>
+        <div className="cert-codigo">
+          {qr && <img src={qr} width={90} height={90} alt="QR de verificación del certificado" />}
+          <p>Código de verificación</p>
+          <code>{codigo}</code>
+        </div>
+        <FirmasCertificado firmas={certificado.firmas ?? []} empresa={certificado.empresa} />
+      </footer>
+    </article>
   )
 }
 
@@ -363,35 +409,7 @@ export default function CertificadoPage({
             capacitaciones.
           </p>
         )}
-        <article ref={tarjeta} className="cert-documento">
-          <p className="cert-marca">{certificado.empresa ?? 'Apollo'}</p>
-          <BadgeCheck className="cert-sello" size={44} aria-hidden />
-          <h1>Certificado de aprobación</h1>
-          <p>Se otorga el presente certificado a</p>
-          <h2>{certificado.nombre}</h2>
-          <p>{textoDocumento(certificado)}</p>
-          <p>por haber completado y aprobado la capacitación</p>
-          <h3>{certificado.curso}</h3>
-          <p className="cert-nota">
-            Nota final{' '}
-            <strong>
-              {certificado.nota === null
-                ? 'No registrada'
-                : `${notaLocal.format(certificado.nota)} / 20`}
-            </strong>
-          </p>
-          <p>Emitido el {fecha}</p>
-          <footer>
-            <div className="cert-codigo">
-              {qr && (
-                <img src={qr} width={90} height={90} alt="QR de verificación del certificado" />
-              )}
-              <p>Código de verificación</p>
-              <code>{codigo}</code>
-            </div>
-            <FirmasCertificado firmas={certificado.firmas ?? []} empresa={certificado.empresa} />
-          </footer>
-        </article>
+        <TarjetaCertificado certificado={certificado} codigo={codigo} qr={qr} tarjeta={tarjeta} />
         <div className="cert-acciones">
           <div className="cert-descargas">
             <button

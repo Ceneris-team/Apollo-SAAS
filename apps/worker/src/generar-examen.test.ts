@@ -284,3 +284,64 @@ test('exige explicaciones cuando se pide contenido para publicar y corregir', as
     bloques: [{ id: 'orden', plantilla: contenido }],
   })
 })
+
+for (const templateId of ['classify_blocks', 'match_pairs', 'true_false', 'decision_scenario']) {
+  test(`valida el contrato versionado de ${templateId}`, async () => {
+    const contenido = {
+      templateId,
+      version: '1.0',
+      config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+      data: {
+        opciones: [
+          { id: 'a', texto: 'A' },
+          { id: 'b', texto: 'B' },
+        ],
+        items: [
+          {
+            id: 'item',
+            texto: 'Pregunta',
+            opcionesIds: ['a', 'b'],
+            correctaId: 'a',
+            explanation: 'Motivo',
+          },
+          {
+            id: 'item2',
+            texto: 'Otra pregunta',
+            opcionesIds: ['a', 'b'],
+            correctaId: 'b',
+            explanation: 'Otro motivo',
+          },
+        ],
+      },
+    }
+    const trabajo = {
+      ...mensaje,
+      payload: { titulo: fixture.titulo, bloques: [{ id: 'juego', templateId, version: '1.0' }] },
+    }
+    const prueba = entorno(
+      (_id, correcciones) =>
+        JSON.stringify(
+          correcciones
+            ? contenido
+            : {
+                ...contenido,
+                data: {
+                  ...contenido.data,
+                  items: [
+                    { ...contenido.data.items[0], correctaId: 'ausente' },
+                    contenido.data.items[1],
+                  ],
+                },
+              },
+        ),
+      trabajo,
+    )
+    await prueba.ejecutar()
+    assert.equal(prueba.generarBloque.mock.callCount(), 2)
+    assert.deepEqual(prueba.resultados.get(trabajo.jobId), {
+      estado: 'COMPLETO',
+      titulo: fixture.titulo,
+      bloques: [{ id: 'juego', plantilla: contenido }],
+    })
+  })
+}

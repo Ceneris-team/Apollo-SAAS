@@ -2,11 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AlertTriangle, Check, Plus, X } from 'lucide-react'
 import {
   DNI_REGEX,
+  CE_REGEX,
   USUARIO_REGEX,
   type CatalogoItemDto,
   type CrearUsuarioResponseDto,
   type RolAsignable,
   type TipoCatalogo,
+  type TipoDocumento,
 } from '@apollo/shared/src/dtos/usuario.dto'
 import { Button, IconButton } from '../../../shared/components/ui/Button'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
@@ -60,7 +62,7 @@ function AvisoHomonimos({ usuarios }: { usuarios: Homonimo[] }) {
 const VACIO = {
   nombres: '',
   apellidos: '',
-  tipoDocumento: 'DNI' as const,
+  tipoDocumento: 'DNI' as TipoDocumento,
   numeroDocumento: '',
   usuario: '',
   rol: 'TRABAJADOR' as RolAsignable,
@@ -75,7 +77,11 @@ function validar(f: Formulario) {
   const e: Record<string, string> = {}
   if (!f.nombres.trim()) e.nombres = 'Los nombres son obligatorios'
   if (!f.apellidos.trim()) e.apellidos = 'Los apellidos son obligatorios'
-  if (!DNI_REGEX.test(f.numeroDocumento)) e.numeroDocumento = 'El DNI debe tener 8 dígitos'
+  if (!(f.tipoDocumento === 'DNI' ? DNI_REGEX : CE_REGEX).test(f.numeroDocumento))
+    e.numeroDocumento =
+      f.tipoDocumento === 'DNI'
+        ? 'El DNI debe tener 8 dígitos'
+        : 'El carné debe tener entre 9 y 12 caracteres alfanuméricos'
   if (!USUARIO_REGEX.test(f.usuario))
     e.usuario = 'De 3 a 50 caracteres: minúsculas, números, punto, guion o guion bajo'
   if (!f.sedeId) e.sedeId = 'Selecciona una sede'
@@ -514,14 +520,34 @@ export function NuevoUsuarioModal({
               onChange={(e) => cambiar('usuario', e.target.value.toLowerCase().replace(/\s/g, ''))}
             />
           </Field>
-          <Field id="numeroDocumento" label="DNI" error={errores.numeroDocumento} ayuda="8 dígitos">
+          <Field id="tipoDocumento" label="Tipo de documento">
+            <Select
+              id="tipoDocumento"
+              value={f.tipoDocumento}
+              onChange={(e) => {
+                cambiar('tipoDocumento', e.target.value as TipoDocumento)
+                cambiar('numeroDocumento', '')
+              }}
+            >
+              <option value="DNI">DNI</option>
+              <option value="CE">Carné de extranjería</option>
+            </Select>
+          </Field>
+          <Field
+            id="numeroDocumento"
+            label={f.tipoDocumento === 'DNI' ? 'DNI' : 'Número de carné de extranjería'}
+            error={errores.numeroDocumento}
+            ayuda={f.tipoDocumento === 'DNI' ? '8 dígitos' : '9 a 12 caracteres alfanuméricos'}
+          >
             <input
               id="numeroDocumento"
               className={claseControl}
               value={f.numeroDocumento}
               autoComplete="off"
-              inputMode="numeric"
-              onChange={(e) => cambiar('numeroDocumento', e.target.value)}
+              inputMode={f.tipoDocumento === 'DNI' ? 'numeric' : 'text'}
+              minLength={f.tipoDocumento === 'DNI' ? 8 : 9}
+              maxLength={f.tipoDocumento === 'DNI' ? 8 : 12}
+              onChange={(e) => cambiar('numeroDocumento', e.target.value.toUpperCase())}
             />
           </Field>
           <Field id="rol" label="Rol del usuario">

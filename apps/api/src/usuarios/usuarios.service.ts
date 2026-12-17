@@ -14,7 +14,7 @@ import {
   palabrasNombre,
   tieneFiltros,
 } from './dto/buscar-usuarios.dto';
-import { CrearUsuarioDto, DNI_REGEX } from './dto/crear-usuario.dto';
+import { CrearUsuarioDto, errorDocumento } from './dto/crear-usuario.dto';
 import type { EditarUsuarioDto } from './dto/editar-usuario.dto';
 import { elegirUsuarioLibre, normalizar } from './nombre-usuario';
 import { hashPassword } from '../auth/password';
@@ -178,9 +178,8 @@ export class UsuariosService {
   }
 
   async crear(empresaId: string, dto: CrearUsuarioDto) {
-    if (dto.tipoDocumento !== 'DNI' || !DNI_REGEX.test(dto.numeroDocumento)) {
-      throw new BadRequestException('El DNI debe tener 8 dígitos numéricos');
-    }
+    const error = errorDocumento(dto.tipoDocumento, dto.numeroDocumento);
+    if (error) throw new BadRequestException(error);
 
     await this.validarCatalogos(empresaId, dto);
 
@@ -232,7 +231,11 @@ export class UsuariosService {
   }
 
   async editar(empresaId: string, id: string, dto: EditarUsuarioDto) {
-    const { dni, numeroDocumentoAnterior, nombres, apellidos, email } = dto;
+    const { dni, ce, numeroDocumentoAnterior, nombres, apellidos, email } = dto;
+    if (dni !== undefined && ce !== undefined)
+      throw new BadRequestException('Selecciona un solo tipo de documento');
+    const tipo = ce !== undefined ? 'CE' : 'DNI';
+    const numero = ce ?? dni;
     const donde = { id, empresaId };
     const actual = await this.prisma.usuario.findFirst({
       where: donde,
@@ -240,11 +243,16 @@ export class UsuariosService {
     });
     if (!actual) throw new NotFoundException('El usuario no existe en esta empresa');
 
-    const cambioDni = dni !== undefined;
-    if (cambioDni && numeroDocumentoAnterior !== actual.numeroDocumento) {
+    const cambioDocumento = numero !== undefined;
+    if (cambioDocumento && numeroDocumentoAnterior !== actual.numeroDocumento) {
       throw new ConflictException('El documento cambió. Vuelve a abrir la edición.');
     }
-    if (!cambioDni && nombres === undefined && apellidos === undefined && email === undefined) {
+    if (
+      !cambioDocumento &&
+      nombres === undefined &&
+      apellidos === undefined &&
+      email === undefined
+    ) {
       return actual;
     }
 
@@ -252,7 +260,7 @@ export class UsuariosService {
       return await this.prisma.usuario.update({
         where: {
           ...donde,
-          ...(cambioDni && {
+          ...(cambioDocumento && {
             tipoDocumento: actual.tipoDocumento,
             numeroDocumento: numeroDocumentoAnterior,
           }),
@@ -261,7 +269,7 @@ export class UsuariosService {
           nombres,
           apellidos,
           email,
-          ...(cambioDni && { tipoDocumento: 'DNI', numeroDocumento: dni }),
+          ...(cambioDocumento && { tipoDocumento: tipo, numeroDocumento: numero }),
           perfilActualizadoEn: new Date(),
         },
         select: SELECCION_LISTADO,
@@ -270,7 +278,7 @@ export class UsuariosService {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
         throw new ConflictException('Los datos cambiaron. Vuelve a abrir la edición.');
       }
-      throw this.traducirDuplicado(error, 'DNI');
+      throw this.traducirDuplicado(error, tipo);
     }
   }
 
