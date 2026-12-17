@@ -99,7 +99,7 @@ function cursosAsignados(sesion: UsuarioSesion) {
 }
 
 @Roles('SUPERVISOR')
-@Alcances({ SUPERVISOR: 'SEDE_AREA' })
+@Alcances({ SUPERVISOR: 'EMPRESA' })
 @Controller('espacios')
 export class EspaciosController {
   constructor(

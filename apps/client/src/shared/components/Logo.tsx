@@ -20,7 +20,7 @@ export function MarcaApollo({
         aria-hidden
         className={
           'grid size-9 shrink-0 place-items-center rounded-[11px] text-white ' +
-          (claro ? 'bg-white/10' : 'apollo-destacada')
+          (claro ? 'bg-white/10' : 'apollo-marca')
         }
       >
         <ArrowUpRight className="size-[18px]" strokeWidth={2.4} />

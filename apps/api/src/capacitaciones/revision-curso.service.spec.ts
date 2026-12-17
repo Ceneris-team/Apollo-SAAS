@@ -224,8 +224,23 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     usuario: 'admin',
   };
 
-  function montar(estado: typeof curso.estado) {
-    const resumen = { ...curso, estado };
+  function montar(estado: typeof curso.estado, conContenido = true) {
+    const resumen = {
+      ...curso,
+      estado,
+      capsulas: conContenido
+        ? [
+            {
+              id: 'p',
+              titulo: 'Inicio',
+              tipo: 'DIAPOSITIVAS' as const,
+              contenido: { texto: 'Hola' },
+              material: null,
+              revisionesJuego: [],
+            },
+          ]
+        : [],
+    };
     const tx = {
       $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
       capacitacion: {
@@ -244,12 +259,24 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
   }
 
   test('CA1: el supervisor no ve como pendiente asignar destinatarios; el administrador sí', async () => {
-    const { servicio } = montar('DRAFT');
+    const { servicio } = montar('DRAFT', false);
     const propio = await servicio.consultar(supervisor, 'curso');
     expect(propio.faltantes).not.toContain(FALTA_DESTINATARIOS);
     expect(propio.destinatariosPendientes).toBe(true);
     expect(propio.creadoPor).toEqual({ nombre: 'Sara Quispe', rol: 'SUPERVISOR' });
     expect((await servicio.consultar(admin, 'curso')).faltantes).toContain(FALTA_DESTINATARIOS);
+  });
+
+  test('CA1: no permite enviar a revisión un borrador vacío o con contenido incompleto', async () => {
+    const { servicio, tx } = montar('DRAFT', false);
+    await expect(servicio.transicion(supervisor, 'curso', 'enviar')).rejects.toMatchObject({
+      status: 400,
+    });
+    await expect(servicio.transicion(supervisor, 'curso', 'publicar')).rejects.toMatchObject({
+      status: 400,
+    });
+    expect(tx.capacitacion.update).not.toHaveBeenCalled();
+    expect(tx.notificacion.createMany).not.toHaveBeenCalled();
   });
 
   test('CA1: al enviar a revisión guarda la fecha y avisa a los administradores activos', async () => {

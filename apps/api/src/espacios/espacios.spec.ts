@@ -187,6 +187,45 @@ describe('Alcance de los espacios por rol', () => {
     ).rejects.toMatchObject({ status: 403 });
   });
 
+  it('DEF-168: incluye al trabajador asignado que aún no empezó, con 0 % y sin nota', async () => {
+    prisma.$queryRaw.mockResolvedValueOnce([
+      {
+        id: 'trab-1:curso-1',
+        trabajador: 'Ana Pérez',
+        sede: 'Lima',
+        area: 'Operaciones',
+        capacitacion: 'Inducción',
+        tieneAvance: false,
+        capsulasCompletadas: 0,
+        mejorNota: null,
+        intentosUsados: 0,
+        iniciadoEn: null,
+        notaMinima: 14,
+        intentos: 3,
+        totalCapsulas: 4,
+        fechaLimite: null,
+      },
+    ]);
+    const reporte = await controller.reportes(sesion, { pagina: 1 });
+    expect(reporte.items).toEqual([
+      expect.objectContaining({
+        id: 'trab-1:curso-1',
+        trabajador: 'Ana Pérez',
+        sede: 'Lima',
+        area: 'Operaciones',
+        capacitacion: 'Inducción',
+        estado: 'PENDIENTE',
+        nota: null,
+        aprobada: false,
+        avance: 0,
+      }),
+    ]);
+    const sql = prisma.$queryRaw.mock.calls[0][0].sql;
+    expect(sql).toContain('JOIN asignaciones_capacitacion');
+    expect(sql).toContain('JOIN asignaciones_trabajador');
+    expect(sql).toContain('LEFT JOIN avances_capacitacion');
+  });
+
   it('solo firma un archivo listo de una capacitación asignada al equipo', async () => {
     await expect(controller.abrirArchivo(sesion, 'ajeno')).rejects.toMatchObject({ status: 404 });
     expect(almacen.firmarLectura).not.toHaveBeenCalled();

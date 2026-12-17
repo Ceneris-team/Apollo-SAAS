@@ -63,3 +63,19 @@ test('HU-12 CA2: en revisión no hay acciones; indica la fecha de envío', () =>
   expect(screen.getByRole('status').textContent).toMatch(/La enviaste el .*2026/)
   expect(screen.getByText('En revisión').closest('li')?.getAttribute('aria-current')).toBe('step')
 })
+
+test('HU-12: con faltantes deshabilita el botón de enviar a revisión', () => {
+  const onEnviar = vi.fn()
+  render(
+    <RevisionSupervisor
+      datos={{ ...base, faltantes: ['Agrega al menos una cápsula al recorrido.'] }}
+      ocupado={false}
+      onEnviar={onEnviar}
+    />,
+  )
+  const boton = screen.getByRole('button', { name: 'Enviar a revisión' }) as HTMLButtonElement
+  expect(boton.disabled).toBe(true)
+  expect(screen.getByText('Antes de enviar a revisión')).toBeTruthy()
+  fireEvent.click(boton)
+  expect(onEnviar).not.toHaveBeenCalled()
+})

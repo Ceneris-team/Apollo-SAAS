@@ -302,6 +302,9 @@ export function useReproductorTrabajador({
       v.removeEventListener('contextmenu', sinMenu)
       window.removeEventListener('pagehide', alSalir)
       document.removeEventListener('visibilitychange', alOcultar)
+      // DEF-165: al cerrar el reproductor (desmontar o cambiar de sección) sin que
+      // haya salido la página, se guarda el último segundo visto antes de irse.
+      void enviar(true)
     }
   }, [ref, activo, fragmento, inicial, enviar, fijarMaximo, debeEsperar])
 

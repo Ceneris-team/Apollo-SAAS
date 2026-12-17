@@ -367,3 +367,13 @@ test('solo un administrador puede publicar y la transición exige revisión pend
     juegos.cambiarEstado(admin, 'curso', 'capsula', revisionId, 'publicar'),
   ).rejects.toThrow('ya cambió de estado');
 });
+
+test('HU-12: el supervisor no puede modificar el juego de una capacitación publicada', async () => {
+  const { servicio: juegos, db } = servicio();
+  db.$queryRaw.mockResolvedValueOnce([{ estado: 'PUBLISHED' }]);
+  await expect(
+    juegos.guardar({ ...sesion, rol: 'SUPERVISOR' }, 'curso', 'capsula', contenido),
+  ).rejects.toThrow('capacitación publicada');
+  expect(db.juegoRevision.findFirst).not.toHaveBeenCalled();
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+});

@@ -176,6 +176,33 @@
   }
 }
 
+/*
+ * DEF-180: con una pregunta activa y poco alto (1366×768, 1280×720) no caben el
+ * video y la tarjeta superpuesta: la capa de 16:9 dejaba «Responder» fuera del
+ * panel y sin recibir el clic. Por debajo de 820 px de alto la pregunta se
+ * apila bajo el video, que cede todo su alto mientras se responde (como ya lo
+ * tapaba la capa); con más alto se mantiene la capa sobre el video, como se
+ * aprobó a 1280×860.
+ */
+@media (min-width: 691px) and (max-height: 820px) {
+  .curso-flotante .curso-video-pregunta {
+    position: static;
+    overflow: visible;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .curso-flotante .curso-video:has(> .curso-video-pregunta) {
+    flex: 0 0 auto;
+  }
+
+  .curso-flotante .curso-video:has(> .curso-video-pregunta) > :first-child {
+    max-height: 0;
+  }
+}
+
 @media (min-width: 691px) and (max-height: 560px) {
   .curso-flotante:has(.curso-rejilla) {
     height: calc(100dvh - 32px);

@@ -36,7 +36,9 @@ export class AvanceCursoService {
    */
   async guardar(s: UsuarioSesion, cursoId: string, cuerpo: unknown, ahora = new Date()) {
     if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
-    if (JSON.stringify(cuerpo ?? null).length > MAX_BYTES_PUNTO)
+    // El límite es en bytes del cuerpo UTF-8, no en largo de cadena: un cuerpo con
+    // caracteres multibyte tiene más bytes que code units y debe rechazarse igual (DEF-164).
+    if (Buffer.byteLength(JSON.stringify(cuerpo ?? null), 'utf8') > MAX_BYTES_PUNTO)
       throw new BadRequestException('El avance enviado es demasiado grande.');
     const entrada = guardadoAvanceSchema.safeParse(cuerpo);
     if (!entrada.success) throw new BadRequestException('El avance enviado no es válido.');

@@ -93,6 +93,32 @@ class PesosNotaDto {
   redondeo!: (typeof REDONDEOS)[number];
 }
 
+/** HU-12 (CA1) / DEF-167: datos editables de la ficha; el resto se gestiona aparte. */
+class EditarDatosDto {
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(200)
+  titulo!: string;
+
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(5000)
+  descripcion!: string;
+
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(120)
+  categoria!: string;
+
+  @IsInt()
+  @Min(1)
+  @Max(2_147_483_647)
+  duracionMinutos!: number;
+}
+
 class TemaIaDto {
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
@@ -122,6 +148,15 @@ export class CapacitacionesController {
     return this.capacitaciones.crear(sesion, dto);
   }
 
+  @Patch(':id')
+  editar(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: EditarDatosDto,
+  ) {
+    return this.capacitaciones.editar(sesion, id, dto);
+  }
+
   @Roles('ADMINISTRADOR_EMPRESA')
   @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
   @Patch(':id/evaluacion')
@@ -138,7 +173,7 @@ export class CapacitacionesController {
   }
 
   @Get(':id/pesos-nota')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   consultarPesosNota(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', ParseUUIDPipe) id: string,
@@ -147,7 +182,7 @@ export class CapacitacionesController {
   }
 
   @Put(':id/pesos-nota')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   guardarPesosNota(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', ParseUUIDPipe) id: string,
@@ -165,14 +200,14 @@ export class CapacitacionesController {
   }
 
   @Post(':id/paquete-ia')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @HttpCode(HttpStatus.ACCEPTED)
   generarPaquete(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.paqueteIa.iniciar(sesion, id);
   }
 
   @Post(':id/paquete-ia/ampliar')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @HttpCode(HttpStatus.ACCEPTED)
   ampliarPaquete(
     @UsuarioActual() sesion: UsuarioSesion,
@@ -183,7 +218,7 @@ export class CapacitacionesController {
   }
 
   @Get(':id/paquete-ia')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   estadoPaquete(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.paqueteIa.estado(sesion, id);
   }

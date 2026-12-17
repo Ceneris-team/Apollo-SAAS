@@ -42,14 +42,13 @@
   /* Fondo de inputs y selects: al enfocar pasan a blanco. */
   --field: #f4f6fa;
 
-  /* Énfasis: tarjeta destacada, pastilla activa, barras de gráficos, toasts. */
-  --strong: #0b1b3a;
-  --strong-hover: #132a52;
+  /* Énfasis: tarjeta destacada, pastilla activa, barras de gráficos, toasts.
+     El color sale de la marca (bloque [data-marca]); aquí solo lo que no cambia con ella. */
   --strong-foreground: #ffffff;
-  --strong-muted: #b7c6de;
-  --strong-fill: linear-gradient(155deg, #17325f 0%, #0b1b3a 62%);
   --strong-edge: inset 0 1px 0 rgb(255 255 255 / 0.09);
-  --highlight: #8eb4f0;
+  /* Marino de Apollo: identidad del producto (logo y login), nunca de la empresa.
+     También es el énfasis por defecto mientras no haya tema. */
+  --apollo-fill: linear-gradient(155deg, #17325f 0%, #0b1b3a 62%);
 
   /* Estados: fijos, no personalizables por empresa (significado de cumplimiento). */
   --destructive: #b91c1c;
@@ -77,6 +76,14 @@
   /* Acento de la marca sobre superficies oscuras fijas (visor de diapositivas), en
      cualquier modo: aclarado para mantener el contraste sobre el fondo negro. */
   --accent-on-dark: color-mix(in srgb, var(--marca-accent-strong, #1a5fd0) 45%, white);
+  /* DEF-62: el énfasis sigue el primario de la empresa (superficieFuerte en
+     tema.util.ts). Sin tema de empresa se conserva el azul marino del rediseño,
+     que es también el del login y el logo de Apollo. */
+  --strong: var(--marca-strong, #0b1b3a);
+  --strong-hover: var(--marca-strong-hover, #132a52);
+  --strong-muted: var(--marca-strong-muted, #b7c6de);
+  --strong-fill: var(--marca-strong-fill, var(--apollo-fill));
+  --highlight: var(--marca-highlight, #8eb4f0);
 }
 
 :root.dark {
@@ -93,10 +100,6 @@
   --border: #222d42;
   --input: #33405a;
   --field: #182236;
-  --strong: #1e3a6e;
-  --strong-hover: #27477f;
-  --strong-fill: linear-gradient(155deg, #2a4b85 0%, #1a3363 62%);
-  --highlight: #7fa8f5;
   --destructive: #fca5a5;
   --destructive-hover: #fecaca;
   --destructive-foreground: #2e1719;
@@ -109,6 +112,7 @@
   --inactive: #a3aec2;
   --inactive-subtle: #1f2a40;
   --overlay: rgb(0 0 0 / 0.6);
+  --apollo-fill: linear-gradient(155deg, #2a4b85 0%, #1a3363 62%);
 }
 
 :root.dark,
@@ -117,6 +121,12 @@
   --primary-hover: color-mix(in srgb, var(--primary) 85%, white);
   --accent-strong: color-mix(in srgb, var(--marca-accent-strong, #1a5fd0) 45%, white);
   --accent: color-mix(in srgb, var(--accent-strong) 14%, var(--card));
+  /* DEF-62 en modo oscuro: mismo énfasis, derivado de un primario aclarado. */
+  --strong: var(--marca-strong-dark, #1e3a6e);
+  --strong-hover: var(--marca-strong-hover-dark, #27477f);
+  --strong-muted: var(--marca-strong-muted-dark, #b7c6de);
+  --strong-fill: var(--marca-strong-fill-dark, var(--apollo-fill));
+  --highlight: var(--marca-highlight-dark, #7fa8f5);
 }
 
 /* Fuente fuera de `inline`: la usan body y el preflight de Tailwind vía var(--font-sans). */
@@ -219,6 +229,13 @@ body {
 }
 .apollo-destacada .apollo-destacada__suave {
   color: var(--strong-muted);
+}
+
+/* Marca del producto (logo Apollo): marino fijo, no sigue el tema de la empresa. */
+.apollo-marca {
+  background: var(--apollo-fill);
+  box-shadow: var(--strong-edge);
+  color: #ffffff;
 }
 
 /* Barra lateral: blanca, plegable a un riel de iconos. */
