@@ -80,7 +80,9 @@ export async function sembrarDemo(db: PrismaService) {
   const vencimiento = new Date(`${hoyEnPeru()}T00:00:00Z`);
   vencimiento.setUTCDate(vencimiento.getUTCDate() + 14);
 
-  await db.withTenantContext(null, true, () =>
+  // Modo plataforma (crea la empresa) con la empresa demo activa: `juegos_revisiones` no tiene
+  // excepción de plataforma en su política RLS y exige `app.empresa_id`.
+  await db.withTenantContext(empresaId, true, () =>
     db.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${subdominio}, 0))`;
       const nombreEmpresa = {
