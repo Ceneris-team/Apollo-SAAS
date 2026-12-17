@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { Orden } from './orden/Orden'
 import { asignacionesGuardadas } from './interaccion/asignaciones'
-import { VerdaderoFalso } from './templates/SeleccionPasos'
+import { Decisiones, VerdaderoFalso } from './templates/SeleccionPasos'
 
 afterEach(cleanup)
 
@@ -57,6 +57,7 @@ test('HU-47: verdadero o falso retoma la pregunta y los segundos que le quedaban
       }}
       assets={{}}
       config={{ pointsPerHit: 1, passingScore: 1, requireCompletion: true }}
+      permitirRetroceder
       onSubmit={vi.fn()}
       borrador={{
         respuestas: [{ itemId: 'p1', opcionId: 'v' }],
@@ -74,4 +75,33 @@ test('HU-47: verdadero o falso retoma la pregunta y los segundos que le quedaban
     indice: 1,
     restantes: { p2: 7 },
   })
+  // En Verdadero o falso con cuenta regresiva no debe poder retroceder a la pregunta anterior.
+  expect(screen.queryByRole('button', { name: 'Pregunta anterior' })).toBeNull()
+})
+
+test('Decisiones permite retroceder cuando permitirRetroceder está activo', () => {
+  render(
+    <Decisiones
+      data={{
+        opciones: [
+          { id: 'a', texto: 'Opción A' },
+          { id: 'b', texto: 'Opción B' },
+        ],
+        items: [
+          { id: 'p1', texto: 'Primera', opcionesIds: ['a', 'b'] },
+          { id: 'p2', texto: 'Segunda', opcionesIds: ['a', 'b'] },
+        ],
+      }}
+      assets={{}}
+      config={{ pointsPerHit: 1, passingScore: 1, requireCompletion: true }}
+      permitirRetroceder
+      onSubmit={vi.fn()}
+      borrador={{
+        respuestas: [{ itemId: 'p1', opcionId: 'a' }],
+        indice: 1,
+        restantes: {},
+      }}
+    />,
+  )
+  expect(screen.getByRole('button', { name: 'Pregunta anterior' })).toBeTruthy()
 })

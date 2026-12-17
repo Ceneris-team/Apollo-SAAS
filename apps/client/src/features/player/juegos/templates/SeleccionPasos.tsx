@@ -107,7 +107,7 @@ function SeleccionPasos({
           }
         }}
       />
-      {permitirRetroceder && indice > 0 && (
+      {!binaria && permitirRetroceder && indice > 0 && (
         <button
           type="button"
           className="curso-boton ht18-accion"
