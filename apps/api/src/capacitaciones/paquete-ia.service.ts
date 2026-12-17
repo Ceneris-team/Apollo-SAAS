@@ -27,6 +27,7 @@ import { JobProcessorRegistry } from '../jobs/job-processor.registry';
 import { AlmacenMaterial } from '../materiales/almacen';
 import { CreditosIaService } from '../limites/creditos-ia.service';
 import { opcionesPregunta, MAX_PREGUNTAS } from '../preguntas/politica';
+import { duracionCapsulaIaValida } from '../capsulas/capsulas-ia.politica';
 
 const TIPO_TRABAJO = 'GENERAR_PAQUETE_CAPACITACION';
 const MAX_TEXTO_FUENTE = 150_000;
@@ -238,7 +239,13 @@ export class PaqueteIaService implements OnModuleInit {
           usuarioId,
           referencia: generacionId,
         });
-        const paquete = await this.generar(curso.id, empresaId, usuarioId, fuentes);
+        const paquete = await this.generar(
+          curso.id,
+          empresaId,
+          usuarioId,
+          generacionId,
+          fuentes,
+        );
         await this.guardarPaquete(entrada, paquete, materiales);
       } catch (error) {
         if (consumo) await this.creditos.devolver(consumo.id);
@@ -336,12 +343,18 @@ export class PaqueteIaService implements OnModuleInit {
       const dato: unknown = JSON.parse(await readFile(ruta, 'utf8'));
       if (!dato || typeof dato !== 'object' || !('paginas' in dato) || !Array.isArray(dato.paginas))
         throw new ConflictException('El texto extraído del documento tiene un formato inválido.');
-      return dato.paginas
-        .flatMap((pagina, indice) => {
-          const texto = typeof pagina === 'string' ? pagina.trim() : '';
-          return texto ? [`Diapositiva ${indice + 1}: ${texto}`] : [];
+      const texto = dato.paginas
+        .map((pagina, indice) => {
+          const contenido = typeof pagina === 'string' ? pagina.trim() : '';
+          return contenido ? `Diapositiva ${indice + 1}: ${contenido}` : '';
         })
+        .filter(Boolean)
         .join('\n');
+      if (!texto.trim())
+        throw new ConflictException(
+          'El PDF no contiene texto extraíble. Convierte las páginas a texto o sube una versión con contenido legible.',
+        );
+      return texto;
     } finally {
       await rm(carpeta, { recursive: true, force: true });
     }
@@ -351,6 +364,7 @@ export class PaqueteIaService implements OnModuleInit {
     capacitacionId: string,
     empresaId: string,
     usuarioId: string,
+    generacionId: string,
     fuentes: { materialId: string; extension: string; texto: string; metadatos: unknown }[],
   ): Promise<PaqueteCapacitacionIa> {
     const esquema = PaqueteCapacitacionIaSchema.superRefine((paquete, contexto) =>
@@ -403,6 +417,7 @@ export class PaqueteIaService implements OnModuleInit {
       return this.ai.completar({
         empresaId,
         capacitacionId,
+        generacionId,
         usuarioId,
         operacion: 'GENERAR_PAQUETE_CAPACITACION',
         messages,
@@ -442,6 +457,16 @@ export class PaqueteIaService implements OnModuleInit {
             code: 'custom',
             path: ['capsulas', indiceCapsula, 'video'],
             message: 'El fragmento propuesto no corresponde a la duración del video fuente.',
+          });
+        }
+        if (
+          Number.isFinite(duracion) &&
+          !duracionCapsulaIaValida(capsula.video.inicioSeg, capsula.video.finSeg)
+        ) {
+          contexto.addIssue({
+            code: 'custom',
+            path: ['capsulas', indiceCapsula, 'video'],
+            message: 'Una cápsula generada debe durar entre 3 y 5 minutos.',
           });
         }
       }
@@ -524,7 +549,11 @@ export class PaqueteIaService implements OnModuleInit {
           empresaId: entrada.empresaId,
           estado: { in: [...ESTADOS_EDITABLES] },
         },
-        select: { id: true, versionCapsulas: true, versionPreguntas: true },
+        select: {
+          id: true,
+          versionCapsulas: true,
+          versionPreguntas: true,
+        },
       });
       if (!curso) throw new ConflictException('La capacitación dejó de estar editable.');
       const [capsulasActuales, preguntasActuales] = await Promise.all([
@@ -536,7 +565,11 @@ export class PaqueteIaService implements OnModuleInit {
         0,
       );
       if (
-        capsulasActuales + paquete.capsulas.length + paquete.juegos.length > MAX_CAPSULAS ||
+        capsulasActuales +
+          paquete.capsulas.length +
+          paquete.escenarios.length +
+          paquete.juegos.length >
+          MAX_CAPSULAS ||
         preguntasActuales + nuevasPreguntas > MAX_PREGUNTAS
       )
         throw new ConflictException('No hay espacio suficiente para guardar el paquete generado.');
@@ -548,6 +581,7 @@ export class PaqueteIaService implements OnModuleInit {
           versionPreguntas: curso.versionPreguntas,
         },
         data: {
+          descripcion: paquete.resumen.trim(),
           versionCapsulas: { increment: 1 },
           ...(nuevasPreguntas ? { versionPreguntas: { increment: 1 } } : {}),
         },
@@ -654,6 +688,31 @@ export class PaqueteIaService implements OnModuleInit {
             },
           });
         }
+      }
+
+      for (const [indice, escenario] of paquete.escenarios.entries()) {
+        const opciones = escenario.opciones
+          .map(
+            (opcion, opcionIndice) =>
+              `${opcionIndice + 1}. ${opcion.eleccion}\nConsecuencia: ${opcion.consecuencia}`,
+          )
+          .join('\n\n');
+        await tx.capsula.create({
+          data: {
+            empresaId: entrada.empresaId,
+            capacitacionId: curso.id,
+            creadoPorId: entrada.usuarioId,
+            generadaPorIa: true,
+            tipo: 'DIAPOSITIVAS',
+            titulo: `Escenario ${indice + 1}`,
+            descripcion: 'Situación y consecuencias sugeridas por IA.',
+            orden: ++ordenCapsula,
+            contenido: {
+              texto: `${escenario.situacion}\n\nOpciones:\n${opciones}`,
+              imagenRequerida: false,
+            },
+          },
+        });
       }
 
       for (const juego of paquete.juegos) {

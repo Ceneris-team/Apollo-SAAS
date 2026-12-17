@@ -134,6 +134,10 @@ export function CapsulaModal({
       : titulo.trim().length > 120
         ? 'Máximo 120 caracteres.'
         : '',
+    descripcion:
+      capsula?.generadaPorIa && !descripcion.trim()
+        ? 'Escribe un resumen para la cápsula generada.'
+        : '',
     material: tipo !== 'JUEGO' && !material ? 'Selecciona el material.' : '',
     inicio: tipo === 'VIDEO' && material ? (inicioSeg === null ? 'Usa el formato m:ss.' : '') : '',
     fin:
@@ -360,10 +364,15 @@ export function CapsulaModal({
           <Field
             id="capsula-descripcion"
             label={
-              <>
-                Descripción <span className="font-normal text-ds-text-secondary">(opcional)</span>
-              </>
+              capsula?.generadaPorIa ? (
+                'Resumen'
+              ) : (
+                <>
+                  Descripción <span className="font-normal text-ds-text-secondary">(opcional)</span>
+                </>
+              )
             }
+            error={mostrar('descripcion')}
           >
             <textarea
               id="capsula-descripcion"

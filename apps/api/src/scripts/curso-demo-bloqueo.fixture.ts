@@ -316,10 +316,12 @@ export const cursoDemoBloqueo = {
             {
               id: 'd5f51bf2-b0c1-4f53-a180-404a16a6bcfc',
               texto: 'Informar desde una zona segura',
+              consecuencia: 'El equipo recibe el aviso y restablece el acceso sin exponerte.',
             },
             {
               id: 'a2c540b8-74a5-4c0c-979b-381f1d7eaad7',
               texto: 'Continuar sin informar',
+              consecuencia: 'La salida sigue bloqueada y aumenta el riesgo ante una emergencia.',
             },
           ],
         },
@@ -600,14 +602,17 @@ export const cursoDemoBloqueo = {
             {
               id: '94ca420c-fe0a-465c-83f6-d9eb3ef09391',
               texto: 'Detenerse y avisar',
+              consecuencia: 'Evitas exponerte y permites que atiendan el derrame.',
             },
             {
               id: 'e142bb31-244a-432d-a536-a36d9e2d1196',
               texto: 'Revisar el procedimiento',
+              consecuencia: 'Puedes confirmar el paso correcto, pero debes señalizar mientras tanto.',
             },
             {
               id: 'f88013c0-2634-426a-8967-a0fa92835eaf',
               texto: 'Señalizar y reportar',
+              consecuencia: 'Proteges a quienes transitan y habilitas una respuesta rápida.',
             },
           ],
         },

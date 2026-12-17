@@ -1,4 +1,5 @@
 import {
+  BadGatewayException,
   BadRequestException,
   ConflictException,
   ForbiddenException,
@@ -12,6 +13,8 @@ import {
   normalizeEvaluationContent,
   orderGame,
   publicEvaluationContent,
+  generarValidado,
+  seleccionSchema,
   z,
 } from '@apollo/schemas';
 import { randomUUID } from 'node:crypto';
@@ -25,6 +28,7 @@ import {
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service';
+import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 
 const intentoSchema = z
   .object({
@@ -59,7 +63,10 @@ function conPasosDeRevision<T>(resultado: T, contenido: unknown) {
 
 @Injectable()
 export class JuegosService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly ai?: AiGatewayService,
+  ) {}
 
   private async capsulaAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {
     const capsula = await this.prisma.capsula.findFirst({
@@ -210,6 +217,70 @@ export class JuegosService {
         throw new ConflictException('Ya hay un borrador para esta cápsula. Recarga el juego.');
       }
     });
+  }
+
+  async generarEscenario(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    temaEntrada: unknown,
+  ) {
+    if (!this.ai) throw new BadGatewayException('La generación de escenarios no está disponible.');
+    const tema =
+      typeof temaEntrada === 'string' ? temaEntrada.trim().replace(/\s+/g, ' ') : '';
+    if (!tema || tema.length > 1000)
+      throw new BadRequestException('Describe el escenario con entre 1 y 1000 caracteres.');
+
+    await this.capsulaAutor(s, cursoId, capsulaId);
+    const curso = await this.prisma.capacitacion.findFirst({
+      where: filtroCapacitacion(s, cursoId),
+      select: { id: true, titulo: true, descripcion: true, categoria: true },
+    });
+    if (!curso) throw new NotFoundException('No se encontró la capacitación.');
+
+    const contenido = await generarValidado(seleccionSchema, async (correcciones) => {
+      const messages = [
+        {
+          role: 'system' as const,
+          content:
+            'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.0, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
+        },
+        {
+          role: 'user' as const,
+          content: JSON.stringify({
+            tema,
+            curso: {
+              titulo: curso.titulo,
+              descripcion: curso.descripcion,
+              categoria: curso.categoria,
+            },
+            formato:
+              'decision_scenario con 2-4 opciones globales y al menos una situación editable.',
+          }),
+        },
+        ...(correcciones
+          ? [
+              {
+                role: 'user' as const,
+                content: `Corrige la salida anterior:\n${correcciones}\nDevuelve únicamente el JSON válido de decision_scenario.`,
+              },
+            ]
+          : []),
+      ];
+      return this.ai!.completar({
+        empresaId: s.empresaId!,
+        capacitacionId: cursoId,
+        usuarioId: s.id,
+        operacion: 'GENERAR_ESCENARIO',
+        messages,
+        maxTokens: 6000,
+        timeoutMs: 60000,
+        cacheAfterMessageIndex: 0,
+      });
+    });
+    if (contenido.templateId !== 'decision_scenario')
+      throw new BadGatewayException('La IA no devolvió un escenario de decisión válido.');
+    return this.guardar(s, cursoId, capsulaId, contenido);
   }
 
   async cambiarEstado(

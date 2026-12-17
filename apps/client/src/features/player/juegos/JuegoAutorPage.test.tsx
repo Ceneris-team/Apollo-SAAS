@@ -12,6 +12,7 @@ vi.mock('../../trabajador/CapsulasCapacitacionModal', () => ({
 afterEach(() => {
   cleanup()
   vi.clearAllMocks()
+  vi.mocked(juegoFetch).mockReset()
 })
 
 function contenido(total: number) {
@@ -28,6 +29,51 @@ function contenido(total: number) {
     },
   }
 }
+
+test('HU-27: muestra el editor visual y genera un escenario', async () => {
+  const revision = {
+    id: 'revision',
+    estado: 'DRAFT',
+    contenido: {
+      templateId: 'decision_scenario',
+      version: '1.0',
+      config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+      data: {
+        opciones: [
+          { id: 'detener', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+          { id: 'continuar', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+        ],
+        items: [
+          {
+            id: 'situacion',
+            texto: 'Hay un peligro activo.',
+            opcionesIds: ['detener', 'continuar'],
+            correctaId: 'detener',
+            explanation: 'Primero se controla el peligro.',
+          },
+        ],
+      },
+    },
+  }
+  vi.mocked(juegoFetch)
+    .mockResolvedValueOnce(revision)
+    .mockResolvedValueOnce(revision)
+
+  render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
+
+  expect((await screen.findAllByDisplayValue('Detener')).length).toBeGreaterThan(0)
+  expect(screen.getByDisplayValue('Se evita la exposición.')).toBeTruthy()
+  fireEvent.change(screen.getByRole('textbox', { name: 'Situación o tema para generar' }), {
+    target: { value: 'Enchufe dañado' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Generar escenario con IA' }))
+  await waitFor(() =>
+    expect(juegoFetch).toHaveBeenLastCalledWith(
+      '/api/capacitaciones/curso/capsulas/capsula/juego/generar-escenario',
+      expect.objectContaining({ method: 'POST' }),
+    ),
+  )
+})
 
 test.each([2, 11])(
   'DEF-80: avisa en español al guardar %i pasos y no envía contenido inválido',

@@ -1,4 +1,3 @@
-import { BadGatewayException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 import type { AiProviderUsage } from './ai-gateway.types';
 
@@ -10,14 +9,8 @@ export interface PreciosIa {
 }
 
 export function calcularCostoUsd(uso: AiProviderUsage, precios: PreciosIa) {
-  const tokensCache = uso.cacheReadInputTokens + uso.cacheWriteInputTokens;
-  if (tokensCache > uso.inputTokens) {
-    throw new BadGatewayException('El proveedor devolvió un uso de tokens inconsistente.');
-  }
-
-  const tokensEntradaSinCache = uso.inputTokens - tokensCache;
   const porMillon = new Prisma.Decimal(1_000_000);
-  const costo = new Prisma.Decimal(tokensEntradaSinCache)
+  const costo = new Prisma.Decimal(uso.inputTokens)
     .mul(precios.input)
     .plus(new Prisma.Decimal(uso.outputTokens).mul(precios.output))
     .plus(new Prisma.Decimal(uso.cacheReadInputTokens).mul(precios.cacheRead))

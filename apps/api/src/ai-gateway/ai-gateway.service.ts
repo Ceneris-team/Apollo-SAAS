@@ -18,7 +18,7 @@ export class AiGatewayService {
   ) {}
 
   async completar(request: AiGatewayRequest) {
-    const configuration = this.config.read();
+    const configuration = this.config.read(request.operacion);
     const provider = this.providers.find(({ name }) => name === configuration.provider);
     if (!provider) {
       throw new ServiceUnavailableException(
@@ -38,10 +38,13 @@ export class AiGatewayService {
     const cost = calcularCostoUsd(response.usage, configuration.pricesUsdPerMillion);
 
     try {
-      await this.prisma.usoIaModelo.create({
-        data: {
+      const registrar = () =>
+        this.prisma.usoIaModelo.create({
+          data: {
           empresaId: request.empresaId,
           capacitacionId: request.capacitacionId ?? null,
+          generacionId: request.generacionId ?? null,
+          propuestaId: request.propuestaId ?? null,
           usuarioId: request.usuarioId ?? null,
           proveedor: provider.name,
           modelo: configuration.modelId,
@@ -52,8 +55,13 @@ export class AiGatewayService {
           tokensCacheEscritura: response.usage.cacheWriteInputTokens,
           costoUsd: new Prisma.Decimal(cost),
           requestId: response.requestId,
-        },
-      });
+          },
+        });
+      if (typeof this.prisma.withTenantContext === 'function') {
+        await this.prisma.withTenantContext(request.empresaId, false, registrar);
+      } else {
+        await registrar();
+      }
     } catch (error) {
       throw new ServiceUnavailableException(
         'No se pudo registrar el consumo de IA; la respuesta no se entregó.',

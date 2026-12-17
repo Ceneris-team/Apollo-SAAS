@@ -9,6 +9,7 @@ import { Logger, LoggerErrorInterceptor } from 'nestjs-pino';
 import { AppModule } from './app.module';
 import { configurarCuerpoHttp } from './cuerpo-http';
 import { crearValidationPipe } from './validacion';
+import { HttpExceptionFilter } from './http-exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -22,6 +23,7 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
   // OBS-24: mismas opciones de siempre, con los mensajes por defecto traducidos al español.
   app.useGlobalPipes(crearValidationPipe());
+  app.useGlobalFilters(new HttpExceptionFilter());
   // Logos subidos. La CSP impide que un SVG ejecute nada si se abre directamente.
   app.useStaticAssets(join(process.cwd(), 'uploads'), {
     prefix: '/api/uploads/',

@@ -715,6 +715,7 @@ model GeneracionPaqueteIa {
   empresa        Empresa                   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   capacitacion   Capacitacion              @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   usuario        Usuario                   @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  usosIaModelo   UsoIaModelo[]
 
   @@index([capacitacionId, creadoEn])
   @@map("generaciones_paquete_ia")
@@ -725,6 +726,8 @@ model UsoIaModelo {
   id                   String        @id @default(uuid()) @db.Uuid
   empresaId            String        @map("empresa_id") @db.Uuid
   capacitacionId       String?       @map("capacitacion_id") @db.Uuid
+  generacionId         String?       @map("generacion_id") @db.Uuid
+  propuestaId          String?       @map("propuesta_id") @db.Uuid
   usuarioId            String?       @map("usuario_id") @db.Uuid
   proveedor            String        @db.VarChar(32)
   modelo               String        @db.VarChar(255)
@@ -738,10 +741,13 @@ model UsoIaModelo {
   creadoEn             DateTime      @default(now()) @map("creado_en") @db.Timestamptz(6)
   empresa              Empresa       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   capacitacion         Capacitacion? @relation(fields: [capacitacionId], references: [id], onDelete: SetNull)
+  generacion           GeneracionPaqueteIa? @relation(fields: [generacionId], references: [id], onDelete: SetNull)
   usuario              Usuario?      @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
 
   @@index([empresaId, creadoEn])
   @@index([capacitacionId])
+  @@index([generacionId])
+  @@index([propuestaId])
   @@map("usos_ia_modelo")
 }
 
@@ -882,6 +888,7 @@ model MaterialCapacitacion {
   transcripcionMotivo     String?             @map("transcripcion_motivo") @db.VarChar(500)
   transcripcionJobName    String?             @map("transcripcion_job_name")
   transcripcionIntentos   Int                 @default(0) @map("transcripcion_intentos")
+  transcripcionProcesandoDesde DateTime?       @map("transcripcion_procesando_desde") @db.Timestamptz(6)
   transcripcionLeaseHasta DateTime?           @map("transcripcion_lease_hasta")
   transcripcionLeaseToken String?             @map("transcripcion_lease_token") @db.Uuid
   transcripcionAudioKey   String?             @map("transcripcion_audio_key")
@@ -912,6 +919,7 @@ model MaterialCapacitacion {
   videoJobId              String?             @map("video_job_id")
   videoManifestKey        String?             @map("video_manifest_key")
   videoThumbnailKey       String?             @map("video_thumbnail_key")
+  videoProcesandoDesde    DateTime?           @map("video_procesando_desde") @db.Timestamptz(6)
   videoIntentos           Int                 @default(0) @map("video_intentos")
   videoLeaseHasta         DateTime?           @map("video_lease_hasta")
   videoLeaseToken         String?             @map("video_lease_token") @db.Uuid

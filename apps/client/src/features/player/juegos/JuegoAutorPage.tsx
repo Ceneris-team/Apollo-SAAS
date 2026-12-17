@@ -35,6 +35,8 @@ export default function JuegoAutorPage({
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
   const [previa, setPrevia] = useState(false)
+  const [temaEscenario, setTemaEscenario] = useState('')
+  const [generandoEscenario, setGenerandoEscenario] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -87,6 +89,70 @@ export default function JuegoAutorPage({
     }
   }
 
+  async function generarEscenario() {
+    setGenerandoEscenario(true)
+    setError('')
+    setMensaje('')
+    try {
+      const next = await juegoFetch<Revision>(`${endpoint}/generar-escenario`, {
+        method: 'POST',
+        body: JSON.stringify({ tema: temaEscenario }),
+        headers: { 'Content-Type': 'application/json' },
+      })
+      setRevision(next)
+      setJson(JSON.stringify(next.contenido, null, 2))
+      setMensaje('Escenario generado')
+      setPrevia(false)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo generar el escenario.')
+    } finally {
+      setGenerandoEscenario(false)
+    }
+  }
+
+  type DecisionScenario = {
+    templateId: 'decision_scenario'
+    version: '1.0'
+    config: Record<string, unknown>
+    data: {
+      opciones: Array<{ id: string; texto: string; consecuencia?: string; icono?: string }>
+      items: Array<{
+        id: string
+        texto: string
+        opcionesIds: string[]
+        correctaId: string
+        explanation: string
+      }>
+    }
+  }
+
+  let decision: DecisionScenario | null = null
+  try {
+    const contenido: unknown = JSON.parse(json)
+    if (
+      typeof contenido === 'object' &&
+      contenido !== null &&
+      'templateId' in contenido &&
+      contenido.templateId === 'decision_scenario' &&
+      'data' in contenido &&
+      typeof contenido.data === 'object' &&
+      contenido.data !== null &&
+      'opciones' in contenido.data &&
+      'items' in contenido.data &&
+      Array.isArray(contenido.data.opciones) &&
+      Array.isArray(contenido.data.items)
+    )
+      decision = contenido as DecisionScenario
+  } catch {
+    decision = null
+  }
+
+  function actualizarDecision(value: DecisionScenario) {
+    setJson(JSON.stringify(value, null, 2))
+    setPrevia(false)
+    setError('')
+  }
+
   const soloLectura = revision?.estado === 'IN_REVIEW'
   const sinGuardar = json !== (revision ? JSON.stringify(revision.contenido, null, 2) : '')
   const boton = 'w-fit rounded-ds-control border border-ds-border px-4 py-2 disabled:opacity-50'
@@ -112,21 +178,125 @@ export default function JuegoAutorPage({
         <>
           {mensaje && <p role="status">{mensaje}</p>}
           {revision && !mensaje && <p>{etiquetas[revision.estado]}</p>}
-          <label className="grid gap-2">
-            Contenido JSON
-            <textarea
-              className="min-h-72 rounded-ds-control border border-ds-border p-3 font-mono text-sm"
-              spellCheck={false}
-              readOnly={soloLectura || ocupado}
-              value={json}
-              aria-invalid={!!error || undefined}
-              onChange={(event) => {
-                setJson(event.target.value)
-                setPrevia(false)
-                setError('')
-              }}
-            />
-          </label>
+          {!soloLectura && (
+            <div className="grid gap-2 rounded-ds-control border border-ds-border p-4">
+              <label className="grid gap-2 text-sm">
+                Situación o tema para generar
+                <input
+                  className="rounded-ds-control border border-ds-border px-3 py-2"
+                  value={temaEscenario}
+                  maxLength={1000}
+                  onChange={(event) => setTemaEscenario(event.target.value)}
+                  placeholder="Ej. Enchufe dañado antes de iniciar una tarea"
+                />
+              </label>
+              <button
+                type="button"
+                className={boton}
+                disabled={ocupado || generandoEscenario || !temaEscenario.trim()}
+                onClick={() => void generarEscenario()}
+              >
+                {generandoEscenario ? 'Generando escenario…' : 'Generar escenario con IA'}
+              </button>
+            </div>
+          )}
+          {decision ? (
+            <section className="grid gap-5">
+              <div className="grid gap-3">
+                <h2 className="font-semibold">Opciones del escenario</h2>
+                {decision.data.opciones.map((opcion, indice) => (
+                  <fieldset key={opcion.id} className="grid gap-2 rounded-ds-control border p-3">
+                    <legend className="px-1 text-sm font-medium">Opción {indice + 1}</legend>
+                    <label className="grid gap-1 text-sm">
+                      Texto
+                      <input
+                        className="rounded-ds-control border px-3 py-2"
+                        value={opcion.texto}
+                        readOnly={soloLectura || ocupado}
+                        onChange={(event) => {
+                          const siguiente = structuredClone(decision)
+                          siguiente.data.opciones[indice].texto = event.target.value
+                          actualizarDecision(siguiente)
+                        }}
+                      />
+                    </label>
+                    <label className="grid gap-1 text-sm">
+                      Consecuencia
+                      <textarea
+                        className="min-h-20 rounded-ds-control border px-3 py-2"
+                        value={opcion.consecuencia ?? ''}
+                        readOnly={soloLectura || ocupado}
+                        onChange={(event) => {
+                          const siguiente = structuredClone(decision)
+                          siguiente.data.opciones[indice].consecuencia = event.target.value
+                          actualizarDecision(siguiente)
+                        }}
+                      />
+                    </label>
+                  </fieldset>
+                ))}
+              </div>
+              <div className="grid gap-3">
+                <h2 className="font-semibold">Situaciones</h2>
+                {decision.data.items.map((item, indice) => (
+                  <fieldset key={item.id} className="grid gap-2 rounded-ds-control border p-3">
+                    <legend className="px-1 text-sm font-medium">Situación {indice + 1}</legend>
+                    <label className="grid gap-1 text-sm">
+                      Texto
+                      <textarea
+                        className="min-h-20 rounded-ds-control border px-3 py-2"
+                        value={item.texto}
+                        readOnly={soloLectura || ocupado}
+                        onChange={(event) => {
+                          const siguiente = structuredClone(decision)
+                          siguiente.data.items[indice].texto = event.target.value
+                          actualizarDecision(siguiente)
+                        }}
+                      />
+                    </label>
+                    <label className="grid gap-1 text-sm">
+                      Respuesta correcta
+                      <select
+                        className="rounded-ds-control border px-3 py-2"
+                        value={item.correctaId}
+                        disabled={soloLectura || ocupado}
+                        onChange={(event) => {
+                          const siguiente = structuredClone(decision)
+                          siguiente.data.items[indice].correctaId = event.target.value
+                          actualizarDecision(siguiente)
+                        }}
+                      >
+                        {item.opcionesIds.map((id) => {
+                          const opcion = decision.data.opciones.find((valor) => valor.id === id)
+                          return (
+                            <option key={id} value={id}>
+                              {opcion?.texto || id}
+                            </option>
+                          )
+                        })}
+                      </select>
+                    </label>
+                  </fieldset>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <label className="grid gap-2">
+              Contenido JSON
+              <textarea
+                className="min-h-72 rounded-ds-control border border-ds-border p-3 font-mono text-sm"
+                spellCheck={false}
+                readOnly={soloLectura || ocupado}
+                value={json}
+                aria-invalid={!!error || undefined}
+                onChange={(event) => {
+                  setJson(event.target.value)
+                  setPrevia(false)
+                  setError('')
+                }}
+              />
+            </label>
+          )}
           <details className="text-sm">
             <summary>Íconos para el JSON</summary>
             <p className="mt-2">

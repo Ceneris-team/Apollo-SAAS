@@ -89,6 +89,14 @@ export class MaterialesController {
   ) {
     return this.servicio.reintentarRender(s, c, id);
   }
+  @Post(':id/reintentar-video')
+  reintentarVideo(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) c: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.servicio.reintentarVideo(s, c, id);
+  }
   @Post(':id/reintentar-transcripcion')
   reintentarTranscripcion(
     @UsuarioActual() s: UsuarioSesion,
