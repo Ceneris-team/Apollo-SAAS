@@ -1,0 +1,48 @@
+[
+  {
+    "label": "1366x768",
+    "layoutBeforeQuestion": {
+      "visible": true,
+      "scroll": 0,
+      "videoBottom": 490,
+      "barBottom": 534
+    },
+    "paused": {
+      "paused": true,
+      "time": 7.9827
+    },
+    "click": {
+      "x": 947.171875,
+      "y": 414.390625,
+      "visible": true,
+      "hitPoints": 9,
+      "position": "static"
+    },
+    "answerStatus": 200,
+    "feedback": "¡Correcto!",
+    "resumed": true
+  },
+  {
+    "label": "1280x720",
+    "layoutBeforeQuestion": {
+      "visible": true,
+      "scroll": 0,
+      "videoBottom": 446,
+      "barBottom": 489
+    },
+    "paused": {
+      "paused": true,
+      "time": 7.9827
+    },
+    "click": {
+      "x": 904.171875,
+      "y": 411.265625,
+      "visible": true,
+      "hitPoints": 9,
+      "position": "static"
+    },
+    "answerStatus": 200,
+    "feedback": "¡Correcto!",
+    "resumed": true
+  }
+]

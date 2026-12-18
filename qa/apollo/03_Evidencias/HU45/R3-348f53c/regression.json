@@ -1,0 +1,29 @@
+[
+  {
+    "label": "1280x860",
+    "layoutBeforeQuestion": {
+      "visible": true,
+      "scroll": 0,
+      "videoBottom": 576,
+      "barBottom": 620
+    },
+    "seek": {
+      "attemptedSeconds": 17,
+      "actualSeconds": 1.8616
+    },
+    "paused": {
+      "paused": true,
+      "time": 7.9812
+    },
+    "click": {
+      "x": 904.171875,
+      "y": 473.40625,
+      "visible": true,
+      "hitPoints": 9,
+      "position": "absolute"
+    },
+    "answerStatus": 200,
+    "feedback": "¡Correcto!",
+    "resumed": true
+  }
+]
