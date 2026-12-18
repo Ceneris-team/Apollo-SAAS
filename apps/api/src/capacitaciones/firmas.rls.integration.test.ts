@@ -151,6 +151,15 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
       .attach('imagen', Buffer.alloc(2 * 1024 * 1024 + 1), 'firma.jpg')
       .expect(413);
     expect(demasiadoGrande.body.message).toContain('2 MB');
+    const campoExtra = await admin
+      .post(rutasFirmas)
+      .field('nombre', 'Ana')
+      .field('cargo', 'Gerencia')
+      .field('rol', 'extra')
+      .attach('imagen', imagen, 'firma.jpg')
+      .expect(400);
+    expect(campoExtra.body.message).toBe('Se enviaron demasiados campos en la solicitud.');
+    expect((await admin.get(rutasFirmas).expect(200)).body).toHaveLength(0);
 
     const { body: firma } = await publicarFirma(admin, '  Ana Pérez  ').expect(201);
     const ruta = rutasFirmas + '/' + firma.id;
