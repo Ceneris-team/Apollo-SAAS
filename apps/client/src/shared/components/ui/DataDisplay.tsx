@@ -63,7 +63,11 @@ export const ESTADO_CAPACITACION: Record<
 > = {
   DRAFT: { etiqueta: 'Borrador', tono: 'neutro' },
   IN_REVIEW: { etiqueta: 'En revisión', tono: 'aviso', icono: <Clock3 aria-hidden /> },
-  OBSERVED: { etiqueta: 'Observada', tono: 'peligro', icono: <AlertTriangle aria-hidden /> },
+  OBSERVED: {
+    etiqueta: 'Borrador · con observaciones',
+    tono: 'peligro',
+    icono: <AlertTriangle aria-hidden />,
+  },
   APPROVED: { etiqueta: 'Aprobada', tono: 'primario', icono: <CheckCircle2 aria-hidden /> },
   PUBLISHED: { etiqueta: 'Publicada', tono: 'exito', icono: <CheckCircle2 aria-hidden /> },
 }

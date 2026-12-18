@@ -1,4 +1,5 @@
 import {
+  detallesPendientesCurso,
   FALTA_DESTINATARIOS,
   pendientesCurso,
   RevisionCursoService,
@@ -80,6 +81,41 @@ test('exige contenido, destinatarios y las imágenes marcadas como requeridas', 
       capsulas: [{ ...pantalla, contenido: { texto: 'Preparar el equipo.' } }],
     }),
   ).toEqual([]);
+});
+
+test('identifica cada juego pendiente por su cápsula y dirige la evaluación al configurador', () => {
+  const juego = {
+    titulo: 'Decidir ante un riesgo',
+    tipo: 'JUEGO' as const,
+    material: null,
+    revisionesJuego: [{ id: 'revision', estado: 'DRAFT' as const, contenido: {} }],
+  };
+  expect(
+    detallesPendientesCurso({
+      ...curso,
+      _count: { asignaciones: 1, asignacionesDirectas: 0 },
+      preguntas: [{ capsulaId: null }, { capsulaId: null }],
+      capsulas: [
+        { ...juego, id: 'juego-1' },
+        { ...juego, id: 'juego-2' },
+      ],
+    }),
+  ).toEqual([
+    {
+      mensaje: '«Decidir ante un riesgo»: completa el contenido del juego y sus explicaciones.',
+      destino: 'juego',
+      capsulaId: 'juego-1',
+    },
+    {
+      mensaje: '«Decidir ante un riesgo»: completa el contenido del juego y sus explicaciones.',
+      destino: 'juego',
+      capsulaId: 'juego-2',
+    },
+    {
+      mensaje: 'Configura la cantidad de preguntas por intento en Evaluación.',
+      destino: 'evaluacion',
+    },
+  ]);
 });
 
 test.each([
@@ -355,17 +391,39 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     expect(tx.capacitacion.update).not.toHaveBeenCalled();
   });
 
+  test('una capacitación en revisión debe devolverse con observaciones, no pasar a demo', async () => {
+    const { servicio, tx } = montar('IN_REVIEW');
+    await expect(servicio.transicion(admin, 'curso', 'demo')).rejects.toMatchObject({
+      status: 409,
+    });
+    await expect(servicio.transicion(admin, 'curso', 'devolver', '  ')).rejects.toMatchObject({
+      status: 400,
+    });
+    expect(tx.capacitacion.update).not.toHaveBeenCalled();
+  });
+
   test('el administrador devuelve: queda «Observada» y se avisa al supervisor', async () => {
     const { servicio, tx } = montar('IN_REVIEW');
     const r = await servicio.transicion(admin, 'curso', 'devolver', '  Falta el video.  ');
     expect(r.curso.estado).toBe('OBSERVED');
     expect(r.observaciones).toBe('Falta el video.');
+    expect(r.notificaCreadorAlDevolver).toBe(true);
     expect(tx.notificacion.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
         usuarioId: 'autor',
         tipo: 'CAPACITACION_OBSERVADA',
         mensaje: 'Corrige y vuelve a enviarla. Observaciones: Falta el video.',
       }),
+    });
+  });
+
+  test('la devolución notifica también al administrador que creó el curso si es otra persona', async () => {
+    const { servicio, tx, resumen } = montar('IN_REVIEW');
+    resumen.creadoPor = { ...resumen.creadoPor, rol: 'ADMINISTRADOR_EMPRESA' };
+    const resultado = await servicio.transicion(admin, 'curso', 'devolver', 'Revisar contenido');
+    expect(resultado.notificaCreadorAlDevolver).toBe(true);
+    expect(tx.notificacion.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ usuarioId: 'autor', tipo: 'CAPACITACION_OBSERVADA' }),
     });
   });
 
@@ -393,7 +451,8 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     const { servicio, tx, resumen } = montar('IN_REVIEW');
     resumen.creadoPorId = 'admin';
     resumen.creadoPor = { ...resumen.creadoPor, id: 'admin', rol: 'ADMINISTRADOR_EMPRESA' };
-    await servicio.transicion(admin, 'curso', 'devolver', 'Ajustar');
+    const resultado = await servicio.transicion(admin, 'curso', 'devolver', 'Ajustar');
+    expect(resultado.notificaCreadorAlDevolver).toBe(false);
     expect(tx.notificacion.create).not.toHaveBeenCalled();
   });
 });
