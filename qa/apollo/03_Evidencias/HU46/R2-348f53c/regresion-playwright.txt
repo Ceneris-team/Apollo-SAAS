@@ -1,0 +1,25 @@
+
+Running 6 tests using 1 worker
+
+(node:17268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Progreso en primera pausa: 2.994 Completa: false
+Pregunta 1 y pregunta 2 después de entrar: [ true, false ]
+Cierre HTTP 201 nota 16 aprobada true
+  ok 1 ..\..\qa\apollo\_local\hu46-dev\qa_hu46_flujo.spec.cjs:3:1 › CP-827 a CP-830, CP-833 y CP-834 · pausa, repaso, recarga, nota y curso aprobado (55.7s)
+iPhone simulado: {
+  second: 2.99,
+  paused: true,
+  controls: false,
+  fullscreen: false,
+  width: 332
+}
+  ok 2 ..\..\qa\apollo\_local\hu46-dev\qa_hu46_flujo.spec.cjs:73:1 › CP-836 · iPhone 15 simulado con Chromium, tarjeta debajo y respuesta táctil (6.6s)
+Ancho real del video: 1150 px, umbral: 896
+  ok 3 ..\..\qa\apollo\_local\hu46-dev\qa_hu46_flujo.spec.cjs:100:1 › CP-836 · tarjeta superpuesta en el reproductor expandido (6.4s)
+  ok 4 ..\..\qa\apollo\_local\hu46-dev\qa_hu46_flujo.spec.cjs:125:1 › CP-827 · salida de pantalla completa estándar al aparecer la primera pregunta (6.4s)
+  ok 5 ..\..\qa\apollo\_local\hu46-dev\qa_hu46_suplemento.spec.cjs:3:1 › CP-830 · repaso desde la pregunta anterior y recuperación de conexión (13.8s)
+Umbral: 896 px. Debajo: 732.21875 px. Superpuesta: 896.609375 px.
+  ok 6 ..\..\qa\apollo\_local\hu46-dev\qa_hu46_temas.spec.cjs:3:1 › CP-836 · límites de 56rem y temas claro y oscuro (3.6s)
+
+  6 passed (1.6m)

@@ -1,0 +1,12 @@
+[Nest] 26384  - 18/12/2026, 10:30:22 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 26384  - 18/12/2026, 10:30:22 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 26384  - 18/12/2026, 10:30:22 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 26384  - 18/12/2026, 10:30:22 a. m.   ERROR [IntentoManipulacion] No se pudo auditar el intento de manipulación: Error: caída
+[Nest] 26384  - 18/12/2026, 10:30:22 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=20 validado=0
+
+Test Suites: 2 passed, 2 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        2.121 s
+Ran all test suites matching bedrock-converse.provider.spec.ts|avance-video.service.spec.ts.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU46\R2-348f53c\sanity-jest.json

@@ -40,7 +40,7 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
       .post('/api/auth/login')
       .send({ usuario, password, subdominio })
       .expect(200);
-    const cookies: string[] = [].concat(response.headers['set-cookie'] ?? []);
+    const cookies = ([] as string[]).concat(response.headers['set-cookie'] ?? []);
     const cookie = cookies.find((item) => item.startsWith('apollo_access='));
     if (!cookie) throw new Error('No se emitió la cookie de la sesión sintética');
     return cookie.split(';')[0];
@@ -320,7 +320,7 @@ describe('QA APO-49 · HU-10 · PostgreSQL', () => {
 
   describe('CP-067 · Filtro obligatorio · Normalización', () => {
     it('rechaza un nombre que queda vacío al normalizar, en cuatro intentos', async () => {
-      const intentos = [];
+      const intentos: Array<{ status: number; total: number | null; filas: number }> = [];
       for (let i = 0; i < 4; i++) {
         const { status, body } = await buscar({ nombre: '!!' });
         intentos.push({

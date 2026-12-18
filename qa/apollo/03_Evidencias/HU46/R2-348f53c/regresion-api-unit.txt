@@ -1,0 +1,17 @@
+[Nest] 17124  - 18/12/2026, 10:32:23 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 17124  - 18/12/2026, 10:32:23 a. m.   ERROR [IntentoManipulacion] No se pudo auditar el intento de manipulación: Error: caída
+[Nest] 17124  - 18/12/2026, 10:32:23 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 17124  - 18/12/2026, 10:32:23 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=610 validado=100
+[Nest] 17124  - 18/12/2026, 10:32:23 a. m.    WARN [IntentoManipulacion] Intento de manipulación AVANCE_VIDEO: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula enviado=20 validado=0
+[Nest] 17124  - 18/12/2026, 10:32:25 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=0
+[Nest] 17124  - 18/12/2026, 10:32:25 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=39
+[Nest] 17124  - 18/12/2026, 10:32:25 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=90 validado=40.5
+[Nest] 17124  - 18/12/2026, 10:32:25 a. m.    WARN [IntentoManipulacion] Intento de manipulación RESPUESTA_ADELANTADA: usuario=11111111-1111-4111-8111-111111111111 capsula=capsula pregunta=p1 enviado=40 validado=0
+[Nest] 17124  - 18/12/2026, 10:32:25 a. m.   ERROR [IntentoManipulacion] No se pudo auditar el intento de manipulación: Error: caída
+
+Test Suites: 13 passed, 13 total
+Tests:       835 passed, 835 total
+Snapshots:   0 total
+Time:        47.954 s
+Ran all test suites matching mis-capacitaciones|bedrock-converse.provider|authorization-matrix.
+Test results written to: ..\..\qa\apollo\03_Evidencias\HU46\R2-348f53c\regresion-jest.json

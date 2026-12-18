@@ -1,0 +1,9 @@
+
+Running 2 tests using 1 worker
+
+(node:33572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 ..\..\qa\apollo\_local\hu46-dev\qa_hu46_consulta.spec.cjs:4:3 › CP-834 · abre el video en solo_consulta (11.1s)
+  ok 2 ..\..\qa\apollo\_local\hu46-dev\qa_hu46_consulta.spec.cjs:4:3 › CP-834 · abre el video en aprobado (9.1s)
+
+  2 passed (23.9s)

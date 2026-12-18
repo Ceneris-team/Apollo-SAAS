@@ -121,6 +121,7 @@ describe('APO-347 · Autorización HTTP en NestJS', () => {
     const rutas = [...modulos.values()]
       .flatMap(({ controllers }) =>
         [...controllers.values()].flatMap(({ metatype }) => {
+          if (!metatype) return [];
           const prototipo = metatype.prototype as object;
           return Object.entries(Object.getOwnPropertyDescriptors(prototipo))
             .filter(

@@ -1,0 +1,18 @@
+Avance anterior: 20 s/completo; GET: { segundoMaximo: 3.5, completada: false, registra: true } listado: [] contador: 0 cierre: 409 Aún faltan preguntas del video por responder.
+✔ CP-829 y CP-835 · un avance histórico completo con preguntas pendientes deja de contar (811.7512ms)
+Respuestas concurrentes: [ 200, 200 ] reinicio de red: 1 fila; {
+  numero_intento: 1,
+  opciones_elegidas: [ 'f' ],
+  segundo_video: 3,
+  version_preguntas: 7
+} intento siguiente: 2
+API sin sesión: 401; otra empresa: 404. RLS: empresa propietaria 1 fila, otra empresa 0; UPDATE rechazado con 55000 y reversión de transacción.
+✔ CP-831 y CP-832 · dos envíos con la misma clave, metadatos, RLS e inmutabilidad (922.0203ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2031.4821

@@ -1,0 +1,58 @@
+Despliegue de migraciones 1
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo_hu46_r2_348f53c", schema "public" at "127.0.0.1:5434"
+
+77 migrations found in prisma/migrations
+
+Applying migration `20261217120000_ht24_limpieza_fotos_identidad`
+Applying migration `20261217150000_tiempo_examen`
+Applying migration `20261217155352_fixhu13_carnet_extranjeria`
+Applying migration `20261217160000_hu23_generacion_coste_ia`
+Applying migration `20261217160000_hu39_sesion_juego_temporizado`
+Applying migration `20261217170000_ht12_video_timeout`
+Applying migration `20261217180000_ht13_transcripcion_timeout`
+Applying migration `20261217190000_ht14_consumo_propuesta`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.0-rc.45                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261217120000_ht24_limpieza_fotos_identidad/
+    └─ migration.sql
+  └─ 20261217150000_tiempo_examen/
+    └─ migration.sql
+  └─ 20261217155352_fixhu13_carnet_extranjeria/
+    └─ migration.sql
+  └─ 20261217160000_hu23_generacion_coste_ia/
+    └─ migration.sql
+  └─ 20261217160000_hu39_sesion_juego_temporizado/
+    └─ migration.sql
+  └─ 20261217170000_ht12_video_timeout/
+    └─ migration.sql
+  └─ 20261217180000_ht13_transcripcion_timeout/
+    └─ migration.sql
+  └─ 20261217190000_ht14_consumo_propuesta/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Despliegue de migraciones 2
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "apollo_hu46_r2_348f53c", schema "public" at "127.0.0.1:5434"
+
+77 migrations found in prisma/migrations
+
+
+No pending migrations to apply.

@@ -26,7 +26,7 @@ describe('QA APO-54 · HU-11 · PostgreSQL', () => {
   let passwordHash: string;
 
   const http = () => request(app.getHttpServer());
-  const ingresar = (usuario: string, clave = password, subdominio = subdominioA) =>
+  const ingresar = (usuario: string, clave: string = password, subdominio = subdominioA) =>
     http().post('/api/auth/login').send({ usuario, password: clave, subdominio });
   const consultarSesion = (cookie: string) => http().get('/api/auth/me').set('Cookie', cookie);
   const cambiarEstado = (id: string, accion = 'desactivar', cookie = cookieAdmin) =>
