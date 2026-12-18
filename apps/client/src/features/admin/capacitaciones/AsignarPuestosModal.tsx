@@ -158,6 +158,10 @@ export function AsignarPuestosModal({
             capacitacion.estado !== 'PUBLISHED' &&
             ' La verán en «Mis capacitaciones» cuando la capacitación esté publicada.'}
         </p>
+        <p className="text-[13px] text-ds-text-secondary">
+          La fecha de cada puesto tiene prioridad sobre la fecha límite general del curso. Si se
+          deja vacía, se aplica la fecha del curso cuando exista.
+        </p>
         {!puestos && !error ? (
           <p role="status" className="py-6 text-center text-sm text-ds-text-secondary">
             Cargando puestos…
@@ -198,7 +202,7 @@ export function AsignarPuestosModal({
                         htmlFor={`${idCampo}-fecha`}
                         className="text-[12px] text-ds-text-secondary"
                       >
-                        Fecha límite (opcional)
+                        Fecha límite del puesto (opcional)
                       </label>
                       <input
                         id={`${idCampo}-fecha`}

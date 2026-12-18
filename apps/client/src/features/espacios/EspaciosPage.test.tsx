@@ -41,6 +41,20 @@ test('administrador ve las capacitaciones vencidas sin iniciar y puede filtrar p
           diasRestantes: -2,
           urgencia: 'VENCIDA',
         },
+        {
+          id: 'trabajador:altura',
+          trabajador: 'Ana',
+          sede: 'Arequipa',
+          area: 'SST',
+          capacitacion: 'Trabajo en altura',
+          nota: null,
+          avance: 75,
+          aprobada: false,
+          estado: 'EN_CURSO',
+          fechaLimite: '2026-12-16',
+          diasRestantes: -1,
+          urgencia: 'VENCIDA',
+        },
       ],
       pagina: 1,
       siguiente: false,
@@ -52,6 +66,10 @@ test('administrador ve las capacitaciones vencidas sin iniciar y puede filtrar p
   expect(screen.getByText('Sin nota · Sin empezar')).toBeTruthy()
   expect(screen.getByText('Vencida · 2 días de retraso')).toBeTruthy()
   expect(screen.getByText('Fecha límite: 15/12/2026')).toBeTruthy()
+  expect(screen.getByText('Trabajo en altura')).toBeTruthy()
+  expect(screen.getByText('75%')).toBeTruthy()
+  expect(screen.getByText('Fecha límite: 16/12/2026')).toBeTruthy()
+  expect(screen.getByText('Vencida · 1 día de retraso')).toBeTruthy()
   fireEvent.change(screen.getByLabelText('Estado del plazo'), { target: { value: 'VENCIDA' } })
   await waitFor(() =>
     expect(apiFetch).toHaveBeenCalledWith(

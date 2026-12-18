@@ -297,7 +297,7 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
             onClick={() => void descargarReporte()}
           >
             <Download size={17} aria-hidden />
-            {descargando ? 'Preparando…' : 'Descargar PDF'}
+            {descargando ? 'Preparando…' : 'Descargar Reporte'}
           </Button>
         }
       />
@@ -409,7 +409,8 @@ function Avances({ rol }: { rol: 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA' }) {
                   </div>
                   {avance.urgencia === 'VENCIDA' && (
                     <p className="mb-1 text-sm font-semibold text-ds-danger">
-                      Vencida · {Math.abs(avance.diasRestantes ?? 0)} días de retraso
+                      Vencida · {Math.abs(avance.diasRestantes ?? 0)}{' '}
+                      {avance.diasRestantes === -1 ? 'día' : 'días'} de retraso
                     </p>
                   )}
                   <progress

@@ -54,7 +54,7 @@ describe('plantillas de documentos oficiales', () => {
     expect(html).toContain('100%');
   });
 
-  it('identifica una capacitación vencida sin empezar en el PDF', () => {
+  it('identifica las capacitaciones vencidas sin empezar y con avance en el PDF', () => {
     const html = plantillaReporte(
       [
         {
@@ -69,6 +69,18 @@ describe('plantillas de documentos oficiales', () => {
           fechaLimite: '2026-12-15',
           urgencia: 'VENCIDA',
         },
+        {
+          trabajador: 'Ana',
+          sede: null,
+          area: null,
+          capacitacion: 'Trabajo en altura',
+          nota: null,
+          aprobada: false,
+          avance: 75,
+          estado: 'EN_CURSO',
+          fechaLimite: '2026-12-16',
+          urgencia: 'VENCIDA',
+        },
       ],
       1,
       new Date('2026-12-17T12:00:00.000Z'),
@@ -77,6 +89,9 @@ describe('plantillas de documentos oficiales', () => {
     expect(html).toContain('Sin empezar');
     expect(html).toContain('15/12/2026');
     expect(html).toContain('0%');
+    expect(html).toContain('Trabajo en altura');
+    expect(html).toContain('16/12/2026');
+    expect(html).toContain('75%');
   });
 });
 

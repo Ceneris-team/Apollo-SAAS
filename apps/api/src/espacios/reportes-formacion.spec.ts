@@ -42,13 +42,13 @@ test('el propio día límite aún no ha vencido; las aprobadas y las que no tien
 test('un curso iniciado conserva la nota y su avance aunque venza el plazo', () => {
   expect(
     filaFormacion(
-      { ...sinAvance, tieneAvance: true, capsulasCompletadas: 2, intentosUsados: 1, mejorNota: 8 },
+      { ...sinAvance, tieneAvance: true, capsulasCompletadas: 3, intentosUsados: 1, mejorNota: 8 },
       hoy,
     ),
   ).toMatchObject({
     estado: 'EN_CURSO',
     urgencia: 'VENCIDA',
-    avance: 50,
+    avance: 75,
     nota: 8,
   });
 });

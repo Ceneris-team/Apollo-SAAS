@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowLeftRight } from 'lucide-react'
+import { ArrowLeft, ArrowLeftRight, CalendarDays } from 'lucide-react'
 import type {
   CambioMatrizPuestosDto,
   MatrizPuestosDto,
@@ -7,6 +7,7 @@ import type {
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
 import { TituloPagina } from '../../../shared/components/layout/TituloPagina'
 import { Button } from '../../../shared/components/ui/Button'
+import { Modal } from '../../../shared/components/ui/Modal'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { claseControl } from '../../../shared/components/ui/estilos'
 import { apiFetch, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
@@ -37,6 +38,12 @@ export function MatrizPuestosPage() {
   const [exito, setExito] = useState(false)
   const [busqueda, setBusqueda] = useState('')
   const [hayDesbordamiento, setHayDesbordamiento] = useState(false)
+  const [plazo, setPlazo] = useState<{
+    puestoId: string
+    capacitacionId: string
+    fechaOriginal: string | null
+  } | null>(null)
+  const [fecha, setFecha] = useState('')
   const contenedor = useRef<HTMLDivElement>(null)
   const filtro = normalizar(busqueda)
   const cursosVisibles =
@@ -52,6 +59,42 @@ export function MatrizPuestosPage() {
       : cambios.size > 1
         ? `${cambios.size} cambios pendientes`
         : ''
+
+  const hoy = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Lima' }).format(new Date())
+  const fechaPasada = !!fecha && fecha < hoy && fecha !== plazo?.fechaOriginal
+
+  function configurarPlazo(puesto: MatrizPuestosDto['puestos'][number], capacitacionId: string) {
+    const original = puesto.fechasLimite?.[capacitacionId] ?? null
+    const cambio = cambios.get(`${puesto.id}:${capacitacionId}`)
+    setFecha((cambio?.fechaLimite !== undefined ? cambio.fechaLimite : original) ?? '')
+    setPlazo({ puestoId: puesto.id, capacitacionId, fechaOriginal: original })
+  }
+
+  function cambiarAsignacion(
+    puestoId: string,
+    capacitacionId: string,
+    obligatoria: boolean,
+    fechaLimite?: string | null,
+  ) {
+    const puesto = datos?.puestos.find((p) => p.id === puestoId)
+    const inicial = puesto?.obligatorias.includes(capacitacionId) ?? false
+    const fechaInicial = puesto?.fechasLimite?.[capacitacionId] ?? null
+    const clave = `${puestoId}:${capacitacionId}`
+    setExito(false)
+    setCambios((previos) => {
+      const siguientes = new Map(previos)
+      if (obligatoria === inicial && (!obligatoria || fechaLimite === fechaInicial))
+        siguientes.delete(clave)
+      else
+        siguientes.set(clave, {
+          puestoId,
+          capacitacionId,
+          obligatoria,
+          ...(obligatoria && { fechaLimite: fechaLimite ?? null }),
+        })
+      return siguientes
+    })
+  }
 
   useEffect(() => {
     const region = contenedor.current
@@ -93,15 +136,29 @@ export function MatrizPuestosPage() {
       await comprobar(respuesta)
       setDatos({
         ...datos,
-        puestos: datos.puestos.map((puesto) => ({
-          ...puesto,
-          obligatorias: datos.capacitaciones
+        puestos: datos.puestos.map((puesto) => {
+          const obligatorias = datos.capacitaciones
             .filter(
               ({ id }) =>
                 cambios.get(`${puesto.id}:${id}`)?.obligatoria ?? puesto.obligatorias.includes(id),
             )
-            .map(({ id }) => id),
-        })),
+            .map(({ id }) => id)
+          return {
+            ...puesto,
+            obligatorias,
+            fechasLimite: Object.fromEntries(
+              obligatorias.map((id) => {
+                const cambio = cambios.get(`${puesto.id}:${id}`)
+                return [
+                  id,
+                  cambio?.fechaLimite !== undefined
+                    ? cambio.fechaLimite
+                    : (puesto.fechasLimite?.[id] ?? null),
+                ]
+              }),
+            ),
+          }
+        }),
       })
       setCambios(new Map())
       setExito(true)
@@ -223,6 +280,12 @@ export function MatrizPuestosPage() {
                     {cursosVisibles.map((curso) => {
                       const clave = `${puesto.id}:${curso.id}`
                       const inicial = puesto.obligatorias.includes(curso.id)
+                      const cambio = cambios.get(clave)
+                      const asignada = cambio?.obligatoria ?? inicial
+                      const fechaAsignada =
+                        cambio?.fechaLimite !== undefined
+                          ? cambio.fechaLimite
+                          : puesto.fechasLimite?.[curso.id]
                       return (
                         <td
                           key={curso.id}
@@ -232,24 +295,27 @@ export function MatrizPuestosPage() {
                             type="checkbox"
                             className="size-5 cursor-pointer align-middle accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed"
                             aria-label={`${curso.titulo} para ${puesto.nombre}${puesto.area ? ` (${puesto.area})` : ''}`}
-                            checked={cambios.get(clave)?.obligatoria ?? inicial}
+                            checked={asignada}
                             disabled={guardando || (!puesto.disponible && !inicial)}
                             onChange={(evento) => {
-                              const obligatoria = evento.currentTarget.checked
-                              setExito(false)
-                              setCambios((previos) => {
-                                const siguientes = new Map(previos)
-                                if (obligatoria === inicial) siguientes.delete(clave)
-                                else
-                                  siguientes.set(clave, {
-                                    puestoId: puesto.id,
-                                    capacitacionId: curso.id,
-                                    obligatoria,
-                                  })
-                                return siguientes
-                              })
+                              if (evento.currentTarget.checked) configurarPlazo(puesto, curso.id)
+                              else cambiarAsignacion(puesto.id, curso.id, false)
                             }}
                           />
+                          {asignada && (
+                            <button
+                              type="button"
+                              disabled={guardando}
+                              onClick={() => configurarPlazo(puesto, curso.id)}
+                              aria-label={`Editar fecha límite de ${curso.titulo} para ${puesto.nombre}`}
+                              className="mx-auto mt-2 flex items-center justify-center gap-1 text-xs font-medium text-ds-accent hover:underline"
+                            >
+                              <CalendarDays aria-hidden className="size-3.5 shrink-0" />
+                              {fechaAsignada
+                                ? fechaAsignada.split('-').reverse().join('/')
+                                : 'Sin fecha propia'}
+                            </button>
+                          )}
                         </td>
                       )
                     })}
@@ -265,6 +331,60 @@ export function MatrizPuestosPage() {
           )}
         </section>
       )}
+      <Modal
+        abierto={!!plazo}
+        onCerrar={() => setPlazo(null)}
+        titulo="Configurar fecha límite"
+        ancho={440}
+        subtitulo={
+          plazo &&
+          `${datos?.capacitaciones.find((c) => c.id === plazo.capacitacionId)?.titulo} · ${datos?.puestos.find((p) => p.id === plazo.puestoId)?.nombre}`
+        }
+        footer={
+          <>
+            <Button variante="secondary" bloque onClick={() => setPlazo(null)}>
+              Cancelar
+            </Button>
+            <Button
+              bloque
+              disabled={fechaPasada}
+              onClick={() => {
+                if (!plazo) return
+                cambiarAsignacion(plazo.puestoId, plazo.capacitacionId, true, fecha || null)
+                setPlazo(null)
+              }}
+            >
+              {fecha ? 'Aplicar fecha' : 'Aplicar sin fecha'}
+            </Button>
+          </>
+        }
+      >
+        <div className="grid gap-3">
+          <p className="text-sm text-ds-text-secondary">
+            ¿Deseas establecer un plazo para este puesto? Es opcional. Si no asignas una fecha
+            propia, se aplica la fecha general del curso cuando exista.
+          </p>
+          <label className="grid gap-2 text-sm font-medium">
+            Fecha límite del puesto (opcional)
+            <input
+              className={claseControl}
+              type="date"
+              min={plazo?.fechaOriginal && plazo.fechaOriginal < hoy ? plazo.fechaOriginal : hoy}
+              value={fecha}
+              onChange={(e) => setFecha(e.target.value)}
+            />
+          </label>
+          {fechaPasada && <Alerta>La fecha límite no puede ser anterior a hoy.</Alerta>}
+          {fecha && (
+            <Button variante="ghost" className="w-fit" onClick={() => setFecha('')}>
+              Quitar fecha límite
+            </Button>
+          )}
+          <p className="text-xs text-ds-text-secondary">
+            Guarda los cambios de la matriz para confirmar la asignación.
+          </p>
+        </div>
+      </Modal>
     </AdminLayout>
   )
 }

@@ -26,11 +26,16 @@ describe('APO-43: asignar una capacitación a puestos', () => {
   const ahora = new Date('2026-12-02T15:00:00Z');
   const tx = {
     $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
-    asignacionCapacitacion: { deleteMany: jest.fn(), upsert: jest.fn(), createMany: jest.fn() },
+    asignacionCapacitacion: {
+      deleteMany: jest.fn(),
+      upsert: jest.fn(),
+      createMany: jest.fn(),
+      findMany: jest.fn().mockResolvedValue([]),
+    },
     puesto: { findMany: jest.fn() },
   };
   const db = {
-    capacitacion: { findFirst: jest.fn() },
+    capacitacion: { findFirst: jest.fn(), findMany: jest.fn() },
     puesto: { findMany: jest.fn() },
     asignacionCapacitacion: { findMany: jest.fn() },
     $transaction: jest.fn((fn: (t: typeof tx) => Promise<unknown>) => fn(tx)),
@@ -99,6 +104,71 @@ describe('APO-43: asignar una capacitación a puestos', () => {
     });
     expect(tx.asignacionCapacitacion.deleteMany).toHaveBeenCalledWith({
       where: { OR: [{ puestoId: P2, capacitacionId: 'curso' }] },
+    });
+  });
+
+  it('la matriz permite crear, cambiar o quitar la fecha de un puesto sin tocar los demás', async () => {
+    tx.$queryRaw.mockResolvedValueOnce([{ id: 'curso' }]);
+    tx.puesto.findMany.mockResolvedValueOnce([activo(P1), activo(P2)]);
+    tx.asignacionCapacitacion.findMany.mockResolvedValueOnce([
+      { puestoId: P2, capacitacionId: 'curso', fechaLimite: new Date('2026-12-10') },
+    ]);
+    await servicio.guardarMatriz(
+      admin,
+      {
+        cambios: [
+          { puestoId: P1, capacitacionId: 'curso', obligatoria: true, fechaLimite: '2026-12-20' },
+          { puestoId: P2, capacitacionId: 'curso', obligatoria: true, fechaLimite: null },
+        ],
+      },
+      ahora,
+    );
+    expect(tx.asignacionCapacitacion.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { capacitacionId_puestoId: { capacitacionId: 'curso', puestoId: P1 } },
+        update: { fechaLimite: new Date('2026-12-20T00:00:00Z') },
+      }),
+    );
+    expect(tx.asignacionCapacitacion.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { capacitacionId_puestoId: { capacitacionId: 'curso', puestoId: P2 } },
+        update: { fechaLimite: null },
+      }),
+    );
+    expect(tx.asignacionCapacitacion.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it('la matriz rechaza nuevas fechas vencidas antes de guardar', async () => {
+    tx.$queryRaw.mockResolvedValueOnce([{ id: 'curso' }]);
+    tx.puesto.findMany.mockResolvedValueOnce([activo(P1)]);
+    await expect(
+      servicio.guardarMatriz(
+        admin,
+        {
+          cambios: [
+            { puestoId: P1, capacitacionId: 'curso', obligatoria: true, fechaLimite: '2026-12-01' },
+          ],
+        },
+        ahora,
+      ),
+    ).rejects.toThrow(MSJ_FECHA_PASADA);
+    expect(tx.asignacionCapacitacion.upsert).not.toHaveBeenCalled();
+  });
+
+  it('la matriz devuelve la fecha propia almacenada de cada capacitación asignada', async () => {
+    db.capacitacion.findMany.mockResolvedValueOnce([{ id: 'curso', titulo: 'EPP' }]);
+    db.puesto.findMany.mockResolvedValueOnce([
+      {
+        ...activo(P1),
+        nombre: 'Operario',
+        area: { activa: true, nombre: 'SST' },
+        asignaciones: [{ capacitacionId: 'curso', fechaLimite: new Date('2026-12-20T00:00:00Z') }],
+      },
+    ]);
+    const matriz = await servicio.listarMatriz(admin);
+    expect(matriz.puestos[0]).toMatchObject({
+      obligatorias: ['curso'],
+      fechasLimite: { curso: '2026-12-20' },
     });
   });
 
