@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-18T14:41:32.643Z",
+  "mediciones": {},
+  "resultados": [
+    {
+      "cp": "CP-226",
+      "def": "DEF-16",
+      "nombre": "PC 1920 · «Mis capacitaciones» lista su curso y no los ajenos",
+      "esperado": "Ve «HU20 R2 Publicada · mi puesto» · 0 ajenos",
+      "obtenido": "visible · ajenos 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-226-R4-A_mis-capacitaciones-pc.png"
+    }
+  ]
+}

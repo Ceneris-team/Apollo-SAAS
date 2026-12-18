@@ -1,0 +1,38 @@
+[
+  {
+    "url": "http://localhost:4173",
+    "status": 200
+  },
+  {
+    "url": "http://localhost:4173/api/",
+    "status": 200
+  },
+  {
+    "url": "http://127.0.0.1:3120/api/",
+    "status": 200
+  },
+  {
+    "login": "OK",
+    "course": {
+      "x": 606,
+      "y": 314,
+      "width": 455,
+      "height": 256,
+      "visible": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "viewer": [
+        1089,
+        378
+      ],
+      "full": false,
+      "natural": 480,
+      "dpr": 1,
+      "ratio": 1.05,
+      "alt": "Diapositiva 2 de 12"
+    },
+    "file": "EV-HU20-R4-smoke.png"
+  }
+]

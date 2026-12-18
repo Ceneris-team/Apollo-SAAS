@@ -1,0 +1,57 @@
+{
+  "fecha": "2026-12-18T14:45:01.470Z",
+  "filas": [
+    {
+      "red": "4G lento (1,6 Mbps · 150 ms)",
+      "entrada": "desde la app (Abrir módulo)",
+      "tiempos": [
+        2846,
+        2376,
+        2948,
+        2824,
+        2865
+      ],
+      "mediana": 2846,
+      "ok": true
+    },
+    {
+      "red": "4G lento (1,6 Mbps · 150 ms)",
+      "entrada": "enlace directo sin caché",
+      "tiempos": [
+        6133,
+        6010,
+        6316,
+        5651,
+        5726
+      ],
+      "mediana": 6010,
+      "ok": false
+    },
+    {
+      "red": "Fast 4G (9 Mbps · 170 ms)",
+      "entrada": "desde la app (Abrir módulo)",
+      "tiempos": [
+        1746,
+        1983,
+        1865,
+        1950,
+        2423
+      ],
+      "mediana": 1950,
+      "ok": true
+    },
+    {
+      "red": "Fast 4G (9 Mbps · 170 ms)",
+      "entrada": "enlace directo sin caché",
+      "tiempos": [
+        3935,
+        3869,
+        3711,
+        3823,
+        4146
+      ],
+      "mediana": 3869,
+      "ok": false
+    }
+  ]
+}
