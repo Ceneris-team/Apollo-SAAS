@@ -1,0 +1,6 @@
+# Las migraciones deben tener los mismos bytes en todos los sistemas: Prisma
+# guarda en _prisma_migrations.checksum el sha256 del archivo tal como está en
+# disco, así que un checkout con CRLF (Windows, core.autocrlf=true) y uno con
+# LF (el contenedor de migración) registran checksums distintos para la misma
+# migración. Ver docs/migraciones-checksum.md
+*.sql text eol=lf
