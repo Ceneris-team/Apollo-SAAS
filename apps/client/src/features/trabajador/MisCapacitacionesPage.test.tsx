@@ -180,7 +180,7 @@ test('DEF-134: la constancia conserva la nota y la fecha si el curso se reactiva
 test('descarga el certificado emitido directamente desde el progreso', async () => {
   vi.mocked(descargarDesdeLista).mockResolvedValue(undefined)
   render(<MisCapacitacionesPage vista="progreso" />)
-  const boton = await screen.findByRole('button', { name: 'Descargar PDF' })
+  const boton = await screen.findByRole('button', { name: 'Descargar Certificado' })
   fireEvent.click(boton)
   await waitFor(() =>
     expect(descargarDesdeLista).toHaveBeenCalledExactlyOnceWith(

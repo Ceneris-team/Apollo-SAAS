@@ -72,7 +72,7 @@ function AccionesCertificado({ codigo }: { codigo: string }) {
           disabled={descargando}
           onClick={descargar}
         >
-          <Download aria-hidden /> {descargando ? 'Preparando PDF…' : 'Descargar PDF'}
+          <Download aria-hidden /> {descargando ? 'Preparando Certificado…' : 'Descargar Certificado'}
         </Button>
       </div>
       {error && (
