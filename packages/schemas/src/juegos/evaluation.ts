@@ -171,13 +171,52 @@ export const pdfGame = {
 }
 
 export const evaluationTemplates = {
-  'drag_drop_blocks:1.0': orderGame,
-  'document_viewer:1.0': pdfGame,
-  'classify_blocks:1.0': seleccionGame,
-  'match_pairs:1.0': seleccionGame,
-  'true_false:1.0': seleccionGame,
-  'decision_scenario:1.0': seleccionGame,
+  'drag_drop_blocks:1.0': {
+    ...orderGame,
+    titulo: 'Ordenar pasos',
+    descripcion: 'Organiza los pasos en la secuencia correcta.',
+  },
+  'document_viewer:1.0': {
+    ...pdfGame,
+    titulo: 'Visor de documentos',
+    descripcion: 'Configura la lectura de un PDF.',
+  },
+  'classify_blocks:1.0': {
+    ...seleccionGame,
+    titulo: 'Clasificación',
+    descripcion: 'Distribuye las tarjetas en categorías.',
+  },
+  'match_pairs:1.0': {
+    ...seleccionGame,
+    titulo: 'Emparejar elementos',
+    descripcion: 'Relaciona cada pieza con su pareja correcta.',
+  },
+  'true_false:1.0': {
+    ...seleccionGame,
+    titulo: 'Verdadero o falso',
+    descripcion: 'Marca la veracidad de cada afirmación.',
+  },
+  'decision_scenario:1.0': {
+    ...seleccionGame,
+    titulo: 'Escenario de decisión',
+    descripcion: 'Plantea situaciones con distintas decisiones.',
+  },
 } as const
+
+type PlantillaRegistrada = keyof typeof evaluationTemplates extends `${infer Id}:${string}`
+  ? Id
+  : never
+
+/** El catálogo visible se deriva del mismo registro que valida los contratos. */
+export const gameTemplates = Object.entries(evaluationTemplates).map(([clave, plantilla]) => {
+  const [templateId, version] = clave.split(':')
+  return {
+    templateId: templateId as PlantillaRegistrada,
+    version,
+    titulo: plantilla.titulo,
+    descripcion: plantilla.descripcion,
+  }
+})
 
 export function getPublicGameSchema(reference: Pick<GameContract, 'templateId' | 'version'>) {
   const schema: z.ZodType<GameContract> | undefined = getEvaluationTemplate(reference)?.publicSchema
@@ -200,10 +239,16 @@ export function getEvaluationSchema(
   reference: Pick<GameContract, 'templateId' | 'version'>,
 ): z.ZodType<GameContract> | undefined {
   const schema: z.ZodType<GameContract> | undefined = getEvaluationTemplate(reference)?.schema
-  return schema?.refine((content) => content.templateId === reference.templateId, {
-    path: ['templateId'],
-    message: 'La plantilla no coincide con la actividad solicitada.',
-  })
+  return schema
+    ?.refine((content) => content.templateId === reference.templateId, {
+      path: ['templateId'],
+      message: 'La plantilla no coincide con la actividad solicitada.',
+    })
+    .superRefine((content, ctx) => {
+      if (content.templateId !== reference.templateId) return
+      const issue = errorPuntajeJuego(content)
+      if (issue) ctx.addIssue(issue)
+    })
 }
 
 export const getGameContractSchema = getEvaluationSchema
@@ -237,6 +282,15 @@ export function normalizeEvaluationContent(input: unknown) {
     })
   }
   const reference = gameContractSchema.parse(input)
+  if (!getEvaluationTemplate(reference)) {
+    throw new z.ZodError([
+      {
+        code: 'custom',
+        path: ['templateId'],
+        message: `La plantilla «${reference.templateId}» versión ${reference.version} no existe. Plantillas disponibles: ${Object.keys(evaluationTemplates).join(', ')}.`,
+      },
+    ])
+  }
   if (reference.templateId === 'drag_drop_blocks') return orderGame.schema.parse(input)
   if (reference.templateId === 'document_viewer') return pdfGame.schema.parse(input)
   return seleccionGame.schema.parse(input)
@@ -245,6 +299,7 @@ export function normalizeEvaluationContent(input: unknown) {
 /** Límites de autoría de HU-36/38/39; las revisiones históricas siguen siendo reproducibles. */
 export function validarJuegoAutor(input: unknown) {
   const juego = normalizeEvaluationContent(input)
+  validarPuntajeJuego(juego)
   if (juego.templateId === 'drag_drop_blocks' || juego.templateId === 'document_viewer')
     return juego
   const { items, opciones, segundos } = juego.data
@@ -292,6 +347,36 @@ export function validarJuegoAutor(input: unknown) {
   return juego
 }
 
+export function puntajeMaximoJuego(juego: GameContract) {
+  const total =
+    juego.templateId === 'document_viewer'
+      ? 1
+      : Array.isArray(juego.data.steps)
+        ? juego.data.steps.length
+        : Array.isArray(juego.data.items)
+          ? juego.data.items.length
+          : 0
+  return (total * Math.round(juego.config.pointsPerHit * 100)) / 100
+}
+
+/** Mantiene reproducibles los juegos históricos; impide guardar o publicar un umbral imposible. */
+export function validarPuntajeJuego(juego: ReturnType<typeof normalizeEvaluationContent>) {
+  const issue = errorPuntajeJuego(juego)
+  if (issue) throw new z.ZodError([issue])
+}
+
+function errorPuntajeJuego(juego: GameContract): z.ZodIssue | undefined {
+  const maximo = puntajeMaximoJuego(juego)
+  const { passingScore } = juego.config
+  if (passingScore > maximo) {
+    return {
+      code: 'custom',
+      path: ['config', 'passingScore'],
+      message: `Puntaje mínimo configurado: ${passingScore}. El máximo alcanzable es ${maximo}. Ajusta el puntaje mínimo a ${maximo} o menos.`,
+    }
+  }
+}
+
 export function publicEvaluationContent(input: GameContract): GameContract {
   if (input.templateId === 'drag_drop_blocks')
     return orderGame.toPublic(orderGame.schema.parse(input))
@@ -326,12 +411,20 @@ export function evaluateGame(input: GameContract, submitted: unknown): Evaluated
       content.data.steps.length,
       answer,
       orderGame.review(content, answer),
+      true,
     )
   }
   if (input.templateId === 'document_viewer') {
     const content = pdfGame.schema.parse(input)
     const answer = pdfGame.answerSchema(content).parse(submitted)
-    return outcome(content.config, pdfGame.score(content, answer), 1, answer, pdfGame.review())
+    return outcome(
+      content.config,
+      pdfGame.score(content, answer),
+      1,
+      answer,
+      pdfGame.review(),
+      true,
+    )
   }
   const content = seleccionGame.schema.parse(input)
   const answer = seleccionGame.answerSchema(content).parse(submitted)
@@ -341,6 +434,7 @@ export function evaluateGame(input: GameContract, submitted: unknown): Evaluated
     content.data.items.length,
     answer,
     seleccionGame.review(content, answer),
+    answer.every(({ opcionId }) => opcionId !== null),
   )
 }
 
@@ -350,6 +444,7 @@ function outcome(
   count: number,
   answers: EvaluatedGame['answers'],
   review: GameReviewItem[],
+  completed: boolean,
 ): EvaluatedGame {
-  return { ...scoreGame(config, { hits, total: count, completed: true, answers }), answers, review }
+  return { ...scoreGame(config, { hits, total: count, completed, answers }), answers, review }
 }

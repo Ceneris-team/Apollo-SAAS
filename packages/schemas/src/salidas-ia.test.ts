@@ -663,5 +663,53 @@ test('APO-394: las 6 plantillas comparten el mismo contrato entre worker, API y 
     assert.ok(publicEvaluationContent(normalizado))
     const evaluado = evaluateGame(normalizado, respuesta)
     assert.equal(evaluado.passed, true)
+    const imposible = contrato.safeParse({
+      ...contenido,
+      config: { ...contenido.config, passingScore: evaluado.maxScore + 1 },
+    })
+    assert.equal(imposible.success, false)
+    if (!imposible.success) {
+      assert.ok(
+        imposible.error.issues.some(
+          ({ path, message }) =>
+            path.join('.') === 'config.passingScore' && message.includes(String(evaluado.maxScore)),
+        ),
+      )
+    }
   }
+
+  const parcial = seleccionBase('true_false')
+  parcial.data.items.push({
+    id: 'item-2',
+    texto: 'Segunda afirmación',
+    opcionesIds: ['op-1', 'op-2'],
+    correctaId: 'op-2',
+    explanation: 'Explicación de la segunda afirmación.',
+  })
+  const respuestaParcial = [
+    { itemId: 'item-1', opcionId: 'op-1' },
+    { itemId: 'item-2', opcionId: null },
+  ]
+  const evaluacion = evaluateGame(normalizeEvaluationContent(parcial), respuestaParcial)
+  assert.equal(evaluacion.score, 1)
+  assert.equal(evaluacion.maxScore, 2)
+  assert.equal(evaluacion.passed, false)
+  assert.equal(
+    evaluateGame(
+      normalizeEvaluationContent({
+        ...parcial,
+        config: { ...parcial.config, requireCompletion: false },
+      }),
+      respuestaParcial,
+    ).passed,
+    true,
+  )
+
+  assert.throws(
+    () => normalizeEvaluationContent({ ...casos[0].contenido, templateId: 'plantilla_nueva' }),
+    (error: unknown) =>
+      error instanceof Error &&
+      error.message.includes('plantilla_nueva') &&
+      casos.every(({ contenido }) => error.message.includes(`${contenido.templateId}:1.0`)),
+  )
 })
