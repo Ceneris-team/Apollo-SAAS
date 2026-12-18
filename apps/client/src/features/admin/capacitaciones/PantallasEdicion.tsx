@@ -29,6 +29,9 @@ export function PantallasEdicion({
   const [edicion, setEdicion] = useState<Edicion | null>(null)
   const [error, setError] = useState('')
   const [ocupado, setOcupado] = useState(false)
+  const [pantallaInicial, setPantallaInicial] = useState(() =>
+    new URLSearchParams(window.location.search).get('pantalla'),
+  )
 
   useEffect(() => {
     let vigente = true
@@ -48,6 +51,23 @@ export function PantallasEdicion({
     setError('')
     setEdicion({ ...contenido, id: capsula.id, titulo: capsula.titulo })
   }
+
+  useEffect(() => {
+    if (!datos || !pantallaInicial) return
+    const pantalla = datos.capsulas.find(
+      (c) => c.id === pantallaInicial && c.tipo === 'DIAPOSITIVAS' && 'texto' in c.contenido,
+    )
+    if (pantalla) {
+      document.getElementById(`pantalla-${pantalla.id}`)?.scrollIntoView?.({ block: 'center' })
+      if (editable)
+        setEdicion({
+          ...(pantalla.contenido as PantallaCapsulaDto),
+          id: pantalla.id,
+          titulo: pantalla.titulo,
+        })
+    }
+    setPantallaInicial(null)
+  }, [datos, editable, pantallaInicial])
 
   async function guardar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -118,6 +138,7 @@ export function PantallasEdicion({
         {pantallas.map((p) => (
           <li
             key={p.id}
+            id={`pantalla-${p.id}`}
             className="flex flex-wrap items-center gap-2 rounded-ds-control border border-ds-border bg-ds-bg p-3 text-sm"
           >
             <span className="rounded-ds-control bg-ds-accent-subtle px-2 py-1 text-ds-accent">

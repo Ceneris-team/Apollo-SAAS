@@ -119,7 +119,7 @@ function Formulario({
           <CalendarDays size={18} /> Fecha límite del curso
         </h2>
         <label className="grid w-fit gap-1 text-sm font-medium">
-          Fecha límite (opcional)
+          Fecha límite general (opcional)
           <input
             className={campo}
             type="date"

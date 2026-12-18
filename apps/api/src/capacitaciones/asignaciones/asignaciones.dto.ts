@@ -20,6 +20,10 @@ export class CambioMatrizDto {
 
   @IsBoolean()
   obligatoria!: boolean;
+
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, { message: 'La fecha límite debe tener el formato AAAA-MM-DD.' })
+  fechaLimite?: string | null;
 }
 
 export class GuardarMatrizDto {

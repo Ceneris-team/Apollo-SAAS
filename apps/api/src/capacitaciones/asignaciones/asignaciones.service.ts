@@ -57,7 +57,7 @@ export class AsignacionesService {
           area: { select: { nombre: true, activa: true } },
           asignaciones: {
             where: { capacitacion: { empresaId, estado: 'PUBLISHED' } },
-            select: { capacitacionId: true },
+            select: { capacitacionId: true, fechaLimite: true },
           },
         },
         orderBy: [{ nombre: 'asc' }, { id: 'asc' }],
@@ -71,16 +71,20 @@ export class AsignacionesService {
         area: area?.nombre ?? null,
         disponible: activo && Boolean(area?.activa),
         obligatorias: asignaciones.map((a) => a.capacitacionId),
+        fechasLimite: Object.fromEntries(
+          asignaciones.map((a) => [a.capacitacionId, aTexto(a.fechaLimite)]),
+        ),
       })),
     };
   }
 
-  async guardarMatriz(s: UsuarioSesion, dto: GuardarMatrizDto) {
+  async guardarMatriz(s: UsuarioSesion, dto: GuardarMatrizDto, ahora = new Date()) {
     const empresaId = this.empresaAdministrada(s);
-    const cambios = dto.cambios.map(({ puestoId, capacitacionId, obligatoria }) => ({
+    const cambios = dto.cambios.map(({ puestoId, capacitacionId, obligatoria, fechaLimite }) => ({
       puestoId: puestoId.toLowerCase(),
       capacitacionId: capacitacionId.toLowerCase(),
       obligatoria,
+      fechaLimite,
     }));
     if (!cambios.length) return;
     const claves = new Set(
@@ -113,8 +117,31 @@ export class AsignacionesService {
         puestos.filter((p) => p.activo && p.area?.activa).map((p) => p.id),
       );
       const altas = cambios.filter((c) => c.obligatoria);
-      if (altas.some((c) => !disponibles.has(c.puestoId)))
+      const conFecha = altas.filter((c) => c.fechaLimite !== undefined);
+      const existentes = conFecha.length
+        ? await tx.asignacionCapacitacion.findMany({
+            where: {
+              OR: conFecha.map(({ puestoId, capacitacionId }) => ({ puestoId, capacitacionId })),
+            },
+            select: { puestoId: true, capacitacionId: true, fechaLimite: true },
+          })
+        : [];
+      const previas = new Map(
+        existentes.map((a) => [`${a.puestoId}:${a.capacitacionId}`, aTexto(a.fechaLimite)]),
+      );
+      if (
+        altas.some(
+          (c) => !disponibles.has(c.puestoId) && !previas.has(`${c.puestoId}:${c.capacitacionId}`),
+        )
+      )
         throw new BadRequestException(MSJ_PUESTO_NO_DISPONIBLE);
+      const hoy = hoyEnPeru(ahora);
+      for (const c of conFecha) {
+        const fecha = c.fechaLimite;
+        if (fecha && !fechaValida(fecha)) throw new BadRequestException(MSJ_FECHA_INVALIDA);
+        if (fecha && fecha !== previas.get(`${c.puestoId}:${c.capacitacionId}`) && fecha < hoy)
+          throw new BadRequestException(MSJ_FECHA_PASADA);
+      }
 
       const bajas = cambios.filter((c) => !c.obligatoria);
       if (bajas.length)
@@ -123,15 +150,24 @@ export class AsignacionesService {
             OR: bajas.map(({ puestoId, capacitacionId }) => ({ puestoId, capacitacionId })),
           },
         });
-      if (altas.length)
+      const sinFecha = altas.filter((c) => c.fechaLimite === undefined);
+      if (sinFecha.length)
         await tx.asignacionCapacitacion.createMany({
-          data: altas.map(({ puestoId, capacitacionId }) => ({
+          data: sinFecha.map(({ puestoId, capacitacionId }) => ({
             puestoId,
             capacitacionId,
             asignadoPorId: s.id,
           })),
           skipDuplicates: true,
         });
+      for (const { puestoId, capacitacionId, fechaLimite: fecha } of conFecha) {
+        const fechaLimite = fecha ? new Date(`${fecha}T00:00:00Z`) : null;
+        await tx.asignacionCapacitacion.upsert({
+          where: { capacitacionId_puestoId: { capacitacionId, puestoId } },
+          create: { capacitacionId, puestoId, fechaLimite, asignadoPorId: s.id },
+          update: { fechaLimite },
+        });
+      }
     });
   }
 

@@ -12,6 +12,7 @@ vi.mock('../../shared/lib/sesion', () => ({ apiFetch: vi.fn() }))
 afterEach(() => {
   cleanup()
   vi.resetAllMocks()
+  window.history.replaceState(null, '', '/')
 })
 
 const curso = {
@@ -29,6 +30,21 @@ const curso = {
   estado: 'DRAFT',
   creadoEn: '2026-12-16T00:00:00.000Z',
 }
+
+test('un enlace desde la revisión muestra solo la evaluación del curso seleccionado', async () => {
+  window.history.replaceState(null, '', '/admin/evaluacion?curso=curso')
+  vi.mocked(apiFetch).mockResolvedValue(
+    Response.json([curso, { ...curso, id: 'otro', titulo: 'Otro curso' }]),
+  )
+  render(<EvaluacionPage />)
+  expect(await screen.findByText('Uso de EPP')).toBeTruthy()
+  expect(screen.queryByText('Otro curso')).toBeNull()
+  expect(
+    screen
+      .getByRole('link', { name: 'Volver a configuración de la capacitación' })
+      .getAttribute('href'),
+  ).toBe('/admin/capacitaciones/curso/revision')
+})
 
 test('HU-54: guarda el número de intentos y la espera en horas', async () => {
   vi.mocked(apiFetch).mockImplementation(async (_ruta, init) =>

@@ -10,6 +10,8 @@ import {
   evaluateGame,
   formatearErrorZod,
   gameContractSchema,
+  normalizeEvaluationContent,
+  validarPuntajeJuego,
   validarJuegoAutor,
   orderGame,
   publicEvaluationContent,
@@ -295,13 +297,17 @@ export class JuegosService {
     if (publicar && s.rol !== 'ADMINISTRADOR_EMPRESA' && s.rol !== 'SUPERADMIN')
       throw new ForbiddenException();
     return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const where = {
+        id: revisionId,
+        capsulaId,
+        empresaId,
+        estado: publicar ? ('IN_REVIEW' as const) : ('DRAFT' as const),
+      };
+      const actual = await tx.juegoRevision.findFirst({ where, select: { contenido: true } });
+      if (!actual) throw new ConflictException('La revisión ya cambió de estado.');
+      entrada(() => validarPuntajeJuego(normalizeEvaluationContent(actual.contenido)));
       const [revision] = await tx.juegoRevision.updateManyAndReturn({
-        where: {
-          id: revisionId,
-          capsulaId,
-          empresaId,
-          estado: publicar ? 'IN_REVIEW' : 'DRAFT',
-        },
+        where,
         data: publicar
           ? { estado: 'PUBLISHED', publicadoEn: new Date(), publicadoPorId: s.id }
           : { estado: 'IN_REVIEW' },

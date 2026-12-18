@@ -30,6 +30,29 @@ function contenido(total: number) {
   }
 }
 
+test('informa el puntaje imposible y permite aplicar el máximo alcanzable', async () => {
+  const juego = contenido(5)
+  juego.config = { ...juego.config, pointsPerHit: 2, passingScore: 10 }
+  vi.mocked(juegoFetch).mockResolvedValueOnce({ id: 'revision', estado: 'DRAFT', contenido: juego })
+  render(<JuegoAutorPage cursoId="curso" capsulaId="capsula" puedePublicar />)
+  fireEvent.change(await screen.findByLabelText('Puntaje mínimo'), { target: { value: '15' } })
+  expect(
+    await screen.findByText(
+      'El puntaje mínimo de 15 supera el máximo alcanzable de 10. Ningún trabajador podría aprobar.',
+    ),
+  ).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar borrador' }))
+  expect((await screen.findByRole('alert')).textContent).toContain('Puntaje mínimo configurado: 15')
+  expect(juegoFetch).toHaveBeenCalledTimes(1)
+  fireEvent.click(screen.getByRole('button', { name: 'Aplicar 10 puntos' }))
+  expect((screen.getByLabelText('Puntaje mínimo') as HTMLInputElement).value).toBe('10')
+  expect(
+    screen.queryByText(
+      'El puntaje mínimo de 15 supera el máximo alcanzable de 10. Ningún trabajador podría aprobar.',
+    ),
+  ).toBeNull()
+})
+
 test('HU-27: muestra el editor visual y genera un escenario', async () => {
   const revision = {
     id: 'revision',

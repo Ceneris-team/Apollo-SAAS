@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { gameTemplates, scoreGame } from './index.js'
 
-test('exports uniquely identified game templates with valid versions', () => {
-  const ids = gameTemplates.map((template) => template.id)
+test('expone los seis contratos del motor con identificadores y versiones únicas', () => {
+  const ids = gameTemplates.map((template) => `${template.templateId}:${template.version}`)
 
+  assert.equal(ids.length, 6)
   assert.equal(new Set(ids).size, ids.length)
-  assert.ok(gameTemplates.every((template) => /^\d+\.\d+\.\d+$/.test(template.version)))
+  assert.ok(gameTemplates.every((template) => template.version === '1.0'))
 })
 
 test('aplica el umbral sin perder precisión decimal y respeta la finalización', () => {

@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { ArrowDown, ArrowUp, Check, Plus, Trash2 } from 'lucide-react'
-import { iconosJuego } from '@apollo/schemas'
+import { iconosJuego, puntajeMaximoJuego } from '@apollo/schemas'
 import { Button } from '../../../../shared/components/ui/Button'
 import { claseControl } from '../../../../shared/components/ui/estilos'
 import {
@@ -547,6 +547,9 @@ function SeleccionEditor({
 }
 
 export function JuegoEditor({ juego, onChange, lectura }: Props) {
+  const maximo = puntajeMaximoJuego(juego)
+  const minimo = juego.config.passingScore
+  const invalido = minimo > maximo
   return (
     <fieldset disabled={lectura} className="grid min-w-0 gap-5">
       <section className={panel}>
@@ -583,6 +586,7 @@ export function JuegoEditor({ juego, onChange, lectura }: Props) {
               step="0.01"
               className={input}
               value={juego.config.passingScore}
+              aria-invalid={invalido || undefined}
               onChange={(e) =>
                 onChange({
                   ...juego,
@@ -592,6 +596,39 @@ export function JuegoEditor({ juego, onChange, lectura }: Props) {
             />
           </label>
         </div>
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ds-text-secondary">
+          <span>
+            Puntaje mínimo configurado <strong className="text-ds-text">{minimo}</strong>
+          </span>
+          <span>
+            Puntaje máximo alcanzable <strong className="text-ds-text">{maximo}</strong>
+          </span>
+        </div>
+        {invalido && (
+          <div
+            className="grid gap-2 rounded-ds-control border border-ds-danger/30 bg-ds-danger-bg p-3 text-sm text-ds-danger"
+            role="status"
+          >
+            <p>
+              El puntaje mínimo de {minimo} supera el máximo alcanzable de {maximo}. Ningún
+              trabajador podría aprobar.
+            </p>
+            <p>
+              Valor ajustado sugerido: <strong>{maximo}</strong>.
+            </p>
+            {!lectura && (
+              <Button
+                variante="outline"
+                className="w-fit"
+                onClick={() =>
+                  onChange({ ...juego, config: { ...juego.config, passingScore: maximo } })
+                }
+              >
+                Aplicar {maximo} puntos
+              </Button>
+            )}
+          </div>
+        )}
         <label className="flex min-h-11 items-center gap-2 text-sm">
           <input
             type="checkbox"

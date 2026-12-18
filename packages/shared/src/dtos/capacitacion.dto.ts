@@ -76,6 +76,7 @@ export interface MatrizPuestosDto {
     area: string | null
     disponible: boolean
     obligatorias: string[]
+    fechasLimite?: Record<string, string | null>
   }[]
 }
 
@@ -83,4 +84,5 @@ export interface CambioMatrizPuestosDto {
   puestoId: string
   capacitacionId: string
   obligatoria: boolean
+  fechaLimite?: string | null
 }

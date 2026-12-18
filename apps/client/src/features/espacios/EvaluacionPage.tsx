@@ -180,6 +180,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
 }
 
 export function EvaluacionPage() {
+  const cursoInicial = new URLSearchParams(window.location.search).get('curso')
   const [cursos, setCursos] = useState<CapacitacionDto[] | null>(null)
   const [error, setError] = useState('')
   useEffect(() => {
@@ -194,6 +195,7 @@ export function EvaluacionPage() {
       })
     return () => control.abort()
   }, [])
+  const visibles = cursos?.filter((curso) => !cursoInicial || curso.id === cursoInicial)
 
   return (
     <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Evaluación">
@@ -203,14 +205,26 @@ export function EvaluacionPage() {
       />
       {error ? (
         <Alerta>{error}</Alerta>
-      ) : cursos?.length ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {cursos.map((curso) => (
-            <NotaCurso key={curso.id} curso={curso} />
-          ))}
-        </div>
+      ) : visibles?.length ? (
+        <>
+          {cursoInicial && (
+            <a
+              href={`/admin/capacitaciones/${cursoInicial}/revision`}
+              className="text-sm font-medium text-ds-accent hover:underline"
+            >
+              Volver a configuración de la capacitación
+            </a>
+          )}
+          <div className="grid gap-4 lg:grid-cols-2">
+            {visibles.map((curso) => (
+              <NotaCurso key={curso.id} curso={curso} />
+            ))}
+          </div>
+        </>
       ) : cursos ? (
-        <EmptyState titulo="Aún no hay capacitaciones" />
+        <EmptyState
+          titulo={cursoInicial ? 'No se encontró la capacitación' : 'Aún no hay capacitaciones'}
+        />
       ) : (
         <p role="status">Cargando capacitaciones…</p>
       )}

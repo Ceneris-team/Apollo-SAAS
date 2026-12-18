@@ -31,6 +31,7 @@ export function EditorPregunta({
   cursoId,
   datos,
   pregunta,
+  capsulaInicial,
   compacto = false,
   onCancelar,
   onGuardado,
@@ -39,12 +40,19 @@ export function EditorPregunta({
   cursoId: string
   datos: PreguntasDto
   pregunta: PreguntaDto | null
+  capsulaInicial?: string
   compacto?: boolean
   onCancelar: () => void
   onGuardado: (r: PreguntasDto) => void
   onConflicto: (e: unknown) => void
 }) {
-  const [b, setB] = useState<Borrador>(() => (pregunta ? borradorDe(pregunta) : borradorVacio()))
+  const [b, setB] = useState<Borrador>(() => {
+    if (pregunta) return borradorDe(pregunta)
+    const nuevo = borradorVacio()
+    return datos.capsulasVideo.some((c) => c.id === capsulaInicial)
+      ? { ...nuevo, enVideo: true, capsulaId: capsulaInicial! }
+      : nuevo
+  })
   const [enviado, setEnviado] = useState(false)
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState('')

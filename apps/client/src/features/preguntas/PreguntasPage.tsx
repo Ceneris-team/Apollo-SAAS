@@ -46,11 +46,16 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
 
   const [data, setData] = useState<PreguntasDto | null>(null)
   const [error, setError] = useState('')
-  const [filtro, setFiltro] = useState<Filtro>('todas')
+  const [filtro, setFiltro] = useState<Filtro>(() =>
+    new URLSearchParams(window.location.search).get('filtro') === 'banco' ? 'banco' : 'todas',
+  )
+  const [capsulaInicial, setCapsulaInicial] = useState(() =>
+    new URLSearchParams(window.location.search).get('capsula'),
+  )
   const [seleccionadaId, setSeleccionadaId] = useState<string | null>(null)
   const [drawerAbierto, setDrawerAbierto] = useState(false)
   const [pestana, setPestana] = useState<PestanaDetalle>('pregunta')
-  const [creandoNueva, setCreandoNueva] = useState(false)
+  const [creandoNueva, setCreandoNueva] = useState(() => Boolean(capsulaInicial))
   const [editandoInline, setEditandoInline] = useState(false)
   const [borrar, setBorrar] = useState<PreguntaDto | null>(null)
   const [ocupado, setOcupado] = useState(false)
@@ -374,16 +379,22 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
               cursoId={cursoId}
               datos={data}
               pregunta={null}
-              onCancelar={() => setCreandoNueva(false)}
+              capsulaInicial={capsulaInicial ?? undefined}
+              onCancelar={() => {
+                setCreandoNueva(false)
+                setCapsulaInicial(null)
+              }}
               onGuardado={(r) => {
                 setData(r)
                 notify.success('Pregunta guardada en el banco')
                 setCreandoNueva(false)
+                setCapsulaInicial(null)
                 const ultima = r.preguntas[r.preguntas.length - 1]
                 if (ultima) setSeleccionadaId(ultima.id)
               }}
               onConflicto={async (e) => {
                 setCreandoNueva(false)
+                setCapsulaInicial(null)
                 await conflicto(e, 'No se pudo guardar la pregunta.')
               }}
             />

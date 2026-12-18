@@ -5,16 +5,34 @@ export interface OpcionesReproductorDto {
   permitirRepetirJuegos: boolean
 }
 
+export interface PendienteRevisionDto {
+  mensaje: string
+  destino:
+    | 'capsulas'
+    | 'capsula'
+    | 'juego'
+    | 'pantalla'
+    | 'pregunta-control'
+    | 'banco'
+    | 'evaluacion'
+    | 'nota'
+    | 'asignaciones'
+  capsulaId?: string
+}
+
 export interface RevisionCursoDto {
   curso: Pick<CapacitacionDto, 'id' | 'titulo' | 'estado' | 'creadoPorId'>
   /** HU-12: quién la creó, para que el administrador sepa si viene de un supervisor. */
   creadoPor: { nombre: string; rol: 'ADMINISTRADOR_EMPRESA' | 'SUPERVISOR' }
+  /** Indica si devolver el curso enviará una notificación a su creador. */
+  notificaCreadorAlDevolver?: boolean
   observaciones: string | null
   /** HU-12: cuándo se envió a revisión (null fuera de revisión). */
   enviadaRevisionEn: string | null
   publicadaEn: string | null
   publicadaPor: string | null
   faltantes: string[]
+  pendientes?: PendienteRevisionDto[]
   /** HU-12: aún no tiene puestos ni trabajadores; lo resuelve el administrador. */
   destinatariosPendientes: boolean
   puestosAsignados: number

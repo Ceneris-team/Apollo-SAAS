@@ -169,23 +169,6 @@ export type PropuestaCursoIa = z.output<typeof propuestaCursoIaSchema>
 export const ejemplosPropuestaIaSchema = z.enum(['valido', 'recuperable', 'invalido'])
 export type EjemploPropuestaIa = z.infer<typeof ejemplosPropuestaIaSchema>
 
-export const gameTemplateSchema = z
-  .object({
-    id: z
-      .string()
-      .min(1)
-      .max(80)
-      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-    name: z.string().trim().min(1).max(120),
-    description: z.string().trim().min(1).max(500),
-    version: z.string().regex(/^\d+\.\d+\.\d+$/),
-    kind: z.enum(['multiple-choice', 'true-false']),
-    config: z.record(z.string(), z.unknown()),
-  })
-  .strict()
-
-export type GameTemplate = z.infer<typeof gameTemplateSchema>
-
 export { z }
 export { IdSchema, TextoSchema, ElementoSchema, PuntajeSchema } from './comun.js'
 export type { Id, Texto, Elemento, Puntaje } from './comun.js'

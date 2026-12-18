@@ -100,6 +100,12 @@ export function ZonaJuego({
             </h2>
             <p id={`${id}-instrucciones`} className="text-sm text-ds-text-secondary">
               {instrucciones}
+              {instrucciones === instruccionesGenerales && (
+                <span className="hidden [@media(any-pointer:fine)]:inline">
+                  {' '}
+                  Escape cancela la selección.
+                </span>
+              )}
             </p>
           </header>
           <div className="sr-only" role="status" aria-atomic="true">

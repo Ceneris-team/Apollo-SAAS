@@ -1,4 +1,10 @@
-import { gameContractSchema, normalizeEvaluationContent, iconosJuego, z } from '@apollo/schemas'
+import {
+  gameContractSchema,
+  gameTemplates,
+  normalizeEvaluationContent,
+  iconosJuego,
+  z,
+} from '@apollo/schemas'
 
 export type JuegoDraft = ReturnType<typeof normalizeEvaluationContent>
 export type PlantillaJuego = JuegoDraft['templateId']
@@ -12,32 +18,9 @@ export type Elemento = {
 export type Paso = Elemento & { explanation: string }
 export type Item = Paso & { opcionesIds: string[]; correctaId: string }
 
-export const plantillasJuego: Record<PlantillaJuego, { titulo: string; descripcion: string }> = {
-  drag_drop_blocks: {
-    titulo: 'Ordenar pasos',
-    descripcion: 'Organiza los pasos en la secuencia correcta.',
-  },
-  match_pairs: {
-    titulo: 'Emparejar elementos',
-    descripcion: 'Relaciona cada pieza con su pareja correcta.',
-  },
-  classify_blocks: {
-    titulo: 'Clasificación',
-    descripcion: 'Distribuye las tarjetas en categorías.',
-  },
-  true_false: {
-    titulo: 'Verdadero o falso',
-    descripcion: 'Marca la veracidad de cada afirmación.',
-  },
-  decision_scenario: {
-    titulo: 'Escenario de decisión',
-    descripcion: 'Plantea situaciones con distintas decisiones.',
-  },
-  document_viewer: {
-    titulo: 'Visor de documentos',
-    descripcion: 'Configura la lectura de un PDF.',
-  },
-}
+export const plantillasJuego = Object.fromEntries(
+  gameTemplates.map(({ templateId, titulo, descripcion }) => [templateId, { titulo, descripcion }]),
+) as Record<PlantillaJuego, { titulo: string; descripcion: string }>
 
 export function nuevoElemento(texto = ''): Elemento {
   return { id: crypto.randomUUID(), texto }

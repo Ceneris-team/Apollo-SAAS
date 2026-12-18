@@ -232,6 +232,42 @@ test('rechaza antes de persistir una clasificación sin cobertura y parejas con 
   );
 });
 
+test('APO-632: los errores de autoría explican el campo y enumeran las seis plantillas', async () => {
+  const { servicio: juegos, db } = servicio();
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  await expect(
+    juegos.guardar(autor, 'curso', 'capsula', {
+      ...contenido,
+      config: { ...contenido.config, pointsPerHit: 0.005 },
+    }),
+  ).rejects.toThrow(/config.pointsPerHit.*múltiplo de 0.01/);
+  await expect(
+    juegos.guardar(autor, 'curso', 'capsula', { ...contenido, config: undefined }),
+  ).rejects.toThrow(/config.*campo es obligatorio/);
+  await expect(
+    juegos.guardar(autor, 'curso', 'capsula', { ...contenido, templateId: 'plantilla_nueva' }),
+  ).rejects.toThrow(
+    /plantilla_nueva.*drag_drop_blocks.*document_viewer.*classify_blocks.*match_pairs.*true_false.*decision_scenario/,
+  );
+  expect(db.$queryRaw).not.toHaveBeenCalled();
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+});
+
+test('rechaza guardar y publicar un juego con puntaje mínimo imposible', async () => {
+  const { servicio: juegos, db } = servicio();
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  const imposible = { ...contenido, config: { ...contenido.config, passingScore: 15 } };
+  await expect(juegos.guardar(autor, 'curso', 'capsula', imposible)).rejects.toThrow(
+    /config.passingScore.*15.*6/,
+  );
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+  db.juegoRevision.findFirst.mockResolvedValueOnce({ id: revisionId, contenido: imposible });
+  await expect(
+    juegos.cambiarEstado(autor, 'curso', 'capsula', revisionId, 'publicar'),
+  ).rejects.toThrow(/máximo alcanzable es 6/);
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+});
+
 test('la vista previa del autor proyecta y corrige sin abrir una transacción de escritura', async () => {
   const { servicio: juegos, db, intentoJuego } = servicio();
   const autor = { ...sesion, rol: 'SUPERVISOR' as const };

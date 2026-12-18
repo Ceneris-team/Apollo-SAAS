@@ -72,6 +72,9 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   const [generando, setGenerando] = useState(false)
   const [arrastrando, setArrastrando] = useState<string | null>(null)
   const [modal, setModal] = useState<{ capsula: CapsulaDto | null } | null>(null)
+  const [capsulaInicial, setCapsulaInicial] = useState(() =>
+    new URLSearchParams(window.location.search).get('capsula'),
+  )
   const [borrar, setBorrar] = useState<CapsulaDto | null>(null)
   const [borrando, setBorrando] = useState(false)
   const [ancladas, setAncladas] = useState<number | null>(null)
@@ -98,6 +101,16 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   const sinGuardar = orden.some((id, i) => id !== guardado[i])
   const editable = !!data?.capacitacion.editable
   const posicion = (id: string) => orden.indexOf(id) + 1
+
+  useEffect(() => {
+    if (!data || !capsulaInicial) return
+    const capsula = data.capsulas.find((c) => c.id === capsulaInicial)
+    if (capsula) {
+      document.getElementById(`capsula-${capsula.id}`)?.scrollIntoView?.({ block: 'center' })
+      if (data.capacitacion.editable && !('texto' in capsula.contenido)) setModal({ capsula })
+    }
+    setCapsulaInicial(null)
+  }, [data, capsulaInicial])
 
   useEffect(() => {
     if (!sinGuardar) return
@@ -678,6 +691,7 @@ function FilaCapsula({
   } = useSortable({ id: capsula.id, disabled: !editable })
   return (
     <li
+      id={`capsula-${capsula.id}`}
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn('list-none', isDragging && 'opacity-40')}
