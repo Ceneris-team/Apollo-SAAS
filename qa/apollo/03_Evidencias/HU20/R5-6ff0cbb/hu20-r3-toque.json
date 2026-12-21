@@ -1,0 +1,33 @@
+{
+  "fecha": "2026-12-21T21:12:45.859Z",
+  "resultados": [
+    {
+      "cp": "CP-216",
+      "nombre": "Primera respuesta: URLs solo del primer tramo y vista previa del mismo tramo",
+      "esperado": "< 12 URLs de 12 · vista previa solo en ese tramo · respuesta < 100 KB",
+      "obtenido": "6 con URL · 6 con vista previa · 14 KB",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-221",
+      "nombre": "Aviso «Gira el celular» en vertical",
+      "esperado": "visible",
+      "obtenido": "visible",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Deslizar hacia la izquierda",
+      "esperado": "Diapositiva 2 de 12",
+      "obtenido": "Diapositiva 2 de 12",
+      "resultado": "Aprobado"
+    },
+    {
+      "cp": "CP-221",
+      "nombre": "Doble toque amplía",
+      "esperado": "más de 100 %",
+      "obtenido": "250 %",
+      "resultado": "Aprobado"
+    }
+  ]
+}

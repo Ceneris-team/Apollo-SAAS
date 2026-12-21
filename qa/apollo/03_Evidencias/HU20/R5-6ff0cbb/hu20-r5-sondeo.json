@@ -1,0 +1,73 @@
+{
+  "antesEscape": {
+    "dialogos": 1,
+    "visor": "css",
+    "url": "/trabajador/capacitaciones/20200000-0000-4000-8000-000000000651"
+  },
+  "trasEscape": {
+    "dialogos": 0,
+    "visor": null,
+    "url": "/trabajador/capacitaciones/20200000-0000-4000-8000-000000000651"
+  },
+  "mini150ms": {
+    "total": 101,
+    "visibles": 8,
+    "conImagen": 8,
+    "rotas": 0
+  },
+  "mini3s": {
+    "total": 101,
+    "visibles": 8,
+    "conImagen": 8,
+    "rotas": 0
+  },
+  "respuestas": [
+    [
+      "desde=1&cantidad=6",
+      "18 KB"
+    ],
+    [
+      "desde=1&cantidad=40",
+      "91 KB"
+    ],
+    [
+      "desde=41&cantidad=40",
+      "91 KB"
+    ],
+    [
+      "desde=81&cantidad=40",
+      "50 KB"
+    ]
+  ],
+  "erroresPagina": [],
+  "pesoDirecto": {
+    "Document": {
+      "n": 1,
+      "kb": 1
+    },
+    "Stylesheet": {
+      "n": 3,
+      "kb": 27
+    },
+    "Script": {
+      "n": 2,
+      "kb": 373
+    },
+    "Font": {
+      "n": 1,
+      "kb": 27
+    },
+    "Other": {
+      "n": 1,
+      "kb": 63
+    },
+    "Fetch": {
+      "n": 6,
+      "kb": 19
+    },
+    "Image": {
+      "n": 4,
+      "kb": 172
+    }
+  }
+}

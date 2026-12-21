@@ -1,0 +1,98 @@
+[
+  {
+    "cp": "CP-825",
+    "model": "iphone15-vertical",
+    "inline": {
+      "x": 59,
+      "y": 413,
+      "width": 276,
+      "height": 155,
+      "visible": true,
+      "viewport": [
+        393,
+        659
+      ],
+      "viewer": [
+        332,
+        277
+      ],
+      "full": "",
+      "natural": 1280,
+      "dpr": 3,
+      "ratio": 1.55,
+      "alt": "Diapositiva 1 de 12"
+    },
+    "full": {
+      "x": 0,
+      "y": 216,
+      "width": 393,
+      "height": 221,
+      "visible": true,
+      "viewport": [
+        393,
+        659
+      ],
+      "viewer": [
+        393,
+        659
+      ],
+      "full": "css",
+      "natural": 1280,
+      "dpr": 3,
+      "ratio": 1.09,
+      "alt": "Diapositiva 1 de 12"
+    },
+    "inlineCapture": "EV-CP-825-iphone15-vertical-integrado.png",
+    "fullCapture": "EV-CP-825-iphone15-vertical-completa.png",
+    "inlinePass": false,
+    "fullPass": true
+  },
+  {
+    "cp": "CP-825",
+    "model": "iphone15-horizontal",
+    "inline": {
+      "x": 267,
+      "y": 229,
+      "width": 379,
+      "height": 213,
+      "visible": false,
+      "viewport": [
+        734,
+        343
+      ],
+      "viewer": [
+        462,
+        295
+      ],
+      "full": "",
+      "natural": 1280,
+      "dpr": 3,
+      "ratio": 1.13,
+      "alt": "Diapositiva 1 de 12"
+    },
+    "full": {
+      "x": 135,
+      "y": 38,
+      "width": 464,
+      "height": 261,
+      "visible": true,
+      "viewport": [
+        734,
+        343
+      ],
+      "viewer": [
+        734,
+        343
+      ],
+      "full": "css",
+      "natural": 1280,
+      "dpr": 3,
+      "ratio": 0.92,
+      "alt": "Diapositiva 1 de 12"
+    },
+    "inlineCapture": "EV-CP-825-iphone15-horizontal-integrado.png",
+    "fullCapture": "EV-CP-825-iphone15-horizontal-completa.png",
+    "inlinePass": false,
+    "fullPass": true
+  }
+]
