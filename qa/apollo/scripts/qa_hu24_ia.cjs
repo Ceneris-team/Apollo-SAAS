@@ -2,7 +2,7 @@
 // /__guion pone en cola respuestas: {capsulas:[…]} | {texto:'…'} | {error:'ThrottlingException',codigo:429} | {esperaMs}. Sin guion, propone cortes válidos en los finales de segmento.
 const http = require('http'), http2 = require('http2'); let guion = [], llamadas = []
 const pregunta = (n, seg) => ({ id: `p${n}`, type: 'OPCION_UNICA', questionText: `¿Qué control corresponde a la parte ${n}?`, options: [{ id: 'a', text: 'Revisar el arnés antes de usarlo' }, { id: 'b', text: 'Empezar sin revisar' }, { id: 'c', text: 'Esperar al final del turno' }], correctOptionIds: ['a'], explanation: 'La transcripción indica revisar antes de empezar.', ...(seg === undefined ? {} : { videoSecond: seg }) })
-const capsula = (n, a, b) => ({ title: `Parte ${n}: trabajo en altura`, sourceReference: { videoTimestampStart: a, videoTimestampEnd: b }, summaryText: `Resumen de la parte ${n} del video de trabajo en altura.`, questions: [pregunta(n, a + Math.floor((b - a) * 0.8))], scenarios: [] })
+const capsula = (n, a, b) => ({ title: `Parte ${n}: trabajo en altura`, sourceReference: { videoTimestampStart: a, videoTimestampEnd: b }, summaryText: `Resumen de la parte ${n} del video de trabajo en altura.`, questions: [{ ...pregunta(n, a + Math.floor((b - a) * 0.8)), sourceReference: { videoTimestampStart: a, videoTimestampEnd: b } }], scenarios: [] }) // R2: dev exige sourceReference por pregunta (HU-25)
 module.exports = { pregunta, capsula }
 function automatica(e) { // corta en finales de segmento, 3 a 5 min
   const D = e.duracionVideoSeg, n = e.cantidadMinima, fines = e.segmentos.map(s => s.finSeg), c = []; let a = 0

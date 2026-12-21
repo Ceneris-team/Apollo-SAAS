@@ -1,0 +1,2254 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\node_modules\\.pnpm\\playwright@1.66.0\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa_hu24_ui.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24/pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24/pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu24/pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu24_r2_ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu24_r2_ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "baseURL": "http://localhost:8624",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu24_r2_ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "baseURL": "http://localhost:8624",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7 · Edge"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_hu24_r2_ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "baseURL": "http://localhost:8624",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15 · WebKit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R2-3bc98ea/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU24/R2-3bc98ea/playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu24_r2_ui.spec.cjs",
+      "file": "qa_hu24_r2_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-620 · generar desde la pantalla muestra las cápsulas en orden",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:03:32.161Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp620-generando",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-620-·-gen-faaa7-estra-las-cápsulas-en-orden-Laptop-·-Edge\\attachments\\cp620-generando-6249a83f7fc3e7c91d157ecca48ebdaece1d4bca.png"
+                    },
+                    {
+                      "name": "cp620-generadas",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-620-·-gen-faaa7-estra-las-cápsulas-en-orden-Laptop-·-Edge\\attachments\\cp620-generadas-c13004c8d8eb433833cfb524ce8650a04c61b217.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4602,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:26.966Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp620-generando",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-620-·-gen-faaa7-estra-las-cápsulas-en-orden-Pixel-7-·-Edge\\attachments\\cp620-generando-da4235d737341692f53a71ac012abebf692dc18f.png"
+                    },
+                    {
+                      "name": "cp620-generadas",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-620-·-gen-faaa7-estra-las-cápsulas-en-orden-Pixel-7-·-Edge\\attachments\\cp620-generadas-456dd3355c30e67d6c277113d1eda7720ba9e22c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4680,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:22.758Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp620-generando",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-620-·-gen-faaa7-estra-las-cápsulas-en-orden-iPhone-15-·-WebKit\\attachments\\cp620-generando-ae36b01e513f738d69ad66e3ed4a265bd0f458ec.png"
+                    },
+                    {
+                      "name": "cp620-generadas",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-620-·-gen-faaa7-estra-las-cápsulas-en-orden-iPhone-15-·-WebKit\\attachments\\cp620-generadas-c2426b440925cb54e6674d15e3a270387b7b577f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-7a5525d5100e69aebdf3",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-629 · mover el fin, guardar y recargar conserva el corte",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2820,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:03:37.294Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp629-guardado",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-629-·-mov-e305e--recargar-conserva-el-corte-Laptop-·-Edge\\attachments\\cp629-guardado-18b5896852a6461893fd9173d0ffd7dee0a5edf1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2801,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:31.970Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp629-guardado",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-629-·-mov-e305e--recargar-conserva-el-corte-Pixel-7-·-Edge\\attachments\\cp629-guardado-e2b482e7a608e4ec516df66d295807d0f149f218.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:27.644Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp629-guardado",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-629-·-mov-e305e--recargar-conserva-el-corte-iPhone-15-·-WebKit\\attachments\\cp629-guardado-9db7565eeb73e75fced9b64cc5b02da9efe7b8de.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-ac31ca3476aac04ba962",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-630 · los cortes inválidos se avisan junto al campo y no se guardan",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2348,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:03:40.116Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2217,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:34.774Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2643,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:31.102Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-e156bebebabe938b9876",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · acortar la primera cápsula ajusta la vecina (DEF-111)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3042,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:03:42.466Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-ajustada",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-631-·-aco-ddd3a-a-ajusta-la-vecina-DEF-111--Laptop-·-Edge\\attachments\\cp631-vecina-ajustada-42205ab529158f07c4744934ec62f48e4e58758a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2822,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:36.993Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-ajustada",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-631-·-aco-ddd3a-a-ajusta-la-vecina-DEF-111--Pixel-7-·-Edge\\attachments\\cp631-vecina-ajustada-4b872faf40223bdfd23dfec33ad7bc4447f51a63.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3154,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:33.748Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-ajustada",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-631-·-aco-ddd3a-a-ajusta-la-vecina-DEF-111--iPhone-15-·-WebKit\\attachments\\cp631-vecina-ajustada-034520eaf9a2da1a5dee6eedab1af39f455b84f3.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-96cdc185040e85d979d5",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2794,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:03:45.512Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-invalida",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-631-·-si--b7116-min-se-avisa-y-no-se-guarda-Laptop-·-Edge\\attachments\\cp631-vecina-invalida-81f77cd302fc14f901310c1decc84f084200a87e.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:39.819Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-invalida",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-631-·-si--b7116-min-se-avisa-y-no-se-guarda-Pixel-7-·-Edge\\attachments\\cp631-vecina-invalida-259e40e9f2212e4580efcb5dba8acae3492cad6b.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3158,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:36.905Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp631-vecina-invalida",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-631-·-si--b7116-min-se-avisa-y-no-se-guarda-iPhone-15-·-WebKit\\attachments\\cp631-vecina-invalida-4f02ddda2cbfd6ebb4aa04f66967b6815d0b883f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-97ec6deeaa8a54bc949a",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:03:48.309Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-mitad-frase",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-un--08f1c-n-un-mensaje-claro-DEF-114--Laptop-·-Edge\\attachments\\cp625-mitad-frase-44170065b95232c5b478d2d03fba88ef1d46de2a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2836,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:42.319Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-mitad-frase",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-un--08f1c-n-un-mensaje-claro-DEF-114--Pixel-7-·-Edge\\attachments\\cp625-mitad-frase-31a929a5e8bfcbf265fedec8b0f8b31eacbd001a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3601,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:40.066Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-mitad-frase",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-un--08f1c-n-un-mensaje-claro-DEF-114--iPhone-15-·-WebKit\\attachments\\cp625-mitad-frase-92d7949ad4677660aab1079ebcfec346d497b95c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-dfd9ffc9968e08748510",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "CP-625 · una cápsula generada con un corte a mitad de frase se puede editar (DEF-114)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3987,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs:19:374",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                      "column": 374,
+                      "line": 19
+                    },
+                    "snippet": " \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/cápsula siguiente/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp631-vecina-invalida'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m]]) })\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'4:50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/frase de la transcripción/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-mitad-frase'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m]]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-625 · una cápsula generada con un corte a mitad de frase se puede editar (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'8:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-generada-bloqueada'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m520\u001b[39m]) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m test(\u001b[32m'CP-632 · un corte que deja fuera la pregunta no deja la cápsula sin pregunta (DEF-112)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[35m/quedaría fuera del fragmento/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-aviso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m desanclar \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Desanclar y guardar'\u001b[39m })\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'botón «Desanclar y guardar» visible'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mString\u001b[39m(desanclar))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (desanclar) { \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1200\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-desanclar'\u001b[39m) } \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m q \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m q\u001b[33m.\u001b[39mfilter(z \u001b[33m=>\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m===\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m]]) })\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m rot \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'label'\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'rótulos'\u001b[39m\u001b[33m,\u001b[39m rot)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/^Resumen/\u001b[39m\u001b[33m.\u001b[39mtest(y\u001b[33m.\u001b[39mtrim())))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/opcional/i\u001b[39m\u001b[33m.\u001b[39mtest(y)))\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'#capsula-descripcion'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[35m/Escribe un resumen/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-resumen'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBeTruthy() })\n \u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m\u001b[33m,\u001b[39m bordes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m64.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m\u001b[33m,\u001b[39m \u001b[35m364.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Inicio'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'1:04.1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'6:04.1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp633-decimales'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m y\u001b[33m.\u001b[39mmap(v \u001b[33m=>\u001b[39m \u001b[33m+\u001b[39mv\u001b[33m.\u001b[39mtoFixed(\u001b[35m3\u001b[39m))))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m64.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m364.1\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m364.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m]]) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                        "column": 374,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  17 | test('CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('3:40'); await guardar(d); await expect(page.getByText(/cápsula siguiente/).first()).toBeVisible(); await foto(page, t, 'cp631-vecina-invalida'); expect(await tramos(x.c)).toEqual([[0, 280], [280, 540]]) })\n  18 | test('CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('4:50'); await guardar(d); await expect(page.getByText(/frase de la transcripción/).first()).toBeVisible(); await foto(page, t, 'cp625-mitad-frase'); expect(await tramos(x.c)).toEqual([[0, 280], [280, 540]]) })\n> 19 | test('CP-625 · una cápsula generada con un corte a mitad de frase se puede editar (DEF-114)', async ({ page }, t) => { const x = await generada(page, 540, 0, 270, 540); const d = await editar(page, 2); await d.getByLabel('Fin').fill('8:40'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-generada-bloqueada'); expect((await tramos(x.c))[1]).toEqual([270, 520]) })\n     |                                                                                                                                                                                                                                                                                                                                                                                      ^\n  20 | test('CP-632 · un corte que deja fuera la pregunta no deja la cápsula sin pregunta (DEF-112)', async ({ page }, t) => { const x = await generada(page, 480, 0, 240, 480); const d = await editar(page, 1); await d.getByLabel('Fin').fill('3:00'); await guardar(d); await expect(d.getByText(/quedaría fuera del fragmento/)).toBeVisible(); await foto(page, t, 'cp632-aviso'); const desanclar = await d.getByRole('button', { name: 'Desanclar y guardar' }).count(); await nota(t, 'botón «Desanclar y guardar» visible', String(desanclar)); if (desanclar) { await guardar(d); await page.waitForTimeout(1200); await foto(page, t, 'cp632-desanclar') } const c = await capsulas(x.c), q = await preguntas(x.c); expect(c.map(y => q.filter(z => z.capsula_id === y.id).length)).toEqual([1, 1]); expect(await tramos(x.c)).toEqual([[0, 240], [240, 480]]) })\n  21 | test('CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); const rot = await d.locator('label').allInnerTexts(); await nota(t, 'rótulos', rot); expect(rot.some(y => /^Resumen/.test(y.trim()))).toBe(true); expect(rot.some(y => /opcional/i.test(y))).toBe(false); await d.locator('#capsula-descripcion').fill(''); await guardar(d); await expect(d.getByText(/Escribe un resumen/)).toBeVisible(); await foto(page, t, 'cp632-resumen'); expect((await capsulas(x.c))[0].descripcion).toBeTruthy() })\n  22 | test('CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)', async ({ page }, t) => { const x = await generada(page, 600, 0, 300, 600, bordes(0, 64.1, 300, 364.1, 600)); const d = await editar(page, 1); await d.getByLabel('Inicio').fill('1:04.1'); await d.getByLabel('Fin').fill('6:04.1'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); await foto(page, t, 'cp633-decimales'); expect((await tramos(x.c)).map(y => y.map(v => +v.toFixed(3)))).toEqual([[64.1, 364.1], [364.1, 600]]) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs:19:374"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:03:50.979Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-generada-bloqueada",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-una-239d9-se-se-puede-editar-DEF-114--Laptop-·-Edge\\attachments\\cp625-generada-bloqueada-6b58d6afbde062159765a00ebfa9eb17e2aedd30.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-una-239d9-se-se-puede-editar-DEF-114--Laptop-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                    "column": 374,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4401,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs:19:374",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                      "column": 374,
+                      "line": 19
+                    },
+                    "snippet": " \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/cápsula siguiente/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp631-vecina-invalida'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m]]) })\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'4:50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/frase de la transcripción/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-mitad-frase'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m]]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-625 · una cápsula generada con un corte a mitad de frase se puede editar (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'8:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-generada-bloqueada'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m520\u001b[39m]) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m test(\u001b[32m'CP-632 · un corte que deja fuera la pregunta no deja la cápsula sin pregunta (DEF-112)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[35m/quedaría fuera del fragmento/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-aviso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m desanclar \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Desanclar y guardar'\u001b[39m })\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'botón «Desanclar y guardar» visible'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mString\u001b[39m(desanclar))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (desanclar) { \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1200\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-desanclar'\u001b[39m) } \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m q \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m q\u001b[33m.\u001b[39mfilter(z \u001b[33m=>\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m===\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m]]) })\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m rot \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'label'\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'rótulos'\u001b[39m\u001b[33m,\u001b[39m rot)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/^Resumen/\u001b[39m\u001b[33m.\u001b[39mtest(y\u001b[33m.\u001b[39mtrim())))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/opcional/i\u001b[39m\u001b[33m.\u001b[39mtest(y)))\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'#capsula-descripcion'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[35m/Escribe un resumen/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-resumen'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBeTruthy() })\n \u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m\u001b[33m,\u001b[39m bordes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m64.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m\u001b[33m,\u001b[39m \u001b[35m364.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Inicio'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'1:04.1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'6:04.1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp633-decimales'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m y\u001b[33m.\u001b[39mmap(v \u001b[33m=>\u001b[39m \u001b[33m+\u001b[39mv\u001b[33m.\u001b[39mtoFixed(\u001b[35m3\u001b[39m))))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m64.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m364.1\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m364.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m]]) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                        "column": 374,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  17 | test('CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('3:40'); await guardar(d); await expect(page.getByText(/cápsula siguiente/).first()).toBeVisible(); await foto(page, t, 'cp631-vecina-invalida'); expect(await tramos(x.c)).toEqual([[0, 280], [280, 540]]) })\n  18 | test('CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('4:50'); await guardar(d); await expect(page.getByText(/frase de la transcripción/).first()).toBeVisible(); await foto(page, t, 'cp625-mitad-frase'); expect(await tramos(x.c)).toEqual([[0, 280], [280, 540]]) })\n> 19 | test('CP-625 · una cápsula generada con un corte a mitad de frase se puede editar (DEF-114)', async ({ page }, t) => { const x = await generada(page, 540, 0, 270, 540); const d = await editar(page, 2); await d.getByLabel('Fin').fill('8:40'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-generada-bloqueada'); expect((await tramos(x.c))[1]).toEqual([270, 520]) })\n     |                                                                                                                                                                                                                                                                                                                                                                                      ^\n  20 | test('CP-632 · un corte que deja fuera la pregunta no deja la cápsula sin pregunta (DEF-112)', async ({ page }, t) => { const x = await generada(page, 480, 0, 240, 480); const d = await editar(page, 1); await d.getByLabel('Fin').fill('3:00'); await guardar(d); await expect(d.getByText(/quedaría fuera del fragmento/)).toBeVisible(); await foto(page, t, 'cp632-aviso'); const desanclar = await d.getByRole('button', { name: 'Desanclar y guardar' }).count(); await nota(t, 'botón «Desanclar y guardar» visible', String(desanclar)); if (desanclar) { await guardar(d); await page.waitForTimeout(1200); await foto(page, t, 'cp632-desanclar') } const c = await capsulas(x.c), q = await preguntas(x.c); expect(c.map(y => q.filter(z => z.capsula_id === y.id).length)).toEqual([1, 1]); expect(await tramos(x.c)).toEqual([[0, 240], [240, 480]]) })\n  21 | test('CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); const rot = await d.locator('label').allInnerTexts(); await nota(t, 'rótulos', rot); expect(rot.some(y => /^Resumen/.test(y.trim()))).toBe(true); expect(rot.some(y => /opcional/i.test(y))).toBe(false); await d.locator('#capsula-descripcion').fill(''); await guardar(d); await expect(d.getByText(/Escribe un resumen/)).toBeVisible(); await foto(page, t, 'cp632-resumen'); expect((await capsulas(x.c))[0].descripcion).toBeTruthy() })\n  22 | test('CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)', async ({ page }, t) => { const x = await generada(page, 600, 0, 300, 600, bordes(0, 64.1, 300, 364.1, 600)); const d = await editar(page, 1); await d.getByLabel('Inicio').fill('1:04.1'); await d.getByLabel('Fin').fill('6:04.1'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); await foto(page, t, 'cp633-decimales'); expect((await tramos(x.c)).map(y => y.map(v => +v.toFixed(3)))).toEqual([[64.1, 364.1], [364.1, 600]]) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs:19:374"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:45.157Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-generada-bloqueada",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-una-239d9-se-se-puede-editar-DEF-114--Pixel-7-·-Edge\\attachments\\cp625-generada-bloqueada-7eabbcf5efa041323a43dab54eb63a413420aa26.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-una-239d9-se-se-puede-editar-DEF-114--Pixel-7-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                    "column": 374,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4481,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs:19:374",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                      "column": 374,
+                      "line": 19
+                    },
+                    "snippet": " \u001b[90m 17 |\u001b[39m test(\u001b[32m'CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/cápsula siguiente/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp631-vecina-invalida'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m]]) })\n \u001b[90m 18 |\u001b[39m test(\u001b[32m'CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'4:50'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/frase de la transcripción/\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-mitad-frase'\u001b[39m)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m]]) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m test(\u001b[32m'CP-625 · una cápsula generada con un corte a mitad de frase se puede editar (DEF-114)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'8:40'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp625-generada-bloqueada'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))[\u001b[35m1\u001b[39m])\u001b[33m.\u001b[39mtoEqual([\u001b[35m270\u001b[39m\u001b[33m,\u001b[39m \u001b[35m520\u001b[39m]) })\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m test(\u001b[32m'CP-632 · un corte que deja fuera la pregunta no deja la cápsula sin pregunta (DEF-112)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'3:00'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[35m/quedaría fuera del fragmento/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-aviso'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m desanclar \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Desanclar y guardar'\u001b[39m })\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'botón «Desanclar y guardar» visible'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mString\u001b[39m(desanclar))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (desanclar) { \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1200\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-desanclar'\u001b[39m) } \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc)\u001b[33m,\u001b[39m q \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m preguntas(x\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m expect(c\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m q\u001b[33m.\u001b[39mfilter(z \u001b[33m=>\u001b[39m z\u001b[33m.\u001b[39mcapsula_id \u001b[33m===\u001b[39m y\u001b[33m.\u001b[39mid)\u001b[33m.\u001b[39mlength))\u001b[33m.\u001b[39mtoEqual([\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m])\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m240\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m240\u001b[39m\u001b[33m,\u001b[39m \u001b[35m480\u001b[39m]]) })\n \u001b[90m 21 |\u001b[39m test(\u001b[32m'CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m280\u001b[39m\u001b[33m,\u001b[39m \u001b[35m540\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m rot \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'label'\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m nota(t\u001b[33m,\u001b[39m \u001b[32m'rótulos'\u001b[39m\u001b[33m,\u001b[39m rot)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/^Resumen/\u001b[39m\u001b[33m.\u001b[39mtest(y\u001b[33m.\u001b[39mtrim())))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m expect(rot\u001b[33m.\u001b[39msome(y \u001b[33m=>\u001b[39m \u001b[35m/opcional/i\u001b[39m\u001b[33m.\u001b[39mtest(y)))\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'#capsula-descripcion'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d\u001b[33m.\u001b[39mgetByText(\u001b[35m/Escribe un resumen/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp632-resumen'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m capsulas(x\u001b[33m.\u001b[39mc))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mdescripcion)\u001b[33m.\u001b[39mtoBeTruthy() })\n \u001b[90m 22 |\u001b[39m test(\u001b[32m'CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m t) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m generada(page\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m\u001b[33m,\u001b[39m bordes(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m64.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m\u001b[33m,\u001b[39m \u001b[35m364.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m editar(page\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Inicio'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'1:04.1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Fin'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'6:04.1'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m guardar(d)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cápsula actualizada'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39m t\u001b[33m,\u001b[39m \u001b[32m'cp633-decimales'\u001b[39m)\u001b[33m;\u001b[39m expect((\u001b[36mawait\u001b[39m tramos(x\u001b[33m.\u001b[39mc))\u001b[33m.\u001b[39mmap(y \u001b[33m=>\u001b[39m y\u001b[33m.\u001b[39mmap(v \u001b[33m=>\u001b[39m \u001b[33m+\u001b[39mv\u001b[33m.\u001b[39mtoFixed(\u001b[35m3\u001b[39m))))\u001b[33m.\u001b[39mtoEqual([[\u001b[35m64.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m364.1\u001b[39m]\u001b[33m,\u001b[39m [\u001b[35m364.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m600\u001b[39m]]) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                        "column": 374,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    270,\u001b[22m\n\u001b[32m-   520,\u001b[39m\n\u001b[31m+   540,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  17 | test('CP-631 · si la vecina quedaría fuera de 3 a 5 min, se avisa y no se guarda', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('3:40'); await guardar(d); await expect(page.getByText(/cápsula siguiente/).first()).toBeVisible(); await foto(page, t, 'cp631-vecina-invalida'); expect(await tramos(x.c)).toEqual([[0, 280], [280, 540]]) })\n  18 | test('CP-625 · un corte a mitad de frase se rechaza con un mensaje claro (DEF-114)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); await d.getByLabel('Fin').fill('4:50'); await guardar(d); await expect(page.getByText(/frase de la transcripción/).first()).toBeVisible(); await foto(page, t, 'cp625-mitad-frase'); expect(await tramos(x.c)).toEqual([[0, 280], [280, 540]]) })\n> 19 | test('CP-625 · una cápsula generada con un corte a mitad de frase se puede editar (DEF-114)', async ({ page }, t) => { const x = await generada(page, 540, 0, 270, 540); const d = await editar(page, 2); await d.getByLabel('Fin').fill('8:40'); await guardar(d); await page.waitForTimeout(1500); await foto(page, t, 'cp625-generada-bloqueada'); expect((await tramos(x.c))[1]).toEqual([270, 520]) })\n     |                                                                                                                                                                                                                                                                                                                                                                                      ^\n  20 | test('CP-632 · un corte que deja fuera la pregunta no deja la cápsula sin pregunta (DEF-112)', async ({ page }, t) => { const x = await generada(page, 480, 0, 240, 480); const d = await editar(page, 1); await d.getByLabel('Fin').fill('3:00'); await guardar(d); await expect(d.getByText(/quedaría fuera del fragmento/)).toBeVisible(); await foto(page, t, 'cp632-aviso'); const desanclar = await d.getByRole('button', { name: 'Desanclar y guardar' }).count(); await nota(t, 'botón «Desanclar y guardar» visible', String(desanclar)); if (desanclar) { await guardar(d); await page.waitForTimeout(1200); await foto(page, t, 'cp632-desanclar') } const c = await capsulas(x.c), q = await preguntas(x.c); expect(c.map(y => q.filter(z => z.capsula_id === y.id).length)).toEqual([1, 1]); expect(await tramos(x.c)).toEqual([[0, 240], [240, 480]]) })\n  21 | test('CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)', async ({ page }, t) => { const x = await generada(page, 540, 0, 280, 540); const d = await editar(page, 1); const rot = await d.locator('label').allInnerTexts(); await nota(t, 'rótulos', rot); expect(rot.some(y => /^Resumen/.test(y.trim()))).toBe(true); expect(rot.some(y => /opcional/i.test(y))).toBe(false); await d.locator('#capsula-descripcion').fill(''); await guardar(d); await expect(d.getByText(/Escribe un resumen/)).toBeVisible(); await foto(page, t, 'cp632-resumen'); expect((await capsulas(x.c))[0].descripcion).toBeTruthy() })\n  22 | test('CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)', async ({ page }, t) => { const x = await generada(page, 600, 0, 300, 600, bordes(0, 64.1, 300, 364.1, 600)); const d = await editar(page, 1); await d.getByLabel('Inicio').fill('1:04.1'); await d.getByLabel('Fin').fill('6:04.1'); await guardar(d); await expect(page.getByText('Cápsula actualizada')).toBeVisible(); await foto(page, t, 'cp633-decimales'); expect((await tramos(x.c)).map(y => y.map(v => +v.toFixed(3)))).toEqual([[64.1, 364.1], [364.1, 600]]) })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs:19:374"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:43.670Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp625-generada-bloqueada",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-una-239d9-se-se-puede-editar-DEF-114--iPhone-15-·-WebKit\\attachments\\cp625-generada-bloqueada-b6df8cdb3ba86446fc4b1e06733f2108e591f7f4.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-625-·-una-239d9-se-se-puede-editar-DEF-114--iPhone-15-·-WebKit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu24_r2_ui.spec.cjs",
+                    "column": 374,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-5e90fc8f9c4ec1245c4a",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · un corte que deja fuera la pregunta no deja la cápsula sin pregunta (DEF-112)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:03:55.697Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp632-aviso",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-un--3735f-psula-sin-pregunta-DEF-112--Laptop-·-Edge\\attachments\\cp632-aviso-1db6dad5b8d76fd9f33326379cc010645c4b8728.png"
+                    },
+                    {
+                      "name": "botón «Desanclar y guardar» visible",
+                      "contentType": "text/plain",
+                      "body": "MQ=="
+                    },
+                    {
+                      "name": "cp632-desanclar",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-un--3735f-psula-sin-pregunta-DEF-112--Laptop-·-Edge\\attachments\\cp632-desanclar-0c6b4f5f8a63e050177042e6dbb754215414f5c8.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5601,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:50.338Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp632-aviso",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-un--3735f-psula-sin-pregunta-DEF-112--Pixel-7-·-Edge\\attachments\\cp632-aviso-ad6bf1f524ddf001d0edd6a16c7f31de4baf252e.png"
+                    },
+                    {
+                      "name": "botón «Desanclar y guardar» visible",
+                      "contentType": "text/plain",
+                      "body": "MQ=="
+                    },
+                    {
+                      "name": "cp632-desanclar",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-un--3735f-psula-sin-pregunta-DEF-112--Pixel-7-·-Edge\\attachments\\cp632-desanclar-6faecc33338e05e6da0851be8df1b7e47f58d1b2.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5362,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:48.545Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp632-aviso",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-un--3735f-psula-sin-pregunta-DEF-112--iPhone-15-·-WebKit\\attachments\\cp632-aviso-5a8e6cf46281c4e47578350f5603271ee86d5042.png"
+                    },
+                    {
+                      "name": "botón «Desanclar y guardar» visible",
+                      "contentType": "text/plain",
+                      "body": "MQ=="
+                    },
+                    {
+                      "name": "cp632-desanclar",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-un--3735f-psula-sin-pregunta-DEF-112--iPhone-15-·-WebKit\\attachments\\cp632-desanclar-06518e1e96ef73a1dd638186e666c9a17121a16d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-0edc21cbaf7009b48e21",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "CP-632 · el campo se llama «Resumen» y es obligatorio (DEF-113)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2631,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:01.147Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rótulos",
+                      "contentType": "text/plain",
+                      "body": "WwogIlTDrXR1bG8iLAogIlJlc3VtZW4iLAogIk1hdGVyaWFsIiwKICJJbmljaW8iLAogIkZpbiIKXQ=="
+                    },
+                    {
+                      "name": "cp632-resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-el--a8c8a-»-y-es-obligatorio-DEF-113--Laptop-·-Edge\\attachments\\cp632-resumen-f3cdfb9ea10b401fc55fae9d0bda4f1a6b0150d3.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:56.200Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rótulos",
+                      "contentType": "text/plain",
+                      "body": "WwogIlTDrXR1bG8iLAogIlJlc3VtZW4iLAogIk1hdGVyaWFsIiwKICJJbmljaW8iLAogIkZpbiIKXQ=="
+                    },
+                    {
+                      "name": "cp632-resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-el--a8c8a-»-y-es-obligatorio-DEF-113--Pixel-7-·-Edge\\attachments\\cp632-resumen-e8dd71dedb32fd08452af0c0886944f25114ae18.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2715,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:54.017Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rótulos",
+                      "contentType": "text/plain",
+                      "body": "WwogIlTDrXR1bG8iLAogIlJlc3VtZW4iLAogIk1hdGVyaWFsIiwKICJJbmljaW8iLAogIkZpbiIKXQ=="
+                    },
+                    {
+                      "name": "cp632-resumen",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-632-·-el--a8c8a-»-y-es-obligatorio-DEF-113--iPhone-15-·-WebKit\\attachments\\cp632-resumen-351648b3c0a75f0b26eff3819e5a8792ea623b81.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-f2f1c8ecaf0b7ac5008c",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "CP-633 · un corte de 5 minutos exactos con decimales se guarda (DEF-115)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2770,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:03.782Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp633-decimales",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-633-·-un--dd4d1-ecimales-se-guarda-DEF-115--Laptop-·-Edge\\attachments\\cp633-decimales-e0073aad9aad8df6da15582d811a3c67bed4c0d4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2981,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:58.807Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp633-decimales",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-633-·-un--dd4d1-ecimales-se-guarda-DEF-115--Pixel-7-·-Edge\\attachments\\cp633-decimales-18645814ef53bbda948cd309d0f19d2d1258ddf5.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2890,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:56.734Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp633-decimales",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-633-·-un--dd4d1-ecimales-se-guarda-DEF-115--iPhone-15-·-WebKit\\attachments\\cp633-decimales-51b761445a4c1fde0ed55d637b92eeef4e1eda11.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-7f12063ffb2efd6e564f",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-624 · un video de 5:30 explica por qué no se puede dividir",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1930,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:06.557Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp624-no-divisible",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-624-·-un--39b3a-por-qué-no-se-puede-dividir-Laptop-·-Edge\\attachments\\cp624-no-divisible-a8f3ef058bf0783a4130e3cfe04ebbb060fbeacc.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2369,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:01.792Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp624-no-divisible",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-624-·-un--39b3a-por-qué-no-se-puede-dividir-Pixel-7-·-Edge\\attachments\\cp624-no-divisible-c88f2c8d99e8b591a9e863fd3fed527f9fb7b424.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1973,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:59.626Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp624-no-divisible",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-624-·-un--39b3a-por-qué-no-se-puede-dividir-iPhone-15-·-WebKit\\attachments\\cp624-no-divisible-a98c3199c2eb5916ac6398ad7032848509db603a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-8390a2227a707906df4e",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin créditos, la pantalla dice que faltan créditos (DEF-116)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1731,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:08.491Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJzdGF0dXNDb2RlIjo0MDksImVycm9yIjoiQ29uZmxpY3QiLCJjb2RpZ28iOiJMSU1JVEVfQUxDQU5aQURPIiwibWVzc2FnZSI6IlR1IGVtcHJlc2Egbm8gdGllbmUgY3LDqWRpdG9zIGRlIElBIHN1ZmljaWVudGVzOiBxdWVkYW4gMCBkZSAwIGVuIGVzdGUgcGVyaW9kbyB5IGxhIG9wZXJhY2nDs24gY3Vlc3RhIDEwMC4iLCJyZWN1cnNvIjoiQ1JFRElUT1NfSUEiLCJ1c28iOjE2NzAwLCJsaW1pdGUiOjB9"
+                    },
+                    {
+                      "name": "cp635-sin-creditos",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-b0b56-ue-faltan-créditos-DEF-116--Laptop-·-Edge\\attachments\\cp635-sin-creditos-3ff9197333b7dac760e048b80d31de0021e6f91f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2200,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:04.166Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJzdGF0dXNDb2RlIjo0MDksImVycm9yIjoiQ29uZmxpY3QiLCJjb2RpZ28iOiJMSU1JVEVfQUxDQU5aQURPIiwibWVzc2FnZSI6IlR1IGVtcHJlc2Egbm8gdGllbmUgY3LDqWRpdG9zIGRlIElBIHN1ZmljaWVudGVzOiBxdWVkYW4gMCBkZSAwIGVuIGVzdGUgcGVyaW9kbyB5IGxhIG9wZXJhY2nDs24gY3Vlc3RhIDEwMC4iLCJyZWN1cnNvIjoiQ1JFRElUT1NfSUEiLCJ1c28iOjE4MTAwLCJsaW1pdGUiOjB9"
+                    },
+                    {
+                      "name": "cp635-sin-creditos",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-b0b56-ue-faltan-créditos-DEF-116--Pixel-7-·-Edge\\attachments\\cp635-sin-creditos-c60cdb9815774593d85e3c77180c4fe7d4b4b479.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:06:01.601Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "respuesta de la API",
+                      "contentType": "text/plain",
+                      "body": "eyJzdGF0dXNDb2RlIjo0MDksImVycm9yIjoiQ29uZmxpY3QiLCJjb2RpZ28iOiJMSU1JVEVfQUxDQU5aQURPIiwibWVzc2FnZSI6IlR1IGVtcHJlc2Egbm8gdGllbmUgY3LDqWRpdG9zIGRlIElBIHN1ZmljaWVudGVzOiBxdWVkYW4gMCBkZSAwIGVuIGVzdGUgcGVyaW9kbyB5IGxhIG9wZXJhY2nDs24gY3Vlc3RhIDEwMC4iLCJyZWN1cnNvIjoiQ1JFRElUT1NfSUEiLCJ1c28iOjE5NTAwLCJsaW1pdGUiOjB9"
+                    },
+                    {
+                      "name": "cp635-sin-creditos",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-b0b56-ue-faltan-créditos-DEF-116--iPhone-15-·-WebKit\\attachments\\cp635-sin-creditos-de8e2905d3f5377d3713c43747a494fa5a46372c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-a11463b2908ad621b76d",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · si la IA falla, el mensaje dice qué hacer y se puede reintentar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:10.225Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-fallo-ia",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-si--d98f8-hacer-y-se-puede-reintentar-Laptop-·-Edge\\attachments\\cp635-fallo-ia-237e390826b94a604306f980c9eac7f449308f2a.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2079,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:06.370Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-fallo-ia",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-si--d98f8-hacer-y-se-puede-reintentar-Pixel-7-·-Edge\\attachments\\cp635-fallo-ia-cf9cbd2002fce9cdd78fb888a89a1c9b7ef0692e.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2262,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:06:03.818Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-fallo-ia",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-si--d98f8-hacer-y-se-puede-reintentar-iPhone-15-·-WebKit\\attachments\\cp635-fallo-ia-6fd5f63c7319b83b1cbf09499ad2f12c90199b85.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-8adbc43d965c5b1863ee",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · sin transcripción (PROCESANDO), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1663,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:12.233Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-procesando",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-78c1c-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-procesando-6e98e198c0146ed5871d5ce0e574d38cb7fec60c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1895,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:08.451Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-procesando",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-78c1c-ice-su-estado-real-DEF-117--Pixel-7-·-Edge\\attachments\\cp635-transcripcion-procesando-ccb9d762057b06ef49bc7a9f44cc1dc83b044f10.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:06:06.083Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-procesando",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-78c1c-ice-su-estado-real-DEF-117--iPhone-15-·-WebKit\\attachments\\cp635-transcripcion-procesando-2813dc62139b09fe84d49781fcaf4e57d226934f.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-a0f2a1cf3ecc51227443",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (ERROR), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1826,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:13.899Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-234a0-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-error-560924396dd515fb112f8c12f4a23d987e539935.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1793,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:10.350Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-234a0-ice-su-estado-real-DEF-117--Pixel-7-·-Edge\\attachments\\cp635-transcripcion-error-e4a293f2e3f7ef25d6362bdfe016a1be7b6b74c1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1749,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:06:07.899Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-234a0-ice-su-estado-real-DEF-117--iPhone-15-·-WebKit\\attachments\\cp635-transcripcion-error-6e47e30a7d9de2a0409286891a1b99362c0d804b.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-b971ce8a331a5183d50e",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · sin transcripción (NO_APLICA), la pantalla dice su estado real (DEF-117)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1753,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:15.727Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-sin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-d0cb8-ice-su-estado-real-DEF-117--Laptop-·-Edge\\attachments\\cp635-transcripcion-sin-4489ed2c241718432db41c94e6cb23f3a2bc8da1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1956,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:12.146Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-sin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-d0cb8-ice-su-estado-real-DEF-117--Pixel-7-·-Edge\\attachments\\cp635-transcripcion-sin-2faad751516436bc99db970ecf7d1b3ba7fc767e.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1869,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:06:09.650Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-transcripcion-sin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-sin-d0cb8-ice-su-estado-real-DEF-117--iPhone-15-·-WebKit\\attachments\\cp635-transcripcion-sin-7092dad131f64b5b40ef39e463dbe3b3ae16e618.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-d56e57895916b51c4a3d",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "CP-635 · el editor se usa con teclado y no se desborda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2139,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:17.483Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1929,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:14.107Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1987,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:06:11.522Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-81a80f419b2e158a2726",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · la duración del editor se muestra en m:ss y no contradice el error (DEF-118)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:19.625Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "duración mostrada para 2:45",
+                      "contentType": "text/plain",
+                      "body": "RHVyYWNpw7NuOiAyOjQ1IMK3IFZpZGVvIGRlIDk6MDA="
+                    },
+                    {
+                      "name": "cp635-duracion",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-la--07755-ontradice-el-error-DEF-118--Laptop-·-Edge\\attachments\\cp635-duracion-0057f623470134937120999e670b4ebd497cdbc4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2783,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:16.040Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "duración mostrada para 2:45",
+                      "contentType": "text/plain",
+                      "body": "RHVyYWNpw7NuOiAyOjQ1IMK3IFZpZGVvIGRlIDk6MDA="
+                    },
+                    {
+                      "name": "cp635-duracion",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-la--07755-ontradice-el-error-DEF-118--Pixel-7-·-Edge\\attachments\\cp635-duracion-3a14f6c58d4500304e101fa48377c9a327ae7b27.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2891,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:06:13.511Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "duración mostrada para 2:45",
+                      "contentType": "text/plain",
+                      "body": "RHVyYWNpw7NuOiAyOjQ1IMK3IFZpZGVvIGRlIDk6MDA="
+                    },
+                    {
+                      "name": "cp635-duracion",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-la--07755-ontradice-el-error-DEF-118--iPhone-15-·-WebKit\\attachments\\cp635-duracion-da60ec0ef88f872327563d613237e1d9bbd6d969.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-9293680448d6bc111e2e",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-635 · contraste del recorrido y del editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3478,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:04:22.479Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-contraste",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-contraste-del-recorrido-y-del-editor-Laptop-·-Edge\\attachments\\cp635-contraste-c0618bf43cc0be5ddd852b18978ff6c1a3050682.png"
+                    },
+                    {
+                      "name": "textos bajo AA",
+                      "contentType": "text/plain",
+                      "body": "ewogInJlY29ycmlkbyI6IFtdLAogImVkaXRvciI6IFtdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3173,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:05:18.825Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-contraste",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-contraste-del-recorrido-y-del-editor-Pixel-7-·-Edge\\attachments\\cp635-contraste-d01306162c8ba00f4ef82f51086518cc3231aab6.png"
+                    },
+                    {
+                      "name": "textos bajo AA",
+                      "contentType": "text/plain",
+                      "body": "ewogInJlY29ycmlkbyI6IFtdLAogImVkaXRvciI6IFtdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3738,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:06:16.404Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp635-contraste",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu24\\pw2\\qa_hu24_r2_ui-CP-635-·-contraste-del-recorrido-y-del-editor-iPhone-15-·-WebKit\\attachments\\cp635-contraste-c928ed311c63eea491d047d528f746fb9b72417d.png"
+                    },
+                    {
+                      "name": "textos bajo AA",
+                      "contentType": "text/plain",
+                      "body": "ewogInJlY29ycmlkbyI6IFtdLAogImVkaXRvciI6IFtdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84911f4c3459c6c6b625-39be9f2f4615e49173fe",
+          "file": "qa_hu24_r2_ui.spec.cjs",
+          "line": 47,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T19:03:31.476Z",
+    "duration": 168720.401,
+    "expected": 54,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}
