@@ -105,3 +105,47 @@ test('identifica la firma en uso y deshabilita su eliminación', async () => {
   expect(screen.getByText('En uso en 1 curso')).toBeTruthy()
   expect(screen.getByText('Retírala de esos cursos para eliminarla.')).toBeTruthy()
 })
+
+test('muestra el rechazo de una firma sin trazo y permite guardar otra imagen', async () => {
+  const mensaje = 'La imagen debe tener un trazo de firma visible.'
+  let registrada = false
+  apiFetch.mockImplementation(async (_ruta: string, opciones?: RequestInit) => {
+    if (opciones?.method === 'POST') {
+      const imagen = (opciones.body as FormData).get('imagen') as File
+      if (imagen.name === 'vacia.png') return Response.json({ message: mensaje }, { status: 400 })
+      registrada = true
+      return Response.json({ id: 'firma-1' }, { status: 201 })
+    }
+    return Response.json(
+      registrada ? [{ id: 'firma-1', nombre: 'Ana Torres', cargo: 'Gerencia', cursos: 0 }] : [],
+    )
+  })
+  vi.stubGlobal(
+    'URL',
+    class extends URL {
+      static createObjectURL = () => 'blob:firma'
+      static revokeObjectURL = vi.fn()
+    },
+  )
+  renderCatalogo()
+  await screen.findByText('Aún no hay firmantes')
+  fireEvent.click(screen.getByRole('button', { name: 'Nueva firma' }))
+  fireEvent.change(screen.getByLabelText('Nombre del firmante'), {
+    target: { value: 'Ana Torres' },
+  })
+  fireEvent.change(screen.getByLabelText('Cargo'), { target: { value: 'Gerencia' } })
+  const archivo = screen.getByLabelText('Archivo de la firma')
+  const guardar = screen.getByRole('button', { name: 'Guardar firma' })
+  fireEvent.change(archivo, {
+    target: { files: [new File(['fondo'], 'vacia.png', { type: 'image/png' })] },
+  })
+  fireEvent.click(guardar)
+  expect((await screen.findByRole('alert')).textContent).toBe(mensaje)
+  expect(screen.getByLabelText<HTMLInputElement>('Nombre del firmante').value).toBe('Ana Torres')
+
+  fireEvent.change(archivo, {
+    target: { files: [new File(['trazo'], 'firma.png', { type: 'image/png' })] },
+  })
+  fireEvent.click(guardar)
+  await screen.findByRole('heading', { name: 'Ana Torres' })
+})
