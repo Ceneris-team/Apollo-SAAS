@@ -1,0 +1,33 @@
+[
+  {
+    "caso": "CP-911 CA-01 Generar desde la pantalla: botón deshabilitado sin tema, carga y aviso",
+    "resultado": "Pasa"
+  },
+  {
+    "caso": "CP-912 CA-02 Editar situación, opción y consecuencia, guardar y ver la vista previa",
+    "resultado": "Pasa"
+  },
+  {
+    "caso": "CP-918 Objetivo: en la vista previa se ve la consecuencia de la opción elegida (incorrecta y correcta)",
+    "resultado": "No pasa",
+    "motivo": "no se ve la consecuencia editada de la opción incorrecta"
+  },
+  {
+    "caso": "CP-915 Usabilidad U3: generar sobre un escenario editado pide confirmación",
+    "resultado": "No pasa",
+    "motivo": "reemplazó el escenario editado sin pedir confirmación"
+  },
+  {
+    "caso": "CP-907e Error de la IA en pantalla: mensaje entendible",
+    "resultado": "No pasa",
+    "motivo": "mensaje genérico: Ocurrió un error interno. Intenta nuevamente.     "
+  },
+  {
+    "caso": "CP-919 Usabilidad 375 px y axe sin violaciones serias",
+    "resultado": "Pasa"
+  },
+  {
+    "caso": "CP-919b Teclado: el tema y el botón se alcanzan con Tab y Enter genera",
+    "resultado": "Pasa"
+  }
+]

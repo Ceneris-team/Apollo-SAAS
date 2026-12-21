@@ -1,0 +1,60 @@
+- dialog "QA HU27 Riesgo eléctrico":
+  - heading "QA HU27 Riesgo eléctrico" [level=2]
+  - paragraph: Vista previa del curso. El avance y los resultados no se guardan.
+  - button "Cerrar"
+  - navigation "Secciones del curso":
+    - list:
+      - listitem:
+        - 'button "1. Escenario: enchufe dañado Minijuego"':
+          - strong: "1. Escenario: enchufe dañado"
+          - text: Minijuego
+      - listitem:
+        - button "2. Juego existente para sobrescribir Minijuego":
+          - strong: 2. Juego existente para sobrescribir
+          - text: Minijuego
+      - listitem:
+        - button "3. Escenario en revisión Minijuego":
+          - strong: 3. Escenario en revisión
+          - text: Minijuego
+      - listitem:
+        - button "4. Escenario para editar Minijuego":
+          - strong: 4. Escenario para editar
+          - text: Minijuego
+      - listitem:
+        - button "5. Escenario casos borde Minijuego":
+          - strong: 5. Escenario casos borde
+          - text: Minijuego
+      - listitem:
+        - 'button "6. UI: generar escenario Minijuego"':
+          - strong: "6. UI: generar escenario"
+          - text: Minijuego
+      - listitem:
+        - 'button "7. UI: sobrescribir sin aviso Minijuego" [disabled]':
+          - strong: "7. UI: sobrescribir sin aviso"
+          - text: Minijuego
+  - banner:
+    - paragraph: Sección 6 de 7
+    - 'heading "UI: generar escenario" [level=2]'
+    - button "Expandir reproductor"
+    - button "Vista móvil"
+    - button "Usar tema claro"
+  - paragraph: Completa esta sección para continuar.
+  - region "Actividad interactiva":
+    - paragraph: Pregunta 1 de 2
+    - progressbar "Pregunta actual"
+    - group "El supervisor no responde y el trabajo es urgente. ¿Qué harías?":
+      - text: El supervisor no responde y el trabajo es urgente. ¿Qué harías?
+      - 'radio "QA UI: usarlo igual"'
+      - text: "QA UI: usarlo igual"
+      - radio "Cubrir el enchufe con cinta aislante"
+      - text: Cubrir el enchufe con cinta aislante
+      - radio "Desconectar el equipo y avisar al supervisor"
+      - text: Desconectar el equipo y avisar al supervisor
+      - button "Confirmar respuesta" [disabled]
+  - text: Progreso del curso
+  - strong: 0/7
+  - progressbar "Progreso del curso"
+  - navigation "Navegación entre secciones":
+    - button "Anterior"
+    - text: Paso 6 de 7
+    - button "Siguiente" [disabled]
