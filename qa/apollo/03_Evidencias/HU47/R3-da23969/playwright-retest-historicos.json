@@ -1,0 +1,376 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3/pw-retest-historicos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47_historicos.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw-retest-historicos",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3",
+        "testIgnore": [],
+        "testMatch": "qa_hu47_historicos.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5153",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R3-da23969\\playwright-retest-historicos",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R3-da23969\\playwright-retest-historicos.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47_historicos.spec.cjs",
+      "file": "qa_hu47_historicos.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Negativa · guardar un escenario nuevo sin consecuencias se rechaza",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1725,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Guardar sin consecuencias HTTP \u001b[33m400\u001b[39m data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:24:39.571Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8220f9e02c357d35d8ec-b33859bf130c5d769c22",
+          "file": "qa_hu47_historicos.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "Vista previa del autor · escenario antiguo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 958,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    200,\u001b[22m\n\u001b[32m-   201,\u001b[39m\n\u001b[31m+   400,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    200,\u001b[22m\n\u001b[32m-   201,\u001b[39m\n\u001b[31m+   400,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs:28:154",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs",
+                      "column": 154,
+                      "line": 28
+                    },
+                    "snippet": " \u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m v \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39mget(base \u001b[33m+\u001b[39m \u001b[32m'/vista-previa'\u001b[39m)\u001b[33m,\u001b[39m id \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mjson())\u001b[33m.\u001b[39mrevisionId\n \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39mpost(base \u001b[33m+\u001b[39m \u001b[32m'/'\u001b[39m \u001b[33m+\u001b[39m id \u001b[33m+\u001b[39m \u001b[32m'/vista-previa'\u001b[39m\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m leer(c)\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mitems\u001b[33m.\u001b[39mmap(i \u001b[33m=>\u001b[39m ({ itemId\u001b[33m:\u001b[39m i\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m opcionId\u001b[33m:\u001b[39m i\u001b[33m.\u001b[39mcorrectaId })) })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m   console\u001b[33m.\u001b[39mlog(\u001b[32m'Vista previa · abrir HTTP'\u001b[39m\u001b[33m,\u001b[39m v\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'· calificar HTTP'\u001b[39m\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mtext())\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m140\u001b[39m))\u001b[33m;\u001b[39m expect([v\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mstatus()])\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m \u001b[35m201\u001b[39m])\n \u001b[90m    |\u001b[39m                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m })\n \u001b[90m 30 |\u001b[39m test(\u001b[32m'Clasificación antigua con una columna sin tarjeta correcta'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ request }) \u001b[33m=>\u001b[39m {\n \u001b[90m 31 |\u001b[39m   \u001b[36mawait\u001b[39m entrar(request\u001b[33m,\u001b[39m \u001b[32m't011'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m cursos[\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m j \u001b[33m=\u001b[39m leer(c)\u001b[33m,\u001b[39m x \u001b[33m=\u001b[39m randomUUID()\u001b[33m,\u001b[39m k \u001b[33m=\u001b[39m structuredClone(j)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs",
+                        "column": 154,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    200,\u001b[22m\n\u001b[32m-   201,\u001b[39m\n\u001b[31m+   400,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  26 |   const v = await request.get(base + '/vista-previa'), id = (await v.json()).revisionId\n  27 |   const r = await request.post(base + '/' + id + '/vista-previa', { data: leer(c).data.items.map(i => ({ itemId: i.id, opcionId: i.correctaId })) })\n> 28 |   console.log('Vista previa · abrir HTTP', v.status(), '· calificar HTTP', r.status(), (await r.text()).slice(0, 140)); expect([v.status(), r.status()]).toEqual([200, 201])\n     |                                                                                                                                                          ^\n  29 | })\n  30 | test('Clasificación antigua con una columna sin tarjeta correcta', async ({ request }) => {\n  31 |   await entrar(request, 't011'); const c = cursos[4], j = leer(c), x = randomUUID(), k = structuredClone(j)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs:28:154"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Vista previa · abrir HTTP \u001b[33m200\u001b[39m · calificar HTTP \u001b[33m400\u001b[39m {\"message\":\"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\",\"error\":\"Bad Request\",\"statusCode\":400}\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:24:41.343Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw-retest-historicos\\qa_hu47_historicos-Vista-p-a1ef6-l-autor-·-escenario-antiguo\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs",
+                    "column": 154,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8220f9e02c357d35d8ec-b0fff40f62aae9f93ddc",
+          "file": "qa_hu47_historicos.spec.cjs",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "Clasificación antigua con una columna sin tarjeta correcta",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1742,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    200,\u001b[22m\n\u001b[32m-   201,\u001b[39m\n\u001b[31m+   400,\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    200,\u001b[22m\n\u001b[32m-   201,\u001b[39m\n\u001b[31m+   400,\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs:33:66",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs",
+                      "column": 66,
+                      "line": 33
+                    },
+                    "snippet": " \u001b[90m 31 |\u001b[39m   \u001b[36mawait\u001b[39m entrar(request\u001b[33m,\u001b[39m \u001b[32m't011'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m cursos[\u001b[35m4\u001b[39m]\u001b[33m,\u001b[39m j \u001b[33m=\u001b[39m leer(c)\u001b[33m,\u001b[39m x \u001b[33m=\u001b[39m randomUUID()\u001b[33m,\u001b[39m k \u001b[33m=\u001b[39m structuredClone(j)\n \u001b[90m 32 |\u001b[39m   k\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mopciones\u001b[33m.\u001b[39mpush({ id\u001b[33m:\u001b[39m x\u001b[33m,\u001b[39m texto\u001b[33m:\u001b[39m \u001b[32m'Columna sin tarjetas'\u001b[39m })\u001b[33m;\u001b[39m k\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mitems\u001b[33m.\u001b[39mforEach(i \u001b[33m=>\u001b[39m i\u001b[33m.\u001b[39mopcionesIds\u001b[33m.\u001b[39mpush(x))\u001b[33m;\u001b[39m escribir(c\u001b[33m,\u001b[39m k)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m   \u001b[36mtry\u001b[39m { expect(\u001b[36mawait\u001b[39m jugar(request\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m'Clasificación antigua'\u001b[39m))\u001b[33m.\u001b[39mtoEqual([\u001b[35m200\u001b[39m\u001b[33m,\u001b[39m \u001b[35m201\u001b[39m]) } \u001b[36mfinally\u001b[39m { escribir(c\u001b[33m,\u001b[39m j) }\n \u001b[90m    |\u001b[39m                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m })\n \u001b[90m 35 |\u001b[39m test(\u001b[32m'Juego antiguo con puntaje mínimo inalcanzable'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ request }) \u001b[33m=>\u001b[39m {\n \u001b[90m 36 |\u001b[39m   \u001b[36mawait\u001b[39m entrar(request\u001b[33m,\u001b[39m \u001b[32m't011'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m cursos[\u001b[35m5\u001b[39m]\u001b[33m,\u001b[39m j \u001b[33m=\u001b[39m leer(c)\u001b[33m,\u001b[39m k \u001b[33m=\u001b[39m structuredClone(j)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs",
+                        "column": 66,
+                        "line": 33
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    200,\u001b[22m\n\u001b[32m-   201,\u001b[39m\n\u001b[31m+   400,\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  31 |   await entrar(request, 't011'); const c = cursos[4], j = leer(c), x = randomUUID(), k = structuredClone(j)\n  32 |   k.data.opciones.push({ id: x, texto: 'Columna sin tarjetas' }); k.data.items.forEach(i => i.opcionesIds.push(x)); escribir(c, k)\n> 33 |   try { expect(await jugar(request, c, 'Clasificación antigua')).toEqual([200, 201]) } finally { escribir(c, j) }\n     |                                                                  ^\n  34 | })\n  35 | test('Juego antiguo con puntaje mínimo inalcanzable', async ({ request }) => {\n  36 |   await entrar(request, 't011'); const c = cursos[5], j = leer(c), k = structuredClone(j)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs:33:66"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Clasificación antigua · abrir HTTP \u001b[33m200\u001b[39m \n"
+                    },
+                    {
+                      "text": "Clasificación antigua · terminar HTTP \u001b[33m400\u001b[39m {\"message\":\"data.opciones.2 · La columna debe tener al menos una tarjeta correcta.\",\"error\":\"Bad Request\",\"statusCode\":400}\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:24:44.400Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw-retest-historicos\\qa_hu47_historicos-Clasifi-f2995-olumna-sin-tarjeta-correcta\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_historicos.spec.cjs",
+                    "column": 66,
+                    "line": 33
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8220f9e02c357d35d8ec-0588d84ee7ffd4df69da",
+          "file": "qa_hu47_historicos.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "Juego antiguo con puntaje mínimo inalcanzable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1749,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Puntaje inalcanzable · abrir HTTP \u001b[33m200\u001b[39m \n"
+                    },
+                    {
+                      "text": "Puntaje inalcanzable · terminar HTTP \u001b[33m201\u001b[39m {\"intentoId\":\"84d6fd37-d09b-4589-8f66-593a211a02c4\",\"revisionId\":\"8f44f49f-fe5c-4aa4-beda-eb2efe1ffaca\",\"resultado\":{\"score\":3,\"passed\":false,\"review\":[],\"answe\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:24:47.318Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8220f9e02c357d35d8ec-1799559e9a7c04ac9669",
+          "file": "qa_hu47_historicos.spec.cjs",
+          "line": 35,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T22:24:38.027Z",
+    "duration": 11105.466,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

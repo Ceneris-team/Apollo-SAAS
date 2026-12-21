@@ -1,0 +1,332 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3/pw-retest",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47_retest.spec.cjs"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw-retest",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3",
+        "testIgnore": [],
+        "testMatch": "qa_hu47_retest.spec.cjs",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5151",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R3-da23969\\playwright-retest",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R3-da23969\\playwright-retest.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47_retest.spec.cjs",
+      "file": "qa_hu47_retest.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-849 · DEF-166 · escenario con consecuencias: retoma y termina",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10665,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "con_consecuencias · abrir HTTP \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "con_consecuencias · misma sesión: 5 de 5 aperturas en «Pregunta 2 de 2»\n"
+                    },
+                    {
+                      "text": "con_consecuencias · otra sesión: pregunta 2 y respuesta 1 conservada\n"
+                    },
+                    {
+                      "text": "con_consecuencias · terminar HTTP \u001b[33m201\u001b[39m {\"intentoId\":\"0f76a24b-126f-41d9-b133-3b913730820c\",\"revisionId\":\"69017431-614d-4425-9965-c3b52ae1098b\",\"resultado\":{\"score\":2,\"passed\":true,\"review\":[],\"answers\":[{\"itemId\":\"0200e25d-653c-4969-98fc-0e45e392046f\",\"opcionId\":\"530c3377-5057-4292-b8d7-00b20770abb · avisos: [] · intentos nuevos: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:15:15.537Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "86997bc34bab922664e5-e17e477c8572625cd2bc",
+          "file": "qa_hu47_retest.spec.cjs",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "CP-849 · DEF-185 · escenario antiguo sin consecuencias: abre y retoma",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90041,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs",
+                        "column": 15,
+                        "line": 29
+                      },
+                      "message": "Error: page.waitForResponse: Test timeout of 90000ms exceeded.\n\n  27 | async function open(p) {\n  28 |   await p.goto('/trabajador/capacitaciones/' + course.curso)\n> 29 |   const r = p.waitForResponse(x => x.url().endsWith(juego))\n     |               ^\n  30 |   await p.getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).click()\n  31 |   return r\n  32 | }\n    at open (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:29:15)\n    at flujo (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:38:19)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:84:30"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs",
+                        "column": 69,
+                        "line": 30
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /^(Abrir módulo|Repasar)$/ })\u001b[22m\n\n\n  28 |   await p.goto('/trabajador/capacitaciones/' + course.curso)\n  29 |   const r = p.waitForResponse(x => x.url().endsWith(juego))\n> 30 |   await p.getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).click()\n     |                                                                     ^\n  31 |   return r\n  32 | }\n  33 | async function cerrar(p) { await dialog(p).getByRole('button', { name: 'Cerrar', exact: true }).click(); await expect(dialog(p)).toHaveCount(0) }\n    at open (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:30:69)\n    at flujo (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:38:19)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:84:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:15:26.633Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw-retest\\qa_hu47_retest-CP-849-·-DE-ae523-consecuencias-abre-y-retoma\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "86997bc34bab922664e5-62df910116249376f4d5",
+          "file": "qa_hu47_retest.spec.cjs",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "CP-849 · DEF-185 · escenario antiguo sin consecuencias: se termina y califica",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90040,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs",
+                        "column": 15,
+                        "line": 29
+                      },
+                      "message": "Error: page.waitForResponse: Test timeout of 90000ms exceeded.\n\n  27 | async function open(p) {\n  28 |   await p.goto('/trabajador/capacitaciones/' + course.curso)\n> 29 |   const r = p.waitForResponse(x => x.url().endsWith(juego))\n     |               ^\n  30 |   await p.getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).click()\n  31 |   return r\n  32 | }\n    at open (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:29:15)\n    at flujo (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:38:19)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:87:33"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs",
+                        "column": 69,
+                        "line": 30
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /^(Abrir módulo|Repasar)$/ })\u001b[22m\n\n\n  28 |   await p.goto('/trabajador/capacitaciones/' + course.curso)\n  29 |   const r = p.waitForResponse(x => x.url().endsWith(juego))\n> 30 |   await p.getByRole('button', { name: /^(Abrir módulo|Repasar)$/ }).click()\n     |                                                                     ^\n  31 |   return r\n  32 | }\n  33 | async function cerrar(p) { await dialog(p).getByRole('button', { name: 'Cerrar', exact: true }).click(); await expect(dialog(p)).toHaveCount(0) }\n    at open (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:30:69)\n    at flujo (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:38:19)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:87:33"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:16:57.372Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw-retest\\qa_hu47_retest-CP-849-·-DE-67fa3-ncias-se-termina-y-califica\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "86997bc34bab922664e5-5188793ca698870552e2",
+          "file": "qa_hu47_retest.spec.cjs",
+          "line": 86,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T22:15:14.906Z",
+    "duration": 193662.046,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3/pw-retest",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47_retest.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw-retest",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3",
+        "testIgnore": [],
+        "testMatch": "qa_hu47_retest.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5153",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R3-da23969\\playwright-retest",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R3-da23969\\playwright-retest.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47_retest.spec.cjs",
+      "file": "qa_hu47_retest.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-849 · DEF-166 · escenario con consecuencias: retoma y termina",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14183,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "con_consecuencias · abrir HTTP \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "con_consecuencias · misma sesión: 5 de 5 aperturas en «Pregunta 2 de 2»\n"
+                    },
+                    {
+                      "text": "con_consecuencias · otra sesión: pregunta 2 y respuesta 1 conservada\n"
+                    },
+                    {
+                      "text": "con_consecuencias · terminar HTTP \u001b[33m201\u001b[39m {\"intentoId\":\"850ed4dd-3a45-45c0-b7e8-9ca213a213f2\",\"revisionId\":\"69017431-614d-4425-9965-c3b52ae1098b\",\"resultado\":{\"score\":2,\"passed\":true,\"review\":[],\"answers\":[{\"itemId\":\"0200e25d-653c-4969-98fc-0e45e392046f\",\"opcionId\":\"530c3377-5057-4292-b8d7-00b20770abb · avisos: [] · intentos nuevos: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:26:45.200Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "86997bc34bab922664e5-e17e477c8572625cd2bc",
+          "file": "qa_hu47_retest.spec.cjs",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "CP-849 · DEF-185 · escenario antiguo sin consecuencias: abre y retoma",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11322,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "antiguo · abrir HTTP \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "antiguo · misma sesión: 5 de 5 aperturas en «Pregunta 2 de 2»\n"
+                    },
+                    {
+                      "text": "antiguo · otra sesión: pregunta 2 y respuesta 1 conservada\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:27:00.096Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "86997bc34bab922664e5-62df910116249376f4d5",
+          "file": "qa_hu47_retest.spec.cjs",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "CP-849 · DEF-185 · escenario antiguo sin consecuencias: se termina y califica",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14520,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"alerta\": Array [],\u001b[39m\n\u001b[32m-   \"nuevos\": 1,\u001b[39m\n\u001b[32m-   \"status\": 201,\u001b[39m\n\u001b[31m+   \"alerta\": Array [\u001b[39m\n\u001b[31m+     \"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[31m+   \"nuevos\": 0,\u001b[39m\n\u001b[31m+   \"status\": 400,\u001b[39m\n\u001b[2m  }\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"alerta\": Array [],\u001b[39m\n\u001b[32m-   \"nuevos\": 1,\u001b[39m\n\u001b[32m-   \"status\": 201,\u001b[39m\n\u001b[31m+   \"alerta\": Array [\u001b[39m\n\u001b[31m+     \"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[31m+   \"nuevos\": 0,\u001b[39m\n\u001b[31m+   \"status\": 400,\u001b[39m\n\u001b[2m  }\u001b[22m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:97:33",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs",
+                      "column": 33,
+                      "line": 97
+                    },
+                    "snippet": " \u001b[90m 95 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'antiguo · al reabrir:'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mgetByText(\u001b[35m/Pregunta \\d de \\d/\u001b[39m)\u001b[33m.\u001b[39mallTextContents())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(b\u001b[33m,\u001b[39m \u001b[32m'EV-CP-849_antiguo_reabrir_tras_error'\u001b[39m)\n \u001b[90m 96 |\u001b[39m   }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 97 |\u001b[39m   \u001b[36mawait\u001b[39m otro\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m expect(f)\u001b[33m.\u001b[39mtoEqual({ status\u001b[33m:\u001b[39m \u001b[35m201\u001b[39m\u001b[33m,\u001b[39m alerta\u001b[33m:\u001b[39m []\u001b[33m,\u001b[39m nuevos\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m })\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 98 |\u001b[39m })\n \u001b[90m 99 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs",
+                        "column": 33,
+                        "line": 97
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"alerta\": Array [],\u001b[39m\n\u001b[32m-   \"nuevos\": 1,\u001b[39m\n\u001b[32m-   \"status\": 201,\u001b[39m\n\u001b[31m+   \"alerta\": Array [\u001b[39m\n\u001b[31m+     \"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[31m+   \"nuevos\": 0,\u001b[39m\n\u001b[31m+   \"status\": 400,\u001b[39m\n\u001b[2m  }\u001b[22m\n\n  95 |     console.log('antiguo · al reabrir:', await b.getByText(/Pregunta \\d de \\d/).allTextContents()); await shot(b, 'EV-CP-849_antiguo_reabrir_tras_error')\n  96 |   }\n> 97 |   await otro.close(); expect(f).toEqual({ status: 201, alerta: [], nuevos: 1 })\n     |                                 ^\n  98 | })\n  99 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs:97:33"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "antiguo · abrir HTTP \u001b[33m200\u001b[39m\n"
+                    },
+                    {
+                      "text": "antiguo · misma sesión: 5 de 5 aperturas en «Pregunta 2 de 2»\n"
+                    },
+                    {
+                      "text": "antiguo · otra sesión: pregunta 2 y respuesta 1 conservada\n"
+                    },
+                    {
+                      "text": "antiguo · terminar HTTP \u001b[33m400\u001b[39m {\"message\":\"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\",\"error\":\"Bad Request\",\"statusCode\":400} · avisos: [\"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\"] · intentos nuevos: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "antiguo · Reintentar envío HTTP \u001b[33m400\u001b[39m\n"
+                    },
+                    {
+                      "text": "antiguo · al reabrir: [ \u001b[32m'Pregunta 2 de 2'\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T22:27:11.425Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\pw-retest\\qa_hu47_retest-CP-849-·-DE-67fa3-ncias-se-termina-y-califica\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r3\\qa_hu47_retest.spec.cjs",
+                    "column": 33,
+                    "line": 97
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "86997bc34bab922664e5-5188793ca698870552e2",
+          "file": "qa_hu47_retest.spec.cjs",
+          "line": 86,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T22:26:44.099Z",
+    "duration": 46080.869,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
