@@ -381,7 +381,8 @@ export function publicEvaluationContent(input: GameContract): GameContract {
   if (input.templateId === 'drag_drop_blocks')
     return orderGame.toPublic(orderGame.schema.parse(input))
   if (input.templateId === 'document_viewer') return pdfGame.toPublic(pdfGame.schema.parse(input))
-  return seleccionGame.toPublic(seleccionGame.schema.parse(input))
+  // DEF-185: al reproducir se acepta el contenido publicado aunque no cumpla los límites de autoría.
+  return seleccionGame.toPublic(seleccionGame.playSchema.parse(input))
 }
 
 /** Recupera los elementos calificables de una revisión de un intento ya registrado. */

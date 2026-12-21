@@ -58,7 +58,8 @@ export interface DiapositivaListada {
   pagina: number;
   ancho: number;
   alto: number;
-  lqip: string;
+  /** DEF-183: solo en el tramo pedido, para no mandar 100 vistas previas en cada carga. */
+  lqip?: string;
   urls?: Partial<Record<AnchoRender, string>>;
 }
 
@@ -175,7 +176,7 @@ export class DiapositivasService {
           pagina,
           ancho: hoja.ancho,
           alto: hoja.alto,
-          lqip: hoja.lqip,
+          ...(conUrl ? { lqip: hoja.lqip } : {}),
           ...(urls ? { urls } : {}),
         };
       }),

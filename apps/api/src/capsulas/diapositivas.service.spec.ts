@@ -126,8 +126,10 @@ describe('HU20: diapositivas de una cápsula', () => {
       'https://s3/empresas/e/capacitaciones/c/render/m/v1/4-1280.webp?firma',
     );
     expect(almacen.firmarLectura).toHaveBeenCalledTimes(6);
-    // Todas llevan la vista previa y las dimensiones para reservar el espacio.
-    expect(r.diapositivas.every((d) => d.lqip && d.ancho && d.alto)).toBe(true);
+    // Todas llevan las dimensiones para reservar el espacio.
+    expect(r.diapositivas.every((d) => d.ancho && d.alto)).toBe(true);
+    // DEF-183: la vista previa solo viaja con el tramo pedido; 100 data URLs pesan demasiado.
+    expect(r.diapositivas.filter((d) => d.lqip).map((d) => d.numero)).toEqual([2, 3]);
   });
 
   it('DEF-42: un render anterior no recibe URLs de 5120 px que no existen', async () => {

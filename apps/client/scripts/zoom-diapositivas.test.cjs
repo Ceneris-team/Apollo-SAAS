@@ -79,10 +79,9 @@ test('DEF-42: en pantallas de alta densidad se puede ampliar al menos al 200 %',
   assert.ok(z.zoomMaximo(1100, 2, 5120) > 2)
 })
 
-test('DEF-17 sigue: por encima del 200 % no amplía más de lo que la imagen muestra nítido', () => {
-  // PC 1920 ×1 con la imagen de 2560 (render anterior): el nítido (150 %) queda bajo
-  // el suelo del 200 %, que es el mínimo que el visor siempre ofrece.
-  assert.equal(z.zoomMaximo(1700, 1, 2560, 2560), z.ZOOM_GARANTIZADO)
+test('DEF-17 sigue: el tope es lo que la imagen muestra nítido, nunca más', () => {
+  // PC 1920 ×1 con la imagen de 2560 (render anterior): manda el nítido, no un 200 % fijo.
+  assert.ok(Math.abs(z.zoomMaximo(1700, 1, 2560, 2560) - 2560 / (1700 * 0.9)) < 1e-9)
   // Por encima del 200 % manda el nítido: con 5120 en un escenario angosto, más zoom…
   assert.ok(z.zoomMaximo(1100, 2, 5120) > 2)
   // …y a igual densidad, un escenario más ancho da menos.
@@ -91,15 +90,16 @@ test('DEF-17 sigue: por encima del 200 % no amplía más de lo que la imagen mue
   assert.ok(z.zoomMaximo(340, 3, 5120) <= z.ZOOM_MAX)
 })
 
-test('DEF-42 (CP-822): el visor nunca queda bloqueado en 100 % sin la versión de 5120 px', () => {
-  // El caso del reporte: laptop retina a pantalla completa y una página que solo
-  // tiene la de 2560 (documento de 101 páginas, o material anterior a DEF-42).
-  // Antes el máximo caía a 1 y el botón de acercar quedaba desactivado.
-  assert.equal(z.zoomMaximo(1422, 2, 2560, 2560), z.ZOOM_GARANTIZADO)
-  assert.ok(z.zoomMaximo(1422, 2, 2560, 2560) > z.ZOOM_MIN)
-  // Monitor 4K ×2, donde el nítido es aún más bajo: sigue pudiendo ampliar.
-  assert.ok(z.zoomMaximo(1900, 2, 2560, 2560) >= z.ZOOM_GARANTIZADO)
-  // Con la de 5120 el máximo es el real, mayor que el suelo.
+test('DEF-42/DEF-184 (CP-822): el visor no amplía estirando la imagen', () => {
+  // El caso del reporte: monitor 2560×1440 al 150 %, diapositiva de ~2343 px CSS.
+  // Con la de 5120 amplía, pero solo hasta donde sigue nítida (no hasta el 200 %).
+  const denso = z.zoomMaximo(2343, 1.5, 5120)
+  assert.ok(denso > z.ZOOM_MIN && denso < 2)
+  assert.ok(denso * 2343 * 1.5 * 0.9 <= 5120 + 1e-9)
+  // DEF-184: en ese mismo monitor un render anterior (2560) ya no se estira al doble.
+  assert.equal(z.zoomMaximo(2343, 1.5, 2560, 2560), z.ZOOM_MIN)
+  assert.equal(z.zoomMaximo(1900, 2, 2560, 2560), z.ZOOM_MIN)
+  // Con la de 5120 el máximo es mayor que con el render anterior.
   assert.ok(z.zoomMaximo(1100, 2, 5120) > z.zoomMaximo(1100, 2, 2560, 2560))
   // Sin diapositiva medida todavía no se amplía.
   assert.equal(z.zoomMaximo(0, 2, 5120), z.ZOOM_MIN)

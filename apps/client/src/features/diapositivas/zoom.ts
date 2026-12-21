@@ -11,14 +11,6 @@
  */
 export const ANCHOS = [480, 1280, 2560, 5120] as const
 export type Ancho = (typeof ANCHOS)[number]
-/**
- * DEF-42: zoom que el visor ofrece siempre, aunque la imagen más grande no dé un
- * píxel por píxel físico. Antes, en una pantalla densa sin la versión de 5120 px
- * el máximo caía por debajo del 100 % y el visor quedaba bloqueado sin poder
- * ampliar; ampliada la diapositiva se lee mejor que ajustada, y CA2 pide poder
- * ampliar y desplazar.
- */
-export const ZOOM_GARANTIZADO = 2
 /** Una imagen hasta 10 % menor que los píxeles físicos se ve igual (como en `elegirAncho`). */
 export const TOLERANCIA_NITIDEZ = 0.9
 export const ZOOM_MIN = 1
@@ -61,10 +53,13 @@ export function ajustar(escenario: Tamano, imagen: Tamano): Tamano {
  * así que el visor no amplía por encima de este valor.
  *
  * DEF-42: con la imagen de 5120 px las pantallas densas amplían con nitidez real.
- * Cuando esa versión no está (página fuera del presupuesto del render, o material
- * subido antes de DEF-42) el máximo nítido puede caer por debajo del 100 %: ahí se
- * aplica el suelo de ZOOM_GARANTIZADO para que el visor nunca quede bloqueado en
- * 100 %. El visor marca «· máx.» al llegar al tope, sea cual sea.
+ *
+ * DEF-42/DEF-184 (ronda 4): antes se garantizaba un 200 % aunque la imagen no diera
+ * para tanto, y en monitores densos el visor estiraba la diapositiva. CA2 pide
+ * ampliar SIN perder calidad, así que el tope nunca pasa del máximo nítido (con la
+ * misma tolerancia del 10 % que usa `elegirAncho`). Si una diapositiva no tiene una
+ * imagen mayor que la pantalla, el visor queda en 100 % y marca «· máx.»: hay que
+ * reprocesar ese material para poder ampliarlo con nitidez.
  */
 export function zoomMaximo(
   anchoBase: number,
@@ -74,8 +69,8 @@ export function zoomMaximo(
 ): number {
   if (!anchoBase || !anchoImagen) return ZOOM_MIN
   const pixeles = Math.min(anchoImagen, anchoMayor)
-  const nitido = pixeles / (anchoBase * Math.max(1, dpr))
-  return limitar(Math.max(nitido, ZOOM_GARANTIZADO), ZOOM_MIN, ZOOM_MAX)
+  const nitido = pixeles / (anchoBase * Math.max(1, dpr) * TOLERANCIA_NITIDEZ)
+  return limitar(nitido, ZOOM_MIN, ZOOM_MAX)
 }
 
 /**

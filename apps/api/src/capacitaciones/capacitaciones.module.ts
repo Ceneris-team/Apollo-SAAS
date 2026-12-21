@@ -93,30 +93,37 @@ class PesosNotaDto {
   redondeo!: (typeof REDONDEOS)[number];
 }
 
-/** HU-12 (CA1) / DEF-167: datos editables de la ficha; el resto se gestiona aparte. */
+/**
+ * HU-12 (CA1) / DEF-167: datos editables de la ficha; el resto se gestiona aparte.
+ * Es un PATCH: cada campo es opcional y solo se guardan los enviados.
+ */
 class EditarDatosDto {
+  @IsOptional()
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
-  titulo!: string;
+  titulo?: string;
 
+  @IsOptional()
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(5000)
-  descripcion!: string;
+  descripcion?: string;
 
+  @IsOptional()
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
   @MaxLength(120)
-  categoria!: string;
+  categoria?: string;
 
+  @IsOptional()
   @IsInt()
   @Min(1)
   @Max(2_147_483_647)
-  duracionMinutos!: number;
+  duracionMinutos?: number;
 }
 
 class TemaIaDto {

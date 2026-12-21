@@ -226,8 +226,20 @@ function mezclar<T>(lista: readonly T[]): T[] {
   return copia
 }
 
+/** DEF-185: contenido publicado que se reproduce: estructura válida, sin límites de autoría. */
+const seleccionReproducibleSchema = seleccionRegistradaSchema.superRefine(
+  ({ templateId, data }, ctx) => validarEstructuraSeleccion({ templateId, data }, ctx),
+)
+
+type Items = SeleccionPublica['data']['items']
+
 export const seleccionGame = {
   schema: seleccionSchema,
+  /**
+   * DEF-185: los límites de autoría (consecuencias, 2-4 opciones) solo se exigen al guardar.
+   * Las revisiones ya publicadas se reproducen con la validación estructural completa.
+   */
+  playSchema: seleccionReproducibleSchema,
   publicSchema: seleccionPublicaSchema,
   toPublic({ templateId, version, config, data }: Seleccion): SeleccionPublica {
     return {
@@ -243,7 +255,9 @@ export const seleccionGame = {
             ...(icono && { icono }),
           })),
         ),
-        items: mezclar(
+        // DEF-166: el escenario se juega paso a paso, así que su orden no se mezcla;
+        // si cambiara en cada apertura, el punto guardado de HU-47 no se podría retomar.
+        items: (templateId === 'decision_scenario' ? (x: Items) => x : mezclar)(
           data.items.map(({ id, texto, icono, imagenUrl, opcionesIds }) => ({
             id,
             texto,

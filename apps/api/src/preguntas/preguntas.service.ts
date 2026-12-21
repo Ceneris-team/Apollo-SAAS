@@ -211,7 +211,7 @@ function resolverFuenteResumen(
     };
   }
   return {
-    tipo: 'MANUAL',
+    tipo: 'IA_SIN_FUENTE',
     etiqueta: 'Sin fuente registrada',
     capsulaId: p.capsulaId,
     aproximada: true,
@@ -810,7 +810,7 @@ export class PreguntasService {
     }
 
     return {
-      tipo: 'MANUAL',
+      tipo: resumen.tipo === 'IA_SIN_FUENTE' ? 'IA_SIN_FUENTE' : 'MANUAL',
       etiqueta: resumen.etiqueta,
       capsula: capsulaInfo,
     };
@@ -875,7 +875,7 @@ export class PreguntasService {
       throw new BadRequestException('Solo se pueden regenerar preguntas generadas por la IA.');
     }
     const resumen = resolverFuenteResumen(p, p.capsula);
-    if (resumen.tipo === 'MANUAL') {
+    if (resumen.tipo === 'MANUAL' || resumen.tipo === 'IA_SIN_FUENTE') {
       throw new BadRequestException('Esta pregunta no tiene una fuente asociada para regenerar.');
     }
 
