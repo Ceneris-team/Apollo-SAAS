@@ -1,0 +1,52 @@
+
+Running 8 tests using 1 worker
+
+  ok 1 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_consulta.spec.cjs:4:3 › CP-834 · abre el video en solo_consulta (7.6s)
+  ok 2 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_consulta.spec.cjs:4:3 › CP-834 · abre el video en aprobado (6.9s)
+Progreso en primera pausa: 2.985 Completa: false
+Pregunta 1 y pregunta 2 después de entrar: [ true, false ]
+Cierre HTTP 201 nota 16 aprobada true
+  ok 3 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:3:1 › CP-827 a CP-830, CP-833 y CP-834 · pausa, repaso, recarga, nota y curso aprobado (31.6s)
+iPhone simulado: {
+  second: 2.99,
+  paused: true,
+  controls: false,
+  fullscreen: false,
+  width: 332
+}
+  ok 4 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:73:1 › CP-836 · iPhone 15 simulado con Chromium, tarjeta debajo y respuesta táctil (7.2s)
+Ancho real del video: 1150 px, umbral: 896
+  ok 5 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:100:1 › CP-836 · tarjeta superpuesta en el reproductor expandido (6.0s)
+  x  6 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:125:1 › CP-827 · salida de pantalla completa estándar al aparecer la primera pregunta (1.7m)
+  ok 7 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_suplemento.spec.cjs:3:1 › CP-830 · repaso desde la pregunta anterior y recuperación de conexión (15.4s)
+Umbral: 896 px. Debajo: 732.21875 px. Superpuesta: 896.609375 px.
+  ok 8 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_temas.spec.cjs:3:1 › CP-836 · límites de 56rem y temas claro y oscuro (4.1s)
+
+
+  1) ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:125:1 › CP-827 · salida de pantalla completa estándar al aparecer la primera pregunta 
+
+    Test timeout of 100000ms exceeded.
+
+    Error: locator.waitFor: Test timeout of 100000ms exceeded.
+    Call log:
+      - waiting for locator('video') to be visible
+        190 × locator resolved to hidden <video playsinline="" preload="metadata" disableremoteplayback="" disablepictureinpicture="" aria-label="Video: Video 1" class="aspect-video w-full bg-black" controlslist="nodownload noplaybackrate noremoteplayback" src="http://127.0.0.1:4566/qa-hu46-c9b5663/qa-hu46/7/fixture.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T210000Z&X-Amz-Expires=7200&X-Amz-Signature=c33a3d22afd0529f2df00226f…></video>
+
+
+       at qa_hu46_lib.cjs:22
+
+      20 |   await page.goto(base + '/trabajador/capacitaciones/' + course(index))
+      21 |   await page.getByRole('button', { name: 'Abrir módulo' }).click()
+    > 22 |   await page.locator('video').waitFor()
+         |                               ^
+      23 |   await expect.poll(() => page.locator('video').evaluate(v => v.readyState)).toBeGreaterThan(0)
+      24 | }
+      25 |
+        at openCourse (C:\Proyectos\APOLO\Apollo-SAAS\qa\apollo\_local\hu46-r3\qa_hu46_lib.cjs:22:31)
+        at C:\Proyectos\APOLO\Apollo-SAAS\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:127:3
+
+    Error Context: ..\..\qa\apollo\03_Evidencias\HU46\R3-da23969\regresion\playwright-work\qa_hu46_flujo-CP-827-·-sal-7a575-parecer-la-primera-pregunta\error-context.md
+
+  1 failed
+    ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:125:1 › CP-827 · salida de pantalla completa estándar al aparecer la primera pregunta 
+  7 passed (3.5m)

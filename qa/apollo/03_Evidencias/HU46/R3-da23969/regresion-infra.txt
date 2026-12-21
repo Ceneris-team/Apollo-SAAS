@@ -1,0 +1,23 @@
+CDK_CONTEXT_JSON={"aws:cdk:disable-asset-staging":true} node --test dist/test/infra.test.js
+✔ configura el proveedor de IA y su secreto en la API y en el worker (7240.7308ms)
+✔ creates public, private application, and isolated database subnet tiers (3633.7743ms)
+✔ keeps RDS private and configures S3 and the SQS dead-letter policy (2810.962ms)
+✔ HT-24 provisions a private encrypted identity bucket with HTTPS and scoped API access (2586.5001ms)
+✔ runs API and worker tasks privately behind CloudFront and a public load balancer (2747.4621ms)
+✔ rewrites SPA routes without changing API error responses (2909.1897ms)
+✔ HT-12 protects the media origin with CloudFront signed cookies (2752.0399ms)
+✔ isolates dev, qa, and prod resources and enables production backups (3353.5945ms)
+✔ HT-25: alerts the team when more than 2% of API responses are 5xx in 5 minutes (4909.0345ms)
+✔ HT-25: counts structured worker error logs and alerts on repeated failures (1842.5389ms)
+✔ HT-25: passes the Sentry DSN and environment to the API and worker only when configured (5279.8187ms)
+✔ HT-10 (DEF-56): support can read and redrive the dead-letter queue (3455.8334ms)
+✔ HT-10 (DEF-56/57): alerts on the dead-letter queue and lets the worker reconcile it (2098.179ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49274.8177
+infra=0

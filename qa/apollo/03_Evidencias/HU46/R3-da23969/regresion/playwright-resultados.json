@@ -1,0 +1,462 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "../../qa/apollo/_local/hu46-r3/qa_hu46_ui.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46-r3\\qa_hu46_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu46-r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU46/R3-da23969/regresion/playwright-work",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu46-r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu46_*.spec.cjs"
+        ],
+        "timeout": 100000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU46\\R3-da23969\\regresion\\playwright-work",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46-r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46-r3",
+        "testIgnore": [],
+        "testMatch": "qa_hu46_*.spec.cjs",
+        "timeout": 100000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5141",
+          "channel": "msedge",
+          "locale": "es-PE",
+          "trace": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU46\\R3-da23969\\regresion\\playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU46\\R3-da23969\\regresion\\playwright-resultados.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu46_consulta.spec.cjs",
+      "file": "qa_hu46_consulta.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-834 · abre el video en solo_consulta",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7610,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:34:36.714Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c2b5e2ed9fea8d2631d-a86a1beaf9b0e27d5ecc",
+          "file": "qa_hu46_consulta.spec.cjs",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "CP-834 · abre el video en aprobado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6933,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:34:44.896Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8c2b5e2ed9fea8d2631d-c5f0ea71c8359abbc8f9",
+          "file": "qa_hu46_consulta.spec.cjs",
+          "line": 4,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "qa_hu46_flujo.spec.cjs",
+      "file": "qa_hu46_flujo.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-827 a CP-830, CP-833 y CP-834 · pausa, repaso, recarga, nota y curso aprobado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31601,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Progreso en primera pausa: \u001b[33m2.985\u001b[39m Completa: \u001b[33mfalse\u001b[39m\n"
+                    },
+                    {
+                      "text": "Pregunta 1 y pregunta 2 después de entrar: [ \u001b[33mtrue\u001b[39m, \u001b[33mfalse\u001b[39m ]\n"
+                    },
+                    {
+                      "text": "Cierre HTTP \u001b[33m201\u001b[39m nota \u001b[33m16\u001b[39m aprobada \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:34:51.841Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c2ae57c62528f705fd8f-cbc248d1e498df02d688",
+          "file": "qa_hu46_flujo.spec.cjs",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "CP-836 · iPhone 15 simulado con Chromium, tarjeta debajo y respuesta táctil",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7168,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "iPhone simulado: {\n  second: \u001b[33m2.99\u001b[39m,\n  paused: \u001b[33mtrue\u001b[39m,\n  controls: \u001b[33mfalse\u001b[39m,\n  fullscreen: \u001b[33mfalse\u001b[39m,\n  width: \u001b[33m332\u001b[39m\n}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:35:23.447Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c2ae57c62528f705fd8f-7b57d2373b9f738c2fa3",
+          "file": "qa_hu46_flujo.spec.cjs",
+          "line": 73,
+          "column": 1
+        },
+        {
+          "title": "CP-836 · tarjeta superpuesta en el reproductor expandido",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5959,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Ancho real del video: \u001b[33m1150\u001b[39m px, umbral: \u001b[33m896\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:35:30.620Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c2ae57c62528f705fd8f-12fafe0ec37303f482e8",
+          "file": "qa_hu46_flujo.spec.cjs",
+          "line": 100,
+          "column": 1
+        },
+        {
+          "title": "CP-827 · salida de pantalla completa estándar al aparecer la primera pregunta",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 100168,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 100000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 100000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 100000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46-r3\\qa_hu46_lib.cjs",
+                        "column": 31,
+                        "line": 22
+                      },
+                      "message": "Error: locator.waitFor: Test timeout of 100000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('video') to be visible\u001b[22m\n\u001b[2m    190 × locator resolved to hidden <video playsinline=\"\" preload=\"metadata\" disableremoteplayback=\"\" disablepictureinpicture=\"\" aria-label=\"Video: Video 1\" class=\"aspect-video w-full bg-black\" controlslist=\"nodownload noplaybackrate noremoteplayback\" src=\"http://127.0.0.1:4566/qa-hu46-c9b5663/qa-hu46/7/fixture.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261221T210000Z&X-Amz-Expires=7200&X-Amz-Signature=c33a3d22afd0529f2df00226f…></video>\u001b[22m\n\n\n   at qa_hu46_lib.cjs:22\n\n  20 |   await page.goto(base + '/trabajador/capacitaciones/' + course(index))\n  21 |   await page.getByRole('button', { name: 'Abrir módulo' }).click()\n> 22 |   await page.locator('video').waitFor()\n     |                               ^\n  23 |   await expect.poll(() => page.locator('video').evaluate(v => v.readyState)).toBeGreaterThan(0)\n  24 | }\n  25 |\n    at openCourse (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46-r3\\qa_hu46_lib.cjs:22:31)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu46-r3\\qa_hu46_flujo.spec.cjs:127:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:35:36.583Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU46\\R3-da23969\\regresion\\playwright-work\\qa_hu46_flujo-CP-827-·-sal-7a575-parecer-la-primera-pregunta\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c2ae57c62528f705fd8f-2619bf6143625d3df861",
+          "file": "qa_hu46_flujo.spec.cjs",
+          "line": 125,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "qa_hu46_suplemento.spec.cjs",
+      "file": "qa_hu46_suplemento.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-830 · repaso desde la pregunta anterior y recuperación de conexión",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15410,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:37:40.986Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2f2e1709c0f682fb00b5-9c1fa918b538e33c7ed7",
+          "file": "qa_hu46_suplemento.spec.cjs",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "qa_hu46_temas.spec.cjs",
+      "file": "qa_hu46_temas.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-836 · límites de 56rem y temas claro y oscuro",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4065,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Umbral: \u001b[33m896\u001b[39m px. Debajo: \u001b[33m732.21875\u001b[39m px. Superpuesta: \u001b[33m896.609375\u001b[39m px.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:37:57.242Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7b6c26a8ff14a6b3684f-6d14ba3f7ce7287c020c",
+          "file": "qa_hu46_temas.spec.cjs",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T21:34:36.209Z",
+    "duration": 207158.97300000003,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

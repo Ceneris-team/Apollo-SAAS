@@ -1,0 +1,754 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 6,
+  "numPassedTests": 31,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 6,
+  "numTotalTests": 31,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1797889159858,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\verificacion-identidad\\verificacion-identidad.rls.integration.test.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 605,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP pagina por empresa y encuentra nombres sin tildes y DNI con cero inicial",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 12,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "pagina por empresa y encuentra nombres sin tildes y DNI con cero inicial",
+          "startAt": 1797889172626
+        },
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 864,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP restringe lista, detalle, imágenes y decisión a la sede del supervisor",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "restringe lista, detalle, imágenes y decisión a la sede del supervisor",
+          "startAt": 1797889173232
+        },
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 740,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP valida los filtros, la referencia, el tipo de foto y los campos de la decisión",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "valida los filtros, la referencia, el tipo de foto y los campos de la decisión",
+          "startAt": 1797889174096
+        },
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 392,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP responde 400 en español al desbordar la página de identidad o usuarios",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "responde 400 en español al desbordar la página de identidad o usuarios",
+          "startAt": 1797889174836
+        },
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 658,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP valida motivos invisibles, nulos y excesivos sin cambiar el estado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 7,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "valida motivos invisibles, nulos y excesivos sin cambiar el estado",
+          "startAt": 1797889175228
+        },
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 354,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP DEF-195: en producción sin bucket devuelve un aviso al trabajador sin guardar el envío",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-195: en producción sin bucket devuelve un aviso al trabajador sin guardar el envío",
+          "startAt": 1797889175886
+        },
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 1462,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP guarda fotos cifradas por intento en S3 y audita solo la apertura autorizada",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 46,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "guarda fotos cifradas por intento en S3 y audita solo la apertura autorizada",
+          "startAt": 1797889176240
+        },
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 775,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP muestra el rechazo en HU-60 y permite aprobar únicamente las fotos del envío vigente",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "muestra el rechazo en HU-60 y permite aprobar únicamente las fotos del envío vigente",
+          "startAt": 1797889177702
+        },
+        {
+          "ancestorTitles": [
+            "HU-61 | Bandeja de verificación por HTTP"
+          ],
+          "duration": 969,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-61 | Bandeja de verificación por HTTP DEF-133: un cambio de nombre o DNI exige fotos nuevas y una nueva decisión",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-133: un cambio de nombre o DNI exige fotos nuevas y una nueva decisión",
+          "startAt": 1797889178477
+        }
+      ],
+      "numPassingTests": 9,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797889160416,
+        "end": 1797889179546
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\capacitaciones\\firmas.rls.integration.test.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-56 · Catálogo y asignación de firmantes por HTTP"
+          ],
+          "duration": 830,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-56 · Catálogo y asignación de firmantes por HTTP valida la imagen, normaliza JPEG a PNG y permite editar texto o imagen por separado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 7,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "valida la imagen, normaliza JPEG a PNG y permite editar texto o imagen por separado",
+          "startAt": 1797889181360
+        },
+        {
+          "ancestorTitles": [
+            "HU-56 · Catálogo y asignación de firmantes por HTTP"
+          ],
+          "duration": 793,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-56 · Catálogo y asignación de firmantes por HTTP rechaza imágenes sin un trazo visible al crear y al reemplazar una firma",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 10,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza imágenes sin un trazo visible al crear y al reemplazar una firma",
+          "startAt": 1797889182191
+        },
+        {
+          "ancestorTitles": [
+            "HU-56 · Catálogo y asignación de firmantes por HTTP"
+          ],
+          "duration": 503,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-56 · Catálogo y asignación de firmantes por HTTP rechaza un carácter nulo en el nombre o el cargo sin modificar el catálogo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza un carácter nulo en el nombre o el cargo sin modificar el catálogo",
+          "startAt": 1797889182984
+        },
+        {
+          "ancestorTitles": [
+            "HU-56 · Catálogo y asignación de firmantes por HTTP"
+          ],
+          "duration": 1659,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-56 · Catálogo y asignación de firmantes por HTTP aísla los catálogos y limita la asignación a dos firmas sin limitar el catálogo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aísla los catálogos y limita la asignación a dos firmas sin limitar el catálogo",
+          "startAt": 1797889183487
+        },
+        {
+          "ancestorTitles": [
+            "HU-56 · Catálogo y asignación de firmantes por HTTP"
+          ],
+          "duration": 959,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-56 · Catálogo y asignación de firmantes por HTTP DEF-141: serializa doce guardados simultáneos y mantiene una selección completa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-141: serializa doce guardados simultáneos y mantiene una selección completa",
+          "startAt": 1797889185146
+        },
+        {
+          "ancestorTitles": [
+            "HU-56 · Catálogo y asignación de firmantes por HTTP"
+          ],
+          "duration": 562,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-56 · Catálogo y asignación de firmantes por HTTP DEF-139: permite completar un firmante histórico antes de asignarlo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "DEF-139: permite completar un firmante histórico antes de asignarlo",
+          "startAt": 1797889186106
+        }
+      ],
+      "numPassingTests": 6,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797889179557,
+        "end": 1797889186912
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\capacitaciones\\propuesta-ia.rls.integration.test.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "APO-384: validar una propuesta por HTTP con el worker local y Prisma"
+          ],
+          "duration": 547,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-384: validar una propuesta por HTTP con el worker local y Prisma guarda el demo en borrador y abre y califica los cinco juegos guardados",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 31,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "guarda el demo en borrador y abre y califica los cinco juegos guardados",
+          "startAt": 1797889189366
+        },
+        {
+          "ancestorTitles": [
+            "APO-384: validar una propuesta por HTTP con el worker local y Prisma"
+          ],
+          "duration": 111,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "APO-384: validar una propuesta por HTTP con el worker local y Prisma informa dos salidas inválidas sin guardar otro curso",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "informa dos salidas inválidas sin guardar otro curso",
+          "startAt": 1797889189913
+        }
+      ],
+      "numPassingTests": 2,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797889186925,
+        "end": 1797889190110
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\certificados\\certificados.rls.integration.test.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "certificados inmutables (PostgreSQL)"
+          ],
+          "duration": 361,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "certificados inmutables (PostgreSQL) rechaza cambiar los datos copiados, borrar o vaciar la tabla",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 10,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rechaza cambiar los datos copiados, borrar o vaciar la tabla",
+          "startAt": 1797889190876
+        },
+        {
+          "ancestorTitles": [
+            "certificados inmutables (PostgreSQL)"
+          ],
+          "duration": 51,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "certificados inmutables (PostgreSQL) deja registrar el PDF una sola vez y luego congela el certificado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "deja registrar el PDF una sola vez y luego congela el certificado",
+          "startAt": 1797889191238
+        },
+        {
+          "ancestorTitles": [
+            "certificados inmutables (PostgreSQL)"
+          ],
+          "duration": 58,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "certificados inmutables (PostgreSQL) cada empresa solo ve sus certificados",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "cada empresa solo ve sus certificados",
+          "startAt": 1797889191289
+        },
+        {
+          "ancestorTitles": [
+            "certificados inmutables (PostgreSQL)"
+          ],
+          "duration": 80,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "certificados inmutables (PostgreSQL) las imágenes de firma no cambian ni se borran, y los firmantes sí se editan",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "las imágenes de firma no cambian ni se borran, y los firmantes sí se editan",
+          "startAt": 1797889191347
+        },
+        {
+          "ancestorTitles": [
+            "certificados inmutables (PostgreSQL)"
+          ],
+          "duration": 158,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "certificados inmutables (PostgreSQL) HU-62 CA1: exige la aprobación vigente aunque exista una aprobación anterior",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-62 CA1: exige la aprobación vigente aunque exista una aprobación anterior",
+          "startAt": 1797889191427
+        },
+        {
+          "ancestorTitles": [
+            "certificados inmutables (PostgreSQL)"
+          ],
+          "duration": 388,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "certificados inmutables (PostgreSQL) HU-62 CA2: al aprobar emite una sola vez todos los retenidos con su nota y fecha originales",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 18,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-62 CA2: al aprobar emite una sola vez todos los retenidos con su nota y fecha originales",
+          "startAt": 1797889191585
+        },
+        {
+          "ancestorTitles": [
+            "certificados inmutables (PostgreSQL)"
+          ],
+          "duration": 62,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "certificados inmutables (PostgreSQL) HU-56: copia dos firmas reutilizables de un catálogo de tres y conserva la copia emitida",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-56: copia dos firmas reutilizables de un catálogo de tres y conserva la copia emitida",
+          "startAt": 1797889191973
+        },
+        {
+          "ancestorTitles": [
+            "certificados inmutables (PostgreSQL)"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "certificados inmutables (PostgreSQL) corre con un rol sin BYPASSRLS y la tabla con RLS forzado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "corre con un rol sin BYPASSRLS y la tabla con RLS forzado",
+          "startAt": 1797889192035
+        }
+      ],
+      "numPassingTests": 8,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797889190118,
+        "end": 1797889192049
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\prisma\\rls.integration.test.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "PostgreSQL tenant RLS integration"
+          ],
+          "duration": 80,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PostgreSQL tenant RLS integration hides another tenant from SQL and returns 404 for its API resource",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "hides another tenant from SQL and returns 404 for its API resource",
+          "startAt": 1797889193413
+        },
+        {
+          "ancestorTitles": [
+            "PostgreSQL tenant RLS integration"
+          ],
+          "duration": 579,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PostgreSQL tenant RLS integration HU-61: conserva cada decisión de HU-60 y su autor dentro de la empresa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 11,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "HU-61: conserva cada decisión de HU-60 y su autor dentro de la empresa",
+          "startAt": 1797889193495
+        },
+        {
+          "ancestorTitles": [
+            "PostgreSQL tenant RLS integration"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PostgreSQL tenant RLS integration runs as a non-bypass role against a table forced to use RLS",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "runs as a non-bypass role against a table forced to use RLS",
+          "startAt": 1797889194075
+        },
+        {
+          "ancestorTitles": [
+            "PostgreSQL tenant RLS integration"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PostgreSQL tenant RLS integration forces tenant RLS on the AI usage ledger",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "forces tenant RLS on the AI usage ledger",
+          "startAt": 1797889194083
+        },
+        {
+          "ancestorTitles": [
+            "PostgreSQL tenant RLS integration"
+          ],
+          "duration": 31,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PostgreSQL tenant RLS integration rejects writes that try to assign another tenant id",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects writes that try to assign another tenant id",
+          "startAt": 1797889194087
+        }
+      ],
+      "numPassingTests": 5,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797889192059,
+        "end": 1797889194225
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    },
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\capacitaciones\\asignaciones\\matriz-puestos.rls.integration.test.ts",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "HU-49 · Matriz de capacitaciones por puesto"
+          ],
+          "duration": 822,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HU-49 · Matriz de capacitaciones por puesto aplica la obligación al puesto y conserva el avance al quitarla y volverla a marcar",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 14,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aplica la obligación al puesto y conserva el avance al quitarla y volverla a marcar",
+          "startAt": 1797889195048
+        }
+      ],
+      "numPassingTests": 1,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797889194233,
+        "end": 1797889195923
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

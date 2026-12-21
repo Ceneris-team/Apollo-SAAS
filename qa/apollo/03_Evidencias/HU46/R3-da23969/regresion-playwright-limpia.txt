@@ -1,0 +1,25 @@
+
+Running 8 tests using 1 worker
+
+  ok 1 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_consulta.spec.cjs:4:3 › CP-834 · abre el video en solo_consulta (23.6s)
+  ok 2 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_consulta.spec.cjs:4:3 › CP-834 · abre el video en aprobado (19.6s)
+Progreso en primera pausa: 2.98 Completa: false
+Pregunta 1 y pregunta 2 después de entrar: [ true, false ]
+Cierre HTTP 201 nota 16 aprobada true
+  ok 3 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:3:1 › CP-827 a CP-830, CP-833 y CP-834 · pausa, repaso, recarga, nota y curso aprobado (49.1s)
+iPhone simulado: {
+  second: 2.99,
+  paused: true,
+  controls: false,
+  fullscreen: false,
+  width: 332
+}
+  ok 4 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:73:1 › CP-836 · iPhone 15 simulado con Chromium, tarjeta debajo y respuesta táctil (16.9s)
+Ancho real del video: 1150 px, umbral: 896
+  ok 5 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:100:1 › CP-836 · tarjeta superpuesta en el reproductor expandido (12.8s)
+  ok 6 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_flujo.spec.cjs:125:1 › CP-827 · salida de pantalla completa estándar al aparecer la primera pregunta (57.7s)
+  ok 7 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_suplemento.spec.cjs:3:1 › CP-830 · repaso desde la pregunta anterior y recuperación de conexión (19.8s)
+Umbral: 896 px. Debajo: 732.21875 px. Superpuesta: 896.609375 px.
+  ok 8 ..\..\qa\apollo\_local\hu46-r3\qa_hu46_temas.spec.cjs:3:1 › CP-836 · límites de 56rem y temas claro y oscuro (6.7s)
+
+  8 passed (4.7m)

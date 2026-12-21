@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+Motor: webkit 27.2
+Pantalla completa nativa (webkitEnterFullscreen): function, admitida: false
+En la pregunta: {
+  second: 2.98,
+  paused: true,
+  controls: false,
+  fullscreen: false,
+  width: 332
+}
+Tras forzar la reproducción sin responder: {
+  second: 2.98,
+  paused: true,
+  controls: false,
+  fullscreen: false,
+  width: 332
+}
+Continúa tras responder: {
+  second: 3.92,
+  paused: false,
+  controls: true,
+  fullscreen: false,
+  width: 332
+}
+  ok 1 ..\..\qa\apollo\_local\hu46-r3\webkit\qa_hu46_webkit.spec.cjs:5:1 › CP-837 · iPhone 15 simulado con WebKit: pausa, explicación, reintento y continuación (10.4s)
+
+  1 passed (11.1s)

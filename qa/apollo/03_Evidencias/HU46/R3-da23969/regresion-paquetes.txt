@@ -1,0 +1,405 @@
+
+   • turbo 2.11.13
+   • Packages in scope: //, @apollo/game-templates, @apollo/infra, @apollo/schemas, @apollo/shared, @apollo/ui, @apollo/worker
+   • Running test, lint in 7 packages
+   • Remote caching disabled
+
+@apollo/infra:test: cache miss, executing 990e3b216ebcff10
+@apollo/schemas:lint: cache hit, replaying logs 0f554231ab4de00d
+@apollo/schemas:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/schemas:test: cache hit, replaying logs 19d5c5ceedd27fd0
+@apollo/schemas:test: $ pnpm run build && node --test dist/schemas.test.js dist/salidas-ia.test.js
+@apollo/schemas:test: $ tsc -p tsconfig.json
+@apollo/schemas:test: ✔ HU-36, HU-38 y HU-39: la autoría exige las cantidades y el reloj definidos en Jira (10.4078ms)
+@apollo/schemas:test: ✔ los esquemas atómicos recortan texto y rechazan valores fuera de límites (1.1293ms)
+@apollo/schemas:test: ✔ la cápsula de teoría valida sus preguntas, escenarios y referencia de origen (1.4743ms)
+@apollo/schemas:test: ✔ JuegoSchema discrimina y valida las cinco variantes (1.4269ms)
+@apollo/schemas:test: ✔ clasificación exige de 2 a 4 columnas y de 4 a 12 tarjetas (0.9506ms)
+@apollo/schemas:test: ✔ clasificación señala el ID exacto de la tarjeta con columna inexistente (0.3804ms)
+@apollo/schemas:test: ✔ orden admite pasos desordenados y exige posiciones únicas y correlativas (0.6757ms)
+@apollo/schemas:test: ✔ emparejar discrimina texto e imagen y comprueba el número de pares (0.975ms)
+@apollo/schemas:test: ✔ rechaza una columna vacía, pares repetidos y escenarios sin decisiones (0.7093ms)
+@apollo/schemas:test: ✔ emparejar rechaza piezas repetidas de forma independiente aunque sus IDs sean distintos (1.0244ms)
+@apollo/schemas:test: ✔ escenario exige dos opciones desde el propio inicio aunque un nodo posterior tenga dos (0.2772ms)
+@apollo/schemas:test: ✔ contratos versionados rechazan piezas duplicadas y clasificación sin asignar todas las columnas (1.4108ms)
+@apollo/schemas:test: ✔ CP-374: cada defecto activa el reintento y bloquea la persistencia tras dos salidas inválidas (2.534ms)
+@apollo/schemas:test: ✔ verdadero o falso valida los límites de afirmaciones y del temporizador (0.4831ms)
+@apollo/schemas:test: ✔ escenario señala el nodo inicial y los destinos que falten (0.2405ms)
+@apollo/schemas:test: ✔ escenario rechaza ciclos, nodos desconectados y ramas de cuatro niveles (0.3454ms)
+@apollo/schemas:test: ✔ generarValidado devuelve el juego en el primer intento válido (0.3969ms)
+@apollo/schemas:test: ✔ generarValidado envía la ruta del error al reintentar (0.4599ms)
+@apollo/schemas:test: ✔ generarValidado reintenta una vez ante JSON inválido y aborta antes del guardado (0.3589ms)
+@apollo/schemas:test: ✔ generarValidado propaga errores del proveedor sin reintentarlos como errores de contenido (0.2301ms)
+@apollo/schemas:test: ✔ generarValidado valida esquemas de capacitación y cápsula con Zod y limpia bloques Markdown (0.8656ms)
+@apollo/schemas:test: ✔ el paquete HU-23 solo admite preguntas de opción única (0.7246ms)
+@apollo/schemas:test: ✔ APO-394: las 6 plantillas comparten el mismo contrato entre worker, API y motor (5.4597ms)
+@apollo/schemas:test: ✔ HU-27: decisión exige 2-4 opciones y consecuencias para cada opción (3.6546ms)
+@apollo/schemas:test: ✔ los juegos de selección solo envían opciones públicas y corrigen contra los IDs privados (4.5144ms)
+@apollo/schemas:test: ✔ DEF-80: los cuatro formatos de HU-37 rechazan cantidades inválidas en español (1.9409ms)
+@apollo/schemas:test: ✔ DEF-80: los errores de formato y los reintentos del worker están en español (2.4576ms)
+@apollo/schemas:test: ✔ corrige orden correcto, incorrecto y parcial y devuelve cada fallo (0.6926ms)
+@apollo/schemas:test: ✔ rechaza respuestas incompletas o con identificadores ajenos o repetidos (0.3048ms)
+@apollo/schemas:test: ✔ mezcla el orden público y conserva solo id, texto e ícono opcional (0.6342ms)
+@apollo/schemas:test: ✔ DEF-166/DEF-185: el escenario conserva el orden de las situaciones y se reproduce sin consecuencias (3.4571ms)
+@apollo/schemas:test: ✔ el documento requiere la última página registrada y no tiene errores por elemento (0.8651ms)
+@apollo/schemas:test: ✔ job schema validates versioned messages and rejects unknown envelope fields (0.8959ms)
+@apollo/schemas:test: ✔ training input trims required text and defaults the minimum grade (0.4228ms)
+@apollo/schemas:test: ✔ HT-10 (DEF-55): el JSON Schema del mensaje acepta y rechaza lo mismo que Zod (40.4653ms)
+@apollo/schemas:test: ✔ HT-10 (DEF-55): job-message.schema.json es la misma definición publicada (1.9325ms)
+@apollo/schemas:test: ℹ tests 36
+@apollo/schemas:test: ℹ suites 0
+@apollo/schemas:test: ℹ pass 36
+@apollo/schemas:test: ℹ fail 0
+@apollo/schemas:test: ℹ cancelled 0
+@apollo/schemas:test: ℹ skipped 0
+@apollo/schemas:test: ℹ todo 0
+@apollo/schemas:test: ℹ duration_ms 336.1345
+@apollo/ui:lint: cache hit, replaying logs 21414e866040c5ce
+@apollo/ui:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/schemas:build: cache hit, replaying logs afa1daef8e9bad99
+@apollo/schemas:build: $ tsc -p tsconfig.json
+@apollo/infra:lint: cache hit, replaying logs 11d185772f638d9f
+@apollo/infra:lint: $ eslint src test --config ../../eslint.config.mjs
+@apollo/game-templates:lint: cache hit, replaying logs 83d5b431cb009a09
+@apollo/game-templates:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/shared:lint: cache hit, replaying logs 94fbd2bb55139631
+@apollo/shared:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/worker:lint: cache hit, replaying logs 4a468dc1d13c3375
+@apollo/worker:lint: $ eslint src --config ../../eslint.config.mjs
+@apollo/game-templates:test: cache hit, replaying logs f24b728c016ecf8c
+@apollo/game-templates:test: $ pnpm run build && node --test dist/game-templates.test.js
+@apollo/game-templates:test: $ tsc -p tsconfig.json
+@apollo/game-templates:test: ✔ expone los seis contratos del motor con identificadores y versiones únicas (1.3711ms)
+@apollo/game-templates:test: ✔ aplica el umbral sin perder precisión decimal y respeta la finalización (1.4196ms)
+@apollo/game-templates:test: ℹ tests 2
+@apollo/game-templates:test: ℹ suites 0
+@apollo/game-templates:test: ℹ pass 2
+@apollo/game-templates:test: ℹ fail 0
+@apollo/game-templates:test: ℹ cancelled 0
+@apollo/game-templates:test: ℹ skipped 0
+@apollo/game-templates:test: ℹ todo 0
+@apollo/game-templates:test: ℹ duration_ms 233.4339
+@apollo/worker:test: cache hit, replaying logs d27c1cda7af329ce
+@apollo/worker:test: $ pnpm run build && node --test dist/worker-runtime.test.js dist/generar-examen.test.js
+@apollo/worker:test: $ tsc -p tsconfig.json
+@apollo/worker:test: ✔ ensambla los cinco juegos válidos en el orden del plan y confirma el trabajo (7.041ms)
+@apollo/worker:test: ✔ reintenta únicamente el bloque clasificacion con el error de validación (2.763ms)
+@apollo/worker:test: ✔ reintenta únicamente el bloque orden con el error de validación (1.6193ms)
+@apollo/worker:test: ✔ reintenta únicamente el bloque emparejar con el error de validación (1.4011ms)
+@apollo/worker:test: ✔ reintenta únicamente el bloque verdadero_falso con el error de validación (1.2555ms)
+@apollo/worker:test: ✔ reintenta únicamente el bloque escenario con el error de validación (3.0684ms)
+@apollo/worker:test: ✔ registra el fallo definitivo después de dos respuestas inválidas y no guarda un examen parcial (1.3143ms)
+@apollo/worker:test: ✔ rechaza un tipo de juego distinto al solicitado aunque el objeto sea válido (1.3123ms)
+@apollo/worker:test: ✔ propaga una falla de proveedor sin guardar resultado ni confirmar el mensaje (1.332ms)
+@apollo/worker:test: ✔ reintenta un contrato de plantilla inválido y entrega el mismo JSON que consume el cliente (2.8677ms)
+@apollo/worker:test: ✔ exige explicaciones cuando se pide contenido para publicar y corregir (1.1159ms)
+@apollo/worker:test: ✔ valida el contrato versionado de classify_blocks (2.2972ms)
+@apollo/worker:test: ✔ valida el contrato versionado de match_pairs (1.5671ms)
+@apollo/worker:test: ✔ valida el contrato versionado de true_false (2.515ms)
+@apollo/worker:test: ✔ valida el contrato versionado de decision_scenario (1.3435ms)
+@apollo/worker:test: ✔ dispatches a message to its registered worker handler (1.3463ms)
+@apollo/worker:test: ✔ acknowledges a message only after its handler succeeds (1.5683ms)
+@apollo/worker:test: ✔ does not acknowledge a message if its handler fails (0.9407ms)
+@apollo/worker:test: ℹ tests 18
+@apollo/worker:test: ℹ suites 0
+@apollo/worker:test: ℹ pass 18
+@apollo/worker:test: ℹ fail 0
+@apollo/worker:test: ℹ cancelled 0
+@apollo/worker:test: ℹ skipped 0
+@apollo/worker:test: ℹ todo 0
+@apollo/worker:test: ℹ duration_ms 220.7709
+@apollo/infra:test: $ pnpm run build && node --test dist/test/infra.test.js
+@apollo/infra:test: $ tsc -p tsconfig.json
+@apollo/infra:test: ✖ configura el proveedor de IA y su secreto en la API y en el worker (27561.4527ms)
+@apollo/infra:test: ✖ creates public, private application, and isolated database subnet tiers (20180.1ms)
+@apollo/infra:test: ✖ keeps RDS private and configures S3 and the SQS dead-letter policy (21706.8221ms)
+@apollo/infra:test: ✖ HT-24 provisions a private encrypted identity bucket with HTTPS and scoped API access (19903.693ms)
+@apollo/infra:test: ✖ runs API and worker tasks privately behind CloudFront and a public load balancer (20409.6661ms)
+@apollo/infra:test: ✖ rewrites SPA routes without changing API error responses (21090.9259ms)
+@apollo/infra:test: ✖ HT-12 protects the media origin with CloudFront signed cookies (21184.5254ms)
+@apollo/infra:test: ✖ isolates dev, qa, and prod resources and enables production backups (18462.1819ms)
+@apollo/infra:test: ✖ HT-25: alerts the team when more than 2% of API responses are 5xx in 5 minutes (17030.0803ms)
+@apollo/infra:test: ✖ HT-25: counts structured worker error logs and alerts on repeated failures (15984.6472ms)
+@apollo/infra:test: ✖ HT-25: passes the Sentry DSN and environment to the API and worker only when configured (15188.9407ms)
+@apollo/infra:test: ✖ HT-10 (DEF-56): support can read and redrive the dead-letter queue (18968.1746ms)
+@apollo/infra:test: ✖ HT-10 (DEF-56/57): alerts on the dead-letter queue and lets the worker reconcile it (16229.9828ms)
+@apollo/infra:test: ℹ tests 13
+@apollo/infra:test: ℹ suites 0
+@apollo/infra:test: ℹ pass 0
+@apollo/infra:test: ℹ fail 13
+@apollo/infra:test: ℹ cancelled 0
+@apollo/infra:test: ℹ skipped 0
+@apollo/infra:test: ℹ todo 0
+@apollo/infra:test: ℹ duration_ms 255808.2805
+@apollo/infra:test: 
+@apollo/infra:test: ✖ failing tests:
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:28:1
+@apollo/infra:test: ✖ configura el proveedor de IA y su secreto en la API y en el worker (27561.4527ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.out8sXa9i\asset.67d4823ec996fa82ee48a35190d19f1e7ff82f596e49668e066f5308d2e3e095.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.out8sXa9i\\asset.67d4823ec996fa82ee48a35190d19f1e7ff82f596e49668e066f5308d2e3e095.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:47:1
+@apollo/infra:test: ✖ creates public, private application, and isolated database subnet tiers (20180.1ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outuHdc7J\asset.67d4823ec996fa82ee48a35190d19f1e7ff82f596e49668e066f5308d2e3e095.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outuHdc7J\\asset.67d4823ec996fa82ee48a35190d19f1e7ff82f596e49668e066f5308d2e3e095.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:55:1
+@apollo/infra:test: ✖ keeps RDS private and configures S3 and the SQS dead-letter policy (21706.8221ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outqnj5Q7\asset.3298b1c4404f9277f9b9e9a4d9755e55ac8df9ec5187cdbcff6ce7845f4c5177.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outqnj5Q7\\asset.3298b1c4404f9277f9b9e9a4d9755e55ac8df9ec5187cdbcff6ce7845f4c5177.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:81:1
+@apollo/infra:test: ✖ HT-24 provisions a private encrypted identity bucket with HTTPS and scoped API access (19903.693ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.out6Em7iE\asset.3298b1c4404f9277f9b9e9a4d9755e55ac8df9ec5187cdbcff6ce7845f4c5177.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.out6Em7iE\\asset.3298b1c4404f9277f9b9e9a4d9755e55ac8df9ec5187cdbcff6ce7845f4c5177.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:144:1
+@apollo/infra:test: ✖ runs API and worker tasks privately behind CloudFront and a public load balancer (20409.6661ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outd5zQdD\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outd5zQdD\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:239:1
+@apollo/infra:test: ✖ rewrites SPA routes without changing API error responses (21090.9259ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outoHWLQn\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outoHWLQn\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:262:1
+@apollo/infra:test: ✖ HT-12 protects the media origin with CloudFront signed cookies (21184.5254ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.out71hELH\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.out71hELH\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:318:1
+@apollo/infra:test: ✖ isolates dev, qa, and prod resources and enables production backups (18462.1819ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outX6xqhp\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outX6xqhp\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:350:1
+@apollo/infra:test: ✖ HT-25: alerts the team when more than 2% of API responses are 5xx in 5 minutes (17030.0803ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outp0WpBh\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outp0WpBh\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:383:1
+@apollo/infra:test: ✖ HT-25: counts structured worker error logs and alerts on repeated failures (15984.6472ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outSsv7kY\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outSsv7kY\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:406:1
+@apollo/infra:test: ✖ HT-25: passes the Sentry DSN and environment to the API and worker only when configured (15188.9407ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outuFmsm5\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outuFmsm5\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:429:1
+@apollo/infra:test: ✖ HT-10 (DEF-56): support can read and redrive the dead-letter queue (18968.1746ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outhlxw3Q\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outhlxw3Q\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: 
+@apollo/infra:test: test at dist\test\infra.test.js:449:1
+@apollo/infra:test: ✖ HT-10 (DEF-56/57): alerts on the dead-letter queue and lets the worker reconcile it (16229.9828ms)
+@apollo/infra:test:   Error: EPERM: operation not permitted, symlink '..\..\..\..\03_Evidencias\HT11\R1-052a443' -> 'C:\Users\Elliot\AppData\Local\Temp\cdk.outk9F8vf\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\qa\apollo\_trabajo\APO-365_r1_diff\03_Evidencias\HT11\R1-052a443'
+@apollo/infra:test:       at Object.symlinkSync (node:fs:1937:11)
+@apollo/infra:test:       at Object.symlinkSync (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\private\perf.js:1:778)
+@apollo/infra:test:       at Object.onSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\copy.js:1:2913)
+@apollo/infra:test:       at visitSymlink (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:3809)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2474)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935)
+@apollo/infra:test:       at walk (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2532)
+@apollo/infra:test:       at visitDirectory (C:\Proyectos\APOLO\Apollo-SAAS\node_modules\.pnpm\aws-cdk-lib@2.278.0_constructs@10.8.1\node_modules\aws-cdk-lib\core\lib\fs\utils.js:1:2935) {
+@apollo/infra:test:     errno: -4048,
+@apollo/infra:test:     code: 'EPERM',
+@apollo/infra:test:     syscall: 'symlink',
+@apollo/infra:test:     path: '..\\..\\..\\..\\03_Evidencias\\HT11\\R1-052a443',
+@apollo/infra:test:     dest: 'C:\\Users\\Elliot\\AppData\\Local\\Temp\\cdk.outk9F8vf\\asset.8e08bfb731b2af5754274e0699b814cfa0391d96d25803a46e7e6f9581a1b0ed.tmp\\qa\\apollo\\_trabajo\\APO-365_r1_diff\\03_Evidencias\\HT11\\R1-052a443'
+@apollo/infra:test:   }
+@apollo/infra:test: [ELIFECYCLE] Test failed. See above for more details.
+@apollo/infra#test:  ERROR  command (C:\Proyectos\APOLO\Apollo-SAAS\infra\cdk) C:\Users\Elliot\AppData\Local\Temp\claude\s\867656422069\scratchpad\shims\pnpm.CMD run test exited (1)
+
+ Tasks:    10 successful, 11 total
+Cached:    10 cached, 11 total
+  Time:    4m26.343s 
+Failed:    @apollo/infra#test
+
+ ERROR  run failed: command  exited (1)
+paquetes=1

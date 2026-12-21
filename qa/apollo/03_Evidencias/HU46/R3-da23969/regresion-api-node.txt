@@ -1,0 +1,52 @@
+✔ las tres huellas distinguen los finales de línea (5.7046ms)
+✔ coincidencia exacta: APLICADA (0.6839ms)
+✔ solo cambian los finales de línea: APLICADA_SOLO_EOL (0.6663ms)
+✔ el SQL cambió de verdad: APLICADA_SQL_MODIFICADO (0.4757ms)
+✔ sin fila en la base: PENDIENTE (0.9471ms)
+✔ sin finished_at: FALLIDA (0.4332ms)
+✔ con rolled_back_at: REVERTIDA (0.4145ms)
+✔ registrada en la base pero sin archivo en el repositorio (0.2909ms)
+✔ revisar() cruza repositorio e historial y ordena por nombre (26.9ms)
+✔ cadenaDeConexion prefiere DATABASE_URL y arma la URL con DB_* (0.9853ms)
+✔ escenario C: carpeta sin migration.sql y sin fila en la base (0.5437ms)
+✔ escenario D: carpeta sin migration.sql con fila aplicada en la base (0.4319ms)
+✔ escenario D: una fila fallida manda sobre el SQL que falta (0.2643ms)
+✔ escenario D: una fila revertida manda sobre el SQL que falta (0.2772ms)
+✔ revisar() distingue carpeta sin SQL de fila sin carpeta en la misma pasada (0.8218ms)
+✔ leerMigraciones() informa la carpeta sin migration.sql sin reventar (14.2228ms)
+✔ el modo estricto cubre todo hallazgo que impide desplegar con confianza (0.3888ms)
+✔ una migración aplicada o pendiente no es un hallazgo (0.3745ms)
+✔ sin consultar la base solo son hallazgos los del repositorio (0.3503ms)
+✔ leerHistorial solo emite consultas de lectura y cierra la conexión (2.2791ms)
+✔ leerHistorial avisa cuando la base no tiene _prisma_migrations (0.4682ms)
+✔ leerHistorial cierra la conexión aunque la consulta falle (1.6723ms)
+✔ leerHistorial propaga el fallo de conexión (0.459ms)
+✔ PDF con flujo XRef (objetos comprimidos): mismas páginas por partes (513.9109ms)
+✔ PDF con tabla xref clásica: mismas páginas por partes (19.5303ms)
+✔ PDF truncado o con startxref roto se rechaza sin leerlo entero (29.5188ms)
+✔ PPTX comprimido y sin comprimir: mismas diapositivas por partes (75.3197ms)
+✔ PPTX en ZIP64 (archivos de más de 4 GB) (18.4736ms)
+✔ PPTX con diapositivas faltantes o datos alterados se rechaza (30.1078ms)
+✔ un video grande dentro del PPTX no lo hace pasar por bomba ZIP (98.0691ms)
+✔ DEF-63: un PPTX pequeño que declara más de 2 GiB descomprimidos se rechaza en los dos caminos (13.2122ms)
+✔ PPT con flujo pequeño (mini FAT) y grande (FAT): igual que en memoria (38.4036ms)
+✔ PPT cifrado, truncado o que no es PPT se rechaza por partes (21.0007ms)
+✔ extrae páginas de un PDF real (59.2357ms)
+✔ rechaza texto renombrado a PDF (6.9369ms)
+✔ rechaza un PDF truncado aunque conserve su cabecera (6.537ms)
+✔ rechaza texto renombrado a PPT (7.174ms)
+✔ rechaza un ZIP que no es una presentación PPTX (19.5746ms)
+✔ genera cuatro anchos WebP (con 5120, DEF-42), vista previa y texto por página (5542.115ms)
+✔ DEF-42: sin presupuesto para la pasada densa, el documento sale con los anchos de siempre (2199.2065ms)
+✔ DEF-42: el corte es por página, no por documento: las primeras traen la de 5120 px (5658.1732ms)
+✔ rechaza un PDF dañado con un mensaje claro (39.7555ms)
+✔ informa si falta LibreOffice para convertir presentaciones (33.3103ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14357.804
+node=0
