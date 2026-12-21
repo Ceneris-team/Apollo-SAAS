@@ -1,0 +1,4 @@
+$ curl http://localhost:5350/  → 200
+$ curl http://localhost:3150/api/  → 200
+$ POST /api/auth/login hu50.admin (qa-hu50-a) → 200
+$ API log: Nest application successfully started

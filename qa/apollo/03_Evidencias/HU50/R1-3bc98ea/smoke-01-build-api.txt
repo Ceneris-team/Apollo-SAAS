@@ -1,0 +1,6 @@
+$ git rev-parse --short origin/dev  -> 3bc98ea
+$ prisma generate
+✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 751ms
+$ pnpm --filter api build
+$ nest build
+exit=0

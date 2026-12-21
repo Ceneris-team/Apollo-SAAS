@@ -1,0 +1,10 @@
+$ eslint --config ../../eslint.config.mjs (api: src/usuarios src/capacitaciones/asignaciones src/mis-capacitaciones)
+OK · 0 problemas
+
+$ eslint --config ../../eslint.config.mjs (client: features/admin/usuarios, MatrizPuestosPage, features/trabajador)
+OK · 0 problemas
+
+$ nest build (api, tsc) → ver smoke-01-build-api.txt: exit 0
+
+$ tsc -p tsconfig.app.json --noEmit (client)
+OK · sin errores de tipos

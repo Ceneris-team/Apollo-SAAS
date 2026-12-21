@@ -1,0 +1,10 @@
+$ pnpm --filter api test:rls  (jest --runInBand --testRegex=rls.integration.test.ts, RLS_TEST_DATABASE_URL=rol qa_rls_hu50 sin BYPASSRLS)
+(node:4004) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4004) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+
+Test Suites: 6 passed, 6 total
+Tests:       28 passed, 28 total
+Snapshots:   0 total
+Time:        22.525 s
+Ran all test suites.

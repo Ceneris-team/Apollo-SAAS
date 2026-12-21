@@ -1,0 +1,396 @@
+{
+  "matriz": {
+    "capacitaciones": [
+      {
+        "id": "50500000-0000-4000-8000-000000000041",
+        "titulo": "QA HU50 Bloqueo y etiquetado"
+      },
+      {
+        "id": "50500000-0000-4000-8000-000000000047",
+        "titulo": "QA HU50 Curso sin puesto"
+      },
+      {
+        "id": "50500000-0000-4000-8000-000000000045",
+        "titulo": "QA HU50 Izaje de cargas"
+      },
+      {
+        "id": "50500000-0000-4000-8000-000000000044",
+        "titulo": "QA HU50 Trabajo eléctrico seguro"
+      },
+      {
+        "id": "50500000-0000-4000-8000-000000000042",
+        "titulo": "QA HU50 Uso de EPP"
+      }
+    ],
+    "puestos": [
+      {
+        "id": "50500000-0000-4000-8000-000000000033",
+        "nombre": "Almacenero",
+        "area": "Operaciones",
+        "disponible": true,
+        "obligatorias": [],
+        "fechasLimite": {}
+      },
+      {
+        "id": "50500000-0000-4000-8000-000000000032",
+        "nombre": "Electricista",
+        "area": "Mantenimiento",
+        "disponible": true,
+        "obligatorias": [
+          "50500000-0000-4000-8000-000000000044"
+        ],
+        "fechasLimite": {
+          "50500000-0000-4000-8000-000000000044": "2026-12-10"
+        }
+      },
+      {
+        "id": "50500000-0000-4000-8000-000000000034",
+        "nombre": "Mecánico",
+        "area": "Mantenimiento",
+        "disponible": true,
+        "obligatorias": [
+          "50500000-0000-4000-8000-000000000045"
+        ],
+        "fechasLimite": {
+          "50500000-0000-4000-8000-000000000045": "2027-01-31"
+        }
+      },
+      {
+        "id": "50500000-0000-4000-8000-000000000031",
+        "nombre": "Operario de planta",
+        "area": "Operaciones",
+        "disponible": true,
+        "obligatorias": [
+          "50500000-0000-4000-8000-000000000041",
+          "50500000-0000-4000-8000-000000000042"
+        ],
+        "fechasLimite": {
+          "50500000-0000-4000-8000-000000000041": null,
+          "50500000-0000-4000-8000-000000000042": "2027-03-31"
+        }
+      }
+    ]
+  },
+  "altaOperario": {
+    "status": 201,
+    "body": {
+      "usuario": {
+        "id": "202a2c81-35a6-417e-a7b6-28910bc924bd",
+        "nombres": "Trabajador",
+        "apellidos": "Nuevo QA",
+        "usuario": "hu50.nuevo.operario",
+        "email": null,
+        "tipoDocumento": "DNI",
+        "numeroDocumento": "50584178",
+        "rol": "TRABAJADOR",
+        "activo": true,
+        "debeCambiarPassword": true,
+        "creadoEn": "2026-12-21T16:47:54.764Z",
+        "sede": {
+          "id": "50500000-0000-4000-8000-000000000011",
+          "nombre": "Sede Principal QA"
+        },
+        "area": {
+          "id": "50500000-0000-4000-8000-000000000021",
+          "nombre": "Operaciones"
+        },
+        "puesto": {
+          "id": "50500000-0000-4000-8000-000000000031",
+          "nombre": "Operario de planta"
+        }
+      },
+      "passwordTemporal": "***"
+    }
+  },
+  "misCapsOperario": {
+    "trabajador": {
+      "nombres": "Trabajador",
+      "puesto": "Operario de planta"
+    },
+    "hoy": "2026-12-21",
+    "sinPuesto": false,
+    "resumen": {
+      "total": 2,
+      "pendientes": 2,
+      "enCurso": 0,
+      "sinIntentos": 0,
+      "aprobadas": 0,
+      "soloConsulta": 0,
+      "proximoVencimiento": {
+        "id": "50500000-0000-4000-8000-000000000042",
+        "titulo": "QA HU50 Uso de EPP",
+        "diasRestantes": 100
+      }
+    },
+    "continuarId": null,
+    "capacitaciones": [
+      {
+        "id": "50500000-0000-4000-8000-000000000042",
+        "titulo": "QA HU50 Uso de EPP",
+        "descripcion": "Curso QA HU-50 para validar la asignación automática por puesto",
+        "categoria": "Seguridad",
+        "duracionMinutos": 20,
+        "estado": "PENDIENTE",
+        "avance": {
+          "porcentaje": 0,
+          "completadas": 0,
+          "total": 0
+        },
+        "nota": {
+          "mejor": null,
+          "minima": 11,
+          "intentosUsados": 0,
+          "intentosMaximos": 3,
+          "intentosRestantes": 3
+        },
+        "fechaLimite": "2027-03-31",
+        "diasRestantes": 100,
+        "urgencia": null,
+        "aprobadoEn": null,
+        "historial": false,
+        "obligatoria": true,
+        "soloConsulta": false
+      },
+      {
+        "id": "50500000-0000-4000-8000-000000000041",
+        "titulo": "QA HU50 Bloqueo y etiquetado",
+        "descripcion": "Curso QA HU-50 para validar la asignación automática por puesto",
+        "categoria": "Seguridad",
+        "duracionMinutos": 20,
+        "estado": "PENDIENTE",
+        "avance": {
+          "porcentaje": 0,
+          "completadas": 0,
+          "total": 0
+        },
+        "nota": {
+          "mejor": null,
+          "minima": 11,
+          "intentosUsados": 0,
+          "intentosMaximos": 3,
+          "intentosRestantes": 3
+        },
+        "fechaLimite": null,
+        "diasRestantes": null,
+        "urgencia": null,
+        "aprobadoEn": null,
+        "historial": false,
+        "obligatoria": true,
+        "soloConsulta": false
+      }
+    ]
+  },
+  "misCapsAlmacenero": {
+    "trabajador": {
+      "nombres": "Trabajador",
+      "puesto": "Almacenero"
+    },
+    "hoy": "2026-12-21",
+    "sinPuesto": false,
+    "resumen": {
+      "total": 0,
+      "pendientes": 0,
+      "enCurso": 0,
+      "sinIntentos": 0,
+      "aprobadas": 0,
+      "soloConsulta": 0,
+      "proximoVencimiento": null
+    },
+    "continuarId": null,
+    "capacitaciones": []
+  },
+  "misCapsElectricista": {
+    "trabajador": {
+      "nombres": "Trabajador",
+      "puesto": "Electricista"
+    },
+    "hoy": "2026-12-21",
+    "sinPuesto": false,
+    "resumen": {
+      "total": 1,
+      "pendientes": 1,
+      "enCurso": 0,
+      "sinIntentos": 0,
+      "aprobadas": 0,
+      "soloConsulta": 0,
+      "proximoVencimiento": {
+        "id": "50500000-0000-4000-8000-000000000044",
+        "titulo": "QA HU50 Trabajo eléctrico seguro",
+        "diasRestantes": -11
+      }
+    },
+    "continuarId": null,
+    "capacitaciones": [
+      {
+        "id": "50500000-0000-4000-8000-000000000044",
+        "titulo": "QA HU50 Trabajo eléctrico seguro",
+        "descripcion": "Curso QA HU-50 para validar la asignación automática por puesto",
+        "categoria": "Seguridad",
+        "duracionMinutos": 20,
+        "estado": "PENDIENTE",
+        "avance": {
+          "porcentaje": 0,
+          "completadas": 0,
+          "total": 0
+        },
+        "nota": {
+          "mejor": null,
+          "minima": 11,
+          "intentosUsados": 0,
+          "intentosMaximos": 3,
+          "intentosRestantes": 3
+        },
+        "fechaLimite": "2026-12-10",
+        "diasRestantes": -11,
+        "urgencia": "VENCIDA",
+        "aprobadoEn": null,
+        "historial": false,
+        "obligatoria": true,
+        "soloConsulta": false
+      }
+    ]
+  },
+  "misCapsSupervisor": {
+    "status": 403,
+    "body": {
+      "message": "No tienes permiso para realizar esta acción",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "bordesAlta": {
+    "sinPuesto": {
+      "status": 400,
+      "body": {
+        "message": [
+          "Selecciona un puesto"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    "inactivo": {
+      "status": 400,
+      "body": {
+        "message": "El puesto seleccionado está inactivo y no admite usuarios nuevos",
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    "ajeno": {
+      "status": 400,
+      "body": {
+        "message": "El puesto seleccionado no existe en tu empresa",
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    }
+  },
+  "cargaCA2": {
+    "status": 200,
+    "body": {
+      "totalFilas": 6,
+      "creados": 4,
+      "omitidos": 0,
+      "conError": 2,
+      "noCreadas": [
+        {
+          "fila": 7,
+          "estado": "ERROR",
+          "motivo": "El puesto «Puesto inactivo QA» está inactivo",
+          "nombres": "Excel",
+          "apellidos": "Puesto Inactivo",
+          "numeroDocumento": "50584228"
+        },
+        {
+          "fila": 8,
+          "estado": "ERROR",
+          "motivo": "El puesto «Soldador» no existe en tu empresa",
+          "nombres": "Excel",
+          "apellidos": "Puesto Inexistente",
+          "numeroDocumento": "50584238"
+        }
+      ],
+      "reporte": "***",
+      "contrasenas": {
+        "archivo": "***",
+        "clave": "***"
+      }
+    }
+  },
+  "misCapsExcel": {
+    "hu50.xls.op1": {
+      "puesto": "Operario de planta",
+      "titulos": [
+        "QA HU50 Bloqueo y etiquetado",
+        "QA HU50 Uso de EPP"
+      ]
+    },
+    "hu50.xls.op2": {
+      "puesto": "Operario de planta",
+      "titulos": [
+        "QA HU50 Bloqueo y etiquetado",
+        "QA HU50 Uso de EPP"
+      ]
+    },
+    "hu50.xls.mec": {
+      "puesto": "Mecánico",
+      "titulos": [
+        "QA HU50 Izaje de cargas"
+      ]
+    },
+    "hu50.xls.ele": {
+      "puesto": "Electricista",
+      "titulos": [
+        "QA HU50 Trabajo eléctrico seguro"
+      ]
+    }
+  },
+  "misCapsEmpresaB": {
+    "trabajador": {
+      "nombres": "Trabajador",
+      "puesto": "Operario de planta"
+    },
+    "hoy": "2026-12-21",
+    "sinPuesto": false,
+    "resumen": {
+      "total": 1,
+      "pendientes": 1,
+      "enCurso": 0,
+      "sinIntentos": 0,
+      "aprobadas": 0,
+      "soloConsulta": 0,
+      "proximoVencimiento": null
+    },
+    "continuarId": null,
+    "capacitaciones": [
+      {
+        "id": "50500000-0000-4000-8000-000000000046",
+        "titulo": "QA HU50 Curso solo empresa B",
+        "descripcion": "Curso QA HU-50 para validar la asignación automática por puesto",
+        "categoria": "Seguridad",
+        "duracionMinutos": 20,
+        "estado": "PENDIENTE",
+        "avance": {
+          "porcentaje": 0,
+          "completadas": 0,
+          "total": 0
+        },
+        "nota": {
+          "mejor": null,
+          "minima": 11,
+          "intentosUsados": 0,
+          "intentosMaximos": 3,
+          "intentosRestantes": 3
+        },
+        "fechaLimite": null,
+        "diasRestantes": null,
+        "urgencia": null,
+        "aprobadoEn": null,
+        "historial": false,
+        "obligatoria": true,
+        "soloConsulta": false
+      }
+    ]
+  }
+}
