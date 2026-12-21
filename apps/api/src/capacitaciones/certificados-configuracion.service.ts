@@ -31,24 +31,38 @@ function esErrorDeReferencia(error: unknown) {
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2003';
 }
 
+function validarTextoFirma({ nombre, cargo }: Partial<DatosFirma>) {
+  if (nombre && /\p{Cc}/u.test(nombre))
+    throw new BadRequestException('El nombre del firmante contiene caracteres de control.');
+  if (cargo && /\p{Cc}/u.test(cargo))
+    throw new BadRequestException('El cargo del firmante contiene caracteres de control.');
+}
+
 async function normalizarImagen(archivo: Express.Multer.File) {
   if (archivo.buffer.length > FIRMA_CATALOGO_MAX_BYTES)
     throw new BadRequestException('La imagen de la firma no puede superar los 2 MB.');
+  let png: Buffer | undefined;
+  let tieneTrazo = false;
   try {
     const imagen = sharp(archivo.buffer, { limitInputPixels: 8_000_000, failOn: 'warning' });
     const { format } = await imagen.metadata();
     if (format === 'png' || format === 'jpeg') {
-      const png = await imagen
+      png = await imagen
         .rotate()
         .resize(480, 180, { fit: 'inside', withoutEnlargement: true })
         .png()
         .toBuffer();
-      return Uint8Array.from(png);
+      // Evalúa la firma normalizada sobre el fondo blanco del PDF.
+      const visible = await sharp(png).flatten({ background: 'white' }).toBuffer();
+      const { channels } = await sharp(visible).stats();
+      tieneTrazo = channels.some(({ min, max }) => max - min >= 16);
     }
   } catch {
     throw new BadRequestException('La imagen de la firma es inválida o demasiado grande.');
   }
-  throw new BadRequestException('Selecciona una imagen PNG o JPG.');
+  if (!png) throw new BadRequestException('Selecciona una imagen PNG o JPG.');
+  if (!tieneTrazo) throw new BadRequestException('La imagen debe tener un trazo de firma visible.');
+  return Uint8Array.from(png);
 }
 
 @Injectable()
@@ -90,6 +104,7 @@ export class CertificadosConfiguracionService {
     archivo?: Express.Multer.File,
   ) {
     const empresaId = this.empresa(sesion, empresa);
+    validarTextoFirma(datos);
     if (!datos.cargo.trim()) throw new BadRequestException('Ingresa el cargo del firmante.');
     if (!archivo) throw new BadRequestException('Adjunta la imagen de la firma.');
     if (!(await this.db.empresa.findUnique({ where: { id: empresaId }, select: { id: true } })))
@@ -109,6 +124,7 @@ export class CertificadosConfiguracionService {
     archivo?: Express.Multer.File,
   ) {
     const empresaId = this.empresa(sesion, empresa);
+    validarTextoFirma(datos);
     if (datos.nombre === undefined && datos.cargo === undefined && !archivo) {
       throw new BadRequestException('Ingresa un cambio para guardar la firma.');
     }

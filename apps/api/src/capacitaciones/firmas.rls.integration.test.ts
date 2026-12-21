@@ -101,8 +101,13 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
       });
     }
     imagen = await sharp({
-      create: { width: 1000, height: 500, background: 'navy', channels: 3 },
+      create: { width: 1000, height: 500, background: 'white', channels: 3 },
     })
+      .composite([
+        {
+          input: { create: { width: 400, height: 25, background: 'navy', channels: 3 } },
+        },
+      ])
       .jpeg()
       .toBuffer();
   });
@@ -177,7 +182,14 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
     await admin.patch(ruta).field('cargo', '  ').expect(400);
     expect((await admin.get(ruta + '/imagen').expect(200)).body).toEqual(original.body);
 
-    const nueva = await sharp({ create: { width: 70, height: 35, channels: 3, background: 'red' } })
+    const nueva = await sharp({
+      create: { width: 70, height: 35, channels: 4, background: '#00000000' },
+    })
+      .composite([
+        {
+          input: { create: { width: 40, height: 4, channels: 4, background: 'red' } },
+        },
+      ])
       .png()
       .toBuffer();
     await admin.patch(ruta).attach('imagen', nueva, 'nueva.png').expect(200);
@@ -194,6 +206,54 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
     await admin.patch(ruta).send({}).expect(400);
     await admin.delete(ruta).expect(204);
     await admin.get(ruta + '/imagen').expect(404);
+  });
+
+  it('rechaza imágenes sin un trazo visible al crear y al reemplazar una firma', async () => {
+    const admin = await ingresar();
+    const { body: firma } = await publicarFirma(admin, 'Ana Pérez').expect(201);
+    const ruta = rutasFirmas + '/' + firma.id;
+    const original = await admin.get(ruta + '/imagen').expect(200);
+
+    for (const background of ['white', '#10203000', '#10203004', 'navy']) {
+      const vacia = await sharp({ create: { width: 80, height: 40, channels: 4, background } })
+        .png()
+        .toBuffer();
+      const alta = await admin
+        .post(rutasFirmas)
+        .field('nombre', 'Firma vacía')
+        .field('cargo', 'Gerencia')
+        .attach('imagen', vacia, 'vacia.png')
+        .expect(400);
+      expect(alta.body.message).toBe('La imagen debe tener un trazo de firma visible.');
+      const reemplazo = await admin.patch(ruta).attach('imagen', vacia, 'vacia.png').expect(400);
+      expect(reemplazo.body.message).toBe(alta.body.message);
+    }
+
+    const { body: catalogo } = await admin.get(rutasFirmas).expect(200);
+    expect(catalogo.map(({ id }: { id: string }) => id)).toEqual([firma.id]);
+    expect((await admin.get(ruta + '/imagen').expect(200)).body).toEqual(original.body);
+    await admin.delete(ruta).expect(204);
+  });
+
+  it('rechaza un carácter nulo en el nombre o el cargo sin modificar el catálogo', async () => {
+    const admin = await ingresar();
+    const alta = await publicarFirma(admin, 'Ana\u0000 Pérez').expect(400);
+    expect(alta.body.message).toBe('El nombre del firmante contiene caracteres de control.');
+    expect((await admin.get(rutasFirmas).expect(200)).body).toHaveLength(0);
+
+    const { body: firma } = await publicarFirma(admin, 'Ana Pérez').expect(201);
+    const ruta = rutasFirmas + '/' + firma.id;
+    for (const campo of ['nombre', 'cargo'] as const) {
+      const edicion = await admin.patch(ruta).field(campo, 'Texto\u0000 inválido').expect(400);
+      expect(edicion.body.message).toBe(`El ${campo} del firmante contiene caracteres de control.`);
+    }
+    expect((await admin.get(rutasFirmas).expect(200)).body).toContainEqual({
+      id: firma.id,
+      nombre: 'Ana Pérez',
+      cargo: 'Coordinación',
+      cursos: 0,
+    });
+    await admin.delete(ruta).expect(204);
   });
 
   it('aísla los catálogos y limita la asignación a dos firmas sin limitar el catálogo', async () => {
