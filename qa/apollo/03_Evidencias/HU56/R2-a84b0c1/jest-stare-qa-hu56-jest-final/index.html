@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">9 passed, 11 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU56\\R2-a84b0c1\\jest-stare-qa-hu56-jest-final&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-256 R2 · qa-hu56-jest-final&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-256 R2 · qa-hu56-jest-final&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 2,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 9,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 11,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797885289393,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r2\\qa_hu56_r2_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 190,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-725 DEF-138 · una alta, selección de empresa y curso, mismo ID&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-725 DEF-138 · una alta, selección de empresa y curso, mismo ID&quot;,
+          &quot;startAt&quot;: 1797885290183
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 80197,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {}
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: PDF 202{\&quot;estado\&quot;:\&quot;ERROR\&quot;}\n    at Object.pdf (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r2\\qa_hu56_lib.cjs:23:216)\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r2\\qa_hu56_r2_api.test.cjs:5:388)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-727 DEF-138 · el PDF usa la firma del mismo catálogo, empresa y curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-727 DEF-138 · el PDF usa la firma del mismo catálogo, empresa y curso&quot;,
+          &quot;startAt&quot;: 1797885290374
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 135,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 DEF-139 · cargo obligatorio \&quot;\&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-728 DEF-139 · cargo obligatorio \&quot;\&quot;&quot;,
+          &quot;startAt&quot;: 1797885370599
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 96,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 DEF-139 · cargo obligatorio \&quot;   \&quot;&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-728 DEF-139 · cargo obligatorio \&quot;   \&quot;&quot;,
+          &quot;startAt&quot;: 1797885370734
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 82,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 DEF-139 · cargo obligatorio undefined&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-728 DEF-139 · cargo obligatorio undefined&quot;,
+          &quot;startAt&quot;: 1797885370830
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 64,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 DEF-139 · imagen obligatoria&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-728 DEF-139 · imagen obligatoria&quot;,
+          &quot;startAt&quot;: 1797885370912
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 896,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 DEF-139 · histórico incompleto no asignable, se corrige y se asigna&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-728 DEF-139 · histórico incompleto no asignable, se corrige y se asigna&quot;,
+          &quot;startAt&quot;: 1797885370976
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 380,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 DEF-139 · archivo de firma y límite 2 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-729 DEF-139 · archivo de firma y límite 2 MB&quot;,
+          &quot;startAt&quot;: 1797885371872
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 472,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-735 DEF-140 · restricciones de BD para empresa y curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-735 DEF-140 · restricciones de BD para empresa y curso&quot;,
+          &quot;startAt&quot;: 1797885372252
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 1687,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-736 DEF-141 · 12 PUT concurrentes empresa y curso, selección completa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-736 DEF-141 · 12 PUT concurrentes empresa y curso, selección completa&quot;,
+          &quot;startAt&quot;: 1797885372724
+        },
+        {
+          &quot;ancestorTitles&quot;: [],
+          &quot;duration&quot;: 99,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 500,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 500&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 500\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r2\\qa_hu56_r2_api.test.cjs:12:209)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-742 DEF-141 · nombre con carácter NUL, error en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;CP-742 DEF-141 · nombre con carácter NUL, error en español&quot;,
+          &quot;startAt&quot;: 1797885374411
+        }
+      ],
+      &quot;numPassingTests&quot;: 9,
+      &quot;numFailingTests&quot;: 2,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-727 DEF-138 · el PDF usa la firma del mismo catálogo, empresa y curso\n\n    PDF 202{\&quot;estado\&quot;:\&quot;ERROR\&quot;}\n\n      21 | const certificado&#x3D;async codigo&#x3D;&gt;(await sql(&#39;select * from certificados where codigo&#x3D;$1&#39;,[codigo]))[0]\n      22 | &#x2F;** Espera el PDF real, lo guarda y devuelve su texto y sus imágenes. *&#x2F;\n    &gt; 23 | async function pdf(u,codigo,nombre){ let r; for(let i&#x3D;0;i&lt;75;i++){ r&#x3D;await pedir(u,&#39;GET&#39;,&#x60;&#x2F;certificados&#x2F;${codigo}&#x2F;pdf&#x60;); if(r.status&#x3D;&#x3D;&#x3D;200) break; await new Promise(z&#x3D;&gt;setTimeout(z,1000)) } if(r.status!&#x3D;&#x3D;200) throw new Error(&#39;PDF &#39;+r.status+JSON.stringify(r.cuerpo)); return leerPdf(r.buf,nombre) }\n         |                                                                                                                                                                                                                        ^\n      24 | function leerPdf(buf,nombre){ const d&#x3D;path.resolve(__dirname,&#39;.&#x2F;&#x2F;pdf&#39;); fs.mkdirSync(d,{recursive:true}); const f&#x3D;&#x60;${d}&#x2F;${nombre}.pdf&#x60;; fs.writeFileSync(f,buf); const texto&#x3D;execFileSync(&#39;pdftotext&#39;,[&#39;-enc&#39;,&#39;UTF-8&#39;,&#39;-layout&#39;,f,&#39;-&#39;],{encoding:&#39;utf8&#39;}).replace(&#x2F;\\s+&#x2F;g,&#39; &#39;).normalize(&#39;NFC&#39;); const imagenes&#x3D;execFileSync(&#39;pdfimages&#39;,[&#39;-list&#39;,f],{encoding:&#39;utf8&#39;}).split(&#39;\\n&#39;).slice(2).filter(l&#x3D;&gt;&#x2F; image &#x2F;.test(l)).length; return {buf,texto,imagenes,archivo:f} }\n      25 | module.exports&#x3D;{id,num,real,ses,pedir,sql,sharp,trazo,form,crear,catalogo,asignar,asignadas,subir,predeterminar,predeterminados,finalizar,certificado,pdf,leerPdf,sec,API}\n      26 |\n\n      at Object.pdf (qa_hu56_lib.cjs:23:216)\n      at Object.&lt;anonymous&gt; (qa_hu56_r2_api.test.cjs:5:388)\n\n  ● CP-742 DEF-141 · nombre con carácter NUL, error en español\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 500\n\n      10 | test(&#39;CP-735 DEF-140 · restricciones de BD para empresa y curso&#39;,async()&#x3D;&gt;{await L.predeterminar(A,[F.rosa,F.luis]);await L.asignar(A,404,[F.rosa,F.luis]);await expect(L.sql(&#39;insert into firmantes_certificado(id,empresa_id,orden,firma_id,actualizado_por_id) values(gen_random_uuid(),$1,3,$2,$3)&#39;,[L.id(1),F.eva,L.id(100)])).rejects.toThrow(&#x2F;orden_check&#x2F;);await expect(L.sql(&#39;insert into firmas_capacitacion(empresa_id,capacitacion_id,firma_id,orden) values($1,$2,$3,3)&#39;,[L.id(1),L.id(404),F.eva])).rejects.toThrow(&#x2F;orden_check&#x2F;);expect(await L.predeterminados()).toEqual([F.rosa,F.luis])});\n      11 | test(&#39;CP-736 DEF-141 · 12 PUT concurrentes empresa y curso, selección completa&#39;,async()&#x3D;&gt;{const listas&#x3D;[[F.rosa,F.luis],[F.luis,F.eva],[F.eva,F.rosa]];const r&#x3D;await Promise.all(Array.from({length:12},(_,i)&#x3D;&gt;L.predeterminar(A,listas[i%3])));const final&#x3D;await L.predeterminados();console.log(&#39;Empresa&#39;,r.map(x&#x3D;&gt;x.status).join(&#39; &#39;),&#39;final&#39;,final);expect(r.map(x&#x3D;&gt;x.status)).toEqual(Array(12).fill(200));expect(listas).toContainEqual(final);const c&#x3D;await Promise.all(Array.from({length:12},(_,i)&#x3D;&gt;L.asignar(A,406,listas[i%3])));expect(c.map(x&#x3D;&gt;x.status)).toEqual(Array(12).fill(200));expect(listas).toContainEqual(await L.asignadas(406))});\n    &gt; 12 | test(&#39;CP-742 DEF-141 · nombre con carácter NUL, error en español&#39;,async()&#x3D;&gt;{const r&#x3D;await L.crear(A,&#39;Nulo\\u0000QA&#39;,&#39;Cargo&#39;,await L.trazo(&#39;Nulo&#39;));console.log(&#39;NUL&#39;,r.status,r.cuerpo.message);expect(r.status).toBe(400);expect(r.cuerpo.message).not.toMatch(&#x2F;internal server error&#x2F;i)});\n         |                                                                                                                                                                                                                 ^\n      13 |\n      14 |\n      15 |\n\n      at Object.&lt;anonymous&gt; (qa_hu56_r2_api.test.cjs:12:209)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797885289485,
+        &quot;end&quot;: 1797885374522
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

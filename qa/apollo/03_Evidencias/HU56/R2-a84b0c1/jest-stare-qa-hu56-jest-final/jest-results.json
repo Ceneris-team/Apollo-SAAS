@@ -1,0 +1,253 @@
+{
+  "numFailedTestSuites": 1,
+  "numFailedTests": 2,
+  "numPassedTestSuites": 0,
+  "numPassedTests": 9,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 11,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1797885289393,
+  "success": false,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r2\\qa_hu56_r2_api.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [],
+          "duration": 190,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-725 DEF-138 · una alta, selección de empresa y curso, mismo ID",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-725 DEF-138 · una alta, selección de empresa y curso, mismo ID",
+          "startAt": 1797885290183
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 80197,
+          "failing": false,
+          "failureDetails": [
+            {}
+          ],
+          "failureMessages": [
+            "Error: PDF 202{\"estado\":\"ERROR\"}\n    at Object.pdf (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r2\\qa_hu56_lib.cjs:23:216)\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r2\\qa_hu56_r2_api.test.cjs:5:388)"
+          ],
+          "fullName": "CP-727 DEF-138 · el PDF usa la firma del mismo catálogo, empresa y curso",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "CP-727 DEF-138 · el PDF usa la firma del mismo catálogo, empresa y curso",
+          "startAt": 1797885290374
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 135,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 DEF-139 · cargo obligatorio \"\"",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-728 DEF-139 · cargo obligatorio \"\"",
+          "startAt": 1797885370599
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 96,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 DEF-139 · cargo obligatorio \"   \"",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-728 DEF-139 · cargo obligatorio \"   \"",
+          "startAt": 1797885370734
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 82,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 DEF-139 · cargo obligatorio undefined",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-728 DEF-139 · cargo obligatorio undefined",
+          "startAt": 1797885370830
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 64,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 DEF-139 · imagen obligatoria",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-728 DEF-139 · imagen obligatoria",
+          "startAt": 1797885370912
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 896,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 DEF-139 · histórico incompleto no asignable, se corrige y se asigna",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-728 DEF-139 · histórico incompleto no asignable, se corrige y se asigna",
+          "startAt": 1797885370976
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 380,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 DEF-139 · archivo de firma y límite 2 MB",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 6,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-729 DEF-139 · archivo de firma y límite 2 MB",
+          "startAt": 1797885371872
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 472,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-735 DEF-140 · restricciones de BD para empresa y curso",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-735 DEF-140 · restricciones de BD para empresa y curso",
+          "startAt": 1797885372252
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 1687,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-736 DEF-141 · 12 PUT concurrentes empresa y curso, selección completa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "CP-736 DEF-141 · 12 PUT concurrentes empresa y curso, selección completa",
+          "startAt": 1797885372724
+        },
+        {
+          "ancestorTitles": [],
+          "duration": 99,
+          "failing": false,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "actual": 500,
+                "expected": 400,
+                "message": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 400\nReceived: 500",
+                "name": "toBe",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 400\nReceived: 500\n    at Object.<anonymous> (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r2\\qa_hu56_r2_api.test.cjs:12:209)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)"
+          ],
+          "fullName": "CP-742 DEF-141 · nombre con carácter NUL, error en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "failed",
+          "title": "CP-742 DEF-141 · nombre con carácter NUL, error en español",
+          "startAt": 1797885374411
+        }
+      ],
+      "numPassingTests": 9,
+      "numFailingTests": 2,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "  ● CP-727 DEF-138 · el PDF usa la firma del mismo catálogo, empresa y curso\n\n    PDF 202{\"estado\":\"ERROR\"}\n\n      21 | const certificado=async codigo=>(await sql('select * from certificados where codigo=$1',[codigo]))[0]\n      22 | /** Espera el PDF real, lo guarda y devuelve su texto y sus imágenes. */\n    > 23 | async function pdf(u,codigo,nombre){ let r; for(let i=0;i<75;i++){ r=await pedir(u,'GET',`/certificados/${codigo}/pdf`); if(r.status===200) break; await new Promise(z=>setTimeout(z,1000)) } if(r.status!==200) throw new Error('PDF '+r.status+JSON.stringify(r.cuerpo)); return leerPdf(r.buf,nombre) }\n         |                                                                                                                                                                                                                        ^\n      24 | function leerPdf(buf,nombre){ const d=path.resolve(__dirname,'.//pdf'); fs.mkdirSync(d,{recursive:true}); const f=`${d}/${nombre}.pdf`; fs.writeFileSync(f,buf); const texto=execFileSync('pdftotext',['-enc','UTF-8','-layout',f,'-'],{encoding:'utf8'}).replace(/\\s+/g,' ').normalize('NFC'); const imagenes=execFileSync('pdfimages',['-list',f],{encoding:'utf8'}).split('\\n').slice(2).filter(l=>/ image /.test(l)).length; return {buf,texto,imagenes,archivo:f} }\n      25 | module.exports={id,num,real,ses,pedir,sql,sharp,trazo,form,crear,catalogo,asignar,asignadas,subir,predeterminar,predeterminados,finalizar,certificado,pdf,leerPdf,sec,API}\n      26 |\n\n      at Object.pdf (qa_hu56_lib.cjs:23:216)\n      at Object.<anonymous> (qa_hu56_r2_api.test.cjs:5:388)\n\n  ● CP-742 DEF-141 · nombre con carácter NUL, error en español\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 400\n    Received: 500\n\n      10 | test('CP-735 DEF-140 · restricciones de BD para empresa y curso',async()=>{await L.predeterminar(A,[F.rosa,F.luis]);await L.asignar(A,404,[F.rosa,F.luis]);await expect(L.sql('insert into firmantes_certificado(id,empresa_id,orden,firma_id,actualizado_por_id) values(gen_random_uuid(),$1,3,$2,$3)',[L.id(1),F.eva,L.id(100)])).rejects.toThrow(/orden_check/);await expect(L.sql('insert into firmas_capacitacion(empresa_id,capacitacion_id,firma_id,orden) values($1,$2,$3,3)',[L.id(1),L.id(404),F.eva])).rejects.toThrow(/orden_check/);expect(await L.predeterminados()).toEqual([F.rosa,F.luis])});\n      11 | test('CP-736 DEF-141 · 12 PUT concurrentes empresa y curso, selección completa',async()=>{const listas=[[F.rosa,F.luis],[F.luis,F.eva],[F.eva,F.rosa]];const r=await Promise.all(Array.from({length:12},(_,i)=>L.predeterminar(A,listas[i%3])));const final=await L.predeterminados();console.log('Empresa',r.map(x=>x.status).join(' '),'final',final);expect(r.map(x=>x.status)).toEqual(Array(12).fill(200));expect(listas).toContainEqual(final);const c=await Promise.all(Array.from({length:12},(_,i)=>L.asignar(A,406,listas[i%3])));expect(c.map(x=>x.status)).toEqual(Array(12).fill(200));expect(listas).toContainEqual(await L.asignadas(406))});\n    > 12 | test('CP-742 DEF-141 · nombre con carácter NUL, error en español',async()=>{const r=await L.crear(A,'Nulo\\u0000QA','Cargo',await L.trazo('Nulo'));console.log('NUL',r.status,r.cuerpo.message);expect(r.status).toBe(400);expect(r.cuerpo.message).not.toMatch(/internal server error/i)});\n         |                                                                                                                                                                                                                 ^\n      13 |\n      14 |\n      15 |\n\n      at Object.<anonymous> (qa_hu56_r2_api.test.cjs:12:209)\n",
+      "perfStats": {
+        "start": 1797885289485,
+        "end": 1797885374522
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}
