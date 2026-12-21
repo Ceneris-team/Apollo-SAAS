@@ -72,7 +72,7 @@ real ni el servidor.
 | 9   | Versión modificada sobre los mismos datos                                      | ✅ aplica y asigna «(duplicado 3)» sin tocar el registro más antiguo                                                      |
 | 10  | `pnpm --filter api test` (jest + `node --test`)                                | ✅ 78 suites, 1623 pruebas                                                                                                |
 | 11  | `pnpm --filter api test:rls` contra la base migrada, con rol restringido       | ✅ 6 suites, 28 pruebas (incluye `firmas.rls.integration.test.ts`, del PR #93)                                            |
-| 12  | `node --test scripts/checksums-migraciones.test.cjs`                           | ✅ 10 pruebas                                                                                                             |
+| 12  | `node --test scripts/checksums-migraciones.test.cjs`                           | ✅ 23 pruebas (10 iniciales + 13 de carpeta sin SQL, modo estricto y lectura de `_prisma_migrations`)                      |
 
 Detalle de la prueba 8, con los datos sembrados `Planta Lurin`, `Planta Lurín` y
 `Planta Lurin (duplicado 2)`:
@@ -101,14 +101,42 @@ tablas creadas por las migraciones nuevas.
 
 ## 4. Verificar un entorno
 
+### 4.1 Qué hace este diagnóstico y qué no
+
+Son cuatro operaciones distintas y conviene no confundirlas:
+
+| Operación                     | Herramienta                            | Qué hace                                                                                                              |
+| ----------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Diagnóstico de checksums**  | `scripts/checksums-migraciones.cjs`    | Compara el SQL del repositorio con `_prisma_migrations`. **Solo lee** la base y no toca ningún archivo. No aplica nada. |
+| **Estado de migraciones**     | `prisma migrate status`                | Pregunta a Prisma qué falta por aplicar. No compara el contenido del SQL contra lo registrado. Tampoco aplica nada.     |
+| **Aplicación de migraciones** | `pnpm db:deploy` (`prisma migrate deploy`) | **Escribe**: aplica las pendientes y registra filas nuevas en `_prisma_migrations`.                                 |
+| **Restauración de backup**    | `pg_restore`                           | **Escribe**: devuelve la base a un estado anterior. Es la única forma de deshacer una migración ya aplicada.            |
+
+El diagnóstico responde a «¿el SQL que tengo en el repositorio es el que se
+aplicó en esta base?». `migrate status` responde a «¿qué queda por aplicar?».
+Ninguno de los dos sustituye al otro: `migrate deploy` no valida checksums
+(sección 1), así que `migrate status` puede decir que todo está al día mientras
+un archivo cambió después de aplicarse.
+
+### 4.2 Ejecución
+
 ```powershell
 node apps/api/scripts/checksums-migraciones.cjs
 ```
 
 Usa `DATABASE_URL` o `DB_HOST`/`DB_PORT`/`DB_NAME`/`DB_USER`/`DB_PASSWORD`. Solo
-lee: nunca escribe en `_prisma_migrations`. Opciones: `--sin-bd` (solo huellas
-del repositorio), `--estricto` (termina con código 2 si hay hallazgos) y un
-texto suelto para filtrar por nombre.
+lee: emite únicamente `SELECT` y nunca escribe en `_prisma_migrations`. Opciones:
+
+- `--sin-bd`: solo las huellas del repositorio, sin conectarse. Sirve para
+  comparar a mano contra un checksum que te pasen, y para detectar los problemas
+  que se ven sin base (una carpeta sin `migration.sql`).
+- `--estricto`: termina con código 2 si hay hallazgos. Pensado para encadenarlo
+  en un despliegue automatizado.
+- Un texto suelto: filtra las migraciones cuyo nombre lo contenga.
+
+En Docker el comando es otro: ver la sección 4.5.
+
+### 4.3 Estados
 
 Estados y qué hacer con cada uno:
 
@@ -120,7 +148,128 @@ Estados y qué hacer con cada uno:
 | `PENDIENTE`               | Todavía no se aplicó en esa base.                | Se aplicará con `migrate deploy`.                                                                                                                                                                                                                                  |
 | `FALLIDA`                 | Quedó sin terminar.                              | **Bloquea el despliegue** (`P3009`). Hay que resolverla con `prisma migrate resolve` tras revisar qué quedó a medias.                                                                                                                                              |
 | `REVERTIDA`               | Marcada como revertida.                          | Revisar por qué y con quién.                                                                                                                                                                                                                                       |
-| `REGISTRADA_SIN_ARCHIVO`  | Está en la base pero no en el repositorio.       | Señal de que la base viene de otra rama o de que se borró una migración. Investigar antes de desplegar.                                                                                                                                                            |
+| `REGISTRADA_SIN_ARCHIVO`  | Está en la base y en el repositorio **no hay ni carpeta**. | Señal de que la base viene de otra rama o de que se borró una migración. Investigar antes de desplegar. Nunca se borra la fila para «arreglarlo».                                                                                                         |
+| `SIN_SQL_EN_REPOSITORIO`  | La **carpeta existe** en el repositorio pero le falta `migration.sql`, y la base no tiene fila. | Problema del repositorio, no del historial. Suele ser una carpeta creada a mano, una migración a medio generar o un `migration.sql` que no se llegó a confirmar. Recuperar el archivo (`git checkout`) o borrar la carpeta vacía. Si se despliega así, Prisma no aplicará nada para esa carpeta. |
+| `REGISTRADA_SIN_SQL`      | La **carpeta existe** pero sin `migration.sql`, y la base **sí** tiene la fila. | El archivo se perdió después de aplicarse: no hay con qué verificar el checksum registrado. Recuperarlo del historial de git (`git log --diff-filter=D --stat`) antes de desplegar. No se toca `_prisma_migrations`.                                     |
+
+### 4.4 Códigos de salida
+
+Para encadenar el diagnóstico en un despliegue automatizado:
+
+| Código | Cuándo                                                                                                                                                                                    |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`    | Sin hallazgos, o con hallazgos pero **sin** `--estricto` (el modo normal informa y no falla).                                                                                              |
+| `1`    | Error de ejecución: no hay migraciones, el filtro no coincide con ninguna, faltan las variables de conexión, no se pudo leer `_prisma_migrations` o un `migration.sql` no se pudo leer.     |
+| `2`    | `--estricto` y al menos un hallazgo.                                                                                                                                                       |
+
+Con `--estricto`, estos estados devuelven **2**:
+
+- `APLICADA_SQL_MODIFICADO` — el SQL cambió después de aplicarse.
+- `FALLIDA` — bloquea `migrate deploy` (`P3009`).
+- `REVERTIDA`
+- `REGISTRADA_SIN_ARCHIVO`
+- `SIN_SQL_EN_REPOSITORIO`
+- `REGISTRADA_SIN_SQL`
+
+Y estos devuelven **0**:
+
+- `APLICADA`
+- `APLICADA_SOLO_EOL` — `migrate deploy` no valida checksums, así que no
+  compromete el despliegue (sección 1).
+- `PENDIENTE` — **a propósito**: es el estado normal de toda migración nueva
+  antes de `migrate deploy`. Si fallara, el modo estricto frenaría cualquier
+  despliegue que traiga migraciones, que es justo lo que se quiere desplegar.
+  Para saber qué queda por aplicar está `migrate status` (sección 4.1); para que
+  no quede ninguna pendiente **después** de desplegar, la comprobación de la
+  sección 6.
+
+`--sin-bd --estricto` solo puede devolver 2 por los dos estados que se detectan
+sin base: `SIN_SQL_EN_REPOSITORIO` y `REGISTRADA_SIN_SQL`.
+
+### 4.5 Ejecución en Docker
+
+En el servidor las variables de PostgreSQL se inyectan por Compose (`env_file`
+apuntando a `apps/api/.env`), **no están en el entorno del host**. Por eso
+`node apps/api/scripts/checksums-migraciones.cjs` lanzado directamente en el
+servidor suele terminar con código 1 y «Falta DATABASE_URL (o
+DB_HOST/DB_PORT/…)»: el script no carga archivos `.env` por su cuenta. Hay que
+ejecutarlo dentro de un contenedor que ya las reciba.
+
+**Qué contenedor sirve.** No todos tienen el script. Según `apps/api/Dockerfile`:
+
+| Servicio  | Target del Dockerfile | ¿Tiene el script y `prisma/migrations/`?                                                                                                                       |
+| --------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `api`     | `runtime`             | **No.** De `scripts/` solo copia `inspeccionar-material.cjs` y `renderizar-diapositivas.mjs`, y no copia `prisma/`. Un `exec api node scripts/checksums-migraciones.cjs` falla con *Cannot find module*. |
+| `migrate` | `migrate`             | **Sí.** Sale de la etapa `build`, que copia `apps/api/` entera. `WORKDIR` es `/repo/apps/api`, así que las rutas relativas del comando funcionan tal cual.          |
+
+Por eso el diagnóstico va sobre `migrate`, **sobrescribiendo su comando** para
+que no ejecute el `pnpm db:deploy` que tiene por defecto:
+
+```bash
+docker compose -p apollo-dev -f docker-compose.server-dev.yml \
+  run --rm --no-deps migrate node scripts/checksums-migraciones.cjs --estricto
+```
+
+Y el modo sin base:
+
+```bash
+docker compose -p apollo-dev -f docker-compose.server-dev.yml \
+  run --rm --no-deps migrate node scripts/checksums-migraciones.cjs --sin-bd
+```
+
+Por qué cada parte:
+
+- `run … migrate node scripts/…` **reemplaza** el `CMD ["pnpm", "db:deploy"]` del
+  target `migrate`. Sin el comando al final, `run migrate` **aplicaría las
+  migraciones**. El comando nunca se omite.
+- `--no-deps` evita que Compose levante los servicios de los que dependa
+  `migrate` en el archivo del servidor (que no está versionado aquí). En
+  particular, **nunca uses `run` sobre `api`**: `api` declara
+  `depends_on: migrate / service_completed_successfully`, así que
+  `run api …` sin `--no-deps` ejecuta `db:deploy` antes de darte un *shell*. Es
+  la forma más fácil de aplicar migraciones sin querer.
+- `--rm` descarta el contenedor del diagnóstico al terminar.
+- El contenedor hereda el `env_file` del servicio, de donde salen las variables
+  de conexión. No hace falta pasar credenciales por la línea de comandos ni
+  mostrarlas.
+
+El servicio `api` tampoco sirve para `prisma migrate status`: la imagen
+`runtime` instala solo dependencias de producción (`pnpm install --prod`) y
+`prisma` es una dependencia de desarrollo, así que el CLI no está en esa imagen.
+`migrate status` va igualmente sobre `migrate`, y tampoco aplica nada:
+
+```bash
+docker compose -p apollo-dev -f docker-compose.server-dev.yml \
+  run --rm --no-deps migrate pnpm exec prisma migrate status
+```
+
+**Dos avisos importantes:**
+
+1. El `migrate` de `docker-compose.yml` fija
+   `DATABASE_URL: '${MIGRATION_DATABASE_URL:-}'`, y `environment` pisa al
+   `env_file`. Si `MIGRATION_DATABASE_URL` no está definida, `DATABASE_URL`
+   llega **vacía**; el script la ignora por estar vacía y cae a
+   `DB_HOST`/`DB_PORT`/… Si tampoco están, termina con código 1 y lo dice. Para
+   el diagnóstico, define `MIGRATION_DATABASE_URL` igual que para desplegar.
+2. La imagen lleva las migraciones **del commit con que se construyó**, no las
+   del checkout actual del servidor. Para la comprobación previa al despliegue
+   eso es lo correcto —se diagnostica exactamente el commit que se va a
+   desplegar—, pero hay que construir o traer la imagen de ese commit *antes* de
+   diagnosticar. Si lo que quieres es contrastar el checkout del host, móntalo
+   en solo lectura (`:ro`, para que el contenedor no pueda tocar los `.sql`
+   del servidor):
+
+   ```bash
+   # Desde la raíz del checkout del servidor.
+   docker compose -p apollo-dev -f docker-compose.server-dev.yml \
+     run --rm --no-deps \
+     -v "$PWD/apps/api/prisma/migrations:/repo/apps/api/prisma/migrations:ro" \
+     migrate node scripts/checksums-migraciones.cjs --estricto
+   ```
+
+`docker-compose.server-dev.yml` es la configuración local del servidor DEV y no
+está versionada en este repositorio; en otros entornos hay que sustituirla por
+el archivo de Compose que corresponda.
 
 ## 5. Finales de línea
 
@@ -143,10 +292,14 @@ Antes de desplegar:
 
 1. Actualizar el checkout del servidor a la rama y commit previstos.
 2. `node apps/api/scripts/checksums-migraciones.cjs --estricto` contra la base
-   del entorno. Un estado `FALLIDA` o `REGISTRADA_SIN_ARCHIVO` detiene el
-   despliegue hasta resolverlo; `APLICADA_SOLO_EOL` y
-   `APLICADA_SQL_MODIFICADO` solo requieren haber leído la sección 4.
-3. `prisma migrate status` para ver la lista de pendientes.
+   del entorno (en Docker, el comando de la sección 4.5). Si termina con código
+   2, el despliegue se detiene hasta revisar el hallazgo: `FALLIDA`,
+   `REGISTRADA_SIN_ARCHIVO`, `SIN_SQL_EN_REPOSITORIO` y `REGISTRADA_SIN_SQL`
+   hay que resolverlos; `APLICADA_SQL_MODIFICADO` requiere revisar el diff
+   según la sección 4.3 y dejar constancia de la decisión. `APLICADA_SOLO_EOL`
+   y `PENDIENTE` no frenan nada (sección 4.4).
+3. `prisma migrate status` para ver la lista de pendientes. Es otra pregunta
+   distinta de la del paso 2: ver la sección 4.1.
 4. Backup de la base **antes** de aplicar migraciones, y verificarlo con
    `pg_restore --list`.
 

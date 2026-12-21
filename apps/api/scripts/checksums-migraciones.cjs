@@ -27,16 +27,30 @@ const ESTADOS = {
   PENDIENTE: 'PENDIENTE',
   FALLIDA: 'FALLIDA',
   REVERTIDA: 'REVERTIDA',
+  // La fila está en _prisma_migrations y en el repositorio no hay ni carpeta.
   SIN_ARCHIVO: 'REGISTRADA_SIN_ARCHIVO',
+  // La carpeta está en el repositorio pero le falta migration.sql. Son dos
+  // problemas distintos del repositorio, no del historial, y por eso no se
+  // mezclan con REGISTRADA_SIN_ARCHIVO ni con una PENDIENTE normal.
+  SIN_SQL: 'SIN_SQL_EN_REPOSITORIO',
+  REGISTRADA_SIN_SQL: 'REGISTRADA_SIN_SQL',
 }
 
-// Estados que merecen atención humana antes de desplegar.
+// Estados que merecen atención humana antes de desplegar. PENDIENTE queda
+// fuera a propósito: es el estado normal de una migración nueva antes de
+// `migrate deploy`, y confundirla con un hallazgo haría que el modo estricto
+// fallara en todo despliegue que traiga migraciones.
 const ESTADOS_CON_HALLAZGO = new Set([
   ESTADOS.APLICADA_MODIFICADA,
   ESTADOS.FALLIDA,
   ESTADOS.REVERTIDA,
   ESTADOS.SIN_ARCHIVO,
+  ESTADOS.SIN_SQL,
+  ESTADOS.REGISTRADA_SIN_SQL,
 ])
+
+// Hallazgos que se detectan sin consultar la base: son del repositorio.
+const ESTADOS_CON_HALLAZGO_SIN_BD = new Set([ESTADOS.SIN_SQL, ESTADOS.REGISTRADA_SIN_SQL])
 
 const sha256 = (contenido) => createHash('sha256').update(contenido).digest('hex')
 const aLf = (texto) => texto.replace(/\r\n/g, '\n')
@@ -53,25 +67,56 @@ function calcularHuellas(crudo) {
 }
 
 /**
- * Clasifica una migración cruzando el archivo del repositorio con su fila de
- * _prisma_migrations. `archivo` es null si la fila no tiene archivo;
- * `registro` es null si la migración todavía no se aplicó.
+ * Clasifica una migración cruzando el repositorio con su fila de
+ * _prisma_migrations.
+ *
+ * `archivo` es null cuando en el repositorio no hay ni carpeta; es
+ * `{ nombre, huellas: null }` cuando la carpeta existe pero le falta
+ * migration.sql; y lleva `huellas` cuando se pudo leer el SQL. `registro` es
+ * null si la migración todavía no se aplicó en esa base.
+ *
+ * Se distinguen los cinco escenarios de docs/migraciones-checksum.md:
+ * carpeta + SQL sin fila (PENDIENTE), carpeta + SQL con fila (comparación de
+ * checksum), carpeta sin SQL y sin fila (SIN_SQL_EN_REPOSITORIO), carpeta sin
+ * SQL con fila (REGISTRADA_SIN_SQL) y fila sin carpeta
+ * (REGISTRADA_SIN_ARCHIVO).
  */
 function clasificar(archivo, registro) {
+  // Escenario E: ni carpeta ni archivo en el repositorio.
   if (!archivo)
     return {
       estado: ESTADOS.SIN_ARCHIVO,
-      detalle: 'figura aplicada pero no está en el repositorio',
+      detalle: 'figura en _prisma_migrations pero no está en el repositorio',
     }
-  if (!registro) return { estado: ESTADOS.PENDIENTE, detalle: 'todavía no se aplicó en esta base' }
-  if (registro.rolled_back_at)
+
+  // El historial de la base manda sobre lo que falte en el repositorio: una
+  // fallida bloquea `migrate deploy` (P3009) aunque además falte el SQL.
+  if (registro?.rolled_back_at)
     return { estado: ESTADOS.REVERTIDA, detalle: `revertida el ${registro.rolled_back_at}` }
-  if (!registro.finished_at)
+  if (registro && !registro.finished_at)
     return {
       estado: ESTADOS.FALLIDA,
       detalle: 'quedó sin terminar: migrate deploy no aplicará nada más',
     }
 
+  // Escenarios C y D: la carpeta existe, pero sin migration.sql no hay nada
+  // que comparar. No es una carpeta inexistente ni una pendiente normal.
+  if (!archivo.huellas)
+    return registro
+      ? {
+          estado: ESTADOS.REGISTRADA_SIN_SQL,
+          detalle:
+            'figura aplicada y la carpeta existe, pero no tiene migration.sql: no hay con qué verificar el checksum registrado',
+        }
+      : {
+          estado: ESTADOS.SIN_SQL,
+          detalle: 'la carpeta existe en el repositorio pero no tiene migration.sql',
+        }
+
+  // Escenario A: hay SQL y todavía no se aplicó.
+  if (!registro) return { estado: ESTADOS.PENDIENTE, detalle: 'todavía no se aplicó en esta base' }
+
+  // Escenario B: hay SQL y fila; decide la comparación de checksum.
   const { huellas } = archivo
   if (registro.checksum === huellas.disco)
     return { estado: ESTADOS.APLICADA, detalle: 'el archivo coincide con lo aplicado' }
@@ -106,8 +151,13 @@ function leerMigraciones(directorio) {
       const ruta = join(directorio, nombre, 'migration.sql')
       try {
         return { nombre, huellas: calcularHuellas(readFileSync(ruta)) }
-      } catch {
-        return { nombre, huellas: null, sinSql: true }
+      } catch (error) {
+        // Solo «no existe» significa carpeta sin SQL. Un error de permisos o de
+        // lectura se informa tal cual en vez de clasificarse mal como si el
+        // archivo no estuviera.
+        if (error.code === 'ENOENT' || error.code === 'EISDIR')
+          return { nombre, huellas: null, sinSql: true }
+        throw new Error(`No se pudo leer ${ruta}: ${error.message}`, { cause: error })
       }
     })
 }
@@ -115,12 +165,17 @@ function leerMigraciones(directorio) {
 /** Cruza repositorio e historial y devuelve una fila por migración. */
 function revisar(migraciones, registros) {
   const porNombre = new Map(registros.map((fila) => [fila.migration_name, fila]))
-  const filas = migraciones.map((archivo) => ({
-    nombre: archivo.nombre,
-    huellas: archivo.huellas,
-    registro: porNombre.get(archivo.nombre) ?? null,
-    ...clasificar(archivo.huellas ? archivo : null, porNombre.get(archivo.nombre) ?? null),
-  }))
+  const filas = migraciones.map((archivo) => {
+    // El archivo se pasa tal cual: anularlo cuando falta migration.sql hacía
+    // que una carpeta sin SQL se informara como REGISTRADA_SIN_ARCHIVO.
+    const registro = porNombre.get(archivo.nombre) ?? null
+    return {
+      nombre: archivo.nombre,
+      huellas: archivo.huellas ?? null,
+      registro,
+      ...clasificar(archivo, registro),
+    }
+  })
 
   const conocidas = new Set(migraciones.map((m) => m.nombre))
   for (const fila of registros) {
@@ -150,9 +205,18 @@ function cadenaDeConexion(entorno = process.env) {
   return url.toString()
 }
 
-async function leerHistorial(connectionString) {
+/** Cliente real de PostgreSQL; las pruebas inyectan uno falso. */
+function conectarPg(connectionString) {
   const { Client } = require('pg')
-  const client = new Client({ connectionString })
+  return new Client({ connectionString })
+}
+
+/**
+ * Lee _prisma_migrations. Solo emite SELECT: este script nunca escribe en el
+ * historial. La conexión se cierra en `finally` aunque la consulta falle.
+ */
+async function leerHistorial(connectionString, crearCliente = conectarPg) {
+  const client = crearCliente(connectionString)
   await client.connect()
   try {
     const existe = await client.query(
@@ -172,9 +236,13 @@ async function leerHistorial(connectionString) {
 function imprimir(filas, { conBase }) {
   const ancho = Math.max(...filas.map((f) => f.nombre.length), 10)
   for (const fila of filas) {
-    const etiqueta = conBase ? fila.estado : 'REPOSITORIO'
+    // Sin base no hay estado que informar, salvo los hallazgos que se ven solo
+    // con el repositorio: una carpeta sin migration.sql hay que mostrarla
+    // igual, no esconderla tras la etiqueta REPOSITORIO.
+    const esHallazgoDelRepo = ESTADOS_CON_HALLAZGO_SIN_BD.has(fila.estado)
+    const etiqueta = conBase || esHallazgoDelRepo ? fila.estado : 'REPOSITORIO'
     console.log(`${fila.nombre.padEnd(ancho)}  ${etiqueta}`)
-    if (conBase && fila.estado !== ESTADOS.APLICADA)
+    if ((conBase || esHallazgoDelRepo) && fila.estado !== ESTADOS.APLICADA)
       console.log(`${' '.repeat(ancho)}  └ ${fila.detalle}`)
     if (fila.huellas) {
       const { disco, lf, crlf } = fila.huellas
@@ -214,10 +282,19 @@ async function main() {
   }
 
   if (sinBase) {
-    imprimir(revisar(migraciones, []), { conBase: false })
+    const filas = revisar(migraciones, [])
+    imprimir(filas, { conBase: false })
     console.log(
       `\n${migraciones.length} migraciones en el repositorio. Sin consultar la base (--sin-bd).`,
     )
+    const hallazgos = filas.filter((fila) => ESTADOS_CON_HALLAZGO_SIN_BD.has(fila.estado))
+    if (hallazgos.length > 0) {
+      console.log('\nRevisar en el repositorio:')
+      for (const fila of hallazgos)
+        console.log(`  ${fila.nombre}: ${fila.estado} — ${fila.detalle}`)
+      console.log('\nQué hacer con cada estado: docs/migraciones-checksum.md')
+      if (estricto) process.exitCode = 2
+    }
     return
   }
 
@@ -239,12 +316,12 @@ async function main() {
     return
   }
 
-  if (historial.sinTabla) {
+  if (historial.sinTabla)
     console.log('La base no tiene _prisma_migrations: ninguna migración se aplicó todavía.')
-    imprimir(revisar(migraciones, []), { conBase: true })
-    return
-  }
 
+  // Sin tabla, el historial es una lista vacía: todas quedan PENDIENTE, pero el
+  // resumen y el modo estricto siguen corriendo para no perder los hallazgos
+  // que son del repositorio.
   const filas = revisar(migraciones, historial.registros)
   imprimir(filas, { conBase: true })
 
@@ -267,9 +344,12 @@ async function main() {
 module.exports = {
   ESTADOS,
   ESTADOS_CON_HALLAZGO,
+  ESTADOS_CON_HALLAZGO_SIN_BD,
   calcularHuellas,
   clasificar,
   revisar,
+  leerMigraciones,
+  leerHistorial,
   cadenaDeConexion,
 }
 
