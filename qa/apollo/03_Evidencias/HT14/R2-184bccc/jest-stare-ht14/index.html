@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">49 passed, 51 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT14\\R2-184bccc\\jest-stare-ht14&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-379 · HT-14 · Ronda 2&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-379 · HT-14 · Ronda 2&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 2,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 49,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 51,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797881415819,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht14_gateway.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-637 · CA1 · cambio de modelo por configuración&quot;
+          ],
+          &quot;duration&quot;: 683,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-637 · CA1 · cambio de modelo por configuración la nueva llamada usa el modelo nuevo y el registro lo guarda, sin recompilar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la nueva llamada usa el modelo nuevo y el registro lo guarda, sin recompilar&quot;,
+          &quot;startAt&quot;: 1797881420649
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-637 · CA1 · cambio de modelo por configuración&quot;
+          ],
+          &quot;duration&quot;: 962,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-637 · CA1 · cambio de modelo por configuración un flujo real (sugerir ficha) también toma el modelo nuevo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un flujo real (sugerir ficha) también toma el modelo nuevo&quot;,
+          &quot;startAt&quot;: 1797881421334
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-637 · CA1 · cambio de modelo por configuración&quot;
+          ],
+          &quot;duration&quot;: 149,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-637 · CA1 · cambio de modelo por configuración las tarifas nuevas se aplican a la llamada siguiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;las tarifas nuevas se aplican a la llamada siguiente&quot;,
+          &quot;startAt&quot;: 1797881422297
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-638 · Objetivo · cambio de proveedor&quot;
+          ],
+          &quot;duration&quot;: 208,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-638 · Objetivo · cambio de proveedor con un segundo adaptador registrado, el mismo flujo usa el otro proveedor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;con un segundo adaptador registrado, el mismo flujo usa el otro proveedor&quot;,
+          &quot;startAt&quot;: 1797881422447
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-638 · Objetivo · cambio de proveedor&quot;
+          ],
+          &quot;duration&quot;: 47,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-638 · Objetivo · cambio de proveedor un proveedor no registrado se rechaza con un mensaje claro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un proveedor no registrado se rechaza con un mensaje claro&quot;,
+          &quot;startAt&quot;: 1797881422655
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 62,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida sin modelo: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin modelo: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881422703
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 53,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida modelo en blanco: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;modelo en blanco: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881422766
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 43,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida sin precio de entrada: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin precio de entrada: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881422819
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida sin precio de salida: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin precio de salida: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881422863
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 33,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida sin precio de lectura de caché: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin precio de lectura de caché: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881422900
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 31,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida sin precio de escritura de caché: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin precio de escritura de caché: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881422934
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 42,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida precio negativo: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;precio negativo: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881422966
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida precio con coma: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;precio con coma: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881423008
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida precio de texto: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;precio de texto: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881423050
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida caché con valor raro: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;caché con valor raro: 503, sin llamar al modelo ni registrar&quot;,
+          &quot;startAt&quot;: 1797881423085
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-639 · configuración ausente o inválida&quot;
+          ],
+          &quot;duration&quot;: 151,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-639 · configuración ausente o inválida sin proveedor usa bedrock por defecto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin proveedor usa bedrock por defecto&quot;,
+          &quot;startAt&quot;: 1797881423118
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-640 · CA1 y CA2 · todos los flujos de IA pasan por el gateway&quot;
+          ],
+          &quot;duration&quot;: 764,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: {
+                  &quot;llamada&quot;: [
+                    &quot;directo:otro-modelo&quot;
+                  ],
+                  &quot;registros&quot;: 0
+                },
+                &quot;expected&quot;: {
+                  &quot;llamada&quot;: [
+                    &quot;bedrock:qa.modelo-1&quot;
+                  ],
+                  &quot;registros&quot;: 1
+                },
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n    \&quot;llamada\&quot;: Array [\n-     \&quot;bedrock:qa.modelo-1\&quot;,\n+     \&quot;directo:otro-modelo\&quot;,\n    ],\n-   \&quot;registros\&quot;: 1,\n+   \&quot;registros\&quot;: 0,\n  }&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n    \&quot;llamada\&quot;: Array [\n-     \&quot;bedrock:qa.modelo-1\&quot;,\n+     \&quot;directo:otro-modelo\&quot;,\n    ],\n-   \&quot;registros\&quot;: 1,\n+   \&quot;registros\&quot;: 0,\n  }\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht14_gateway.test.cjs:47:113)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-640 · CA1 y CA2 · todos los flujos de IA pasan por el gateway DEF-120 · con CAPACITACION_IA_URL configurada, la propuesta usa el modelo del gateway y registra el consumo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-120 · con CAPACITACION_IA_URL configurada, la propuesta usa el modelo del gateway y registra el consumo&quot;,
+          &quot;startAt&quot;: 1797881423270
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-641 · CA2 · registro en la base&quot;
+          ],
+          &quot;duration&quot;: 386,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-641 · CA2 · registro en la base guarda tokens, costo, empresa, capacitación, usuario, operación e id de la llamada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guarda tokens, costo, empresa, capacitación, usuario, operación e id de la llamada&quot;,
+          &quot;startAt&quot;: 1797881424051
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-642 · CA2 · costo sin caché&quot;
+          ],
+          &quot;duration&quot;: 91,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-642 · CA2 · costo sin caché 0 de entrada y 0 de salida &#x3D; 0.000000000000 USD&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;0 de entrada y 0 de salida &#x3D; 0.000000000000 USD&quot;,
+          &quot;startAt&quot;: 1797881424437
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-642 · CA2 · costo sin caché&quot;
+          ],
+          &quot;duration&quot;: 72,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-642 · CA2 · costo sin caché 1 de entrada y 0 de salida &#x3D; 0.000003000000 USD&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;1 de entrada y 0 de salida &#x3D; 0.000003000000 USD&quot;,
+          &quot;startAt&quot;: 1797881424528
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-642 · CA2 · costo sin caché&quot;
+          ],
+          &quot;duration&quot;: 98,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-642 · CA2 · costo sin caché 0 de entrada y 1 de salida &#x3D; 0.000015000000 USD&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;0 de entrada y 1 de salida &#x3D; 0.000015000000 USD&quot;,
+          &quot;startAt&quot;: 1797881424600
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-642 · CA2 · costo sin caché&quot;
+          ],
+          &quot;duration&quot;: 130,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-642 · CA2 · costo sin caché 1200 de entrada y 800 de salida &#x3D; 0.015600000000 USD&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;1200 de entrada y 800 de salida &#x3D; 0.015600000000 USD&quot;,
+          &quot;startAt&quot;: 1797881424698
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-642 · CA2 · costo sin caché&quot;
+          ],
+          &quot;duration&quot;: 121,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-642 · CA2 · costo sin caché 1000000 de entrada y 64000 de salida &#x3D; 3.960000000000 USD&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;1000000 de entrada y 64000 de salida &#x3D; 3.960000000000 USD&quot;,
+          &quot;startAt&quot;: 1797881424829
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-643 · CA2 · costo con caché según el contrato de AWS&quot;
+          ],
+          &quot;duration&quot;: 110,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-643 · CA2 · costo con caché según el contrato de AWS DEF-119 · lectura menor que la entrada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-119 · lectura menor que la entrada&quot;,
+          &quot;startAt&quot;: 1797881424950
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-643 · CA2 · costo con caché según el contrato de AWS&quot;
+          ],
+          &quot;duration&quot;: 289,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-643 · CA2 · costo con caché según el contrato de AWS DEF-119 · escritura mayor que la entrada (primera llamada)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-119 · escritura mayor que la entrada (primera llamada)&quot;,
+          &quot;startAt&quot;: 1797881425061
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-643 · CA2 · costo con caché según el contrato de AWS&quot;
+          ],
+          &quot;duration&quot;: 168,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-643 · CA2 · costo con caché según el contrato de AWS DEF-119 · lectura mayor que la entrada (reintento)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-119 · lectura mayor que la entrada (reintento)&quot;,
+          &quot;startAt&quot;: 1797881425350
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-643 · CA2 · costo con caché según el contrato de AWS&quot;
+          ],
+          &quot;duration&quot;: 2508,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-643 · CA2 · costo con caché según el contrato de AWS DEF-119 · flujo real: generar cápsulas con la caché activa (valor por defecto)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-119 · flujo real: generar cápsulas con la caché activa (valor por defecto)&quot;,
+          &quot;startAt&quot;: 1797881425518
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-643 · CA2 · costo con caché según el contrato de AWS&quot;
+          ],
+          &quot;duration&quot;: 1040,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-643 · CA2 · costo con caché según el contrato de AWS DEF-119 · flujo real: generar el paquete con la caché activa (valor por defecto)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-119 · flujo real: generar el paquete con la caché activa (valor por defecto)&quot;,
+          &quot;startAt&quot;: 1797881428026
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-644 · CA2 · cada flujo registra su capacitación&quot;
+          ],
+          &quot;duration&quot;: 1810,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-644 · CA2 · cada flujo registra su capacitación cápsulas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cápsulas&quot;,
+          &quot;startAt&quot;: 1797881429066
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-644 · CA2 · cada flujo registra su capacitación&quot;
+          ],
+          &quot;duration&quot;: 824,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-644 · CA2 · cada flujo registra su capacitación paquete&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;paquete&quot;,
+          &quot;startAt&quot;: 1797881430877
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-644 · CA2 · cada flujo registra su capacitación&quot;
+          ],
+          &quot;duration&quot;: 1617,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-644 · CA2 · cada flujo registra su capacitación regenerar pregunta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;regenerar pregunta&quot;,
+          &quot;startAt&quot;: 1797881431701
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-644 · CA2 · cada flujo registra su capacitación&quot;
+          ],
+          &quot;duration&quot;: 3044,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  null
+                ],
+                &quot;expected&quot;: [
+                  &quot;39c095ac-ee1a-4c61-aa14-1e320723b42d&quot;
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \&quot;39c095ac-ee1a-4c61-aa14-1e320723b42d\&quot;,\n+   null,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \&quot;39c095ac-ee1a-4c61-aa14-1e320723b42d\&quot;,\n+   null,\n  ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_ht14_gateway.test.cjs:73:330)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-644 · CA2 · cada flujo registra su capacitación DEF-121 · propuesta: tras crear la capacitación, su consumo queda vinculado a ella&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;DEF-121 · propuesta: tras crear la capacitación, su consumo queda vinculado a ella&quot;,
+          &quot;startAt&quot;: 1797881433318
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-644 · CA2 · cada flujo registra su capacitación&quot;
+          ],
+          &quot;duration&quot;: 249,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-644 · CA2 · cada flujo registra su capacitación sugerir ficha: registra empresa y usuario (aún no existe capacitación)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sugerir ficha: registra empresa y usuario (aún no existe capacitación)&quot;,
+          &quot;startAt&quot;: 1797881436363
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-645 · llamadas que fallan&quot;
+          ],
+          &quot;duration&quot;: 38,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-645 · llamadas que fallan límite del proveedor: error y ningún registro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;límite del proveedor: error y ningún registro&quot;,
+          &quot;startAt&quot;: 1797881436613
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-645 · llamadas que fallan&quot;
+          ],
+          &quot;duration&quot;: 2852,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-645 · llamadas que fallan espera agotada: corta a tiempo y no registra&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;espera agotada: corta a tiempo y no registra&quot;,
+          &quot;startAt&quot;: 1797881436651
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-645 · llamadas que fallan&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-645 · llamadas que fallan uso de tokens ausente: 502 y no entrega contenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;uso de tokens ausente: 502 y no entrega contenido&quot;,
+          &quot;startAt&quot;: 1797881439503
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-645 · llamadas que fallan&quot;
+          ],
+          &quot;duration&quot;: 28,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-645 · llamadas que fallan uso de tokens negativo: 502 y no entrega contenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;uso de tokens negativo: 502 y no entrega contenido&quot;,
+          &quot;startAt&quot;: 1797881439532
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-645 · llamadas que fallan&quot;
+          ],
+          &quot;duration&quot;: 23,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-645 · llamadas que fallan uso de tokens decimal: 502 y no entrega contenido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;uso de tokens decimal: 502 y no entrega contenido&quot;,
+          &quot;startAt&quot;: 1797881439560
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-645 · llamadas que fallan&quot;
+          ],
+          &quot;duration&quot;: 42,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-645 · llamadas que fallan si no se puede guardar el consumo, no entrega la respuesta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si no se puede guardar el consumo, no entrega la respuesta&quot;,
+          &quot;startAt&quot;: 1797881439584
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-646 · CA2 · reintentos por respuesta inválida&quot;
+          ],
+          &quot;duration&quot;: 419,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-646 · CA2 · reintentos por respuesta inválida cápsulas: dos llamadas, dos registros&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cápsulas: dos llamadas, dos registros&quot;,
+          &quot;startAt&quot;: 1797881439626
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-646 · CA2 · reintentos por respuesta inválida&quot;
+          ],
+          &quot;duration&quot;: 1501,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-646 · CA2 · reintentos por respuesta inválida DEF-122 · propuesta inválida: la corrección registra su consumo y termina&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-122 · propuesta inválida: la corrección registra su consumo y termina&quot;,
+          &quot;startAt&quot;: 1797881440045
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-647 · APO-382 · prompt caching&quot;
+          ],
+          &quot;duration&quot;: 39,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-647 · APO-382 · prompt caching AI_GATEWAY_PROMPT_CACHING&#x3D;undefined envía punto de caché: true&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;AI_GATEWAY_PROMPT_CACHING&#x3D;undefined envía punto de caché: true&quot;,
+          &quot;startAt&quot;: 1797881441546
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-647 · APO-382 · prompt caching&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-647 · APO-382 · prompt caching AI_GATEWAY_PROMPT_CACHING&#x3D;true envía punto de caché: true&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;AI_GATEWAY_PROMPT_CACHING&#x3D;true envía punto de caché: true&quot;,
+          &quot;startAt&quot;: 1797881441585
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-647 · APO-382 · prompt caching&quot;
+          ],
+          &quot;duration&quot;: 60,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-647 · APO-382 · prompt caching AI_GATEWAY_PROMPT_CACHING&#x3D; envía punto de caché: true&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;AI_GATEWAY_PROMPT_CACHING&#x3D; envía punto de caché: true&quot;,
+          &quot;startAt&quot;: 1797881441622
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-647 · APO-382 · prompt caching&quot;
+          ],
+          &quot;duration&quot;: 52,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-647 · APO-382 · prompt caching AI_GATEWAY_PROMPT_CACHING&#x3D;false envía punto de caché: false&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;AI_GATEWAY_PROMPT_CACHING&#x3D;false envía punto de caché: false&quot;,
+          &quot;startAt&quot;: 1797881441682
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-647 · APO-382 · prompt caching&quot;
+          ],
+          &quot;duration&quot;: 54,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-647 · APO-382 · prompt caching el segundo envío del mismo prefijo lee de la caché&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el segundo envío del mismo prefijo lee de la caché&quot;,
+          &quot;startAt&quot;: 1797881441734
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-647 · APO-382 · prompt caching&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-647 · APO-382 · prompt caching punto de caché inválido (5): 502 sin llamar al modelo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;punto de caché inválido (5): 502 sin llamar al modelo&quot;,
+          &quot;startAt&quot;: 1797881441789
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-647 · APO-382 · prompt caching&quot;
+          ],
+          &quot;duration&quot;: 11,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-647 · APO-382 · prompt caching punto de caché inválido (-1): 502 sin llamar al modelo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;punto de caché inválido (-1): 502 sin llamar al modelo&quot;,
+          &quot;startAt&quot;: 1797881441802
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-647 · APO-382 · prompt caching&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-647 · APO-382 · prompt caching punto de caché inválido (0.5): 502 sin llamar al modelo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;punto de caché inválido (0.5): 502 sin llamar al modelo&quot;,
+          &quot;startAt&quot;: 1797881441813
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-648 · aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 128,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-648 · aislamiento entre empresas cada empresa ve solo su consumo y sin contexto no se ve nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cada empresa ve solo su consumo y sin contexto no se ve nada&quot;,
+          &quot;startAt&quot;: 1797881441825
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-648 · aislamiento entre empresas&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-648 · aislamiento entre empresas no se puede registrar consumo a nombre de otra empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no se puede registrar consumo a nombre de otra empresa&quot;,
+          &quot;startAt&quot;: 1797881441953
+        }
+      ],
+      &quot;numPassingTests&quot;: 49,
+      &quot;numFailingTests&quot;: 2,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-640 · CA1 y CA2 · todos los flujos de IA pasan por el gateway › DEF-120 · con CAPACITACION_IA_URL configurada, la propuesta usa el modelo del gateway y registra el consumo\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n        \&quot;llamada\&quot;: Array [\n    -     \&quot;bedrock:qa.modelo-1\&quot;,\n    +     \&quot;directo:otro-modelo\&quot;,\n        ],\n    -   \&quot;registros\&quot;: 1,\n    +   \&quot;registros\&quot;: 0,\n      }\n\n      45 |   test(&#39;DEF-120 · con CAPACITACION_IA_URL configurada, la propuesta usa el modelo del gateway y registra el consumo&#39;, async () &#x3D;&gt; {\n      46 |     await config({ CAPACITACION_IA_URL: CTRL_IA + &#39;&#x2F;directo&#39;, CAPACITACION_IA_MODELO: &#39;otro-modelo&#39; }); const r &#x3D; await pide(&#39;propuestas-ia&#x2F;vista-previa&#39;, { tema: &#39;altura&#39; }); expect(r.s).toBe(200)\n    &gt; 47 |     expect({ llamada: (await llamadas()).map(l &#x3D;&gt; &#x60;${l.via}:${l.modelo}&#x60;), registros: (await filas()).length }).toEqual({ llamada: [&#39;bedrock:qa.modelo-1&#39;], registros: 1 })\n         |                                                                                                                 ^\n      48 |   })\n      49 | })\n      50 | describe(&#39;CP-641 · CA2 · registro en la base&#39;, () &#x3D;&gt; {\n\n      at Object.&lt;anonymous&gt; (qa_ht14_gateway.test.cjs:47:113)\n\n  ● CP-644 · CA2 · cada flujo registra su capacitación › DEF-121 · propuesta: tras crear la capacitación, su consumo queda vinculado a ella\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 1\n    + Received  + 1\n\n      Array [\n    -   \&quot;39c095ac-ee1a-4c61-aa14-1e320723b42d\&quot;,\n    +   null,\n      ]\n\n      71 |     const r &#x3D; await pide(&#x60;${x.c}&#x2F;preguntas&#x2F;${p.id}&#x2F;regenerar&#x60;, { version: c.v }); expect([r.s, r.j.message]).toEqual([201, undefined]); expect(await filas()).toMatchObject([{ capacitacion_id: x.c, operacion: &#39;REGENERAR_PREGUNTA&#39; }])\n      72 |   })\n    &gt; 73 |   test(&#39;DEF-121 · propuesta: tras crear la capacitación, su consumo queda vinculado a ella&#39;, async () &#x3D;&gt; { const v &#x3D; await pide(&#39;propuestas-ia&#x2F;vista-previa&#39;, { tema: &#39;altura&#39; }); expect(v.s).toBe(200); const r &#x3D; await validarPropuesta(v.j.id); expect(r.paso).toBe(&#39;COMPLETO&#39;); expect((await filas()).map(f &#x3D;&gt; f.capacitacion_id)).toEqual([r.cursoId]) })\n         |                                                                                                                                                                                                                                                                                                                                          ^\n      74 |   test(&#39;sugerir ficha: registra empresa y usuario (aún no existe capacitación)&#39;, async () &#x3D;&gt; { expect((await pide(&#39;sugerir-con-ia&#39;, { tema: &#39;altura&#39; })).s).toBe(200); expect(await filas()).toMatchObject([{ empresa_id: id(1, 1), usuario_id: id(2, 1), capacitacion_id: null }]) })\n      75 | })\n      76 | describe(&#39;CP-645 · llamadas que fallan&#39;, () &#x3D;&gt; {\n\n      at Object.&lt;anonymous&gt; (qa_ht14_gateway.test.cjs:73:330)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797881416363,
+        &quot;end&quot;: 1797881442004
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

@@ -75,7 +75,7 @@ describe('CP-644 · CA2 · cada flujo registra su capacitación', () => {
 })
 describe('CP-645 · llamadas que fallan', () => {
   test('límite del proveedor: error y ningún registro', async () => { await guion({ error: 'ThrottlingException', codigo: 429 }); expect((await gateway()).error).toBeTruthy(); expect(await filas()).toEqual([]) })
-  test('espera agotada: corta a tiempo y no registra', async () => { await guion({ esperaMs: 2500 }); const t = Date.now(), r = await gateway({ timeoutMs: 300 }); expect(r.tipo).toMatch(/Abort|Timeout/); expect(Date.now() - t).toBeLessThan(2000); expect(await filas()).toEqual([]) })
+  test('espera agotada: corta a tiempo y no registra', async () => { await guion({ esperaMs: 2500 }); const t = Date.now(), r = await gateway({ timeoutMs: 300 }); expect(r.tipo).toMatch(/Abort|Timeout/); expect(Date.now() - t).toBeLessThan(2000); expect(await filas()).toEqual([]); /* Esperar la respuesta tardía del simulador antes de reiniciar los contadores. */ await new Promise(resolve => setTimeout(resolve, 2500)) })
   test.each([['ausente', null], ['negativo', { inputTokens: -1, outputTokens: 5, totalTokens: 4 }], ['decimal', { inputTokens: 1.5, outputTokens: 5, totalTokens: 6 }]])('uso de tokens %s: 502 y no entrega contenido', async (_, usage) => { await guion({ usage }); const r = await gateway(); expect([r.http, r.valor]).toEqual([502, undefined]); expect(await filas()).toEqual([]) })
   test('si no se puede guardar el consumo, no entrega la respuesta', async () => { const r = await gateway({ capacitacionId: randomUUID() }); expect(r).toEqual({ error: 'No se pudo registrar el consumo de IA; la respuesta no se entregó.', http: 503, tipo: 'ServiceUnavailableException' }) })
 })
