@@ -19,9 +19,15 @@
  * inmediato, sin desplazar.
  */
 @media (max-height: 560px) and (orientation: landscape) {
+  /*
+   * DEF-160 (ronda 4): `height: 100%` se resolvía como «auto» dentro del modal del
+   * curso, así que mandaba el `min-height` de 11 rem y al escenario le quedaban
+   * 94 px. Medido contra la ventana (dvh) el visor siempre tiene alto propio.
+   */
   .visor-diapositivas[data-integrado='true'] {
-    height: 100%;
+    height: 86dvh;
     min-height: 11rem;
+    max-height: 100dvh;
   }
 
   .visor-diapositivas[data-integrado='true'] .visor-barra {

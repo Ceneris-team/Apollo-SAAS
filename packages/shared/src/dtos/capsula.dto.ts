@@ -101,8 +101,11 @@ export interface DiapositivasDto {
     pagina: number
     ancho: number
     alto: number
-    /** Vista previa diminuta (data URL) para mostrar al instante. */
-    lqip: string
+    /**
+     * Vista previa diminuta (data URL) para mostrar al instante.
+     * DEF-183: solo viaja en el tramo pedido; el visor conserva las que ya recibió.
+     */
+    lqip?: string
     /** Solo en el tramo pedido con `desde` y `cantidad`. */
     /** Solo los anchos que tiene el render (ver `anchos`). */
     urls?: Partial<Record<AnchoDiapositiva, string>>

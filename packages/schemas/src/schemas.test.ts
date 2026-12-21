@@ -247,6 +247,51 @@ test('mezcla el orden público y conserva solo id, texto e ícono opcional', () 
   assert.equal(orderGame.schema.safeParse(publico).success, false)
 })
 
+test('DEF-166/DEF-185: el escenario conserva el orden de las situaciones y se reproduce sin consecuencias', () => {
+  const escenario = {
+    templateId: 'decision_scenario',
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {
+      opciones: [
+        { id: 'detener', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+        { id: 'continuar', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+      ],
+      items: Array.from({ length: 6 }, (_, i) => ({
+        id: `s${i + 1}`,
+        texto: `Situación ${i + 1}`,
+        opcionesIds: ['detener', 'continuar'],
+        correctaId: 'detener',
+        explanation: 'Primero se controla el peligro.',
+      })),
+    },
+  }
+  const orden = escenario.data.items.map(({ id }) => id)
+  const itemsPublicos = (juego: unknown) =>
+    (
+      publicEvaluationContent(juego as Parameters<typeof publicEvaluationContent>[0]).data as {
+        items: { id: string }[]
+      }
+    ).items
+  for (let intento = 0; intento < 20; intento++) {
+    assert.deepEqual(
+      itemsPublicos(escenario).map(({ id }) => id),
+      orden,
+    )
+  }
+
+  // DEF-185: un escenario publicado antes de exigir consecuencias sigue abriéndose.
+  const historico = {
+    ...escenario,
+    data: {
+      ...escenario.data,
+      opciones: escenario.data.opciones.map(({ id, texto }) => ({ id, texto })),
+    },
+  }
+  assert.equal(seleccionSchema.safeParse(historico).success, false)
+  assert.equal(itemsPublicos(historico).length, 6)
+})
+
 test('el documento requiere la última página registrada y no tiene errores por elemento', () => {
   const pdf = normalizeEvaluationContent({
     templateId: 'document_viewer',

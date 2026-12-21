@@ -49,18 +49,22 @@ export function useDiapositivas(cursoId: string, capsulaId: string) {
           `${ruta}?desde=${desde}&cantidad=${cantidad}`,
         )
         if (!montado.current) return
-        setDatos({
-          estado: r.estado,
-          motivo: r.motivo,
-          titulo: r.capsula.titulo,
-          total: r.total,
-          diapositivas: r.diapositivas.map(({ numero, pagina, ancho, alto, lqip }) => ({
-            numero,
-            pagina,
-            ancho,
-            alto,
-            lqip,
-          })),
+        // DEF-183: la vista previa solo llega con el tramo pedido; las ya recibidas se conservan.
+        setDatos((previos) => {
+          const lqips = new Map(previos.diapositivas.map((d) => [d.numero, d.lqip]))
+          return {
+            estado: r.estado,
+            motivo: r.motivo,
+            titulo: r.capsula.titulo,
+            total: r.total,
+            diapositivas: r.diapositivas.map(({ numero, pagina, ancho, alto, lqip }) => ({
+              numero,
+              pagina,
+              ancho,
+              alto,
+              lqip: lqip ?? lqips.get(numero),
+            })),
+          }
         })
         if (r.expiraEn) expira.current = new Date(r.expiraEn).getTime()
         const nuevas = r.diapositivas.filter((d) => d.urls)

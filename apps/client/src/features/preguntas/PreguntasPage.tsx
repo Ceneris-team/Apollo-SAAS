@@ -327,13 +327,14 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
     !!seleccionada &&
     seleccionada.origen === 'IA' &&
     seleccionada.fuente?.tipo !== 'MANUAL' &&
+    seleccionada.fuente?.tipo !== 'IA_SIN_FUENTE' &&
     data?.iaDisponible !== false
 
   const motivoNoRegenerar = !editable
     ? 'La capacitación está en modo lectura.'
     : seleccionada?.origen !== 'IA'
       ? 'Solo aplica a preguntas generadas por la IA.'
-      : seleccionada?.fuente?.tipo === 'MANUAL'
+      : seleccionada?.fuente?.tipo === 'MANUAL' || seleccionada?.fuente?.tipo === 'IA_SIN_FUENTE'
         ? 'Esta pregunta no tiene una fuente asociada.'
         : data?.iaDisponible === false
           ? data.iaMotivo || 'La IA no está configurada.'

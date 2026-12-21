@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
@@ -95,19 +96,21 @@ export class CapacitacionesService {
     sesion: UsuarioSesion,
     id: string,
     dto: {
-      titulo: string;
-      descripcion: string;
-      categoria: string;
-      duracionMinutos: number;
+      titulo?: string;
+      descripcion?: string;
+      categoria?: string;
+      duracionMinutos?: number;
     },
   ) {
     const where = filtroCapacitacion(sesion, id);
+    // DEF-167: es un PATCH; se guardan solo los campos enviados.
     const data = {
-      titulo: dto.titulo,
-      descripcion: dto.descripcion,
-      categoria: dto.categoria,
-      duracionMinutos: dto.duracionMinutos,
+      ...(dto.titulo !== undefined ? { titulo: dto.titulo } : {}),
+      ...(dto.descripcion !== undefined ? { descripcion: dto.descripcion } : {}),
+      ...(dto.categoria !== undefined ? { categoria: dto.categoria } : {}),
+      ...(dto.duracionMinutos !== undefined ? { duracionMinutos: dto.duracionMinutos } : {}),
     };
+    if (!Object.keys(data).length) throw new BadRequestException('No enviaste ningún cambio.');
     const actualizado = await this.prisma.capacitacion.updateMany({
       where: { ...where, estado: { in: [...ESTADOS_EDITABLES] } },
       data,

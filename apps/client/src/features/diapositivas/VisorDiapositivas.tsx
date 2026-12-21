@@ -560,13 +560,15 @@ export function VisorDiapositivas({
               }}
             >
               {/* Vista previa diminuta y borrosa: aparece al instante mientras llega la imagen buena. */}
-              <img
-                src={hoja.lqip}
-                alt=""
-                aria-hidden
-                draggable={false}
-                className="absolute inset-0 size-full scale-105 object-cover blur-md"
-              />
+              {hoja.lqip && (
+                <img
+                  src={hoja.lqip}
+                  alt=""
+                  aria-hidden
+                  draggable={false}
+                  className="absolute inset-0 size-full scale-105 object-cover blur-md"
+                />
+              )}
               {mostrado && urlsActual && (
                 <img
                   src={urlsActual[mostrado]}
@@ -813,7 +815,7 @@ function Miniaturas({
   total: number
   actual: number
   urls: Map<number, Urls>
-  lqips: string[]
+  lqips: (string | undefined)[]
   onElegir: (n: number) => void
 }) {
   const lista = useRef<HTMLOListElement>(null)
@@ -839,14 +841,14 @@ function Miniaturas({
               aria-current={n === actual}
               aria-label={`Ir a la diapositiva ${n}`}
               // Mientras llega la miniatura se ve su vista previa borrosa, no una caja vacía.
-              style={{ backgroundImage: `url(${lqips[n - 1]})` }}
+              style={lqips[n - 1] ? { backgroundImage: `url(${lqips[n - 1]})` } : undefined}
               className={cn(
                 'relative block h-16 w-28 overflow-hidden rounded-md bg-white/10 bg-cover bg-center ring-2 transition sm:h-20 sm:w-36',
                 n === actual ? 'ring-accent-on-dark' : 'ring-transparent hover:ring-white/40',
               )}
             >
               <img
-                src={urls.get(n)?.[480] ?? lqips[n - 1]}
+                src={urls.get(n)?.[480] ?? lqips[n - 1] ?? undefined}
                 alt=""
                 loading="lazy"
                 draggable={false}

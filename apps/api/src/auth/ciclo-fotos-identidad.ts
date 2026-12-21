@@ -2,7 +2,6 @@ import {
   ConflictException,
   Injectable,
   Logger,
-  ServiceUnavailableException,
   type OnModuleDestroy,
   type OnModuleInit,
 } from '@nestjs/common';
@@ -48,8 +47,7 @@ export class CicloFotosIdentidad implements OnModuleInit, OnModuleDestroy {
     escribir: (tx: Prisma.TransactionClient, datos: FotosS3) => Promise<{ count: number }>,
     verificar = false,
   ) {
-    const bucket = this.almacen.bucket;
-    if (!bucket) throw new ServiceUnavailableException('Configura el bucket privado de identidad.');
+    const bucket = this.almacen.requerirBucket();
     const referencia = {
       empresaId: titular.empresaId,
       usuarioId: titular.usuarioId,

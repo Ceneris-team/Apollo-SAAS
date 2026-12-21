@@ -43,23 +43,27 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
     return agente;
   }
 
+  async function subirFotos(agente: Awaited<ReturnType<typeof ingresar>>, estado = 201) {
+    const foto = await sharp({
+      create: { width: 16, height: 12, channels: 3, background: 'green' },
+    })
+      .png()
+      .toBuffer();
+    return agente
+      .post('/api/perfil/identidad')
+      .attach('anverso', foto, 'anverso.png')
+      .attach('reverso', foto, 'reverso.png')
+      .attach('selfie', foto, 'selfie.png')
+      .expect(estado);
+  }
+
   async function enviar(usuario: string) {
     const agente = await ingresar(usuario);
     const { body } = await agente.get(consentimiento).expect(200);
     if (!body.aceptadoEn) {
       await agente.put(consentimiento).send({ acepto: true, version: body.version }).expect(200);
     }
-    const foto = await sharp({
-      create: { width: 16, height: 12, channels: 3, background: 'green' },
-    })
-      .png()
-      .toBuffer();
-    const respuesta = await agente
-      .post('/api/perfil/identidad')
-      .attach('anverso', foto, 'anverso.png')
-      .attach('reverso', foto, 'reverso.png')
-      .attach('selfie', foto, 'selfie.png')
-      .expect(201);
+    const respuesta = await subirFotos(agente);
     return { version: body.version, enviadoEn: respuesta.body.envio.enviadoEn };
   }
 
@@ -302,6 +306,32 @@ describe('HU-61 | Bandeja de verificación por HTTP', () => {
 
     const pendiente = await admin.get(detalle).query(referencia).expect(200);
     expect(pendiente.body).toMatchObject({ estado: 'PENDIENTE', verificacion: null });
+  });
+
+  it('DEF-195: en producción sin bucket devuelve un aviso al trabajador sin guardar el envío', async () => {
+    const agente = await ingresar('ana');
+    const clave = { empresaId, usuarioId: trabajadorId };
+    await db.withTenantContext(empresaId, false, () =>
+      db.envioIdentidad.deleteMany({ where: clave }),
+    );
+    const entornoAnterior = process.env;
+    const s3 = jest.spyOn(S3Client.prototype, 'send').mockImplementation(async () => {
+      throw new Error('No se esperaba una solicitud a S3');
+    });
+    try {
+      process.env = { ...entornoAnterior, NODE_ENV: 'production' };
+      delete process.env.S3_IDENTIDAD_BUCKET;
+      const { body } = await subirFotos(agente, 503);
+      expect(body.message).toBe('El almacenamiento de identidad no está disponible.');
+      await db.withTenantContext(empresaId, false, async () => {
+        expect(await db.envioIdentidad.count({ where: clave })).toBe(0);
+        expect(await db.limpiezaFotoIdentidad.count({ where: clave })).toBe(0);
+      });
+      expect(s3).not.toHaveBeenCalled();
+    } finally {
+      process.env = entornoAnterior;
+      s3.mockRestore();
+    }
   });
 
   it('guarda fotos cifradas por intento en S3 y audita solo la apertura autorizada', async () => {

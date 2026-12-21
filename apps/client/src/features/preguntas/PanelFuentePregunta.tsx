@@ -102,7 +102,7 @@ export function PanelFuentePregunta({
         <p role="alert" className="text-sm text-white/90">
           {error}
         </p>
-      ) : !fuente || fuente.tipo === 'MANUAL' ? (
+      ) : !fuente || fuente.tipo === 'MANUAL' || fuente.tipo === 'IA_SIN_FUENTE' ? (
         <div className="flex items-start gap-3">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-white/10">
             <FileText className="size-5 text-[var(--highlight)]" aria-hidden />
