@@ -19,13 +19,18 @@ export class AlmacenFotosIdentidad {
     return process.env.S3_IDENTIDAD_BUCKET?.trim();
   }
 
-  private config() {
+  requerirBucket() {
     const bucket = this.bucket;
     if (!bucket) {
       throw new ServiceUnavailableException('El almacenamiento de identidad no está disponible.');
     }
+    return bucket;
+  }
+
+  private config() {
+    const Bucket = this.requerirBucket();
     this.client ??= new S3Client({ region: process.env.S3_REGION || process.env.AWS_REGION });
-    return { Bucket: bucket, client: this.client };
+    return { Bucket, client: this.client };
   }
 
   get usaS3() {
