@@ -1,0 +1,314 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "qa/apollo/_local/hu47-r2/playwright-juegos-348f53c.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\playwright-juegos-348f53c.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r2",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r2/pw-juegos-348f53c",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47_juegos_348f53c.spec.cjs"
+        ],
+        "timeout": 65000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\pw-juegos-348f53c",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2",
+        "testIgnore": [],
+        "testMatch": "qa_hu47_juegos_348f53c.spec.cjs",
+        "timeout": 65000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5141",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R2-348f53c\\playwright-juegos-348f53c",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R2-348f53c\\playwright-juegos-348f53c.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47_juegos_348f53c.spec.cjs",
+      "file": "qa_hu47_juegos_348f53c.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-848 · Verdadero/Falso en la sesión temporizada vigente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 65000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13121,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "mismo_contexto Afirmación 2 de 5 · misma sesión y vencimiento · respuestas confirmadas: \u001b[33m1\u001b[39m segundos restantes: \u001b[33m18\u001b[39m\n"
+                    },
+                    {
+                      "text": "segundo_contexto Afirmación 2 de 5 · misma sesión y vencimiento · respuestas confirmadas: \u001b[33m1\u001b[39m segundos restantes: \u001b[33m13\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:50:06.506Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3135e91ad2c5c49f0a7-2cbd0930277cb6dcb368",
+          "file": "qa_hu47_juegos_348f53c.spec.cjs",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "CP-849 · una revisión de Decisiones publicada antes de la actualización abre en dev",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 65000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4236,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs:91:18",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs",
+                      "column": 18,
+                      "line": 91
+                    },
+                    "snippet": " \u001b[90m 89 |\u001b[39m   \u001b[36mconst\u001b[39m alerts \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m dialog(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39mallTextContents()\n \u001b[90m 90 |\u001b[39m   \u001b[36mif\u001b[39m (alerts\u001b[33m.\u001b[39mlength) console\u001b[33m.\u001b[39mlog(\u001b[32m'Aviso al jugador:'\u001b[39m\u001b[33m,\u001b[39malerts\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m))\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 91 |\u001b[39m   expect(alerts)\u001b[33m.\u001b[39mtoEqual([])\n \u001b[90m    |\u001b[39m                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 92 |\u001b[39m   \u001b[36mawait\u001b[39m expect(dialog(page)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'radio'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m 93 |\u001b[39m })\n \u001b[90m 94 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs",
+                        "column": 18,
+                        "line": 91
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  89 |   const alerts = await dialog(page).getByRole('alert').allTextContents()\n  90 |   if (alerts.length) console.log('Aviso al jugador:',alerts.join(' | '))\n> 91 |   expect(alerts).toEqual([])\n     |                  ^\n  92 |   await expect(dialog(page).getByRole('radio').first()).toBeVisible()\n  93 | })\n  94 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs:91:18"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "HTTP de la revisión publicada: \u001b[33m400\u001b[39m\n"
+                    },
+                    {
+                      "text": "Aviso al jugador: data.opciones.0.consecuencia · Cada opción del escenario debe tener una consecuencia.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:50:20.348Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\pw-juegos-348f53c\\qa_hu47_juegos_348f53c-CP--170b1-a-actualización-abre-en-dev\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs",
+                    "column": 18,
+                    "line": 91
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3135e91ad2c5c49f0a7-d228d025b28de0315b08",
+          "file": "qa_hu47_juegos_348f53c.spec.cjs",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "CP-849 · Decisiones con consecuencias conserva pregunta y respuesta",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 65000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18668,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Pregunta 2 de 2', { exact: true })\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Pregunta 2 de 2', { exact: true }) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pregunta 2 de 2', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Pregunta 2 de 2', { exact: true })\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Pregunta 2 de 2', { exact: true }) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pregunta 2 de 2', { exact: true })\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs:117:67",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs",
+                      "column": 67,
+                      "line": 117
+                    },
+                    "snippet": " \u001b[90m 115 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [label\u001b[33m,\u001b[39m tab] \u001b[36mof\u001b[39m [[\u001b[32m'mismo_contexto'\u001b[39m\u001b[33m,\u001b[39mpage]]) {\n \u001b[90m 116 |\u001b[39m       expect((\u001b[36mawait\u001b[39m open(tab\u001b[33m,\u001b[39mcourse))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 117 |\u001b[39m       \u001b[36mawait\u001b[39m expect(tab\u001b[33m.\u001b[39mgetByText(\u001b[32m'Pregunta 2 de 2'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\n \u001b[90m     |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 118 |\u001b[39m       \u001b[36mawait\u001b[39m screenshot(tab\u001b[33m,\u001b[39m\u001b[32m'EV-CP-849_compatible_'\u001b[39m\u001b[33m+\u001b[39mlabel)\n \u001b[90m 119 |\u001b[39m       \u001b[36mawait\u001b[39m close(tab)\n \u001b[90m 120 |\u001b[39m     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs",
+                        "column": 67,
+                        "line": 117
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Pregunta 2 de 2', { exact: true })\nExpected: visible\nTimeout: 9000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Pregunta 2 de 2', { exact: true }) with timeout 9000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pregunta 2 de 2', { exact: true })\u001b[22m\n\n\n  115 |     for (const [label, tab] of [['mismo_contexto',page]]) {\n  116 |       expect((await open(tab,course)).status()).toBe(200)\n> 117 |       await expect(tab.getByText('Pregunta 2 de 2',{exact:true})).toBeVisible()\n      |                                                                   ^\n  118 |       await screenshot(tab,'EV-CP-849_compatible_'+label)\n  119 |       await close(tab)\n  120 |     }\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs:117:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:50:29.591Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\pw-juegos-348f53c\\qa_hu47_juegos_348f53c-CP--f68d3-nserva-pregunta-y-respuesta\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_juegos_348f53c.spec.cjs",
+                    "column": 67,
+                    "line": 117
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3135e91ad2c5c49f0a7-4d9a79b702f19afe4da5",
+          "file": "qa_hu47_juegos_348f53c.spec.cjs",
+          "line": 95,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T15:50:04.420Z",
+    "duration": 79360.091,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

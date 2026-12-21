@@ -1,0 +1,222 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "qa/apollo/_local/hu47-r2/playwright-multimedia-retry.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\playwright-multimedia-retry.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r2",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r2/pw-multimedia",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu47-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_hu47_multimedia.spec.cjs"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\pw-multimedia",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2",
+        "testIgnore": [],
+        "testMatch": "qa_hu47_multimedia.spec.cjs",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5141",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R2-348f53c\\playwright-multimedia-retry",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU47\\R2-348f53c\\playwright-multimedia-retry.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu47_multimedia.spec.cjs",
+      "file": "qa_hu47_multimedia.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-850 · un PDF de tres páginas conserva la página intermedia",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:52:31.477Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "521b8435acfc62f59c31-99fce8232c93c57862e2",
+          "file": "qa_hu47_multimedia.spec.cjs",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "CP-842 · vista por módulos abre otro módulo con lo ya completado",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2631,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_multimedia.spec.cjs:72:29",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_multimedia.spec.cjs",
+                      "column": 29,
+                      "line": 72
+                    },
+                    "snippet": " \u001b[90m 70 |\u001b[39m     version\u001b[33m:\u001b[39mfirst\u001b[33m.\u001b[39mversionRecorrido\u001b[33m,\u001b[39m completadas\u001b[33m:\u001b[39mfirst\u001b[33m.\u001b[39mpuntoGuardado\u001b[33m.\u001b[39mcompletadas\u001b[33m,\u001b[39m respuestas\u001b[33m:\u001b[39mfirst\u001b[33m.\u001b[39mpuntoGuardado\u001b[33m.\u001b[39mrespuestas\u001b[33m,\u001b[39m posiciones\u001b[33m:\u001b[39mfirst\u001b[33m.\u001b[39mpuntoGuardado\u001b[33m.\u001b[39mposiciones\u001b[33m,\u001b[39m origen\u001b[33m:\u001b[39mrequire(\u001b[32m'node:crypto'\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m,\u001b[39m secuencia\u001b[33m:\u001b[39m\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m seccionId\u001b[33m:\u001b[39mtarget\u001b[33m.\u001b[39mid\n \u001b[90m 71 |\u001b[39m   }})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 72 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\n \u001b[90m    |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 73 |\u001b[39m   \u001b[36mconst\u001b[39m other\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m browser\u001b[33m.\u001b[39mnewContext({baseURL})\n \u001b[90m 74 |\u001b[39m   \u001b[36mtry\u001b[39m{\n \u001b[90m 75 |\u001b[39m     \u001b[36mconst\u001b[39m second\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m other\u001b[33m.\u001b[39mnewPage()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_multimedia.spec.cjs",
+                        "column": 29,
+                        "line": 72
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n\n  70 |     version:first.versionRecorrido, completadas:first.puntoGuardado.completadas, respuestas:first.puntoGuardado.respuestas, posiciones:first.puntoGuardado.posiciones, origen:require('node:crypto').randomUUID(), secuencia:1, seccionId:target.id\n  71 |   }})\n> 72 |   expect(response.status()).toBe(200)\n     |                             ^\n  73 |   const other=await browser.newContext({baseURL})\n  74 |   try{\n  75 |     const second=await other.newPage()\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_multimedia.spec.cjs:72:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T15:52:43.900Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\pw-multimedia\\qa_hu47_multimedia-CP-842--c55c5-módulo-con-lo-ya-completado\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu47-r2\\qa_hu47_multimedia.spec.cjs",
+                    "column": 29,
+                    "line": 72
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "521b8435acfc62f59c31-e6aa05f352bcbbde10c5",
+          "file": "qa_hu47_multimedia.spec.cjs",
+          "line": 62,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T15:52:30.280Z",
+    "duration": 17457.716,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
