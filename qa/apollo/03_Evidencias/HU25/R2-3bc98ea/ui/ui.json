@@ -1,0 +1,97 @@
+[
+ {
+  "cp": "CP-879",
+  "ok": true,
+  "detalle": "video cargado; posición inicial 10 s (origen 10–20 s)"
+ },
+ {
+  "cp": "CP-882",
+  "ok": true,
+  "detalle": "panel: «Minuto 0:10», el origen es 0:10–0:20"
+ },
+ {
+  "cp": "CP-882b",
+  "ok": true,
+  "detalle": "«Ir al minuto 0:10»: el video queda en 12 s, reproduciendo"
+ },
+ {
+  "cp": "CP-880",
+  "ok": true,
+  "detalle": "diapositiva cargada (1280px): Diapositiva 2 de 5"
+ },
+ {
+  "cp": "CP-881",
+  "ok": true,
+  "detalle": "pregunta anterior a HU-25: fuente aproximada por rango"
+ },
+ {
+  "cp": "CP-884",
+  "ok": true,
+  "detalle": "sin rótulo manual"
+ },
+ {
+  "cp": "CP-899",
+  "ok": true,
+  "detalle": "chip de una pregunta de video sin momento: «Anclaje seguro · Video (sin minuto asignado)»"
+ },
+ {
+  "cp": "CP-883",
+  "ok": true,
+  "detalle": "tras mover de cápsula: «Diapositiva 2 de 5», imagen del material «Manual arnés»"
+ },
+ {
+  "cp": "CP-893",
+  "ok": true,
+  "detalle": "Enter abre el menú de acciones"
+ },
+ {
+  "cp": "CP-893c",
+  "ok": true,
+  "detalle": "flecha abajo selecciona la siguiente"
+ },
+ {
+  "cp": "CP-893d",
+  "ok": true,
+  "detalle": "con Tab hasta la pregunta 3 y Enter queda seleccionada «¿Qué muestra la diapositiva sobre las hebillas?»"
+ },
+ {
+  "cp": "CP-889",
+  "ok": true,
+  "detalle": "vuelve a la anterior (BD: ¿Qué se revisa antes de usar el arnés?|t|1); el encabezado queda «Regenerada 1×»"
+ },
+ {
+  "cp": "CP-886",
+  "ok": true,
+  "detalle": "pide confirmación y quita solo una (8 → 7)"
+ },
+ {
+  "cp": "CP-895",
+  "ok": true,
+  "detalle": "filtro IA: 7 preguntas sin las manuales; «revisada» persiste al recargar"
+ },
+ {
+  "cp": "CP-892",
+  "ok": true,
+  "detalle": "aviso de modo lectura=true; «Marcar revisada» no guarda"
+ },
+ {
+  "cp": "CP-898-android",
+  "ok": true,
+  "detalle": "Pixel 7 (Edge): Esc cierra el detalle a pantalla completa"
+ },
+ {
+  "cp": "CP-894-android",
+  "ok": true,
+  "detalle": "Pixel 7 (Edge): sin desborde horizontal (0px), abre detalle y fuente; Esc cierra el detalle"
+ },
+ {
+  "cp": "CP-894-iphone",
+  "ok": false,
+  "detalle": "ERROR de ejecución: browserType.launch: Target page, context or browser has been closed"
+ },
+ {
+  "cp": "CP-894-laptop",
+  "ok": true,
+  "detalle": "Laptop 1280: sin desborde horizontal (0px), abre detalle y fuente"
+ }
+]

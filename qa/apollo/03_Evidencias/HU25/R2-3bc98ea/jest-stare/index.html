@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">4 passed, 4 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">77 passed, 77 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU25\\R2-3bc98ea\\jest-stare&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-120 · HU-25 · Ronda 2&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-120 · HU-25 · Ronda 2&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 4,
+  &quot;numPassedTests&quot;: 77,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 4,
+  &quot;numTotalTests&quot;: 77,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797865431027,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\mis-capacitaciones\\preguntas-video.service.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: reglas de las preguntas del video&quot;
+          ],
+          &quot;duration&quot;: 9,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: reglas de las preguntas del video valida la elección según el tipo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;valida la elección según el tipo&quot;,
+          &quot;startAt&quot;: 1797865439894
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: reglas de las preguntas del video&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: reglas de las preguntas del video en varias correctas exige todas y ninguna más (un acierto parcial es error)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;en varias correctas exige todas y ninguna más (un acierto parcial es error)&quot;,
+          &quot;startAt&quot;: 1797865439905
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: reglas de las preguntas del video&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: reglas de las preguntas del video limita el avance validado a la pregunta pendiente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limita el avance validado a la pregunta pendiente&quot;,
+          &quot;startAt&quot;: 1797865439908
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: reglas de las preguntas del video&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: reglas de las preguntas del video APO-410: solo se llega a la pregunta con el avance validado (margen de 0,5 s)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APO-410: solo se llega a la pregunta con el avance validado (margen de 0,5 s)&quot;,
+          &quot;startAt&quot;: 1797865439912
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;listar (CA1)&quot;
+          ],
+          &quot;duration&quot;: 8,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador listar (CA1) entrega las preguntas sin decir cuál es la correcta y marca las ya resueltas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;entrega las preguntas sin decir cuál es la correcta y marca las ya resueltas&quot;,
+          &quot;startAt&quot;: 1797865439918
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;listar (CA1)&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador listar (CA1) D4: con el curso aprobado las preguntas no bloquean&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;D4: con el curso aprobado las preguntas no bloquean&quot;,
+          &quot;startAt&quot;: 1797865439927
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) una respuesta incorrecta devuelve la explicación sin revelar la correcta y se registra&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;una respuesta incorrecta devuelve la explicación sin revelar la correcta y se registra&quot;,
+          &quot;startAt&quot;: 1797865439930
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) el reintento suma un intento dentro del intento vigente del curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el reintento suma un intento dentro del intento vigente del curso&quot;,
+          &quot;startAt&quot;: 1797865439936
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) el mismo envío reintentado por la red no duplica el evento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el mismo envío reintentado por la red no duplica el evento&quot;,
+          &quot;startAt&quot;: 1797865439938
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) una clave ya usada en otra pregunta se rechaza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;una clave ya usada en otra pregunta se rechaza&quot;,
+          &quot;startAt&quot;: 1797865439939
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) opciones inválidas responden 400 y no registran nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opciones inválidas responden 400 y no registran nada&quot;,
+          &quot;startAt&quot;: 1797865439943
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) una pregunta que no está anclada a este video responde 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;una pregunta que no está anclada a este video responde 404&quot;,
+          &quot;startAt&quot;: 1797865439946
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;
+          ],
+          &quot;duration&quot;: 79,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) D4: sin intentos o de un puesto anterior no se registra&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;D4: sin intentos o de un puesto anterior no se registra&quot;,
+          &quot;startAt&quot;: 1797865439951
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;,
+            &quot;APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas CP-793: con 0 s vistos (sin avance) se rechaza y queda en la auditoría&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-793: con 0 s vistos (sin avance) se rechaza y queda en la auditoría&quot;,
+          &quot;startAt&quot;: 1797865440031
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;,
+            &quot;APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas CP-794: a un segundo de la pregunta todavía se rechaza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-794: a un segundo de la pregunta todavía se rechaza&quot;,
+          &quot;startAt&quot;: 1797865440070
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;,
+            &quot;APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas CP-795: una pregunta posterior a lo visto se rechaza&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-795: una pregunta posterior a lo visto se rechaza&quot;,
+          &quot;startAt&quot;: 1797865440073
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;,
+            &quot;APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas dentro del margen de 0,5 s se acepta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dentro del margen de 0,5 s se acepta&quot;,
+          &quot;startAt&quot;: 1797865440075
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;,
+            &quot;APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) APO-410 (DEF-155) y APO-411 (DEF-156): respuestas adelantadas si la auditoría falla, el rechazo se responde igual&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si la auditoría falla, el rechazo se responde igual&quot;,
+          &quot;startAt&quot;: 1797865440076
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-46: preguntas dentro del video del trabajador&quot;,
+            &quot;responder (CA2 y CA3)&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-46: preguntas dentro del video del trabajador responder (CA2 y CA3) otro rol no puede responder como trabajador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otro rol no puede responder como trabajador&quot;,
+          &quot;startAt&quot;: 1797865440079
+        }
+      ],
+      &quot;numPassingTests&quot;: 19,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797865433595,
+        &quot;end&quot;: 1797865440084
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\preguntas\\preguntas.service.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas limita al supervisor a sus capacitaciones y rechaza al trabajador sin consultar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limita al supervisor a sus capacitaciones y rechaza al trabajador sin consultar&quot;,
+          &quot;startAt&quot;: 1797865444866
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas el listado trae el banco, la versión y las cápsulas de video con su fragmento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el listado trae el banco, la versión y las cápsulas de video con su fragmento&quot;,
+          &quot;startAt&quot;: 1797865444888
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA1: guarda la pregunta al final del banco con opciones, respuesta y explicación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: guarda la pregunta al final del banco con opciones, respuesta y explicación&quot;,
+          &quot;startAt&quot;: 1797865444891
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA1: guarda una pregunta de verdadero o falso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: guarda una pregunta de verdadero o falso&quot;,
+          &quot;startAt&quot;: 1797865444904
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas permite reordenar un curso publicado al administrador y rechaza IDs inválidos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;permite reordenar un curso publicado al administrador y rechaza IDs inválidos&quot;,
+          &quot;startAt&quot;: 1797865444906
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA1: no guarda preguntas inválidas ni abre transacción&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: no guarda preguntas inválidas ni abre transacción&quot;,
+          &quot;startAt&quot;: 1797865444912
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 30,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA1: no modifica el banco si la capacitación está en revisión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: no modifica el banco si la capacitación está en revisión&quot;,
+          &quot;startAt&quot;: 1797865444915
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas responde 409 si el banco cambió en otra pestaña&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;responde 409 si el banco cambió en otra pestaña&quot;,
+          &quot;startAt&quot;: 1797865444945
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas respeta el máximo de preguntas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;respeta el máximo de preguntas&quot;,
+          &quot;startAt&quot;: 1797865444975
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA2: ancla la pregunta al segundo elegido de la cápsula de video&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: ancla la pregunta al segundo elegido de la cápsula de video&quot;,
+          &quot;startAt&quot;: 1797865444979
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA2: rechaza cápsula sin segundo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: rechaza cápsula sin segundo&quot;,
+          &quot;startAt&quot;: 1797865444983
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA2: rechaza segundo sin cápsula&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: rechaza segundo sin cápsula&quot;,
+          &quot;startAt&quot;: 1797865444987
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA2: rechaza segundo fuera del fragmento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: rechaza segundo fuera del fragmento&quot;,
+          &quot;startAt&quot;: 1797865444992
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA2: rechaza anclar a una cápsula de diapositivas con un momento de video&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: rechaza anclar a una cápsula de diapositivas con un momento de video&quot;,
+          &quot;startAt&quot;: 1797865444994
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 8,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA2: rechaza anclar a una cápsula de juego o de otra capacitación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: rechaza anclar a una cápsula de juego o de otra capacitación&quot;,
+          &quot;startAt&quot;: 1797865444997
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA2: editar una pregunta anclada a una cápsula de diapositivas conserva el anclaje&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: editar una pregunta anclada a una cápsula de diapositivas conserva el anclaje&quot;,
+          &quot;startAt&quot;: 1797865445005
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas CA2: al editar no se compara con su propio momento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: al editar no se compara con su propio momento&quot;,
+          &quot;startAt&quot;: 1797865445010
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas editar sin ancla desancla la pregunta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar sin ancla desancla la pregunta&quot;,
+          &quot;startAt&quot;: 1797865445013
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas editar una pregunta ajena responde 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;editar una pregunta ajena responde 404&quot;,
+          &quot;startAt&quot;: 1797865445017
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas al eliminar compacta el orden del banco&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;al eliminar compacta el orden del banco&quot;,
+          &quot;startAt&quot;: 1797865445019
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas duplicar crea una copia manual y suelta al final del banco&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;duplicar crea una copia manual y suelta al final del banco&quot;,
+          &quot;startAt&quot;: 1797865445022
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas DEF-20: toda mutación se condiciona a la versión del banco&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-20: toda mutación se condiciona a la versión del banco&quot;,
+          &quot;startAt&quot;: 1797865445023
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: servicio de preguntas&quot;
+          ],
+          &quot;duration&quot;: 107,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: servicio de preguntas DEF-20: sin «version» la API responde 400 en POST, PUT, DELETE y duplicar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-20: sin «version» la API responde 400 en POST, PUT, DELETE y duplicar&quot;,
+          &quot;startAt&quot;: 1797865445027
+        }
+      ],
+      &quot;numPassingTests&quot;: 23,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797865440104,
+        &quot;end&quot;: 1797865445137
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\preguntas\\preguntas-hu25.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 6,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas listar incluye cápsulas DIAPOSITIVAS con material y resuelve fuente exacta o aproximada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;listar incluye cápsulas DIAPOSITIVAS con material y resuelve fuente exacta o aproximada&quot;,
+          &quot;startAt&quot;: 1797865446359
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas fuente devuelve segmentos resaltados para VIDEO y URL firmada para DIAPOSITIVA&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;fuente devuelve segmentos resaltados para VIDEO y URL firmada para DIAPOSITIVA&quot;,
+          &quot;startAt&quot;: 1797865446371
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas regenerar consume créditos, reemplaza solo esa pregunta y conserva orden y anclaje&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;regenerar consume créditos, reemplaza solo esa pregunta y conserva orden y anclaje&quot;,
+          &quot;startAt&quot;: 1797865446376
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 35,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas regenerar devuelve los créditos si la IA falla y rechaza preguntas manuales o versión obsoleta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;regenerar devuelve los créditos si la IA falla y rechaza preguntas manuales o versión obsoleta&quot;,
+          &quot;startAt&quot;: 1797865446384
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas revisar actualiza la marca de revisión de la pregunta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;revisar actualiza la marca de revisión de la pregunta&quot;,
+          &quot;startAt&quot;: 1797865446420
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas DEF-169: muestra el minuto de origen (inicioSeg) y no el segundo donde aparece la pregunta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-169: muestra el minuto de origen (inicioSeg) y no el segundo donde aparece la pregunta&quot;,
+          &quot;startAt&quot;: 1797865446421
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas DEF-170: al mover una pregunta de diapositiva o video a otra cápsula conserva su fuente original&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-170: al mover una pregunta de diapositiva o video a otra cápsula conserva su fuente original&quot;,
+          &quot;startAt&quot;: 1797865446423
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas DEF-172: devuelve los créditos si falla el guardado por conflicto concurrente al regenerar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-172: devuelve los créditos si falla el guardado por conflicto concurrente al regenerar&quot;,
+          &quot;startAt&quot;: 1797865446426
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas DEF-173: regenerar conserva el tipo VERDADERO_FALSO de la pregunta original&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-173: regenerar conserva el tipo VERDADERO_FALSO de la pregunta original&quot;,
+          &quot;startAt&quot;: 1797865446429
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas DEF-175: revisar rechaza cambios cuando la capacitación está en modo lectura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-175: revisar rechaza cambios cuando la capacitación está en modo lectura&quot;,
+          &quot;startAt&quot;: 1797865446431
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas DEF-176: actualizar marca la pregunta editada como no revisada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-176: actualizar marca la pregunta editada como no revisada&quot;,
+          &quot;startAt&quot;: 1797865446432
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-25: fuente, revisión y regeneración de preguntas&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-25: fuente, revisión y regeneración de preguntas DEF-177: estadoIa no expone nombres técnicos como AI_GATEWAY_MODEL_ID&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-177: estadoIa no expone nombres técnicos como AI_GATEWAY_MODEL_ID&quot;,
+          &quot;startAt&quot;: 1797865446435
+        }
+      ],
+      &quot;numPassingTests&quot;: 12,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797865445198,
+        &quot;end&quot;: 1797865446439
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\src\\preguntas\\politica.spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta verdadero o falso arma sus dos opciones fijas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;verdadero o falso arma sus dos opciones fijas&quot;,
+          &quot;startAt&quot;: 1797865447209
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 54,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta verdadero o falso exige la respuesta y no admite opciones propias&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;verdadero o falso exige la respuesta y no admite opciones propias&quot;,
+          &quot;startAt&quot;: 1797865447212
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta opción única asigna ids por posición y limpia espacios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción única asigna ids por posición y limpia espacios&quot;,
+          &quot;startAt&quot;: 1797865447267
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 57,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta opción única rechaza ninguna correcta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción única rechaza ninguna correcta&quot;,
+          &quot;startAt&quot;: 1797865447269
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta opción única rechaza dos correctas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción única rechaza dos correctas&quot;,
+          &quot;startAt&quot;: 1797865447326
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta opción única rechaza una sola opción&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción única rechaza una sola opción&quot;,
+          &quot;startAt&quot;: 1797865447333
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta opción única rechaza siete opciones&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción única rechaza siete opciones&quot;,
+          &quot;startAt&quot;: 1797865447337
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta opción única rechaza opciones repetidas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción única rechaza opciones repetidas&quot;,
+          &quot;startAt&quot;: 1797865447339
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta opción única rechaza opción vacía&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción única rechaza opción vacía&quot;,
+          &quot;startAt&quot;: 1797865447341
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta opción única rechaza opción muy larga&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;opción única rechaza opción muy larga&quot;,
+          &quot;startAt&quot;: 1797865447342
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta varias correctas acepta dos correctas y una incorrecta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;varias correctas acepta dos correctas y una incorrecta&quot;,
+          &quot;startAt&quot;: 1797865447346
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta varias correctas rechaza solo dos opciones&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;varias correctas rechaza solo dos opciones&quot;,
+          &quot;startAt&quot;: 1797865447347
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 4,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta varias correctas rechaza una sola correcta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;varias correctas rechaza una sola correcta&quot;,
+          &quot;startAt&quot;: 1797865447396
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta varias correctas rechaza todas correctas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;varias correctas rechaza todas correctas&quot;,
+          &quot;startAt&quot;: 1797865447401
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: opciones de la pregunta&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: opciones de la pregunta rechaza esVerdadera fuera de verdadero o falso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza esVerdadera fuera de verdadero o falso&quot;,
+          &quot;startAt&quot;: 1797865447402
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: momento de la pregunta en el video&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: momento de la pregunta en el video acepta un segundo dentro del fragmento y lo redondea a décimas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta un segundo dentro del fragmento y lo redondea a décimas&quot;,
+          &quot;startAt&quot;: 1797865447405
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: momento de la pregunta en el video&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: momento de la pregunta en el video rechaza 9.9 fuera del fragmento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza 9.9 fuera del fragmento&quot;,
+          &quot;startAt&quot;: 1797865447406
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: momento de la pregunta en el video&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: momento de la pregunta en el video rechaza 69.5 fuera del fragmento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza 69.5 fuera del fragmento&quot;,
+          &quot;startAt&quot;: 1797865447408
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: momento de la pregunta en el video&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: momento de la pregunta en el video rechaza 120 fuera del fragmento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza 120 fuera del fragmento&quot;,
+          &quot;startAt&quot;: 1797865447409
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: momento de la pregunta en el video&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: momento de la pregunta en el video exige 5 segundos de separación con otra pregunta de la cápsula&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;exige 5 segundos de separación con otra pregunta de la cápsula&quot;,
+          &quot;startAt&quot;: 1797865447411
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: momento de la pregunta en el video&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: momento de la pregunta en el video limita las preguntas por cápsula&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;limita las preguntas por cápsula&quot;,
+          &quot;startAt&quot;: 1797865447413
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: momento de la pregunta en el video&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: momento de la pregunta en el video dentroDelFragmento deja el último segundo libre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dentroDelFragmento deja el último segundo libre&quot;,
+          &quot;startAt&quot;: 1797865447414
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU26: momento de la pregunta en el video&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU26: momento de la pregunta en el video formatea minutos y segundos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;formatea minutos y segundos&quot;,
+          &quot;startAt&quot;: 1797865447417
+        }
+      ],
+      &quot;numPassingTests&quot;: 23,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797865446451,
+        &quot;end&quot;: 1797865447421
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
