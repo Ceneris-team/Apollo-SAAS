@@ -227,6 +227,19 @@ describe('HU-12 (CA1) / DEF-167: editar datos de la ficha', () => {
     });
   });
 
+  it('DEF-167: guarda un solo campo sin exigir el resto de la ficha', async () => {
+    updateMany.mockResolvedValueOnce({ count: 1 });
+    await expect(service.editar(sesion, 'curso', { titulo: 'Solo el título' })).resolves.toEqual({
+      titulo: 'Solo el título',
+    });
+    expect(updateMany.mock.calls[0][0].data).toEqual({ titulo: 'Solo el título' });
+  });
+
+  it('DEF-167: rechaza un cuerpo sin ningún campo', async () => {
+    await expect(service.editar(sesion, 'curso', {})).rejects.toMatchObject({ status: 400 });
+    expect(updateMany).not.toHaveBeenCalled();
+  });
+
   it('404 si la capacitación no existe o no es del supervisor', async () => {
     updateMany.mockResolvedValueOnce({ count: 0 });
     findFirst.mockResolvedValueOnce(null);

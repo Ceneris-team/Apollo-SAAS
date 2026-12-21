@@ -173,6 +173,35 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
     });
   });
 
+  it('DEF-171: una pregunta de IA sin fuente no se reporta como MANUAL', async () => {
+    db.capsula.findMany.mockResolvedValue([]);
+    db.pregunta.findMany.mockResolvedValue([
+      {
+        id: 'p-ia-sin-fuente',
+        tipo: 'OPCION_UNICA',
+        origen: 'IA',
+        enunciado: '¿Cada cuánto se revisa el extintor?',
+        opciones: [{ id: 'a', texto: 'Cada mes', correcta: true }],
+        explicacion: 'Revisión mensual.',
+        capsulaId: null,
+        segundo: null,
+        orden: 1,
+        actualizadoEn: new Date('2026-12-15T10:00:00Z'),
+        fuente: null,
+        regeneraciones: 0,
+        editadaPorHumano: false,
+        revisada: false,
+      },
+    ]);
+
+    const res = await servicio.listar(sesion, 'curso-1');
+
+    expect(res.preguntas[0].fuente).toMatchObject({
+      tipo: 'IA_SIN_FUENTE',
+      etiqueta: 'Sin fuente registrada',
+    });
+  });
+
   it('fuente devuelve segmentos resaltados para VIDEO y URL firmada para DIAPOSITIVA', async () => {
     db.pregunta.findFirst.mockResolvedValueOnce({
       id: 'p-vid',

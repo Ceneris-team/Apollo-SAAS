@@ -10,7 +10,7 @@ export interface OpcionPreguntaDto {
 }
 
 export interface FuentePreguntaResumenDto {
-  tipo: 'VIDEO' | 'DIAPOSITIVA' | 'MANUAL'
+  tipo: 'VIDEO' | 'DIAPOSITIVA' | 'MANUAL' | 'IA_SIN_FUENTE'
   etiqueta: string
   capsulaId: string | null
   materialId?: string | null
@@ -25,7 +25,7 @@ export interface FuentePreguntaResumenDto {
 }
 
 export interface FuentePreguntaDetalleDto {
-  tipo: 'VIDEO' | 'DIAPOSITIVA' | 'MANUAL'
+  tipo: 'VIDEO' | 'DIAPOSITIVA' | 'MANUAL' | 'IA_SIN_FUENTE'
   etiqueta: string
   aproximada?: boolean
   capsula?: { id: string; titulo: string } | null

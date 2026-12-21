@@ -392,7 +392,10 @@ test('devuelve el intento previo y evita que una nueva clave repita un juego blo
   });
   const previo = await juegos.jugar(sesion, 'curso', 'capsula');
   const pasos = anterior.data.steps.map(({ id, texto }) => ({ id, texto }));
-  expect(previo.resultadoAnterior).toEqual({ score: 2, pasos });
+  expect((previo as { resultadoAnterior?: unknown }).resultadoAnterior).toEqual({
+    score: 2,
+    pasos,
+  });
   await expect(
     juegos.terminar(sesion, 'curso', 'capsula', {
       clave,

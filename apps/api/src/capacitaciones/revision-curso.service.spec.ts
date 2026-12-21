@@ -9,6 +9,7 @@ import type { PrismaService } from '../prisma/prisma.service';
 const curso: Parameters<typeof pendientesCurso>[0] = {
   id: 'curso',
   titulo: 'Inducción',
+  descripcion: '',
   intentos: 2,
   preguntasEvaluacion: null,
   estado: 'IN_REVIEW',
@@ -62,6 +63,9 @@ test('exige contenido, destinatarios y las imágenes marcadas como requeridas', 
   const pantalla = {
     id: 'pantalla',
     titulo: 'Preparación',
+    descripcion: null,
+    generadaPorIa: false,
+    _count: { preguntas: 0 },
     tipo: 'DIAPOSITIVAS' as const,
     material: null,
     revisionesJuego: [],
@@ -86,6 +90,10 @@ test('exige contenido, destinatarios y las imágenes marcadas como requeridas', 
 test('identifica cada juego pendiente por su cápsula y dirige la evaluación al configurador', () => {
   const juego = {
     titulo: 'Decidir ante un riesgo',
+    descripcion: null,
+    generadaPorIa: false,
+    _count: { preguntas: 0 },
+    contenido: {},
     tipo: 'JUEGO' as const,
     material: null,
     revisionesJuego: [{ id: 'revision', estado: 'DRAFT' as const, contenido: {} }],
@@ -164,6 +172,9 @@ test('HU-52: bloquea publicar si los pesos de la nota ya no cuadran con las acti
       {
         id: 'p1',
         titulo: 'Bienvenida',
+        descripcion: null,
+        generadaPorIa: false,
+        _count: { preguntas: 0 },
         tipo: 'DIAPOSITIVAS' as const,
         contenido: { texto: 'Hola' },
         material: null,
@@ -188,6 +199,9 @@ test('bloquea publicar diapositivas sin render y juegos sin configuración', () 
     {
       id: 'slide',
       titulo: 'Guía',
+      descripcion: null,
+      generadaPorIa: false,
+      _count: { preguntas: 0 },
       tipo: 'DIAPOSITIVAS',
       contenido: { desde: 1, hasta: 2 },
       material: { estado: 'LISTO', renderEstado: 'PROCESANDO', videoEstado: 'NO_APLICA' },
@@ -196,6 +210,9 @@ test('bloquea publicar diapositivas sin render y juegos sin configuración', () 
     {
       id: 'juego',
       titulo: 'Orden',
+      descripcion: null,
+      generadaPorIa: false,
+      _count: { preguntas: 0 },
       tipo: 'JUEGO',
       contenido: {},
       material: null,
@@ -217,6 +234,9 @@ test('APO-133: bloquea publicar un curso con video sin transcodificar y permite 
           {
             id: 'vid',
             titulo: 'Inducción',
+            descripcion: null,
+            generadaPorIa: false,
+            _count: { preguntas: 0 },
             tipo: 'VIDEO',
             contenido: {},
             material: { estado: 'LISTO', renderEstado: 'NO_APLICA', videoEstado },
@@ -236,6 +256,9 @@ test('APO-133: bloquea publicar un curso con video sin transcodificar y permite 
           {
             id: 'vid',
             titulo: 'Inducción',
+            descripcion: null,
+            generadaPorIa: false,
+            _count: { preguntas: 0 },
             tipo: 'VIDEO',
             contenido: {},
             material: { estado: 'LISTO', renderEstado: 'NO_APLICA', videoEstado },
@@ -358,6 +381,29 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
       tipo: 'CAPACITACION_EN_REVISION',
       titulo: 'Capacitación para revisar: Inducción',
     });
+  });
+
+  test('DEF-186: el supervisor envía a revisión aunque falte configurar la evaluación', async () => {
+    const { servicio, tx, resumen } = montar('DRAFT');
+    resumen.preguntasEvaluacion = null;
+    resumen.preguntas = [{ capsulaId: null }, { capsulaId: null }];
+
+    const vista = await servicio.consultar(supervisor, 'curso');
+    expect(vista.faltantes).not.toEqual(
+      expect.arrayContaining([expect.stringMatching(/Configura la cantidad/)]),
+    );
+    const r = await servicio.transicion(supervisor, 'curso', 'enviar');
+    expect(r.curso.estado).toBe('IN_REVIEW');
+
+    // El administrador sigue viéndolo pendiente y no puede publicar sin resolverlo.
+    expect((await servicio.consultar(admin, 'curso')).faltantes).toEqual(
+      expect.arrayContaining([expect.stringMatching(/Configura la cantidad/)]),
+    );
+    tx.capacitacion.update.mockClear();
+    await expect(servicio.transicion(admin, 'curso', 'publicar')).rejects.toMatchObject({
+      status: 400,
+    });
+    expect(tx.capacitacion.update).not.toHaveBeenCalled();
   });
 
   test.each(['DRAFT', 'OBSERVED'] as const)(

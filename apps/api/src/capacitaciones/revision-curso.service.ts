@@ -95,6 +95,12 @@ function pendientesEvaluacion({
     : [];
 }
 
+/** HU-12 / DEF-186: pendientes que solo el administrador de empresa puede resolver. */
+const PENDIENTES_DEL_ADMINISTRADOR: PendienteRevisionDto['destino'][] = [
+  'asignaciones',
+  'evaluacion',
+];
+
 export function pendientesCurso(curso: CursoRevision): string[] {
   return detallesPendientesCurso(curso).map(({ mensaje }) => mensaje);
 }
@@ -191,9 +197,10 @@ export class RevisionCursoService {
     const { publicadaPor, creadoPor } = curso;
     const pendientes = curso.estado === 'PUBLISHED' ? [] : detallesPendientesCurso(curso);
     // HU-12: el supervisor no asigna puestos ni trabajadores; ese pendiente es del administrador.
+    // DEF-186: tampoco configura la evaluación, así que ese pendiente no le bloquea el envío.
     const supervisor = s.rol === 'SUPERVISOR';
     const visibles = supervisor
-      ? pendientes.filter((p) => p.destino !== 'asignaciones')
+      ? pendientes.filter((p) => !PENDIENTES_DEL_ADMINISTRADOR.includes(p.destino))
       : pendientes;
     return {
       curso: {
@@ -320,7 +327,14 @@ export class RevisionCursoService {
           await this.avisarAlCreador(tx, s, curso, 'CAPACITACION_OBSERVADA', observaciones);
       } else {
         if (accion === 'enviar') {
-          const faltantes = pendientesCurso(curso).filter((f) => f !== FALTA_DESTINATARIOS);
+          // DEF-186: al supervisor no se le exige lo que solo el administrador puede resolver.
+          const faltantes = detallesPendientesCurso(curso)
+            .filter(
+              ({ destino }) =>
+                s.rol !== 'SUPERVISOR' || !PENDIENTES_DEL_ADMINISTRADOR.includes(destino),
+            )
+            .map(({ mensaje }) => mensaje)
+            .filter((f) => f !== FALTA_DESTINATARIOS);
           if (faltantes.length) throw new BadRequestException(faltantes);
         }
         await tx.capacitacion.update({
