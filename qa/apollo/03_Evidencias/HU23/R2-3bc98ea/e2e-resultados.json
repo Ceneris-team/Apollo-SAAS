@@ -1,0 +1,43 @@
+[
+  {
+    "viewport": "desktop",
+    "case": "CA2 materiales",
+    "ok": true,
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "case": "DEF-91 escenario en cápsulas",
+    "ok": true,
+    "overflow": false
+  },
+  {
+    "viewport": "desktop",
+    "case": "OBS-96 reintentar",
+    "ok": true
+  },
+  {
+    "viewport": "desktop",
+    "case": "DEF-95 ausencia de configuración de cola",
+    "status": 503,
+    "message": "SQS_QUEUE_URL is required to enqueue background work.",
+    "visible": 1
+  },
+  {
+    "viewport": "mobile",
+    "case": "CA2 materiales",
+    "ok": true,
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "case": "DEF-91 escenario en cápsulas",
+    "ok": true,
+    "overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "case": "OBS-96 reintentar",
+    "ok": true
+  }
+]
