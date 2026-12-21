@@ -179,8 +179,12 @@ export function VideoTrabajador({
             </div>
           )}
         </div>
+        {/* DEF-180: la capa de la pregunta se ciñe a la caja del video (inset-0) y no
+            a un 16:9 del ancho: en el modal del curso el video se encoge (DEF-86) y
+            una capa de 16:9 sobresalía por debajo del panel, con «Responder»
+            recortado y sin recibir el clic a 1366×768 y 1280×720. */}
         {activa && (
-          <div className="@4xl/video:absolute @4xl/video:inset-x-0 @4xl/video:top-0 @4xl/video:flex @4xl/video:aspect-video @4xl/video:justify-center @4xl/video:overflow-y-auto @4xl/video:rounded-ds-card @4xl/video:bg-black/60 @4xl/video:p-6 @4xl/video:backdrop-blur-[2px] @4xl/video:[align-items:safe_center]">
+          <div className="curso-video-pregunta @4xl/video:absolute @4xl/video:inset-0 @4xl/video:flex @4xl/video:justify-center @4xl/video:overflow-y-auto @4xl/video:rounded-ds-card @4xl/video:bg-black/60 @4xl/video:p-6 @4xl/video:backdrop-blur-[2px] @4xl/video:[align-items:safe_center]">
             <p className="mb-2 text-center text-sm font-medium @4xl/video:hidden">
               Responde la pregunta para continuar el video.
             </p>

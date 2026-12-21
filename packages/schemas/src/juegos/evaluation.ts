@@ -171,13 +171,52 @@ export const pdfGame = {
 }
 
 export const evaluationTemplates = {
-  'drag_drop_blocks:1.0': orderGame,
-  'document_viewer:1.0': pdfGame,
-  'classify_blocks:1.0': seleccionGame,
-  'match_pairs:1.0': seleccionGame,
-  'true_false:1.0': seleccionGame,
-  'decision_scenario:1.0': seleccionGame,
+  'drag_drop_blocks:1.0': {
+    ...orderGame,
+    titulo: 'Ordenar pasos',
+    descripcion: 'Organiza los pasos en la secuencia correcta.',
+  },
+  'document_viewer:1.0': {
+    ...pdfGame,
+    titulo: 'Visor de documentos',
+    descripcion: 'Configura la lectura de un PDF.',
+  },
+  'classify_blocks:1.0': {
+    ...seleccionGame,
+    titulo: 'Clasificación',
+    descripcion: 'Distribuye las tarjetas en categorías.',
+  },
+  'match_pairs:1.0': {
+    ...seleccionGame,
+    titulo: 'Emparejar elementos',
+    descripcion: 'Relaciona cada pieza con su pareja correcta.',
+  },
+  'true_false:1.0': {
+    ...seleccionGame,
+    titulo: 'Verdadero o falso',
+    descripcion: 'Marca la veracidad de cada afirmación.',
+  },
+  'decision_scenario:1.0': {
+    ...seleccionGame,
+    titulo: 'Escenario de decisión',
+    descripcion: 'Plantea situaciones con distintas decisiones.',
+  },
 } as const
+
+type PlantillaRegistrada = keyof typeof evaluationTemplates extends `${infer Id}:${string}`
+  ? Id
+  : never
+
+/** El catálogo visible se deriva del mismo registro que valida los contratos. */
+export const gameTemplates = Object.entries(evaluationTemplates).map(([clave, plantilla]) => {
+  const [templateId, version] = clave.split(':')
+  return {
+    templateId: templateId as PlantillaRegistrada,
+    version,
+    titulo: plantilla.titulo,
+    descripcion: plantilla.descripcion,
+  }
+})
 
 export function getPublicGameSchema(reference: Pick<GameContract, 'templateId' | 'version'>) {
   const schema: z.ZodType<GameContract> | undefined = getEvaluationTemplate(reference)?.publicSchema
@@ -200,11 +239,19 @@ export function getEvaluationSchema(
   reference: Pick<GameContract, 'templateId' | 'version'>,
 ): z.ZodType<GameContract> | undefined {
   const schema: z.ZodType<GameContract> | undefined = getEvaluationTemplate(reference)?.schema
-  return schema?.refine((content) => content.templateId === reference.templateId, {
-    path: ['templateId'],
-    message: 'La plantilla no coincide con la actividad solicitada.',
-  })
+  return schema
+    ?.refine((content) => content.templateId === reference.templateId, {
+      path: ['templateId'],
+      message: 'La plantilla no coincide con la actividad solicitada.',
+    })
+    .superRefine((content, ctx) => {
+      if (content.templateId !== reference.templateId) return
+      const issue = errorPuntajeJuego(content)
+      if (issue) ctx.addIssue(issue)
+    })
 }
+
+export const getGameContractSchema = getEvaluationSchema
 
 function getEvaluationTemplate(reference: Pick<GameContract, 'templateId' | 'version'>) {
   const key = gameTemplateKey(reference)
@@ -235,9 +282,99 @@ export function normalizeEvaluationContent(input: unknown) {
     })
   }
   const reference = gameContractSchema.parse(input)
+  if (!getEvaluationTemplate(reference)) {
+    throw new z.ZodError([
+      {
+        code: 'custom',
+        path: ['templateId'],
+        message: `La plantilla «${reference.templateId}» versión ${reference.version} no existe. Plantillas disponibles: ${Object.keys(evaluationTemplates).join(', ')}.`,
+      },
+    ])
+  }
   if (reference.templateId === 'drag_drop_blocks') return orderGame.schema.parse(input)
   if (reference.templateId === 'document_viewer') return pdfGame.schema.parse(input)
   return seleccionGame.schema.parse(input)
+}
+
+/** Límites de autoría de HU-36/38/39; las revisiones históricas siguen siendo reproducibles. */
+export function validarJuegoAutor(input: unknown) {
+  const juego = normalizeEvaluationContent(input)
+  validarPuntajeJuego(juego)
+  if (juego.templateId === 'drag_drop_blocks' || juego.templateId === 'document_viewer')
+    return juego
+  const { items, opciones, segundos } = juego.data
+  const errores: z.ZodIssue[] = []
+  const regla = (ok: boolean, campo: string, message: string) => {
+    if (!ok) errores.push({ code: 'custom', path: ['data', campo], message })
+  }
+  if (juego.templateId === 'match_pairs') {
+    regla(
+      items.length >= 3 && items.length <= 8 && items.length === opciones.length,
+      'items',
+      'Incluye entre 3 y 8 pares, con una pieza en cada lado por pareja.',
+    )
+    regla(
+      items.every((i) => i.opcionesIds.length === opciones.length),
+      'opciones',
+      'Todas las piezas deben poder emparejarse con cualquier opción.',
+    )
+  }
+  if (juego.templateId === 'classify_blocks') {
+    regla(opciones.length >= 2 && opciones.length <= 4, 'opciones', 'Incluye entre 2 y 4 columnas.')
+    regla(items.length >= 4 && items.length <= 12, 'items', 'Incluye entre 4 y 12 tarjetas.')
+    regla(
+      items.every((i) => i.opcionesIds.length === opciones.length),
+      'opciones',
+      'Cada tarjeta debe poder ubicarse en cualquier columna.',
+    )
+  }
+  if (juego.templateId === 'true_false') {
+    regla(items.length >= 5 && items.length <= 15, 'items', 'Incluye entre 5 y 15 afirmaciones.')
+    regla(
+      opciones.length === 2 &&
+        new Set(opciones.map((o) => o.texto.trim().toLowerCase())).size === 2 &&
+        opciones.every((o) => ['verdadero', 'falso'].includes(o.texto.trim().toLowerCase())),
+      'opciones',
+      'Las opciones deben ser Verdadero y Falso.',
+    )
+    regla(
+      segundos !== undefined,
+      'segundos',
+      'Configura el tiempo por afirmación (5 a 120 segundos).',
+    )
+  }
+  if (errores.length) throw new z.ZodError(errores)
+  return juego
+}
+
+export function puntajeMaximoJuego(juego: GameContract) {
+  const total =
+    juego.templateId === 'document_viewer'
+      ? 1
+      : Array.isArray(juego.data.steps)
+        ? juego.data.steps.length
+        : Array.isArray(juego.data.items)
+          ? juego.data.items.length
+          : 0
+  return (total * Math.round(juego.config.pointsPerHit * 100)) / 100
+}
+
+/** Mantiene reproducibles los juegos históricos; impide guardar o publicar un umbral imposible. */
+export function validarPuntajeJuego(juego: ReturnType<typeof normalizeEvaluationContent>) {
+  const issue = errorPuntajeJuego(juego)
+  if (issue) throw new z.ZodError([issue])
+}
+
+function errorPuntajeJuego(juego: GameContract): z.ZodIssue | undefined {
+  const maximo = puntajeMaximoJuego(juego)
+  const { passingScore } = juego.config
+  if (passingScore > maximo) {
+    return {
+      code: 'custom',
+      path: ['config', 'passingScore'],
+      message: `Puntaje mínimo configurado: ${passingScore}. El máximo alcanzable es ${maximo}. Ajusta el puntaje mínimo a ${maximo} o menos.`,
+    }
+  }
 }
 
 export function publicEvaluationContent(input: GameContract): GameContract {
@@ -274,12 +411,20 @@ export function evaluateGame(input: GameContract, submitted: unknown): Evaluated
       content.data.steps.length,
       answer,
       orderGame.review(content, answer),
+      true,
     )
   }
   if (input.templateId === 'document_viewer') {
     const content = pdfGame.schema.parse(input)
     const answer = pdfGame.answerSchema(content).parse(submitted)
-    return outcome(content.config, pdfGame.score(content, answer), 1, answer, pdfGame.review())
+    return outcome(
+      content.config,
+      pdfGame.score(content, answer),
+      1,
+      answer,
+      pdfGame.review(),
+      true,
+    )
   }
   const content = seleccionGame.schema.parse(input)
   const answer = seleccionGame.answerSchema(content).parse(submitted)
@@ -289,6 +434,7 @@ export function evaluateGame(input: GameContract, submitted: unknown): Evaluated
     content.data.items.length,
     answer,
     seleccionGame.review(content, answer),
+    answer.every(({ opcionId }) => opcionId !== null),
   )
 }
 
@@ -298,6 +444,7 @@ function outcome(
   count: number,
   answers: EvaluatedGame['answers'],
   review: GameReviewItem[],
+  completed: boolean,
 ): EvaluatedGame {
-  return { ...scoreGame(config, { hits, total: count, completed: true, answers }), answers, review }
+  return { ...scoreGame(config, { hits, total: count, completed, answers }), answers, review }
 }

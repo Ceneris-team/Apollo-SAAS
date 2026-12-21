@@ -21,6 +21,9 @@ export const iconosJuego = [
 ] as const
 
 export const IconoJuegoSchema = z.enum(iconosJuego)
-export const ElementoJuegoSchema = ElementoSchema.extend({ icono: IconoJuegoSchema.optional() })
+export const ElementoJuegoSchema = ElementoSchema.extend({
+  icono: IconoJuegoSchema.optional(),
+  consecuencia: z.string().trim().max(1000).optional(),
+})
 export type IconoJuego = z.infer<typeof IconoJuegoSchema>
 export type ElementoJuego = z.infer<typeof ElementoJuegoSchema>

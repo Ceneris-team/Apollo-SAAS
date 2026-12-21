@@ -1,4 +1,9 @@
-import { BadGatewayException, BadRequestException, ConflictException } from '@nestjs/common';
+import {
+  BadGatewayException,
+  BadRequestException,
+  ConflictException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { PreguntasService } from './preguntas.service';
 import type { PrismaService } from '../prisma/prisma.service';
 import type { AiGatewayService } from '../ai-gateway/ai-gateway.service';
@@ -369,5 +374,257 @@ describe('HU-25: fuente, revisión y regeneración de preguntas', () => {
       where: { id: 'p-1', capacitacionId: 'curso-1' },
       data: { revisada: true },
     });
+  });
+
+  it('DEF-169: muestra el minuto de origen (inicioSeg) y no el segundo donde aparece la pregunta', async () => {
+    db.capsula.findMany.mockResolvedValue([
+      {
+        id: 'cap-vid',
+        tipo: 'VIDEO',
+        titulo: 'Inspección',
+        orden: 1,
+        materialId: 'mat-vid',
+        contenido: { inicioSeg: 0, finSeg: 120 },
+        material: { id: 'mat-vid', nombre: 'video.mp4' },
+      },
+    ]);
+    db.pregunta.findMany.mockResolvedValue([
+      {
+        id: 'p-vid-origen',
+        tipo: 'OPCION_UNICA',
+        origen: 'IA',
+        enunciado: '¿Qué se explica al inicio?',
+        opciones: [{ id: 'a', texto: 'Uso del arnés', correcta: true }],
+        explicacion: 'Se explica en 0:10.',
+        capsulaId: 'cap-vid',
+        segundo: 48,
+        orden: 1,
+        actualizadoEn: new Date('2026-12-15T10:00:00Z'),
+        fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20, texto: 'Revisa el arnés.' },
+        regeneraciones: 0,
+        editadaPorHumano: false,
+        revisada: false,
+      },
+    ]);
+
+    const res = await servicio.listar(sesion, 'curso-1');
+    expect(res.preguntas[0].fuente?.etiqueta).toBe('Minuto 0:10');
+    expect(res.preguntas[0].fuente?.inicioSeg).toBe(10);
+  });
+
+  it('DEF-170: al mover una pregunta de diapositiva o video a otra cápsula conserva su fuente original', async () => {
+    // 1) Diapositiva movida al manual de anclajes (mat-anclajes) pero salida de mat-arnes
+    db.pregunta.findFirst.mockResolvedValueOnce({
+      id: 'p-slide-movida',
+      origen: 'IA',
+      capsulaId: 'cap-anclajes',
+      segundo: null,
+      fuente: { tipo: 'DIAPOSITIVA', materialId: 'mat-arnes', numero: 2 },
+      capsula: {
+        id: 'cap-anclajes',
+        tipo: 'DIAPOSITIVAS',
+        titulo: 'Manual de anclajes',
+        materialId: 'mat-anclajes',
+        contenido: { desde: 1, hasta: 5 },
+        material: {
+          id: 'mat-anclajes',
+          renderEstado: 'LISTO',
+          render: { prefijo: 'emp-1/mat-anclajes/', paginas: 5, anchos: [1280], hojas: [] },
+          transcripcion: null,
+        },
+      },
+    });
+    db.materialCapacitacion.findFirst.mockResolvedValueOnce({
+      id: 'mat-arnes',
+      renderEstado: 'LISTO',
+      render: {
+        prefijo: 'emp-1/mat-arnes/',
+        paginas: 4,
+        anchos: [1280],
+        hojas: [
+          { pagina: 1, ancho: 1280, alto: 720, lqip: 'lqip-1' },
+          { pagina: 2, ancho: 1280, alto: 720, lqip: 'lqip-arnes-2' },
+        ],
+      },
+      transcripcion: null,
+    });
+    db.capsula.findMany.mockResolvedValueOnce([{ id: 'cap-arnes', titulo: 'Manual del arnés' }]);
+
+    const resSlide = await servicio.fuente(sesion, 'curso-1', 'p-slide-movida');
+    expect(resSlide.capsula?.titulo).toBe('Manual del arnés');
+    expect(resSlide.diapositiva?.materialId).toBe('mat-arnes');
+    expect(resSlide.diapositiva?.lqip).toBe('lqip-arnes-2');
+    expect(almacen.firmarLectura).toHaveBeenCalledWith(
+      expect.stringContaining('emp-1/mat-arnes/'),
+      expect.any(Date),
+      expect.any(Number),
+    );
+
+    // 2) Video movido a otra cápsula de video [120, 240] cuando su fuente era [10, 20]
+    db.pregunta.findFirst.mockResolvedValueOnce({
+      id: 'p-vid-movida',
+      origen: 'IA',
+      capsulaId: 'cap-vid-2',
+      segundo: 150,
+      fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20, texto: 'Frase origen.' },
+      capsula: {
+        id: 'cap-vid-2',
+        tipo: 'VIDEO',
+        titulo: 'Bloque 2',
+        materialId: 'mat-vid',
+        contenido: { inicioSeg: 120, finSeg: 240 },
+        material: {
+          id: 'mat-vid',
+          renderEstado: 'NO_APLICA',
+          render: null,
+          transcripcion: [{ inicioSeg: 130, finSeg: 160, texto: 'Otro bloque.' }],
+        },
+      },
+    });
+    db.capsula.findMany.mockResolvedValueOnce([
+      {
+        id: 'cap-vid-1',
+        tipo: 'VIDEO',
+        titulo: 'Bloque 1',
+        materialId: 'mat-vid',
+        contenido: { inicioSeg: 0, finSeg: 60 },
+        material: {
+          id: 'mat-vid',
+          renderEstado: 'NO_APLICA',
+          render: null,
+          transcripcion: [
+            { inicioSeg: 10, finSeg: 20, texto: 'Frase origen.' },
+            { inicioSeg: 30, finSeg: 50, texto: 'Otra frase.' },
+          ],
+        },
+      },
+    ]);
+
+    const resVid = await servicio.fuente(sesion, 'curso-1', 'p-vid-movida');
+    expect(resVid.capsula?.id).toBe('cap-vid-1');
+    expect(resVid.video?.segmentos.some((s) => s.resaltado && s.texto === 'Frase origen.')).toBe(
+      true,
+    );
+  });
+
+  it('DEF-172: devuelve los créditos si falla el guardado por conflicto concurrente al regenerar', async () => {
+    db.pregunta.findFirst.mockResolvedValueOnce({
+      id: 'p-1',
+      tipo: 'OPCION_UNICA',
+      origen: 'IA',
+      enunciado: 'Original',
+      capsulaId: 'cap-vid',
+      segundo: 45,
+      fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20, texto: 'Texto fuente.' },
+      capsula: null,
+    });
+    db.pregunta.findMany.mockResolvedValueOnce([]);
+    ai.completar.mockResolvedValueOnce(
+      JSON.stringify({
+        id: 'p-new',
+        type: 'OPCION_UNICA',
+        questionText: 'Nueva pregunta',
+        options: [
+          { id: 'a', text: 'Opción A' },
+          { id: 'b', text: 'Opción B' },
+        ],
+        correctOptionIds: ['a'],
+        explanation: 'Explicación válida.',
+      }),
+    );
+    tx.capacitacion.updateMany.mockResolvedValueOnce({ count: 0 });
+
+    await expect(servicio.regenerar(sesion, 'curso-1', 'p-1', { version: 3 })).rejects.toThrow(
+      ConflictException,
+    );
+    expect(creditos.devolver).toHaveBeenCalledWith('mov-1');
+  });
+
+  it('DEF-173: regenerar conserva el tipo VERDADERO_FALSO de la pregunta original', async () => {
+    db.pregunta.findFirst.mockResolvedValueOnce({
+      id: 'p-vf',
+      tipo: 'VERDADERO_FALSO',
+      origen: 'IA',
+      enunciado: 'El arnés debe revisarse cada año.',
+      capsulaId: 'cap-vid',
+      segundo: 30,
+      fuente: { tipo: 'VIDEO', inicioSeg: 10, finSeg: 20, texto: 'Revisar antes de cada uso.' },
+      capsula: null,
+    });
+    db.pregunta.findMany.mockResolvedValueOnce([]);
+    ai.completar.mockResolvedValueOnce(
+      JSON.stringify({
+        id: 'p-vf-new',
+        type: 'VERDADERO_FALSO',
+        questionText: 'El arnés debe inspeccionarse antes de cada uso.',
+        options: [
+          { id: 'v', text: 'Verdadero' },
+          { id: 'f', text: 'Falso' },
+        ],
+        correctOptionIds: ['v'],
+        explanation: 'El video indica inspeccionarlo antes de cada uso.',
+      }),
+    );
+
+    await servicio.regenerar(sesion, 'curso-1', 'p-vf', { version: 3 });
+
+    expect(tx.pregunta.updateMany).toHaveBeenCalledWith({
+      where: { id: 'p-vf', capacitacionId: 'curso-1' },
+      data: expect.objectContaining({
+        tipo: 'VERDADERO_FALSO',
+        opciones: [
+          { id: 'v', texto: 'Verdadero', correcta: true },
+          { id: 'f', texto: 'Falso', correcta: false },
+        ],
+      }),
+    });
+  });
+
+  it('DEF-175: revisar rechaza cambios cuando la capacitación está en modo lectura', async () => {
+    db.capacitacion.findFirst.mockResolvedValueOnce({ ...curso, estado: 'PUBLISHED' });
+    await expect(servicio.revisar(sesion, 'curso-1', 'p-1', true)).rejects.toThrow(
+      ConflictException,
+    );
+    expect(db.pregunta.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('DEF-176: actualizar marca la pregunta editada como no revisada', async () => {
+    tx.pregunta.findFirst.mockResolvedValueOnce({
+      id: 'p-1',
+      origen: 'IA',
+      capsulaId: null,
+      fuente: null,
+      capsula: null,
+    });
+    await servicio.actualizar(sesion, 'curso-1', 'p-1', {
+      tipo: 'VERDADERO_FALSO',
+      enunciado: 'Enunciado editado',
+      esVerdadera: false,
+      explicacion: 'Nueva explicación',
+      capsulaId: null,
+      segundo: null,
+      version: 3,
+    });
+
+    expect(tx.pregunta.updateMany).toHaveBeenCalledWith({
+      where: { id: 'p-1', capacitacionId: 'curso-1' },
+      data: expect.objectContaining({
+        enunciado: 'Enunciado editado',
+        editadaPorHumano: true,
+        revisada: false,
+      }),
+    });
+  });
+
+  it('DEF-177: estadoIa no expone nombres técnicos como AI_GATEWAY_MODEL_ID', async () => {
+    aiConfig.read.mockImplementationOnce(() => {
+      throw new ServiceUnavailableException(
+        'La generación con IA no está configurada: falta AI_GATEWAY_MODEL_ID.',
+      );
+    });
+    const res = await servicio.listar(sesion, 'curso-1');
+    expect(res.iaDisponible).toBe(false);
+    expect(res.iaMotivo).not.toContain('AI_GATEWAY_MODEL_ID');
+    expect(res.iaMotivo).toMatch(/editar la pregunta manualmente|administrador/i);
   });
 });

@@ -211,6 +211,25 @@ describe('HU19: servicio de cápsulas', () => {
     });
   });
 
+  it('permite corregir solo el título de una cápsula generada de video corta', async () => {
+    db.materialCapacitacion.findFirst.mockResolvedValue({
+      ...video,
+      metadatos: { duracionSegundos: 120 },
+    });
+    db.capsula.findFirst.mockResolvedValue({
+      id: 'a',
+      tipo: 'VIDEO',
+      materialId: 'video',
+      generadaPorIa: true,
+      contenido: { inicioSeg: 0, finSeg: 120 },
+    });
+    tx.capsula.updateMany.mockResolvedValue({ count: 1 });
+
+    await expect(
+      servicio.actualizar(sesion, 'curso', 'a', { titulo: 'Nuevo título', version: 3 }),
+    ).resolves.toBeDefined();
+  });
+
   it('HU-24: no permite cambiar el video de origen de una cápsula generada', async () => {
     db.capsula.findFirst.mockResolvedValue({
       id: 'a',

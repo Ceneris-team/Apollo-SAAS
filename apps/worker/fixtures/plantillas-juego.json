@@ -8,11 +8,22 @@
       "requireCompletion": true
     },
     "data": {
-      "tipo": "orden",
-      "pasos": [
-        { "id": "verificar", "texto": "Verificar que el equipo esté desenergizado", "posicion": 3 },
-        { "id": "apagar", "texto": "Apagar el equipo", "posicion": 1 },
-        { "id": "bloquear", "texto": "Bloquear la fuente de energía", "posicion": 2 }
+      "steps": [
+        {
+          "id": "apagar",
+          "texto": "Apagar el equipo",
+          "explanation": "Primero detén el equipo para evitar que siga operando."
+        },
+        {
+          "id": "bloquear",
+          "texto": "Bloquear la fuente de energía",
+          "explanation": "El bloqueo impide que otra persona reactive la energía."
+        },
+        {
+          "id": "verificar",
+          "texto": "Verificar que el equipo esté desenergizado",
+          "explanation": "Al final, verifica que el equipo quedó desenergizado."
+        }
       ]
     }
   },
@@ -29,7 +40,8 @@
     },
     "data": {
       "title": "Guía de bloqueo de equipos",
-      "documentAsset": "guia"
+      "documentAsset": "guia",
+      "pages": 2
     }
   }
 }

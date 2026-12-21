@@ -10,12 +10,15 @@ export interface AiMessage {
 export interface AiGatewayRequest {
   empresaId: string;
   capacitacionId?: string;
+  generacionId?: string;
+  propuestaId?: string;
   usuarioId?: string;
   operacion: string;
   messages: AiMessage[];
   maxTokens: number;
   timeoutMs: number;
   cacheAfterMessageIndex?: number;
+  modelId?: string;
 }
 
 export interface AiProviderRequest {

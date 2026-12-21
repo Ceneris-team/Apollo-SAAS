@@ -7,8 +7,11 @@ export interface CapacitacionDto extends CrearCapacitacionRequestDto {
   empresaId: string
   creadoPorId: string
   notaMinima: number
-  /** HU-53: preguntas al azar por intento de la evaluación final; null: todas. */
+  /** HU-53: preguntas al azar por intento de la evaluación final; null si falta configurarla. */
   preguntasEvaluacion: number | null
+  /** Preguntas del banco final en el listado de gestión. */
+  _count?: { preguntas: number }
+  tiempoExamenMinutos?: number | null
   /** HU-54: horas de espera tras un intento desaprobado; 0: sin espera. */
   esperaIntentosHoras: number
   estado: 'DRAFT' | 'IN_REVIEW' | 'OBSERVED' | 'APPROVED' | 'PUBLISHED'
@@ -73,6 +76,7 @@ export interface MatrizPuestosDto {
     area: string | null
     disponible: boolean
     obligatorias: string[]
+    fechasLimite?: Record<string, string | null>
   }[]
 }
 
@@ -80,4 +84,5 @@ export interface CambioMatrizPuestosDto {
   puestoId: string
   capacitacionId: string
   obligatoria: boolean
+  fechaLimite?: string | null
 }

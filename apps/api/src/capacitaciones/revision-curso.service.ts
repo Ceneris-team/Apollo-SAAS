@@ -5,7 +5,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { normalizeEvaluationContent, z } from '@apollo/schemas';
+import { normalizeEvaluationContent, validarPuntajeJuego, z } from '@apollo/schemas';
+import type { PendienteRevisionDto } from '@apollo/shared/src/dtos/revision-curso.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
 import type { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -27,7 +28,9 @@ const datosRevision = {
   ...opcionesReproductor,
   id: true,
   titulo: true,
+  descripcion: true,
   intentos: true,
+  preguntasEvaluacion: true,
   estado: true,
   creadoPorId: true,
   observacionesRevision: true,
@@ -43,8 +46,11 @@ const datosRevision = {
     select: {
       id: true,
       titulo: true,
+      descripcion: true,
       tipo: true,
+      generadaPorIa: true,
       contenido: true,
+      _count: { select: { preguntas: true } },
       material: { select: { estado: true, renderEstado: true, videoEstado: true } },
       revisionesJuego: {
         orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
@@ -56,24 +62,77 @@ const datosRevision = {
 } satisfies Prisma.CapacitacionSelect;
 type CursoRevision = Prisma.CapacitacionGetPayload<{ select: typeof datosRevision }>;
 
+function pendientesEvaluacion({
+  preguntasEvaluacion,
+  preguntas,
+}: CursoRevision): PendienteRevisionDto[] {
+  const banco = preguntas.filter(({ capsulaId }) => capsulaId === null).length;
+  if (!preguntasEvaluacion) {
+    if (!banco) return [];
+    return [
+      {
+        mensaje: 'Configura la cantidad de preguntas por intento en Evaluación.',
+        destino: 'evaluacion',
+      },
+      ...(banco === 1
+        ? [
+            {
+              mensaje: 'Falta 1 pregunta en el banco para poder sortear una distinta.',
+              destino: 'banco' as const,
+            },
+          ]
+        : []),
+    ];
+  }
+  const faltan = preguntasEvaluacion * 2 - banco;
+  return faltan > 0
+    ? [
+        {
+          mensaje: `Para sortear ${preguntasEvaluacion} por intento, ${faltan === 1 ? 'falta 1 pregunta' : `faltan ${faltan} preguntas`} en el banco de evaluación final.`,
+          destino: 'banco',
+        },
+      ]
+    : [];
+}
+
 export function pendientesCurso(curso: CursoRevision): string[] {
-  const faltantes: string[] = [];
-  if (!curso.capsulas.length) faltantes.push('Agrega al menos una cápsula al recorrido.');
+  return detallesPendientesCurso(curso).map(({ mensaje }) => mensaje);
+}
+
+export function detallesPendientesCurso(curso: CursoRevision): PendienteRevisionDto[] {
+  const faltantes: PendienteRevisionDto[] = [];
+  if (!curso.capsulas.length)
+    faltantes.push({ mensaje: 'Agrega al menos una cápsula al recorrido.', destino: 'capsulas' });
   if (curso._count.asignaciones + curso._count.asignacionesDirectas === 0) {
-    faltantes.push(FALTA_DESTINATARIOS);
+    faltantes.push({ mensaje: FALTA_DESTINATARIOS, destino: 'asignaciones' });
   }
   for (const capsula of curso.capsulas) {
     const nombre = `«${capsula.titulo}»`;
+    const agregar = (mensaje: string, destino: PendienteRevisionDto['destino'] = 'capsula') =>
+      faltantes.push({ mensaje: `${nombre}: ${mensaje}`, destino, capsulaId: capsula.id });
+    if (capsula.generadaPorIa && !capsula.descripcion?.trim())
+      agregar('agrega un resumen obligatorio.');
+    if (capsula.generadaPorIa && capsula.tipo === 'VIDEO' && capsula._count.preguntas < 1)
+      agregar('agrega una pregunta de control.', 'pregunta-control');
     if (capsula.tipo === 'JUEGO') {
       const revision = capsula.revisionesJuego[0];
       if (!revision) {
-        faltantes.push(`${nombre}: configura el juego.`);
+        agregar('configura el juego.', 'juego');
       } else {
         try {
-          normalizeEvaluationContent(revision.contenido);
+          validarPuntajeJuego(normalizeEvaluationContent(revision.contenido));
         } catch (error) {
           if (!(error instanceof z.ZodError)) throw error;
-          faltantes.push(`${nombre}: completa el contenido del juego y sus explicaciones.`);
+          const errorPuntaje = error.issues.find(
+            (issue) =>
+              issue.path[0] === 'config' &&
+              issue.path[1] === 'passingScore' &&
+              issue.code === 'custom',
+          );
+          agregar(
+            errorPuntaje?.message ?? 'completa el contenido del juego y sus explicaciones.',
+            'juego',
+          );
         }
       }
       continue;
@@ -85,29 +144,29 @@ export function pendientesCurso(curso: CursoRevision): string[] {
         imagenUrl?: string;
       } | null;
       if (!pantalla?.texto?.trim() && !pantalla?.imagenUrl)
-        faltantes.push(`${nombre}: agrega texto o una imagen.`);
+        agregar('agrega texto o una imagen.', 'pantalla');
       if (pantalla?.imagenRequerida && !pantalla.imagenUrl)
-        faltantes.push(`${nombre}: falta la imagen requerida.`);
+        agregar('falta la imagen requerida.', 'pantalla');
       continue;
     }
     if (capsula.material?.estado !== 'LISTO') {
-      faltantes.push(`${nombre}: el material aún no está listo.`);
+      agregar('el material aún no está listo.');
     } else if (capsula.tipo === 'DIAPOSITIVAS' && capsula.material.renderEstado !== 'LISTO') {
-      faltantes.push(`${nombre}: las diapositivas aún no están listas.`);
+      agregar('las diapositivas aún no están listas.');
     } else if (
       capsula.tipo === 'VIDEO' &&
       capsula.material.videoEstado !== 'NO_APLICA' &&
       capsula.material.videoEstado !== 'LISTO'
     ) {
-      faltantes.push(`${nombre}: el video aún no está listo.`);
+      agregar('el video aún no está listo.');
     }
   }
   // HU-52: pesos que dejaron de cuadrar tras cambiar cápsulas, juegos o preguntas.
   const pesos = leerPesos(curso.pesosNota);
   const errorNota =
     pesos && errorPesos(actividadesCalificables(curso.capsulas, curso.preguntas), pesos);
-  if (errorNota) faltantes.push(`Pesos de la nota: ${errorNota}`);
-  return faltantes;
+  if (errorNota) faltantes.push({ mensaje: `Pesos de la nota: ${errorNota}`, destino: 'nota' });
+  return [...faltantes, ...pendientesEvaluacion(curso)];
 }
 
 function recortar(texto: string, max: number) {
@@ -130,9 +189,12 @@ export class RevisionCursoService {
   async consultar(s: UsuarioSesion, id: string) {
     const curso = await this.curso(this.db, s, id);
     const { publicadaPor, creadoPor } = curso;
-    const pendientes = curso.estado === 'PUBLISHED' ? [] : pendientesCurso(curso);
+    const pendientes = curso.estado === 'PUBLISHED' ? [] : detallesPendientesCurso(curso);
     // HU-12: el supervisor no asigna puestos ni trabajadores; ese pendiente es del administrador.
     const supervisor = s.rol === 'SUPERVISOR';
+    const visibles = supervisor
+      ? pendientes.filter((p) => p.destino !== 'asignaciones')
+      : pendientes;
     return {
       curso: {
         id: curso.id,
@@ -144,12 +206,14 @@ export class RevisionCursoService {
         nombre: `${creadoPor.nombres} ${creadoPor.apellidos}`,
         rol: creadoPor.rol,
       },
+      notificaCreadorAlDevolver: !supervisor && curso.creadoPorId !== s.id,
       observaciones: curso.observacionesRevision,
       enviadaRevisionEn: curso.enviadaRevisionEn,
       publicadaEn: curso.publicadaEn,
       publicadaPor: publicadaPor ? `${publicadaPor.nombres} ${publicadaPor.apellidos}` : null,
-      faltantes: supervisor ? pendientes.filter((f) => f !== FALTA_DESTINATARIOS) : pendientes,
-      destinatariosPendientes: pendientes.includes(FALTA_DESTINATARIOS),
+      faltantes: visibles.map(({ mensaje }) => mensaje),
+      pendientes: visibles,
+      destinatariosPendientes: pendientes.some(({ destino }) => destino === 'asignaciones'),
       puestosAsignados: curso._count.asignaciones,
       trabajadoresAsignados: curso._count.asignacionesDirectas,
       intentos: curso.intentos,
@@ -204,11 +268,9 @@ export class RevisionCursoService {
       const desde =
         accion === 'enviar'
           ? [...ESTADOS_EDITABLES]
-          : accion === 'demo'
-            ? ['PUBLISHED', 'IN_REVIEW']
-            : accion === 'revisarPublicada'
-              ? ['PUBLISHED']
-              : ['IN_REVIEW'];
+          : accion === 'demo' || accion === 'revisarPublicada'
+            ? ['PUBLISHED']
+            : ['IN_REVIEW'];
       if (!desde.includes(curso.estado))
         throw new ConflictException('La capacitación ya cambió de estado.');
       if (accion === 'publicar') {
@@ -257,6 +319,10 @@ export class RevisionCursoService {
         if (accion === 'devolver')
           await this.avisarAlCreador(tx, s, curso, 'CAPACITACION_OBSERVADA', observaciones);
       } else {
+        if (accion === 'enviar') {
+          const faltantes = pendientesCurso(curso).filter((f) => f !== FALTA_DESTINATARIOS);
+          if (faltantes.length) throw new BadRequestException(faltantes);
+        }
         await tx.capacitacion.update({
           where: { id },
           data: { estado: 'IN_REVIEW', observacionesRevision: null, enviadaRevisionEn: new Date() },
@@ -292,7 +358,7 @@ export class RevisionCursoService {
     });
   }
 
-  /** HU-12: al supervisor que la creó, cuando el administrador la publica o la devuelve. */
+  /** Avisa al creador al devolver y al supervisor creador al publicar. */
   private async avisarAlCreador(
     tx: Prisma.TransactionClient,
     s: UsuarioSesion,
@@ -300,8 +366,8 @@ export class RevisionCursoService {
     tipo: 'CAPACITACION_PUBLICADA' | 'CAPACITACION_OBSERVADA',
     observaciones?: string,
   ) {
-    if (curso.creadoPorId === s.id || curso.creadoPor.rol !== 'SUPERVISOR') return;
     const publicada = tipo === 'CAPACITACION_PUBLICADA';
+    if (curso.creadoPorId === s.id || (publicada && curso.creadoPor.rol !== 'SUPERVISOR')) return;
     await tx.notificacion.create({
       data: {
         empresaId: s.empresaId!,

@@ -186,6 +186,37 @@ describe('HU18: autorización y reanudación', () => {
       }),
     });
   });
+  it('HT-12: permite reintentar solo una conversión de video marcada en error', async () => {
+    db.capacitacion.findFirst.mockResolvedValueOnce({
+      id: 'curso',
+      empresaId: 'empresa',
+      estado: 'DRAFT',
+      empresa: { maxArchivoBytes: 100 },
+    });
+    db.materialCapacitacion.findFirst.mockResolvedValueOnce({
+      id: 'material',
+      extension: 'mp4',
+      estado: 'LISTO',
+      videoEstado: 'ERROR',
+    });
+    db.materialCapacitacion.findUniqueOrThrow.mockResolvedValueOnce({
+      ...material,
+      extension: 'mp4',
+      estado: 'LISTO',
+      videoEstado: 'PENDIENTE',
+    });
+
+    await expect(servicio.reintentarVideo(sesion, 'curso', 'material')).resolves.toBeDefined();
+
+    expect(db.materialCapacitacion.updateMany).toHaveBeenCalledWith({
+      where: { id: 'material', videoEstado: 'ERROR' },
+      data: expect.objectContaining({
+        videoEstado: 'PENDIENTE',
+        videoIntentos: 0,
+        videoJobId: null,
+      }),
+    });
+  });
   it('HU-03: un archivo nuevo que no cabe en el almacenamiento no se registra', async () => {
     db.capacitacion.findFirst.mockResolvedValue({
       id: 'curso',

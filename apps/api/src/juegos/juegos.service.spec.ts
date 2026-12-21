@@ -25,10 +25,11 @@ const contenido = {
   },
 };
 
-function servicio() {
+function servicio(ai?: { completar: jest.Mock }) {
   let intento: { id: string; resultado: unknown } | undefined;
   const intentoJuego = {
     findFirst: jest.fn(),
+    findUnique: jest.fn().mockResolvedValue(null),
     createMany: jest.fn(async ({ data }: { data: { resultado: unknown } }) => {
       if (intento) return { count: 0 };
       intento = { id: 'intento', resultado: data.resultado };
@@ -37,9 +38,22 @@ function servicio() {
     findUniqueOrThrow: jest.fn(async () => intento),
   };
   const delegates = {
+    sesionJuegoTemporizado: {
+      findFirst: jest.fn().mockResolvedValue(null),
+      create: jest.fn(),
+      update: jest.fn(),
+    },
     eventoAprendizaje: { create: jest.fn() },
     $queryRaw: jest.fn().mockResolvedValue([{ estado: 'DRAFT' }]),
     avanceCapacitacion: { findUnique: jest.fn().mockResolvedValue(null) },
+    capacitacion: {
+      findFirst: jest.fn().mockResolvedValue({
+        id: 'curso',
+        titulo: 'Seguridad',
+        descripcion: 'Control de riesgos',
+        categoria: 'SST',
+      }),
+    },
     usuario: { findFirst: jest.fn().mockResolvedValue({ puestoId: 'puesto' }) },
     historialPuesto: { findMany: jest.fn().mockResolvedValue([]) },
     capsula: {
@@ -68,8 +82,63 @@ function servicio() {
       ) => unknown,
     ) => run({ ...delegates, intentoJuego, $executeRaw: ejecutarSql }),
   };
-  return { servicio: new JuegosService(db as unknown as PrismaService), db, intentoJuego };
+  return {
+    servicio: new JuegosService(db as unknown as PrismaService, ai as never),
+    db,
+    intentoJuego,
+  };
 }
+
+const contenidoTemporizado = {
+  templateId: 'true_false',
+  version: '1.0',
+  config: contenido.config,
+  data: {
+    segundos: 20,
+    opciones: [
+      { id: 'v', texto: 'Verdadero' },
+      { id: 'f', texto: 'Falso' },
+    ],
+    items: Array.from({ length: 5 }, (_, i) => ({
+      id: `p${i}`,
+      texto: `Afirmación ${i}`,
+      correctaId: 'v',
+      explanation: 'Motivo',
+      opcionesIds: ['v', 'f'],
+    })),
+  },
+};
+
+test('HU-39: recargar conserva la misma sesión, orden y plazo; el envío directo no califica', async () => {
+  const { servicio: juegos, db, intentoJuego } = servicio();
+  db.juegoRevision.findFirst.mockResolvedValue({ id: revisionId, contenido: contenidoTemporizado });
+  const venceEn = new Date(Date.now() + 15_000);
+  const publico = {
+    ...contenidoTemporizado,
+    data: {
+      ...contenidoTemporizado.data,
+      items: contenidoTemporizado.data.items.map(({ correctaId, explanation, ...item }) => item),
+    },
+  };
+  const activa = { id: clave, revisionId, payload: publico, respuestas: [], venceEn };
+  db.sesionJuegoTemporizado.findFirst.mockResolvedValue(activa);
+  const primero = await juegos.jugar(sesion, 'curso', 'capsula');
+  const segundo = await juegos.jugar(sesion, 'curso', 'capsula');
+  expect(primero).toMatchObject({
+    payload: publico,
+    temporizador: { id: clave, venceEn: venceEn.toISOString() },
+  });
+  expect(segundo).toMatchObject({ temporizador: { id: clave, venceEn: venceEn.toISOString() } });
+  expect(db.sesionJuegoTemporizado.create).not.toHaveBeenCalled();
+  await expect(
+    juegos.terminar(sesion, 'curso', 'capsula', {
+      clave,
+      revisionId,
+      answer: contenidoTemporizado.data.items.map(({ id }) => ({ itemId: id, opcionId: 'v' })),
+    }),
+  ).rejects.toMatchObject({ status: 409 });
+  expect(intentoJuego.createMany).not.toHaveBeenCalled();
+});
 
 test('entrega solo la proyección pública de una revisión publicada y asignada', async () => {
   const { servicio: juegos, db } = servicio();
@@ -163,6 +232,42 @@ test('rechaza antes de persistir una clasificación sin cobertura y parejas con 
   );
 });
 
+test('APO-632: los errores de autoría explican el campo y enumeran las seis plantillas', async () => {
+  const { servicio: juegos, db } = servicio();
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  await expect(
+    juegos.guardar(autor, 'curso', 'capsula', {
+      ...contenido,
+      config: { ...contenido.config, pointsPerHit: 0.005 },
+    }),
+  ).rejects.toThrow(/config.pointsPerHit.*múltiplo de 0.01/);
+  await expect(
+    juegos.guardar(autor, 'curso', 'capsula', { ...contenido, config: undefined }),
+  ).rejects.toThrow(/config.*campo es obligatorio/);
+  await expect(
+    juegos.guardar(autor, 'curso', 'capsula', { ...contenido, templateId: 'plantilla_nueva' }),
+  ).rejects.toThrow(
+    /plantilla_nueva.*drag_drop_blocks.*document_viewer.*classify_blocks.*match_pairs.*true_false.*decision_scenario/,
+  );
+  expect(db.$queryRaw).not.toHaveBeenCalled();
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+});
+
+test('rechaza guardar y publicar un juego con puntaje mínimo imposible', async () => {
+  const { servicio: juegos, db } = servicio();
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  const imposible = { ...contenido, config: { ...contenido.config, passingScore: 15 } };
+  await expect(juegos.guardar(autor, 'curso', 'capsula', imposible)).rejects.toThrow(
+    /config.passingScore.*15.*6/,
+  );
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+  db.juegoRevision.findFirst.mockResolvedValueOnce({ id: revisionId, contenido: imposible });
+  await expect(
+    juegos.cambiarEstado(autor, 'curso', 'capsula', revisionId, 'publicar'),
+  ).rejects.toThrow(/máximo alcanzable es 6/);
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+});
+
 test('la vista previa del autor proyecta y corrige sin abrir una transacción de escritura', async () => {
   const { servicio: juegos, db, intentoJuego } = servicio();
   const autor = { ...sesion, rol: 'SUPERVISOR' as const };
@@ -180,6 +285,47 @@ test('la vista previa del autor proyecta y corrige sin abrir una transacción de
       where: expect.objectContaining({ estado: { in: ['DRAFT', 'IN_REVIEW', 'PUBLISHED'] } }),
     }),
   );
+});
+
+test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
+  const ai = {
+    completar: jest.fn().mockResolvedValue(
+      JSON.stringify({
+        templateId: 'decision_scenario',
+        version: '1.0',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'detener', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+            { id: 'continuar', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+          ],
+          items: [
+            {
+              id: 'situacion',
+              texto: 'Hay un peligro activo.',
+              opcionesIds: ['detener', 'continuar'],
+              correctaId: 'detener',
+              explanation: 'Primero se controla el peligro.',
+            },
+          ],
+        },
+      }),
+    ),
+  };
+  const { servicio: juegos, db } = servicio(ai);
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+
+  await expect(
+    juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado antes de iniciar'),
+  ).resolves.toBeDefined();
+
+  expect(ai.completar).toHaveBeenCalledWith(
+    expect.objectContaining({
+      operacion: 'GENERAR_ESCENARIO',
+      capacitacionId: 'curso',
+    }),
+  );
+  expect(db.juegoRevision.updateManyAndReturn).toHaveBeenCalled();
 });
 
 test('abre en vista previa una revisión publicada cuando no queda un borrador activo', async () => {
@@ -309,4 +455,14 @@ test('solo un administrador puede publicar y la transición exige revisión pend
   await expect(
     juegos.cambiarEstado(admin, 'curso', 'capsula', revisionId, 'publicar'),
   ).rejects.toThrow('ya cambió de estado');
+});
+
+test('HU-12: el supervisor no puede modificar el juego de una capacitación publicada', async () => {
+  const { servicio: juegos, db } = servicio();
+  db.$queryRaw.mockResolvedValueOnce([{ estado: 'PUBLISHED' }]);
+  await expect(
+    juegos.guardar({ ...sesion, rol: 'SUPERVISOR' }, 'curso', 'capsula', contenido),
+  ).rejects.toThrow('capacitación publicada');
+  expect(db.juegoRevision.findFirst).not.toHaveBeenCalled();
+  expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
 });

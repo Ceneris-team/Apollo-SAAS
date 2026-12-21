@@ -30,6 +30,7 @@ describe('HU-17: creación de capacitación', () => {
       create: jest.fn().mockImplementation(({ data }) => Promise.resolve({ id: 'nueva', ...data })),
       findMany: jest.fn().mockResolvedValue([]),
     },
+    usoIaModelo: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
   };
   const service = new CapacitacionesService(prisma as unknown as PrismaService);
   beforeEach(() => jest.clearAllMocks());
@@ -151,7 +152,7 @@ describe('HU-53: preguntas por intento de la evaluación final', () => {
   } as unknown as PrismaService);
   beforeEach(() => jest.clearAllMocks());
 
-  it('guarda la cantidad junto a la nota mínima y null vuelve a «todas»', async () => {
+  it('guarda la cantidad junto a la nota mínima y permite dejarla sin configurar', async () => {
     await expect(service.evaluar(admin, 'curso', 14, 10)).resolves.toEqual({
       notaMinima: 14,
       preguntasEvaluacion: 10,

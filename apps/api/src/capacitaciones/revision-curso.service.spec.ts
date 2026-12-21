@@ -1,4 +1,5 @@
 import {
+  detallesPendientesCurso,
   FALTA_DESTINATARIOS,
   pendientesCurso,
   RevisionCursoService,
@@ -9,6 +10,7 @@ const curso: Parameters<typeof pendientesCurso>[0] = {
   id: 'curso',
   titulo: 'Inducción',
   intentos: 2,
+  preguntasEvaluacion: null,
   estado: 'IN_REVIEW',
   creadoPorId: 'autor',
   permitirRetroceder: true,
@@ -81,6 +83,41 @@ test('exige contenido, destinatarios y las imágenes marcadas como requeridas', 
   ).toEqual([]);
 });
 
+test('identifica cada juego pendiente por su cápsula y dirige la evaluación al configurador', () => {
+  const juego = {
+    titulo: 'Decidir ante un riesgo',
+    tipo: 'JUEGO' as const,
+    material: null,
+    revisionesJuego: [{ id: 'revision', estado: 'DRAFT' as const, contenido: {} }],
+  };
+  expect(
+    detallesPendientesCurso({
+      ...curso,
+      _count: { asignaciones: 1, asignacionesDirectas: 0 },
+      preguntas: [{ capsulaId: null }, { capsulaId: null }],
+      capsulas: [
+        { ...juego, id: 'juego-1' },
+        { ...juego, id: 'juego-2' },
+      ],
+    }),
+  ).toEqual([
+    {
+      mensaje: '«Decidir ante un riesgo»: completa el contenido del juego y sus explicaciones.',
+      destino: 'juego',
+      capsulaId: 'juego-1',
+    },
+    {
+      mensaje: '«Decidir ante un riesgo»: completa el contenido del juego y sus explicaciones.',
+      destino: 'juego',
+      capsulaId: 'juego-2',
+    },
+    {
+      mensaje: 'Configura la cantidad de preguntas por intento en Evaluación.',
+      destino: 'evaluacion',
+    },
+  ]);
+});
+
 test.each([
   ['demo', 'DRAFT'],
   ['revisarPublicada', 'IN_REVIEW'],
@@ -121,7 +158,8 @@ test('HU-52: bloquea publicar si los pesos de la nota ya no cuadran con las acti
   const base = {
     ...curso,
     _count: { asignaciones: 1, asignacionesDirectas: 0 },
-    preguntas: [{ capsulaId: null }],
+    preguntasEvaluacion: 1,
+    preguntas: [{ capsulaId: null }, { capsulaId: null }],
     capsulas: [
       {
         id: 'p1',
@@ -140,7 +178,7 @@ test('HU-52: bloquea publicar si los pesos de la nota ya no cuadran con las acti
     pendientesCurso({
       ...base,
       pesosNota: { EVALUACION: 100 },
-      preguntas: [{ capsulaId: null }, { capsulaId: 'p1' }],
+      preguntas: [...base.preguntas, { capsulaId: 'p1' }],
     }),
   ).toEqual(['Pesos de la nota: Las actividades de la capacitación cambiaron: revisa los pesos.']);
 });
@@ -224,8 +262,23 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     usuario: 'admin',
   };
 
-  function montar(estado: typeof curso.estado) {
-    const resumen = { ...curso, estado };
+  function montar(estado: typeof curso.estado, conContenido = true) {
+    const resumen = {
+      ...curso,
+      estado,
+      capsulas: conContenido
+        ? [
+            {
+              id: 'p',
+              titulo: 'Inicio',
+              tipo: 'DIAPOSITIVAS' as const,
+              contenido: { texto: 'Hola' },
+              material: null,
+              revisionesJuego: [],
+            },
+          ]
+        : [],
+    };
     const tx = {
       $queryRaw: jest.fn().mockResolvedValue([{ id: 'curso' }]),
       capacitacion: {
@@ -243,13 +296,49 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     return { servicio, tx, resumen };
   }
 
+  test.each([
+    ['enviar', 'DRAFT', null, 10, /Configura la cantidad/],
+    ['enviar', 'DRAFT', 5, 6, /faltan 4 preguntas/],
+    ['publicar', 'IN_REVIEW', 1, 1, /falta 1 pregunta/],
+  ] as const)(
+    'bloquea %s con un banco final mal configurado',
+    async (accion, estado, cantidad, total, aviso) => {
+      const { servicio, tx, resumen } = montar(estado);
+      resumen.preguntasEvaluacion = cantidad;
+      resumen.preguntas = [
+        ...Array.from({ length: total }, () => ({ capsulaId: null })),
+        { capsulaId: 'pantalla' },
+      ];
+      expect((await servicio.consultar(admin, 'curso')).faltantes).toEqual(
+        expect.arrayContaining([expect.stringMatching(aviso)]),
+      );
+      await expect(servicio.transicion(admin, 'curso', accion)).rejects.toMatchObject({
+        status: 400,
+        response: { message: expect.arrayContaining([expect.stringMatching(aviso)]) },
+      });
+      expect(tx.capacitacion.update).not.toHaveBeenCalled();
+    },
+  );
+
   test('CA1: el supervisor no ve como pendiente asignar destinatarios; el administrador sí', async () => {
-    const { servicio } = montar('DRAFT');
+    const { servicio } = montar('DRAFT', false);
     const propio = await servicio.consultar(supervisor, 'curso');
     expect(propio.faltantes).not.toContain(FALTA_DESTINATARIOS);
     expect(propio.destinatariosPendientes).toBe(true);
     expect(propio.creadoPor).toEqual({ nombre: 'Sara Quispe', rol: 'SUPERVISOR' });
     expect((await servicio.consultar(admin, 'curso')).faltantes).toContain(FALTA_DESTINATARIOS);
+  });
+
+  test('CA1: no permite enviar a revisión un borrador vacío o con contenido incompleto', async () => {
+    const { servicio, tx } = montar('DRAFT', false);
+    await expect(servicio.transicion(supervisor, 'curso', 'enviar')).rejects.toMatchObject({
+      status: 400,
+    });
+    await expect(servicio.transicion(supervisor, 'curso', 'publicar')).rejects.toMatchObject({
+      status: 400,
+    });
+    expect(tx.capacitacion.update).not.toHaveBeenCalled();
+    expect(tx.notificacion.createMany).not.toHaveBeenCalled();
   });
 
   test('CA1: al enviar a revisión guarda la fecha y avisa a los administradores activos', async () => {
@@ -302,17 +391,39 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     expect(tx.capacitacion.update).not.toHaveBeenCalled();
   });
 
+  test('una capacitación en revisión debe devolverse con observaciones, no pasar a demo', async () => {
+    const { servicio, tx } = montar('IN_REVIEW');
+    await expect(servicio.transicion(admin, 'curso', 'demo')).rejects.toMatchObject({
+      status: 409,
+    });
+    await expect(servicio.transicion(admin, 'curso', 'devolver', '  ')).rejects.toMatchObject({
+      status: 400,
+    });
+    expect(tx.capacitacion.update).not.toHaveBeenCalled();
+  });
+
   test('el administrador devuelve: queda «Observada» y se avisa al supervisor', async () => {
     const { servicio, tx } = montar('IN_REVIEW');
     const r = await servicio.transicion(admin, 'curso', 'devolver', '  Falta el video.  ');
     expect(r.curso.estado).toBe('OBSERVED');
     expect(r.observaciones).toBe('Falta el video.');
+    expect(r.notificaCreadorAlDevolver).toBe(true);
     expect(tx.notificacion.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
         usuarioId: 'autor',
         tipo: 'CAPACITACION_OBSERVADA',
         mensaje: 'Corrige y vuelve a enviarla. Observaciones: Falta el video.',
       }),
+    });
+  });
+
+  test('la devolución notifica también al administrador que creó el curso si es otra persona', async () => {
+    const { servicio, tx, resumen } = montar('IN_REVIEW');
+    resumen.creadoPor = { ...resumen.creadoPor, rol: 'ADMINISTRADOR_EMPRESA' };
+    const resultado = await servicio.transicion(admin, 'curso', 'devolver', 'Revisar contenido');
+    expect(resultado.notificaCreadorAlDevolver).toBe(true);
+    expect(tx.notificacion.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ usuarioId: 'autor', tipo: 'CAPACITACION_OBSERVADA' }),
     });
   });
 
@@ -340,7 +451,8 @@ describe('HU-12: revisión de capacitaciones creadas por un supervisor', () => {
     const { servicio, tx, resumen } = montar('IN_REVIEW');
     resumen.creadoPorId = 'admin';
     resumen.creadoPor = { ...resumen.creadoPor, id: 'admin', rol: 'ADMINISTRADOR_EMPRESA' };
-    await servicio.transicion(admin, 'curso', 'devolver', 'Ajustar');
+    const resultado = await servicio.transicion(admin, 'curso', 'devolver', 'Ajustar');
+    expect(resultado.notificaCreadorAlDevolver).toBe(false);
     expect(tx.notificacion.create).not.toHaveBeenCalled();
   });
 });

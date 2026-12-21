@@ -32,6 +32,8 @@ export interface MaterialParaCapsulaDto {
   extension: string
   metadatos: Record<string, string | number | boolean> | null
   transcripcionDisponible: boolean
+  transcripcionEstado?: 'NO_APLICA' | 'PENDIENTE' | 'PROCESANDO' | 'LISTO' | 'ERROR'
+  transcripcionMotivo?: string | null
 }
 
 export interface CapsulasDto {

@@ -12,10 +12,11 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { Type } from 'class-transformer';
-import { IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
+import { IsIn, IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { PrismaService } from '../prisma/prisma.service';
-import { porcentaje } from '../mis-capacitaciones/politica';
+import { hoyEnPeru } from '../sedes/hoy-en-peru';
+import { consultaFormacion, filaFormacion, type FilaFormacionBD } from './reportes-formacion';
 import { AlmacenMaterial } from '../materiales/almacen';
 import { MaterialesModule } from '../materiales/materiales.module';
 import { DocumentosPdfModule } from '../documentos-pdf/documentos-pdf.module';
@@ -37,6 +38,10 @@ class ReporteDto extends PaginaDto {
   @IsOptional()
   @IsUUID()
   areaId?: string;
+
+  @IsOptional()
+  @IsIn(['VENCIDA'])
+  estado?: 'VENCIDA';
 }
 
 const POR_PAGINA = 25;
@@ -94,7 +99,7 @@ function cursosAsignados(sesion: UsuarioSesion) {
 }
 
 @Roles('SUPERVISOR')
-@Alcances({ SUPERVISOR: 'SEDE_AREA' })
+@Alcances({ SUPERVISOR: 'EMPRESA' })
 @Controller('espacios')
 export class EspaciosController {
   constructor(
@@ -186,6 +191,7 @@ export class EspaciosController {
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
   @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @Get('reportes')
+  @Header('Cache-Control', 'private, no-store')
   async reportes(@UsuarioActual() sesion: UsuarioSesion, @Query() consulta: ReporteDto) {
     // Sin sede ni área no hay equipo que mostrar: la pantalla explica qué pedir.
     if (sesion.rol === 'SUPERVISOR' && !sesion.sedeId && !sesion.areaId)
@@ -234,139 +240,14 @@ export class EspaciosController {
 
   private async obtenerReportes(sesion: UsuarioSesion, consulta: ReporteDto) {
     const usuario = alcance(sesion, consulta);
-    const [avances, trabajadores] = await Promise.all([
-      this.prisma.avanceCapacitacion.findMany({
-        where: { usuario, capacitacion: { empresaId: usuario.empresaId, estado: 'PUBLISHED' } },
-        select: {
-          id: true,
-          usuarioId: true,
-          capacitacionId: true,
-          capsulasCompletadas: true,
-          mejorNota: true,
-          usuario: {
-            select: {
-              nombres: true,
-              apellidos: true,
-              sede: { select: { nombre: true } },
-              area: { select: { nombre: true } },
-            },
-          },
-          capacitacion: {
-            select: { titulo: true, notaMinima: true, _count: { select: { capsulas: true } } },
-          },
-        },
-      }),
-      // DEF-168: trabajadores vigentes del alcance para incluir a los asignados que no empezaron.
-      this.prisma.usuario.findMany({
-        where: { ...usuario, activo: true },
-        select: {
-          id: true,
-          nombres: true,
-          apellidos: true,
-          puestoId: true,
-          sede: { select: { nombre: true } },
-          area: { select: { nombre: true } },
-        },
-      }),
-    ]);
-
-    const iniciados = new Set(avances.map((a) => `${a.usuarioId}:${a.capacitacionId}`));
-    const filas = [
-      ...avances.map((fila) => {
-        const aprobada = fila.mejorNota !== null && fila.mejorNota >= fila.capacitacion.notaMinima;
-        return {
-          id: fila.id,
-          trabajador: `${fila.usuario.nombres} ${fila.usuario.apellidos}`,
-          sede: fila.usuario.sede?.nombre ?? null,
-          area: fila.usuario.area?.nombre ?? null,
-          capacitacion: fila.capacitacion.titulo,
-          nota: fila.mejorNota as number | null,
-          aprobada,
-          avance: aprobada
-            ? 100
-            : porcentaje(fila.capsulasCompletadas, fila.capacitacion._count.capsulas),
-        };
-      }),
-      // DEF-168: asignado sin avance → aparece con 0 % y sin nota.
-      ...(await this.asignadosSinAvance(usuario.empresaId, trabajadores, iniciados)),
-    ].sort(
-      (a, b) =>
-        a.trabajador.localeCompare(b.trabajador, 'es') ||
-        a.capacitacion.localeCompare(b.capacitacion, 'es'),
+    const hoy = hoyEnPeru();
+    const filas = await this.prisma.$queryRaw<FilaFormacionBD[]>(
+      consultaFormacion(usuario, hoy, consulta.pagina, POR_PAGINA, consulta.estado === 'VENCIDA'),
     );
-
-    const desde = (consulta.pagina - 1) * POR_PAGINA;
-    return pagina(filas.slice(desde, desde + POR_PAGINA + 1), consulta.pagina);
-  }
-
-  /**
-   * DEF-168: por cada trabajador del alcance, las capacitaciones publicadas que
-   * tiene asignadas (directa o por puesto) y en las que aún no registra avance.
-   */
-  private async asignadosSinAvance(
-    empresaId: string,
-    trabajadores: {
-      id: string;
-      nombres: string;
-      apellidos: string;
-      puestoId: string | null;
-      sede: { nombre: string } | null;
-      area: { nombre: string } | null;
-    }[],
-    iniciados: Set<string>,
-  ) {
-    const ids = trabajadores.map((t) => t.id);
-    if (!ids.length) return [];
-    const puestoIds = [
-      ...new Set(trabajadores.map((t) => t.puestoId).filter((p): p is string => Boolean(p))),
-    ];
-    const cursos = await this.prisma.capacitacion.findMany({
-      where: {
-        empresaId,
-        estado: 'PUBLISHED',
-        OR: [
-          { asignacionesDirectas: { some: { usuarioId: { in: ids } } } },
-          ...(puestoIds.length
-            ? [{ asignaciones: { some: { puestoId: { in: puestoIds } } } }]
-            : []),
-        ],
-      },
-      select: {
-        id: true,
-        titulo: true,
-        asignacionesDirectas: { where: { usuarioId: { in: ids } }, select: { usuarioId: true } },
-        asignaciones: { where: { puestoId: { in: puestoIds } }, select: { puestoId: true } },
-      },
-    });
-    const filas: {
-      id: string;
-      trabajador: string;
-      sede: string | null;
-      area: string | null;
-      capacitacion: string;
-      nota: number | null;
-      aprobada: boolean;
-      avance: number;
-    }[] = [];
-    for (const curso of cursos) {
-      const directos = new Set(curso.asignacionesDirectas.map((a) => a.usuarioId));
-      const puestos = new Set(curso.asignaciones.map((a) => a.puestoId));
-      for (const t of trabajadores) {
-        const asignado = directos.has(t.id) || (t.puestoId !== null && puestos.has(t.puestoId));
-        if (!asignado || iniciados.has(`${t.id}:${curso.id}`)) continue;
-        filas.push({
-          id: `${t.id}:${curso.id}`,
-          trabajador: `${t.nombres} ${t.apellidos}`,
-          sede: t.sede?.nombre ?? null,
-          area: t.area?.nombre ?? null,
-          capacitacion: curso.titulo,
-          nota: null,
-          aprobada: false,
-          avance: 0,
-        });
-      }
-    }
-    return filas;
+    return pagina(
+      filas.map((fila) => filaFormacion(fila, hoy)),
+      consulta.pagina,
+    );
   }
 }
 

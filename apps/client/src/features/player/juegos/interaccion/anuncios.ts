@@ -1,6 +1,6 @@
 import type { Announcements } from '@dnd-kit/core'
 
-export const instrucciones = 'Selecciona una pieza y elige un destino. Escape cancela la selección.'
+export const instrucciones = 'Selecciona una pieza y elige un destino.'
 
 export const instruccionesArrastre =
   'Pulsa Espacio o Intro para empezar a arrastrar. Usa las flechas para elegir un destino. Pulsa Espacio o Intro para soltar, o Escape para cancelar.'

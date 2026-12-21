@@ -13,6 +13,7 @@ import { SesionGuard } from './sesion.guard';
 import { PerfilController } from './perfil.controller';
 import { PerfilService } from './perfil.service';
 import { AlmacenFotosIdentidad } from './almacen-fotos-identidad';
+import { CicloFotosIdentidad } from './ciclo-fotos-identidad';
 
 @Module({
   imports: [
@@ -46,6 +47,7 @@ import { AlmacenFotosIdentidad } from './almacen-fotos-identidad';
     AuthService,
     PerfilService,
     AlmacenFotosIdentidad,
+    CicloFotosIdentidad,
     { provide: APP_GUARD, useClass: SesionGuard },
   ],
 })

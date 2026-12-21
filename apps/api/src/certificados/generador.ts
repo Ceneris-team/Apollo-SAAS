@@ -8,6 +8,7 @@ import { firmasCertificado } from './emision';
 import { cargarLogoPng } from './imagenes';
 import { renderCertificadoPdf } from './plantilla';
 import { origenVerificacionCertificados, urlVerificacion } from './url-verificacion';
+import { DocumentosPdfService } from '../documentos-pdf/documentos-pdf.service';
 
 /** CA1: el PDF debe estar listo antes de 1 minuto desde la aprobación. */
 export const META_GENERACION_MS = 60_000;
@@ -28,10 +29,10 @@ export const ESPERA_ERROR_MS = 60_000;
  * para siempre y hace falta regenerarlo a mano.
  */
 export const VENTANA_REINTENTO_ERROR_MS = 24 * 60 * 60_000;
-const POR_VUELTA = 10;
+const POR_VUELTA = 40;
 
 /** Espera antes de reintentar: 15 s, 30 s, 60 s, 120 s. */
-export const esperaReintento = (intentos: number) => 15_000 * 2 ** Math.max(0, intentos - 1);
+export const esperaReintento = (intentos: number) => 1_000 * 2 ** Math.max(0, intentos - 1);
 
 /**
  * HU-57 (APO-261): genera el PDF de los certificados emitidos.
@@ -51,6 +52,7 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
     private readonly db: PrismaService,
     private readonly almacen: AlmacenCertificados,
     private readonly configuracion: ConfiguracionCertificadoService,
+    private readonly documentosPdf?: DocumentosPdfService,
   ) {}
 
   onModuleInit() {
@@ -80,10 +82,11 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
   async tick() {
     if (this.ocupado || !origenVerificacionCertificados()) return 0;
     this.ocupado = true;
-    let tomados = 0;
     try {
-      while (tomados < POR_VUELTA && (await this.siguiente())) tomados++;
-      return tomados;
+      const resultados = await Promise.all(
+        Array.from({ length: POR_VUELTA }, () => this.siguiente()),
+      );
+      return resultados.filter(Boolean).length;
     } finally {
       this.ocupado = false;
     }
@@ -173,7 +176,7 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
           ),
         ),
       ]);
-      const pdf = await renderCertificadoPdf({
+      const datosPlantilla = {
         codigo: certificado.codigo,
         urlVerificacion: urlVerificacion(certificado.codigo),
         nombreCompleto: certificado.nombreCompleto,
@@ -187,7 +190,27 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
         colorPrimario: certificado.empresaColorPrimario,
         colorAcento: certificado.empresaColorAcento,
         firmas: firmasPdf,
-      });
+      };
+      const pdf = this.documentosPdf
+        ? await this.documentosPdf.certificado(certificado.codigo, {
+            nombre: certificado.nombreCompleto,
+            curso: certificado.capacitacionTitulo,
+            fecha: certificado.aprobadoEn.toISOString(),
+            nota: certificado.nota,
+            empresa: certificado.empresaRazonSocial,
+            documento:
+              certificado.tipoDocumento && certificado.numeroDocumento
+                ? `${certificado.tipoDocumento === 'CE' ? 'Carné de extranjería' : 'DNI'} ${certificado.numeroDocumento}`
+                : undefined,
+            logoDataUrl: logoPng
+              ? `data:image/png;base64,${Buffer.from(logoPng).toString('base64')}`
+              : undefined,
+            firmas: firmasPdf.map((firma) => ({
+              nombre: firma.nombre,
+              cargo: firma.cargo,
+            })),
+          })
+        : await renderCertificadoPdf(datosPlantilla);
       const clave = clavePdf(certificado.empresaId, certificado.codigo);
       const sha256 = await this.almacen.guardar(clave, pdf, hashPdf(pdf));
       const generadoEn = new Date();

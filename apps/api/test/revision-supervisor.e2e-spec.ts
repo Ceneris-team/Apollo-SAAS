@@ -15,6 +15,7 @@ describe('HU-12 revisión de capacitaciones del supervisor (HTTP)', () => {
   let app: INestApplication<App>;
   const CURSO = '5b8f2c1e-1c1a-4a7e-9a55-1f1f1f1f1f1f';
   let estado: string;
+  let conContenido: boolean;
   const curso = () => ({
     id: CURSO,
     titulo: 'Inducción',
@@ -35,7 +36,20 @@ describe('HU-12 revisión de capacitaciones del supervisor (HTTP)', () => {
       rol: 'SUPERVISOR',
     },
     _count: { asignaciones: 0, asignacionesDirectas: 0 },
-    capsulas: [],
+    pesosNota: null,
+    preguntas: [],
+    capsulas: conContenido
+      ? [
+          {
+            id: 'c1',
+            titulo: 'Inicio',
+            tipo: 'DIAPOSITIVAS',
+            contenido: { texto: 'Bienvenida' },
+            material: null,
+            revisionesJuego: [],
+          },
+        ]
+      : [],
   });
   const update = jest.fn();
   const db = {
@@ -85,6 +99,7 @@ describe('HU-12 revisión de capacitaciones del supervisor (HTTP)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     estado = 'DRAFT';
+    conContenido = true;
     db.capacitacion.findFirst.mockImplementation(() => Promise.resolve(curso()));
     update.mockImplementation(({ data }: { data: { estado?: string } }) => {
       if (data.estado) estado = data.estado;
@@ -135,5 +150,15 @@ describe('HU-12 revisión de capacitaciones del supervisor (HTTP)', () => {
         where: { id: CURSO, empresaId: 'empresa-a', creadoPorId: 'creador' },
       }),
     );
+  });
+
+  it('CA1: rechaza con 400 enviar a revisión un borrador sin cápsulas', async () => {
+    conContenido = false;
+    await request(app.getHttpServer())
+      .post(`/api/capacitaciones/${CURSO}/revision/enviar`)
+      .set('Cookie', 'apollo_access=SUPERVISOR')
+      .expect(400);
+    expect(update).not.toHaveBeenCalled();
+    expect(db.notificacion.createMany).not.toHaveBeenCalled();
   });
 });

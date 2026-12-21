@@ -30,6 +30,7 @@ model Empresa {
   asignacionesDirectas      AsignacionTrabajador[]
   revisionesJuego           JuegoRevision[]
   intentosJuego             IntentoJuego[]
+  sesionesJuegoTemporizado  SesionJuegoTemporizado[]
   maxArchivoBytes           BigInt                 @default(5000000000) @map("max_archivo_bytes")
   id                        String                 @id @default(uuid()) @db.Uuid
   razonSocial               String                 @map("razon_social") @db.VarChar(200)
@@ -263,6 +264,7 @@ model Usuario {
   cursosPublicados           Capacitacion[]             @relation("CursoPublicadoPor")
   juegosPublicados           JuegoRevision[]            @relation("JuegoPublicadoPor")
   intentosJuego              IntentoJuego[]
+  sesionesJuegoTemporizado   SesionJuegoTemporizado[]
   materialesCreados          MaterialCapacitacion[]
   capsulasCreadas            Capsula[]
   preguntasCreadas           Pregunta[]
@@ -349,6 +351,19 @@ enum EstadoIdentidad {
   PENDIENTE
   APROBADA
   RECHAZADA
+}
+
+/// Cola durable de objetos que podrían quedar sin el envío que los referencia.
+model LimpiezaFotoIdentidad {
+  objetoId     String   @id @map("objeto_id") @db.Uuid
+  empresaId    String   @map("empresa_id") @db.Uuid
+  usuarioId    String   @map("usuario_id") @db.Uuid
+  bucket       String
+  disponibleEn DateTime @map("disponible_en") @db.Timestamptz(3)
+  retirando    Boolean  @default(false)
+
+  @@index([bucket, disponibleEn])
+  @@map("limpiezas_fotos_identidad")
 }
 
 model EnvioIdentidad {
@@ -662,6 +677,7 @@ model Capacitacion {
   /// HU-53: preguntas sueltas que se sortean en cada intento de la evaluación
   /// final. Null: todas las del banco (en otro orden en cada intento).
   preguntasEvaluacion   Int?                     @map("preguntas_evaluacion")
+  tiempoExamenMinutos   Int?                     @map("tiempo_examen_minutos")
   estado                EstadoCapacitacion       @default(DRAFT)
   creadoEn              DateTime                 @default(now()) @map("creado_en")
   empresa               Empresa                  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
@@ -715,6 +731,7 @@ model GeneracionPaqueteIa {
   empresa        Empresa                   @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   capacitacion   Capacitacion              @relation(fields: [capacitacionId], references: [id], onDelete: Restrict)
   usuario        Usuario                   @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  usosIaModelo   UsoIaModelo[]
 
   @@index([capacitacionId, creadoEn])
   @@map("generaciones_paquete_ia")
@@ -725,6 +742,8 @@ model UsoIaModelo {
   id                   String        @id @default(uuid()) @db.Uuid
   empresaId            String        @map("empresa_id") @db.Uuid
   capacitacionId       String?       @map("capacitacion_id") @db.Uuid
+  generacionId         String?       @map("generacion_id") @db.Uuid
+  propuestaId          String?       @map("propuesta_id") @db.Uuid
   usuarioId            String?       @map("usuario_id") @db.Uuid
   proveedor            String        @db.VarChar(32)
   modelo               String        @db.VarChar(255)
@@ -738,10 +757,13 @@ model UsoIaModelo {
   creadoEn             DateTime      @default(now()) @map("creado_en") @db.Timestamptz(6)
   empresa              Empresa       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   capacitacion         Capacitacion? @relation(fields: [capacitacionId], references: [id], onDelete: SetNull)
+  generacion           GeneracionPaqueteIa? @relation(fields: [generacionId], references: [id], onDelete: SetNull)
   usuario              Usuario?      @relation(fields: [usuarioId], references: [id], onDelete: SetNull)
 
   @@index([empresaId, creadoEn])
   @@index([capacitacionId])
+  @@index([generacionId])
+  @@index([propuestaId])
   @@map("usos_ia_modelo")
 }
 
@@ -882,6 +904,7 @@ model MaterialCapacitacion {
   transcripcionMotivo     String?             @map("transcripcion_motivo") @db.VarChar(500)
   transcripcionJobName    String?             @map("transcripcion_job_name")
   transcripcionIntentos   Int                 @default(0) @map("transcripcion_intentos")
+  transcripcionProcesandoDesde DateTime?       @map("transcripcion_procesando_desde") @db.Timestamptz(6)
   transcripcionLeaseHasta DateTime?           @map("transcripcion_lease_hasta")
   transcripcionLeaseToken String?             @map("transcripcion_lease_token") @db.Uuid
   transcripcionAudioKey   String?             @map("transcripcion_audio_key")
@@ -912,6 +935,7 @@ model MaterialCapacitacion {
   videoJobId              String?             @map("video_job_id")
   videoManifestKey        String?             @map("video_manifest_key")
   videoThumbnailKey       String?             @map("video_thumbnail_key")
+  videoProcesandoDesde    DateTime?           @map("video_procesando_desde") @db.Timestamptz(6)
   videoIntentos           Int                 @default(0) @map("video_intentos")
   videoLeaseHasta         DateTime?           @map("video_lease_hasta")
   videoLeaseToken         String?             @map("video_lease_token") @db.Uuid
@@ -982,6 +1006,7 @@ model JuegoRevision {
   capsula        Capsula             @relation(fields: [capsulaId], references: [id], onDelete: Cascade)
   publicadoPor   Usuario?            @relation("JuegoPublicadoPor", fields: [publicadoPorId], references: [id], onDelete: Restrict)
   intentos       IntentoJuego[]
+  sesionesTemporizadas SesionJuegoTemporizado[]
 
   @@index([empresaId, capsulaId, publicadoEn])
   @@map("juegos_revisiones")
@@ -1002,6 +1027,25 @@ model IntentoJuego {
   @@unique([usuarioId, revisionId, clave])
   @@index([empresaId, usuarioId, completadoEn])
   @@map("intentos_juego")
+}
+
+/// HU-39: estado autoritativo de las afirmaciones de un intento.
+model SesionJuegoTemporizado {
+  id          String @id @default(uuid()) @db.Uuid
+  empresaId   String @map("empresa_id") @db.Uuid
+  usuarioId   String @map("usuario_id") @db.Uuid
+  revisionId  String @map("revision_id") @db.Uuid
+  ciclo       String @db.VarChar(40)
+  payload     Json
+  respuestas  Json
+  venceEn     DateTime? @map("vence_en") @db.Timestamptz(6)
+  creadoEn    DateTime @default(now()) @map("creado_en") @db.Timestamptz(6)
+  empresa     Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  usuario     Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  revision    JuegoRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+
+  @@index([usuarioId, revisionId, ciclo, creadoEn], map: "sesion_juego_usuario_revision_ciclo_idx")
+  @@map("sesiones_juego_temporizado")
 }
 
 enum TipoPregunta {
@@ -1099,6 +1143,7 @@ model AvanceCapacitacion {
   /// ({ intento, version, preguntas: [{ id, opciones }] }). Se guarda al abrirla
   /// para que recargar no cambie las preguntas y para corregir contra ellas.
   examen              Json?
+  examenVenceEn       DateTime?    @map("examen_vence_en") @db.Timestamptz(6)
   /// HU-53: ids de las preguntas del intento anterior; el sorteo nuevo las evita.
   examenAnterior      Json?        @map("examen_anterior")
   actualizadoEn       DateTime     @updatedAt @map("actualizado_en")
@@ -1108,6 +1153,7 @@ model AvanceCapacitacion {
 
   @@unique([usuarioId, capacitacionId])
   @@index([capacitacionId])
+  @@index([completadoEn, examenVenceEn], map: "avances_examen_vencimiento_idx")
   @@map("avances_capacitacion")
 }
 

@@ -57,6 +57,7 @@ import {
 import { CapsulaModal } from './CapsulaModal'
 import { OrdenPreguntas } from './OrdenPreguntas'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
+import { AmpliarContenidoIa } from './AmpliarContenidoIa'
 
 const mensaje = (e: unknown, alterno: string) => (e instanceof Error ? e.message : alterno)
 
@@ -71,6 +72,9 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   const [generando, setGenerando] = useState(false)
   const [arrastrando, setArrastrando] = useState<string | null>(null)
   const [modal, setModal] = useState<{ capsula: CapsulaDto | null } | null>(null)
+  const [capsulaInicial, setCapsulaInicial] = useState(() =>
+    new URLSearchParams(window.location.search).get('capsula'),
+  )
   const [borrar, setBorrar] = useState<CapsulaDto | null>(null)
   const [borrando, setBorrando] = useState(false)
   const [ancladas, setAncladas] = useState<number | null>(null)
@@ -97,6 +101,16 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   const sinGuardar = orden.some((id, i) => id !== guardado[i])
   const editable = !!data?.capacitacion.editable
   const posicion = (id: string) => orden.indexOf(id) + 1
+
+  useEffect(() => {
+    if (!data || !capsulaInicial) return
+    const capsula = data.capsulas.find((c) => c.id === capsulaInicial)
+    if (capsula) {
+      document.getElementById(`capsula-${capsula.id}`)?.scrollIntoView?.({ block: 'center' })
+      if (data.capacitacion.editable && !('texto' in capsula.contenido)) setModal({ capsula })
+    }
+    setCapsulaInicial(null)
+  }, [data, capsulaInicial])
 
   useEffect(() => {
     if (!sinGuardar) return
@@ -145,11 +159,16 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
   async function conflicto(e: unknown, alterno: string) {
     const texto = mensaje(e, alterno)
     if (e instanceof ErrorApi && e.status === 409) {
-      await cargar()
-      notify.error('El recorrido cambió', {
-        message:
-          'Alguien lo modificó en otra pestaña o la capacitación ya no es editable. Cargamos la versión más reciente; revisa y vuelve a aplicar tu cambio.',
-      })
+      const concurrencia = /recorrido cambió|otra pestaña|ya no es editable/i.test(texto)
+      if (concurrencia) {
+        await cargar()
+        notify.error('El recorrido cambió', {
+          message:
+            'Alguien lo modificó en otra pestaña o la capacitación ya no es editable. Cargamos la versión más reciente; revisa y vuelve a aplicar tu cambio.',
+        })
+      } else {
+        notify.error(alterno, { message: texto })
+      }
     } else notify.error(alterno, { message: texto })
   }
   async function guardarOrden() {
@@ -284,6 +303,14 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                 : 'El recorrido está en modo lectura. Pasa a modo demo para editarlo.'}
             </p>
           )}
+          {editable && (
+            <AmpliarContenidoIa
+              cursoId={cursoId}
+              modo="CAPSULAS"
+              onCompletado={cargar}
+              disabled={sinGuardar || guardando || generando || !!modal}
+            />
+          )}
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
             <section aria-labelledby="titulo-capsulas" className="rounded-ds-card bg-ds-surface">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ds-border px-5 py-4">
@@ -350,11 +377,31 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
                         </div>
                       </>
                     ) : (
-                      hayVideos && (
-                        <p className="max-w-64 text-xs text-ds-text-secondary">
-                          Envía primero la transcripción del video con sus marcas de tiempo.
-                        </p>
-                      )
+                      hayVideos &&
+                      (() => {
+                        const sinTranscripcion = data.materiales.filter(
+                          (m) =>
+                            ['mp4', 'mov'].includes(m.extension) &&
+                            m.transcripcionEstado !== 'LISTO',
+                        )
+                        const procesando = sinTranscripcion.some(
+                          (m) =>
+                            m.transcripcionEstado === 'PENDIENTE' ||
+                            m.transcripcionEstado === 'PROCESANDO',
+                        )
+                        const conError = sinTranscripcion.find(
+                          (m) => m.transcripcionEstado === 'ERROR',
+                        )
+                        return (
+                          <p className="max-w-64 text-xs text-ds-text-secondary">
+                            {conError
+                              ? `La transcripción falló: ${conError.transcripcionMotivo || 'puedes reintentarlo desde Materiales.'}`
+                              : procesando
+                                ? 'La transcripción está en proceso. Puedes generar las cápsulas cuando termine.'
+                                : 'No hay una transcripción disponible para este video.'}
+                          </p>
+                        )
+                      })()
                     )}
                     <Button
                       onClick={() => setModal({ capsula: null })}
@@ -644,6 +691,7 @@ function FilaCapsula({
   } = useSortable({ id: capsula.id, disabled: !editable })
   return (
     <li
+      id={`capsula-${capsula.id}`}
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn('list-none', isDragging && 'opacity-40')}

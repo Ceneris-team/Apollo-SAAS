@@ -1,7 +1,9 @@
-import { Check } from 'lucide-react'
+import { Check, Clock3, UserRound } from 'lucide-react'
 import type { RevisionCursoDto } from '@apollo/shared/src/dtos/revision-curso.dto'
 import { Button } from '../../../shared/components/ui/Button'
+import { EstadoCapacitacionBadge } from '../../../shared/components/ui/DataDisplay'
 import { cn } from '../../../shared/lib/cn'
+import { PendientesRevision } from './PendientesRevision'
 
 const fecha = new Intl.DateTimeFormat('es-PE', {
   dateStyle: 'medium',
@@ -9,7 +11,11 @@ const fecha = new Intl.DateTimeFormat('es-PE', {
   timeZone: 'America/Lima',
 })
 
-const ETAPAS = ['Borrador', 'En revisión', 'Publicada'] as const
+const ETAPAS = [
+  { nombre: 'Borrador', rol: 'Creador' },
+  { nombre: 'En revisión', rol: 'Administrador' },
+  { nombre: 'Publicada', rol: 'Administrador' },
+] as const
 
 function etapaActual(estado: RevisionCursoDto['curso']['estado']) {
   if (estado === 'IN_REVIEW') return 1
@@ -18,52 +24,101 @@ function etapaActual(estado: RevisionCursoDto['curso']['estado']) {
 }
 
 /** Etapas de la capacitación en texto; el color solo acompaña. */
-function Etapas({ estado }: { estado: RevisionCursoDto['curso']['estado'] }) {
+export function ResumenRevision({ datos }: { datos: RevisionCursoDto }) {
+  const { estado } = datos.curso
   const actual = etapaActual(estado)
   return (
-    <ol
-      aria-label="Etapas de la capacitación"
-      className="flex flex-wrap items-center gap-x-2 gap-y-2"
-    >
-      {ETAPAS.map((etapa, i) => {
-        const hecha = i < actual || (i === 2 && actual === 2)
-        const enCurso = i === actual && !hecha
-        return (
-          <li
-            key={etapa}
-            aria-current={i === actual ? 'step' : undefined}
-            className="flex items-center gap-2"
-          >
-            {i > 0 && (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="revision-supervisor" className="text-lg font-semibold">
+          Revisión y publicación
+        </h2>
+        <EstadoCapacitacionBadge estado={estado} />
+      </div>
+      <ol aria-label="Etapas de la capacitación" className="grid grid-cols-3 gap-1 py-2 sm:gap-3">
+        {ETAPAS.map((etapa, i) => {
+          const hecha = i < actual || (i === 2 && estado === 'PUBLISHED')
+          const enCurso = i === actual && !hecha
+          return (
+            <li
+              key={etapa.nombre}
+              aria-current={i === actual ? 'step' : undefined}
+              className="relative grid min-w-0 justify-items-center gap-2 text-center"
+            >
+              {i > 0 && (
+                <span
+                  aria-hidden
+                  className={cn(
+                    'absolute right-1/2 top-4 h-0.5 w-[calc(100%+0.25rem)] sm:w-[calc(100%+0.75rem)]',
+                    i <= actual ? 'bg-ds-accent' : 'bg-ds-border',
+                  )}
+                />
+              )}
               <span
                 aria-hidden
-                className={cn('h-px w-6 sm:w-10', i <= actual ? 'bg-ds-accent' : 'bg-ds-border')}
-              />
-            )}
-            <span
-              aria-hidden
-              className={cn(
-                'grid size-6 place-items-center rounded-full text-[12px] font-semibold tabular-nums',
-                hecha && 'bg-ds-accent text-white',
-                enCurso && 'bg-ds-accent-subtle text-ds-accent ring-2 ring-ds-accent',
-                !hecha && !enCurso && 'bg-ds-secondary text-ds-text-secondary',
-              )}
-            >
-              {hecha ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
-            </span>
-            <span
-              className={cn(
-                'text-sm',
-                i === actual ? 'font-semibold text-ds-text' : 'text-ds-text-secondary',
-              )}
-            >
-              {etapa}
-              {i === 0 && estado === 'OBSERVED' && ' · con observaciones'}
-            </span>
-          </li>
-        )
-      })}
-    </ol>
+                className={cn(
+                  'relative z-10 grid size-8 place-items-center rounded-full border text-xs font-semibold',
+                  hecha && 'border-ds-active bg-ds-active-bg text-ds-active',
+                  enCurso &&
+                    'border-ds-accent bg-ds-accent-subtle text-ds-accent ring-2 ring-ds-accent',
+                  !hecha && !enCurso && 'border-ds-border bg-ds-surface text-ds-text-secondary',
+                )}
+              >
+                {hecha ? (
+                  <Check className="size-4" strokeWidth={2} />
+                ) : (
+                  <Clock3 className="size-4" />
+                )}
+              </span>
+              <span
+                className={cn(
+                  'break-words text-sm font-medium',
+                  i === actual ? 'text-ds-text' : 'text-ds-text-secondary',
+                )}
+              >
+                {etapa.nombre}
+              </span>
+              <span className="text-xs text-ds-text-secondary">{etapa.rol}</span>
+            </li>
+          )
+        })}
+      </ol>
+      <dl className="divide-y divide-ds-border rounded-ds-control border border-ds-border px-3 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3">
+          <dt className="flex items-center gap-2 font-medium">
+            <UserRound aria-hidden className="size-4 text-ds-text-secondary" /> Creador
+          </dt>
+          <dd className="break-words text-ds-text-secondary">
+            {datos.creadoPor.nombre} ·{' '}
+            {datos.creadoPor.rol === 'SUPERVISOR' ? 'Supervisor' : 'Administrador'}
+          </dd>
+        </div>
+        {estado === 'IN_REVIEW' && datos.enviadaRevisionEn && (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3">
+            <dt className="flex items-center gap-2 font-medium">
+              <Clock3 aria-hidden className="size-4 text-ds-accent" /> Enviada a revisión
+            </dt>
+            <dd className="text-ds-text-secondary">
+              <time dateTime={datos.enviadaRevisionEn}>
+                {fecha.format(new Date(datos.enviadaRevisionEn))}
+              </time>
+            </dd>
+          </div>
+        )}
+        {datos.publicadaEn && (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3">
+            <dt className="flex items-center gap-2 font-medium">
+              <Check aria-hidden className="size-4 text-ds-active" />{' '}
+              {estado === 'PUBLISHED' ? 'Aprobada y publicada' : 'Última aprobación'}
+            </dt>
+            <dd className="break-words text-ds-text-secondary">
+              {datos.publicadaPor && <>{datos.publicadaPor} · </>}
+              <time dateTime={datos.publicadaEn}>{fecha.format(new Date(datos.publicadaEn))}</time>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </>
   )
 }
 
@@ -89,12 +144,7 @@ export function RevisionSupervisor({
       aria-labelledby="revision-supervisor"
       className="grid content-start gap-5 rounded-ds-card bg-ds-surface p-5 sm:p-6"
     >
-      <div className="grid gap-3">
-        <h2 id="revision-supervisor" className="text-[17px] font-semibold text-ds-text">
-          Revisión y publicación
-        </h2>
-        <Etapas estado={estado} />
-      </div>
+      <ResumenRevision datos={datos} />
 
       {observada && (
         <div className="grid gap-1.5 rounded-ds-control bg-ds-warning-bg p-4">
@@ -107,13 +157,13 @@ export function RevisionSupervisor({
         <>
           {(datos.faltantes.length > 0 || datos.destinatariosPendientes) && (
             <div className="grid gap-2">
-              <h3 className="text-sm font-semibold text-ds-text">Antes de que se pueda publicar</h3>
+              <h3 className="text-sm font-semibold text-ds-text">
+                {datos.faltantes.length > 0
+                  ? 'Antes de enviar a revisión'
+                  : 'Antes de que se pueda publicar'}
+              </h3>
               {datos.faltantes.length > 0 && (
-                <ul className="grid gap-1 pl-5 text-sm text-ds-text marker:text-ds-text-secondary [list-style:disc]">
-                  {datos.faltantes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <PendientesRevision datos={datos} administrador={false} />
               )}
               {datos.destinatariosPendientes && (
                 <p className="text-sm text-ds-text-secondary">
@@ -124,7 +174,7 @@ export function RevisionSupervisor({
             </div>
           )}
           <div className="grid justify-items-start gap-2 border-t border-ds-border pt-5">
-            <Button cargando={ocupado} onClick={onEnviar}>
+            <Button cargando={ocupado} disabled={datos.faltantes.length > 0} onClick={onEnviar}>
               {observada ? 'Volver a enviar a revisión' : 'Enviar a revisión'}
             </Button>
             <p className="text-sm text-ds-text-secondary">

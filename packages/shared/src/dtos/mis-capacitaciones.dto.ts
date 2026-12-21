@@ -16,6 +16,8 @@ export interface MiCapacitacionDto {
   categoria: string
   duracionMinutos: number
   estado: EstadoMiCapacitacion
+  /** El plazo de resolución del examen actual se agotó. */
+  examenVencido?: boolean
   avance: { porcentaje: number; completadas: number; total: number }
   nota: {
     /** Mejor nota sobre 20; null si aún no rinde la evaluación. */
@@ -225,6 +227,8 @@ export interface ResultadoPreguntaVideoDto {
  * el intento actual, en el orden en que se muestran y sin las respuestas correctas.
  */
 export interface ExamenFinalDto {
+  venceEn?: string | null
+  horaServidor?: string
   preguntas: {
     id: string
     enunciado: string

@@ -27,6 +27,7 @@ import { cn } from '../../shared/lib/cn'
 import { obtenerUsuarioSesion } from '../../shared/lib/sesion'
 import { notify } from '../../shared/lib/toast'
 import { CabeceraCapacitacion } from '../admin/capacitaciones/CabeceraCapacitacion'
+import { AmpliarContenidoIa } from '../admin/capacitaciones/AmpliarContenidoIa'
 import { EditorPregunta } from './EditorPregunta'
 import { PanelFuentePregunta } from './PanelFuentePregunta'
 import { TarjetaPregunta } from './TarjetaPregunta'
@@ -45,11 +46,16 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
 
   const [data, setData] = useState<PreguntasDto | null>(null)
   const [error, setError] = useState('')
-  const [filtro, setFiltro] = useState<Filtro>('todas')
+  const [filtro, setFiltro] = useState<Filtro>(() =>
+    new URLSearchParams(window.location.search).get('filtro') === 'banco' ? 'banco' : 'todas',
+  )
+  const [capsulaInicial, setCapsulaInicial] = useState(() =>
+    new URLSearchParams(window.location.search).get('capsula'),
+  )
   const [seleccionadaId, setSeleccionadaId] = useState<string | null>(null)
   const [drawerAbierto, setDrawerAbierto] = useState(false)
   const [pestana, setPestana] = useState<PestanaDetalle>('pregunta')
-  const [creandoNueva, setCreandoNueva] = useState(false)
+  const [creandoNueva, setCreandoNueva] = useState(() => Boolean(capsulaInicial))
   const [editandoInline, setEditandoInline] = useState(false)
   const [borrar, setBorrar] = useState<PreguntaDto | null>(null)
   const [ocupado, setOcupado] = useState(false)
@@ -139,11 +145,25 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
       e.preventDefault()
       const anterior = lista[Math.max(0, idx - 1)]
       if (anterior) seleccionarPregunta(anterior.id)
-    } else if (e.key === 'Enter' && seleccionadaId) {
+    } else if (e.key === 'Enter' && e.target === e.currentTarget && seleccionadaId) {
       e.preventDefault()
       setDrawerAbierto(true)
     }
   }
+
+  useEffect(() => {
+    if (!drawerAbierto) return
+    const alPresionar = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== 'Escape' || borrar) return
+      if (popoverRegenerar) {
+        setPopoverRegenerar(false)
+        return
+      }
+      setDrawerAbierto(false)
+    }
+    window.addEventListener('keydown', alPresionar)
+    return () => window.removeEventListener('keydown', alPresionar)
+  }, [drawerAbierto, borrar, popoverRegenerar])
 
   async function conflicto(e: unknown, alterno: string) {
     if (e instanceof ErrorApi && e.status === 409) {
@@ -198,6 +218,7 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
   }
 
   async function toggleRevisada(p: PreguntaDto) {
+    if (!editable) return
     const siguiente = !p.revisada
     setData((prev) =>
       prev
@@ -344,22 +365,36 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
             </p>
           )}
 
+          {editable && (
+            <AmpliarContenidoIa
+              cursoId={cursoId}
+              modo="PREGUNTAS"
+              onCompletado={cargar}
+              disabled={creandoNueva || editandoInline || ocupado || regenerando}
+            />
+          )}
           {creandoNueva && editable ? (
             <EditorPregunta
               key="nueva"
               cursoId={cursoId}
               datos={data}
               pregunta={null}
-              onCancelar={() => setCreandoNueva(false)}
+              capsulaInicial={capsulaInicial ?? undefined}
+              onCancelar={() => {
+                setCreandoNueva(false)
+                setCapsulaInicial(null)
+              }}
               onGuardado={(r) => {
                 setData(r)
                 notify.success('Pregunta guardada en el banco')
                 setCreandoNueva(false)
+                setCapsulaInicial(null)
                 const ultima = r.preguntas[r.preguntas.length - 1]
                 if (ultima) setSeleccionadaId(ultima.id)
               }}
               onConflicto={async (e) => {
                 setCreandoNueva(false)
+                setCapsulaInicial(null)
                 await conflicto(e, 'No se pudo guardar la pregunta.')
               }}
             />
@@ -518,9 +553,11 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
                                   <span className="flex items-center gap-1 rounded-full bg-ds-accent-subtle px-2.5 py-0.5 text-ds-accent">
                                     <Clapperboard className="size-3" aria-hidden />
                                     {capsula.titulo}
-                                    {p.segundo === null
-                                      ? ' · Pantalla'
-                                      : ` · ${tiempoCorto(p.segundo)}`}
+                                    {p.segundo !== null
+                                      ? ` · ${tiempoCorto(p.segundo)}`
+                                      : 'inicioSeg' in capsula
+                                        ? ' · Video (sin minuto asignado)'
+                                        : ' · Pantalla'}
                                   </span>
                                 ) : (
                                   <span className="flex items-center gap-1 rounded-full bg-ds-secondary px-2.5 py-0.5 text-ds-text-secondary">
@@ -638,19 +675,28 @@ export function PreguntasPage({ cursoId }: { cursoId: string }) {
                         )}
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => void toggleRevisada(seleccionada)}
-                        className={cn(
-                          'inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors motion-reduce:transition-none',
-                          seleccionada.revisada
-                            ? 'bg-ds-active-bg text-ds-active'
-                            : 'bg-ds-secondary text-ds-text-secondary hover:text-ds-text',
-                        )}
-                      >
-                        <Check className="size-3.5" aria-hidden />
-                        {seleccionada.revisada ? 'Revisada' : 'Marcar revisada'}
-                      </button>
+                      {editable ? (
+                        <button
+                          type="button"
+                          onClick={() => void toggleRevisada(seleccionada)}
+                          className={cn(
+                            'inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors motion-reduce:transition-none',
+                            seleccionada.revisada
+                              ? 'bg-ds-active-bg text-ds-active'
+                              : 'bg-ds-secondary text-ds-text-secondary hover:text-ds-text',
+                          )}
+                        >
+                          <Check className="size-3.5" aria-hidden />
+                          {seleccionada.revisada ? 'Revisada' : 'Marcar revisada'}
+                        </button>
+                      ) : (
+                        seleccionada.revisada && (
+                          <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-ds-active-bg px-3.5 text-xs font-medium text-ds-active">
+                            <Check className="size-3.5" aria-hidden />
+                            Revisada
+                          </span>
+                        )
+                      )}
                     </div>
 
                     {/* Barra de acciones sobre esta única pregunta (CA2) */}

@@ -93,6 +93,32 @@ beforeEach(() => {
   vi.mocked(cargarMisCapacitaciones).mockResolvedValue(datos)
 })
 
+test('una asignación vencida sin iniciar aparece en su propio grupo con opción de empezar', async () => {
+  const curso = {
+    ...datos.capacitaciones[0],
+    id: 'vencido',
+    titulo: 'Inducción vencida',
+    estado: 'PENDIENTE' as const,
+    urgencia: 'VENCIDA' as const,
+    fechaLimite: '2026-12-01',
+    diasRestantes: -14,
+    aprobadoEn: null,
+    certificadoRetenido: false,
+    avance: { porcentaje: 0, completadas: 0, total: 2 },
+    nota: { mejor: null, minima: 14, intentosUsados: 0, intentosMaximos: 3, intentosRestantes: 3 },
+  }
+  vi.mocked(cargarMisCapacitaciones).mockResolvedValue({
+    ...datos,
+    resumen: { ...datos.resumen, total: 1, pendientes: 1, aprobadas: 0 },
+    capacitaciones: [curso],
+  })
+  render(<MisCapacitacionesPage vista="cursos" />)
+  expect(await screen.findByRole('heading', { name: 'Vencidas' })).toBeTruthy()
+  expect(screen.getAllByText('Inducción vencida')).toHaveLength(1)
+  expect(screen.getByText('Plazo vencido')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Empezar' })).toBeTruthy()
+})
+
 afterEach(() => {
   cleanup()
   vi.clearAllMocks()
@@ -154,7 +180,7 @@ test('DEF-134: la constancia conserva la nota y la fecha si el curso se reactiva
 test('descarga el certificado emitido directamente desde el progreso', async () => {
   vi.mocked(descargarDesdeLista).mockResolvedValue(undefined)
   render(<MisCapacitacionesPage vista="progreso" />)
-  const boton = await screen.findByRole('button', { name: 'Descargar PDF' })
+  const boton = await screen.findByRole('button', { name: 'Descargar Certificado' })
   fireEvent.click(boton)
   await waitFor(() =>
     expect(descargarDesdeLista).toHaveBeenCalledExactlyOnceWith(

@@ -1,6 +1,5 @@
 import { z } from 'zod'
-import { IdSchema, TextoSchema } from '../comun.js'
-import { OrdenSchema } from './orden.js'
+import { IdSchema } from '../comun.js'
 
 const pointsSchema = z.number().min(0).max(1_000_000).multipleOf(0.01)
 const templateIdSchema = z
@@ -43,41 +42,4 @@ export type GameTemplateReference = z.infer<typeof gameTemplateReferenceSchema>
 
 export function gameTemplateKey({ templateId, version }: GameTemplateReference) {
   return `${templateId}:${version}`
-}
-
-export const dragDropBlocksContractSchema = gameContractSchema.extend({
-  templateId: z.literal('drag_drop_blocks'),
-  version: z.literal('1.0'),
-  data: OrdenSchema,
-})
-
-export const documentViewerContractSchema = gameContractSchema
-  .extend({
-    templateId: z.literal('document_viewer'),
-    version: z.literal('1.0'),
-    assets: gameContractSchema.shape.assets.unwrap(),
-    data: z
-      .object({
-        title: TextoSchema.max(200),
-        documentAsset: IdSchema,
-      })
-      .strict(),
-  })
-  .superRefine(({ assets, data }, ctx) => {
-    if (!Object.hasOwn(assets, data.documentAsset)) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['data', 'documentAsset'],
-        message: 'El PDF debe estar referenciado en assets.',
-      })
-    }
-  })
-
-const contractSchemas = new Map<string, z.ZodType<GameContract>>([
-  ['drag_drop_blocks:1.0', dragDropBlocksContractSchema],
-  ['document_viewer:1.0', documentViewerContractSchema],
-])
-
-export function getGameContractSchema(reference: GameTemplateReference) {
-  return contractSchemas.get(gameTemplateKey(reference))
 }

@@ -20,9 +20,10 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
     if (!editable || guardando) return
     const datos = new FormData(evento.currentTarget)
     const notaMinima = Number(datos.get('nota'))
-    // HU-53: vacío = todas las preguntas del banco en cada intento.
     const cantidad = String(datos.get('preguntas') ?? '').trim()
     const preguntasEvaluacion = cantidad ? Number(cantidad) : null
+    const tiempo = String(datos.get('tiempo') ?? '').trim()
+    const tiempoExamenMinutos = tiempo ? Number(tiempo) : null
     // HU-54: intentos por trabajador y horas de espera entre ellos (0: sin espera).
     const intentos = Number(datos.get('intentos'))
     const esperaIntentosHoras = Number(datos.get('espera') || 0)
@@ -34,7 +35,13 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
         await apiFetch(`/api/capacitaciones/${curso.id}/evaluacion`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ notaMinima, preguntasEvaluacion, intentos, esperaIntentosHoras }),
+          body: JSON.stringify({
+            notaMinima,
+            preguntasEvaluacion,
+            intentos,
+            esperaIntentosHoras,
+            tiempoExamenMinutos,
+          }),
         }),
       )
       setExito(true)
@@ -79,12 +86,28 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
             step="1"
             min={1}
             max={100}
-            placeholder="Todas"
+            required={editable && (curso._count?.preguntas ?? 0) > 0}
             aria-describedby={`preguntas-ayuda-${curso.id}`}
             readOnly={!editable}
             disabled={guardando}
             defaultValue={curso.preguntasEvaluacion ?? ''}
             className={`${claseControl} w-28`}
+            onChange={() => setExito(false)}
+          />
+        </Field>
+        <Field id={`tiempo-${curso.id}`} label="Tiempo de examen (minutos)">
+          <input
+            id={`tiempo-${curso.id}`}
+            name="tiempo"
+            type="number"
+            min={1}
+            max={480}
+            step={1}
+            placeholder="Sin límite"
+            readOnly={!editable}
+            disabled={guardando}
+            defaultValue={curso.tiempoExamenMinutos ?? ''}
+            className={`${claseControl} w-32`}
             onChange={() => setExito(false)}
           />
         </Field>
@@ -135,8 +158,12 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
         </a>
       </div>
       <p id={`preguntas-ayuda-${curso.id}`} className="text-sm text-ds-text-secondary">
-        En cada intento se sortean esas preguntas del banco, distintas a las del intento anterior
-        cuando el banco alcanza. Déjalo vacío para usar todas, en otro orden.
+        Si hay evaluación final, configura cuántas preguntas se sortearán por intento. Para enviar a
+        revisión o publicar, el banco debe tener al menos el doble de esa cantidad.
+      </p>
+      <p className="text-sm text-ds-text-secondary">
+        El tiempo comienza al abrir la evaluación final y continúa aunque se cierre la página. Si
+        vence, se califican las respuestas guardadas. Déjalo vacío para no limitar el tiempo.
       </p>
       <p id={`espera-ayuda-${curso.id}`} className="text-sm text-ds-text-secondary">
         Al agotar los intentos el trabajador ya no puede rendir la evaluación. Tras un intento
@@ -153,6 +180,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
 }
 
 export function EvaluacionPage() {
+  const cursoInicial = new URLSearchParams(window.location.search).get('curso')
   const [cursos, setCursos] = useState<CapacitacionDto[] | null>(null)
   const [error, setError] = useState('')
   useEffect(() => {
@@ -167,6 +195,7 @@ export function EvaluacionPage() {
       })
     return () => control.abort()
   }, [])
+  const visibles = cursos?.filter((curso) => !cursoInicial || curso.id === cursoInicial)
 
   return (
     <AdminLayout rol="ADMINISTRADOR_EMPRESA" modulo="Evaluación">
@@ -176,14 +205,26 @@ export function EvaluacionPage() {
       />
       {error ? (
         <Alerta>{error}</Alerta>
-      ) : cursos?.length ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {cursos.map((curso) => (
-            <NotaCurso key={curso.id} curso={curso} />
-          ))}
-        </div>
+      ) : visibles?.length ? (
+        <>
+          {cursoInicial && (
+            <a
+              href={`/admin/capacitaciones/${cursoInicial}/revision`}
+              className="text-sm font-medium text-ds-accent hover:underline"
+            >
+              Volver a configuración de la capacitación
+            </a>
+          )}
+          <div className="grid gap-4 lg:grid-cols-2">
+            {visibles.map((curso) => (
+              <NotaCurso key={curso.id} curso={curso} />
+            ))}
+          </div>
+        </>
       ) : cursos ? (
-        <EmptyState titulo="Aún no hay capacitaciones" />
+        <EmptyState
+          titulo={cursoInicial ? 'No se encontró la capacitación' : 'Aún no hay capacitaciones'}
+        />
       ) : (
         <p role="status">Cargando capacitaciones…</p>
       )}

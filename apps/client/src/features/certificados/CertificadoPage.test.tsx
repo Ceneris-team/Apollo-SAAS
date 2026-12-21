@@ -147,6 +147,9 @@ test('muestra un único mensaje si el certificado no existe', async () => {
   render(<CertificadoPage codigo="inexistente" documento={false} />)
   expect(await screen.findByRole('heading', { name: 'Certificado no encontrado' })).toBeTruthy()
   expect(screen.getAllByText('Certificado no encontrado')).toHaveLength(1)
+  expect(screen.queryByText('Este certificado no pudo verificarse.')).toBeNull()
+  expect(screen.queryByRole('heading', { name: 'Certificado no disponible' })).toBeNull()
+  expect(screen.queryByRole('alert')).toBeNull()
 })
 
 test('muestra el esqueleto al consultar un código y permite reintentar si falla la red', async () => {

@@ -15,7 +15,13 @@ import {
   VerdaderoFalsoSchema,
   fichaCapacitacionIaSchema,
   generarValidado,
+  getEvaluationSchema,
+  getGameContractSchema,
   idsEvaluacionRegistrada,
+  normalizeEvaluationContent,
+  validarJuegoAutor,
+  publicEvaluationContent,
+  evaluateGame,
   seleccionSchema,
   seleccionPublicaSchema,
   type Juego,
@@ -23,6 +29,63 @@ import {
 
 const elemento = (indice: number) => ({ id: `item-${indice}`, texto: `Elemento ${indice}` })
 const elementos = (total: number) => Array.from({ length: total }, (_, i) => elemento(i + 1))
+
+test('HU-36, HU-38 y HU-39: la autoría exige las cantidades y el reloj definidos en Jira', () => {
+  const base = {
+    version: '1.0',
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+  }
+  const juego = (templateId: string, n: number, m: number, segundos?: number) => {
+    const opciones = Array.from({ length: m }, (_, i) => ({
+      id: `o${i}`,
+      texto: templateId === 'true_false' ? ['Verdadero', 'Falso'][i] : `Opción ${i}`,
+    }))
+    return {
+      ...base,
+      templateId,
+      data: {
+        opciones,
+        items: Array.from({ length: n }, (_, i) => ({
+          id: `i${i}`,
+          texto: `Elemento ${i}`,
+          correctaId: opciones[i % m].id,
+          opcionesIds: opciones.map((o) => o.id),
+          explanation: 'Motivo',
+        })),
+        ...(segundos ? { segundos } : {}),
+      },
+    }
+  }
+  for (const [tipo, n, m, segundos] of [
+    ['match_pairs', 3, 3],
+    ['match_pairs', 8, 8],
+    ['classify_blocks', 4, 2],
+    ['classify_blocks', 12, 4],
+    ['true_false', 5, 2, 20],
+    ['true_false', 15, 2, 120],
+  ] as const)
+    assert.doesNotThrow(() => validarJuegoAutor(juego(tipo, n, m, segundos)))
+  for (const [tipo, n, m, segundos] of [
+    ['match_pairs', 2, 2],
+    ['match_pairs', 9, 9],
+    ['classify_blocks', 3, 2],
+    ['classify_blocks', 13, 4],
+    ['classify_blocks', 5, 5],
+    ['true_false', 4, 2, 20],
+    ['true_false', 16, 2, 20],
+    ['true_false', 5, 2],
+  ] as const)
+    assert.throws(() => validarJuegoAutor(juego(tipo, n, m, segundos)))
+  const imagenes = juego('match_pairs', 3, 3)
+  const repetidas = {
+    ...imagenes,
+    data: {
+      ...imagenes.data,
+      items: imagenes.data.items.map((item) => ({ ...item, imagenUrl: '/misma.png' })),
+    },
+  }
+  assert.throws(() => validarJuegoAutor(repetidas), /pieza ya existe/)
+})
 
 const clasificacion = {
   tipo: 'clasificacion',
@@ -494,5 +557,159 @@ test('el paquete HU-23 solo admite preguntas de opción única', () => {
       ],
     }).success,
     false,
+  )
+})
+
+test('APO-394: las 6 plantillas comparten el mismo contrato entre worker, API y motor', () => {
+  assert.equal(getGameContractSchema, getEvaluationSchema)
+  const seleccionBase = (
+    templateId: 'classify_blocks' | 'match_pairs' | 'true_false' | 'decision_scenario',
+  ) => ({
+    templateId,
+    version: '1.0' as const,
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {
+      opciones: [
+        {
+          id: 'op-1',
+          texto: templateId === 'true_false' ? 'Verdadero' : 'Opción 1',
+          ...(templateId === 'decision_scenario' ? { consecuencia: 'Consecuencia 1.' } : {}),
+        },
+        {
+          id: 'op-2',
+          texto: templateId === 'true_false' ? 'Falso' : 'Opción 2',
+          ...(templateId === 'decision_scenario' ? { consecuencia: 'Consecuencia 2.' } : {}),
+        },
+      ],
+      items: [
+        {
+          id: 'item-1',
+          texto: 'Primera consigna',
+          opcionesIds: ['op-1', 'op-2'],
+          correctaId: 'op-1',
+          explanation: 'Explicación de la consigna.',
+        },
+        ...(templateId === 'classify_blocks' || templateId === 'match_pairs'
+          ? [
+              {
+                id: 'item-2',
+                texto: 'Segunda consigna',
+                opcionesIds: ['op-1', 'op-2'],
+                correctaId: 'op-2',
+                explanation: 'Segunda explicación.',
+              },
+            ]
+          : []),
+      ],
+    },
+  })
+
+  const casos = [
+    {
+      contenido: {
+        templateId: 'drag_drop_blocks' as const,
+        version: '1.0' as const,
+        config: { pointsPerHit: 1, passingScore: 3, requireCompletion: true },
+        data: {
+          steps: [
+            { id: 'p1', texto: 'Paso 1', explanation: 'Explicación 1.' },
+            { id: 'p2', texto: 'Paso 2', explanation: 'Explicación 2.' },
+            { id: 'p3', texto: 'Paso 3', explanation: 'Explicación 3.' },
+          ],
+        },
+      },
+      respuesta: ['p1', 'p2', 'p3'],
+    },
+    {
+      contenido: {
+        templateId: 'document_viewer' as const,
+        version: '1.0' as const,
+        assets: { guia: '/guia.pdf' },
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: { title: 'Guía', documentAsset: 'guia', pages: 2 },
+      },
+      respuesta: { lastPage: 2 },
+    },
+    {
+      contenido: seleccionBase('classify_blocks'),
+      respuesta: [
+        { itemId: 'item-1', opcionId: 'op-1' },
+        { itemId: 'item-2', opcionId: 'op-2' },
+      ],
+    },
+    {
+      contenido: seleccionBase('match_pairs'),
+      respuesta: [
+        { itemId: 'item-1', opcionId: 'op-1' },
+        { itemId: 'item-2', opcionId: 'op-2' },
+      ],
+    },
+    {
+      contenido: seleccionBase('true_false'),
+      respuesta: [{ itemId: 'item-1', opcionId: 'op-1' }],
+    },
+    {
+      contenido: seleccionBase('decision_scenario'),
+      respuesta: [{ itemId: 'item-1', opcionId: 'op-1' }],
+    },
+  ]
+
+  for (const { contenido, respuesta } of casos) {
+    const ref = { templateId: contenido.templateId, version: contenido.version }
+    const contrato = getGameContractSchema(ref)
+    assert.ok(contrato, `Falta contrato para ${ref.templateId}:${ref.version}`)
+    const valido = contrato.parse(contenido)
+    const normalizado = normalizeEvaluationContent(valido)
+    assert.ok(publicEvaluationContent(normalizado))
+    const evaluado = evaluateGame(normalizado, respuesta)
+    assert.equal(evaluado.passed, true)
+    const imposible = contrato.safeParse({
+      ...contenido,
+      config: { ...contenido.config, passingScore: evaluado.maxScore + 1 },
+    })
+    assert.equal(imposible.success, false)
+    if (!imposible.success) {
+      assert.ok(
+        imposible.error.issues.some(
+          ({ path, message }) =>
+            path.join('.') === 'config.passingScore' && message.includes(String(evaluado.maxScore)),
+        ),
+      )
+    }
+  }
+
+  const parcial = seleccionBase('true_false')
+  parcial.data.items.push({
+    id: 'item-2',
+    texto: 'Segunda afirmación',
+    opcionesIds: ['op-1', 'op-2'],
+    correctaId: 'op-2',
+    explanation: 'Explicación de la segunda afirmación.',
+  })
+  const respuestaParcial = [
+    { itemId: 'item-1', opcionId: 'op-1' },
+    { itemId: 'item-2', opcionId: null },
+  ]
+  const evaluacion = evaluateGame(normalizeEvaluationContent(parcial), respuestaParcial)
+  assert.equal(evaluacion.score, 1)
+  assert.equal(evaluacion.maxScore, 2)
+  assert.equal(evaluacion.passed, false)
+  assert.equal(
+    evaluateGame(
+      normalizeEvaluationContent({
+        ...parcial,
+        config: { ...parcial.config, requireCompletion: false },
+      }),
+      respuestaParcial,
+    ).passed,
+    true,
+  )
+
+  assert.throws(
+    () => normalizeEvaluationContent({ ...casos[0].contenido, templateId: 'plantilla_nueva' }),
+    (error: unknown) =>
+      error instanceof Error &&
+      error.message.includes('plantilla_nueva') &&
+      casos.every(({ contenido }) => error.message.includes(`${contenido.templateId}:1.0`)),
   )
 })

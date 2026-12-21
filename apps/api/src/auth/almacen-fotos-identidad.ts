@@ -4,21 +4,23 @@ import {
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
-import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
+import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { FOTOS_IDENTIDAD, type prepararFotos } from './fotos-identidad';
 
-type FotosPreparadas = Awaited<ReturnType<typeof prepararFotos>>;
+export type FotosPreparadas = Awaited<ReturnType<typeof prepararFotos>>;
 type CampoFoto = keyof FotosPreparadas;
 type Titular = { empresaId: string; usuarioId: string };
 
 @Injectable()
 export class AlmacenFotosIdentidad {
-  private readonly logger = new Logger(AlmacenFotosIdentidad.name);
   private client?: S3Client;
 
+  get bucket() {
+    return process.env.S3_IDENTIDAD_BUCKET?.trim();
+  }
+
   private config() {
-    const bucket = process.env.S3_IDENTIDAD_BUCKET?.trim();
+    const bucket = this.bucket;
     if (!bucket) {
       throw new ServiceUnavailableException('El almacenamiento de identidad no está disponible.');
     }
@@ -27,18 +29,15 @@ export class AlmacenFotosIdentidad {
   }
 
   get usaS3() {
-    return (
-      process.env.NODE_ENV === 'production' || Boolean(process.env.S3_IDENTIDAD_BUCKET?.trim())
-    );
+    return process.env.NODE_ENV === 'production' || Boolean(this.bucket);
   }
 
   private clave({ empresaId, usuarioId }: Titular, objetoId: string, campo: CampoFoto) {
     return `empresas/${empresaId}/identidad/${usuarioId}/${objetoId}/${campo}.jpg`;
   }
 
-  async guardar(titular: Titular, fotos: FotosPreparadas) {
+  async guardar(titular: Titular, objetoId: string, fotos: FotosPreparadas) {
     const { Bucket, client } = this.config();
-    const objetoId = randomUUID();
     try {
       for (const campo of FOTOS_IDENTIDAD) {
         await client.send(
@@ -50,23 +49,39 @@ export class AlmacenFotosIdentidad {
             CacheControl: 'private, no-store',
             ServerSideEncryption: 'AES256',
           }),
+          { abortSignal: AbortSignal.timeout(30_000) },
         );
       }
     } catch {
-      await this.descartar(titular, objetoId);
       throw new ServiceUnavailableException('No se pudieron guardar las fotos de identidad.');
     }
     return { objetoId, anverso: null, reverso: null, selfie: null };
   }
 
+  async verificarCopia(titular: Titular, objetoId: string, fotos: FotosPreparadas) {
+    for (const campo of FOTOS_IDENTIDAD) {
+      const copia = await this.leer(titular, objetoId, campo);
+      if (copia.cifrado !== 'AES256' || !Buffer.from(copia.bytes).equals(fotos[campo])) {
+        throw new ServiceUnavailableException(
+          'No se pudo verificar la copia cifrada de identidad.',
+        );
+      }
+    }
+  }
+
   async obtener(titular: Titular, objetoId: string, campo: CampoFoto) {
+    return (await this.leer(titular, objetoId, campo)).bytes;
+  }
+
+  private async leer(titular: Titular, objetoId: string, campo: CampoFoto) {
     const { Bucket, client } = this.config();
     try {
-      const { Body } = await client.send(
+      const { Body, ServerSideEncryption } = await client.send(
         new GetObjectCommand({ Bucket, Key: this.clave(titular, objetoId, campo) }),
+        { abortSignal: AbortSignal.timeout(30_000) },
       );
       if (!Body) throw new Error('El objeto carece de contenido.');
-      return await Body.transformToByteArray();
+      return { bytes: await Body.transformToByteArray(), cifrado: ServerSideEncryption };
     } catch {
       throw new ServiceUnavailableException('No se pudo cargar la foto de identidad.');
     }
@@ -79,13 +94,14 @@ export class AlmacenFotosIdentidad {
         FOTOS_IDENTIDAD.map((campo) =>
           client.send(
             new DeleteObjectCommand({ Bucket, Key: this.clave(titular, objetoId, campo) }),
+            { abortSignal: AbortSignal.timeout(15_000) },
           ),
         ),
       );
-      if (resultados.every((resultado) => resultado.status === 'fulfilled')) return;
+      return resultados.every((resultado) => resultado.status === 'fulfilled');
     } catch {
       // Un fallo al limpiar no debe impedir consultar el envío vigente.
     }
-    this.logger.warn('No se pudo completar la limpieza de un envío de identidad.');
+    return false;
   }
 }

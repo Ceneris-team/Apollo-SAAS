@@ -20,6 +20,20 @@ export function GameReview({
       <p role="status" className="curso-feedback" data-correcta={result.passed}>
         {result.passed ? 'Aprobado' : 'No aprobado'} · {result.score} de {result.maxScore} puntos
       </p>
+      {Array.isArray(result.answers) && (
+        <div className="grid grid-cols-2 gap-3 text-center">
+          <div className="rounded-ds-control border border-ds-border p-3">
+            <strong className="block text-xl tabular-nums">
+              {Math.max(0, result.answers.length - fallos.size)}
+            </strong>
+            <span className="text-sm text-ds-text-secondary">Aciertos</span>
+          </div>
+          <div className="rounded-ds-control border border-ds-border p-3">
+            <strong className="block text-xl tabular-nums">{fallos.size}</strong>
+            <span className="text-sm text-ds-text-secondary">Errores</span>
+          </div>
+        </div>
+      )}
       {textos &&
         Array.isArray(result.answers) &&
         result.answers.every((id) => typeof id === 'string') && (

@@ -29,6 +29,7 @@ import {
 import { Alcances, Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { CapacitacionesService } from './capacitaciones.service';
 import { CrearCapacitacionPipe } from './crear-capacitacion.pipe';
+import { AmpliarPaqueteIaDto } from './ampliar-paquete-ia.dto';
 import { ContenidoIaService } from './contenido-ia.service';
 import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
 import { LimitesModule } from '../limites/limites.module';
@@ -54,12 +55,18 @@ class EvaluarDto {
   @Max(20)
   notaMinima!: number;
 
-  /** HU-53: preguntas al azar por intento; null: todas las del banco. */
+  /** HU-53: preguntas al azar por intento; null deja la cantidad sin configurar. */
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(100)
   preguntasEvaluacion?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(480)
+  tiempoExamenMinutos?: number | null;
 
   /** HU-54: intentos permitidos por trabajador. Sin enviar no cambia. */
   @IsOptional()
@@ -161,11 +168,12 @@ export class CapacitacionesController {
     return this.capacitaciones.evaluar(sesion, id, dto.notaMinima, dto.preguntasEvaluacion, {
       intentos: dto.intentos,
       esperaIntentosHoras: dto.esperaIntentosHoras,
+      tiempoExamenMinutos: dto.tiempoExamenMinutos,
     });
   }
 
   @Get(':id/pesos-nota')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   consultarPesosNota(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', ParseUUIDPipe) id: string,
@@ -174,7 +182,7 @@ export class CapacitacionesController {
   }
 
   @Put(':id/pesos-nota')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   guardarPesosNota(
     @UsuarioActual() sesion: UsuarioSesion,
     @Param('id', ParseUUIDPipe) id: string,
@@ -192,14 +200,25 @@ export class CapacitacionesController {
   }
 
   @Post(':id/paquete-ia')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @HttpCode(HttpStatus.ACCEPTED)
   generarPaquete(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.paqueteIa.iniciar(sesion, id);
   }
 
+  @Post(':id/paquete-ia/ampliar')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
+  @HttpCode(HttpStatus.ACCEPTED)
+  ampliarPaquete(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: AmpliarPaqueteIaDto,
+  ) {
+    return this.paqueteIa.iniciar(sesion, id, dto.modo);
+  }
+
   @Get(':id/paquete-ia')
-  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'SEDE_AREA' })
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   estadoPaquete(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.paqueteIa.estado(sesion, id);
   }

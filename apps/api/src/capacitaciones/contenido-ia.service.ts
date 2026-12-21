@@ -3,6 +3,7 @@ import { fichaCapacitacionIaSchema, generarValidado } from '@apollo/schemas';
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 import type { AiMessage } from '../ai-gateway/ai-gateway.types';
 import { CreditosIaService } from '../limites/creditos-ia.service';
+import { randomUUID } from 'node:crypto';
 
 import { salidaEjemplo } from './propuesta-ia.ejemplos';
 
@@ -125,6 +126,7 @@ export class ContenidoIaService {
   }
 
   async sugerir(empresaId: string, usuarioId: string, tema: string) {
+    const propuestaId = randomUUID();
     const consumo = await this.creditos.consumir(empresaId, 'GENERAR_CAPACITACION', { usuarioId });
     try {
       const ficha = await generarValidado(fichaCapacitacionIaSchema, async (correcciones) => {
@@ -148,6 +150,7 @@ export class ContenidoIaService {
         return this.ai.completar({
           empresaId,
           usuarioId,
+          propuestaId,
           operacion: 'GENERAR_CAPACITACION',
           messages,
           maxTokens: 800,
@@ -155,7 +158,7 @@ export class ContenidoIaService {
         });
       });
 
-      return { ...ficha, notaMinima: 11, intentos: 1 };
+      return { ...ficha, propuestaId, notaMinima: 11, intentos: 1 };
     } catch (error) {
       if (consumo) await this.creditos.devolver(consumo.id);
       if (error instanceof ServiceUnavailableException) throw error;

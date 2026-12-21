@@ -200,7 +200,10 @@ function Reproductor({
     certificadoRetenido?: boolean
     puedeReintentar?: boolean
     reintentarDesde?: string
+    vencido?: boolean
   }>()
+  const [examenAgotado, setExamenAgotado] = useState(false)
+  const cierreEnCurso = useRef(false)
   const [guardandoCierre, setGuardandoCierre] = useState(false)
   const [errorCierre, setErrorCierre] = useState('')
   const tituloPaso = useRef<HTMLHeadingElement>(null)
@@ -433,6 +436,12 @@ function Reproductor({
   /** CA1: al salir de la capacitación se guarda antes de que el curso recargue su avance. */
   const cerrar = () => onCerrar(guardarAvance(true))
 
+  const guardarAntesDelExamen = useCallback(() => {
+    // Incluye el último módulo aunque el guardado periódico todavía no haya ocurrido.
+    sucio.current = true
+    return guardarAvance(true)
+  }, [guardarAvance])
+
   // Cada cambio de sección, completado o respuesta queda pendiente de guardar.
   useEffect(() => {
     if (!recorrido) return
@@ -523,22 +532,23 @@ function Reproductor({
     requestAnimationFrame(() => tituloPaso.current?.focus({ preventScroll: true }))
   }
 
-  async function finalizar() {
+  async function finalizar(porVencimiento = false) {
     if (vistaPrevia) {
       cerrar()
       return
     }
-    if (guardandoCierre || totalCompletadas !== pasos.length) return
+    if (cierreEnCurso.current || (!porVencimiento && totalCompletadas !== pasos.length)) return
+    cierreEnCurso.current = true
     setGuardandoCierre(true)
     setErrorCierre('')
     try {
-      while (eventosPendientes.current.length > EVENTOS_POR_ENVIO) {
+      while (!porVencimiento && eventosPendientes.current.length > EVENTOS_POR_ENVIO) {
         const pendientes = eventosPendientes.current.length
         await guardarAvance(true)
         if (eventosPendientes.current.length >= pendientes)
           throw new Error('No se pudo guardar la actividad pendiente. Vuelve a intentar.')
       }
-      const eventos = [...eventosPendientes.current]
+      const eventos = porVencimiento ? [] : [...eventosPendientes.current]
       const respuesta = await apiFetch(`/api/mis-capacitaciones/${cursoId}/finalizar`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -564,6 +574,7 @@ function Reproductor({
     } catch (fallo) {
       setErrorCierre(fallo instanceof Error ? fallo.message : 'No se pudo guardar la finalización.')
     } finally {
+      cierreEnCurso.current = false
       setGuardandoCierre(false)
     }
   }
@@ -581,6 +592,7 @@ function Reproductor({
       }
       setRecorrido(null)
       setCierre(undefined)
+      setExamenAgotado(false)
       setResultados({})
       setAviso('')
       setRecarga((n) => n + 1)
@@ -673,15 +685,17 @@ function Reproductor({
                   disabled={
                     vistaPrevia
                       ? !completadas.has(paso.id)
-                      : totalCompletadas !== pasos.length || guardandoCierre
+                      : (!examenAgotado && totalCompletadas !== pasos.length) || guardandoCierre
                   }
-                  onClick={() => void finalizar()}
+                  onClick={() => void finalizar(examenAgotado)}
                 >
                   {vistaPrevia
                     ? 'Cerrar curso'
                     : guardandoCierre
                       ? 'Guardando…'
-                      : 'Finalizar curso'}
+                      : examenAgotado
+                        ? 'Ver resultado'
+                        : 'Finalizar curso'}
                 </button>
               )}
             </nav>
@@ -693,8 +707,13 @@ function Reproductor({
         <section className="space-y-4 py-6 text-center" aria-live="polite">
           <CheckCircle2 className="curso-completado mx-auto size-12" aria-hidden />
           <h2 className="text-3xl font-semibold">
-            {cierre.aprobada ? '¡Felicitaciones!' : 'Curso completado'}
+            {cierre.vencido
+              ? 'Examen vencido'
+              : cierre.aprobada
+                ? '¡Felicitaciones!'
+                : 'Curso completado'}
           </h2>
+          {cierre.vencido && <p>Se agotó el tiempo. Se calificaron las respuestas guardadas.</p>}
           <p>
             {cierre.aprobada
               ? cierre.codigo
@@ -909,6 +928,7 @@ function Reproductor({
                   <div className={`curso-actividad ${vistaMovil ? 'curso-actividad-movil' : ''}`}>
                     <ContenidoPaso
                       cursoId={cursoId}
+                      guardarAntesDelExamen={guardarAntesDelExamen}
                       paso={paso}
                       espacio={espacio}
                       preguntas={preguntas}
@@ -937,6 +957,11 @@ function Reproductor({
                         completar()
                       }}
                       alCompletar={completar}
+                      antesDeAbrirExamen={guardarAvance}
+                      alVencer={() => {
+                        setExamenAgotado(true)
+                        void finalizar(true)
+                      }}
                       posicion={posiciones.current[paso.id]}
                       alPosicionar={posicionar}
                       alAbrirPantalla={abrirPantalla}
@@ -958,6 +983,7 @@ function Reproductor({
 
 function ContenidoPaso({
   cursoId,
+  guardarAntesDelExamen,
   paso,
   espacio,
   preguntas,
@@ -969,11 +995,14 @@ function ContenidoPaso({
   resultado,
   alCalificar,
   alCompletar,
+  alVencer,
+  antesDeAbrirExamen,
   posicion,
   alPosicionar,
   alAbrirPantalla,
 }: {
   cursoId: string
+  guardarAntesDelExamen: () => Promise<void>
   paso: Paso
   espacio: Espacio
   preguntas?: PreguntaDto[]
@@ -985,6 +1014,8 @@ function ContenidoPaso({
   resultado?: EvaluatedGame
   alCalificar: (resultado: EvaluatedGame) => void
   alCompletar: () => void
+  alVencer: () => void
+  antesDeAbrirExamen: (alSalir?: boolean) => Promise<void>
   /** HU-47: dónde quedó en esta sección. */
   posicion?: PosicionSeccionDto
   alPosicionar: (id: string, cambio: PosicionSeccionDto | null) => void
@@ -1010,10 +1041,13 @@ function ContenidoPaso({
     return (
       <ExamenFinal
         cursoId={cursoId}
+        guardarAvance={guardarAntesDelExamen}
         permitirRetroceder={opciones.permitirRetroceder}
         respuestas={respuestas}
         alResponder={alResponder}
         alCompletar={alCompletar}
+        alVencer={alVencer}
+        antesDeAbrir={antesDeAbrirExamen}
       />
     )
   if (paso.tipo === 'PREGUNTAS' || (paso.tipo === 'DIAPOSITIVAS' && paso.pantalla)) {

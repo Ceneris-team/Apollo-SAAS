@@ -54,13 +54,16 @@ export class CapacitacionesService {
         ...(sesion.rol === 'SUPERVISOR' ? { creadoPorId: sesion.id } : {}),
       },
       // HU-12: el administrador distingue lo que le envían sus supervisores.
-      include: { creadoPor: { select: { nombres: true, apellidos: true, rol: true } } },
+      include: {
+        creadoPor: { select: { nombres: true, apellidos: true, rol: true } },
+        _count: { select: { preguntas: { where: { capsulaId: null } } } },
+      },
       orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
     });
   }
   crear(sesion: UsuarioSesion, dto: CrearCapacitacion) {
     const empresaId = this.empresa(sesion);
-    return this.prisma.capacitacion.create({
+    const creada = this.prisma.capacitacion.create({
       data: {
         empresaId,
         creadoPorId: sesion.id,
@@ -72,6 +75,14 @@ export class CapacitacionesService {
         notaMinima: dto.notaMinima ?? 11,
         intentos: dto.intentos,
       },
+    });
+    if (!dto.propuestaId) return creada;
+    return creada.then(async (capacitacion) => {
+      await this.prisma.usoIaModelo.updateMany({
+        where: { empresaId, propuestaId: dto.propuestaId, usuarioId: sesion.id },
+        data: { capacitacionId: capacitacion.id },
+      });
+      return capacitacion;
     });
   }
 
@@ -108,7 +119,7 @@ export class CapacitacionesService {
   }
 
   /**
-   * HU-53: `preguntasEvaluacion` sin enviar no cambia; null vuelve a «todas».
+   * HU-53: `preguntasEvaluacion` sin enviar no cambia; null deja la cantidad sin configurar.
    * HU-54: `intentos` y `esperaIntentosHoras` sin enviar no cambian.
    */
   async evaluar(
@@ -116,13 +127,20 @@ export class CapacitacionesService {
     id: string,
     notaMinima: number,
     preguntasEvaluacion?: number | null,
-    reintentos: { intentos?: number; esperaIntentosHoras?: number } = {},
+    reintentos: {
+      intentos?: number;
+      esperaIntentosHoras?: number;
+      tiempoExamenMinutos?: number | null;
+    } = {},
   ) {
     if (sesion.rol !== 'ADMINISTRADOR_EMPRESA') throw new ForbiddenException();
     const where = { id, empresaId: this.empresa(sesion) };
     const data = {
       notaMinima,
       ...(preguntasEvaluacion !== undefined ? { preguntasEvaluacion } : {}),
+      ...(reintentos.tiempoExamenMinutos !== undefined
+        ? { tiempoExamenMinutos: reintentos.tiempoExamenMinutos }
+        : {}),
       ...(reintentos.intentos !== undefined ? { intentos: reintentos.intentos } : {}),
       ...(reintentos.esperaIntentosHoras !== undefined
         ? { esperaIntentosHoras: reintentos.esperaIntentosHoras }

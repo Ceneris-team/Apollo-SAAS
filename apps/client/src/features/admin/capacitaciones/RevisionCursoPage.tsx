@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ConfiguracionCertificado } from '../../firmas/ConfiguracionCertificado'
 import type { FormEvent } from 'react'
-import { RotateCcw, Search, SlidersHorizontal, Users } from 'lucide-react'
+import { Bell, RotateCcw, Search, SlidersHorizontal, Undo2, Users } from 'lucide-react'
 import type {
   OpcionesReproductorDto,
   RevisionCursoDto,
@@ -14,31 +14,16 @@ import { revisionCursoApi } from './revisionCursoApi'
 import { revisionCursoConsulta } from './revisionCursoConsultas'
 import { ReactivarCursoModal } from './ReactivarCursoModal'
 import { Button } from '../../../shared/components/ui/Button'
-import {
-  Avatar,
-  EstadoCapacitacionBadge,
-  StatusBadge,
-} from '../../../shared/components/ui/DataDisplay'
-import { RevisionSupervisor } from './RevisionSupervisor'
+import { Avatar } from '../../../shared/components/ui/DataDisplay'
+import { ResumenRevision, RevisionSupervisor } from './RevisionSupervisor'
+import { PendientesRevision } from './PendientesRevision'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { ConfirmDialog } from '../../../shared/components/ui/Dialogs'
+import { Modal } from '../../../shared/components/ui/Modal'
 
-const boton = 'rounded-ds-control border border-ds-border px-3 py-2 disabled:opacity-50'
 const tarjeta =
   'grid content-start gap-4 rounded-ds-card border border-ds-border bg-ds-surface p-4 sm:p-5'
 const icono = 'size-9 rounded-ds-control bg-ds-accent-subtle p-2 text-ds-accent'
-const fechaHora = new Intl.DateTimeFormat('es-PE', {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'America/Lima',
-})
-const estados: Record<RevisionCursoDto['curso']['estado'], string> = {
-  DRAFT: 'Modo demo',
-  IN_REVIEW: 'En revisión',
-  OBSERVED: 'Observada',
-  APPROVED: 'Aprobada',
-  PUBLISHED: 'Publicada',
-}
 
 export default function RevisionCursoPage({
   cursoId,
@@ -56,7 +41,7 @@ export default function RevisionCursoPage({
   const [observaciones, setObservaciones] = useState('')
   const [puestos, setPuestos] = useState(false)
   const [reactivar, setReactivar] = useState(false)
-  const [modo, setModo] = useState<'demo' | 'revision' | null>(null)
+  const [modo, setModo] = useState<'demo' | 'revision' | 'devolver' | null>(null)
 
   const cargar = () => {
     void refetch()
@@ -85,55 +70,18 @@ export default function RevisionCursoPage({
 
   const editable = datos?.curso.estado === 'DRAFT' || datos?.curso.estado === 'OBSERVED'
   const enRevision = datos?.curso.estado === 'IN_REVIEW'
+  const notificaCreador = datos?.notificaCreadorAlDevolver ?? datos?.creadoPor.rol === 'SUPERVISOR'
+
+  function cerrarModal() {
+    setModo(null)
+    setError('')
+    setObservaciones('')
+  }
   return (
     <section
       aria-label="Administración de la capacitación"
       className="grid w-full content-start gap-5"
     >
-      <header className="grid gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          {datos &&
-            (administrador ? (
-              <StatusBadge activo={datos.curso.estado === 'PUBLISHED'}>
-                {estados[datos.curso.estado]}
-              </StatusBadge>
-            ) : (
-              <EstadoCapacitacionBadge estado={datos.curso.estado} />
-            ))}
-          {/* HU-12: el administrador ve quién se la envió. */}
-          {administrador && datos?.creadoPor.rol === 'SUPERVISOR' && (
-            <p className="text-sm text-ds-text-secondary">
-              Creada por <strong className="text-ds-text">{datos.creadoPor.nombre}</strong>{' '}
-              (supervisor)
-              {datos.curso.estado === 'IN_REVIEW' && datos.enviadaRevisionEn && (
-                <>
-                  {' · '}enviada el{' '}
-                  <time dateTime={datos.enviadaRevisionEn}>
-                    {fechaHora.format(new Date(datos.enviadaRevisionEn))}
-                  </time>
-                </>
-              )}
-            </p>
-          )}
-        </div>
-        {datos?.publicadaEn && (
-          <p className="text-sm text-ds-text-secondary">
-            {datos.curso.estado === 'PUBLISHED' ? 'Publicada' : 'Última publicación'}{' '}
-            {datos.publicadaPor && (
-              <>
-                por <strong>{datos.publicadaPor}</strong>{' '}
-              </>
-            )}
-            el{' '}
-            <time dateTime={datos.publicadaEn}>
-              {new Date(datos.publicadaEn).toLocaleDateString('es-PE', {
-                timeZone: 'America/Lima',
-              })}
-            </time>
-            .
-          </p>
-        )}
-      </header>
       {(error || errorConsulta) && <Alerta>{error || errorConsulta?.message}</Alerta>}
       {isPending && (
         <div
@@ -154,8 +102,8 @@ export default function RevisionCursoPage({
       )}
       {datos && administrador && (
         <>
-          <section className={tarjeta}>
-            <h2 className="text-lg font-semibold">Modo de la capacitación</h2>
+          <section aria-labelledby="revision-supervisor" className={tarjeta}>
+            <ResumenRevision datos={datos} />
             <p className="text-sm text-ds-text-secondary">
               {datos.curso.estado === 'PUBLISHED'
                 ? 'Los trabajadores asignados pueden abrir el curso y responder actividades.'
@@ -163,9 +111,19 @@ export default function RevisionCursoPage({
                   ? 'Puedes editar las cápsulas, pantallas, preguntas y juegos. Las respuestas de trabajadores están deshabilitadas.'
                   : 'El curso está pendiente de publicación y las respuestas de trabajadores están deshabilitadas.'}
             </p>
+            {datos.observaciones && (
+              <div className="rounded-ds-control bg-ds-warning-bg p-4">
+                <h3 className="font-semibold text-ds-warning">Observaciones de revisión</h3>
+                <p className="mt-1 whitespace-pre-wrap text-sm">{datos.observaciones}</p>
+              </div>
+            )}
             {editable && (
               <div className="grid justify-items-start gap-2">
-                <Button cargando={ocupado} onClick={() => void accion('enviar')}>
+                <Button
+                  cargando={ocupado}
+                  disabled={datos.faltantes.length > (datos.destinatariosPendientes ? 1 : 0)}
+                  onClick={() => void accion('enviar')}
+                >
                   {datos.publicadaEn
                     ? 'Enviar a revisión para volver a publicar'
                     : 'Enviar a revisión'}
@@ -175,50 +133,78 @@ export default function RevisionCursoPage({
                 </p>
               </div>
             )}
-            {enRevision && administrador && (
-              <Button
-                className="w-fit"
-                cargando={ocupado}
-                disabled={!!datos.faltantes.length}
-                onClick={() => void accion('publicar')}
-              >
-                {datos.publicadaEn ? 'Aprobar y volver a publicar' : 'Aprobar y publicar'}
-              </Button>
+            {enRevision && (
+              <div className="flex flex-wrap gap-3 border-t border-ds-border pt-4">
+                <Button
+                  cargando={ocupado}
+                  disabled={!!datos.faltantes.length}
+                  onClick={() => void accion('publicar')}
+                >
+                  {datos.publicadaEn ? 'Aprobar y volver a publicar' : 'Aprobar y publicar'}
+                </Button>
+                <Button
+                  variante="outline"
+                  disabled={ocupado}
+                  onClick={() => {
+                    setError('')
+                    setModo('devolver')
+                  }}
+                >
+                  <Undo2 aria-hidden /> Devolver con observaciones
+                </Button>
+              </div>
             )}
             {datos.faltantes.length > 0 && (
               <div>
                 <h3 className="font-semibold">Pendientes para publicar</h3>
-                <ul className="mt-1 list-disc pl-5 text-sm">
-                  {datos.faltantes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <PendientesRevision datos={datos} administrador />
               </div>
             )}
-            {administrador && (datos.curso.estado === 'PUBLISHED' || enRevision) && (
-              <div className="flex flex-wrap gap-2">
-                <Button variante="outline" disabled={ocupado} onClick={() => setModo('demo')}>
-                  Pasar a modo demo
-                </Button>
-                {datos.curso.estado === 'PUBLISHED' && (
-                  <Button variante="outline" disabled={ocupado} onClick={() => setModo('revision')}>
-                    Volver a revisión
+            {datos.curso.estado === 'PUBLISHED' && (
+              <div className="grid gap-3 border-t border-ds-border pt-4 sm:grid-cols-2">
+                <div className="grid content-start justify-items-start gap-2 rounded-ds-control border border-ds-border p-3">
+                  <Button
+                    variante="outline"
+                    disabled={ocupado}
+                    onClick={() => {
+                      setError('')
+                      setModo('demo')
+                    }}
+                  >
+                    <Undo2 aria-hidden /> Pasar a modo demo
                   </Button>
-                )}
+                  <p className="text-sm text-ds-text-secondary">
+                    Retira la publicación y vuelve a borrador editable. Conserva notas y
+                    certificados.
+                  </p>
+                </div>
+                <div className="grid content-start justify-items-start gap-2 rounded-ds-control border border-ds-border p-3">
+                  <Button
+                    variante="outline"
+                    disabled={ocupado}
+                    onClick={() => {
+                      setError('')
+                      setModo('revision')
+                    }}
+                  >
+                    <RotateCcw aria-hidden /> Volver a revisión
+                  </Button>
+                  <p className="text-sm text-ds-text-secondary">
+                    Retira temporalmente la publicación para que el administrador vuelva a revisar y
+                    decidir.
+                  </p>
+                </div>
               </div>
             )}
             <ConfirmDialog
-              abierto={!!modo}
+              abierto={modo === 'demo' || modo === 'revision'}
               titulo={modo === 'demo' ? '¿Pasar a modo demo?' : '¿Volver a revisión?'}
               textoConfirmar={modo === 'demo' ? 'Pasar a demo' : 'Volver a revisión'}
               cargando={ocupado}
               error={error || undefined}
-              onCerrar={() => {
-                setModo(null)
-                setError('')
-              }}
+              onCerrar={cerrarModal}
               onConfirmar={() => {
-                if (modo) void accion(modo)
+                if (modo === 'demo' || modo === 'revision') void accion(modo)
               }}
             >
               <p>
@@ -226,13 +212,69 @@ export default function RevisionCursoPage({
                 hasta que lo publiques nuevamente. Se conservarán sus notas y certificados.
               </p>
             </ConfirmDialog>
+            <Modal
+              abierto={modo === 'devolver'}
+              titulo="Devolver capacitación"
+              subtitulo="La capacitación volverá a borrador con observaciones para que el creador pueda corregirla."
+              ancho={520}
+              cierreLigero={!ocupado}
+              onCerrar={() => {
+                if (!ocupado) cerrarModal()
+              }}
+              footer={
+                <>
+                  <Button variante="secondary" bloque disabled={ocupado} onClick={cerrarModal}>
+                    Cancelar
+                  </Button>
+                  <Button
+                    bloque
+                    cargando={ocupado}
+                    disabled={!observaciones.trim()}
+                    onClick={() => void accion('devolver')}
+                  >
+                    Devolver capacitación
+                  </Button>
+                </>
+              }
+            >
+              <div className="grid gap-4">
+                <div className="flex items-start gap-3 rounded-ds-control bg-ds-secondary p-3">
+                  <Bell aria-hidden className="mt-0.5 size-5 shrink-0 text-ds-accent" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-ds-text-secondary">
+                      {notificaCreador
+                        ? 'Persona que recibirá la notificación'
+                        : 'Creador de la capacitación'}
+                    </p>
+                    <p className="mt-1 break-words font-semibold">{datos.creadoPor.nombre}</p>
+                    <p className="text-sm text-ds-text-secondary">
+                      {datos.creadoPor.rol === 'SUPERVISOR' ? 'Supervisor' : 'Administrador'} ·{' '}
+                      {notificaCreador
+                        ? 'Notificación interna'
+                        : 'La observación quedará en la configuración del curso'}
+                    </p>
+                  </div>
+                </div>
+                <label className="grid gap-2 text-sm font-medium">
+                  Observación obligatoria
+                  <textarea
+                    className="min-h-28 resize-y rounded-ds-control border border-ds-border bg-ds-bg p-3 font-normal"
+                    required
+                    maxLength={2000}
+                    rows={5}
+                    value={observaciones}
+                    disabled={ocupado}
+                    onChange={(e) => setObservaciones(e.target.value)}
+                    placeholder="Describe qué debe corregirse antes de publicar."
+                  />
+                </label>
+                <p className="text-right text-xs text-ds-text-secondary">
+                  {observaciones.length}/2000 caracteres
+                </p>
+                {error && <Alerta>{error}</Alerta>}
+              </div>
+            </Modal>
           </section>
-          {datos.observaciones && (
-            <aside className="rounded-ds-card border border-ds-border p-3">
-              <h2 className="font-semibold">Observaciones de revisión</h2>
-              <p className="whitespace-pre-wrap">{datos.observaciones}</p>
-            </aside>
-          )}
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="grid gap-5">
               {administrador && <ConfiguracionCertificado key={cursoId} cursoId={cursoId} />}
@@ -252,7 +294,7 @@ export default function RevisionCursoPage({
               />
             </div>
             {administrador && (
-              <section className={tarjeta}>
+              <section id="asignaciones" className={tarjeta}>
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ds-border pb-4">
                   <div className="grid gap-3">
                     <h2 className="flex items-center gap-2 text-lg font-semibold">
@@ -260,7 +302,8 @@ export default function RevisionCursoPage({
                     </h2>
                     <div className="flex flex-wrap gap-2 text-xs font-medium">
                       <span className="rounded-ds-control bg-ds-secondary px-2.5 py-1.5">
-                        {datos.puestosAsignados} puestos
+                        {datos.puestosAsignados}{' '}
+                        {datos.puestosAsignados === 1 ? 'puesto' : 'puestos'}
                       </span>
                       <span className="rounded-ds-control bg-ds-accent-subtle px-2.5 py-1.5 text-ds-accent">
                         {datos.trabajadoresAsignados} trabajadores directos
@@ -282,30 +325,6 @@ export default function RevisionCursoPage({
               </section>
             )}
           </div>
-          {enRevision && administrador && (
-            <section className="space-y-3 rounded-ds-card border border-ds-border p-4">
-              <label className="grid gap-1">
-                Observaciones para devolver
-                <textarea
-                  className="rounded-ds-control border border-ds-border p-2"
-                  maxLength={2000}
-                  rows={3}
-                  value={observaciones}
-                  onChange={(e) => setObservaciones(e.target.value)}
-                />
-              </label>
-              <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  className={boton}
-                  disabled={ocupado || !observaciones.trim()}
-                  onClick={() => void accion('devolver')}
-                >
-                  Devolver con observaciones
-                </button>
-              </div>
-            </section>
-          )}
           <AsignarPuestosModal
             capacitacion={puestos ? datos.curso : null}
             onCerrar={() => {

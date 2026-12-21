@@ -12,6 +12,7 @@ vi.mock('../../shared/lib/sesion', () => ({ apiFetch: vi.fn() }))
 afterEach(() => {
   cleanup()
   vi.resetAllMocks()
+  window.history.replaceState(null, '', '/')
 })
 
 const curso = {
@@ -30,6 +31,21 @@ const curso = {
   creadoEn: '2026-12-16T00:00:00.000Z',
 }
 
+test('un enlace desde la revisión muestra solo la evaluación del curso seleccionado', async () => {
+  window.history.replaceState(null, '', '/admin/evaluacion?curso=curso')
+  vi.mocked(apiFetch).mockResolvedValue(
+    Response.json([curso, { ...curso, id: 'otro', titulo: 'Otro curso' }]),
+  )
+  render(<EvaluacionPage />)
+  expect(await screen.findByText('Uso de EPP')).toBeTruthy()
+  expect(screen.queryByText('Otro curso')).toBeNull()
+  expect(
+    screen
+      .getByRole('link', { name: 'Volver a configuración de la capacitación' })
+      .getAttribute('href'),
+  ).toBe('/admin/capacitaciones/curso/revision')
+})
+
 test('HU-54: guarda el número de intentos y la espera en horas', async () => {
   vi.mocked(apiFetch).mockImplementation(async (_ruta, init) =>
     init?.method === 'PATCH' ? Response.json({}) : Response.json([curso]),
@@ -41,6 +57,9 @@ test('HU-54: guarda el número de intentos y la espera en horas', async () => {
   fireEvent.change(screen.getByLabelText('Espera entre intentos (horas)'), {
     target: { value: '24' },
   })
+  fireEvent.change(screen.getByLabelText('Tiempo de examen (minutos)'), {
+    target: { value: '15' },
+  })
   fireEvent.click(screen.getByRole('button', { name: 'Guardar evaluación' }))
   await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Evaluación guardada.'))
   const [ruta, opciones] = vi.mocked(apiFetch).mock.calls[1]
@@ -50,5 +69,6 @@ test('HU-54: guarda el número de intentos y la espera en horas', async () => {
     preguntasEvaluacion: null,
     intentos: 3,
     esperaIntentosHoras: 24,
+    tiempoExamenMinutos: 15,
   })
 })

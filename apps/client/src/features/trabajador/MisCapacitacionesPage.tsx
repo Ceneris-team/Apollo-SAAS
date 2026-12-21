@@ -72,7 +72,8 @@ function AccionesCertificado({ codigo }: { codigo: string }) {
           disabled={descargando}
           onClick={descargar}
         >
-          <Download aria-hidden /> {descargando ? 'Preparando PDF…' : 'Descargar PDF'}
+          <Download aria-hidden />{' '}
+          {descargando ? 'Preparando Certificado...' : 'Descargar Certificado'}
         </Button>
       </div>
       {error && (
@@ -175,6 +176,7 @@ function Contenido({
   const { resumen } = data
   // HU-16: en curso de un puesto anterior; se muestran aparte y no cuentan en el resumen.
   const consulta = data.capacitaciones.filter((c) => c.soloConsulta)
+  const vencidas = data.capacitaciones.filter((c) => !c.soloConsulta && c.urgencia === 'VENCIDA')
   const continuar = data.capacitaciones.find((c) => c.id === data.continuarId)
   const porAprobar = resumen.total - resumen.aprobadas
   return (
@@ -224,9 +226,18 @@ function Contenido({
               texto="Aprobaste todas las capacitaciones de tu puesto."
             />
           )}
+          {vencidas.length > 0 && (
+            <Grupo
+              id="grupo-vencidas"
+              titulo="Vencidas"
+              descripcion="Capacitaciones cuya fecha límite ya pasó, incluso si todavía no las comenzaste."
+              items={vencidas}
+              abierto
+            />
+          )}
           {GRUPOS.map((g) => {
             const items = data.capacitaciones.filter(
-              (c) => c.estado === g.estado && !c.soloConsulta,
+              (c) => c.estado === g.estado && !c.soloConsulta && c.urgencia !== 'VENCIDA',
             )
             if (!items.length) return null
             const plegable = g.estado === 'APROBADA'
@@ -274,6 +285,7 @@ function Inicio({
   const conFecha = data.capacitaciones
     .filter((c) => c.estado !== 'APROBADA' && !c.soloConsulta && c.fechaLimite)
     .sort((a, b) => (a.diasRestantes ?? 0) - (b.diasRestantes ?? 0))
+  const vencidas = conFecha.filter((c) => c.urgencia === 'VENCIDA').length
   const retenidos = data.capacitaciones.filter(
     (c) => c.estado === 'APROBADA' && !c.soloConsulta && !c.certificadoCodigo,
   ).length
@@ -303,6 +315,15 @@ function Inicio({
           nota={retenidos > 0 ? `${retenidos} con certificado retenido` : 'con constancia'}
         />
       </section>
+      {vencidas > 0 && (
+        <p
+          role="status"
+          className="flex items-center gap-2 rounded-ds-card bg-ds-surface p-4 text-sm font-semibold text-ds-danger"
+        >
+          <AlertTriangle aria-hidden className="size-5 shrink-0" />
+          {vencidas} {vencidas === 1 ? 'capacitación vencida' : 'capacitaciones vencidas'}
+        </p>
+      )}
       {conFecha.length > 0 && (
         <section aria-labelledby="fechas-limite" className="rounded-ds-card bg-ds-surface">
           <h2
@@ -354,6 +375,7 @@ function Inicio({
 function Progreso({ data }: { data: MisCapacitacionesDto }) {
   const { resumen } = data
   const aprobadas = data.capacitaciones.filter((c) => c.estado === 'APROBADA')
+  const vencidas = data.capacitaciones.filter((c) => c.urgencia === 'VENCIDA' && !c.soloConsulta)
   const constancias = data.capacitaciones
     .filter((c) => c.estado === 'APROBADA' || c.certificadoCodigo || c.certificadoRetenido)
     .map((c) => ({
@@ -377,6 +399,9 @@ function Progreso({ data }: { data: MisCapacitacionesDto }) {
         <StatCard etiqueta="En curso" valor={resumen.enCurso} icono={<Play />} />
         <StatCard etiqueta="Sin intentos" valor={resumen.sinIntentos} icono={<AlertTriangle />} />
       </section>
+      {vencidas.length > 0 && (
+        <Grupo id="progreso-vencidas" titulo="Vencidas" items={vencidas} abierto />
+      )}
       <section aria-labelledby="constancias" className="rounded-ds-card bg-ds-surface">
         <h2
           id="constancias"
@@ -552,7 +577,7 @@ function Grupo({
   titulo,
   descripcion,
   items,
-  plegable,
+  plegable = false,
   abierto,
   onAlternar,
 }: {
@@ -560,9 +585,9 @@ function Grupo({
   titulo: string
   descripcion?: string
   items: MiCapacitacionDto[]
-  plegable: boolean
+  plegable?: boolean
   abierto: boolean
-  onAlternar: () => void
+  onAlternar?: () => void
 }) {
   return (
     <section aria-labelledby={id}>
@@ -694,6 +719,11 @@ function Tarjeta({ c }: { c: MiCapacitacionDto }) {
       <h3 className="break-words text-[17px] font-bold leading-6 tracking-[-0.01em] text-ds-text">
         {c.titulo}
       </h3>
+      {c.examenVencido && (
+        <p className="flex items-center gap-1.5 text-sm font-medium text-ds-danger">
+          <Clock className="size-4" aria-hidden /> Tiempo de examen agotado
+        </p>
+      )}
       <p className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[13px] text-ds-text-secondary">
         <span className="flex items-center gap-1.5">
           <Layers className="size-4" aria-hidden />

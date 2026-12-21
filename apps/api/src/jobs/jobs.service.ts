@@ -88,7 +88,9 @@ export class JobsService {
         },
       });
       this.logger.error(`Could not enqueue job ${message.jobId}: ${errorMessage}`);
-      throw new ServiceUnavailableException('Could not enqueue the job.');
+      throw new ServiceUnavailableException(
+        'No se pudo iniciar el trabajo en segundo plano. Reintenta más tarde.',
+      );
     }
 
     if (!response.MessageId) {
@@ -101,7 +103,9 @@ export class JobsService {
           finalizadoEn: new Date(),
         },
       });
-      throw new ServiceUnavailableException('Could not enqueue the job.');
+      throw new ServiceUnavailableException(
+        'No se pudo iniciar el trabajo en segundo plano. Reintenta más tarde.',
+      );
     }
 
     await this.prisma.trabajoAsync.update({

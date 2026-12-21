@@ -14,9 +14,9 @@ import {
 
 const ordenPublico = {
   ...fixtures.orden,
-  data: { steps: fixtures.orden.data.pasos.map(({ id, texto }) => ({ id, texto })) },
+  data: { steps: fixtures.orden.data.steps.map(({ id, texto }) => ({ id, texto })) },
 }
-const documento = { ...fixtures.documento, data: { ...fixtures.documento.data, pages: 2 } }
+const documento = fixtures.documento
 
 const pdf = vi.hoisted(() => ({
   numPages: 2,

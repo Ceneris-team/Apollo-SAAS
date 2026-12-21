@@ -49,11 +49,13 @@ import {
 import {
   examenSchema,
   examenVigente,
+  examenVencido,
   preguntasAnteriores,
   sortearExamen,
   type ExamenFinal,
 } from './examen-final';
 import { fechaHoraPeru, reintentoDisponibleDesde } from './politica';
+import { puntoVigente } from './punto-guardado';
 
 /**
  * HU-54: quién abre el intento nuevo. TRABAJADOR: reintenta tras desaprobar
@@ -100,6 +102,10 @@ const documentoCertificado = datosCertificado.extend({
 export const MSJ_PREGUNTAS_VIDEO_PENDIENTES = 'Aún faltan preguntas del video por responder.';
 export const MSJ_JUEGOS_PENDIENTES = 'Aún faltan minijuegos por completar.';
 export const MSJ_EXAMEN_PENDIENTE = 'Abre nuevamente la evaluación final para responderla.';
+const MSJ_DIAPOSITIVAS_PENDIENTES =
+  'Completa las diapositivas y pantallas antes de abrir la evaluación.';
+const MSJ_PREGUNTAS_PANTALLA_PENDIENTES =
+  'Responde las preguntas de las pantallas antes de abrir la evaluación.';
 const fallosSchema = z.object({ review: z.array(z.object({ itemId: z.string() })) });
 const opcionesSchema = opcionesPregunta;
 
@@ -482,6 +488,7 @@ export class CierreCursoService {
         puntoGuardado: Prisma.DbNull,
         puntoGuardadoEn: null,
         examen: Prisma.DbNull,
+        examenVenceEn: null,
         ...(examenPrevio.success
           ? { examenAnterior: examenPrevio.data.preguntas.map(({ id }) => id) }
           : {}),
@@ -515,6 +522,7 @@ export class CierreCursoService {
     if (!puestos) throw new ForbiddenException();
     return this.db.$transaction(async (tx) => {
       await bloquearIntentoCurso(tx, s.id, cursoId);
+      await bloquearCursoPublicado(tx, cursoId, s.empresaId!);
       const curso = await tx.capacitacion.findFirst({
         where: {
           id: cursoId,
@@ -523,9 +531,11 @@ export class CierreCursoService {
           OR: asignacionesVigentes(s.empresaId!, s.id, puestos.actual),
         },
         select: {
+          versionCapsulas: true,
           versionPreguntas: true,
           intentos: true,
           preguntasEvaluacion: true,
+          tiempoExamenMinutos: true,
           capsulas: {
             orderBy: [{ orden: 'asc' }, { id: 'asc' }],
             select: { id: true, tipo: true },
@@ -550,6 +560,7 @@ export class CierreCursoService {
           intentosUsados: true,
           examen: true,
           examenAnterior: true,
+          puntoGuardado: true,
         },
       });
       if (anterior?.completadoEn)
@@ -557,6 +568,26 @@ export class CierreCursoService {
       if ((anterior?.intentosUsados ?? 0) >= curso.intentos)
         throw new ConflictException('Ya usaste los intentos de esta capacitación.');
       await actividadesVerificadas(tx, s, cursoId, curso.capsulas, anterior?.reiniciadoEn);
+      // Pantallas y diapositivas se completan en el punto guardado del recorrido.
+      const diapositivas = curso.capsulas.filter(({ tipo }) => tipo === 'DIAPOSITIVAS');
+      if (diapositivas.length) {
+        const punto = puntoVigente(
+          anterior?.puntoGuardado,
+          `${curso.versionCapsulas}:${curso.versionPreguntas}`,
+          anterior?.reiniciadoEn?.toISOString(),
+        );
+        if (!punto || diapositivas.some(({ id }) => !punto.completadas.includes(id)))
+          throw new ConflictException(MSJ_DIAPOSITIVAS_PENDIENTES);
+        const preguntas = await tx.pregunta.findMany({
+          where: { capacitacionId: cursoId, capsulaId: { in: diapositivas.map(({ id }) => id) } },
+          select: { id: true, capsulaId: true, tipo: true, opciones: true },
+        });
+        for (const pregunta of preguntas) {
+          const ids = punto.respuestas[pregunta.capsulaId!]?.[pregunta.id]?.ids ?? [];
+          if (!eleccionValida(pregunta.tipo, opcionesSchema.parse(pregunta.opciones), ids))
+            throw new ConflictException(MSJ_PREGUNTAS_PANTALLA_PENDIENTES);
+        }
+      }
       const banco = new Map(
         curso.preguntas.map((p) => [p.id, { ...p, opciones: opcionesSchema.parse(p.opciones) }]),
       );
@@ -565,20 +596,27 @@ export class CierreCursoService {
         examen = {
           intento: anterior?.reiniciadoEn?.toISOString() ?? null,
           version: curso.versionPreguntas,
+          ...(curso.tiempoExamenMinutos
+            ? { venceEn: new Date(Date.now() + curso.tiempoExamenMinutos * 60_000).toISOString() }
+            : {}),
           preguntas: sortearExamen(
             [...banco.values()],
             curso.preguntasEvaluacion,
             preguntasAnteriores(anterior?.examenAnterior),
           ),
         } satisfies ExamenFinal;
+        const plazo = examen.venceEn ? new Date(examen.venceEn) : null;
         await tx.avanceCapacitacion.upsert({
           where,
-          update: { examen },
-          create: { ...identidad, examen, iniciadoEn: new Date() },
+          update: { examen, examenVenceEn: plazo },
+          create: { ...identidad, examen, examenVenceEn: plazo, iniciadoEn: new Date() },
         });
       }
       // Sin las respuestas correctas ni las explicaciones: se corrige al finalizar.
       return {
+        ...(examen.venceEn
+          ? { venceEn: examen.venceEn, horaServidor: new Date().toISOString() }
+          : {}),
         preguntas: examen.preguntas.map(({ id, opciones }) => {
           const pregunta = banco.get(id)!;
           const textos = new Map(pregunta.opciones.map((o) => [o.id, o.texto ?? '']));
@@ -595,7 +633,7 @@ export class CierreCursoService {
     });
   }
 
-  async finalizar(s: UsuarioSesion, cursoId: string, cuerpo: unknown) {
+  async finalizar(s: UsuarioSesion, cursoId: string, cuerpo: unknown, soloVencido = false) {
     const entrada = cierreSchema.safeParse(cuerpo);
     if (!entrada.success) throw new BadRequestException('El avance enviado no es válido.');
     if (s.rol !== 'TRABAJADOR' || !s.empresaId) throw new ForbiddenException();
@@ -638,8 +676,16 @@ export class CierreCursoService {
         where: { usuarioId_capacitacionId: identidad },
       });
       if (anterior?.aprobadoEn) {
+        const expiracion = examenSchema.safeParse(anterior.examen).data?.vencido
+          ? { vencido: true }
+          : {};
         if (anterior.certificadoCodigo) {
-          return { nota: anterior.mejorNota!, aprobada: true, codigo: anterior.certificadoCodigo };
+          return {
+            nota: anterior.mejorNota!,
+            aprobada: true,
+            codigo: anterior.certificadoCodigo,
+            ...expiracion,
+          };
         }
         const titular = await identidadVerificada(tx, s.empresaId!, s.id);
         if (titular) {
@@ -657,13 +703,14 @@ export class CierreCursoService {
             where: { usuarioId_capacitacionId: identidad },
             data: { certificadoCodigo: codigo },
           });
-          return { nota: anterior.mejorNota!, aprobada: true, codigo };
+          return { nota: anterior.mejorNota!, aprobada: true, codigo, ...expiracion };
         }
         return {
           nota: anterior.mejorNota!,
           aprobada: true,
           codigo: null,
           certificadoRetenido: true,
+          ...expiracion,
         };
       }
       if (anterior?.reiniciadoEn?.toISOString() !== entrada.data.intento)
@@ -679,6 +726,7 @@ export class CierreCursoService {
           nota: anterior.mejorNota,
           aprobada: false,
           codigo: null,
+          ...(examenSchema.safeParse(anterior.examen).data?.vencido ? { vencido: true } : {}),
           ...(anterior.intentosUsados < curso.intentos
             ? {
                 puedeReintentar: true,
@@ -714,6 +762,8 @@ export class CierreCursoService {
         ...(examen?.preguntas ?? []).map(({ id }) => sueltas.get(id)!),
       ];
       const ahora = new Date();
+      const vencido = examenVencido(examen, ahora);
+      if (soloVencido && !vencido) throw new ConflictException('El examen todavía no ha vencido.');
       const version = entrada.data.version;
       const intentoDesde = anterior?.reiniciadoEn;
       const empresaId = s.empresaId!;
@@ -727,7 +777,12 @@ export class CierreCursoService {
         capsulas: curso.capsulas,
         preguntasExamen: (examen?.preguntas ?? []).map(({ id }) => sueltas.get(id)!),
       };
-      await registrarEventosRecorrido(tx, entrada.data.eventos ?? [], contexto);
+      // Al vencer solo cuentan las respuestas que el servidor ya había recibido.
+      await registrarEventosRecorrido(
+        tx,
+        (entrada.data.eventos ?? []).filter((e) => !vencido || e.tipo !== 'RESPUESTA_PREGUNTA'),
+        contexto,
+      );
       const vistos = new Set(entrada.data.secciones);
       const aportes: (
         | { intentoJuegoId: string; capsulaId: string; aciertos: boolean[] }
@@ -843,7 +898,7 @@ export class CierreCursoService {
         let eventoId = respuesta?.id;
         // Compatibilidad con evaluaciones iniciadas antes de que el reproductor enviara eventos.
         // Solo se importa una respuesta de la evaluación si todavía no hay una en el servidor.
-        if (!ids && !pregunta.capsulaId) {
+        if (!ids && !pregunta.capsulaId && !vencido) {
           const anterior = entrada.data.respuestas[pregunta.id];
           if (anterior && eleccionValida(pregunta.tipo, opciones, anterior)) {
             ids = anterior;
@@ -870,6 +925,16 @@ export class CierreCursoService {
             });
           }
         }
+        if (
+          vencido &&
+          !pregunta.capsulaId &&
+          (!ids || !eleccionValida(pregunta.tipo, opciones, ids))
+        ) {
+          aportes.push({ preguntaId: pregunta.id, opcionesElegidas: [], aciertos: [false] });
+          sumar(ACTIVIDAD_EVALUACION, [false]);
+          registro.push([pregunta.id, []]);
+          continue;
+        }
         if (!ids || !eleccionValida(pregunta.tipo, opciones, ids))
           throw new ConflictException('Responde todas las preguntas antes de finalizar.');
         const correcta = respuesta?.versionada ? respuesta.correcta : esCorrecta(opciones, ids);
@@ -885,6 +950,7 @@ export class CierreCursoService {
       const firmaCierre = createHash('sha256').update(JSON.stringify(registro)).digest('hex');
       const datos = {
         algoritmo: 2,
+        ...(vencido ? { vencido: true } : {}),
         version: entrada.data.version,
         intento: entrada.data.intento ?? null,
         firmaCierre,
@@ -923,6 +989,8 @@ export class CierreCursoService {
         mejorNota,
         firmaCierre,
         completadoEn: ahora,
+        ...(vencido && examen ? { examen: { ...examen, vencido: true } } : {}),
+        ...(examen?.venceEn ? { examenVenceEn: null } : {}),
         // HU-47: el intento terminó; ya no hay punto que retomar.
         puntoGuardado: Prisma.DbNull,
         puntoGuardadoEn: null,
@@ -950,6 +1018,7 @@ export class CierreCursoService {
         nota: mejorNota,
         aprobada,
         codigo,
+        ...(vencido ? { vencido: true } : {}),
         ...(aprobada && !codigo ? { certificadoRetenido: true } : {}),
         ...(!aprobada && cambios.intentosUsados < curso.intentos
           ? {
