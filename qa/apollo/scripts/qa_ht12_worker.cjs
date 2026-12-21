@@ -5,12 +5,14 @@ const {PrismaService}=req('./prisma/prisma.service.js'),{S3Almacen}=req('./mater
 const N='http://127.0.0.1:4612',id=(g,n)=>`37000000-0000-4000-8${String(g).padStart(3,'0')}-`+String(n).padStart(12,'0'),V=L+'/s3/ht12-video/'
 const nube=async()=>(await fetch(N+'/__estado')).json(),modo=o=>fetch(N+'/__modo',{method:'POST',body:JSON.stringify(o)}),limpiar=()=>fetch(N+'/__limpiar')
 let fallos=0,tot=0;const ok=(cp,n,c,d='')=>{tot++;if(!c)fallos++;console.log(`${c?'PASA ':'FALLA'} CP-${cp} · ${n}${d!==''?' · '+d:''}`)}
+// el video vertical debe salir de pie: columnas negras a los lados del cuadro
+const franjas=f=>{const b=execFileSync('ffmpeg',['-v','error','-i',f,'-frames:v','1','-vf','crop=iw/5:ih:0:0,scale=1:1,format=gray','-f','rawvideo','-']);return b[0]<24}
 const probe=(f)=>JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-show_format','-of','json',f]))
 ;(async()=>{const c=new Client({connectionString:require('./qa_ht12_env.cjs').sec.admin});await c.connect();const db=new PrismaService(),al=new S3Almacen(),mat=new MaterialesWorker(db,al),hls=new VideoHlsWorker(db,al),tr=new TranscripcionWorker(db,al)
  for(const w of[mat,hls,tr])w.logger&&(w.logger.error=()=>{})
  const fila=async n=>(await c.query('select * from materiales_capacitacion where id=$1',[id(5,n)])).rows[0]
  const libre=()=>c.query('update materiales_capacitacion set video_lease_hasta=null,transcripcion_lease_hasta=null')
- const solo=(n,x='')=>c.query(`update materiales_capacitacion set video_estado=case when id=$1 then 'PENDIENTE'::"EstadoVideo" else 'NO_APLICA'::"EstadoVideo" end,video_intentos=0,video_job_id=null,video_motivo=null,video_manifest_key=null,video_thumbnail_key=null,video_lease_hasta=null,video_lease_token=null${x}`,[id(5,n)])
+ const solo=(n,x='')=>c.query(`update materiales_capacitacion set video_estado=case when id=$1 then 'PENDIENTE'::"EstadoVideo" else 'NO_APLICA'::"EstadoVideo" end,video_intentos=0,video_job_id=null,video_motivo=null,video_procesando_desde=null,video_manifest_key=null,video_thumbnail_key=null,video_lease_hasta=null,video_lease_token=null${x}`,[id(5,n)])
  await limpiar();await modo({modo:'ffmpeg',s3Falla:0})
  for(let i=0;i<7;i++)await mat.tick()
  const v=await Promise.all([1,2,3,4,5,6,7].map(fila));ok(581,'los 7 videos pasan la verificación y quedan PENDIENTE de conversión',v.every(m=>m.estado==='LISTO'&&m.video_estado==='PENDIENTE'),v.map(m=>m.nombre+':'+m.video_estado).join(' '))
@@ -30,7 +32,7 @@ const probe=(f)=>JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams'
  // vertical
  const orig=probe(L+'/videos/iphone.mov').streams.find(s=>s.codec_type==='video'),rot=orig.side_data_list?.find(s=>'rotation'in s)?.rotation;const sal=g(6,'HLS_GROUP_SETTINGS')[0].outputs.map(o=>`${o.videoDescription.width}x${o.videoDescription.height}`)
  console.log(`  MOV vertical: archivo ${orig.width}x${orig.height} con giro ${rot}°; metadatos guardados ${l[5].metadatos.ancho}x${l[5].metadatos.alto}; videoSelector enviado: ${JSON.stringify(job(6).settings.inputs[0].videoSelector)}`)
- ok(586,'el video vertical de iPhone (1080x1920 al verlo) conserva su orientación',sal.every(s=>{const[a,b]=s.split('x').map(Number);return b>a})&&job(6).settings.inputs[0].videoSelector?.rotate==='AUTO','calidades pedidas '+sal.join(' '))
+ ok(586,'el video vertical de iPhone (1080x1920 al verlo) conserva su orientación',job(6).settings.inputs[0].videoSelector?.rotate==='AUTO'&&franjas(V+l[5].video_manifest_key.replace('index.m3u8','index_1080p_00000.ts'))&&(t=>t.height>t.width)(probe(V+l[5].video_thumbnail_key).streams[0]),'video de pie con franjas laterales (salidas '+sal.join(' ')+') y miniatura vertical')
  // transcripción
  const trans=async()=>{await c.query("update materiales_capacitacion set transcripcion_estado='PENDIENTE',transcripcion_intentos=0,transcripcion_job_name=null,transcripcion_motivo=null,transcripcion_lease_hasta=null where transcripcion_estado<>'NO_APLICA'");for(let i=0;i<60;i++){await tr.tick();await libre()}return Object.values((await nube()).transcribe)}
  await modo({trInexistente:'NotFoundException'});const tt=await trans(),tm=tt.find(x=>x.Media.MediaFileUri.endsWith('.wav')&&x.Media.MediaFileUri.includes(id(5,2)));ok(588,'el MOV se envía a transcribir con su WAV',tm?.MediaFormat==='wav',tm?.Media.MediaFileUri.replace(/.*media/,'media'));ok(588,'los videos sin audio no se envían',!tt.some(x=>[3,4].some(n=>JSON.stringify(x).includes(id(5,n)))))
@@ -46,7 +48,15 @@ const probe=(f)=>JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams'
  await limpiar();await modo({modo:'ffmpeg',s3Falla:0});await solo(4);await hls.tick();for(;;){if(Object.values((await nube()).jobs)[0].status!=='PROGRESSING')break;await new Promise(r=>setTimeout(r,300))}await modo({s3Falla:2});await hls.tick();let f4=await fila(4);await libre();await modo({s3Falla:0});const q0=(await nube()).orden.length;for(let i=0;i<3;i++){await hls.tick();await libre()}const q1=(await nube()).orden.length
  ok(582,'un fallo momentáneo de S3 al confirmar no vuelve a convertir (ni cobrar) un video ya listo',q1===1,`estado tras el fallo ${f4.video_estado}, intentos ${f4.video_intentos}; trabajos enviados ${q0} → ${q1}`);await new Promise(r=>setTimeout(r,4000))
  // trabajo inexistente
- await limpiar();await modo({modo:'sinjob'});await solo(2);await hls.tick();for(let i=0;i<200;i++){await hls.tick();await libre()}let f=await fila(2),n=(await nube()).pedidosGet;ok(585,'un trabajo que AWS ya no encuentra (404) termina en ERROR o se reenvía',f.video_estado!=='PROCESANDO',`tras ${n} consultas con 404 (≈${Math.round(n*35/60)} min reales) sigue ${f.video_estado}, motivo ${f.video_motivo}`)
+ await limpiar();await modo({modo:'sinjob'});await solo(2);await hls.tick();for(let i=0;i<200;i++){await hls.tick();await libre()}let f=await fila(2),n=(await nube()).pedidosGet;console.log(`  antes del límite: ${n} consultas con 404 · ${f.video_estado} · desde ${f.video_procesando_desde?.toISOString()}`)
+ // R2: se adelanta el reloj envejeciendo la marca de inicio (el límite es de 30 min reales)
+ const envejecer=m=>c.query("update materiales_capacitacion set video_procesando_desde=now()-($2||' minutes')::interval,video_lease_hasta=null where id=$1",[id(5,2),m])
+ await envejecer(29);await hls.tick();await libre();const f29=(await fila(2)).video_estado;await envejecer(31);await hls.tick();f=await fila(2)
+ ok(585,'un trabajo que AWS ya no encuentra (404) termina en ERROR al pasar 30 min',f29==='PROCESANDO'&&f.video_estado==='ERROR'&&!!f.video_motivo,`29 min ${f29}; 31 min ${f.video_estado} «${f.video_motivo}»`)
+ // R2: trabajo que ya terminó bien, pero se consulta después del límite (worker apagado, despliegue)
+ await limpiar();await modo({modo:'ffmpeg'});await solo(4);await hls.tick();for(;;){if(Object.values((await nube()).jobs)[0].status!=='PROGRESSING')break;await new Promise(r=>setTimeout(r,300))}
+ await c.query("update materiales_capacitacion set video_procesando_desde=now()-interval '31 minutes',video_lease_hasta=null where id=$1",[id(5,4)]);await hls.tick();const tarde=await fila(4)
+ ok(936,'un trabajo COMPLETE consultado después de 30 min se publica, no se da por fallido',tarde.video_estado==='LISTO',`${tarde.video_estado} «${tarde.video_motivo}»`)
  // concurrencia y reinicio
  await limpiar();await modo({modo:'espera'});await solo(4);const h2=new VideoHlsWorker(db,al),h3=new VideoHlsWorker(db,al);await Promise.all([hls.tick(),h2.tick(),h3.tick()]);ok(584,'tres workers a la vez crean un solo trabajo',(await nube()).orden.length===1,`${(await nube()).orden.length} trabajo`)
  const jid=(await fila(4)).video_job_id;await new VideoHlsWorker(db,al).tick();f=await fila(4);ok(584,'un worker nuevo retoma el mismo trabajo',f.video_job_id===jid&&(await nube()).orden.length===1)
