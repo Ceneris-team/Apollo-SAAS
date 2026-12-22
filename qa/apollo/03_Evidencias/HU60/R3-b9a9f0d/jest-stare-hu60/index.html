@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">1 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">57 passed, 57 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU60\\R3-b9a9f0d\\jest-stare-hu60&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-273 · HU-60 · API ronda 3&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-273 · HU-60 · API ronda 3&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 1,
+  &quot;numPassedTests&quot;: 57,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 57,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797957648329,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\qa_hu60_api.spec.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-500 · Subir sin consentimiento&quot;
+          ],
+          &quot;duration&quot;: 189,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-500 · Subir sin consentimiento responde 403 en español y no guarda fotos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;responde 403 en español y no guarda fotos&quot;,
+          &quot;startAt&quot;: 1797957648914
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-501 · Registro del consentimiento&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-501 · Registro del consentimiento antes de aceptar no hay fecha ni envío y el texto nombra documento, selfie y datos biométricos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;antes de aceptar no hay fecha ni envío y el texto nombra documento, selfie y datos biométricos&quot;,
+          &quot;startAt&quot;: 1797957649251
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-501 · Registro del consentimiento&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-501 · Registro del consentimiento rechaza {} con 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza {} con 400&quot;,
+          &quot;startAt&quot;: 1797957649252
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-501 · Registro del consentimiento&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-501 · Registro del consentimiento rechaza {\&quot;acepto\&quot;:false} con 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza {\&quot;acepto\&quot;:false} con 400&quot;,
+          &quot;startAt&quot;: 1797957649268
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-501 · Registro del consentimiento&quot;
+          ],
+          &quot;duration&quot;: 15,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-501 · Registro del consentimiento rechaza {\&quot;acepto\&quot;:\&quot;true\&quot;} con 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza {\&quot;acepto\&quot;:\&quot;true\&quot;} con 400&quot;,
+          &quot;startAt&quot;: 1797957649282
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-501 · Registro del consentimiento&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-501 · Registro del consentimiento rechaza {\&quot;acepto\&quot;:1} con 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza {\&quot;acepto\&quot;:1} con 400&quot;,
+          &quot;startAt&quot;: 1797957649297
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-501 · Registro del consentimiento&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-501 · Registro del consentimiento rechaza una versión anterior del texto con 409&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza una versión anterior del texto con 409&quot;,
+          &quot;startAt&quot;: 1797957649311
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-501 · Registro del consentimiento&quot;
+          ],
+          &quot;duration&quot;: 170,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-501 · Registro del consentimiento guarda texto, versión y fecha; repetir (también en paralelo) conserva la fecha original&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guarda texto, versión y fecha; repetir (también en paralelo) conserva la fecha original&quot;,
+          &quot;startAt&quot;: 1797957649325
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-505 · Límite de 10 MB por foto&quot;
+          ],
+          &quot;duration&quot;: 222,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-505 · Límite de 10 MB por foto anverso de 10 MB + 1 byte: 413 y no guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;anverso de 10 MB + 1 byte: 413 y no guarda&quot;,
+          &quot;startAt&quot;: 1797957649495
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-505 · Límite de 10 MB por foto&quot;
+          ],
+          &quot;duration&quot;: 175,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-505 · Límite de 10 MB por foto reverso de 10 MB + 1 byte: 413 y no guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reverso de 10 MB + 1 byte: 413 y no guarda&quot;,
+          &quot;startAt&quot;: 1797957649717
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-505 · Límite de 10 MB por foto&quot;
+          ],
+          &quot;duration&quot;: 229,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-505 · Límite de 10 MB por foto selfie de 10 MB + 1 byte: 413 y no guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;selfie de 10 MB + 1 byte: 413 y no guarda&quot;,
+          &quot;startAt&quot;: 1797957649892
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-505 · Límite de 10 MB por foto&quot;
+          ],
+          &quot;duration&quot;: 276,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-505 · Límite de 10 MB por foto el mensaje del 413 está en español y dice el límite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el mensaje del 413 está en español y dice el límite&quot;,
+          &quot;startAt&quot;: 1797957650121
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-505 · Límite de 10 MB por foto&quot;
+          ],
+          &quot;duration&quot;: 563,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-505 · Límite de 10 MB por foto las 3 fotos de exactamente 10 MB a la vez se guardan&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;las 3 fotos de exactamente 10 MB a la vez se guardan&quot;,
+          &quot;startAt&quot;: 1797957650397
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 74,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos foto vacía: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto vacía: 400&quot;,
+          &quot;startAt&quot;: 1797957651195
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 69,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos PDF con extensión .jpg: 400 y dice qué foto es&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PDF con extensión .jpg: 400 y dice qué foto es&quot;,
+          &quot;startAt&quot;: 1797957651269
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 99,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos GIF: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;GIF: 400&quot;,
+          &quot;startAt&quot;: 1797957651338
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 67,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos SVG: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SVG: 400&quot;,
+          &quot;startAt&quot;: 1797957651438
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 136,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos JPG truncado: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;JPG truncado: 400&quot;,
+          &quot;startAt&quot;: 1797957651505
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 67,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos falta anverso: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;falta anverso: 400&quot;,
+          &quot;startAt&quot;: 1797957651641
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 77,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos falta reverso: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;falta reverso: 400&quot;,
+          &quot;startAt&quot;: 1797957651708
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 82,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos falta selfie: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;falta selfie: 400&quot;,
+          &quot;startAt&quot;: 1797957651785
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 57,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos dos archivos en el mismo campo: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dos archivos en el mismo campo: 400&quot;,
+          &quot;startAt&quot;: 1797957651867
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 58,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos campo desconocido: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo desconocido: 400&quot;,
+          &quot;startAt&quot;: 1797957651925
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-507 · Archivos no válidos o incompletos&quot;
+          ],
+          &quot;duration&quot;: 65,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-507 · Archivos no válidos o incompletos sin cuerpo: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin cuerpo: 400&quot;,
+          &quot;startAt&quot;: 1797957651983
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-508 · Formatos y fotos de celular&quot;
+          ],
+          &quot;duration&quot;: 480,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-508 · Formatos y fotos de celular acepta JPG, PNG y WebP en el mismo envío&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;acepta JPG, PNG y WebP en el mismo envío&quot;,
+          &quot;startAt&quot;: 1797957652049
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-508 · Formatos y fotos de celular&quot;
+          ],
+          &quot;duration&quot;: 480,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-508 · Formatos y fotos de celular corrige la orientación y elimina EXIF&#x2F;GPS&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;corrige la orientación y elimina EXIF&#x2F;GPS&quot;,
+          &quot;startAt&quot;: 1797957652530
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-508 · Formatos y fotos de celular&quot;
+          ],
+          &quot;duration&quot;: 1429,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-508 · Formatos y fotos de celular foto de 50 MP (8160×6120) se guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto de 50 MP (8160×6120) se guarda&quot;,
+          &quot;startAt&quot;: 1797957653010
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-508 · Formatos y fotos de celular&quot;
+          ],
+          &quot;duration&quot;: 2085,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-508 · Formatos y fotos de celular foto JPG de 108 MP y menos de 10 MB se guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto JPG de 108 MP y menos de 10 MB se guarda&quot;,
+          &quot;startAt&quot;: 1797957654440
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-508 · Formatos y fotos de celular&quot;
+          ],
+          &quot;duration&quot;: 3525,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-508 · Formatos y fotos de celular foto JPG de 200 MP y menos de 10 MB se guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;foto JPG de 200 MP y menos de 10 MB se guarda&quot;,
+          &quot;startAt&quot;: 1797957656526
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-509 · Cada foto queda en su campo&quot;
+          ],
+          &quot;duration&quot;: 582,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-509 · Cada foto queda en su campo guarda anverso, reverso y selfie sin cruzarlos y responde solo metadatos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 15,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;guarda anverso, reverso y selfie sin cruzarlos y responde solo metadatos&quot;,
+          &quot;startAt&quot;: 1797957660051
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-510 · Envío simultáneo&quot;
+          ],
+          &quot;duration&quot;: 459,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-510 · Envío simultáneo cinco envíos a la vez dejan un solo registro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cinco envíos a la vez dejan un solo registro&quot;,
+          &quot;startAt&quot;: 1797957660633
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-510 · Envío simultáneo&quot;
+          ],
+          &quot;duration&quot;: 224,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-510 · Envío simultáneo dos reenvíos a la vez tras un rechazo: uno gana y el otro recibe 409&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dos reenvíos a la vez tras un rechazo: uno gana y el otro recibe 409&quot;,
+          &quot;startAt&quot;: 1797957661092
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-513 · Reenvío tras el rechazo (API)&quot;
+          ],
+          &quot;duration&quot;: 705,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-513 · Reenvío tras el rechazo (API) muestra el motivo, reemplaza las 3 fotos, vuelve a pendiente y conserva el consentimiento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 15,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;muestra el motivo, reemplaza las 3 fotos, vuelve a pendiente y conserva el consentimiento&quot;,
+          &quot;startAt&quot;: 1797957661316
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-514 · Pendiente o aprobada no admite reemplazo&quot;
+          ],
+          &quot;duration&quot;: 466,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-514 · Pendiente o aprobada no admite reemplazo PENDIENTE: 409 y conserva las fotos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PENDIENTE: 409 y conserva las fotos&quot;,
+          &quot;startAt&quot;: 1797957662022
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-514 · Pendiente o aprobada no admite reemplazo&quot;
+          ],
+          &quot;duration&quot;: 487,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-514 · Pendiente o aprobada no admite reemplazo APROBADA: 409 y conserva las fotos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;APROBADA: 409 y conserva las fotos&quot;,
+          &quot;startAt&quot;: 1797957662488
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-515 · Sesión y roles&quot;
+          ],
+          &quot;duration&quot;: 3,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-515 · Sesión y roles GET &#x2F;perfil&#x2F;consentimiento-biometrico sin sesión: 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;GET &#x2F;perfil&#x2F;consentimiento-biometrico sin sesión: 401&quot;,
+          &quot;startAt&quot;: 1797957662975
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-515 · Sesión y roles&quot;
+          ],
+          &quot;duration&quot;: 2,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-515 · Sesión y roles PUT &#x2F;perfil&#x2F;consentimiento-biometrico sin sesión: 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PUT &#x2F;perfil&#x2F;consentimiento-biometrico sin sesión: 401&quot;,
+          &quot;startAt&quot;: 1797957662978
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-515 · Sesión y roles&quot;
+          ],
+          &quot;duration&quot;: 1,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-515 · Sesión y roles POST &#x2F;perfil&#x2F;identidad sin sesión: 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;perfil&#x2F;identidad sin sesión: 401&quot;,
+          &quot;startAt&quot;: 1797957662981
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-515 · Sesión y roles&quot;
+          ],
+          &quot;duration&quot;: 279,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-515 · Sesión y roles admin.a: 403 en los 3 accesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin.a: 403 en los 3 accesos&quot;,
+          &quot;startAt&quot;: 1797957662983
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-515 · Sesión y roles&quot;
+          ],
+          &quot;duration&quot;: 280,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-515 · Sesión y roles sup.a: 403 en los 3 accesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sup.a: 403 en los 3 accesos&quot;,
+          &quot;startAt&quot;: 1797957663262
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-515 · Sesión y roles&quot;
+          ],
+          &quot;duration&quot;: 271,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-515 · Sesión y roles super.qa: 403 en los 3 accesos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;super.qa: 403 en los 3 accesos&quot;,
+          &quot;startAt&quot;: 1797957663542
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-515 · Sesión y roles&quot;
+          ],
+          &quot;duration&quot;: 390,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-515 · Sesión y roles trabajador desactivado con la sesión abierta: no puede enviar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trabajador desactivado con la sesión abierta: no puede enviar&quot;,
+          &quot;startAt&quot;: 1797957663814
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-516 · Aislamiento entre empresas y personas&quot;
+          ],
+          &quot;duration&quot;: 7,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-516 · Aislamiento entre empresas y personas el rol de la API no puede saltarse RLS&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el rol de la API no puede saltarse RLS&quot;,
+          &quot;startAt&quot;: 1797957664947
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-516 · Aislamiento entre empresas y personas&quot;
+          ],
+          &quot;duration&quot;: 15,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-516 · Aislamiento entre empresas y personas envios_identidad: sin contexto 0 filas; cada empresa solo ve las suyas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;envios_identidad: sin contexto 0 filas; cada empresa solo ve las suyas&quot;,
+          &quot;startAt&quot;: 1797957664954
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-516 · Aislamiento entre empresas y personas&quot;
+          ],
+          &quot;duration&quot;: 11,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-516 · Aislamiento entre empresas y personas consentimientos_biometricos: sin contexto 0 filas; cada empresa solo ve las suyas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;consentimientos_biometricos: sin contexto 0 filas; cada empresa solo ve las suyas&quot;,
+          &quot;startAt&quot;: 1797957664969
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-516 · Aislamiento entre empresas y personas&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-516 · Aislamiento entre empresas y personas B no puede modificar, borrar ni insertar datos de A&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B no puede modificar, borrar ni insertar datos de A&quot;,
+          &quot;startAt&quot;: 1797957664980
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-516 · Aislamiento entre empresas y personas&quot;
+          ],
+          &quot;duration&quot;: 5,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-516 · Aislamiento entre empresas y personas B no puede registrar consentimiento para un trabajador de A&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;B no puede registrar consentimiento para un trabajador de A&quot;,
+          &quot;startAt&quot;: 1797957664999
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-516 · Aislamiento entre empresas y personas&quot;
+          ],
+          &quot;duration&quot;: 267,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-516 · Aislamiento entre empresas y personas un trabajador no ve el envío de otro de su empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un trabajador no ve el envío de otro de su empresa&quot;,
+          &quot;startAt&quot;: 1797957665004
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-517 · Reglas de la base&quot;
+          ],
+          &quot;duration&quot;: 41,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-517 · Reglas de la base rechazada con motivo null: la base lo impide&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechazada con motivo null: la base lo impide&quot;,
+          &quot;startAt&quot;: 1797957665276
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-517 · Reglas de la base&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-517 · Reglas de la base rechazada con motivo \&quot;\&quot;: la base lo impide&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechazada con motivo \&quot;\&quot;: la base lo impide&quot;,
+          &quot;startAt&quot;: 1797957665317
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-517 · Reglas de la base&quot;
+          ],
+          &quot;duration&quot;: 26,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-517 · Reglas de la base rechazada con motivo \&quot;   \&quot;: la base lo impide&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechazada con motivo \&quot;   \&quot;: la base lo impide&quot;,
+          &quot;startAt&quot;: 1797957665344
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-517 · Reglas de la base&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-517 · Reglas de la base un pendiente no puede llevar motivo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un pendiente no puede llevar motivo&quot;,
+          &quot;startAt&quot;: 1797957665370
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Subir documento de identidad y selfie&quot;,
+            &quot;CP-517 · Reglas de la base&quot;
+          ],
+          &quot;duration&quot;: 27,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Subir documento de identidad y selfie CP-517 · Reglas de la base no hay envío sin consentimiento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;no hay envío sin consentimiento&quot;,
+          &quot;startAt&quot;: 1797957665392
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Ronda 2&quot;
+          ],
+          &quot;duration&quot;: 238,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Ronda 2 CP-505 · DEF-83: anverso de 10 MB + 1 byte responde 413 en español con el límite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-505 · DEF-83: anverso de 10 MB + 1 byte responde 413 en español con el límite&quot;,
+          &quot;startAt&quot;: 1797957665419
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Ronda 2&quot;
+          ],
+          &quot;duration&quot;: 245,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Ronda 2 CP-505 · DEF-83: reverso de 10 MB + 1 byte responde 413 en español con el límite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-505 · DEF-83: reverso de 10 MB + 1 byte responde 413 en español con el límite&quot;,
+          &quot;startAt&quot;: 1797957665658
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Ronda 2&quot;
+          ],
+          &quot;duration&quot;: 246,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Ronda 2 CP-505 · DEF-83: selfie de 10 MB + 1 byte responde 413 en español con el límite&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-505 · DEF-83: selfie de 10 MB + 1 byte responde 413 en español con el límite&quot;,
+          &quot;startAt&quot;: 1797957665903
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-60 · Ronda 2&quot;
+          ],
+          &quot;duration&quot;: 3893,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-60 · Ronda 2 CP-508 · DEF-80: tres fotos de 200 MP en un envío se guardan reducidas a 4096 px como máximo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-508 · DEF-80: tres fotos de 200 MP en un envío se guardan reducidas a 4096 px como máximo&quot;,
+          &quot;startAt&quot;: 1797957666149
+        }
+      ],
+      &quot;numPassingTests&quot;: 57,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797957648634,
+        &quot;end&quot;: 1797957670045
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
