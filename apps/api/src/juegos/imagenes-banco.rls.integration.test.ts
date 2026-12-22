@@ -18,10 +18,14 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
   const empresaA = randomUUID();
   const empresaB = randomUUID();
   const adminA = randomUUID();
+  const supervisorCreadorA = randomUUID();
+  const supervisorAjenoA = randomUUID();
   const trabajadorA = randomUUID();
   const adminB = randomUUID();
   const cursoId = randomUUID();
+  const cursoSupervisorId = randomUUID();
   const capsulaId = randomUUID();
+  const capsulaSupervisorId = randomUUID();
   const espacioId = 'foto-tablero-bloqueado';
 
   const sesiones: Record<
@@ -33,6 +37,20 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
       username: 'admin.a',
       email: null,
       role: 'ADMINISTRADOR_EMPRESA',
+      tenantId: empresaA,
+    },
+    'sup-creador-a': {
+      id: supervisorCreadorA,
+      username: 'sup.creador',
+      email: null,
+      role: 'SUPERVISOR',
+      tenantId: empresaA,
+    },
+    'sup-ajeno-a': {
+      id: supervisorAjenoA,
+      username: 'sup.ajeno',
+      email: null,
+      role: 'SUPERVISOR',
       tenantId: empresaA,
     },
     'trabajador-a': {
@@ -110,6 +128,24 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
             rol: 'ADMINISTRADOR_EMPRESA',
           },
           {
+            id: supervisorCreadorA,
+            empresaId: empresaA,
+            nombres: 'Supervisor',
+            apellidos: 'Creador',
+            usuario: 'sup.creador',
+            passwordHash: 'x',
+            rol: 'SUPERVISOR',
+          },
+          {
+            id: supervisorAjenoA,
+            empresaId: empresaA,
+            nombres: 'Supervisor',
+            apellidos: 'Ajeno',
+            usuario: 'sup.ajeno',
+            passwordHash: 'x',
+            rol: 'SUPERVISOR',
+          },
+          {
             id: trabajadorA,
             empresaId: empresaA,
             nombres: 'Trabajador',
@@ -174,6 +210,51 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
                 { id: 'a', texto: 'Cortar', explanation: 'Evita descargas.' },
                 { id: 'b', texto: 'Bloquear', explanation: 'Evita reconexiones.' },
                 { id: 'c', texto: 'Verificar', explanation: 'Confirma energía cero.' },
+              ],
+            },
+          },
+        },
+      });
+      await db!.capacitacion.create({
+        data: {
+          id: cursoSupervisorId,
+          empresaId: empresaA,
+          creadoPorId: supervisorCreadorA,
+          titulo: 'Inspección de EPP',
+          descripcion: 'Revisión de equipos de protección',
+          categoria: 'SST',
+          duracionMinutos: 20,
+          intentos: 3,
+          estado: 'DRAFT',
+        },
+      });
+      await db!.capsula.create({
+        data: {
+          id: capsulaSupervisorId,
+          empresaId: empresaA,
+          capacitacionId: cursoSupervisorId,
+          creadoPorId: supervisorCreadorA,
+          tipo: 'JUEGO',
+          titulo: 'Verifica el casco',
+          orden: 1,
+          contenido: {},
+        },
+      });
+      await db!.juegoRevision.create({
+        data: {
+          empresaId: empresaA,
+          capsulaId: capsulaSupervisorId,
+          estado: 'DRAFT',
+          contenido: {
+            templateId: 'drag_drop_blocks',
+            version: '1.0',
+            config: { pointsPerHit: 2, passingScore: 4, requireCompletion: true },
+            espaciosImagen: [{ id: espacioId, descripcion: 'Casco de seguridad dieléctrico' }],
+            data: {
+              steps: [
+                { id: 'a', texto: 'Revisar', explanation: 'Verifica grietas.' },
+                { id: 'b', texto: 'Ajustar', explanation: 'Asegura el barbiquejo.' },
+                { id: 'c', texto: 'Usar', explanation: 'Protege contra impactos.' },
               ],
             },
           },
@@ -318,5 +399,88 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
       .attach('imagen', png, { filename: 'ok.png', contentType: 'image/png' })
       .expect(400);
     expect(res400.body.message).toBe('Se enviaron demasiados campos en la solicitud.');
+
+    const gif = await sharp({
+      create: { width: 80, height: 80, channels: 3, background: { r: 20, g: 20, b: 20 } },
+    })
+      .gif()
+      .toBuffer();
+    const resGif = await api
+      .post(rutaSubida)
+      .set('Cookie', 'apollo_access=admin-a')
+      .attach('imagen', gif, { filename: 'anim.gif', contentType: 'image/gif' })
+      .expect(400);
+    expect(resGif.body.message).toBe('Selecciona una imagen JPG, PNG o WebP.');
+  });
+
+  it('CA-02 y permisos: aplica ajuste manual de recorte en JPG/WebP y restringe al supervisor creador', async () => {
+    const api = request(app!.getHttpServer());
+    const rutaSup = `/api/capacitaciones/${cursoSupervisorId}/imagenes-juegos/${capsulaSupervisorId}/${espacioId}`;
+
+    // Imagen 200x100: mitad izquierda roja, mitad derecha azul en formato JPEG.
+    const roja = await sharp({
+      create: { width: 100, height: 100, channels: 3, background: { r: 240, g: 15, b: 15 } },
+    })
+      .png()
+      .toBuffer();
+    const azul = await sharp({
+      create: { width: 100, height: 100, channels: 3, background: { r: 15, g: 15, b: 240 } },
+    })
+      .png()
+      .toBuffer();
+    const jpgBicolor = await sharp({
+      create: { width: 200, height: 100, channels: 3, background: { r: 0, g: 0, b: 0 } },
+    })
+      .composite([
+        { input: roja, left: 0, top: 0 },
+        { input: azul, left: 100, top: 0 },
+      ])
+      .jpeg({ quality: 95 })
+      .toBuffer();
+
+    // Un supervisor que no creó el curso recibe 404.
+    await api
+      .post(rutaSup)
+      .set('Cookie', 'apollo_access=sup-ajeno-a')
+      .attach('imagen', jpgBicolor, { filename: 'casco.jpg', contentType: 'image/jpeg' })
+      .expect(404);
+
+    // Un trabajador recibe 403.
+    await api
+      .post(rutaSup)
+      .set('Cookie', 'apollo_access=trabajador-a')
+      .attach('imagen', jpgBicolor, { filename: 'casco.jpg', contentType: 'image/jpeg' })
+      .expect(403);
+
+    // Coordenadas de recorte fuera de rango responden 400 en español.
+    const resRecorteInvalido = await api
+      .post(rutaSup)
+      .set('Cookie', 'apollo_access=sup-creador-a')
+      .field('x', '0.8')
+      .field('y', '0')
+      .field('ancho', '0.5')
+      .field('alto', '1')
+      .attach('imagen', jpgBicolor, { filename: 'casco.jpg', contentType: 'image/jpeg' })
+      .expect(400);
+    expect(resRecorteInvalido.body.message).toBe('El área de recorte no es válida.');
+
+    // El supervisor creador sube el JPG con recorte manual de la mitad derecha (azul).
+    const subida = await api
+      .post(rutaSup)
+      .set('Cookie', 'apollo_access=sup-creador-a')
+      .field('x', '0.5')
+      .field('y', '0')
+      .field('ancho', '0.5')
+      .field('alto', '1')
+      .attach('imagen', jpgBicolor, { filename: 'casco.jpg', contentType: 'image/jpeg' })
+      .expect(201);
+
+    const descarga = await api
+      .get(subida.body.imagen.url as string)
+      .set('Cookie', 'apollo_access=sup-creador-a')
+      .expect(200);
+    const { channels } = await sharp(descarga.body as Buffer).stats();
+    expect(channels[2].mean).toBeGreaterThan(200);
+    expect(channels[0].mean).toBeLessThan(40);
   });
 });
