@@ -163,6 +163,9 @@ test('el examen de prueba pasa el mismo worker sin usar el proveedor', async () 
     'true_false',
     'decision_scenario',
   ]);
+  expect(propuesta.juegos[0]?.contenido.espaciosImagen).toEqual([
+    { id: 'foto-1', descripcion: expect.stringContaining('inspección inicial') },
+  ]);
   expect(tx.capacitacion.create).not.toHaveBeenCalled();
   db.trabajoAsync.findFirst.mockResolvedValue({ payload });
   await ejecutar();

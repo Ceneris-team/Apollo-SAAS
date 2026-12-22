@@ -2,6 +2,7 @@ import { BadGatewayException, Injectable, ServiceUnavailableException } from '@n
 import { fichaCapacitacionIaSchema, generarValidado } from '@apollo/schemas';
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 import type { AiMessage } from '../ai-gateway/ai-gateway.types';
+import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
 import { CreditosIaService } from '../limites/creditos-ia.service';
 import { randomUUID } from 'node:crypto';
 
@@ -119,7 +120,7 @@ export class ContenidoIaService {
     return [
       {
         role: 'system',
-        content: `Genera en español una capacitación laboral sobre el tema solicitado. Devuelve solo JSON sin Markdown. Respeta esta estructura y adapta todo el contenido al tema: ${ejemplo}. Usa 1 a 3 cápsulas de texto con preguntas y un juego de orden. No incluyas referencias a videos ni inventes URLs.`,
+        content: `Genera en español una capacitación laboral sobre el tema solicitado. Devuelve solo JSON sin Markdown. Respeta esta estructura y adapta todo el contenido al tema: ${ejemplo}. Usa 1 a 3 cápsulas de texto con preguntas y un juego de orden. No incluyas referencias a videos ni inventes URLs. Agrega espaciosImagen dentro de juegos[].contenido. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
       },
       { role: 'user', content: tema },
     ];

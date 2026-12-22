@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
 import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
+import { ImagenesJuegosPage } from './features/admin/capacitaciones/ImagenesJuegosPage'
 import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
 import { PreguntasPage } from './features/preguntas/PreguntasPage'
 import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
@@ -142,12 +143,20 @@ function RutaPrivada({ ruta }: { ruta: string }) {
       />
     )
   const curso = ruta.match(
-    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|recorrido|preguntas|nota|revision|resultados)$/i,
+    /^\/(admin|supervisor)\/capacitaciones\/([0-9a-f-]{36})\/(materiales|capsulas|imagenes|recorrido|preguntas|nota|revision|resultados)$/i,
   )
   if (curso) {
     const [, espacio, id, seccion] = curso
     if (seccion === 'materiales') return <MaterialesPage key={id} cursoId={id} />
     if (seccion === 'capsulas') return <CapsulasPage key={id} cursoId={id} />
+    if (seccion === 'imagenes')
+      return (
+        <ImagenesJuegosPage
+          key={id}
+          cursoId={id}
+          rol={espacio === 'admin' ? 'ADMINISTRADOR_EMPRESA' : 'SUPERVISOR'}
+        />
+      )
     if (seccion === 'preguntas') return <PreguntasPage key={id} cursoId={id} />
     if (seccion === 'nota') return <PesosNotaPage key={id} cursoId={id} />
     if (seccion === 'revision' || seccion === 'resultados') {

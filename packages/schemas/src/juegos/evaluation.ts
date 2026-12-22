@@ -153,8 +153,14 @@ export const pdfGame = {
   schema: pdfPublicSchema,
   publicSchema: pdfPublicSchema,
   toPublic(content: z.infer<typeof pdfPublicSchema>) {
-    const { data, assets } = content
-    return { ...content, assets: { [data.documentAsset]: assets[data.documentAsset] } }
+    const { templateId, version, config, data, assets } = content
+    return {
+      templateId,
+      version,
+      config,
+      data,
+      assets: { [data.documentAsset]: assets[data.documentAsset] },
+    }
   },
   answerSchema(content: z.infer<typeof pdfPublicSchema>) {
     return pdfAnswer.refine(

@@ -13,6 +13,18 @@ import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { JuegosService } from './juegos.service';
 import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
 
+@Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
+@Controller('capacitaciones/:cursoId/imagenes-juegos')
+class ImagenesJuegosController {
+  constructor(private readonly servicio: JuegosService) {}
+
+  @Get()
+  @Header('Cache-Control', 'private, no-store')
+  listar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) cursoId: string) {
+    return this.servicio.imagenesDelCurso(s, cursoId);
+  }
+}
+
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'SUPERADMIN')
 @Controller('capacitaciones/:cursoId/capsulas/:capsulaId/juego')
 class JuegoAutorController {
@@ -146,7 +158,7 @@ class JuegoTrabajadorController {
 
 @Module({
   imports: [AiGatewayModule],
-  controllers: [JuegoAutorController, JuegoTrabajadorController],
+  controllers: [ImagenesJuegosController, JuegoAutorController, JuegoTrabajadorController],
   providers: [JuegosService],
 })
 export class JuegosModule {}
