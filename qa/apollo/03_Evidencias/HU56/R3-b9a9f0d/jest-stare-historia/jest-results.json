@@ -1,0 +1,799 @@
+{
+  "numFailedTestSuites": 0,
+  "numFailedTests": 0,
+  "numPassedTestSuites": 1,
+  "numPassedTests": 41,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 1,
+  "numTotalTests": 41,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1797956059404,
+  "success": true,
+  "testResults": [
+    {
+      "testFilePath": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r3\\qa_hu56_historia.test.cjs",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "CP-724 · CA-01: alta con nombre, cargo e imagen"
+          ],
+          "duration": 294,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-724 · CA-01: alta con nombre, cargo e imagen responde 201, aparece en el catálogo y guarda la imagen como PNG",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "responde 201, aparece en el catálogo y guarda la imagen como PNG",
+          "startAt": 1797956060977
+        },
+        {
+          "ancestorTitles": [
+            "CP-724 · CA-01: alta con nombre, cargo e imagen"
+          ],
+          "duration": 86,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-724 · CA-01: alta con nombre, cargo e imagen el catálogo admite más de dos firmantes",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el catálogo admite más de dos firmantes",
+          "startAt": 1797956061273
+        },
+        {
+          "ancestorTitles": [
+            "CP-725 · CA-01: el firmante registrado queda disponible para la empresa"
+          ],
+          "duration": 271,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-725 · CA-01: el firmante registrado queda disponible para la empresa está disponible para todos los cursos de la empresa",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "está disponible para todos los cursos de la empresa",
+          "startAt": 1797956061359
+        },
+        {
+          "ancestorTitles": [
+            "CP-726 · CA-01: disponible para una capacitación específica"
+          ],
+          "duration": 312,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-726 · CA-01: disponible para una capacitación específica se asigna a un curso, en el orden elegido, sin afectar a otro",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "se asigna a un curso, en el orden elegido, sin afectar a otro",
+          "startAt": 1797956061631
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · CA-01: datos obligatorios y límites"
+          ],
+          "duration": 67,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · CA-01: datos obligatorios y límites catálogo: nombre vacío → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "catálogo: nombre vacío → 400 en español",
+          "startAt": 1797956061943
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · CA-01: datos obligatorios y límites"
+          ],
+          "duration": 56,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · CA-01: datos obligatorios y límites catálogo: nombre solo espacios → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "catálogo: nombre solo espacios → 400 en español",
+          "startAt": 1797956062011
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · CA-01: datos obligatorios y límites"
+          ],
+          "duration": 58,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · CA-01: datos obligatorios y límites catálogo: nombre 151 caracteres → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "catálogo: nombre 151 caracteres → 400 en español",
+          "startAt": 1797956062067
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · CA-01: datos obligatorios y límites"
+          ],
+          "duration": 56,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · CA-01: datos obligatorios y límites catálogo: nombre ausente → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "catálogo: nombre ausente → 400 en español",
+          "startAt": 1797956062125
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · CA-01: datos obligatorios y límites"
+          ],
+          "duration": 431,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · CA-01: datos obligatorios y límites catálogo: 150 caracteres, tildes, ñ y apóstrofo se aceptan",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "catálogo: 150 caracteres, tildes, ñ y apóstrofo se aceptan",
+          "startAt": 1797956062182
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · CA-01: datos obligatorios y límites"
+          ],
+          "duration": 50,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · CA-01: datos obligatorios y límites catálogo: sin imagen → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "catálogo: sin imagen → 400",
+          "startAt": 1797956062613
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · CA-01: datos obligatorios y límites"
+          ],
+          "duration": 55,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · CA-01: datos obligatorios y límites catálogo: cargo vacío → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "catálogo: cargo vacío → 400",
+          "startAt": 1797956062664
+        },
+        {
+          "ancestorTitles": [
+            "CP-728 · CA-01: datos obligatorios y límites"
+          ],
+          "duration": 69,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-728 · CA-01: datos obligatorios y límites catálogo: cargo solo espacios → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "catálogo: cargo solo espacios → 400",
+          "startAt": 1797956062720
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 385,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma PNG y JPG válidos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PNG y JPG válidos",
+          "startAt": 1797956062789
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 51,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma texto con extensión png → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "texto con extensión png → 400 en español",
+          "startAt": 1797956063174
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 59,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma archivo vacío → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "archivo vacío → 400 en español",
+          "startAt": 1797956063225
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 67,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma PNG cortado → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "PNG cortado → 400 en español",
+          "startAt": 1797956063284
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 57,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma SVG → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "SVG → 400 en español",
+          "startAt": 1797956063351
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 88,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma WebP → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "WebP → 400 en español",
+          "startAt": 1797956063409
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 82,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma GIF → 400 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "GIF → 400 en español",
+          "startAt": 1797956063497
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 286,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma 2 MB exactos entra y 2 MB + 1 byte → 413 en español",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "2 MB exactos entra y 2 MB + 1 byte → 413 en español",
+          "startAt": 1797956063579
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 232,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma una imagen totalmente en blanco o transparente no se acepta como firma",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "una imagen totalmente en blanco o transparente no se acepta como firma",
+          "startAt": 1797956063866
+        },
+        {
+          "ancestorTitles": [
+            "CP-729 · CA-01: archivo de la firma"
+          ],
+          "duration": 379,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-729 · CA-01: archivo de la firma la misma firma de 1,5 MB sirve en las dos pantallas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "la misma firma de 1,5 MB sirve en las dos pantallas",
+          "startAt": 1797956064098
+        },
+        {
+          "ancestorTitles": [
+            "CP-730 · CA-01: edición"
+          ],
+          "duration": 524,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-730 · CA-01: edición cambiar solo el cargo conserva la imagen; cambiar solo la imagen conserva el texto",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "cambiar solo el cargo conserva la imagen; cambiar solo la imagen conserva el texto",
+          "startAt": 1797956064477
+        },
+        {
+          "ancestorTitles": [
+            "CP-730 · CA-01: edición"
+          ],
+          "duration": 128,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-730 · CA-01: edición sin cambios → 400, inexistente → 404, id mal formado → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin cambios → 400, inexistente → 404, id mal formado → 400",
+          "startAt": 1797956065002
+        },
+        {
+          "ancestorTitles": [
+            "CP-731 · CA-01: eliminación"
+          ],
+          "duration": 276,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-731 · CA-01: eliminación en uso → 409 y se conserva; sin uso → 204; repetida → 404",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "en uso → 409 y se conserva; sin uso → 204; repetida → 404",
+          "startAt": 1797956065130
+        },
+        {
+          "ancestorTitles": [
+            "CP-734 · CA-02: la API rechaza un tercero"
+          ],
+          "duration": 61,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-734 · CA-02: la API rechaza un tercero curso: tres firmas → 400 y conserva las dos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "curso: tres firmas → 400 y conserva las dos",
+          "startAt": 1797956065407
+        },
+        {
+          "ancestorTitles": [
+            "CP-734 · CA-02: la API rechaza un tercero"
+          ],
+          "duration": 105,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-734 · CA-02: la API rechaza un tercero curso: la misma firma dos veces (también en mayúsculas) → 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "curso: la misma firma dos veces (también en mayúsculas) → 400",
+          "startAt": 1797956065468
+        },
+        {
+          "ancestorTitles": [
+            "CP-734 · CA-02: la API rechaza un tercero"
+          ],
+          "duration": 437,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-734 · CA-02: la API rechaza un tercero superadmin: tampoco puede asignar tres",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "superadmin: tampoco puede asignar tres",
+          "startAt": 1797956065573
+        },
+        {
+          "ancestorTitles": [
+            "CP-734 · CA-02: la API rechaza un tercero"
+          ],
+          "duration": 230,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-734 · CA-02: la API rechaza un tercero predeterminados: tres → 400 y conserva los dos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "predeterminados: tres → 400 y conserva los dos",
+          "startAt": 1797956066010
+        },
+        {
+          "ancestorTitles": [
+            "CP-735 · CA-02: la base rechaza un tercero"
+          ],
+          "duration": 56,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-735 · CA-02: la base rechaza un tercero firmas_capacitacion (curso)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "firmas_capacitacion (curso)",
+          "startAt": 1797956066241
+        },
+        {
+          "ancestorTitles": [
+            "CP-736 · CA-02: guardados simultáneos"
+          ],
+          "duration": 627,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-736 · CA-02: guardados simultáneos curso: 12 a la vez nunca dejan más de 2",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "curso: 12 a la vez nunca dejan más de 2",
+          "startAt": 1797956066297
+        },
+        {
+          "ancestorTitles": [
+            "CP-737 · Aislamiento entre empresas"
+          ],
+          "duration": 617,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-737 · Aislamiento entre empresas B no ve, abre, edita ni borra firmas de A",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "B no ve, abre, edita ni borra firmas de A",
+          "startAt": 1797956066924
+        },
+        {
+          "ancestorTitles": [
+            "CP-737 · Aislamiento entre empresas"
+          ],
+          "duration": 143,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-737 · Aislamiento entre empresas B no puede pedir la empresa A por parámetro",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "B no puede pedir la empresa A por parámetro",
+          "startAt": 1797956067541
+        },
+        {
+          "ancestorTitles": [
+            "CP-737 · Aislamiento entre empresas"
+          ],
+          "duration": 214,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-737 · Aislamiento entre empresas B no asigna la firma de A ni toca sus cursos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "B no asigna la firma de A ni toca sus cursos",
+          "startAt": 1797956067684
+        },
+        {
+          "ancestorTitles": [
+            "CP-737 · Aislamiento entre empresas"
+          ],
+          "duration": 100,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-737 · Aislamiento entre empresas B no usa la imagen predeterminada de A",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "B no usa la imagen predeterminada de A",
+          "startAt": 1797956067899
+        },
+        {
+          "ancestorTitles": [
+            "CP-738 · Permisos"
+          ],
+          "duration": 22,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-738 · Permisos sin sesión",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sin sesión",
+          "startAt": 1797956068000
+        },
+        {
+          "ancestorTitles": [
+            "CP-738 · Permisos"
+          ],
+          "duration": 597,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-738 · Permisos supervisor",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "supervisor",
+          "startAt": 1797956068023
+        },
+        {
+          "ancestorTitles": [
+            "CP-738 · Permisos"
+          ],
+          "duration": 574,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-738 · Permisos trabajador",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 9,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "trabajador",
+          "startAt": 1797956068620
+        },
+        {
+          "ancestorTitles": [
+            "CP-739 · Superadministrador"
+          ],
+          "duration": 301,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-739 · Superadministrador gestiona el catálogo de la empresa elegida; sin empresa → 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "gestiona el catálogo de la empresa elegida; sin empresa → 403",
+          "startAt": 1797956069195
+        },
+        {
+          "ancestorTitles": [
+            "CP-740 · Los certificados emitidos no cambian"
+          ],
+          "duration": 8325,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-740 · Los certificados emitidos no cambian editar y eliminar al firmante no altera el certificado ya emitido; el siguiente sale con el dato nuevo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "editar y eliminar al firmante no altera el certificado ya emitido; el siguiente sale con el dato nuevo",
+          "startAt": 1797956069496
+        },
+        {
+          "ancestorTitles": [
+            "CP-741 · Datos históricos con tres firmas"
+          ],
+          "duration": 422,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "CP-741 · Datos históricos con tres firmas el curso quedó con las dos primeras y el catálogo conserva las tres",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "el curso quedó con las dos primeras y el catálogo conserva las tres",
+          "startAt": 1797956077822
+        }
+      ],
+      "numPassingTests": 41,
+      "numFailingTests": 0,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "failureMessage": "",
+      "perfStats": {
+        "start": 1797956059570,
+        "end": 1797956078246
+      },
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "skipped": false,
+      "leaks": false,
+      "openHandles": [],
+      "console": null
+    }
+  ],
+  "wasInterrupted": false
+}

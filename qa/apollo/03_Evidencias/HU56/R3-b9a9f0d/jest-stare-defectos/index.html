@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">15 passed, 20 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU56\\R3-b9a9f0d\\jest-stare-defectos&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-256 · HU-56 · defectos&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-256 · HU-56 · defectos&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 5,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 15,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 20,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797956036688,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r3\\qa_hu56_r3_defectos.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · DEF-139: imagen sin trazo visible&quot;
+          ],
+          &quot;duration&quot;: 418,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · DEF-139: imagen sin trazo visible blanca PNG: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;blanca PNG: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;startAt&quot;: 1797956038298
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · DEF-139: imagen sin trazo visible&quot;
+          ],
+          &quot;duration&quot;: 475,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · DEF-139: imagen sin trazo visible blanca JPG: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;blanca JPG: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;startAt&quot;: 1797956038717
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · DEF-139: imagen sin trazo visible&quot;
+          ],
+          &quot;duration&quot;: 427,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · DEF-139: imagen sin trazo visible transparente: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;transparente: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;startAt&quot;: 1797956039192
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · DEF-139: imagen sin trazo visible&quot;
+          ],
+          &quot;duration&quot;: 393,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · DEF-139: imagen sin trazo visible de un solo color: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;de un solo color: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;startAt&quot;: 1797956039619
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · DEF-139: imagen sin trazo visible&quot;
+          ],
+          &quot;duration&quot;: 445,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · DEF-139: imagen sin trazo visible trazo blanco sobre transparente: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trazo blanco sobre transparente: 400 al crear y al reemplazar; no cambia el catálogo&quot;,
+          &quot;startAt&quot;: 1797956040012
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando&quot;
+          ],
+          &quot;duration&quot;: 286,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando trazo fino negro de 1 px: 201 y con trazo guardado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trazo fino negro de 1 px: 201 y con trazo guardado&quot;,
+          &quot;startAt&quot;: 1797956040458
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando&quot;
+          ],
+          &quot;duration&quot;: 361,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando bolígrafo azul claro: 201 y con trazo guardado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;bolígrafo azul claro: 201 y con trazo guardado&quot;,
+          &quot;startAt&quot;: 1797956040744
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando&quot;
+          ],
+          &quot;duration&quot;: 330,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando lápiz gris claro: 201 y con trazo guardado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lápiz gris claro: 201 y con trazo guardado&quot;,
+          &quot;startAt&quot;: 1797956041105
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando&quot;
+          ],
+          &quot;duration&quot;: 1097,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando escaneo JPG con fondo crema: 201 y con trazo guardado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;escaneo JPG con fondo crema: 201 y con trazo guardado&quot;,
+          &quot;startAt&quot;: 1797956041435
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando&quot;
+          ],
+          &quot;duration&quot;: 559,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-729 · Riesgo 1: las firmas reales se siguen aceptando trazo negro sobre transparente: 201 y con trazo guardado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trazo negro sobre transparente: 201 y con trazo guardado&quot;,
+          &quot;startAt&quot;: 1797956042532
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-141: caracteres de control&quot;
+          ],
+          &quot;duration&quot;: 490,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-141: caracteres de control nulo en el nombre: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;nulo en el nombre: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1797956043092
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-141: caracteres de control&quot;
+          ],
+          &quot;duration&quot;: 288,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-141: caracteres de control nulo en el cargo: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;nulo en el cargo: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1797956043582
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-141: caracteres de control&quot;
+          ],
+          &quot;duration&quot;: 234,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-141: caracteres de control riesgo 4 · nombre válido María D&#39;Ángelo Núñez: 201&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;riesgo 4 · nombre válido María D&#39;Ángelo Núñez: 201&quot;,
+          &quot;startAt&quot;: 1797956043871
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-141: caracteres de control&quot;
+          ],
+          &quot;duration&quot;: 246,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-141: caracteres de control riesgo 4 · nombre válido Dr. José Ñahui-Peña (CMP 1234): 201&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;riesgo 4 · nombre válido Dr. José Ñahui-Peña (CMP 1234): 201&quot;,
+          &quot;startAt&quot;: 1797956044106
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-141: caracteres de control&quot;
+          ],
+          &quot;duration&quot;: 254,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-141: caracteres de control riesgo 4 · nombre válido Zoë Müller &amp; Asociados: 201&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;riesgo 4 · nombre válido Zoë Müller &amp; Asociados: 201&quot;,
+          &quot;startAt&quot;: 1797956044353
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible&quot;
+          ],
+          &quot;duration&quot;: 417,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  201,
+                  201
+                ],
+                &quot;expected&quot;: [
+                  400,
+                  400
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   201,\n+   201,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   201,\n+   201,\n  ]\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r3\\qa_hu56_r3_defectos.test.cjs:24:425\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible espacio de ancho cero U+200B: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;espacio de ancho cero U+200B: 400&quot;,
+          &quot;startAt&quot;: 1797956044608
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible&quot;
+          ],
+          &quot;duration&quot;: 336,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  201,
+                  201
+                ],
+                &quot;expected&quot;: [
+                  400,
+                  400
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   201,\n+   201,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   201,\n+   201,\n  ]\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r3\\qa_hu56_r3_defectos.test.cjs:24:425\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible relleno hangul U+3164: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;relleno hangul U+3164: 400&quot;,
+          &quot;startAt&quot;: 1797956045027
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible&quot;
+          ],
+          &quot;duration&quot;: 382,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  201,
+                  201
+                ],
+                &quot;expected&quot;: [
+                  400,
+                  400
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   201,\n+   201,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   201,\n+   201,\n  ]\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r3\\qa_hu56_r3_defectos.test.cjs:24:425\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible braille vacío U+2800: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;braille vacío U+2800: 400&quot;,
+          &quot;startAt&quot;: 1797956045364
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · Riesgo 3: certificado con nombre invisible&quot;
+          ],
+          &quot;duration&quot;: 7378,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: 201,
+                &quot;expected&quot;: 400,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: 400\nReceived: 201\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r3\\qa_hu56_r3_defectos.test.cjs:27:513)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-727 · Riesgo 3: certificado con nombre invisible no se emite un certificado sin nombre visible del firmante&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;no se emite un certificado sin nombre visible del firmante&quot;,
+          &quot;startAt&quot;: 1797956045746
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · Riesgo 2: firma en blanco guardada antes del arreglo&quot;
+          ],
+          &quot;duration&quot;: 4769,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: [
+                  200,
+                  200
+                ],
+                &quot;expected&quot;: [
+                  400,
+                  400
+                ],
+                &quot;message&quot;: &quot;expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   200,\n+   200,\n  ]&quot;,
+                &quot;name&quot;: &quot;toEqual&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   400,\n-   400,\n+   200,\n+   200,\n  ]\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r3\\qa_hu56_r3_defectos.test.cjs:30:1037)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-727 · Riesgo 2: firma en blanco guardada antes del arreglo no se puede asignar o el certificado no sale con la firma vacía&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;no se puede asignar o el certificado no sale con la firma vacía&quot;,
+          &quot;startAt&quot;: 1797956053125
+        }
+      ],
+      &quot;numPassingTests&quot;: 15,
+      &quot;numFailingTests&quot;: 5,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible › espacio de ancho cero U+200B: 400\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Array [\n    -   400,\n    -   400,\n    +   201,\n    +   201,\n      ]\n\n    \u001b[0m \u001b[90m 22 |\u001b[39m })\n     \u001b[90m 23 |\u001b[39m describe(\u001b[32m&#39;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;espacio de ancho cero U+200B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;relleno hangul U+3164&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u3164&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;braille vacío U+2800&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u2800&#39;\u001b[39m]])(\u001b[32m&#39;%s: 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mt)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(t\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Con nombre&#39;\u001b[39m\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(_\u001b[33m,\u001b[39m\u001b[32m&#39;nombre&#39;\u001b[39m\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;cargo&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mstatus)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m r \u001b[36mof\u001b[39m [a\u001b[33m,\u001b[39mb])\u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m)\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DELETE&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#x2F;&#39;\u001b[39m\u001b[33m+\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39mexpect([a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mstatus])\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m])})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · Riesgo 3: certificado con nombre invisible&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;no se emite un certificado sin nombre visible del firmante&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m){\u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m[r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid])\u001b[33m,\u001b[39mz\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mfinalizar(\u001b[32m&#39;t12&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Nombre invisible · alta&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· curso&#39;\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· certificado&#39;\u001b[39m\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m?\u001b[39m\u001b[32m&#39;emitido&#39;\u001b[39m\u001b[33m:\u001b[39m\u001b[32m&#39;no emitido&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpdf(\u001b[32m&#39;t12&#39;\u001b[39m\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-nombre-invisible&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;PDF:&#39;\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m260\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m[])}expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\u001b[0m\n\n      at qa_hu56_r3_defectos.test.cjs:24:425\n\n  ● CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible › relleno hangul U+3164: 400\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Array [\n    -   400,\n    -   400,\n    +   201,\n    +   201,\n      ]\n\n    \u001b[0m \u001b[90m 22 |\u001b[39m })\n     \u001b[90m 23 |\u001b[39m describe(\u001b[32m&#39;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;espacio de ancho cero U+200B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;relleno hangul U+3164&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u3164&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;braille vacío U+2800&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u2800&#39;\u001b[39m]])(\u001b[32m&#39;%s: 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mt)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(t\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Con nombre&#39;\u001b[39m\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(_\u001b[33m,\u001b[39m\u001b[32m&#39;nombre&#39;\u001b[39m\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;cargo&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mstatus)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m r \u001b[36mof\u001b[39m [a\u001b[33m,\u001b[39mb])\u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m)\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DELETE&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#x2F;&#39;\u001b[39m\u001b[33m+\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39mexpect([a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mstatus])\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m])})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · Riesgo 3: certificado con nombre invisible&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;no se emite un certificado sin nombre visible del firmante&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m){\u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m[r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid])\u001b[33m,\u001b[39mz\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mfinalizar(\u001b[32m&#39;t12&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Nombre invisible · alta&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· curso&#39;\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· certificado&#39;\u001b[39m\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m?\u001b[39m\u001b[32m&#39;emitido&#39;\u001b[39m\u001b[33m:\u001b[39m\u001b[32m&#39;no emitido&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpdf(\u001b[32m&#39;t12&#39;\u001b[39m\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-nombre-invisible&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;PDF:&#39;\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m260\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m[])}expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\u001b[0m\n\n      at qa_hu56_r3_defectos.test.cjs:24:425\n\n  ● CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible › braille vacío U+2800: 400\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Array [\n    -   400,\n    -   400,\n    +   201,\n    +   201,\n      ]\n\n    \u001b[0m \u001b[90m 22 |\u001b[39m })\n     \u001b[90m 23 |\u001b[39m describe(\u001b[32m&#39;CP-728 · Riesgo 3: nombre o cargo sin ningún carácter visible&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;espacio de ancho cero U+200B&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;relleno hangul U+3164&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u3164&#39;\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;braille vacío U+2800&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;\\u2800&#39;\u001b[39m]])(\u001b[32m&#39;%s: 400&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(_\u001b[33m,\u001b[39mt)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(t\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Con nombre&#39;\u001b[39m\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(_\u001b[33m,\u001b[39m\u001b[32m&#39;nombre&#39;\u001b[39m\u001b[33m,\u001b[39ma\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;cargo&#39;\u001b[39m\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mstatus)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m r \u001b[36mof\u001b[39m [a\u001b[33m,\u001b[39mb])\u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m)\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpedir(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;DELETE&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#x2F;firmas&#x2F;&#39;\u001b[39m\u001b[33m+\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39mexpect([a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mb\u001b[33m.\u001b[39mstatus])\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m])})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · Riesgo 3: certificado con nombre invisible&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;no se emite un certificado sin nombre visible del firmante&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m){\u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m[r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid])\u001b[33m,\u001b[39mz\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mfinalizar(\u001b[32m&#39;t12&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Nombre invisible · alta&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· curso&#39;\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· certificado&#39;\u001b[39m\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m?\u001b[39m\u001b[32m&#39;emitido&#39;\u001b[39m\u001b[33m:\u001b[39m\u001b[32m&#39;no emitido&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpdf(\u001b[32m&#39;t12&#39;\u001b[39m\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-nombre-invisible&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;PDF:&#39;\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m260\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m[])}expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\u001b[0m\n\n      at qa_hu56_r3_defectos.test.cjs:24:425\n\n  ● CP-727 · Riesgo 3: certificado con nombre invisible › no se emite un certificado sin nombre visible del firmante\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: 400\n    Received: 201\n\n    \u001b[0m \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · Riesgo 3: certificado con nombre invisible&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;no se emite un certificado sin nombre visible del firmante&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(r\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m201\u001b[39m){\u001b[36mconst\u001b[39m c\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m[r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid])\u001b[33m,\u001b[39mz\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mfinalizar(\u001b[32m&#39;t12&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Nombre invisible · alta&#39;\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· curso&#39;\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m\u001b[32m&#39;· certificado&#39;\u001b[39m\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m?\u001b[39m\u001b[32m&#39;emitido&#39;\u001b[39m\u001b[33m:\u001b[39m\u001b[32m&#39;no emitido&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpdf(\u001b[32m&#39;t12&#39;\u001b[39m\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-nombre-invisible&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;PDF:&#39;\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m260\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m402\u001b[39m\u001b[33m,\u001b[39m[])}expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 28 |\u001b[39m })\n     \u001b[90m 29 |\u001b[39m describe(\u001b[32m&#39;CP-727 · Riesgo 2: firma en blanco guardada antes del arreglo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;no se puede asignar o el certificado no sale con la firma vacía&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m i\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;crypto&#39;\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmas_certificado(id,empresa_id,nombre,cargo,imagen) values($1,$2,$3,$4,$5)&#39;\u001b[39m\u001b[33m,\u001b[39m[i\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;Blanca previa &#39;\u001b[39m\u001b[33m+\u001b[39mejecucion\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m plano(\u001b[32m&#39;#ffffff&#39;\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpredeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[i])\u001b[33m,\u001b[39mc\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m\u001b[33m,\u001b[39m[i])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Firma blanca previa · empresa&#39;\u001b[39m\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage\u001b[33m?\u001b[39m\u001b[33m?\u001b[39m\u001b[32m&#39;&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;· curso&#39;\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage\u001b[33m?\u001b[39m\u001b[33m?\u001b[39m\u001b[32m&#39;&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(c\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m200\u001b[39m){\u001b[36mconst\u001b[39m u\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m\&quot;select usuario from usuarios u where rol&#x3D;&#39;TRABAJADOR&#39; and empresa_id&#x3D;$1 and usuario&gt;&#x3D;&#39;t010&#39; and not exists(select 1 from certificados x where x.usuario_id&#x3D;u.id and x.capacitacion_id&#x3D;$2) order by usuario limit 1\&quot;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m403\u001b[39m)]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39musuario\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;t&#39;\u001b[39m\u001b[33m+\u001b[39m \u001b[33m+\u001b[39mu\u001b[33m.\u001b[39mslice(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mz\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mfinalizar(t\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpdf(t\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-blanca-previa&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;PDF emitido con el nombre:&#39;\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mincludes(\u001b[32m&#39;Blanca previa&#39;\u001b[39m))}\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpredeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39mexpect([e\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mstatus])\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m])})\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_r3_defectos.test.cjs:27:513)\n\n  ● CP-727 · Riesgo 2: firma en blanco guardada antes del arreglo › no se puede asignar o el certificado no sale con la firma vacía\n\n    expect(received).toEqual(expected) &#x2F;&#x2F; deep equality\n\n    - Expected  - 2\n    + Received  + 2\n\n      Array [\n    -   400,\n    -   400,\n    +   200,\n    +   200,\n      ]\n\n    \u001b[0m \u001b[90m 28 |\u001b[39m })\n     \u001b[90m 29 |\u001b[39m describe(\u001b[32m&#39;CP-727 · Riesgo 2: firma en blanco guardada antes del arreglo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 30 |\u001b[39m   test(\u001b[32m&#39;no se puede asignar o el certificado no sale con la firma vacía&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m i\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;crypto&#39;\u001b[39m)\u001b[33m.\u001b[39mrandomUUID()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmas_certificado(id,empresa_id,nombre,cargo,imagen) values($1,$2,$3,$4,$5)&#39;\u001b[39m\u001b[33m,\u001b[39m[i\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m&#39;Blanca previa &#39;\u001b[39m\u001b[33m+\u001b[39mejecucion\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m plano(\u001b[32m&#39;#ffffff&#39;\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m e\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpredeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[i])\u001b[33m,\u001b[39mc\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m\u001b[33m,\u001b[39m[i])\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;Firma blanca previa · empresa&#39;\u001b[39m\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39me\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage\u001b[33m?\u001b[39m\u001b[33m?\u001b[39m\u001b[32m&#39;&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;· curso&#39;\u001b[39m\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage\u001b[33m?\u001b[39m\u001b[33m?\u001b[39m\u001b[32m&#39;&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(c\u001b[33m.\u001b[39mstatus\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m200\u001b[39m){\u001b[36mconst\u001b[39m u\u001b[33m&#x3D;\u001b[39m(\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m\&quot;select usuario from usuarios u where rol&#x3D;&#39;TRABAJADOR&#39; and empresa_id&#x3D;$1 and usuario&gt;&#x3D;&#39;t010&#39; and not exists(select 1 from certificados x where x.usuario_id&#x3D;u.id and x.capacitacion_id&#x3D;$2) order by usuario limit 1\&quot;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m403\u001b[39m)]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39musuario\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;t&#39;\u001b[39m\u001b[33m+\u001b[39m \u001b[33m+\u001b[39mu\u001b[33m.\u001b[39mslice(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mz\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mfinalizar(t\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m p\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpdf(t\u001b[33m,\u001b[39mz\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mcodigo\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-blanca-previa&#39;\u001b[39m)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;PDF emitido con el nombre:&#39;\u001b[39m\u001b[33m,\u001b[39mp\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mincludes(\u001b[32m&#39;Blanca previa&#39;\u001b[39m))}\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mpredeterminar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m\u001b[33m,\u001b[39m[])\u001b[33m;\u001b[39mexpect([e\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39mc\u001b[33m.\u001b[39mstatus])\u001b[33m.\u001b[39mtoEqual([\u001b[35m400\u001b[39m\u001b[33m,\u001b[39m\u001b[35m400\u001b[39m])})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 31 |\u001b[39m })\n     \u001b[90m 32 |\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_r3_defectos.test.cjs:30:1037)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797956036949,
+        &quot;end&quot;: 1797956057939
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
