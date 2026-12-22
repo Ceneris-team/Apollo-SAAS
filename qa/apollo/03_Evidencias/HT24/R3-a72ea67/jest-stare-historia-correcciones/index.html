@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">1 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">9 passed, 29 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HT24\\R3-a72ea67\\jest-stare-historia-correcciones&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-427 · HT-24 · CP-708 a CP-710&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-427 · HT-24 · CP-708 a CP-710&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 1,
+  &quot;numPassedTests&quot;: 9,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 20,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 29,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797893854033,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_r3tmp\\qa_ht24_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-706 · Las tres fotos quedan cifradas en el bucket&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-706 · Las tres fotos quedan cifradas en el bucket anverso, reverso y selfie están en S3 con AES256 y la base solo guarda la referencia&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;anverso, reverso y selfie están en S3 con AES256 y la base solo guarda la referencia&quot;,
+          &quot;startAt&quot;: 1797893857129
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-706 · Las tres fotos quedan cifradas en el bucket&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-706 · Las tres fotos quedan cifradas en el bucket la foto que abre el revisor es la misma que está en el bucket&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;la foto que abre el revisor es la misma que está en el bucket&quot;,
+          &quot;startAt&quot;: 1797893857129
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-707 · El bucket rechaza el acceso directo&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-707 · El bucket rechaza el acceso directo sin credenciales no se lee ni se lista&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;sin credenciales no se lee ni se lista&quot;,
+          &quot;startAt&quot;: 1797893857129
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-707 · El bucket rechaza el acceso directo&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-707 · El bucket rechaza el acceso directo el enlace de la API no revela la dirección ni la clave del objeto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;el enlace de la API no revela la dirección ni la clave del objeto&quot;,
+          &quot;startAt&quot;: 1797893857130
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-708 · Fotos guardadas antes de HT-24&quot;
+          ],
+          &quot;duration&quot;: 962,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-708 · Fotos guardadas antes de HT-24 se abren con enlace temporal y quedan en la auditoría&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;se abren con enlace temporal y quedan en la auditoría&quot;,
+          &quot;startAt&quot;: 1797893857130
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-708 · Fotos guardadas antes de HT-24&quot;
+          ],
+          &quot;duration&quot;: 227,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-708 · Fotos guardadas antes de HT-24 también quedan en el bucket cifrado y no en PostgreSQL&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;también quedan en el bucket cifrado y no en PostgreSQL&quot;,
+          &quot;startAt&quot;: 1797893858094
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-709 · Falla S3 al guardar o al borrar&quot;
+          ],
+          &quot;duration&quot;: 1784,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-709 · Falla S3 al guardar o al borrar si falla al subir anverso: 503 en español, sin envío y sin restos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si falla al subir anverso: 503 en español, sin envío y sin restos&quot;,
+          &quot;startAt&quot;: 1797893858322
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-709 · Falla S3 al guardar o al borrar&quot;
+          ],
+          &quot;duration&quot;: 1320,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-709 · Falla S3 al guardar o al borrar si falla al subir reverso: 503 en español, sin envío y sin restos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si falla al subir reverso: 503 en español, sin envío y sin restos&quot;,
+          &quot;startAt&quot;: 1797893860106
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-709 · Falla S3 al guardar o al borrar&quot;
+          ],
+          &quot;duration&quot;: 1016,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-709 · Falla S3 al guardar o al borrar si falla al subir selfie: 503 en español, sin envío y sin restos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si falla al subir selfie: 503 en español, sin envío y sin restos&quot;,
+          &quot;startAt&quot;: 1797893861426
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-709 · Falla S3 al guardar o al borrar&quot;
+          ],
+          &quot;duration&quot;: 792,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-709 · Falla S3 al guardar o al borrar un reenvío fallido conserva las fotos del intento anterior&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;un reenvío fallido conserva las fotos del intento anterior&quot;,
+          &quot;startAt&quot;: 1797893862442
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-709 · Falla S3 al guardar o al borrar&quot;
+          ],
+          &quot;duration&quot;: 91707,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-709 · Falla S3 al guardar o al borrar si falla el borrado de las fotos reemplazadas, se eliminan cuando S3 se recupera&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;si falla el borrado de las fotos reemplazadas, se eliminan cuando S3 se recupera&quot;,
+          &quot;startAt&quot;: 1797893863235
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-710 · Falla la base después de subir a S3&quot;
+          ],
+          &quot;duration&quot;: 938,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-710 · Falla la base después de subir a S3 primer envío: no quedan fotos sin registro en el bucket&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;primer envío: no quedan fotos sin registro en el bucket&quot;,
+          &quot;startAt&quot;: 1797893954943
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-710 · Falla la base después de subir a S3&quot;
+          ],
+          &quot;duration&quot;: 1010,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-710 · Falla la base después de subir a S3 reenvío: no quedan fotos sin registro en el bucket&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;reenvío: no quedan fotos sin registro en el bucket&quot;,
+          &quot;startAt&quot;: 1797893955881
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-711 · Envíos simultáneos&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-711 · Envíos simultáneos doble envío y doble reenvío: gana uno y solo quedan sus tres fotos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;doble envío y doble reenvío: gana uno y solo quedan sus tres fotos&quot;,
+          &quot;startAt&quot;: 1797893956892
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-712 · Producción sin bucket configurado&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-712 · Producción sin bucket configurado rechaza el envío con 503 y no guarda las fotos en la base&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;rechaza el envío con 503 y no guarda las fotos en la base&quot;,
+          &quot;startAt&quot;: 1797893956892
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-713 · El enlace vence a los 60 segundos&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-713 · El enlace vence a los 60 segundos abre a los 50 s y se rechaza pasados los 60 s&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;abre a los 50 s y se rechaza pasados los 60 s&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-714 · Enlaces incompletos o alterados&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-714 · Enlaces incompletos o alterados no entrega la foto ni la audita&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;no entrega la foto ni la audita&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-714 · Enlaces incompletos o alterados&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-714 · Enlaces incompletos o alterados el mensaje del enlace sin token está en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;el mensaje del enlace sin token está en español&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-714 · Enlaces incompletos o alterados&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-714 · Enlaces incompletos o alterados tras reenviar, el enlace del intento anterior ya no abre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;tras reenviar, el enlace del intento anterior ya no abre&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-715 · Solo abre quien tiene permiso&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-715 · Solo abre quien tiene permiso emisión: administrador y supervisor de la sede sí; el resto no&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;emisión: administrador y supervisor de la sede sí; el resto no&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-715 · Solo abre quien tiene permiso&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-715 · Solo abre quien tiene permiso apertura: un enlace válido no sirve a otra cuenta ni sin sesión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;apertura: un enlace válido no sirve a otra cuenta ni sin sesión&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-716 · El permiso se revisa al abrir&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-716 · El permiso se revisa al abrir supervisor cambiado de sede con un enlace vigente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;supervisor cambiado de sede con un enlace vigente&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-716 · El permiso se revisa al abrir&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-716 · El permiso se revisa al abrir revisor desactivado con un enlace vigente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;revisor desactivado con un enlace vigente&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-716 · El permiso se revisa al abrir&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-716 · El permiso se revisa al abrir sesión cerrada con un enlace vigente&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;sesión cerrada con un enlace vigente&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-717 · La auditoría registra cada apertura&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-717 · La auditoría registra cada apertura quién, de quién, qué foto, qué envío y cuándo; pedir el enlace no cuenta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;quién, de quién, qué foto, qué envío y cuándo; pedir el enlace no cuenta&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-717 · La auditoría registra cada apertura&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-717 · La auditoría registra cada apertura el registro se conserva después de reenviar las fotos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;el registro se conserva después de reenviar las fotos&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-718 · Sin auditoría no hay foto&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-718 · Sin auditoría no hay foto si falla el registro, no se entrega la imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;si falla el registro, no se entrega la imagen&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-718 · Sin auditoría no hay foto&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-718 · Sin auditoría no hay foto si S3 no entrega la foto: 503 en español y sin registro&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;si S3 no entrega la foto: 503 en español y sin registro&quot;,
+          &quot;startAt&quot;: 1797893956893
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-719 · El historial está protegido en la base (rol de la API)&quot;
+          ],
+          &quot;duration&quot;: null,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-719 · El historial está protegido en la base (rol de la API) no se edita, borra, vacía ni lee desde otra empresa, ni admite registros ajenos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;pending&quot;,
+          &quot;title&quot;: &quot;no se edita, borra, vacía ni lee desde otra empresa, ni admite registros ajenos&quot;,
+          &quot;startAt&quot;: 1797893956894
+        }
+      ],
+      &quot;numPassingTests&quot;: 9,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 20,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1797893854335,
+        &quot;end&quot;: 1797893956899
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
