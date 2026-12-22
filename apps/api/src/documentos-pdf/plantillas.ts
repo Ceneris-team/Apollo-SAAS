@@ -1,3 +1,5 @@
+import type { HistorialCapacitacionesDto } from '@apollo/shared/src/dtos/historial-capacitaciones.dto';
+
 export interface FirmaCertificadoPdf {
   nombre: string;
   cargo?: string | null;
@@ -61,7 +63,49 @@ function formatoFecha(fecha: string) {
   );
 }
 
-function etiquetaEstadoReporte(fila: FilaReportePdf) {
+export function plantillaHistorialCapacitaciones(
+  historial: HistorialCapacitacionesDto,
+  ahora: Date,
+) {
+  const fecha = (valor: string | null) => (valor ? formatoFecha(valor) : '—');
+  const filas = historial.capacitaciones
+    .map((curso) => {
+      const certificados = curso.certificados
+        .map(
+          (c) =>
+            `<div class="certificado"><strong>${escaparHtml(c.titulo)}</strong> · ${c.vigente ? 'Vigente' : 'Anterior'}<br>Nota ${c.nota === null ? '—' : `${c.nota}/20`} · Aprobado ${fecha(c.aprobadoEn)}<br>Emisión ${fecha(c.emitidoEn)}<br>${escaparHtml(c.codigo)}</div>`,
+        )
+        .join('');
+      const evaluaciones = curso.evaluaciones
+        .map(
+          (e) => `<div>${fecha(e.fecha)} · ${e.nota === null ? 'Sin nota' : `${e.nota}/20`}</div>`,
+        )
+        .join('');
+      return `<tr><td>${escaparHtml(curso.titulo)}</td><td>${etiquetaEstadoReporte({ estado: curso.estado, aprobada: curso.estado === 'APROBADA' })}<br>${curso.avance}%</td><td>${curso.nota ?? '—'}</td><td>${curso.intentosUsados}/${curso.intentosMaximos}${evaluaciones}</td><td>Asignación: ${fecha(curso.asignadaEn)}<br>Inicio: ${fecha(curso.iniciadoEn)}<br>Fin: ${fecha(curso.completadoEn)}<br>Aprobación: ${fecha(curso.aprobadoEn)}</td><td>${certificados || 'Sin certificado'}</td></tr>`;
+    })
+    .join('');
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+    @page { size: A4 landscape; margin: 12mm; }
+    body { font: 12px Arial, sans-serif; color: #183044; }
+    h1 { color: #07587d; font-size: 24px; margin: 8px 0; }
+    h2 { font-size: 16px; margin: 8px 0; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-top: 16px; }
+    thead { display: table-header-group; }
+    th { background: #e4edf3; text-align: left; }
+    th, td { border: 1px solid #c6d3df; padding: 8px; vertical-align: top; overflow-wrap: anywhere; }
+    .certificado { margin-bottom: 6px; break-inside: avoid; }
+  </style></head><body><strong>Apollo · Formación</strong>
+    <h1>Historial de capacitaciones</h1><h2>${escaparHtml(historial.trabajador)}</h2>
+    <p>${[historial.sede, historial.area, historial.puesto]
+      .filter(Boolean)
+      .map((v) => escaparHtml(v!))
+      .join(' · ')}</p>
+    <p>Generado el ${fecha(ahora.toISOString())} · ${historial.capacitaciones.length} capacitaciones</p>
+    <table><thead><tr><th style="width:21%">Capacitación</th><th style="width:13%">Estado / avance</th><th style="width:7%">Nota /20</th><th style="width:8%">Intentos</th><th style="width:24%">Fechas</th><th>Certificados</th></tr></thead><tbody>${filas || '<tr><td colspan="6">No tiene capacitaciones registradas.</td></tr>'}</tbody></table>
+  </body></html>`;
+}
+
+function etiquetaEstadoReporte(fila: Pick<FilaReportePdf, 'estado' | 'aprobada'>) {
   switch (fila.estado) {
     case 'PENDIENTE':
       return 'Sin empezar';

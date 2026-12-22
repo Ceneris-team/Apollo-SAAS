@@ -21,6 +21,7 @@ import { AlmacenMaterial } from '../materiales/almacen';
 import { MaterialesModule } from '../materiales/materiales.module';
 import { DocumentosPdfModule } from '../documentos-pdf/documentos-pdf.module';
 import { DocumentosPdfService } from '../documentos-pdf/documentos-pdf.service';
+import { historialCapacitaciones } from './historial-capacitaciones';
 
 class PaginaDto {
   @Type(() => Number)
@@ -248,6 +249,31 @@ export class EspaciosController {
       filas.map((fila) => filaFormacion(fila, hoy)),
       consulta.pagina,
     );
+  }
+
+  @Roles('ADMINISTRADOR_EMPRESA')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
+  @Get('trabajadores/:id/historial')
+  @Header('Cache-Control', 'private, no-store')
+  async historial(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
+    if (sesion.rol !== 'ADMINISTRADOR_EMPRESA' || !sesion.empresaId) throw new ForbiddenException();
+    return historialCapacitaciones(this.prisma, sesion.empresaId, id);
+  }
+
+  @Roles('ADMINISTRADOR_EMPRESA')
+  @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA' })
+  @Get('trabajadores/:id/historial/pdf')
+  @Header('Cache-Control', 'private, no-store')
+  async historialPdf(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    const historial = await this.historial(sesion, id);
+    const pdf = await this.documentosPdf.historialCapacitaciones(historial);
+    return new StreamableFile(pdf, {
+      type: 'application/pdf',
+      disposition: `attachment; filename="historial-capacitaciones-${id}.pdf"`,
+    });
   }
 }
 

@@ -5,6 +5,7 @@ import {
   ArrowRightLeft,
   FileUp,
   History,
+  BookOpen,
   KeyRound,
   ListFilter,
   Pencil,
@@ -56,6 +57,7 @@ import { NuevoUsuarioModal } from './NuevoUsuarioModal'
 import { CargaUsuariosModal } from './CargaUsuariosModal'
 import { CambiarPuestoModal } from './CambiarPuestoModal'
 import { HistorialPuestoModal } from './HistorialPuestoModal'
+import { HistorialCapacitacionesModal } from './HistorialCapacitacionesModal'
 import { EditarUsuarioModal } from './EditarUsuarioModal'
 import { MAX_USUARIOS_CAMBIO } from '@apollo/shared/src/dtos/cambio-puesto.dto'
 import {
@@ -221,6 +223,8 @@ export function UsuariosPage() {
   const [seleccion, setSeleccion] = useState<Map<string, UsuarioListadoDto>>(new Map())
   const [paraCambio, setParaCambio] = useState<UsuarioListadoDto[] | null>(null)
   const [paraHistorial, setParaHistorial] = useState<UsuarioListadoDto | null>(null)
+  const [paraHistorialCapacitaciones, setParaHistorialCapacitaciones] =
+    useState<UsuarioListadoDto | null>(null)
   const [paraEditar, setParaEditar] = useState<UsuarioListadoDto | null>(null)
   const indicadores = useIndicadores()
   const bloqueado = accesoDenegado || esAccesoDenegado(indicadores.error)
@@ -748,6 +752,15 @@ export function UsuariosPage() {
                         icono: <History />,
                         onSeleccionar: () => setParaHistorial(u),
                       },
+                      ...(u.rol === 'TRABAJADOR'
+                        ? [
+                            {
+                              etiqueta: 'Historial de capacitaciones',
+                              icono: <BookOpen />,
+                              onSeleccionar: () => setParaHistorialCapacitaciones(u),
+                            },
+                          ]
+                        : []),
                       {
                         etiqueta: 'Restablecer clave',
                         icono: <KeyRound />,
@@ -863,6 +876,12 @@ export function UsuariosPage() {
       )}
       {paraHistorial && (
         <HistorialPuestoModal usuario={paraHistorial} onCerrar={() => setParaHistorial(null)} />
+      )}
+      {paraHistorialCapacitaciones && (
+        <HistorialCapacitacionesModal
+          usuario={paraHistorialCapacitaciones}
+          onCerrar={() => setParaHistorialCapacitaciones(null)}
+        />
       )}
       {paraEditar && (
         <EditarUsuarioModal

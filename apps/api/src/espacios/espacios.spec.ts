@@ -18,7 +18,12 @@ describe('Alcance de los espacios por rol', () => {
   const equipo = { empresaId: 'empresa', sedeId: 'sede', areaId: 'area', rol: 'TRABAJADOR' };
   const prisma = {
     $transaction: jest.fn((ejecutar: (tx: unknown) => unknown) => ejecutar(prisma)),
-    usuario: { findMany: jest.fn().mockResolvedValue([]), count: jest.fn().mockResolvedValue(0) },
+    usuario: {
+      findMany: jest.fn().mockResolvedValue([]),
+      count: jest.fn().mockResolvedValue(0),
+      findFirst: jest.fn(),
+    },
+    capacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     avanceCapacitacion: { findMany: jest.fn().mockResolvedValue([]) },
     $queryRaw: jest.fn().mockResolvedValue([]),
     sede: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Lima' }) },
@@ -31,7 +36,10 @@ describe('Alcance de los espacios por rol', () => {
   const almacen = {
     firmarLectura: jest.fn().mockResolvedValue('https://archivos.example/archivo'),
   };
-  const documentosPdf = { reporte: jest.fn().mockResolvedValue(Buffer.from('%PDF')) };
+  const documentosPdf = {
+    reporte: jest.fn().mockResolvedValue(Buffer.from('%PDF')),
+    historialCapacitaciones: jest.fn().mockResolvedValue(Buffer.from('%PDF')),
+  };
   const controller = new EspaciosController(
     prisma as unknown as PrismaService,
     almacen as unknown as AlmacenMaterial,
@@ -41,6 +49,83 @@ describe('Alcance de los espacios por rol', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     documentosPdf.reporte.mockResolvedValue(Buffer.from('%PDF'));
+  });
+
+  it('HU-68: limita el historial al trabajador de la empresa y exporta todas las capacitaciones', async () => {
+    const admin: UsuarioSesion = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' };
+    const fecha = new Date('2026-12-15T12:00:00Z');
+    prisma.usuario.findFirst.mockResolvedValue({
+      nombres: 'Ana',
+      apellidos: 'Demo',
+      puestoId: 'puesto',
+      sede: null,
+      area: null,
+      puesto: null,
+    });
+    const base = {
+      titulo: 'Seguridad',
+      notaMinima: 11,
+      intentos: 3,
+      _count: { capsulas: 4 },
+      asignaciones: [],
+      asignacionesDirectas: [],
+      avances: [],
+      certificados: [],
+      eventosAprendizaje: [],
+    };
+    prisma.capacitacion.findMany.mockResolvedValueOnce([
+      { ...base, id: 'pendiente', asignacionesDirectas: [{ creadoEn: fecha }] },
+      {
+        ...base,
+        id: 'anterior',
+        avances: [
+          {
+            capsulasCompletadas: 4,
+            mejorNota: 18,
+            intentosUsados: 2,
+            iniciadoEn: fecha,
+            aprobadoEn: fecha,
+            completadoEn: fecha,
+            certificadosAnteriores: [],
+          },
+        ],
+        certificados: [
+          {
+            codigo: 'certificado',
+            capacitacionTitulo: 'Versión anterior',
+            nota: 18,
+            aprobadoEn: fecha,
+            emitidoEn: fecha,
+            reemplazadoPor: null,
+          },
+        ],
+      },
+    ]);
+    const archivo = await controller.historialPdf(admin, 'trabajador');
+    expect(archivo).toBeInstanceOf(StreamableFile);
+    expect(prisma.usuario.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'trabajador', empresaId: 'empresa', rol: 'TRABAJADOR' },
+      }),
+    );
+    expect(documentosPdf.historialCapacitaciones).toHaveBeenCalledWith(
+      expect.objectContaining({
+        capacitaciones: [
+          expect.objectContaining({ estado: 'PENDIENTE', nota: null }),
+          expect.objectContaining({
+            estado: 'APROBADA',
+            nota: 18,
+            intentosUsados: 2,
+            certificados: [expect.objectContaining({ titulo: 'Versión anterior' })],
+          }),
+        ],
+      }),
+    );
+    await expect(controller.historial(sesion, 'trabajador')).rejects.toMatchObject({ status: 403 });
+    prisma.usuario.findFirst.mockResolvedValueOnce(null);
+    await expect(controller.historial(admin, 'otra-empresa')).rejects.toMatchObject({
+      status: 404,
+    });
   });
 
   it('mantiene el tamaño de archivo como número después de migrar a BIGINT', async () => {
