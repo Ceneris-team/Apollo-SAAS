@@ -187,6 +187,28 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
       'true_false',
       'decision_scenario',
     ]);
+    const juegoConFoto = curso.capsulas.find(({ revisionesJuego }) =>
+      revisionesJuego.some(
+        ({ contenido }) => normalizeEvaluationContent(contenido).espaciosImagen?.length,
+      ),
+    )!;
+    const juego = normalizeEvaluationContent(juegoConFoto.revisionesJuego[0].contenido);
+    const [espacio] = juego.espaciosImagen!;
+    const lista = `/api/capacitaciones/${curso.id}/imagenes-juegos`;
+    await api.get(lista).expect(401);
+    const fila = { ...espacio, juegoId: juegoConFoto.id, juegoTitulo: juegoConFoto.titulo };
+    expect((await api.get(lista).set('Cookie', cookie).expect(200)).body).toEqual({
+      titulo: curso.titulo,
+      imagenes: [{ ...fila, completada: false }],
+    });
+    await api
+      .put(`/api/capacitaciones/${curso.id}/capsulas/${juegoConFoto.id}/juego/borrador`)
+      .set('Cookie', cookie)
+      .send({ ...juego, assets: { [espacio.id]: '/fotos/demo.png' } })
+      .expect(200);
+    expect((await api.get(lista).set('Cookie', cookie).expect(200)).body.imagenes).toEqual([
+      { ...fila, completada: true },
+    ]);
     expect(
       await db!.withTenantContext(empresaId, false, () =>
         db!.intentoJuego.count({ where: { empresaId } }),

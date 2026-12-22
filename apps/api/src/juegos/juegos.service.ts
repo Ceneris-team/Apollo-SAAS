@@ -22,6 +22,7 @@ import {
   z,
 } from '@apollo/schemas';
 import { randomUUID } from 'node:crypto';
+import type { ImagenesJuegosDto } from '@apollo/shared/src/dtos/capacitacion.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
 import {
   bloquearCursoPublicado,
@@ -73,6 +74,46 @@ export class JuegosService {
     private readonly prisma: PrismaService,
     private readonly ai?: AiGatewayService,
   ) {}
+
+  async imagenesDelCurso(s: UsuarioSesion, cursoId: string): Promise<ImagenesJuegosDto> {
+    const curso = await this.prisma.capacitacion.findFirst({
+      where: filtroCapacitacion(s, cursoId),
+      select: {
+        titulo: true,
+        capsulas: {
+          where: { tipo: 'JUEGO' },
+          orderBy: [{ orden: 'asc' }, { id: 'asc' }],
+          select: {
+            id: true,
+            titulo: true,
+            revisionesJuego: {
+              // El enum ordena DRAFT e IN_REVIEW antes de PUBLISHED.
+              orderBy: [{ estado: 'asc' }, { publicadoEn: 'desc' }, { id: 'desc' }],
+              take: 1,
+              select: { contenido: true },
+            },
+          },
+        },
+      },
+    });
+    if (!curso) throw new NotFoundException('No se encontró la capacitación.');
+
+    const imagenes = curso.capsulas.flatMap(
+      ({ id: juegoId, titulo: juegoTitulo, revisionesJuego }) => {
+        const resultado = gameContractSchema.safeParse(revisionesJuego[0]?.contenido);
+        if (!resultado.success) return [];
+        const { espaciosImagen = [], assets } = resultado.data;
+        return espaciosImagen.map(({ id, descripcion }) => ({
+          id,
+          descripcion,
+          juegoId,
+          juegoTitulo,
+          completada: !!assets && Object.hasOwn(assets, id),
+        }));
+      },
+    );
+    return { titulo: curso.titulo, imagenes };
+  }
 
   private async capsulaAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {
     const capsula = await this.prisma.capsula.findFirst({
