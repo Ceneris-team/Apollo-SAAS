@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Injectable,
   Logger,
   NotFoundException,
@@ -199,19 +200,28 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
           ...this.alcancePrevia(sesion, id),
           tipo: GENERAR_EXAMEN,
         },
-        select: { estado: true, resultado: true },
+        select: { estado: true, resultado: true, payload: true },
       })
       .catch(errorDeMigracion);
     if (!trabajo) throw new NotFoundException('No se encontró la propuesta.');
     const resultado = trabajo.resultado as Resultado | null;
-    if (resultado?.paso === 'COMPLETO' || resultado?.paso === 'FALLIDO')
-      return { id, ...resultado };
+    const entrada = payloadSchema.safeParse(trabajo.payload);
+    const recuperacion = entrada.success
+      ? {
+          json: resultado?.json ?? entrada.data.json,
+          origen: entrada.data.origen,
+          tema: entrada.data.tema,
+        }
+      : {};
+    if (resultado?.paso === 'COMPLETO') return { id, ...resultado };
+    if (resultado?.paso === 'FALLIDO') return { id, ...resultado, ...recuperacion };
     if (trabajo.estado === 'COLA_ERRORES' || trabajo.estado === 'ERROR_ENVIO')
       return {
         id,
         paso: 'FALLIDO',
         informe: resultado?.informe ?? [],
         mensaje: 'El servicio no pudo procesar la propuesta. Puedes volver a intentarlo.',
+        ...recuperacion,
       };
     if (trabajo.estado === 'REINTENTANDO')
       return {
@@ -221,6 +231,29 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
         mensaje: 'El worker volverá a procesar la propuesta.',
       };
     return { id, ...(resultado ?? { paso: 'EN_COLA', informe: [] }) };
+  }
+
+  async corregir(sesion: UsuarioSesion, id: string, instrucciones: string) {
+    const trabajo = await this.estado(sesion, id);
+    if (trabajo.paso !== 'FALLIDO' || trabajo.origen !== 'IA' || !trabajo.json || !trabajo.tema)
+      throw new BadRequestException(
+        'Solo puedes corregir una propuesta de IA cuya validación haya fallado.',
+      );
+    const errores = trabajo.informe
+      .at(-1)
+      ?.errores.map(({ ruta, mensaje }) => `${ruta}: ${mensaje}`)
+      .join('\n');
+    const correcciones = [errores ?? trabajo.mensaje, instrucciones].filter(Boolean).join('\n');
+    const json = await this.ia.corregirPropuesta(
+      sesion.empresaId!,
+      sesion.id,
+      trabajo.tema,
+      trabajo.json,
+      correcciones,
+    );
+    if (!json.trim() || json.length > 100_000)
+      throw new BadRequestException('La IA no devolvió una propuesta utilizable.');
+    return this.registrarPrevia(sesion.empresaId!, sesion.id, trabajo.tema, json, 'IA');
   }
 
   async tomarTrabajoLocal() {
@@ -303,6 +336,7 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
       return;
     }
     const { empresaId, usuarioId, tema, json, origen } = entrada.data;
+    let ultimaSalida = json;
     if (!(await paso({ paso: 'VALIDANDO', informe })).count) return;
     let propuesta: PropuestaCursoIa;
     try {
@@ -313,7 +347,14 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
           if (!(await paso({ paso: 'REINTENTANDO', informe })).count)
             throw new Error('Otro intento tomó el trabajo de validación.');
           try {
-            return await this.ia.corregirPropuesta(empresaId, usuarioId, tema, json, correcciones);
+            ultimaSalida = await this.ia.corregirPropuesta(
+              empresaId,
+              usuarioId,
+              tema,
+              json,
+              correcciones,
+            );
+            return ultimaSalida;
           } catch {
             throw new ErrorCorreccionIa();
           }
@@ -328,6 +369,7 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
           {
             paso: 'FALLIDO',
             informe,
+            json: ultimaSalida,
             mensaje:
               'El proveedor de IA no respondió al intento de corrección. Genera una nueva propuesta.',
           },
@@ -340,6 +382,7 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
         {
           paso: 'FALLIDO',
           informe,
+          json: ultimaSalida,
           mensaje: 'La propuesta sigue siendo inválida después del reintento.',
         },
         true,

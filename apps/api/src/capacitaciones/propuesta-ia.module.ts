@@ -57,6 +57,23 @@ export class PropuestaIaController {
   estado(@UsuarioActual() sesion: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
     return this.propuestas.estado(sesion, id);
   }
+
+  @Post(':id/corregir')
+  @HttpCode(200)
+  @Header('Cache-Control', 'private, no-store')
+  corregir(
+    @UsuarioActual() sesion: UsuarioSesion,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() cuerpo: unknown,
+  ) {
+    const solicitud = z
+      .object({ instrucciones: z.string().trim().max(1000).default('') })
+      .strict()
+      .safeParse(cuerpo);
+    if (!solicitud.success)
+      throw new BadRequestException('Las instrucciones admiten hasta 1000 caracteres.');
+    return this.propuestas.corregir(sesion, id, solicitud.data.instrucciones);
+  }
 }
 
 @Module({

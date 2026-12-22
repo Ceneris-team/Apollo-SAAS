@@ -315,7 +315,7 @@ for (const templateId of ['classify_blocks', 'match_pairs', 'true_false', 'decis
             : 2
     const contenido = {
       templateId,
-      version: '1.0',
+      version: templateId === 'decision_scenario' ? '1.1' : '1.0',
       config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
       data: {
         opciones,
@@ -331,7 +331,10 @@ for (const templateId of ['classify_blocks', 'match_pairs', 'true_false', 'decis
     }
     const trabajo = {
       ...mensaje,
-      payload: { titulo: fixture.titulo, bloques: [{ id: 'juego', templateId, version: '1.0' }] },
+      payload: {
+        titulo: fixture.titulo,
+        bloques: [{ id: 'juego', templateId, version: contenido.version }],
+      },
     }
     const prueba = entorno(
       (_id, correcciones) =>

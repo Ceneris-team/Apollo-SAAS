@@ -15,9 +15,13 @@ function juegoSeleccion(
     titulo,
     contenido: {
       templateId,
-      version: '1.0',
+      version: templateId === 'decision_scenario' ? '1.1' : '1.0',
       config: { pointsPerHit: 1, passingScore, requireCompletion: true },
-      data: { opciones, items: preguntas.map((pregunta) => ({ ...pregunta, opcionesIds })) },
+      data: {
+        opciones,
+        items: preguntas.map((pregunta) => ({ ...pregunta, opcionesIds })),
+        ...(templateId === 'true_false' ? { segundos: 20 } : {}),
+      },
     },
   };
 }
@@ -130,6 +134,14 @@ const minijuegosComplementarios = [
         texto: 'Con experiencia puedes omitir la inspección previa de tus herramientas.',
         correctaId: 'falso',
         explanation: 'La inspección previa aplica independientemente de la experiencia.',
+      },
+      {
+        id: 'delimitar',
+        texto:
+          'Una zona de trabajo debe delimitarse antes de iniciar cuando existe riesgo para peatones.',
+        correctaId: 'verdadero',
+        explanation:
+          'La delimitación reduce la exposición de otras personas a los riesgos de la tarea.',
       },
     ],
     3,

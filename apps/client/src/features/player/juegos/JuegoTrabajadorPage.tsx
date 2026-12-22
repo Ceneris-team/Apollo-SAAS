@@ -89,7 +89,10 @@ export default function JuegoTrabajadorPage({
           setResultado(data.resultadoAnterior)
       })
       .catch((error: Error) => {
-        if (!controller.signal.aborted) setFallo(error.message)
+        if (!controller.signal.aborted)
+          setFallo(
+            `${vistaPrevia ? 'No se pudo abrir la vista previa.' : 'No se pudo abrir el juego.'} ${error.message}`,
+          )
       })
     return () => controller.abort()
   }, [endpoint, ronda, vistaPrevia, repetirTemporizado])
@@ -223,6 +226,7 @@ export default function JuegoTrabajadorPage({
         ) : (
           <GameEngine
             payload={juego.payload}
+            mostrarDetalleError={vistaPrevia}
             permitirRetroceder={permitirRetroceder}
             borrador={borradorVigente}
             alCambiarBorrador={vistaPrevia ? undefined : cambiarBorrador}

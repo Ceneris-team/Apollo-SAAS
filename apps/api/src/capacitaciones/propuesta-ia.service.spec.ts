@@ -6,7 +6,7 @@ import { GENERAR_EXAMEN, PropuestaIaService } from './propuesta-ia.service';
 import type { ContenidoIaService } from './contenido-ia.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { salidaEjemplo } from './propuesta-ia.ejemplos';
-import { propuestaCursoIaSchema } from '@apollo/schemas';
+import { propuestaCursoIaSchema, validarJuegoAutor } from '@apollo/schemas';
 
 function escenario(ejemplo: EjemploPropuestaIa) {
   const ficha = {
@@ -133,6 +133,55 @@ test('dos salidas inválidas dejan el informe y no crean contenido', async () =>
   );
 });
 
+test('permite revisar y corregir la última salida fallida sin crear el curso', async () => {
+  const { db, tx, servicio, corregirPropuesta, json } = escenario('invalido');
+  const sesion: UsuarioSesion = {
+    id: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00001',
+    empresaId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00002',
+    rol: 'ADMINISTRADOR_EMPRESA',
+    usuario: 'admin',
+    email: null,
+  };
+  const ultimaSalida = '{"ficha":null}';
+  const resultado = {
+    paso: 'FALLIDO',
+    informe: [{ intento: 2, errores: [{ ruta: 'ficha', mensaje: 'Completa la ficha' }] }],
+    json: ultimaSalida,
+  };
+  db.trabajoAsync.findFirst.mockResolvedValue({
+    estado: 'COMPLETADO',
+    resultado,
+    payload: {
+      tema: 'Control de riesgos',
+      json,
+      origen: 'IA',
+      transporte: 'local',
+      usuarioId: sesion.id,
+      empresaId: sesion.empresaId,
+    },
+  } as never);
+  expect(await servicio.estado(sesion, 'fallida')).toMatchObject({
+    paso: 'FALLIDO',
+    json: ultimaSalida,
+    origen: 'IA',
+  });
+  await expect(servicio.corregir(sesion, 'fallida', 'Ajusta el objetivo')).resolves.toMatchObject({
+    id: 'trabajo',
+  });
+  expect(corregirPropuesta).toHaveBeenCalledWith(
+    sesion.empresaId,
+    sesion.id,
+    'Control de riesgos',
+    ultimaSalida,
+    expect.stringContaining('ficha: Completa la ficha\nAjusta el objetivo'),
+  );
+  expect(tx.capacitacion.create).not.toHaveBeenCalled();
+  db.trabajoAsync.findFirst.mockResolvedValueOnce(null);
+  await expect(servicio.corregir(sesion, 'otra-empresa', '')).rejects.toMatchObject({
+    status: 404,
+  });
+});
+
 test('una salida válida crea un solo borrador sin pasar por el reintento', async () => {
   const { db, tx, ejecutar, corregirPropuesta } = escenario('valido');
   await ejecutar();
@@ -163,6 +212,14 @@ test('el examen de prueba pasa el mismo worker sin usar el proveedor', async () 
     'true_false',
     'decision_scenario',
   ]);
+  for (const { contenido } of propuesta.juegos) {
+    expect(() => validarJuegoAutor(contenido)).not.toThrow();
+  }
+  expect(
+    JSON.parse(previa.json).juegos.find(
+      ({ contenido }) => contenido.templateId === 'decision_scenario',
+    ).contenido.version,
+  ).toBe('1.1');
   expect(propuesta.juegos[0]?.contenido.espaciosImagen).toEqual([
     { id: 'foto-1', descripcion: expect.stringContaining('inspección inicial') },
   ]);

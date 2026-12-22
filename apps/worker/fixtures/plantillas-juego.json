@@ -27,6 +27,38 @@
       ]
     }
   },
+  "escenario": {
+    "templateId": "decision_scenario",
+    "version": "1.1",
+    "config": {
+      "pointsPerHit": 2,
+      "passingScore": 2,
+      "requireCompletion": true
+    },
+    "data": {
+      "opciones": [
+        {
+          "id": "avisar",
+          "texto": "Avisar al responsable desde una zona segura",
+          "consecuencia": "El equipo puede liberar la salida sin exponer a los trabajadores."
+        },
+        {
+          "id": "ignorar",
+          "texto": "Continuar sin informar",
+          "consecuencia": "La salida permanece bloqueada y dificulta la evacuación."
+        }
+      ],
+      "items": [
+        {
+          "id": "salida",
+          "texto": "Encuentras materiales en una salida de emergencia. ¿Qué haces?",
+          "opcionesIds": ["avisar", "ignorar"],
+          "correctaId": "avisar",
+          "explanation": "Reportar el bloqueo permite restablecer la ruta de evacuación."
+        }
+      ]
+    }
+  },
   "documento": {
     "templateId": "document_viewer",
     "version": "1.0",

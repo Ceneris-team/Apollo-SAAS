@@ -8,6 +8,8 @@ import { GameReview } from './GameReview'
 import {
   evaluateGame,
   normalizeEvaluationContent,
+  normalizePlayableEvaluationContent,
+  publicEvaluationContent,
   validatePublicGameAnswer,
   type GameContract,
 } from '@apollo/schemas'
@@ -49,6 +51,29 @@ test('muestra errores de contrato, versión o contenido sin montar una actividad
   view.rerender(<GameEngine payload={{ ...documento, assets: {} }} onComplete={onComplete} />)
   expect(screen.getByRole('alert').textContent).toMatch(/data\.documentAsset/)
   expect(onComplete).not.toHaveBeenCalled()
+})
+
+test.each(['1.0', '1.1'])('DEF-5013: reproduce y completa un escenario %s', async (version) => {
+  const contenido =
+    version === '1.0'
+      ? {
+          ...fixtures.escenario,
+          version,
+          data: {
+            ...fixtures.escenario.data,
+            opciones: fixtures.escenario.data.opciones.map(({ id, texto }) => ({ id, texto })),
+          },
+        }
+      : fixtures.escenario
+  const juego = normalizePlayableEvaluationContent(contenido)
+  const onComplete = vi.fn()
+  render(<GameEngine payload={publicEvaluationContent(juego)} onComplete={onComplete} />)
+  fireEvent.click(
+    screen.getByRole('radio', { name: 'Avisar al responsable desde una zona segura' }),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Confirmar respuesta' }))
+  expect(onComplete).toHaveBeenCalledExactlyOnceWith([{ itemId: 'salida', opcionId: 'avisar' }])
+  expect(evaluateGame(juego, onComplete.mock.calls[0][0]).passed).toBe(true)
 })
 
 test.each(['classify_blocks', 'match_pairs', 'true_false', 'decision_scenario'])(

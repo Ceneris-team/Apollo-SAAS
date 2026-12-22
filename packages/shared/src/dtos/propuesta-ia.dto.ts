@@ -6,4 +6,8 @@ export interface TrabajoPropuestaIaDto {
   informe: InformePropuestaIa[]
   cursoId?: string
   mensaje?: string
+  /** Última salida generada, disponible para revisar o corregir un fallo. */
+  json?: string
+  origen?: 'IA' | 'EJEMPLO'
+  tema?: string
 }

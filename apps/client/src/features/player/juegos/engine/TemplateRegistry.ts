@@ -6,6 +6,7 @@ import { ClasificarBloques, EmparejarBloques } from '../templates/SeleccionBloqu
 import { Decisiones, VerdaderoFalso } from '../templates/SeleccionPasos'
 
 export interface TemplateProps {
+  version?: string
   data: GameContract['data']
   assets: GameContract['assets']
   config: GameContract['config']
@@ -26,4 +27,5 @@ export const TemplateRegistry: Readonly<Record<string, ComponentType<TemplatePro
   'match_pairs:1.0': EmparejarBloques,
   'true_false:1.0': VerdaderoFalso,
   'decision_scenario:1.0': Decisiones,
+  'decision_scenario:1.1': Decisiones,
 }
