@@ -14,12 +14,15 @@ import {
   PuntajeSchema,
   VerdaderoFalsoSchema,
   fichaCapacitacionIaSchema,
+  espaciosImagenJuegoSchema,
   generarValidado,
   getEvaluationSchema,
   getGameContractSchema,
   idsEvaluacionRegistrada,
   normalizeEvaluationContent,
   validarJuegoAutor,
+  validarEspaciosImagenPendientes,
+  gameContractSchema,
   publicEvaluationContent,
   evaluateGame,
   seleccionSchema,
@@ -29,6 +32,28 @@ import {
 
 const elemento = (indice: number) => ({ id: `item-${indice}`, texto: `Elemento ${indice}` })
 const elementos = (total: number) => Array.from({ length: total }, (_, i) => elemento(i + 1))
+
+test('HU-30: valida identificadores únicos y descripciones de las fotos pendientes', () => {
+  const espacio = { id: 'foto-1', descripcion: 'Foto de un puesto ordenado.' }
+  assert.deepEqual(espaciosImagenJuegoSchema.parse([espacio]), [espacio])
+  assert.equal(espaciosImagenJuegoSchema.safeParse([espacio, espacio]).success, false)
+  assert.equal(
+    espaciosImagenJuegoSchema.safeParse([{ ...espacio, descripcion: '  ' }]).success,
+    false,
+  )
+  const contratoIa = gameContractSchema.superRefine(validarEspaciosImagenPendientes)
+  const contenido = {
+    templateId: 'drag_drop_blocks',
+    version: '1.0',
+    espaciosImagen: [espacio],
+    config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+    data: {},
+  }
+  assert.equal(contratoIa.safeParse(contenido).success, true)
+  const conFoto = { ...contenido, assets: { 'foto-1': '/fotos/puesto.png' } }
+  assert.equal(contratoIa.safeParse(conFoto).success, false)
+  assert.equal(gameContractSchema.safeParse(conFoto).success, true)
+})
 
 test('HU-36, HU-38 y HU-39: la autoría exige las cantidades y el reloj definidos en Jira', () => {
   const base = {
@@ -661,6 +686,10 @@ test('APO-394: las 6 plantillas comparten el mismo contrato entre worker, API y 
     const valido = contrato.parse(contenido)
     const normalizado = normalizeEvaluationContent(valido)
     assert.ok(publicEvaluationContent(normalizado))
+    const espaciosImagen = [{ id: 'foto-1', descripcion: 'Foto de apoyo para el juego.' }]
+    const borrador = normalizeEvaluationContent({ ...valido, espaciosImagen })
+    assert.deepEqual(borrador.espaciosImagen, espaciosImagen)
+    assert.equal(publicEvaluationContent(borrador).espaciosImagen, undefined)
     const evaluado = evaluateGame(normalizado, respuesta)
     assert.equal(evaluado.passed, true)
     const imposible = contrato.safeParse({

@@ -219,6 +219,13 @@ export function salidaEjemplo(
         titulo: 'Ordena la preparación de la tarea',
         contenido: {
           templateId: 'drag_drop_blocks',
+          espaciosImagen: [
+            {
+              id: 'foto-1',
+              descripcion:
+                'Foto de un área de trabajo despejada para el paso de inspección inicial.',
+            },
+          ],
           version: '1.0',
           config: { pointsPerHit: 1, passingScore: 3, requireCompletion: true },
           data: {

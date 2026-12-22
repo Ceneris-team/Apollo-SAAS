@@ -21,6 +21,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 import type { AiMessage } from '../ai-gateway/ai-gateway.types';
+import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
 import { ESTADOS_EDITABLES, filtroCapacitacion } from './acceso';
 import { JobsService } from '../jobs/jobs.service';
 import { JobProcessorRegistry } from '../jobs/job-processor.registry';
@@ -428,6 +429,7 @@ export class PaqueteIaService implements OnModuleInit {
             'Cada pregunta debe incluir sourceReference: si la cápsula es de video, { videoTimestampStart, videoTimestampEnd } dentro del fragmento de la cápsula; si la cápsula es de diapositivas, { slideNumber } dentro de [desde, hasta].',
             'Los escenarios contienen una situación y opciones con consecuencias, sin afirmar una opción correcta si el material no lo indica.',
             'Los juegos sugeridos deben ser actividades de ordenar de 3 a 10 pasos, y solo pueden ordenar acciones que el material describa explícitamente.',
+            `Agrega espaciosImagen dentro de cada objeto de juegos. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
             'No agregues texto fuera del JSON.',
           ].join(' '),
         },
@@ -832,6 +834,7 @@ export class PaqueteIaService implements OnModuleInit {
             contenido: {
               templateId: 'drag_drop_blocks',
               version: '1.0',
+              ...(juego.espaciosImagen?.length ? { espaciosImagen: juego.espaciosImagen } : {}),
               config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
               data: {
                 steps: juego.pasos.map((paso) => ({

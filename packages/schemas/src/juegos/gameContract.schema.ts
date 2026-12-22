@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { IdSchema } from '../comun.js'
+import { agregarError, IdSchema, TextoSchema } from '../comun.js'
 
 const pointsSchema = z.number().min(0).max(1_000_000).multipleOf(0.01)
 const templateIdSchema = z
@@ -23,9 +23,28 @@ export const gameTemplateReferenceSchema = z.object({
   version: versionSchema,
 })
 
+export const espaciosImagenJuegoSchema = z
+  .array(
+    z
+      .object({
+        id: IdSchema.regex(/^foto-[a-z0-9-]+$/, 'Usa un identificador como foto-1.'),
+        descripcion: TextoSchema.max(300, 'Describe la foto en hasta 300 caracteres.'),
+      })
+      .strict(),
+  )
+  .max(10)
+  .superRefine((espacios, ctx) => {
+    const ids = new Set<string>()
+    espacios.forEach(({ id }, i) => {
+      if (ids.has(id)) agregarError(ctx, [i, 'id'], 'El ID del espacio está repetido.')
+      ids.add(id)
+    })
+  })
+
 export const gameContractSchema = gameTemplateReferenceSchema
   .extend({
     assets: z.record(IdSchema, assetUrlSchema).optional(),
+    espaciosImagen: espaciosImagenJuegoSchema.optional(),
     config: z
       .object({
         pointsPerHit: pointsSchema,
@@ -39,6 +58,16 @@ export const gameContractSchema = gameTemplateReferenceSchema
 
 export type GameContract = z.infer<typeof gameContractSchema>
 export type GameTemplateReference = z.infer<typeof gameTemplateReferenceSchema>
+
+export function validarEspaciosImagenPendientes(
+  { espaciosImagen, assets }: Pick<GameContract, 'espaciosImagen' | 'assets'>,
+  ctx: z.RefinementCtx,
+) {
+  espaciosImagen?.forEach(({ id }, i) => {
+    if (assets && Object.hasOwn(assets, id))
+      agregarError(ctx, ['espaciosImagen', i], 'La foto se adjunta después de generar el juego.')
+  })
+}
 
 export function gameTemplateKey({ templateId, version }: GameTemplateReference) {
   return `${templateId}:${version}`

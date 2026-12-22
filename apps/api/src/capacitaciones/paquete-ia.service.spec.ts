@@ -289,6 +289,12 @@ describe('PaqueteIaService', () => {
             {
               titulo: 'Orden de inspección',
               descripcion: 'Ordena la secuencia de inspección.',
+              espaciosImagen: [
+                {
+                  id: 'foto-1',
+                  descripcion: '  Foto de un área de trabajo para el paso Observar.  ',
+                },
+              ],
               pasos: [
                 { texto: 'Observar', explicacion: 'Identifica condiciones.' },
                 { texto: 'Señalizar', explicacion: 'Avisa sobre el peligro.' },
@@ -318,6 +324,8 @@ describe('PaqueteIaService', () => {
       );
 
       expect(ai.completar.mock.calls[0]?.[0].messages[1].content).toContain('[0-600s]');
+      expect(ai.completar).toHaveBeenCalledTimes(1);
+      expect(ai.completar.mock.calls[0]?.[0].messages[0].content).toContain('No generes imágenes');
       expect(tx.capacitacion.updateMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: expect.objectContaining({
@@ -354,9 +362,18 @@ describe('PaqueteIaService', () => {
             data: expect.objectContaining({ segundo: 60, origen: 'IA' }),
           }),
         );
-        expect(tx.juegoRevision.create).toHaveBeenCalledWith(
-          expect.objectContaining({ data: expect.objectContaining({ estado: 'DRAFT' }) }),
-        );
+        expect(tx.juegoRevision.create).toHaveBeenCalledWith({
+          data: expect.objectContaining({
+            capsulaId: 'capsula-id',
+            estado: 'DRAFT',
+            contenido: expect.objectContaining({
+              espaciosImagen: [
+                { id: 'foto-1', descripcion: 'Foto de un área de trabajo para el paso Observar.' },
+              ],
+            }),
+          }),
+        });
+        expect(tx.juegoRevision.create.mock.calls[0]?.[0].data.contenido.assets).toBeUndefined();
         expect(tx.capsula.create).toHaveBeenLastCalledWith(
           expect.objectContaining({
             data: expect.objectContaining({ tipo: 'JUEGO', generadaPorIa: true }),
