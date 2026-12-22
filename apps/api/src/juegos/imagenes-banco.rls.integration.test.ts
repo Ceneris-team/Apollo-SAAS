@@ -483,4 +483,70 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
     expect(channels[2].mean).toBeGreaterThan(200);
     expect(channels[0].mean).toBeLessThan(40);
   });
+
+  it('HU-34: marca un espacio como solo texto (deja de estar pendiente) y lo revierte al subir una imagen', async () => {
+    const api = request(app!.getHttpServer());
+    const rutaSoloTexto = `/api/capacitaciones/${cursoSupervisorId}/imagenes-juegos/${capsulaSupervisorId}/${espacioId}/solo-texto`;
+    const rutaListaSup = `/api/capacitaciones/${cursoSupervisorId}/imagenes-juegos`;
+    const rutaSubidaSup = `/api/capacitaciones/${cursoSupervisorId}/imagenes-juegos/${capsulaSupervisorId}/${espacioId}`;
+
+    // Supervisor ajeno recibe 404 y trabajador recibe 403.
+    await api.post(rutaSoloTexto).set('Cookie', 'apollo_access=sup-ajeno-a').expect(404);
+    await api.post(rutaSoloTexto).set('Cookie', 'apollo_access=trabajador-a').expect(403);
+
+    // Supervisor creador marca el espacio como "Solo texto".
+    const marcado = await api
+      .post(rutaSoloTexto)
+      .set('Cookie', 'apollo_access=sup-creador-a')
+      .expect(201);
+    expect(marcado.body).toEqual({
+      espacioId,
+      juegoId: capsulaSupervisorId,
+      completada: true,
+      soloTexto: true,
+    });
+
+    // El listado refleja completada: true y soloTexto: true (sin imagenUrl).
+    const listaSoloTexto = await api
+      .get(rutaListaSup)
+      .set('Cookie', 'apollo_access=sup-creador-a')
+      .expect(200);
+    expect(listaSoloTexto.body.imagenes).toEqual([
+      {
+        id: espacioId,
+        descripcion: 'Casco de seguridad dieléctrico',
+        juegoId: capsulaSupervisorId,
+        juegoTitulo: 'Verifica el casco',
+        completada: true,
+        soloTexto: true,
+      },
+    ]);
+
+    // Subir una imagen después revierte "Solo texto" y asigna la nueva imagen WebP.
+    const webp = await sharp({
+      create: { width: 400, height: 300, channels: 3, background: { r: 20, g: 160, b: 90 } },
+    })
+      .webp()
+      .toBuffer();
+    const subida = await api
+      .post(rutaSubidaSup)
+      .set('Cookie', 'apollo_access=sup-creador-a')
+      .attach('imagen', webp, { filename: 'casco.webp', contentType: 'image/webp' })
+      .expect(201);
+
+    const listaConFoto = await api
+      .get(rutaListaSup)
+      .set('Cookie', 'apollo_access=sup-creador-a')
+      .expect(200);
+    expect(listaConFoto.body.imagenes).toEqual([
+      {
+        id: espacioId,
+        descripcion: 'Casco de seguridad dieléctrico',
+        juegoId: capsulaSupervisorId,
+        juegoTitulo: 'Verifica el casco',
+        completada: true,
+        imagenUrl: subida.body.imagen.url,
+      },
+    ]);
+  });
 });

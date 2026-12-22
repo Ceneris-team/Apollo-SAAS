@@ -25,6 +25,7 @@ import { randomUUID } from 'node:crypto';
 import type {
   ImagenBancoDto,
   ImagenesJuegosDto,
+  RespuestaSoloTextoImagenJuegoDto,
   RespuestaSubidaImagenJuegoDto,
 } from '@apollo/shared/src/dtos/capacitacion.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
@@ -132,15 +133,18 @@ export class JuegosService {
         const resultado = gameContractSchema.safeParse(revisionesJuego[0]?.contenido);
         if (!resultado.success) return [];
         const { espaciosImagen = [], assets } = resultado.data;
-        return espaciosImagen.map(({ id, descripcion }) => {
-          const completada = !!assets && Object.hasOwn(assets, id);
+        return espaciosImagen.map(({ id, descripcion, soloTexto }) => {
+          const tieneImagen = !!assets && Object.hasOwn(assets, id);
+          const esSoloTexto = !tieneImagen && soloTexto === true;
+          const completada = tieneImagen || esSoloTexto;
           return {
             id,
             descripcion,
             juegoId,
             juegoTitulo,
             completada,
-            ...(completada && assets ? { imagenUrl: assets[id] } : {}),
+            ...(tieneImagen && assets ? { imagenUrl: assets[id] } : {}),
+            ...(esSoloTexto ? { soloTexto: true } : {}),
           };
         });
       },
@@ -224,8 +228,13 @@ export class JuegosService {
       });
 
       const imagenDto = aImagenBancoDto(guardada);
+      // HU-34: subir una imagen revierte el estado "solo texto" si el espacio lo tenía.
+      const espaciosActualizados = (validado.data.espaciosImagen ?? []).map((item) =>
+        item.id === espacioId ? { id: item.id, descripcion: item.descripcion } : item,
+      );
       const nuevoContenido = {
         ...validado.data,
+        espaciosImagen: espaciosActualizados,
         assets: {
           ...(validado.data.assets ?? {}),
           [espacioId]: imagenDto.url,
@@ -252,6 +261,88 @@ export class JuegosService {
         juegoId: capsulaId,
         imagen: imagenDto,
         completada: true as const,
+      };
+    });
+  }
+
+  /**
+   * HU-34: marca un espacio de imagen como "solo texto" para dejarlo resuelto sin foto.
+   * Si el espacio tenía una imagen asignada previamente, se desvincula; puede revertirse
+   * subiendo una imagen después.
+   */
+  async marcarEspacioSoloTexto(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    espacioId: string,
+  ): Promise<RespuestaSoloTextoImagenJuegoDto> {
+    if (!ESPACIO_IMAGEN_ID_REGEX.test(espacioId)) {
+      throw new BadRequestException('Identificador de espacio de imagen inválido.');
+    }
+
+    return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const where = { capsulaId, empresaId };
+      const activa = await tx.juegoRevision.findFirst({
+        where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
+      });
+      if (activa?.estado === 'IN_REVIEW') {
+        throw new ConflictException(
+          'La revisión del juego está en revisión. Devuélvela a borrador para modificar sus espacios de imagen.',
+        );
+      }
+      const base =
+        activa ??
+        (await tx.juegoRevision.findFirst({
+          where: { ...where, estado: 'PUBLISHED' },
+          orderBy: [{ publicadoEn: 'desc' }, { id: 'desc' }],
+        }));
+      if (!base) {
+        throw new NotFoundException('La cápsula aún no tiene un juego configurado.');
+      }
+      const validado = gameContractSchema.safeParse(base.contenido);
+      if (!validado.success) {
+        throw new ConflictException('El contenido del juego no es válido.');
+      }
+      const espacios = validado.data.espaciosImagen ?? [];
+      if (!espacios.some(({ id }) => id === espacioId)) {
+        throw new NotFoundException(
+          'No se encontró el espacio de imagen solicitado en este juego.',
+        );
+      }
+
+      const espaciosActualizados = espacios.map((item) =>
+        item.id === espacioId ? { ...item, soloTexto: true } : item,
+      );
+      const assetsRestantes = { ...(validado.data.assets ?? {}) };
+      delete assetsRestantes[espacioId];
+      const { assets: _assetsPrevios, ...resto } = validado.data;
+      void _assetsPrevios;
+      const nuevoContenido = {
+        ...resto,
+        espaciosImagen: espaciosActualizados,
+        ...(Object.keys(assetsRestantes).length > 0 ? { assets: assetsRestantes } : {}),
+      };
+
+      if (activa) {
+        await tx.juegoRevision.update({
+          where: { id: activa.id },
+          data: { contenido: nuevoContenido as Prisma.InputJsonValue },
+        });
+      } else {
+        await tx.juegoRevision.create({
+          data: {
+            ...where,
+            estado: 'DRAFT',
+            contenido: nuevoContenido as Prisma.InputJsonValue,
+          },
+        });
+      }
+
+      return {
+        espacioId,
+        juegoId: capsulaId,
+        completada: true as const,
+        soloTexto: true as const,
       };
     });
   }

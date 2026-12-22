@@ -49,6 +49,16 @@ export class ImagenesJuegosController {
   ) {
     return this.servicio.subirImagenEspacio(s, cursoId, juegoId, espacioId, archivo, cuerpo);
   }
+
+  @Post(':juegoId/:espacioId/solo-texto')
+  marcarSoloTexto(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) cursoId: string,
+    @Param('juegoId', ParseUUIDPipe) juegoId: string,
+    @Param('espacioId') espacioId: string,
+  ) {
+    return this.servicio.marcarEspacioSoloTexto(s, cursoId, juegoId, espacioId);
+  }
 }
 
 @Controller('imagenes-banco')
