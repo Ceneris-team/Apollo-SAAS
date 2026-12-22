@@ -1,5 +1,6 @@
 import type { UsuarioSesion } from '../auth/decoradores';
 import { BadRequestException } from '@nestjs/common';
+import sharp from 'sharp';
 import type { PrismaService } from '../prisma/prisma.service';
 import { JuegosService } from './juegos.service';
 
@@ -65,10 +66,17 @@ function servicio(ai?: { completar: jest.Mock }) {
     },
     juegoRevision: {
       findFirst: jest.fn().mockResolvedValue({ id: revisionId, contenido }),
+      update: jest.fn(),
+      create: jest.fn(),
       updateManyAndReturn: jest
         .fn()
         .mockResolvedValueOnce([{ id: revisionId }])
         .mockResolvedValueOnce([]),
+    },
+    imagenBanco: {
+      create: jest.fn(),
+      findMany: jest.fn().mockResolvedValue([]),
+      findFirst: jest.fn().mockResolvedValue(null),
     },
   };
   const ejecutarSql = jest.fn();
@@ -481,4 +489,111 @@ test('HU-12: el supervisor no puede modificar el juego de una capacitación publ
   ).rejects.toThrow('capacitación publicada');
   expect(db.juegoRevision.findFirst).not.toHaveBeenCalled();
   expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+});
+
+test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el banco y la asigna al borrador', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const contenidoConEspacio = {
+    ...contenido,
+    espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico bloqueado' }],
+  };
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: contenidoConEspacio,
+  });
+  const creadoEn = new Date('2026-12-22T15:00:00Z');
+  const imagenId = '11111111-1111-4111-8111-111111111111';
+  db.imagenBanco.create.mockResolvedValueOnce({
+    id: imagenId,
+    nombreOriginal: 'tablero.png',
+    descripcion: 'Tablero eléctrico bloqueado',
+    ancho: 960,
+    alto: 720,
+    bytes: 1234,
+    creadoEn,
+  });
+
+  const buffer = await sharp({
+    create: { width: 800, height: 600, channels: 3, background: { r: 20, g: 80, b: 140 } },
+  })
+    .png()
+    .toBuffer();
+
+  const respuesta = await juegos.subirImagenEspacio(
+    admin,
+    'curso',
+    'capsula',
+    'foto-tablero',
+    { buffer, originalname: 'tablero.png' } as Express.Multer.File,
+    {},
+  );
+
+  expect(respuesta).toEqual({
+    espacioId: 'foto-tablero',
+    juegoId: 'capsula',
+    completada: true,
+    imagen: {
+      id: imagenId,
+      url: `/api/imagenes-banco/${imagenId}`,
+      nombreOriginal: 'tablero.png',
+      descripcion: 'Tablero eléctrico bloqueado',
+      formato: 'webp',
+      ancho: 960,
+      alto: 720,
+      bytes: 1234,
+      creadoEn: creadoEn.toISOString(),
+    },
+  });
+  expect(db.imagenBanco.create).toHaveBeenCalledWith(
+    expect.objectContaining({
+      data: expect.objectContaining({
+        empresaId: 'empresa',
+        subidoPorId: 'admin-1',
+        formato: 'webp',
+        ancho: 960,
+        alto: 720,
+      }),
+    }),
+  );
+  expect(db.juegoRevision.update).toHaveBeenCalledWith({
+    where: { id: revisionId },
+    data: {
+      contenido: expect.objectContaining({
+        assets: { 'foto-tablero': `/api/imagenes-banco/${imagenId}` },
+      }),
+    },
+  });
+});
+
+test('HU-31: rechaza subir imagen si el espacio no existe o la revisión está en revisión', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const buffer = await sharp({
+    create: { width: 200, height: 200, channels: 3, background: { r: 10, g: 10, b: 10 } },
+  })
+    .jpeg()
+    .toBuffer();
+  const archivo = { buffer, originalname: 'foto.jpg' } as Express.Multer.File;
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'IN_REVIEW',
+    contenido,
+  });
+  await expect(
+    juegos.subirImagenEspacio(admin, 'curso', 'capsula', 'foto-tablero', archivo, {}),
+  ).rejects.toMatchObject({ status: 409 });
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: { ...contenido, espaciosImagen: [{ id: 'foto-otro', descripcion: 'Otro' }] },
+  });
+  await expect(
+    juegos.subirImagenEspacio(admin, 'curso', 'capsula', 'foto-tablero', archivo, {}),
+  ).rejects.toMatchObject({ status: 404 });
+
+  expect(db.imagenBanco.create).not.toHaveBeenCalled();
 });

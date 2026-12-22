@@ -92,9 +92,32 @@ export interface ImagenSolicitadaJuegoDto {
   juegoId: string
   juegoTitulo: string
   completada: boolean
+  /** HU-31: URL interna de la imagen asignada al espacio cuando `completada` es true. */
+  imagenUrl?: string
 }
 
 export interface ImagenesJuegosDto {
   titulo: string
   imagenes: ImagenSolicitadaJuegoDto[]
+}
+
+/** HU-31: imagen optimizada en WebP almacenada en el banco de la empresa. */
+export interface ImagenBancoDto {
+  id: string
+  url: string
+  nombreOriginal: string
+  descripcion: string | null
+  formato: 'webp'
+  ancho: number
+  alto: number
+  bytes: number
+  creadoEn: string
+}
+
+/** HU-31: respuesta de POST /api/capacitaciones/:cursoId/imagenes-juegos/:juegoId/:espacioId. */
+export interface RespuestaSubidaImagenJuegoDto {
+  espacioId: string
+  juegoId: string
+  imagen: ImagenBancoDto
+  completada: true
 }

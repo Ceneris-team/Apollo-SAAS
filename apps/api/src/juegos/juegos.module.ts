@@ -8,20 +8,68 @@ import {
   ParseUUIDPipe,
   Post,
   Put,
+  StreamableFile,
+  UploadedFile,
+  UseFilters,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { Roles, UsuarioActual, type UsuarioSesion } from '../auth/decoradores';
 import { JuegosService } from './juegos.service';
 import { AiGatewayModule } from '../ai-gateway/ai-gateway.module';
+import { MAX_IMAGEN_JUEGO_BYTES } from './imagenes-banco';
+import { ImagenJuegoSubidaFilter } from './imagen-juego-subida.filter';
+
+const archivoImagenJuego = FileInterceptor('imagen', {
+  limits: { fileSize: MAX_IMAGEN_JUEGO_BYTES, files: 1, fields: 4 },
+});
+const filtroSubidaImagenJuego = new ImagenJuegoSubidaFilter();
 
 @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
 @Controller('capacitaciones/:cursoId/imagenes-juegos')
-class ImagenesJuegosController {
+export class ImagenesJuegosController {
   constructor(private readonly servicio: JuegosService) {}
 
   @Get()
   @Header('Cache-Control', 'private, no-store')
   listar(@UsuarioActual() s: UsuarioSesion, @Param('cursoId', ParseUUIDPipe) cursoId: string) {
     return this.servicio.imagenesDelCurso(s, cursoId);
+  }
+
+  @Post(':juegoId/:espacioId')
+  @UseFilters(filtroSubidaImagenJuego)
+  @UseInterceptors(archivoImagenJuego)
+  subir(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) cursoId: string,
+    @Param('juegoId', ParseUUIDPipe) juegoId: string,
+    @Param('espacioId') espacioId: string,
+    @UploadedFile() archivo?: Express.Multer.File,
+    @Body() cuerpo?: unknown,
+  ) {
+    return this.servicio.subirImagenEspacio(s, cursoId, juegoId, espacioId, archivo, cuerpo);
+  }
+}
+
+@Controller('imagenes-banco')
+export class ImagenesBancoController {
+  constructor(private readonly servicio: JuegosService) {}
+
+  @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
+  @Get()
+  @Header('Cache-Control', 'private, no-store')
+  listar(@UsuarioActual() s: UsuarioSesion) {
+    return this.servicio.listarBancoImagenes(s);
+  }
+
+  @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')
+  @Get(':id')
+  @Header('Content-Type', 'image/webp')
+  @Header('Cache-Control', 'private, max-age=31536000, immutable')
+  @Header('Content-Security-Policy', "default-src 'none'; sandbox")
+  @Header('X-Content-Type-Options', 'nosniff')
+  async obtener(@UsuarioActual() s: UsuarioSesion, @Param('id', ParseUUIDPipe) id: string) {
+    return new StreamableFile(await this.servicio.obtenerImagenBanco(s, id));
   }
 }
 
@@ -158,7 +206,12 @@ class JuegoTrabajadorController {
 
 @Module({
   imports: [AiGatewayModule],
-  controllers: [ImagenesJuegosController, JuegoAutorController, JuegoTrabajadorController],
+  controllers: [
+    ImagenesJuegosController,
+    ImagenesBancoController,
+    JuegoAutorController,
+    JuegoTrabajadorController,
+  ],
   providers: [JuegosService],
 })
 export class JuegosModule {}

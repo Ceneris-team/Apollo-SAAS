@@ -43,6 +43,7 @@ import { IntentosCursoController } from '../mis-capacitaciones/intentos-curso.co
 import { CertificadosController } from '../mis-capacitaciones/cierre-curso.service';
 import { ConfiguracionCertificadoController } from '../certificados/configuracion.controller';
 import { PdfCertificadoController } from '../certificados/pdf.controller';
+import { ImagenesBancoController, ImagenesJuegosController } from '../juegos/juegos.module';
 
 type EntradaMatriz = {
   publico?: true;
@@ -357,6 +358,18 @@ const matriz: Record<string, EntradaMatriz> = {
   'AsignacionesController.guardar': administrador,
   'MatrizPuestosController.listar': administrador,
   'MatrizPuestosController.guardar': administrador,
+  'ImagenesJuegosController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'ImagenesJuegosController.subir': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'ImagenesBancoController.listar': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
+  'ImagenesBancoController.obtener': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'],
+  },
 };
 
 const roles: Rol[] = ['SUPERADMIN', 'ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR'];
@@ -392,6 +405,8 @@ const controladores = [
   CatalogosController,
   AsignacionesController,
   MatrizPuestosController,
+  ImagenesJuegosController,
+  ImagenesBancoController,
 ] satisfies Type<unknown>[];
 
 const rutas = controladores.flatMap((controlador) =>

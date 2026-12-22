@@ -22,7 +22,11 @@ import {
   z,
 } from '@apollo/schemas';
 import { randomUUID } from 'node:crypto';
-import type { ImagenesJuegosDto } from '@apollo/shared/src/dtos/capacitacion.dto';
+import type {
+  ImagenBancoDto,
+  ImagenesJuegosDto,
+  RespuestaSubidaImagenJuegoDto,
+} from '@apollo/shared/src/dtos/capacitacion.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
 import {
   bloquearCursoPublicado,
@@ -36,6 +40,31 @@ import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
 import { avanzarTemporizador, type RespuestaTemporizada } from './temporizador-juego';
+import { parsearRecorteOpcional, procesarImagenJuego } from './imagenes-banco';
+
+const ESPACIO_IMAGEN_ID_REGEX = /^foto-[a-z0-9-]+$/;
+
+function aImagenBancoDto(registro: {
+  id: string;
+  nombreOriginal: string;
+  descripcion: string | null;
+  ancho: number;
+  alto: number;
+  bytes: number;
+  creadoEn: Date;
+}): ImagenBancoDto {
+  return {
+    id: registro.id,
+    url: `/api/imagenes-banco/${registro.id}`,
+    nombreOriginal: registro.nombreOriginal,
+    descripcion: registro.descripcion,
+    formato: 'webp',
+    ancho: registro.ancho,
+    alto: registro.alto,
+    bytes: registro.bytes,
+    creadoEn: registro.creadoEn.toISOString(),
+  };
+}
 
 const intentoSchema = z
   .object({
@@ -103,16 +132,156 @@ export class JuegosService {
         const resultado = gameContractSchema.safeParse(revisionesJuego[0]?.contenido);
         if (!resultado.success) return [];
         const { espaciosImagen = [], assets } = resultado.data;
-        return espaciosImagen.map(({ id, descripcion }) => ({
-          id,
-          descripcion,
-          juegoId,
-          juegoTitulo,
-          completada: !!assets && Object.hasOwn(assets, id),
-        }));
+        return espaciosImagen.map(({ id, descripcion }) => {
+          const completada = !!assets && Object.hasOwn(assets, id);
+          return {
+            id,
+            descripcion,
+            juegoId,
+            juegoTitulo,
+            completada,
+            ...(completada && assets ? { imagenUrl: assets[id] } : {}),
+          };
+        });
       },
     );
     return { titulo: curso.titulo, imagenes };
+  }
+
+  /**
+   * HU-31: sube una imagen (JPG/PNG/WebP <= 10 MB), la recorta (automático o manual),
+   * la optimiza a WebP, la guarda en el banco de la empresa y la asigna al espacio del juego.
+   */
+  async subirImagenEspacio(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    espacioId: string,
+    archivo?: Express.Multer.File,
+    cuerpo?: unknown,
+  ): Promise<RespuestaSubidaImagenJuegoDto> {
+    if (!ESPACIO_IMAGEN_ID_REGEX.test(espacioId)) {
+      throw new BadRequestException('Identificador de espacio de imagen inválido.');
+    }
+    if (!archivo) {
+      throw new BadRequestException('Adjunta una imagen JPG, PNG o WebP.');
+    }
+    const recorte = parsearRecorteOpcional(cuerpo);
+    const procesada = await procesarImagenJuego(archivo, recorte);
+
+    return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const where = { capsulaId, empresaId };
+      const activa = await tx.juegoRevision.findFirst({
+        where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
+      });
+      if (activa?.estado === 'IN_REVIEW') {
+        throw new ConflictException(
+          'La revisión del juego está en revisión. Devuélvela a borrador para asignar imágenes.',
+        );
+      }
+      const base =
+        activa ??
+        (await tx.juegoRevision.findFirst({
+          where: { ...where, estado: 'PUBLISHED' },
+          orderBy: [{ publicadoEn: 'desc' }, { id: 'desc' }],
+        }));
+      if (!base) {
+        throw new NotFoundException('La cápsula aún no tiene un juego configurado.');
+      }
+      const validado = gameContractSchema.safeParse(base.contenido);
+      if (!validado.success) {
+        throw new ConflictException('El contenido del juego no es válido.');
+      }
+      const espacio = (validado.data.espaciosImagen ?? []).find(({ id }) => id === espacioId);
+      if (!espacio) {
+        throw new NotFoundException(
+          'No se encontró el espacio de imagen solicitado en este juego.',
+        );
+      }
+
+      const guardada = await tx.imagenBanco.create({
+        data: {
+          empresaId,
+          subidoPorId: s.id,
+          nombreOriginal: procesada.nombreOriginal,
+          descripcion: espacio.descripcion,
+          formato: procesada.formato,
+          ancho: procesada.ancho,
+          alto: procesada.alto,
+          bytes: procesada.bytes,
+          sha256: procesada.sha256,
+          contenido: procesada.contenido,
+        },
+        select: {
+          id: true,
+          nombreOriginal: true,
+          descripcion: true,
+          ancho: true,
+          alto: true,
+          bytes: true,
+          creadoEn: true,
+        },
+      });
+
+      const imagenDto = aImagenBancoDto(guardada);
+      const nuevoContenido = {
+        ...validado.data,
+        assets: {
+          ...(validado.data.assets ?? {}),
+          [espacioId]: imagenDto.url,
+        },
+      };
+
+      if (activa) {
+        await tx.juegoRevision.update({
+          where: { id: activa.id },
+          data: { contenido: nuevoContenido as Prisma.InputJsonValue },
+        });
+      } else {
+        await tx.juegoRevision.create({
+          data: {
+            ...where,
+            estado: 'DRAFT',
+            contenido: nuevoContenido as Prisma.InputJsonValue,
+          },
+        });
+      }
+
+      return {
+        espacioId,
+        juegoId: capsulaId,
+        imagen: imagenDto,
+        completada: true as const,
+      };
+    });
+  }
+
+  async listarBancoImagenes(s: UsuarioSesion): Promise<ImagenBancoDto[]> {
+    if (!s.empresaId) throw new ForbiddenException();
+    const registros = await this.prisma.imagenBanco.findMany({
+      where: { empresaId: s.empresaId },
+      orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
+      select: {
+        id: true,
+        nombreOriginal: true,
+        descripcion: true,
+        ancho: true,
+        alto: true,
+        bytes: true,
+        creadoEn: true,
+      },
+    });
+    return registros.map(aImagenBancoDto);
+  }
+
+  async obtenerImagenBanco(s: UsuarioSesion, imagenId: string): Promise<Buffer> {
+    if (!s.empresaId) throw new ForbiddenException();
+    const registro = await this.prisma.imagenBanco.findFirst({
+      where: { id: imagenId, empresaId: s.empresaId },
+      select: { contenido: true },
+    });
+    if (!registro) throw new NotFoundException('No se encontró la imagen solicitada.');
+    return Buffer.from(registro.contenido);
   }
 
   private async capsulaAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {

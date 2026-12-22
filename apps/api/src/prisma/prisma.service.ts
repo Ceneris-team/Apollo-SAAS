@@ -69,6 +69,8 @@ export const DELEGATES = new Set([
   'firmanteCertificado',
   'imagenFirma',
   'sesionJuegoTemporizado',
+  // HU-31: banco de imágenes de la empresa para juegos (RLS por empresa).
+  'imagenBanco',
 ]);
 
 const QUERY_OPERATIONS = new Set([
