@@ -2,6 +2,9 @@ import type { UsuarioSesion } from '../auth/decoradores';
 import { BadRequestException } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service';
 import { JuegosService } from './juegos.service';
+import { cursoDemoBloqueo } from '../scripts/curso-demo-bloqueo.fixture';
+import { validarJuegoAutor, publicEvaluationContent, evaluateGame } from '@apollo/schemas';
+import { elementosJuego } from '../capacitaciones/pesos-nota';
 
 const revisionId = '69af8e4b-ed35-4f44-8711-7723767a0e95';
 const clave = '8d98d8cf-15b5-4131-a6ba-f34f00e0d53c';
@@ -157,6 +160,71 @@ test('entrega solo la proyección pública de una revisión publicada y asignada
       where: { capsulaId: 'capsula', empresaId: 'empresa', estado: 'PUBLISHED' },
     }),
   );
+});
+
+test('DEF-5013: abre y califica el escenario publicado 1.0 sin consecuencias, con su explicación original', async () => {
+  const { servicio: juegos, db, intentoJuego } = servicio();
+  const historico = {
+    templateId: 'decision_scenario',
+    version: '1.0',
+    config: { pointsPerHit: 2, passingScore: 2, requireCompletion: true },
+    data: {
+      opciones: [
+        { id: 'a', texto: 'Avisar' },
+        { id: 'b', texto: 'Ignorar' },
+      ],
+      items: [
+        {
+          id: 'i',
+          texto: 'Salida bloqueada',
+          opcionesIds: ['a', 'b'],
+          correctaId: 'a',
+          explanation: 'Avisa al responsable.',
+        },
+      ],
+    },
+  };
+  db.juegoRevision.findFirst.mockResolvedValue({ id: revisionId, contenido: historico });
+  const abierto = await juegos.jugar(sesion, 'curso', 'capsula');
+  expect(abierto.payload).toMatchObject({ version: '1.0' });
+  expect(JSON.stringify(abierto.payload)).not.toContain('correctaId');
+  const intento = await juegos.terminar(sesion, 'curso', 'capsula', {
+    revisionId,
+    clave,
+    answer: [{ itemId: 'i', opcionId: 'b' }],
+  });
+  expect(intento.resultado).toMatchObject({
+    score: 0,
+    maxScore: 2,
+    review: [{ explanation: 'Avisa al responsable.' }],
+  });
+  expect(intentoJuego.createMany).toHaveBeenCalledTimes(1);
+  expect(elementosJuego(historico)).toBe(1);
+  db.juegoRevision.findFirst.mockResolvedValue({
+    id: revisionId,
+    contenido: { ...historico, version: '1.1' },
+  });
+  await expect(juegos.jugar(sesion, 'curso', 'capsula')).rejects.toMatchObject({
+    status: 400,
+    message: expect.stringContaining('Informa a tu administrador o supervisor'),
+  });
+});
+
+test('DEF-5013: todos los juegos del seed cumplen la autoría y se pueden abrir y calificar', () => {
+  for (const capsula of cursoDemoBloqueo.capsulas) {
+    if (!('juego' in capsula) || !capsula.juego) continue;
+    const juego = validarJuegoAutor(capsula.juego);
+    expect(publicEvaluationContent(juego)).toBeDefined();
+    if (juego.templateId === 'decision_scenario') {
+      expect(juego.version).toBe('1.1');
+      expect(
+        evaluateGame(
+          juego,
+          juego.data.items.map((item) => ({ itemId: item.id, opcionId: item.correctaId })),
+        ).passed,
+      ).toBe(true);
+    }
+  }
 });
 
 test.each([2, 11])(

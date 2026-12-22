@@ -131,6 +131,7 @@ test('HU-27: muestra el editor visual y genera un escenario', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Guardar borrador' }))
   await waitFor(() => expect(juegoFetch).toHaveBeenCalledTimes(3))
   const cuerpo = JSON.parse(vi.mocked(juegoFetch).mock.calls[2][1]!.body as string)
+  expect(cuerpo.version).toBe('1.1')
   expect(cuerpo.data.items[0].texto).toBe('La alarma indica una fuga.')
   expect(cuerpo.data.opciones[0].consecuencia).toBe('Se evita la exposición.')
 })

@@ -59,6 +59,7 @@ export function nuevoJuego(templateId: PlantillaJuego): JuegoDraft {
   return {
     ...base,
     templateId,
+    version: templateId === 'decision_scenario' ? '1.1' : '1.0',
     data: { opciones, items, ...(templateId === 'true_false' ? { segundos: 20 } : {}) },
   }
 }
@@ -118,7 +119,10 @@ export function leerJuegoDraft(contenido: unknown): JuegoDraft {
     }
   }
   const base = gameContractSchema.parse(contenido)
-  if (base.version !== '1.0')
+  if (
+    base.version !== '1.0' &&
+    !(base.templateId === 'decision_scenario' && base.version === '1.1')
+  )
     throw new Error('Esta versión del juego no tiene un editor compatible.')
   if (base.templateId === 'drag_drop_blocks')
     return {
@@ -147,7 +151,7 @@ export function leerJuegoDraft(contenido: unknown): JuegoDraft {
   return {
     ...base,
     templateId,
-    version: '1.0',
+    version: templateId === 'decision_scenario' ? '1.1' : '1.0',
     data: z
       .object({
         opciones: z.array(elemento),

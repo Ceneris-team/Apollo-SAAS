@@ -24,6 +24,7 @@ export function Decisiones(props: TemplateProps) {
 
 function SeleccionPasos({
   templateId,
+  version = '1.0',
   data,
   assets,
   config,
@@ -34,7 +35,7 @@ function SeleccionPasos({
 }: TemplateProps & { templateId: SeleccionPublica['templateId'] }) {
   const actividad = seleccionPublicaSchema.parse({
     templateId,
-    version: '1.0',
+    version,
     data,
     assets,
     config,

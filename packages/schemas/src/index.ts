@@ -115,7 +115,11 @@ const juegoPropuestoSchema = z.unknown().transform((contenido, ctx) => {
     return z.NEVER
   }
   const validado = esquema.safeParse(contenido)
-  if (validado.success) return validado.data
+  if (validado.success) {
+    return validado.data.templateId === 'decision_scenario'
+      ? { ...validado.data, version: '1.1' }
+      : validado.data
+  }
   for (const issue of validado.error.issues) ctx.addIssue(issue)
   return z.NEVER
 })

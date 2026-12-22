@@ -11,6 +11,7 @@ import {
   formatearErrorZod,
   gameContractSchema,
   normalizeEvaluationContent,
+  normalizePlayableEvaluationContent,
   validarPuntajeJuego,
   validarJuegoAutor,
   orderGame,
@@ -49,6 +50,17 @@ function entrada<T>(parse: () => T): T {
   } catch (error) {
     if (!(error instanceof z.ZodError)) throw error;
     throw new BadRequestException(formatearErrorZod(error));
+  }
+}
+
+function contenidoTrabajador<T>(parse: () => T): T {
+  try {
+    return parse();
+  } catch (error) {
+    if (!(error instanceof z.ZodError)) throw error;
+    throw new BadRequestException(
+      'Este juego no está disponible porque su contenido necesita una corrección. Informa a tu administrador o supervisor. Tu progreso anterior se conserva.',
+    );
   }
 }
 
@@ -246,7 +258,7 @@ export class JuegosService {
         {
           role: 'system' as const,
           content:
-            'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.0, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
+            'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.1, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
         },
         {
           role: 'user' as const,
@@ -360,7 +372,7 @@ export class JuegosService {
       capsulaId,
       desde,
     );
-    const payload = entrada(() =>
+    const payload = contenidoTrabajador(() =>
       publicEvaluationContent(gameContractSchema.parse(revision.contenido)),
     );
     if (payload.templateId === 'true_false') {
@@ -542,7 +554,9 @@ export class JuegosService {
       where: { id: revisionId, capsulaId, empresaId: capsula.empresaId, estado: 'PUBLISHED' },
     });
     if (!revision) throw new NotFoundException('No se encontró la revisión publicada.');
-    const contenido = entrada(() => gameContractSchema.parse(revision.contenido));
+    const contenido = contenidoTrabajador(() =>
+      normalizePlayableEvaluationContent(revision.contenido),
+    );
     const resultadoNormal =
       contenido.templateId === 'true_false' ? null : entrada(() => evaluateGame(contenido, answer));
     const identidad = { usuarioId: s.id, revisionId, clave };

@@ -6,7 +6,7 @@ import { GENERAR_EXAMEN, PropuestaIaService } from './propuesta-ia.service';
 import type { ContenidoIaService } from './contenido-ia.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 import { salidaEjemplo } from './propuesta-ia.ejemplos';
-import { propuestaCursoIaSchema } from '@apollo/schemas';
+import { propuestaCursoIaSchema, validarJuegoAutor } from '@apollo/schemas';
 
 function escenario(ejemplo: EjemploPropuestaIa) {
   const ficha = {
@@ -163,6 +163,14 @@ test('el examen de prueba pasa el mismo worker sin usar el proveedor', async () 
     'true_false',
     'decision_scenario',
   ]);
+  for (const { contenido } of propuesta.juegos) {
+    expect(() => validarJuegoAutor(contenido)).not.toThrow();
+  }
+  expect(
+    JSON.parse(previa.json).juegos.find(
+      ({ contenido }) => contenido.templateId === 'decision_scenario',
+    ).contenido.version,
+  ).toBe('1.1');
   expect(tx.capacitacion.create).not.toHaveBeenCalled();
   db.trabajoAsync.findFirst.mockResolvedValue({ payload });
   await ejecutar();

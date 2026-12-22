@@ -16,6 +16,7 @@ const examples = {
     },
   }),
   documento: normalizeEvaluationContent(fixtures.documento),
+  escenario: normalizeEvaluationContent(fixtures.escenario),
   parejas: normalizeEvaluationContent({
     templateId: 'match_pairs',
     version: '1.0',
@@ -68,6 +69,7 @@ export default function PracticaMotorPage() {
           <option value="orden">Ordenar bloques</option>
           <option value="documento">Visor de PDF</option>
           <option value="parejas">Emparejar con íconos</option>
+          <option value="escenario">Escenario de decisión</option>
         </select>
       </label>
       <GameEngine

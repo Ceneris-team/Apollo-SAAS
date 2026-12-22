@@ -1,4 +1,4 @@
-import { normalizeEvaluationContent, z } from '@apollo/schemas';
+import { normalizePlayableEvaluationContent, z } from '@apollo/schemas';
 import type { RedondeoNota } from '../generated/prisma/enums';
 
 /** HU-52: clave de la evaluación final (preguntas del banco sin cápsula). */
@@ -26,7 +26,7 @@ interface CapsulaActividad {
 /** Elementos calificables del juego; 0 si no califica (visor de documento) o aún no es válido. */
 export function elementosJuego(contenido: unknown) {
   try {
-    const juego = normalizeEvaluationContent(contenido);
+    const juego = normalizePlayableEvaluationContent(contenido);
     if (juego.templateId === 'document_viewer') return 0;
     return 'steps' in juego.data ? juego.data.steps.length : juego.data.items.length;
   } catch (error) {
