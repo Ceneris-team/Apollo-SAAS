@@ -143,4 +143,70 @@ describe('HU-31 · CargaImagenEspacio', () => {
       'La revisión del juego está en revisión.',
     )
   })
+
+  it('CA-02: recorta automáticamente imágenes de otra proporción y envía el ajuste manual al guardar', async () => {
+    const user = userEvent.setup()
+    const onSubidaExitosa = vi.fn()
+    vi.mocked(subirImagenEspacioApi).mockResolvedValue({
+      espacioId: 'foto-tablero',
+      juegoId: 'juego-1',
+      completada: true,
+      imagen: {
+        id: 'img-2',
+        url: '/api/imagenes-banco/img-2',
+        nombreOriginal: 'panoramica.jpg',
+        descripcion: 'Tablero panorámico',
+        formato: 'webp',
+        ancho: 960,
+        alto: 720,
+        bytes: 3200,
+        creadoEn: '2026-12-22T16:00:00.000Z',
+      },
+    })
+
+    render(
+      <CargaImagenEspacio
+        cursoId="curso-1"
+        juegoId="juego-1"
+        espacioId="foto-tablero"
+        descripcion="Tablero panorámico"
+        completada={false}
+        onSubidaExitosa={onSubidaExitosa}
+      />,
+    )
+
+    const input = screen.getByLabelText('Seleccionar imagen para Tablero panorámico')
+    const archivo = new File([new Uint8Array([1, 2, 3, 4])], 'panoramica.jpg', {
+      type: 'image/jpeg',
+    })
+    await user.upload(input, archivo)
+
+    const img = screen.getByRole('img', { name: 'Tablero panorámico' })
+    Object.defineProperty(img, 'naturalWidth', { value: 1600, configurable: true })
+    Object.defineProperty(img, 'naturalHeight', { value: 600, configurable: true })
+    fireEvent.load(img)
+
+    expect(
+      screen.getByText(/tiene otra proporción y se recortó automáticamente a 4:3/i),
+    ).toBeTruthy()
+
+    const sliderX = screen.getByLabelText('Posición horizontal')
+    fireEvent.change(sliderX, { target: { value: '1' } })
+
+    const sliderZoom = screen.getByLabelText('Zoom')
+    fireEvent.change(sliderZoom, { target: { value: '2' } })
+
+    expect(screen.getByRole('button', { name: 'Restablecer recorte' })).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: 'Guardar imagen' }))
+
+    await waitFor(() => expect(onSubidaExitosa).toHaveBeenCalledTimes(1))
+    expect(subirImagenEspacioApi).toHaveBeenCalledWith({
+      cursoId: 'curso-1',
+      juegoId: 'juego-1',
+      espacioId: 'foto-tablero',
+      archivo,
+      recorte: { x: 0.75, y: 0.25, ancho: 0.25, alto: 0.5 },
+    })
+  })
 })

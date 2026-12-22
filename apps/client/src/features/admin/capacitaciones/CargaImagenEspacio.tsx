@@ -1,15 +1,26 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent, type DragEvent } from 'react'
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type DragEvent,
+  type SyntheticEvent,
+} from 'react'
 import { ImagePlus, Upload } from 'lucide-react'
 import type { RespuestaSubidaImagenJuegoDto } from '@apollo/shared/src/dtos/capacitacion.dto'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { cn } from '../../../shared/lib/cn'
+import { EditorRecorteImagen, type EstadoAjusteRecorte } from './EditorRecorteImagen'
 import {
   ACCEPT_IMAGEN_JUEGO,
   AVISO_ROSTROS_IMAGEN,
   subirImagenEspacioApi,
   validarArchivoImagenJuego,
 } from './imagenesJuegosApi'
+import { calcularRecorteAjustado, estiloImagenEnMarco } from './recorteImagen'
 
 export interface CargaImagenEspacioProps {
   cursoId: string
@@ -19,6 +30,12 @@ export interface CargaImagenEspacioProps {
   completada: boolean
   imagenUrl?: string
   onSubidaExitosa: (respuesta: RespuestaSubidaImagenJuegoDto) => void
+}
+
+const AJUSTE_INICIAL: EstadoAjusteRecorte = {
+  zoom: 1,
+  desplazamientoX: 0.5,
+  desplazamientoY: 0.5,
 }
 
 function formatearPeso(bytes: number): string {
@@ -39,6 +56,8 @@ export function CargaImagenEspacio({
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [archivo, setArchivo] = useState<File | null>(null)
   const [vistaPrevia, setVistaPrevia] = useState<string | null>(null)
+  const [dimensiones, setDimensiones] = useState<{ width: number; height: number } | null>(null)
+  const [ajuste, setAjuste] = useState<EstadoAjusteRecorte>(AJUSTE_INICIAL)
   const [arrastrando, setArrastrando] = useState(false)
   const [subiendo, setSubiendo] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -46,12 +65,27 @@ export function CargaImagenEspacio({
   useEffect(() => {
     if (!archivo) {
       setVistaPrevia(null)
+      setDimensiones(null)
+      setAjuste(AJUSTE_INICIAL)
       return
     }
     const url = URL.createObjectURL(archivo)
     setVistaPrevia(url)
+    setDimensiones(null)
+    setAjuste(AJUSTE_INICIAL)
     return () => URL.revokeObjectURL(url)
   }, [archivo])
+
+  const recorte = useMemo(() => {
+    if (!dimensiones) return undefined
+    return calcularRecorteAjustado(
+      dimensiones.width,
+      dimensiones.height,
+      ajuste.zoom,
+      ajuste.desplazamientoX,
+      ajuste.desplazamientoY,
+    )
+  }, [dimensiones, ajuste])
 
   function procesarSeleccion(candidato: File | null | undefined) {
     if (!candidato) return
@@ -87,6 +121,14 @@ export function CargaImagenEspacio({
     procesarSeleccion(evento.dataTransfer.files?.[0])
   }
 
+  function alCargarVistaPrevia(evento: SyntheticEvent<HTMLImageElement>) {
+    if (!vistaPrevia) return
+    const img = evento.currentTarget
+    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+      setDimensiones({ width: img.naturalWidth, height: img.naturalHeight })
+    }
+  }
+
   function cancelarSeleccion() {
     setArchivo(null)
     setError(null)
@@ -102,6 +144,7 @@ export function CargaImagenEspacio({
         juegoId,
         espacioId,
         archivo,
+        ...(recorte ? { recorte } : {}),
       })
       setArchivo(null)
       onSubidaExitosa(respuesta)
@@ -127,9 +170,15 @@ export function CargaImagenEspacio({
             : 'border-ds-border bg-ds-surface-subtle/40',
         )}
       >
-        <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-ds-control border border-ds-border bg-ds-surface sm:w-40">
+        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-ds-control border border-ds-border bg-ds-surface sm:w-40">
           {urlMostrada ? (
-            <img src={urlMostrada} alt={descripcion} className="size-full object-cover" />
+            <img
+              src={urlMostrada}
+              alt={descripcion}
+              onLoad={alCargarVistaPrevia}
+              style={vistaPrevia && recorte ? estiloImagenEnMarco(recorte) : undefined}
+              className={vistaPrevia && recorte ? 'absolute max-w-none' : 'size-full object-cover'}
+            />
           ) : (
             <div className="flex size-full flex-col items-center justify-center gap-1 text-ds-text-secondary">
               <ImagePlus aria-hidden className="size-5" />
@@ -159,8 +208,8 @@ export function CargaImagenEspacio({
                 </span>
               </p>
               <p className="text-xs text-ds-text-secondary">
-                Se recortará automáticamente a proporción 4:3 y se guardará optimizada en WebP en el
-                banco de la empresa.
+                Se recortará a proporción 4:3 y se guardará optimizada en WebP en el banco de la
+                empresa.
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button type="button" disabled={subiendo} onClick={() => void guardarImagen()}>
@@ -205,6 +254,19 @@ export function CargaImagenEspacio({
           )}
         </div>
       </div>
+
+      {archivo && vistaPrevia && dimensiones && recorte && (
+        <EditorRecorteImagen
+          src={vistaPrevia}
+          alt={`Recorte de ${descripcion}`}
+          dimensiones={dimensiones}
+          recorte={recorte}
+          ajuste={ajuste}
+          deshabilitado={subiendo}
+          onChange={setAjuste}
+          onRestablecer={() => setAjuste(AJUSTE_INICIAL)}
+        />
+      )}
 
       {error && <Alerta>{error}</Alerta>}
     </div>
