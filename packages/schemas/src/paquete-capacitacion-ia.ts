@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { TextoSchema } from './comun.js'
 import { PreguntaSchema } from './contenido.js'
+import { espaciosImagenJuegoSchema } from './juegos/gameContract.schema.js'
 
 const rangoVideo = z
   .object({
@@ -53,6 +54,7 @@ export const JuegoSugeridoIaSchema = z
   .object({
     titulo: TextoSchema.max(120),
     descripcion: TextoSchema.max(1000),
+    espaciosImagen: espaciosImagenJuegoSchema.optional(),
     pasos: z
       .array(
         z

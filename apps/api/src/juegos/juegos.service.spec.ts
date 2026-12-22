@@ -361,6 +361,9 @@ test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
       JSON.stringify({
         templateId: 'decision_scenario',
         version: '1.0',
+        espaciosImagen: [
+          { id: 'foto-1', descripcion: 'Foto de un enchufe dañado para ilustrar la situación.' },
+        ],
         config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
         data: {
           opciones: [
@@ -393,7 +396,17 @@ test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
       capacitacionId: 'curso',
     }),
   );
-  expect(db.juegoRevision.updateManyAndReturn).toHaveBeenCalled();
+  expect(db.juegoRevision.updateManyAndReturn).toHaveBeenCalledWith(
+    expect.objectContaining({
+      data: {
+        contenido: expect.objectContaining({
+          espaciosImagen: [
+            { id: 'foto-1', descripcion: 'Foto de un enchufe dañado para ilustrar la situación.' },
+          ],
+        }),
+      },
+    }),
+  );
 });
 
 test('abre en vista previa una revisión publicada cuando no queda un borrador activo', async () => {

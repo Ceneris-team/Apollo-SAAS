@@ -1,19 +1,27 @@
 import type { ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { BarChart3, CircleHelp, Eye, FileUp, Layers, Percent, Settings } from 'lucide-react'
+import { BarChart3, CircleHelp, Eye, FileUp, Image, Layers, Percent, Settings } from 'lucide-react'
 import { TituloPagina } from '../../../shared/components/layout/TituloPagina'
 import { cn } from '../../../shared/lib/cn'
 import { abrirEnAplicacion } from '../../../shared/lib/navegacion'
 import { resultadosCursoConsulta, revisionCursoConsulta } from './revisionCursoConsultas'
 
 export type SeccionCapacitacion =
-  'materiales' | 'capsulas' | 'preguntas' | 'nota' | 'recorrido' | 'resultados' | 'revision'
+  | 'materiales'
+  | 'capsulas'
+  | 'imagenes'
+  | 'preguntas'
+  | 'nota'
+  | 'recorrido'
+  | 'resultados'
+  | 'revision'
 const clasePestana =
   'inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors'
 
 const SECCIONES: { id: SeccionCapacitacion; etiqueta: string; icono: typeof FileUp }[] = [
   { id: 'materiales', etiqueta: 'Material', icono: FileUp },
   { id: 'capsulas', etiqueta: 'Cápsulas', icono: Layers },
+  { id: 'imagenes', etiqueta: 'Imágenes', icono: Image },
   { id: 'preguntas', etiqueta: 'Preguntas', icono: CircleHelp },
   { id: 'nota', etiqueta: 'Nota', icono: Percent },
   { id: 'recorrido', etiqueta: 'Recorrido', icono: Eye },

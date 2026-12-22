@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import { CapsulaTeoriaSchema } from './contenido.js'
-import { gameTemplateReferenceSchema, getEvaluationSchema } from './juegos/index.js'
+import {
+  gameTemplateReferenceSchema,
+  getEvaluationSchema,
+  validarEspaciosImagenPendientes,
+} from './juegos/index.js'
 
 export const jobMessageSchema = z
   .object({
@@ -116,6 +120,7 @@ const juegoPropuestoSchema = z.unknown().transform((contenido, ctx) => {
   }
   const validado = esquema.safeParse(contenido)
   if (validado.success) {
+    validarEspaciosImagenPendientes(validado.data, ctx)
     return validado.data.templateId === 'decision_scenario'
       ? { ...validado.data, version: '1.1' }
       : validado.data
