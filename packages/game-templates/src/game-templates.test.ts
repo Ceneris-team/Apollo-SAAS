@@ -7,7 +7,17 @@ test('expone los seis contratos del motor con identificadores y versiones única
 
   assert.equal(ids.length, 6)
   assert.equal(new Set(ids).size, ids.length)
-  assert.ok(gameTemplates.every((template) => template.version === '1.0'))
+  assert.deepEqual(
+    new Set(ids),
+    new Set([
+      'drag_drop_blocks:1.0',
+      'document_viewer:1.0',
+      'classify_blocks:1.0',
+      'match_pairs:1.0',
+      'true_false:1.0',
+      'decision_scenario:1.1',
+    ]),
+  )
 })
 
 test('aplica el umbral sin perder precisión decimal y respeta la finalización', () => {
