@@ -6,7 +6,11 @@ import type { ReactNode } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { CapacitacionesPage } from './CapacitacionesPage'
 
-const { apiFetch } = vi.hoisted(() => ({ apiFetch: vi.fn() }))
+const { apiFetch, notify } = vi.hoisted(() => ({
+  apiFetch: vi.fn(),
+  notify: { success: vi.fn(), error: vi.fn() },
+}))
+vi.mock('../../../shared/lib/toast', () => ({ notify }))
 vi.mock('../../../shared/lib/sesion', () => ({
   apiFetch,
   obtenerUsuarioSesion: () => ({ role: 'ADMINISTRADOR_EMPRESA', id: 'admin', tenantId: 'empresa' }),
@@ -20,6 +24,8 @@ afterEach(() => {
   cleanup()
   sessionStorage.clear()
   apiFetch.mockReset()
+  notify.success.mockReset()
+  notify.error.mockReset()
 })
 
 test('muestra la salida cruda antes de confirmar y envía solo el identificador al worker', async () => {
@@ -51,10 +57,53 @@ test('muestra la salida cruda antes de confirmar y envía solo el identificador 
   )
   fireEvent.click(screen.getByRole('button', { name: 'Validar y crear borrador' }))
   expect(await screen.findByText('Salida inválida')).toBeTruthy()
+  expect(notify.error).toHaveBeenCalledWith(
+    'La propuesta no pasó la validación',
+    expect.objectContaining({ message: 'Salida inválida' }),
+  )
   expect(apiFetch).toHaveBeenCalledWith(
     '/api/capacitaciones/propuestas-ia',
     expect.objectContaining({ method: 'POST', body: JSON.stringify({ vistaPreviaId: 'previa' }) }),
   )
+})
+
+test('muestra el JSON fallido y abre una nueva salida corregida; notifica la validación final', async () => {
+  sessionStorage.setItem('apollo-propuesta-ia:empresa:admin', 'fallida')
+  apiFetch.mockImplementation(async (ruta: string) => {
+    if (ruta.endsWith('/fallida/corregir'))
+      return Response.json({ id: 'corregida', json: '{"ficha":"nueva"}' })
+    if (ruta.endsWith('/fallida'))
+      return Response.json({
+        id: 'fallida',
+        paso: 'FALLIDO',
+        informe: [{ intento: 2, errores: [{ ruta: 'ficha', mensaje: 'Completa la ficha' }] }],
+        json: '{"ficha":null}',
+        origen: 'IA',
+      })
+    if (ruta.endsWith('/propuestas-ia')) return Response.json({ id: 'corregida' })
+    if (ruta.endsWith('/corregida'))
+      return Response.json({ id: 'corregida', paso: 'COMPLETO', informe: [], cursoId: 'curso' })
+    return Response.json([])
+  })
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <CapacitacionesPage asistida />
+    </QueryClientProvider>,
+  )
+  fireEvent.click(await screen.findByText('Ver JSON generado'))
+  expect(screen.getByText('{"ficha":null}')).toBeTruthy()
+  fireEvent.change(screen.getByLabelText('Instrucciones adicionales para la IA (opcional)'), {
+    target: { value: 'Ajusta el objetivo' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Corregir con IA' }))
+  expect(await screen.findByText('{"ficha":"nueva"}')).toBeTruthy()
+  expect(apiFetch).toHaveBeenCalledWith(
+    '/api/capacitaciones/propuestas-ia/fallida/corregir',
+    expect.objectContaining({ body: JSON.stringify({ instrucciones: 'Ajusta el objetivo' }) }),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Validar y crear borrador' }))
+  expect(await screen.findByText('Validación aprobada · Borrador creado')).toBeTruthy()
+  expect(notify.success).toHaveBeenCalledWith('Validación aprobada', expect.any(String))
 })
 
 test('carga el examen de prueba sin pedir un tema', async () => {
