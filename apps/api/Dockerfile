@@ -66,6 +66,9 @@ WORKDIR /repo/apps/api
 COPY --from=build /repo/apps/api/package.json ./
 COPY --from=build /repo/apps/api/dist ./dist
 COPY --from=build /repo/apps/api/scripts/inspeccionar-material.cjs ./scripts/
+# inspeccionar-material.cjs lo requiere en tiempo de ejecucion; sin el, la
+# verificacion de cada material falla con MODULE_NOT_FOUND.
+COPY --from=build /repo/apps/api/scripts/inspeccion-por-partes.cjs ./scripts/
 COPY --from=build /repo/apps/api/scripts/renderizar-diapositivas.mjs ./scripts/
 RUN mkdir uploads && chown node:node uploads
 

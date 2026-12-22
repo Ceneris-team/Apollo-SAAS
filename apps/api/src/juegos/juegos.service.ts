@@ -18,9 +18,11 @@ import {
   generarValidado,
   seleccionSchema,
   seleccionPublicaSchema,
+  validarEspaciosImagenPendientes,
   z,
 } from '@apollo/schemas';
 import { randomUUID } from 'node:crypto';
+import type { ImagenesJuegosDto } from '@apollo/shared/src/dtos/capacitacion.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
 import {
   bloquearCursoPublicado,
@@ -32,6 +34,7 @@ import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service';
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
+import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
 import { avanzarTemporizador, type RespuestaTemporizada } from './temporizador-juego';
 
 const intentoSchema = z
@@ -71,6 +74,46 @@ export class JuegosService {
     private readonly prisma: PrismaService,
     private readonly ai?: AiGatewayService,
   ) {}
+
+  async imagenesDelCurso(s: UsuarioSesion, cursoId: string): Promise<ImagenesJuegosDto> {
+    const curso = await this.prisma.capacitacion.findFirst({
+      where: filtroCapacitacion(s, cursoId),
+      select: {
+        titulo: true,
+        capsulas: {
+          where: { tipo: 'JUEGO' },
+          orderBy: [{ orden: 'asc' }, { id: 'asc' }],
+          select: {
+            id: true,
+            titulo: true,
+            revisionesJuego: {
+              // El enum ordena DRAFT e IN_REVIEW antes de PUBLISHED.
+              orderBy: [{ estado: 'asc' }, { publicadoEn: 'desc' }, { id: 'desc' }],
+              take: 1,
+              select: { contenido: true },
+            },
+          },
+        },
+      },
+    });
+    if (!curso) throw new NotFoundException('No se encontró la capacitación.');
+
+    const imagenes = curso.capsulas.flatMap(
+      ({ id: juegoId, titulo: juegoTitulo, revisionesJuego }) => {
+        const resultado = gameContractSchema.safeParse(revisionesJuego[0]?.contenido);
+        if (!resultado.success) return [];
+        const { espaciosImagen = [], assets } = resultado.data;
+        return espaciosImagen.map(({ id, descripcion }) => ({
+          id,
+          descripcion,
+          juegoId,
+          juegoTitulo,
+          completada: !!assets && Object.hasOwn(assets, id),
+        }));
+      },
+    );
+    return { titulo: curso.titulo, imagenes };
+  }
 
   private async capsulaAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {
     const capsula = await this.prisma.capsula.findFirst({
@@ -241,12 +284,15 @@ export class JuegosService {
     });
     if (!curso) throw new NotFoundException('No se encontró la capacitación.');
 
-    const contenido = await generarValidado(seleccionSchema, async (correcciones) => {
+    const esquema = seleccionSchema.superRefine(validarEspaciosImagenPendientes);
+    const contenido = await generarValidado(esquema, async (correcciones) => {
       const messages = [
         {
           role: 'system' as const,
-          content:
+          content: [
             'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.0, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
+            `Agrega espaciosImagen al mismo nivel que data. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
+          ].join(' '),
         },
         {
           role: 'user' as const,

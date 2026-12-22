@@ -86,3 +86,15 @@ export interface CambioMatrizPuestosDto {
   obligatoria: boolean
   fechaLimite?: string | null
 }
+export interface ImagenSolicitadaJuegoDto {
+  id: string
+  descripcion: string
+  juegoId: string
+  juegoTitulo: string
+  completada: boolean
+}
+
+export interface ImagenesJuegosDto {
+  titulo: string
+  imagenes: ImagenSolicitadaJuegoDto[]
+}
