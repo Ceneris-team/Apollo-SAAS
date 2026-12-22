@@ -1,0 +1,4 @@
+// QA APO-638 · smoke (API, sesión, catálogo) y sanity (alta válida, alta sin cargo).
+const a=require('node:assert/strict'),L=require('./lib.cjs')
+;(async()=>{const api=await fetch(L.API+'/'),c=await L.pedir('admin.a','GET','/firmas');console.log('SMOKE API',api.status,'· sesión y catálogo',c.status,'· firmantes',c.cuerpo.length);a.equal(api.status,200);a.equal(c.status,200)
+const r=await L.crear('admin.a','Sanity QA','Gerente');console.log('SANITY alta válida',r.status);a.equal(r.status,201);const n=await L.crear('admin.a','Sin cargo','');console.log('SANITY sin cargo',n.status,n.cuerpo.message);a.equal(n.status,400);const d=await L.pedir('admin.a','DELETE','/firmas/'+r.cuerpo.id);console.log('SANITY eliminar',d.status);a.equal(d.status,204)})().catch(e=>{console.error(e);process.exit(1)})

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">28 passed, 32 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;..&#x2F;03_Evidencias&#x2F;HU56&#x2F;APO-638-b9a9f0d&#x2F;jest-stare-api-real&#x2F;&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 4,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 28,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 32,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1797957067779,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;assertionResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-181 · CP-574: campo adicional&quot;
+          ],
+          &quot;duration&quot;: 251,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-181 · CP-574: campo adicional POST &#x2F;firmas con «rol» de más: 400 en español y no guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con «rol» de más: 400 en español y no guarda&quot;,
+          &quot;startAt&quot;: 1797957070285
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-181 · CP-574: campo adicional&quot;
+          ],
+          &quot;duration&quot;: 89,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-181 · CP-574: campo adicional PATCH &#x2F;firmas&#x2F;:id con «rol» de más: 400 en español y no guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con «rol» de más: 400 en español y no guarda&quot;,
+          &quot;startAt&quot;: 1797957070540
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-181 · CP-574: campo adicional&quot;
+          ],
+          &quot;duration&quot;: 48,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-181 · CP-574: campo adicional PATCH rechazado no cambia el nombre ni el cargo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH rechazado no cambia el nombre ni el cargo&quot;,
+          &quot;startAt&quot;: 1797957070630
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-181 · CP-574: campo adicional&quot;
+          ],
+          &quot;duration&quot;: 444,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-181 · CP-574: campo adicional Como Superadministrador también responde en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Como Superadministrador también responde en español&quot;,
+          &quot;startAt&quot;: 1797957070678
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 83,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español POST &#x2F;firmas con dos archivos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con dos archivos&quot;,
+          &quot;startAt&quot;: 1797957071122
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 92,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español POST &#x2F;firmas con el archivo en otro campo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con el archivo en otro campo&quot;,
+          &quot;startAt&quot;: 1797957071205
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 109,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español POST &#x2F;firmas con imagen de más de 2 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con imagen de más de 2 MB&quot;,
+          &quot;startAt&quot;: 1797957071297
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 142,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español PATCH &#x2F;firmas&#x2F;:id con dos archivos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con dos archivos&quot;,
+          &quot;startAt&quot;: 1797957071406
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 76,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español PATCH &#x2F;firmas&#x2F;:id con el archivo en otro campo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con el archivo en otro campo&quot;,
+          &quot;startAt&quot;: 1797957071549
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 127,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español PATCH &#x2F;firmas&#x2F;:id con imagen de más de 2 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con imagen de más de 2 MB&quot;,
+          &quot;startAt&quot;: 1797957071626
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 130,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español formulario cortado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;formulario cortado&quot;,
+          &quot;startAt&quot;: 1797957071754
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 71,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español sin separador (boundary)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin separador (boundary)&quot;,
+          &quot;startAt&quot;: 1797957071885
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 72,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español cabecera de parte mal formada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cabecera de parte mal formada&quot;,
+          &quot;startAt&quot;: 1797957071956
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 93,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español campo sin nombre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo sin nombre&quot;,
+          &quot;startAt&quot;: 1797957072028
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-946: valor de más de 1 MB en español&quot;
+          ],
+          &quot;duration&quot;: 131,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).not.toMatch(expected)\n\nExpected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\nReceived string:      \&quot;Field value too long - nombre\&quot;&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toMatch(expected)\n\nExpected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\nReceived string:      \&quot;Field value too long - nombre\&quot;\n    at rechazo (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\apo638\\apo638.test.cjs:14:268)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-946: valor de más de 1 MB en español POST &#x2F;firmas con «nombre» de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con «nombre» de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1797957072121
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-946: valor de más de 1 MB en español&quot;
+          ],
+          &quot;duration&quot;: 127,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).not.toMatch(expected)\n\nExpected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\nReceived string:      \&quot;Field value too long - cargo\&quot;&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toMatch(expected)\n\nExpected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\nReceived string:      \&quot;Field value too long - cargo\&quot;\n    at rechazo (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\apo638\\apo638.test.cjs:14:268)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-946: valor de más de 1 MB en español POST &#x2F;firmas con «cargo» de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con «cargo» de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1797957072255
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-946: valor de más de 1 MB en español&quot;
+          ],
+          &quot;duration&quot;: 120,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).not.toMatch(expected)\n\nExpected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\nReceived string:      \&quot;Field value too long - nombre\&quot;&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toMatch(expected)\n\nExpected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\nReceived string:      \&quot;Field value too long - nombre\&quot;\n    at rechazo (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\apo638\\apo638.test.cjs:14:268)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-946: valor de más de 1 MB en español PATCH &#x2F;firmas&#x2F;:id con «nombre» de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con «nombre» de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1797957072382
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-946: valor de más de 1 MB en español&quot;
+          ],
+          &quot;duration&quot;: 275,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;message&quot;: &quot;expect(received).not.toMatch(expected)\n\nExpected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\nReceived string:      \&quot;Field value too long - cargo\&quot;&quot;,
+                &quot;pass&quot;: true
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).not.toMatch(expected)\n\nExpected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\nReceived string:      \&quot;Field value too long - cargo\&quot;\n    at rechazo (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\apo638\\apo638.test.cjs:14:268)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-946: valor de más de 1 MB en español PATCH &#x2F;firmas&#x2F;:id con «cargo» de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con «cargo» de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1797957072503
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 216,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: imagen válida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra subida: imagen válida&quot;,
+          &quot;startAt&quot;: 1797957072779
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 49,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: dos archivos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra subida: dos archivos&quot;,
+          &quot;startAt&quot;: 1797957072995
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 82,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: sin archivo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra subida: sin archivo&quot;,
+          &quot;startAt&quot;: 1797957073044
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 110,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian sin cargo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin cargo&quot;,
+          &quot;startAt&quot;: 1797957073126
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 64,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian sin imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin imagen&quot;,
+          &quot;startAt&quot;: 1797957073236
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 86,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian archivo que no es imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;archivo que no es imagen&quot;,
+          &quot;startAt&quot;: 1797957073301
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 219,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian tras los rechazos se puede registrar y editar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;tras los rechazos se puede registrar y editar&quot;,
+          &quot;startAt&quot;: 1797957073387
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 52,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional POST &#x2F;firmas · sin sesión: 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas · sin sesión: 401&quot;,
+          &quot;startAt&quot;: 1797957073606
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 40,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional PATCH &#x2F;firmas&#x2F;:id · sin sesión: 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id · sin sesión: 401&quot;,
+          &quot;startAt&quot;: 1797957073658
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 455,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional POST &#x2F;firmas · sup.lima: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas · sup.lima: 403&quot;,
+          &quot;startAt&quot;: 1797957073698
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 52,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional PATCH &#x2F;firmas&#x2F;:id · sup.lima: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id · sup.lima: 403&quot;,
+          &quot;startAt&quot;: 1797957074154
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 541,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional POST &#x2F;firmas · t001: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas · t001: 403&quot;,
+          &quot;startAt&quot;: 1797957074206
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 123,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional PATCH &#x2F;firmas&#x2F;:id · t001: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id · t001: 403&quot;,
+          &quot;startAt&quot;: 1797957074747
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 1221,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional admin de otra empresa no edita la firma&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin de otra empresa no edita la firma&quot;,
+          &quot;startAt&quot;: 1797957074871
+        }
+      ],
+      &quot;endTime&quot;: 1797957076313,
+      &quot;message&quot;: &quot;  ● CP-946: valor de más de 1 MB en español › POST &#x2F;firmas con «nombre» de más de 1 MB\n\n    expect(received).not.toMatch(expected)\n\n    Expected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\n    Received string:      \&quot;Field value too long - nombre\&quot;\n\n    \u001b[0m \u001b[90m 12 |\u001b[39m \u001b[36mconst\u001b[39m cruda\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m(metodo\u001b[33m,\u001b[39mruta\u001b[33m,\u001b[39mtipo\u001b[33m,\u001b[39mcuerpo)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m u\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[33mL\u001b[39m\u001b[33m.\u001b[39m\u001b[33mAPI\u001b[39m\u001b[33m+\u001b[39mruta)\u001b[33m,\u001b[39mcookie\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mses(\u001b[33mA\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m((ok\u001b[33m,\u001b[39mmal)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39mhttp\u001b[33m.\u001b[39mrequest(u\u001b[33m,\u001b[39m{method\u001b[33m:\u001b[39mmetodo\u001b[33m,\u001b[39mheaders\u001b[33m:\u001b[39m{cookie\u001b[33m,\u001b[39m\u001b[32m&#39;content-type&#39;\u001b[39m\u001b[33m:\u001b[39mtipo\u001b[33m,\u001b[39m\u001b[32m&#39;content-length&#39;\u001b[39m\u001b[33m:\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mbyteLength(cuerpo)}}\u001b[33m,\u001b[39ms\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mlet\u001b[39m t\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;&#39;\u001b[39m\u001b[33m;\u001b[39ms\u001b[33m.\u001b[39mon(\u001b[32m&#39;data&#39;\u001b[39m\u001b[33m,\u001b[39md\u001b[33m&#x3D;&gt;\u001b[39mt\u001b[33m+&#x3D;\u001b[39md)\u001b[33m.\u001b[39mon(\u001b[32m&#39;end&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mlet\u001b[39m c\u001b[33m;\u001b[39m\u001b[36mtry\u001b[39m{c\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse(t)}\u001b[36mcatch\u001b[39m{c\u001b[33m&#x3D;\u001b[39mt}ok({status\u001b[33m:\u001b[39ms\u001b[33m.\u001b[39mstatusCode\u001b[33m,\u001b[39mcuerpo\u001b[33m:\u001b[39mc})})})\u001b[33m;\u001b[39m r\u001b[33m.\u001b[39mon(\u001b[32m&#39;error&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39m r\u001b[33m.\u001b[39mend(cuerpo)})}\n     \u001b[90m 13 |\u001b[39m \u001b[90m&#x2F;** Rechazo con el código esperado, texto en español y sin guardar nada. *&#x2F;\u001b[39m\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m rechazo(cp\u001b[33m,\u001b[39mpet\u001b[33m,\u001b[39mcodigo\u001b[33m,\u001b[39menviar\u001b[33m,\u001b[39mmensaje){\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m contar()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m enviar()\u001b[33m;\u001b[39m anotar(cp\u001b[33m,\u001b[39mpet\u001b[33m,\u001b[39mr)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m contar())\u001b[33m.\u001b[39mtoBe(antes)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(codigo)\u001b[33m;\u001b[39m expect(\u001b[36mtypeof\u001b[39m r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;string&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[33mINGLES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m(mensaje) expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoBe(mensaje)}\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 15 |\u001b[39m\n     \u001b[90m 16 |\u001b[39m beforeAll(\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{img\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Ana&#39;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mcrear(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Firma base QA&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa SSOMA&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m firma\u001b[33m&#x3D;\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid})\n     \u001b[90m 17 |\u001b[39m\u001b[0m\n\n      at rechazo (apo638.test.cjs:14:268)\n\n  ● CP-946: valor de más de 1 MB en español › POST &#x2F;firmas con «cargo» de más de 1 MB\n\n    expect(received).not.toMatch(expected)\n\n    Expected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\n    Received string:      \&quot;Field value too long - cargo\&quot;\n\n    \u001b[0m \u001b[90m 12 |\u001b[39m \u001b[36mconst\u001b[39m cruda\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m(metodo\u001b[33m,\u001b[39mruta\u001b[33m,\u001b[39mtipo\u001b[33m,\u001b[39mcuerpo)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m u\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[33mL\u001b[39m\u001b[33m.\u001b[39m\u001b[33mAPI\u001b[39m\u001b[33m+\u001b[39mruta)\u001b[33m,\u001b[39mcookie\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mses(\u001b[33mA\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m((ok\u001b[33m,\u001b[39mmal)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39mhttp\u001b[33m.\u001b[39mrequest(u\u001b[33m,\u001b[39m{method\u001b[33m:\u001b[39mmetodo\u001b[33m,\u001b[39mheaders\u001b[33m:\u001b[39m{cookie\u001b[33m,\u001b[39m\u001b[32m&#39;content-type&#39;\u001b[39m\u001b[33m:\u001b[39mtipo\u001b[33m,\u001b[39m\u001b[32m&#39;content-length&#39;\u001b[39m\u001b[33m:\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mbyteLength(cuerpo)}}\u001b[33m,\u001b[39ms\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mlet\u001b[39m t\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;&#39;\u001b[39m\u001b[33m;\u001b[39ms\u001b[33m.\u001b[39mon(\u001b[32m&#39;data&#39;\u001b[39m\u001b[33m,\u001b[39md\u001b[33m&#x3D;&gt;\u001b[39mt\u001b[33m+&#x3D;\u001b[39md)\u001b[33m.\u001b[39mon(\u001b[32m&#39;end&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mlet\u001b[39m c\u001b[33m;\u001b[39m\u001b[36mtry\u001b[39m{c\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse(t)}\u001b[36mcatch\u001b[39m{c\u001b[33m&#x3D;\u001b[39mt}ok({status\u001b[33m:\u001b[39ms\u001b[33m.\u001b[39mstatusCode\u001b[33m,\u001b[39mcuerpo\u001b[33m:\u001b[39mc})})})\u001b[33m;\u001b[39m r\u001b[33m.\u001b[39mon(\u001b[32m&#39;error&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39m r\u001b[33m.\u001b[39mend(cuerpo)})}\n     \u001b[90m 13 |\u001b[39m \u001b[90m&#x2F;** Rechazo con el código esperado, texto en español y sin guardar nada. *&#x2F;\u001b[39m\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m rechazo(cp\u001b[33m,\u001b[39mpet\u001b[33m,\u001b[39mcodigo\u001b[33m,\u001b[39menviar\u001b[33m,\u001b[39mmensaje){\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m contar()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m enviar()\u001b[33m;\u001b[39m anotar(cp\u001b[33m,\u001b[39mpet\u001b[33m,\u001b[39mr)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m contar())\u001b[33m.\u001b[39mtoBe(antes)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(codigo)\u001b[33m;\u001b[39m expect(\u001b[36mtypeof\u001b[39m r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;string&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[33mINGLES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m(mensaje) expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoBe(mensaje)}\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 15 |\u001b[39m\n     \u001b[90m 16 |\u001b[39m beforeAll(\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{img\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Ana&#39;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mcrear(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Firma base QA&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa SSOMA&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m firma\u001b[33m&#x3D;\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid})\n     \u001b[90m 17 |\u001b[39m\u001b[0m\n\n      at rechazo (apo638.test.cjs:14:268)\n\n  ● CP-946: valor de más de 1 MB en español › PATCH &#x2F;firmas&#x2F;:id con «nombre» de más de 1 MB\n\n    expect(received).not.toMatch(expected)\n\n    Expected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\n    Received string:      \&quot;Field value too long - nombre\&quot;\n\n    \u001b[0m \u001b[90m 12 |\u001b[39m \u001b[36mconst\u001b[39m cruda\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m(metodo\u001b[33m,\u001b[39mruta\u001b[33m,\u001b[39mtipo\u001b[33m,\u001b[39mcuerpo)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m u\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[33mL\u001b[39m\u001b[33m.\u001b[39m\u001b[33mAPI\u001b[39m\u001b[33m+\u001b[39mruta)\u001b[33m,\u001b[39mcookie\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mses(\u001b[33mA\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m((ok\u001b[33m,\u001b[39mmal)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39mhttp\u001b[33m.\u001b[39mrequest(u\u001b[33m,\u001b[39m{method\u001b[33m:\u001b[39mmetodo\u001b[33m,\u001b[39mheaders\u001b[33m:\u001b[39m{cookie\u001b[33m,\u001b[39m\u001b[32m&#39;content-type&#39;\u001b[39m\u001b[33m:\u001b[39mtipo\u001b[33m,\u001b[39m\u001b[32m&#39;content-length&#39;\u001b[39m\u001b[33m:\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mbyteLength(cuerpo)}}\u001b[33m,\u001b[39ms\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mlet\u001b[39m t\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;&#39;\u001b[39m\u001b[33m;\u001b[39ms\u001b[33m.\u001b[39mon(\u001b[32m&#39;data&#39;\u001b[39m\u001b[33m,\u001b[39md\u001b[33m&#x3D;&gt;\u001b[39mt\u001b[33m+&#x3D;\u001b[39md)\u001b[33m.\u001b[39mon(\u001b[32m&#39;end&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mlet\u001b[39m c\u001b[33m;\u001b[39m\u001b[36mtry\u001b[39m{c\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse(t)}\u001b[36mcatch\u001b[39m{c\u001b[33m&#x3D;\u001b[39mt}ok({status\u001b[33m:\u001b[39ms\u001b[33m.\u001b[39mstatusCode\u001b[33m,\u001b[39mcuerpo\u001b[33m:\u001b[39mc})})})\u001b[33m;\u001b[39m r\u001b[33m.\u001b[39mon(\u001b[32m&#39;error&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39m r\u001b[33m.\u001b[39mend(cuerpo)})}\n     \u001b[90m 13 |\u001b[39m \u001b[90m&#x2F;** Rechazo con el código esperado, texto en español y sin guardar nada. *&#x2F;\u001b[39m\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m rechazo(cp\u001b[33m,\u001b[39mpet\u001b[33m,\u001b[39mcodigo\u001b[33m,\u001b[39menviar\u001b[33m,\u001b[39mmensaje){\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m contar()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m enviar()\u001b[33m;\u001b[39m anotar(cp\u001b[33m,\u001b[39mpet\u001b[33m,\u001b[39mr)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m contar())\u001b[33m.\u001b[39mtoBe(antes)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(codigo)\u001b[33m;\u001b[39m expect(\u001b[36mtypeof\u001b[39m r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;string&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[33mINGLES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m(mensaje) expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoBe(mensaje)}\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 15 |\u001b[39m\n     \u001b[90m 16 |\u001b[39m beforeAll(\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{img\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Ana&#39;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mcrear(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Firma base QA&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa SSOMA&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m firma\u001b[33m&#x3D;\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid})\n     \u001b[90m 17 |\u001b[39m\u001b[0m\n\n      at rechazo (apo638.test.cjs:14:268)\n\n  ● CP-946: valor de más de 1 MB en español › PATCH &#x2F;firmas&#x2F;:id con «cargo» de más de 1 MB\n\n    expect(received).not.toMatch(expected)\n\n    Expected pattern: not &#x2F;too many|unexpected|field|malformed|multipart|boundary|missing|invalid|request|internal server|payload|end of&#x2F;i\n    Received string:      \&quot;Field value too long - cargo\&quot;\n\n    \u001b[0m \u001b[90m 12 |\u001b[39m \u001b[36mconst\u001b[39m cruda\u001b[33m&#x3D;\u001b[39m\u001b[36masync\u001b[39m(metodo\u001b[33m,\u001b[39mruta\u001b[33m,\u001b[39mtipo\u001b[33m,\u001b[39mcuerpo)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m u\u001b[33m&#x3D;\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[33mL\u001b[39m\u001b[33m.\u001b[39m\u001b[33mAPI\u001b[39m\u001b[33m+\u001b[39mruta)\u001b[33m,\u001b[39mcookie\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mses(\u001b[33mA\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m((ok\u001b[33m,\u001b[39mmal)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39mhttp\u001b[33m.\u001b[39mrequest(u\u001b[33m,\u001b[39m{method\u001b[33m:\u001b[39mmetodo\u001b[33m,\u001b[39mheaders\u001b[33m:\u001b[39m{cookie\u001b[33m,\u001b[39m\u001b[32m&#39;content-type&#39;\u001b[39m\u001b[33m:\u001b[39mtipo\u001b[33m,\u001b[39m\u001b[32m&#39;content-length&#39;\u001b[39m\u001b[33m:\u001b[39m\u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mbyteLength(cuerpo)}}\u001b[33m,\u001b[39ms\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mlet\u001b[39m t\u001b[33m&#x3D;\u001b[39m\u001b[32m&#39;&#39;\u001b[39m\u001b[33m;\u001b[39ms\u001b[33m.\u001b[39mon(\u001b[32m&#39;data&#39;\u001b[39m\u001b[33m,\u001b[39md\u001b[33m&#x3D;&gt;\u001b[39mt\u001b[33m+&#x3D;\u001b[39md)\u001b[33m.\u001b[39mon(\u001b[32m&#39;end&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mlet\u001b[39m c\u001b[33m;\u001b[39m\u001b[36mtry\u001b[39m{c\u001b[33m&#x3D;\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse(t)}\u001b[36mcatch\u001b[39m{c\u001b[33m&#x3D;\u001b[39mt}ok({status\u001b[33m:\u001b[39ms\u001b[33m.\u001b[39mstatusCode\u001b[33m,\u001b[39mcuerpo\u001b[33m:\u001b[39mc})})})\u001b[33m;\u001b[39m r\u001b[33m.\u001b[39mon(\u001b[32m&#39;error&#39;\u001b[39m\u001b[33m,\u001b[39mmal)\u001b[33m;\u001b[39m r\u001b[33m.\u001b[39mend(cuerpo)})}\n     \u001b[90m 13 |\u001b[39m \u001b[90m&#x2F;** Rechazo con el código esperado, texto en español y sin guardar nada. *&#x2F;\u001b[39m\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 14 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m rechazo(cp\u001b[33m,\u001b[39mpet\u001b[33m,\u001b[39mcodigo\u001b[33m,\u001b[39menviar\u001b[33m,\u001b[39mmensaje){\u001b[36mconst\u001b[39m antes\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m contar()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m enviar()\u001b[33m;\u001b[39m anotar(cp\u001b[33m,\u001b[39mpet\u001b[33m,\u001b[39mr)\u001b[33m;\u001b[39m expect(\u001b[36mawait\u001b[39m contar())\u001b[33m.\u001b[39mtoBe(antes)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(codigo)\u001b[33m;\u001b[39m expect(\u001b[36mtypeof\u001b[39m r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;string&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[33mINGLES\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m(mensaje) expect(r\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mmessage)\u001b[33m.\u001b[39mtoBe(mensaje)}\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 15 |\u001b[39m\n     \u001b[90m 16 |\u001b[39m beforeAll(\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{img\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Ana&#39;\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mcrear(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Firma base QA&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa SSOMA&#39;\u001b[39m)\u001b[33m;\u001b[39m expect(r\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m firma\u001b[33m&#x3D;\u001b[39mr\u001b[33m.\u001b[39mcuerpo\u001b[33m.\u001b[39mid})\n     \u001b[90m 17 |\u001b[39m\u001b[0m\n\n      at rechazo (apo638.test.cjs:14:268)\n&quot;,
+      &quot;name&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\apo638\\apo638.test.cjs&quot;,
+      &quot;startTime&quot;: 1797957068411,
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;summary&quot;: &quot;&quot;
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
