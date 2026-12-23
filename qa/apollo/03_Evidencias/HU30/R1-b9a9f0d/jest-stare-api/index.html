@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">1 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">26 passed, 26 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU30\\R1-b9a9f0d\\jest-stare-api&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-143 · HU-30 · API&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-143 · HU-30 · API&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 1,
+  &quot;numPassedTests&quot;: 26,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 26,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798033865569,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu30\\qa_hu30_api.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-01 · cada espacio con su descripción y el juego donde se usará&quot;
+          ],
+          &quot;duration&quot;: 759,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-01 · cada espacio con su descripción y el juego donde se usará CP-949 propuesta por tema: los espacios de la IA se guardan y se listan&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-949 propuesta por tema: los espacios de la IA se guardan y se listan&quot;,
+          &quot;startAt&quot;: 1798033868365
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-01 · cada espacio con su descripción y el juego donde se usará&quot;
+          ],
+          &quot;duration&quot;: 559,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-01 · cada espacio con su descripción y el juego donde se usará CP-950 paquete desde material: dos juegos con foto-1 se listan cada uno con su juego&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-950 paquete desde material: dos juegos con foto-1 se listan cada uno con su juego&quot;,
+          &quot;startAt&quot;: 1798033869126
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-01 · cada espacio con su descripción y el juego donde se usará&quot;
+          ],
+          &quot;duration&quot;: 158,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-01 · cada espacio con su descripción y el juego donde se usará CP-951 escenario de decisión: los espacios se guardan y se listan&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-951 escenario de decisión: los espacios se guardan y se listan&quot;,
+          &quot;startAt&quot;: 1798033869685
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-01 · cada espacio con su descripción y el juego donde se usará&quot;
+          ],
+          &quot;duration&quot;: 201,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-01 · cada espacio con su descripción y el juego donde se usará CP-953 curso sin juegos, cápsula vacía y juego sin espacios: lista vacía&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-953 curso sin juegos, cápsula vacía y juego sin espacios: lista vacía&quot;,
+          &quot;startAt&quot;: 1798033869843
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-01 · cada espacio con su descripción y el juego donde se usará&quot;
+          ],
+          &quot;duration&quot;: 301,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-01 · cada espacio con su descripción y el juego donde se usará CP-953 la IA no pide fotos ([] u omitido): el juego se genera y la lista queda vacía&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-953 la IA no pide fotos ([] u omitido): el juego se genera y la lista queda vacía&quot;,
+          &quot;startAt&quot;: 1798033870045
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-01 · cada espacio con su descripción y el juego donde se usará&quot;
+          ],
+          &quot;duration&quot;: 171,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-01 · cada espacio con su descripción y el juego donde se usará CP-953 el orden sigue el recorrido del curso&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-953 el orden sigue el recorrido del curso&quot;,
+          &quot;startAt&quot;: 1798033870346
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 240,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA escenario con id inválido: se corrige en el segundo intento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;escenario con id inválido: se corrige en el segundo intento&quot;,
+          &quot;startAt&quot;: 1798033870519
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 208,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA escenario con id repetido: se corrige en el segundo intento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;escenario con id repetido: se corrige en el segundo intento&quot;,
+          &quot;startAt&quot;: 1798033870760
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 249,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA escenario con descripción vacía: se corrige en el segundo intento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;escenario con descripción vacía: se corrige en el segundo intento&quot;,
+          &quot;startAt&quot;: 1798033870968
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 319,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA escenario con 301 caracteres: se corrige en el segundo intento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;escenario con 301 caracteres: se corrige en el segundo intento&quot;,
+          &quot;startAt&quot;: 1798033871218
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 257,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA escenario con 11 espacios: se corrige en el segundo intento&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;escenario con 11 espacios: se corrige en el segundo intento&quot;,
+          &quot;startAt&quot;: 1798033871538
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 230,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA escenario inválido dos veces: error claro y no guarda nada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;escenario inválido dos veces: error claro y no guarda nada&quot;,
+          &quot;startAt&quot;: 1798033871795
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 163,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA 300 caracteres exactos se aceptan&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;300 caracteres exactos se aceptan&quot;,
+          &quot;startAt&quot;: 1798033872026
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 236,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA la IA devuelve una imagen ya puesta: se rechaza y se corrige&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la IA devuelve una imagen ya puesta: se rechaza y se corrige&quot;,
+          &quot;startAt&quot;: 1798033872189
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-954 · respuestas mal formadas de la IA&quot;
+          ],
+          &quot;duration&quot;: 1457,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-954 · respuestas mal formadas de la IA propuesta y paquete inválidos una vez: se corrigen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 7,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;propuesta y paquete inválidos una vez: se corrigen&quot;,
+          &quot;startAt&quot;: 1798033872425
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-02 · un espacio con imagen se muestra como completado&quot;
+          ],
+          &quot;duration&quot;: 292,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-02 · un espacio con imagen se muestra como completado CP-955 solo cambia el espacio que recibe la imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-955 solo cambia el espacio que recibe la imagen&quot;,
+          &quot;startAt&quot;: 1798033873882
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-02 · un espacio con imagen se muestra como completado&quot;
+          ],
+          &quot;duration&quot;: 243,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-02 · un espacio con imagen se muestra como completado CP-955 quitar la imagen la devuelve a pendiente; un asset ajeno no completa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-955 quitar la imagen la devuelve a pendiente; un asset ajeno no completa&quot;,
+          &quot;startAt&quot;: 1798033874174
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-02 · un espacio con imagen se muestra como completado&quot;
+          ],
+          &quot;duration&quot;: 187,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-02 · un espacio con imagen se muestra como completado CP-955 una URL vacía o inválida no se guarda como imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-955 una URL vacía o inválida no se guarda como imagen&quot;,
+          &quot;startAt&quot;: 1798033874417
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CA-02 · un espacio con imagen se muestra como completado&quot;
+          ],
+          &quot;duration&quot;: 1410,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CA-02 · un espacio con imagen se muestra como completado CP-956 editar, enviar a revisión, publicar y reabrir conserva espacios y estado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 8,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-956 editar, enviar a revisión, publicar y reabrir conserva espacios y estado&quot;,
+          &quot;startAt&quot;: 1798033874604
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-957 · permisos y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 208,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-957 · permisos y aislamiento creador y administrador de la empresa: 200&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;creador y administrador de la empresa: 200&quot;,
+          &quot;startAt&quot;: 1798033876124
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-957 · permisos y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 270,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-957 · permisos y aislamiento otro supervisor y administrador de otra empresa: 404 sin datos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otro supervisor y administrador de otra empresa: 404 sin datos&quot;,
+          &quot;startAt&quot;: 1798033876333
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-957 · permisos y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 295,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-957 · permisos y aislamiento trabajador y superadmin: 403; sin sesión: 401; id no válido: 400; inexistente: 404&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;trabajador y superadmin: 403; sin sesión: 401; id no válido: 400; inexistente: 404&quot;,
+          &quot;startAt&quot;: 1798033876603
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-957 · permisos y aislamiento&quot;
+          ],
+          &quot;duration&quot;: 162,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-957 · permisos y aislamiento la respuesta no se guarda en caché y trae solo los campos del contrato&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;la respuesta no se guarda en caché y trae solo los campos del contrato&quot;,
+          &quot;startAt&quot;: 1798033876898
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-958 · el trabajador no recibe los espacios pendientes&quot;
+          ],
+          &quot;duration&quot;: 282,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-958 · el trabajador no recibe los espacios pendientes juego de orden publicado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;juego de orden publicado&quot;,
+          &quot;startAt&quot;: 1798033877061
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-958 · el trabajador no recibe los espacios pendientes&quot;
+          ],
+          &quot;duration&quot;: 232,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-958 · el trabajador no recibe los espacios pendientes juego de escenario publicado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;juego de escenario publicado&quot;,
+          &quot;startAt&quot;: 1798033877344
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-959 · la IA no genera imágenes&quot;
+          ],
+          &quot;duration&quot;: 1536,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-959 · la IA no genera imágenes los tres flujos solo llaman al modelo de texto y el prompt pide no generar imágenes&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 11,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;los tres flujos solo llaman al modelo de texto y el prompt pide no generar imágenes&quot;,
+          &quot;startAt&quot;: 1798033877577
+        }
+      ],
+      &quot;numPassingTests&quot;: 26,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798033866051,
+        &quot;end&quot;: 1798033879130
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
