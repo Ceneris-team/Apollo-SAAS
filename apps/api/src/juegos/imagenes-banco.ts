@@ -1,0 +1,220 @@
+import { BadRequestException } from '@nestjs/common';
+import { createHash } from 'node:crypto';
+import sharp from 'sharp';
+
+/** HU-31: tamaño máximo permitido por imagen (10 MB). */
+export const MAX_IMAGEN_JUEGO_BYTES = 10 * 1024 * 1024;
+/** HU-31: dimensiones uniformes (4:3) para todas las tarjetas de los juegos. */
+export const IMAGEN_JUEGO_ANCHO = 960;
+export const IMAGEN_JUEGO_ALTO = 720;
+const CALIDAD_WEBP = 82;
+/** DEF-204: cubre cámaras móviles actuales (48 MP, 50 MP, 64 MP, 108 MP) protegiendo contra decompression bombs. */
+const MAX_PIXELES_ENTRADA = 120_000_000;
+
+export const MSJ_IMAGEN_MUY_GRANDE = 'La imagen no puede superar los 10 MB.';
+export const MSJ_IMAGEN_MUY_GRANDE_PIXELES =
+  'La imagen supera la resolución máxima permitida (120 megapíxeles).';
+export const MSJ_IMAGEN_FORMATO = 'Selecciona una imagen JPG, PNG o WebP.';
+export const MSJ_IMAGEN_INVALIDA = 'La imagen es inválida o está dañada.';
+export const MSJ_IMAGEN_ANIMADA =
+  'No se permiten imágenes animadas. Sube una imagen estática JPG, PNG o WebP.';
+export const MSJ_RECORTE_INVALIDO = 'El área de recorte no es válida.';
+
+export interface RecorteNormalizado {
+  x: number;
+  y: number;
+  ancho: number;
+  alto: number;
+}
+
+export interface ImagenJuegoProcesada {
+  contenido: Uint8Array<ArrayBuffer>;
+  formato: 'webp';
+  ancho: number;
+  alto: number;
+  bytes: number;
+  sha256: string;
+  nombreOriginal: string;
+}
+
+const FORMATOS_PERMITIDOS = new Set(['jpeg', 'png', 'webp']);
+
+function numeroFinito(valor: unknown): number | null {
+  if (typeof valor === 'number') return Number.isFinite(valor) ? valor : null;
+  if (typeof valor === 'string' && valor.trim() !== '') {
+    const n = Number(valor);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
+
+/**
+ * Valida las coordenadas opcionales de recorte manual (normalizadas en [0, 1]).
+ * Si no se envía ningún campo de recorte, retorna `undefined` para aplicar
+ * recorte automático centrado.
+ */
+export function parsearRecorteOpcional(cuerpo: unknown): RecorteNormalizado | undefined {
+  if (cuerpo === undefined || cuerpo === null) return undefined;
+  if (typeof cuerpo !== 'object' || Array.isArray(cuerpo))
+    throw new BadRequestException(MSJ_RECORTE_INVALIDO);
+
+  const registro = cuerpo as Record<string, unknown>;
+  const claves = ['x', 'y', 'ancho', 'alto'] as const;
+  const presentes = claves.filter(
+    (k) => registro[k] !== undefined && registro[k] !== null && registro[k] !== '',
+  );
+  if (presentes.length === 0) return undefined;
+  if (presentes.length !== claves.length) throw new BadRequestException(MSJ_RECORTE_INVALIDO);
+
+  const x = numeroFinito(registro.x);
+  const y = numeroFinito(registro.y);
+  const ancho = numeroFinito(registro.ancho);
+  const alto = numeroFinito(registro.alto);
+  if (x === null || y === null || ancho === null || alto === null)
+    throw new BadRequestException(MSJ_RECORTE_INVALIDO);
+
+  const tolerancia = 1e-4;
+  if (
+    x < 0 ||
+    y < 0 ||
+    x >= 1 ||
+    y >= 1 ||
+    ancho <= 0 ||
+    alto <= 0 ||
+    ancho > 1 + tolerancia ||
+    alto > 1 + tolerancia ||
+    x + ancho > 1 + tolerancia ||
+    y + alto > 1 + tolerancia
+  ) {
+    throw new BadRequestException(MSJ_RECORTE_INVALIDO);
+  }
+
+  return { x, y, ancho: Math.min(ancho, 1 - x), alto: Math.min(alto, 1 - y) };
+}
+
+const decodificadorUtf8Estricto = new TextDecoder('utf-8', { fatal: true });
+
+function repararNombreUtf8(nombre: string): string {
+  // DEF-208: Multer/Busboy entrega `originalname` decodificado como latin1;
+  // si los bytes forman UTF-8 válido (p. ej. "seÃ±alizaciÃ³n.jpg"), lo reparamos.
+  let soloLatin1 = true;
+  for (let i = 0; i < nombre.length; i++) {
+    if (nombre.charCodeAt(i) > 0xff) {
+      soloLatin1 = false;
+      break;
+    }
+  }
+  if (!soloLatin1) return nombre;
+  try {
+    return decodificadorUtf8Estricto.decode(Buffer.from(nombre, 'latin1'));
+  } catch {
+    return nombre;
+  }
+}
+
+export function sanitizarNombreArchivo(nombre?: string): string {
+  if (!nombre) return 'imagen.webp';
+  const decodificado = repararNombreUtf8(nombre);
+  const base = decodificado
+    .replace(/^.*[/\\]/, '')
+    .replace(/\p{Cc}/gu, '')
+    .trim();
+  if (!base) return 'imagen.webp';
+  return base.slice(0, 255);
+}
+
+/**
+ * Valida una imagen JPG/PNG/WebP de hasta 10 MB, aplica recorte automático
+ * centrado (o el recorte manual indicado) a proporción 4:3 (960×720) y la
+ * optimiza en formato WebP.
+ */
+export async function procesarImagenJuego(
+  archivo: Pick<Express.Multer.File, 'buffer' | 'originalname'>,
+  recorte?: RecorteNormalizado,
+): Promise<ImagenJuegoProcesada> {
+  if (!archivo?.buffer || archivo.buffer.length === 0) {
+    throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
+  }
+  if (archivo.buffer.length > MAX_IMAGEN_JUEGO_BYTES) {
+    throw new BadRequestException(MSJ_IMAGEN_MUY_GRANDE);
+  }
+
+  let metadatos: sharp.Metadata;
+  try {
+    metadatos = await sharp(archivo.buffer, {
+      limitInputPixels: MAX_PIXELES_ENTRADA,
+      failOn: 'error',
+    }).metadata();
+  } catch (error) {
+    if (error instanceof Error && /pixel limit/i.test(error.message)) {
+      throw new BadRequestException(MSJ_IMAGEN_MUY_GRANDE_PIXELES);
+    }
+    throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
+  }
+
+  if (!metadatos.format || !FORMATOS_PERMITIDOS.has(metadatos.format)) {
+    throw new BadRequestException(MSJ_IMAGEN_FORMATO);
+  }
+  if (metadatos.pages && metadatos.pages > 1) {
+    throw new BadRequestException(MSJ_IMAGEN_ANIMADA);
+  }
+
+  try {
+    let pipeline: sharp.Sharp;
+
+    if (recorte) {
+      // Orientar primero según EXIF para que las coordenadas coincidan con lo que ve el usuario.
+      const orientada = await sharp(archivo.buffer, {
+        limitInputPixels: MAX_PIXELES_ENTRADA,
+        failOn: 'error',
+      })
+        .rotate()
+        .toBuffer({ resolveWithObject: true });
+
+      const anchoReal = orientada.info.width;
+      const altoReal = orientada.info.height;
+      const left = Math.max(0, Math.min(anchoReal - 1, Math.round(recorte.x * anchoReal)));
+      const top = Math.max(0, Math.min(altoReal - 1, Math.round(recorte.y * altoReal)));
+      const width = Math.max(1, Math.min(anchoReal - left, Math.round(recorte.ancho * anchoReal)));
+      const height = Math.max(1, Math.min(altoReal - top, Math.round(recorte.alto * altoReal)));
+
+      pipeline = sharp(orientada.data, { limitInputPixels: MAX_PIXELES_ENTRADA }).extract({
+        left,
+        top,
+        width,
+        height,
+      });
+    } else {
+      pipeline = sharp(archivo.buffer, {
+        limitInputPixels: MAX_PIXELES_ENTRADA,
+        failOn: 'error',
+      }).rotate();
+    }
+
+    const { data, info } = await pipeline
+      .resize(IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO, {
+        fit: 'cover',
+        position: 'centre',
+      })
+      .webp({ quality: CALIDAD_WEBP })
+      .toBuffer({ resolveWithObject: true });
+
+    const sha256 = createHash('sha256').update(data).digest('hex');
+
+    return {
+      contenido: Uint8Array.from(data),
+      formato: 'webp',
+      ancho: info.width,
+      alto: info.height,
+      bytes: data.length,
+      sha256,
+      nombreOriginal: sanitizarNombreArchivo(archivo.originalname),
+    };
+  } catch (error) {
+    if (error instanceof BadRequestException) throw error;
+    if (error instanceof Error && /pixel limit/i.test(error.message)) {
+      throw new BadRequestException(MSJ_IMAGEN_MUY_GRANDE_PIXELES);
+    }
+    throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
+  }
+}

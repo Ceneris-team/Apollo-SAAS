@@ -75,7 +75,7 @@ function Listado<T extends { id: string }>({
     return (
       <Alerta>
         {esAccesoDenegado(error) ? (
-          'Tu cuenta no tiene acceso a estos datos. Si eres supervisor, verifica que tengas una sede y un área asignadas.'
+          'Tu cuenta no tiene acceso a estos datos. Si eres supervisor, verifica que tengas una sede o un área asignada.'
         ) : (
           <>
             No se pudieron cargar los datos.{' '}
@@ -134,7 +134,7 @@ export function EquipoPage({ inicio = false }: { inicio?: boolean }) {
     <AdminLayout rol="SUPERVISOR" modulo={inicio ? 'Inicio' : 'Mi equipo'}>
       <PageHeader
         titulo={inicio ? 'Inicio de supervisión' : 'Mi equipo'}
-        descripcion="Trabajadores de tu sede y área asignadas."
+        descripcion="Trabajadores de la sede o el área que tienes asignada."
       />
       {listado.datos && (
         <div className="grid gap-3 sm:grid-cols-2">
@@ -159,7 +159,7 @@ export function EquipoPage({ inicio = false }: { inicio?: boolean }) {
       )}
       <Listado
         {...listado}
-        vacio="No hay trabajadores en tu sede y área"
+        vacio="No hay trabajadores en la sede o el área que tienes asignada"
         fila={(miembro) => (
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>

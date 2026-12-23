@@ -254,6 +254,34 @@ test.each([
   expect(onComplete).toHaveBeenCalledExactlyOnceWith([{ itemId: 'paso', opcionId: 'b' }])
 })
 
+test('DEF-189: muestra la consecuencia de la opción elegida en el escenario', async () => {
+  render(
+    <GameEngine
+      onComplete={vi.fn()}
+      payload={{
+        templateId: 'decision_scenario',
+        version: '1.1',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'a', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+            { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+          ],
+          items: [
+            {
+              id: 'situacion',
+              texto: 'Hay un peligro activo.',
+              opcionesIds: ['a', 'b'],
+            },
+          ],
+        },
+      }}
+    />,
+  )
+  fireEvent.click(screen.getByRole('radio', { name: 'Detener' }))
+  expect(screen.getByRole('status').textContent).toContain('Se evita la exposición.')
+})
+
 test('muestra solo los errores devueltos con su respuesta y explicación', () => {
   const privado = normalizeEvaluationContent({
     type: 'ordenar',
@@ -271,4 +299,25 @@ test('muestra solo los errores devueltos con su respuesta y explicación', () =>
   expect(screen.queryByText('Evita descargas')).toBeNull()
   expect(screen.getByText('Evita reconexiones')).toBeTruthy()
   expect(screen.getAllByText('Respuesta correcta')).toHaveLength(2)
+})
+
+test('DEF-203: muestra las fotos asignadas en assets y tarjetas solo texto en el juego público', async () => {
+  const privado = normalizeEvaluationContent({
+    ...fixtures.orden,
+    espaciosImagen: [
+      { id: 'foto-tablero', descripcion: 'Tablero eléctrico con candado' },
+      { id: 'foto-aviso', descripcion: 'Señalética sin foto disponible', soloTexto: true },
+    ],
+    assets: { 'foto-tablero': '/api/imagenes-banco/11111111-1111-4111-8111-111111111111' },
+  })
+  const publico = publicEvaluationContent(privado)
+  expect(publico.assets).toEqual({
+    'foto-tablero': '/api/imagenes-banco/11111111-1111-4111-8111-111111111111',
+  })
+
+  render(<GameEngine payload={publico} onComplete={vi.fn()} />)
+  const img = await screen.findByRole('img', { name: 'Tablero eléctrico con candado' })
+  expect(img.getAttribute('src')).toBe('/api/imagenes-banco/11111111-1111-4111-8111-111111111111')
+  expect(screen.getByRole('region', { name: 'Tarjeta solo texto' })).toBeTruthy()
+  expect(screen.getByText('Señalética sin foto disponible')).toBeTruthy()
 })

@@ -17,6 +17,7 @@ export interface FilaFormacionBD {
   intentos: number;
   totalCapsulas: number;
   fechaLimite: string | null;
+  creadoEn?: string | null;
 }
 
 /** Una fila por trabajador y curso, incluso cuando nunca se creó un avance.
@@ -33,7 +34,7 @@ export function consultaFormacion(
   const vencida = Prisma.sql`f.fecha_limite < ${hoy}::date AND (f.mejor_nota IS NULL OR f.mejor_nota < f.nota_minima)`;
   return Prisma.sql`
     WITH trabajadores AS (
-      SELECT id, puesto_id, sede_id, area_id, nombres, apellidos, activo
+      SELECT id, puesto_id, sede_id, area_id, nombres, apellidos, activo, creado_en
       FROM usuarios
       WHERE empresa_id = ${usuario.empresaId}::uuid AND rol = 'TRABAJADOR'
         ${usuario.sedeId ? Prisma.sql`AND sede_id = ${usuario.sedeId}::uuid` : Prisma.empty}
@@ -64,7 +65,16 @@ export function consultaFormacion(
         a.mejor_nota, COALESCE(a.intentos_usados, 0) AS intentos_usados, a.iniciado_en,
         c.nota_minima, c.intentos, c.id AS curso_id, t.id AS trabajador_id,
         a.actualizado_en,
-        CASE WHEN p.vigente THEN COALESCE(p.fecha_limite, c.fecha_limite) END AS fecha_limite
+        CASE
+          WHEN p.vigente THEN
+            CASE
+              WHEN COALESCE(p.fecha_limite, c.fecha_limite) IS NOT NULL
+               AND COALESCE(p.fecha_limite, c.fecha_limite) < (t.creado_en AT TIME ZONE 'America/Lima')::date
+              THEN NULL
+              ELSE COALESCE(p.fecha_limite, c.fecha_limite)
+            END
+        END AS fecha_limite,
+        t.creado_en
       FROM pares p JOIN trabajadores t ON t.id = p.usuario_id
       JOIN capacitaciones c ON c.id = p.capacitacion_id
       LEFT JOIN avances_capacitacion a ON a.usuario_id = p.usuario_id AND a.capacitacion_id = p.capacitacion_id
@@ -77,7 +87,8 @@ export function consultaFormacion(
       f.mejor_nota AS "mejorNota", f.intentos_usados AS "intentosUsados", f.iniciado_en AS "iniciadoEn",
       f.nota_minima AS "notaMinima", f.intentos,
       (SELECT COUNT(*)::int FROM capsulas WHERE capacitacion_id = f.curso_id) AS "totalCapsulas",
-      TO_CHAR(f.fecha_limite, 'YYYY-MM-DD') AS "fechaLimite"
+      TO_CHAR(f.fecha_limite, 'YYYY-MM-DD') AS "fechaLimite",
+      TO_CHAR((f.creado_en AT TIME ZONE 'America/Lima')::date, 'YYYY-MM-DD') AS "creadoEn"
     FROM filas f
     ${soloVencidas ? Prisma.sql`WHERE ${vencida}` : Prisma.empty}
     ORDER BY (${vencida}) DESC NULLS LAST, f.fecha_limite ASC NULLS LAST,
@@ -87,6 +98,9 @@ export function consultaFormacion(
 }
 
 export function filaFormacion(fila: FilaFormacionBD, hoy: string): FilaReporteFormacionDto {
+  if (fila.fechaLimite && fila.creadoEn && fila.fechaLimite < fila.creadoEn) {
+    fila = { ...fila, fechaLimite: null };
+  }
   const estadoBase = estadoDe(fila.tieneAvance ? fila : null, fila.notaMinima, fila.intentos);
   const desaprobada =
     estadoBase === 'SIN_INTENTOS' &&

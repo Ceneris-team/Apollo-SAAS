@@ -1,5 +1,9 @@
 import { ForbiddenException } from '@nestjs/common';
-import { MisCapacitacionesService, MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
+import {
+  fechaLimiteDesdeIngreso,
+  MisCapacitacionesService,
+  MSJ_SOLO_CONSULTA,
+} from './mis-capacitaciones.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { UsuarioSesion } from '../auth/decoradores';
 
@@ -50,6 +54,7 @@ describe('HU44: servicio Mis capacitaciones', () => {
     db.eventoAprendizaje.findMany.mockResolvedValue([]);
     db.usuario.findFirst.mockResolvedValue({
       nombres: 'Juan',
+      creadoEn: new Date('2026-11-01T12:00:00Z'),
       puestoId: 'operario',
       puesto: { nombre: 'Operario' },
     });
@@ -149,6 +154,35 @@ describe('HU44: servicio Mis capacitaciones', () => {
         }),
         expect.objectContaining({ id: 'directa', fechaLimite: '2026-12-08', diasRestantes: 7 }),
       ]),
+    );
+  });
+
+  it('DEF-191: no hereda una fecha límite que ya venció antes del ingreso del trabajador', async () => {
+    const ingreso = new Date('2026-12-21T15:00:00Z');
+    expect(fechaLimiteDesdeIngreso(dia('2026-12-10'), ingreso)).toBeNull();
+    expect(fechaLimiteDesdeIngreso(dia('2026-12-21'), ingreso)?.toISOString().slice(0, 10)).toBe(
+      '2026-12-21',
+    );
+    expect(fechaLimiteDesdeIngreso(dia('2026-12-30'), ingreso)?.toISOString().slice(0, 10)).toBe(
+      '2026-12-30',
+    );
+
+    db.usuario.findFirst.mockResolvedValue({
+      nombres: 'Juan',
+      creadoEn: ingreso,
+      puestoId: 'operario',
+      puesto: { nombre: 'Operario' },
+    });
+    actuales = [{ fechaLimite: dia('2026-12-10'), capacitacion: cap('electrico') }];
+
+    const resultado = await servicio.listar(sesion, ingreso);
+    expect(resultado.capacitaciones).toContainEqual(
+      expect.objectContaining({
+        id: 'electrico',
+        fechaLimite: null,
+        diasRestantes: null,
+        urgencia: null,
+      }),
     );
   });
 

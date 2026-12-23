@@ -5,8 +5,10 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import {
+  ErrorGeneracionInvalida,
   evaluateGame,
   formatearErrorZod,
   gameContractSchema,
@@ -23,7 +25,12 @@ import {
   z,
 } from '@apollo/schemas';
 import { randomUUID } from 'node:crypto';
-import type { ImagenesJuegosDto } from '@apollo/shared/src/dtos/capacitacion.dto';
+import type {
+  ImagenBancoDto,
+  ImagenesJuegosDto,
+  RespuestaSoloTextoImagenJuegoDto,
+  RespuestaSubidaImagenJuegoDto,
+} from '@apollo/shared/src/dtos/capacitacion.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
 import {
   bloquearCursoPublicado,
@@ -37,6 +44,97 @@ import { bloquearIntentoCurso } from '../mis-capacitaciones/cierre-curso.service
 import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
 import { avanzarTemporizador, type RespuestaTemporizada } from './temporizador-juego';
+import { parsearRecorteOpcional, procesarImagenJuego } from './imagenes-banco';
+import {
+  extraerEtiquetasImagen,
+  LIMITE_SUGERENCIAS_BANCO,
+  sugerirImagenesPorEtiquetas,
+} from './etiquetas-banco';
+
+const ESPACIO_IMAGEN_ID_REGEX = /^foto-[a-z0-9-]+$/;
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function aImagenBancoDto(registro: {
+  id: string;
+  nombreOriginal: string;
+  descripcion: string | null;
+  etiquetas?: string[];
+  ancho: number;
+  alto: number;
+  bytes: number;
+  creadoEn: Date;
+}): ImagenBancoDto {
+  const etiquetas =
+    registro.etiquetas && registro.etiquetas.length > 0
+      ? registro.etiquetas
+      : extraerEtiquetasImagen({
+          descripcion: registro.descripcion,
+          nombreOriginal: registro.nombreOriginal,
+        });
+  return {
+    id: registro.id,
+    url: `/api/imagenes-banco/${registro.id}`,
+    nombreOriginal: registro.nombreOriginal,
+    descripcion: registro.descripcion,
+    etiquetas,
+    formato: 'webp',
+    ancho: registro.ancho,
+    alto: registro.alto,
+    bytes: registro.bytes,
+    creadoEn: registro.creadoEn.toISOString(),
+  };
+}
+
+/**
+ * DEF-205: si el editor se abrió antes de subir una foto (o marcar solo texto) en otra pestaña,
+ * al guardar el borrador conservamos los espacios vigentes y sus fotos/estados ya asignados.
+ */
+function conservarEspaciosYAssets<
+  T extends {
+    espaciosImagen?: { id: string; descripcion: string; soloTexto?: boolean }[];
+    assets?: Record<string, string>;
+  },
+>(anteriorRaw: unknown, entrante: T): T {
+  const anterior = gameContractSchema.safeParse(anteriorRaw);
+  if (!anterior.success) return entrante;
+
+  const espaciosAnteriores = anterior.data.espaciosImagen ?? [];
+  const assetsAnteriores = anterior.data.assets ?? {};
+  if (espaciosAnteriores.length === 0 && Object.keys(assetsAnteriores).length === 0) {
+    return entrante;
+  }
+
+  const espaciosBase =
+    entrante.espaciosImagen && entrante.espaciosImagen.length > 0
+      ? entrante.espaciosImagen
+      : espaciosAnteriores;
+
+  const mapaAnteriores = new Map(espaciosAnteriores.map((e) => [e.id, e]));
+  const assetsFinales: Record<string, string> = { ...(entrante.assets ?? {}) };
+
+  const espaciosFinales = espaciosBase.map((espacio) => {
+    const previo = mapaAnteriores.get(espacio.id);
+    const entranteTieneAsset = Object.hasOwn(assetsFinales, espacio.id);
+    if (
+      !entranteTieneAsset &&
+      espacio.soloTexto !== true &&
+      Object.hasOwn(assetsAnteriores, espacio.id)
+    ) {
+      assetsFinales[espacio.id] = assetsAnteriores[espacio.id];
+      return espacio;
+    }
+    if (!entranteTieneAsset && espacio.soloTexto === undefined && previo?.soloTexto === true) {
+      return { ...espacio, soloTexto: true };
+    }
+    return espacio;
+  });
+
+  return {
+    ...entrante,
+    ...(espaciosFinales.length > 0 ? { espaciosImagen: espaciosFinales } : {}),
+    ...(Object.keys(assetsFinales).length > 0 ? { assets: assetsFinales } : {}),
+  };
+}
 
 const intentoSchema = z
   .object({
@@ -89,7 +187,7 @@ export class JuegosService {
 
   async imagenesDelCurso(s: UsuarioSesion, cursoId: string): Promise<ImagenesJuegosDto> {
     const curso = await this.prisma.capacitacion.findFirst({
-      where: filtroCapacitacion(s, cursoId),
+      where: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
       select: {
         titulo: true,
         capsulas: {
@@ -115,16 +213,393 @@ export class JuegosService {
         const resultado = gameContractSchema.safeParse(revisionesJuego[0]?.contenido);
         if (!resultado.success) return [];
         const { espaciosImagen = [], assets } = resultado.data;
-        return espaciosImagen.map(({ id, descripcion }) => ({
-          id,
-          descripcion,
-          juegoId,
-          juegoTitulo,
-          completada: !!assets && Object.hasOwn(assets, id),
-        }));
+        return espaciosImagen.map(({ id, descripcion, soloTexto }) => {
+          const tieneImagen = !!assets && Object.hasOwn(assets, id);
+          const esSoloTexto = !tieneImagen && soloTexto === true;
+          const completada = tieneImagen || esSoloTexto;
+          return {
+            id,
+            descripcion,
+            juegoId,
+            juegoTitulo,
+            completada,
+            ...(tieneImagen && assets ? { imagenUrl: assets[id] } : {}),
+            ...(esSoloTexto ? { soloTexto: true } : {}),
+          };
+        });
       },
     );
     return { titulo: curso.titulo, imagenes };
+  }
+
+  /**
+   * HU-31: sube una imagen (JPG/PNG/WebP <= 10 MB), la recorta (automático o manual),
+   * la optimiza a WebP, la guarda en el banco de la empresa y la asigna al espacio del juego.
+   */
+  async subirImagenEspacio(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    espacioId: string,
+    archivo?: Express.Multer.File,
+    cuerpo?: unknown,
+  ): Promise<RespuestaSubidaImagenJuegoDto> {
+    if (!ESPACIO_IMAGEN_ID_REGEX.test(espacioId)) {
+      throw new BadRequestException('Identificador de espacio de imagen inválido.');
+    }
+    if (!archivo) {
+      throw new BadRequestException('Adjunta una imagen JPG, PNG o WebP.');
+    }
+    const recorte = parsearRecorteOpcional(cuerpo);
+    const procesada = await procesarImagenJuego(archivo, recorte);
+
+    return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const where = { capsulaId, empresaId };
+      const activa = await tx.juegoRevision.findFirst({
+        where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
+      });
+      if (activa?.estado === 'IN_REVIEW') {
+        throw new ConflictException(
+          'La revisión del juego está en revisión. Devuélvela a borrador para asignar imágenes.',
+        );
+      }
+      const base =
+        activa ??
+        (await tx.juegoRevision.findFirst({
+          where: { ...where, estado: 'PUBLISHED' },
+          orderBy: [{ publicadoEn: 'desc' }, { id: 'desc' }],
+        }));
+      if (!base) {
+        throw new NotFoundException('La cápsula aún no tiene un juego configurado.');
+      }
+      const validado = gameContractSchema.safeParse(base.contenido);
+      if (!validado.success) {
+        throw new ConflictException('El contenido del juego no es válido.');
+      }
+      const espacio = (validado.data.espaciosImagen ?? []).find(({ id }) => id === espacioId);
+      if (!espacio) {
+        throw new NotFoundException(
+          'No se encontró el espacio de imagen solicitado en este juego.',
+        );
+      }
+
+      // DEF-207: reutilizar la imagen de la empresa si ya existe con el mismo sha256.
+      const seleccionBanco = {
+        id: true,
+        nombreOriginal: true,
+        descripcion: true,
+        etiquetas: true,
+        ancho: true,
+        alto: true,
+        bytes: true,
+        creadoEn: true,
+      } as const;
+      const existente = await tx.imagenBanco.findFirst({
+        where: { empresaId, sha256: procesada.sha256 },
+        select: seleccionBanco,
+      });
+      const etiquetasNuevas = extraerEtiquetasImagen({
+        descripcion: espacio.descripcion,
+        nombreOriginal: procesada.nombreOriginal,
+        etiquetasPrevias: existente?.etiquetas,
+      });
+      let guardada = existente;
+      if (guardada) {
+        if (etiquetasNuevas.length > guardada.etiquetas.length) {
+          guardada = await tx.imagenBanco.update({
+            where: { id: guardada.id },
+            data: { etiquetas: etiquetasNuevas },
+            select: seleccionBanco,
+          });
+        }
+      } else {
+        guardada = await tx.imagenBanco.create({
+          data: {
+            empresaId,
+            subidoPorId: s.id,
+            nombreOriginal: procesada.nombreOriginal,
+            descripcion: espacio.descripcion,
+            etiquetas: etiquetasNuevas,
+            formato: procesada.formato,
+            ancho: procesada.ancho,
+            alto: procesada.alto,
+            bytes: procesada.bytes,
+            sha256: procesada.sha256,
+            contenido: procesada.contenido,
+          },
+          select: seleccionBanco,
+        });
+      }
+
+      const imagenDto = aImagenBancoDto(guardada);
+      // HU-34: subir una imagen revierte el estado "solo texto" si el espacio lo tenía.
+      const espaciosActualizados = (validado.data.espaciosImagen ?? []).map((item) =>
+        item.id === espacioId ? { id: item.id, descripcion: item.descripcion } : item,
+      );
+      const nuevoContenido = {
+        ...validado.data,
+        espaciosImagen: espaciosActualizados,
+        assets: {
+          ...(validado.data.assets ?? {}),
+          [espacioId]: imagenDto.url,
+        },
+      };
+
+      if (activa) {
+        await tx.juegoRevision.update({
+          where: { id: activa.id },
+          data: { contenido: nuevoContenido as Prisma.InputJsonValue },
+        });
+      } else {
+        await tx.juegoRevision.create({
+          data: {
+            ...where,
+            estado: 'DRAFT',
+            contenido: nuevoContenido as Prisma.InputJsonValue,
+          },
+        });
+      }
+
+      return {
+        espacioId,
+        juegoId: capsulaId,
+        imagen: imagenDto,
+        completada: true as const,
+      };
+    });
+  }
+
+  /**
+   * HU-34: marca un espacio de imagen como "solo texto" para dejarlo resuelto sin foto.
+   * Si el espacio tenía una imagen asignada previamente, se desvincula; puede revertirse
+   * subiendo una imagen después.
+   */
+  async marcarEspacioSoloTexto(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    espacioId: string,
+  ): Promise<RespuestaSoloTextoImagenJuegoDto> {
+    if (!ESPACIO_IMAGEN_ID_REGEX.test(espacioId)) {
+      throw new BadRequestException('Identificador de espacio de imagen inválido.');
+    }
+
+    return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const where = { capsulaId, empresaId };
+      const activa = await tx.juegoRevision.findFirst({
+        where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
+      });
+      if (activa?.estado === 'IN_REVIEW') {
+        throw new ConflictException(
+          'La revisión del juego está en revisión. Devuélvela a borrador para modificar sus espacios de imagen.',
+        );
+      }
+      const base =
+        activa ??
+        (await tx.juegoRevision.findFirst({
+          where: { ...where, estado: 'PUBLISHED' },
+          orderBy: [{ publicadoEn: 'desc' }, { id: 'desc' }],
+        }));
+      if (!base) {
+        throw new NotFoundException('La cápsula aún no tiene un juego configurado.');
+      }
+      const validado = gameContractSchema.safeParse(base.contenido);
+      if (!validado.success) {
+        throw new ConflictException('El contenido del juego no es válido.');
+      }
+      const espacios = validado.data.espaciosImagen ?? [];
+      if (!espacios.some(({ id }) => id === espacioId)) {
+        throw new NotFoundException(
+          'No se encontró el espacio de imagen solicitado en este juego.',
+        );
+      }
+
+      const espaciosActualizados = espacios.map((item) =>
+        item.id === espacioId ? { ...item, soloTexto: true } : item,
+      );
+      const assetsRestantes = { ...(validado.data.assets ?? {}) };
+      delete assetsRestantes[espacioId];
+      const { assets: _assetsPrevios, ...resto } = validado.data;
+      void _assetsPrevios;
+      const nuevoContenido = {
+        ...resto,
+        espaciosImagen: espaciosActualizados,
+        ...(Object.keys(assetsRestantes).length > 0 ? { assets: assetsRestantes } : {}),
+      };
+
+      if (activa) {
+        await tx.juegoRevision.update({
+          where: { id: activa.id },
+          data: { contenido: nuevoContenido as Prisma.InputJsonValue },
+        });
+      } else {
+        await tx.juegoRevision.create({
+          data: {
+            ...where,
+            estado: 'DRAFT',
+            contenido: nuevoContenido as Prisma.InputJsonValue,
+          },
+        });
+      }
+
+      return {
+        espacioId,
+        juegoId: capsulaId,
+        completada: true as const,
+        soloTexto: true as const,
+      };
+    });
+  }
+
+  /**
+   * HU-32: asigna una imagen ya existente del banco de la empresa a un espacio de imagen
+   * sin volver a subir ni duplicar el archivo.
+   */
+  async asignarImagenBancoEspacio(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    espacioId: string,
+    imagenIdEntrada: unknown,
+  ): Promise<RespuestaSubidaImagenJuegoDto> {
+    if (!ESPACIO_IMAGEN_ID_REGEX.test(espacioId)) {
+      throw new BadRequestException('Identificador de espacio de imagen inválido.');
+    }
+    if (typeof imagenIdEntrada !== 'string' || !UUID_REGEX.test(imagenIdEntrada)) {
+      throw new BadRequestException('Selecciona una imagen válida del banco.');
+    }
+    const imagenId = imagenIdEntrada;
+
+    return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const where = { capsulaId, empresaId };
+      const activa = await tx.juegoRevision.findFirst({
+        where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
+      });
+      if (activa?.estado === 'IN_REVIEW') {
+        throw new ConflictException(
+          'La revisión del juego está en revisión. Devuélvela a borrador para asignar imágenes.',
+        );
+      }
+      const base =
+        activa ??
+        (await tx.juegoRevision.findFirst({
+          where: { ...where, estado: 'PUBLISHED' },
+          orderBy: [{ publicadoEn: 'desc' }, { id: 'desc' }],
+        }));
+      if (!base) {
+        throw new NotFoundException('La cápsula aún no tiene un juego configurado.');
+      }
+      const validado = gameContractSchema.safeParse(base.contenido);
+      if (!validado.success) {
+        throw new ConflictException('El contenido del juego no es válido.');
+      }
+      const espacio = (validado.data.espaciosImagen ?? []).find(({ id }) => id === espacioId);
+      if (!espacio) {
+        throw new NotFoundException(
+          'No se encontró el espacio de imagen solicitado en este juego.',
+        );
+      }
+
+      const imagen = await tx.imagenBanco.findFirst({
+        where: { id: imagenId, empresaId },
+        select: {
+          id: true,
+          nombreOriginal: true,
+          descripcion: true,
+          etiquetas: true,
+          ancho: true,
+          alto: true,
+          bytes: true,
+          creadoEn: true,
+        },
+      });
+      if (!imagen) {
+        throw new NotFoundException('No se encontró la imagen en el banco de tu empresa.');
+      }
+
+      const imagenDto = aImagenBancoDto(imagen);
+      const espaciosActualizados = (validado.data.espaciosImagen ?? []).map((item) =>
+        item.id === espacioId ? { id: item.id, descripcion: item.descripcion } : item,
+      );
+      const nuevoContenido = {
+        ...validado.data,
+        espaciosImagen: espaciosActualizados,
+        assets: {
+          ...(validado.data.assets ?? {}),
+          [espacioId]: imagenDto.url,
+        },
+      };
+
+      if (activa) {
+        await tx.juegoRevision.update({
+          where: { id: activa.id },
+          data: { contenido: nuevoContenido as Prisma.InputJsonValue },
+        });
+      } else {
+        await tx.juegoRevision.create({
+          data: {
+            ...where,
+            estado: 'DRAFT',
+            contenido: nuevoContenido as Prisma.InputJsonValue,
+          },
+        });
+      }
+
+      return {
+        espacioId,
+        juegoId: capsulaId,
+        imagen: imagenDto,
+        completada: true as const,
+      };
+    });
+  }
+
+  async listarBancoImagenes(
+    s: UsuarioSesion,
+    consulta?: string,
+    limite?: number,
+  ): Promise<ImagenBancoDto[]> {
+    if (!s.empresaId) throw new ForbiddenException();
+    const registros = await this.prisma.imagenBanco.findMany({
+      where: { empresaId: s.empresaId },
+      orderBy: [{ creadoEn: 'desc' }, { id: 'desc' }],
+      select: {
+        id: true,
+        nombreOriginal: true,
+        descripcion: true,
+        etiquetas: true,
+        ancho: true,
+        alto: true,
+        bytes: true,
+        creadoEn: true,
+      },
+    });
+    const textoConsulta = typeof consulta === 'string' ? consulta.trim() : '';
+    const topeValido =
+      typeof limite === 'number' && Number.isInteger(limite) && limite > 0
+        ? Math.min(limite, 50)
+        : undefined;
+
+    if (textoConsulta) {
+      return sugerirImagenesPorEtiquetas(
+        registros,
+        textoConsulta,
+        topeValido ?? LIMITE_SUGERENCIAS_BANCO,
+      ).map(aImagenBancoDto);
+    }
+
+    const seleccion = topeValido ? registros.slice(0, topeValido) : registros;
+    return seleccion.map(aImagenBancoDto);
+  }
+
+  async obtenerImagenBanco(s: UsuarioSesion, imagenId: string): Promise<Buffer> {
+    if (!s.empresaId) throw new ForbiddenException();
+    const registro = await this.prisma.imagenBanco.findFirst({
+      where: { id: imagenId, empresaId: s.empresaId },
+      select: { contenido: true },
+    });
+    if (!registro) throw new NotFoundException('No se encontró la imagen solicitada.');
+    return Buffer.from(registro.contenido);
   }
 
   private async capsulaAutor(s: UsuarioSesion, cursoId: string, capsulaId: string) {
@@ -260,9 +735,10 @@ export class JuegosService {
         where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
       });
       if (activa) {
+        const contenidoFinal = conservarEspaciosYAssets(activa.contenido, contenido);
         const [actualizada] = await tx.juegoRevision.updateManyAndReturn({
           where: { ...where, id: activa.id, estado: 'DRAFT' },
-          data: { contenido },
+          data: { contenido: contenidoFinal as Prisma.InputJsonValue },
         });
         if (!actualizada)
           throw new ConflictException('La revisión ya está en revisión o fue publicada.');
@@ -291,54 +767,70 @@ export class JuegosService {
 
     await this.capsulaAutor(s, cursoId, capsulaId);
     const curso = await this.prisma.capacitacion.findFirst({
-      where: filtroCapacitacion(s, cursoId),
-      select: { id: true, titulo: true, descripcion: true, categoria: true },
+      where: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
+      select: { id: true, empresaId: true, titulo: true, descripcion: true, categoria: true },
     });
     if (!curso) throw new NotFoundException('No se encontró la capacitación.');
 
     const esquema = seleccionSchema.superRefine(validarEspaciosImagenPendientes);
-    const contenido = await generarValidado(esquema, async (correcciones) => {
-      const messages = [
-        {
-          role: 'system' as const,
-          content: [
-            'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.1, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
-            `Agrega espaciosImagen al mismo nivel que data. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
-          ].join(' '),
-        },
-        {
-          role: 'user' as const,
-          content: JSON.stringify({
-            tema,
-            curso: {
-              titulo: curso.titulo,
-              descripcion: curso.descripcion,
-              categoria: curso.categoria,
-            },
-            formato:
-              'decision_scenario con 2-4 opciones globales y al menos una situación editable.',
-          }),
-        },
-        ...(correcciones
-          ? [
-              {
-                role: 'user' as const,
-                content: `Corrige la salida anterior:\n${correcciones}\nDevuelve únicamente el JSON válido de decision_scenario.`,
+    let contenido;
+    try {
+      contenido = await generarValidado(esquema, async (correcciones) => {
+        const messages = [
+          {
+            role: 'system' as const,
+            content: [
+              'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.1, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
+              `Agrega espaciosImagen al mismo nivel que data. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
+            ].join(' '),
+          },
+          {
+            role: 'user' as const,
+            content: JSON.stringify({
+              tema,
+              curso: {
+                titulo: curso.titulo,
+                descripcion: curso.descripcion,
+                categoria: curso.categoria,
               },
-            ]
-          : []),
-      ];
-      return this.ai!.completar({
-        empresaId: s.empresaId!,
-        capacitacionId: cursoId,
-        usuarioId: s.id,
-        operacion: 'GENERAR_ESCENARIO',
-        messages,
-        maxTokens: 6000,
-        timeoutMs: 60000,
-        cacheAfterMessageIndex: 0,
+              formato:
+                'decision_scenario con 2-4 opciones globales y al menos una situación editable.',
+            }),
+          },
+          ...(correcciones
+            ? [
+                {
+                  role: 'user' as const,
+                  content: `Corrige la salida anterior:\n${correcciones}\nDevuelve únicamente el JSON válido de decision_scenario.`,
+                },
+              ]
+            : []),
+        ];
+        return this.ai!.completar({
+          empresaId: curso.empresaId,
+          capacitacionId: cursoId,
+          usuarioId: s.id,
+          operacion: 'GENERAR_ESCENARIO',
+          messages,
+          maxTokens: 6000,
+          timeoutMs: 60000,
+          cacheAfterMessageIndex: 0,
+        });
       });
-    });
+    } catch (error) {
+      if (error instanceof ErrorGeneracionInvalida)
+        throw new BadGatewayException(
+          'La IA no generó un escenario válido después de dos intentos. Revisa el tema y vuelve a intentarlo.',
+        );
+      if (error instanceof ServiceUnavailableException)
+        throw new BadGatewayException(
+          'La IA no está disponible en este momento. Vuelve a intentarlo más tarde.',
+        );
+      throw new BadGatewayException(
+        'No se pudo generar el escenario con la IA. Vuelve a intentarlo.',
+        { cause: error instanceof Error ? error : undefined },
+      );
+    }
     if (contenido.templateId !== 'decision_scenario')
       throw new BadGatewayException('La IA no devolvió un escenario de decisión válido.');
     return this.guardar(s, cursoId, capsulaId, contenido);

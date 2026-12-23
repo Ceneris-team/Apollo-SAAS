@@ -12,7 +12,7 @@ import type { FirmaCertificado } from './emision';
 import {
   comprobarFirmasConfigurables,
   datosFirmaParaCertificado,
-  firmaParaCertificado,
+  firmasParaCertificado,
 } from './firmantes';
 import { cargarLogoPng, normalizarFirma } from './imagenes';
 import { renderCertificadoPdf, type FirmaPlantilla } from './plantilla';
@@ -164,9 +164,8 @@ export class ConfiguracionCertificadoService {
     });
     const [logoPng, firmas] = await Promise.all([
       cargarLogoPng(empresa.logoUrl),
-      this.firmasConImagen(
-        empresaId,
-        empresa.firmantesCertificado.flatMap(({ firma }) => firmaParaCertificado(firma)),
+      firmasParaCertificado(empresa.firmantesCertificado).then((firmas) =>
+        this.firmasConImagen(empresaId, firmas),
       ),
     ]);
     return renderCertificadoPdf({

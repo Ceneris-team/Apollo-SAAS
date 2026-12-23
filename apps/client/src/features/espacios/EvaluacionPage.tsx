@@ -13,7 +13,11 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState('')
   const [exito, setExito] = useState(false)
-  const editable = curso.estado === 'DRAFT' || curso.estado === 'OBSERVED'
+  // HU-12 / DEF-197: la página es del administrador y él sí configura la evaluación
+  // del curso que el supervisor le envió a revisión; es lo que debe resolver antes
+  // de publicarlo. Publicada ya no se toca.
+  const editable =
+    curso.estado === 'DRAFT' || curso.estado === 'OBSERVED' || curso.estado === 'IN_REVIEW'
 
   async function guardar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
@@ -172,7 +176,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
       </p>
       {!editable && (
         <p className="text-sm text-ds-text-secondary">
-          Se puede cambiar en borradores y capacitaciones observadas.
+          Se puede cambiar en borradores, capacitaciones observadas y en revisión.
         </p>
       )}
     </form>

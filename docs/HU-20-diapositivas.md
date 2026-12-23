@@ -117,3 +117,86 @@ Estado: implementado y probado en el navegador al 02/12/2026 con el PPTX real de
 $env:APOLLO_USUARIO = "<usuario>"; $env:APOLLO_CLAVE = "<contraseña>"
 node apps/client/scripts/medir-primera-diapositiva.mjs "http://localhost:4173/admin/capacitaciones/<id>/capsulas/<capsula>/diapositivas"
 ```
+
+## Ronda 5 de QA: DEF-42, DEF-160, DEF-183 y DEF-184
+
+### DEF-42 · nitidez en el tope del zoom
+
+El tope del zoom aplicaba la misma tolerancia del 10 % que se usa para elegir qué
+archivo descargar, así que al máximo la imagen cubría el 90 % de los píxeles
+físicos (relación 0,90) y en pantallas densas se notaba. Ahora el tope es la
+paridad exacta —un píxel de imagen por píxel físico, relación 1,00—, que es lo
+que pide el CA2. En una laptop ×2 a pantalla completa eso deja el máximo en
+~180 % en vez de ~206 %, pero sin estirar nada; la tolerancia sigue vigente solo
+para elegir el archivo cuando no hay zoom.
+
+### DEF-160 · celular en horizontal
+
+El visor integrado pedía `86dvh`, más de lo que dejan libres el encabezado de la
+ventana, el título de la sección y el pie, y la diapositiva caía por debajo de lo
+visible. Dos cambios:
+
+- El visor mide en el navegador lo que queda hasta el final del cuerpo de la
+  ventana del curso y publica ese alto en `--visor-alto` (`VisorDiapositivas.tsx`);
+  fuera del celular en horizontal sigue mandando el CSS.
+- Con el visor delante y poca altura, la ventana del curso se compacta: sin
+  subtítulo, con el título más chico, sin el encabezado de la sección (el visor ya
+  muestra el título) y con el pie en una sola fila.
+
+Medido en el navegador con el mismo armado de la ventana del curso: a 812 × 375 la
+diapositiva queda entera y visible (visor de 187 px de alto, diapositiva de
+187 × 105 desde el borde 144 al 249) y a 932 × 430, de 292 × 164. En vertical y en
+PC no cambia nada.
+
+### DEF-183 · primera diapositiva en 4G lento por enlace directo
+
+Era una fila de descargas: toda la app, después la comprobación de sesión, después
+los datos y por último la imagen. Cambios:
+
+- Cada pantalla se carga bajo demanda (`App.tsx`): el paquete inicial pasó de
+  784 KB a ~507 KB (163 KB comprimido).
+- Fuera la hoja de estilos de Google Fonts (Material Symbols no se usaba en ningún
+  lado) y de Inter solo el subconjunto latino.
+- El icono de la pestaña pesaba 63 KB (era el logo completo): ahora 1 KB.
+- Los iconos de `lucide-react` van en un solo trozo y los trozos minúsculos se
+  agrupan: diez peticiones menos antes de ver la diapositiva.
+- Con un enlace directo al visor, el paquete del visor, los datos de la cápsula y
+  la primera imagen se piden al arrancar, en paralelo con `/api/auth/me`
+  (`precargaVisor.ts` y `precargaApi.ts`), y el visor se muestra con la sesión
+  guardada mientras esa comprobación termina (la API sigue validando el permiso en
+  cada petición).
+- Las dos diapositivas siguientes se precargan solo cuando la actual ya está en
+  pantalla: antes le quitaban ancho de banda a la que mide el CA1.
+
+Medido con el script del CA1 sobre el build de producción (celular 375×812 ×2, CPU
+4× más lenta, 1,6 Mbps y 150 ms, 5 repeticiones, 23/12/2026, respuestas comprimidas
+como en producción, material de 12 diapositivas generado con el renderizador real):
+
+- Desde la app ya abierta (criterio): **mediana 1244 ms** (1148–1447).
+- Enlace directo sin caché (peor caso): **mediana 2343 ms** (2264–2418), 5 de 5 por
+  debajo de 3 s. En el mismo banco, antes de los cambios: 5151–5215 ms.
+
+### DEF-184 · material convertido antes de la alta resolución
+
+Los renders anteriores a DEF-42 solo llegan a 2560 px, y en una pantalla densa la
+diapositiva ya se dibuja con más píxeles físicos que esos, así que no hay forma de
+ampliar sin estirar: hay que volver a generarlos.
+
+- `POST /api/capacitaciones/:curso/materiales/:id/reintentar-render` ahora acepta
+  también un material **LISTO** cuyo manifiesto no tiene 5120 px (antes respondía
+  409). En «Materiales» aparece el botón «Volver a generar en alta resolución» y el
+  estado lo explica.
+- Mientras se vuelve a generar —y si el reproceso fallara—, el visor sigue
+  mostrando el render anterior: el worker escribe en una carpeta nueva y solo
+  reemplaza el manifiesto al terminar.
+- Para el material ya existente, en el despliegue:
+
+```powershell
+pnpm --filter api reprocesar-renders                 # en seco: lista qué se volvería a generar
+pnpm --filter api reprocesar-renders -- --aplicar    # los encola
+pnpm --filter api reprocesar-renders -- --aplicar --limite 20   # por tandas
+```
+
+> Documentos de más de ~300 páginas pueden quedarse sin la versión de 5120 px en las
+> últimas páginas (presupuesto del render): esas páginas siguen sin poder ampliarse
+> en pantallas densas. Queda anotado como mejora aparte.

@@ -1,4 +1,4 @@
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFName } from 'pdf-lib';
 import { DocumentosPdfService } from './documentos-pdf.service';
 import { plantillaCertificado, plantillaReporte, urlVerificacionCertificado } from './plantillas';
 
@@ -131,5 +131,17 @@ describe('DocumentosPdfService con Chromium real', () => {
     const pdf = await servicio.reporte([], 1);
     const documento = await PDFDocument.load(pdf);
     expect(documento.getPageCount()).toBe(1);
+  });
+
+  it('HT-22: incluye QR con enlace público de verificación del reporte', async () => {
+    const pdf = await servicio.reporte(
+      [],
+      2,
+      { sede: 'Lima', area: 'Operaciones' },
+      'Empresa Demo SAC',
+    );
+    const documento = await PDFDocument.load(pdf);
+    expect(documento.getPageCount()).toBe(1);
+    expect(documento.getPage(0).node.Resources()?.lookup(PDFName.of('XObject'))).toBeDefined();
   });
 });

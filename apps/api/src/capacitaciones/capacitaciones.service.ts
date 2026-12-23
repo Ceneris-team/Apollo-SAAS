@@ -8,7 +8,7 @@ import {
 import type { CrearCapacitacion } from '@apollo/schemas';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsuarioSesion } from '../auth/decoradores';
-import { ESTADOS_EDITABLES, filtroCapacitacion } from './acceso';
+import { ESTADOS_EDITABLES, estadosConfigurables, filtroCapacitacion } from './acceso';
 @Injectable()
 export class CapacitacionesService {
   constructor(private readonly prisma: PrismaService) {}
@@ -124,6 +124,9 @@ export class CapacitacionesService {
   /**
    * HU-53: `preguntasEvaluacion` sin enviar no cambia; null deja la cantidad sin configurar.
    * HU-54: `intentos` y `esperaIntentosHoras` sin enviar no cambian.
+   * HU-12 / DEF-197: el administrador también la configura con el curso en revisión,
+   * porque es el pendiente que debe resolver antes de publicar lo que le envía el
+   * supervisor (el supervisor no llega aquí: el endpoint es solo del administrador).
    */
   async evaluar(
     sesion: UsuarioSesion,
@@ -150,14 +153,14 @@ export class CapacitacionesService {
         : {}),
     };
     const actualizado = await this.prisma.capacitacion.updateMany({
-      where: { ...where, estado: { in: [...ESTADOS_EDITABLES] } },
+      where: { ...where, estado: { in: [...estadosConfigurables(sesion.rol)] } },
       data,
     });
     if (actualizado.count) return data;
     if (!(await this.prisma.capacitacion.findFirst({ where, select: { id: true } })))
       throw new NotFoundException('No se encontró la capacitación.');
     throw new ConflictException(
-      'Solo puedes actualizar la evaluación de capacitaciones en borrador u observadas.',
+      'Solo puedes actualizar la evaluación de capacitaciones en borrador, observadas o en revisión.',
     );
   }
 }

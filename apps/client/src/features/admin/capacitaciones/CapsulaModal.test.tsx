@@ -76,3 +76,36 @@ test('DEF-110: sin conteo (0 o desconocido) no se inventa un número', () => {
   abrirConMaterial(material('pdf', 0))
   expect(screen.queryByText(/El archivo tiene/)).toBeNull()
 })
+
+test('DEF-194: una cápsula generada no ofrece desanclar su pregunta', () => {
+  const m: MaterialParaCapsulaDto = {
+    id: 'm-video',
+    nombre: 'Video.mp4',
+    extension: 'mp4',
+    metadatos: { duracionSegundos: 600 },
+    transcripcionDisponible: true,
+  }
+  const capsula: import('@apollo/shared/src/dtos/capsula.dto').CapsulaDto = {
+    id: 'capsula-generada',
+    tipo: 'VIDEO',
+    generadaPorIa: true,
+    titulo: 'Primera cápsula',
+    descripcion: 'Resumen',
+    orden: 1,
+    contenido: { inicioSeg: 0, finSeg: 180 },
+    material: { id: 'm-video', nombre: 'Video.mp4', extension: 'mp4' },
+    actualizadoEn: '2026-12-23T12:00:00.000Z',
+  }
+  render(
+    <CapsulaModal
+      cursoId="c1"
+      datos={{ ...datos([m]), capsulas: [capsula] }}
+      capsula={capsula}
+      onCerrar={() => {}}
+      onGuardado={() => {}}
+      onConflicto={() => {}}
+    />,
+  )
+  expect(screen.queryByText(/Desanclar y guardar/i)).toBeNull()
+  expect(screen.getByRole('button', { name: 'Guardar cambios' })).toBeTruthy()
+})

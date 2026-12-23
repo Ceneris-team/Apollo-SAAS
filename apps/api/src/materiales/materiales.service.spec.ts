@@ -217,6 +217,31 @@ describe('HU18: autorización y reanudación', () => {
       }),
     });
   });
+  it('DEF-103: no reconvierte un video que ya está listo', async () => {
+    db.capacitacion.findFirst.mockResolvedValueOnce({
+      id: 'curso',
+      empresaId: 'empresa',
+      estado: 'DRAFT',
+      empresa: { maxArchivoBytes: 100 },
+    });
+    db.materialCapacitacion.findFirst.mockResolvedValueOnce({
+      id: 'material',
+      extension: 'mp4',
+      estado: 'LISTO',
+      videoEstado: 'LISTO',
+      videoManifestKey: 'media/empresa/material/v1/index.m3u8',
+    });
+    db.materialCapacitacion.findUniqueOrThrow.mockResolvedValueOnce({
+      ...material,
+      extension: 'mp4',
+      estado: 'LISTO',
+      videoEstado: 'LISTO',
+      videoManifestKey: 'media/empresa/material/v1/index.m3u8',
+    });
+
+    await expect(servicio.reintentarVideo(sesion, 'curso', 'material')).resolves.toBeDefined();
+    expect(db.materialCapacitacion.updateMany).not.toHaveBeenCalled();
+  });
   it('HU-03: un archivo nuevo que no cabe en el almacenamiento no se registra', async () => {
     db.capacitacion.findFirst.mockResolvedValue({
       id: 'curso',

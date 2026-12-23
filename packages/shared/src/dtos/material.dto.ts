@@ -17,6 +17,8 @@ export interface MaterialDto {
   creadoEn: string
   renderEstado: EstadoRender
   renderMotivo: string | null
+  /** DEF-184: el render es anterior a la versión de 5120 px y se puede volver a generar. */
+  renderReprocesable: boolean
   transcripcionDisponible: boolean
   transcripcionEstado: EstadoTranscripcion
   transcripcionMotivo: string | null

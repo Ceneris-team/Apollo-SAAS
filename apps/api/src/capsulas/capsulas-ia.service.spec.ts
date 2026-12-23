@@ -1,5 +1,5 @@
 import { BadGatewayException, BadRequestException } from '@nestjs/common';
-import { CapsulasIaService } from './capsulas-ia.service';
+import { CapsulasIaService, corteTranscripcionValido } from './capsulas-ia.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreditosIaService } from '../limites/creditos-ia.service';
 import type { UsuarioSesion } from '../auth/decoradores';
@@ -54,6 +54,14 @@ const propuesta = {
 };
 
 describe('HU-24: generación de cápsulas desde transcripción', () => {
+  it('DEF-114: solo acepta cortes al inicio o fin de una frase', () => {
+    const frases = [
+      { inicioSeg: 0, finSeg: 120 },
+      { inicioSeg: 120, finSeg: 240 },
+    ];
+    expect(corteTranscripcionValido(120, frases)).toBe(true);
+    expect(corteTranscripcionValido(60, frases)).toBe(false);
+  });
   const sesion: UsuarioSesion = {
     id: 'supervisor',
     usuario: 'supervisor',

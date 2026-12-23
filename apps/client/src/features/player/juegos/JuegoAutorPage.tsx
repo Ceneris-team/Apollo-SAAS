@@ -137,6 +137,22 @@ export default function JuegoAutorPage({
   }
 
   async function generarEscenario() {
+    if (
+      juego &&
+      revision &&
+      JSON.stringify(juego) !== guardado &&
+      !window.confirm(
+        'La generación reemplazará los cambios del escenario que no has guardado. ¿Continuar?',
+      )
+    )
+      return
+    if (
+      juego &&
+      revision &&
+      JSON.stringify(juego) === guardado &&
+      !window.confirm('La generación reemplazará el escenario actual. ¿Continuar?')
+    )
+      return
     setGenerandoEscenario(true)
     setError('')
     setMensaje('')

@@ -47,6 +47,16 @@ export function densaEnHoja(
   return hoja?.densa ?? true;
 }
 
+/**
+ * DEF-184: un render anterior a la versión de 5120 px no se puede ampliar con
+ * nitidez en pantallas de alta densidad (en ellas la diapositiva ya se dibuja con
+ * más píxeles físicos que los que tiene la imagen más grande). CA2 pide poder
+ * ampliar, así que ese material se vuelve a generar aunque ya esté LISTO.
+ */
+export function necesitaReproceso(render: Pick<ManifiestoRender, 'anchos'> | null): boolean {
+  return !!render && !render.anchos.includes(ANCHO_DENSO);
+}
+
 /** empresas/e/capacitaciones/c/<material>.pptx → empresas/e/capacitaciones/c/render/<material>/<id>/ */
 export function prefijoRender(claveS3: string, materialId: string, id: string) {
   const carpeta = claveS3.slice(0, claveS3.lastIndexOf('/') + 1);

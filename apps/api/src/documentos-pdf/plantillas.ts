@@ -146,7 +146,7 @@ export function plantillaCertificado(
           (firma) =>
             `<div class="firma">
               ${firma.imagenDataUrl ? `<img class="firma-trazo" src="${escaparHtml(firma.imagenDataUrl)}" alt="">` : ''}
-              <div class="firma-datos"><strong>${escaparHtml(firma.nombre)}</strong>${firma.cargo ? `<span>${escaparHtml(firma.cargo)}</span>` : ''}</div>
+              <div class="firma-datos${Math.max(firma.nombre.length, firma.cargo?.length ?? 0) > 60 ? ' firma-datos-largos' : ''}"><strong>${escaparHtml(firma.nombre)}</strong>${firma.cargo ? `<span>${escaparHtml(firma.cargo)}</span>` : ''}</div>
             </div>`,
         )
         .join('')
@@ -163,18 +163,20 @@ export function plantillaCertificado(
     @page { size: A4 landscape; margin: 12mm; }
     * { box-sizing: border-box; }
     body { margin: 0; color: #183044; font: 16px Arial, sans-serif; }
-    main { min-height: 186mm; border: 2px solid #1686a3; padding: 18mm 22mm 44mm; text-align: center; position: relative; }
+    main { min-height: 185mm; border: 2px solid #1686a3; padding: 13mm 22mm 6mm; text-align: center; position: relative; }
     .logo { position: absolute; left: 22mm; top: 14mm; max-width: 32mm; max-height: 18mm; }
     .marca { margin: 0; color: #07587d; font-size: 15px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     h1 { margin: 8mm 0 4mm; color: #007491; font-size: 27px; text-transform: uppercase; }
     .nombre { margin: 4mm 0; font-size: ${nombreTamano}px; line-height: 1.15; font-weight: 700; }
     .curso { margin: 4mm 0; color: #07587d; font-size: ${cursoTamano}px; line-height: 1.15; font-weight: 700; }
     .nota { margin: 4mm 0; font-size: 14px; }
-    .pie { position: absolute; inset: auto 18mm 8mm; height: 32mm; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8mm; align-items: end; }
+    .pie { margin: 5mm -4mm 0; display: grid; grid-template-columns: minmax(0, 1fr) 40mm 40mm; gap: 4mm; align-items: center; }
     .firmas { display: flex; align-items: end; justify-content: center; gap: 4mm; }
-    .firma { flex: 1; min-width: 0; max-width: 38mm; overflow-wrap: anywhere; font-size: 11px; }
+    .firma { flex: 1; min-width: 0; max-width: 52mm; overflow-wrap: anywhere; font-size: 11px; }
     .firma-trazo { display: block; width: 100%; height: 13mm; object-fit: contain; }
     .firma-datos { border-top: 1px solid #8298ab; padding-top: 2mm; }
+    .firma-datos-largos { font-size: 8px; line-height: 1.1; }
+    .pie .fecha { overflow-wrap: anywhere; }
     .firma span { display: block; margin-top: 1mm; color: #536b7d; }
     .qr { width: 28mm; height: 28mm; }
     .codigo { margin: 1mm 0 0; font: 9px monospace; overflow-wrap: anywhere; }
@@ -220,12 +222,16 @@ export function plantillaReporte(
   alcance: AlcanceReportePdf | null = null,
   qr?: string,
   urlVerificacion?: string,
+  empresa = 'Apollo',
 ) {
-  const limite = alcance
-    ? [alcance.sede && `Sede ${alcance.sede}`, alcance.area && `Área ${alcance.area}`]
-        .filter(Boolean)
-        .join(' · ')
-    : '';
+  const limite = [
+    `Empresa ${empresa}`,
+    ...(alcance
+      ? [alcance.sede && `Sede ${alcance.sede}`, alcance.area && `Área ${alcance.area}`]
+      : []),
+  ]
+    .filter(Boolean)
+    .join(' · ');
   const filasHtml = filas
     .map(
       (fila) => `<tr>

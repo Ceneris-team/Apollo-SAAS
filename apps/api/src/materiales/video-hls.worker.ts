@@ -19,6 +19,18 @@ const REINTENTO_MS = 30_000;
 const MAX_PROCESAMIENTO_MS = 30 * 60_000;
 class FalloConsultaJob extends Error {}
 
+export function conversionExcedioLimite(
+  estadoJob: 'IN_PROGRESS' | 'FINISHED',
+  procesandoDesde: Date | null,
+  ahora = Date.now(),
+) {
+  return (
+    estadoJob === 'IN_PROGRESS' &&
+    !!procesandoDesde &&
+    ahora - procesandoDesde.getTime() >= MAX_PROCESAMIENTO_MS
+  );
+}
+
 const RENDICIONES = [
   { sufijo: '_480p', ancho: 854, alto: 480, bitrate: 400_000 },
   { sufijo: '_720p', ancho: 1280, alto: 720, bitrate: 2_500_000 },
@@ -170,11 +182,23 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
       const mio = { id: m.id, videoLeaseToken: token };
 
       try {
-        if (
-          m.videoEstado === 'PROCESANDO' &&
-          m.videoProcesandoDesde &&
-          Date.now() - m.videoProcesandoDesde.getTime() >= MAX_PROCESAMIENTO_MS
-        ) {
+        if (m.videoEstado === 'PENDIENTE') {
+          await this.enviarTrabajo(m, mio);
+          return;
+        }
+        if (!m.videoJobId) throw new Error('El trabajo de MediaConvert no tiene identificador.');
+        const estadoJob = await this.consultarTrabajo(
+          {
+            id: m.id,
+            empresaId: m.empresaId,
+            videoJobId: m.videoJobId,
+            videoIntentos: m.videoIntentos,
+            extension: m.extension,
+            tieneAudio: (m.metadatos as { tieneAudio?: boolean } | null)?.tieneAudio !== false,
+          },
+          mio,
+        );
+        if (conversionExcedioLimite(estadoJob, m.videoProcesandoDesde)) {
           await this.plataforma(() =>
             this.db.materialCapacitacion.updateMany({
               where: mio,
@@ -191,24 +215,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
               },
             }),
           );
-          return;
         }
-        if (m.videoEstado === 'PENDIENTE') {
-          await this.enviarTrabajo(m, mio);
-          return;
-        }
-        if (!m.videoJobId) throw new Error('El trabajo de MediaConvert no tiene identificador.');
-        await this.consultarTrabajo(
-          {
-            id: m.id,
-            empresaId: m.empresaId,
-            videoJobId: m.videoJobId,
-            videoIntentos: m.videoIntentos,
-            extension: m.extension,
-            tieneAudio: (m.metadatos as { tieneAudio?: boolean } | null)?.tieneAudio !== false,
-          },
-          mio,
-        );
       } catch (error) {
         if (esFalloInesperado(error)) {
           reportarError(error, {
@@ -432,7 +439,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
       tieneAudio: boolean;
     },
     mio: { id: string; videoLeaseToken: string },
-  ) {
+  ): Promise<'IN_PROGRESS' | 'FINISHED'> {
     let resultado;
     try {
       resultado = await (
@@ -476,7 +483,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
           },
         }),
       );
-      return;
+      return 'FINISHED';
     }
     if (estado === 'ERROR' || estado === 'CANCELED') {
       const agotados = material.videoIntentos >= MAX_INTENTOS;
@@ -502,7 +509,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
         }),
       );
       if (agotados) this.logger.error(`MediaConvert agotó intentos para material ${material.id}.`);
-      return;
+      return 'FINISHED';
     }
     await this.plataforma(() =>
       this.db.materialCapacitacion.updateMany({
@@ -510,5 +517,7 @@ export class VideoHlsWorker implements OnModuleInit, OnModuleDestroy {
         data: { videoLeaseHasta: null, videoLeaseToken: null },
       }),
     );
+    if (estado === 'SUBMITTING' || estado === 'PROGRESSING') return 'IN_PROGRESS';
+    return 'IN_PROGRESS';
   }
 }

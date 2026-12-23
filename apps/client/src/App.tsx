@@ -1,45 +1,146 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { MaterialesPage } from './features/admin/capacitaciones/MaterialesPage'
-import { CapsulasPage } from './features/admin/capacitaciones/CapsulasPage'
-import { ImagenesJuegosPage } from './features/admin/capacitaciones/ImagenesJuegosPage'
-import { RecorridoPage } from './features/admin/capacitaciones/RecorridoPage'
-import { PreguntasPage } from './features/preguntas/PreguntasPage'
-import { MisCapacitacionesPage } from './features/trabajador/MisCapacitacionesPage'
-import { CursoModulosPage } from './features/trabajador/CursoModulosPage'
-import { CapacitacionesPage } from './features/admin/capacitaciones/CapacitacionesPage'
-import { MatrizPuestosPage } from './features/admin/capacitaciones/MatrizPuestosPage'
-import { AdminDashboard } from './features/admin/pages/AdminDashboard'
-import { CambiarPasswordPage } from './features/auth/pages/CambiarPasswordPage'
 import { LoginPage } from './features/auth/pages/LoginPage'
-import {
-  ArchivosEquipoPage,
-  EquipoPage,
-  ReportesPage,
-  SuperadminInicio,
-} from './features/espacios/EspaciosPage'
-import { EvaluacionPage } from './features/espacios/EvaluacionPage'
-import { PerfilPage } from './features/perfil/PerfilPage'
-import { UploadsPage } from './features/uploads/UploadsPage'
-import { AreasPuestosPage } from './features/admin/organizacion/AreasPuestosPage'
-import { SedesPage } from './features/admin/sedes/SedesPage'
-import { CertificadoConfigPage } from './features/admin/certificado/CertificadoConfigPage'
-import { UsuariosPage } from './features/admin/usuarios/UsuariosPage'
-import { VerificacionesPage } from './features/verificaciones/VerificacionesPage'
-import { EmpresasPage } from './features/superadmin/empresas/EmpresasPage'
 import { useVigilanteSesion } from './shared/hooks/useVigilanteSesion'
 import { esRol, INICIO } from './shared/lib/espacios'
-import { RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
+import { obtenerUsuarioSesion, RUTA_CAMBIAR_PASSWORD, RUTA_PERFIL } from './shared/lib/sesion'
 import { useRutaActual } from './shared/lib/navegacion'
-import { GestionCursoPage } from './features/admin/capacitaciones/ResultadosCurso'
-import { PesosNotaPage } from './features/admin/capacitaciones/PesosNotaPage'
-import { FirmasPage } from './features/firmas/FirmasPage'
 import { CargaPagina } from './shared/components/ui/Carga'
+import { precargarPrimeraDiapositiva } from './features/diapositivas/precargaVisor'
 import { CargaCertificado } from './features/certificados/CargaCertificado'
+import { ReporteVerificacionPage } from './features/espacios/ReporteVerificacionPage'
+
+/*
+ * DEF-183 (CA1): cada pantalla se descarga cuando hace falta. Antes todas se
+ * importaban de golpe y el paquete inicial pasaba de 780 KB, así que abrir el
+ * visor por enlace directo con 4G descargaba también el panel de administración
+ * entero antes de pintar la primera diapositiva.
+ */
+const MaterialesPage = lazy(() =>
+  import('./features/admin/capacitaciones/MaterialesPage').then((m) => ({
+    default: m.MaterialesPage,
+  })),
+)
+const CapsulasPage = lazy(() =>
+  import('./features/admin/capacitaciones/CapsulasPage').then((m) => ({ default: m.CapsulasPage })),
+)
+const ImagenesJuegosPage = lazy(() =>
+  import('./features/admin/capacitaciones/ImagenesJuegosPage').then((m) => ({
+    default: m.ImagenesJuegosPage,
+  })),
+)
+const RecorridoPage = lazy(() =>
+  import('./features/admin/capacitaciones/RecorridoPage').then((m) => ({
+    default: m.RecorridoPage,
+  })),
+)
+const PreguntasPage = lazy(() =>
+  import('./features/preguntas/PreguntasPage').then((m) => ({ default: m.PreguntasPage })),
+)
+const MisCapacitacionesPage = lazy(() =>
+  import('./features/trabajador/MisCapacitacionesPage').then((m) => ({
+    default: m.MisCapacitacionesPage,
+  })),
+)
+const CursoModulosPage = lazy(() =>
+  import('./features/trabajador/CursoModulosPage').then((m) => ({ default: m.CursoModulosPage })),
+)
+const CapacitacionesPage = lazy(() =>
+  import('./features/admin/capacitaciones/CapacitacionesPage').then((m) => ({
+    default: m.CapacitacionesPage,
+  })),
+)
+const MatrizPuestosPage = lazy(() =>
+  import('./features/admin/capacitaciones/MatrizPuestosPage').then((m) => ({
+    default: m.MatrizPuestosPage,
+  })),
+)
+const AdminDashboard = lazy(() =>
+  import('./features/admin/pages/AdminDashboard').then((m) => ({ default: m.AdminDashboard })),
+)
+const CambiarPasswordPage = lazy(() =>
+  import('./features/auth/pages/CambiarPasswordPage').then((m) => ({
+    default: m.CambiarPasswordPage,
+  })),
+)
+const ArchivosEquipoPage = lazy(() =>
+  import('./features/espacios/EspaciosPage').then((m) => ({ default: m.ArchivosEquipoPage })),
+)
+const EquipoPage = lazy(() =>
+  import('./features/espacios/EspaciosPage').then((m) => ({ default: m.EquipoPage })),
+)
+const ReportesPage = lazy(() =>
+  import('./features/espacios/EspaciosPage').then((m) => ({ default: m.ReportesPage })),
+)
+const SuperadminInicio = lazy(() =>
+  import('./features/espacios/EspaciosPage').then((m) => ({ default: m.SuperadminInicio })),
+)
+const EvaluacionPage = lazy(() =>
+  import('./features/espacios/EvaluacionPage').then((m) => ({ default: m.EvaluacionPage })),
+)
+const PerfilPage = lazy(() =>
+  import('./features/perfil/PerfilPage').then((m) => ({ default: m.PerfilPage })),
+)
+const UploadsPage = lazy(() =>
+  import('./features/uploads/UploadsPage').then((m) => ({ default: m.UploadsPage })),
+)
+const AreasPuestosPage = lazy(() =>
+  import('./features/admin/organizacion/AreasPuestosPage').then((m) => ({
+    default: m.AreasPuestosPage,
+  })),
+)
+const SedesPage = lazy(() =>
+  import('./features/admin/sedes/SedesPage').then((m) => ({ default: m.SedesPage })),
+)
+const CertificadoConfigPage = lazy(() =>
+  import('./features/admin/certificado/CertificadoConfigPage').then((m) => ({
+    default: m.CertificadoConfigPage,
+  })),
+)
+const UsuariosPage = lazy(() =>
+  import('./features/admin/usuarios/UsuariosPage').then((m) => ({ default: m.UsuariosPage })),
+)
+const VerificacionesPage = lazy(() =>
+  import('./features/verificaciones/VerificacionesPage').then((m) => ({
+    default: m.VerificacionesPage,
+  })),
+)
+const EmpresasPage = lazy(() =>
+  import('./features/superadmin/empresas/EmpresasPage').then((m) => ({ default: m.EmpresasPage })),
+)
+const GestionCursoPage = lazy(() =>
+  import('./features/admin/capacitaciones/ResultadosCurso').then((m) => ({
+    default: m.GestionCursoPage,
+  })),
+)
+const PesosNotaPage = lazy(() =>
+  import('./features/admin/capacitaciones/PesosNotaPage').then((m) => ({
+    default: m.PesosNotaPage,
+  })),
+)
+const FirmasPage = lazy(() =>
+  import('./features/firmas/FirmasPage').then((m) => ({ default: m.FirmasPage })),
+)
 
 const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
 const VideoConsultaPage = lazy(() => import('./features/trabajador/video/VideoConsultaPage'))
 const CertificadoPage = lazy(() => import('./features/certificados/CertificadoPage'))
+
+/*
+ * DEF-183: con un enlace directo al visor, su paquete y sus datos se pedían recién
+ * después de comprobar la sesión, uno detrás de otro. Se lanzan ya, en paralelo:
+ * con 4G lento eso adelanta casi un segundo la primera diapositiva.
+ */
+const enlaceDirectoVisor =
+  typeof window === 'undefined'
+    ? null
+    : window.location.pathname.match(
+        /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+      )
+if (enlaceDirectoVisor) {
+  void import('./features/diapositivas/VisorDiapositivasPage')
+  precargarPrimeraDiapositiva(enlaceDirectoVisor[1], enlaceDirectoVisor[2])
+}
 const PracticaInteraccionPage = import.meta.env.DEV
   ? lazy(() => import('./features/player/juegos/PracticaInteraccionPage'))
   : null
@@ -53,7 +154,41 @@ function Redirigir({ destino }: { destino: string }) {
 }
 
 function RutaPrivada({ ruta }: { ruta: string }) {
+  // DEF-183: una sola espera para todas las pantallas que se descargan aparte.
+  return (
+    <Suspense fallback={<CargaPagina mensaje="Cargando…" />}>
+      <Ruta ruta={ruta} />
+    </Suspense>
+  )
+}
+
+/** HU-20: enlace directo del trabajador al visor de una cápsula («?consulta=1»). */
+const rutaConsultaDiapositivas = (ruta: string) =>
+  new URLSearchParams(window.location.search).get('consulta') === '1'
+    ? ruta.match(
+        /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
+      )
+    : null
+
+function Ruta({ ruta }: { ruta: string }) {
   const { estado, usuario } = useVigilanteSesion()
+  /*
+   * DEF-183 (CA1): con un enlace directo, el visor esperaba a que terminara
+   * /api/auth/me para empezar a pedir sus datos y la primera imagen; con 4G eso
+   * son medio segundo en fila. La sesión guardada basta para empezar a mostrarlo
+   * y la comprobación sigue en curso: si falla o pide cambiar la contraseña, el
+   * propio flujo de abajo sustituye el visor en cuanto responde. La API vuelve a
+   * comprobar el permiso en cada petición, así que no se adelanta ningún dato.
+   */
+  const consulta = rutaConsultaDiapositivas(ruta)
+  const guardada = obtenerUsuarioSesion()
+  if (
+    consulta &&
+    estado === 'verificando' &&
+    guardada?.role === 'TRABAJADOR' &&
+    !guardada.debeCambiarPassword
+  )
+    return <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
   if (estado === 'verificando') return <CargaPagina mensaje="Verificando tu sesión…" />
   if (estado === 'error')
     return (
@@ -83,15 +218,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
     return <Redirigir destino="/trabajador/capacitaciones" />
   if (ruta !== inicio && !ruta.startsWith(`${inicio}/`)) return <Redirigir destino={inicio} />
 
-  const consulta = ruta.match(
-    /^\/trabajador\/capacitaciones\/([0-9a-f-]{36})\/capsulas\/([0-9a-f-]{36})\/diapositivas$/i,
-  )
-  if (consulta && new URLSearchParams(window.location.search).get('consulta') === '1')
-    return (
-      <Suspense fallback={<CargaPagina mensaje="Cargando diapositivas…" />}>
-        <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
-      </Suspense>
-    )
+  if (consulta) return <VisorDiapositivasPage cursoId={consulta[1]} capsulaId={consulta[2]} />
 
   // HU-46 (DEF-161): repaso del video en un curso aprobado o de solo consulta.
   const videoConsulta = ruta.match(
@@ -226,6 +353,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
 
 export default function App() {
   const ruta = useRutaActual()
+  if (ruta === '/reportes/verificacion') return <ReporteVerificacionPage />
   const certificado = ruta.match(/^\/certificados(?:\/([^/]+)(\/documento)?)?$/)
   if (certificado) {
     const codigo =

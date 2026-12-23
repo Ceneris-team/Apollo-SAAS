@@ -15,6 +15,7 @@ import { PARTE_BYTES, validarArchivo, validarPartes } from './politica';
 import type { MaterialCapacitacion } from '../generated/prisma/client';
 import { Prisma } from '../generated/prisma/client';
 import { MAX_CARACTERES_TRANSCRIPCION, type GuardarTranscripcionDto } from './transcripcion.dto';
+import { necesitaReproceso, type ManifiestoRender } from './render';
 
 type MaterialPublicable = Pick<
   MaterialCapacitacion,
@@ -30,6 +31,7 @@ type MaterialPublicable = Pick<
   | 'creadoEn'
   | 'renderEstado'
   | 'renderMotivo'
+  | 'render'
   | 'transcripcionDisponible'
   | 'transcripcionEstado'
   | 'transcripcionMotivo'
@@ -57,6 +59,9 @@ export function publico(m: MaterialPublicable) {
     creadoEn: m.creadoEn,
     renderEstado: m.renderEstado,
     renderMotivo: m.renderMotivo,
+    // DEF-184: un render anterior a 5120 px se puede volver a generar aunque esté listo.
+    renderReprocesable:
+      m.renderEstado === 'LISTO' && necesitaReproceso(m.render as ManifiestoRender | null),
     transcripcionDisponible: m.transcripcionDisponible,
     transcripcionEstado: m.transcripcionEstado,
     transcripcionMotivo: m.transcripcionMotivo,
@@ -363,13 +368,25 @@ export class MaterialesService {
     if (m.uploadId) await this.almacen.cancelar(m.claveS3, m.uploadId);
     return publico(await this.db.materialCapacitacion.findUniqueOrThrow({ where: { id } }));
   }
-  /** HU-20: vuelve a poner en cola la generación de diapositivas que terminó en error. */
+  /**
+   * HU-20: vuelve a poner en cola la generación de diapositivas que terminó en error.
+   *
+   * DEF-184: también la de un material ya LISTO cuyo render es anterior a la versión
+   * de 5120 px, porque sin ella no se puede ampliar con nitidez en pantallas densas
+   * (CA2). Mientras se vuelve a generar, el visor sigue mostrando el render anterior.
+   */
   async reintentarRender(s: UsuarioSesion, cursoId: string, id: string) {
     const m = await this.material(s, cursoId, id);
-    if (m.renderEstado !== 'ERROR')
-      throw new ConflictException('Las diapositivas de este material no están en error.');
+    const reprocesable =
+      m.renderEstado === 'LISTO' && necesitaReproceso(m.render as ManifiestoRender | null);
+    if (m.renderEstado !== 'ERROR' && !reprocesable)
+      throw new ConflictException(
+        m.renderEstado === 'LISTO'
+          ? 'Estas diapositivas ya están en la mejor calidad disponible.'
+          : 'Las diapositivas de este material no están en error.',
+      );
     await this.db.materialCapacitacion.updateMany({
-      where: { id, renderEstado: 'ERROR' },
+      where: { id, renderEstado: m.renderEstado },
       data: {
         renderEstado: 'PENDIENTE',
         renderMotivo: null,
@@ -397,8 +414,10 @@ export class MaterialesService {
 
   async reintentarVideo(s: UsuarioSesion, cursoId: string, id: string) {
     const m = await this.material(s, cursoId, id);
+    if (m.videoEstado === 'LISTO')
+      return publico(await this.db.materialCapacitacion.findUniqueOrThrow({ where: { id } }));
     if (m.videoEstado !== 'ERROR')
-      throw new ConflictException('La conversión de video no está en error.');
+      throw new ConflictException('La conversión de video no está en error ni terminada.');
     if (m.estado !== 'LISTO' || !['mp4', 'mov'].includes(m.extension))
       throw new ConflictException('El video todavía no está listo para volver a procesarse.');
     await this.db.materialCapacitacion.updateMany({

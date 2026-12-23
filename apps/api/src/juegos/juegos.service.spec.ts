@@ -1,5 +1,10 @@
 import type { UsuarioSesion } from '../auth/decoradores';
-import { BadRequestException } from '@nestjs/common';
+import {
+  BadGatewayException,
+  BadRequestException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
+import sharp from 'sharp';
 import type { PrismaService } from '../prisma/prisma.service';
 import { JuegosService } from './juegos.service';
 import { cursoDemoBloqueo } from '../scripts/curso-demo-bloqueo.fixture';
@@ -68,10 +73,18 @@ function servicio(ai?: { completar: jest.Mock }) {
     },
     juegoRevision: {
       findFirst: jest.fn().mockResolvedValue({ id: revisionId, contenido }),
+      update: jest.fn(),
+      create: jest.fn(),
       updateManyAndReturn: jest
         .fn()
         .mockResolvedValueOnce([{ id: revisionId }])
         .mockResolvedValueOnce([]),
+    },
+    imagenBanco: {
+      create: jest.fn(),
+      update: jest.fn(),
+      findMany: jest.fn().mockResolvedValue([]),
+      findFirst: jest.fn().mockResolvedValue(null),
     },
   };
   const ejecutarSql = jest.fn();
@@ -409,6 +422,73 @@ test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
   );
 });
 
+test('DEF-187: convierte una salida inválida o fallo del proveedor en error controlado', async () => {
+  const ai = {
+    completar: jest.fn().mockResolvedValue(
+      JSON.stringify({
+        templateId: 'decision_scenario',
+        version: '1.1',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [{ id: 'a', texto: 'A' }],
+          items: [
+            {
+              id: 'i',
+              texto: 'Situación',
+              opcionesIds: ['a'],
+              correctaId: 'a',
+              explanation: 'Motivo',
+            },
+          ],
+        },
+      }),
+    ),
+  };
+  const { servicio: juegos } = servicio(ai);
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  await expect(
+    juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado'),
+  ).rejects.toBeInstanceOf(BadGatewayException);
+
+  ai.completar.mockRejectedValueOnce(new ServiceUnavailableException('Bedrock no disponible'));
+  await expect(
+    juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado'),
+  ).rejects.toMatchObject({
+    status: 502,
+  });
+});
+
+test('DEF-190: permite generar escenarios a SUPERADMIN', async () => {
+  const ai = {
+    completar: jest.fn().mockResolvedValue(
+      JSON.stringify({
+        templateId: 'decision_scenario',
+        version: '1.1',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'a', texto: 'Detener', consecuencia: 'Evita el riesgo.' },
+            { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+          ],
+          items: [
+            {
+              id: 'i',
+              texto: 'Hay un peligro.',
+              opcionesIds: ['a', 'b'],
+              correctaId: 'a',
+              explanation: 'Se detiene la tarea.',
+            },
+          ],
+        },
+      }),
+    ),
+  };
+  const { servicio: juegos } = servicio(ai);
+  await expect(
+    juegos.generarEscenario({ ...sesion, rol: 'SUPERADMIN' }, 'curso', 'capsula', 'Peligro'),
+  ).resolves.toBeDefined();
+});
+
 test('abre en vista previa una revisión publicada cuando no queda un borrador activo', async () => {
   const { servicio: juegos, db } = servicio();
   db.juegoRevision.findFirst.mockResolvedValueOnce(null);
@@ -549,4 +629,388 @@ test('HU-12: el supervisor no puede modificar el juego de una capacitación publ
   ).rejects.toThrow('capacitación publicada');
   expect(db.juegoRevision.findFirst).not.toHaveBeenCalled();
   expect(db.juegoRevision.updateManyAndReturn).not.toHaveBeenCalled();
+});
+
+test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el banco y la asigna al borrador', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const contenidoConEspacio = {
+    ...contenido,
+    espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico bloqueado' }],
+  };
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: contenidoConEspacio,
+  });
+  const creadoEn = new Date('2026-12-22T15:00:00Z');
+  const imagenId = '11111111-1111-4111-8111-111111111111';
+  db.imagenBanco.create.mockResolvedValueOnce({
+    id: imagenId,
+    nombreOriginal: 'tablero.png',
+    descripcion: 'Tablero eléctrico bloqueado',
+    etiquetas: ['tablero', 'electrico', 'bloqueado'],
+    ancho: 960,
+    alto: 720,
+    bytes: 1234,
+    creadoEn,
+  });
+
+  const buffer = await sharp({
+    create: { width: 800, height: 600, channels: 3, background: { r: 20, g: 80, b: 140 } },
+  })
+    .png()
+    .toBuffer();
+
+  const respuesta = await juegos.subirImagenEspacio(
+    admin,
+    'curso',
+    'capsula',
+    'foto-tablero',
+    { buffer, originalname: 'tablero.png' } as Express.Multer.File,
+    {},
+  );
+
+  expect(respuesta).toEqual({
+    espacioId: 'foto-tablero',
+    juegoId: 'capsula',
+    completada: true,
+    imagen: {
+      id: imagenId,
+      url: `/api/imagenes-banco/${imagenId}`,
+      nombreOriginal: 'tablero.png',
+      descripcion: 'Tablero eléctrico bloqueado',
+      etiquetas: ['tablero', 'electrico', 'bloqueado'],
+      formato: 'webp',
+      ancho: 960,
+      alto: 720,
+      bytes: 1234,
+      creadoEn: creadoEn.toISOString(),
+    },
+  });
+  expect(db.imagenBanco.create).toHaveBeenCalledWith(
+    expect.objectContaining({
+      data: expect.objectContaining({
+        empresaId: 'empresa',
+        subidoPorId: 'admin-1',
+        formato: 'webp',
+        ancho: 960,
+        alto: 720,
+      }),
+    }),
+  );
+  expect(db.juegoRevision.update).toHaveBeenCalledWith({
+    where: { id: revisionId },
+    data: {
+      contenido: expect.objectContaining({
+        assets: { 'foto-tablero': `/api/imagenes-banco/${imagenId}` },
+      }),
+    },
+  });
+});
+
+test('HU-31: rechaza subir imagen si el espacio no existe o la revisión está en revisión', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const buffer = await sharp({
+    create: { width: 200, height: 200, channels: 3, background: { r: 10, g: 10, b: 10 } },
+  })
+    .jpeg()
+    .toBuffer();
+  const archivo = { buffer, originalname: 'foto.jpg' } as Express.Multer.File;
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'IN_REVIEW',
+    contenido,
+  });
+  await expect(
+    juegos.subirImagenEspacio(admin, 'curso', 'capsula', 'foto-tablero', archivo, {}),
+  ).rejects.toMatchObject({ status: 409 });
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: { ...contenido, espaciosImagen: [{ id: 'foto-otro', descripcion: 'Otro' }] },
+  });
+  await expect(
+    juegos.subirImagenEspacio(admin, 'curso', 'capsula', 'foto-tablero', archivo, {}),
+  ).rejects.toMatchObject({ status: 404 });
+
+  expect(db.imagenBanco.create).not.toHaveBeenCalled();
+});
+
+test('HU-34: marca un espacio como solo texto, lo quita de pendientes y permite revertirlo subiendo imagen', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const contenidoConEspacio = {
+    ...contenido,
+    espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico bloqueado' }],
+    assets: { 'foto-tablero': '/api/imagenes-banco/anterior' },
+  };
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: contenidoConEspacio,
+  });
+
+  const marcado = await juegos.marcarEspacioSoloTexto(admin, 'curso', 'capsula', 'foto-tablero');
+  expect(marcado).toEqual({
+    espacioId: 'foto-tablero',
+    juegoId: 'capsula',
+    completada: true,
+    soloTexto: true,
+  });
+  expect(db.juegoRevision.update).toHaveBeenCalledWith({
+    where: { id: revisionId },
+    data: {
+      contenido: expect.objectContaining({
+        espaciosImagen: [
+          { id: 'foto-tablero', descripcion: 'Tablero eléctrico bloqueado', soloTexto: true },
+        ],
+      }),
+    },
+  });
+  const contenidoGuardado = db.juegoRevision.update.mock.calls[0][0].data.contenido;
+  expect(contenidoGuardado.assets).toBeUndefined();
+
+  // Al consultar imagenesDelCurso, el espacio solo texto aparece completado y con soloTexto: true.
+  db.capacitacion.findFirst.mockResolvedValueOnce({
+    titulo: 'Seguridad',
+    capsulas: [
+      {
+        id: 'capsula',
+        titulo: 'Ordenar',
+        revisionesJuego: [{ contenido: contenidoGuardado }],
+      },
+    ],
+  });
+  await expect(juegos.imagenesDelCurso(admin, 'curso')).resolves.toEqual({
+    titulo: 'Seguridad',
+    imagenes: [
+      {
+        id: 'foto-tablero',
+        descripcion: 'Tablero eléctrico bloqueado',
+        juegoId: 'capsula',
+        juegoTitulo: 'Ordenar',
+        completada: true,
+        soloTexto: true,
+      },
+    ],
+  });
+
+  // Al subir una imagen después, se revierte soloTexto y se asigna assets[espacioId].
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: contenidoGuardado,
+  });
+  const imagenId = '22222222-2222-4222-8222-222222222222';
+  db.imagenBanco.create.mockResolvedValueOnce({
+    id: imagenId,
+    nombreOriginal: 'nueva.png',
+    descripcion: 'Tablero eléctrico bloqueado',
+    ancho: 960,
+    alto: 720,
+    bytes: 512,
+    creadoEn: new Date('2026-12-22T17:00:00Z'),
+  });
+  const png = await sharp({
+    create: { width: 200, height: 150, channels: 3, background: { r: 30, g: 120, b: 60 } },
+  })
+    .png()
+    .toBuffer();
+
+  await juegos.subirImagenEspacio(
+    admin,
+    'curso',
+    'capsula',
+    'foto-tablero',
+    { buffer: png, originalname: 'nueva.png' } as Express.Multer.File,
+    {},
+  );
+  const contenidoRevertido = db.juegoRevision.update.mock.calls[1][0].data.contenido;
+  expect(contenidoRevertido.espaciosImagen).toEqual([
+    { id: 'foto-tablero', descripcion: 'Tablero eléctrico bloqueado' },
+  ]);
+  expect(contenidoRevertido.assets).toEqual({
+    'foto-tablero': `/api/imagenes-banco/${imagenId}`,
+  });
+});
+
+test('HU-34: rechaza marcar solo texto si la revisión está en revisión o el espacio no existe', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'IN_REVIEW',
+    contenido,
+  });
+  await expect(
+    juegos.marcarEspacioSoloTexto(admin, 'curso', 'capsula', 'foto-tablero'),
+  ).rejects.toMatchObject({ status: 409 });
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: { ...contenido, espaciosImagen: [{ id: 'foto-otro', descripcion: 'Otro' }] },
+  });
+  await expect(
+    juegos.marcarEspacioSoloTexto(admin, 'curso', 'capsula', 'foto-tablero'),
+  ).rejects.toMatchObject({ status: 404 });
+});
+
+test('DEF-205: guardar borrador desde otra pestaña conserva las fotos y espacios vigentes', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const borradorActual = {
+    ...contenido,
+    espaciosImagen: [
+      { id: 'foto-tablero', descripcion: 'Tablero bloqueado' },
+      { id: 'foto-guantes', descripcion: 'Guantes dieléctricos', soloTexto: true },
+    ],
+    assets: { 'foto-tablero': '/api/imagenes-banco/11111111-1111-4111-8111-111111111111' },
+  };
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: borradorActual,
+  });
+
+  // El editor abierto antes de subir la foto envía el juego sin assets ni espaciosImagen.
+  await juegos.guardar(admin, 'curso', 'capsula', contenido);
+
+  expect(db.juegoRevision.updateManyAndReturn).toHaveBeenCalledWith(
+    expect.objectContaining({
+      data: {
+        contenido: expect.objectContaining({
+          espaciosImagen: borradorActual.espaciosImagen,
+          assets: borradorActual.assets,
+        }),
+      },
+    }),
+  );
+});
+
+test('DEF-207: subir la misma foto en dos espacios reutiliza el registro del banco sin duplicarlo', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const existente = {
+    id: '33333333-3333-4333-8333-333333333333',
+    nombreOriginal: 'tablero.png',
+    descripcion: 'Tablero eléctrico',
+    etiquetas: ['tablero', 'electrico', 'segundo', 'espacio'],
+    ancho: 960,
+    alto: 720,
+    bytes: 500,
+    creadoEn: new Date('2026-12-23T10:00:00Z'),
+  };
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: {
+      ...contenido,
+      espaciosImagen: [{ id: 'foto-2', descripcion: 'Segundo espacio' }],
+    },
+  });
+  db.imagenBanco.findFirst.mockResolvedValueOnce(existente);
+
+  const png = await sharp({
+    create: { width: 200, height: 150, channels: 3, background: { r: 20, g: 80, b: 140 } },
+  })
+    .png()
+    .toBuffer();
+
+  const respuesta = await juegos.subirImagenEspacio(
+    admin,
+    'curso',
+    'capsula',
+    'foto-2',
+    { buffer: png, originalname: 'tablero.png' } as Express.Multer.File,
+    {},
+  );
+
+  expect(respuesta.imagen.id).toBe(existente.id);
+  expect(db.imagenBanco.create).not.toHaveBeenCalled();
+});
+
+test('HU-32: asigna una imagen existente del banco al espacio, revierte solo texto y rechaza ajenas', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const imagenId = '44444444-4444-4444-8444-444444444444';
+  const creadoEn = new Date('2026-12-23T14:00:00Z');
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: {
+      ...contenido,
+      espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico', soloTexto: true }],
+    },
+  });
+  db.imagenBanco.findFirst.mockResolvedValueOnce({
+    id: imagenId,
+    nombreOriginal: 'tablero.webp',
+    descripcion: 'Tablero eléctrico',
+    etiquetas: ['tablero', 'electrico'],
+    ancho: 960,
+    alto: 720,
+    bytes: 900,
+    creadoEn,
+  });
+
+  const respuesta = await juegos.asignarImagenBancoEspacio(
+    admin,
+    'curso',
+    'capsula',
+    'foto-tablero',
+    imagenId,
+  );
+
+  expect(respuesta).toEqual({
+    espacioId: 'foto-tablero',
+    juegoId: 'capsula',
+    completada: true,
+    imagen: {
+      id: imagenId,
+      url: `/api/imagenes-banco/${imagenId}`,
+      nombreOriginal: 'tablero.webp',
+      descripcion: 'Tablero eléctrico',
+      etiquetas: ['tablero', 'electrico'],
+      formato: 'webp',
+      ancho: 960,
+      alto: 720,
+      bytes: 900,
+      creadoEn: creadoEn.toISOString(),
+    },
+  });
+  expect(db.juegoRevision.update).toHaveBeenCalledWith({
+    where: { id: revisionId },
+    data: {
+      contenido: expect.objectContaining({
+        espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico' }],
+        assets: { 'foto-tablero': `/api/imagenes-banco/${imagenId}` },
+      }),
+    },
+  });
+
+  // Imagen inexistente o de otra empresa -> 404.
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: {
+      ...contenido,
+      espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico' }],
+    },
+  });
+  db.imagenBanco.findFirst.mockResolvedValueOnce(null);
+  await expect(
+    juegos.asignarImagenBancoEspacio(admin, 'curso', 'capsula', 'foto-tablero', imagenId),
+  ).rejects.toMatchObject({ status: 404 });
+
+  // UUID inválido -> 400.
+  await expect(
+    juegos.asignarImagenBancoEspacio(admin, 'curso', 'capsula', 'foto-tablero', 'no-uuid'),
+  ).rejects.toMatchObject({ status: 400 });
 });

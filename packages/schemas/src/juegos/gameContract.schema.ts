@@ -29,6 +29,7 @@ export const espaciosImagenJuegoSchema = z
       .object({
         id: IdSchema.regex(/^foto-[a-z0-9-]+$/, 'Usa un identificador como foto-1.'),
         descripcion: TextoSchema.max(300, 'Describe la foto en hasta 300 caracteres.'),
+        soloTexto: z.boolean().optional(),
       })
       .strict(),
   )
@@ -63,10 +64,21 @@ export function validarEspaciosImagenPendientes(
   { espaciosImagen, assets }: Pick<GameContract, 'espaciosImagen' | 'assets'>,
   ctx: z.RefinementCtx,
 ) {
-  espaciosImagen?.forEach(({ id }, i) => {
-    if (assets && Object.hasOwn(assets, id))
+  espaciosImagen?.forEach(({ id, soloTexto }, i) => {
+    if ((assets && Object.hasOwn(assets, id)) || soloTexto)
       agregarError(ctx, ['espaciosImagen', i], 'La foto se adjunta después de generar el juego.')
   })
+}
+
+export function espaciosImagenPublicos(
+  espaciosImagen: GameContract['espaciosImagen'],
+  assets: GameContract['assets'],
+) {
+  if (!espaciosImagen?.length) return undefined
+  const resueltos = espaciosImagen.filter(
+    ({ id, soloTexto }) => (!!assets && Object.hasOwn(assets, id)) || soloTexto === true,
+  )
+  return resueltos.length > 0 ? resueltos : undefined
 }
 
 export function gameTemplateKey({ templateId, version }: GameTemplateReference) {

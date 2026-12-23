@@ -54,12 +54,15 @@ export function ajustar(escenario: Tamano, imagen: Tamano): Tamano {
  *
  * DEF-42: con la imagen de 5120 px las pantallas densas amplían con nitidez real.
  *
- * DEF-42/DEF-184 (ronda 4): antes se garantizaba un 200 % aunque la imagen no diera
- * para tanto, y en monitores densos el visor estiraba la diapositiva. CA2 pide
- * ampliar SIN perder calidad, así que el tope nunca pasa del máximo nítido (con la
- * misma tolerancia del 10 % que usa `elegirAncho`). Si una diapositiva no tiene una
- * imagen mayor que la pantalla, el visor queda en 100 % y marca «· máx.»: hay que
- * reprocesar ese material para poder ampliarlo con nitidez.
+ * DEF-42 (ronda 5): el tope usaba la tolerancia del 10 % de `elegirAncho`, así que
+ * en el tope la imagen cubría un 90 % de los píxeles físicos (relación 0,90) y en
+ * pantallas densas se notaba. CA2 pide ampliar SIN perder calidad: el tope es ahora
+ * la paridad exacta (relación 1,00), un píxel de imagen por píxel físico. La
+ * tolerancia sigue siendo solo para elegir qué archivo descargar sin zoom.
+ *
+ * Si una diapositiva no tiene una imagen mayor que la pantalla, el visor queda en
+ * 100 % y marca «· máx.»: hay que reprocesar ese material (DEF-184) para poder
+ * ampliarlo con nitidez.
  */
 export function zoomMaximo(
   anchoBase: number,
@@ -69,7 +72,7 @@ export function zoomMaximo(
 ): number {
   if (!anchoBase || !anchoImagen) return ZOOM_MIN
   const pixeles = Math.min(anchoImagen, anchoMayor)
-  const nitido = pixeles / (anchoBase * Math.max(1, dpr) * TOLERANCIA_NITIDEZ)
+  const nitido = pixeles / (anchoBase * Math.max(1, dpr))
   return limitar(nitido, ZOOM_MIN, ZOOM_MAX)
 }
 

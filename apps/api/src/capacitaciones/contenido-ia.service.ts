@@ -15,44 +15,12 @@ export class ContenidoIaService {
     private readonly ai: AiGatewayService,
   ) {}
 
-  private configuracion() {
-    const url = process.env.CAPACITACION_IA_URL;
-    const model = process.env.CAPACITACION_IA_MODELO;
-    const apiKey = process.env.CAPACITACION_IA_API_KEY;
-    return url && model ? { url, model, apiKey } : null;
-  }
-
-  private async solicitar(
-    { url, model, apiKey }: NonNullable<ReturnType<ContenidoIaService['configuracion']>>,
-    messages: AiMessage[],
-    maxTokens: number,
-  ) {
-    const respuesta = await fetch(url, {
-      method: 'POST',
-      redirect: 'error',
-      signal: AbortSignal.timeout(25_000),
-      headers: {
-        'Content-Type': 'application/json',
-        ...(apiKey && { Authorization: `Bearer ${apiKey}` }),
-      },
-      body: JSON.stringify({
-        model,
-        max_completion_tokens: maxTokens,
-        response_format: { type: 'json_object' },
-        messages,
-      }),
-    });
-    if (!respuesta.ok) throw new Error(`El proveedor respondió HTTP ${respuesta.status}`);
-    const cuerpo = (await respuesta.json()) as { choices?: { message?: { content?: unknown } }[] };
-    const json = cuerpo?.choices?.[0]?.message?.content;
-    return typeof json === 'string' ? json : '';
-  }
-
   async previsualizarPropuesta<T>(
     empresaId: string,
     usuarioId: string,
     tema: string,
     guardar: (json: string) => Promise<T>,
+    propuestaId?: string,
   ) {
     const consumo = await this.creditos.consumir(empresaId, 'GENERAR_CAPACITACION', { usuarioId });
     try {
@@ -60,6 +28,7 @@ export class ContenidoIaService {
         empresaId,
         usuarioId,
         this.mensajesPropuesta(tema),
+        propuestaId,
       );
       if (!json.trim() || json.length > 100_000)
         throw new Error('El proveedor no devolvió contenido utilizable');
@@ -73,18 +42,21 @@ export class ContenidoIaService {
     }
   }
 
-  private solicitarPropuesta(empresaId: string, usuarioId: string, messages: AiMessage[]) {
-    const config = this.configuracion();
-    return config
-      ? this.solicitar(config, messages, 3500)
-      : this.ai.completar({
-          empresaId,
-          usuarioId,
-          operacion: 'GENERAR_CAPACITACION',
-          messages,
-          maxTokens: 3500,
-          timeoutMs: 25_000,
-        });
+  private solicitarPropuesta(
+    empresaId: string,
+    usuarioId: string,
+    messages: AiMessage[],
+    propuestaId?: string,
+  ) {
+    return this.ai.completar({
+      empresaId,
+      usuarioId,
+      propuestaId,
+      operacion: 'GENERAR_CAPACITACION',
+      messages,
+      maxTokens: 3500,
+      timeoutMs: 25_000,
+    });
   }
 
   corregirPropuesta(
@@ -93,15 +65,21 @@ export class ContenidoIaService {
     tema: string,
     anterior: string,
     correcciones: string,
+    propuestaId?: string,
   ) {
-    return this.solicitarPropuesta(empresaId, usuarioId, [
-      ...this.mensajesPropuesta(tema),
-      { role: 'assistant', content: anterior },
-      {
-        role: 'user',
-        content: `Corrige estos errores de validación y devuelve el JSON completo:\n${correcciones}`,
-      },
-    ]);
+    return this.solicitarPropuesta(
+      empresaId,
+      usuarioId,
+      [
+        ...this.mensajesPropuesta(tema),
+        { role: 'assistant', content: anterior },
+        {
+          role: 'user',
+          content: `Corrige estos errores de validación y devuelve el JSON completo:\n${correcciones}`,
+        },
+      ],
+      propuestaId,
+    );
   }
 
   private mensajesPropuesta(tema: string): AiMessage[] {

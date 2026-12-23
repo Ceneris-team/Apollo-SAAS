@@ -106,6 +106,34 @@ describe('Generación de fichas y créditos de IA', () => {
     expect(creditos.devolver).not.toHaveBeenCalled();
   });
 
+  it('DEF-120: ignores legacy direct-provider variables and uses AiGateway', async () => {
+    jest.replaceProperty(process, 'env', {
+      ...process.env,
+      CAPACITACION_IA_URL: 'https://direct.example',
+      CAPACITACION_IA_MODELO: 'otro-modelo',
+      AI_GATEWAY_MODEL_ID: 'gateway-model',
+    });
+    ai.completar.mockResolvedValue('{ "ficha": {} }');
+    const propuestaId = 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00003';
+
+    await servicio.previsualizarPropuesta(
+      'empresa',
+      'administrador',
+      'Trabajo seguro',
+      async (json) => json,
+      propuestaId,
+    );
+
+    expect(ai.completar).toHaveBeenCalledWith(
+      expect.objectContaining({
+        empresaId: 'empresa',
+        usuarioId: 'administrador',
+        propuestaId,
+        operacion: 'GENERAR_CAPACITACION',
+      }),
+    );
+  });
+
   it('envía al proveedor el JSON original y los errores de Zod cuando el worker pide la corrección', async () => {
     ai.completar.mockResolvedValue('{"corregido":true}');
     await expect(

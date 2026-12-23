@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Info, RotateCcw, WifiOff, X } from 'lucide-react'
 import type { AvanceVideoActualDto } from '@apollo/shared/src/dtos/mis-capacitaciones.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
+import { Button } from '../../../shared/components/ui/Button'
 import { useHlsPlayback } from '../../preguntas/useHlsPlayback'
 import { useVideoCapsula } from '../../preguntas/useVideoConPreguntas'
 import { fraccionVista } from './bloqueoAdelanto'
@@ -72,7 +73,7 @@ export function VideoTrabajador({
     !preguntasVideo.cargando &&
     !preguntasVideo.error
   const { activa } = preguntasVideo
-  const errorReproduccion = useHlsPlayback(ref, listo ? video.url : null, listo ? video.tipo : null)
+  const reproduccion = useHlsPlayback(ref, listo ? video.url : null, listo ? video.tipo : null)
   const inicioSeg = video?.inicioSeg
   const finSeg = video?.finSeg
   const fragmento = useMemo(
@@ -98,12 +99,17 @@ export function VideoTrabajador({
     return () => clearTimeout(t)
   }, [aviso, cerrarAviso])
 
-  const fallo = error || errorAvance || errorReproduccion
+  const fallo = error || errorAvance || reproduccion.error
   if (fallo)
     return (
-      <p role="alert" className="curso-panel">
-        {fallo}
-      </p>
+      <div role="alert" className="curso-panel flex flex-wrap items-center gap-3">
+        <p>{fallo}</p>
+        {reproduccion.error && (
+          <Button variante="outline" onClick={reproduccion.reintentar}>
+            Reintentar video
+          </Button>
+        )}
+      </div>
     )
   if (preguntasVideo.error)
     return (

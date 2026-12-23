@@ -31,6 +31,7 @@ model Empresa {
   revisionesJuego           JuegoRevision[]
   intentosJuego             IntentoJuego[]
   sesionesJuegoTemporizado  SesionJuegoTemporizado[]
+  imagenesBanco             ImagenBanco[]
   maxArchivoBytes           BigInt                 @default(5000000000) @map("max_archivo_bytes")
   id                        String                 @id @default(uuid()) @db.Uuid
   razonSocial               String                 @map("razon_social") @db.VarChar(200)
@@ -265,6 +266,7 @@ model Usuario {
   juegosPublicados           JuegoRevision[]            @relation("JuegoPublicadoPor")
   intentosJuego              IntentoJuego[]
   sesionesJuegoTemporizado   SesionJuegoTemporizado[]
+  imagenesBancoSubidas       ImagenBanco[]              @relation("ImagenesBancoSubidas")
   materialesCreados          MaterialCapacitacion[]
   capsulasCreadas            Capsula[]
   preguntasCreadas           Pregunta[]
@@ -1046,6 +1048,31 @@ model SesionJuegoTemporizado {
 
   @@index([usuarioId, revisionId, ciclo, creadoEn], map: "sesion_juego_usuario_revision_ciclo_idx")
   @@map("sesiones_juego_temporizado")
+}
+
+/// HU-31: imágenes optimizadas en WebP del banco de imágenes de la empresa.
+model ImagenBanco {
+  id             String   @id @default(uuid()) @db.Uuid
+  empresaId      String   @map("empresa_id") @db.Uuid
+  subidoPorId    String   @map("subido_por_id") @db.Uuid
+  nombreOriginal String   @map("nombre_original") @db.VarChar(255)
+  descripcion    String?  @db.VarChar(300)
+  etiquetas      String[] @default([])
+  formato        String   @default("webp") @db.VarChar(16)
+  ancho          Int
+  alto           Int
+  bytes          Int
+  sha256         String   @db.Char(64)
+  contenido      Bytes
+  creadoEn       DateTime @default(now()) @map("creado_en") @db.Timestamptz(6)
+
+  empresa   Empresa @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  subidoPor Usuario @relation("ImagenesBancoSubidas", fields: [subidoPorId], references: [id], onDelete: Restrict)
+
+  @@index([empresaId, creadoEn(sort: Desc)])
+  @@index([empresaId, sha256])
+  @@index([etiquetas], type: Gin)
+  @@map("imagenes_banco")
 }
 
 enum TipoPregunta {

@@ -3,7 +3,7 @@ import { MAX_FIRMAS_CERTIFICADO, z } from '@apollo/schemas';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import { bloquearDatosIdentidad } from '../auth/vigencia-identidad';
 import type { Certificado, Prisma } from '../generated/prisma/client';
-import { datosFirmaParaCertificado, firmaParaCertificado } from './firmantes';
+import { datosFirmaParaCertificado, firmasParaCertificado } from './firmantes';
 
 /**
  * Formato de las firmas guardadas. Los certificados emitidos antes de HU-56
@@ -104,7 +104,7 @@ export async function firmasDelCurso(
     take: MAX_FIRMAS_CERTIFICADO,
     select: { firma: { select: datosFirmaParaCertificado } },
   });
-  return firmas.flatMap(({ firma }) => firmaParaCertificado(firma));
+  return firmasParaCertificado(firmas);
 }
 
 /** Dentro de la aprobación vigente, con el bloqueo del trabajador ya adquirido. */
@@ -210,7 +210,7 @@ export async function emitirCertificado(
       empresaColorAcento: usuario.empresa.colorAcento,
       firmas: entrada.firmasCurso?.length
         ? entrada.firmasCurso
-        : usuario.empresa.firmantesCertificado.flatMap(({ firma }) => firmaParaCertificado(firma)),
+        : await firmasParaCertificado(usuario.empresa.firmantesCertificado),
       plantillaVersion: PLANTILLA_CERTIFICADO_VERSION,
     },
     select: { codigo: true },

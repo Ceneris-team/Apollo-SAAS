@@ -222,17 +222,26 @@ export class EspaciosController {
     return { sede: sede?.nombre ?? null, area: area?.nombre ?? null };
   }
 
+  private async empresaReporte(sesion: UsuarioSesion) {
+    if (!sesion.empresaId) return 'Apollo';
+    const empresa = await this.prisma.empresa.findFirst({
+      where: { id: sesion.empresaId },
+      select: { razonSocial: true },
+    });
+    return empresa?.razonSocial?.trim() || 'Apollo';
+  }
+
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
   @Alcances({ ADMINISTRADOR_EMPRESA: 'EMPRESA', SUPERVISOR: 'EMPRESA' })
   @Get('reportes/pdf')
   @Header('Cache-Control', 'private, no-store')
   async reportePdf(@UsuarioActual() sesion: UsuarioSesion, @Query() consulta: ReporteDto) {
     const reporte = await this.obtenerReportes(sesion, consulta);
-    const pdf = await this.documentosPdf.reporte(
-      reporte.items,
-      reporte.pagina,
-      await this.limiteSupervisor(sesion),
-    );
+    const [limite, empresa] = await Promise.all([
+      this.limiteSupervisor(sesion),
+      this.empresaReporte(sesion),
+    ]);
+    const pdf = await this.documentosPdf.reporte(reporte.items, reporte.pagina, limite, empresa);
     return new StreamableFile(pdf, {
       type: 'application/pdf',
       disposition: `attachment; filename="reporte-formacion-pagina-${reporte.pagina}.pdf"`,

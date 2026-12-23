@@ -185,8 +185,11 @@ export function VisorDiapositivas({
   }, [actual, urlsActual, deseado, mostrado, base.ancho, precargar])
 
   // Siguientes dos diapositivas en segundo plano: avanzar se siente instantáneo.
+  // DEF-183: solo cuando la actual ya está en pantalla. Antes las tres se pedían a la
+  // vez y en 4G las dos siguientes (unas 50 KB) le quitaban ancho de banda a la
+  // primera, que es la que mide el CA1.
   useEffect(() => {
-    if (!base.ancho) return
+    if (!base.ancho || !mostrado) return
     const cancelar = [actual + 1, actual + 2].map((n) => {
       const urls = d.urls.get(n)
       const hojaN = d.diapositivas[n - 1]
@@ -200,7 +203,7 @@ export function VisorDiapositivas({
       return (cargadas[n] ?? 0) >= ancho ? () => {} : precargar(n, urls, ancho, 'low')
     })
     return () => cancelar.forEach((c) => c())
-  }, [actual, d.urls, base.ancho]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [actual, d.urls, base.ancho, mostrado]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Aviso para girar el celular con diapositivas horizontales.
   useEffect(() => {
@@ -439,6 +442,50 @@ export function VisorDiapositivas({
     document.addEventListener('fullscreenchange', cambio)
     return () => document.removeEventListener('fullscreenchange', cambio)
   }, [])
+  /**
+   * DEF-160 (ronda 5): dentro de la ventana del curso, en celular horizontal el visor
+   * pedía 86dvh —más de lo que dejan libres el encabezado del curso, el título y el
+   * pie— y la diapositiva quedaba por debajo de la zona visible: al abrir el módulo
+   * no se veía. En vez de adivinar cuánto mide ese cromo (cambia con los avisos), el
+   * visor mide en el navegador lo que queda hasta el final de la ventana del curso y
+   * se queda con eso. Fuera de ese caso manda el CSS.
+   */
+  useLayoutEffect(() => {
+    const el = raiz.current
+    if (!integrado || !el) return
+    const corta = window.matchMedia('(max-height: 560px) and (orientation: landscape)')
+    let pedido = 0
+    const medir = () => {
+      pedido = 0
+      if (!corta.matches || completa) return el.style.removeProperty('--visor-alto')
+      const caja = el.getBoundingClientRect()
+      // El pie de la ventana del curso queda fuera del cuerpo desplazable: ese es el límite.
+      const cuerpo = el.closest('[data-modal-cuerpo]')?.getBoundingClientRect().bottom
+      const limite = Math.min(cuerpo ?? Number.POSITIVE_INFINITY, window.innerHeight)
+      const alto = Math.round(Math.max(144, limite - caja.top - 4))
+      // Solo se escribe al cambiar: medir no puede disparar un ciclo de medidas.
+      if (Math.abs(alto - (parseFloat(el.style.getPropertyValue('--visor-alto')) || 0)) > 1)
+        el.style.setProperty('--visor-alto', `${alto}px`)
+    }
+    const programar = () => {
+      if (!pedido) pedido = requestAnimationFrame(medir)
+    }
+    medir()
+    const ro = new ResizeObserver(programar)
+    if (el.parentElement) ro.observe(el.parentElement)
+    window.addEventListener('resize', programar)
+    window.addEventListener('orientationchange', programar)
+    // iOS antiguo no tiene addEventListener en MediaQueryList: ahí basta con el resize.
+    corta.addEventListener?.('change', programar)
+    return () => {
+      if (pedido) cancelAnimationFrame(pedido)
+      ro.disconnect()
+      window.removeEventListener('resize', programar)
+      window.removeEventListener('orientationchange', programar)
+      corta.removeEventListener?.('change', programar)
+    }
+  }, [integrado, completa, d.estado])
+
   // Mientras el visor ocupa la pantalla con el respaldo, la página de atrás no se desplaza.
   useEffect(() => {
     if (completa !== 'css') return
