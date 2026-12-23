@@ -72,3 +72,33 @@ test('HU-54: guarda el número de intentos y la espera en horas', async () => {
     tiempoExamenMinutos: 15,
   })
 })
+
+// HU-12 (CA2) / DEF-197: el curso que el supervisor envía a revisión lo configura y
+// publica el administrador; antes el formulario llegaba en solo lectura.
+test('DEF-197: con el curso en revisión el administrador sí guarda la evaluación', async () => {
+  vi.mocked(apiFetch).mockImplementation(async (_ruta, init) =>
+    init?.method === 'PATCH'
+      ? Response.json({})
+      : Response.json([{ ...curso, estado: 'IN_REVIEW' }]),
+  )
+  render(<EvaluacionPage />)
+  const preguntas = await screen.findByLabelText('Preguntas por intento')
+  expect((preguntas as HTMLInputElement).readOnly).toBe(false)
+  fireEvent.change(preguntas, { target: { value: '4' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar evaluación' }))
+  await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Evaluación guardada.'))
+  expect(JSON.parse(String(vi.mocked(apiFetch).mock.calls[1][1]?.body))).toMatchObject({
+    preguntasEvaluacion: 4,
+  })
+})
+
+test('una capacitación publicada sigue en solo lectura', async () => {
+  vi.mocked(apiFetch).mockResolvedValue(Response.json([{ ...curso, estado: 'PUBLISHED' }]))
+  render(<EvaluacionPage />)
+  const preguntas = await screen.findByLabelText('Preguntas por intento')
+  expect((preguntas as HTMLInputElement).readOnly).toBe(true)
+  expect(screen.queryByRole('button', { name: 'Guardar evaluación' })).toBeNull()
+  expect(
+    screen.getByText('Se puede cambiar en borradores, capacitaciones observadas y en revisión.'),
+  ).toBeTruthy()
+})

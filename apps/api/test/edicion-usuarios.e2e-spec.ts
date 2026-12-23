@@ -6,6 +6,8 @@ import type { App } from 'supertest/types';
 import { AuthService } from '../src/auth/auth.service';
 import { PerfilController } from '../src/auth/perfil.controller';
 import { PerfilService } from '../src/auth/perfil.service';
+import { AlmacenFotosIdentidad } from '../src/auth/almacen-fotos-identidad';
+import { CicloFotosIdentidad } from '../src/auth/ciclo-fotos-identidad';
 import { SesionGuard } from '../src/auth/sesion.guard';
 import { LimitesService } from '../src/limites/limites.service';
 import { PrismaService } from '../src/prisma/prisma.service';
@@ -69,6 +71,10 @@ describe('DEF-27: edición del DNI y panel por empresa (HTTP)', () => {
         { provide: APP_GUARD, useClass: SesionGuard },
         { provide: PrismaService, useValue: prisma },
         { provide: CambioPuestoService, useValue: {} },
+        // OBS-137 (HU-12): PerfilService inyecta el almacén de fotos y su ciclo (HT-24);
+        // aquí no se tocan fotos, así que basta declararlos.
+        { provide: AlmacenFotosIdentidad, useValue: {} },
+        { provide: CicloFotosIdentidad, useValue: {} },
         {
           provide: LimitesService,
           useValue: {
