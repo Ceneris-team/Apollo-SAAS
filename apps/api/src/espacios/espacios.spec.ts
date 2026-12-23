@@ -28,6 +28,7 @@ describe('Alcance de los espacios por rol', () => {
     $queryRaw: jest.fn().mockResolvedValue([]),
     sede: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Lima' }) },
     area: { findFirst: jest.fn().mockResolvedValue({ nombre: 'Operaciones' }) },
+    empresa: { findFirst: jest.fn().mockResolvedValue({ razonSocial: 'Empresa Demo SAC' }) },
     materialCapacitacion: {
       findFirst: jest.fn().mockResolvedValue(null),
       findMany: jest.fn().mockResolvedValue([]),
@@ -254,19 +255,29 @@ describe('Alcance de los espacios por rol', () => {
     expect(sql).toContain('WHERE f.fecha_limite <');
     prisma.$queryRaw.mockResolvedValueOnce([fila]);
     await controller.reportePdf(sesion, { pagina: 1, estado: 'VENCIDA' });
-    expect(documentosPdf.reporte).toHaveBeenCalledWith(r.items, 1, {
-      sede: 'Lima',
-      area: 'Operaciones',
-    });
+    expect(documentosPdf.reporte).toHaveBeenCalledWith(
+      r.items,
+      1,
+      {
+        sede: 'Lima',
+        area: 'Operaciones',
+      },
+      'Empresa Demo SAC',
+    );
   });
 
   it('genera el PDF solo para el alcance autorizado del reporte', async () => {
     const pdf = await controller.reportePdf(sesion, { pagina: 2 });
     expect(pdf).toBeInstanceOf(StreamableFile);
-    expect(documentosPdf.reporte).toHaveBeenCalledWith([], 2, {
-      sede: 'Lima',
-      area: 'Operaciones',
-    });
+    expect(documentosPdf.reporte).toHaveBeenCalledWith(
+      [],
+      2,
+      {
+        sede: 'Lima',
+        area: 'Operaciones',
+      },
+      'Empresa Demo SAC',
+    );
     await expect(
       controller.reportePdf(sesion, { pagina: 1, sedeId: 'otra' }),
     ).rejects.toMatchObject({ status: 403 });

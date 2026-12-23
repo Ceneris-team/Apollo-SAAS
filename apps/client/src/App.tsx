@@ -35,6 +35,7 @@ import { PesosNotaPage } from './features/admin/capacitaciones/PesosNotaPage'
 import { FirmasPage } from './features/firmas/FirmasPage'
 import { CargaPagina } from './shared/components/ui/Carga'
 import { CargaCertificado } from './features/certificados/CargaCertificado'
+import { ReporteVerificacionPage } from './features/espacios/ReporteVerificacionPage'
 
 const JuegoAutorPage = lazy(() => import('./features/player/juegos/JuegoAutorPage'))
 const VisorDiapositivasPage = lazy(() => import('./features/diapositivas/VisorDiapositivasPage'))
@@ -226,6 +227,7 @@ function RutaPrivada({ ruta }: { ruta: string }) {
 
 export default function App() {
   const ruta = useRutaActual()
+  if (ruta === '/reportes/verificacion') return <ReporteVerificacionPage />
   const certificado = ruta.match(/^\/certificados(?:\/([^/]+)(\/documento)?)?$/)
   if (certificado) {
     const codigo =
