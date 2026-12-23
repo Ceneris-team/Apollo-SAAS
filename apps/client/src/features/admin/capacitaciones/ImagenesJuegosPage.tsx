@@ -60,7 +60,7 @@ export function ImagenesJuegosPage({
           <EmptyState icono={<Image />} titulo="Aún no hay imágenes solicitadas" />
         )}
         {!!data?.imagenes.length && (
-          <ul className="mt-4 grid gap-3">
+          <ul className="mt-4 grid grid-cols-1 gap-3">
             {data.imagenes.map(({ id, descripcion, juegoId, juegoTitulo, completada }) => (
               <li
                 key={`${juegoId}:${id}`}
