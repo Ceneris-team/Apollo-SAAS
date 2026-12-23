@@ -1,0 +1,17 @@
+$ git rev-parse --short HEAD → 315c739
+$ prisma generate
+✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 596ms
+$ pnpm turbo run build --filter=api
+
+@apollo/schemas:build: cache miss, executing e42516d6d5259b9d
+@apollo/schemas:build: $ tsc -p tsconfig.json
+@apollo/shared:build: cache miss, executing bc7dcd98367bd483
+@apollo/shared:build: $ tsc -p tsconfig.json
+api:build: cache miss, executing 0c011930768f345c
+api:build: $ nest build
+
+ Tasks:    3 successful, 3 total
+Cached:    0 cached, 3 total
+  Time:    31.75s 
+
+exit 0

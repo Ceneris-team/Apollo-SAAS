@@ -1,0 +1,9 @@
+$ node ui-reporte.cjs
+hu50.nuevo.electricista (390 px) · desborde=false · Mis capacitaciones Asignadas a tu puesto: Electricista. Primero las que vencen antes. Pendientes 1 Pendiente QA HU50 Trabajo eléctrico seguro 0 módulos 20 min Intentos 0 de 3 Sin nota aún 0% Empezar
+hu50.r2.alta1500 · desborde=false · Mis capacitaciones Asignadas a tu puesto: QA R2 Alta 15:00. Primero las que vencen antes. Vencidas 1 Capacitaciones cuya fecha límite ya pasó, incluso si todavía no las comenzaste. Pendiente QA HU50 R2 Alta 15:00 0 módulos 20 min Intentos 0 de 3 Plazo vencido Fecha límite 22 dic. · hora de Perú 0% Empezar
+CP-926 UI · reporte «Solo vencidas» incluye electricistas nuevos: no (pasa)
+CP-980 UI · reporte «Solo vencidas» incluye «Alta 10:00»: sí (pasa)
+CP-980 UI · reporte «Solo vencidas» incluye «Alta 13:59»: sí (pasa)
+CP-980 UI · reporte «Solo vencidas» incluye «Alta 14:00»: NO (falla)
+CP-980 UI · reporte «Solo vencidas» incluye «Alta 15:00»: NO (falla)
+CP-980 UI · reporte «Solo vencidas» incluye «Alta 20:00»: NO (falla)

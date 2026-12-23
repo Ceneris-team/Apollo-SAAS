@@ -1,0 +1,11 @@
+const fs=require('fs'),p=fs.readFileSync(__dirname+'/secreto.txt','utf8');
+(async()=>{let bien=true;const l=(t,s,e=200)=>{if(s!==e)bien=false;console.log(`${s===e?'PASA ':'FALLA'} ${t} → ${s}`)};
+for(const u of['http://localhost:5350/','http://localhost:3150/api/'])l('GET '+u,(await fetch(u)).status);
+const r=await fetch('http://localhost:3150/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({usuario:'hu50.admin',password:p,subdominio:'qa-hu50-a'})});l('POST /api/auth/login hu50.admin',r.status);
+const h={cookie:r.headers.getSetCookie().map(c=>c.split(';')[0]).join('; '),'content-type':'application/json'};
+l('GET /api/capacitaciones/matriz-puestos',(await fetch('http://localhost:3150/api/capacitaciones/matriz-puestos',{headers:h})).status);
+l('Sanity · GET /api/espacios/reportes',(await fetch('http://localhost:3150/api/espacios/reportes?pagina=1',{headers:h})).status);
+l('Sanity · PDF del reporte',(await fetch('http://localhost:3150/api/espacios/reportes/pdf?pagina=1',{headers:h})).status);
+l('Sanity · GET /api/mis-capacitaciones como admin (negativa)',(await fetch('http://localhost:3150/api/mis-capacitaciones',{headers:h})).status,403);
+l('Sanity · alta sin puesto (negativa)',(await fetch('http://localhost:3150/api/usuarios',{method:'POST',headers:h,body:JSON.stringify({nombres:'Sin',apellidos:'Puesto',tipoDocumento:'DNI',numeroDocumento:'50999999',rol:'TRABAJADOR',usuario:'hu50.sanity'})})).status,400);
+process.exit(bien?0:1)})();

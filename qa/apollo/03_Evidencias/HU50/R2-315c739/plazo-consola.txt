@@ -1,0 +1,14 @@
+$ node retest-plazo.cjs   (API http://localhost:3150/api, fix/def-191-hu50 315c739, 2026-12-23T16:06:54.161Z)
+
+Hoy en Perú: 2026-12-23
+PASA  CP-926 · Reporte del admin: 2 electricistas nuevos, 0 en «Solo vencidas»; sin fecha/sin urgencia, sin fecha/sin urgencia
+PASA  CP-977 · Ingreso 01/12, plazo 10/12: trabajador=2026-12-10/VENCIDA · reporte=2026-12-10/VENCIDA · filtro «Solo vencidas»=sí
+PASA  CP-978 · Alta hoy, plazo del curso 10/12: trabajador=sin fecha/sin urgencia · reporte=sin fecha/sin urgencia · filtro «Solo vencidas»=no
+PASA  CP-979 · PUT matriz 200, plazo nuevo 15/01/2027: trabajador=2027-01-15/sin urgencia · reporte=2027-01-15/sin urgencia · filtro «Solo vencidas»=no
+PASA  CP-980 · Ingreso 2026-12-22 10:00 (Perú), plazo 2026-12-22: trabajador=2026-12-22/VENCIDA · reporte=2026-12-22/VENCIDA · filtro «Solo vencidas»=sí
+PASA  CP-980 · Ingreso 2026-12-22 13:59 (Perú), plazo 2026-12-22: trabajador=2026-12-22/VENCIDA · reporte=2026-12-22/VENCIDA · filtro «Solo vencidas»=sí
+FALLA CP-980 · Ingreso 2026-12-22 14:00 (Perú), plazo 2026-12-22: trabajador=2026-12-22/VENCIDA · reporte=sin fecha/sin urgencia · filtro «Solo vencidas»=no
+FALLA CP-980 · Ingreso 2026-12-22 15:00 (Perú), plazo 2026-12-22: trabajador=2026-12-22/VENCIDA · reporte=sin fecha/sin urgencia · filtro «Solo vencidas»=no
+FALLA CP-980 · Ingreso 2026-12-22 20:00 (Perú), plazo 2026-12-22: trabajador=2026-12-22/VENCIDA · reporte=sin fecha/sin urgencia · filtro «Solo vencidas»=no
+
+Total: 6/9 pasan

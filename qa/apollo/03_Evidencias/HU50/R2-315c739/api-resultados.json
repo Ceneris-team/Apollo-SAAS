@@ -1,0 +1,92 @@
+[
+  {
+    "cp": "PRE-HU49",
+    "ok": true,
+    "detalle": "GET matriz 200; Operario de planta → 2 cursos publicados en la matriz (el borrador no se lista)"
+  },
+  {
+    "cp": "CP-923",
+    "ok": true,
+    "detalle": "POST /usuarios 201 · GET /mis-capacitaciones → [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"] (esperado [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"]) · puesto=Operario de planta"
+  },
+  {
+    "cp": "CP-922",
+    "ok": true,
+    "detalle": "Curso EPP heredado con fechaLimite=2027-03-31, estado=PENDIENTE, diasRestantes=98"
+  },
+  {
+    "cp": "CP-925",
+    "ok": true,
+    "detalle": "El curso en borrador asignado al puesto y el curso sin puesto no aparecen"
+  },
+  {
+    "cp": "CP-924",
+    "ok": true,
+    "detalle": "Almacenero: 0 cursos, sinPuesto=false, puesto=Almacenero"
+  },
+  {
+    "cp": "CP-926",
+    "ok": true,
+    "detalle": "Electricista dado de alta hoy (2026-12-23): curso «QA HU50 Trabajo eléctrico seguro» fechaLimite=null, diasRestantes=null, urgencia=null, resumen.proximoVencimiento=null"
+  },
+  {
+    "cp": "CP-927",
+    "ok": true,
+    "detalle": "Supervisor con puesto Mecánico: alta 201; GET /mis-capacitaciones → 403 \"No tienes permiso para realizar esta acción\" (solo informativo)"
+  },
+  {
+    "cp": "CP-922b",
+    "ok": true,
+    "detalle": "Sin puesto 400 «Selecciona un puesto» · inactivo 400 «El puesto seleccionado está inactivo y no admite usuarios nuevos» · de otra empresa 400 «El puesto seleccionado no existe en tu empresa»"
+  },
+  {
+    "cp": "CP-929",
+    "ok": true,
+    "detalle": "POST /usuarios/carga 200: totalFilas=6, creados=4, conError=2; no creadas: [\"fila 7: El puesto «Puesto inactivo QA» está inactivo\",\"fila 8: El puesto «Soldador» no existe en tu empresa\"]"
+  },
+  {
+    "cp": "CP-928",
+    "ok": true,
+    "detalle": "hu50.xls.op1 (puesto Operario de planta) → [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"] (esperado [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"])"
+  },
+  {
+    "cp": "CP-931",
+    "ok": true,
+    "detalle": "hu50.xls.op2 (puesto Operario de planta) → [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"] (esperado [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"])"
+  },
+  {
+    "cp": "CP-931",
+    "ok": true,
+    "detalle": "hu50.xls.mec (puesto Mecánico) → [\"QA HU50 Izaje de cargas\"] (esperado [\"QA HU50 Izaje de cargas\"])"
+  },
+  {
+    "cp": "CP-928",
+    "ok": true,
+    "detalle": "hu50.xls.ele (puesto Electricista) → [\"QA HU50 Trabajo eléctrico seguro\"] (esperado [\"QA HU50 Trabajo eléctrico seguro\"])"
+  },
+  {
+    "cp": "CP-926",
+    "ok": true,
+    "detalle": "Electricista importado por Excel hoy (2026-12-23): curso «QA HU50 Trabajo eléctrico seguro» fechaLimite=null, diasRestantes=null, urgencia=null"
+  },
+  {
+    "cp": "CP-930",
+    "ok": true,
+    "detalle": "Las filas rechazadas (puesto inactivo y puesto inexistente) no crean usuario ni contraseña"
+  },
+  {
+    "cp": "CP-932",
+    "ok": true,
+    "detalle": "200 filas en 9080 ms: creados=200; muestra → hu50.masivo.1: [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"] | hu50.masivo.100: [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"] | hu50.masivo.200: [\"QA HU50 Bloqueo y etiquetado\",\"QA HU50 Uso de EPP\"]"
+  },
+  {
+    "cp": "CP-933",
+    "ok": true,
+    "detalle": "PUT matriz 200; el almacenero creado antes ahora ve [\"QA HU50 Curso sin puesto\"]"
+  },
+  {
+    "cp": "CP-934",
+    "ok": true,
+    "detalle": "Empresa B, puesto homónimo «Operario de planta» → [\"QA HU50 Curso solo empresa B\"]; el operario de A no ve el curso de B"
+  }
+]

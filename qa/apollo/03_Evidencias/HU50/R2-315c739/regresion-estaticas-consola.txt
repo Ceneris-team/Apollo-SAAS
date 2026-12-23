@@ -1,0 +1,4 @@
+$ eslint src/espacios src/mis-capacitaciones src/capacitaciones/asignaciones src/usuarios (api)
+exit 0
+$ tsc -p tsconfig.app.json --noEmit (client)
+exit 0
