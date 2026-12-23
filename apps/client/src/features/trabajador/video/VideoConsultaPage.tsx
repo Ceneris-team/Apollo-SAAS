@@ -16,7 +16,7 @@ export function VideoConsultaPage({ cursoId, capsulaId }: { cursoId: string; cap
   const { video, error } = useVideoCapsula(cursoId, capsulaId)
   const ref = useRef<HTMLVideoElement>(null)
   const listo = video?.estado === 'LISTO' && !!video.url
-  const errorReproduccion = useHlsPlayback(ref, listo ? video.url : null, listo ? video.tipo : null)
+  const reproduccion = useHlsPlayback(ref, listo ? video.url : null, listo ? video.tipo : null)
   const inicioSeg = video?.inicioSeg
   const finSeg = video?.finSeg
   const fragmento = useMemo(
@@ -61,13 +61,20 @@ export function VideoConsultaPage({ cursoId, capsulaId }: { cursoId: string; cap
     </Button>
   )
 
-  const fallo = error || errorReproduccion
+  const fallo = error || reproduccion.error
   return (
     <TrabajadorLayout>
       <div className="flex flex-col gap-5">
         {volver}
         {fallo ? (
-          <Alerta>{fallo}</Alerta>
+          <div className="grid gap-3">
+            <Alerta>{fallo}</Alerta>
+            {reproduccion.error && (
+              <Button variante="outline" className="w-fit" onClick={reproduccion.reintentar}>
+                Reintentar video
+              </Button>
+            )}
+          </div>
         ) : !video ? (
           <CargaContenido mensaje="Cargando video…" />
         ) : (

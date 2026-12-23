@@ -37,7 +37,7 @@ export function SelectorMomento({
   const capsula = capsulas.find((c) => c.id === capsulaId) ?? null
   const { video, error: errorVideo } = useVideoCapsula(cursoId, capsula?.id ?? null)
   const ref = useRef<HTMLVideoElement>(null)
-  const errorReproduccion = useHlsPlayback(
+  const reproduccion = useHlsPlayback(
     ref,
     video?.estado === 'LISTO' ? video.url : null,
     video?.estado === 'LISTO' ? video.tipo : null,
@@ -159,8 +159,8 @@ export function SelectorMomento({
               <div className="flex aspect-video items-center justify-center px-6 text-center text-sm text-white/70">
                 {video?.estado === 'ERROR'
                   ? video.motivo || 'No se pudo procesar el video.'
-                  : errorReproduccion
-                    ? errorReproduccion
+                  : reproduccion.error
+                    ? reproduccion.error
                     : errorVideo
                       ? `${errorVideo} Puedes escribir el momento a mano.`
                       : video?.estado === 'PROCESANDO'
@@ -169,16 +169,19 @@ export function SelectorMomento({
               </div>
             )}
           </div>
-          {errorReproduccion && (
-            <p role="alert" className="text-sm text-ds-danger">
-              {errorReproduccion}
-            </p>
+          {reproduccion.error && (
+            <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-ds-danger">
+              <span>{reproduccion.error}</span>
+              <Button variante="outline" type="button" onClick={reproduccion.reintentar}>
+                Reintentar video
+              </Button>
+            </div>
           )}
           <LineaMarcas
             inicio={capsula.inicioSeg}
             fin={capsula.finSeg}
             actual={actual}
-            onBuscar={video?.estado === 'LISTO' && !errorReproduccion ? buscar : undefined}
+            onBuscar={video?.estado === 'LISTO' && !reproduccion.error ? buscar : undefined}
             marcas={[
               ...otras.map((o) => ({
                 clave: o.id,
@@ -195,7 +198,7 @@ export function SelectorMomento({
             <Button
               type="button"
               onClick={marcar}
-              disabled={video?.estado !== 'LISTO' || !!errorReproduccion}
+              disabled={video?.estado !== 'LISTO' || !!reproduccion.error}
             >
               <MapPin />
               Marcar este momento

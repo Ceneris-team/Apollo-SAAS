@@ -32,7 +32,7 @@ vi.mock('./useVideoConPreguntas', () => ({
 }))
 
 vi.mock('./useHlsPlayback', () => ({
-  useHlsPlayback: () => '',
+  useHlsPlayback: () => ({ error: '', reintentar: vi.fn() }),
 }))
 
 const baseData: PreguntasDto = {
