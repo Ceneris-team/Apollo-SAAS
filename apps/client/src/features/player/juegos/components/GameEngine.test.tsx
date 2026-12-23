@@ -272,3 +272,24 @@ test('muestra solo los errores devueltos con su respuesta y explicación', () =>
   expect(screen.getByText('Evita reconexiones')).toBeTruthy()
   expect(screen.getAllByText('Respuesta correcta')).toHaveLength(2)
 })
+
+test('DEF-203: muestra las fotos asignadas en assets y tarjetas solo texto en el juego público', async () => {
+  const privado = normalizeEvaluationContent({
+    ...fixtures.orden,
+    espaciosImagen: [
+      { id: 'foto-tablero', descripcion: 'Tablero eléctrico con candado' },
+      { id: 'foto-aviso', descripcion: 'Señalética sin foto disponible', soloTexto: true },
+    ],
+    assets: { 'foto-tablero': '/api/imagenes-banco/11111111-1111-4111-8111-111111111111' },
+  })
+  const publico = publicEvaluationContent(privado)
+  expect(publico.assets).toEqual({
+    'foto-tablero': '/api/imagenes-banco/11111111-1111-4111-8111-111111111111',
+  })
+
+  render(<GameEngine payload={publico} onComplete={vi.fn()} />)
+  const img = await screen.findByRole('img', { name: 'Tablero eléctrico con candado' })
+  expect(img.getAttribute('src')).toBe('/api/imagenes-banco/11111111-1111-4111-8111-111111111111')
+  expect(screen.getByRole('region', { name: 'Tarjeta solo texto' })).toBeTruthy()
+  expect(screen.getByText('Señalética sin foto disponible')).toBeTruthy()
+})

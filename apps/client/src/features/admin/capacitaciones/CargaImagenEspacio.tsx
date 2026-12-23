@@ -188,13 +188,13 @@ export function CargaImagenEspacio({
   const urlMostrada = vistaPrevia ?? imagenUrl
 
   return (
-    <div className="mt-3 grid gap-3">
+    <div className="mt-3 grid grid-cols-1 gap-3 min-w-0">
       <div
         onDragOver={alArrastrarSobre}
         onDragLeave={alSalirArrastre}
         onDrop={alSoltar}
         className={cn(
-          'flex flex-col gap-3 rounded-ds-control border border-dashed p-3 transition-colors sm:flex-row sm:items-center',
+          'flex min-w-0 flex-col gap-3 rounded-ds-control border border-dashed p-3 transition-colors sm:flex-row sm:items-center',
           arrastrando
             ? 'border-ds-accent bg-ds-accent/5'
             : 'border-ds-border bg-ds-surface-subtle/40',
@@ -232,8 +232,8 @@ export function CargaImagenEspacio({
           />
 
           {archivo ? (
-            <div className="space-y-2">
-              <p className="truncate text-sm font-medium text-ds-text">
+            <div className="min-w-0 space-y-2">
+              <p className="truncate text-sm font-medium text-ds-text" title={archivo.name}>
                 {archivo.name}{' '}
                 <span className="font-normal text-ds-text-secondary">
                   ({formatearPeso(archivo.size)})

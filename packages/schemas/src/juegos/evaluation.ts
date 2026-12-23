@@ -108,7 +108,7 @@ export const orderGame = {
   schema: orderSchema,
   publicSchema: orderPublicSchema,
   toPublic(content: z.infer<typeof orderSchema>, random = Math.random) {
-    const { templateId, version, config, data } = content
+    const { templateId, version, config, data, assets, espaciosImagen } = content
     const ordenados = shuffle(
       data.steps.map(({ id, texto, icono }) => ({ id, texto, ...(icono && { icono }) })),
       random,
@@ -121,6 +121,8 @@ export const orderGame = {
       templateId,
       version,
       config,
+      ...(assets ? { assets } : {}),
+      ...(espaciosImagen ? { espaciosImagen } : {}),
       data: {
         steps: ordenados,
       },

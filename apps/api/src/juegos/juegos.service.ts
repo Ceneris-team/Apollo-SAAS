@@ -68,6 +68,57 @@ function aImagenBancoDto(registro: {
   };
 }
 
+/**
+ * DEF-205: si el editor se abrió antes de subir una foto (o marcar solo texto) en otra pestaña,
+ * al guardar el borrador conservamos los espacios vigentes y sus fotos/estados ya asignados.
+ */
+function conservarEspaciosYAssets<
+  T extends {
+    espaciosImagen?: { id: string; descripcion: string; soloTexto?: boolean }[];
+    assets?: Record<string, string>;
+  },
+>(anteriorRaw: unknown, entrante: T): T {
+  const anterior = gameContractSchema.safeParse(anteriorRaw);
+  if (!anterior.success) return entrante;
+
+  const espaciosAnteriores = anterior.data.espaciosImagen ?? [];
+  const assetsAnteriores = anterior.data.assets ?? {};
+  if (espaciosAnteriores.length === 0 && Object.keys(assetsAnteriores).length === 0) {
+    return entrante;
+  }
+
+  const espaciosBase =
+    entrante.espaciosImagen && entrante.espaciosImagen.length > 0
+      ? entrante.espaciosImagen
+      : espaciosAnteriores;
+
+  const mapaAnteriores = new Map(espaciosAnteriores.map((e) => [e.id, e]));
+  const assetsFinales: Record<string, string> = { ...(entrante.assets ?? {}) };
+
+  const espaciosFinales = espaciosBase.map((espacio) => {
+    const previo = mapaAnteriores.get(espacio.id);
+    const entranteTieneAsset = Object.hasOwn(assetsFinales, espacio.id);
+    if (
+      !entranteTieneAsset &&
+      espacio.soloTexto !== true &&
+      Object.hasOwn(assetsAnteriores, espacio.id)
+    ) {
+      assetsFinales[espacio.id] = assetsAnteriores[espacio.id];
+      return espacio;
+    }
+    if (!entranteTieneAsset && espacio.soloTexto === undefined && previo?.soloTexto === true) {
+      return { ...espacio, soloTexto: true };
+    }
+    return espacio;
+  });
+
+  return {
+    ...entrante,
+    ...(espaciosFinales.length > 0 ? { espaciosImagen: espaciosFinales } : {}),
+    ...(Object.keys(assetsFinales).length > 0 ? { assets: assetsFinales } : {}),
+  };
+}
+
 const intentoSchema = z
   .object({
     clave: z.string().uuid(),
@@ -215,29 +266,37 @@ export class JuegosService {
         );
       }
 
-      const guardada = await tx.imagenBanco.create({
-        data: {
-          empresaId,
-          subidoPorId: s.id,
-          nombreOriginal: procesada.nombreOriginal,
-          descripcion: espacio.descripcion,
-          formato: procesada.formato,
-          ancho: procesada.ancho,
-          alto: procesada.alto,
-          bytes: procesada.bytes,
-          sha256: procesada.sha256,
-          contenido: procesada.contenido,
-        },
-        select: {
-          id: true,
-          nombreOriginal: true,
-          descripcion: true,
-          ancho: true,
-          alto: true,
-          bytes: true,
-          creadoEn: true,
-        },
+      // DEF-207: reutilizar la imagen de la empresa si ya existe con el mismo sha256.
+      const seleccionBanco = {
+        id: true,
+        nombreOriginal: true,
+        descripcion: true,
+        ancho: true,
+        alto: true,
+        bytes: true,
+        creadoEn: true,
+      } as const;
+      const existente = await tx.imagenBanco.findFirst({
+        where: { empresaId, sha256: procesada.sha256 },
+        select: seleccionBanco,
       });
+      const guardada =
+        existente ??
+        (await tx.imagenBanco.create({
+          data: {
+            empresaId,
+            subidoPorId: s.id,
+            nombreOriginal: procesada.nombreOriginal,
+            descripcion: espacio.descripcion,
+            formato: procesada.formato,
+            ancho: procesada.ancho,
+            alto: procesada.alto,
+            bytes: procesada.bytes,
+            sha256: procesada.sha256,
+            contenido: procesada.contenido,
+          },
+          select: seleccionBanco,
+        }));
 
       const imagenDto = aImagenBancoDto(guardada);
       // HU-34: subir una imagen revierte el estado "solo texto" si el espacio lo tenía.
@@ -520,9 +579,10 @@ export class JuegosService {
         where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
       });
       if (activa) {
+        const contenidoFinal = conservarEspaciosYAssets(activa.contenido, contenido);
         const [actualizada] = await tx.juegoRevision.updateManyAndReturn({
           where: { ...where, id: activa.id, estado: 'DRAFT' },
-          data: { contenido },
+          data: { contenido: contenidoFinal as Prisma.InputJsonValue },
         });
         if (!actualizada)
           throw new ConflictException('La revisión ya está en revisión o fue publicada.');

@@ -262,11 +262,20 @@ export const seleccionGame = {
    */
   playSchema: seleccionReproducibleSchema,
   publicSchema: seleccionPublicaSchema,
-  toPublic({ templateId, version, config, data }: Seleccion): SeleccionPublica {
+  toPublic({
+    templateId,
+    version,
+    config,
+    data,
+    assets,
+    espaciosImagen,
+  }: Seleccion): SeleccionPublica {
     return {
       templateId,
       version,
       config,
+      ...(assets ? { assets } : {}),
+      ...(espaciosImagen ? { espaciosImagen } : {}),
       data: {
         ...(data.segundos === undefined ? {} : { segundos: data.segundos }),
         opciones: mezclar(

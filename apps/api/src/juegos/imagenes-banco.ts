@@ -8,9 +8,12 @@ export const MAX_IMAGEN_JUEGO_BYTES = 10 * 1024 * 1024;
 export const IMAGEN_JUEGO_ANCHO = 960;
 export const IMAGEN_JUEGO_ALTO = 720;
 const CALIDAD_WEBP = 82;
-const MAX_PIXELES_ENTRADA = 40_000_000;
+/** DEF-204: cubre cámaras móviles actuales (48 MP, 50 MP, 64 MP, 108 MP) protegiendo contra decompression bombs. */
+const MAX_PIXELES_ENTRADA = 120_000_000;
 
 export const MSJ_IMAGEN_MUY_GRANDE = 'La imagen no puede superar los 10 MB.';
+export const MSJ_IMAGEN_MUY_GRANDE_PIXELES =
+  'La imagen supera la resolución máxima permitida (120 megapíxeles).';
 export const MSJ_IMAGEN_FORMATO = 'Selecciona una imagen JPG, PNG o WebP.';
 export const MSJ_IMAGEN_INVALIDA = 'La imagen es inválida o está dañada.';
 export const MSJ_IMAGEN_ANIMADA =
@@ -89,9 +92,30 @@ export function parsearRecorteOpcional(cuerpo: unknown): RecorteNormalizado | un
   return { x, y, ancho: Math.min(ancho, 1 - x), alto: Math.min(alto, 1 - y) };
 }
 
+const decodificadorUtf8Estricto = new TextDecoder('utf-8', { fatal: true });
+
+function repararNombreUtf8(nombre: string): string {
+  // DEF-208: Multer/Busboy entrega `originalname` decodificado como latin1;
+  // si los bytes forman UTF-8 válido (p. ej. "seÃ±alizaciÃ³n.jpg"), lo reparamos.
+  let soloLatin1 = true;
+  for (let i = 0; i < nombre.length; i++) {
+    if (nombre.charCodeAt(i) > 0xff) {
+      soloLatin1 = false;
+      break;
+    }
+  }
+  if (!soloLatin1) return nombre;
+  try {
+    return decodificadorUtf8Estricto.decode(Buffer.from(nombre, 'latin1'));
+  } catch {
+    return nombre;
+  }
+}
+
 export function sanitizarNombreArchivo(nombre?: string): string {
   if (!nombre) return 'imagen.webp';
-  const base = nombre
+  const decodificado = repararNombreUtf8(nombre);
+  const base = decodificado
     .replace(/^.*[/\\]/, '')
     .replace(/\p{Cc}/gu, '')
     .trim();
@@ -121,7 +145,10 @@ export async function procesarImagenJuego(
       limitInputPixels: MAX_PIXELES_ENTRADA,
       failOn: 'error',
     }).metadata();
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && /pixel limit/i.test(error.message)) {
+      throw new BadRequestException(MSJ_IMAGEN_MUY_GRANDE_PIXELES);
+    }
     throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
   }
 
@@ -185,6 +212,9 @@ export async function procesarImagenJuego(
     };
   } catch (error) {
     if (error instanceof BadRequestException) throw error;
+    if (error instanceof Error && /pixel limit/i.test(error.message)) {
+      throw new BadRequestException(MSJ_IMAGEN_MUY_GRANDE_PIXELES);
+    }
     throw new BadRequestException(MSJ_IMAGEN_INVALIDA);
   }
 }

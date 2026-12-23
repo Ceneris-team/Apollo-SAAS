@@ -136,6 +136,27 @@ describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
 
     expect(sanitizarNombreArchivo('C:\\fakepath\\foto\u0000equipo.png')).toBe('fotoequipo.png');
     expect(sanitizarNombreArchivo('')).toBe('imagen.webp');
+    // DEF-208: repara mojibake latin1 de Multer y conserva nombres UTF-8 nativos.
+    const latin1Mojibake = Buffer.from('señalización eléctrica.jpg', 'utf8').toString('latin1');
+    expect(sanitizarNombreArchivo(latin1Mojibake)).toBe('señalización eléctrica.jpg');
+    expect(sanitizarNombreArchivo('señalización eléctrica.jpg')).toBe('señalización eléctrica.jpg');
+  });
+
+  it('DEF-204: acepta una foto de 48 megapíxeles (8000×6000) menor a 10 MB y la optimiza a WebP 960×720', async () => {
+    const foto48mp = await sharp({
+      create: { width: 8000, height: 6000, channels: 3, background: { r: 40, g: 120, b: 180 } },
+    })
+      .jpeg({ quality: 50 })
+      .toBuffer();
+
+    expect(foto48mp.length).toBeLessThan(MAX_IMAGEN_JUEGO_BYTES);
+    const resultado = await procesarImagenJuego({
+      buffer: foto48mp,
+      originalname: '48mp.jpg',
+    });
+    expect(resultado.formato).toBe('webp');
+    expect(resultado.ancho).toBe(IMAGEN_JUEGO_ANCHO);
+    expect(resultado.alto).toBe(IMAGEN_JUEGO_ALTO);
   });
 
   it('traduce al español los errores 413 y 400 de Multer y conserva los BadRequest propios', () => {
