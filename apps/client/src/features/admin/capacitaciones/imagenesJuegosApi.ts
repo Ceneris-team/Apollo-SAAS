@@ -1,4 +1,5 @@
 import type {
+  ImagenBancoDto,
   RespuestaSoloTextoImagenJuegoDto,
   RespuestaSubidaImagenJuegoDto,
 } from '@apollo/shared/src/dtos/capacitacion.dto'
@@ -114,4 +115,75 @@ export async function marcarEspacioSoloTextoApi({
   }
 
   return data as RespuestaSoloTextoImagenJuegoDto
+}
+
+export async function buscarImagenesBancoApi({
+  consulta,
+  limite = 6,
+  signal,
+}: {
+  consulta?: string
+  limite?: number
+  signal?: AbortSignal
+}): Promise<ImagenBancoDto[]> {
+  const params = new URLSearchParams()
+  if (consulta?.trim()) params.set('q', consulta.trim())
+  if (limite > 0) params.set('limite', String(limite))
+  const qs = params.toString()
+  const response = await apiFetch(`/api/imagenes-banco${qs ? `?${qs}` : ''}`, {
+    method: 'GET',
+    signal,
+  })
+
+  const data = await response.json().catch(() => null)
+  if (!response.ok) {
+    throw new ErrorApi(
+      Array.isArray(data?.message)
+        ? data.message.join('. ')
+        : data?.message || 'No se pudieron consultar las imágenes del banco.',
+      response.status,
+      data?.code ?? data?.codigo,
+      data,
+    )
+  }
+
+  return data as ImagenBancoDto[]
+}
+
+export async function asignarImagenBancoApi({
+  cursoId,
+  juegoId,
+  espacioId,
+  imagenId,
+  signal,
+}: {
+  cursoId: string
+  juegoId: string
+  espacioId: string
+  imagenId: string
+  signal?: AbortSignal
+}): Promise<RespuestaSubidaImagenJuegoDto> {
+  const response = await apiFetch(
+    `/api/capacitaciones/${cursoId}/imagenes-juegos/${juegoId}/${espacioId}/banco`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ imagenId }),
+      signal,
+    },
+  )
+
+  const data = await response.json().catch(() => null)
+  if (!response.ok) {
+    throw new ErrorApi(
+      Array.isArray(data?.message)
+        ? data.message.join('. ')
+        : data?.message || 'No se pudo asignar la imagen del banco.',
+      response.status,
+      data?.code ?? data?.codigo,
+      data,
+    )
+  }
+
+  return data as RespuestaSubidaImagenJuegoDto
 }

@@ -8,7 +8,7 @@ import {
   type DragEvent,
   type SyntheticEvent,
 } from 'react'
-import { FileText, ImagePlus, Upload } from 'lucide-react'
+import { FileText, ImagePlus, Images, Upload } from 'lucide-react'
 import type {
   RespuestaSoloTextoImagenJuegoDto,
   RespuestaSubidaImagenJuegoDto,
@@ -25,6 +25,7 @@ import {
   validarArchivoImagenJuego,
 } from './imagenesJuegosApi'
 import { calcularRecorteAjustado, estiloImagenEnMarco } from './recorteImagen'
+import { SelectorBancoImagenes } from './SelectorBancoImagenes'
 import { TarjetaSoloTexto } from './TarjetaSoloTexto'
 
 export interface CargaImagenEspacioProps {
@@ -70,6 +71,7 @@ export function CargaImagenEspacio({
   const [arrastrando, setArrastrando] = useState(false)
   const [subiendo, setSubiendo] = useState(false)
   const [marcandoSoloTexto, setMarcandoSoloTexto] = useState(false)
+  const [bancoAbierto, setBancoAbierto] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const ocupado = subiendo || marcandoSoloTexto
 
@@ -107,6 +109,7 @@ export function CargaImagenEspacio({
       return
     }
     setError(null)
+    setBancoAbierto(false)
     setArchivo(candidato)
   }
 
@@ -292,6 +295,15 @@ export function CargaImagenEspacio({
                   <Upload aria-hidden className="size-4" />
                   {imagenUrl ? 'Cambiar imagen' : 'Subir imagen'}
                 </Button>
+                <Button
+                  type="button"
+                  variante="outline"
+                  disabled={ocupado}
+                  onClick={() => setBancoAbierto((abierto) => !abierto)}
+                >
+                  <Images aria-hidden className="size-4" />
+                  Elegir del banco
+                </Button>
                 {!soloTexto && onMarcadoSoloTexto && (
                   <Button
                     type="button"
@@ -319,6 +331,21 @@ export function CargaImagenEspacio({
           deshabilitado={subiendo}
           onChange={setAjuste}
           onRestablecer={() => setAjuste(AJUSTE_INICIAL)}
+        />
+      )}
+
+      {bancoAbierto && !archivo && (
+        <SelectorBancoImagenes
+          cursoId={cursoId}
+          juegoId={juegoId}
+          espacioId={espacioId}
+          descripcion={descripcion}
+          imagenActualUrl={imagenUrl}
+          onSeleccionada={(respuesta) => {
+            setBancoAbierto(false)
+            onSubidaExitosa(respuesta)
+          }}
+          onCerrar={() => setBancoAbierto(false)}
         />
       )}
 

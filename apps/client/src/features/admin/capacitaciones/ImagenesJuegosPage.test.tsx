@@ -5,7 +5,12 @@ import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { ImagenesJuegosPage } from './ImagenesJuegosPage'
-import { marcarEspacioSoloTextoApi, subirImagenEspacioApi } from './imagenesJuegosApi'
+import {
+  asignarImagenBancoApi,
+  buscarImagenesBancoApi,
+  marcarEspacioSoloTextoApi,
+  subirImagenEspacioApi,
+} from './imagenesJuegosApi'
 import { materialApi } from './subidaMaterial'
 
 vi.mock('./subidaMaterial', () => ({ materialApi: vi.fn() }))
@@ -15,6 +20,8 @@ vi.mock('./imagenesJuegosApi', async () => {
     ...real,
     subirImagenEspacioApi: vi.fn(),
     marcarEspacioSoloTextoApi: vi.fn(),
+    buscarImagenesBancoApi: vi.fn(),
+    asignarImagenBancoApi: vi.fn(),
   }
 })
 vi.mock('../../../shared/components/layout/AdminLayout', () => ({
@@ -93,6 +100,7 @@ test('HU-31: al subir una foto en un espacio pendiente, pasa a Completado y mues
       url: '/api/imagenes-banco/img-99',
       nombreOriginal: 'salida.jpg',
       descripcion: 'Una salida de emergencia despejada.',
+      etiquetas: ['salida', 'emergencia', 'despejada'],
       formato: 'webp',
       ancho: 960,
       alto: 720,
@@ -157,6 +165,7 @@ test('HU-34: marcar un espacio como Solo texto lo pasa a Completado con tarjeta 
       url: '/api/imagenes-banco/img-100',
       nombreOriginal: 'reunion.webp',
       descripcion: 'Señalética de punto de reunión.',
+      etiquetas: ['senaletica', 'punto', 'reunion'],
       formato: 'webp',
       ancho: 960,
       alto: 720,
@@ -198,4 +207,59 @@ test('HU-34: marcar un espacio como Solo texto lo pasa a Completado con tarjeta 
     ).toBe('/api/imagenes-banco/img-100'),
   )
   expect(within(fila).queryByRole('region', { name: 'Tarjeta solo texto' })).toBeNull()
+})
+
+test('HU-32: abrir Elegir del banco sugiere 6 imágenes y al elegir una completa el espacio', async () => {
+  const user = userEvent.setup()
+  vi.mocked(materialApi).mockResolvedValue({
+    titulo: 'Bloqueo eléctrico',
+    imagenes: [
+      {
+        id: 'foto-1',
+        descripcion: 'Tablero eléctrico con candado',
+        juegoId: 'orden',
+        juegoTitulo: 'Orden de bloqueo',
+        completada: false,
+      },
+    ],
+  })
+  const imagenElegida = {
+    id: 'banco-1',
+    url: '/api/imagenes-banco/banco-1',
+    nombreOriginal: 'tablero.webp',
+    descripcion: 'Tablero eléctrico con candado',
+    etiquetas: ['tablero', 'electrico', 'candado'],
+    formato: 'webp' as const,
+    ancho: 960,
+    alto: 720,
+    bytes: 2048,
+    creadoEn: '2026-12-23T14:00:00.000Z',
+  }
+  vi.mocked(buscarImagenesBancoApi).mockResolvedValue([imagenElegida])
+  vi.mocked(asignarImagenBancoApi).mockResolvedValue({
+    espacioId: 'foto-1',
+    juegoId: 'orden',
+    completada: true,
+    imagen: imagenElegida,
+  })
+
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ImagenesJuegosPage cursoId="curso" rol="ADMINISTRADOR_EMPRESA" />
+    </QueryClientProvider>,
+  )
+
+  const lista = within(await screen.findByRole('region', { name: 'Imágenes de los juegos' }))
+  const [fila] = await lista.findAllByRole('listitem')
+  expect(within(fila).getByText('Pendiente')).toBeTruthy()
+
+  await user.click(within(fila).getByRole('button', { name: 'Elegir del banco' }))
+
+  const banco = await within(fila).findByRole('region', { name: 'Banco de imágenes de la empresa' })
+  await user.click(await within(banco).findByRole('button', { name: 'Usar esta imagen' }))
+
+  await waitFor(() => expect(within(fila).getByText('Completado')).toBeTruthy())
+  expect(
+    within(fila).getByRole('img', { name: 'Tablero eléctrico con candado' }).getAttribute('src'),
+  ).toBe('/api/imagenes-banco/banco-1')
 })
