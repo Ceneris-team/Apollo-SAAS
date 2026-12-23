@@ -1,0 +1,9 @@
+// QA HT-22 R2 · CP-651: lee de la base la ráfaga ya lanzada por certificado.cjs y repite 10 a la vez en otro curso. CP-651b: un fallo pasajero del almacén.
+const {id,sql,fin,sesion,finalizar,esperarPdf,ok,resumen}=require('./lib.cjs')
+const ver=async(t,q,p)=>{const f=await sql(`select extract(epoch from c.pdf_generado_en-c.emitido_en) s,to_char(c.pdf_generado_en,'MI:SS') h,c.pdf_intentos i from certificados c join usuarios u on u.id=c.usuario_id where ${q} order by c.pdf_generado_en`,p),s=f.map(x=>+x.s),b=s.filter(x=>x<10).length;ok(651,`${t}: todos en menos de 10 s`,s.length&&b===s.length,`${b} de ${s.length} cumplen · más lento ${Math.max(...s).toFixed(1)} s`);console.log('      hora (min:s) en que terminó cada PDF: '+f.map(x=>x.h).join(' '))}
+;(async()=>{const n=k=>`substring(u.usuario from 5)::int between ${k}`
+ if(process.argv[2]==='almacen'){await fetch('http://127.0.0.1:4418/__modo?falla=1');const r=await finalizar(await sesion('trab17'),1,10),f=await esperarPdf(r.j.codigo);ok('651b','un fallo pasajero del almacén: PDF en menos de 10 s',f.estado_pdf==='GENERADO'&&+f.seg<10,`${(+f.seg).toFixed(1)} s · intentos ${f.pdf_intentos}`)}
+ else{const [p]=await sql("select count(*)::int n from certificados where estado_pdf<>'GENERADO'");console.log('      en cola al empezar:',p.n);const c=[id(4,1)]
+ await ver('ráfaga 1 · 10 aprobaciones a la vez',n('101 and 110')+' and u.usuario like \'trab%\' and c.capacitacion_id=$1',c);await ver('ráfaga 2 · 40 aprobaciones a la vez',n('111 and 150')+' and u.usuario like \'trab%\' and c.capacitacion_id=$1',c)
+ const cs=[];for(let k=126;k<=135;k++)cs.push(await sesion('trab'+k));const rs=await Promise.all(cs.map(x=>finalizar(x,3,3)));for(const r of rs)await esperarPdf(r.j.codigo,80000);await ver('ráfaga 3 · repetición con 10 en otro curso',n('126 and 135')+' and u.usuario like \'trab%\' and c.capacitacion_id=$1',[id(4,3)])}
+ resumen();await fin()})().catch(e=>{console.error(e);process.exit(1)})

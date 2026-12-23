@@ -1,0 +1,640 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "qa/apollo/scripts/ht22-r2/ui.config.cjs",
+      "--project=Pixel 7"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/ht22-r2",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht22r2/ui-pixel",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop",
+        "name": "Laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/ht22-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht22r2/ui-pixel",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15",
+        "name": "iPhone 15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/ht22-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht22r2/ui-pixel",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7",
+        "name": "Pixel 7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/ht22-r2",
+        "testIgnore": [],
+        "testMatch": [
+          "ui.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht22r2\\ui-pixel",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2",
+        "testIgnore": [],
+        "testMatch": "ui.spec.cjs",
+        "timeout": 60000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "baseURL": "http://localhost:5418",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "acceptDownloads": true,
+          "channel": "msedge",
+          "launchOptions": {
+            "args": [
+              "--host-resolver-rules=MAP apollo-ht22.test 127.0.0.1"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT22/R2-b388a0f/playwright-pixel.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT22/R2-b388a0f/playwright-html-pixel",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui.spec.cjs",
+      "file": "ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-656 · El QR del PDF real abre la verificación pública sin iniciar sesión",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "QR leído",
+                  "description": "http://localhost:5418/certificados/307e4e67-597a-4421-a960-8665b977ace1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8805,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:06.578Z",
+                  "annotations": [
+                    {
+                      "type": "QR leído",
+                      "description": "http://localhost:5418/certificados/307e4e67-597a-4421-a960-8665b977ace1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-1000daa503704ea5b4b7",
+          "file": "ui.spec.cjs",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "CP-657 · Un código que no existe muestra «Certificado no encontrado»",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1777,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:16.551Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-9f6ea88c70250013f35e",
+          "file": "ui.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "CP-664 · Descarga del reporte: aviso de espera, un solo pedido con doble clic y archivo correcto",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4390,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:18.344Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-5b91e0a01a913cb924ca",
+          "file": "ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-664 · Si el PDF falla hay un mensaje claro y se puede reintentar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3614,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:22.741Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-637065c2652d4b2c5cc3",
+          "file": "ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-664 · Reportes cabe en pantalla, se usa con teclado y cumple accesibilidad",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "fuera de HT-22",
+                  "description": "ninguno"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3424,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "      contraste fuera de HT-22: []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:26.365Z",
+                  "annotations": [
+                    {
+                      "type": "fuera de HT-22",
+                      "description": "ninguno"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-8e2b40b450ea1a761cda",
+          "file": "ui.spec.cjs",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "CP-994 · El QR del reporte real abre su página sin iniciar sesión, con los datos del reporte y sin datos personales",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2058,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:29.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-82a582501b5cd5f33dc9",
+          "file": "ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-992 · un enlace inventado a mano no se muestra como verificado",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6591,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs:22:460",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                      "column": 460,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m \u001b[36mconst\u001b[39m real\u001b[33m=\u001b[39m()\u001b[33m=>\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(leido(\u001b[32m'supervisor'\u001b[39m))\u001b[33m,\u001b[39mcambiar\u001b[33m=\u001b[39mo\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m u\u001b[33m=\u001b[39mreal()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [k\u001b[33m,\u001b[39mv] \u001b[36mof\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mentries(o))u\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mset(k\u001b[33m,\u001b[39mv)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m u\u001b[33m.\u001b[39mhref}\n \u001b[90m 21 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39murl] \u001b[36mof\u001b[39m [[\u001b[32m'un enlace inventado a mano'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'inventado'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mreal()\u001b[33m.\u001b[39morigin\u001b[33m+\u001b[39m\u001b[32m'/reportes/verificacion?pagina=99&fecha=2020-01-01T15:00:00.000Z&empresa=Empresa%20Inventada%20S.A.'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'un enlace real con la empresa y la fecha cambiadas'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'alterado'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mcambiar({empresa\u001b[33m:\u001b[39m\u001b[32m'Otra Empresa S.A.'\u001b[39m\u001b[33m,\u001b[39mfecha\u001b[33m:\u001b[39m\u001b[32m'2019-05-05T10:00:00.000Z'\u001b[39m})]\u001b[33m,\u001b[39m[\u001b[32m'la dirección sin ningún dato'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'vacio'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mreal()\u001b[33m.\u001b[39morigin\u001b[33m+\u001b[39m\u001b[32m'/reportes/verificacion'\u001b[39m]])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m test(\u001b[32m`CP-992 · ${n} no se muestra como verificado`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m api\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39m{\u001b[36mif\u001b[39m(\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mstartsWith(\u001b[32m'/api'\u001b[39m))api\u001b[33m.\u001b[39mpush(r\u001b[33m.\u001b[39murl())})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(url())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m\u001b[32m'cp992-'\u001b[39m\u001b[33m+\u001b[39mf)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`      consultas a la API: ${api.length} · ${(await page.locator('main').innerText()).replace(/\\s+/g,' ').slice(0,230)}`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/verificado/i\u001b[39m}))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-995 · El QR de un certificado reemplazado lo avisa en pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(leido(\u001b[32m'anterior'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Reemplazado'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Vigente'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m\u001b[32m'cp995-reemplazado'\u001b[39m)})\n \u001b[90m 24 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                        "column": 460,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  20 | const real=()=>new URL(leido('supervisor')),cambiar=o=>{const u=real();for(const [k,v] of Object.entries(o))u.searchParams.set(k,v);return u.href}\n  21 | for(const [n,f,url] of [['un enlace inventado a mano','inventado',()=>real().origin+'/reportes/verificacion?pagina=99&fecha=2020-01-01T15:00:00.000Z&empresa=Empresa%20Inventada%20S.A.'],['un enlace real con la empresa y la fecha cambiadas','alterado',()=>cambiar({empresa:'Otra Empresa S.A.',fecha:'2019-05-05T10:00:00.000Z'})],['la dirección sin ningún dato','vacio',()=>real().origin+'/reportes/verificacion']])\n> 22 | test(`CP-992 · ${n} no se muestra como verificado`,async({page})=>{const api=[];page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api'))api.push(r.url())});await page.goto(url());await page.waitForLoadState('networkidle');await shot(page,'cp992-'+f);console.log(`      consultas a la API: ${api.length} · ${(await page.locator('main').innerText()).replace(/\\s+/g,' ').slice(0,230)}`);await expect(page.getByRole('heading',{name:/verificado/i})).toHaveCount(0)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^\n  23 | test('CP-995 · El QR de un certificado reemplazado lo avisa en pantalla',async({page})=>{await page.goto(leido('anterior'));await expect(page.getByText('Reemplazado',{exact:true})).toBeVisible();await expect(page.getByText('Vigente',{exact:true})).toHaveCount(0);await shot(page,'cp995-reemplazado')})\n  24 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs:22:460"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "      consultas a la API: 0 · APOLLO Reporte de formación verificado Empresa Empresa Inventada S.A. Página 99 Generado 1 de enero de 2020 a las 10:00 a. m. Esta página confirma la emisión del reporte; no contiene datos personales de los trabajadores.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:31.862Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht22r2\\ui-pixel\\ui-CP-992-·-un-enlace-inve-d1875--se-muestra-como-verificado-Pixel-7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                    "column": 460,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-5afa3a77526bdd8d6351",
+          "file": "ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-992 · un enlace real con la empresa y la fecha cambiadas no se muestra como verificado",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7052,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs:22:460",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                      "column": 460,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m \u001b[36mconst\u001b[39m real\u001b[33m=\u001b[39m()\u001b[33m=>\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(leido(\u001b[32m'supervisor'\u001b[39m))\u001b[33m,\u001b[39mcambiar\u001b[33m=\u001b[39mo\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m u\u001b[33m=\u001b[39mreal()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [k\u001b[33m,\u001b[39mv] \u001b[36mof\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mentries(o))u\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mset(k\u001b[33m,\u001b[39mv)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m u\u001b[33m.\u001b[39mhref}\n \u001b[90m 21 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39murl] \u001b[36mof\u001b[39m [[\u001b[32m'un enlace inventado a mano'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'inventado'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mreal()\u001b[33m.\u001b[39morigin\u001b[33m+\u001b[39m\u001b[32m'/reportes/verificacion?pagina=99&fecha=2020-01-01T15:00:00.000Z&empresa=Empresa%20Inventada%20S.A.'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'un enlace real con la empresa y la fecha cambiadas'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'alterado'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mcambiar({empresa\u001b[33m:\u001b[39m\u001b[32m'Otra Empresa S.A.'\u001b[39m\u001b[33m,\u001b[39mfecha\u001b[33m:\u001b[39m\u001b[32m'2019-05-05T10:00:00.000Z'\u001b[39m})]\u001b[33m,\u001b[39m[\u001b[32m'la dirección sin ningún dato'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'vacio'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mreal()\u001b[33m.\u001b[39morigin\u001b[33m+\u001b[39m\u001b[32m'/reportes/verificacion'\u001b[39m]])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m test(\u001b[32m`CP-992 · ${n} no se muestra como verificado`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m api\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39m{\u001b[36mif\u001b[39m(\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mstartsWith(\u001b[32m'/api'\u001b[39m))api\u001b[33m.\u001b[39mpush(r\u001b[33m.\u001b[39murl())})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(url())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m\u001b[32m'cp992-'\u001b[39m\u001b[33m+\u001b[39mf)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`      consultas a la API: ${api.length} · ${(await page.locator('main').innerText()).replace(/\\s+/g,' ').slice(0,230)}`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/verificado/i\u001b[39m}))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-995 · El QR de un certificado reemplazado lo avisa en pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(leido(\u001b[32m'anterior'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Reemplazado'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Vigente'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m\u001b[32m'cp995-reemplazado'\u001b[39m)})\n \u001b[90m 24 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                        "column": 460,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  20 | const real=()=>new URL(leido('supervisor')),cambiar=o=>{const u=real();for(const [k,v] of Object.entries(o))u.searchParams.set(k,v);return u.href}\n  21 | for(const [n,f,url] of [['un enlace inventado a mano','inventado',()=>real().origin+'/reportes/verificacion?pagina=99&fecha=2020-01-01T15:00:00.000Z&empresa=Empresa%20Inventada%20S.A.'],['un enlace real con la empresa y la fecha cambiadas','alterado',()=>cambiar({empresa:'Otra Empresa S.A.',fecha:'2019-05-05T10:00:00.000Z'})],['la dirección sin ningún dato','vacio',()=>real().origin+'/reportes/verificacion']])\n> 22 | test(`CP-992 · ${n} no se muestra como verificado`,async({page})=>{const api=[];page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api'))api.push(r.url())});await page.goto(url());await page.waitForLoadState('networkidle');await shot(page,'cp992-'+f);console.log(`      consultas a la API: ${api.length} · ${(await page.locator('main').innerText()).replace(/\\s+/g,' ').slice(0,230)}`);await expect(page.getByRole('heading',{name:/verificado/i})).toHaveCount(0)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^\n  23 | test('CP-995 · El QR de un certificado reemplazado lo avisa en pantalla',async({page})=>{await page.goto(leido('anterior'));await expect(page.getByText('Reemplazado',{exact:true})).toBeVisible();await expect(page.getByText('Vigente',{exact:true})).toHaveCount(0);await shot(page,'cp995-reemplazado')})\n  24 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs:22:460"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "      consultas a la API: 0 · APOLLO Reporte de formación verificado Empresa Otra Empresa S.A. Alcance Sede Sede Lima · Área Operaciones Página 1 Generado 5 de mayo de 2019 a las 5:00 a. m. Esta página confirma la emisión del reporte; no contiene datos persona\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:39.973Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht22r2\\ui-pixel\\ui-CP-992-·-un-enlace-real-e87f4--se-muestra-como-verificado-Pixel-7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                    "column": 460,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-f10a33b6830a9703cd0d",
+          "file": "ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-992 · la dirección sin ningún dato no se muestra como verificado",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6960,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs:22:460",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                      "column": 460,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m \u001b[36mconst\u001b[39m real\u001b[33m=\u001b[39m()\u001b[33m=>\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(leido(\u001b[32m'supervisor'\u001b[39m))\u001b[33m,\u001b[39mcambiar\u001b[33m=\u001b[39mo\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m u\u001b[33m=\u001b[39mreal()\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [k\u001b[33m,\u001b[39mv] \u001b[36mof\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mentries(o))u\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mset(k\u001b[33m,\u001b[39mv)\u001b[33m;\u001b[39m\u001b[36mreturn\u001b[39m u\u001b[33m.\u001b[39mhref}\n \u001b[90m 21 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [n\u001b[33m,\u001b[39mf\u001b[33m,\u001b[39murl] \u001b[36mof\u001b[39m [[\u001b[32m'un enlace inventado a mano'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'inventado'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mreal()\u001b[33m.\u001b[39morigin\u001b[33m+\u001b[39m\u001b[32m'/reportes/verificacion?pagina=99&fecha=2020-01-01T15:00:00.000Z&empresa=Empresa%20Inventada%20S.A.'\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m'un enlace real con la empresa y la fecha cambiadas'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'alterado'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mcambiar({empresa\u001b[33m:\u001b[39m\u001b[32m'Otra Empresa S.A.'\u001b[39m\u001b[33m,\u001b[39mfecha\u001b[33m:\u001b[39m\u001b[32m'2019-05-05T10:00:00.000Z'\u001b[39m})]\u001b[33m,\u001b[39m[\u001b[32m'la dirección sin ningún dato'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'vacio'\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39mreal()\u001b[33m.\u001b[39morigin\u001b[33m+\u001b[39m\u001b[32m'/reportes/verificacion'\u001b[39m]])\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m test(\u001b[32m`CP-992 · ${n} no se muestra como verificado`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mconst\u001b[39m api\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39mpage\u001b[33m.\u001b[39mon(\u001b[32m'request'\u001b[39m\u001b[33m,\u001b[39mr\u001b[33m=>\u001b[39m{\u001b[36mif\u001b[39m(\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mstartsWith(\u001b[32m'/api'\u001b[39m))api\u001b[33m.\u001b[39mpush(r\u001b[33m.\u001b[39murl())})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(url())\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForLoadState(\u001b[32m'networkidle'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m\u001b[32m'cp992-'\u001b[39m\u001b[33m+\u001b[39mf)\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`      consultas a la API: ${api.length} · ${(await page.locator('main').innerText()).replace(/\\s+/g,' ').slice(0,230)}`\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[35m/verificado/i\u001b[39m}))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m test(\u001b[32m'CP-995 · El QR de un certificado reemplazado lo avisa en pantalla'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(leido(\u001b[32m'anterior'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Reemplazado'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Vigente'\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m\u001b[32m'cp995-reemplazado'\u001b[39m)})\n \u001b[90m 24 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                        "column": 460,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: /verificado/i })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('heading', { name: /verificado/i }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: /verificado/i })\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  20 | const real=()=>new URL(leido('supervisor')),cambiar=o=>{const u=real();for(const [k,v] of Object.entries(o))u.searchParams.set(k,v);return u.href}\n  21 | for(const [n,f,url] of [['un enlace inventado a mano','inventado',()=>real().origin+'/reportes/verificacion?pagina=99&fecha=2020-01-01T15:00:00.000Z&empresa=Empresa%20Inventada%20S.A.'],['un enlace real con la empresa y la fecha cambiadas','alterado',()=>cambiar({empresa:'Otra Empresa S.A.',fecha:'2019-05-05T10:00:00.000Z'})],['la dirección sin ningún dato','vacio',()=>real().origin+'/reportes/verificacion']])\n> 22 | test(`CP-992 · ${n} no se muestra como verificado`,async({page})=>{const api=[];page.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api'))api.push(r.url())});await page.goto(url());await page.waitForLoadState('networkidle');await shot(page,'cp992-'+f);console.log(`      consultas a la API: ${api.length} · ${(await page.locator('main').innerText()).replace(/\\s+/g,' ').slice(0,230)}`);await expect(page.getByRole('heading',{name:/verificado/i})).toHaveCount(0)})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^\n  23 | test('CP-995 · El QR de un certificado reemplazado lo avisa en pantalla',async({page})=>{await page.goto(leido('anterior'));await expect(page.getByText('Reemplazado',{exact:true})).toBeVisible();await expect(page.getByText('Vigente',{exact:true})).toHaveCount(0);await shot(page,'cp995-reemplazado')})\n  24 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs:22:460"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "      consultas a la API: 0 · APOLLO Reporte de formación verificado Empresa Apollo Página 1 Esta página confirma la emisión del reporte; no contiene datos personales de los trabajadores.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:48.935Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht22r2\\ui-pixel\\ui-CP-992-·-la-dirección-s-b0f0d--se-muestra-como-verificado-Pixel-7\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\ht22-r2\\ui.spec.cjs",
+                    "column": 460,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-6673e7666353381e2075",
+          "file": "ui.spec.cjs",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "CP-995 · El QR de un certificado reemplazado lo avisa en pantalla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7",
+              "projectName": "Pixel 7",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1586,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:23:57.607Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a0b3f84e73f00b386f90-782fb48c1cb62d1a91e9",
+          "file": "ui.spec.cjs",
+          "line": 23,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T19:23:04.669Z",
+    "duration": 56578.30100000001,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}
