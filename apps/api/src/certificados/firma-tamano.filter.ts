@@ -28,8 +28,10 @@ const ERRORES_SUBIDA_FIRMA: readonly [RegExp, string][] = [
 ];
 
 export function traducirErrorSubidaFirma(mensaje: string): string | null {
+  // Nest añade « - campo» a los errores de Multer si incluyen el nombre del campo.
+  const [motivo] = mensaje.split(' - ', 1);
   for (const [patron, traduccion] of ERRORES_SUBIDA_FIRMA) {
-    if (patron.test(mensaje)) return traduccion;
+    if (patron.test(motivo)) return traduccion;
   }
   return null;
 }

@@ -12,7 +12,7 @@ export const templateIdsSeleccion = [
 ] as const
 const referencia = gameContractSchema.extend({
   templateId: z.enum(templateIdsSeleccion),
-  version: z.literal('1.0'),
+  version: z.enum(['1.0', '1.1']),
 })
 const elementoSeleccion = ElementoJuegoSchema.extend({
   imagenUrl: z
@@ -81,6 +81,14 @@ function validarEstructuraSeleccion(
   }
 }
 
+function validarVersionSeleccion(
+  { templateId, version }: z.infer<typeof referencia>,
+  ctx: z.RefinementCtx,
+) {
+  if (version === '1.1' && templateId !== 'decision_scenario')
+    agregarError(ctx, ['version'], 'Esta plantilla no tiene una versión 1.1.')
+}
+
 export const seleccionPublicaSchema = referencia
   .extend({
     data: datos
@@ -103,8 +111,9 @@ export const seleccionPublicaSchema = referencia
       }),
   })
   .superRefine((contenido, ctx) => {
+    validarVersionSeleccion(contenido, ctx)
     validarEstructuraSeleccion(contenido, ctx)
-    if (contenido.templateId === 'decision_scenario') {
+    if (contenido.templateId === 'decision_scenario' && contenido.version === '1.1') {
       if (contenido.data.opciones.length < 2 || contenido.data.opciones.length > 4)
         ctx.addIssue({
           code: 'custom',
@@ -148,7 +157,9 @@ const seleccionRegistradaSchema = referencia
         })
       }),
   })
-  .superRefine(({ templateId, data }, ctx) => {
+  .superRefine((contenido, ctx) => {
+    validarVersionSeleccion(contenido, ctx)
+    const { templateId, data } = contenido
     if (
       templateId === 'match_pairs' &&
       new Set(data.items.map(({ correctaId }) => correctaId)).size !== data.items.length
@@ -227,17 +238,27 @@ function mezclar<T>(lista: readonly T[]): T[] {
 }
 
 /** DEF-185: contenido publicado que se reproduce: estructura válida, sin límites de autoría. */
-const seleccionReproducibleSchema = seleccionRegistradaSchema.superRefine(
-  ({ templateId, data }, ctx) => validarEstructuraSeleccion({ templateId, data }, ctx),
-)
+const seleccionReproducibleSchema = seleccionRegistradaSchema.superRefine((contenido, ctx) => {
+  if (contenido.templateId === 'decision_scenario' && contenido.version === '1.0') {
+    validarEstructuraSeleccion(contenido, ctx)
+    return
+  }
+  const validado = seleccionSchema.safeParse(contenido)
+  if (!validado.success) for (const issue of validado.error.issues) ctx.addIssue(issue)
+})
+
+/** La versión nueva exige las consecuencias; las revisiones 1.0 conservan su contrato. */
+export function parseSeleccionReproducible(input: unknown) {
+  return seleccionReproducibleSchema.parse(input)
+}
 
 type Items = SeleccionPublica['data']['items']
 
 export const seleccionGame = {
   schema: seleccionSchema,
   /**
-   * DEF-185: los límites de autoría (consecuencias, 2-4 opciones) solo se exigen al guardar.
-   * Las revisiones ya publicadas se reproducen con la validación estructural completa.
+   * DEF-5013: la versión 1.0 del escenario conserva su contrato de reproducción.
+   * La 1.1 exige las nuevas reglas de autoría también al reproducir.
    */
   playSchema: seleccionReproducibleSchema,
   publicSchema: seleccionPublicaSchema,

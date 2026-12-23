@@ -1,6 +1,9 @@
+import type { HistorialCapacitacionesDto } from '@apollo/shared/src/dtos/historial-capacitaciones.dto';
+
 export interface FirmaCertificadoPdf {
   nombre: string;
   cargo?: string | null;
+  imagenDataUrl?: string;
 }
 
 export interface CertificadoPdfDatos {
@@ -61,7 +64,49 @@ function formatoFecha(fecha: string) {
   );
 }
 
-function etiquetaEstadoReporte(fila: FilaReportePdf) {
+export function plantillaHistorialCapacitaciones(
+  historial: HistorialCapacitacionesDto,
+  ahora: Date,
+) {
+  const fecha = (valor: string | null) => (valor ? formatoFecha(valor) : '—');
+  const filas = historial.capacitaciones
+    .map((curso) => {
+      const certificados = curso.certificados
+        .map(
+          (c) =>
+            `<div class="certificado"><strong>${escaparHtml(c.titulo)}</strong> · ${c.vigente ? 'Vigente' : 'Anterior'}<br>Nota ${c.nota === null ? '—' : `${c.nota}/20`} · Aprobado ${fecha(c.aprobadoEn)}<br>Emisión ${fecha(c.emitidoEn)}<br>${escaparHtml(c.codigo)}</div>`,
+        )
+        .join('');
+      const evaluaciones = curso.evaluaciones
+        .map(
+          (e) => `<div>${fecha(e.fecha)} · ${e.nota === null ? 'Sin nota' : `${e.nota}/20`}</div>`,
+        )
+        .join('');
+      return `<tr><td>${escaparHtml(curso.titulo)}</td><td>${etiquetaEstadoReporte({ estado: curso.estado, aprobada: curso.estado === 'APROBADA' })}<br>${curso.avance}%</td><td>${curso.nota ?? '—'}</td><td>${curso.intentosUsados}/${curso.intentosMaximos}${evaluaciones}</td><td>Asignación: ${fecha(curso.asignadaEn)}<br>Inicio: ${fecha(curso.iniciadoEn)}<br>Fin: ${fecha(curso.completadoEn)}<br>Aprobación: ${fecha(curso.aprobadoEn)}</td><td>${certificados || 'Sin certificado'}</td></tr>`;
+    })
+    .join('');
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+    @page { size: A4 landscape; margin: 12mm; }
+    body { font: 12px Arial, sans-serif; color: #183044; }
+    h1 { color: #07587d; font-size: 24px; margin: 8px 0; }
+    h2 { font-size: 16px; margin: 8px 0; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-top: 16px; }
+    thead { display: table-header-group; }
+    th { background: #e4edf3; text-align: left; }
+    th, td { border: 1px solid #c6d3df; padding: 8px; vertical-align: top; overflow-wrap: anywhere; }
+    .certificado { margin-bottom: 6px; break-inside: avoid; }
+  </style></head><body><strong>Apollo · Formación</strong>
+    <h1>Historial de capacitaciones</h1><h2>${escaparHtml(historial.trabajador)}</h2>
+    <p>${[historial.sede, historial.area, historial.puesto]
+      .filter(Boolean)
+      .map((v) => escaparHtml(v!))
+      .join(' · ')}</p>
+    <p>Generado el ${fecha(ahora.toISOString())} · ${historial.capacitaciones.length} capacitaciones</p>
+    <table><thead><tr><th style="width:21%">Capacitación</th><th style="width:13%">Estado / avance</th><th style="width:7%">Nota /20</th><th style="width:8%">Intentos</th><th style="width:24%">Fechas</th><th>Certificados</th></tr></thead><tbody>${filas || '<tr><td colspan="6">No tiene capacitaciones registradas.</td></tr>'}</tbody></table>
+  </body></html>`;
+}
+
+function etiquetaEstadoReporte(fila: Pick<FilaReportePdf, 'estado' | 'aprobada'>) {
   switch (fila.estado) {
     case 'PENDIENTE':
       return 'Sin empezar';
@@ -99,10 +144,13 @@ export function plantillaCertificado(
     ? datos.firmas
         .map(
           (firma) =>
-            `<div class="firma"><strong>${escaparHtml(firma.nombre)}</strong>${firma.cargo ? `<span>${escaparHtml(firma.cargo)}</span>` : ''}</div>`,
+            `<div class="firma">
+              ${firma.imagenDataUrl ? `<img class="firma-trazo" src="${escaparHtml(firma.imagenDataUrl)}" alt="">` : ''}
+              <div class="firma-datos"><strong>${escaparHtml(firma.nombre)}</strong>${firma.cargo ? `<span>${escaparHtml(firma.cargo)}</span>` : ''}</div>
+            </div>`,
         )
         .join('')
-    : `<div class="firma"><strong>${escaparHtml(datos.empresa ?? 'Apollo')}</strong><span>Firma institucional</span></div>`;
+    : `<div class="firma"><div class="firma-datos"><strong>${escaparHtml(datos.empresa ?? 'Apollo')}</strong><span>Firma institucional</span></div></div>`;
   const logo = datos.logoDataUrl
     ? `<img class="logo" src="${escaparHtml(datos.logoDataUrl)}" alt="Logo de la empresa">`
     : '';
@@ -122,9 +170,11 @@ export function plantillaCertificado(
     .nombre { margin: 4mm 0; font-size: ${nombreTamano}px; line-height: 1.15; font-weight: 700; }
     .curso { margin: 4mm 0; color: #07587d; font-size: ${cursoTamano}px; line-height: 1.15; font-weight: 700; }
     .nota { margin: 4mm 0; font-size: 14px; }
-    .pie { position: absolute; inset: auto 18mm 8mm; height: 32mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; align-items: end; }
-    .firmas { display: flex; justify-content: center; gap: 10mm; }
-    .firma { min-width: 38mm; border-top: 1px solid #8298ab; padding-top: 2mm; font-size: 11px; }
+    .pie { position: absolute; inset: auto 18mm 8mm; height: 32mm; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8mm; align-items: end; }
+    .firmas { display: flex; align-items: end; justify-content: center; gap: 4mm; }
+    .firma { flex: 1; min-width: 0; max-width: 38mm; overflow-wrap: anywhere; font-size: 11px; }
+    .firma-trazo { display: block; width: 100%; height: 13mm; object-fit: contain; }
+    .firma-datos { border-top: 1px solid #8298ab; padding-top: 2mm; }
     .firma span { display: block; margin-top: 1mm; color: #536b7d; }
     .qr { width: 28mm; height: 28mm; }
     .codigo { margin: 1mm 0 0; font: 9px monospace; overflow-wrap: anywhere; }

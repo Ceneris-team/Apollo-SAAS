@@ -9,7 +9,8 @@ import sharp from 'sharp';
 import { MAX_FIRMAS_CERTIFICADO } from '@apollo/schemas';
 import type { ConfiguracionCertificadoCursoDto } from '@apollo/shared/src/dtos/firmas.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
-import { comprobarFirmasConfigurables } from '../certificados/firmantes';
+import { comprobarFirmasConfigurables, textoFirmanteVisible } from '../certificados/firmantes';
+import { firmaTieneTrazoVisible } from '../certificados/imagenes';
 import { Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { hoyEnPeru } from '../sedes/sedes.service';
@@ -36,13 +37,16 @@ function validarTextoFirma({ nombre, cargo }: Partial<DatosFirma>) {
     throw new BadRequestException('El nombre del firmante contiene caracteres de control.');
   if (cargo && /\p{Cc}/u.test(cargo))
     throw new BadRequestException('El cargo del firmante contiene caracteres de control.');
+  if (nombre !== undefined && !textoFirmanteVisible(nombre))
+    throw new BadRequestException('Ingresa un nombre con al menos un carácter visible.');
+  if (cargo !== undefined && !textoFirmanteVisible(cargo))
+    throw new BadRequestException('Ingresa un cargo con al menos un carácter visible.');
 }
 
 async function normalizarImagen(archivo: Express.Multer.File) {
   if (archivo.buffer.length > FIRMA_CATALOGO_MAX_BYTES)
     throw new BadRequestException('La imagen de la firma no puede superar los 2 MB.');
   let png: Buffer | undefined;
-  let tieneTrazo = false;
   try {
     const imagen = sharp(archivo.buffer, { limitInputPixels: 8_000_000, failOn: 'warning' });
     const { format } = await imagen.metadata();
@@ -52,16 +56,13 @@ async function normalizarImagen(archivo: Express.Multer.File) {
         .resize(480, 180, { fit: 'inside', withoutEnlargement: true })
         .png()
         .toBuffer();
-      // Evalúa la firma normalizada sobre el fondo blanco del PDF.
-      const visible = await sharp(png).flatten({ background: 'white' }).toBuffer();
-      const { channels } = await sharp(visible).stats();
-      tieneTrazo = channels.some(({ min, max }) => max - min >= 16);
     }
   } catch {
     throw new BadRequestException('La imagen de la firma es inválida o demasiado grande.');
   }
   if (!png) throw new BadRequestException('Selecciona una imagen PNG o JPG.');
-  if (!tieneTrazo) throw new BadRequestException('La imagen debe tener un trazo de firma visible.');
+  if (!(await firmaTieneTrazoVisible(png)))
+    throw new BadRequestException('La imagen debe tener un trazo de firma visible.');
   return Uint8Array.from(png);
 }
 
@@ -105,7 +106,6 @@ export class CertificadosConfiguracionService {
   ) {
     const empresaId = this.empresa(sesion, empresa);
     validarTextoFirma(datos);
-    if (!datos.cargo.trim()) throw new BadRequestException('Ingresa el cargo del firmante.');
     if (!archivo) throw new BadRequestException('Adjunta la imagen de la firma.');
     if (!(await this.db.empresa.findUnique({ where: { id: empresaId }, select: { id: true } })))
       throw new NotFoundException('No se encontró la empresa.');
@@ -124,17 +124,18 @@ export class CertificadosConfiguracionService {
     archivo?: Express.Multer.File,
   ) {
     const empresaId = this.empresa(sesion, empresa);
-    validarTextoFirma(datos);
     if (datos.nombre === undefined && datos.cargo === undefined && !archivo) {
       throw new BadRequestException('Ingresa un cambio para guardar la firma.');
     }
     const anterior = await this.db.firmaCertificado.findFirst({
       where: { id, empresaId },
-      select: { cargo: true, imagen: true },
+      select: { nombre: true, cargo: true, imagen: true },
     });
     if (!anterior) throw new NotFoundException('No se encontró la firma.');
-    if (!(datos.cargo ?? anterior.cargo).trim())
-      throw new BadRequestException('Ingresa el cargo del firmante.');
+    validarTextoFirma({
+      nombre: datos.nombre ?? anterior.nombre,
+      cargo: datos.cargo ?? anterior.cargo,
+    });
     if (!archivo && !anterior.imagen?.length)
       throw new BadRequestException('Adjunta la imagen de la firma.');
     const imagen = archivo ? await normalizarImagen(archivo) : undefined;

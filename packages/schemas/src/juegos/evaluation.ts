@@ -4,7 +4,12 @@ import { ElementoJuegoSchema, IconoJuegoSchema } from './iconos.js'
 import { gameContractSchema, gameTemplateKey } from './gameContract.schema.js'
 import type { GameContract } from './gameContract.schema.js'
 import { scoreGame } from './score.js'
-import { idsSeleccionRegistrada, seleccionGame, type RespuestaSeleccion } from './selectionGame.js'
+import {
+  idsSeleccionRegistrada,
+  parseSeleccionReproducible,
+  seleccionGame,
+  type RespuestaSeleccion,
+} from './selectionGame.js'
 import { pasosOrdenSchema } from './orden.js'
 
 const steps = pasosOrdenSchema(ElementoJuegoSchema.extend({ explanation: TextoSchema }))
@@ -207,6 +212,11 @@ export const evaluationTemplates = {
     titulo: 'Escenario de decisión',
     descripcion: 'Plantea situaciones con distintas decisiones.',
   },
+  'decision_scenario:1.1': {
+    ...seleccionGame,
+    titulo: 'Escenario de decisión',
+    descripcion: 'Plantea situaciones con distintas decisiones.',
+  },
 } as const
 
 type PlantillaRegistrada = keyof typeof evaluationTemplates extends `${infer Id}:${string}`
@@ -214,22 +224,28 @@ type PlantillaRegistrada = keyof typeof evaluationTemplates extends `${infer Id}
   : never
 
 /** El catálogo visible se deriva del mismo registro que valida los contratos. */
-export const gameTemplates = Object.entries(evaluationTemplates).map(([clave, plantilla]) => {
-  const [templateId, version] = clave.split(':')
-  return {
-    templateId: templateId as PlantillaRegistrada,
-    version,
-    titulo: plantilla.titulo,
-    descripcion: plantilla.descripcion,
-  }
-})
+export const gameTemplates = Object.entries(evaluationTemplates)
+  .filter(([clave]) => clave !== 'decision_scenario:1.0')
+  .map(([clave, plantilla]) => {
+    const [templateId, version] = clave.split(':')
+    return {
+      templateId: templateId as PlantillaRegistrada,
+      version,
+      titulo: plantilla.titulo,
+      descripcion: plantilla.descripcion,
+    }
+  })
 
 export function getPublicGameSchema(reference: Pick<GameContract, 'templateId' | 'version'>) {
   const schema: z.ZodType<GameContract> | undefined = getEvaluationTemplate(reference)?.publicSchema
-  return schema?.refine((content) => content.templateId === reference.templateId, {
-    path: ['templateId'],
-    message: 'La plantilla no coincide con la actividad solicitada.',
-  })
+  return schema?.refine(
+    (content) =>
+      content.templateId === reference.templateId && content.version === reference.version,
+    {
+      path: ['templateId'],
+      message: 'La plantilla no coincide con la actividad solicitada.',
+    },
+  )
 }
 
 /** Valida respuestas con los datos públicos, sin necesitar las soluciones. */
@@ -246,10 +262,14 @@ export function getEvaluationSchema(
 ): z.ZodType<GameContract> | undefined {
   const schema: z.ZodType<GameContract> | undefined = getEvaluationTemplate(reference)?.schema
   return schema
-    ?.refine((content) => content.templateId === reference.templateId, {
-      path: ['templateId'],
-      message: 'La plantilla no coincide con la actividad solicitada.',
-    })
+    ?.refine(
+      (content) =>
+        content.templateId === reference.templateId && content.version === reference.version,
+      {
+        path: ['templateId'],
+        message: 'La plantilla no coincide con la actividad solicitada.',
+      },
+    )
     .superRefine((content, ctx) => {
       if (content.templateId !== reference.templateId) return
       const issue = errorPuntajeJuego(content)
@@ -267,6 +287,15 @@ function getEvaluationTemplate(reference: Pick<GameContract, 'templateId' | 'ver
 }
 
 export function normalizeEvaluationContent(input: unknown) {
+  return normalizarContenido(input, false)
+}
+
+/** Los cursos ya publicados conservan sus revisiones y sus elementos calificables. */
+export function normalizePlayableEvaluationContent(input: unknown) {
+  return normalizarContenido(input, true)
+}
+
+function normalizarContenido(input: unknown, reproducir: boolean) {
   if (z.object({ type: z.literal('ordenar') }).safeParse(input).success) {
     const { content } = ordenarContentSchema.parse(input)
     return orderSchema.parse({
@@ -299,7 +328,7 @@ export function normalizeEvaluationContent(input: unknown) {
   }
   if (reference.templateId === 'drag_drop_blocks') return orderGame.schema.parse(input)
   if (reference.templateId === 'document_viewer') return pdfGame.schema.parse(input)
-  return seleccionGame.schema.parse(input)
+  return reproducir ? parseSeleccionReproducible(input) : seleccionGame.schema.parse(input)
 }
 
 /** Límites de autoría de HU-36/38/39; las revisiones históricas siguen siendo reproducibles. */
@@ -350,6 +379,7 @@ export function validarJuegoAutor(input: unknown) {
     )
   }
   if (errores.length) throw new z.ZodError(errores)
+  if (juego.templateId === 'decision_scenario') juego.version = '1.1'
   return juego
 }
 
@@ -384,11 +414,10 @@ function errorPuntajeJuego(juego: GameContract): z.ZodIssue | undefined {
 }
 
 export function publicEvaluationContent(input: GameContract): GameContract {
-  if (input.templateId === 'drag_drop_blocks')
-    return orderGame.toPublic(orderGame.schema.parse(input))
-  if (input.templateId === 'document_viewer') return pdfGame.toPublic(pdfGame.schema.parse(input))
-  // DEF-185: al reproducir se acepta el contenido publicado aunque no cumpla los límites de autoría.
-  return seleccionGame.toPublic(seleccionGame.playSchema.parse(input))
+  const contenido = normalizePlayableEvaluationContent(input)
+  if (contenido.templateId === 'drag_drop_blocks') return orderGame.toPublic(contenido)
+  if (contenido.templateId === 'document_viewer') return pdfGame.toPublic(contenido)
+  return seleccionGame.toPublic(contenido)
 }
 
 /** Recupera los elementos calificables de una revisión de un intento ya registrado. */
@@ -433,7 +462,7 @@ export function evaluateGame(input: GameContract, submitted: unknown): Evaluated
       true,
     )
   }
-  const content = seleccionGame.schema.parse(input)
+  const content = parseSeleccionReproducible(input)
   const answer = seleccionGame.answerSchema(content).parse(submitted)
   return outcome(
     content.config,

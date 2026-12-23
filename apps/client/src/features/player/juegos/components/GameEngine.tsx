@@ -18,6 +18,7 @@ interface GameEngineProps {
   permitirRetroceder?: boolean
   borrador?: unknown
   alCambiarBorrador?: (estado: unknown) => void
+  mostrarDetalleError?: boolean
 }
 
 export function GameEngine({
@@ -26,24 +27,37 @@ export function GameEngine({
   permitirRetroceder,
   borrador,
   alCambiarBorrador,
+  mostrarDetalleError = true,
 }: GameEngineProps) {
+  const mensaje =
+    'No se pudo abrir este juego. Informa a tu administrador o supervisor. Tu progreso anterior se conserva.'
   const envelope = gameContractSchema.safeParse(payload)
   if (!envelope.success)
     return (
-      <p role="alert">El JSON de la actividad no es válido. {formatearErrorZod(envelope.error)}</p>
+      <p role="alert">
+        {mensaje}{' '}
+        {mostrarDetalleError &&
+          `El JSON de la actividad no es válido. ${formatearErrorZod(envelope.error)}`}
+      </p>
     )
 
   const key = gameTemplateKey(envelope.data)
   const schema = getPublicGameSchema(envelope.data)
   if (!schema || !Object.hasOwn(TemplateRegistry, key)) {
-    return <p role="alert">La plantilla o versión {key} no está disponible.</p>
+    return (
+      <p role="alert">
+        {mensaje} {mostrarDetalleError && `La plantilla o versión ${key} no está disponible.`}
+      </p>
+    )
   }
 
   const activity = schema.safeParse(envelope.data)
   if (!activity.success) {
     return (
       <p role="alert">
-        El contenido de {key} no es válido. {formatearErrorZod(activity.error)}
+        {mensaje}{' '}
+        {mostrarDetalleError &&
+          `El contenido de ${key} no es válido. ${formatearErrorZod(activity.error)}`}
       </p>
     )
   }
@@ -103,6 +117,7 @@ function GameSession({
       )}
       <Template
         key={reinicio}
+        version={activity.version}
         data={activity.data}
         assets={activity.assets}
         config={activity.config}

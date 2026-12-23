@@ -35,6 +35,7 @@ import { claseControl } from '../../../shared/components/ui/estilos'
 import { apiFetch, obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { abrirEnAplicacion, navegarEnAplicacion } from '../../../shared/lib/navegacion'
 import { SeguimientoPropuestaIa } from './SeguimientoPropuestaIa'
+import { notify } from '../../../shared/lib/toast'
 
 const inicial = {
   titulo: '',
@@ -84,6 +85,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
   const [tema, setTema] = useState('')
   const [propuesta, setPropuesta] = useState<{ id: string; json: string; ejemplo: boolean }>()
   const [generandoPrevia, setGenerandoPrevia] = useState<'ia' | 'ejemplo' | null>(null)
+  const [corrigiendo, setCorrigiendo] = useState(false)
   const claveTrabajo = `apollo-propuesta-ia:${sesion?.tenantId}:${sesion?.id}`
   const [trabajoId, setTrabajoId] = useState(() => sessionStorage.getItem(claveTrabajo))
   const seguimiento = useQuery({
@@ -117,6 +119,28 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
   const visibles = filtro === 'TODAS' ? items : items.filter((i) => i.estado === filtro)
   const enviando = useRef(false)
   const formulario = useRef<HTMLFormElement>(null)
+  const notificado = useRef('')
+  useEffect(() => {
+    const trabajo = seguimiento.data
+    if (!asistida || !trabajo || !['COMPLETO', 'FALLIDO'].includes(trabajo.paso)) return
+    const clave = `${trabajo.id}:${trabajo.paso}`
+    if (notificado.current === clave) return
+    notificado.current = clave
+    if (trabajo.paso === 'COMPLETO') {
+      notify.success('Validación aprobada', 'La capacitación se creó correctamente en Borrador.')
+      return
+    }
+    const errores = trabajo.informe.at(-1)?.errores ?? []
+    const detalle = errores
+      .slice(0, 3)
+      .map(({ ruta, mensaje }) => `${ruta}: ${mensaje}`)
+      .join('\n')
+    notify.error('La propuesta no pasó la validación', {
+      message: detalle
+        ? `${detalle}${errores.length > 3 ? `\nY ${errores.length - 3} errores más en el informe.` : ''}`
+        : trabajo.mensaje,
+    })
+  }, [asistida, seguimiento.data])
   useEffect(() => {
     if (!permitido) return
     let vigente = true
@@ -141,7 +165,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
   }, [abierto])
 
   async function cargarPrevia(ejemplo: boolean) {
-    if (generando || generandoPrevia || (!ejemplo && !tema.trim())) return
+    if (generando || generandoPrevia || corrigiendo || (!ejemplo && !tema.trim())) return
     setExito('')
     setError('')
     setGenerandoPrevia(ejemplo ? 'ejemplo' : 'ia')
@@ -158,15 +182,39 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
       }
       setPropuesta({ ...previa, ejemplo })
     } catch (fallo) {
-      setError(
+      const mensaje =
         fallo instanceof TypeError
           ? 'No se pudo conectar con el servicio de generación.'
           : fallo instanceof Error
             ? fallo.message
-            : 'No se pudo generar la propuesta.',
-      )
+            : 'No se pudo generar la propuesta.'
+      setError(mensaje)
+      notify.error('No se pudo generar la propuesta', { message: mensaje })
     } finally {
       setGenerandoPrevia(null)
+    }
+  }
+
+  async function corregirPropuesta(instrucciones: string) {
+    if (!trabajoId || corrigiendo || generandoPrevia || propuesta) return
+    setCorrigiendo(true)
+    setError('')
+    try {
+      const previa = await leer<{ id: string; json: string }>(
+        await apiFetch(`/api/capacitaciones/propuestas-ia/${trabajoId}/corregir`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ instrucciones }),
+        }),
+      )
+      setPropuesta({ ...previa, ejemplo: false })
+      notify.success('Nueva salida de IA generada', 'Revisa el JSON antes de volver a validarla.')
+    } catch (fallo) {
+      const mensaje = fallo instanceof Error ? fallo.message : 'No se pudo corregir la propuesta.'
+      setError(mensaje)
+      notify.error('No se pudo corregir con IA', { message: mensaje })
+    } finally {
+      setCorrigiendo(false)
     }
   }
 
@@ -187,13 +235,14 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
       sessionStorage.setItem(claveTrabajo, id)
       setPropuesta(undefined)
     } catch (fallo) {
-      setError(
+      const mensaje =
         fallo instanceof TypeError
           ? 'No se pudo conectar con el servicio de validación.'
           : fallo instanceof Error
             ? fallo.message
-            : 'No se pudo enviar la propuesta a validación.',
-      )
+            : 'No se pudo enviar la propuesta a validación.'
+      setError(mensaje)
+      notify.error('No se pudo iniciar la validación', { message: mensaje })
     } finally {
       setGuardando(false)
       enviando.current = false
@@ -261,6 +310,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
         setEditando(null)
         setDatos(inicial)
         setExito('Capacitación actualizada: ' + cambios.titulo)
+        notify.success('Capacitación actualizada')
         return
       }
       const cuerpo: CrearCapacitacionRequestDto = {
@@ -282,8 +332,11 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
       setAbierto(false)
       setDatos(inicial)
       setExito('Capacitación creada en Borrador: ' + creada.titulo)
+      notify.success('Capacitación creada en Borrador', creada.titulo)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo guardar. Inténtalo nuevamente.')
+      const mensaje = e instanceof Error ? e.message : 'No se pudo guardar. Inténtalo nuevamente.'
+      setError(mensaje)
+      notify.error('No se pudo guardar la capacitación', { message: mensaje })
     } finally {
       setGuardando(false)
       enviando.current = false
@@ -348,6 +401,9 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
           fallo={seguimiento.error?.message}
           consultando={seguimiento.isFetching}
           recuperar={() => void seguimiento.refetch()}
+          corregir={corregirPropuesta}
+          corrigiendo={corrigiendo}
+          bloqueada={Boolean(propuesta || generandoPrevia)}
         />
       )}
       {asistida && !abierto && !propuesta && (
@@ -367,7 +423,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
               id="tema-ia"
               required
               maxLength={1000}
-              disabled={generando || Boolean(generandoPrevia)}
+              disabled={generando || Boolean(generandoPrevia) || corrigiendo}
               value={tema}
               onChange={(e) => setTema(e.target.value)}
               className={claseControl + ' h-28 py-3'}
@@ -377,7 +433,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
             <Button
               type="submit"
               cargando={generandoPrevia === 'ia'}
-              disabled={generando || Boolean(generandoPrevia) || !tema.trim()}
+              disabled={generando || Boolean(generandoPrevia) || corrigiendo || !tema.trim()}
             >
               Generar propuesta
             </Button>
@@ -385,7 +441,7 @@ export function CapacitacionesPage({ asistida = false }: { asistida?: boolean })
               type="button"
               variante="outline"
               cargando={generandoPrevia === 'ejemplo'}
-              disabled={generando || Boolean(generandoPrevia)}
+              disabled={generando || Boolean(generandoPrevia) || corrigiendo}
               onClick={() => void cargarPrevia(true)}
             >
               Cargar examen de prueba

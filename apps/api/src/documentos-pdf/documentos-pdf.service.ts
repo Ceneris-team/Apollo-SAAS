@@ -11,11 +11,13 @@ import { performance } from 'node:perf_hooks';
 import {
   plantillaCertificado,
   plantillaReporte,
+  plantillaHistorialCapacitaciones,
   type AlcanceReportePdf,
   urlVerificacionCertificado,
   type CertificadoPdfDatos,
   type FilaReportePdf,
 } from './plantillas';
+import type { HistorialCapacitacionesDto } from '@apollo/shared/src/dtos/historial-capacitaciones.dto';
 
 const LIMITE_GENERACION_MS = 8_500;
 
@@ -50,6 +52,10 @@ export class DocumentosPdfService implements OnModuleInit, OnModuleDestroy {
       width: 220,
     });
     return this.generar(plantillaReporte(filas, pagina, generadoEn, alcance, qr, url), inicio);
+  }
+
+  async historialCapacitaciones(historial: HistorialCapacitacionesDto) {
+    return this.generar(plantillaHistorialCapacitaciones(historial, new Date()), performance.now());
   }
 
   async onModuleDestroy() {

@@ -9,6 +9,8 @@ import {
   jobMessageJsonSchema,
   jobMessageSchema,
   normalizeEvaluationContent,
+  normalizePlayableEvaluationContent,
+  validarJuegoAutor,
   orderGame,
   ordenarContentSchema,
   OrdenSchema,
@@ -290,6 +292,12 @@ test('DEF-166/DEF-185: el escenario conserva el orden de las situaciones y se re
   }
   assert.equal(seleccionSchema.safeParse(historico).success, false)
   assert.equal(itemsPublicos(historico).length, 6)
+  const respuestas = orden.map((itemId) => ({ itemId, opcionId: 'continuar' }))
+  const resultado = evaluateGame(normalizePlayableEvaluationContent(historico), respuestas)
+  assert.equal(resultado.maxScore, 6)
+  assert.equal(resultado.review[0].explanation, 'Primero se controla el peligro.')
+  assert.throws(() => publicEvaluationContent({ ...historico, version: '1.1' }))
+  assert.equal(validarJuegoAutor(escenario).version, '1.1')
 })
 
 test('el documento requiere la última página registrada y no tiene errores por elemento', () => {

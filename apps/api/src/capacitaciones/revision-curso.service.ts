@@ -5,7 +5,12 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { normalizeEvaluationContent, validarPuntajeJuego, z } from '@apollo/schemas';
+import {
+  normalizeEvaluationContent,
+  normalizePlayableEvaluationContent,
+  validarPuntajeJuego,
+  z,
+} from '@apollo/schemas';
 import type { PendienteRevisionDto } from '@apollo/shared/src/dtos/revision-curso.dto';
 import type { UsuarioSesion } from '../auth/decoradores';
 import type { Prisma } from '../generated/prisma/client';
@@ -126,7 +131,11 @@ export function detallesPendientesCurso(curso: CursoRevision): PendienteRevision
         agregar('configura el juego.', 'juego');
       } else {
         try {
-          validarPuntajeJuego(normalizeEvaluationContent(revision.contenido));
+          const contenido =
+            revision.estado === 'PUBLISHED'
+              ? normalizePlayableEvaluationContent(revision.contenido)
+              : normalizeEvaluationContent(revision.contenido);
+          validarPuntajeJuego(contenido);
         } catch (error) {
           if (!(error instanceof z.ZodError)) throw error;
           const errorPuntaje = error.issues.find(

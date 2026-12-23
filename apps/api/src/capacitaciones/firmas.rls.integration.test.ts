@@ -343,4 +343,95 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
       .send({ firmaIds: [antigua.id] })
       .expect(200);
   });
+
+  it('DEF-198: bloquea una imagen histórica sin trazo en la empresa y el curso hasta reemplazarla', async () => {
+    const admin = await ingresar();
+    const empresaId = empresas[0].id;
+    const blanca = await sharp({
+      create: { width: 80, height: 40, channels: 3, background: 'white' },
+    })
+      .png()
+      .toBuffer();
+    const { id } = await db.withTenantContext(empresaId, false, () =>
+      db.firmaCertificado.create({
+        data: {
+          empresaId,
+          nombre: 'Firma histórica',
+          cargo: 'Gerencia',
+          imagen: Uint8Array.from(blanca),
+        },
+      }),
+    );
+    const empresa = '/api/configuracion-certificado/firmantes';
+    const curso = '/api/capacitaciones/' + cursoId + '/configuracion-certificado';
+    for (const [ruta, datos] of [
+      [empresa, { firmaIds: [id] }],
+      [curso, { firmaIds: [id], fechaLimite: null }],
+    ] as const) {
+      const anterior = await admin.get(ruta).expect(200);
+      const { body } = await admin.put(ruta).send(datos).expect(400);
+      expect(body.message).toContain('Reemplaza su imagen en Firmas');
+      await admin.get(ruta).expect(200, anterior.body);
+    }
+    await admin
+      .patch(rutasFirmas + '/' + id)
+      .attach('imagen', imagen, 'firma.jpg')
+      .expect(200);
+    await admin
+      .put(empresa)
+      .send({ firmaIds: [id] })
+      .expect(200);
+    await admin
+      .put(curso)
+      .send({ firmaIds: [id], fechaLimite: null })
+      .expect(200);
+  });
+
+  it('DEF-201: traduce los errores de nombre y cargo que exceden el límite multipart', async () => {
+    const admin = await ingresar();
+    const { body: firma } = await publicarFirma(admin, 'Firma válida DEF-201').expect(201);
+    const ruta = rutasFirmas + '/' + firma.id;
+    const { body: catalogo } = await admin.get(rutasFirmas).expect(200);
+    const { body: imagenOriginal } = await admin.get(ruta + '/imagen').expect(200);
+    const demasiadoLargo = 'a'.repeat(1024 * 1024 + 1);
+
+    for (const peticion of [() => admin.post(rutasFirmas), () => admin.patch(ruta)]) {
+      for (const campo of ['nombre', 'cargo']) {
+        const { body } = await peticion()
+          .field('nombre', campo === 'nombre' ? demasiadoLargo : 'Otro firmante')
+          .field('cargo', campo === 'cargo' ? demasiadoLargo : 'Dirección')
+          .attach('imagen', imagen, 'firma.jpg')
+          .expect(400);
+        expect(body.message).toBe('El contenido de uno de los campos es demasiado largo.');
+      }
+    }
+    expect((await admin.get(rutasFirmas).expect(200)).body).toEqual(catalogo);
+    expect((await admin.get(ruta + '/imagen').expect(200)).body).toEqual(imagenOriginal);
+  });
+
+  it('DEF-199: rechaza texto invisible al crear o editar y conserva texto legible con tildes', async () => {
+    const admin = await ingresar();
+    for (const texto of ['\u200b', ' \u2060\u3164 ', '\u2800']) {
+      const alta = await publicarFirma(admin, texto).expect(400);
+      expect(alta.body.message).toContain('nombre con al menos un carácter visible');
+      const cargo = await admin
+        .post(rutasFirmas)
+        .field('nombre', 'Lucía Ñáñez')
+        .field('cargo', texto)
+        .attach('imagen', imagen, 'firma.jpg')
+        .expect(400);
+      expect(cargo.body.message).toContain('cargo con al menos un carácter visible');
+    }
+    const { body: firma } = await publicarFirma(admin, 'Lucía Ñáñez').expect(201);
+    const ruta = rutasFirmas + '/' + firma.id;
+    for (const campo of ['nombre', 'cargo']) {
+      await admin.patch(ruta).field(campo, '\u200b').expect(400);
+    }
+    expect((await admin.get(rutasFirmas).expect(200)).body).toContainEqual({
+      id: firma.id,
+      nombre: 'Lucía Ñáñez',
+      cargo: 'Coordinación',
+      cursos: 0,
+    });
+  });
 });

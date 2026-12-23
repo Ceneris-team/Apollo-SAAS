@@ -4,13 +4,14 @@ import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { abrirEnAplicacion } from '../../../shared/lib/navegacion'
 import { cn } from '../../../shared/lib/cn'
+import { useState } from 'react'
 
 const avance = {
   EN_COLA: { titulo: 'En cola', progreso: 10 },
   VALIDANDO: { titulo: 'Validando el contenido con Zod', progreso: 35 },
   REINTENTANDO: { titulo: 'Reintentando la validación', progreso: 65 },
   GUARDANDO: { titulo: 'Guardando el borrador', progreso: 85 },
-  COMPLETO: { titulo: 'Borrador creado', progreso: 100 },
+  COMPLETO: { titulo: 'Validación aprobada · Borrador creado', progreso: 100 },
   FALLIDO: { titulo: 'La propuesta no se pudo crear', progreso: 100 },
 } as const
 
@@ -19,15 +20,22 @@ export function SeguimientoPropuestaIa({
   fallo,
   recuperar,
   consultando,
+  corregir,
+  corrigiendo,
+  bloqueada,
 }: {
   trabajo?: TrabajoPropuestaIaDto
   fallo?: string
   recuperar: () => void
   consultando: boolean
+  corregir: (instrucciones: string) => void
+  corrigiendo: boolean
+  bloqueada: boolean
 }) {
+  const [instrucciones, setInstrucciones] = useState('')
   const paso = trabajo?.paso ?? 'EN_COLA'
   const { titulo, progreso } = avance[paso]
-  const validacionRechazada = paso === 'FALLIDO' && trabajo?.informe.length === 2
+  const validacionRechazada = paso === 'FALLIDO'
   const etapas = [
     { nombre: 'Encolada', alcanzada: true },
     { nombre: 'Validación Zod', alcanzada: paso !== 'EN_COLA' },
@@ -101,6 +109,40 @@ export function SeguimientoPropuestaIa({
             Abrir recorrido del borrador
           </a>
         </Button>
+      )}
+      {validacionRechazada && trabajo?.json && (
+        <div className="space-y-3">
+          <details className="rounded-ds-control border border-ds-border p-3">
+            <summary className="cursor-pointer font-medium">Ver JSON generado</summary>
+            <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-ds-control bg-ds-secondary p-3 text-sm">
+              {trabajo.json}
+            </pre>
+          </details>
+          {trabajo.origen === 'IA' && (
+            <div className="space-y-2">
+              <label htmlFor="corregir-propuesta-ia" className="text-sm font-medium">
+                Instrucciones adicionales para la IA (opcional)
+              </label>
+              <textarea
+                id="corregir-propuesta-ia"
+                value={instrucciones}
+                onChange={(e) => setInstrucciones(e.target.value)}
+                maxLength={1000}
+                disabled={corrigiendo || bloqueada}
+                className="block w-full rounded-ds-control border border-ds-border bg-ds-surface p-3 text-sm"
+                rows={3}
+              />
+              <Button
+                variante="outline"
+                cargando={corrigiendo}
+                disabled={corrigiendo || bloqueada}
+                onClick={() => corregir(instrucciones.trim())}
+              >
+                Corregir con IA
+              </Button>
+            </div>
+          )}
+        </div>
       )}
     </section>
   )
