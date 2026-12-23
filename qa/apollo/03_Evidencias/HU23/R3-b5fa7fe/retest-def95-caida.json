@@ -1,0 +1,38 @@
+[
+ {
+  "cola": "caida",
+  "vista": "laptop",
+  "boton": "Generar con IA",
+  "http": 503,
+  "mensaje": "No se pudo iniciar el trabajo en segundo plano. Reintenta más tarde.",
+  "inglesEnPantalla": false,
+  "desborda": false
+ },
+ {
+  "cola": "caida",
+  "vista": "movil",
+  "boton": "Generar con IA",
+  "http": 503,
+  "mensaje": "No se pudo iniciar el trabajo en segundo plano. Reintenta más tarde.",
+  "inglesEnPantalla": false,
+  "desborda": false
+ },
+ {
+  "cola": "caida",
+  "vista": "laptop",
+  "boton": "Reintentar generación",
+  "http": 503,
+  "mensaje": "No se pudo iniciar el trabajo en segundo plano. Reintenta más tarde.",
+  "inglesEnPantalla": false,
+  "desborda": false
+ },
+ {
+  "cola": "caida",
+  "vista": "movil",
+  "boton": "Reintentar generación",
+  "http": 503,
+  "mensaje": "No se pudo iniciar el trabajo en segundo plano. Reintenta más tarde.",
+  "inglesEnPantalla": false,
+  "desborda": false
+ }
+]

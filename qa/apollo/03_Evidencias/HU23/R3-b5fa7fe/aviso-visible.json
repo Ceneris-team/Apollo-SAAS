@@ -1,0 +1,38 @@
+[
+ {
+  "vista": "laptop",
+  "rol": "alert",
+  "m1": {
+   "t": "0.5 s",
+   "avisoY": 211,
+   "avisoVisible": true,
+   "scrollY": 0,
+   "seccion": "eridos a partir del texto de tus materiales. Generar con IA Añadir preguntas con IA Añadir cápsulas con IA El material está listo. Puedes iniciar la generación."
+  },
+  "m2": {
+   "t": "12 s",
+   "avisoY": 211,
+   "avisoVisible": true,
+   "scrollY": 0,
+   "seccion": "to de tus materiales. Generar con IA Añadir preguntas con IA Añadir cápsulas con IA No se pudo encolar la generación. Reintenta más tarde. Reintentar generación"
+  }
+ },
+ {
+  "vista": "movil",
+  "rol": "alert",
+  "m1": {
+   "t": "0.5 s",
+   "avisoY": -622,
+   "avisoVisible": false,
+   "scrollY": 887,
+   "seccion": "eridos a partir del texto de tus materiales. Generar con IA Añadir preguntas con IA Añadir cápsulas con IA El material está listo. Puedes iniciar la generación."
+  },
+  "m2": {
+   "t": "12 s",
+   "avisoY": -622,
+   "avisoVisible": false,
+   "scrollY": 887,
+   "seccion": "to de tus materiales. Generar con IA Añadir preguntas con IA Añadir cápsulas con IA No se pudo encolar la generación. Reintenta más tarde. Reintentar generación"
+  }
+ }
+]

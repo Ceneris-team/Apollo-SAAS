@@ -1,0 +1,38 @@
+[
+  {
+    "case": "CP-559: consulta periódica PENDIENTE, PROCESANDO y COMPLETADO",
+    "result": "Pasa"
+  },
+  {
+    "case": "CP-576: sin material, publicado y en revisión",
+    "result": "Pasa"
+  },
+  {
+    "case": "CP-577 axe NO_INICIADA",
+    "result": "Pasa"
+  },
+  {
+    "case": "CP-577 axe PENDIENTE",
+    "result": "Pasa"
+  },
+  {
+    "case": "CP-577 axe PROCESANDO",
+    "result": "Pasa"
+  },
+  {
+    "case": "CP-577 axe ERROR",
+    "result": "Pasa"
+  },
+  {
+    "case": "CP-577 axe REVISION_MANUAL",
+    "result": "Pasa"
+  },
+  {
+    "case": "CP-577 axe COMPLETADO",
+    "result": "Pasa"
+  },
+  {
+    "case": "CP-572 roles/session: trabajador 403, supervisor ajeno 404, sin sesión 401, supervisor propio 200",
+    "result": "Pasa"
+  }
+]

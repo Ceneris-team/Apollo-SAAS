@@ -1,0 +1,38 @@
+[
+ {
+  "cola": "sin",
+  "vista": "laptop",
+  "boton": "Generar con IA",
+  "http": 503,
+  "mensaje": "No hay una cola de trabajos configurada. Configura SQS_QUEUE_URL y vuelve a intentarlo.",
+  "inglesEnPantalla": false,
+  "desborda": false
+ },
+ {
+  "cola": "sin",
+  "vista": "movil",
+  "boton": "Generar con IA",
+  "http": 503,
+  "mensaje": "No hay una cola de trabajos configurada. Configura SQS_QUEUE_URL y vuelve a intentarlo.",
+  "inglesEnPantalla": false,
+  "desborda": false
+ },
+ {
+  "cola": "sin",
+  "vista": "laptop",
+  "boton": "Reintentar generación",
+  "http": 503,
+  "mensaje": "No hay una cola de trabajos configurada. Configura SQS_QUEUE_URL y vuelve a intentarlo.",
+  "inglesEnPantalla": false,
+  "desborda": false
+ },
+ {
+  "cola": "sin",
+  "vista": "movil",
+  "boton": "Reintentar generación",
+  "http": 503,
+  "mensaje": "No hay una cola de trabajos configurada. Configura SQS_QUEUE_URL y vuelve a intentarlo.",
+  "inglesEnPantalla": false,
+  "desborda": false
+ }
+]
