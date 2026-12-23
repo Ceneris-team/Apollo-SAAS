@@ -370,6 +370,9 @@ const matriz: Record<string, EntradaMatriz> = {
   'ImagenesJuegosController.marcarSoloTexto': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },
+  'ImagenesJuegosController.asignarDelBanco': {
+    roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
+  },
   'ImagenesBancoController.listar': {
     roles: ['ADMINISTRADOR_EMPRESA', 'SUPERVISOR'],
   },

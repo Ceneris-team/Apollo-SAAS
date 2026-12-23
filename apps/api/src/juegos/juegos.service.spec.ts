@@ -78,6 +78,7 @@ function servicio(ai?: { completar: jest.Mock }) {
     },
     imagenBanco: {
       create: jest.fn(),
+      update: jest.fn(),
       findMany: jest.fn().mockResolvedValue([]),
       findFirst: jest.fn().mockResolvedValue(null),
     },
@@ -577,6 +578,7 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
     id: imagenId,
     nombreOriginal: 'tablero.png',
     descripcion: 'Tablero eléctrico bloqueado',
+    etiquetas: ['tablero', 'electrico', 'bloqueado'],
     ancho: 960,
     alto: 720,
     bytes: 1234,
@@ -607,6 +609,7 @@ test('HU-31: sube una imagen a un espacio, la optimiza a WebP, la guarda en el b
       url: `/api/imagenes-banco/${imagenId}`,
       nombreOriginal: 'tablero.png',
       descripcion: 'Tablero eléctrico bloqueado',
+      etiquetas: ['tablero', 'electrico', 'bloqueado'],
       formato: 'webp',
       ancho: 960,
       alto: 720,
@@ -826,6 +829,7 @@ test('DEF-207: subir la misma foto en dos espacios reutiliza el registro del ban
     id: '33333333-3333-4333-8333-333333333333',
     nombreOriginal: 'tablero.png',
     descripcion: 'Tablero eléctrico',
+    etiquetas: ['tablero', 'electrico', 'segundo', 'espacio'],
     ancho: 960,
     alto: 720,
     bytes: 500,
@@ -858,4 +862,84 @@ test('DEF-207: subir la misma foto en dos espacios reutiliza el registro del ban
 
   expect(respuesta.imagen.id).toBe(existente.id);
   expect(db.imagenBanco.create).not.toHaveBeenCalled();
+});
+
+test('HU-32: asigna una imagen existente del banco al espacio, revierte solo texto y rechaza ajenas', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const imagenId = '44444444-4444-4444-8444-444444444444';
+  const creadoEn = new Date('2026-12-23T14:00:00Z');
+
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: {
+      ...contenido,
+      espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico', soloTexto: true }],
+    },
+  });
+  db.imagenBanco.findFirst.mockResolvedValueOnce({
+    id: imagenId,
+    nombreOriginal: 'tablero.webp',
+    descripcion: 'Tablero eléctrico',
+    etiquetas: ['tablero', 'electrico'],
+    ancho: 960,
+    alto: 720,
+    bytes: 900,
+    creadoEn,
+  });
+
+  const respuesta = await juegos.asignarImagenBancoEspacio(
+    admin,
+    'curso',
+    'capsula',
+    'foto-tablero',
+    imagenId,
+  );
+
+  expect(respuesta).toEqual({
+    espacioId: 'foto-tablero',
+    juegoId: 'capsula',
+    completada: true,
+    imagen: {
+      id: imagenId,
+      url: `/api/imagenes-banco/${imagenId}`,
+      nombreOriginal: 'tablero.webp',
+      descripcion: 'Tablero eléctrico',
+      etiquetas: ['tablero', 'electrico'],
+      formato: 'webp',
+      ancho: 960,
+      alto: 720,
+      bytes: 900,
+      creadoEn: creadoEn.toISOString(),
+    },
+  });
+  expect(db.juegoRevision.update).toHaveBeenCalledWith({
+    where: { id: revisionId },
+    data: {
+      contenido: expect.objectContaining({
+        espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico' }],
+        assets: { 'foto-tablero': `/api/imagenes-banco/${imagenId}` },
+      }),
+    },
+  });
+
+  // Imagen inexistente o de otra empresa -> 404.
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: {
+      ...contenido,
+      espaciosImagen: [{ id: 'foto-tablero', descripcion: 'Tablero eléctrico' }],
+    },
+  });
+  db.imagenBanco.findFirst.mockResolvedValueOnce(null);
+  await expect(
+    juegos.asignarImagenBancoEspacio(admin, 'curso', 'capsula', 'foto-tablero', imagenId),
+  ).rejects.toMatchObject({ status: 404 });
+
+  // UUID inválido -> 400.
+  await expect(
+    juegos.asignarImagenBancoEspacio(admin, 'curso', 'capsula', 'foto-tablero', 'no-uuid'),
+  ).rejects.toMatchObject({ status: 400 });
 });
