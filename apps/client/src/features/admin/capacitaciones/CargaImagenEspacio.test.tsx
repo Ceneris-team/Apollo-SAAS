@@ -6,6 +6,7 @@ import { CargaImagenEspacio } from './CargaImagenEspacio'
 import {
   AVISO_ROSTROS_IMAGEN,
   MAX_IMAGEN_JUEGO_BYTES,
+  marcarEspacioSoloTextoApi,
   subirImagenEspacioApi,
 } from './imagenesJuegosApi'
 
@@ -14,6 +15,7 @@ vi.mock('./imagenesJuegosApi', async () => {
   return {
     ...real,
     subirImagenEspacioApi: vi.fn(),
+    marcarEspacioSoloTextoApi: vi.fn(),
   }
 })
 
@@ -208,5 +210,59 @@ describe('HU-31 · CargaImagenEspacio', () => {
       archivo,
       recorte: { x: 0.75, y: 0.25, ancho: 0.25, alto: 0.5 },
     })
+  })
+
+  it('HU-34: permite marcar el espacio como Solo texto y muestra la tarjeta solo texto', async () => {
+    const user = userEvent.setup()
+    const onMarcadoSoloTexto = vi.fn()
+    const respuesta = {
+      espacioId: 'foto-tablero',
+      juegoId: 'juego-1',
+      completada: true as const,
+      soloTexto: true as const,
+    }
+    vi.mocked(marcarEspacioSoloTextoApi).mockResolvedValue(respuesta)
+
+    const { rerender } = render(
+      <CargaImagenEspacio
+        cursoId="curso-1"
+        juegoId="juego-1"
+        espacioId="foto-tablero"
+        descripcion="Tablero sin foto disponible"
+        completada={false}
+        onSubidaExitosa={vi.fn()}
+        onMarcadoSoloTexto={onMarcadoSoloTexto}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Solo texto' }))
+
+    await waitFor(() => expect(onMarcadoSoloTexto).toHaveBeenCalledWith(respuesta))
+    expect(marcarEspacioSoloTextoApi).toHaveBeenCalledWith({
+      cursoId: 'curso-1',
+      juegoId: 'juego-1',
+      espacioId: 'foto-tablero',
+    })
+
+    rerender(
+      <CargaImagenEspacio
+        cursoId="curso-1"
+        juegoId="juego-1"
+        espacioId="foto-tablero"
+        descripcion="Tablero sin foto disponible"
+        completada={true}
+        soloTexto={true}
+        onSubidaExitosa={vi.fn()}
+        onMarcadoSoloTexto={onMarcadoSoloTexto}
+      />,
+    )
+
+    expect(screen.getByRole('region', { name: 'Tarjeta solo texto' })).toBeTruthy()
+    expect(screen.getByText('Tablero sin foto disponible')).toBeTruthy()
+    expect(
+      screen.getByText(/puedes revertirlo en cualquier momento subiendo una imagen/i),
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Solo texto' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Subir imagen' })).toBeTruthy()
   })
 })

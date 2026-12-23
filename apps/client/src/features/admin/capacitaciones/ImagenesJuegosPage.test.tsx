@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { ImagenesJuegosPage } from './ImagenesJuegosPage'
-import { subirImagenEspacioApi } from './imagenesJuegosApi'
+import { marcarEspacioSoloTextoApi, subirImagenEspacioApi } from './imagenesJuegosApi'
 import { materialApi } from './subidaMaterial'
 
 vi.mock('./subidaMaterial', () => ({ materialApi: vi.fn() }))
@@ -14,6 +14,7 @@ vi.mock('./imagenesJuegosApi', async () => {
   return {
     ...real,
     subirImagenEspacioApi: vi.fn(),
+    marcarEspacioSoloTextoApi: vi.fn(),
   }
 })
 vi.mock('../../../shared/components/layout/AdminLayout', () => ({
@@ -125,4 +126,76 @@ test('HU-31: al subir una foto en un espacio pendiente, pasa a Completado y mues
       .getByRole('img', { name: 'Una salida de emergencia despejada.' })
       .getAttribute('src'),
   ).toBe('/api/imagenes-banco/img-99')
+})
+
+test('HU-34: marcar un espacio como Solo texto lo pasa a Completado con tarjeta de texto y se revierte al subir foto', async () => {
+  const user = userEvent.setup()
+  vi.mocked(materialApi).mockResolvedValue({
+    titulo: 'Prevención de riesgos',
+    imagenes: [
+      {
+        id: 'foto-1',
+        descripcion: 'Señalética de punto de reunión.',
+        juegoId: 'orden',
+        juegoTitulo: 'Orden de evacuación',
+        completada: false,
+      },
+    ],
+  })
+  vi.mocked(marcarEspacioSoloTextoApi).mockResolvedValue({
+    espacioId: 'foto-1',
+    juegoId: 'orden',
+    completada: true,
+    soloTexto: true,
+  })
+  vi.mocked(subirImagenEspacioApi).mockResolvedValue({
+    espacioId: 'foto-1',
+    juegoId: 'orden',
+    completada: true,
+    imagen: {
+      id: 'img-100',
+      url: '/api/imagenes-banco/img-100',
+      nombreOriginal: 'reunion.webp',
+      descripcion: 'Señalética de punto de reunión.',
+      formato: 'webp',
+      ancho: 960,
+      alto: 720,
+      bytes: 1800,
+      creadoEn: '2026-12-22T17:30:00.000Z',
+    },
+  })
+
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ImagenesJuegosPage cursoId="curso" rol="ADMINISTRADOR_EMPRESA" />
+    </QueryClientProvider>,
+  )
+
+  const lista = within(await screen.findByRole('region', { name: 'Imágenes de los juegos' }))
+  const [fila] = await lista.findAllByRole('listitem')
+  expect(within(fila).getByText('Pendiente')).toBeTruthy()
+
+  await user.click(within(fila).getByRole('button', { name: 'Solo texto' }))
+
+  await waitFor(() => expect(within(fila).getByText('Completado')).toBeTruthy())
+  expect(within(fila).getByRole('region', { name: 'Tarjeta solo texto' })).toBeTruthy()
+
+  // Revertir subiendo una imagen después.
+  const input = within(fila).getByLabelText(
+    'Seleccionar imagen para Señalética de punto de reunión.',
+  )
+  await user.upload(
+    input,
+    new File([new Uint8Array([1, 2, 3])], 'reunion.webp', { type: 'image/webp' }),
+  )
+  await user.click(within(fila).getByRole('button', { name: 'Guardar imagen' }))
+
+  await waitFor(() =>
+    expect(
+      within(fila)
+        .getByRole('img', { name: 'Señalética de punto de reunión.' })
+        .getAttribute('src'),
+    ).toBe('/api/imagenes-banco/img-100'),
+  )
+  expect(within(fila).queryByRole('region', { name: 'Tarjeta solo texto' })).toBeNull()
 })

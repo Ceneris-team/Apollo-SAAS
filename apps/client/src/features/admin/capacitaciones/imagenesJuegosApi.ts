@@ -1,4 +1,7 @@
-import type { RespuestaSubidaImagenJuegoDto } from '@apollo/shared/src/dtos/capacitacion.dto'
+import type {
+  RespuestaSoloTextoImagenJuegoDto,
+  RespuestaSubidaImagenJuegoDto,
+} from '@apollo/shared/src/dtos/capacitacion.dto'
 import { apiFetch } from '../../../shared/lib/sesion'
 import { ErrorApi } from './subidaMaterial'
 
@@ -77,4 +80,38 @@ export async function subirImagenEspacioApi({
   }
 
   return data as RespuestaSubidaImagenJuegoDto
+}
+
+export async function marcarEspacioSoloTextoApi({
+  cursoId,
+  juegoId,
+  espacioId,
+  signal,
+}: {
+  cursoId: string
+  juegoId: string
+  espacioId: string
+  signal?: AbortSignal
+}): Promise<RespuestaSoloTextoImagenJuegoDto> {
+  const response = await apiFetch(
+    `/api/capacitaciones/${cursoId}/imagenes-juegos/${juegoId}/${espacioId}/solo-texto`,
+    {
+      method: 'POST',
+      signal,
+    },
+  )
+
+  const data = await response.json().catch(() => null)
+  if (!response.ok) {
+    throw new ErrorApi(
+      Array.isArray(data?.message)
+        ? data.message.join('. ')
+        : data?.message || 'No se pudo marcar el espacio como solo texto.',
+      response.status,
+      data?.code ?? data?.codigo,
+      data,
+    )
+  }
+
+  return data as RespuestaSoloTextoImagenJuegoDto
 }

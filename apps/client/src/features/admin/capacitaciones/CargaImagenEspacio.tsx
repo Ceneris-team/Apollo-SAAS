@@ -8,8 +8,11 @@ import {
   type DragEvent,
   type SyntheticEvent,
 } from 'react'
-import { ImagePlus, Upload } from 'lucide-react'
-import type { RespuestaSubidaImagenJuegoDto } from '@apollo/shared/src/dtos/capacitacion.dto'
+import { FileText, ImagePlus, Upload } from 'lucide-react'
+import type {
+  RespuestaSoloTextoImagenJuegoDto,
+  RespuestaSubidaImagenJuegoDto,
+} from '@apollo/shared/src/dtos/capacitacion.dto'
 import { Button } from '../../../shared/components/ui/Button'
 import { Alerta } from '../../../shared/components/ui/Field'
 import { cn } from '../../../shared/lib/cn'
@@ -17,10 +20,12 @@ import { EditorRecorteImagen, type EstadoAjusteRecorte } from './EditorRecorteIm
 import {
   ACCEPT_IMAGEN_JUEGO,
   AVISO_ROSTROS_IMAGEN,
+  marcarEspacioSoloTextoApi,
   subirImagenEspacioApi,
   validarArchivoImagenJuego,
 } from './imagenesJuegosApi'
 import { calcularRecorteAjustado, estiloImagenEnMarco } from './recorteImagen'
+import { TarjetaSoloTexto } from './TarjetaSoloTexto'
 
 export interface CargaImagenEspacioProps {
   cursoId: string
@@ -29,7 +34,9 @@ export interface CargaImagenEspacioProps {
   descripcion: string
   completada: boolean
   imagenUrl?: string
+  soloTexto?: boolean
   onSubidaExitosa: (respuesta: RespuestaSubidaImagenJuegoDto) => void
+  onMarcadoSoloTexto?: (respuesta: RespuestaSoloTextoImagenJuegoDto) => void
 }
 
 const AJUSTE_INICIAL: EstadoAjusteRecorte = {
@@ -50,7 +57,9 @@ export function CargaImagenEspacio({
   descripcion,
   completada,
   imagenUrl,
+  soloTexto = false,
   onSubidaExitosa,
+  onMarcadoSoloTexto,
 }: CargaImagenEspacioProps) {
   const inputId = useId()
   const inputRef = useRef<HTMLInputElement | null>(null)
@@ -60,7 +69,9 @@ export function CargaImagenEspacio({
   const [ajuste, setAjuste] = useState<EstadoAjusteRecorte>(AJUSTE_INICIAL)
   const [arrastrando, setArrastrando] = useState(false)
   const [subiendo, setSubiendo] = useState(false)
+  const [marcandoSoloTexto, setMarcandoSoloTexto] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const ocupado = subiendo || marcandoSoloTexto
 
   useEffect(() => {
     if (!archivo) {
@@ -155,6 +166,25 @@ export function CargaImagenEspacio({
     }
   }
 
+  async function marcarSoloTexto() {
+    if (ocupado || !onMarcadoSoloTexto) return
+    setMarcandoSoloTexto(true)
+    setError(null)
+    try {
+      const respuesta = await marcarEspacioSoloTextoApi({
+        cursoId,
+        juegoId,
+        espacioId,
+      })
+      setArchivo(null)
+      onMarcadoSoloTexto(respuesta)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo marcar el espacio como solo texto.')
+    } finally {
+      setMarcandoSoloTexto(false)
+    }
+  }
+
   const urlMostrada = vistaPrevia ?? imagenUrl
 
   return (
@@ -179,6 +209,8 @@ export function CargaImagenEspacio({
               style={vistaPrevia && recorte ? estiloImagenEnMarco(recorte) : undefined}
               className={vistaPrevia && recorte ? 'absolute max-w-none' : 'size-full object-cover'}
             />
+          ) : soloTexto ? (
+            <TarjetaSoloTexto descripcion={descripcion} />
           ) : (
             <div className="flex size-full flex-col items-center justify-center gap-1 text-ds-text-secondary">
               <ImagePlus aria-hidden className="size-5" />
@@ -194,7 +226,7 @@ export function CargaImagenEspacio({
             type="file"
             accept={ACCEPT_IMAGEN_JUEGO}
             onChange={alCambiarArchivo}
-            disabled={subiendo}
+            disabled={ocupado}
             aria-label={`Seleccionar imagen para ${descripcion}`}
             className="sr-only"
           />
@@ -212,14 +244,14 @@ export function CargaImagenEspacio({
                 empresa.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button type="button" disabled={subiendo} onClick={() => void guardarImagen()}>
+                <Button type="button" disabled={ocupado} onClick={() => void guardarImagen()}>
                   <Upload aria-hidden className="size-4" />
                   {subiendo ? 'Subiendo…' : 'Guardar imagen'}
                 </Button>
                 <Button
                   type="button"
                   variante="outline"
-                  disabled={subiendo}
+                  disabled={ocupado}
                   onClick={() => inputRef.current?.click()}
                 >
                   Elegir otra
@@ -227,7 +259,7 @@ export function CargaImagenEspacio({
                 <Button
                   type="button"
                   variante="ghost"
-                  disabled={subiendo}
+                  disabled={ocupado}
                   onClick={cancelarSeleccion}
                 >
                   Cancelar
@@ -236,20 +268,42 @@ export function CargaImagenEspacio({
             </div>
           ) : (
             <div className="space-y-2">
-              <p className="text-xs text-ds-text-secondary">
-                Arrastra una imagen aquí o selecciónala desde tu equipo. Formatos JPG, PNG o WebP
-                (máximo 10 MB).
-              </p>
-              <p className="text-xs text-ds-text-secondary">{AVISO_ROSTROS_IMAGEN}</p>
-              <Button
-                type="button"
-                variante={completada ? 'outline' : 'primary'}
-                disabled={subiendo}
-                onClick={() => inputRef.current?.click()}
-              >
-                <Upload aria-hidden className="size-4" />
-                {completada ? 'Cambiar imagen' : 'Subir imagen'}
-              </Button>
+              {soloTexto ? (
+                <p className="text-xs text-ds-text-secondary">
+                  Este espacio se mostrará con diseño de tarjeta solo texto. Puedes revertirlo en
+                  cualquier momento subiendo una imagen.
+                </p>
+              ) : (
+                <>
+                  <p className="text-xs text-ds-text-secondary">
+                    Arrastra una imagen aquí o selecciónala desde tu equipo. Formatos JPG, PNG o
+                    WebP (máximo 10 MB).
+                  </p>
+                  <p className="text-xs text-ds-text-secondary">{AVISO_ROSTROS_IMAGEN}</p>
+                </>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variante={completada ? 'outline' : 'primary'}
+                  disabled={ocupado}
+                  onClick={() => inputRef.current?.click()}
+                >
+                  <Upload aria-hidden className="size-4" />
+                  {imagenUrl ? 'Cambiar imagen' : 'Subir imagen'}
+                </Button>
+                {!soloTexto && onMarcadoSoloTexto && (
+                  <Button
+                    type="button"
+                    variante="outline"
+                    disabled={ocupado}
+                    onClick={() => void marcarSoloTexto()}
+                  >
+                    <FileText aria-hidden className="size-4" />
+                    {marcandoSoloTexto ? 'Guardando…' : 'Solo texto'}
+                  </Button>
+                )}
+              </div>
             </div>
           )}
         </div>

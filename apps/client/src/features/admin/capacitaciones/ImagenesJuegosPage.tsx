@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Image } from 'lucide-react'
 import type {
   ImagenesJuegosDto,
+  RespuestaSoloTextoImagenJuegoDto,
   RespuestaSubidaImagenJuegoDto,
 } from '@apollo/shared/src/dtos/capacitacion.dto'
 import { AdminLayout } from '../../../shared/components/layout/AdminLayout'
@@ -44,7 +45,21 @@ export function ImagenesJuegosPage({
         ...actual,
         imagenes: actual.imagenes.map((item) =>
           item.juegoId === respuesta.juegoId && item.id === respuesta.espacioId
-            ? { ...item, completada: true, imagenUrl: respuesta.imagen.url }
+            ? { ...item, completada: true, imagenUrl: respuesta.imagen.url, soloTexto: undefined }
+            : item,
+        ),
+      }
+    })
+  }
+
+  function registrarSoloTexto(respuesta: RespuestaSoloTextoImagenJuegoDto) {
+    queryClient.setQueryData<ImagenesJuegosDto>(queryKey, (actual) => {
+      if (!actual) return actual
+      return {
+        ...actual,
+        imagenes: actual.imagenes.map((item) =>
+          item.juegoId === respuesta.juegoId && item.id === respuesta.espacioId
+            ? { ...item, completada: true, soloTexto: true, imagenUrl: undefined }
             : item,
         ),
       }
@@ -82,7 +97,7 @@ export function ImagenesJuegosPage({
         {!!data?.imagenes.length && (
           <ul className="mt-4 grid gap-3">
             {data.imagenes.map(
-              ({ id, descripcion, juegoId, juegoTitulo, completada, imagenUrl }) => (
+              ({ id, descripcion, juegoId, juegoTitulo, completada, imagenUrl, soloTexto }) => (
                 <li
                   key={`${juegoId}:${id}`}
                   className="rounded-ds-control border border-ds-border p-4"
@@ -109,7 +124,9 @@ export function ImagenesJuegosPage({
                     descripcion={descripcion}
                     completada={completada}
                     imagenUrl={imagenUrl}
+                    soloTexto={soloTexto}
                     onSubidaExitosa={registrarImagenSubida}
+                    onMarcadoSoloTexto={registrarSoloTexto}
                   />
                 </li>
               ),
