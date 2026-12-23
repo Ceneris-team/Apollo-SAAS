@@ -220,12 +220,16 @@ export function plantillaReporte(
   alcance: AlcanceReportePdf | null = null,
   qr?: string,
   urlVerificacion?: string,
+  empresa = 'Apollo',
 ) {
-  const limite = alcance
-    ? [alcance.sede && `Sede ${alcance.sede}`, alcance.area && `Área ${alcance.area}`]
-        .filter(Boolean)
-        .join(' · ')
-    : '';
+  const limite = [
+    `Empresa ${empresa}`,
+    ...(alcance
+      ? [alcance.sede && `Sede ${alcance.sede}`, alcance.area && `Área ${alcance.area}`]
+      : []),
+  ]
+    .filter(Boolean)
+    .join(' · ');
   const filasHtml = filas
     .map(
       (fila) => `<tr>
