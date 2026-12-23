@@ -1,0 +1,411 @@
+[
+  {
+    "rol": "superadmin",
+    "ruta": "/superadmin",
+    "ok": false,
+    "titulo": "Crea tu contraseña",
+    "texto": 346,
+    "cargando": false,
+    "err": [],
+    "llego": "/cambiar-password"
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor",
+    "ok": true,
+    "titulo": "Inicio de supervisión",
+    "texto": 383,
+    "cargando": false,
+    "err": [
+      "403 /api/espacios/equipo"
+    ]
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin",
+    "ok": true,
+    "titulo": "Inicio",
+    "texto": 1033,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "trabajador",
+    "ruta": "/trabajador",
+    "ok": true,
+    "titulo": "Hola, Trabajador A",
+    "texto": 389,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "superadmin",
+    "ruta": "/superadmin/empresas",
+    "ok": false,
+    "titulo": "Crea tu contraseña",
+    "texto": 346,
+    "cargando": false,
+    "err": [],
+    "llego": "/cambiar-password"
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/equipo",
+    "ok": true,
+    "titulo": "Mi equipo",
+    "texto": 343,
+    "cargando": false,
+    "err": [
+      "403 /api/espacios/equipo"
+    ]
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones",
+    "ok": true,
+    "titulo": "Capacitaciones",
+    "texto": 1252,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "trabajador",
+    "ruta": "/trabajador/capacitaciones",
+    "ok": true,
+    "titulo": "Mis capacitaciones",
+    "texto": 341,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "superadmin",
+    "ruta": "/superadmin/firmas",
+    "ok": false,
+    "titulo": "Crea tu contraseña",
+    "texto": 346,
+    "cargando": false,
+    "err": [],
+    "llego": "/cambiar-password"
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/capacitaciones",
+    "ok": true,
+    "titulo": "Capacitaciones",
+    "texto": 906,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/matriz-puestos",
+    "ok": true,
+    "titulo": "Matriz de asignaciones por puesto",
+    "texto": 650,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "trabajador",
+    "ruta": "/trabajador/progreso",
+    "ok": true,
+    "titulo": "Mi progreso y constancias",
+    "texto": 356,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/reportes",
+    "ok": true,
+    "titulo": "Reportes de formación",
+    "texto": 400,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/firmas",
+    "ok": true,
+    "titulo": "Firmas",
+    "texto": 560,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "trabajador",
+    "ruta": "/trabajador/capacitaciones/…651",
+    "ok": true,
+    "titulo": "HU20 R2 Publicada · mi puesto",
+    "texto": 477,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/archivos",
+    "ok": true,
+    "titulo": "Archivos del equipo",
+    "texto": 371,
+    "cargando": false,
+    "err": [
+      "403 /api/espacios/archivos-equipo"
+    ]
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/contenido-ia",
+    "ok": true,
+    "titulo": "Contenido IA",
+    "texto": 1437,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/verificaciones-identidad",
+    "ok": true,
+    "titulo": "Verificación de identidad",
+    "texto": 441,
+    "cargando": false,
+    "err": [
+      "403 /api/verificaciones-identidad"
+    ]
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/evaluacion",
+    "ok": true,
+    "titulo": "Evaluación",
+    "texto": 5953,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "trabajador",
+    "ruta": "/trabajador/capacitaciones/…651/capsulas/…671/diapositivas",
+    "ok": true,
+    "titulo": "HU20 R2 Publicada · mi puesto",
+    "texto": 742,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/capacitaciones/…201/materiales",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 1826,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "trabajador",
+    "ruta": "/trabajador/capacitaciones/…651/capsulas/…671/diapositivas?consulta=1",
+    "ok": true,
+    "titulo": "",
+    "texto": 44,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/reportes",
+    "ok": true,
+    "titulo": "Reportes de formación",
+    "texto": 950,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/capacitaciones/…201/capsulas",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 2005,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/usuarios",
+    "ok": true,
+    "titulo": "Usuarios",
+    "texto": 742,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/capacitaciones/…201/imagenes",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 440,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/verificaciones-identidad",
+    "ok": true,
+    "titulo": "Verificación de identidad",
+    "texto": 553,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/capacitaciones/…201/recorrido",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 1133,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/sedes",
+    "ok": true,
+    "titulo": "Sedes",
+    "texto": 647,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/capacitaciones/…201/preguntas",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 688,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/areas-puestos",
+    "ok": true,
+    "titulo": "Áreas y puestos",
+    "texto": 803,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/capacitaciones/…201/nota",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 394,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/archivos",
+    "ok": true,
+    "titulo": "Carga de archivos",
+    "texto": 616,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "supervisor",
+    "ruta": "/supervisor/capacitaciones/…201/revision",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 926,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/certificado",
+    "ok": false,
+    "titulo": "Certificado",
+    "texto": 653,
+    "cargando": false,
+    "err": [
+      "503 /api/configuracion-certificado/vista-previa"
+    ]
+  },
+  {
+    "rol": "admin",
+    "ruta": "/perfil",
+    "ok": true,
+    "titulo": "Mi perfil",
+    "texto": 1107,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/…201/materiales",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 1934,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/…201/capsulas",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 2113,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/…201/imagenes",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 548,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/…201/recorrido",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 1241,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/…201/preguntas",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 796,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/…201/nota",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 502,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/…201/revision",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 1941,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "admin",
+    "ruta": "/admin/capacitaciones/…201/resultados",
+    "ok": true,
+    "titulo": "HU20 Diapositivas Sup A1",
+    "texto": 527,
+    "cargando": false,
+    "err": []
+  }
+]

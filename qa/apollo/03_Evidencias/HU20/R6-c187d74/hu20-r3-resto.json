@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-23T20:57:37.847Z",
+  "resultados": [
+    {
+      "cp": "CP-825",
+      "nombre": "iPhone 15 vertical · la diapositiva se ve al abrir el módulo",
+      "esperado": "completa en pantalla y ≥ 300 px de ancho",
+      "obtenido": "276×155 px · pantalla completa disponible: no (1 botones)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-221-R5_iPhone-15-vertical.png"
+    },
+    {
+      "cp": "CP-825",
+      "nombre": "iPhone 15 horizontal · la diapositiva se ve al abrir el módulo",
+      "esperado": "completa en pantalla y ≥ 300 px de ancho",
+      "obtenido": "110×62 px · pantalla completa disponible: no (1 botones)",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-221-R5_iPhone-15-horizontal.png"
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "PC · flecha derecha",
+      "esperado": "Diapositiva 2 de 12",
+      "obtenido": "Diapositiva 2 de 12",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-222",
+      "nombre": "PC · arrastrar ampliada no deja franjas",
+      "esperado": "sin hueco en el eje que desborda",
+      "obtenido": "{\"alt\":\"Diapositiva 2 de 12\",\"w\":2951,\"h\":1660,\"izq\":0,\"arr\":-94,\"der\":1831,\"aba\":1234,\"ew\":1121,\"eh\":332}",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Miniaturas",
+      "esperado": "12 miniaturas",
+      "obtenido": "14 imágenes",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-224-R5_miniaturas.png"
+    },
+    {
+      "cp": "CP-224",
+      "nombre": "Cápsula con rango de páginas 3–5",
+      "esperado": "muestra 3 diapositivas",
+      "obtenido": "Diapositiva 1 de 3",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    }
+  ]
+}

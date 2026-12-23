@@ -1,0 +1,162 @@
+{
+  "fecha": "2026-12-23T20:26:15.788Z",
+  "mediciones": [
+    {
+      "cp": "CP-354",
+      "pantalla": "Laptop 1440×900 ×2 retina",
+      "material": "PDF 12",
+      "modo": "tecla +",
+      "zoom": 500,
+      "imagen": 5120,
+      "natural": 5120,
+      "relacion": 1.13,
+      "titulo": "Máximo nítido: 500 %",
+      "etiqueta": "500%· máx.",
+      "fallos": []
+    },
+    {
+      "cp": "CP-354",
+      "pantalla": "Laptop 1440×900 ×2 retina",
+      "material": "PDF 12",
+      "modo": "Ctrl + rueda",
+      "zoom": 500,
+      "imagen": 5120,
+      "natural": 5120,
+      "relacion": 1.13,
+      "titulo": "Máximo nítido: 500 %",
+      "etiqueta": "500%· máx.",
+      "fallos": []
+    },
+    {
+      "cp": "CP-354",
+      "pantalla": "Laptop 1440×900 ×2 retina",
+      "material": "PDF 12",
+      "modo": "doble clic",
+      "zoom": 250,
+      "imagen": 2560,
+      "natural": 2560,
+      "relacion": 1.13,
+      "titulo": "Acercar (+) · máximo 500 %",
+      "etiqueta": "250%",
+      "fallos": []
+    },
+    {
+      "cp": "CP-354",
+      "pantalla": "Laptop 1440×900 ×2 retina",
+      "material": "PPTX 50",
+      "modo": "tecla +",
+      "zoom": 500,
+      "imagen": 5120,
+      "natural": 5120,
+      "relacion": 1.5,
+      "titulo": "Máximo nítido: 500 %",
+      "etiqueta": "500%· máx.",
+      "fallos": []
+    },
+    {
+      "cp": "CP-822",
+      "pantalla": "Laptop 1440×900 ×2 retina",
+      "material": "PDF 101",
+      "modo": "tecla +",
+      "zoom": 500,
+      "imagen": 5120,
+      "natural": 5120,
+      "relacion": 1.13,
+      "titulo": "Máximo nítido: 500 %",
+      "etiqueta": "500%· máx.",
+      "fallos": []
+    }
+  ],
+  "resultados": [
+    {
+      "cp": "CP-354",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PDF 12 · tecla + · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "500 %",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-354-R6-10_Laptop-1440-900-2-retina-PDF-12-tecla.png"
+    },
+    {
+      "cp": "CP-354",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PDF 12 · tecla + · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "5120 px · relación 1.13 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-354-R6-10_Laptop-1440-900-2-retina-PDF-12-tecla.png"
+    },
+    {
+      "cp": "CP-354",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PDF 12 · Ctrl + rueda · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "500 %",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-354-R6-11_Laptop-1440-900-2-retina-PDF-12-Ctrl-rueda.png"
+    },
+    {
+      "cp": "CP-354",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PDF 12 · Ctrl + rueda · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "5120 px · relación 1.13 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-354-R6-11_Laptop-1440-900-2-retina-PDF-12-Ctrl-rueda.png"
+    },
+    {
+      "cp": "CP-354",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PDF 12 · doble clic · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "250 %",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-354-R6-12_Laptop-1440-900-2-retina-PDF-12-doble-clic.png"
+    },
+    {
+      "cp": "CP-354",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PDF 12 · doble clic · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "2560 px · relación 1.13 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-354-R6-12_Laptop-1440-900-2-retina-PDF-12-doble-clic.png"
+    },
+    {
+      "cp": "CP-354",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PPTX 50 · tecla + · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "500 %",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-354-R6-13_Laptop-1440-900-2-retina-PPTX-50-tecla.png"
+    },
+    {
+      "cp": "CP-354",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PPTX 50 · tecla + · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "5120 px · relación 1.5 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-354-R6-13_Laptop-1440-900-2-retina-PPTX-50-tecla.png"
+    },
+    {
+      "cp": "CP-822",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PDF 101 · tecla + · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "500 %",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-822-R6-14_Laptop-1440-900-2-retina-PDF-101-tecla.png"
+    },
+    {
+      "cp": "CP-822",
+      "def": "DEF-42",
+      "nombre": "Laptop 1440×900 ×2 retina · PDF 101 · tecla + · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "5120 px · relación 1.13 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-822-R6-14_Laptop-1440-900-2-retina-PDF-101-tecla.png"
+    }
+  ]
+}

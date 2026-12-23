@@ -1,0 +1,17 @@
+// QA HU-20 R6 · CP-997 y CP-823: reproceso del material antiguo (307) por el botón de «Materiales», permisos y visor durante el proceso.
+import { readFileSync, writeFileSync } from 'node:fs'; import { createRequire } from 'node:module'; import { join } from 'node:path'; import { execFileSync } from 'node:child_process';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH); const out=process.argv[2];
+const PASS=readFileSync('.env.qa.ui','utf8').match(/^QA_UI_PASSWORD="?([^"\r\n]*)/m)[1]; const web='http://localhost:4173', api='http://127.0.0.1:3120/api', id=n=>`20200000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+const sql=q=>execFileSync('docker',['exec','apollo-qa-db','psql','-U','apollo','-d','apo97_r6','-At','-c',q],{encoding:'utf8'}).trim(); const R=[];
+const add=(n,esp,obt,ok)=>{R.push({caso:n,esperado:esp,obtenido:obt,ok});console.log((ok?'OK   ':'FAIL ')+n+' → '+obt)};
+const cookie=async(u,s)=>{const r=await fetch(api+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usuario:u,password:PASS,subdominio:s})});return r.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ')};
+const re=(ck,m=307)=>fetch(`${api}/capacitaciones/${id(201)}/materiales/${id(m)}/reintentar-render`,{method:'POST',headers:ck?{Cookie:ck}:{}});
+const est=()=>sql(`select render_estado from materiales_capacitacion where id='${id(307)}'`);
+for(const [n,u,s,e] of [['Trabajador','hu20.trab.a','qa-hu20-a',[403]],['Supervisor ajeno','hu20.sup2.a','qa-hu20-a',[403,404]],['Admin de otra empresa','hu20.admin.b','qa-hu20-b',[403,404]],['Sin sesión',null,null,[401]]]){const r=await re(u&&await cookie(u,s));add(`Reprocesar · ${n}`,e.join('/')+' · sin cambios',`${r.status} · ${est()}`,e.includes(r.status)&&est()==='LISTO')}
+const sup=await cookie('hu20.sup1.a','qa-hu20-a'); let r=await re(sup,301); add('Reprocesar un material ya en alta resolución','409',`${r.status} · ${(await r.json()).message}`,r.status===409);
+const b=await chromium.launch({channel:'msedge'}); const c=await b.newContext({viewport:{width:1440,height:900},locale:'es-PE'}); const p=await c.newPage();
+await p.goto(web+'/login');await p.locator('#subdominio').fill('qa-hu20-a');await p.getByLabel('Usuario',{exact:true}).fill('hu20.sup1.a');await p.getByLabel('Contraseña',{exact:true}).fill(PASS);await p.getByRole('button',{name:/ingresar|iniciar/i}).click();await p.waitForURL(x=>x.pathname!=='/login');
+await p.goto(`${web}/supervisor/capacitaciones/${id(201)}/materiales`); const bt=p.getByRole('button',{name:'Volver a generar en alta resolución'}); await bt.first().waitFor({timeout:15000}); const n=await bt.count(); add('Botón «Volver a generar en alta resolución»','solo en el material antiguo',`${n} botón`,n===1);
+await bt.first().scrollIntoViewIfNeeded(); await p.screenshot({path:join(out,'EV-CP-997-boton.png')}); await bt.first().click(); await p.waitForTimeout(2000); const e1=est(); add('Al pulsar, vuelve a la cola','PENDIENTE/PROCESANDO',e1,/PENDIENTE|PROCESANDO/.test(e1)); await p.screenshot({path:join(out,'EV-CP-997-en-proceso.png')});
+await p.goto(`${web}/supervisor/capacitaciones/${id(201)}/capsulas/${id(508)}/diapositivas`); const v=await p.locator('img[alt="Diapositiva 1 de 101"]').first().waitFor({timeout:10000}).then(()=>true,()=>false); add('El visor sigue mostrando el material mientras se reprocesa','diapositiva 1 visible',`${v?'visible':'no visible'} · ${est()}`,v&&est()!=='LISTO');
+await b.close(); writeFileSync(join(out,'cp997-boton.json'),JSON.stringify(R,null,2));

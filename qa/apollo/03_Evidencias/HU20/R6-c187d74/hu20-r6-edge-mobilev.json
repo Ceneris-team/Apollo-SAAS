@@ -1,0 +1,102 @@
+[
+  {
+    "cp": "CP-825",
+    "model": "edge-375x812",
+    "inline": {
+      "x": 31,
+      "y": 444,
+      "width": 314,
+      "height": 177,
+      "visible": true,
+      "whole": 4,
+      "viewport": [
+        375,
+        812
+      ],
+      "viewer": [
+        314,
+        341
+      ],
+      "full": "",
+      "natural": 1280,
+      "dpr": 3,
+      "ratio": 1.36,
+      "alt": "Diapositiva 1 de 12"
+    },
+    "full": {
+      "x": 0,
+      "y": 298,
+      "width": 375,
+      "height": 211,
+      "visible": true,
+      "whole": 4,
+      "viewport": [
+        375,
+        812
+      ],
+      "viewer": [
+        375,
+        812
+      ],
+      "full": "nativa",
+      "natural": 1280,
+      "dpr": 3,
+      "ratio": 1.14,
+      "alt": "Diapositiva 1 de 12"
+    },
+    "inlineCapture": "EV-CP-825-edge-375x812-integrado.png",
+    "fullCapture": "EV-CP-825-edge-375x812-completa.png",
+    "inlinePass": true,
+    "fullPass": true
+  },
+  {
+    "cp": "CP-825",
+    "model": "edge-430x932",
+    "inline": {
+      "x": 31,
+      "y": 459,
+      "width": 369,
+      "height": 208,
+      "visible": true,
+      "whole": 4,
+      "viewport": [
+        430,
+        932
+      ],
+      "viewer": [
+        369,
+        391
+      ],
+      "full": "",
+      "natural": 1280,
+      "dpr": 3,
+      "ratio": 1.16,
+      "alt": "Diapositiva 1 de 12"
+    },
+    "full": {
+      "x": 0,
+      "y": 342,
+      "width": 430,
+      "height": 242,
+      "visible": true,
+      "whole": 4,
+      "viewport": [
+        430,
+        932
+      ],
+      "viewer": [
+        430,
+        932
+      ],
+      "full": "nativa",
+      "natural": 1280,
+      "dpr": 3,
+      "ratio": 0.99,
+      "alt": "Diapositiva 1 de 12"
+    },
+    "inlineCapture": "EV-CP-825-edge-430x932-integrado.png",
+    "fullCapture": "EV-CP-825-edge-430x932-completa.png",
+    "inlinePass": true,
+    "fullPass": true
+  }
+]

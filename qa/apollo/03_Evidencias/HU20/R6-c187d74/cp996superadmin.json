@@ -1,0 +1,29 @@
+[
+  {
+    "rol": "superadmin",
+    "ruta": "/superadmin",
+    "ok": true,
+    "titulo": "Administración de la plataforma",
+    "texto": 303,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "superadmin",
+    "ruta": "/superadmin/empresas",
+    "ok": true,
+    "titulo": "Empresas",
+    "texto": 971,
+    "cargando": false,
+    "err": []
+  },
+  {
+    "rol": "superadmin",
+    "ruta": "/superadmin/firmas",
+    "ok": true,
+    "titulo": "Firmas",
+    "texto": 270,
+    "cargando": false,
+    "err": []
+  }
+]

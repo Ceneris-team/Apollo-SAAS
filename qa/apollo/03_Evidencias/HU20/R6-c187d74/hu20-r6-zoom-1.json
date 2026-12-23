@@ -1,0 +1,158 @@
+{
+  "fecha": "2026-12-23T20:26:11.207Z",
+  "mediciones": [
+    {
+      "cp": "CP-223",
+      "pantalla": "Monitor 2560×1440 ×1,5",
+      "material": "PDF 12",
+      "modo": "tecla +",
+      "zoom": 500,
+      "imagen": 5120,
+      "natural": 5120,
+      "relacion": 1.12,
+      "titulo": "Máximo nítido: 500 %",
+      "etiqueta": "500%· máx.",
+      "fallos": []
+    },
+    {
+      "cp": "CP-223",
+      "pantalla": "Celular 375×812 ×3",
+      "material": "PDF 12",
+      "modo": "pellizco",
+      "zoom": 500,
+      "imagen": 5120,
+      "natural": 5120,
+      "relacion": 1.09,
+      "titulo": "Máximo nítido: 500 %",
+      "etiqueta": "500%· máx.",
+      "fallos": []
+    },
+    {
+      "cp": "CP-223",
+      "pantalla": "Celular horizontal 812×375 ×3",
+      "material": "PDF 12",
+      "modo": "pellizco",
+      "zoom": 100,
+      "imagen": 480,
+      "natural": 480,
+      "relacion": 1.45,
+      "titulo": "Acercar (+) · máximo 500 %",
+      "etiqueta": "100%",
+      "fallos": []
+    },
+    {
+      "cp": "CP-223",
+      "pantalla": "Tablet 768×1024 ×2",
+      "material": "PDF 12",
+      "modo": "pellizco",
+      "zoom": 500,
+      "imagen": 5120,
+      "natural": 5120,
+      "relacion": 1.03,
+      "titulo": "Máximo nítido: 500 %",
+      "etiqueta": "500%· máx.",
+      "fallos": []
+    }
+  ],
+  "resultados": [
+    {
+      "cp": "CP-223",
+      "def": "DEF-42",
+      "nombre": "Monitor 2560×1440 ×1,5 · PDF 12 · tecla + · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "500 %",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R6-06_Monitor-2560-1440-1-5-PDF-12-tecla.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-42",
+      "nombre": "Monitor 2560×1440 ×1,5 · PDF 12 · tecla + · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "5120 px · relación 1.12 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R6-06_Monitor-2560-1440-1-5-PDF-12-tecla.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-42",
+      "nombre": "Celular 375×812 ×3 · PDF 12 · pellizco · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "500 %",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R6-07_Celular-375-812-3-PDF-12-pellizco.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-42",
+      "nombre": "Celular 375×812 ×3 · PDF 12 · pellizco · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "5120 px · relación 1.09 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R6-07_Celular-375-812-3-PDF-12-pellizco.png"
+    },
+    {
+      "cp": "CP-824",
+      "def": "OBS-58",
+      "nombre": "Celular 375×812 ×3 · el tope se ve en pantalla",
+      "esperado": "«N % · máx.» visible",
+      "obtenido": "500%· máx.",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-42",
+      "nombre": "Celular horizontal 812×375 ×3 · PDF 12 · pellizco · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "100 %",
+      "resultado": "Fallido",
+      "evidencia": "EV-CP-223-R6-08_Celular-horizontal-812-375-3-PDF-12-pellizco.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-42",
+      "nombre": "Celular horizontal 812×375 ×3 · PDF 12 · pellizco · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "480 px · relación 1.45 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R6-08_Celular-horizontal-812-375-3-PDF-12-pellizco.png"
+    },
+    {
+      "cp": "CP-824",
+      "def": "OBS-58",
+      "nombre": "Celular horizontal 812×375 ×3 · el tope se ve en pantalla",
+      "esperado": "«N % · máx.» visible",
+      "obtenido": "100%",
+      "resultado": "Fallido",
+      "evidencia": ""
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-42",
+      "nombre": "Tablet 768×1024 ×2 · PDF 12 · pellizco · amplía",
+      "esperado": "más de 105 %",
+      "obtenido": "500 %",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R6-09_Tablet-768-1024-2-PDF-12-pellizco.png"
+    },
+    {
+      "cp": "CP-223",
+      "def": "DEF-42",
+      "nombre": "Tablet 768×1024 ×2 · PDF 12 · pellizco · nítido",
+      "esperado": "px imagen / px físicos ≥ 0.98",
+      "obtenido": "5120 px · relación 1.03 · fallos de imagen 0",
+      "resultado": "Aprobado",
+      "evidencia": "EV-CP-223-R6-09_Tablet-768-1024-2-PDF-12-pellizco.png"
+    },
+    {
+      "cp": "CP-824",
+      "def": "OBS-58",
+      "nombre": "Tablet 768×1024 ×2 · el tope se ve en pantalla",
+      "esperado": "«N % · máx.» visible",
+      "obtenido": "500%· máx.",
+      "resultado": "Aprobado",
+      "evidencia": ""
+    }
+  ]
+}
