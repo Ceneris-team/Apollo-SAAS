@@ -1,0 +1,6 @@
+const {execFileSync}=require('child_process'),api='C:/Proyectos/APOLO/Apollo-SAAS/apps/api',req=require('module').createRequire(api+'/package.json'),{Client}=req('pg'),sec=require('./secretos.json'),fs=require('fs')
+;(async()=>{const o={};for(const DB of ['apollo_hu31_rls','apollo_hu31_rls2']){const u=new URL(sec.admin);u.pathname='/postgres';let c=new Client({connectionString:u.href});await c.connect();await c.query(`drop database if exists ${DB} with (force)`);await c.query(`create database ${DB}`);await c.end()
+u.pathname='/'+DB;execFileSync(process.execPath,[req.resolve('prisma/build/index.js'),'migrate','deploy'],{cwd:api,env:{...process.env,DATABASE_URL:u.href}})
+c=new Client({connectionString:u.href});await c.connect();await c.query('grant usage on schema public to qa_hu31_runtime; grant select,insert,update,delete on all tables in schema public to qa_hu31_runtime; grant usage,select on all sequences in schema public to qa_hu31_runtime; grant execute on all functions in schema public to qa_hu31_runtime');await c.end()
+const r=new URL(sec.run);r.pathname='/'+DB;o[DB]={admin:u.href,run:r.href}}
+fs.writeFileSync('rls.env',Object.entries(o).map(([k,v],i)=>`A${i+1}='${v.admin}'\nR${i+1}='${v.run}'`).join('\n'))})().catch(e=>{console.error(e.message.replace(/:\/\/[^@]*@/g,'://***@'));process.exit(1)})
