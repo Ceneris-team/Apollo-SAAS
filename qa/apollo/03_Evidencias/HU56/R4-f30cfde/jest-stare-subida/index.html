@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">1 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">32 passed, 32 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU56\\R4-f30cfde\\jest-stare-subida&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-256 · HU-56 R4 · DEF-201 y subida&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-256 · HU-56 R4 · DEF-201 y subida&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 1,
+  &quot;numPassedTests&quot;: 32,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 32,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798045992758,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_subida.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-181 · CP-574: campo adicional&quot;
+          ],
+          &quot;duration&quot;: 167,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-181 · CP-574: campo adicional POST &#x2F;firmas con «rol» de más: 400 en español y no guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con «rol» de más: 400 en español y no guarda&quot;,
+          &quot;startAt&quot;: 1798045993843
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-181 · CP-574: campo adicional&quot;
+          ],
+          &quot;duration&quot;: 105,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-181 · CP-574: campo adicional PATCH &#x2F;firmas&#x2F;:id con «rol» de más: 400 en español y no guarda&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con «rol» de más: 400 en español y no guarda&quot;,
+          &quot;startAt&quot;: 1798045994012
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-181 · CP-574: campo adicional&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-181 · CP-574: campo adicional PATCH rechazado no cambia el nombre ni el cargo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH rechazado no cambia el nombre ni el cargo&quot;,
+          &quot;startAt&quot;: 1798045994117
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;Re-testing DEF-181 · CP-574: campo adicional&quot;
+          ],
+          &quot;duration&quot;: 458,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;Re-testing DEF-181 · CP-574: campo adicional Como Superadministrador también responde en español&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;Como Superadministrador también responde en español&quot;,
+          &quot;startAt&quot;: 1798045994149
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 142,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español POST &#x2F;firmas con dos archivos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con dos archivos&quot;,
+          &quot;startAt&quot;: 1798045994608
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 162,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español POST &#x2F;firmas con el archivo en otro campo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con el archivo en otro campo&quot;,
+          &quot;startAt&quot;: 1798045994751
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 118,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español POST &#x2F;firmas con imagen de más de 2 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con imagen de más de 2 MB&quot;,
+          &quot;startAt&quot;: 1798045994913
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 112,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español PATCH &#x2F;firmas&#x2F;:id con dos archivos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con dos archivos&quot;,
+          &quot;startAt&quot;: 1798045995031
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 111,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español PATCH &#x2F;firmas&#x2F;:id con el archivo en otro campo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con el archivo en otro campo&quot;,
+          &quot;startAt&quot;: 1798045995144
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 112,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español PATCH &#x2F;firmas&#x2F;:id con imagen de más de 2 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con imagen de más de 2 MB&quot;,
+          &quot;startAt&quot;: 1798045995256
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 120,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español formulario cortado&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;formulario cortado&quot;,
+          &quot;startAt&quot;: 1798045995369
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 110,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español sin separador (boundary)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin separador (boundary)&quot;,
+          &quot;startAt&quot;: 1798045995489
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 96,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español cabecera de parte mal formada&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;cabecera de parte mal formada&quot;,
+          &quot;startAt&quot;: 1798045995599
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-945: demás errores de subida en español&quot;
+          ],
+          &quot;duration&quot;: 97,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-945: demás errores de subida en español campo sin nombre&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;campo sin nombre&quot;,
+          &quot;startAt&quot;: 1798045995696
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-946: valor de más de 1 MB en español&quot;
+          ],
+          &quot;duration&quot;: 122,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-946: valor de más de 1 MB en español POST &#x2F;firmas con «nombre» de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con «nombre» de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1798045995794
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-946: valor de más de 1 MB en español&quot;
+          ],
+          &quot;duration&quot;: 108,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-946: valor de más de 1 MB en español POST &#x2F;firmas con «cargo» de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas con «cargo» de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1798045995917
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-946: valor de más de 1 MB en español&quot;
+          ],
+          &quot;duration&quot;: 104,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-946: valor de más de 1 MB en español PATCH &#x2F;firmas&#x2F;:id con «nombre» de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con «nombre» de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1798045996025
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-946: valor de más de 1 MB en español&quot;
+          ],
+          &quot;duration&quot;: 120,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-946: valor de más de 1 MB en español PATCH &#x2F;firmas&#x2F;:id con «cargo» de más de 1 MB&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id con «cargo» de más de 1 MB&quot;,
+          &quot;startAt&quot;: 1798045996129
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 147,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: imagen válida&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra subida: imagen válida&quot;,
+          &quot;startAt&quot;: 1798045996249
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 97,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: dos archivos&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra subida: dos archivos&quot;,
+          &quot;startAt&quot;: 1798045996397
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 95,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian otra subida: sin archivo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;otra subida: sin archivo&quot;,
+          &quot;startAt&quot;: 1798045996495
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 117,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian sin cargo&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin cargo&quot;,
+          &quot;startAt&quot;: 1798045996590
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 108,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian sin imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin imagen&quot;,
+          &quot;startAt&quot;: 1798045996707
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 134,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian archivo que no es imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;archivo que no es imagen&quot;,
+          &quot;startAt&quot;: 1798045996815
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian&quot;
+          ],
+          &quot;duration&quot;: 212,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-947: la otra subida de firmas y los mensajes propios no cambian tras los rechazos se puede registrar y editar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;tras los rechazos se puede registrar y editar&quot;,
+          &quot;startAt&quot;: 1798045996950
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 68,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional POST &#x2F;firmas · sin sesión: 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas · sin sesión: 401&quot;,
+          &quot;startAt&quot;: 1798045997163
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 70,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional PATCH &#x2F;firmas&#x2F;:id · sin sesión: 401&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id · sin sesión: 401&quot;,
+          &quot;startAt&quot;: 1798045997232
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 414,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional POST &#x2F;firmas · sup.lima: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas · sup.lima: 403&quot;,
+          &quot;startAt&quot;: 1798045997302
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 107,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional PATCH &#x2F;firmas&#x2F;:id · sup.lima: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id · sup.lima: 403&quot;,
+          &quot;startAt&quot;: 1798045997716
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 437,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional POST &#x2F;firmas · t001: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST &#x2F;firmas · t001: 403&quot;,
+          &quot;startAt&quot;: 1798045997823
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 153,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional PATCH &#x2F;firmas&#x2F;:id · t001: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;PATCH &#x2F;firmas&#x2F;:id · t001: 403&quot;,
+          &quot;startAt&quot;: 1798045998260
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-948: permisos con un campo adicional&quot;
+          ],
+          &quot;duration&quot;: 393,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-948: permisos con un campo adicional admin de otra empresa no edita la firma&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;admin de otra empresa no edita la firma&quot;,
+          &quot;startAt&quot;: 1798045998413
+        }
+      ],
+      &quot;numPassingTests&quot;: 32,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798045992940,
+        &quot;end&quot;: 1798045998810
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+

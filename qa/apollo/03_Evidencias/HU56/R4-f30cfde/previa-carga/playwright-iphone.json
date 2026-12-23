@@ -1,0 +1,581 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "r4.ui.config.cjs",
+      "--project",
+      "iPhone 15"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\r4.ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r4",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu56-r4/pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop",
+        "name": "Laptop",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "/qa_hu56_r4_(ui|hallazgos)\\.spec\\.cjs$/"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu56-r4/pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15",
+        "name": "iPhone 15",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "/qa_hu56_r4_(ui|hallazgos)\\.spec\\.cjs$/"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/hu56-r4/pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7",
+        "name": "Pixel 7",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/scripts/hu56-r4",
+        "testIgnore": [],
+        "testMatch": [
+          "/qa_hu56_r4_(ui|hallazgos)\\.spec\\.cjs$/"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r4\\pw2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 45000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "baseURL": "http://localhost:5258",
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU56/R4-f30cfde/playwright-html-iphone",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HU56/R4-f30cfde/playwright-iphone.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_hu56_r4_hallazgos.spec.cjs",
+      "file": "qa_hu56_r4_hallazgos.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "DEF-198 · «Certificado» y el curso rechazan la firma en blanco previa; al reemplazar la imagen se asigna",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 50338,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:15:45.338Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r4\\pw2\\qa_hu56_r4_hallazgos-DEF-1-affe8-mplazar-la-imagen-se-asigna-iPhone-15\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b4a486e432155e0caa5d-d130797a76817c146cf1",
+          "file": "qa_hu56_r4_hallazgos.spec.cjs",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "DEF-199 · «Firmas» rechaza nombre y cargo sin caracteres visibles y conserva lo escrito",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 49025,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_hallazgos.spec.cjs",
+                        "column": 205,
+                        "line": 20
+                      },
+                      "message": "Error: locator.click: Test timeout of 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('button', { name: 'Guardar firma' })\u001b[22m\n\u001b[2m    - locator resolved to <button form=\"_r_7_\" type=\"submit\" class=\"inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold motion-safe:transition-[background-color,border-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px] bg-primary text-primary-foreground hover:bg-primary-hover shrink-0\">Guardar firma</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n\n  18 | test('DEF-199 · «Firmas» rechaza nombre y cargo sin caracteres visibles y conserva lo escrito', async ({ page }) => {\n  19 |   const antes = (await L.catalogo()).length; await entrar(page); await page.goto('/admin/firmas'); await page.getByRole('button', { name: 'Nueva firma' }).click(); const d = page.getByRole('dialog'), N = d.getByLabel('Nombre del firmante'), C = d.getByLabel(/^Cargo/), G = d.getByRole('button', { name: 'Guardar firma' })\n> 20 |   await N.fill('\\u200b\\u200b'); await C.fill('Gerente de Seguridad'); await d.locator('input[type=file]').setInputFiles({ name: 'firma.png', mimeType: 'image/png', buffer: await L.trazo('QA') }); await G.click(); const e1 = d.getByText('Ingresa el nombre del firmante.'); await expect(e1).toBeVisible(); await expect(N).toBeFocused(); await e1.scrollIntoViewIfNeeded(); await shot(page, 'def199-nombre')\n     |                                                                                                                                                                                                             ^\n  21 |   await N.fill('Lucía Ñáñez'); await C.fill('\\u200b'); await G.click(); const e2 = d.getByText('Ingresa el cargo del firmante.'); await expect(e2).toBeVisible(); await expect(C).toBeFocused(); await e2.scrollIntoViewIfNeeded(); await shot(page, 'def199-cargo'); await expect(N).toHaveValue('Lucía Ñáñez'); expect((await L.catalogo()).length).toBe(antes); await cabe(page)\n  22 |   await C.fill('Dirección'); await G.click(); await expect(d).toHaveCount(0); const f = (await L.catalogo()).find((x) => x.nombre === 'Lucía Ñáñez'); expect(f.cargo).toBe('Dirección'); await L.pedir(A, 'DELETE', '/firmas/' + f.id)\n  23 | })\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_hallazgos.spec.cjs:20:205"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:16:43.904Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r4\\pw2\\qa_hu56_r4_hallazgos-DEF-1-35f94-ibles-y-conserva-lo-escrito-iPhone-15\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b4a486e432155e0caa5d-c69c10e2c21210072edb",
+          "file": "qa_hu56_r4_hallazgos.spec.cjs",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "qa_hu56_r4_ui.spec.cjs",
+      "file": "qa_hu56_r4_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-725 CP-726 CP-732 CP-733 · catálogo único, curso y empresa",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 50312,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ui.spec.cjs",
+                        "column": 92,
+                        "line": 10
+                      },
+                      "message": "Error: locator.click: Test timeout of 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Nueva firma' })\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" class=\"inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold motion-safe:transition-[background-color,border-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-[18px] bg-primary text-primary-foreground hover:bg-primary-hover shrink-0\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n\n   8 | const cabe = async (p) => expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)\n   9 | const tarjeta = (p, n) => p.locator('li').filter({ has: p.getByRole('heading', { name: n, exact: true }) })\n> 10 | async function alta(p, n, c, color) { await p.getByRole('button', { name: 'Nueva firma' }).click(); const d = p.getByRole('dialog'); await d.getByLabel('Nombre del firmante').fill(n); if (c) await d.getByLabel(/^Cargo/).fill(c); await d.locator('input[type=file]').setInputFiles(await archivo(n, color)); await expect(d.getByAltText('Vista previa de la firma')).toBeVisible(); return d }\n     |                                                                                            ^\n  11 | test.beforeEach(async()=>{await predeterminar(A,[]);await asignar(A,402,[])});\n  12 | test('CP-725 CP-726 CP-732 CP-733 · catálogo único, curso y empresa', async ({page})=>{await entrar(page);await page.goto('/admin/firmas');const n='R2 pantalla '+nom()+' '+Date.now();const d=await alta(page,n,'Gerente','#123a8c');await d.getByRole('button',{name:'Guardar firma'}).click();await expect(tarjeta(page,n)).toBeVisible();const idFirma=(await catalogo()).find(f=>f.nombre===n).id;await page.goto('/admin/certificado');const s=page.getByRole('combobox',{name:'Firmante 1'});await expect(s).toBeVisible();await s.selectOption(idFirma);const otro=(await catalogo()).find(f=>f.nombre==='Histórico 1').id;await page.getByRole('combobox',{name:'Firmante 2'}).selectOption(otro);await expect(page.getByRole('combobox')).toHaveCount(2);await page.getByRole('button',{name:'Guardar cambios'}).click();await expect(page.getByText('Firmantes guardados',{exact:true})).toBeVisible();await page.reload();await expect(s).toHaveValue(idFirma);await shot(page,'cp725-cp733-predeterminadas');expect(await predeterminados()).toEqual([idFirma,otro]);await page.goto(`/admin/capacitaciones/${id(402)}/revision`);const g=page.getByRole('group',{name:'Firmas del certificado'});await g.getByRole('combobox').first().selectOption(idFirma);await expect(g.getByRole('combobox')).toHaveCount(2);await page.getByRole('button',{name:'Guardar fecha y firmas'}).click();await expect(page.getByText('Configuración guardada.')).toBeVisible();await g.scrollIntoViewIfNeeded();await shot(page,'cp725-curso');expect(await asignadas(402)).toEqual([idFirma]);await cabe(page)});\n  13 | test('CP-728 · campos obligatorios',async({page})=>{await entrar(page);await page.goto('/admin/firmas');const d=await alta(page,'Sin Cargo R2 '+nom(),'');await d.getByRole('button',{name:'Guardar firma'}).click();await expect(d.getByText(/cargo/i).last()).toBeVisible();expect((await catalogo()).some(f=>f.nombre==='Sin Cargo R2 '+nom())).toBe(false);await shot(page,'cp728-cargo');await d.getByRole('button',{name:'Cancelar'}).click();await page.getByRole('button',{name:'Nueva firma'}).click();await page.getByRole('button',{name:'Guardar firma'}).click();await expect(page.getByText('Adjunta la imagen de la firma.')).toBeVisible();await shot(page,'cp728-imagen')});\n    at alta (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ui.spec.cjs:10:92)\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ui.spec.cjs:12:198"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:17:41.782Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\hu56-r4\\pw2\\qa_hu56_r4_ui-CP-725-CP-72-a4332-álogo-único-curso-y-empresa-iPhone-15\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3cf03039856e07098b52-b8857496a7fcf36871e8",
+          "file": "qa_hu56_r4_ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-728 · campos obligatorios",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:18:43.325Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cf03039856e07098b52-c5ef6b56f89a459299f2",
+          "file": "qa_hu56_r4_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-742 · guardados simultáneos y mensaje en pantalla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14848,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:19:05.077Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cf03039856e07098b52-f1b5f83600711cd30e84",
+          "file": "qa_hu56_r4_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "CP-723 · Smoke: entra y abre «Firmas» desde el menú",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10117,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:19:19.948Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cf03039856e07098b52-9c85ec28bb9ba7b40718",
+          "file": "qa_hu56_r4_ui.spec.cjs",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "CP-724, CP-730 y CP-731 · Registra, recarga, edita conservando la imagen y elimina con confirmación",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:19:30.089Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cf03039856e07098b52-34b9bab899625768cff5",
+          "file": "qa_hu56_r4_ui.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "CP-739 · Superadministrador elige la empresa, registra y asigna en el curso",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8369,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:19:46.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cf03039856e07098b52-a1a36eb8d5d22eb597f6",
+          "file": "qa_hu56_r4_ui.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "CP-742 · Teclado: abre el formulario, recorre los campos, cierra con Esc y el foco vuelve",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4944,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "orden de foco: Nombre del firmante → Cargo → Seleccionar imagen → Cancelar → Guardar firma → Cerrar → Nombre del firmante → Cargo\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:19:55.180Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cf03039856e07098b52-139946f3004ad9192601",
+          "file": "qa_hu56_r4_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "CP-729 DEF-139 · la pantalla rechaza la imagen blanca, conserva los datos y permite subir otra",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15",
+              "projectName": "iPhone 15",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T17:20:00.131Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cf03039856e07098b52-59bb1572313b0db048d3",
+          "file": "qa_hu56_r4_ui.spec.cjs",
+          "line": 31,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T17:15:43.871Z",
+    "duration": 266153.32399999996,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

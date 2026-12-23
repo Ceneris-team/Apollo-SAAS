@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">0 passed, 1 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">18 passed, 23 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU56\\R4-f30cfde\\jest-stare-ampliadas&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-256 · HU-56 R4 · Pasos del dev y riesgos&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-256 · HU-56 R4 · Pasos del dev y riesgos&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 1,
+  &quot;numFailedTests&quot;: 5,
+  &quot;numPassedTestSuites&quot;: 0,
+  &quot;numPassedTests&quot;: 18,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 1,
+  &quot;numTotalTests&quot;: 23,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798046056344,
+  &quot;success&quot;: false,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ampliadas.test.cjs&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · DEF-200: el PDF emitido lleva las dos firmas&quot;
+          ],
+          &quot;duration&quot;: 4654,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-727 · DEF-200: el PDF emitido lleva las dos firmas firmantes del curso: dos imágenes, nombre, cargo y QR en una página&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;firmantes del curso: dos imágenes, nombre, cargo y QR en una página&quot;,
+          &quot;startAt&quot;: 1798046056555
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · DEF-200: el PDF emitido lleva las dos firmas&quot;
+          ],
+          &quot;duration&quot;: 4557,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-727 · DEF-200: el PDF emitido lleva las dos firmas firmantes del predeterminados de la empresa: dos imágenes, nombre, cargo y QR en una página&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 9,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;firmantes del predeterminados de la empresa: dos imágenes, nombre, cargo y QR en una página&quot;,
+          &quot;startAt&quot;: 1798046061209
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · DEF-198: firma en blanco guardada antes del arreglo&quot;
+          ],
+          &quot;duration&quot;: 354,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-727 · DEF-198: firma en blanco guardada antes del arreglo se rechaza en empresa y curso, conserva la selección y se asigna al reemplazar la imagen&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 12,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;se rechaza en empresa y curso, conserva la selección y se asigna al reemplazar la imagen&quot;,
+          &quot;startAt&quot;: 1798046065767
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 168,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+200B: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+200B: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046066122
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 190,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+3164: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+3164: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046066290
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 172,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+2800: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+2800: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046066480
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 158,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+00AD: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+00AD: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046066652
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 172,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+2060: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+2060: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046066810
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 156,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+FEFF: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+FEFF: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046066982
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 166,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+202E: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+202E: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046067138
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 180,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+00A0: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+00A0: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046067304
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 202,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible U+E000 uso privado: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;U+E000 uso privado: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046067484
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 253,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible marca suelta U+0301: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;marca suelta U+0301: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046067686
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 237,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible mezcla: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mezcla: 400 en español al crear y al editar, sin guardar&quot;,
+          &quot;startAt&quot;: 1798046067939
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 140,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible válidos: Lucía Ñáñez &#x2F; Dirección se guardan al crear y al editar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;válidos: Lucía Ñáñez &#x2F; Dirección se guardan al crear y al editar&quot;,
+          &quot;startAt&quot;: 1798046068176
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 139,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible válidos: María D&#39;Ángelo-Peña &#x2F; Jefa de Área N.º 2 se guardan al crear y al editar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;válidos: María D&#39;Ángelo-Peña &#x2F; Jefa de Área N.º 2 se guardan al crear y al editar&quot;,
+          &quot;startAt&quot;: 1798046068316
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-728 · DEF-199: nombre o cargo invisible&quot;
+          ],
+          &quot;duration&quot;: 141,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-728 · DEF-199: nombre o cargo invisible válidos: Zoë Müller &#x2F; R&amp;D se guardan al crear y al editar&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;válidos: Zoë Müller &#x2F; R&amp;D se guardan al crear y al editar&quot;,
+          &quot;startAt&quot;: 1798046068455
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-987 · firma no válida que YA estaba asignada antes del arreglo&quot;
+          ],
+          &quot;duration&quot;: 2520,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ampliadas.test.cjs:24:824&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-987 · firma no válida que YA estaba asignada antes del arreglo en blanco asignada a curso: el certificado nuevo no sale con esa firma&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;en blanco asignada a curso: el certificado nuevo no sale con esa firma&quot;,
+          &quot;startAt&quot;: 1798046068596
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-987 · firma no válida que YA estaba asignada antes del arreglo&quot;
+          ],
+          &quot;duration&quot;: 4402,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ampliadas.test.cjs:24:824&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-987 · firma no válida que YA estaba asignada antes del arreglo en blanco asignada a empresa: el certificado nuevo no sale con esa firma&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;en blanco asignada a empresa: el certificado nuevo no sale con esa firma&quot;,
+          &quot;startAt&quot;: 1798046071117
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-987 · firma no válida que YA estaba asignada antes del arreglo&quot;
+          ],
+          &quot;duration&quot;: 5422,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ampliadas.test.cjs:24:824\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-987 · firma no válida que YA estaba asignada antes del arreglo con nombre invisible asignada a curso: el certificado nuevo no sale con esa firma&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;con nombre invisible asignada a curso: el certificado nuevo no sale con esa firma&quot;,
+          &quot;startAt&quot;: 1798046075520
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-987 · firma no válida que YA estaba asignada antes del arreglo&quot;
+          ],
+          &quot;duration&quot;: 4386,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: false,
+                &quot;expected&quot;: true,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: true\nReceived: false\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ampliadas.test.cjs:24:824\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-987 · firma no válida que YA estaba asignada antes del arreglo con nombre invisible asignada a empresa: el certificado nuevo no sale con esa firma&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;con nombre invisible asignada a empresa: el certificado nuevo no sale con esa firma&quot;,
+          &quot;startAt&quot;: 1798046080942
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · límites de texto en el pie del PDF&quot;
+          ],
+          &quot;duration&quot;: 5553,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [
+            {
+              &quot;matcherResult&quot;: {
+                &quot;actual&quot;: &quot;2&quot;,
+                &quot;expected&quot;: &quot;1&quot;,
+                &quot;message&quot;: &quot;expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;1\&quot;\nReceived: \&quot;2\&quot;&quot;,
+                &quot;name&quot;: &quot;toBe&quot;,
+                &quot;pass&quot;: false
+              }
+            }
+          ],
+          &quot;failureMessages&quot;: [
+            &quot;Error: expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\nExpected: \&quot;1\&quot;\nReceived: \&quot;2\&quot;\n    at Object.&lt;anonymous&gt; (C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\scripts\\hu56-r4\\qa_hu56_r4_ampliadas.test.cjs:27:579)\n    at processTicksAndRejections (node:internal&#x2F;process&#x2F;task_queues:104:5)&quot;
+          ],
+          &quot;fullName&quot;: &quot;CP-727 · límites de texto en el pie del PDF dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;title&quot;: &quot;dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto&quot;,
+          &quot;startAt&quot;: 1798046085328
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;CP-727 · límites de texto en el pie del PDF&quot;
+          ],
+          &quot;duration&quot;: 4559,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;CP-727 · límites de texto en el pie del PDF dos firmantes con nombres y cargos largos pero reales: una página&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 5,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;dos firmantes con nombres y cargos largos pero reales: una página&quot;,
+          &quot;startAt&quot;: 1798046090882
+        }
+      ],
+      &quot;numPassingTests&quot;: 18,
+      &quot;numFailingTests&quot;: 5,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;  ● CP-987 · firma no válida que YA estaba asignada antes del arreglo › en blanco asignada a curso: el certificado nuevo no sale con esa firma\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 22 |\u001b[39m describe(\u001b[32m&#39;CP-987 · firma no válida que YA estaba asignada antes del arreglo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 23 |\u001b[39m   \u001b[36mconst\u001b[39m casos\u001b[33m&#x3D;\u001b[39m[[\u001b[32m&#39;en blanco&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mvieja(\u001b[32m&#39;Blanca asignada &#39;\u001b[39m\u001b[33m+\u001b[39mrun\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m blanca())]\u001b[33m,\u001b[39m[\u001b[32m&#39;con nombre invisible&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mvieja(\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))]]\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [que\u001b[33m,\u001b[39mcrear] \u001b[36mof\u001b[39m casos) test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;curso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;empresa&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]])(que\u001b[33m+\u001b[39m\u001b[32m&#39; asignada a %s: el certificado nuevo no sale con esa firma&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(d\u001b[33m,\u001b[39mcurso)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m i\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m crear()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(curso\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m407\u001b[39m)\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmas_capacitacion(empresa_id,capacitacion_id,firma_id,orden) values($1,$2,$3,1)&#39;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m407\u001b[39m)\u001b[33m,\u001b[39mi])\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmantes_certificado(id,empresa_id,orden,firma_id,actualizado_por_id) values(gen_random_uuid(),$1,1,$2,$3)&#39;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m100\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {cert\u001b[33m,\u001b[39mpdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(curso\u001b[33m,\u001b[39m\u001b[32m&#x60;cp987-${que.split(&#39; &#39;).pop()}-${d}&#x60;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39mcert\u001b[33m.\u001b[39mfirmas\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m ok\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m x \u001b[36mof\u001b[39m f)ok\u001b[33m.\u001b[39mpush(\u001b[33m!\u001b[39m\u001b[33m!\u001b[39mx\u001b[33m.\u001b[39mnombre\u001b[33m.\u001b[39mreplace(\u001b[35m&#x2F;[\\u200b]&#x2F;g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m)\u001b[33m.\u001b[39mtrim()\u001b[33m&amp;&amp;\u001b[39m\u001b[36mawait\u001b[39m conTrazo(x\u001b[33m.\u001b[39mimagenUrl))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(que\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;· firmas en el certificado&#39;\u001b[39m\u001b[33m,\u001b[39mf\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;· válidas&#39;\u001b[39m\u001b[33m,\u001b[39mok\u001b[33m,\u001b[39m\u001b[32m&#39;· texto:&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m200\u001b[39m))\u001b[33m;\u001b[39mexpect(ok\u001b[33m.\u001b[39mevery(\u001b[33mBoolean\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · límites de texto en el pie del PDF&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(b)\u001b[33m&#x3D;&gt;\u001b[39m(b\u001b[33m+\u001b[39m\u001b[32m&#39; &#39;\u001b[39m)\u001b[33m.\u001b[39mrepeat(\u001b[35m30\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m149\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Maximiliana Fernández&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Superintendente de Seguridad&#39;\u001b[39m))\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Bartolomé Quispe&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Gerente de Operaciones&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m,\u001b[39mb]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {pdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-limite-150&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pag\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;child_process&#39;\u001b[39m)\u001b[33m.\u001b[39mexecFileSync(\u001b[32m&#39;pdfinfo&#39;\u001b[39m\u001b[33m,\u001b[39m[pdf\u001b[33m.\u001b[39marchivo]\u001b[33m,\u001b[39m{encoding\u001b[33m:\u001b[39m\u001b[32m&#39;utf8&#39;\u001b[39m})\u001b[33m.\u001b[39mmatch(\u001b[35m&#x2F;Pages:\\s+(\\d+)&#x2F;\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;páginas&#39;\u001b[39m\u001b[33m,\u001b[39mpag\u001b[33m,\u001b[39m\u001b[32m&#39;imágenes&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mimagenes)\u001b[33m;\u001b[39mexpect(pag)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;1&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(pdf\u001b[33m.\u001b[39mimagenes)\u001b[33m.\u001b[39mtoBe(\u001b[35m3\u001b[39m)})\u001b[0m\n\n      at qa_hu56_r4_ampliadas.test.cjs:24:824\n\n  ● CP-987 · firma no válida que YA estaba asignada antes del arreglo › en blanco asignada a empresa: el certificado nuevo no sale con esa firma\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 22 |\u001b[39m describe(\u001b[32m&#39;CP-987 · firma no válida que YA estaba asignada antes del arreglo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 23 |\u001b[39m   \u001b[36mconst\u001b[39m casos\u001b[33m&#x3D;\u001b[39m[[\u001b[32m&#39;en blanco&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mvieja(\u001b[32m&#39;Blanca asignada &#39;\u001b[39m\u001b[33m+\u001b[39mrun\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m blanca())]\u001b[33m,\u001b[39m[\u001b[32m&#39;con nombre invisible&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mvieja(\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))]]\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [que\u001b[33m,\u001b[39mcrear] \u001b[36mof\u001b[39m casos) test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;curso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;empresa&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]])(que\u001b[33m+\u001b[39m\u001b[32m&#39; asignada a %s: el certificado nuevo no sale con esa firma&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(d\u001b[33m,\u001b[39mcurso)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m i\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m crear()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(curso\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m407\u001b[39m)\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmas_capacitacion(empresa_id,capacitacion_id,firma_id,orden) values($1,$2,$3,1)&#39;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m407\u001b[39m)\u001b[33m,\u001b[39mi])\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmantes_certificado(id,empresa_id,orden,firma_id,actualizado_por_id) values(gen_random_uuid(),$1,1,$2,$3)&#39;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m100\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {cert\u001b[33m,\u001b[39mpdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(curso\u001b[33m,\u001b[39m\u001b[32m&#x60;cp987-${que.split(&#39; &#39;).pop()}-${d}&#x60;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39mcert\u001b[33m.\u001b[39mfirmas\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m ok\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m x \u001b[36mof\u001b[39m f)ok\u001b[33m.\u001b[39mpush(\u001b[33m!\u001b[39m\u001b[33m!\u001b[39mx\u001b[33m.\u001b[39mnombre\u001b[33m.\u001b[39mreplace(\u001b[35m&#x2F;[\\u200b]&#x2F;g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m)\u001b[33m.\u001b[39mtrim()\u001b[33m&amp;&amp;\u001b[39m\u001b[36mawait\u001b[39m conTrazo(x\u001b[33m.\u001b[39mimagenUrl))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(que\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;· firmas en el certificado&#39;\u001b[39m\u001b[33m,\u001b[39mf\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;· válidas&#39;\u001b[39m\u001b[33m,\u001b[39mok\u001b[33m,\u001b[39m\u001b[32m&#39;· texto:&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m200\u001b[39m))\u001b[33m;\u001b[39mexpect(ok\u001b[33m.\u001b[39mevery(\u001b[33mBoolean\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · límites de texto en el pie del PDF&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(b)\u001b[33m&#x3D;&gt;\u001b[39m(b\u001b[33m+\u001b[39m\u001b[32m&#39; &#39;\u001b[39m)\u001b[33m.\u001b[39mrepeat(\u001b[35m30\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m149\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Maximiliana Fernández&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Superintendente de Seguridad&#39;\u001b[39m))\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Bartolomé Quispe&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Gerente de Operaciones&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m,\u001b[39mb]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {pdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-limite-150&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pag\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;child_process&#39;\u001b[39m)\u001b[33m.\u001b[39mexecFileSync(\u001b[32m&#39;pdfinfo&#39;\u001b[39m\u001b[33m,\u001b[39m[pdf\u001b[33m.\u001b[39marchivo]\u001b[33m,\u001b[39m{encoding\u001b[33m:\u001b[39m\u001b[32m&#39;utf8&#39;\u001b[39m})\u001b[33m.\u001b[39mmatch(\u001b[35m&#x2F;Pages:\\s+(\\d+)&#x2F;\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;páginas&#39;\u001b[39m\u001b[33m,\u001b[39mpag\u001b[33m,\u001b[39m\u001b[32m&#39;imágenes&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mimagenes)\u001b[33m;\u001b[39mexpect(pag)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;1&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(pdf\u001b[33m.\u001b[39mimagenes)\u001b[33m.\u001b[39mtoBe(\u001b[35m3\u001b[39m)})\u001b[0m\n\n      at qa_hu56_r4_ampliadas.test.cjs:24:824\n\n  ● CP-987 · firma no válida que YA estaba asignada antes del arreglo › con nombre invisible asignada a curso: el certificado nuevo no sale con esa firma\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 22 |\u001b[39m describe(\u001b[32m&#39;CP-987 · firma no válida que YA estaba asignada antes del arreglo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 23 |\u001b[39m   \u001b[36mconst\u001b[39m casos\u001b[33m&#x3D;\u001b[39m[[\u001b[32m&#39;en blanco&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mvieja(\u001b[32m&#39;Blanca asignada &#39;\u001b[39m\u001b[33m+\u001b[39mrun\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m blanca())]\u001b[33m,\u001b[39m[\u001b[32m&#39;con nombre invisible&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mvieja(\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))]]\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [que\u001b[33m,\u001b[39mcrear] \u001b[36mof\u001b[39m casos) test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;curso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;empresa&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]])(que\u001b[33m+\u001b[39m\u001b[32m&#39; asignada a %s: el certificado nuevo no sale con esa firma&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(d\u001b[33m,\u001b[39mcurso)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m i\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m crear()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(curso\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m407\u001b[39m)\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmas_capacitacion(empresa_id,capacitacion_id,firma_id,orden) values($1,$2,$3,1)&#39;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m407\u001b[39m)\u001b[33m,\u001b[39mi])\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmantes_certificado(id,empresa_id,orden,firma_id,actualizado_por_id) values(gen_random_uuid(),$1,1,$2,$3)&#39;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m100\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {cert\u001b[33m,\u001b[39mpdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(curso\u001b[33m,\u001b[39m\u001b[32m&#x60;cp987-${que.split(&#39; &#39;).pop()}-${d}&#x60;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39mcert\u001b[33m.\u001b[39mfirmas\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m ok\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m x \u001b[36mof\u001b[39m f)ok\u001b[33m.\u001b[39mpush(\u001b[33m!\u001b[39m\u001b[33m!\u001b[39mx\u001b[33m.\u001b[39mnombre\u001b[33m.\u001b[39mreplace(\u001b[35m&#x2F;[\\u200b]&#x2F;g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m)\u001b[33m.\u001b[39mtrim()\u001b[33m&amp;&amp;\u001b[39m\u001b[36mawait\u001b[39m conTrazo(x\u001b[33m.\u001b[39mimagenUrl))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(que\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;· firmas en el certificado&#39;\u001b[39m\u001b[33m,\u001b[39mf\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;· válidas&#39;\u001b[39m\u001b[33m,\u001b[39mok\u001b[33m,\u001b[39m\u001b[32m&#39;· texto:&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m200\u001b[39m))\u001b[33m;\u001b[39mexpect(ok\u001b[33m.\u001b[39mevery(\u001b[33mBoolean\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · límites de texto en el pie del PDF&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(b)\u001b[33m&#x3D;&gt;\u001b[39m(b\u001b[33m+\u001b[39m\u001b[32m&#39; &#39;\u001b[39m)\u001b[33m.\u001b[39mrepeat(\u001b[35m30\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m149\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Maximiliana Fernández&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Superintendente de Seguridad&#39;\u001b[39m))\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Bartolomé Quispe&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Gerente de Operaciones&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m,\u001b[39mb]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {pdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-limite-150&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pag\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;child_process&#39;\u001b[39m)\u001b[33m.\u001b[39mexecFileSync(\u001b[32m&#39;pdfinfo&#39;\u001b[39m\u001b[33m,\u001b[39m[pdf\u001b[33m.\u001b[39marchivo]\u001b[33m,\u001b[39m{encoding\u001b[33m:\u001b[39m\u001b[32m&#39;utf8&#39;\u001b[39m})\u001b[33m.\u001b[39mmatch(\u001b[35m&#x2F;Pages:\\s+(\\d+)&#x2F;\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;páginas&#39;\u001b[39m\u001b[33m,\u001b[39mpag\u001b[33m,\u001b[39m\u001b[32m&#39;imágenes&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mimagenes)\u001b[33m;\u001b[39mexpect(pag)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;1&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(pdf\u001b[33m.\u001b[39mimagenes)\u001b[33m.\u001b[39mtoBe(\u001b[35m3\u001b[39m)})\u001b[0m\n\n      at qa_hu56_r4_ampliadas.test.cjs:24:824\n\n  ● CP-987 · firma no válida que YA estaba asignada antes del arreglo › con nombre invisible asignada a empresa: el certificado nuevo no sale con esa firma\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: true\n    Received: false\n\n    \u001b[0m \u001b[90m 22 |\u001b[39m describe(\u001b[32m&#39;CP-987 · firma no válida que YA estaba asignada antes del arreglo&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 23 |\u001b[39m   \u001b[36mconst\u001b[39m casos\u001b[33m&#x3D;\u001b[39m[[\u001b[32m&#39;en blanco&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mvieja(\u001b[32m&#39;Blanca asignada &#39;\u001b[39m\u001b[33m+\u001b[39mrun\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m blanca())]\u001b[33m,\u001b[39m[\u001b[32m&#39;con nombre invisible&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39mvieja(\u001b[32m&#39;\\u200b\\u200b&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39mtrazo(\u001b[32m&#39;Inv&#39;\u001b[39m))]]\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 24 |\u001b[39m   \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m [que\u001b[33m,\u001b[39mcrear] \u001b[36mof\u001b[39m casos) test\u001b[33m.\u001b[39meach([[\u001b[32m&#39;curso&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m]\u001b[33m,\u001b[39m[\u001b[32m&#39;empresa&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m403\u001b[39m]])(que\u001b[33m+\u001b[39m\u001b[32m&#39; asignada a %s: el certificado nuevo no sale con esa firma&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m(d\u001b[33m,\u001b[39mcurso)\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m i\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m crear()\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(curso\u001b[33m&#x3D;&#x3D;&#x3D;\u001b[39m\u001b[35m407\u001b[39m)\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmas_capacitacion(empresa_id,capacitacion_id,firma_id,orden) values($1,$2,$3,1)&#39;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m407\u001b[39m)\u001b[33m,\u001b[39mi])\u001b[33m;\u001b[39m\u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39msql(\u001b[32m&#39;insert into firmantes_certificado(id,empresa_id,orden,firma_id,actualizado_por_id) values(gen_random_uuid(),$1,1,$2,$3)&#39;\u001b[39m\u001b[33m,\u001b[39m[\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mi\u001b[33m,\u001b[39m\u001b[33mL\u001b[39m\u001b[33m.\u001b[39mid(\u001b[35m100\u001b[39m)])\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {cert\u001b[33m,\u001b[39mpdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(curso\u001b[33m,\u001b[39m\u001b[32m&#x60;cp987-${que.split(&#39; &#39;).pop()}-${d}&#x60;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m&#x3D;\u001b[39mcert\u001b[33m.\u001b[39mfirmas\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m ok\u001b[33m&#x3D;\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m x \u001b[36mof\u001b[39m f)ok\u001b[33m.\u001b[39mpush(\u001b[33m!\u001b[39m\u001b[33m!\u001b[39mx\u001b[33m.\u001b[39mnombre\u001b[33m.\u001b[39mreplace(\u001b[35m&#x2F;[\\u200b]&#x2F;g\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;&#39;\u001b[39m)\u001b[33m.\u001b[39mtrim()\u001b[33m&amp;&amp;\u001b[39m\u001b[36mawait\u001b[39m conTrazo(x\u001b[33m.\u001b[39mimagenUrl))\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(que\u001b[33m,\u001b[39md\u001b[33m,\u001b[39m\u001b[32m&#39;· firmas en el certificado&#39;\u001b[39m\u001b[33m,\u001b[39mf\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\u001b[32m&#39;· válidas&#39;\u001b[39m\u001b[33m,\u001b[39mok\u001b[33m,\u001b[39m\u001b[32m&#39;· texto:&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mtexto\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m200\u001b[39m))\u001b[33m;\u001b[39mexpect(ok\u001b[33m.\u001b[39mevery(\u001b[33mBoolean\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · límites de texto en el pie del PDF&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n     \u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(b)\u001b[33m&#x3D;&gt;\u001b[39m(b\u001b[33m+\u001b[39m\u001b[32m&#39; &#39;\u001b[39m)\u001b[33m.\u001b[39mrepeat(\u001b[35m30\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m149\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Maximiliana Fernández&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Superintendente de Seguridad&#39;\u001b[39m))\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Bartolomé Quispe&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Gerente de Operaciones&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m,\u001b[39mb]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {pdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-limite-150&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pag\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;child_process&#39;\u001b[39m)\u001b[33m.\u001b[39mexecFileSync(\u001b[32m&#39;pdfinfo&#39;\u001b[39m\u001b[33m,\u001b[39m[pdf\u001b[33m.\u001b[39marchivo]\u001b[33m,\u001b[39m{encoding\u001b[33m:\u001b[39m\u001b[32m&#39;utf8&#39;\u001b[39m})\u001b[33m.\u001b[39mmatch(\u001b[35m&#x2F;Pages:\\s+(\\d+)&#x2F;\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;páginas&#39;\u001b[39m\u001b[33m,\u001b[39mpag\u001b[33m,\u001b[39m\u001b[32m&#39;imágenes&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mimagenes)\u001b[33m;\u001b[39mexpect(pag)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;1&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(pdf\u001b[33m.\u001b[39mimagenes)\u001b[33m.\u001b[39mtoBe(\u001b[35m3\u001b[39m)})\u001b[0m\n\n      at qa_hu56_r4_ampliadas.test.cjs:24:824\n\n  ● CP-727 · límites de texto en el pie del PDF › dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto\n\n    expect(received).toBe(expected) &#x2F;&#x2F; Object.is equality\n\n    Expected: \&quot;1\&quot;\n    Received: \&quot;2\&quot;\n\n    \u001b[0m \u001b[90m 25 |\u001b[39m })\n     \u001b[90m 26 |\u001b[39m describe(\u001b[32m&#39;CP-727 · límites de texto en el pie del PDF&#39;\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\n    \u001b[31m\u001b[1m&gt;\u001b[22m\u001b[39m\u001b[90m 27 |\u001b[39m   test(\u001b[32m&#39;dos firmantes con nombre y cargo de 150 caracteres: una página y todo el texto&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m l\u001b[33m&#x3D;\u001b[39m(b)\u001b[33m&#x3D;&gt;\u001b[39m(b\u001b[33m+\u001b[39m\u001b[32m&#39; &#39;\u001b[39m)\u001b[33m.\u001b[39mrepeat(\u001b[35m30\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m149\u001b[39m)\u001b[33m+\u001b[39m\u001b[32m&#39;X&#39;\u001b[39m\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Maximiliana Fernández&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Superintendente de Seguridad&#39;\u001b[39m))\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(l(\u001b[32m&#39;Bartolomé Quispe&#39;\u001b[39m)\u001b[33m,\u001b[39ml(\u001b[32m&#39;Gerente de Operaciones&#39;\u001b[39m))\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m,\u001b[39mb]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {pdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-limite-150&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pag\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;child_process&#39;\u001b[39m)\u001b[33m.\u001b[39mexecFileSync(\u001b[32m&#39;pdfinfo&#39;\u001b[39m\u001b[33m,\u001b[39m[pdf\u001b[33m.\u001b[39marchivo]\u001b[33m,\u001b[39m{encoding\u001b[33m:\u001b[39m\u001b[32m&#39;utf8&#39;\u001b[39m})\u001b[33m.\u001b[39mmatch(\u001b[35m&#x2F;Pages:\\s+(\\d+)&#x2F;\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;páginas&#39;\u001b[39m\u001b[33m,\u001b[39mpag\u001b[33m,\u001b[39m\u001b[32m&#39;imágenes&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mimagenes)\u001b[33m;\u001b[39mexpect(pag)\u001b[33m.\u001b[39mtoBe(\u001b[32m&#39;1&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect(pdf\u001b[33m.\u001b[39mimagenes)\u001b[33m.\u001b[39mtoBe(\u001b[35m3\u001b[39m)})\n     \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 28 |\u001b[39m   test(\u001b[32m&#39;dos firmantes con nombres y cargos largos pero reales: una página&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m&#x3D;&gt;\u001b[39m{\u001b[36mconst\u001b[39m a\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Ing. María Fernanda de los Ángeles Quispe Huamán&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Jefa de Seguridad, Salud Ocupacional y Medio Ambiente&#39;\u001b[39m)\u001b[33m,\u001b[39mb\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m alta(\u001b[32m&#39;Dr. José Bartolomé Íñigo Vargas Machuca Ñahui&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;Gerente Corporativo de Operaciones Mina y Planta&#39;\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m \u001b[33mL\u001b[39m\u001b[33m.\u001b[39masignar(\u001b[33mA\u001b[39m\u001b[33m,\u001b[39m\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m[a\u001b[33m,\u001b[39mb]))\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m {pdf}\u001b[33m&#x3D;\u001b[39m\u001b[36mawait\u001b[39m emitir(\u001b[35m407\u001b[39m\u001b[33m,\u001b[39m\u001b[32m&#39;cp727-largo-real&#39;\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m pag\u001b[33m&#x3D;\u001b[39mrequire(\u001b[32m&#39;child_process&#39;\u001b[39m)\u001b[33m.\u001b[39mexecFileSync(\u001b[32m&#39;pdfinfo&#39;\u001b[39m\u001b[33m,\u001b[39m[pdf\u001b[33m.\u001b[39marchivo]\u001b[33m,\u001b[39m{encoding\u001b[33m:\u001b[39m\u001b[32m&#39;utf8&#39;\u001b[39m})\u001b[33m.\u001b[39mmatch(\u001b[35m&#x2F;Pages:\\s+(\\d+)&#x2F;\u001b[39m)[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m&#39;largo real · páginas&#39;\u001b[39m\u001b[33m,\u001b[39mpag\u001b[33m,\u001b[39m\u001b[32m&#39;imágenes&#39;\u001b[39m\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mimagenes)\u001b[33m;\u001b[39mexpect([pag\u001b[33m,\u001b[39mpdf\u001b[33m.\u001b[39mimagenes])\u001b[33m.\u001b[39mtoEqual([\u001b[32m&#39;1&#39;\u001b[39m\u001b[33m,\u001b[39m\u001b[35m3\u001b[39m])})\n     \u001b[90m 29 |\u001b[39m })\n     \u001b[90m 30 |\u001b[39m\u001b[0m\n\n      at Object.&lt;anonymous&gt; (qa_hu56_r4_ampliadas.test.cjs:27:579)\n&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798046056398,
+        &quot;end&quot;: 1798046095455
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
