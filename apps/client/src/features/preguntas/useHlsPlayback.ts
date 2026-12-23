@@ -1,16 +1,23 @@
 import { useEffect, useState, type RefObject } from 'react'
 import type Hls from 'hls.js'
 
-/** Reproduce HLS de forma nativa cuando existe y con hls.js en otros navegadores. */
+export type HlsPlaybackState = {
+  error: string
+  reintentar: () => void
+}
+
+/** Prioriza hls.js para aplicar ABR bajo demanda y usa HLS nativo solo como fallback. */
 export function useHlsPlayback(
   ref: RefObject<HTMLVideoElement | null>,
   url: string | null,
   tipo: string | null,
-) {
+): HlsPlaybackState {
   const [error, setError] = useState('')
+  const [intento, setIntento] = useState(0)
 
   useEffect(() => {
     const video = ref.current
+    let activo = true
     setError('')
     if (!video || !url || !tipo) return
 
@@ -22,43 +29,58 @@ export function useHlsPlayback(
       }
     }
 
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = url
-      const recuperar = () => {
-        if (!activo || !navigator.onLine) return
-        video.src = url
-        void video.play().catch(() => undefined)
-      }
-      const esperando = () => {
-        if (navigator.onLine) window.setTimeout(recuperar, 8_000)
-      }
-      video.addEventListener('online', recuperar)
-      video.addEventListener('waiting', esperando)
-      window.addEventListener('online', recuperar)
-      return () => {
-        video.removeEventListener('online', recuperar)
-        video.removeEventListener('waiting', esperando)
-        window.removeEventListener('online', recuperar)
-        video.removeAttribute('src')
-        video.load()
-      }
-    }
-
-    let activo = true
     let hls: Hls | undefined
     let recuperarConexion: (() => void) | undefined
+    let corteRecuperacion: number | undefined
+    let reconexion: number | undefined
+
+    const intentarRecuperarNativo = () => {
+      if (!activo || !navigator.onLine) return
+      video.load()
+      void video.play().catch(() => undefined)
+    }
+
+    const recuperarDespuesDeCorte = () => {
+      if (!activo || !navigator.onLine) return
+      window.clearTimeout(corteRecuperacion)
+      corteRecuperacion = window.setTimeout(() => {
+        if (!activo || !navigator.onLine) return
+        if (hls) hls.startLoad(-1)
+        else intentarRecuperarNativo()
+        corteRecuperacion = window.setTimeout(() => {
+          if (activo && video.readyState < 2)
+            setError('La reproducción se detuvo. Reintenta cargar el video.')
+        }, 10_000)
+      }, 8_000)
+    }
+
     void import('hls.js')
       .then(({ default: HlsPlayer }) => {
         if (!activo) return
         if (!HlsPlayer.isSupported()) {
-          setError('Este navegador no admite la reproducción HLS.')
+          if (!video.canPlayType('application/vnd.apple.mpegurl')) {
+            setError('Este navegador no admite la reproducción HLS.')
+            return
+          }
+          video.src = url
+          video.addEventListener('waiting', recuperarDespuesDeCorte)
+          video.addEventListener('stalled', recuperarDespuesDeCorte)
+          video.addEventListener('online', intentarRecuperarNativo)
+          window.addEventListener('online', intentarRecuperarNativo)
+          recuperarConexion = intentarRecuperarNativo
           return
         }
         hls = new HlsPlayer({
           startLevel: 0,
+          startPosition: -1,
+          autoStartLoad: true,
+          capLevelToPlayerSize: true,
           abrEwmaDefaultEstimate: 400_000,
           abrEwmaFastLive: 3,
           abrEwmaSlowLive: 9,
+          abrBandWidthFactor: 0.6,
+          abrBandWidthUpFactor: 0.15,
+          maxStarvationDelay: 4,
           maxBufferLength: 30,
           backBufferLength: 30,
           maxLoadingDelay: 4,
@@ -67,15 +89,22 @@ export function useHlsPlayback(
           if (data.fatal) {
             if (data.type === HlsPlayer.ErrorTypes.NETWORK_ERROR) {
               setError('')
-              hls?.startLoad()
-              window.setTimeout(() => {
-                if (activo && hls) hls.startLoad(-1)
+              hls?.startLoad(-1)
+              window.clearTimeout(reconexion)
+              reconexion = window.setTimeout(() => {
+                if (!activo || !hls) return
+                hls.startLoad(-1)
+                if (data.details) setError('')
               }, 8_000)
               return
             }
             if (data.type === HlsPlayer.ErrorTypes.MEDIA_ERROR) {
               setError('')
-              hls?.recoverMediaError()
+              try {
+                hls?.recoverMediaError()
+              } catch {
+                setError('No se pudo recuperar la reproducción. Reintenta cargar el video.')
+              }
               return
             }
             setError('No se pudo reproducir el video. Comprueba tu conexión y vuelve a intentarlo.')
@@ -88,16 +117,23 @@ export function useHlsPlayback(
         window.addEventListener('online', recuperarConexion)
         hls.loadSource(url)
         hls.attachMedia(video)
+        video.addEventListener('waiting', recuperarDespuesDeCorte)
+        video.addEventListener('stalled', recuperarDespuesDeCorte)
       })
       .catch(() => {
         if (activo) setError('No se pudo cargar el reproductor HLS.')
       })
     return () => {
       activo = false
+      window.clearTimeout(corteRecuperacion)
+      window.clearTimeout(reconexion)
       if (recuperarConexion) window.removeEventListener('online', recuperarConexion)
+      video.removeEventListener('waiting', recuperarDespuesDeCorte)
+      video.removeEventListener('stalled', recuperarDespuesDeCorte)
+      video.removeEventListener('online', intentarRecuperarNativo)
       hls?.destroy()
     }
-  }, [ref, url, tipo])
+  }, [ref, url, tipo, intento])
 
-  return error
+  return { error, reintentar: () => setIntento((valor) => valor + 1) }
 }

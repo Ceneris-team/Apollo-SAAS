@@ -397,8 +397,10 @@ export class MaterialesService {
 
   async reintentarVideo(s: UsuarioSesion, cursoId: string, id: string) {
     const m = await this.material(s, cursoId, id);
+    if (m.videoEstado === 'LISTO')
+      return publico(await this.db.materialCapacitacion.findUniqueOrThrow({ where: { id } }));
     if (m.videoEstado !== 'ERROR')
-      throw new ConflictException('La conversión de video no está en error.');
+      throw new ConflictException('La conversión de video no está en error ni terminada.');
     if (m.estado !== 'LISTO' || !['mp4', 'mov'].includes(m.extension))
       throw new ConflictException('El video todavía no está listo para volver a procesarse.');
     await this.db.materialCapacitacion.updateMany({

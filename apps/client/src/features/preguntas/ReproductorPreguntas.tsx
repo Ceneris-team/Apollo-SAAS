@@ -32,7 +32,7 @@ export function ReproductorPreguntas({
 }) {
   const { video, error } = useVideoCapsula(cursoId, capsulaId)
   const ref = useRef<HTMLVideoElement>(null)
-  const errorReproduccion = useHlsPlayback(
+  const reproduccion = useHlsPlayback(
     ref,
     video?.estado === 'LISTO' ? video.url : null,
     video?.estado === 'LISTO' ? video.tipo : null,
@@ -110,10 +110,13 @@ export function ReproductorPreguntas({
           </div>
         )}
       </div>
-      {errorReproduccion && (
-        <p role="alert" className="text-sm text-ds-danger">
-          {errorReproduccion}
-        </p>
+      {reproduccion.error && (
+        <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-ds-danger">
+          <span>{reproduccion.error}</span>
+          <button type="button" className="curso-boton" onClick={reproduccion.reintentar}>
+            Reintentar video
+          </button>
+        </div>
       )}
       {pregunta && (
         <TarjetaPregunta

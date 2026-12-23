@@ -19,7 +19,9 @@ vi.mock('../../preguntas/useVideoConPreguntas', () => ({
     error: '',
   }),
 }))
-vi.mock('../../preguntas/useHlsPlayback', () => ({ useHlsPlayback: () => '' }))
+vi.mock('../../preguntas/useHlsPlayback', () => ({
+  useHlsPlayback: () => ({ error: '', reintentar: vi.fn() }),
+}))
 const preguntaActiva = { activa: null as unknown }
 vi.mock('./usePreguntasVideo', () => ({
   usePreguntasVideo: () => ({

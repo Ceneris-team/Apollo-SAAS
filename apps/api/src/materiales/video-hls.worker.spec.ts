@@ -1,10 +1,25 @@
 import {
+  conversionExcedioLimite,
   claveAudioTranscripcion,
   grupoAudioTranscripcion,
   rendicionesParaFuente,
 } from './video-hls.worker';
 
 describe('HT-12: rendiciones HLS', () => {
+  it('DEF-192: no marca error mientras el trabajo terminó aunque pasaran 30 minutos', () => {
+    const procesandoDesde = new Date('2026-12-21T12:00:00Z');
+    expect(
+      conversionExcedioLimite('FINISHED', procesandoDesde, Date.parse('2026-12-21T12:31:00Z')),
+    ).toBe(false);
+  });
+
+  it('DEF-192: sí marca error si el trabajo sigue en progreso después de 30 minutos', () => {
+    const procesandoDesde = new Date('2026-12-21T12:00:00Z');
+    expect(
+      conversionExcedioLimite('IN_PROGRESS', procesandoDesde, Date.parse('2026-12-21T12:31:00Z')),
+    ).toBe(true);
+  });
+
   it('genera tres perfiles adaptativos y limita el tamaño al video original', () => {
     const rendiciones = rendicionesParaFuente(640, 360);
 

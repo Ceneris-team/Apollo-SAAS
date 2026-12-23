@@ -50,7 +50,7 @@ export function PanelFuentePregunta({
   const videoCapsulaId = fuente?.tipo === 'VIDEO' ? (fuente.capsula?.id ?? null) : null
   const { video, error: errorVideo } = useVideoCapsula(cursoId, videoCapsulaId)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const errorHls = useHlsPlayback(
+  const reproduccion = useHlsPlayback(
     videoRef,
     video?.estado === 'LISTO' ? video.url : null,
     video?.estado === 'LISTO' ? video.tipo : null,
@@ -155,7 +155,7 @@ export function PanelFuentePregunta({
             </div>
           ) : (
             <div className="flex aspect-video w-full items-center justify-center rounded-[14px] bg-white/10 px-4 text-center text-xs text-[var(--strong-muted)]">
-              {errorVideo || errorHls || 'Cargando fragmento de video…'}
+              {errorVideo || reproduccion.error || 'Cargando fragmento de video…'}
             </div>
           )}
 
