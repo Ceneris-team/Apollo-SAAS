@@ -207,7 +207,7 @@ describe('APO-384: validar una propuesta por HTTP con el worker local y Prisma',
       .send({ ...juego, assets: { [espacio.id]: '/fotos/demo.png' } })
       .expect(200);
     expect((await api.get(lista).set('Cookie', cookie).expect(200)).body.imagenes).toEqual([
-      { ...fila, completada: true },
+      { ...fila, completada: true, imagenUrl: '/fotos/demo.png' },
     ]);
     expect(
       await db!.withTenantContext(empresaId, false, () =>

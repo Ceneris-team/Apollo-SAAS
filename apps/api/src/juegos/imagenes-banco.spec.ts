@@ -1,0 +1,191 @@
+import { BadRequestException, PayloadTooLargeException } from '@nestjs/common';
+import sharp from 'sharp';
+import {
+  IMAGEN_JUEGO_ALTO,
+  IMAGEN_JUEGO_ANCHO,
+  MAX_IMAGEN_JUEGO_BYTES,
+  MSJ_IMAGEN_FORMATO,
+  MSJ_IMAGEN_INVALIDA,
+  MSJ_IMAGEN_MUY_GRANDE,
+  MSJ_RECORTE_INVALIDO,
+  parsearRecorteOpcional,
+  procesarImagenJuego,
+  sanitizarNombreArchivo,
+} from './imagenes-banco';
+import { ImagenJuegoSubidaFilter, traducirErrorSubidaImagen } from './imagen-juego-subida.filter';
+
+async function crearImagen(
+  formato: 'jpeg' | 'png' | 'webp' | 'gif',
+  width: number,
+  height: number,
+  color = { r: 30, g: 120, b: 200 },
+) {
+  const base = sharp({
+    create: { width, height, channels: 3, background: color },
+  });
+  if (formato === 'jpeg') return base.jpeg().toBuffer();
+  if (formato === 'png') return base.png().toBuffer();
+  if (formato === 'webp') return base.webp().toBuffer();
+  return base.gif().toBuffer();
+}
+
+describe('HU-31 · procesamiento y validación de imágenes del banco', () => {
+  it.each(['jpeg', 'png', 'webp'] as const)(
+    'optimiza imágenes %s a WebP uniforme 960×720',
+    async (formato) => {
+      const buffer = await crearImagen(formato, 1200, 900);
+      const resultado = await procesarImagenJuego({
+        buffer,
+        originalname: `foto.${formato}`,
+      });
+
+      expect(resultado.formato).toBe('webp');
+      expect(resultado.ancho).toBe(IMAGEN_JUEGO_ANCHO);
+      expect(resultado.alto).toBe(IMAGEN_JUEGO_ALTO);
+      expect(resultado.bytes).toBe(resultado.contenido.length);
+      expect(resultado.sha256).toMatch(/^[a-f0-9]{64}$/);
+
+      const meta = await sharp(Buffer.from(resultado.contenido)).metadata();
+      expect(meta.format).toBe('webp');
+      expect(meta.width).toBe(IMAGEN_JUEGO_ANCHO);
+      expect(meta.height).toBe(IMAGEN_JUEGO_ALTO);
+    },
+  );
+
+  it('recorta automáticamente imágenes panorámicas y verticales a proporción 4:3 (960×720)', async () => {
+    const panoramica = await crearImagen('png', 1600, 400);
+    const vertical = await crearImagen('jpeg', 400, 1200);
+
+    const r1 = await procesarImagenJuego({ buffer: panoramica, originalname: 'panoramica.png' });
+    const r2 = await procesarImagenJuego({ buffer: vertical, originalname: 'vertical.jpg' });
+
+    expect([r1.ancho, r1.alto]).toEqual([IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO]);
+    expect([r2.ancho, r2.alto]).toEqual([IMAGEN_JUEGO_ANCHO, IMAGEN_JUEGO_ALTO]);
+  });
+
+  it('aplica recorte manual cuando se envían coordenadas normalizadas válidas', async () => {
+    // Imagen 200x100: mitad izquierda roja, mitad derecha azul.
+    const roja = await sharp({
+      create: { width: 100, height: 100, channels: 3, background: { r: 240, g: 10, b: 10 } },
+    })
+      .png()
+      .toBuffer();
+    const azul = await sharp({
+      create: { width: 100, height: 100, channels: 3, background: { r: 10, g: 10, b: 240 } },
+    })
+      .png()
+      .toBuffer();
+    const combinada = await sharp({
+      create: { width: 200, height: 100, channels: 3, background: { r: 0, g: 0, b: 0 } },
+    })
+      .composite([
+        { input: roja, left: 0, top: 0 },
+        { input: azul, left: 100, top: 0 },
+      ])
+      .png()
+      .toBuffer();
+
+    const recorte = parsearRecorteOpcional({ x: '0.5', y: '0', ancho: '0.5', alto: '1' });
+    const resultado = await procesarImagenJuego(
+      { buffer: combinada, originalname: 'dos-colores.png' },
+      recorte,
+    );
+
+    const { channels } = await sharp(Buffer.from(resultado.contenido)).stats();
+    // Al recortar la mitad derecha (azul), el canal azul domina claramente sobre el rojo.
+    expect(channels[2].mean).toBeGreaterThan(200);
+    expect(channels[0].mean).toBeLessThan(40);
+  });
+
+  it('rechaza GIF, contenido corrupto, vacío o mayor a 10 MB con mensajes en español', async () => {
+    const gif = await crearImagen('gif', 100, 100);
+    await expect(procesarImagenJuego({ buffer: gif, originalname: 'anim.gif' })).rejects.toThrow(
+      MSJ_IMAGEN_FORMATO,
+    );
+
+    await expect(
+      procesarImagenJuego({ buffer: Buffer.from('no-es-imagen'), originalname: 'roto.jpg' }),
+    ).rejects.toThrow(MSJ_IMAGEN_INVALIDA);
+
+    await expect(
+      procesarImagenJuego({ buffer: Buffer.alloc(0), originalname: 'vacio.png' }),
+    ).rejects.toThrow(MSJ_IMAGEN_INVALIDA);
+
+    const enorme = Buffer.alloc(MAX_IMAGEN_JUEGO_BYTES + 1);
+    await expect(
+      procesarImagenJuego({ buffer: enorme, originalname: 'enorme.jpg' }),
+    ).rejects.toThrow(MSJ_IMAGEN_MUY_GRANDE);
+  });
+
+  it('valida coordenadas opcionales de recorte y sanitiza nombres de archivo', () => {
+    expect(parsearRecorteOpcional(undefined)).toBeUndefined();
+    expect(parsearRecorteOpcional({})).toBeUndefined();
+    expect(parsearRecorteOpcional({ x: 0.1, y: 0.2, ancho: 0.5, alto: 0.5 })).toEqual({
+      x: 0.1,
+      y: 0.2,
+      ancho: 0.5,
+      alto: 0.5,
+    });
+    expect(() => parsearRecorteOpcional({ x: 0.1, y: 0.2 })).toThrow(MSJ_RECORTE_INVALIDO);
+    expect(() => parsearRecorteOpcional({ x: 0.8, y: 0, ancho: 0.5, alto: 0.5 })).toThrow(
+      MSJ_RECORTE_INVALIDO,
+    );
+    expect(() => parsearRecorteOpcional({ x: -0.1, y: 0, ancho: 0.5, alto: 0.5 })).toThrow(
+      MSJ_RECORTE_INVALIDO,
+    );
+
+    expect(sanitizarNombreArchivo('C:\\fakepath\\foto\u0000equipo.png')).toBe('fotoequipo.png');
+    expect(sanitizarNombreArchivo('')).toBe('imagen.webp');
+  });
+
+  it('traduce al español los errores 413 y 400 de Multer y conserva los BadRequest propios', () => {
+    expect(traducirErrorSubidaImagen('Too many fields')).toBe(
+      'Se enviaron demasiados campos en la solicitud.',
+    );
+    expect(traducirErrorSubidaImagen('Too many files')).toBe(
+      'Solo puedes subir una imagen a la vez.',
+    );
+    expect(traducirErrorSubidaImagen('Unexpected field')).toBe(
+      'El archivo enviado no corresponde al campo esperado.',
+    );
+    expect(traducirErrorSubidaImagen('Multipart: Unexpected end of form')).toBe(
+      'El formulario enviado está incompleto o tiene un formato inválido.',
+    );
+
+    const filtro = new ImagenJuegoSubidaFilter();
+    const json = jest.fn();
+    const status = jest.fn().mockReturnValue({ json });
+    const host = {
+      switchToHttp: () => ({ getResponse: () => ({ status }) }),
+    } as never;
+
+    filtro.catch(new PayloadTooLargeException('File too large'), host);
+    expect(status).toHaveBeenCalledWith(413);
+    expect(json).toHaveBeenCalledWith({
+      statusCode: 413,
+      message: MSJ_IMAGEN_MUY_GRANDE,
+      error: 'Payload Too Large',
+    });
+
+    status.mockClear();
+    json.mockClear();
+    filtro.catch(new BadRequestException('Too many fields'), host);
+    expect(status).toHaveBeenCalledWith(400);
+    expect(json).toHaveBeenCalledWith(
+      expect.objectContaining({
+        statusCode: 400,
+        message: 'Se enviaron demasiados campos en la solicitud.',
+      }),
+    );
+
+    status.mockClear();
+    json.mockClear();
+    filtro.catch(new BadRequestException('Selecciona una imagen JPG, PNG o WebP.'), host);
+    expect(status).toHaveBeenCalledWith(400);
+    expect(json).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: 'Selecciona una imagen JPG, PNG o WebP.',
+      }),
+    );
+  });
+});
