@@ -254,6 +254,34 @@ test.each([
   expect(onComplete).toHaveBeenCalledExactlyOnceWith([{ itemId: 'paso', opcionId: 'b' }])
 })
 
+test('DEF-189: muestra la consecuencia de la opción elegida en el escenario', async () => {
+  render(
+    <GameEngine
+      onComplete={vi.fn()}
+      payload={{
+        templateId: 'decision_scenario',
+        version: '1.1',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'a', texto: 'Detener', consecuencia: 'Se evita la exposición.' },
+            { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+          ],
+          items: [
+            {
+              id: 'situacion',
+              texto: 'Hay un peligro activo.',
+              opcionesIds: ['a', 'b'],
+            },
+          ],
+        },
+      }}
+    />,
+  )
+  fireEvent.click(screen.getByRole('radio', { name: 'Detener' }))
+  expect(screen.getByRole('status').textContent).toContain('Se evita la exposición.')
+})
+
 test('muestra solo los errores devueltos con su respuesta y explicación', () => {
   const privado = normalizeEvaluationContent({
     type: 'ordenar',
