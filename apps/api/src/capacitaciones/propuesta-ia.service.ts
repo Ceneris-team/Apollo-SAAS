@@ -26,12 +26,14 @@ import { JobsService } from '../jobs/jobs.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { ContenidoIaService } from './contenido-ia.service';
 import { salidaEjemplo } from './propuesta-ia.ejemplos';
+import { randomUUID } from 'node:crypto';
 
 export const GENERAR_EXAMEN = 'GENERAR_EXAMEN';
 const PREVIA_IA = 'PREVIA_PROPUESTA_IA';
 const payloadSchema = z.object({
   tema: z.string().min(1).max(1000),
   json: z.string().min(1).max(100_000),
+  propuestaId: z.string().uuid().optional(),
   origen: z.enum(['IA', 'EJEMPLO']).default('IA'),
   usuarioId: z.string().uuid(),
   empresaId: z.string().uuid(),
@@ -82,8 +84,13 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
   async vistaPrevia(sesion: UsuarioSesion, tema: string) {
     const empresaId = sesion.empresaId;
     if (!empresaId) throw new NotFoundException('No se encontró la empresa.');
-    return this.ia.previsualizarPropuesta(empresaId, sesion.id, tema, (json) =>
-      this.registrarPrevia(empresaId, sesion.id, tema, json, 'IA'),
+    const propuestaId = randomUUID();
+    return this.ia.previsualizarPropuesta(
+      empresaId,
+      sesion.id,
+      tema,
+      (json) => this.registrarPrevia(empresaId, sesion.id, tema, json, 'IA', propuestaId),
+      propuestaId,
     );
   }
 
@@ -113,6 +120,7 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
     tema: string,
     json: string,
     origen: 'IA' | 'EJEMPLO',
+    propuestaId?: string,
   ) {
     const { id } = await this.db.trabajoAsync.create({
       data: {
@@ -124,6 +132,7 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
           origen,
           empresaId,
           usuarioId,
+          propuestaId,
           transporte: this.usaSqs ? 'sqs' : 'local',
         },
       },
@@ -244,16 +253,29 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
       ?.errores.map(({ ruta, mensaje }) => `${ruta}: ${mensaje}`)
       .join('\n');
     const correcciones = [errores ?? trabajo.mensaje, instrucciones].filter(Boolean).join('\n');
+    const registro = await this.db.trabajoAsync.findFirst({
+      where: { ...this.alcancePrevia(sesion, id), tipo: GENERAR_EXAMEN },
+      select: { payload: true },
+    });
+    const propuestaId = payloadSchema.safeParse(registro?.payload).data?.propuestaId;
     const json = await this.ia.corregirPropuesta(
       sesion.empresaId!,
       sesion.id,
       trabajo.tema,
       trabajo.json,
       correcciones,
+      propuestaId,
     );
     if (!json.trim() || json.length > 100_000)
       throw new BadRequestException('La IA no devolvió una propuesta utilizable.');
-    return this.registrarPrevia(sesion.empresaId!, sesion.id, trabajo.tema, json, 'IA');
+    return this.registrarPrevia(
+      sesion.empresaId!,
+      sesion.id,
+      trabajo.tema,
+      json,
+      'IA',
+      propuestaId,
+    );
   }
 
   async tomarTrabajoLocal() {
@@ -335,7 +357,7 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
       );
       return;
     }
-    const { empresaId, usuarioId, tema, json, origen } = entrada.data;
+    const { empresaId, usuarioId, tema, json, origen, propuestaId } = entrada.data;
     let ultimaSalida = json;
     if (!(await paso({ paso: 'VALIDANDO', informe })).count) return;
     let propuesta: PropuestaCursoIa;
@@ -353,6 +375,7 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
               tema,
               json,
               correcciones,
+              propuestaId,
             );
             return ultimaSalida;
           } catch {
@@ -411,6 +434,12 @@ export class PropuestaIaService implements OnModuleInit, OnModuleDestroy {
         const cursoId = autor
           ? await this.guardarBorrador(tx, empresaId, usuarioId, propuesta)
           : undefined;
+        if (cursoId && propuestaId) {
+          await tx.usoIaModelo.updateMany({
+            where: { empresaId, propuestaId, usuarioId },
+            data: { capacitacionId: cursoId },
+          });
+        }
         const resultado: Resultado = cursoId
           ? { paso: 'COMPLETO', cursoId, informe }
           : {
