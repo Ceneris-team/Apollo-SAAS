@@ -26,6 +26,7 @@ function escenario(ejemplo: EjemploPropuestaIa) {
     capacitacion: { create: jest.fn().mockResolvedValue({ id: 'curso' }) },
     capsula: { createMany: jest.fn(), create: jest.fn() },
     pregunta: { createMany: jest.fn() },
+    usoIaModelo: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
   };
   const db = {
     trabajoAsync: {
@@ -35,6 +36,7 @@ function escenario(ejemplo: EjemploPropuestaIa) {
         payload: {
           tema: 'Control de riesgos',
           json,
+          propuestaId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00003',
           transporte: 'local',
           usuarioId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00001',
           empresaId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00002',
@@ -88,7 +90,16 @@ test('el worker guarda cápsula, pregunta y revisión de juego cuando la correcc
     'Control de riesgos',
     json,
     expect.stringContaining('capsulas.0.questions.0.correctOptionIds.0'),
+    'c56e98ad-a2ce-4aed-bdd3-8ac7dab00003',
   );
+  expect(tx.usoIaModelo.updateMany).toHaveBeenCalledWith({
+    where: {
+      empresaId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00002',
+      propuestaId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00003',
+      usuarioId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00001',
+    },
+    data: { capacitacionId: 'curso' },
+  });
   expect(tx.trabajoAsync.update).toHaveBeenCalledWith(
     expect.objectContaining({
       data: expect.objectContaining({
@@ -158,6 +169,7 @@ test('permite revisar y corregir la última salida fallida sin crear el curso', 
       transporte: 'local',
       usuarioId: sesion.id,
       empresaId: sesion.empresaId,
+      propuestaId: 'c56e98ad-a2ce-4aed-bdd3-8ac7dab00003',
     },
   } as never);
   expect(await servicio.estado(sesion, 'fallida')).toMatchObject({
@@ -174,6 +186,7 @@ test('permite revisar y corregir la última salida fallida sin crear el curso', 
     'Control de riesgos',
     ultimaSalida,
     expect.stringContaining('ficha: Completa la ficha\nAjusta el objetivo'),
+    'c56e98ad-a2ce-4aed-bdd3-8ac7dab00003',
   );
   expect(tx.capacitacion.create).not.toHaveBeenCalled();
   db.trabajoAsync.findFirst.mockResolvedValueOnce(null);
