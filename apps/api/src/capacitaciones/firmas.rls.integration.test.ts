@@ -387,6 +387,28 @@ describe('HU-56 · Catálogo y asignación de firmantes por HTTP', () => {
       .expect(200);
   });
 
+  it('DEF-201: traduce los errores de nombre y cargo que exceden el límite multipart', async () => {
+    const admin = await ingresar();
+    const { body: firma } = await publicarFirma(admin, 'Firma válida DEF-201').expect(201);
+    const ruta = rutasFirmas + '/' + firma.id;
+    const { body: catalogo } = await admin.get(rutasFirmas).expect(200);
+    const { body: imagenOriginal } = await admin.get(ruta + '/imagen').expect(200);
+    const demasiadoLargo = 'a'.repeat(1024 * 1024 + 1);
+
+    for (const peticion of [() => admin.post(rutasFirmas), () => admin.patch(ruta)]) {
+      for (const campo of ['nombre', 'cargo']) {
+        const { body } = await peticion()
+          .field('nombre', campo === 'nombre' ? demasiadoLargo : 'Otro firmante')
+          .field('cargo', campo === 'cargo' ? demasiadoLargo : 'Dirección')
+          .attach('imagen', imagen, 'firma.jpg')
+          .expect(400);
+        expect(body.message).toBe('El contenido de uno de los campos es demasiado largo.');
+      }
+    }
+    expect((await admin.get(rutasFirmas).expect(200)).body).toEqual(catalogo);
+    expect((await admin.get(ruta + '/imagen').expect(200)).body).toEqual(imagenOriginal);
+  });
+
   it('DEF-199: rechaza texto invisible al crear o editar y conserva texto legible con tildes', async () => {
     const admin = await ingresar();
     for (const texto of ['\u200b', ' \u2060\u3164 ', '\u2800']) {
