@@ -1,7 +1,11 @@
 import { z } from 'zod'
 import { IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
 import { ElementoJuegoSchema, IconoJuegoSchema } from './iconos.js'
-import { gameContractSchema, gameTemplateKey } from './gameContract.schema.js'
+import {
+  espaciosImagenPublicos,
+  gameContractSchema,
+  gameTemplateKey,
+} from './gameContract.schema.js'
 import type { GameContract } from './gameContract.schema.js'
 import { scoreGame } from './score.js'
 import {
@@ -117,12 +121,13 @@ export const orderGame = {
       const primero = ordenados.shift()
       if (primero) ordenados.push(primero)
     }
+    const espaciosPublicos = espaciosImagenPublicos(espaciosImagen, assets)
     return {
       templateId,
       version,
       config,
-      ...(assets ? { assets } : {}),
-      ...(espaciosImagen ? { espaciosImagen } : {}),
+      ...(assets && Object.keys(assets).length > 0 ? { assets } : {}),
+      ...(espaciosPublicos ? { espaciosImagen: espaciosPublicos } : {}),
       data: {
         steps: ordenados,
       },

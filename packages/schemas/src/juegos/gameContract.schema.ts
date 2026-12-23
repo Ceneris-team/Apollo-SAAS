@@ -70,6 +70,17 @@ export function validarEspaciosImagenPendientes(
   })
 }
 
+export function espaciosImagenPublicos(
+  espaciosImagen: GameContract['espaciosImagen'],
+  assets: GameContract['assets'],
+) {
+  if (!espaciosImagen?.length) return undefined
+  const resueltos = espaciosImagen.filter(
+    ({ id, soloTexto }) => (!!assets && Object.hasOwn(assets, id)) || soloTexto === true,
+  )
+  return resueltos.length > 0 ? resueltos : undefined
+}
+
 export function gameTemplateKey({ templateId, version }: GameTemplateReference) {
   return `${templateId}:${version}`
 }
