@@ -9,14 +9,12 @@ import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/commo
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { esFalloInesperado, reportarError } from '../observabilidad/reportar';
-import { motivoSeguro } from './errores';
 import { MAX_CARACTERES_TRANSCRIPCION, MAX_SEGMENTOS_TRANSCRIPCION } from './transcripcion.dto';
 import type { Prisma } from '../generated/prisma/client';
 
 const LEASE_MS = 60_000;
 const REINTENTO_MS = 30_000;
 const MAX_INTENTOS = 3;
-const MAX_PROCESAMIENTO_MS = 30 * 60_000;
 const MAX_BYTES_TRANSCRIPCION = 5_000_000;
 const MAX_CARACTERES_SEGMENTO = 2_000;
 const PAUSA_FRASE_SEGUNDOS = 1.5;
@@ -55,6 +53,7 @@ export function segmentosDeTranscripcion(
   ) {
     throw new Error('Amazon Transcribe devolvió un resultado inválido.');
   }
+
   const items = (archivo as ArchivoTranscripcion).results?.items;
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error('El video no contiene palabras reconocibles para transcribir.');
@@ -135,6 +134,25 @@ export function segmentosDeTranscripcion(
     throw new Error('Amazon Transcribe devolvió una cantidad inválida de frases.');
   }
   return segmentos;
+}
+
+export function motivoTranscripcionSeguro(error: unknown) {
+  const nombre = (error as { name?: string })?.name;
+  if (nombre === 'AccessDenied' || nombre === 'CredentialsProviderError')
+    return 'No se pudo acceder al audio. Verifica el almacenamiento y reintenta.';
+  if (nombre === 'NoSuchBucket')
+    return 'No está disponible el archivo de audio. Vuelve a subir el video y reintenta.';
+  if (nombre === 'UnsupportedMediaFormat' || nombre === 'UnsupportedMedia')
+    return 'El formato del video no es compatible con la transcripción. Convierte el archivo a MP4 o MP3 y vuelve a subirlo.';
+  if (nombre === 'BadRequestException')
+    return 'No se pudo iniciar la transcripción. Revisa el video y vuelve a intentarlo.';
+  if (nombre === 'TranscribeJobFailed')
+    return 'Amazon Transcribe no pudo leer el video. Revisa que tenga voz y vuelve a intentar.';
+  if (nombre === 'NotFoundException')
+    return 'El trabajo de transcripción aún no está disponible. Espera el reintento automático.';
+  if (nombre === 'TranscribeQueryTimeout')
+    return 'La consulta tardó más de lo esperado. Se reintentará automáticamente.';
+  return 'No se pudo completar la transcripción. Revisa el video y vuelve a intentarlo.';
 }
 
 function esNoEncontrado(error: unknown) {
@@ -255,26 +273,6 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
 
       const mio = { id: material.id, transcripcionLeaseToken: token };
       try {
-        if (
-          material.transcripcionEstado === 'PROCESANDO' &&
-          material.transcripcionProcesandoDesde &&
-          Date.now() - material.transcripcionProcesandoDesde.getTime() >= MAX_PROCESAMIENTO_MS
-        ) {
-          await this.plataforma(() =>
-            this.db.materialCapacitacion.updateMany({
-              where: mio,
-              data: {
-                transcripcionEstado: 'ERROR',
-                transcripcionMotivo: 'La transcripción tardó demasiado. Reintenta el proceso.',
-                transcripcionJobName: null,
-                transcripcionProcesandoDesde: null,
-                transcripcionLeaseHasta: null,
-                transcripcionLeaseToken: null,
-              },
-            }),
-          );
-          return;
-        }
         await this.procesar(material, mio);
       } catch (error) {
         if (esFalloInesperado(error)) {
@@ -285,46 +283,27 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
           });
         }
         if (error instanceof FalloConsultaTranscripcion) {
-          const intentos = material.transcripcionIntentos + 1;
-          const agotados = intentos >= MAX_INTENTOS;
           const conservarTrabajo = Boolean(error.jobName);
-          const motivo = motivoSeguro(
-            error,
-            'No se pudo consultar la transcripción. Reintenta; si persiste, contacta al administrador.',
-            'La consulta de transcripción excedió el tiempo o los recursos disponibles.',
+          const motivo = motivoTranscripcionSeguro(
+            Object.assign(new Error('Consulta temporal'), { name: 'TranscribeQueryTimeout' }),
           );
           await this.plataforma(() =>
             this.db.materialCapacitacion.updateMany({
               where: mio,
               data: {
-                transcripcionEstado: agotados
-                  ? 'ERROR'
-                  : conservarTrabajo
-                    ? 'PROCESANDO'
-                    : 'PENDIENTE',
-                transcripcionMotivo: agotados ? motivo : null,
-                transcripcionJobName: agotados ? null : error.jobName,
-                ...(!conservarTrabajo ? { transcripcionProcesandoDesde: null } : {}),
-                transcripcionIntentos: intentos,
-                transcripcionLeaseHasta: agotados ? null : new Date(Date.now() + REINTENTO_MS),
+                transcripcionEstado: conservarTrabajo ? 'PROCESANDO' : 'PENDIENTE',
+                transcripcionMotivo: motivo,
+                transcripcionJobName: error.jobName,
+                transcripcionLeaseHasta: new Date(Date.now() + REINTENTO_MS),
                 transcripcionLeaseToken: null,
               },
             }),
           );
-          if (agotados) {
-            this.logger.error(
-              `Amazon Transcribe agotó intentos de consulta para material ${material.id}.`,
-            );
-          }
           return;
         }
         const intentos =
           material.transcripcionIntentos + (material.transcripcionEstado === 'PENDIENTE' ? 1 : 0);
-        const motivo = motivoSeguro(
-          error,
-          'No se pudo transcribir el video. Reintenta; si persiste, contacta al administrador.',
-          'La transcripción excedió el tiempo o los recursos disponibles.',
-        );
+        const motivo = motivoTranscripcionSeguro(error);
         await this.plataforma(() =>
           this.db.materialCapacitacion.updateMany({
             where: mio,
@@ -444,11 +423,7 @@ export class TranscripcionWorker implements OnModuleInit, OnModuleDestroy {
     if (!trabajo) throw new Error('Amazon Transcribe no devolvió el trabajo solicitado.');
     if (trabajo.TranscriptionJobStatus === 'FAILED') {
       const agotados = intentos >= MAX_INTENTOS;
-      const motivo = motivoSeguro(
-        { name: 'TranscribeJobFailed' },
-        'La transcripción falló tras varios intentos. Reintenta o contacta al administrador.',
-        'La transcripción excedió el tiempo o los recursos disponibles.',
-      );
+      const motivo = motivoTranscripcionSeguro({ name: 'TranscribeJobFailed' });
       await this.plataforma(() =>
         this.db.materialCapacitacion.updateMany({
           where: mio,
