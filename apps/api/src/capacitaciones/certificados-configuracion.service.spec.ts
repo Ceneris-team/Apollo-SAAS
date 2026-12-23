@@ -2,6 +2,7 @@ import { BadRequestException, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
+import sharp from 'sharp';
 import type { UsuarioSesion } from '../auth/decoradores';
 import type { PrismaService } from '../prisma/prisma.service';
 import { traducirErrorSubidaFirma } from '../certificados/firma-tamano.filter';
@@ -38,10 +39,18 @@ test('rechaza la tercera firma por el endpoint y en el servicio', async () => {
 });
 
 test('guarda dos firmas reutilizables de la empresa en el orden elegido', async () => {
+  const imagen = await sharp(Buffer.from([255, 255, 255, 0, 0, 0]), {
+    raw: { width: 2, height: 1, channels: 3 },
+  })
+    .png()
+    .toBuffer();
   const tx = {
     $queryRaw: jest.fn().mockResolvedValue([{ fechaLimite: null }]),
     firmaCertificado: {
-      findMany: jest.fn().mockResolvedValue([{ cargo: 'Gerencia' }, { cargo: 'Dirección' }]),
+      findMany: jest.fn().mockResolvedValue([
+        { nombre: 'Ana', cargo: 'Gerencia', imagen },
+        { nombre: 'Carlos', cargo: 'Dirección', imagen },
+      ]),
     },
     capacitacion: { update: jest.fn() },
     firmaCapacitacion: { deleteMany: jest.fn(), createMany: jest.fn() },
@@ -57,7 +66,7 @@ test('guarda dos firmas reutilizables de la empresa en el orden elegido', async 
   );
   expect(tx.firmaCertificado.findMany).toHaveBeenCalledWith({
     where: { empresaId: sesion.empresaId, id: { in: datos.firmaIds }, imagen: { not: null } },
-    select: { cargo: true },
+    select: { nombre: true, cargo: true, imagen: true },
   });
   expect(tx.firmaCapacitacion.createMany).toHaveBeenCalledWith({
     data: datos.firmaIds.map((firmaId, i) => ({

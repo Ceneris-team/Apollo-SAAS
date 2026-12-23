@@ -115,7 +115,7 @@ describe('HU-57 imágenes del certificado (APO-262)', () => {
 });
 
 describe('HU-56 firmantes predeterminados del catálogo', () => {
-  function preparar(firmas: { cargo: string }[] = []) {
+  function preparar(firmas: { nombre: string; cargo: string; imagen: Uint8Array }[] = []) {
     const tx = {
       $executeRaw: jest.fn(),
       firmaCertificado: { findMany: jest.fn().mockResolvedValue(firmas) },
@@ -130,7 +130,15 @@ describe('HU-56 firmantes predeterminados del catálogo', () => {
 
   it('reemplaza la lista y numera el orden según la posición', async () => {
     const firmaIds = [randomUUID(), randomUUID()];
-    const { tx, servicio } = preparar([{ cargo: 'Gerente SSOMA' }, { cargo: 'Jefa de seguridad' }]);
+    const imagen = await sharp(Buffer.from([255, 255, 255, 0, 0, 0]), {
+      raw: { width: 2, height: 1, channels: 3 },
+    })
+      .png()
+      .toBuffer();
+    const { tx, servicio } = preparar([
+      { nombre: 'Carlos', cargo: 'Gerente SSOMA', imagen },
+      { nombre: 'Ana', cargo: 'Jefa de seguridad', imagen },
+    ]);
     await expect(servicio.guardarFirmantes(admin, { firmaIds })).resolves.toEqual({
       firmaIds,
       maximo: 2,
@@ -138,7 +146,7 @@ describe('HU-56 firmantes predeterminados del catálogo', () => {
     expect(tx.$executeRaw).toHaveBeenCalledTimes(1);
     expect(tx.firmaCertificado.findMany).toHaveBeenCalledWith({
       where: { empresaId: 'empresa', id: { in: firmaIds }, imagen: { not: null } },
-      select: { cargo: true },
+      select: { nombre: true, cargo: true, imagen: true },
     });
     expect(tx.firmanteCertificado.deleteMany).toHaveBeenCalledWith({
       where: { empresaId: 'empresa' },
@@ -175,7 +183,7 @@ describe('HU-56 firmantes predeterminados del catálogo', () => {
     await expect(servicio.guardarFirmantes(admin, { firmaIds: [uno] })).rejects.toThrow(
       'cargo e imagen',
     );
-    tx.firmaCertificado.findMany.mockResolvedValue([{ cargo: '  ' }]);
+    tx.firmaCertificado.findMany.mockResolvedValue([{ nombre: 'Ana', cargo: '  ' }]);
     await expect(servicio.guardarFirmantes(admin, { firmaIds: [uno] })).rejects.toThrow(
       'cargo e imagen',
     );

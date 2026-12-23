@@ -18,6 +18,22 @@ export const MSJ_LOGO_NO_DISPONIBLE =
 const FIRMA_ANCHO = 900;
 const FIRMA_ALTO = 300;
 
+export async function firmaTieneTrazoVisible(png: Uint8Array | null) {
+  if (!png?.length) return false;
+  try {
+    const visible = await sharp(Buffer.from(png), {
+      limitInputPixels: 8_000_000,
+      failOn: 'warning',
+    })
+      .flatten({ background: 'white' })
+      .toBuffer();
+    const { channels } = await sharp(visible).stats();
+    return channels.some(({ min, max }) => max - min >= 16);
+  } catch {
+    return false;
+  }
+}
+
 /** URL del logo (HT-08: `/api/uploads/logos/<archivo>`) → ruta en disco, sin salir de LOGOS_DIR. */
 export function rutaLogo(logoUrl: string) {
   return rutaLogoArchivo(logoUrl);

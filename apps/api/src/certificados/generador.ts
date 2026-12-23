@@ -208,6 +208,9 @@ export class GeneradorCertificados implements OnModuleInit, OnModuleDestroy {
             firmas: firmasPdf.map((firma) => ({
               nombre: firma.nombre,
               cargo: firma.cargo,
+              imagenDataUrl: firma.imagenPng
+                ? `data:image/png;base64,${Buffer.from(firma.imagenPng).toString('base64')}`
+                : undefined,
             })),
           })
         : await renderCertificadoPdf(datosPlantilla);

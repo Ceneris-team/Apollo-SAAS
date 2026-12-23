@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
+import { limpiarMotivoRechazoIdentidad } from '@apollo/schemas'
 import { Button } from '../../shared/components/ui/Button'
 import { Alerta, Field } from '../../shared/components/ui/Field'
 import { Modal } from '../../shared/components/ui/Modal'
@@ -33,12 +34,15 @@ export function FirmaModal({ edicion, onCerrar, onGuardar }: FirmaModalProps) {
     const nombreLimpio = nombre.trim()
     const cargoLimpio = cargo.trim()
     const faltaImagen = !archivo && (!firma || firma.sinImagen)
-    setErrorNombre(nombreLimpio ? undefined : 'Ingresa el nombre del firmante.')
-    setErrorCargo(cargoLimpio ? undefined : 'Ingresa el cargo del firmante.')
+    const visible = /[\p{L}\p{N}\p{P}\p{S}]/u
+    const nombreValido = visible.test(limpiarMotivoRechazoIdentidad(nombreLimpio))
+    const cargoValido = visible.test(limpiarMotivoRechazoIdentidad(cargoLimpio))
+    setErrorNombre(nombreValido ? undefined : 'Ingresa el nombre del firmante.')
+    setErrorCargo(cargoValido ? undefined : 'Ingresa el cargo del firmante.')
     if (faltaImagen && !errorImagen) setErrorImagen('Adjunta la imagen de la firma.')
-    if (!nombreLimpio) nombreRef.current?.focus()
-    else if (!cargoLimpio) cargoRef.current?.focus()
-    if (!nombreLimpio || !cargoLimpio || errorImagen || faltaImagen) return
+    if (!nombreValido) nombreRef.current?.focus()
+    else if (!cargoValido) cargoRef.current?.focus()
+    if (!nombreValido || !cargoValido || errorImagen || faltaImagen) return
 
     const datos = { nombre: nombreLimpio, cargo: cargoLimpio }
     setErrorEnvio(undefined)
