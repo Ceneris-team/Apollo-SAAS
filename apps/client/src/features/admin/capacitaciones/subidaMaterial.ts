@@ -1,4 +1,5 @@
 import { apiFetch } from '../../../shared/lib/sesion'
+import { tomarPrecargaApi } from '../../../shared/lib/precargaApi'
 import type { MaterialDto } from '@apollo/shared/src/dtos/material.dto'
 
 /** Igual que CODIGO_LIMITE_ALCANZADO de la API (HU-03). */
@@ -21,13 +22,17 @@ export async function materialApi<T>(
   body?: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
-  const response = await apiFetch(url, {
-    method,
-    signal,
-    ...(body !== undefined
-      ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
-      : {}),
-  })
+  // DEF-183: si la app ya lanzó esta consulta al arrancar, se aprovecha su respuesta.
+  const precargada = method === 'GET' && body === undefined ? tomarPrecargaApi(url) : undefined
+  const response =
+    (await precargada?.catch(() => undefined)) ??
+    (await apiFetch(url, {
+      method,
+      signal,
+      ...(body !== undefined
+        ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+        : {}),
+    }))
   const data = await response.json().catch(() => null)
   if (!response.ok)
     throw new ErrorApi(

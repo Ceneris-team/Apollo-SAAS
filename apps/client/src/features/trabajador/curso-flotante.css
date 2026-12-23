@@ -251,6 +251,41 @@
   .curso-contenido > header .curso-etiqueta {
     display: none;
   }
+
+  /*
+   * DEF-160 (ronda 5): en horizontal el cromo de la ventana se llevaba casi todo el
+   * alto (el encabezado, el título de la sección y el pie sumaban 165 px de 359) y
+   * la diapositiva quedaba debajo de lo visible. Con el visor delante se deja lo
+   * imprescindible: el título de la cápsula ya se ve en la barra del propio visor y
+   * el avance, en el índice y en el pie.
+   */
+  .curso-contenido:has(.visor-diapositivas) > .curso-etiqueta {
+    display: none;
+  }
+
+  /* El subtítulo de la ventana y el tamaño del título ceden su espacio. */
+  .curso-flotante:has(.visor-diapositivas) > :first-child h2 {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .curso-flotante:has(.visor-diapositivas) > :first-child p {
+    display: none;
+  }
+
+  /* Del encabezado de la sección quedan los botones (expandir, tema). */
+  .curso-contenido:has(.visor-diapositivas) > header > div:first-child {
+    display: none;
+  }
+
+  /* El pie en una sola fila: la barra de progreso se repite en el índice. */
+  .curso-flotante:has(.visor-diapositivas) .curso-progreso {
+    display: none;
+  }
+
+  .curso-contenido:has(.visor-diapositivas) > * + * {
+    margin-top: 0.4rem;
+  }
 }
 
 .curso-flotante.curso-flotante-expandido {

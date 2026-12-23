@@ -70,18 +70,27 @@ test('DEF-42: ampliada no usa la tolerancia: con 5120 disponible no muestra la d
   assert.equal(z.elegirAncho(455, 1.25, 5, false, [480, 1280, 2560]), 2560)
 })
 
-test('DEF-42: en pantallas de alta densidad se puede ampliar al menos al 200 %', () => {
-  // Laptop 1440×900 ×2 a pantalla completa: diapositiva de ~1422 px CSS.
-  assert.ok(z.zoomMaximo(1422, 2, 5120) >= 2)
-  // Monitor 2560×1440 ×1,5: diapositiva de ~1600 px CSS.
-  assert.ok(z.zoomMaximo(1600, 1.5, 5120) >= 2)
-  // Laptop retina en el curso (escenario más angosto): más del 200 %.
+test('DEF-42 (ronda 5): en el tope hay un píxel de imagen por píxel físico', () => {
+  // Relación = píxeles de imagen / píxeles físicos que ocupa en el tope. QA pide ≥ 0,98.
+  const relacion = (anchoBase, dpr, imagen) =>
+    imagen / (anchoBase * dpr * z.zoomMaximo(anchoBase, dpr, imagen))
+  // Laptop 1440×900 ×2 a pantalla completa: diapositiva de ~1422 px CSS (antes 0,93).
+  assert.ok(relacion(1422, 2, 5120) >= 0.98)
+  // Monitor 2560×1440 ×1,5: diapositiva de ~1600 px CSS (antes 0,90).
+  assert.ok(relacion(1600, 1.5, 5120) >= 0.98)
+  // Monitor denso del reporte: ~2343 px CSS a ×1,5 (antes 0,90).
+  assert.ok(relacion(2343, 1.5, 5120) >= 0.98)
+  // Celular 375 ×3: también en el tope (antes 0,90).
+  assert.ok(relacion(340, 3, 5120) >= 0.98)
+  // Y se sigue pudiendo ampliar de verdad en pantallas densas.
+  assert.ok(z.zoomMaximo(1422, 2, 5120) > 1.75)
+  assert.ok(z.zoomMaximo(1600, 1.5, 5120) > 2)
   assert.ok(z.zoomMaximo(1100, 2, 5120) > 2)
 })
 
 test('DEF-17 sigue: el tope es lo que la imagen muestra nítido, nunca más', () => {
   // PC 1920 ×1 con la imagen de 2560 (render anterior): manda el nítido, no un 200 % fijo.
-  assert.ok(Math.abs(z.zoomMaximo(1700, 1, 2560, 2560) - 2560 / (1700 * 0.9)) < 1e-9)
+  assert.ok(Math.abs(z.zoomMaximo(1700, 1, 2560, 2560) - 2560 / 1700) < 1e-9)
   // Por encima del 200 % manda el nítido: con 5120 en un escenario angosto, más zoom…
   assert.ok(z.zoomMaximo(1100, 2, 5120) > 2)
   // …y a igual densidad, un escenario más ancho da menos.
@@ -95,7 +104,8 @@ test('DEF-42/DEF-184 (CP-822): el visor no amplía estirando la imagen', () => {
   // Con la de 5120 amplía, pero solo hasta donde sigue nítida (no hasta el 200 %).
   const denso = z.zoomMaximo(2343, 1.5, 5120)
   assert.ok(denso > z.ZOOM_MIN && denso < 2)
-  assert.ok(denso * 2343 * 1.5 * 0.9 <= 5120 + 1e-9)
+  // En el tope la imagen cubre los píxeles físicos, nunca menos (DEF-42 ronda 5).
+  assert.ok(denso * 2343 * 1.5 <= 5120 + 1e-9)
   // DEF-184: en ese mismo monitor un render anterior (2560) ya no se estira al doble.
   assert.equal(z.zoomMaximo(2343, 1.5, 2560, 2560), z.ZOOM_MIN)
   assert.equal(z.zoomMaximo(1900, 2, 2560, 2560), z.ZOOM_MIN)

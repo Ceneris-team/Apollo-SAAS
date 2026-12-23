@@ -10,10 +10,12 @@ import { aplicarTema } from './shared/lib/tema'
 import { ErrorInesperado } from './shared/components/ErrorInesperado'
 // Fuentes servidas desde el propio bundle (sin dependencias remotas): Plus Jakarta Sans
 // (variable) para toda la interfaz e Inter como respaldo.
+// DEF-183: de Inter solo el subconjunto latino. Los de cirílico, griego y vietnamita no
+// se usan en la interfaz y sus @font-face engordaban el CSS que bloquea el primer pintado.
 import '@fontsource-variable/plus-jakarta-sans'
-import '@fontsource/inter/400.css'
-import '@fontsource/inter/500.css'
-import '@fontsource/inter/600.css'
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-500.css'
+import '@fontsource/inter/latin-600.css'
 import './index.css'
 
 // HT-08: el tema de la empresa se aplica antes del primer render (sin parpadeo).
