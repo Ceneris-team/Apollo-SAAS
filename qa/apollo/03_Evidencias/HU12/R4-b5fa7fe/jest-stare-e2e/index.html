@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>jest-stare!</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="css/diff2html.min.css" rel="stylesheet" type="text/css">
+    <link href="css/jest-stare.css" rel="stylesheet" type="text/css">
+    <script src="js/jquery.min.js"></script>
+    <script src="js/holder.js"></script>
+    <script src="js/diff2html.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/view.js"></script>
+</head>
+
+<body>
+    <header>
+        <!-- Fixed navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+            <a class="navbar-brand" id="navbar-title" href="#">jest-stare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home
+                            <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a id="coverage-link" class="nav-link disabled" href="#">Coverage</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-passoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-passoff-switch">
+                                <span class="pass off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-failoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-failoff-switch">
+                                <span class="fail off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-pendingoff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-pendingoff-switch">
+                                <span class="pending off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <div class="onoff-switch mr-sm-2 ml-sm-2">
+                            <input type="checkbox" name="off-switch" class="off-switch-checkbox" id="lab-todooff-switch" checked>
+                            <label class="onoff-switch-label" for="lab-todooff-switch">
+                                <span class="todo off-switch-inner"></span>
+                                <span class="off-switch-switch"></span>
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+                <!-- <form class="form-inline mt-2 mt-md-0">
+                    <input class="form-control mr-sm-2" type="text" placeholder="Search" aria-label="Search" disabled>
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" disabled>Search</button>
+                </form> -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Begin page content -->
+    <main role="main" class="container">
+
+        <h1 class="mt-5"></h1>
+
+        <!-- Three columns of text below the carousel -->
+        <div class="row">
+            <div class="col-lg-4">
+                <canvas id="test-suites-canvas" width="100" height="100"></canvas>
+                <h2>Test Suites</h2>
+                <div class="list-group">
+                    <p id="test-suites-results" class="list-group-item list-group-item-action">7 passed, 7 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4">
+                <canvas id="tests-canvas" width="100" height="100"></canvas>
+                <h2>Tests</h2>
+                <div class="list-group">
+                    <p id="tests-results" class="list-group-item list-group-item-action">47 passed, 47 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+            <div class="col-lg-4" id="snapshots-group">
+                <canvas id="snapshots-canvas" width="100" height="100"></canvas>
+                <h2>Snapshots</h2>
+                <div class="list-group">
+                    <p id="snapshots-results" class="list-group-item list-group-item-action">0 passed, 0 total</p>
+                </div>
+            </div>
+            <!-- /.col-lg-4 -->
+        </div>
+
+        <div id="loading-info" class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                aria-valuemax="100" style="width: 100%"></div>
+        </div>
+
+        <div class="d-none" id="test-summary"></div>
+        <div class="d-none" id="test-config">{
+  &quot;resultDir&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\03_Evidencias\\HU12\\R4-b5fa7fe\\jest-stare-e2e&#x2F;&quot;,
+  &quot;reportTitle&quot;: &quot;APO-58 · HU-12 · E2E · Ronda 4&quot;,
+  &quot;reportHeadline&quot;: &quot;APO-58 · HU-12 · E2E · Ronda 4&quot;,
+  &quot;resultHtml&quot;: &quot;index.html&quot;,
+  &quot;resultJson&quot;: &quot;jest-results.json&quot;
+}</div>
+        <div id="accordion">
+            <div class="d-none" id="test-results">{
+  &quot;numFailedTestSuites&quot;: 0,
+  &quot;numFailedTests&quot;: 0,
+  &quot;numPassedTestSuites&quot;: 7,
+  &quot;numPassedTests&quot;: 47,
+  &quot;numPendingTestSuites&quot;: 0,
+  &quot;numPendingTests&quot;: 0,
+  &quot;numRuntimeErrorTestSuites&quot;: 0,
+  &quot;numTodoTests&quot;: 0,
+  &quot;numTotalTestSuites&quot;: 7,
+  &quot;numTotalTests&quot;: 47,
+  &quot;openHandles&quot;: [],
+  &quot;snapshot&quot;: {
+    &quot;added&quot;: 0,
+    &quot;didUpdate&quot;: false,
+    &quot;failure&quot;: false,
+    &quot;filesAdded&quot;: 0,
+    &quot;filesRemoved&quot;: 0,
+    &quot;filesRemovedList&quot;: [],
+    &quot;filesUnmatched&quot;: 0,
+    &quot;filesUpdated&quot;: 0,
+    &quot;matched&quot;: 0,
+    &quot;total&quot;: 0,
+    &quot;unchecked&quot;: 0,
+    &quot;uncheckedKeysByFile&quot;: [],
+    &quot;unmatched&quot;: 0,
+    &quot;updated&quot;: 0
+  },
+  &quot;startTime&quot;: 1798063320260,
+  &quot;success&quot;: true,
+  &quot;testResults&quot;: [
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\edicion-usuarios.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI y panel por empresa (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 438,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI y panel por empresa (HTTP) CP-293: el administrador guarda el DNI y el trabajador lo ve en su perfil&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CP-293: el administrador guarda el DNI y el trabajador lo ve en su perfil&quot;,
+          &quot;startAt&quot;: 1798063337146
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI y panel por empresa (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 44,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI y panel por empresa (HTTP) rechaza un DNI inválido y la edición por un supervisor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;rechaza un DNI inválido y la edición por un supervisor&quot;,
+          &quot;startAt&quot;: 1798063337586
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI y panel por empresa (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 32,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI y panel por empresa (HTTP) mantiene la edición de la cuenta propia en el perfil&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;mantiene la edición de la cuenta propia en el perfil&quot;,
+          &quot;startAt&quot;: 1798063337630
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;DEF-27: edición del DNI y panel por empresa (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 200,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;DEF-27: edición del DNI y panel por empresa (HTTP) el superadmin lista datos de una empresa, edita el DNI y cambia el estado de sus usuarios&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 6,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;el superadmin lista datos de una empresa, edita el DNI y cambia el estado de sus usuarios&quot;,
+          &quot;startAt&quot;: 1798063337662
+        }
+      ],
+      &quot;numPassingTests&quot;: 4,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798063323583,
+        &quot;end&quot;: 1798063337872
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\app.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;AppController (e2e)&quot;
+          ],
+          &quot;duration&quot;: 918,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;AppController (e2e) &#x2F; (GET)&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 0,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;&#x2F; (GET)&quot;,
+          &quot;startAt&quot;: 1798063343353
+        }
+      ],
+      &quot;numPassingTests&quot;: 1,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798063337896,
+        &quot;end&quot;: 1798063344279
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\capacitaciones.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 1163,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización genera una propuesta para la empresa de la sesión y solo guarda al confirmar el borrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 4,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;genera una propuesta para la empresa de la sesión y solo guarda al confirmar el borrador&quot;,
+          &quot;startAt&quot;: 1798063346053
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 37,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST SUPERVISOR: 201 con Borrador y nota 11&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST SUPERVISOR: 201 con Borrador y nota 11&quot;,
+          &quot;startAt&quot;: 1798063347223
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 15,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST ADMINISTRADOR_EMPRESA: 201 con Borrador y nota 11&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST ADMINISTRADOR_EMPRESA: 201 con Borrador y nota 11&quot;,
+          &quot;startAt&quot;: 1798063347261
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 132,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST sin titulo: 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST sin titulo: 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063347313
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 91,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST sin descripcion: 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST sin descripcion: 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063347446
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 14,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST sin categoria: 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST sin categoria: 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063347538
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST sin duracionMinutos: 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST sin duracionMinutos: 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063347553
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST sin intentos: 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST sin intentos: 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063347570
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 15,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST inválido {\&quot;titulo\&quot;:\&quot;  \&quot;}: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST inválido {\&quot;titulo\&quot;:\&quot;  \&quot;}: 400&quot;,
+          &quot;startAt&quot;: 1798063347593
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 34,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST inválido {\&quot;notaMinima\&quot;:null}: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST inválido {\&quot;notaMinima\&quot;:null}: 400&quot;,
+          &quot;startAt&quot;: 1798063347609
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 18,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST inválido {\&quot;notaMinima\&quot;:-1}: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST inválido {\&quot;notaMinima\&quot;:-1}: 400&quot;,
+          &quot;startAt&quot;: 1798063347646
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 19,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST inválido {\&quot;notaMinima\&quot;:21}: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST inválido {\&quot;notaMinima\&quot;:21}: 400&quot;,
+          &quot;startAt&quot;: 1798063347664
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST inválido {\&quot;estado\&quot;:\&quot;APPROVED\&quot;}: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST inválido {\&quot;estado\&quot;:\&quot;APPROVED\&quot;}: 400&quot;,
+          &quot;startAt&quot;: 1798063347683
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 13,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST inválido {\&quot;empresaId\&quot;:\&quot;empresa-b\&quot;}: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST inválido {\&quot;empresaId\&quot;:\&quot;empresa-b\&quot;}: 400&quot;,
+          &quot;startAt&quot;: 1798063347713
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 120,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST inválido {\&quot;creadoPorId\&quot;:\&quot;otro\&quot;}: 400&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST inválido {\&quot;creadoPorId\&quot;:\&quot;otro\&quot;}: 400&quot;,
+          &quot;startAt&quot;: 1798063347726
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 17,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST nota 0 conserva el límite permitido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST nota 0 conserva el límite permitido&quot;,
+          &quot;startAt&quot;: 1798063347847
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 73,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización POST nota 20 conserva el límite permitido&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;POST nota 20 conserva el límite permitido&quot;,
+          &quot;startAt&quot;: 1798063347865
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 21,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización TRABAJADOR no puede crear: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;TRABAJADOR no puede crear: 403&quot;,
+          &quot;startAt&quot;: 1798063347939
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 12,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización SUPERADMIN no puede crear: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SUPERADMIN no puede crear: 403&quot;,
+          &quot;startAt&quot;: 1798063347961
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización SUPERADMIN no puede listar: 403&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;SUPERADMIN no puede listar: 403&quot;,
+          &quot;startAt&quot;: 1798063347973
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 22,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización sin sesión: 401 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;sin sesión: 401 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063347989
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 18,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización GET SUPERVISOR filtra en servidor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;GET SUPERVISOR filtra en servidor&quot;,
+          &quot;startAt&quot;: 1798063348011
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-17 HTTP y autorización&quot;
+          ],
+          &quot;duration&quot;: 11,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-17 HTTP y autorización GET ADMINISTRADOR_EMPRESA filtra en servidor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;GET ADMINISTRADOR_EMPRESA filtra en servidor&quot;,
+          &quot;startAt&quot;: 1798063348029
+        }
+      ],
+      &quot;numPassingTests&quot;: 23,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798063323498,
+        &quot;end&quot;: 1798063348050
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\revision-supervisor.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-12 revisión de capacitaciones del supervisor (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 166,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-12 revisión de capacitaciones del supervisor (HTTP) CA2: si el supervisor intenta publicar, queda en revisión del administrador&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: si el supervisor intenta publicar, queda en revisión del administrador&quot;,
+          &quot;startAt&quot;: 1798063355187
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-12 revisión de capacitaciones del supervisor (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-12 revisión de capacitaciones del supervisor (HTTP) CA2: una capacitación ya en revisión no se publica desde el supervisor&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: una capacitación ya en revisión no se publica desde el supervisor&quot;,
+          &quot;startAt&quot;: 1798063355355
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-12 revisión de capacitaciones del supervisor (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 132,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-12 revisión de capacitaciones del supervisor (HTTP) CA2: el supervisor no aprueba ni devuelve; el trabajador no llega a la revisión&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA2: el supervisor no aprueba ni devuelve; el trabajador no llega a la revisión&quot;,
+          &quot;startAt&quot;: 1798063355372
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-12 revisión de capacitaciones del supervisor (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 33,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-12 revisión de capacitaciones del supervisor (HTTP) CA1: el supervisor envía a revisión su capacitación&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: el supervisor envía a revisión su capacitación&quot;,
+          &quot;startAt&quot;: 1798063355505
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-12 revisión de capacitaciones del supervisor (HTTP)&quot;
+          ],
+          &quot;duration&quot;: 16,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-12 revisión de capacitaciones del supervisor (HTTP) CA1: rechaza con 400 enviar a revisión un borrador sin cápsulas&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;CA1: rechaza con 400 enviar a revisión un borrador sin cápsulas&quot;,
+          &quot;startAt&quot;: 1798063355538
+        }
+      ],
+      &quot;numPassingTests&quot;: 5,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798063348096,
+        &quot;end&quot;: 1798063355562
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\capsulas-validacion.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99)&quot;
+          ],
+          &quot;duration&quot;: 256,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99) DEF-98: POST con «version» null → 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-98: POST con «version» null → 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063355203
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99)&quot;
+          ],
+          &quot;duration&quot;: 29,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99) DEF-98: PATCH con «version» null → 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-98: PATCH con «version» null → 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063355463
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99)&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99) DEF-98: PATCH con «titulo» null → 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-98: PATCH con «titulo» null → 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063355492
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99)&quot;
+          ],
+          &quot;duration&quot;: 25,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99) DEF-98: PATCH con «materialId» null → 400 y ninguna escritura&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-98: PATCH con «materialId» null → 400 y ninguna escritura&quot;,
+          &quot;startAt&quot;: 1798063355517
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99)&quot;
+          ],
+          &quot;duration&quot;: 152,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99) DEF-99: un opcional vacío no dice «es obligatorio»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DEF-99: un opcional vacío no dice «es obligatorio»&quot;,
+          &quot;startAt&quot;: 1798063355542
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99)&quot;
+          ],
+          &quot;duration&quot;: 55,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99) lo válido sigue pasando: cápsula de diapositivas «hasta el final»&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 1,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;lo válido sigue pasando: cápsula de diapositivas «hasta el final»&quot;,
+          &quot;startAt&quot;: 1798063355695
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99)&quot;
+          ],
+          &quot;duration&quot;: 17,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;HU-19 validación de cápsulas por HTTP (DEF-98, DEF-99) DELETE con «?version&#x3D;» vacío → 400, no la versión 0&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;DELETE con «?version&#x3D;» vacío → 400, no la versión 0&quot;,
+          &quot;startAt&quot;: 1798063355751
+        }
+      ],
+      &quot;numPassingTests&quot;: 7,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798063344295,
+        &quot;end&quot;: 1798063355776
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\empresas-registro.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e)&quot;
+          ],
+          &quot;duration&quot;: 427,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e) RUC con el último dígito alterado: 400 con mensaje y ninguna alta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC con el último dígito alterado: 400 con mensaje y ninguna alta&quot;,
+          &quot;startAt&quot;: 1798063359695
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e)&quot;
+          ],
+          &quot;duration&quot;: 24,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e) subdominio reservado «www»: 400 y ninguna alta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio reservado «www»: 400 y ninguna alta&quot;,
+          &quot;startAt&quot;: 1798063360123
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e)&quot;
+          ],
+          &quot;duration&quot;: 36,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e) subdominio reservado «api»: 400 y ninguna alta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio reservado «api»: 400 y ninguna alta&quot;,
+          &quot;startAt&quot;: 1798063360148
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e)&quot;
+          ],
+          &quot;duration&quot;: 17,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e) subdominio reservado «admin»: 400 y ninguna alta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio reservado «admin»: 400 y ninguna alta&quot;,
+          &quot;startAt&quot;: 1798063360184
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e)&quot;
+          ],
+          &quot;duration&quot;: 18,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e) subdominio reservado «superadmin»: 400 y ninguna alta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;subdominio reservado «superadmin»: 400 y ninguna alta&quot;,
+          &quot;startAt&quot;: 1798063360202
+        },
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e)&quot;
+          ],
+          &quot;duration&quot;: 18,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;POST &#x2F;api&#x2F;empresas: RUC y subdominio (e2e) RUC válido y subdominio libre: 201 y una sola alta&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 2,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;RUC válido y subdominio libre: 201 y una sola alta&quot;,
+          &quot;startAt&quot;: 1798063360220
+        }
+      ],
+      &quot;numPassingTests&quot;: 6,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798063355579,
+        &quot;end&quot;: 1798063360246
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    },
+    {
+      &quot;testFilePath&quot;: &quot;C:\\Proyectos\\APOLO\\Apollo-SAAS\\apps\\api\\test\\empresas-logo.e2e-spec.ts&quot;,
+      &quot;testResults&quot;: [
+        {
+          &quot;ancestorTitles&quot;: [
+            &quot;POST &#x2F;empresas con un logo demasiado grande (e2e)&quot;
+          ],
+          &quot;duration&quot;: 227,
+          &quot;failing&quot;: false,
+          &quot;failureDetails&quot;: [],
+          &quot;failureMessages&quot;: [],
+          &quot;fullName&quot;: &quot;POST &#x2F;empresas con un logo demasiado grande (e2e) responde 413 con el mensaje en español y no crea la empresa&quot;,
+          &quot;invocations&quot;: 1,
+          &quot;location&quot;: null,
+          &quot;numPassingAsserts&quot;: 3,
+          &quot;retryMessages&quot;: [],
+          &quot;retryReasons&quot;: [],
+          &quot;status&quot;: &quot;passed&quot;,
+          &quot;title&quot;: &quot;responde 413 con el mensaje en español y no crea la empresa&quot;,
+          &quot;startAt&quot;: 1798063360859
+        }
+      ],
+      &quot;numPassingTests&quot;: 1,
+      &quot;numFailingTests&quot;: 0,
+      &quot;numPendingTests&quot;: 0,
+      &quot;numTodoTests&quot;: 0,
+      &quot;failureMessage&quot;: &quot;&quot;,
+      &quot;perfStats&quot;: {
+        &quot;start&quot;: 1798063355798,
+        &quot;end&quot;: 1798063361102
+      },
+      &quot;snapshot&quot;: {
+        &quot;added&quot;: 0,
+        &quot;fileDeleted&quot;: false,
+        &quot;matched&quot;: 0,
+        &quot;unchecked&quot;: 0,
+        &quot;uncheckedKeys&quot;: [],
+        &quot;unmatched&quot;: 0,
+        &quot;updated&quot;: 0
+      },
+      &quot;skipped&quot;: false,
+      &quot;leaks&quot;: false,
+      &quot;openHandles&quot;: [],
+      &quot;console&quot;: null
+    }
+  ],
+  &quot;wasInterrupted&quot;: false
+}</div>
+        </div>
+        <div class="d-none" id="test-global-config"></div>
+
+    </main>
+    <hr>
+    <footer class="footer">
+        <div class="container">
+            <span class="text-muted">jest-stare 2022</span>
+        </div>
+    </footer>
+</body>
+
+</html>
+
