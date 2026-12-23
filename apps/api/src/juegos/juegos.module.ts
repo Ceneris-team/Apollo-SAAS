@@ -8,6 +8,7 @@ import {
   ParseUUIDPipe,
   Post,
   Put,
+  Query,
   StreamableFile,
   UploadedFile,
   UseFilters,
@@ -59,6 +60,23 @@ export class ImagenesJuegosController {
   ) {
     return this.servicio.marcarEspacioSoloTexto(s, cursoId, juegoId, espacioId);
   }
+
+  @Post(':juegoId/:espacioId/banco')
+  asignarDelBanco(
+    @UsuarioActual() s: UsuarioSesion,
+    @Param('cursoId', ParseUUIDPipe) cursoId: string,
+    @Param('juegoId', ParseUUIDPipe) juegoId: string,
+    @Param('espacioId') espacioId: string,
+    @Body() cuerpo?: { imagenId?: unknown },
+  ) {
+    return this.servicio.asignarImagenBancoEspacio(
+      s,
+      cursoId,
+      juegoId,
+      espacioId,
+      cuerpo?.imagenId,
+    );
+  }
 }
 
 @Controller('imagenes-banco')
@@ -68,8 +86,14 @@ export class ImagenesBancoController {
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR')
   @Get()
   @Header('Cache-Control', 'private, no-store')
-  listar(@UsuarioActual() s: UsuarioSesion) {
-    return this.servicio.listarBancoImagenes(s);
+  listar(
+    @UsuarioActual() s: UsuarioSesion,
+    @Query('q') consulta?: string,
+    @Query('limite') limiteRaw?: string,
+  ) {
+    const limite =
+      limiteRaw !== undefined && /^\d+$/.test(limiteRaw) ? Number(limiteRaw) : undefined;
+    return this.servicio.listarBancoImagenes(s, consulta, limite);
   }
 
   @Roles('ADMINISTRADOR_EMPRESA', 'SUPERVISOR', 'TRABAJADOR')

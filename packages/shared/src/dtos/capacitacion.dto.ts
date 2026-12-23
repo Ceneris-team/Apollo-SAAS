@@ -111,17 +111,23 @@ export interface RespuestaSoloTextoImagenJuegoDto {
   soloTexto: true
 }
 
-/** HU-31: imagen optimizada en WebP almacenada en el banco de la empresa. */
+/** HU-31 / HU-32: imagen optimizada en WebP almacenada en el banco de la empresa. */
 export interface ImagenBancoDto {
   id: string
   url: string
   nombreOriginal: string
   descripcion: string | null
+  etiquetas: string[]
   formato: 'webp'
   ancho: number
   alto: number
   bytes: number
   creadoEn: string
+}
+
+/** HU-32: cuerpo de POST /api/capacitaciones/:cursoId/imagenes-juegos/:juegoId/:espacioId/banco. */
+export interface AsignarImagenBancoDto {
+  imagenId: string
 }
 
 /** HU-31: respuesta de POST /api/capacitaciones/:cursoId/imagenes-juegos/:juegoId/:espacioId. */

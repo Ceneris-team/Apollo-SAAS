@@ -45,23 +45,38 @@ import { AiGatewayService } from '../ai-gateway/ai-gateway.service';
 import { INSTRUCCION_ESPACIOS_IMAGEN } from '../ai-gateway/espacios-imagen';
 import { avanzarTemporizador, type RespuestaTemporizada } from './temporizador-juego';
 import { parsearRecorteOpcional, procesarImagenJuego } from './imagenes-banco';
+import {
+  extraerEtiquetasImagen,
+  LIMITE_SUGERENCIAS_BANCO,
+  sugerirImagenesPorEtiquetas,
+} from './etiquetas-banco';
 
 const ESPACIO_IMAGEN_ID_REGEX = /^foto-[a-z0-9-]+$/;
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function aImagenBancoDto(registro: {
   id: string;
   nombreOriginal: string;
   descripcion: string | null;
+  etiquetas?: string[];
   ancho: number;
   alto: number;
   bytes: number;
   creadoEn: Date;
 }): ImagenBancoDto {
+  const etiquetas =
+    registro.etiquetas && registro.etiquetas.length > 0
+      ? registro.etiquetas
+      : extraerEtiquetasImagen({
+          descripcion: registro.descripcion,
+          nombreOriginal: registro.nombreOriginal,
+        });
   return {
     id: registro.id,
     url: `/api/imagenes-banco/${registro.id}`,
     nombreOriginal: registro.nombreOriginal,
     descripcion: registro.descripcion,
+    etiquetas,
     formato: 'webp',
     ancho: registro.ancho,
     alto: registro.alto,
@@ -273,6 +288,7 @@ export class JuegosService {
         id: true,
         nombreOriginal: true,
         descripcion: true,
+        etiquetas: true,
         ancho: true,
         alto: true,
         bytes: true,
@@ -282,14 +298,28 @@ export class JuegosService {
         where: { empresaId, sha256: procesada.sha256 },
         select: seleccionBanco,
       });
-      const guardada =
-        existente ??
-        (await tx.imagenBanco.create({
+      const etiquetasNuevas = extraerEtiquetasImagen({
+        descripcion: espacio.descripcion,
+        nombreOriginal: procesada.nombreOriginal,
+        etiquetasPrevias: existente?.etiquetas,
+      });
+      let guardada = existente;
+      if (guardada) {
+        if (etiquetasNuevas.length > guardada.etiquetas.length) {
+          guardada = await tx.imagenBanco.update({
+            where: { id: guardada.id },
+            data: { etiquetas: etiquetasNuevas },
+            select: seleccionBanco,
+          });
+        }
+      } else {
+        guardada = await tx.imagenBanco.create({
           data: {
             empresaId,
             subidoPorId: s.id,
             nombreOriginal: procesada.nombreOriginal,
             descripcion: espacio.descripcion,
+            etiquetas: etiquetasNuevas,
             formato: procesada.formato,
             ancho: procesada.ancho,
             alto: procesada.alto,
@@ -298,7 +328,8 @@ export class JuegosService {
             contenido: procesada.contenido,
           },
           select: seleccionBanco,
-        }));
+        });
+      }
 
       const imagenDto = aImagenBancoDto(guardada);
       // HU-34: subir una imagen revierte el estado "solo texto" si el espacio lo tenía.
@@ -420,7 +451,114 @@ export class JuegosService {
     });
   }
 
-  async listarBancoImagenes(s: UsuarioSesion): Promise<ImagenBancoDto[]> {
+  /**
+   * HU-32: asigna una imagen ya existente del banco de la empresa a un espacio de imagen
+   * sin volver a subir ni duplicar el archivo.
+   */
+  async asignarImagenBancoEspacio(
+    s: UsuarioSesion,
+    cursoId: string,
+    capsulaId: string,
+    espacioId: string,
+    imagenIdEntrada: unknown,
+  ): Promise<RespuestaSubidaImagenJuegoDto> {
+    if (!ESPACIO_IMAGEN_ID_REGEX.test(espacioId)) {
+      throw new BadRequestException('Identificador de espacio de imagen inválido.');
+    }
+    if (typeof imagenIdEntrada !== 'string' || !UUID_REGEX.test(imagenIdEntrada)) {
+      throw new BadRequestException('Selecciona una imagen válida del banco.');
+    }
+    const imagenId = imagenIdEntrada;
+
+    return this.editarJuego(s, cursoId, capsulaId, async (tx, empresaId) => {
+      const where = { capsulaId, empresaId };
+      const activa = await tx.juegoRevision.findFirst({
+        where: { ...where, estado: { in: ['DRAFT', 'IN_REVIEW'] } },
+      });
+      if (activa?.estado === 'IN_REVIEW') {
+        throw new ConflictException(
+          'La revisión del juego está en revisión. Devuélvela a borrador para asignar imágenes.',
+        );
+      }
+      const base =
+        activa ??
+        (await tx.juegoRevision.findFirst({
+          where: { ...where, estado: 'PUBLISHED' },
+          orderBy: [{ publicadoEn: 'desc' }, { id: 'desc' }],
+        }));
+      if (!base) {
+        throw new NotFoundException('La cápsula aún no tiene un juego configurado.');
+      }
+      const validado = gameContractSchema.safeParse(base.contenido);
+      if (!validado.success) {
+        throw new ConflictException('El contenido del juego no es válido.');
+      }
+      const espacio = (validado.data.espaciosImagen ?? []).find(({ id }) => id === espacioId);
+      if (!espacio) {
+        throw new NotFoundException(
+          'No se encontró el espacio de imagen solicitado en este juego.',
+        );
+      }
+
+      const imagen = await tx.imagenBanco.findFirst({
+        where: { id: imagenId, empresaId },
+        select: {
+          id: true,
+          nombreOriginal: true,
+          descripcion: true,
+          etiquetas: true,
+          ancho: true,
+          alto: true,
+          bytes: true,
+          creadoEn: true,
+        },
+      });
+      if (!imagen) {
+        throw new NotFoundException('No se encontró la imagen en el banco de tu empresa.');
+      }
+
+      const imagenDto = aImagenBancoDto(imagen);
+      const espaciosActualizados = (validado.data.espaciosImagen ?? []).map((item) =>
+        item.id === espacioId ? { id: item.id, descripcion: item.descripcion } : item,
+      );
+      const nuevoContenido = {
+        ...validado.data,
+        espaciosImagen: espaciosActualizados,
+        assets: {
+          ...(validado.data.assets ?? {}),
+          [espacioId]: imagenDto.url,
+        },
+      };
+
+      if (activa) {
+        await tx.juegoRevision.update({
+          where: { id: activa.id },
+          data: { contenido: nuevoContenido as Prisma.InputJsonValue },
+        });
+      } else {
+        await tx.juegoRevision.create({
+          data: {
+            ...where,
+            estado: 'DRAFT',
+            contenido: nuevoContenido as Prisma.InputJsonValue,
+          },
+        });
+      }
+
+      return {
+        espacioId,
+        juegoId: capsulaId,
+        imagen: imagenDto,
+        completada: true as const,
+      };
+    });
+  }
+
+  async listarBancoImagenes(
+    s: UsuarioSesion,
+    consulta?: string,
+    limite?: number,
+  ): Promise<ImagenBancoDto[]> {
     if (!s.empresaId) throw new ForbiddenException();
     const registros = await this.prisma.imagenBanco.findMany({
       where: { empresaId: s.empresaId },
@@ -429,13 +567,29 @@ export class JuegosService {
         id: true,
         nombreOriginal: true,
         descripcion: true,
+        etiquetas: true,
         ancho: true,
         alto: true,
         bytes: true,
         creadoEn: true,
       },
     });
-    return registros.map(aImagenBancoDto);
+    const textoConsulta = typeof consulta === 'string' ? consulta.trim() : '';
+    const topeValido =
+      typeof limite === 'number' && Number.isInteger(limite) && limite > 0
+        ? Math.min(limite, 50)
+        : undefined;
+
+    if (textoConsulta) {
+      return sugerirImagenesPorEtiquetas(
+        registros,
+        textoConsulta,
+        topeValido ?? LIMITE_SUGERENCIAS_BANCO,
+      ).map(aImagenBancoDto);
+    }
+
+    const seleccion = topeValido ? registros.slice(0, topeValido) : registros;
+    return seleccion.map(aImagenBancoDto);
   }
 
   async obtenerImagenBanco(s: UsuarioSesion, imagenId: string): Promise<Buffer> {

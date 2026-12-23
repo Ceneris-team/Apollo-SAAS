@@ -1057,6 +1057,7 @@ model ImagenBanco {
   subidoPorId    String   @map("subido_por_id") @db.Uuid
   nombreOriginal String   @map("nombre_original") @db.VarChar(255)
   descripcion    String?  @db.VarChar(300)
+  etiquetas      String[] @default([])
   formato        String   @default("webp") @db.VarChar(16)
   ancho          Int
   alto           Int
@@ -1070,6 +1071,7 @@ model ImagenBanco {
 
   @@index([empresaId, creadoEn(sort: Desc)])
   @@index([empresaId, sha256])
+  @@index([etiquetas], type: Gin)
   @@map("imagenes_banco")
 }
 
