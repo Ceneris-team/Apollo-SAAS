@@ -23,10 +23,16 @@
    * DEF-160 (ronda 4): `height: 100%` se resolvía como «auto» dentro del modal del
    * curso, así que mandaba el `min-height` de 11 rem y al escenario le quedaban
    * 94 px. Medido contra la ventana (dvh) el visor siempre tiene alto propio.
+   *
+   * DEF-160 (ronda 5): 86dvh era más de lo que deja libre el encabezado del curso,
+   * así que la diapositiva caía por debajo de la zona visible y al abrir no se veía.
+   * El visor mide en el navegador lo que queda hasta el final de la ventana del
+   * curso y lo publica en `--visor-alto` (ver VisorDiapositivas.tsx); el 86dvh
+   * queda solo de respaldo para cuando aún no se ha medido.
    */
   .visor-diapositivas[data-integrado='true'] {
-    height: 86dvh;
-    min-height: 11rem;
+    height: var(--visor-alto, 86dvh);
+    min-height: 9rem;
     max-height: 100dvh;
   }
 

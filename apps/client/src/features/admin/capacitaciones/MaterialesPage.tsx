@@ -17,6 +17,7 @@ import { obtenerUsuarioSesion } from '../../../shared/lib/sesion'
 import { hashesArchivo, materialApi, reintentar, subirPartes } from './subidaMaterial'
 import { CabeceraCapacitacion } from './CabeceraCapacitacion'
 import { cantidad, formatoTamano } from '../../../shared/lib/tamano'
+import { cn } from '../../../shared/lib/cn'
 
 const nombres = {
   INICIANDO: 'Preparando carga',
@@ -452,6 +453,17 @@ export function MaterialesPage({ cursoId }: { cursoId: string }) {
                           Reintentar diapositivas
                         </Button>
                       )}
+                      {/* DEF-184: render anterior a 5120 px; sin él no se puede ampliar en pantallas densas. */}
+                      {m.renderReprocesable && !ocupado && (
+                        <Button
+                          variante="outline"
+                          className="mt-2 h-8 px-3 text-[13px]"
+                          onClick={() => void accion(m, 'reintentar-render')}
+                        >
+                          <RefreshCw />
+                          Volver a generar en alta resolución
+                        </Button>
+                      )}
                       {m.transcripcionEstado === 'ERROR' &&
                         m.transcripcionReintentable &&
                         editable &&
@@ -738,9 +750,16 @@ function EstadoRender({ m }: { m: MaterialDto }) {
   if (m.estado !== 'LISTO' || m.renderEstado === 'NO_APLICA') return null
   if (m.renderEstado === 'LISTO')
     return (
-      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ds-active">
+      <p
+        className={cn(
+          'mt-1.5 flex items-center gap-1.5 text-xs',
+          m.renderReprocesable ? 'text-ds-text-secondary' : 'text-ds-active',
+        )}
+      >
         <MonitorSmartphone className="size-3.5" aria-hidden />
-        Diapositivas listas para celular y PC
+        {m.renderReprocesable
+          ? 'Diapositivas listas; se generaron antes de la alta resolución y en pantallas de alta densidad no se pueden ampliar.'
+          : 'Diapositivas listas para celular y PC'}
       </p>
     )
   if (m.renderEstado === 'ERROR')

@@ -24,7 +24,21 @@ export default defineConfig({
         sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
       }),
   ],
-  build: { sourcemap: subirSourceMaps ? 'hidden' : false },
+  build: {
+    sourcemap: subirSourceMaps ? 'hidden' : false,
+    rollupOptions: {
+      output: {
+        /*
+         * DEF-183: `lucide-react` exporta un módulo por icono, así que Rollup creaba
+         * un trozo por icono compartido: al abrir el visor con 4G eran diez peticiones
+         * de 1 KB, cada una con su ida y vuelta (unos 400 ms en total). Van todos
+         * juntos, y los trozos minúsculos se agrupan en lugar de pedirse por separado.
+         */
+        manualChunks: (id) => (id.includes('lucide-react') ? 'iconos' : undefined),
+        experimentalMinChunkSize: 20_000,
+      },
+    },
+  },
   resolve: {
     alias: [
       { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },

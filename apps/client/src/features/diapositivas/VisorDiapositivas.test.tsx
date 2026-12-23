@@ -64,6 +64,39 @@ test('DEF-160: el visor marca si está integrado para que el CSS le dé el alto 
   expect(document.querySelector('.visor-barra-contador')).toBeTruthy()
 })
 
+test('DEF-160 (ronda 5): en horizontal el visor toma el alto que deja libre la ventana del curso', async () => {
+  // iPhone 15 horizontal: la media query de ventana baja coincide.
+  vi.stubGlobal('matchMedia', (consulta: string) => ({
+    matches: /max-height: 560px/.test(consulta),
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }))
+  vi.stubGlobal('innerHeight', 393)
+  // El visor cuelga del cuerpo de la ventana del curso, debajo de su encabezado.
+  const cuerpo = document.createElement('div')
+  cuerpo.dataset.modalCuerpo = ''
+  document.body.append(cuerpo)
+  cuerpo.getBoundingClientRect = () => ({ bottom: 353, top: 40 }) as DOMRect
+  render(
+    <div>
+      <VisorDiapositivas cursoId="c" capsulaId="k" volverA="/x" integrado />
+    </div>,
+    { container: cuerpo },
+  )
+  await waitFor(() => expect(screen.getByText('EPP')).toBeTruthy())
+  // jsdom no hace layout: se simula que el visor empieza a 150 px del borde.
+  raiz().getBoundingClientRect = () => ({ top: 150, bottom: 150 }) as DOMRect
+  fireEvent(window, new Event('resize'))
+  // 353 (fin del cuerpo visible) − 150 (dónde empieza) − 4 de margen.
+  await waitFor(() => expect(raiz().style.getPropertyValue('--visor-alto')).toBe('199px'))
+})
+
+test('DEF-160 (ronda 5): en vertical o en PC manda el CSS, no una medida', async () => {
+  visor()
+  await waitFor(() => expect(screen.getByText('EPP')).toBeTruthy())
+  expect(raiz().style.getPropertyValue('--visor-alto')).toBe('')
+})
+
 test('DEF-160: sin requestFullscreen (iPhone) la pantalla completa usa el respaldo por CSS', async () => {
   visor()
   await waitFor(() => expect(screen.getByText('EPP')).toBeTruthy())

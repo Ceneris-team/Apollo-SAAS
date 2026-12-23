@@ -175,6 +175,31 @@ describe('HU20: diapositivas de una cápsula', () => {
     });
   });
 
+  it('DEF-184: mientras se vuelve a generar, sigue mostrando el render anterior', async () => {
+    db.capsula.findFirst.mockResolvedValue(
+      capsula({
+        material: { renderEstado: 'PROCESANDO', renderMotivo: null, render },
+      }),
+    );
+    const r = await servicio.listar(sesion, 'c', 'k');
+    // Las imágenes del render anterior siguen en su carpeta: el trabajador no se queda esperando.
+    expect(r).toMatchObject({ estado: 'LISTO', total: 6 });
+    expect(r.diapositivas[0].urls).toBeDefined();
+  });
+
+  it('DEF-184: si el reproceso falla, se sigue viendo el render anterior', async () => {
+    db.capsula.findFirst.mockResolvedValue(
+      capsula({
+        material: {
+          renderEstado: 'ERROR',
+          renderMotivo: 'La conversión excedió el tiempo',
+          render,
+        },
+      }),
+    );
+    expect(await servicio.listar(sesion, 'c', 'k')).toMatchObject({ estado: 'LISTO', total: 6 });
+  });
+
   it('respeta el acceso por empresa y creador antes de buscar la cápsula', async () => {
     db.capacitacion.findFirst.mockResolvedValue(null);
     await expect(servicio.listar({ ...sesion, rol: 'SUPERVISOR' }, 'c', 'k')).rejects.toThrow(
