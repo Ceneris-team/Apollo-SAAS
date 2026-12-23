@@ -29,6 +29,18 @@ function crearServicio() {
 }
 
 describe('JobsService', () => {
+  it('DEF-95: informa en español cuando falta SQS_QUEUE_URL', async () => {
+    const prisma = {
+      trabajoAsync: { create: jest.fn(), update: jest.fn(), findMany: jest.fn() },
+    } as unknown as PrismaService;
+    const send = jest.fn();
+    const servicio = new JobsService(prisma, { send } as unknown as SQSClient, '');
+
+    await expect(servicio.encolar('GENERAR_REPORTE', {})).rejects.toThrow(
+      'No hay una cola de trabajos configurada',
+    );
+    expect(send).not.toHaveBeenCalled();
+  });
   it('stores the job and publishes a message matching the shared schema', async () => {
     const { servicio, create, update, send } = crearServicio();
 
@@ -79,6 +91,16 @@ describe('JobsService', () => {
         estado: EstadoTrabajoAsync.ERROR_ENVIO,
         ultimoError: 'Access denied',
       },
+    });
+  });
+
+  it('DEF-95: traduce el fallo de envío devuelto por el servicio', async () => {
+    const { servicio, send } = crearServicio();
+    send.mockRejectedValueOnce(new AggregateError([new Error('Access denied')]));
+
+    await expect(servicio.encolar('GENERAR_REPORTE', {})).rejects.toMatchObject({
+      status: 503,
+      message: 'No se pudo iniciar el trabajo en segundo plano. Reintenta más tarde.',
     });
   });
 
