@@ -118,6 +118,27 @@ describe('PaqueteIaService', () => {
     );
   });
 
+  it('DEF-95: traduce el fallo al intentar enviar la generación a la cola', async () => {
+    const { servicio, db, jobs } = crearServicio();
+    jobs.encolar.mockRejectedValueOnce(
+      new Error(
+        'No hay una cola de trabajos configurada. Configura SQS_QUEUE_URL y vuelve a intentarlo.',
+      ),
+    );
+
+    await expect(servicio.iniciar(supervisor, CURSO_ID)).rejects.toThrow(
+      'No hay una cola de trabajos configurada',
+    );
+    expect(db.generacionPaqueteIa.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          estado: 'ERROR',
+          motivo: expect.stringContaining('No se pudo encolar'),
+        }),
+      }),
+    );
+  });
+
   it.each(['PENDIENTE', 'PROCESANDO', 'COMPLETADO'])(
     'bloquea otra generación si el curso tiene un paquete en estado %s',
     async (estado) => {

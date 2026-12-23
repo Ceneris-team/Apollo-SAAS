@@ -26,7 +26,7 @@ export class JobsService {
   async encolar(tipo: string, payload: Record<string, unknown>, correlationId?: string) {
     if (!this.queueUrl) {
       throw new ServiceUnavailableException(
-        'SQS_QUEUE_URL is required to enqueue background work.',
+        'No hay una cola de trabajos configurada. Configura SQS_QUEUE_URL y vuelve a intentarlo.',
       );
     }
 
@@ -39,13 +39,13 @@ export class JobsService {
       ...(correlationId ? { correlationId } : {}),
     };
     if (!jobMessageSchema.safeParse(message).success) {
-      throw new BadRequestException('The job message does not match the shared schema.');
+      throw new BadRequestException('El trabajo no cumple el formato requerido.');
     }
 
     const body = JSON.stringify(message);
     if (Buffer.byteLength(body, 'utf8') > MAX_SQS_MESSAGE_BYTES) {
       throw new BadRequestException(
-        `The job message exceeds the SQS limit of ${MAX_SQS_MESSAGE_BYTES} bytes.`,
+        `El trabajo supera el límite de ${MAX_SQS_MESSAGE_BYTES} bytes.`,
       );
     }
 
@@ -94,7 +94,7 @@ export class JobsService {
     }
 
     if (!response.MessageId) {
-      const errorMessage = 'SQS returned no message identifier.';
+      const errorMessage = 'La cola no confirmó el envío del trabajo.';
       await this.prisma.trabajoAsync.update({
         where: { id: message.jobId },
         data: {
