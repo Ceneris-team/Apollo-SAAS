@@ -549,4 +549,73 @@ describe('HU-31: subir imagen a un espacio de juego y guardarla en el banco (RLS
       },
     ]);
   });
+
+  it('DEF-203, DEF-205, DEF-207 y DEF-208: expone la foto en vista previa, conserva al guardar borrador, deduplica por sha256 y preserva tildes/eñe', async () => {
+    const api = request(app!.getHttpServer());
+    const rutaSubida = `/api/capacitaciones/${cursoId}/imagenes-juegos/${capsulaId}/${espacioId}`;
+    const rutaPrevia = `/api/capacitaciones/${cursoId}/capsulas/${capsulaId}/juego/vista-previa`;
+    const rutaGuardar = `/api/capacitaciones/${cursoId}/capsulas/${capsulaId}/juego/borrador`;
+
+    const pngUnico = await sharp({
+      create: { width: 320, height: 240, channels: 3, background: { r: 77, g: 133, b: 199 } },
+    })
+      .png()
+      .toBuffer();
+
+    // DEF-208: nombre con tildes y eñe.
+    const primera = await api
+      .post(rutaSubida)
+      .set('Cookie', 'apollo_access=admin-a')
+      .attach('imagen', pngUnico, {
+        filename: 'señalización eléctrica.png',
+        contentType: 'image/png',
+      })
+      .expect(201);
+    expect(primera.body.imagen.nombreOriginal).toBe('señalización eléctrica.png');
+
+    // DEF-207: subir exactamente la misma imagen reutiliza el mismo registro en el banco.
+    const segunda = await api
+      .post(rutaSubida)
+      .set('Cookie', 'apollo_access=admin-a')
+      .attach('imagen', pngUnico, { filename: 'duplicada.png', contentType: 'image/png' })
+      .expect(201);
+    expect(segunda.body.imagen.id).toBe(primera.body.imagen.id);
+
+    // DEF-203: la vista previa incluye assets y espaciosImagen en el payload público.
+    const previa = await api.get(rutaPrevia).set('Cookie', 'apollo_access=admin-a').expect(200);
+    expect(previa.body.payload.assets).toEqual({ [espacioId]: primera.body.imagen.url });
+    expect(previa.body.payload.espaciosImagen).toEqual([
+      { id: espacioId, descripcion: 'Tablero eléctrico principal con candado rojo' },
+    ]);
+
+    // DEF-205: guardar el borrador desde el editor sin assets conserva la foto asignada.
+    await api
+      .put(rutaGuardar)
+      .set('Cookie', 'apollo_access=admin-a')
+      .send({
+        templateId: 'drag_drop_blocks',
+        version: '1.0',
+        config: { pointsPerHit: 2, passingScore: 4, requireCompletion: true },
+        data: {
+          steps: [
+            { id: 'a', texto: 'Cortar', explanation: 'Evita descargas.' },
+            { id: 'b', texto: 'Bloquear', explanation: 'Evita reconexiones.' },
+            { id: 'c', texto: 'Verificar', explanation: 'Confirma energía cero.' },
+          ],
+        },
+      })
+      .expect(200);
+
+    const despuesGuardar = await api
+      .get(`/api/capacitaciones/${cursoId}/imagenes-juegos`)
+      .set('Cookie', 'apollo_access=admin-a')
+      .expect(200);
+    expect(despuesGuardar.body.imagenes).toEqual([
+      expect.objectContaining({
+        id: espacioId,
+        completada: true,
+        imagenUrl: primera.body.imagen.url,
+      }),
+    ]);
+  });
 });

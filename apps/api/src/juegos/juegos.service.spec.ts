@@ -786,3 +786,76 @@ test('HU-34: rechaza marcar solo texto si la revisión está en revisión o el e
     juegos.marcarEspacioSoloTexto(admin, 'curso', 'capsula', 'foto-tablero'),
   ).rejects.toMatchObject({ status: 404 });
 });
+
+test('DEF-205: guardar borrador desde otra pestaña conserva las fotos y espacios vigentes', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const borradorActual = {
+    ...contenido,
+    espaciosImagen: [
+      { id: 'foto-tablero', descripcion: 'Tablero bloqueado' },
+      { id: 'foto-guantes', descripcion: 'Guantes dieléctricos', soloTexto: true },
+    ],
+    assets: { 'foto-tablero': '/api/imagenes-banco/11111111-1111-4111-8111-111111111111' },
+  };
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: borradorActual,
+  });
+
+  // El editor abierto antes de subir la foto envía el juego sin assets ni espaciosImagen.
+  await juegos.guardar(admin, 'curso', 'capsula', contenido);
+
+  expect(db.juegoRevision.updateManyAndReturn).toHaveBeenCalledWith(
+    expect.objectContaining({
+      data: {
+        contenido: expect.objectContaining({
+          espaciosImagen: borradorActual.espaciosImagen,
+          assets: borradorActual.assets,
+        }),
+      },
+    }),
+  );
+});
+
+test('DEF-207: subir la misma foto en dos espacios reutiliza el registro del banco sin duplicarlo', async () => {
+  const { servicio: juegos, db } = servicio();
+  const admin: UsuarioSesion = { ...sesion, id: 'admin-1', rol: 'ADMINISTRADOR_EMPRESA' };
+  const existente = {
+    id: '33333333-3333-4333-8333-333333333333',
+    nombreOriginal: 'tablero.png',
+    descripcion: 'Tablero eléctrico',
+    ancho: 960,
+    alto: 720,
+    bytes: 500,
+    creadoEn: new Date('2026-12-23T10:00:00Z'),
+  };
+  db.juegoRevision.findFirst.mockResolvedValueOnce({
+    id: revisionId,
+    estado: 'DRAFT',
+    contenido: {
+      ...contenido,
+      espaciosImagen: [{ id: 'foto-2', descripcion: 'Segundo espacio' }],
+    },
+  });
+  db.imagenBanco.findFirst.mockResolvedValueOnce(existente);
+
+  const png = await sharp({
+    create: { width: 200, height: 150, channels: 3, background: { r: 20, g: 80, b: 140 } },
+  })
+    .png()
+    .toBuffer();
+
+  const respuesta = await juegos.subirImagenEspacio(
+    admin,
+    'curso',
+    'capsula',
+    'foto-2',
+    { buffer: png, originalname: 'tablero.png' } as Express.Multer.File,
+    {},
+  );
+
+  expect(respuesta.imagen.id).toBe(existente.id);
+  expect(db.imagenBanco.create).not.toHaveBeenCalled();
+});

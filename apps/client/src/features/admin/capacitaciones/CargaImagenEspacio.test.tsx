@@ -265,4 +265,33 @@ describe('HU-31 · CargaImagenEspacio', () => {
     expect(screen.queryByRole('button', { name: 'Solo texto' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Subir imagen' })).toBeTruthy()
   })
+
+  it('DEF-206: restringe el contenedor a grid-cols-1 y recorta nombres de archivo largos sin desbordar', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <CargaImagenEspacio
+        cursoId="curso-1"
+        juegoId="juego-1"
+        espacioId="foto-tablero"
+        descripcion="Tablero en móvil"
+        completada={false}
+        onSubidaExitosa={vi.fn()}
+      />,
+    )
+
+    const gridRaiz = container.firstElementChild as HTMLElement
+    expect(gridRaiz.className).toContain('grid-cols-1')
+    expect(gridRaiz.className).toContain('min-w-0')
+
+    const nombreLargo =
+      'WhatsApp Image 2026-12-23 at 10.15.30 AM - evidencia muy larga de campo.jpeg'
+    const input = screen.getByLabelText('Seleccionar imagen para Tablero en móvil')
+    await user.upload(
+      input,
+      new File([new Uint8Array([1, 2, 3])], nombreLargo, { type: 'image/jpeg' }),
+    )
+
+    const parrafoNombre = screen.getByTitle(nombreLargo)
+    expect(parrafoNombre.className).toContain('truncate')
+  })
 })

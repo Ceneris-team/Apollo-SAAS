@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { agregarError, claveTexto, IdSchema, TextoSchema, validarIdsUnicos } from '../comun.js'
 import { ElementoJuegoSchema } from './iconos.js'
-import { gameContractSchema } from './gameContract.schema.js'
+import { espaciosImagenPublicos, gameContractSchema } from './gameContract.schema.js'
 import type { GameReviewItem } from './evaluation.js'
 
 export const templateIdsSeleccion = [
@@ -262,11 +262,21 @@ export const seleccionGame = {
    */
   playSchema: seleccionReproducibleSchema,
   publicSchema: seleccionPublicaSchema,
-  toPublic({ templateId, version, config, data }: Seleccion): SeleccionPublica {
+  toPublic({
+    templateId,
+    version,
+    config,
+    data,
+    assets,
+    espaciosImagen,
+  }: Seleccion): SeleccionPublica {
+    const espaciosPublicos = espaciosImagenPublicos(espaciosImagen, assets)
     return {
       templateId,
       version,
       config,
+      ...(assets && Object.keys(assets).length > 0 ? { assets } : {}),
+      ...(espaciosPublicos ? { espaciosImagen: espaciosPublicos } : {}),
       data: {
         ...(data.segundos === undefined ? {} : { segundos: data.segundos }),
         opciones: mezclar(
