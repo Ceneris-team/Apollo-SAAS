@@ -1,10 +1,17 @@
 import { randomUUID } from 'node:crypto';
+import sharp from 'sharp';
 import { versionConsentimiento } from '../auth/consentimiento-biometrico';
 import { CierreCursoService } from '../mis-capacitaciones/cierre-curso.service';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '../generated/prisma/client';
 import { VerificacionIdentidadService } from '../verificacion-identidad/verificacion-identidad.service';
-import { emitirCertificado, identidadVerificada } from './emision';
+import { emitirCertificado, firmasDelCurso, identidadVerificada } from './emision';
+
+const imagenFirma = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAD0lEQVR4nGP4//8/AwMDAA74Av7Ji4P1AAAAAElFTkSuQmCC',
+  'base64',
+);
+const imagenUrl = `data:image/png;base64,${imagenFirma.toString('base64')}`;
 
 /**
  * HU-57 (APO-263): el certificado emitido no se puede modificar ni borrar, y
@@ -406,7 +413,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
               empresaId,
               nombre: 'Firmante',
               cargo: 'Instructor',
-              imagen: new Uint8Array([1, 2, 3]),
+              imagen: Uint8Array.from(imagenFirma),
             },
           });
           await tx.firmaCapacitacion.create({
@@ -492,7 +499,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
                   {
                     nombre: 'Firmante',
                     cargo: 'Instructor',
-                    imagenUrl: 'data:image/png;base64,AQID',
+                    imagenUrl,
                   },
                 ]
               : [],
@@ -550,7 +557,7 @@ describe('certificados inmutables (PostgreSQL)', () => {
           empresaId: empresa.id,
           nombre: 'Firmante ' + orden,
           cargo: 'Cargo ' + orden,
-          imagen: new Uint8Array([orden]),
+          imagen: Uint8Array.from(imagenFirma),
         })),
       });
       catalogo.sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -583,10 +590,76 @@ describe('certificados inmutables (PostgreSQL)', () => {
         select: { firmas: true },
       });
       expect(firmas).toEqual([
-        { nombre: 'Firmante 1', cargo: 'Cargo 1', imagenUrl: 'data:image/png;base64,AQ==' },
-        { nombre: 'Firmante 2', cargo: 'Cargo 2', imagenUrl: 'data:image/png;base64,Ag==' },
+        { nombre: 'Firmante 1', cargo: 'Cargo 1', imagenUrl },
+        { nombre: 'Firmante 2', cargo: 'Cargo 2', imagenUrl },
       ]);
       expect(await tx.firmaCertificado.count({ where: { empresaId: empresa.id } })).toBe(3);
+
+      const blanca = await sharp({
+        create: { width: 40, height: 20, channels: 3, background: 'white' },
+      })
+        .png()
+        .toBuffer();
+      const invalidas = await tx.firmaCertificado.createManyAndReturn({
+        data: [
+          {
+            empresaId: empresa.id,
+            nombre: 'Firma en blanco',
+            cargo: 'Dirección',
+            imagen: Uint8Array.from(blanca),
+          },
+          {
+            empresaId: empresa.id,
+            nombre: '\u200b',
+            cargo: 'Dirección',
+            imagen: Uint8Array.from(imagenFirma),
+          },
+        ],
+      });
+      await tx.firmaCapacitacion.createMany({
+        data: invalidas.map(({ id }, indice) => ({
+          capacitacionId: curso.id,
+          empresaId: empresa.id,
+          orden: indice + 1,
+          firmaId: id,
+        })),
+      });
+      const firmasCurso = await firmasDelCurso(tx, empresa.id, curso.id);
+      expect(firmasCurso).toEqual([]);
+      await tx.firmanteCertificado.updateMany({
+        where: { empresaId: empresa.id, orden: 1 },
+        data: { firmaId: invalidas[0].id },
+      });
+      const otroCurso = await tx.capacitacion.create({
+        data: {
+          empresaId: empresa.id,
+          creadoPorId: usuario.id,
+          titulo: 'Curso con asignaciones históricas',
+          descripcion: 'Prueba de firmas inválidas antes de emitir',
+          categoria: 'Pruebas',
+          duracionMinutos: 1,
+          intentos: 1,
+        },
+      });
+      const nuevo = await emitirCertificado(tx, {
+        usuarioId: usuario.id,
+        capacitacionId: otroCurso.id,
+        capacitacionTitulo: otroCurso.titulo,
+        aprobadoEn: new Date(),
+        identidad: {
+          nombreCompleto: `${usuario.nombres} ${usuario.apellidos}`,
+          tipoDocumento: usuario.tipoDocumento,
+          numeroDocumento: usuario.numeroDocumento,
+        },
+        nota: 18,
+        firmasCurso,
+      });
+      expect(
+        await tx.certificado.findUniqueOrThrow({
+          where: { codigo: nuevo },
+          select: { firmas: true },
+        }),
+      ).toEqual({ firmas: [{ nombre: 'Firmante 2', cargo: 'Cargo 2', imagenUrl }] });
     });
   });
 

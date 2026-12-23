@@ -225,6 +225,26 @@ function encajar(imagen: PDFImage, anchoMax: number, altoMax: number) {
   return { width: imagen.width * escala, height: imagen.height * escala };
 }
 
+function repartirTextoFirma(font: PDFFont, texto: string, size: number, ancho: number) {
+  const limpio = textoImprimible(font, texto);
+  for (;;) {
+    const filas = envolver(font, limpio, size, ancho).flatMap((fila) => {
+      const partes: string[] = [];
+      let parte = '';
+      for (const caracter of fila) {
+        if (parte && font.widthOfTextAtSize(parte + caracter, size) > ancho) {
+          partes.push(parte);
+          parte = '';
+        }
+        parte += caracter;
+      }
+      return [...partes, parte];
+    });
+    if (filas.length <= 3) return { filas, size };
+    size -= 0.5;
+  }
+}
+
 function dibujarQr(page: PDFPage, contenido: string, x: number, y: number, lado: number) {
   const qr = crearQr(contenido, { errorCorrectionLevel: 'M' });
   const modulos = qr.modules.size;
@@ -414,27 +434,18 @@ export async function renderCertificadoPdf(datos: DatosPlantilla): Promise<Uint8
       thickness: 0.8,
       color: TINTA,
     });
-    const nombreFirma = textoImprimible(negrita, firma.nombre);
-    centrado(
-      page,
-      nombreFirma,
-      lineaFirma - 14,
-      negrita,
-      tamanoQueCabe(negrita, nombreFirma, 10, 7, anchoFirma + 10),
-      TINTA,
-      cx,
-    );
-    if (firma.cargo) {
-      const cargo = textoImprimible(sans, firma.cargo);
-      centrado(
-        page,
-        cargo,
-        lineaFirma - 26,
-        sans,
-        tamanoQueCabe(sans, cargo, 8.5, 6.5, anchoFirma + 10),
-        GRIS,
-        cx,
-      );
+    let y = lineaFirma - 4;
+    for (const { texto, font, maximo, color } of [
+      { texto: firma.nombre, font: negrita, maximo: 9, color: TINTA },
+      { texto: firma.cargo, font: sans, maximo: 8, color: GRIS },
+    ]) {
+      if (!texto) continue;
+      const { filas, size } = repartirTextoFirma(font, texto, maximo, anchoFirma);
+      for (const fila of filas) {
+        y -= size + 0.5;
+        centrado(page, fila, y, font, size, color, cx);
+      }
+      y -= 2;
     }
   }
 

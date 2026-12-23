@@ -48,7 +48,11 @@ describe('HU-57 plantilla del certificado (APO-262)', () => {
       colorPrimario: '#0f766e',
       colorAcento: '#b45309',
       firmas: [
-        { nombre: 'Carlos Rojas', cargo: 'Gerente SSOMA', imagenPng: await png(300, 100) },
+        {
+          nombre: 'W'.repeat(150),
+          cargo: 'Gerente de seguridad '.repeat(8).slice(0, 150),
+          imagenPng: await png(300, 100),
+        },
         { nombre: 'Lucía Fernández', cargo: null, imagenPng: null },
         { nombre: 'Pedro Quispe', cargo: 'Supervisor', imagenPng: await png(900, 300) },
         { nombre: 'Cuarta firma', cargo: 'Se ignora', imagenPng: null },

@@ -36,13 +36,24 @@ export async function comprobarFirmasConfigurables(
     );
 }
 
-export function firmaParaCertificado(firma: Pick<FirmaCertificado, 'nombre' | 'cargo' | 'imagen'>) {
-  if (!firma.cargo.trim() || !firma.imagen?.length) return [];
-  return [
-    {
-      nombre: firma.nombre,
-      cargo: firma.cargo,
-      imagenUrl: `data:image/png;base64,${Buffer.from(firma.imagen).toString('base64')}`,
-    },
-  ];
+export async function firmasParaCertificado(
+  filas: { firma: Pick<FirmaCertificado, 'nombre' | 'cargo' | 'imagen'> }[],
+) {
+  const firmas = await Promise.all(
+    filas.map(async ({ firma }) => {
+      if (
+        !textoFirmanteVisible(firma.nombre) ||
+        !textoFirmanteVisible(firma.cargo) ||
+        !firma.imagen ||
+        !(await firmaTieneTrazoVisible(firma.imagen))
+      )
+        return null;
+      return {
+        nombre: firma.nombre,
+        cargo: firma.cargo,
+        imagenUrl: `data:image/png;base64,${Buffer.from(firma.imagen).toString('base64')}`,
+      };
+    }),
+  );
+  return firmas.filter((firma) => firma !== null);
 }
