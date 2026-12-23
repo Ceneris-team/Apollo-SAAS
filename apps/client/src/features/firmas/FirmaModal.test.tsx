@@ -1,10 +1,13 @@
 // @vitest-environment jsdom
 
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { FirmaModal } from './FirmaModal'
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
 
 test('valida los campos y acepta la firma al arrastrar una imagen válida', async () => {
   const crearUrl = vi.fn(() => 'blob:firma')
@@ -84,5 +87,34 @@ test('rechaza un reemplazo inválido y permite conservar la imagen guardada', as
       cargo: 'SST',
       imagen: undefined,
     }),
+  )
+})
+
+test('DEF-199: mantiene abierto el formulario si el nombre o cargo solo contiene texto invisible', async () => {
+  const guardar = vi.fn().mockResolvedValue(undefined)
+  render(
+    <FirmaModal
+      edicion={{ modo: 'editar', firma: { id: 'firma-1', nombre: 'Ana', cargo: 'SST', cursos: 0 } }}
+      onCerrar={vi.fn()}
+      onGuardar={guardar}
+    />,
+  )
+  const nombre = screen.getByLabelText('Nombre del firmante')
+  const cargo = screen.getByLabelText('Cargo')
+  const boton = screen.getByRole('button', { name: 'Guardar firma' })
+  fireEvent.change(nombre, { target: { value: '\u200b' } })
+  fireEvent.change(cargo, { target: { value: '\u2800\u2060' } })
+  fireEvent.click(boton)
+  expect(screen.getByText('Ingresa el nombre del firmante.')).toBeTruthy()
+  expect(screen.getByText('Ingresa el cargo del firmante.')).toBeTruthy()
+  expect(guardar).not.toHaveBeenCalled()
+
+  fireEvent.change(nombre, { target: { value: 'Lucía Ñáñez' } })
+  fireEvent.change(cargo, { target: { value: 'Dirección' } })
+  fireEvent.click(boton)
+  await waitFor(() =>
+    expect(guardar).toHaveBeenCalledWith(
+      expect.objectContaining({ nombre: 'Lucía Ñáñez', cargo: 'Dirección' }),
+    ),
   )
 })
