@@ -1,0 +1,752 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "scripts/qa_ht12_ui.config.cjs",
+      "--project",
+      "*",
+      "-g",
+      "CP-597|CP-586|Pantalla|CP-589"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwG",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwG",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwG",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht12_ui.spec.cjs",
+        "timeout": 200000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "ignoreHTTPSErrors": true,
+          "baseURL": "https://localhost:8614",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "launchOptions": {
+            "args": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht12_ui.spec.cjs",
+        "timeout": 200000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "ignoreHTTPSErrors": true,
+          "baseURL": "https://localhost:8614",
+          "channel": "msedge",
+          "launchOptions": {
+            "args": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Pixel 7 · Edge"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht12_ui.spec.cjs",
+        "timeout": 200000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "ignoreHTTPSErrors": true,
+          "baseURL": "https://localhost:8614",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15 · WebKit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-html-G",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-resultados-G.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht12_ui.spec.cjs",
+      "file": "qa_ht12_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-597 · la miniatura es la portada antes de reproducir",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14737,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:34:41.486Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp597-miniatura",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-597-·-la-min-9c86c-portada-antes-de-reproducir-Laptop-·-Edge\\attachments\\cp597-miniatura-5ef6401709dbe0a09e827762cdbbd4e83cdd4314.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13649,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:35:14.861Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp597-miniatura",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-597-·-la-min-9c86c-portada-antes-de-reproducir-Pixel-7-·-Edge\\attachments\\cp597-miniatura-05076b16d3d336dc14b944ba0bbbc1f502e2be0d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17275,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:36:36.661Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp597-miniatura",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-597-·-la-min-9c86c-portada-antes-de-reproducir-iPhone-15-·-WebKit\\attachments\\cp597-miniatura-40552ced07bb849e27780c3c4af1209ac960b582.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "073f6733bcf8d96258fb-a484373204f05ea92c16",
+          "file": "qa_ht12_ui.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "CP-586 · video vertical de iPhone tal como lo ve el trabajador",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5573,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · tamaño mostrado: {\"ancho\":852,\"alto\":480,\"borde\":0,\"centro\":214}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:34:56.913Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "tamaño mostrado",
+                      "contentType": "application/json",
+                      "body": "ewogImFuY2hvIjogODUyLAogImFsdG8iOiA0ODAsCiAiYm9yZGUiOiAwLAogImNlbnRybyI6IDIxNAp9"
+                    },
+                    {
+                      "name": "cp586-vertical",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-586-·-video--ed90e-al-como-lo-ve-el-trabajador-Laptop-·-Edge\\attachments\\cp586-vertical-d1067a393ff45c0b1fe2cf12996fa9b580880afa.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5642,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Pixel 7 · Edge · tamaño mostrado: {\"ancho\":852,\"alto\":480,\"borde\":0,\"centro\":216}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:35:29.079Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "tamaño mostrado",
+                      "contentType": "application/json",
+                      "body": "ewogImFuY2hvIjogODUyLAogImFsdG8iOiA0ODAsCiAiYm9yZGUiOiAwLAogImNlbnRybyI6IDIxNgp9"
+                    },
+                    {
+                      "name": "cp586-vertical",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-586-·-video--ed90e-al-como-lo-ve-el-trabajador-Pixel-7-·-Edge\\attachments\\cp586-vertical-7229aa04a2e602d1cf321fee3a9bb4a460a2ff1d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 200000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "WebKit de Windows no reproduce HLS (canPlayType vacío, sin MSE): falta un iPhone real",
+                  "location": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui.spec.cjs",
+                    "line": 7,
+                    "column": 114
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 686,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:36:54.201Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "WebKit de Windows no reproduce HLS (canPlayType vacío, sin MSE): falta un iPhone real",
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui.spec.cjs",
+                        "line": 7,
+                        "column": 114
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "073f6733bcf8d96258fb-df6f12f6336139c12adb",
+          "file": "qa_ht12_ui.spec.cjs",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "Pantalla · «Preparando el video» y error de conversión (trabajador)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8469,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:35:02.491Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "usab-preparando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-Pantalla-·-«Pre-43f22-r-de-conversión-trabajador--Laptop-·-Edge\\attachments\\usab-preparando-d92e04889255e8b922b645fc9632d4c876b61c82.png"
+                    },
+                    {
+                      "name": "usab-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-Pantalla-·-«Pre-43f22-r-de-conversión-trabajador--Laptop-·-Edge\\attachments\\usab-error-7e55642d9a1481dc5dcb4855cf03df671a8de209.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:35:34.725Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "usab-preparando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-Pantalla-·-«Pre-43f22-r-de-conversión-trabajador--Pixel-7-·-Edge\\attachments\\usab-preparando-7303f9ca413978edeaa43bdbe835f1fc08e83c57.png"
+                    },
+                    {
+                      "name": "usab-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-Pantalla-·-«Pre-43f22-r-de-conversión-trabajador--Pixel-7-·-Edge\\attachments\\usab-error-17df90667e72313c4037cad933f01a47de83e94d.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16136,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:36:54.895Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "usab-preparando",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-Pantalla-·-«Pre-43f22-r-de-conversión-trabajador--iPhone-15-·-WebKit\\attachments\\usab-preparando-353ff4e56220f21fad8ca8e1436b3bc7b8085c24.png"
+                    },
+                    {
+                      "name": "usab-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-Pantalla-·-«Pre-43f22-r-de-conversión-trabajador--iPhone-15-·-WebKit\\attachments\\usab-error-922d84aeaef9c15d50d6ca56cfdc01eaa363eb60.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "073f6733bcf8d96258fb-297d56aa77944e4b41d2",
+          "file": "qa_ht12_ui.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "CP-589 · el administrador ve que la conversión falló y puede reintentarla",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2533,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · fila del material: [\"audio.mov\",\"\",\"32.8 MB · 1 min\",\"\",\"No se pudo transcribir el video: No se pudo preparar el audio del video para transcribirlo.\",\"\",\"No se pudo convertir el video: No se pudo convertir el video tras varios intentos. Revisa el archivo o vuelve a subirlo.\",\"\",\"Reintentar video\",\"Listo\"]\n"
+                    },
+                    {
+                      "text": "    Laptop · Edge · reintentar transcripción por API: {\"estado\":409,\"mensaje\":\"No se pudo preparar el audio. Reintenta el procesamiento del video.\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:35:10.968Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp589-admin",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-589-·-el-adm-7836c--falló-y-puede-reintentarla-Laptop-·-Edge\\attachments\\cp589-admin-e5c91b02141c11bdc5ba1e9321fecc95069f3a52.png"
+                    },
+                    {
+                      "name": "fila del material",
+                      "contentType": "application/json",
+                      "body": "WwogImF1ZGlvLm1vdiIsCiAiIiwKICIzMi44IE1CIMK3IDEgbWluIiwKICIiLAogIk5vIHNlIHB1ZG8gdHJhbnNjcmliaXIgZWwgdmlkZW86IE5vIHNlIHB1ZG8gcHJlcGFyYXIgZWwgYXVkaW8gZGVsIHZpZGVvIHBhcmEgdHJhbnNjcmliaXJsby4iLAogIiIsCiAiTm8gc2UgcHVkbyBjb252ZXJ0aXIgZWwgdmlkZW86IE5vIHNlIHB1ZG8gY29udmVydGlyIGVsIHZpZGVvIHRyYXMgdmFyaW9zIGludGVudG9zLiBSZXZpc2EgZWwgYXJjaGl2byBvIHZ1ZWx2ZSBhIHN1YmlybG8uIiwKICIiLAogIlJlaW50ZW50YXIgdmlkZW8iLAogIkxpc3RvIgpd"
+                    },
+                    {
+                      "name": "reintentar transcripción por API",
+                      "contentType": "application/json",
+                      "body": "ewogImVzdGFkbyI6IDQwOSwKICJtZW5zYWplIjogIk5vIHNlIHB1ZG8gcHJlcGFyYXIgZWwgYXVkaW8uIFJlaW50ZW50YSBlbCBwcm9jZXNhbWllbnRvIGRlbCB2aWRlby4iCn0="
+                    },
+                    {
+                      "name": "cp589-admin-reintentado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-589-·-el-adm-7836c--falló-y-puede-reintentarla-Laptop-·-Edge\\attachments\\cp589-admin-reintentado-ed96dc22a55de71f28a253fa13d21d87e74fc1ae.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Pixel 7 · Edge",
+              "projectName": "Pixel 7 · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3115,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Pixel 7 · Edge · fila del material: [\"audio.mov\",\"\",\"32.8 MB · 1 min\",\"\",\"No se pudo transcribir el video: No se pudo preparar el audio del video para transcribirlo.\",\"\",\"No se pudo convertir el video: No se pudo convertir el video tras varios intentos. Revisa el archivo o vuelve a subirlo.\",\"\",\"Reintentar video\",\"Listo\"]\n"
+                    },
+                    {
+                      "text": "    Pixel 7 · Edge · reintentar transcripción por API: {\"estado\":409,\"mensaje\":\"No se pudo preparar el audio. Reintenta el procesamiento del video.\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:35:42.416Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp589-admin",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-589-·-el-adm-7836c--falló-y-puede-reintentarla-Pixel-7-·-Edge\\attachments\\cp589-admin-57d16754e395e0ef27f61ac150540eeaebfbda27.png"
+                    },
+                    {
+                      "name": "fila del material",
+                      "contentType": "application/json",
+                      "body": "WwogImF1ZGlvLm1vdiIsCiAiIiwKICIzMi44IE1CIMK3IDEgbWluIiwKICIiLAogIk5vIHNlIHB1ZG8gdHJhbnNjcmliaXIgZWwgdmlkZW86IE5vIHNlIHB1ZG8gcHJlcGFyYXIgZWwgYXVkaW8gZGVsIHZpZGVvIHBhcmEgdHJhbnNjcmliaXJsby4iLAogIiIsCiAiTm8gc2UgcHVkbyBjb252ZXJ0aXIgZWwgdmlkZW86IE5vIHNlIHB1ZG8gY29udmVydGlyIGVsIHZpZGVvIHRyYXMgdmFyaW9zIGludGVudG9zLiBSZXZpc2EgZWwgYXJjaGl2byBvIHZ1ZWx2ZSBhIHN1YmlybG8uIiwKICIiLAogIlJlaW50ZW50YXIgdmlkZW8iLAogIkxpc3RvIgpd"
+                    },
+                    {
+                      "name": "reintentar transcripción por API",
+                      "contentType": "application/json",
+                      "body": "ewogImVzdGFkbyI6IDQwOSwKICJtZW5zYWplIjogIk5vIHNlIHB1ZG8gcHJlcGFyYXIgZWwgYXVkaW8uIFJlaW50ZW50YSBlbCBwcm9jZXNhbWllbnRvIGRlbCB2aWRlby4iCn0="
+                    },
+                    {
+                      "name": "cp589-admin-reintentado",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwG\\qa_ht12_ui-CP-589-·-el-adm-7836c--falló-y-puede-reintentarla-Pixel-7-·-Edge\\attachments\\cp589-admin-reintentado-4d1c361de74601288a17e8e9a0bc626572864b8c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 200000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "no aplica a este dispositivo",
+                  "location": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui.spec.cjs",
+                    "line": 8,
+                    "column": 22
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 451,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:37:11.037Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "no aplica a este dispositivo",
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui.spec.cjs",
+                        "line": 8,
+                        "column": 22
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "073f6733bcf8d96258fb-a6ec8c920b178cba975d",
+          "file": "qa_ht12_ui.spec.cjs",
+          "line": 31,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T16:34:39.810Z",
+    "duration": 151885.173,
+    "expected": 10,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

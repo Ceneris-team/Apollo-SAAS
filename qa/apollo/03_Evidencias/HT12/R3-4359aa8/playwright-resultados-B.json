@@ -1,0 +1,428 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "scripts/qa_ht12_ui.config.cjs",
+      "--project",
+      "Laptop*",
+      "-g",
+      "CP-593 ·|CP-982 ·"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwB",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwB",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwB",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwB",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht12_ui.spec.cjs",
+        "timeout": 200000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "ignoreHTTPSErrors": true,
+          "baseURL": "https://localhost:8614",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "launchOptions": {
+            "args": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-html-B",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-resultados-B.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht12_ui.spec.cjs",
+      "file": "qa_ht12_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-982 · corte largo en el curso: «Reintentar video» reanuda",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 129955,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · reintento: {\"antes_del_corte\":{\"segundo\":15,\"readyState\":4,\"con_fuente\":true,\"pausado\":false,\"alto\":480},\"aviso_a_los_s\":null,\"mensaje\":[],\"al_volver_la_senal_12s\":{\"segundo\":19.2,\"readyState\":4,\"con_fuente\":true,\"pausado\":false,\"alto\":480},\"boton_pulsado\":false,\"quince_s_despues\":{\"segundo\":34.3,\"readyState\":4,\"con_fuente\":true,\"pausado\":false,\"alto\":480},\"archivos_pedidos_tras_pulsar\":6,\"avisos_en_pantalla\":[],\"botones\":0}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:31:39.953Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp982-curso-1-sin-senal",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwB\\qa_ht12_ui-CP-982-·-corte--4b076--«Reintentar-video»-reanuda-Laptop-·-Edge\\attachments\\cp982-curso-1-sin-senal-ff5430892d19c2a95f7883b3e04bb95a579d8c1f.png"
+                    },
+                    {
+                      "name": "cp982-curso-2-tras-reintentar",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwB\\qa_ht12_ui-CP-982-·-corte--4b076--«Reintentar-video»-reanuda-Laptop-·-Edge\\attachments\\cp982-curso-2-tras-reintentar-7122d69377f2d11c7baa12b8fb28914dee42cece.png"
+                    },
+                    {
+                      "name": "reintento",
+                      "contentType": "application/json",
+                      "body": "ewogImFudGVzX2RlbF9jb3J0ZSI6IHsKICAic2VndW5kbyI6IDE1LAogICJyZWFkeVN0YXRlIjogNCwKICAiY29uX2Z1ZW50ZSI6IHRydWUsCiAgInBhdXNhZG8iOiBmYWxzZSwKICAiYWx0byI6IDQ4MAogfSwKICJhdmlzb19hX2xvc19zIjogbnVsbCwKICJtZW5zYWplIjogW10sCiAiYWxfdm9sdmVyX2xhX3NlbmFsXzEycyI6IHsKICAic2VndW5kbyI6IDE5LjIsCiAgInJlYWR5U3RhdGUiOiA0LAogICJjb25fZnVlbnRlIjogdHJ1ZSwKICAicGF1c2FkbyI6IGZhbHNlLAogICJhbHRvIjogNDgwCiB9LAogImJvdG9uX3B1bHNhZG8iOiBmYWxzZSwKICJxdWluY2Vfc19kZXNwdWVzIjogewogICJzZWd1bmRvIjogMzQuMywKICAicmVhZHlTdGF0ZSI6IDQsCiAgImNvbl9mdWVudGUiOiB0cnVlLAogICJwYXVzYWRvIjogZmFsc2UsCiAgImFsdG8iOiA0ODAKIH0sCiAiYXJjaGl2b3NfcGVkaWRvc190cmFzX3B1bHNhciI6IDYsCiAiYXZpc29zX2VuX3BhbnRhbGxhIjogW10sCiAiYm90b25lcyI6IDAKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "073f6733bcf8d96258fb-a61a4dff2e6b919278bc",
+          "file": "qa_ht12_ui.spec.cjs",
+          "line": 34,
+          "column": 32
+        }
+      ],
+      "suites": [
+        {
+          "title": "CA2 · corte de conexión",
+          "file": "qa_ht12_ui.spec.cjs",
+          "line": 27,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CP-593 · por defecto (Edge): corte de 10 s y vuelve la señal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 73742,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · corte de 10 s: {\"arranque_s\":5.2,\"cortes\":0,\"detenido_s\":0,\"visto_s\":61.8,\"alto\":480,\"pausado\":false,\"segundo_al_cortar\":16.9,\"mensaje_sin_senal\":[],\"mensaje_35s_despues_de_volver\":[],\"botones_reintentar\":0,\"errores_de_pagina\":[]}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:25:54.376Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "cp593-nativo-10s",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwB\\qa_ht12_ui-CA2-·-corte-de--0618e-e-de-10-s-y-vuelve-la-señal-Laptop-·-Edge\\attachments\\cp593-nativo-10s-65551fd2b5329ed3fa4864fab19da074379f4ca8.png"
+                        },
+                        {
+                          "name": "corte de 10 s",
+                          "contentType": "application/json",
+                          "body": "ewogImFycmFucXVlX3MiOiA1LjIsCiAiY29ydGVzIjogMCwKICJkZXRlbmlkb19zIjogMCwKICJ2aXN0b19zIjogNjEuOCwKICJhbHRvIjogNDgwLAogInBhdXNhZG8iOiBmYWxzZSwKICJzZWd1bmRvX2FsX2NvcnRhciI6IDE2LjksCiAibWVuc2FqZV9zaW5fc2VuYWwiOiBbXSwKICJtZW5zYWplXzM1c19kZXNwdWVzX2RlX3ZvbHZlciI6IFtdLAogImJvdG9uZXNfcmVpbnRlbnRhciI6IDAsCiAiZXJyb3Jlc19kZV9wYWdpbmEiOiBbXQp9"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "073f6733bcf8d96258fb-a879c5fde4cb7a3a1e1d",
+              "file": "qa_ht12_ui.spec.cjs",
+              "line": 27,
+              "column": 97
+            },
+            {
+              "title": "CP-593 · por defecto (Edge): corte de 40 s y vuelve la señal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 100091,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · corte de 40 s: {\"arranque_s\":5,\"cortes\":1,\"detenido_s\":17.9,\"visto_s\":74.3,\"alto\":480,\"pausado\":false,\"segundo_al_cortar\":17.2,\"mensaje_sin_senal\":[],\"mensaje_35s_despues_de_volver\":[],\"botones_reintentar\":0,\"errores_de_pagina\":[]}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:27:09.268Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "cp593-nativo-40s",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwB\\qa_ht12_ui-CA2-·-corte-de--d9dd4-e-de-40-s-y-vuelve-la-señal-Laptop-·-Edge\\attachments\\cp593-nativo-40s-dcbb4e7b26df61ad02cad48ff3306ddbf9b1e49a.png"
+                        },
+                        {
+                          "name": "corte de 40 s",
+                          "contentType": "application/json",
+                          "body": "ewogImFycmFucXVlX3MiOiA1LAogImNvcnRlcyI6IDEsCiAiZGV0ZW5pZG9fcyI6IDE3LjksCiAidmlzdG9fcyI6IDc0LjMsCiAiYWx0byI6IDQ4MCwKICJwYXVzYWRvIjogZmFsc2UsCiAic2VndW5kb19hbF9jb3J0YXIiOiAxNy4yLAogIm1lbnNhamVfc2luX3NlbmFsIjogW10sCiAibWVuc2FqZV8zNXNfZGVzcHVlc19kZV92b2x2ZXIiOiBbXSwKICJib3RvbmVzX3JlaW50ZW50YXIiOiAwLAogImVycm9yZXNfZGVfcGFnaW5hIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "073f6733bcf8d96258fb-ba69463d569626ab5f6b",
+              "file": "qa_ht12_ui.spec.cjs",
+              "line": 27,
+              "column": 97
+            },
+            {
+              "title": "CP-593 · hls.js: corte de 10 s y vuelve la señal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 70177,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · corte de 10 s: {\"arranque_s\":4.8,\"cortes\":0,\"detenido_s\":0,\"visto_s\":62.4,\"alto\":480,\"pausado\":false,\"segundo_al_cortar\":17.4,\"mensaje_sin_senal\":[],\"mensaje_35s_despues_de_volver\":[],\"botones_reintentar\":0,\"errores_de_pagina\":[]}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:28:49.368Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "cp593-hlsjs-10s",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwB\\qa_ht12_ui-CA2-·-corte-de--edc8c-e-de-10-s-y-vuelve-la-señal-Laptop-·-Edge\\attachments\\cp593-hlsjs-10s-6197e69b5481c74b4245bab4414d41f46121aab5.png"
+                        },
+                        {
+                          "name": "corte de 10 s",
+                          "contentType": "application/json",
+                          "body": "ewogImFycmFucXVlX3MiOiA0LjgsCiAiY29ydGVzIjogMCwKICJkZXRlbmlkb19zIjogMCwKICJ2aXN0b19zIjogNjIuNCwKICJhbHRvIjogNDgwLAogInBhdXNhZG8iOiBmYWxzZSwKICJzZWd1bmRvX2FsX2NvcnRhciI6IDE3LjQsCiAibWVuc2FqZV9zaW5fc2VuYWwiOiBbXSwKICJtZW5zYWplXzM1c19kZXNwdWVzX2RlX3ZvbHZlciI6IFtdLAogImJvdG9uZXNfcmVpbnRlbnRhciI6IDAsCiAiZXJyb3Jlc19kZV9wYWdpbmEiOiBbXQp9"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "073f6733bcf8d96258fb-1fb2f9c1dd4907e56b3e",
+              "file": "qa_ht12_ui.spec.cjs",
+              "line": 27,
+              "column": 97
+            },
+            {
+              "title": "CP-593 · hls.js: corte de 40 s y vuelve la señal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 100389,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · corte de 40 s: {\"arranque_s\":4.9,\"cortes\":1,\"detenido_s\":18,\"visto_s\":74.3,\"alto\":480,\"pausado\":false,\"segundo_al_cortar\":17.3,\"mensaje_sin_senal\":[],\"mensaje_35s_despues_de_volver\":[],\"botones_reintentar\":0,\"errores_de_pagina\":[]}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:29:59.552Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "cp593-hlsjs-40s",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwB\\qa_ht12_ui-CA2-·-corte-de--6d3b0-e-de-40-s-y-vuelve-la-señal-Laptop-·-Edge\\attachments\\cp593-hlsjs-40s-c6d7407103ec8b1e9ad4cac86f5691e164268d7e.png"
+                        },
+                        {
+                          "name": "corte de 40 s",
+                          "contentType": "application/json",
+                          "body": "ewogImFycmFucXVlX3MiOiA0LjksCiAiY29ydGVzIjogMSwKICJkZXRlbmlkb19zIjogMTgsCiAidmlzdG9fcyI6IDc0LjMsCiAiYWx0byI6IDQ4MCwKICJwYXVzYWRvIjogZmFsc2UsCiAic2VndW5kb19hbF9jb3J0YXIiOiAxNy4zLAogIm1lbnNhamVfc2luX3NlbmFsIjogW10sCiAibWVuc2FqZV8zNXNfZGVzcHVlc19kZV92b2x2ZXIiOiBbXSwKICJib3RvbmVzX3JlaW50ZW50YXIiOiAwLAogImVycm9yZXNfZGVfcGFnaW5hIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "073f6733bcf8d96258fb-ba7219d49a980c9e5224",
+              "file": "qa_ht12_ui.spec.cjs",
+              "line": 27,
+              "column": 97
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T16:25:51.294Z",
+    "duration": 479034.775,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,6 +1,6 @@
 // QA HT-12: base aislada apollo_ht12 con todas las migraciones, rol sin BYPASSRLS, par de claves de CloudFront, 2 empresas y videos de ffmpeg.
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),{execSync,execFileSync}=require('child_process')
-const raiz=path.join(__dirname,'../../..'),api=raiz+'/apps/api',L=path.join(__dirname,'../_local/ht12'),req=require('module').createRequire(api+'/package.json'),{Client}=req('pg')
+const raiz='C:/Proyectos/APOLO/Apollo-SAAS',api=raiz+'/apps/api',L=path.join(__dirname,'../_local/ht12'),req=require('module').createRequire(api+'/package.json'),{Client}=req('pg')
 const base=new URL(fs.readFileSync(api+'/.env','utf8').match(/^DATABASE_URL=["']?([^"'\r\n]+)/m)[1]);if(!['localhost','127.0.0.1'].includes(base.hostname)||base.port!=='5434')throw Error('La base no es la QA local')
 const id=(g,n)=>`37000000-0000-4000-8${String(g).padStart(3,'0')}-`+String(n).padStart(12,'0')
 ;(async()=>{const f=L+'/secretos.json';let sec=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):null

@@ -57,6 +57,9 @@ const probe=(f)=>JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams'
  await limpiar();await modo({modo:'ffmpeg'});await solo(4);await hls.tick();for(;;){if(Object.values((await nube()).jobs)[0].status!=='PROGRESSING')break;await new Promise(r=>setTimeout(r,300))}
  await c.query("update materiales_capacitacion set video_procesando_desde=now()-interval '31 minutes',video_lease_hasta=null where id=$1",[id(5,4)]);await hls.tick();const tarde=await fila(4)
  ok(936,'un trabajo COMPLETE consultado después de 30 min se publica, no se da por fallido',tarde.video_estado==='LISTO',`${tarde.video_estado} «${tarde.video_motivo}»`)
+ // R3: trabajo que AWS sigue mostrando en progreso pasado el límite de 30 min
+ await limpiar();await modo({modo:'espera'});await solo(4);await hls.tick();await c.query("update materiales_capacitacion set video_procesando_desde=now()-interval '31 minutes',video_lease_hasta=null where id=$1",[id(5,4)]);for(let i=0;i<20;i++){await hls.tick();await libre()}const pr=await fila(4)
+ ok(981,'un trabajo que sigue en progreso pasados 30 min termina en ERROR con motivo',pr.video_estado==='ERROR'&&!!pr.video_motivo,`31 min y 20 consultas: ${pr.video_estado} «${pr.video_motivo}»`)
  // concurrencia y reinicio
  await limpiar();await modo({modo:'espera'});await solo(4);const h2=new VideoHlsWorker(db,al),h3=new VideoHlsWorker(db,al);await Promise.all([hls.tick(),h2.tick(),h3.tick()]);ok(584,'tres workers a la vez crean un solo trabajo',(await nube()).orden.length===1,`${(await nube()).orden.length} trabajo`)
  const jid=(await fila(4)).video_job_id;await new VideoHlsWorker(db,al).tick();f=await fila(4);ok(584,'un worker nuevo retoma el mismo trabajo',f.video_job_id===jid&&(await nube()).orden.length===1)

@@ -1,0 +1,298 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "scripts/qa_ht12_ui_r3.config.cjs",
+      "--project",
+      "Laptop*",
+      "-g",
+      "CP-592 temprano|CP-986"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwH",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwH",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwH",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwH",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht12_ui_r3.spec.cjs",
+        "timeout": 200000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "ignoreHTTPSErrors": true,
+          "baseURL": "https://localhost:8615",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "launchOptions": {
+            "args": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-html-H",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-resultados-H.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht12_ui_r3.spec.cjs",
+      "file": "qa_ht12_ui_r3.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-592 temprano · la red cae a los 4 s, con poca reserva y calidad alta",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 68679,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · caída temprana: {\"al_caer\":{\"alto\":480,\"segundo\":3.6,\"reserva_s\":80.4},\"arranque_s\":0.3,\"cortes\":0,\"detenido_s\":0,\"visto_s\":59.5,\"alto\":480,\"pausado\":false,\"buena\":\"480,480,480,480,480,480,480,480,480,480,480,480,480,480,480\",\"debil\":\"480,480,480,480,480,480,480,480,480,480,480\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:36:50.429Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "caída temprana",
+                      "contentType": "application/json",
+                      "body": "ewogImFsX2NhZXIiOiB7CiAgImFsdG8iOiA0ODAsCiAgInNlZ3VuZG8iOiAzLjYsCiAgInJlc2VydmFfcyI6IDgwLjQKIH0sCiAiYXJyYW5xdWVfcyI6IDAuMywKICJjb3J0ZXMiOiAwLAogImRldGVuaWRvX3MiOiAwLAogInZpc3RvX3MiOiA1OS41LAogImFsdG8iOiA0ODAsCiAicGF1c2FkbyI6IGZhbHNlLAogImJ1ZW5hIjogIjQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwIiwKICJkZWJpbCI6ICI0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwIgp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3716705cc68027202cc6-7c15e89a9f2733a16592",
+          "file": "qa_ht12_ui_r3.spec.cjs",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "CP-986 · sin MSE a 1600 kbps constantes: calidad más baja y sin cortes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 64292,
+                  "error": {
+                    "message": "Error: cortes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m",
+                    "stack": "Error: cortes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs:55:228",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs",
+                      "column": 228,
+                      "line": 55
+                    },
+                    "snippet": " \u001b[90m 53 |\u001b[39m test(\u001b[32m'CP-982 inicio · sin señal al abrir: aparece «Reintentar video» y al pulsarlo reproduce'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{es(t\u001b[33m,\u001b[39m\u001b[35m/Laptop|Pixel/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m red(page\u001b[33m,\u001b[39m\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m150\u001b[39m\u001b[33m,\u001b[39m\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m abrir(page\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m v\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'video'\u001b[39m)\u001b[33m,\u001b[39mb\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reintentar video'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mwaitFor()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m t0\u001b[33m=\u001b[39m\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(x\u001b[33m=>\u001b[39m{x\u001b[33m.\u001b[39mmuted\u001b[33m=\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39mx\u001b[33m.\u001b[39mplay()\u001b[33m.\u001b[39mcatch(()\u001b[33m=>\u001b[39m{})})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m sale\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mwaitFor({timeout\u001b[33m:\u001b[39m\u001b[35m60000\u001b[39m})\u001b[33m.\u001b[39mthen(()\u001b[33m=>\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m()\u001b[33m=>\u001b[39m\u001b[36mfalse\u001b[39m)\u001b[33m,\u001b[39mseg\u001b[33m=\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround((\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m-\u001b[39mt0)\u001b[33m/\u001b[39m\u001b[35m1000\u001b[39m)\u001b[33m,\u001b[39mmen\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39mallInnerTexts()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp982-1-aviso'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m red(page\u001b[33m,\u001b[39m\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m150\u001b[39m\u001b[33m,\u001b[39m\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m log(page\u001b[33m,\u001b[39m\u001b[32m'?limpiar'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(sale)\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x1\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m estadoV(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(x\u001b[33m=>\u001b[39m{x\u001b[33m.\u001b[39mmuted\u001b[33m=\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39mx\u001b[33m.\u001b[39mplay()\u001b[33m.\u001b[39mcatch(()\u001b[33m=>\u001b[39m{})})\u001b[33m.\u001b[39mcatch(()\u001b[33m=>\u001b[39m{})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m20000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m x2\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m estadoV(page)\u001b[33m,\u001b[39mar\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m log(page))\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp982-2-tras-reintentar'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Abrir módulo'\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mwaitFor()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m v\u001b[33m.\u001b[39mevaluate(x\u001b[33m=>\u001b[39m{x\u001b[33m.\u001b[39mmuted\u001b[33m=\u001b[39m\u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39mx\u001b[33m.\u001b[39mplay()\u001b[33m.\u001b[39mcatch(()\u001b[33m=>\u001b[39m{})})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m anota(t\u001b[33m,\u001b[39m\u001b[32m'reintentar'\u001b[39m\u001b[33m,\u001b[39m{aviso_a_los_s\u001b[33m:\u001b[39msale\u001b[33m?\u001b[39mseg\u001b[33m:\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m,\u001b[39mmensaje\u001b[33m:\u001b[39mmen\u001b[33m,\u001b[39mtres_s_despues_del_clic\u001b[33m:\u001b[39mx1\u001b[33m,\u001b[39mveintitres_s_despues\u001b[33m:\u001b[39mx2\u001b[33m,\u001b[39marchivos_pedidos\u001b[33m:\u001b[39mar\u001b[33m,\u001b[39mal_recargar_la_pagina\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m estadoV(page)})\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(sale\u001b[33m,\u001b[39m\u001b[32m'aparece el botón'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(x2\u001b[33m.\u001b[39mreadyState\u001b[33m??\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'el video reproduce después de «Reintentar video»'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m2\u001b[39m)})\n \u001b[90m 54 |\u001b[39m test(\u001b[32m'CP-592 temprano · la red cae a los 4 s, con poca reserva y calidad alta'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{es(t\u001b[33m,\u001b[39m\u001b[35m/Laptop/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({width\u001b[33m:\u001b[39m\u001b[35m1920\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m1080\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m red(page\u001b[33m,\u001b[39m\u001b[35m20000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m40\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m repaso(page)\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m a\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mres\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m med\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m medir(page\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m[[\u001b[35m4\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{res\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'video'\u001b[39m)\u001b[33m.\u001b[39mevaluate(v\u001b[33m=>\u001b[39m({alto\u001b[33m:\u001b[39mv\u001b[33m.\u001b[39mvideoHeight\u001b[33m,\u001b[39msegundo\u001b[33m:\u001b[39m\u001b[33m+\u001b[39mv\u001b[33m.\u001b[39mcurrentTime\u001b[33m.\u001b[39mtoFixed(\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39mreserva_s\u001b[33m:\u001b[39mv\u001b[33m.\u001b[39mbuffered\u001b[33m.\u001b[39mlength\u001b[33m?\u001b[39m\u001b[33m+\u001b[39m(v\u001b[33m.\u001b[39mbuffered\u001b[33m.\u001b[39mend(v\u001b[33m.\u001b[39mbuffered\u001b[33m.\u001b[39mlength\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m-\u001b[39mv\u001b[33m.\u001b[39mcurrentTime)\u001b[33m.\u001b[39mtoFixed(\u001b[35m1\u001b[39m)\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m}))\u001b[33m;\u001b[39ma\u001b[33m=\u001b[39mcal(\u001b[36mawait\u001b[39m log(page\u001b[33m,\u001b[39m\u001b[32m'?limpiar'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m red(page\u001b[33m,\u001b[39m\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m150\u001b[39m)}]])\u001b[33m;\u001b[39mb\u001b[33m=\u001b[39mcal(\u001b[36mawait\u001b[39m log(page))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m anota(t\u001b[33m,\u001b[39m\u001b[32m'caída temprana'\u001b[39m\u001b[33m,\u001b[39m{al_caer\u001b[33m:\u001b[39mres\u001b[33m,\u001b[39m\u001b[33m...\u001b[39mmed\u001b[33m,\u001b[39mbuena\u001b[33m:\u001b[39ma\u001b[33m.\u001b[39mjoin(\u001b[32m','\u001b[39m)\u001b[33m,\u001b[39mdebil\u001b[33m:\u001b[39mb\u001b[33m.\u001b[39mjoin(\u001b[32m','\u001b[39m)})\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(med\u001b[33m.\u001b[39mcortes\u001b[33m,\u001b[39m\u001b[32m'cortes'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(b\u001b[33m.\u001b[39mat(\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'termina en 480p'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'480'\u001b[39m)})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 55 |\u001b[39m test(\u001b[32m'CP-986 · sin MSE a 1600 kbps constantes: calidad más baja y sin cortes'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{es(t\u001b[33m,\u001b[39m\u001b[35m/Laptop/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m{d}\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m debil(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'sinmse'\u001b[39m\u001b[33m,\u001b[39m\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m60\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp986-sinmse-1600'\u001b[39m)\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(d\u001b[33m.\u001b[39mcortes\u001b[33m,\u001b[39m\u001b[32m'cortes'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(d\u001b[33m.\u001b[39mvisto_s\u001b[33m,\u001b[39m\u001b[32m'avanza'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m40\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 56 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs",
+                        "column": 228,
+                        "line": 55
+                      },
+                      "message": "Error: cortes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  53 | test('CP-982 inicio · sin señal al abrir: aparece «Reintentar video» y al pulsarlo reproduce',async({page},t)=>{es(t,/Laptop|Pixel/);await red(page,1600,150,true);await abrir(page,1,false);const v=page.locator('video'),b=page.getByRole('button',{name:'Reintentar video'});await v.waitFor();const t0=Date.now();await v.evaluate(x=>{x.muted=true;x.play().catch(()=>{})});const sale=await b.waitFor({timeout:60000}).then(()=>true,()=>false),seg=Math.round((Date.now()-t0)/1000),men=await page.getByRole('alert').allInnerTexts();await foto(page,t,'cp982-1-aviso');await red(page,1600,150,false);await log(page,'?limpiar');if(sale)await b.click();await page.waitForTimeout(3000);const x1=await estadoV(page);await v.evaluate(x=>{x.muted=true;x.play().catch(()=>{})}).catch(()=>{});await page.waitForTimeout(20000);const x2=await estadoV(page),ar=(await log(page)).length;await foto(page,t,'cp982-2-tras-reintentar');await page.reload();await page.getByRole('button',{name:'Abrir módulo'}).click();await v.waitFor();await v.evaluate(x=>{x.muted=true;x.play().catch(()=>{})});await page.waitForTimeout(8000);await anota(t,'reintentar',{aviso_a_los_s:sale?seg:null,mensaje:men,tres_s_despues_del_clic:x1,veintitres_s_despues:x2,archivos_pedidos:ar,al_recargar_la_pagina:await estadoV(page)});expect.soft(sale,'aparece el botón').toBe(true);expect.soft(x2.readyState??0,'el video reproduce después de «Reintentar video»').toBeGreaterThanOrEqual(2)})\n  54 | test('CP-592 temprano · la red cae a los 4 s, con poca reserva y calidad alta',async({page},t)=>{es(t,/Laptop/);await page.setViewportSize({width:1920,height:1080});await red(page,20000,40);await repaso(page);let a,b,res;const med=await medir(page,60,[[4,async()=>{res=await page.locator('video').evaluate(v=>({alto:v.videoHeight,segundo:+v.currentTime.toFixed(1),reserva_s:v.buffered.length?+(v.buffered.end(v.buffered.length-1)-v.currentTime).toFixed(1):0}));a=cal(await log(page,'?limpiar'));await red(page,1600,150)}]]);b=cal(await log(page));await anota(t,'caída temprana',{al_caer:res,...med,buena:a.join(','),debil:b.join(',')});expect.soft(med.cortes,'cortes').toBe(0);expect.soft(b.at(-1),'termina en 480p').toBe('480')})\n> 55 | test('CP-986 · sin MSE a 1600 kbps constantes: calidad más baja y sin cortes',async({page},t)=>{es(t,/Laptop/);const{d}=await debil(page,t,'sinmse',1600,60);await foto(page,t,'cp986-sinmse-1600');expect.soft(d.cortes,'cortes').toBe(0);expect.soft(d.visto_s,'avanza').toBeGreaterThan(40)})\n     |                                                                                                                                                                                                                                    ^\n  56 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs:55:228"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs",
+                        "column": 268,
+                        "line": 55
+                      },
+                      "message": "Error: avanza\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m40\u001b[39m\nReceived:   \u001b[31m0.7\u001b[39m\n\n  53 | test('CP-982 inicio · sin señal al abrir: aparece «Reintentar video» y al pulsarlo reproduce',async({page},t)=>{es(t,/Laptop|Pixel/);await red(page,1600,150,true);await abrir(page,1,false);const v=page.locator('video'),b=page.getByRole('button',{name:'Reintentar video'});await v.waitFor();const t0=Date.now();await v.evaluate(x=>{x.muted=true;x.play().catch(()=>{})});const sale=await b.waitFor({timeout:60000}).then(()=>true,()=>false),seg=Math.round((Date.now()-t0)/1000),men=await page.getByRole('alert').allInnerTexts();await foto(page,t,'cp982-1-aviso');await red(page,1600,150,false);await log(page,'?limpiar');if(sale)await b.click();await page.waitForTimeout(3000);const x1=await estadoV(page);await v.evaluate(x=>{x.muted=true;x.play().catch(()=>{})}).catch(()=>{});await page.waitForTimeout(20000);const x2=await estadoV(page),ar=(await log(page)).length;await foto(page,t,'cp982-2-tras-reintentar');await page.reload();await page.getByRole('button',{name:'Abrir módulo'}).click();await v.waitFor();await v.evaluate(x=>{x.muted=true;x.play().catch(()=>{})});await page.waitForTimeout(8000);await anota(t,'reintentar',{aviso_a_los_s:sale?seg:null,mensaje:men,tres_s_despues_del_clic:x1,veintitres_s_despues:x2,archivos_pedidos:ar,al_recargar_la_pagina:await estadoV(page)});expect.soft(sale,'aparece el botón').toBe(true);expect.soft(x2.readyState??0,'el video reproduce después de «Reintentar video»').toBeGreaterThanOrEqual(2)})\n  54 | test('CP-592 temprano · la red cae a los 4 s, con poca reserva y calidad alta',async({page},t)=>{es(t,/Laptop/);await page.setViewportSize({width:1920,height:1080});await red(page,20000,40);await repaso(page);let a,b,res;const med=await medir(page,60,[[4,async()=>{res=await page.locator('video').evaluate(v=>({alto:v.videoHeight,segundo:+v.currentTime.toFixed(1),reserva_s:v.buffered.length?+(v.buffered.end(v.buffered.length-1)-v.currentTime).toFixed(1):0}));a=cal(await log(page,'?limpiar'));await red(page,1600,150)}]]);b=cal(await log(page));await anota(t,'caída temprana',{al_caer:res,...med,buena:a.join(','),debil:b.join(',')});expect.soft(med.cortes,'cortes').toBe(0);expect.soft(b.at(-1),'termina en 480p').toBe('480')})\n> 55 | test('CP-986 · sin MSE a 1600 kbps constantes: calidad más baja y sin cortes',async({page},t)=>{es(t,/Laptop/);const{d}=await debil(page,t,'sinmse',1600,60);await foto(page,t,'cp986-sinmse-1600');expect.soft(d.cortes,'cortes').toBe(0);expect.soft(d.visto_s,'avanza').toBeGreaterThan(40)})\n     |                                                                                                                                                                                                                                                                            ^\n  56 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs:55:268"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · red 1600: {\"red\":\"1600 kbps\",\"reproductor\":\"HLS nativo (sin MSE)\",\"arranque_s\":7.7,\"cortes\":2,\"detenido_s\":41.2,\"visto_s\":0.7,\"alto\":480,\"pausado\":false,\"calidades\":\"480p×14\",\"secuencia\":\"480,480,480,480,480,480,480,480,480,480,480,480,480,480\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:38:00.300Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "red 1600",
+                      "contentType": "application/json",
+                      "body": "ewogInJlZCI6ICIxNjAwIGticHMiLAogInJlcHJvZHVjdG9yIjogIkhMUyBuYXRpdm8gKHNpbiBNU0UpIiwKICJhcnJhbnF1ZV9zIjogNy43LAogImNvcnRlcyI6IDIsCiAiZGV0ZW5pZG9fcyI6IDQxLjIsCiAidmlzdG9fcyI6IDAuNywKICJhbHRvIjogNDgwLAogInBhdXNhZG8iOiBmYWxzZSwKICJjYWxpZGFkZXMiOiAiNDgwcMOXMTQiLAogInNlY3VlbmNpYSI6ICI0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwIgp9"
+                    },
+                    {
+                      "name": "cp986-sinmse-1600",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwH\\qa_ht12_ui_r3-CP-986-·-sin-25689-lidad-más-baja-y-sin-cortes-Laptop-·-Edge\\attachments\\cp986-sinmse-1600-6b120fc92f8b263d3d8e42c549857bfe9d89e06e.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwH\\qa_ht12_ui_r3-CP-986-·-sin-25689-lidad-más-baja-y-sin-cortes-Laptop-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs",
+                    "column": 228,
+                    "line": 55
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3716705cc68027202cc6-4157942b886adeb27a04",
+          "file": "qa_ht12_ui_r3.spec.cjs",
+          "line": 55,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T16:36:47.208Z",
+    "duration": 146279.323,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

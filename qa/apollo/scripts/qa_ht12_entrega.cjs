@@ -1,6 +1,6 @@
 // QA HT-12 · CP-594 y CP-595: entrega por CloudFront (cookies firmadas) y aislamiento.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED='0';const {sec}=require('./qa_ht12_env.cjs'),{spawn}=require('child_process'),{Client}=require('module').createRequire('C:/Proyectos/APOLO/Apollo-SAAS/apps/api/package.json')('pg')
-const B='https://localhost:8612',id=(g,n)=>`37000000-0000-4000-8${String(g).padStart(3,'0')}-`+String(n).padStart(12,'0');let fa=0,to=0;const ok=(cp,n,c,d='')=>{to++;if(!c)fa++;console.log(`${c?'PASA ':'FALLA'} CP-${cp} · ${n}${d!==''?' · '+d:''}`)}
+const B=('https://localhost:'+(process.env.HT12_BORDE||8612)),id=(g,n)=>`37000000-0000-4000-8${String(g).padStart(3,'0')}-`+String(n).padStart(12,'0');let fa=0,to=0;const ok=(cp,n,c,d='')=>{to++;if(!c)fa++;console.log(`${c?'PASA ':'FALLA'} CP-${cp} · ${n}${d!==''?' · '+d:''}`)}
 const ses=async(u,e,b=B)=>{const r=await fetch(b+'/api/auth/login',{method:'POST',headers:{'content-type':'application/json',origin:B},body:JSON.stringify({usuario:u,password:sec.usuario,subdominio:'qa-ht12-'+e})});if(!r.ok)throw Error(u+' '+r.status+await r.text());return r.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ')}
 const vid=async(k,n,b=B)=>{const r=await fetch(`${b}/api/capacitaciones/${id(4,n)}/capsulas/${id(6,n)}/video`,{headers:k?{cookie:k}:{}});return{s:r.status,j:await r.json(),c:r.headers.getSetCookie()}}
 const med=async(u,c)=>(await fetch(u,{headers:c?{cookie:c}:{}})).status

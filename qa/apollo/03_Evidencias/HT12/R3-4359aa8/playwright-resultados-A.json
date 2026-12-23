@@ -1,0 +1,363 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "scripts/qa_ht12_ui.config.cjs",
+      "--project",
+      "Laptop*",
+      "-g",
+      "CP-59[012] ·"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwA",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwA",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwA",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui.spec.cjs"
+        ],
+        "timeout": 200000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwA",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht12_ui.spec.cjs",
+        "timeout": 200000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "ignoreHTTPSErrors": true,
+          "baseURL": "https://localhost:8612",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "launchOptions": {
+            "args": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-html-A",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-resultados-A.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht12_ui.spec.cjs",
+      "file": "qa_ht12_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "CA2 · señal débil",
+          "file": "qa_ht12_ui.spec.cjs",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CP-591 · por defecto a 1600 kbps: calidad más baja y sin cortes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 77291,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · red 1600: {\"red\":\"1600 kbps\",\"reproductor\":\"por defecto (Edge)\",\"arranque_s\":7.5,\"cortes\":0,\"detenido_s\":0,\"visto_s\":62.7,\"alto\":480,\"pausado\":false,\"calidades\":\"480p×27\",\"secuencia\":\"480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:25:54.326Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "red 1600",
+                          "contentType": "application/json",
+                          "body": "ewogInJlZCI6ICIxNjAwIGticHMiLAogInJlcHJvZHVjdG9yIjogInBvciBkZWZlY3RvIChFZGdlKSIsCiAiYXJyYW5xdWVfcyI6IDcuNSwKICJjb3J0ZXMiOiAwLAogImRldGVuaWRvX3MiOiAwLAogInZpc3RvX3MiOiA2Mi43LAogImFsdG8iOiA0ODAsCiAicGF1c2FkbyI6IGZhbHNlLAogImNhbGlkYWRlcyI6ICI0ODBww5cyNyIsCiAic2VjdWVuY2lhIjogIjQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwIgp9"
+                        },
+                        {
+                          "name": "cp591-nativo-1600",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwA\\qa_ht12_ui-CA2-·-señal-déb-70af3-lidad-más-baja-y-sin-cortes-Laptop-·-Edge\\attachments\\cp591-nativo-1600-ada0dbaa6cb1020f238ba995c87754089791374c.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "073f6733bcf8d96258fb-c7667fa4faa5fdc8f1a5",
+              "file": "qa_ht12_ui.spec.cjs",
+              "line": 22,
+              "column": 2
+            },
+            {
+              "title": "CP-590 · hls.js a 1600 kbps: calidad más baja y sin cortes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 78822,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · red 1600: {\"red\":\"1600 kbps\",\"reproductor\":\"hls.js\",\"arranque_s\":4.8,\"cortes\":0,\"detenido_s\":0,\"visto_s\":70.4,\"alto\":480,\"pausado\":false,\"calidades\":\"480p×26\",\"secuencia\":\"480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:27:12.677Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "red 1600",
+                          "contentType": "application/json",
+                          "body": "ewogInJlZCI6ICIxNjAwIGticHMiLAogInJlcHJvZHVjdG9yIjogImhscy5qcyIsCiAiYXJyYW5xdWVfcyI6IDQuOCwKICJjb3J0ZXMiOiAwLAogImRldGVuaWRvX3MiOiAwLAogInZpc3RvX3MiOiA3MC40LAogImFsdG8iOiA0ODAsCiAicGF1c2FkbyI6IGZhbHNlLAogImNhbGlkYWRlcyI6ICI0ODBww5cyNiIsCiAic2VjdWVuY2lhIjogIjQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAiCn0="
+                        },
+                        {
+                          "name": "cp590-hlsjs-1600",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwA\\qa_ht12_ui-CA2-·-señal-déb-1a67c-lidad-más-baja-y-sin-cortes-Laptop-·-Edge\\attachments\\cp590-hlsjs-1600-08c71bc34fc6dd9a8c10ff64743c1bb767af16e5.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "073f6733bcf8d96258fb-30380296d971fe6f624d",
+              "file": "qa_ht12_ui.spec.cjs",
+              "line": 23,
+              "column": 2
+            },
+            {
+              "title": "CP-592 · por defecto (Edge): la red cae a mitad y se recupera",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 104826,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · red variable: {\"arranque_s\":0.2,\"cortes\":0,\"detenido_s\":0,\"visto_s\":100,\"alto\":480,\"pausado\":false,\"buena\":\"480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480\",\"debil\":\"\",\"recuperada\":\"\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:28:31.508Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "red variable",
+                          "contentType": "application/json",
+                          "body": "ewogImFycmFucXVlX3MiOiAwLjIsCiAiY29ydGVzIjogMCwKICJkZXRlbmlkb19zIjogMCwKICJ2aXN0b19zIjogMTAwLAogImFsdG8iOiA0ODAsCiAicGF1c2FkbyI6IGZhbHNlLAogImJ1ZW5hIjogIjQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCIsCiAiZGViaWwiOiAiIiwKICJyZWN1cGVyYWRhIjogIiIKfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "073f6733bcf8d96258fb-a3ff7341893458581598",
+              "file": "qa_ht12_ui.spec.cjs",
+              "line": 25,
+              "column": 29
+            },
+            {
+              "title": "CP-592 · hls.js: la red cae a mitad y se recupera",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 102519,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · red variable: {\"arranque_s\":0.2,\"cortes\":0,\"detenido_s\":0,\"visto_s\":99.7,\"alto\":480,\"pausado\":false,\"buena\":\"480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480\",\"debil\":\"\",\"recuperada\":\"\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:30:16.339Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "red variable",
+                          "contentType": "application/json",
+                          "body": "ewogImFycmFucXVlX3MiOiAwLjIsCiAiY29ydGVzIjogMCwKICJkZXRlbmlkb19zIjogMCwKICJ2aXN0b19zIjogOTkuNywKICJhbHRvIjogNDgwLAogInBhdXNhZG8iOiBmYWxzZSwKICJidWVuYSI6ICI0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAiLAogImRlYmlsIjogIiIsCiAicmVjdXBlcmFkYSI6ICIiCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "073f6733bcf8d96258fb-8f351bbef0a14ddb34ee",
+              "file": "qa_ht12_ui.spec.cjs",
+              "line": 25,
+              "column": 29
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T16:25:51.289Z",
+    "duration": 368458.49799999996,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

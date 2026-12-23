@@ -1,0 +1,295 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "scripts/qa_ht12_ui_r3.config.cjs",
+      "--project",
+      "Laptop*",
+      "-g",
+      "CP-592 ancho"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwD",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwD",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwD",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwD",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht12_ui_r3.spec.cjs",
+        "timeout": 200000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "ignoreHTTPSErrors": true,
+          "baseURL": "https://localhost:8612",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "launchOptions": {
+            "args": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-html-D",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-resultados-D.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht12_ui_r3.spec.cjs",
+      "file": "qa_ht12_ui_r3.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-592 ancho · por defecto (Edge): parte de calidad alta, la red cae a 1600 kbps",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 89469,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · red variable ancho: {\"ancho_del_video\":960,\"alto_al_caer\":720,\"arranque_s\":0.3,\"cortes\":0,\"detenido_s\":0,\"visto_s\":84.5,\"alto\":720,\"pausado\":false,\"buena\":\"480,720,720,720,720,720,720,720,720,720,720,720,720,720,720,720,720,720,720,720,720,720\",\"debil\":\"720,480,480,480,480\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:32:58.963Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "red variable ancho",
+                      "contentType": "application/json",
+                      "body": "ewogImFuY2hvX2RlbF92aWRlbyI6IDk2MCwKICJhbHRvX2FsX2NhZXIiOiA3MjAsCiAiYXJyYW5xdWVfcyI6IDAuMywKICJjb3J0ZXMiOiAwLAogImRldGVuaWRvX3MiOiAwLAogInZpc3RvX3MiOiA4NC41LAogImFsdG8iOiA3MjAsCiAicGF1c2FkbyI6IGZhbHNlLAogImJ1ZW5hIjogIjQ4MCw3MjAsNzIwLDcyMCw3MjAsNzIwLDcyMCw3MjAsNzIwLDcyMCw3MjAsNzIwLDcyMCw3MjAsNzIwLDcyMCw3MjAsNzIwLDcyMCw3MjAsNzIwLDcyMCIsCiAiZGViaWwiOiAiNzIwLDQ4MCw0ODAsNDgwLDQ4MCIKfQ=="
+                    },
+                    {
+                      "name": "cp592-ancho",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwD\\qa_ht12_ui_r3-CP-592-ancho-a0f8c-alta-la-red-cae-a-1600-kbps-Laptop-·-Edge\\attachments\\cp592-ancho-5b5c95fe80b8e2c09af0abbef7f7ed1771ae279c.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3716705cc68027202cc6-7594650ebc5e6948240a",
+          "file": "qa_ht12_ui_r3.spec.cjs",
+          "line": 48,
+          "column": 32
+        },
+        {
+          "title": "CP-592 ancho · sin MSE: parte de calidad alta, la red cae a 1600 kbps",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 89534,
+                  "error": {
+                    "message": "Error: cortes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: cortes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs:48:831",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs",
+                      "column": 831,
+                      "line": 48
+                    },
+                    "snippet": " \u001b[90m 46 |\u001b[39m \u001b[36mconst\u001b[39m repaso\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m(p\u001b[33m,\u001b[39mu)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m entrar(p\u001b[33m,\u001b[39m\u001b[32m'trab'\u001b[39m\u001b[33m+\u001b[39musu\u001b[33m++\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgoto(\u001b[32m`/trabajador/capacitaciones/${id(4,1)}/capsulas/${id(6,1)}/video?consulta=1`\u001b[39m)}\n \u001b[90m 47 |\u001b[39m \u001b[90m// CP-592 exigente: pantalla ancha y red de 40 Mbps para que suba de 480p antes de que caiga la señal (en el modal pequeño el tope es 480p)\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 48 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m m \u001b[36mof\u001b[39m[\u001b[36mfalse\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'sinmse'\u001b[39m])test(\u001b[32m`CP-592 ancho · ${m?'sin MSE':'por defecto (Edge)'}: parte de calidad alta, la red cae a 1600 kbps`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{es(t\u001b[33m,\u001b[39m\u001b[35m/Laptop/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mif\u001b[39m(m)\u001b[36mawait\u001b[39m sinMse(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({width\u001b[33m:\u001b[39m\u001b[35m1920\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m1080\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m red(page\u001b[33m,\u001b[39m\u001b[35m40000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m40\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m repaso(page)\u001b[33m;\u001b[39m\u001b[36mlet\u001b[39m a\u001b[33m,\u001b[39mb\u001b[33m,\u001b[39mancho\u001b[33m,\u001b[39malto\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m med\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m medir(page\u001b[33m,\u001b[39m\u001b[35m85\u001b[39m\u001b[33m,\u001b[39m[[\u001b[35m12\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{[ancho\u001b[33m,\u001b[39malto]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'video'\u001b[39m)\u001b[33m.\u001b[39mevaluate(v\u001b[33m=>\u001b[39m[v\u001b[33m.\u001b[39mclientWidth\u001b[33m,\u001b[39mv\u001b[33m.\u001b[39mvideoHeight])\u001b[33m;\u001b[39ma\u001b[33m=\u001b[39mcal(\u001b[36mawait\u001b[39m log(page\u001b[33m,\u001b[39m\u001b[32m'?limpiar'\u001b[39m))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m red(page\u001b[33m,\u001b[39m\u001b[35m1600\u001b[39m\u001b[33m,\u001b[39m\u001b[35m150\u001b[39m)}]])\u001b[33m;\u001b[39mb\u001b[33m=\u001b[39mcal(\u001b[36mawait\u001b[39m log(page))\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m anota(t\u001b[33m,\u001b[39m\u001b[32m'red variable ancho'\u001b[39m\u001b[33m,\u001b[39m{ancho_del_video\u001b[33m:\u001b[39mancho\u001b[33m,\u001b[39malto_al_caer\u001b[33m:\u001b[39malto\u001b[33m,\u001b[39m\u001b[33m...\u001b[39mmed\u001b[33m,\u001b[39mbuena\u001b[33m:\u001b[39ma\u001b[33m.\u001b[39mjoin(\u001b[32m','\u001b[39m)\u001b[33m,\u001b[39mdebil\u001b[33m:\u001b[39mb\u001b[33m.\u001b[39mjoin(\u001b[32m','\u001b[39m)})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39mm\u001b[33m?\u001b[39m\u001b[32m'cp592-ancho-sinmse'\u001b[39m\u001b[33m:\u001b[39m\u001b[32m'cp592-ancho'\u001b[39m)\u001b[33m;\u001b[39mexpect(\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(a)\u001b[33m.\u001b[39msize\u001b[33m>\u001b[39m\u001b[35m1\u001b[39m\u001b[33m||\u001b[39m\u001b[33m!\u001b[39ma\u001b[33m.\u001b[39mincludes(\u001b[32m'480'\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'partió de una calidad mayor que 480p'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(med\u001b[33m.\u001b[39mcortes\u001b[33m,\u001b[39m\u001b[32m'cortes'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(b\u001b[33m.\u001b[39mat(\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'termina en 480p'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'480'\u001b[39m)})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 49 |\u001b[39m \u001b[90m// Dato: calidad que recibe el trabajador con buena señal en pantalla ancha\u001b[39m\n \u001b[90m 50 |\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m k \u001b[36mof\u001b[39m[\u001b[35m5000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m10000\u001b[39m\u001b[33m,\u001b[39m\u001b[35m20000\u001b[39m])test(\u001b[32m`Dato · calidad con ${k/1000} Mbps en pantalla ancha`\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{es(t\u001b[33m,\u001b[39m\u001b[35m/Laptop/\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({width\u001b[33m:\u001b[39m\u001b[35m1920\u001b[39m\u001b[33m,\u001b[39mheight\u001b[33m:\u001b[39m\u001b[35m1080\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m red(page\u001b[33m,\u001b[39mk\u001b[33m,\u001b[39m\u001b[35m40\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m repaso(page)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m m\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m medir(page\u001b[33m,\u001b[39m\u001b[35m30\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m anota(t\u001b[33m,\u001b[39mk\u001b[33m/\u001b[39m\u001b[35m1000\u001b[39m\u001b[33m+\u001b[39m\u001b[32m' Mbps'\u001b[39m\u001b[33m,\u001b[39m{\u001b[33m...\u001b[39mm\u001b[33m,\u001b[39mcalidades\u001b[33m:\u001b[39mcuenta(cal(\u001b[36mawait\u001b[39m log(page)))})})\n \u001b[90m 51 |\u001b[39m \u001b[90m// El video se abre justo cuando no hay señal\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs",
+                        "column": 831,
+                        "line": 48
+                      },
+                      "message": "Error: cortes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  46 | const repaso=async(p,u)=>{await entrar(p,'trab'+usu++);await p.goto(`/trabajador/capacitaciones/${id(4,1)}/capsulas/${id(6,1)}/video?consulta=1`)}\n  47 | // CP-592 exigente: pantalla ancha y red de 40 Mbps para que suba de 480p antes de que caiga la señal (en el modal pequeño el tope es 480p)\n> 48 | for(const m of[false,'sinmse'])test(`CP-592 ancho · ${m?'sin MSE':'por defecto (Edge)'}: parte de calidad alta, la red cae a 1600 kbps`,async({page},t)=>{es(t,/Laptop/);if(m)await sinMse(page);await page.setViewportSize({width:1920,height:1080});await red(page,40000,40);await repaso(page);let a,b,ancho,alto;const med=await medir(page,85,[[12,async()=>{[ancho,alto]=await page.locator('video').evaluate(v=>[v.clientWidth,v.videoHeight]);a=cal(await log(page,'?limpiar'));await red(page,1600,150)}]]);b=cal(await log(page));await anota(t,'red variable ancho',{ancho_del_video:ancho,alto_al_caer:alto,...med,buena:a.join(','),debil:b.join(',')});await foto(page,t,m?'cp592-ancho-sinmse':'cp592-ancho');expect(new Set(a).size>1||!a.includes('480'),'partió de una calidad mayor que 480p').toBe(true);expect.soft(med.cortes,'cortes').toBe(0);expect.soft(b.at(-1),'termina en 480p').toBe('480')})\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^\n  49 | // Dato: calidad que recibe el trabajador con buena señal en pantalla ancha\n  50 | for(const k of[5000,10000,20000])test(`Dato · calidad con ${k/1000} Mbps en pantalla ancha`,async({page},t)=>{es(t,/Laptop/);await page.setViewportSize({width:1920,height:1080});await red(page,k,40);await repaso(page);const m=await medir(page,30);await anota(t,k/1000+' Mbps',{...m,calidades:cuenta(cal(await log(page)))})})\n  51 | // El video se abre justo cuando no hay señal\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs:48:831"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · red variable ancho: {\"ancho_del_video\":960,\"alto_al_caer\":1080,\"arranque_s\":1.2,\"cortes\":1,\"detenido_s\":73.3,\"visto_s\":0,\"alto\":0,\"pausado\":false,\"buena\":\"480,1080,1080,1080\",\"debil\":\"480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480,480\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:34:29.139Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "red variable ancho",
+                      "contentType": "application/json",
+                      "body": "ewogImFuY2hvX2RlbF92aWRlbyI6IDk2MCwKICJhbHRvX2FsX2NhZXIiOiAxMDgwLAogImFycmFucXVlX3MiOiAxLjIsCiAiY29ydGVzIjogMSwKICJkZXRlbmlkb19zIjogNzMuMywKICJ2aXN0b19zIjogMCwKICJhbHRvIjogMCwKICJwYXVzYWRvIjogZmFsc2UsCiAiYnVlbmEiOiAiNDgwLDEwODAsMTA4MCwxMDgwIiwKICJkZWJpbCI6ICI0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAiCn0="
+                    },
+                    {
+                      "name": "cp592-ancho-sinmse",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwD\\qa_ht12_ui_r3-CP-592-ancho-bfe12-alta-la-red-cae-a-1600-kbps-Laptop-·-Edge\\attachments\\cp592-ancho-sinmse-9b5a6b8c9b62935a94946daf4d999958d74a163b.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwD\\qa_ht12_ui_r3-CP-592-ancho-bfe12-alta-la-red-cae-a-1600-kbps-Laptop-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.spec.cjs",
+                    "column": 831,
+                    "line": 48
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3716705cc68027202cc6-16af6df33c4d8e129880",
+          "file": "qa_ht12_ui_r3.spec.cjs",
+          "line": 48,
+          "column": 32
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T16:32:58.128Z",
+    "duration": 235977.823,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

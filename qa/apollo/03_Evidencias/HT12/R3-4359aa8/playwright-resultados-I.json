@@ -1,0 +1,398 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "scripts/qa_ht12_ui_r3.config.cjs",
+      "--project",
+      "Laptop*",
+      "-g",
+      "Mbps en pantalla|por defecto .Edge. a (1000|700)"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts\\qa_ht12_ui_r3.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwI",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwI",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Pixel 7 · Edge",
+        "name": "Pixel 7 · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      },
+      {
+        "outputDir": "C:/Users/Elliot/AppData/Local/Temp/claude/s/880646193611/scratchpad/pwI",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht12/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht12_ui_r3.spec.cjs"
+        ],
+        "timeout": 200000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Elliot\\AppData\\Local\\Temp\\claude\\s\\880646193611\\scratchpad\\pwI",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht12\\scripts",
+        "testIgnore": [],
+        "testMatch": "qa_ht12_ui_r3.spec.cjs",
+        "timeout": 200000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "ignoreHTTPSErrors": true,
+          "baseURL": "https://localhost:8616",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "launchOptions": {
+            "args": [
+              "--autoplay-policy=no-user-gesture-required"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-html-I",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT12/R3-4359aa8/playwright-resultados-I.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht12_ui_r3.spec.cjs",
+      "file": "qa_ht12_ui_r3.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Dato · calidad con 5 Mbps en pantalla ancha",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 37399,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · 5 Mbps: {\"arranque_s\":2.2,\"cortes\":0,\"detenido_s\":0,\"visto_s\":28,\"alto\":480,\"pausado\":false,\"calidades\":\"480p×25\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:38:43.410Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "5 Mbps",
+                      "contentType": "application/json",
+                      "body": "ewogImFycmFucXVlX3MiOiAyLjIsCiAiY29ydGVzIjogMCwKICJkZXRlbmlkb19zIjogMCwKICJ2aXN0b19zIjogMjgsCiAiYWx0byI6IDQ4MCwKICJwYXVzYWRvIjogZmFsc2UsCiAiY2FsaWRhZGVzIjogIjQ4MHDDlzI1Igp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3716705cc68027202cc6-ffada05dca0f8f1af7a2",
+          "file": "qa_ht12_ui_r3.spec.cjs",
+          "line": 50,
+          "column": 34
+        },
+        {
+          "title": "Dato · calidad con 10 Mbps en pantalla ancha",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32881,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · 10 Mbps: {\"arranque_s\":0.6,\"cortes\":0,\"detenido_s\":0,\"visto_s\":29.6,\"alto\":480,\"pausado\":false,\"calidades\":\"480p×26\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:39:20.844Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "10 Mbps",
+                      "contentType": "application/json",
+                      "body": "ewogImFycmFucXVlX3MiOiAwLjYsCiAiY29ydGVzIjogMCwKICJkZXRlbmlkb19zIjogMCwKICJ2aXN0b19zIjogMjkuNiwKICJhbHRvIjogNDgwLAogInBhdXNhZG8iOiBmYWxzZSwKICJjYWxpZGFkZXMiOiAiNDgwcMOXMjYiCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3716705cc68027202cc6-f77933dd477dae99ac39",
+          "file": "qa_ht12_ui_r3.spec.cjs",
+          "line": 50,
+          "column": 34
+        },
+        {
+          "title": "Dato · calidad con 20 Mbps en pantalla ancha",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35170,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge · 20 Mbps: {\"arranque_s\":0.5,\"cortes\":0,\"detenido_s\":0,\"visto_s\":29.6,\"alto\":480,\"pausado\":false,\"calidades\":\"480p×26\"}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:39:53.745Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "20 Mbps",
+                      "contentType": "application/json",
+                      "body": "ewogImFycmFucXVlX3MiOiAwLjUsCiAiY29ydGVzIjogMCwKICJkZXRlbmlkb19zIjogMCwKICJ2aXN0b19zIjogMjkuNiwKICJhbHRvIjogNDgwLAogInBhdXNhZG8iOiBmYWxzZSwKICJjYWxpZGFkZXMiOiAiNDgwcMOXMjYiCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3716705cc68027202cc6-8b5d86ec6d0e3c220630",
+          "file": "qa_ht12_ui_r3.spec.cjs",
+          "line": 50,
+          "column": 34
+        }
+      ],
+      "suites": [
+        {
+          "title": "CA2 · señal débil",
+          "file": "qa_ht12_ui_r3.spec.cjs",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Dato · por defecto (Edge) a 1000 kbps",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 58810,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · red 1000: {\"red\":\"1000 kbps\",\"reproductor\":\"por defecto (Edge)\",\"arranque_s\":7.8,\"cortes\":0,\"detenido_s\":0,\"visto_s\":42.4,\"alto\":480,\"pausado\":false,\"calidades\":\"480p×12\",\"secuencia\":\"480,480,480,480,480,480,480,480,480,480,480,480\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:36:50.524Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "red 1000",
+                          "contentType": "application/json",
+                          "body": "ewogInJlZCI6ICIxMDAwIGticHMiLAogInJlcHJvZHVjdG9yIjogInBvciBkZWZlY3RvIChFZGdlKSIsCiAiYXJyYW5xdWVfcyI6IDcuOCwKICJjb3J0ZXMiOiAwLAogImRldGVuaWRvX3MiOiAwLAogInZpc3RvX3MiOiA0Mi40LAogImFsdG8iOiA0ODAsCiAicGF1c2FkbyI6IGZhbHNlLAogImNhbGlkYWRlcyI6ICI0ODBww5cxMiIsCiAic2VjdWVuY2lhIjogIjQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwIgp9"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3716705cc68027202cc6-298ac9c0a510d0611973",
+              "file": "qa_ht12_ui_r3.spec.cjs",
+              "line": 24,
+              "column": 54
+            },
+            {
+              "title": "Dato · por defecto (Edge) a 700 kbps",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Laptop · Edge",
+                  "projectName": "Laptop · Edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 52948,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "    Laptop · Edge · red 700: {\"red\":\"700 kbps\",\"reproductor\":\"por defecto (Edge)\",\"arranque_s\":15.6,\"cortes\":0,\"detenido_s\":0,\"visto_s\":34.7,\"alto\":480,\"pausado\":false,\"calidades\":\"480p×9\",\"secuencia\":\"480,480,480,480,480,480,480,480,480\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T16:37:50.435Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "red 700",
+                          "contentType": "application/json",
+                          "body": "ewogInJlZCI6ICI3MDAga2JwcyIsCiAicmVwcm9kdWN0b3IiOiAicG9yIGRlZmVjdG8gKEVkZ2UpIiwKICJhcnJhbnF1ZV9zIjogMTUuNiwKICJjb3J0ZXMiOiAwLAogImRldGVuaWRvX3MiOiAwLAogInZpc3RvX3MiOiAzNC43LAogImFsdG8iOiA0ODAsCiAicGF1c2FkbyI6IGZhbHNlLAogImNhbGlkYWRlcyI6ICI0ODBww5c5IiwKICJzZWN1ZW5jaWEiOiAiNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAsNDgwLDQ4MCw0ODAiCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3716705cc68027202cc6-f5aedd15dd9c26b59404",
+              "file": "qa_ht12_ui_r3.spec.cjs",
+              "line": 24,
+              "column": 54
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T16:36:47.975Z",
+    "duration": 221741.05599999998,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
