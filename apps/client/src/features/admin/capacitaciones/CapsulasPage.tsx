@@ -29,7 +29,6 @@ import {
   FileUp,
   GripVertical,
   Layers,
-  Lock,
   Pencil,
   Plus,
   Sparkles,
@@ -283,6 +282,8 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
         rol={sesion.role as 'SUPERVISOR' | 'ADMINISTRADOR_EMPRESA'}
         cursoId={cursoId}
         actual="capsulas"
+        estado={data?.capacitacion.estado}
+        editable={data?.capacitacion.editable}
         titulo={data?.capacitacion.titulo ?? 'Cápsulas'}
         descripcion="Divide el contenido en cápsulas cortas y ordénalas arrastrándolas. El trabajador las recorrerá de arriba hacia abajo."
       />
@@ -295,14 +296,6 @@ export function CapsulasPage({ cursoId }: { cursoId: string }) {
         )
       ) : (
         <>
-          {!editable && (
-            <p className="flex items-center gap-2 rounded-ds-control bg-ds-secondary px-4 py-3 text-sm text-ds-text-secondary">
-              <Lock className="size-4 shrink-0" aria-hidden />
-              {data.capacitacion.estado === 'PUBLISHED'
-                ? 'Pasa el curso a modo demo desde Configuración para editar las cápsulas.'
-                : 'El recorrido está en modo lectura. Pasa a modo demo para editarlo.'}
-            </p>
-          )}
           {editable && (
             <AmpliarContenidoIa
               cursoId={cursoId}

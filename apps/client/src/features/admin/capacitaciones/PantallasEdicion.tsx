@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { notify } from '../../../shared/lib/toast'
 import type { FormEvent } from 'react'
 import { ArrowRight, Monitor, Plus } from 'lucide-react'
 import type {
@@ -93,9 +94,12 @@ export function PantallasEdicion({
       )
       setDatos(siguiente)
       setEdicion(null)
+      notify.success(id ? 'Pantalla actualizada correctamente' : 'Pantalla creada correctamente')
       onGuardar()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo guardar la pantalla.')
+      const detalle = err instanceof Error ? err.message : 'No se pudo guardar la pantalla.'
+      setError(detalle)
+      notify.error('No se pudo guardar la pantalla', { message: detalle })
     } finally {
       setOcupado(false)
     }

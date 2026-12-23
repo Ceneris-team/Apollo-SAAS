@@ -13,6 +13,11 @@ import {
   type PlantillaJuego,
 } from './editor/juegoDraft'
 import { Button } from '../../../shared/components/ui/Button'
+import { notify } from '../../../shared/lib/toast'
+import {
+  ESTADO_CAPACITACION,
+  type EstadoCapacitacion,
+} from '../../../shared/components/ui/DataDisplay'
 
 const JuegoVistaPrevia = lazy(() => import('./JuegoTrabajadorPage'))
 
@@ -21,6 +26,7 @@ type Revision = {
   estado: 'DRAFT' | 'IN_REVIEW' | 'PUBLISHED'
   contenido: unknown
 }
+type ContextoAutor = { revision: Revision | null; estadoCurso: EstadoCapacitacion }
 
 const etiquetas = { DRAFT: 'Borrador', IN_REVIEW: 'En revisión', PUBLISHED: 'Publicado' }
 
@@ -39,6 +45,8 @@ function errorEditor(error: z.ZodError) {
     title: 'Título',
     documentAsset: 'Documento',
     assets: 'Archivo PDF',
+    consecuencia: 'Consecuencia',
+    imagenUrl: 'URL de imagen',
     pages: 'Número de páginas',
   }
   return (
@@ -73,6 +81,7 @@ export default function JuegoAutorPage({
   const endpoint = `/api/capacitaciones/${cursoId}/capsulas/${capsulaId}/juego`
   const base = puedePublicar ? 'admin' : 'supervisor'
   const [revision, setRevision] = useState<Revision | null>(null)
+  const [estadoCurso, setEstadoCurso] = useState<EstadoCapacitacion | null>(null)
   const [juego, setJuego] = useState<JuegoDraft | null>(null)
   const [guardado, setGuardado] = useState('')
   const [cargado, setCargado] = useState(false)
@@ -85,9 +94,10 @@ export default function JuegoAutorPage({
 
   useEffect(() => {
     const controller = new AbortController()
-    void juegoFetch<Revision | null>(endpoint, { signal: controller.signal })
-      .then((next) => {
+    void juegoFetch<ContextoAutor>(`${endpoint}?contexto=1`, { signal: controller.signal })
+      .then(({ revision: next, estadoCurso: estado }) => {
         if (controller.signal.aborted) return
+        setEstadoCurso(estado)
         setRevision(next)
         const borrador = next ? leerJuegoDraft(next.contenido) : null
         setJuego(borrador)
@@ -102,6 +112,7 @@ export default function JuegoAutorPage({
   }, [endpoint])
 
   async function ejecutar(accion: 'borrador' | 'enviar' | 'publicar') {
+    if (bloqueoCurso || (soloLectura && accion !== 'publicar') || ocupado) return
     setOcupado(true)
     setError('')
     setMensaje('')
@@ -122,21 +133,30 @@ export default function JuegoAutorPage({
       const borrador = leerJuegoDraft(next.contenido)
       setJuego(borrador)
       setGuardado(JSON.stringify(borrador))
-      setMensaje(etiquetas[next.estado])
+      const confirmacion =
+        accion === 'borrador'
+          ? 'Cambios del juego guardados correctamente'
+          : accion === 'enviar'
+            ? 'Juego enviado a revisión'
+            : 'Juego publicado correctamente'
+      setMensaje(confirmacion)
+      notify.success(confirmacion)
     } catch (err) {
-      setError(
+      const detalle =
         err instanceof z.ZodError
           ? errorEditor(err)
           : err instanceof Error
             ? err.message
-            : 'No se pudo guardar el juego.',
-      )
+            : 'No se pudo guardar el juego.'
+      setError(detalle)
+      notify.error('No se pudieron guardar los cambios del juego', { message: detalle })
     } finally {
       setOcupado(false)
     }
   }
 
   async function generarEscenario() {
+    if (soloLectura || ocupado || generandoEscenario) return
     setGenerandoEscenario(true)
     setError('')
     setMensaje('')
@@ -151,15 +171,29 @@ export default function JuegoAutorPage({
       setJuego(borrador)
       setGuardado(JSON.stringify(borrador))
       setMensaje('Escenario generado')
+      notify.success('Escenario generado y guardado como borrador')
       setPrevia(false)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo generar el escenario.')
+      const detalle = err instanceof Error ? err.message : 'No se pudo generar el escenario.'
+      setError(detalle)
+      notify.error('No se pudo generar el escenario', { message: detalle })
     } finally {
       setGenerandoEscenario(false)
     }
   }
 
-  const soloLectura = revision?.estado === 'IN_REVIEW'
+  const bloqueoCurso =
+    estadoCurso === 'IN_REVIEW'
+      ? 'La capacitación está en revisión. Devuélvela a borrador para modificar el juego.'
+      : estadoCurso === 'PUBLISHED' && !puedePublicar && !plataforma
+        ? 'La capacitación está publicada. Solicita al administrador que la devuelva a borrador para editar el juego.'
+        : ''
+  const soloLectura = Boolean(bloqueoCurso) || revision?.estado === 'IN_REVIEW'
+  const motivoLectura =
+    bloqueoCurso ||
+    (revision?.estado === 'IN_REVIEW'
+      ? 'El juego está en revisión. Sus datos están bloqueados hasta que se resuelva la revisión.'
+      : '')
   const sinGuardar = !!juego && JSON.stringify(juego) !== guardado
   function cambiar(borrador: JuegoDraft) {
     setJuego(borrador)
@@ -189,7 +223,19 @@ export default function JuegoAutorPage({
       {cargado && (
         <>
           {mensaje && <p role="status">{mensaje}</p>}
-          {revision && !mensaje && <p>{etiquetas[revision.estado]}</p>}
+          <div className="rounded-ds-control border border-ds-border bg-ds-surface p-3 text-sm">
+            {estadoCurso && <p>Capacitación: {ESTADO_CAPACITACION[estadoCurso].etiqueta}</p>}
+            <p>
+              Juego: {revision ? etiquetas[revision.estado] : 'Sin configurar'} ·{' '}
+              {soloLectura ? 'Solo lectura' : 'Editable'}
+            </p>
+            {motivoLectura && <p className="mt-1 text-ds-text-secondary">{motivoLectura}</p>}
+            {!soloLectura && revision?.estado === 'PUBLISHED' && (
+              <p className="mt-1 text-ds-text-secondary">
+                Al guardar se creará un borrador para revisión, conservando el juego publicado.
+              </p>
+            )}
+          </div>
           {!soloLectura && (
             <div className="grid gap-2 rounded-ds-control border border-ds-border p-4">
               <label className="grid gap-2 text-sm">
@@ -212,7 +258,7 @@ export default function JuegoAutorPage({
               </button>
             </div>
           )}
-          {!juego ? (
+          {!juego && !soloLectura ? (
             <section className="grid gap-3" aria-label="Elegir plantilla">
               <h2 className="font-semibold">Selecciona el tipo de juego</h2>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -231,7 +277,7 @@ export default function JuegoAutorPage({
                 ))}
               </div>
             </section>
-          ) : (
+          ) : juego ? (
             <>
               {!revision && (
                 <Button
@@ -252,7 +298,7 @@ export default function JuegoAutorPage({
               )}
               <JuegoEditor juego={juego} onChange={cambiar} lectura={soloLectura || ocupado} />
             </>
-          )}
+          ) : null}
           <div className="flex flex-wrap gap-3">
             {revision && (
               <button
@@ -274,7 +320,7 @@ export default function JuegoAutorPage({
                 Guardar borrador
               </button>
             )}
-            {revision?.estado === 'DRAFT' && (
+            {!soloLectura && revision?.estado === 'DRAFT' && (
               <button
                 type="button"
                 className={boton}
@@ -284,7 +330,7 @@ export default function JuegoAutorPage({
                 Enviar a revisión
               </button>
             )}
-            {soloLectura && puedePublicar && (
+            {!bloqueoCurso && revision?.estado === 'IN_REVIEW' && puedePublicar && (
               <button
                 type="button"
                 className={boton}
@@ -295,6 +341,11 @@ export default function JuegoAutorPage({
               </button>
             )}
           </div>
+          {!soloLectura && juego && !sinGuardar && (
+            <p className="text-sm text-ds-text-secondary">
+              Todos los cambios están guardados. Modifica algún campo para habilitar el guardado.
+            </p>
+          )}
           {plataforma && previa ? (
             <Modal
               abierto

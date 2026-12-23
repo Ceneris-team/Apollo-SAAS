@@ -22,6 +22,7 @@ import {
 } from './preguntas-video';
 import { MSJ_SOLO_CONSULTA } from './mis-capacitaciones.service';
 import { bloquearIntentoCurso } from './cierre-curso.service';
+import { exigirCapsulaDesbloqueada } from './orden-capsulas';
 
 export const MSJ_AVANCE_RECHAZADO =
   'El avance no coincide con el tiempo de reproducción: solo cuenta lo que realmente viste.';
@@ -41,7 +42,15 @@ type FilaAvance = {
 export async function contextoVideoTrabajador(
   db: Pick<
     Prisma.TransactionClient,
-    'usuario' | 'historialPuesto' | 'capacitacion' | 'capsula' | 'avanceCapacitacion'
+    | 'usuario'
+    | 'historialPuesto'
+    | 'capacitacion'
+    | 'capsula'
+    | 'avanceCapacitacion'
+    | 'intentoJuego'
+    | 'avanceCapsula'
+    | 'pregunta'
+    | 'eventoAprendizaje'
   >,
   s: UsuarioSesion,
   cursoId: string,
@@ -80,6 +89,7 @@ export async function contextoVideoTrabajador(
       select: { aprobadoEn: true, completadoEn: true, intentosUsados: true, reiniciadoEn: true },
     }),
   ]);
+  await exigirCapsulaDesbloqueada(db, s, cursoId, capsulaId);
   const aprobada = !!avanceCurso?.aprobadoEn;
   const enCurso =
     !aprobada && !avanceCurso?.completadoEn && (avanceCurso?.intentosUsados ?? 0) < curso.intentos;

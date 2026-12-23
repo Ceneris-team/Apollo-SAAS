@@ -69,7 +69,8 @@ describe('HU45: avance del video del trabajador', () => {
     db.capacitacion.findFirst
       .mockReset()
       .mockResolvedValueOnce({ id: CURSO, empresaId: 'empresa', intentos: 3 })
-      .mockImplementationOnce(() => Promise.resolve(vigente));
+      .mockImplementationOnce(() => Promise.resolve(vigente))
+      .mockResolvedValueOnce({ capsulas: [{ id: CAPSULA, tipo: 'VIDEO' }], avances: [] });
 
   beforeEach(() => {
     jest.clearAllMocks();

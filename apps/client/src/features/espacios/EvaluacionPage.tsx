@@ -2,12 +2,18 @@ import { useEffect, useState, type FormEvent } from 'react'
 import type { CapacitacionDto } from '@apollo/shared/src/dtos/capacitacion.dto'
 import { AdminLayout } from '../../shared/components/layout/AdminLayout'
 import { Button } from '../../shared/components/ui/Button'
-import { EmptyState, PageHeader } from '../../shared/components/ui/DataDisplay'
+import {
+  EmptyState,
+  EstadoCapacitacionBadge,
+  PageHeader,
+} from '../../shared/components/ui/DataDisplay'
 import { Alerta, Field } from '../../shared/components/ui/Field'
 import { claseControl } from '../../shared/components/ui/estilos'
 import { leerRespuesta } from '../../shared/lib/respuestaApi'
 import { abrirEnAplicacion } from '../../shared/lib/navegacion'
 import { apiFetch } from '../../shared/lib/sesion'
+import { notify } from '../../shared/lib/toast'
+import { motivoEdicionCurso } from '../admin/capacitaciones/CabeceraCapacitacion'
 
 function NotaCurso({ curso }: { curso: CapacitacionDto }) {
   const [guardando, setGuardando] = useState(false)
@@ -45,8 +51,11 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
         }),
       )
       setExito(true)
+      notify.success('Evaluación guardada correctamente', curso.titulo)
     } catch (fallo) {
-      setError(fallo instanceof Error ? fallo.message : 'No se pudo guardar la evaluación.')
+      const detalle = fallo instanceof Error ? fallo.message : 'No se pudo guardar la evaluación.'
+      setError(detalle)
+      notify.error('No se pudo guardar la evaluación', { message: detalle })
     } finally {
       setGuardando(false)
     }
@@ -55,6 +64,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
   return (
     <form onSubmit={guardar} className="space-y-3 rounded-ds-card bg-ds-surface p-4 sm:p-5">
       <h2 className="break-words font-semibold">{curso.titulo}</h2>
+      <EstadoCapacitacionBadge estado={curso.estado} />
       {error && <Alerta>{error}</Alerta>}
       {exito && (
         <p role="status" className="text-sm text-ds-active">
@@ -172,7 +182,7 @@ function NotaCurso({ curso }: { curso: CapacitacionDto }) {
       </p>
       {!editable && (
         <p className="text-sm text-ds-text-secondary">
-          Se puede cambiar en borradores y capacitaciones observadas.
+          {motivoEdicionCurso(curso.estado, 'ADMINISTRADOR_EMPRESA')}
         </p>
       )}
     </form>

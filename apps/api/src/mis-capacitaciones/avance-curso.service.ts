@@ -22,7 +22,7 @@ import {
   puntoVigente,
   unirConGuardado,
 } from './punto-guardado';
-import { videosConPreguntasPendientes } from './preguntas-video';
+import { completadasVerificadas, MSJ_CAPSULA_BLOQUEADA, prefijoCompletado } from './orden-capsulas';
 import { examenVencido, examenVigente } from './examen-final';
 import { registrarEventosRecorrido } from './eventos-recorrido';
 
@@ -59,7 +59,10 @@ export class AvanceCursoService {
         versionPreguntas: true,
         notaMinima: true,
         intentos: true,
-        capsulas: { select: { id: true, tipo: true, contenido: true } },
+        capsulas: {
+          orderBy: [{ orden: 'asc' }, { id: 'asc' }],
+          select: { id: true, tipo: true, contenido: true },
+        },
       },
     });
     if (!curso) {
@@ -102,6 +105,42 @@ export class AvanceCursoService {
       )
         return false;
       const previo = puntoVigente(anterior?.puntoGuardado, punto.version, punto.intento);
+      const verificadas = await completadasVerificadas(
+        tx,
+        s,
+        cursoId,
+        curso.capsulas,
+        anterior?.reiniciadoEn,
+      );
+      const guardadas = new Set(previo?.completadas ?? []);
+      const completas = new Set(
+        curso.capsulas
+          .filter((c) => (c.tipo === 'DIAPOSITIVAS' ? guardadas.has(c.id) : verificadas.has(c.id)))
+          .map((c) => c.id),
+      );
+      const limite = prefijoCompletado(curso.capsulas, completas);
+      const actual = curso.capsulas[limite];
+      // Una pantalla/diapositiva puede completarse únicamente cuando es la siguiente disponible.
+      if (actual?.tipo === 'DIAPOSITIVAS' && punto.completadas.includes(actual.id))
+        completas.add(actual.id);
+      const siguiente = prefijoCompletado(curso.capsulas, completas);
+      const permitidas = new Set(curso.capsulas.slice(0, siguiente + 1).map(({ id }) => id));
+      const finalHabilitado = siguiente === curso.capsulas.length;
+      const accesible = (id: string) => (id === 'preguntas' ? finalHabilitado : permitidas.has(id));
+      if (
+        punto.completadas.some((id) =>
+          id === 'preguntas' ? !finalHabilitado : capsulas.has(id) && !completas.has(id),
+        ) ||
+        (punto.seccionId && !accesible(punto.seccionId)) ||
+        Object.keys(punto.posiciones).some((id) => capsulas.has(id) && !accesible(id)) ||
+        Object.keys(punto.respuestas).some(
+          (id) => (id === 'preguntas' || capsulas.has(id)) && !accesible(id),
+        ) ||
+        eventos?.some((evento) =>
+          'capsulaId' in evento ? !accesible(evento.capsulaId) : !finalHabilitado,
+        )
+      )
+        throw new ConflictException(MSJ_CAPSULA_BLOQUEADA);
       if (eventos?.length) {
         await bloquearCursoPublicado(tx, cursoId, empresaId);
         const versionActual = await tx.capacitacion.findUnique({
@@ -141,34 +180,17 @@ export class AvanceCursoService {
       }
       if (esEnvioViejo(punto, previo)) return false;
       const unido = unirConGuardado(punto, previo);
-      // HU-45/HU-46: un video cuenta solo si el servidor lo validó completo y sin
-      // preguntas pendientes; lo que diga el navegador no basta.
-      const videos = curso.capsulas.filter(({ tipo }) => tipo === 'VIDEO').map(({ id }) => id);
-      const videosOk = new Set<string>();
-      if (videos.length) {
-        const desde = anterior?.reiniciadoEn;
-        const [vistos, conPendientes] = await Promise.all([
-          tx.avanceCapsula.findMany({
-            where: {
-              ...identidad,
-              capsulaId: { in: videos },
-              completadaEn: desde ? { gte: desde } : { not: null },
-            },
-            select: { capsulaId: true },
-          }),
-          videosConPreguntasPendientes(tx, s.id, cursoId, desde),
-        ]);
-        for (const { capsulaId } of vistos)
-          if (!conPendientes.has(capsulaId)) videosOk.add(capsulaId);
-      }
-      const esVideo = new Set(videos);
+      unido.completadas = curso.capsulas.slice(0, siguiente).map(({ id }) => id);
+      if (
+        finalHabilitado &&
+        (punto.completadas.includes('preguntas') || previo?.completadas.includes('preguntas'))
+      )
+        unido.completadas.push('preguntas');
       const cambios = {
         puntoGuardado: unido as Prisma.InputJsonValue,
         puntoGuardadoEn: ahora,
         // «Mis capacitaciones» muestra el porcentaje con este contador (HU-44).
-        capsulasCompletadas: unido.completadas.filter(
-          (id) => capsulas.has(id) && (!esVideo.has(id) || videosOk.has(id)),
-        ).length,
+        capsulasCompletadas: siguiente,
         iniciadoEn: anterior?.iniciadoEn ?? ahora,
       };
       await tx.avanceCapacitacion.upsert({

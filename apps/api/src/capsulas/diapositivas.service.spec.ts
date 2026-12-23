@@ -46,7 +46,11 @@ describe('HU20: diapositivas de una cápsula', () => {
   let servicio: DiapositivasService;
   beforeEach(() => {
     jest.clearAllMocks();
-    db.capacitacion.findFirst.mockResolvedValue({ id: 'c' });
+    db.capacitacion.findFirst.mockResolvedValue({
+      id: 'c',
+      capsulas: [{ id: 'k', tipo: 'DIAPOSITIVAS' }],
+      avances: [],
+    });
     db.capsula.findFirst.mockResolvedValue(capsula());
     servicio = new DiapositivasService(
       db as unknown as PrismaService,
@@ -56,6 +60,17 @@ describe('HU20: diapositivas de una cápsula', () => {
 
   describe('DEF-16: el trabajador', () => {
     const trabajador: UsuarioSesion = { ...sesion, id: 'trab', rol: 'TRABAJADOR' };
+
+    it('DEF-5004: no entrega las diapositivas de una cápsula posterior bloqueada', async () => {
+      db.usuario.findFirst.mockResolvedValue({ puestoId: 'puesto' });
+      db.capacitacion.findFirst.mockResolvedValue({
+        id: 'c',
+        capsulas: [{ id: 'anterior', tipo: 'DIAPOSITIVAS' }, { id: 'k', tipo: 'DIAPOSITIVAS' }],
+        avances: [],
+      });
+      await expect(servicio.listar(trabajador, 'c', 'k')).rejects.toMatchObject({ status: 409 });
+      expect(almacen.firmarLectura).not.toHaveBeenCalled();
+    });
 
     it('ve lo publicado de su puesto actual y, con avance, lo de un puesto que tuvo antes', async () => {
       db.usuario.findFirst.mockResolvedValue({ puestoId: 'puesto' });

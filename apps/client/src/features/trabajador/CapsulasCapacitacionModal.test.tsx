@@ -34,6 +34,7 @@ afterEach(() => {
 test.each([true, false])(
   'recupera el avance al reabrir con retroceso y repetición configurados en %s',
   async (permitido) => {
+    const cursoId = `curso-${permitido}`
     vi.mocked(obtenerUsuarioSesion).mockReturnValue({
       id: 'qa',
       email: null,
@@ -47,12 +48,14 @@ test.each([true, false])(
     let resultadoAnterior:
       | { passed: boolean; score: number; maxScore: number; review: []; answers: string[] }
       | undefined
-    vi.mocked(apiFetch).mockImplementation(async (path) => {
+    let puntoGuardado: unknown
+    vi.mocked(apiFetch).mockImplementation(async (path, peticion) => {
       if (path.endsWith('/capsulas'))
         return Response.json({
-          id: 'curso',
+          id: cursoId,
           titulo: 'Curso de reapertura',
           versionRecorrido: '1:1',
+          puntoGuardado,
           opcionesReproductor: opciones,
           juegosCompletados: resultadoAnterior ? ['orden'] : [],
           capsulas: [
@@ -93,9 +96,13 @@ test.each([true, false])(
         }
         return Response.json({ resultado: resultadoAnterior })
       }
+      if (path.endsWith('/avance')) {
+        puntoGuardado = JSON.parse(String(peticion?.body))
+        return Response.json({ guardado: true })
+      }
       throw new Error(path)
     })
-    const curso = { id: 'curso' }
+    const curso = { id: cursoId }
     const cerrar = vi.fn()
     const { rerender } = render(
       <CapsulasCapacitacionModal capacitacion={curso} onCerrar={cerrar} />,
@@ -225,7 +232,7 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
   fireEvent.click(dentro.getByRole('button', { name: 'Restaurar tamaño' }))
   expect(modal.classList.contains('curso-flotante-expandido')).toBe(false)
   fireEvent.click(dentro.getByRole('button', { name: 'Siguiente' }))
-  expect(within(modal).getByText('Paso 2 de 3')).toBeTruthy()
+  expect(await dentro.findByText('Paso 2 de 3')).toBeTruthy()
   expect(dentro.getByRole('button', { name: 'Siguiente' })).toHaveProperty('disabled', true)
   fireEvent.click(await dentro.findByRole('button', { name: 'Verificar orden' }))
   expect(await dentro.findByText('Aprobado · 3 de 3 puntos')).toBeTruthy()
@@ -261,7 +268,7 @@ test('bloquea el enlace directo si una sección anterior está pendiente y habil
   fireEvent.click(within(modal).getByRole('button', { name: 'Anterior' }))
   expect(await dentro.findByText('Aprobado · 3 de 3 puntos')).toBeTruthy()
   fireEvent.click(dentro.getByRole('button', { name: 'Siguiente' }))
-  fireEvent.click(dentro.getByRole('button', { name: 'Finalizar curso' }))
+  fireEvent.click(await dentro.findByRole('button', { name: 'Finalizar curso' }))
   expect(await dentro.findByText('¡Felicitaciones!')).toBeTruthy()
   expect(dentro.getByRole('link', { name: 'Ver certificado' }).getAttribute('href')).toBe(
     '/certificados/codigo-demo/documento',
@@ -406,7 +413,7 @@ test('HU-47: en otro dispositivo retoma desde el punto del servidor y guarda cad
             seccionId: 'b',
             completadas: ['a'],
             respuestas: {},
-            posiciones: { c: { diapositiva: 3 } },
+            posiciones: { b: { diapositiva: 3 } },
           },
           capsulas: [
             { id: 'a', titulo: 'Primera', tipo: 'DIAPOSITIVAS', pantalla: true },
@@ -444,7 +451,7 @@ test('HU-47: en otro dispositivo retoma desde el punto del servidor y guarda cad
     expect(JSON.parse(String(envio!.body))).toMatchObject({
       version: '2:1',
       seccionId: 'b',
-      posiciones: { c: { diapositiva: 3 } },
+      posiciones: { b: { diapositiva: 3 } },
     })
     expect(JSON.parse(String(envio!.body)).completadas).toEqual(expect.arrayContaining(['a', 'b']))
 
@@ -457,9 +464,9 @@ test('HU-47: en otro dispositivo retoma desde el punto del servidor y guarda cad
     fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
     expect(await screen.findByRole('heading', { name: 'Tercera' })).toBeTruthy()
     rerender(<CapsulasCapacitacionModal capacitacion={null} onCerrar={cerrar} />)
-    await waitFor(() => expect(guardados()).toHaveLength(2))
-    expect(guardados()[1][1]).toMatchObject({ keepalive: true })
-    expect(JSON.parse(String(guardados()[1][1]!.body))).toMatchObject({ seccionId: 'c' })
+    await waitFor(() => expect(guardados()).toHaveLength(3))
+    expect(guardados()[2][1]).toMatchObject({ keepalive: true })
+    expect(JSON.parse(String(guardados()[2][1]!.body))).toMatchObject({ seccionId: 'c' })
   } finally {
     vi.useRealTimers()
   }

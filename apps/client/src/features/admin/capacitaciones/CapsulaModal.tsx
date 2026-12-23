@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { notify } from '../../../shared/lib/toast'
 import { ArrowLeft } from 'lucide-react'
 import type {
   CapsulaDto,
@@ -213,7 +214,11 @@ export function CapsulaModal({
           setAncladas(datos.preguntas as { id: string; enunciado: string; segundo: number }[])
         else setError('No se pudieron leer las preguntas asociadas al video.')
       } else if (e instanceof ErrorApi && e.status === 409) onConflicto(e)
-      else setError(e instanceof Error ? e.message : 'No se pudo guardar la cápsula.')
+      else {
+        const detalle = e instanceof Error ? e.message : 'No se pudo guardar la cápsula.'
+        setError(detalle)
+        notify.error('No se pudo guardar la cápsula', { message: detalle })
+      }
     } finally {
       setGuardando(false)
     }

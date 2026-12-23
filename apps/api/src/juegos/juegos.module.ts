@@ -8,6 +8,7 @@ import {
   ParseUUIDPipe,
   Post,
   Put,
+  Query,
   StreamableFile,
   UploadedFile,
   UseFilters,
@@ -99,12 +100,16 @@ class JuegoAutorController {
   }
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   obtener(
     @UsuarioActual() s: UsuarioSesion,
     @Param('cursoId', ParseUUIDPipe) curso: string,
     @Param('capsulaId', ParseUUIDPipe) capsula: string,
+    @Query('contexto') contexto?: string,
   ) {
-    return this.servicio.revisionAutor(s, curso, capsula);
+    return contexto === '1'
+      ? this.servicio.contextoAutor(s, curso, capsula)
+      : this.servicio.revisionAutor(s, curso, capsula);
   }
 
   @Put('borrador')

@@ -22,12 +22,11 @@ describe('HU47: guardar y retomar el avance del curso', () => {
   const punto = {
     version: '3:2',
     seccionId: d,
-    completadas: [v, 'preguntas', '00000000-0000-4000-8000-0000000000ff'],
+    completadas: [v],
     respuestas: {},
     posiciones: {
       [v]: { segundo: 42.5 },
       [d]: { diapositiva: 7 },
-      [j]: { juego: { revisionId: revision, estado: { indice: 2 } } },
     },
   };
   const tx = {
@@ -36,6 +35,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
     capacitacion: { findUnique: jest.fn() },
     avanceCapacitacion: { findUnique: jest.fn(), upsert: jest.fn() },
     avanceCapsula: { findMany: jest.fn() },
+    intentoJuego: { findMany: jest.fn() },
     pregunta: { findMany: jest.fn() },
     eventoAprendizaje: { findMany: jest.fn(), createMany: jest.fn() },
   };
@@ -65,13 +65,18 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       versionPreguntas: 2,
       notaMinima: 11,
       intentos: 3,
-      capsulas: [{ id: v }, { id: d, tipo: 'DIAPOSITIVAS' }, { id: j }],
+      capsulas: [
+        { id: v, tipo: 'VIDEO' },
+        { id: d, tipo: 'DIAPOSITIVAS' },
+        { id: j, tipo: 'JUEGO' },
+      ],
     });
     tx.avanceCapacitacion.findUnique.mockResolvedValue(null);
     tx.$queryRaw.mockResolvedValue([{ id: 'epp' }]);
     tx.capacitacion.findUnique.mockResolvedValue({ versionCapsulas: 3, versionPreguntas: 2 });
     tx.avanceCapacitacion.upsert.mockResolvedValue({});
-    tx.avanceCapsula.findMany.mockResolvedValue([]);
+    tx.avanceCapsula.findMany.mockResolvedValue([{ capsulaId: v }]);
+    tx.intentoJuego.findMany.mockResolvedValue([]);
     tx.pregunta.findMany.mockResolvedValue([]);
     tx.eventoAprendizaje.findMany.mockResolvedValue([]);
     servicio = new AvanceCursoService(db as unknown as PrismaService);
@@ -143,7 +148,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
     await servicio.guardar(
       sesion,
       'epp',
-      { ...punto, eventos: [vistaPantalla, ...diapositivas] },
+      { ...punto, completadas: [d], eventos: [vistaPantalla, ...diapositivas] },
       ahora,
     );
 
@@ -167,7 +172,10 @@ describe('HU47: guardar y retomar el avance del curso', () => {
         ),
       ],
     });
-    expect(tx.avanceCapacitacion.upsert.mock.calls[0][0].update.puntoGuardado).toEqual(punto);
+    expect(tx.avanceCapacitacion.upsert.mock.calls[0][0].update.puntoGuardado).toEqual({
+      ...punto,
+      completadas: [d],
+    });
   });
 
   it('otro dispositivo abierto desde antes no borra lo completado ni lo respondido', async () => {
@@ -185,7 +193,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
           ...punto,
           seccionId: j,
           completadas: [v, d],
-          respuestas: { preguntas: { [q1]: respuesta } },
+          respuestas: { [d]: { [q1]: respuesta } },
           posiciones: { [d]: { diapositiva: 9 } },
         },
       }),
@@ -197,7 +205,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
         version: '3:2',
         seccionId: v,
         completadas: [v],
-        respuestas: { preguntas: { [q2]: respuesta } },
+        respuestas: { [d]: { [q2]: respuesta } },
         posiciones: { [v]: { segundo: 5 } },
       },
       ahora,
@@ -206,7 +214,7 @@ describe('HU47: guardar y retomar el avance del curso', () => {
     expect(update.capsulasCompletadas).toBe(2);
     expect(update.puntoGuardado).toMatchObject({
       seccionId: v,
-      respuestas: { preguntas: { [q1]: respuesta, [q2]: respuesta } },
+      respuestas: { [d]: { [q1]: respuesta, [q2]: respuesta } },
       posiciones: { [d]: { diapositiva: 9 }, [v]: { segundo: 5 } },
     });
     expect(update.puntoGuardado.completadas.sort()).toEqual([v, d].sort());
@@ -344,14 +352,18 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       tx.avanceCapacitacion.upsert.mock.calls.at(-1)[0].update.capsulasCompletadas;
 
     // El navegador dice que vio el video, pero el servidor no lo validó.
-    await servicio.guardar(sesion, 'epp', completadas, ahora);
-    expect(contador()).toBe(1);
+    tx.avanceCapsula.findMany.mockResolvedValue([]);
+    await expect(servicio.guardar(sesion, 'epp', completadas, ahora)).rejects.toThrow(
+      ConflictException,
+    );
+    expect(tx.avanceCapacitacion.upsert).not.toHaveBeenCalled();
 
     // Validado, pero con una pregunta del video sin responder bien.
     tx.avanceCapsula.findMany.mockResolvedValue([{ capsulaId: v }]);
     tx.pregunta.findMany.mockResolvedValue([{ id: 'p1', capsulaId: v }]);
-    await servicio.guardar(sesion, 'epp', completadas, new Date(ahora.getTime() + 1000));
-    expect(contador()).toBe(1);
+    await expect(
+      servicio.guardar(sesion, 'epp', completadas, new Date(ahora.getTime() + 1000)),
+    ).rejects.toThrow(ConflictException);
 
     // Pregunta respondida bien: ahora sí cuenta.
     tx.eventoAprendizaje.findMany.mockResolvedValue([{ preguntaId: 'p1' }]);
@@ -372,6 +384,9 @@ describe('HU47: guardar y retomar el avance del curso', () => {
       respuestas: {},
       posiciones: { [j]: { juego: { revisionId: revision, estado: estadoJuego } } },
     };
+    tx.avanceCapacitacion.findUnique.mockResolvedValue(
+      enCurso({ puntoGuardado: { ...punto, completadas: [v, d] } }),
+    );
     await servicio.guardar(sesion, 'epp', conJuego, ahora);
     const { update } = tx.avanceCapacitacion.upsert.mock.calls[0][0];
     expect(update.puntoGuardado.posiciones[j].juego.estado).toEqual(estadoJuego);
@@ -386,5 +401,15 @@ describe('HU47: guardar y retomar el avance del curso', () => {
     expect(puntoVigente(punto, '3:2', '2026-12-12T00:00:00.000Z')).toBeNull();
     expect(puntoVigente({ basura: 1 }, '3:2', undefined)).toBeNull();
     expect(puntoVigente(null, '3:2', undefined)).toBeNull();
+  });
+
+  it('DEF-5004: rechaza guardar una sección posterior y marcar juegos sin completar sus predecesoras', async () => {
+    await expect(
+      servicio.guardar(sesion, 'epp', { ...punto, seccionId: j, completadas: [v, j] }, ahora),
+    ).rejects.toThrow(ConflictException);
+    expect(tx.avanceCapacitacion.upsert).not.toHaveBeenCalled();
+    await expect(
+      servicio.guardar(sesion, 'epp', { ...punto, completadas: [v, d] }, ahora),
+    ).resolves.toMatchObject({ guardado: true });
   });
 });
