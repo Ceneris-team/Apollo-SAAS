@@ -199,7 +199,9 @@ describe('DEF-181: errores de subida multipart en español', () => {
       const traducido = traducirErrorSubidaFirma(mensaje);
       expect(traducido).toBeTruthy();
       expect(traducido).not.toBe(mensaje);
+      expect(traducirErrorSubidaFirma(`${mensaje} - nombre`)).toBe(traducido);
     }
     expect(traducirErrorSubidaFirma('Revisa el nombre y el cargo de la firma.')).toBeNull();
+    expect(traducirErrorSubidaFirma('Revisa el campo - nombre.')).toBeNull();
   });
 });
