@@ -71,6 +71,7 @@ describe('HU-49 · Matriz de capacitaciones por puesto', () => {
                 rol,
                 puestoId,
                 areaId: puestoId ? area.id : undefined,
+                creadoEn: new Date('2026-11-01T12:00:00Z'),
                 nombres: usuario,
                 apellidos: 'Pruebas',
                 passwordHash: 'usuario de prueba sin inicio de sesión',

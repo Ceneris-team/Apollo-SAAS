@@ -38,6 +38,20 @@ export const MSJ_SOLO_CONSULTA =
 
 const aTexto = (fecha: Date | null) => (fecha ? fecha.toISOString().slice(0, 10) : null);
 
+/**
+ * DEF-191: una fecha límite absoluta no debe haber vencido antes del ingreso
+ * del trabajador. Hasta definir un plazo propio, no hereda la fecha vencida.
+ */
+export function fechaLimiteDesdeIngreso(
+  fechaLimite: Date | null,
+  creadoEn: Date | null | undefined,
+) {
+  if (!fechaLimite || !creadoEn) return fechaLimite;
+  const ingreso = hoyEnPeru(creadoEn);
+  const limite = aTexto(fechaLimite);
+  return limite && limite < ingreso ? null : fechaLimite;
+}
+
 const capacitacionVisible = {
   id: true,
   titulo: true,
@@ -65,6 +79,7 @@ export class MisCapacitacionesService {
       where: { id: s.id, empresaId: s.empresaId },
       select: {
         nombres: true,
+        creadoEn: true,
         puestoId: true,
         puesto: { select: { nombre: true } },
       },
@@ -185,12 +200,22 @@ export class MisCapacitacionesService {
     };
 
     const items = asignaciones.map((a) =>
-      armar(a.capacitacion, a.fechaLimite ?? a.capacitacion.fechaLimite, false),
+      armar(
+        a.capacitacion,
+        fechaLimiteDesdeIngreso(a.fechaLimite ?? a.capacitacion.fechaLimite, usuario.creadoEn),
+        false,
+      ),
     );
     const asignadas = new Set(items.map((i) => i.id));
     for (const { capacitacion } of directas) {
       if (asignadas.has(capacitacion.id)) continue;
-      items.push(armar(capacitacion, capacitacion.fechaLimite, false));
+      items.push(
+        armar(
+          capacitacion,
+          fechaLimiteDesdeIngreso(capacitacion.fechaLimite, usuario.creadoEn),
+          false,
+        ),
+      );
       asignadas.add(capacitacion.id);
     }
     // HU-16: lo que tiene avance pero ya no es del puesto actual (cambió de puesto).
