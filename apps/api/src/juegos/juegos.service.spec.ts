@@ -1,5 +1,9 @@
 import type { UsuarioSesion } from '../auth/decoradores';
-import { BadRequestException } from '@nestjs/common';
+import {
+  BadGatewayException,
+  BadRequestException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import sharp from 'sharp';
 import type { PrismaService } from '../prisma/prisma.service';
 import { JuegosService } from './juegos.service';
@@ -415,6 +419,73 @@ test('HU-27: genera, valida y guarda un escenario de decisión', async () => {
       },
     }),
   );
+});
+
+test('DEF-187: convierte una salida inválida o fallo del proveedor en error controlado', async () => {
+  const ai = {
+    completar: jest.fn().mockResolvedValue(
+      JSON.stringify({
+        templateId: 'decision_scenario',
+        version: '1.1',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [{ id: 'a', texto: 'A' }],
+          items: [
+            {
+              id: 'i',
+              texto: 'Situación',
+              opcionesIds: ['a'],
+              correctaId: 'a',
+              explanation: 'Motivo',
+            },
+          ],
+        },
+      }),
+    ),
+  };
+  const { servicio: juegos } = servicio(ai);
+  const autor = { ...sesion, rol: 'ADMINISTRADOR_EMPRESA' as const };
+  await expect(
+    juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado'),
+  ).rejects.toBeInstanceOf(BadGatewayException);
+
+  ai.completar.mockRejectedValueOnce(new ServiceUnavailableException('Bedrock no disponible'));
+  await expect(
+    juegos.generarEscenario(autor, 'curso', 'capsula', 'Enchufe dañado'),
+  ).rejects.toMatchObject({
+    status: 502,
+  });
+});
+
+test('DEF-190: permite generar escenarios a SUPERADMIN', async () => {
+  const ai = {
+    completar: jest.fn().mockResolvedValue(
+      JSON.stringify({
+        templateId: 'decision_scenario',
+        version: '1.1',
+        config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true },
+        data: {
+          opciones: [
+            { id: 'a', texto: 'Detener', consecuencia: 'Evita el riesgo.' },
+            { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' },
+          ],
+          items: [
+            {
+              id: 'i',
+              texto: 'Hay un peligro.',
+              opcionesIds: ['a', 'b'],
+              correctaId: 'a',
+              explanation: 'Se detiene la tarea.',
+            },
+          ],
+        },
+      }),
+    ),
+  };
+  const { servicio: juegos } = servicio(ai);
+  await expect(
+    juegos.generarEscenario({ ...sesion, rol: 'SUPERADMIN' }, 'curso', 'capsula', 'Peligro'),
+  ).resolves.toBeDefined();
 });
 
 test('abre en vista previa una revisión publicada cuando no queda un borrador activo', async () => {

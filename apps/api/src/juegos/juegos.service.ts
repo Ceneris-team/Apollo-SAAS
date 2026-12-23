@@ -5,8 +5,10 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import {
+  ErrorGeneracionInvalida,
   evaluateGame,
   formatearErrorZod,
   gameContractSchema,
@@ -170,7 +172,7 @@ export class JuegosService {
 
   async imagenesDelCurso(s: UsuarioSesion, cursoId: string): Promise<ImagenesJuegosDto> {
     const curso = await this.prisma.capacitacion.findFirst({
-      where: filtroCapacitacion(s, cursoId),
+      where: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
       select: {
         titulo: true,
         capsulas: {
@@ -611,54 +613,70 @@ export class JuegosService {
 
     await this.capsulaAutor(s, cursoId, capsulaId);
     const curso = await this.prisma.capacitacion.findFirst({
-      where: filtroCapacitacion(s, cursoId),
-      select: { id: true, titulo: true, descripcion: true, categoria: true },
+      where: s.rol === 'SUPERADMIN' ? { id: cursoId } : filtroCapacitacion(s, cursoId),
+      select: { id: true, empresaId: true, titulo: true, descripcion: true, categoria: true },
     });
     if (!curso) throw new NotFoundException('No se encontró la capacitación.');
 
     const esquema = seleccionSchema.superRefine(validarEspaciosImagenPendientes);
-    const contenido = await generarValidado(esquema, async (correcciones) => {
-      const messages = [
-        {
-          role: 'system' as const,
-          content: [
-            'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.1, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
-            `Agrega espaciosImagen al mismo nivel que data. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
-          ].join(' '),
-        },
-        {
-          role: 'user' as const,
-          content: JSON.stringify({
-            tema,
-            curso: {
-              titulo: curso.titulo,
-              descripcion: curso.descripcion,
-              categoria: curso.categoria,
-            },
-            formato:
-              'decision_scenario con 2-4 opciones globales y al menos una situación editable.',
-          }),
-        },
-        ...(correcciones
-          ? [
-              {
-                role: 'user' as const,
-                content: `Corrige la salida anterior:\n${correcciones}\nDevuelve únicamente el JSON válido de decision_scenario.`,
+    let contenido;
+    try {
+      contenido = await generarValidado(esquema, async (correcciones) => {
+        const messages = [
+          {
+            role: 'system' as const,
+            content: [
+              'Eres un diseñador de capacitaciones laborales en español. Crea un juego de decisión para un trabajador. Devuelve únicamente JSON válido con templateId decision_scenario, version 1.1, config y data. data.opciones debe tener entre 2 y 4 opciones globales, cada opción con id, texto y consecuencia. data.items debe tener situaciones con id, texto, opcionesIds y correctaId, y cada situación puede usar entre 2 y 4 opciones; cada item debe incluir explanation. Toda consecuencia debe explicar qué ocurre al elegir esa opción. No inventes datos fuera del tema ni declares una única opción correcta si el material no la determina.',
+              `Agrega espaciosImagen al mismo nivel que data. ${INSTRUCCION_ESPACIOS_IMAGEN}`,
+            ].join(' '),
+          },
+          {
+            role: 'user' as const,
+            content: JSON.stringify({
+              tema,
+              curso: {
+                titulo: curso.titulo,
+                descripcion: curso.descripcion,
+                categoria: curso.categoria,
               },
-            ]
-          : []),
-      ];
-      return this.ai!.completar({
-        empresaId: s.empresaId!,
-        capacitacionId: cursoId,
-        usuarioId: s.id,
-        operacion: 'GENERAR_ESCENARIO',
-        messages,
-        maxTokens: 6000,
-        timeoutMs: 60000,
-        cacheAfterMessageIndex: 0,
+              formato:
+                'decision_scenario con 2-4 opciones globales y al menos una situación editable.',
+            }),
+          },
+          ...(correcciones
+            ? [
+                {
+                  role: 'user' as const,
+                  content: `Corrige la salida anterior:\n${correcciones}\nDevuelve únicamente el JSON válido de decision_scenario.`,
+                },
+              ]
+            : []),
+        ];
+        return this.ai!.completar({
+          empresaId: curso.empresaId,
+          capacitacionId: cursoId,
+          usuarioId: s.id,
+          operacion: 'GENERAR_ESCENARIO',
+          messages,
+          maxTokens: 6000,
+          timeoutMs: 60000,
+          cacheAfterMessageIndex: 0,
+        });
       });
-    });
+    } catch (error) {
+      if (error instanceof ErrorGeneracionInvalida)
+        throw new BadGatewayException(
+          'La IA no generó un escenario válido después de dos intentos. Revisa el tema y vuelve a intentarlo.',
+        );
+      if (error instanceof ServiceUnavailableException)
+        throw new BadGatewayException(
+          'La IA no está disponible en este momento. Vuelve a intentarlo más tarde.',
+        );
+      throw new BadGatewayException(
+        'No se pudo generar el escenario con la IA. Vuelve a intentarlo.',
+        { cause: error instanceof Error ? error : undefined },
+      );
+    }
     if (contenido.templateId !== 'decision_scenario')
       throw new BadGatewayException('La IA no devolvió un escenario de decisión válido.');
     return this.guardar(s, cursoId, capsulaId, contenido);
