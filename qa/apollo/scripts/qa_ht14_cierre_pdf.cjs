@@ -1,0 +1,3 @@
+// QA HT-14 R3 · ¿por qué vence el afterAll de documentos-pdf? Mide el cierre del mismo Chromium fuera de Jest.
+const { chromium } = require('module').createRequire(require('./qa_ht14_env.cjs').RAIZ + '/apps/api/package.json')('playwright')
+;(async () => { for (let i = 1; i < 3; i++) { let t = Date.now(); const b = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] }); const a = Date.now() - t; const p = await b.newPage(); await p.setContent('<h1>QA</h1>'); await p.pdf(); await p.close(); t = Date.now(); await b.close(); console.log(`Vuelta ${i}: abrir ${a} ms · cerrar ${Date.now() - t} ms`) } process.exit() })().catch(e => { console.error(e.message.slice(0, 600)); process.exit(1) })

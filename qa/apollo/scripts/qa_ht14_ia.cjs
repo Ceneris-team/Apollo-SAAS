@@ -11,6 +11,7 @@ function automatica(sistema, textos) {
   if (/editor pedagógico de videos/.test(sistema)) return JSON.stringify(capsulas(JSON.parse(textos[0])))
   if (/diseñador pedagógico/.test(sistema)) return JSON.stringify(paquete(JSON.parse(textos[0])))
   if (/evaluador pedagógico/.test(sistema)) return JSON.stringify(pregunta(9))
+  if (/juego de decisión/.test(sistema)) return JSON.stringify({ templateId: 'decision_scenario', version: '1.1', espaciosImagen: [], config: { pointsPerHit: 1, passingScore: 1, requireCompletion: true }, data: { opciones: [{ id: 'a', texto: 'Detener', consecuencia: 'Se evita la caída.' }, { id: 'b', texto: 'Continuar', consecuencia: 'Aumenta el riesgo.' }], items: [{ id: 'i', texto: 'El arnés está dañado.', opcionesIds: ['a', 'b'], correctaId: 'a', explanation: 'Un arnés dañado no protege.' }] } })
   if (/ficha editable/.test(sistema)) return JSON.stringify({ titulo: 'Trabajo en altura', descripcion: 'Uso del arnés', categoria: 'SST', duracionMinutos: 15 })
   return (/Respeta esta estructura y adapta todo el contenido al tema: ([\s\S]*)\. Usa 1 a 3/.exec(sistema) ?? [, '{"ok":true}'])[1]
 }
