@@ -1,0 +1,397 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht13/r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht13/pw-tmp-r3-iphone",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone 15 · WebKit",
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht13/r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht13_ui.spec.cjs"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-iphone",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone 15 · WebKit",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3",
+        "testIgnore": [],
+        "testMatch": "qa_ht13_ui.spec.cjs",
+        "timeout": 120000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "baseURL": "http://localhost:8618",
+          "launchOptions": {
+            "executablePath": "C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "iPhone 15 · WebKit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT13/R3-134df08/playwright-html-iphone",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT13/R3-134df08/playwright-iphone.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht13_ui.spec.cjs",
+      "file": "qa_ht13_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-613 · en cola → lista, sin recargar la página",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22916,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:58:11.473Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp613-transcribiendo",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-iphone\\qa_ht13_ui-CP-613-·-en-cola-→-lista-sin-recargar-la-página-iPhone-15-·-WebKit\\attachments\\cp613-transcribiendo-9a1da62ae4ca15397f816453c6fd9b2be466f8da.png"
+                    },
+                    {
+                      "name": "cp613-lista",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-iphone\\qa_ht13_ui-CP-613-·-en-cola-→-lista-sin-recargar-la-página-iPhone-15-·-WebKit\\attachments\\cp613-lista-0afb681ff51a26be148c8f8c9547a0dfd2d284a8.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-0798e470b598cfb8e9f8",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "CP-613 · agotados los intentos, se ve el error con su motivo y el botón",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12353,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "\u001b[31m[Nest] 30236  - \u001b[39m23/12/2026, 11:58:42 a. m. \u001b[31m  ERROR\u001b[39m \u001b[38;5;3m[TranscripcionWorker] \u001b[39m\u001b[31mAmazon Transcribe agotó intentos para material 37500000-0000-4000-8005-000000000001.\u001b[39m\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:58:35.248Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fila",
+                      "contentType": "text/plain",
+                      "body": "aW5kdWNjaW9uLm1wNAoKNS43IE1CIMK3IDEgbWluCgpObyBzZSBwdWRvIHRyYW5zY3JpYmlyIGVsIHZpZGVvOiBBbWF6b24gVHJhbnNjcmliZSBubyBwdWRvIGxlZXIgZWwgdmlkZW8uIFJldmlzYSBxdWUgdGVuZ2Egdm96IHkgdnVlbHZlIGEgaW50ZW50YXIuCgpWaWRlbyBITFMgbGlzdG8gZW4gdHJlcyBjYWxpZGFkZXMKCgpSZWludGVudGFyIHRyYW5zY3JpcGNpw7NuCkxpc3Rv"
+                    },
+                    {
+                      "name": "cp613-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-iphone\\qa_ht13_ui-CP-613-·-agotad-9f6db-or-con-su-motivo-y-el-botón-iPhone-15-·-WebKit\\attachments\\cp613-error-3a4ea4f8699d59fc1f49f90af9a3c13e372c5677.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-83bbe5f96a88a11c2882",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "CP-611 · pulsar «Reintentar transcripción» transcribe de nuevo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18634,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    iPhone 15 · WebKit: trabajos en AWS 4 (3 fallidos + 1 del reintento)\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": "\u001b[31m[Nest] 30236  - \u001b[39m23/12/2026, 11:58:54 a. m. \u001b[31m  ERROR\u001b[39m \u001b[38;5;3m[TranscripcionWorker] \u001b[39m\u001b[31mAmazon Transcribe agotó intentos para material 37500000-0000-4000-8005-000000000001.\u001b[39m\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:58:47.613Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp611-tras-reintentar",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-iphone\\qa_ht13_ui-CP-611-·-pulsar-60d44-ipción»-transcribe-de-nuevo-iPhone-15-·-WebKit\\attachments\\cp611-tras-reintentar-7b830938b12650373c9333e1972d8e96996cd729.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-36c1c742cf186607d82d",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-609 · si AWS no deja consultar el trabajo, la pantalla avisa del error",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 30482,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs:13:368",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs",
+                      "column": 368,
+                      "line": 13
+                    },
+                    "snippet": " \u001b[90m 11 |\u001b[39m test(\u001b[32m'CP-613 · agotados los intentos, se ve el error con su motivo y el botón'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m pon(\u001b[32m'PENDIENTE'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m modo({plan\u001b[33m:\u001b[39m[\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'FAILED'\u001b[39m]})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[35m/No se pudo transcribir el video: \\S+/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reintentar transcripción'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m o\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m-\u001b[39minnerWidth)\u001b[33m;\u001b[39mexpect(o\u001b[33m,\u001b[39m\u001b[32m'sin desborde horizontal'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m t\u001b[33m.\u001b[39mattach(\u001b[32m'fila'\u001b[39m\u001b[33m,\u001b[39m{body\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText()\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'text/plain'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp613-error'\u001b[39m)})\n \u001b[90m 12 |\u001b[39m test(\u001b[32m'CP-611 · pulsar «Reintentar transcripción» transcribe de nuevo'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m pon(\u001b[32m'PENDIENTE'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m modo({plan\u001b[33m:\u001b[39m[\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'COMPLETED'\u001b[39m]})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reintentar transcripción'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Transcribiendo el video en español…'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m6000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp611-tras-reintentar'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m n\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m nube())\u001b[33m.\u001b[39minicios\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`    ${t.project.name}: trabajos en AWS ${n} (3 fallidos + ${n-3} del reintento)`\u001b[39m)\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(n\u001b[33m,\u001b[39m\u001b[32m'el reintento envía un trabajo nuevo'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Transcripción lista para generar cápsulas'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 13 |\u001b[39m test(\u001b[32m'CP-609 · si AWS no deja consultar el trabajo, la pantalla avisa del error'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m pon(\u001b[32m'PENDIENTE'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m modo({falloConsulta\u001b[33m:\u001b[39m\u001b[32m'AccessDeniedException'\u001b[39m\u001b[33m,\u001b[39mfalloConsultaVeces\u001b[33m:\u001b[39m\u001b[35m1e6\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m60\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m6000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp609-sin-fin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[35m/No se pudo transcribir el video/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-604 · video con audio pero sin voz'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m pon(\u001b[32m'PENDIENTE'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m modo({resultado\u001b[33m:\u001b[39m{transcripts\u001b[33m:\u001b[39m[{transcript\u001b[33m:\u001b[39m\u001b[32m''\u001b[39m}]\u001b[33m,\u001b[39mitems\u001b[33m:\u001b[39m[]}})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m10\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m6000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m t\u001b[33m.\u001b[39mattach(\u001b[32m'fila'\u001b[39m\u001b[33m,\u001b[39m{body\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText()\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'text/plain'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp604-sin-voz'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs",
+                        "column": 368,
+                        "line": 13
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\u001b[22m\n\n\n  11 | test('CP-613 · agotados los intentos, se ve el error con su motivo y el botón',async({page},t)=>{await pon('PENDIENTE');await modo({plan:['FAILED','FAILED','FAILED']});const f=await abrir(page);await ticks(8);await expect(f.getByText(/No se pudo transcribir el video: \\S+/)).toBeVisible();const b=f.getByRole('button',{name:'Reintentar transcripción'});await expect(b).toBeVisible();await b.focus();await expect(b).toBeFocused();const o=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);expect(o,'sin desborde horizontal').toBeLessThanOrEqual(0);await t.attach('fila',{body:await f.innerText(),contentType:'text/plain'});await foto(page,t,'cp613-error')})\n  12 | test('CP-611 · pulsar «Reintentar transcripción» transcribe de nuevo',async({page},t)=>{await pon('PENDIENTE');await modo({plan:['FAILED','FAILED','FAILED','COMPLETED']});const f=await abrir(page);await ticks(8);const b=f.getByRole('button',{name:'Reintentar transcripción'});await b.focus();await page.keyboard.press('Enter');await expect(f.getByText('Transcribiendo el video en español…')).toBeVisible();await ticks(8);await page.waitForTimeout(6000);await foto(page,t,'cp611-tras-reintentar');const n=(await nube()).inicios.length;console.log(`    ${t.project.name}: trabajos en AWS ${n} (3 fallidos + ${n-3} del reintento)`);expect.soft(n,'el reintento envía un trabajo nuevo').toBe(4);await expect.soft(f.getByText('Transcripción lista para generar cápsulas')).toBeVisible()})\n> 13 | test('CP-609 · si AWS no deja consultar el trabajo, la pantalla avisa del error',async({page},t)=>{await pon('PENDIENTE');await modo({falloConsulta:'AccessDeniedException',falloConsultaVeces:1e6});const f=await abrir(page);await ticks(60);await page.waitForTimeout(6000);await foto(page,t,'cp609-sin-fin');await expect(f.getByText(/No se pudo transcribir el video/)).toBeVisible()})\n     |                                                                                                                                                                                                                                                                                                                                                                                ^\n  14 | test('CP-604 · video con audio pero sin voz',async({page},t)=>{await pon('PENDIENTE');await modo({resultado:{transcripts:[{transcript:''}],items:[]}});const f=await abrir(page);await ticks(10);await page.waitForTimeout(6000);await t.attach('fila',{body:await f.innerText(),contentType:'text/plain'});await foto(page,t,'cp604-sin-voz')})\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs:13:368"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:59:06.259Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp609-sin-fin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-iphone\\qa_ht13_ui-CP-609-·-si-AWS-4079c-la-pantalla-avisa-del-error-iPhone-15-·-WebKit\\attachments\\cp609-sin-fin-e14893c86f466d858451607751ad11cd0ff96607.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-iphone\\qa_ht13_ui-CP-609-·-si-AWS-4079c-la-pantalla-avisa-del-error-iPhone-15-·-WebKit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs",
+                    "column": 368,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-14088bda8f4738fba7ba",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-604 · video con audio pero sin voz",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone 15 · WebKit",
+              "projectName": "iPhone 15 · WebKit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16915,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "\u001b[31m[Nest] 19832  - \u001b[39m23/12/2026, 11:59:49 a. m. \u001b[31m  ERROR\u001b[39m \u001b[38;5;3m[TranscripcionWorker] \u001b[39m\u001b[31mAmazon Transcribe agotó intentos para material 37500000-0000-4000-8005-000000000001.\u001b[39m\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:59:38.700Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fila",
+                      "contentType": "text/plain",
+                      "body": "aW5kdWNjaW9uLm1wNAoKNS43IE1CIMK3IDEgbWluCgpObyBzZSBwdWRvIHRyYW5zY3JpYmlyIGVsIHZpZGVvOiBObyBzZSBwdWRvIGNvbXBsZXRhciBsYSB0cmFuc2NyaXBjacOzbi4gUmV2aXNhIGVsIHZpZGVvIHkgdnVlbHZlIGEgaW50ZW50YXJsby4KClZpZGVvIEhMUyBsaXN0byBlbiB0cmVzIGNhbGlkYWRlcwoKClJlaW50ZW50YXIgdHJhbnNjcmlwY2nDs24KTGlzdG8="
+                    },
+                    {
+                      "name": "cp604-sin-voz",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-iphone\\qa_ht13_ui-CP-604-·-video-con-audio-pero-sin-voz-iPhone-15-·-WebKit\\attachments\\cp604-sin-voz-80fd3bf49edd0f5626ba2fea785d615dbb0ca1d5.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-0e43135225b450b1960d",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T16:58:03.059Z",
+    "duration": 112980.865,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

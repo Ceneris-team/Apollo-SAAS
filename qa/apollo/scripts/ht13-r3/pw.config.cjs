@@ -1,0 +1,4 @@
+// Playwright HT-13 ronda 3: HT13_D = laptop | pixel | iphone, cada uno con su base, nube, API y web (HT13_K).
+const {defineConfig,devices}=require(process.env.PW_TEST),{WEB}=require('./qa_ht13_env.cjs'),s=process.env.HT13_SALIDA,d=process.env.HT13_D,c={locale:'es-PE',timezoneId:'America/Lima',baseURL:WEB}
+const P={laptop:{name:'Laptop · Edge',use:{...c,channel:'msedge',viewport:{width:1366,height:768}}},pixel:{name:'Pixel 7 · Edge',use:{...devices['Pixel 7'],...c,channel:'msedge'}},iphone:{name:'iPhone 15 · WebKit',use:{...devices['iPhone 15'],...c,launchOptions:{executablePath:'C:/Users/Elliot/AppData/Local/ms-playwright/webkit-2370/Playwright.exe'}}}}
+module.exports=defineConfig({testDir:__dirname,testMatch:'qa_ht13_ui.spec.cjs',workers:1,timeout:120000,expect:{timeout:15000},outputDir:'../pw-tmp-r3-'+d,reporter:[['list'],['html',{outputFolder:s+'/playwright-html-'+d,open:'never'}],['json',{outputFile:s+'/playwright-'+d+'.json'}]],projects:[P[d]]})

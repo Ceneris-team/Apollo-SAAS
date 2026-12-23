@@ -1,0 +1,386 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\Elliot\\AppData\\Local\\SIGMA-local\\node-v24.22.3-win-x64\\node.exe",
+      "C:\\Users\\Elliot\\AppData\\Local\\qa-tools\\playwright\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "pw.config.cjs"
+    ],
+    "configFile": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\pw.config.cjs",
+    "rootDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht13/r3",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht13/pw-tmp-r3-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Laptop · Edge",
+        "name": "Laptop · Edge",
+        "testDir": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/_local/ht13/r3",
+        "testIgnore": [],
+        "testMatch": [
+          "qa_ht13_ui.spec.cjs"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-laptop",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Laptop · Edge",
+        "testDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3",
+        "snapshotDir": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3",
+        "testIgnore": [],
+        "testMatch": "qa_ht13_ui.spec.cjs",
+        "timeout": 120000,
+        "use": {
+          "locale": "es-PE",
+          "timezoneId": "America/Lima",
+          "baseURL": "http://localhost:8616",
+          "channel": "msedge",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "Laptop · Edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT13/R3-134df08/playwright-html-laptop",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:/Proyectos/APOLO/Apollo-SAAS/qa/apollo/03_Evidencias/HT13/R3-134df08/playwright-laptop.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa_ht13_ui.spec.cjs",
+      "file": "qa_ht13_ui.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CP-613 · en cola → lista, sin recargar la página",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19171,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:58:11.538Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp613-transcribiendo",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-laptop\\qa_ht13_ui-CP-613-·-en-cola-→-lista-sin-recargar-la-página-Laptop-·-Edge\\attachments\\cp613-transcribiendo-eeb660c6abf5375279b66f8bcf2037d040f2d506.png"
+                    },
+                    {
+                      "name": "cp613-lista",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-laptop\\qa_ht13_ui-CP-613-·-en-cola-→-lista-sin-recargar-la-página-Laptop-·-Edge\\attachments\\cp613-lista-ebcbab459389c3e6d90699704b3ca73d0929b114.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-f7045db56cfe606ef1f8",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "CP-613 · agotados los intentos, se ve el error con su motivo y el botón",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10100,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "\u001b[31m[Nest] 14736  - \u001b[39m23/12/2026, 11:58:38 a. m. \u001b[31m  ERROR\u001b[39m \u001b[38;5;3m[TranscripcionWorker] \u001b[39m\u001b[31mAmazon Transcribe agotó intentos para material 37500000-0000-4000-8005-000000000001.\u001b[39m\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:58:33.114Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fila",
+                      "contentType": "text/plain",
+                      "body": "aW5kdWNjaW9uLm1wNAoKNS43IE1CIMK3IDEgbWluCgpObyBzZSBwdWRvIHRyYW5zY3JpYmlyIGVsIHZpZGVvOiBBbWF6b24gVHJhbnNjcmliZSBubyBwdWRvIGxlZXIgZWwgdmlkZW8uIFJldmlzYSBxdWUgdGVuZ2Egdm96IHkgdnVlbHZlIGEgaW50ZW50YXIuCgpWaWRlbyBITFMgbGlzdG8gZW4gdHJlcyBjYWxpZGFkZXMKClJlaW50ZW50YXIgdHJhbnNjcmlwY2nDs24KTGlzdG8="
+                    },
+                    {
+                      "name": "cp613-error",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-laptop\\qa_ht13_ui-CP-613-·-agotad-9f6db-or-con-su-motivo-y-el-botón-Laptop-·-Edge\\attachments\\cp613-error-3ce725ff86dac34a2d8889e6511df95147ec547b.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-e0f6eb1de24380c51589",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "CP-611 · pulsar «Reintentar transcripción» transcribe de nuevo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18168,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "    Laptop · Edge: trabajos en AWS 4 (3 fallidos + 1 del reintento)\n"
+                    }
+                  ],
+                  "stderr": [
+                    {
+                      "text": "\u001b[31m[Nest] 14736  - \u001b[39m23/12/2026, 11:58:48 a. m. \u001b[31m  ERROR\u001b[39m \u001b[38;5;3m[TranscripcionWorker] \u001b[39m\u001b[31mAmazon Transcribe agotó intentos para material 37500000-0000-4000-8005-000000000001.\u001b[39m\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:58:43.221Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp611-tras-reintentar",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-laptop\\qa_ht13_ui-CP-611-·-pulsar-60d44-ipción»-transcribe-de-nuevo-Laptop-·-Edge\\attachments\\cp611-tras-reintentar-60e41805a6492c6e1951c32b06a5f0655a584169.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-eb2817726c16d5985926",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "CP-609 · si AWS no deja consultar el trabajo, la pantalla avisa del error",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 30641,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\u001b[22m\n\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs:13:368",
+                    "location": {
+                      "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs",
+                      "column": 368,
+                      "line": 13
+                    },
+                    "snippet": " \u001b[90m 11 |\u001b[39m test(\u001b[32m'CP-613 · agotados los intentos, se ve el error con su motivo y el botón'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m pon(\u001b[32m'PENDIENTE'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m modo({plan\u001b[33m:\u001b[39m[\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'FAILED'\u001b[39m]})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[35m/No se pudo transcribir el video: \\S+/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reintentar transcripción'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(b)\u001b[33m.\u001b[39mtoBeFocused()\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m o\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(()\u001b[33m=>\u001b[39mdocument\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m-\u001b[39minnerWidth)\u001b[33m;\u001b[39mexpect(o\u001b[33m,\u001b[39m\u001b[32m'sin desborde horizontal'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m t\u001b[33m.\u001b[39mattach(\u001b[32m'fila'\u001b[39m\u001b[33m,\u001b[39m{body\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText()\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'text/plain'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp613-error'\u001b[39m)})\n \u001b[90m 12 |\u001b[39m test(\u001b[32m'CP-611 · pulsar «Reintentar transcripción» transcribe de nuevo'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m pon(\u001b[32m'PENDIENTE'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m modo({plan\u001b[33m:\u001b[39m[\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'FAILED'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'COMPLETED'\u001b[39m]})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m b\u001b[33m=\u001b[39mf\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m'Reintentar transcripción'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m b\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Transcribiendo el video en español…'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m8\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m6000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp611-tras-reintentar'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m n\u001b[33m=\u001b[39m(\u001b[36mawait\u001b[39m nube())\u001b[33m.\u001b[39minicios\u001b[33m.\u001b[39mlength\u001b[33m;\u001b[39mconsole\u001b[33m.\u001b[39mlog(\u001b[32m`    ${t.project.name}: trabajos en AWS ${n} (3 fallidos + ${n-3} del reintento)`\u001b[39m)\u001b[33m;\u001b[39mexpect\u001b[33m.\u001b[39msoft(n\u001b[33m,\u001b[39m\u001b[32m'el reintento envía un trabajo nuevo'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(f\u001b[33m.\u001b[39mgetByText(\u001b[32m'Transcripción lista para generar cápsulas'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 13 |\u001b[39m test(\u001b[32m'CP-609 · si AWS no deja consultar el trabajo, la pantalla avisa del error'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m pon(\u001b[32m'PENDIENTE'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m modo({falloConsulta\u001b[33m:\u001b[39m\u001b[32m'AccessDeniedException'\u001b[39m\u001b[33m,\u001b[39mfalloConsultaVeces\u001b[33m:\u001b[39m\u001b[35m1e6\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m60\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m6000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp609-sin-fin'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(f\u001b[33m.\u001b[39mgetByText(\u001b[35m/No se pudo transcribir el video/\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()})\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 14 |\u001b[39m test(\u001b[32m'CP-604 · video con audio pero sin voz'\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page}\u001b[33m,\u001b[39mt)\u001b[33m=>\u001b[39m{\u001b[36mawait\u001b[39m pon(\u001b[32m'PENDIENTE'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m modo({resultado\u001b[33m:\u001b[39m{transcripts\u001b[33m:\u001b[39m[{transcript\u001b[33m:\u001b[39m\u001b[32m''\u001b[39m}]\u001b[33m,\u001b[39mitems\u001b[33m:\u001b[39m[]}})\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m f\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m abrir(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m ticks(\u001b[35m10\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m6000\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m t\u001b[33m.\u001b[39mattach(\u001b[32m'fila'\u001b[39m\u001b[33m,\u001b[39m{body\u001b[33m:\u001b[39m\u001b[36mawait\u001b[39m f\u001b[33m.\u001b[39minnerText()\u001b[33m,\u001b[39mcontentType\u001b[33m:\u001b[39m\u001b[32m'text/plain'\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m foto(page\u001b[33m,\u001b[39mt\u001b[33m,\u001b[39m\u001b[32m'cp604-sin-voz'\u001b[39m)})\n \u001b[90m 15 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs",
+                        "column": 368,
+                        "line": 13
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ hasText: 'induccion.mp4' }).getByText(/No se pudo transcribir el video/)\u001b[22m\n\n\n  11 | test('CP-613 · agotados los intentos, se ve el error con su motivo y el botón',async({page},t)=>{await pon('PENDIENTE');await modo({plan:['FAILED','FAILED','FAILED']});const f=await abrir(page);await ticks(8);await expect(f.getByText(/No se pudo transcribir el video: \\S+/)).toBeVisible();const b=f.getByRole('button',{name:'Reintentar transcripción'});await expect(b).toBeVisible();await b.focus();await expect(b).toBeFocused();const o=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);expect(o,'sin desborde horizontal').toBeLessThanOrEqual(0);await t.attach('fila',{body:await f.innerText(),contentType:'text/plain'});await foto(page,t,'cp613-error')})\n  12 | test('CP-611 · pulsar «Reintentar transcripción» transcribe de nuevo',async({page},t)=>{await pon('PENDIENTE');await modo({plan:['FAILED','FAILED','FAILED','COMPLETED']});const f=await abrir(page);await ticks(8);const b=f.getByRole('button',{name:'Reintentar transcripción'});await b.focus();await page.keyboard.press('Enter');await expect(f.getByText('Transcribiendo el video en español…')).toBeVisible();await ticks(8);await page.waitForTimeout(6000);await foto(page,t,'cp611-tras-reintentar');const n=(await nube()).inicios.length;console.log(`    ${t.project.name}: trabajos en AWS ${n} (3 fallidos + ${n-3} del reintento)`);expect.soft(n,'el reintento envía un trabajo nuevo').toBe(4);await expect.soft(f.getByText('Transcripción lista para generar cápsulas')).toBeVisible()})\n> 13 | test('CP-609 · si AWS no deja consultar el trabajo, la pantalla avisa del error',async({page},t)=>{await pon('PENDIENTE');await modo({falloConsulta:'AccessDeniedException',falloConsultaVeces:1e6});const f=await abrir(page);await ticks(60);await page.waitForTimeout(6000);await foto(page,t,'cp609-sin-fin');await expect(f.getByText(/No se pudo transcribir el video/)).toBeVisible()})\n     |                                                                                                                                                                                                                                                                                                                                                                                ^\n  14 | test('CP-604 · video con audio pero sin voz',async({page},t)=>{await pon('PENDIENTE');await modo({resultado:{transcripts:[{transcript:''}],items:[]}});const f=await abrir(page);await ticks(10);await page.waitForTimeout(6000);await t.attach('fila',{body:await f.innerText(),contentType:'text/plain'});await foto(page,t,'cp604-sin-voz')})\n  15 |\n    at C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs:13:368"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:59:01.396Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "cp609-sin-fin",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-laptop\\qa_ht13_ui-CP-609-·-si-AWS-4079c-la-pantalla-avisa-del-error-Laptop-·-Edge\\attachments\\cp609-sin-fin-597a35e0a8bed5fb8a63cf2398bbfdf98b59f758.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-laptop\\qa_ht13_ui-CP-609-·-si-AWS-4079c-la-pantalla-avisa-del-error-Laptop-·-Edge\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\r3\\qa_ht13_ui.spec.cjs",
+                    "column": 368,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-d7b435bbff79914a47a1",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "CP-604 · video con audio pero sin voz",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Laptop · Edge",
+              "projectName": "Laptop · Edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16472,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "\u001b[31m[Nest] 23776  - \u001b[39m23/12/2026, 11:59:45 a. m. \u001b[31m  ERROR\u001b[39m \u001b[38;5;3m[TranscripcionWorker] \u001b[39m\u001b[31mAmazon Transcribe agotó intentos para material 37500000-0000-4000-8005-000000000001.\u001b[39m\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-23T16:59:34.566Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fila",
+                      "contentType": "text/plain",
+                      "body": "aW5kdWNjaW9uLm1wNAoKNS43IE1CIMK3IDEgbWluCgpObyBzZSBwdWRvIHRyYW5zY3JpYmlyIGVsIHZpZGVvOiBObyBzZSBwdWRvIGNvbXBsZXRhciBsYSB0cmFuc2NyaXBjacOzbi4gUmV2aXNhIGVsIHZpZGVvIHkgdnVlbHZlIGEgaW50ZW50YXJsby4KClZpZGVvIEhMUyBsaXN0byBlbiB0cmVzIGNhbGlkYWRlcwoKUmVpbnRlbnRhciB0cmFuc2NyaXBjacOzbgpMaXN0bw=="
+                    },
+                    {
+                      "name": "cp604-sin-voz",
+                      "contentType": "image/png",
+                      "path": "C:\\Proyectos\\APOLO\\Apollo-SAAS\\qa\\apollo\\_local\\ht13\\pw-tmp-r3-laptop\\qa_ht13_ui-CP-604-·-video-con-audio-pero-sin-voz-Laptop-·-Edge\\attachments\\cp604-sin-voz-43e72ae8a6651bd379083b056b4d3a5a65cac835.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "157afc7e57d40e14f82a-555975fafe78703e3db4",
+          "file": "qa_ht13_ui.spec.cjs",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T16:58:05.108Z",
+    "duration": 111689.855,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
