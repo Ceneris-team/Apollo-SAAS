@@ -39,6 +39,15 @@ test('el propio día límite aún no ha vencido; las aprobadas y las que no tien
   });
 });
 
+test('DEF-191: una fecha pasada antes del ingreso se oculta en el reporte', () => {
+  expect(
+    filaFormacion(
+      { ...sinAvance, creadoEn: '2026-12-21', fechaLimite: '2026-12-10' },
+      '2026-12-21',
+    ),
+  ).toMatchObject({ fechaLimite: null, diasRestantes: null, urgencia: null });
+});
+
 test('un curso iniciado conserva la nota y su avance aunque venza el plazo', () => {
   expect(
     filaFormacion(
@@ -71,6 +80,8 @@ test('un trabajador que completó, desaprobó y agotó los intentos figura como 
 test('la consulta pagina los pares únicos, da prioridad a la fecha del puesto y conserva los históricos', () => {
   const sql = consultaFormacion({ empresaId: 'empresa', sedeId: 'sede' }, hoy, 2, 25, true);
   expect(sql.sql).toContain('COALESCE(p.fecha_limite, c.fecha_limite)');
+  expect(sql.sql).toContain('t.creado_en');
+  expect(sql.sql).toContain('AT TIME ZONE');
   expect(sql.sql).toContain('BOOL_OR(vigente)');
   expect(sql.sql).toContain('GROUP BY usuario_id, capacitacion_id');
   expect(sql.sql).toContain('WHERE f.fecha_limite <');
