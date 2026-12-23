@@ -94,8 +94,8 @@ describe('HU-52: configurar los pesos de la nota', () => {
     expect(update.mock.calls[0][0].data.pesosNota).toBe(Prisma.DbNull);
   });
 
-  test('no cambia los pesos de una capacitación en revisión o publicada', async () => {
-    for (const estado of ['IN_REVIEW', 'APPROVED', 'PUBLISHED']) {
+  test('no cambia los pesos de una capacitación aprobada o publicada', async () => {
+    for (const estado of ['APPROVED', 'PUBLISHED']) {
       const { servicio, update } = preparar(estado);
       await expect(
         servicio.guardar(admin, 'curso', {
@@ -105,5 +105,42 @@ describe('HU-52: configurar los pesos de la nota', () => {
       ).rejects.toThrow(ConflictException);
       expect(update).not.toHaveBeenCalled();
     }
+  });
+
+  // HU-12 / DEF-197: al administrador le toca cuadrar la nota del curso que el
+  // supervisor le envió; al supervisor, en cambio, ya no le corresponde tocarlo.
+  test('DEF-197: en revisión los pesos son del administrador, no del supervisor', async () => {
+    const { servicio, update } = preparar('IN_REVIEW');
+    await expect(
+      servicio.guardar(admin, 'curso', {
+        pesos: { v1: 40, EVALUACION: 60 },
+        redondeo: 'DOS_DECIMALES',
+      }),
+    ).resolves.toEqual(
+      expect.objectContaining({
+        capacitacion: expect.objectContaining({ estado: 'IN_REVIEW', editable: true }),
+      }),
+    );
+    expect(update).toHaveBeenCalled();
+
+    const supervisorEnRevision = preparar('IN_REVIEW');
+    await expect(
+      supervisorEnRevision.servicio.guardar(supervisor, 'curso', {
+        pesos: { v1: 40, EVALUACION: 60 },
+        redondeo: 'DOS_DECIMALES',
+      }),
+    ).rejects.toThrow(ConflictException);
+    expect(supervisorEnRevision.update).not.toHaveBeenCalled();
+  });
+
+  test('DEF-197: la consulta marca editable según el rol', async () => {
+    const enRevision = preparar('IN_REVIEW');
+    await expect(enRevision.servicio.consultar(admin, 'curso')).resolves.toEqual(
+      expect.objectContaining({ capacitacion: expect.objectContaining({ editable: true }) }),
+    );
+    const paraSupervisor = preparar('IN_REVIEW');
+    await expect(paraSupervisor.servicio.consultar(supervisor, 'curso')).resolves.toEqual(
+      expect.objectContaining({ capacitacion: expect.objectContaining({ editable: false }) }),
+    );
   });
 });
